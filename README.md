@@ -59,4 +59,6 @@ The word pairs and their sounds are in `src/pairs.ts`.
 
 `src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet.
 
-`node scripts/model-files.mjs` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git.
+`node scripts/model-files.mjs` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git: the build has to run this first. The learner's browser then contacts no other site.
+
+Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.

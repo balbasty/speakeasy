@@ -22,3 +22,5 @@ export const sizeOf = (r: Role) => Object.values(SOURCES[r].files).reduce((a, [s
 export const partPath = (hash: string) => `models/${hash}.bin`;
 /** Not shared with the trial page, whose “delete” button would empty it. */
 export const CACHE = 'speakeasy:models';
+/** Takes the saved models off the device. “Delete everything” has to call this too. */
+export const deleteModels = () => caches.delete(CACHE);
