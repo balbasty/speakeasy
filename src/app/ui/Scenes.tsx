@@ -240,14 +240,14 @@ export const Wall = () => <>
   <path class="a-ground" d="M-4000 734H4400V1500H-4000Z" />
 </>;
 /** The frame and the step of the plain door. */
-export const Frame = () => <>
+const Frame = () => <>
   <path class="a-stone" d="M112 398H288V722H112Z" />
   <path class="a-ground2" d="M96 720H304V734H96Z" />
 </>;
 const Front = () => <><Wall /><Frame /></>;
 /** A dark window with a lintel and a sill, on either side of the door. On a phone they are out of sight. */
 export const Window = ({ x, lit }: { x: number; lit?: boolean }) => <g transform={`translate(${x} 0)`}><path class="a-stone" d="M-58 384H58V398H-58ZM-62 574H62V588H-62ZM-46 398H46V574H-46Z" /><path class="a-far" d="M-38 406H-4V482H-38ZM4 406H38V482H4ZM-38 490H-4V566H-38ZM4 490H38V566H4Z" />{lit && <path class="a-light" d="M4 490H38V566H4Z" />}</g>;
-export const Leaf = () => <>
+const Leaf = () => <>
   <path class="a-door" d="M128 414H272V720H128Z" /><path class="a-door2" d="M142 540h52v164h-52ZM206 540h52v164h-52ZM142 430h116v28h-116Z" />
   <path class="a-stone" d="M156 474h88v40h-88Z" />
   <circle class="a-light" cx="256" cy="528" r="5.500" />

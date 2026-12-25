@@ -5,7 +5,8 @@ import { Bar } from './Scenes.tsx';
 
 /** What the bar is hidden in this time. Each is loaded only when it is played; public/look.js chooses one and asks for it early. */
 const WAYS: Record<string, () => Promise<Way>> = {
-  phone: () => import('./entrances/phone.tsx'), cab: () => import('./entrances/cab.tsx'), bus: () => import('./entrances/bus.tsx'), clock: () => import('./entrances/clock.tsx'), door: () => import('./entrances/door.tsx'),
+  phone: () => import('./entrances/phone.tsx'), cab: () => import('./entrances/cab.tsx'), bus: () => import('./entrances/bus.tsx'), clock: () => import('./entrances/clock.tsx'),
+  bookshop: () => import('./entrances/bookshop.tsx'), chips: () => import('./entrances/chips.tsx'), boat: () => import('./entrances/boat.tsx'), ten: () => import('./entrances/ten.tsx'), pillar: () => import('./entrances/pillar.tsx'), bricks: () => import('./entrances/bricks.tsx'),
 };
 /** What happens, and for how long (ms). The movements themselves are in styles.css. */
 type Step = 'shut' | 'open' | 'fade';
