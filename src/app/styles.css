@@ -249,7 +249,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .spill { opacity: 0; transform-origin: 200px 734px; } .rings, .glow, .entrance .eyes, .table .shut { opacity: 0; }
 .phone .leaf { transform-origin: 140px 581px; } .phone .leaf.back { transform-origin: 260px 581px; } .cab .leaf { transform-origin: 146px 638px; } .bus .leaf.left { transform-origin: 136px 640px; } .bus .leaf.right { transform-origin: 254px 640px; } .clock .leaf { transform-origin: 134px 471px; }
 .bookshop .leaf { transform-origin: 200px 586px; } .boat .leaf.left { transform-origin: 142px 624px; } .boat .leaf.right { transform-origin: 258px 624px; } .ten .leaf { transform-origin: 266px 584px; } .pillar .leaf { transform-origin: 152px 615px; }
-.tip { transform-origin: 188px 552px; } .wriggle { transform-origin: 88px 412px; } .wriggle.right { transform-origin: 312px 412px; } .knock { transform-origin: 200px 529px; } .late, .walker, .leap, .push, .pace.other { opacity: 0; }
+.tip { transform-origin: 188px 552px; } .wriggle { transform-origin: 88px 412px; } .wriggle.right { transform-origin: 312px 412px; } .knock { transform-origin: 200px 529px; } .late, .walker, .leap, .push, .pace.other, .works { opacity: 0; }
 .receiver { transform-origin: 200px 505px; } .minute, .hour { transform-origin: 200px 471px; } .first:not(.go) .minute { transform: rotate(-120deg); } .first:not(.go) .hour { transform: rotate(-40deg); }
 @keyframes shake { 0%, 100% { transform: none; } 12%, 37%, 62%, 87% { transform: translateY(-5px) rotate(-7deg); } 25%, 50%, 75% { transform: translateY(-5px) rotate(7deg); } }
 @keyframes knock { 0%, 40%, 70%, 100% { transform: none; } 20%, 55% { transform: rotate(-16deg) translateY(-3px); } }
@@ -282,7 +282,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .go .leaf { animation: swing .42s var(--open) cubic-bezier(.5, 0, .2, 1) both, leave .1s calc(var(--open) + 500ms) forwards; }
 .go .leaf.back { animation-name: swing-back, leave; animation-delay: calc(var(--open) + 90ms), calc(var(--open) + 510ms); } .bus.go .leaf { animation-name: fold, leave; animation-duration: .32s, .1s; }
 .bookshop.go .leaf { animation-name: revolve, leave; } .chips.go .leaf { animation: lift .4s var(--open) cubic-bezier(.5, 0, .2, 1) both; } .boat.go .leaf { animation-name: fold, leave; } .ten.go .leaf { animation-name: swing-back, leave; }
-.bricks.go .leaf { animation: part-left .4s var(--open) cubic-bezier(.5, 0, .2, 1) both; } .bricks.go .leaf.right { animation-name: part-right; } .bricks.go .leaf.odd { animation-delay: calc(var(--open) + 50ms); }
+.go .works { animation: show 1ms var(--open) both; } .bricks.go .leaf { animation: part-left .4s var(--open) cubic-bezier(.5, 0, .2, 1) both; } .bricks.go .leaf.right { animation-name: part-right; } .bricks.go .leaf.odd { animation-delay: calc(var(--open) + 50ms); }
 .go .guest { animation: hop .32s calc(var(--open) + 160ms) ease-in both; } .cab.go .guest { animation-name: over; } .go .sitter { animation: show 1ms calc(var(--open) + 480ms) both; }
 .go .guest.late { animation: show 1ms var(--late, var(--open)) both, hop .32s calc(var(--open) + 160ms) ease-in forwards; } .bookshop { --late: 0s; }
 .go .spill { animation: fall .42s var(--open) cubic-bezier(.5, 0, .2, 1) both; }
@@ -291,7 +291,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .entrance[data-step='fade'] { animation: leave .2s both; }
 .go .clear { animation: leave .15s var(--walk) both; }
 /* Less movement: it is already open */
-.opened :is(.leaf, .guest, .off, .nap) { display: none; } .opened :is(.spill, .glow) { opacity: 1; }
+.opened :is(.leaf, .guest, .off, .nap) { display: none; } .opened :is(.spill, .glow, .works) { opacity: 1; }
 /* On a phone held sideways the button stands beside the scene */
 @media (max-height: 30rem) and (min-width: 34rem) { .entrance .btn { left: auto; right: calc(50% + 6.5rem); bottom: calc(var(--b) + 1.5rem); width: min(13rem, calc(50vw - 8rem)); } }
 @media (min-aspect-ratio: 3/4) { .near.left { transform: translateX(-340px); } .near.right { transform: translateX(340px); } }
