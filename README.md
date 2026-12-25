@@ -54,3 +54,9 @@ Large files are checked and saved in 16 MiB parts, so a phone never holds a seco
 `src/pool.ts` decides which models are in memory. By default there is one at a time, and the old one has ended before the next one loads. Phones and tablets use the processor only.
 
 The word pairs and their sounds are in `src/pairs.ts`.
+
+## Models that understand the learner
+
+`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet.
+
+`node scripts/model-files.mjs` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git.

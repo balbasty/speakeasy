@@ -11,6 +11,19 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.
 - The topic's model text has paragraphs, separated by an empty line.
 
+## Example questions
+
+`content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.
+After changing a task or a reply, change its examples too.
+
+- Write what this reply would answer, in different words and lengths. Include a statement that hints at the question ("The
+  vet could be very expensive.").
+- `question` and `comment` hold what no prepared reply suits. They keep the examiner from giving a wrong reply.
+- Never copy a sentence from `test/understand/`, or the numbers mean nothing.
+
+Then measure: `node scripts/try-understanding.mjs --models <folder>`. The turns were written by the same author as the
+examples, so real learners will do somewhat worse.
+
 ## Audio
 
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with

@@ -10,8 +10,9 @@ it is not a language course.
   theme is in the look only: never in names, instructions or the examiner.
 - **Private.** No cookies, accounts, tracking or server code. Recordings stay in memory and are never saved. Progress and
   notes stay on the device. The app itself contacts no other site.
-- **Honest.** The app never predicts a pass or gives a grade. It cannot understand answers, and says so. Feedback is
-  playback, a checklist, a model answer and time spoken.
+- **Honest.** The app never predicts a pass or gives a grade. It cannot judge answers, and says so. With the optional
+  models it guesses which reply suits a turn, and it can guess wrong. Feedback is playback, a checklist, a model answer and
+  time spoken.
 - **Works on a phone.** An iPhone 13 mini is the smallest target. No exercise needs a speech model.
 - **Original content.** Never copy Trinity's prompts, sample answers or descriptors. Say that the app is unofficial.
 
@@ -47,6 +48,28 @@ communicative skills, functions, range and accuracy of grammar, vocabulary and p
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
+
+## The examiner without tapping
+
+An optional download, on the device only. The learner speaks, and the examiner answers without a tap. `src/understand/`
+holds it, with no screens yet.
+
+- **Hear:** Moonshine base writes down the turn. A long turn is cut at its pauses first.
+- **Choose:** e5-small compares the turn with example questions for each prepared reply. When it is sure, the reply plays.
+  When it is not, the app shows two or three guesses to tap, and always "Something else".
+- **Conversation:** plain rules notice "And you?" and "Could you repeat that?". The follow-up that the answer has not
+  covered yet comes first.
+- **Measure:** `scripts/try-understanding.mjs` gives the numbers for the labelled turns in `test/understand/`. Settings
+  come from the development turns only.
+
+**Which examiner.** The learner picks the examiner's model from a list in Settings. `tap` uses no model and is where
+everybody starts. `match` is the one above. One or two chat models may follow, for computers.
+
+- The choice is saved on the device under its own key, `speakeasy:examiner`. It is not part of the learner's progress, so it
+  is never exported or synced: what suits a computer may be too much for a phone.
+- Each way is an `Examiner` (`src/understand/examiner.ts`). It gives a prepared line, words of its own, or nothing.
+- The app always calls it through `SafeExaminer`. If a model fails, takes too long or gives something unusable, the learner
+  taps and the prepared lines go on in their usual order. Tapping is always there.
 
 ## Content format
 
@@ -84,6 +107,18 @@ interface Exam {
     }[];
     phrases: Phrase[]; checklist: string[];
   };
+}
+```
+
+The example questions are in a second file, `content/understand/gese-7.json`, because only the optional models need them.
+Its replies are named by the id of their line.
+
+```ts
+interface ExampleFile { exam: 'gese-7'; tasks: Record<string /* task id */, Examples> }
+interface Examples {                                      // 5-12 sentences in each list, no sentence twice in a task
+  replies: Record<string /* line id */, string[]>;        // questions that this reply answers
+  question: string[];                                     // questions with no prepared reply
+  comment: string[];                                      // suggestions and comments
 }
 ```
 

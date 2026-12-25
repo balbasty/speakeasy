@@ -1,12 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkExamples } from '../scripts/check-examples.ts';
+import { exportState } from '../src/app/lib/backup.ts';
+import { PREFIX, Store } from '../src/app/lib/store.ts';
 import type { Exam, Line } from '../src/app/lib/types.ts';
 import { followUpOrder } from '../src/understand/answer.ts';
 import { Chooser, lineFor, parts, textsOf } from '../src/understand/choose.ts';
 import type { Examples, Understood } from '../src/understand/choose.ts';
 import { Understanding } from '../src/understand/engine.ts';
 import type { ExampleFile, Model } from '../src/understand/engine.ts';
+import { SafeExaminer, savedWay, saveWay, WAY_KEY } from '../src/understand/examiner.ts';
+import type { Examiner, Say } from '../src/understand/examiner.ts';
 import type { Role } from '../src/understand/models.ts';
 import { LONGEST, pieces } from '../src/understand/pieces.ts';
 import { asksAgain, asksBack, isQuestion, sentences } from '../src/understand/text.ts';
@@ -100,23 +104,24 @@ describe('the engine', () => {
     };
     return { log, most: () => most, u: new Understanding(start, file, together, () => 0) };
   }
+  const SO = { said: [] }, q = exam.conversation.areas[0]!.questions[0]!;
   const recording = (n: number) => [Int16Array.of(n), Int16Array.of(0, 0)];
   it('hears a turn, chooses the reply, and swaps the two models', async () => {
     const { u, log, most } = setup(false, ['How long would the dog be on its own?', '', 'Can you repeat, please?']);
-    expect(await u.turn(dog, recording(0), [])).toMatchObject({ heard: 'How long would the dog be on its own?', understood: { kind: 'reply', about: 'your working hours' }, line: { id: 'dog-reply-1' } });
+    expect(await u.turn(dog, recording(0), SO)).toMatchObject({ heard: 'How long would the dog be on its own?', understood: { kind: 'reply', about: 'your working hours' }, say: { line: { id: 'dog-reply-1' } } });
     expect(log).toEqual(['start hear', 'stop hear', 'start match', `read ${textsOf(examples).length}`]);
     u.warm();
-    expect(await u.turn(dog, recording(0), [])).toMatchObject({ line: { id: 'dog-reply-1' } });
+    expect(await u.turn(dog, recording(0), SO)).toMatchObject({ say: { line: { id: 'dog-reply-1' } } });
     expect(log.at(-1)).toBe('read 1'); // the examples are learnt once
-    u.warm(exam.interactive.tasks[1]); await u.turn(dog, 'Pardon?', []);
+    u.warm(exam.interactive.tasks[1]); await u.turn(dog, 'Pardon?', SO);
     expect(log.slice(-4)).toEqual([`read ${textsOf(file.tasks.retired!).length}`, 'stop match', 'start hear'].toSpliced(0, 0, 'read 1'));
-    expect((await u.turn(dog, recording(1), [])).understood.kind).toBe('nothing');
-    expect((await u.turn(dog, recording(2), [])).line).toBe(dog.prompt);
+    expect((await u.turn(dog, recording(1), SO)).understood.kind).toBe('nothing');
+    expect((await u.turn(dog, recording(2), SO)).say).toEqual({ line: dog.prompt });
     expect(most()).toBe(1);
   });
   it('can keep both models in one worker', async () => {
     const { u, log } = setup(true, ['Have you got a garden?']);
-    await u.prepare(); await u.turn(dog, recording(0), []); await u.turn(dog, recording(0), []);
+    await u.prepare(); await u.turn(dog, recording(0), SO); await u.turn(dog, recording(0), SO);
     expect(log.filter(l => l.startsWith('st'))).toEqual(['start hear+match']);
     await u.stop();
     expect(log.at(-1)).toBe('stop hear+match');
@@ -124,16 +129,50 @@ describe('the engine', () => {
   it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
   it('understands an answer in the conversation', async () => {
     const { u } = setup(), left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who was with you?' }];
-    expect(await u.answer('How old? I was three. And you?', left)).toMatchObject({ askedBack: true, again: false, next: [{ id: 'b' }, { id: 'a' }] });
-    expect(await u.answer('Sorry, can you repeat the question?', left)).toMatchObject({ askedBack: false, again: true, next: left });
-    expect(await u.answer('', left)).toMatchObject({ again: false, askedBack: false, next: left });
+    expect(await u.answer(q, 'How old? I was three. And you?', left)).toMatchObject({ askedBack: true, again: false, next: [{ id: 'b' }, { id: 'a' }] });
+    expect(await u.answer(q, 'Sorry, can you repeat the question?', left)).toMatchObject({ askedBack: false, again: true, next: left });
+    expect(await u.answer(q, '', left)).toMatchObject({ again: false, askedBack: false, next: left });
   });
   it('fails, and works again, when a model cannot start', async () => {
     let broken = true;
     const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, true);
-    await expect(u.turn(dog, 'Have you got a garden?', [])).rejects.toThrow('no memory');
+    await expect(u.turn(dog, 'Have you got a garden?', SO)).rejects.toThrow('no memory');
     broken = false;
-    expect((await u.turn(dog, 'Have you got a garden?', [])).line).not.toBeUndefined();
+    expect((await u.turn(dog, 'Have you got a garden?', SO)).say).not.toBeUndefined();
+  });
+});
+
+describe('any examiner', () => {
+  const q = exam.conversation.areas[0]!.questions[0]!, SO = { said: [], talk: [{ who: 'examiner' as const, text: dog.prompt.text }] };
+  /** Another way to make the reply, such as a chat model would be. */
+  const other = (say: Say | Error | 'never'): Examiner & { stopped: number } => {
+    const give = <T>(x: T) => (say === 'never' ? new Promise<T>(() => {}) : say instanceof Error ? Promise.reject<T>(say) : Promise.resolve(x));
+    return { stopped: 0, prepare: async () => {}, warm: () => { throw new Error('x'); }, async stop() { this.stopped++; }, turn: () => give({ heard: 'Hi.', understood: { kind: 'general', to: 'comment' }, say: say as Say }), answer: () => give({ heard: 'Hi.', again: false, askedBack: false, next: [], say: say as Say }) };
+  };
+  it('can make its own words, but only plain and short ones', async () => {
+    expect((await new SafeExaminer(other({ text: ' She is seven,\n and very calm. ' })).turn(dog, 'x', SO)).say).toEqual({ text: 'She is seven, and very calm.' });
+    for (const text of ['', '...', 'long '.repeat(80), '<b>Hello</b>', '**Hello**']) expect((await new SafeExaminer(other({ text })).turn(dog, 'x', SO)).say).toBeNull();
+  });
+  it('falls back to tapping and to the prepared lines', async () => {
+    const tap = { understood: { kind: 'unsure', guesses: [] }, say: null }, slow = other('never');
+    expect(await new SafeExaminer(null).turn(dog, 'x', SO)).toEqual({ heard: '', ...tap });
+    expect(await new SafeExaminer(other(new Error('no memory'))).turn(dog, 'x', SO)).toMatchObject({ ...tap, problem: 'no memory' });
+    expect(await new SafeExaminer(slow, 5).turn(dog, 'x', SO)).toMatchObject({ ...tap, problem: 'The model took too long.' });
+    expect(slow.stopped).toBe(1);
+    expect(await new SafeExaminer(other(new Error('no memory'))).answer(q, 'x', q.followUps, SO)).toMatchObject({ next: q.followUps, askedBack: false, say: null });
+    expect(() => new SafeExaminer(other(null)).warm(dog)).not.toThrow();
+  });
+  it('is chosen on this device only', () => {
+    const kept = new Map<string, string>(), disk = () => ({ get length() { return kept.size; }, key: () => null, clear: () => kept.clear(), getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v); }, removeItem: (k: string) => { kept.delete(k); } }) as Storage;
+    expect(savedWay(disk)).toBe('tap');
+    expect(saveWay(disk, 'match')).toBe(true);
+    expect(savedWay(disk)).toBe('match');
+    const s = new Store(disk); s.update(x => x);
+    expect(WAY_KEY.startsWith(PREFIX)).toBe(true); // so “delete everything” takes it too
+    expect(exportState(s.state)).not.toContain('match');
+    kept.set(WAY_KEY, 'constructor'); expect(savedWay(disk)).toBe('tap');
+    const broken = () => { throw new Error('refused'); };
+    expect([savedWay(broken), saveWay(broken, 'match')]).toEqual(['tap', false]);
   });
 });
 

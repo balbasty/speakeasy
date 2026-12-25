@@ -1,10 +1,11 @@
 import type { Chance } from '../app/lib/talk.ts';
-import type { Line, Task } from '../app/lib/types.ts';
+import type { Line, Question, Task } from '../app/lib/types.ts';
 import { ModelPool } from '../pool.ts';
 import type { Loadable } from '../pool.ts';
 import { followUpOrder } from './answer.ts';
 import { Chooser, lineFor, parts, textsOf } from './choose.ts';
 import type { Examples, Understood, Vectors } from './choose.ts';
+import type { Examiner, Recording, Reply, SoFar, Turn } from './examiner.ts';
 import { sizeOf } from './models.ts';
 import type { Role } from './models.ts';
 import { asksAgain, asksBack, sentences } from './text.ts';
@@ -14,19 +15,12 @@ export type Models = (roles: Role[], onProgress: (done: number | 'starting') => 
 /** What the content file holds: the examples of each task, by its id. */
 export interface ExampleFile { exam: string; tasks: Record<string, Examples> }
 
-/** A recording as 16 kHz samples, in the parts the recorder gives. It is not kept. Text works too, for tests. */
-export type Recording = readonly Int16Array<ArrayBuffer>[] | string;
-/** What was said in one Interactive turn, what it asks for, and the line to play (null when the learner should tap a guess). */
-export interface Turn { heard: string; understood: Understood; line: Line | null }
-/** What was said in one Conversation answer. `next` holds the follow-ups, the most suitable first. */
-export interface Reply { heard: string; again: boolean; askedBack: boolean; next: Line[] }
-
 /**
  * Understands spoken turns on the device, with two small models. `together` keeps both in one worker on one engine, which takes hardly
  * more memory than the speech model alone. Otherwise only one is in memory at a time, and each turn has to swap them, which is slow.
- * Every method rejects if a model cannot run; the app then simply lets the learner tap, as it does without this.
+ * Every method rejects if a model cannot run. The app uses it through SafeExaminer, which then lets the learner tap.
  */
-export class Understanding {
+export class Understanding implements Examiner {
   private readonly pool = new ModelPool<string, Model>(() => 1);
   private work: Promise<unknown> = Promise.resolve();
   private readonly choosers = new Map<string, Chooser>();
@@ -46,22 +40,23 @@ export class Understanding {
   /** Frees all memory and ends what is going on. Later calls load the models again from the device. */
   stop(): Promise<void> { return this.pool.stopAll(); }
 
-  /** One Interactive turn. `said` holds the ids of the examiner's lines so far. */
-  turn(task: Task, recording: Recording, said: readonly string[]): Promise<Turn> {
+  /** Always a prepared line, or guesses to tap. */
+  turn(task: Task, recording: Recording, { said }: SoFar): Promise<Turn> {
     return this.inTurn(async () => {
       const heard = await this.hear(recording);
       const understood: Understood = !sentences(heard).length ? { kind: 'nothing' } : asksAgain(heard) ? { kind: 'again' } : await this.choose(task, heard, said);
-      return { heard, understood, line: lineFor(task, understood, said, this.random) };
+      const line = lineFor(task, understood, said, this.random);
+      return { heard, understood, say: line && { line } };
     });
   }
 
-  /** One Conversation answer. `left` holds the follow-ups that have not been asked. */
-  answer(recording: Recording, left: readonly Line[]): Promise<Reply> {
+  /** Puts the follow-ups in order, and notices a question asked back. */
+  answer(_question: Question, recording: Recording, left: readonly Line[]): Promise<Reply> {
     return this.inTurn(async () => {
       const heard = await this.hear(recording), said = sentences(heard);
-      if (!said.length || asksAgain(heard)) return { heard, again: said.length > 0, askedBack: false, next: [...left] };
+      if (!said.length || asksAgain(heard)) return { heard, again: said.length > 0, askedBack: false, next: [...left], say: null };
       const next = left.length < 2 ? [...left] : followUpOrder(said, left, await this.read([...said, ...left.map(l => l.text)]));
-      return { heard, again: false, askedBack: asksBack(heard), next };
+      return { heard, again: false, askedBack: asksBack(heard), next, say: null };
     });
   }
 
