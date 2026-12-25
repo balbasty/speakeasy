@@ -5,9 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODELS } from './src/models.ts';
+import { partHashes } from './src/files.ts';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
-import { APP_CSP, headersFile, trialCsp } from './scripts/headers.ts';
-import { SOURCES } from './src/understand/models.ts';
+import { APP_CSP, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { partPath, SOURCES } from './src/understand/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { fixture } from './test/fixture/content.ts';
@@ -37,12 +38,13 @@ function notices(): string {
   const parts = ['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', '@fontsource/limelight'].map(p => `${p}\n\n${readFileSync(path(`./node_modules/${p}/LICENSE`), 'utf8').trim()}`);
   parts.push(`onnxruntime-web, onnxruntime-common (https://github.com/microsoft/onnxruntime)\nIts own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt\n\nMIT License\n\nCopyright (c) Microsoft Corporation\n\n${MIT}`);
   parts.push(`Models, downloaded from Hugging Face only when chosen\n\n${MODELS.map(m => `${m.repo} (revision ${m.revision}): ${m.licence}`).join('\n')}`);
-  if (existsSync(path('./public/models'))) parts.push(`Models that understand the learner, served by this site as they were published\n\n${SOURCES.hear.repo} (revision ${SOURCES.hear.revision}), an ONNX copy of UsefulSensors/moonshine-base: MIT\nCopyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)\n\n${SOURCES.match.repo} (revision ${SOURCES.match.revision}), an ONNX copy of intfloat/e5-small-v2: MIT\nCopyright (c) Microsoft Corporation\n\nMIT License\n\n${MIT}`);
+  const from = (repo: string) => (repo.includes('e5') ? ['intfloat/e5-small-v2', 'Microsoft Corporation'] : [`UsefulSensors/${repo.split('/')[1]!.replace('-ONNX', '')}`, '2025 Useful Sensors, Inc. (dba Moonshine AI)']);
+  parts.push(`Models that understand the learner, served by this site as they were published, in parts\n\n${SOURCES.map(s => `${s.repo} (revision ${s.revision}), an ONNX copy of ${from(s.repo)[0]}: ${s.licence}\nCopyright (c) ${from(s.repo)[1]}\n\n`).join('')}MIT License\n\n${MIT}`);
   parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
   return `Software, font and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
 
-function site(): Plugin {
+function site(fake: boolean): Plugin {
   return {
     name: 'site',
     configureServer(server) { // the dev server would rewrite these files, so hand them over as they are
@@ -53,13 +55,14 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${ctx.path === '/trial.html' ? trialCsp(HOSTS) : APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
       writeFileSync(`${options.dir}/third-party.txt`, notices());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
+      if (!fake) for (const h of SOURCES.flatMap(s => Object.values(s.files)).flatMap(partHashes)) if (!existsSync(`${options.dir}/${partPath(h)}`)) throw new Error('A model file is missing. Use “npm run build”, which gets them first.');
       for (const f of readdirSync(options.dir!, { recursive: true, encoding: 'utf8' })) if (statSync(`${options.dir}/${f}`).size > LIMIT) throw new Error(`${f} is over 25 MiB, which Cloudflare refuses`);
     },
   };
@@ -101,11 +104,11 @@ export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   return {
     base: './',
-    plugins: [site(), offline(fake)],
+    plugins: [site(fake), offline(fake)],
     resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
     define: { __ENGINE__: JSON.stringify(engine) },
     worker: { format: 'es' },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html') } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });

@@ -8,12 +8,16 @@ export const APP_CSP = join({ ...COMMON, 'media-src': "'self' blob:", 'connect-s
 /** Only the trial page may also reach the site with the speech models. Its engine needs WebAssembly, and its worker starts from a blob. */
 export const trialCsp = (hosts: string[]) => join({ ...COMMON, 'script-src': "'self' 'wasm-unsafe-eval'", 'media-src': 'blob:', 'connect-src': ["'self'", ...hosts].join(' '), 'worker-src': "'self' blob:" });
 
+/** The examiner trial runs an engine too, but its models come from this site, so it contacts no other. */
+export const EXAMINER_CSP = trialCsp([]);
+
 /** Cloudflare serves trial.html at /trial, and sends /trial.html there. */
 export const TRIAL_PATHS = ['/trial', '/trial.html'];
+export const EXAMINER_PATHS = ['/trial-examiner', '/trial-examiner.html'];
 /**
  * Cloudflare applies every rule that matches, and joins two values of one header with a comma. For a policy that means both
- * apply at once, which would cut the trial page off. So its rules first take the app's policy away (`!`), then set their own.
- * If that ever stopped working, the trial would break, and the app would stay as strict as it is.
+ * apply at once, which would cut the trial pages off. So their rules first take the app's policy away (`!`), then set their own.
+ * If that ever stopped working, the trials would break, and the app would stay as strict as it is.
  */
 export function headersFile(hosts: string[]): string {
   const only = "; frame-ancestors 'none'"; // means something in a header only, not in the page itself
@@ -25,7 +29,7 @@ export function headersFile(hosts: string[]): string {
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-${TRIAL_PATHS.map(p => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${trialCsp(hosts)}${only}\n`).join('')}`;
+${[...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...EXAMINER_PATHS.map(p => [p, EXAMINER_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${only}\n`).join('')}`;
 }
 
 /** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */
