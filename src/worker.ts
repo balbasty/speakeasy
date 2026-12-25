@@ -46,7 +46,12 @@ async function words(model: Model, engine: Engine, site: string, files: Files): 
   env.allowLocalModels = false;
   env.useBrowserCache = false;
   env.useWasmCache = false;
-  env.fetch = async input => { const bytes = files.get(String(input)); return bytes ? new Response(bytes, { headers: { 'Content-Length': String(bytes.length) } }) : new Response(null, { status: 404 }); };
+  env.fetch = async (input, init) => {
+    const bytes = files.get(String(input));
+    if (!bytes) return new Response(null, { status: 404 });
+    if (String(input).endsWith('.onnx') && !new Headers(init?.headers).has('Range')) files.delete(String(input)); // the weights are read once, so keep no copy. The small files are read again
+    return new Response(bytes, { headers: { 'Content-Length': String(bytes.length) } });
+  };
   env.remoteHost = MODEL_HOST;
   env.remotePathTemplate = MODEL_PATH.replace('{revision}', model.revision); // the library sometimes asks for the newest version instead
   Object.assign(env.backends.onnx.wasm!, await engineSettings(site, engine));
@@ -63,12 +68,23 @@ async function words(model: Model, engine: Engine, site: string, files: Files): 
   };
 }
 
+/** Frees the memory now, without waiting for the browser to notice that nobody uses it. */
+function release({ buffer }: Uint8Array<ArrayBuffer>) {
+  if (buffer.transfer) buffer.transfer(0); else structuredClone(buffer, { transfer: [buffer] });
+}
+
 async function sounds(model: Model, engine: Engine, site: string, files: Files): Promise<Run> {
   const ort = await import('onnxruntime-web/webgpu');
   Object.assign(ort.env.wasm, await engineSettings(site, engine));
   const vocab = JSON.parse(new TextDecoder().decode(files.get(`${folder(model)}vocab.json`))) as Record<string, number>;
-  const session: InferenceSession = await ort.InferenceSession.create(files.get(folder(model) + IPA_FILE[engine])!, { executionProviders: [engine], logSeverityLevel: 3 });
+  const bytes = files.get(folder(model) + IPA_FILE[engine])!;
   files.clear();
+  const session: InferenceSession = await ort.InferenceSession.create(bytes, {
+    executionProviders: [engine], logSeverityLevel: 3,
+    // The engine copies the file into its own memory, then reads this option, then unpacks its copy. So this is the moment to free
+    // ours, before memory use is highest. If a later engine changes that order, loading fails with an error: it cannot go wrong quietly.
+    get externalData() { release(bytes); return undefined; },
+  } as InferenceSession.SessionOptions);
   return async (audio, pair) => {
     let mean = 0, spread = 0;
     for (const x of audio) mean += x / audio.length;

@@ -8,12 +8,12 @@ export type Outcome = 'right' | 'other' | 'neither';
 export interface ModelResult { model: ModelId; engine: Engine; outcome: Outcome; text: string; ms: number; margin?: number; fit?: number }
 export interface Attempt { pair: string; index: 0 | 1; sure: boolean; results: ModelResult[] }
 export interface Load { model: ModelId; engine: Engine; loadMs: number; startMs: number; downloaded: boolean }
-export interface Marker { model: ModelId; engine: Engine; step: 'loading' | 'running'; hidden: boolean }
+export interface Marker { model: ModelId; engine: Engine; step: 'loading' | 'running' | 'idle'; hidden: boolean; /** Models in memory at the time, this one included. Older records do not say. */ loaded?: number }
 export interface Saved { attempts: Attempt[]; loads: Load[]; crashes: Marker[] }
 
 // Other pages on this address can write to the same storage, so nothing read from it is trusted.
 const is = <T,>(options: readonly T[]) => (x: unknown): x is T => options.includes(x as T);
-const isModel = is(MODELS.map(m => m.id)), isEngine = is<Engine>(['wasm', 'webgpu']), isOutcome = is<Outcome>(['right', 'other', 'neither']);
+const isModel = is(MODELS.map(m => m.id)), isEngine = is<Engine>(['wasm', 'webgpu']), isStep = is<Marker['step']>(['loading', 'running', 'idle']), isOutcome = is<Outcome>(['right', 'other', 'neither']);
 const isNumber = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
 const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null;
 const list = <T,>(x: unknown, read: (o: Record<string, unknown>) => T | undefined, most = 5000): T[] =>
@@ -23,7 +23,7 @@ const readResult = (o: Record<string, unknown>): ModelResult | undefined =>
   isModel(o.model) && isEngine(o.engine) && isOutcome(o.outcome) && typeof o.text === 'string' && isNumber(o.ms)
     ? { model: o.model, engine: o.engine, outcome: o.outcome, text: o.text.slice(0, 60), ms: o.ms, ...(isNumber(o.margin) && { margin: o.margin }), ...(isNumber(o.fit) && { fit: o.fit }) } : undefined;
 export const readMarker = (o: unknown): Marker | undefined =>
-  isObject(o) && isModel(o.model) && isEngine(o.engine) && (o.step === 'loading' || o.step === 'running') ? { model: o.model, engine: o.engine, step: o.step, hidden: o.hidden === true } : undefined;
+  isObject(o) && isModel(o.model) && isEngine(o.engine) && isStep(o.step) ? { model: o.model, engine: o.engine, step: o.step, hidden: o.hidden === true, ...(isNumber(o.loaded) && { loaded: o.loaded }) } : undefined;
 
 export function readSaved(json: string | null): Saved {
   let x: unknown;
@@ -39,16 +39,21 @@ export function readSaved(json: string | null): Saved {
   };
 }
 
-const KEY = `${PREFIX}results`, MARKER = `${PREFIX}busy`;
+const KEY = `${PREFIX}results`, MARKER = `${PREFIX}busy`, SEVERAL = `${PREFIX}several`;
 const quietly = <T,>(f: () => T): T | undefined => { try { return f(); } catch { return undefined; } }; // storage may be blocked or full
 
 export const loadSaved = () => readSaved(quietly(() => localStorage.getItem(KEY)) ?? null);
 export const save = (s: Saved) => quietly(() => localStorage.setItem(KEY, JSON.stringify(s)));
 
-/** The marker is written before a model does heavy work and removed after. If it is still there at the next start, the page died in between. */
+/** The marker is written before a model starts to load and stays as long as one is in memory. If it is still there at the next start, the page died in between. */
 export const setMarker = (m: Marker | null) => quietly(() => (m ? localStorage.setItem(MARKER, JSON.stringify(m)) : localStorage.removeItem(MARKER)));
 export const getMarker = () => quietly(() => readMarker(JSON.parse(localStorage.getItem(MARKER) ?? 'null')));
 
+/** Whether to keep several models loaded: the reader's choice, or undefined if there is none. */
+export const getSeveral = () => quietly(() => ({ yes: true, no: false } as Record<string, boolean>)[localStorage.getItem(SEVERAL) ?? '']);
+export const setSeveral = (on: boolean) => quietly(() => localStorage.setItem(SEVERAL, on ? 'yes' : 'no'));
+
+export const clearResults = () => quietly(() => localStorage.removeItem(KEY));
 /** Removes everything this page has stored, except the model files. */
 export function clearStorage() {
   quietly(() => { for (const k of Object.keys(localStorage)) if (k.startsWith(PREFIX)) localStorage.removeItem(k); });
