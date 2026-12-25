@@ -12,11 +12,11 @@ export interface Marker { model: ModelId; engine: Engine; step: 'loading' | 'run
 export interface Saved { attempts: Attempt[]; loads: Load[]; crashes: Marker[] }
 
 // Other pages on this address can write to the same storage, so nothing read from it is trusted.
-const is = <T,>(options: readonly T[]) => (x: unknown): x is T => options.includes(x as T);
+export const is = <T,>(options: readonly T[]) => (x: unknown): x is T => options.includes(x as T);
 const isModel = is(MODELS.map(m => m.id)), isEngine = is<Engine>(['wasm', 'webgpu']), isStep = is<Marker['step']>(['loading', 'running', 'idle']), isOutcome = is<Outcome>(['right', 'other', 'neither']);
-const isNumber = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
-const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null;
-const list = <T,>(x: unknown, read: (o: Record<string, unknown>) => T | undefined, most = 5000): T[] =>
+export const isNumber = (x: unknown): x is number => typeof x === 'number' && Number.isFinite(x);
+export const isObject = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null;
+export const list = <T,>(x: unknown, read: (o: Record<string, unknown>) => T | undefined, most = 5000): T[] =>
   (Array.isArray(x) ? x.slice(-most) : []).flatMap(o => { const v = isObject(o) ? read(o) : undefined; return v === undefined ? [] : [v]; });
 
 const readResult = (o: Record<string, unknown>): ModelResult | undefined =>
@@ -40,7 +40,7 @@ export function readSaved(json: string | null): Saved {
 }
 
 const KEY = `${PREFIX}results`, MARKER = `${PREFIX}busy`, SEVERAL = `${PREFIX}several`;
-const quietly = <T,>(f: () => T): T | undefined => { try { return f(); } catch { return undefined; } }; // storage may be blocked or full
+export const quietly = <T,>(f: () => T): T | undefined => { try { return f(); } catch { return undefined; } }; // storage may be blocked or full
 
 export const loadSaved = () => readSaved(quietly(() => localStorage.getItem(KEY)) ?? null);
 export const save = (s: Saved) => quietly(() => localStorage.setItem(KEY, JSON.stringify(s)));

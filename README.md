@@ -8,8 +8,9 @@ It is a static site. There is no server code, no cookies and no tracking. Record
 |---|---|---|
 | The app | `/` | `index.html`, `src/app/` |
 | Speech model trial | `/trial` | `trial.html`, the files directly in `src/` |
+| Examiner trial | `/trial-examiner` | `trial-examiner.html`, `src/trial-examiner/`, `src/understand/` |
 
-The app contacts no other site. Only the trial page may, to get speech models from Hugging Face.
+The app contacts no other site. Neither does the examiner trial. Only the speech model trial may, to get its models from Hugging Face.
 
 ## Run
 
@@ -21,9 +22,10 @@ npm run dev        # work on the app. The trial is at /trial.html
 npm run validate   # checks the content and its sound files
 npm run typecheck
 npm test
-npm run build      # validates, then makes dist/
+npm run build      # validates, gets the models that are missing, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
+npm run test:examiner   # tries dist/ with the real models and synthetic speech; takes several minutes
 ```
 
 `npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
@@ -41,7 +43,9 @@ Cloudflare Pages builds and publishes each push to `main`. These settings are en
 - **Build command:** `npm run typecheck && npm test && npm run build`
 - **Build output directory:** `dist`
 
-The build writes `dist/_headers`, which Cloudflare reads. `scripts/headers.ts` holds the security policies and explains how the rules for `/` and `/trial` work together. It also writes `dist/sw.js`, which stores the app at the first visit and the sounds afterwards.
+The build writes `dist/_headers`, which Cloudflare reads. `scripts/headers.ts` holds the security policies and explains how the rules for the pages work together. It also writes `dist/sw.js`, which stores the app at the first visit and the sounds afterwards.
+
+The build also gets 130 MB of model files from Hugging Face, which takes seconds. It tries each file up to six times, for five minutes in all. If it cannot have one, the build fails and the site that is already published stays. Then build again later.
 
 GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
 
@@ -57,8 +61,8 @@ The word pairs and their sounds are in `src/pairs.ts`.
 
 ## Models that understand the learner
 
-`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet.
+`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet: only the examiner trial does, to try it on real devices.
 
-`node scripts/model-files.mjs` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git: the build has to run this first. The learner's browser then contacts no other site.
+`npm run models` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git. `npm run build` does this first and keeps what is already there. The learner's browser then contacts no other site. Node uses a proxy only with `NODE_USE_ENV_PROXY=1`.
 
 Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.

@@ -6,9 +6,10 @@ import { megabytes, MODELS, modelSize } from './models.ts';
 import type { Engine, Model, ModelId } from './models.ts';
 import { GROUPS, TARGETS } from './pairs.ts';
 import type { Group, Target } from './pairs.ts';
+import { Header, seconds, Share } from './page.tsx';
 import { canHoldSeveral, isPhoneOrTablet, ModelPool, Stopped } from './pool.ts';
-import { MAX_SECONDS, MicError, record } from './recorder.ts';
-import type { MicProblem, Recording } from './recorder.ts';
+import { MAX_SECONDS, MIC, MicError, record } from './recorder.ts';
+import type { Recording } from './recorder.ts';
 import { clearResults, clearStorage, getMarker, getSeveral, loadSaved, nextTarget, report, save, setMarker, setSeveral, summarise } from './results.ts';
 import type { Counts, Device, Marker, ModelResult, Outcome, Saved } from './results.ts';
 import { threads } from './threads.ts';
@@ -19,13 +20,6 @@ type Heard = { model: ModelId } & ({ is: 'waiting' } | { is: 'done'; result: Mod
 
 const ENGINES: Record<Engine, string> = { wasm: 'standard', webgpu: 'graphics chip' };
 const nameOf = (id: ModelId) => MODELS.find(m => m.id === id)!.name;
-const seconds = (ms: number) => `${(ms / 1000).toFixed(ms < 10000 ? 2 : 0)} s`;
-const MIC: Record<MicProblem, string> = {
-  denied: 'The microphone is blocked. Allow it for this page in your browser settings, then try again.',
-  unsupported: 'This browser cannot record sound on this page. Try a recent version of Safari, Chrome, Edge or Firefox.',
-  missing: 'No microphone was found. Connect one, then try again.',
-  busy: 'The microphone could not start. Close other apps that use it, then try again.',
-};
 const EMPTY: Saved = { attempts: [], loads: [], crashes: [] };
 
 // The crash marker names the model that is working or, between words, the last one loaded.
@@ -134,13 +128,10 @@ export function App() {
 
   return (
     <>
-      <header>
-        <svg class="fan" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60V4M60 60 32 11M60 60 88 11M60 60 12 32M60 60l48-28M4 60a56 56 0 0 1 112 0M24 60a36 36 0 0 1 72 0M44 60a16 16 0 0 1 32 0" /></svg>
-        <h1>Speakeasy</h1>
-        <p>Speech model trial</p>
-      </header>
+      <Header sub="Speech model trial" />
       <main>
         <p class="lead">You read English words aloud. Speech models in your browser try to hear which word you said. This shows us how good they are, and how fast they run on your device.</p>
+        <p><a href="./trial-examiner">Try the examiner that listens</a></p>
         {crashed && (
           <p class="note warn" role="status">
             {crashed.hidden
@@ -357,21 +348,7 @@ function HeardText({ heard: h, target }: { heard: Heard; target: Target }) {
 
 function Results({ saved, device }: { saved: Saved; device: Device }) {
   const [sureOnly, setSureOnly] = useState(true);
-  const [showing, setShowing] = useState(false);
-  const [copied, setCopied] = useState('');
   const lines = summarise(saved, sureOnly);
-  const text = showing ? report(saved, device) : '';
-  useEffect(() => setCopied(''), [saved]);
-
-  async function copy() {
-    try { await navigator.clipboard.writeText(text); setCopied('Copied.'); } catch { setCopied('Copying did not work. Select the text above and copy it, or download the file.'); }
-  }
-  function download() {
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: 'speakeasy-trial-results.json' });
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
-  }
   const cells = (c: Counts | undefined) => (c ? <><td>{c.right}</td><td>{c.other}</td><td>{c.neither}</td></> : <><td>–</td><td>–</td><td>–</td></>);
 
   return (
@@ -397,17 +374,7 @@ function Results({ saved, device }: { saved: Saved; device: Device }) {
         </>
       )}
       {(saved.attempts.length > 0 || saved.loads.length > 0 || saved.crashes.length > 0) && (
-        <>
-          <button type="button" aria-expanded={showing} onClick={() => setShowing(!showing)}>{showing ? 'Hide results to share' : 'Share results'}</button>
-          {showing && (
-            <>
-              <p>This is everything you would share. It includes your browser type, but no sound and no name.</p>
-              <pre tabIndex={0} aria-label="Results to share">{text}</pre>
-              <div class="row"><button type="button" class="main" onClick={copy}>Copy results</button><button type="button" onClick={download}>Download as JSON</button></div>
-              <p role="status">{copied}</p>
-            </>
-          )}
-        </>
+        <Share text={() => report(saved, device)} file="speakeasy-trial-results.json"><p>This is everything you would share. It includes your browser type, but no sound and no name.</p></Share>
       )}
     </section>
   );
