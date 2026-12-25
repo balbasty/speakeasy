@@ -52,5 +52,7 @@ export const Opening = ({ shape, bar: [x, y, w], children }: { shape: string; ba
   </g>
 </>;
 
-/** The cat on its way in. It keeps the size it has in the street until it moves. */
-export const Guest = ({ at: [x, y], flip }: { at: Way['cat']; flip?: boolean }) => <g transform={`translate(${x} ${y})`}><g class="guest"><CatFront x={0} y={0} flip={flip} /></g></g>;
+/** The cat on its way in. It keeps the size it has in the street until it moves. `late`: until then it is drawn somewhere else, as a Nap. */
+export const Guest = ({ at: [x, y], flip, late }: { at: Way['cat']; flip?: boolean; late?: boolean }) => <g transform={`translate(${x} ${y})`}><g class={`guest ${late ? 'late' : ''}`}><CatFront x={0} y={0} flip={flip} /></g></g>;
+/** Where the cat is before anyone opens. */
+export const Nap = ({ children }: { children: ComponentChildren }) => <g class="nap">{children}</g>;

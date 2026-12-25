@@ -8,6 +8,7 @@ import { applyLook, followDevice } from './lib/look.ts';
 import { useStore } from './lib/store.ts';
 import { PHASES, type Phase } from './lib/types.ts';
 import { firstPlace } from './lib/update.ts';
+import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
 import { Home } from './screens/Home.tsx';
 import { MyTopic } from './screens/MyTopic.tsx';
@@ -23,7 +24,7 @@ import { Bar, Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
 
 const PAGES: Record<string, { title: string; view: () => ComponentChildren }> = {
   home: { title: 'Home', view: () => <Home /> }, exam: { title: 'About the exam', view: () => <ExamPage /> }, practise: { title: 'Practise', view: () => <Practise /> }, 'my-topic': { title: 'My topic', view: () => <MyTopic /> },
-  progress: { title: 'Progress', view: () => <Progress /> }, settings: { title: 'Settings', view: () => <SettingsPage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> },
+  progress: { title: 'Progress', view: () => <Progress /> }, settings: { title: 'Settings', view: () => <SettingsPage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
 };
 const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
@@ -40,8 +41,8 @@ function generalPage(a: string, b: string): { title: string; view: () => Compone
 applyLook(); followDevice();
 
 export function App() {
-  const { palette, theme, text } = useStore().settings, [page = 'home', a = '', b = ''] = useRoute(), key = `${page}/${a}/${b}`;
-  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || (phase && !b)) ? PAGES[page]! : null;
+  const { palette, theme, text } = useStore().settings, [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
+  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || tabs) ? PAGES[page]! : null;
   const own = page === 'practise' ? generalPage(a, b) : null;
   useLayoutEffect(applyLook, [palette, theme, text]);
   useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${own ? own.title : found && phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);

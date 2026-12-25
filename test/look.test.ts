@@ -34,9 +34,9 @@ describe('the entrance', () => {
       expect([...seen].sort()).toEqual(ways.filter(w => w !== last).sort());
     }
   });
-  it('copes with a strange note, and with none', () => { for (const last of ['', 'x', '1', '__proto__', '{"a":1}', 'PHONE']) expect(ways).toContain(choose({ last }).way); expect(choose({ blocked: true })).toEqual({ way: undefined, asked: [] }); });
+  it('copes with a strange note, and with none', () => { for (const last of ['', 'x', '1', 'door', '__proto__', '{"a":1}', 'PHONE']) expect(ways).toContain(choose({ last }).way); expect(choose({ blocked: true })).toEqual({ way: undefined, asked: [] }); });
   it('asks for nothing when there is none to show', () => { for (const x of [{ hash: '#/practise' }, { hash: '#/homes' }, { inside: '1' }, { opening: 'off' }]) expect(choose(x)).toEqual({ way: undefined, asked: [] }); expect(choose({ content: ways.join(' ') }).asked).toEqual([]); for (const opening of ['short', 'full', 'x', null, ['off']]) expect(ways).toContain(choose({ opening }).way); });
-  it('has a drawing for each name', () => { const app = file('../src/app/ui/Entrance.tsx'); for (const w of ways) expect(app).toContain(`${w}: () => import('./entrances/${w}.tsx')`); expect(app.match(/import\('/g)).toHaveLength(ways.length); expect(existsSync(new URL('../src/app/ui/entrances/door.tsx', import.meta.url))).toBe(true); });
+  it('has a drawing for each name', () => { const app = file('../src/app/ui/Entrance.tsx'); for (const w of ways) { expect(app).toContain(`${w}: () => import('./entrances/${w}.tsx')`); expect(existsSync(new URL(`../src/app/ui/entrances/${w}.tsx`, import.meta.url)), w).toBe(true); } expect(app.match(/import\('/g)).toHaveLength(ways.length); });
 });
 
 describe('the colours', () => {
