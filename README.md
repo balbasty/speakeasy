@@ -56,7 +56,7 @@ GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothin
 
 ## Speech models of the trial
 
-`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/config.ts` holds the address they come from. If it changes, the security policy follows.
+`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/hosts.ts` holds the address they come from. If it changes, the security policy follows.
 
 Large files are checked and saved in 16 MiB parts, so a phone never holds a second copy of a whole file. After changing a large file, run `node scripts/part-hashes.mjs` with the path of every large model file. It writes `src/parts.ts`.
 

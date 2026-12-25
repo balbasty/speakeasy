@@ -1,4 +1,4 @@
-import { MODEL_HOST } from '../config.ts';
+import { MODEL_HOST } from '../hosts.ts';
 import { PART } from '../models.ts';
 import type { FileCheck } from '../models.ts';
 import { WEIGHTS } from './weights-parts.ts';
