@@ -1,0 +1,70 @@
+# dog
+0 | So if you go to work at eight, he waits for you until the evening?
+1 | You told me that you live in a flat. Do you have a balcony, at least?
+2 | Tell me more about this dog. Is it a male or a female, a big one?
+3 | Did you think about the money? I pay sixty euros every month for mine.
+4 | And your parents, or a colleague, couldn't they keep the dog from time to time?
+c | Honestly, I would take two dogs, so that they can play together when you are out.
+# retired
+0 | What was he doing in his career?
+1 | There must be something that he liked before, no? Music, cooking, football?
+2 | Does he have a group of friends to play cards or to drink a coffee?
+3 | Is he still able to walk or to ride a bike?
+5 | Did you sign him up for something, or not yet?
+c | You should give him some responsibility, like taking care of the children on Wednesday.
+# loan
+0 | Can I ask you what's the purpose of this loan?
+1 | Is it one thousand or ten thousand euros?
+2 | Where did you meet this friend, at school?
+3 | How will he do to pay you back, a little every month?
+4 | Is he a responsible person, in general?
+c | In your place I would say that I have no money at the moment. It's a small lie, but it's easier.
+# remote
+0 | So you will work in your bedroom, or do you have another room?
+1 | How many kilometres do you do every day to go there?
+2 | Do you like the people of your team?
+3 | Is the firm ready to give you a good chair, for example?
+4 | You have still some months before the change, or it's next week?
+c | You will have to be careful, because when you work at home you never really stop.
+# reunion
+0 | When you were at school together, what did you like to do with her?
+1 | Who stopped writing first, you or her?
+2 | What does she do for a living today?
+4 | What makes you hesitate?
+5 | Is it for a lunch, or for a drink in the evening?
+c | For me it's a sign of life, you must say yes immediately!
+# music
+0 | From what time until what time does it last?
+1 | Did you dare to say something to his mother?
+2 | Is it a nice music, or does he make a lot of mistakes?
+4 | Your house is attached to their house, is that right?
+5 | What are you doing at this moment of the day, when he plays?
+c | You could offer him some lessons in another place. No, I'm joking, but he needs a teacher!
+# move
+0 | Are there many things to change inside, like the bathroom or the electricity?
+1 | How many minutes do you need to go to the centre by car?
+2 | What did he feel when he saw this house for the first time? Why this one?
+4 | Do they have a baker or a supermarket over there?
+5 | Would you spend more money there than for your apartment?
+c | I think you must talk with the people who live there before you sign anything.
+# piano
+0 | A piano is enormous. Will it enter in your living room?
+1 | I imagine that she was playing it when you were small. Did you like it?
+2 | Maybe it's an old piano which doesn't sound well any more. Did somebody check it?
+3 | Don't you have a cousin or a nephew who learns music?
+5 | You will need at least four strong men! Who will do it?
+c | It's better to refuse now than to have a piano in your home that you hate.
+# holiday
+0 | But why without phones? Do they have a problem with technology?
+1 | What will happen with your clients during this time?
+2 | Is there a person who waits for your calls, like your mother?
+4 | Imagine you break your leg there. What do you do?
+5 | How long can you stay without looking at your phone?
+c | Tell them that you agree, but only if everybody cooks and nobody complains!
+# birthday
+0 | Is she somebody who likes to be with a lot of people?
+1 | Fifty persons or ten persons? It's not the same thing.
+2 | What are the things that she loves in life?
+3 | And the last birthday, was it a big party too?
+4 | You have how many weeks to prepare everything?
+c | Maybe you can tell her the secret, and she will play the game in front of the others.

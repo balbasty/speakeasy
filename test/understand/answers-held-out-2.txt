@@ -1,0 +1,20 @@
+education-2 | y | 1 | I think one hour is enough, because children need to sleep and to play. Did you have a lot of homework at school?
+education-3 | n | 1 | We had to write with a real pen and the classroom was very cold. Now it's modern, with white boards.
+education-6 | n | 1 | I agree, but school is necessary to learn to read and to count, and to meet other children.
+customs-1 | y | 1 | At Easter we hide chocolate eggs in the garden. Do you do this here also?
+customs-3 | n | 2 | Take a small gift when you are invited. If you forget, it's not very serious, but people will notice it.
+customs-4 | y | 2 | Yes, but we can choose to spend less. In my family we make a draw. What do you think?
+places-1 | n | 2 | It's a small village near the mountains. If I left, I would miss the silence and the snow.
+places-2 | n | 2 | They built a big road, and the cinema closed. I go back every summer to see my aunt.
+places-3 | y | 1 | A village by the sea, because I love to swim. And you, city or village?
+places-5 | n | 2 | It's true in the big cities. Maybe with a garden for everybody people would talk more.
+produce-1 | n | 2 | It's a sausage. It's made with pork, garlic and wine, and it's dried for two months.
+produce-4 | y | 2 | They went to small shops every day. I prefer the supermarket, it's quicker. Do you buy a lot on the internet?
+produce-5 | n | 2 | The state should reduce their taxes. People won't change their habits so easily, you know.
+memories-1 | n | 2 | I was four, I think, and I saw the sea for the first time.
+memories-3 | y | 2 | My grandfather. He taught me to be patient and to fish. Were you close to your grandparents?
+memories-5 | n | 2 | I agree. A child shouldn't have a phone before thirteen or fourteen.
+pollution-1 | n | 2 | There is a bin for glass at the end of the street. The rules change all the time, so I'm always confused.
+pollution-2 | y | 1 | The plastic on the beach. Is it a problem in your region too?
+pollution-4 | n | 2 | Of course. My grandparents used the same bags and the same furniture during fifty years.
+pollution-6 | y | - | I'd be happy to walk in the middle of the street. How would you feel about it?
