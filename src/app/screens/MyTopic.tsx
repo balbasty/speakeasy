@@ -1,0 +1,30 @@
+import { useRef } from 'preact/hooks';
+import { exam } from '../lib/exam.ts';
+import { POINTS_MAX, POINT_MAX, TITLE_MAX, changeTopic, hasTopic } from '../lib/state.ts';
+import { store, useStore } from '../lib/store.ts';
+import { areaOf, looksLikeScript } from '../lib/topic.ts';
+import { Icon, Title } from '../ui/bits.tsx';
+
+export function MyTopic() {
+  const { topic } = useStore(), points = topic.points.length ? topic.points : [''], area = areaOf(topic.title), list = useRef<HTMLOListElement>(null);
+  const save = (title: string, ps: string[]) => store.update(s => changeTopic(s, title, ps));
+  const focus = (i: number) => setTimeout(() => list.current?.querySelectorAll('input')[i]?.focus());
+  return (
+    <>
+      <Title sub="Choose something you know well and like talking about. Write a few words for each point, not sentences.">My topic</Title>
+      <section class="card">
+        <label class="field"><span>Topic</span><input type="text" value={topic.title} maxLength={TITLE_MAX} autocomplete="off" aria-describedby="area" onInput={e => save(e.currentTarget.value, topic.points)} /></label>
+        <p id="area" class="hint" role="status">{area && <><Icon name="info" size={20} /> <span>This may belong to “{area}”, one of the exam’s subject areas. Your topic should be about something else.</span></>}</p>
+        <h2 id="points">Points</h2><p class="soft">Four or five points are enough for five minutes.</p>
+        <ol class="points" ref={list} aria-labelledby="points">{points.map((p, i) => (
+          <li key={i}><div><input type="text" aria-label={`Point ${i + 1}`} aria-describedby={`hint-${i}`} value={p} maxLength={POINT_MAX} autocomplete="off" onInput={e => save(topic.title, points.map((x, j) => (j === i ? e.currentTarget.value : x)))} onKeyDown={e => { if (e.key === 'Enter' && !e.isComposing && points.length < POINTS_MAX) { e.preventDefault(); save(topic.title, points.toSpliced(i + 1, 0, '')); focus(i + 1); } }} />
+            {points.length > 1 && <button type="button" class="iconbtn" aria-label={`Remove point ${i + 1}`} onClick={() => { save(topic.title, points.toSpliced(i, 1)); focus(Math.max(0, i - 1)); }}><Icon name="close" size={20} /></button>}</div>
+            <p id={`hint-${i}`} class="hint" role="status">{looksLikeScript(p) && <><Icon name="info" size={20} /> <span>This looks like a full sentence. A few words are better: reciting a text lowers your mark.</span></>}</p></li>))}</ol>
+        {points.length < POINTS_MAX && <p><button type="button" class="btn" onClick={() => { save(topic.title, [...points, '']); focus(points.length); }}><Icon name="plus" size={20} /> Add a point</button></p>}
+        <p class="soft">Saved on this device as you type. The examiner sees your notes in the real exam.</p>
+        {hasTopic(topic) && exam && <p class="row"><a class="btn main" href="#/practise/topic">Practise my topic</a></p>}
+      </section>
+      {exam && <section class="card"><h2>Ideas</h2><p>These show how short your notes can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
+    </>
+  );
+}

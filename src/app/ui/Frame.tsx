@@ -1,0 +1,40 @@
+import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useState } from 'preact/hooks';
+import { store } from '../lib/store.ts';
+import { useUpdates } from '../lib/update.ts';
+import { Icon, type IconName } from './bits.tsx';
+
+export const NAV: { path: string; name: string; icon: IconName; also?: string[] }[] = [
+  { path: 'home', name: 'Home', icon: 'home', also: ['exam'] }, { path: 'practise', name: 'Practise', icon: 'practise' }, { path: 'my-topic', name: 'My topic', icon: 'topic' },
+  { path: 'progress', name: 'Progress', icon: 'progress' }, { path: 'settings', name: 'Settings', icon: 'settings', also: ['privacy'] },
+];
+export const Fan = () => <svg class="fan" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60V4M60 60 32 11M60 60 88 11M60 60 12 32M60 60l48-28M4 60a56 56 0 0 1 112 0M24 60a36 36 0 0 1 72 0M44 60a16 16 0 0 1 32 0" /></svg>;
+
+/** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. */
+export function Frame({ page, children }: { page: string; children: ComponentChildren }) {
+  return (
+    <div class="frame">
+      <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus(); }}>Skip to the page</a>
+      <nav class="nav" aria-label="Main"><div>
+        <a class="brand" href="#/home"><Fan /><span>Speakeasy</span></a>
+        <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={page === n.path || n.also?.includes(page) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
+      </div></nav>
+      <main id="main"><SaveNotice /><UpdateNotice page={page} />{children}</main>
+    </div>
+  );
+}
+
+function SaveNotice() {
+  const text = store.status === 'newer' ? 'A newer version of the app saved your progress. Reload the page. Until then, nothing you do here is saved.'
+    : store.status === 'full' ? 'This browser has no room left, so new progress is not saved. Save a copy in Settings before you close the page.'
+    : store.status === 'unavailable' ? 'This browser does not let the app save, perhaps because of private browsing. Your progress lasts until you close the page.'
+    : store.rescued ? 'Your saved progress could not be read, so you are starting again. If you have a copy, load it in Settings.'
+    : store.refused ? 'The last change could not be saved. The rest of your progress is safe.' : null;
+  return text && <div class="strip" role="alert"><Icon name="info" size={20} /><p>{text}</p>{store.status === 'newer' && <button type="button" class="btn" onClick={() => location.reload()}>Reload</button>}</div>;
+}
+/** Decided as a page opens, so that nothing moves under a finger. Most of the time the app updates unseen and this never shows. */
+function UpdateNotice({ page }: { page: string }) {
+  const u = useUpdates(), [show, setShow] = useState(false);
+  useLayoutEffect(() => { setShow(page !== 'settings' && !!u?.offer()); }, []);
+  return u && show && <div class="strip update" role="status"><p><b>New version ready</b></p><button type="button" class="btn" disabled={u.status.wanted} onClick={() => u.now()}>{u.status.wanted ? 'Updating…' : 'Update'}</button><button type="button" class="iconbtn" aria-label="Not now" onClick={() => { u.close(); setShow(false); }}><Icon name="close" size={20} /></button></div>;
+}

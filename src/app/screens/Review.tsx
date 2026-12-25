@@ -1,0 +1,44 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { inWords } from '../lib/clock.ts';
+import { keyOf, mark } from '../lib/state.ts';
+import { store } from '../lib/store.ts';
+import type { Exam, Phase } from '../lib/types.ts';
+import { Out, Title } from '../ui/bits.tsx';
+import { Session } from '../ui/Session.tsx';
+import type { Turn } from './Talk.tsx';
+
+function Playback({ take, n }: { take: Blob; n: number }) {
+  const url = useMemo(() => URL.createObjectURL(take), [take]);
+  useEffect(() => () => URL.revokeObjectURL(url), [url]);
+  return <audio controls preload="metadata" src={url} aria-label={`Your recording ${n}`} />;
+}
+
+/** After a practice: listen back, tick the checklist, and only then compare with a model answer. */
+export function Review({ exam, phase, title, turns, practice, model, onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; onAgain: () => void; onExit: () => void }) {
+  const { checklist, phrases } = exam[phase], [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
+  const mine = turns.filter(t => t.who === 'you'), secs = mine.reduce((t, x) => t + x.secs, 0), recorded = mine.some(t => t.take);
+  useEffect(() => { if (open) { next.current?.scrollIntoView({ block: 'start' }); next.current?.focus({ preventScroll: true }); } }, [open]);
+  const save = () => {
+    if (practice) store.update(s => mark(s, practice, checklist.filter(c => ticks.includes(c)).map(c => keyOf(phase, c)), checklist.filter(c => !ticks.includes(c)).map(c => keyOf(phase, c))));
+    setOpen(true);
+  };
+  let n = 0;
+  return (
+    <Session title={title} onLeave={onExit} scrollKey="review" actions={open ? <><button type="button" class="btn main" onClick={onAgain}>Practise again</button><button type="button" class="btn" onClick={onExit}>Close</button></> : <><button type="button" class="btn main" onClick={save}>Save and see a model answer</button><button type="button" class="btn quiet" onClick={() => setOpen(true)}>Skip the checklist</button></>}>
+      <Title sub={mine.length ? <>You spoke for {inWords(secs)}{practice ? '.' : ', which is too short to count.'}</> : 'You did not speak this time, so this is not counted.'}>How did it go?</Title>
+      <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>
+        {recorded && <p class="soft">Your recordings are only on this page. They are deleted when you close it.</p>}
+        <ol class="turns">{turns.map((t, i) => (t.who === 'examiner'
+          ? <li key={i}><p class="who">Examiner{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
+          : <li key={i} class="you"><p class="who">You <span class="soft">{inWords(t.secs)}</span></p>{t.take ? <Playback take={t.take.blob} n={++n} /> : <p class="soft">Not recorded</p>}</li>))}</ol>
+      </section>
+      <section class="card"><h2>2. Check yourself</h2><p>Tick what you did. Be honest: only you see this.</p>
+        <ul class="checks">{checklist.map(c => <li key={c}><label><input type="checkbox" disabled={open} checked={ticks.includes(c)} onChange={e => { const on = e.currentTarget.checked; setTicks(x => (on ? [...x, c] : x.filter(y => y !== c))); }} /> <span>{c}</span></label></li>)}</ul>
+      </section>
+      {open && <><section class="card"><h2 ref={next} tabIndex={-1}>3. Compare</h2><p>This app cannot understand your answer, so it gives no mark. Compare what you said with this example. There are many other good answers.</p>{model}</section>
+        <section class="card"><h2>Useful phrases</h2><dl class="phrases">{phrases.map(p => <div key={p.text}><dt>{p.text}</dt><dd>{p.use}</dd></div>)}</dl></section>
+        <p class="soft">Exam format: <Out href={exam.source}>Trinity’s exam guide</Out></p></>}
+    </Session>
+  );
+}

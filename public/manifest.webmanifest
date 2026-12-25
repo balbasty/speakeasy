@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Speakeasy: speaking exam practice",
+  "short_name": "Speakeasy",
+  "description": "Practise for GESE Grade 7 (B2). Free and unofficial.",
+  "lang": "en-GB",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1713",
+  "theme_color": "#0a1713",
+  "icons": [
+    { "src": "icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}
