@@ -7,6 +7,7 @@ import type { Plugin } from 'vite';
 import { MODELS } from './src/models.ts';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
 import { APP_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { SOURCES } from './src/understand/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { fixture } from './test/fixture/content.ts';
@@ -36,6 +37,7 @@ function notices(): string {
   const parts = ['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', '@fontsource/limelight'].map(p => `${p}\n\n${readFileSync(path(`./node_modules/${p}/LICENSE`), 'utf8').trim()}`);
   parts.push(`onnxruntime-web, onnxruntime-common (https://github.com/microsoft/onnxruntime)\nIts own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt\n\nMIT License\n\nCopyright (c) Microsoft Corporation\n\n${MIT}`);
   parts.push(`Models, downloaded from Hugging Face only when chosen\n\n${MODELS.map(m => `${m.repo} (revision ${m.revision}): ${m.licence}`).join('\n')}`);
+  if (existsSync(path('./public/models'))) parts.push(`Models that understand the learner, served by this site as they were published\n\n${SOURCES.hear.repo} (revision ${SOURCES.hear.revision}), an ONNX copy of UsefulSensors/moonshine-base: MIT\nCopyright (c) 2025 Useful Sensors, Inc. (dba Moonshine AI)\n\n${SOURCES.match.repo} (revision ${SOURCES.match.revision}), an ONNX copy of intfloat/e5-small-v2: MIT\nCopyright (c) Microsoft Corporation\n\nMIT License\n\n${MIT}`);
   parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
   return `Software, font and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
