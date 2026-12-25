@@ -110,10 +110,11 @@ await step('the policies are as intended', async () => {
   const p = await open(), { page } = p, policy = async path => (await page.request.get(base + path)).headers()['content-security-policy'];
   assert.equal(await policy(''), `${APP_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-examiner'), `${EXAMINER_CSP}; frame-ancestors 'none'`); assert.match(await policy('trial'), /connect-src 'self' https:\/\/huggingface\.co/);
   for (const [f, csp] of [['index.html', APP_CSP], ['trial-examiner.html', EXAMINER_CSP]]) assert.ok(readFileSync(join(out, f), 'utf8').includes(`content="${csp}"`), f);
+  assert.doesNotMatch(readFileSync(join(out, 'sw.js'), 'utf8'), /assets\/examiner|models\//, 'the app does not store this page'); assert.doesNotMatch(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i);
   assert.match(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /name="robots" content="noindex"/); assert.equal(headersFor(readFileSync(join(out, '_headers'), 'utf8'), '/trial-examiner')['cross-origin-embedder-policy'], 'require-corp');
   await page.goto(`${base}trial`); await page.getByRole('link', { name: 'Try the examiner that listens' }).click(); await page.waitForURL(`${base}trial-examiner`);
   const blocked = await page.evaluate(() => fetch('https://huggingface.co/').then(() => 'reached', () => 'blocked')); assert.equal(blocked, 'blocked');
-  assert.match(problems.join(), /POLICY connect-src/); assert.ok(problems.splice(0).every(t => /connect-src|No available adapters/.test(t))); assert.ok(outside.splice(0).every(u => u === 'https://huggingface.co/')); // the browser and the page both note it
+  await page.waitForTimeout(300); assert.match(problems.join(), /violates.*Content Security Policy/); assert.ok(problems.splice(0).every(t => /huggingface\.co\/|connect-src|No available adapters/.test(t))); assert.ok(outside.splice(0).every(u => u === 'https://huggingface.co/')); // the browser and the page both note it
   await page.goto(`${base}trial-examiner.html`); assert.equal(page.url(), `${base}trial-examiner`);
   assert.match(await (await page.request.get(`${base}third-party.txt`)).text(), /moonshine-tiny-ONNX[^]*moonshine-base[^]*e5-small-v2/);
   await p.context.close();

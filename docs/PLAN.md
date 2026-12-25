@@ -52,9 +52,9 @@ communicative skills, functions, range and accuracy of grammar, vocabulary and p
 ## The examiner without tapping
 
 An optional download, on the device only. The learner speaks, and the examiner answers without a tap. `src/understand/`
-holds it, with no screens yet.
+holds it. So far only the trial page `/trial-examiner` uses it.
 
-- **Hear:** Moonshine base writes down the turn. A long turn is cut at its pauses first.
+- **Hear:** Moonshine base, or tiny, writes down the turn. A long turn is cut at its pauses first.
 - **Choose:** e5-small compares the turn with example questions for each prepared reply. When it is sure, the reply plays.
   When it is not, the app shows two or three guesses to tap, and always "Something else".
 - **Conversation:** plain rules notice "And you?" and "Could you repeat that?". The follow-up that the answer has not
