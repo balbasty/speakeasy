@@ -3,6 +3,8 @@ export type ModelId = 'moonshine-tiny' | 'moonshine-base' | 'ipa';
 
 /** Exact size in bytes and SHA-256 of a file at the pinned revision. A file that differs is refused. */
 export type FileCheck = readonly [size: number, sha256: string];
+/** Large files are checked and saved in parts of this size, so a phone never needs a second copy of a whole file in memory. */
+export const PART = 16 * 1024 * 1024;
 export interface Model { id: ModelId; name: string; about: string; repo: string; revision: string; licence: string; files: Record<string, FileCheck>; /** The one file that depends on where the model runs. */ varies?: Record<Engine, FileCheck> }
 
 const moonshine = {

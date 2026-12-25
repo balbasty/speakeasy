@@ -6,13 +6,14 @@ import { megabytes, MODELS, modelSize } from './models.ts';
 import type { Engine, Model, ModelId } from './models.ts';
 import { GROUPS, TARGETS } from './pairs.ts';
 import type { Group, Target } from './pairs.ts';
+import { canHoldSeveral, isPhoneOrTablet, ModelPool, Stopped } from './pool.ts';
 import { MAX_SECONDS, MicError, record } from './recorder.ts';
 import type { MicProblem, Recording } from './recorder.ts';
-import { clearStorage, getMarker, loadSaved, nextTarget, report, save, setMarker, summarise } from './results.ts';
+import { clearResults, clearStorage, getMarker, getSeveral, loadSaved, nextTarget, report, save, setMarker, setSeveral, summarise } from './results.ts';
 import type { Counts, Device, Marker, ModelResult, Outcome, Saved } from './results.ts';
 import { threads } from './threads.ts';
 
-type Status = { is: 'off'; error?: string } | { is: 'loading'; engine: Engine; done: number | 'starting' } | { is: 'on'; engine: Engine; note?: string };
+type Status = { is: 'off'; error?: string; note?: string } | { is: 'loading'; engine: Engine; done: number | 'starting' } | { is: 'on'; engine: Engine; note?: string };
 type Step = { is: 'word'; problem?: string } | { is: 'opening' } | { is: 'recording' } | { is: 'mark'; sure?: boolean };
 type Heard = { model: ModelId } & ({ is: 'waiting' } | { is: 'done'; result: ModelResult } | { is: 'failed'; message: string });
 
@@ -27,64 +28,97 @@ const MIC: Record<MicProblem, string> = {
 };
 const EMPTY: Saved = { attempts: [], loads: [], crashes: [] };
 
-/** Work is done one piece at a time, so the times are fair and the marker names the right model. */
-let queue: Promise<unknown> = Promise.resolve();
-const inTurn = <T,>(work: () => Promise<T>): Promise<T> => { const p = queue.then(work); queue = p.catch(() => {}); return p; };
+// The crash marker names the model that is working or, between words, the last one loaded.
 let busy: Marker | null = null;
 let leaving = false;
-const mark = (m: Marker | null) => { busy = m; if (!leaving) setMarker(m); };
+const waiting = new Map<ModelId, Engine>();
+function writeMarker() {
+  if (leaving) return;
+  const last = [...waiting].at(-1);
+  // A phone may close a page in the background at any time, so that only counts while a model works.
+  setMarker(busy ?? (last && !document.hidden ? { model: last[0], engine: last[1], step: 'idle', hidden: false, loaded: waiting.size } : null));
+}
+const mark = (m: Marker) => { busy = m; writeMarker(); return m; };
+/** Hiding the page replaces the marker, so compare what it is about. */
+const unmark = (m: Marker) => { if (busy?.model === m.model && busy.step === m.step) { busy = null; writeMarker(); } };
+const forget = (id: ModelId) => { waiting.delete(id); writeMarker(); };
 
-const running = new Map<ModelId, Running>();
 const crashed = getMarker(); // left over from last time
+if (crashed) { // saved before anything else, in case the page closes again
+  const s = loadSaved();
+  s.crashes.push(crashed);
+  save(s);
+  if ((crashed.loaded ?? 1) > 1) setSeveral(false);
+}
 setMarker(null);
+const mobile = isPhoneOrTablet(navigator);
+const DOING: Record<Marker['step'], string> = { loading: 'loading', running: 'listening', idle: 'loaded and waiting' };
+
+/** Set by the page below: how many models may be loaded, and what to do when one makes room for another. */
+const policy = { several: getSeveral() ?? canHoldSeveral(navigator), replaced: (_: ModelId) => {} };
+const pool = new ModelPool<ModelId, Running>(() => (policy.several ? MODELS.length : 1), id => policy.replaced(id));
+const AWAY = 60_000;
 
 export function App() {
-  const [saved, setSaved] = useState<Saved>(() => {
-    const s = loadSaved();
-    if (crashed) { s.crashes.push(crashed); save(s); }
-    return s;
-  });
+  const [saved, setSaved] = useState<Saved>(loadSaved);
   const [status, setStatus] = useState<Partial<Record<ModelId, Status>>>({});
   const [gpu, setGpu] = useState(false);
   const [engine, setEngine] = useState<Engine>('wasm');
   const [cleared, setCleared] = useState(false);
+  const [several, setSeveralNow] = useState(policy.several);
+  const setOne = (id: ModelId, s: Status) => setStatus(all => ({ ...all, [id]: s }));
+  policy.replaced = id => { forget(id); setOne(id, { is: 'off', note: 'Stopped to make room for another model. Your results are kept.' }); };
   const update = (change: (s: Saved) => Saved) => setSaved(s => { const n = change(s); save(n); return n; });
 
   useEffect(() => {
     (navigator as { gpu?: { requestAdapter(): Promise<unknown> } }).gpu?.requestAdapter().then(a => setGpu(!!a), () => {});
     // Closing the page is not a crash. A crash gives no warning, so the marker stays.
     const leave = () => { leaving = true; setMarker(null); };
-    const back = () => { leaving = false; setMarker(busy); };
-    const hide = () => { if (busy) mark({ ...busy, hidden: document.hidden }); };
+    const back = () => { leaving = false; writeMarker(); };
+    const hide = () => { if (busy) busy = { ...busy, hidden: document.hidden }; writeMarker(); };
     addEventListener('pagehide', leave); addEventListener('pageshow', back); document.addEventListener('visibilitychange', hide);
     return () => { removeEventListener('pagehide', leave); removeEventListener('pageshow', back); document.removeEventListener('visibilitychange', hide); };
   }, []);
 
+  // Away for a minute: give the memory back, or the phone may close the page. A model that is still loading is left to finish.
+  const ready = MODELS.filter(m => status[m.id]?.is === 'on').map(m => m.id);
+  useEffect(() => {
+    if (several || !ready.length) return;
+    let timer = 0;
+    const watch = () => {
+      clearTimeout(timer);
+      if (document.hidden) timer = window.setTimeout(() => {
+        if (!document.hidden) return;
+        for (const id of ready) { forget(id); void pool.stop(id); setOne(id, { is: 'off', note: 'Stopped because the page was in the background for a minute. This frees memory. Loading again uses the saved copy.' }); }
+      }, AWAY);
+    };
+    watch();
+    document.addEventListener('visibilitychange', watch);
+    return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', watch); };
+  }, [several, ready.join()]);
+
   async function load(model: Model, wanted: Engine) {
-    const set = (s: Status) => setStatus(all => ({ ...all, [model.id]: s }));
-    set({ is: 'loading', engine: wanted, done: 0 });
-    const attempt = (on: Engine) => inTurn(async () => {
-      mark({ model: model.id, engine: on, step: 'loading', hidden: document.hidden });
-      const r = new Running(model.id, on, done => set({ is: 'loading', engine: on, done }));
-      running.set(model.id, r);
-      try {
-        const { loadMs, startMs, downloaded } = await r.ready;
-        update(s => ({ ...s, loads: [...s.loads, { model: model.id, engine: on, loadMs, startMs, downloaded: downloaded > 0 }] }));
-      } catch (e) { running.delete(model.id); throw e; } finally { mark(null); }
-    });
+    const start = (on: Engine) => () => {
+      const r = new Running(model.id, on, done => setOne(model.id, { is: 'loading', engine: on, done }));
+      const now = mark({ model: model.id, engine: on, step: 'loading', hidden: document.hidden, loaded: pool.size + 1 });
+      r.ready.then(() => { waiting.delete(model.id); waiting.set(model.id, on); }).finally(() => unmark(now)).catch(() => {});
+      return r;
+    };
+    setOne(model.id, { is: 'loading', engine: wanted, done: 0 });
     try {
-      try { await attempt(wanted); set({ is: 'on', engine: wanted }); } catch (e) {
-        if (wanted !== 'webgpu' || (e as Error).message === 'stopped') throw e;
-        await attempt('wasm');
-        set({ is: 'on', engine: 'wasm', note: 'The graphics chip did not work for this model, so it uses the standard way.' });
-      }
-    } catch (e) { const m = (e as Error).message; set({ is: 'off', ...(m !== 'stopped' && { error: m }) }); }
+      const { engine: on, ready } = await pool.request(model.id, wanted === 'webgpu' ? [start('webgpu'), start('wasm')] : [start('wasm')]);
+      const { loadMs, startMs, downloaded } = await ready;
+      update(s => ({ ...s, loads: [...s.loads, { model: model.id, engine: on, loadMs, startMs, downloaded: downloaded > 0 }] }));
+      setOne(model.id, { is: 'on', engine: on, ...(on !== wanted && { note: 'The graphics chip did not work for this model, so it uses the standard way.' }) });
+    } catch (e) { if (!(e instanceof Stopped)) setOne(model.id, { is: 'off', error: (e as Error).message }); } // whoever stopped it has already said so
   }
-  function unload(id: ModelId) { running.get(id)?.stop(); running.delete(id); setStatus(all => ({ ...all, [id]: { is: 'off' } })); }
+  function unload(id: ModelId) { forget(id); setOne(id, { is: 'off' }); return pool.stop(id); }
+  function chooseSeveral(on: boolean) { policy.several = on; setSeveral(on); setSeveralNow(on); pool.shrink(); }
 
   async function clearAll() {
-    MODELS.forEach(m => unload(m.id));
-    mark(null);
+    await Promise.all(MODELS.map(m => unload(m.id))); // a worker that is still alive could save files again
+    policy.several = canHoldSeveral(navigator);
+    setSeveralNow(policy.several);
     clearStorage();
     setSaved(EMPTY);
     try { await caches.delete(MODEL_CACHE); } catch { /* no storage, nothing to delete */ }
@@ -96,6 +130,7 @@ export function App() {
     ...(typeof (navigator as { deviceMemory?: number }).deviceMemory === 'number' && { deviceMemoryGB: (navigator as { deviceMemory?: number }).deviceMemory! }),
   };
   const on = MODELS.filter(m => status[m.id]?.is === 'on');
+  const instead = !several && MODELS.some(m => status[m.id] && status[m.id]!.is !== 'off'); // loading one stops another
 
   return (
     <>
@@ -109,16 +144,16 @@ export function App() {
         {crashed && (
           <p class="note warn" role="status">
             {crashed.hidden
-              ? <>Last time, the page closed in the background while <strong>{nameOf(crashed.model)}</strong> was {crashed.step === 'loading' ? 'loading' : 'listening'}. The model may have used too much memory.</>
-              : <><strong>{nameOf(crashed.model)}</strong> ({ENGINES[crashed.engine]}) probably crashed the page last time, while it was {crashed.step === 'loading' ? 'loading' : 'listening'}.</>}
-            {' '}It has not been loaded again.
+              ? <>Last time, the page closed in the background while <strong>{nameOf(crashed.model)}</strong> was {DOING[crashed.step]}. The model may have used too much memory.</>
+              : <><strong>{nameOf(crashed.model)}</strong> ({ENGINES[crashed.engine]}) probably crashed the page last time, while it was {DOING[crashed.step]}.</>}
+            {' '}It has not been loaded again.{crashed.engine === 'webgpu' && ' The page has gone back to the processor.'}{(crashed.loaded ?? 1) > 1 && ` ${crashed.loaded} models were loaded, so the page now keeps only one at a time.`}
           </p>
         )}
 
         <section aria-labelledby="models">
           <h2 id="models">1. Choose models</h2>
           <p>Nothing is downloaded until you press Load. Each model comes from Hugging Face. The engine that runs it comes from this site ({engine === 'wasm' ? 14 : 27} MB more). Use Wi-Fi if you can.</p>
-          {gpu && (
+          {mobile ? <p class="small">On phones and tablets, models run on the processor only: the graphics chip can crash the page.</p> : gpu && (
             <fieldset>
               <legend>Run new models on</legend>
               {(['wasm', 'webgpu'] as const).map(e => (
@@ -126,8 +161,10 @@ export function App() {
               ))}
             </fieldset>
           )}
+          <label class="tick"><input type="checkbox" checked={several} onChange={e => chooseSeveral(e.currentTarget.checked)} /> Keep several models loaded (needs a lot of memory)</label>
+          <p class="small">{several ? 'If the page closes by itself, turn this off.' : 'One model is loaded at a time. To compare models, use one, then another: the results of each are kept.'}{' '}On phones and tablets, several models will probably crash the page.</p>
           <ul class="models">
-            {MODELS.map(m => <ModelCard key={m.id} model={m} engine={engine} status={status[m.id] ?? { is: 'off' }} crashed={crashed?.model === m.id} load={() => { setCleared(false); void load(m, engine); }} unload={() => unload(m.id)} />)}
+            {MODELS.map(m => <ModelCard key={m.id} model={m} engine={engine} instead={instead} status={status[m.id] ?? { is: 'off' }} crashed={crashed?.model === m.id} load={() => { setCleared(false); void load(m, engine); }} unload={() => void unload(m.id)} />)}
           </ul>
         </section>
 
@@ -146,12 +183,12 @@ export function App() {
             <li>Your recordings never leave this device. They are kept in memory for the current word only, and are never saved.</li>
             <li>The microphone is on only while you record.</li>
             <li>When you load a model, its files come from Hugging Face, a site that shares models. Like any website, it then sees your IP address and browser type, and which site asked. It gets nothing else from this page.</li>
-            <li>The company that hosts this site (Cloudflare) also sees your IP address when you open it, as with any website.</li>
+            <li>The company that hosts this site (Cloudflare) also sees your IP address when you open it, as with any website. Some browsers may send it a technical report if a connection fails. These reports never contain recordings or results.</li>
             <li>There are no cookies, no accounts and no tracking.</li>
             <li>Your results and the model files are saved in this browser only. Nobody gets the results unless you share them.</li>
           </ul>
           <div class="row">
-            <button type="button" disabled={!saved.attempts.length && !saved.loads.length && !saved.crashes.length} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearStorage(); setSaved(EMPTY); if (busy) setMarker(busy); } }}>Clear results only</button>
+            <button type="button" disabled={!saved.attempts.length && !saved.loads.length && !saved.crashes.length} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearResults(); setSaved(EMPTY); } }}>Clear results only</button>
             <button type="button" onClick={() => { if (confirm('Delete your results and the downloaded models?')) void clearAll(); }}>Clear everything</button>
           </div>
           {cleared && <p role="status">Everything this page had saved has been deleted.</p>}
@@ -162,7 +199,7 @@ export function App() {
   );
 }
 
-function ModelCard({ model, engine, status, crashed, load, unload }: { model: Model; engine: Engine; status: Status; crashed: boolean; load(): void; unload(): void }) {
+function ModelCard({ model, engine, instead, status, crashed, load, unload }: { model: Model; engine: Engine; instead: boolean; status: Status; crashed: boolean; load(): void; unload(): void }) {
   const size = modelSize(model, status.is === 'off' ? engine : status.engine);
   return (
     <li>
@@ -172,7 +209,8 @@ function ModelCard({ model, engine, status, crashed, load, unload }: { model: Mo
       {status.is === 'off' && (
         <>
           {status.error && <p class="problem" role="alert">It could not be loaded. {status.error}</p>}
-          <button type="button" onClick={load} aria-label={`Load ${model.name}, ${megabytes(size)}`}>{crashed || status.error ? 'Try again' : 'Load'}</button>
+          {status.note && <p role="status">{status.note}</p>}
+          <button type="button" onClick={load} aria-label={`${instead ? 'Use' : 'Load'} ${model.name}, ${megabytes(size)}`}>{instead ? 'Use this model' : crashed || status.error ? 'Try again' : status.note ? 'Load again' : 'Load'}</button>
         </>
       )}
       {status.is === 'loading' && (
@@ -194,7 +232,8 @@ function ModelCard({ model, engine, status, crashed, load, unload }: { model: Mo
 }
 
 function Speak({ models, saved, engineOf, onAttempt }: { models: ModelId[]; saved: Saved; engineOf(id: ModelId): Engine; onAttempt(t: Target, sure: boolean, results: ModelResult[]): void }) {
-  const [target, setTarget] = useState<Target>(() => nextTarget(TARGETS, saved.attempts));
+  const tried = () => saved.attempts.filter(a => a.results.some(r => models.includes(r.model))); // each model gets all the words
+  const [target, setTarget] = useState<Target>(() => nextTarget(TARGETS, tried()));
   const [step, setStep] = useState<Step>({ is: 'word' });
   const [level, setLevel] = useState(0);
   const [url, setUrl] = useState<string>();
@@ -243,19 +282,19 @@ function Speak({ models, saved, engineOf, onAttempt }: { models: ModelId[]; save
   async function listen(model: ModelId, audio: Float32Array, mine: number) {
     const set = (h: Heard) => { if (mine === turn.current) setHeard(all => all.map(x => (x.model === model ? h : x))); };
     const engine = engineOf(model);
-    await inTurn(async () => {
-      if (mine !== turn.current) return;
-      mark({ model, engine, step: 'running', hidden: document.hidden });
-      try {
-        const r = running.get(model);
-        if (!r) throw new Error('The model was stopped.');
-        const { ms, answer } = await r.run(audio, target.pair.words);
-        const outcome: Outcome = answer.heard === null ? 'neither' : answer.heard === target.index ? 'right' : 'other';
-        set({ model, is: 'done', result: { model, engine, outcome, text: answer.text.slice(0, 60), ms, ...(answer.margin !== undefined && { margin: answer.margin, fit: answer.fit! }) } });
-      } catch (e) { set({ model, is: 'failed', message: (e as Error).message }); } finally { mark(null); }
-    });
+    try {
+      await pool.use(model, async r => {
+        if (mine !== turn.current) return;
+        const now = mark({ model, engine, step: 'running', hidden: document.hidden, loaded: pool.size });
+        try {
+          const { ms, answer } = await r.run(audio, target.pair.words);
+          const outcome: Outcome = answer.heard === null ? 'neither' : answer.heard === target.index ? 'right' : 'other';
+          set({ model, is: 'done', result: { model, engine, outcome, text: answer.text.slice(0, 60), ms, ...(answer.margin !== undefined && { margin: answer.margin, fit: answer.fit! }) } });
+        } finally { unmark(now); }
+      });
+    } catch (e) { set({ model, is: 'failed', message: (e as Error).message }); }
   }
-  function next() { turn.current++; setUrl(undefined); setHeard([]); setStep({ is: 'word' }); setTarget(t => nextTarget(TARGETS, saved.attempts, t)); }
+  function next() { turn.current++; setUrl(undefined); setHeard([]); setStep({ is: 'word' }); setTarget(t => nextTarget(TARGETS, tried(), t)); }
 
   return (
     <div class="speak">
