@@ -8,7 +8,12 @@ type Bytes = Uint8Array<ArrayBuffer>;
 export interface World { store: Pick<Cache, 'match' | 'put' | 'delete' | 'keys'> | undefined; fetch: typeof fetch; wait(ms: number): Promise<void> }
 export const world = async (): Promise<World> => ({ store: await caches.open(CHAT_CACHE).catch(() => undefined), fetch: (...a) => fetch(...a), wait: ms => new Promise(r => setTimeout(r, ms)) });
 
-export class DiskFull extends Error { constructor() { super('This browser has no room left for the model. What had been saved of it was deleted again.'); } }
+export class DiskFull extends Error {
+  constructor(e?: unknown) {
+    const name = (e as Error | undefined)?.name;
+    super(`${name === 'QuotaExceededError' ? 'This browser has no room left for the model.' : `This browser could not save the model${name ? ` (${name})` : ''}. A private window often cannot.`} What had been saved of it was deleted again. You can load it without saving.`);
+  }
+}
 const WRONG = 'A downloaded file is not the expected one, so it was not used.';
 const WAITS = [1000, 4000, 15000]; // before each new try
 
@@ -67,7 +72,7 @@ export async function* checkedParts(w: Weights, { store, fetch: net, wait }: Wor
   const hashes = hashesOf(w), saved = await savedParts(w, store);
   let room = !!store && save !== 'no', source: AsyncGenerator<Bytes> | null = null, failures = 0;
   const drop = async () => { const old = source; source = null; await old?.return(undefined).catch(() => {}); };
-  const full = async () => { room = false; await deleteWeights(w, store).catch(() => {}); if (save === 'must') throw new DiskFull(); onFull?.(); };
+  const full = async (e: unknown) => { room = false; await deleteWeights(w, store).catch(() => {}); if (save === 'must') throw new DiskFull(e); onFull?.(); };
   if (!store && save === 'must') throw new DiskFull();
   try {
     for (const [i, hash] of hashes.entries()) {
