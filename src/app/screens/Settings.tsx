@@ -27,8 +27,8 @@ export function Settings() {
       <InstallSection />
       <Version />
       <section class="card"><h2>Speech model trial</h2><p>A separate page that tests how well speech models in the browser hear English words. You do not need it to practise. If you choose a model there, it is downloaded from another site, Hugging Face.</p><p><a class="onward" href="./trial">Speech model trial</a></p></section>
-      <section class="card"><h2>About this app</h2><p>Speakeasy is free and unofficial. It is not made, checked or approved by Trinity College London or the UK government. All questions and answers here are our own.</p>
-        <p><a class="onward" href="#/privacy">Privacy</a></p><p><a class="onward" href="./third-party.txt">Software and font credits</a></p></section>
+      <section class="card"><h2>About this app</h2><p>Speakeasy is free and unofficial. It is not made, checked or approved by Trinity College London or the UK government. All questions and answers here are our own. The examiner’s voice is made by a computer.</p>
+        <p><a class="onward" href="#/privacy">Privacy</a></p><p><a class="onward" href="./third-party.txt">Software, font and voice credits</a></p></section>
     </>
   );
 }

@@ -54,7 +54,7 @@ function Setup({ phase, onStart, blocked, steps, children }: { phase: Phase; onS
 function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; more?: string }[]; onChange: (v: T) => void }) {
   return <fieldset class="choice"><legend>{label}</legend>{options.map(o => <label key={o.value}><input type="radio" name={label} checked={o.value === value} onChange={() => onChange(o.value)} /> <span>{o.name}{o.more && <small>{o.more}</small>}</span></label>)}</fieldset>;
 }
-const Answer = ({ m, children }: { m: Model; children?: ComponentChildren }) => <div class="model">{children}<p>{m.text}</p><h4>What makes it work</h4><ul class="bullets">{m.notes.map(n => <li key={n}>{n}</li>)}</ul></div>;
+const Answer = ({ m, children }: { m: Model; children?: ComponentChildren }) => <div class="model">{children}{m.text.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}<h4>What makes it work</h4><ul class="bullets">{m.notes.map(n => <li key={n}>{n}</li>)}</ul></div>;
 const Finish = ({ onClick }: { onClick: () => void }) => <button type="button" class="btn quiet" onClick={onClick}>Finish</button>;
 
 export function TopicPractice({ exam }: { exam: Exam }) {

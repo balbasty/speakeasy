@@ -36,6 +36,7 @@ function notices(): string {
   const parts = ['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', '@fontsource/limelight'].map(p => `${p}\n\n${readFileSync(path(`./node_modules/${p}/LICENSE`), 'utf8').trim()}`);
   parts.push(`onnxruntime-web, onnxruntime-common (https://github.com/microsoft/onnxruntime)\nIts own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt\n\nMIT License\n\nCopyright (c) Microsoft Corporation\n\n${MIT}`);
   parts.push(`Models, downloaded from Hugging Face only when chosen\n\n${MODELS.map(m => `${m.repo} (revision ${m.revision}): ${m.licence}`).join('\n')}`);
+  parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
   return `Software, font and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
 

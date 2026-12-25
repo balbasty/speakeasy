@@ -17,7 +17,8 @@ export function checkExam(data: unknown): string[] {
   };
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
-    if (x !== x.trim() || /[\u0000-\u001f\u007f<>]| {2}/.test(x)) bad(p, 'has stray spaces, line breaks or symbols');
+    const line = p === 'topic.model.text' ? x.replace(/\n\n(?=\S)/g, ' ') : x; // only the long example has paragraphs
+    if (line !== line.trim() || /[\u0000-\u001f\u007f<>]| {2}/.test(line)) bad(p, 'has stray spaces, line breaks or symbols');
     return x;
   };
   const list = <T>(x: unknown, p: string, least: number, most: number, read: (y: unknown, p: string) => T): T[] => {

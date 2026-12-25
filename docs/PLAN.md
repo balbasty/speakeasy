@@ -57,7 +57,7 @@ type FunctionId = 'advice' | 'suggest' | 'past' | 'possible' | 'elicit' | 'agree
 type AreaId = 'education' | 'customs' | 'places' | 'produce' | 'memories' | 'pollution';
 interface Line { id: string; text: string }              // spoken by the examiner; audio is audio/gese-7/<id>.mp3
 interface Phrase { text: string; use: string }           // a useful phrase and when to use it
-interface Model { text: string; notes: string[] }        // a spoken-style B2 answer; notes say what makes it work
+interface Model { text: string; notes: string[] }        // a spoken-style B2 answer (the topic's has paragraphs, split by an empty line); notes say what makes it work
 interface Exam {
   id: 'gese-7'; name: string; level: 'B2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
