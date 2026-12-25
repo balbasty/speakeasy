@@ -29,7 +29,8 @@ const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
     names.push(`${name}.${names.length}.wasm`);
     parts[names.at(-1)!] = wasm.subarray(at, at + PART);
   }
-  return [kind, { mjs: `${name}.mjs`, wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] }];
+  // Browsers may keep the policy of a stored file when its content is the same, so a new policy means a new address.
+  return [kind, { mjs: `${name}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] }];
 }));
 
 /** The notices that the licences of the software in the page ask us to keep. */

@@ -10,11 +10,13 @@ import { MIC, MicError } from '../recorder.ts';
 import type { Step } from '../understand/engine.ts';
 import type { SafeExaminer } from '../understand/examiner.ts';
 import { sentences } from '../understand/text.ts';
-import { onStep, setRecording, timed } from './live.ts';
+import { current, onState, setRecording, timed } from './live.ts';
+import type { State } from './live.ts';
 import { STEPS } from './results.ts';
 import type { Attempt, Choice } from './results.ts';
 
 const MOST = 60; // seconds in one turn
+export const AGAIN = 'Starting again in a simpler mode. This takes a moment. What you said is not lost.';
 export const DOING: Record<Step, string> = { load: 'getting a model ready', learn: 'reading the examples', hear: 'writing down your words', match: 'choosing the reply' };
 const capital = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 
@@ -31,7 +33,7 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
   const [problem, setProblem] = useState('');
   const [log, setLog] = useState<{ you: boolean; text: string }[]>([]);
   const [level, setLevel] = useState(0);
-  const [doing, setDoing] = useState<Step | null>(null);
+  const [doing, setDoing] = useState<State>({ step: null, recovering: false });
   const [sound, setSound] = useState<Sound>('idle');
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const course = useRef<Course | null>(null), recording = useRef<Recording | null>(null), abort = useRef(new AbortController());
@@ -39,8 +41,8 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
 
   useEffect(() => {
     const p = player.current = new Player('./audio/gese-7/', s => { setSound(s); if (s === 'idle' || s === 'missing') { const next = queue.current.shift(); if (next) void p.play(next.id); } });
-    onStep(setDoing);
-    return () => { onStep(() => {}); abort.current.abort(); setRecording(false); queue.current = []; p.close(); };
+    const deaf = onState(setDoing);
+    return () => { deaf(); abort.current.abort(); setRecording(false); queue.current = []; p.close(); };
   }, []);
   const quiet = () => { queue.current = []; player.current?.stop(); };
   const play = (ls: Line[]) => { quiet(); queue.current = ls.slice(1); if (ls[0]) void player.current?.play(ls[0].id); };
@@ -83,7 +85,7 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
     } catch (e) { if (!stopped()) again(e instanceof MicError ? MIC[e.problem] : 'Recording did not work in this browser.'); return; } finally { recording.current = null; setRecording(false); }
     if (stopped()) return;
     setStage('working');
-    const { task, question } = c, base = { ...choice, where: (task ?? question!).id, secs };
+    const { task, question } = c, base = () => ({ ...current(choice), where: (task ?? question!).id, secs }); // once it is known which models did it
     const heardIt = (heard: string) => { if (heard) setLog(all => [...all, { you: true, text: heard }]); };
     const done = (a: Attempt) => { setAttempt(a); onAttempt(a); if (a.kind === 'nothing') again('No words were heard. Please try again.'); };
 
@@ -91,14 +93,14 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
       const { done: t, ms, times } = await timed(() => examiner.turn(task, [pcm], { said: c.said })), u = t.understood, line = t.say && 'line' in t.say ? t.say.line : null;
       if (stopped()) return;
       heardIt(t.heard);
-      done({ ...base, ms, times, heard: t.heard, kind: t.problem ? 'problem' : u.kind, chose: u.kind === 'reply' ? [u.about] : u.kind === 'unsure' ? u.guesses : [], ...(t.shares && { share: t.shares[0]!.share }), ...(t.problem && { problem: t.problem }) });
+      done({ ...base(), ms, times, heard: t.heard, kind: t.problem ? 'problem' : u.kind, chose: u.kind === 'reply' ? [u.about] : u.kind === 'unsure' ? u.guesses : [], ...(t.shares && { share: t.shares[0]!.share }), ...(t.problem && { problem: t.problem }) });
       if (line) { say([line]); setStage('judge'); } else if (u.kind !== 'nothing') setStage('tap');
     } else {
       const { done: r, ms, times } = await timed(() => examiner.answer(question!, [pcm], c.left, { said: c.said })), next = r.next[0], back = r.askedBack ? c.back : null;
       if (stopped()) return;
       heardIt(r.heard);
       const kind = r.problem ? 'problem' : r.again ? 'again' : !sentences(r.heard).length ? 'nothing' : next ? 'question' : 'end';
-      done({ ...base, ms, times, heard: r.heard, kind, chose: kind === 'question' ? r.next.map(l => l.id) : [], askedBack: r.askedBack, ...(r.problem && { problem: r.problem }) });
+      done({ ...base(), ms, times, heard: r.heard, kind, chose: kind === 'question' ? r.next.map(l => l.id) : [], askedBack: r.askedBack, ...(r.problem && { problem: r.problem }) });
       if (kind !== 'nothing') {
         const ls = kind === 'again' ? [c.last] : [...(back ? [back] : []), ...(next ? [next] : [])];
         if (kind !== 'again') { c.left = r.next.slice(1); c.ended = !next; if (next) c.last = next; if (back) c.back = null; }
@@ -151,7 +153,7 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
               <button type="button" class="main stop" onClick={() => recording.current?.stop()}>Stop</button>
             </>
           )}
-          {stage === 'working' && <p role="status">{doing ? capital(DOING[doing]) : 'Working'}…</p>}
+          {stage === 'working' && <p role="status">{doing.recovering ? AGAIN : `${doing.step ? capital(DOING[doing.step]) : 'Working'}…`}</p>}
           {stage === 'tap' && <Options title={attempt?.kind === 'problem' ? 'What did you ask or talk about?' : 'It is not sure. What did you ask or talk about?'} options={guesses.map(g => [g, g])} other="Something else" onPick={tap} />}
           {stage === 'judge' && (
             <>

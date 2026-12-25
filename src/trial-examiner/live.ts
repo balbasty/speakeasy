@@ -1,10 +1,10 @@
 import examples from '../../content/understand/gese-7.json';
 import { Understanding } from '../understand/engine.ts';
-import type { Step } from '../understand/engine.ts';
+import type { News, Step } from '../understand/engine.ts';
 import { SafeExaminer } from '../understand/examiner.ts';
 import type { Role } from '../understand/models.ts';
 import { startModel } from '../understand/start.ts';
-import { getMarker, loadSaved, save, setMarker } from './results.ts';
+import { getMarker, getOneThread, loadSaved, save, setMarker, setOneThread } from './results.ts';
 import type { Choice, Load, Times } from './results.ts';
 
 /** The models in memory, the time each step takes, and the crash marker. There is one of each for the page. */
@@ -15,8 +15,16 @@ setMarker(null);
 let choice: Choice | null = null, engine: Understanding | null = null, ending: Promise<unknown> = Promise.resolve();
 let step: Step | null = null, memory: readonly Role[] = [], recording = false, leaving = false, begun = 0, fetched = 0;
 let turn: { from: number; times: Times } | null = null;
-let show: (step: Step | null) => void = () => {};
-export const onStep = (f: typeof show) => { show = f; };
+/** `recovering`: the engine failed and is being started again in a simpler mode. */
+export interface State { step: Step | null; recovering: boolean }
+type Listener<T extends unknown[]> = (...x: T) => void;
+function listeners<T extends unknown[]>() { const all = new Set<Listener<T>>(); return { tell: (...x: T) => all.forEach(f => f(...x)), add: (f: Listener<T>) => { all.add(f); return () => { all.delete(f); }; } }; }
+const states = listeners<[State]>(), news = listeners<[News, Choice, number]>();
+export const onState = states.add;
+/** What happens to the engine, the models it is for, and how many times it has been started since the page opened. */
+export const onNews = news.add;
+let recovering = false, starts = 0;
+const show = () => states.tell({ step, recovering });
 
 function writeMarker() {
   if (leaving || !choice) return;
@@ -30,22 +38,32 @@ function stepped(next: Step | null, roles: readonly Role[], downloaded = 0) {
   else if (turn && step) turn.times[step] = (turn.times[step] ?? 0) + now - Math.max(begun, turn.from); // a step may have begun before the turn
   step = next; memory = roles; fetched += downloaded;
   writeMarker();
-  show(next);
+  show();
+}
+function heardOf(n: News, speech: Choice['speech']) {
+  if (n.is === 'start') { starts++; choice = { speech, together: n.mode.together }; writeMarker(); }
+  if (n.is === 'works' && recovering && n.mode.threads === 1) setOneThread(); // what helped once is used from the start next time
+  const before = recovering;
+  recovering = n.is === 'failed' ? !!n.next : n.is === 'works' ? false : recovering;
+  news.tell(n, { speech, together: n.is === 'failed' ? choice!.together : n.mode.together }, starts);
+  if (before !== recovering) show();
 }
 export function setRecording(on: boolean) { recording = on; writeMarker(); }
 
 /** Loads the chosen models and gives back the examiner that uses them. */
 export async function load(wanted: Choice, onProgress: (share: number) => void): Promise<{ examiner: SafeExaminer; load: Load }> {
   await ending;
-  const own = engine = new Understanding(startModel, examples, { ...wanted, onStep: (...x) => { if (engine === own) stepped(...x); } }), from = performance.now();
-  choice = wanted; fetched = 0;
+  const own = engine = new Understanding(startModel, examples, { ...wanted, ...(getOneThread() && { threads: 1 }), onStep: (...x) => { if (engine === own) stepped(...x); }, onNews: n => { if (engine === own) heardOf(n, wanted.speech); } }), from = performance.now();
+  choice = wanted; fetched = 0; recovering = false;
   try { await own.prepare(onProgress); } catch (e) { if (engine === own) await stop(); throw e; }
-  return { examiner: new SafeExaminer(own, 120_000), load: { ...wanted, ms: performance.now() - from, downloaded: fetched } };
+  return { examiner: new SafeExaminer(own, 240_000), load: { ...current(wanted), ms: performance.now() - from, downloaded: fetched } };
 }
+/** The models as they are really used now, after any change to a simpler mode. */
+export const current = (otherwise: Choice): Choice => choice ?? otherwise;
 /** Settles when the memory has been given back. */
 export function stop(): Promise<unknown> {
   const old = engine;
-  engine = null; step = null; memory = [];
+  engine = null; step = null; memory = []; recovering = false;
   writeMarker();
   choice = null;
   return ending = Promise.all([ending, old?.stop()]);
