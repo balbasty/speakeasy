@@ -1,0 +1,25 @@
+# Puts the model files in a release of this repository, because Hugging Face refuses Cloudflare's builds.
+# Runs only by hand, once for each new set of models. It fails if the release already exists, and changes nothing then.
+name: Store model files
+on: workflow_dispatch
+permissions: {}
+jobs:
+  store:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to create the release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: node scripts/model-files.mjs --out parts
+      - run: node scripts/check-parts.mjs parts
+      - run: gh release create models-1 parts/*.bin --title "Model files 1" --notes-file docs/model-files.md --latest=false --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
