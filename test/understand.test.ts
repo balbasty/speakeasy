@@ -66,9 +66,9 @@ describe('the chooser', () => {
   });
 });
 
-it('asks last the follow-up that was already answered', () => {
-  const left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who was with you?' }];
-  expect(followUpOrder(['How old? I was three.'], left, vector).map(l => l.id)).toEqual(['b', 'a']);
+it('asks last the follow-up that was already answered, whatever the learner asks back', () => {
+  const left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who came with you?' }];
+  expect(followUpOrder(['I was three years old.', 'Who came with you?'], left, vector).map(l => l.id)).toEqual(['b', 'a']);
 });
 
 describe('cutting a long recording', () => {
@@ -128,8 +128,8 @@ describe('the engine', () => {
   });
   it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
   it('understands an answer in the conversation', async () => {
-    const { u } = setup(), left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who was with you?' }];
-    expect(await u.answer(q, 'How old? I was three. And you?', left)).toMatchObject({ askedBack: true, again: false, next: [{ id: 'b' }, { id: 'a' }] });
+    const { u } = setup(), left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who came with you?' }];
+    expect(await u.answer(q, 'I was three years old. And you?', left)).toMatchObject({ askedBack: true, again: false, next: [{ id: 'b' }, { id: 'a' }] });
     expect(await u.answer(q, 'Sorry, can you repeat the question?', left)).toMatchObject({ askedBack: false, again: true, next: left });
     expect(await u.answer(q, '', left)).toMatchObject({ again: false, askedBack: false, next: left });
   });
