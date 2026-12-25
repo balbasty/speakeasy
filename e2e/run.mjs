@@ -53,10 +53,45 @@ for (const [size, width, height] of SIZES) {
 
   await step(`${size}: pages`, async () => {
     const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND);
-    for (const r of ['home', 'exam', 'practise', 'my-topic', 'progress', 'settings', 'privacy', 'practise/topic', 'practise/interactive', 'practise/conversation', 'nothing', 'practise/nothing', 'constructor']) { await p.at(r); await fits(p.page, r.replace('/', '-'), true); }
+    for (const r of ['home', 'exam', 'practise', 'my-topic', 'progress', 'settings', 'privacy', 'credits', 'practise/topic', 'practise/interactive', 'practise/conversation', 'nothing', 'practise/nothing', 'constructor']) { await p.at(r); await fits(p.page, r.replace('/', '-'), true); }
     await p.page.getByText('Page not found').first().waitFor();
     for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); for (const r of ['home', 'settings', 'practise/interactive', 'progress', 'my-topic']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `${size} ${r} ${t}`); } }
     if (phone) { await p.page.setViewportSize({ width: 360, height: 640 }); for (const r of ['home', 'settings', 'exam', 'practise/conversation']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `360 ${r}`); } }
+    await p.context.close();
+  });
+
+  await step(`${size}: the credits`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }), { page } = p, scripts = [];
+    page.on('request', r => scripts.push(r.url()));
+    await p.at('settings'); assert.ok(!scripts.some(u => u.includes('CreditTabs')), 'the licences load only with their page');
+    await page.getByRole('link', { name: 'Software, font and voice credits' }).click();
+    const tab = name => page.getByRole('tab', { name, exact: true }), text = page.getByRole('region', { name: 'Licence text' }), tabs = page.getByRole('tab');
+    const is = async (name, id) => {
+      await page.locator('[role=tab][aria-selected=true]').filter({ hasText: name }).waitFor(); await page.getByRole('tabpanel', { name, exact: true }).getByRole('heading', { name, exact: true }).waitFor();
+      if (id) assert.equal(new URL(page.url()).hash, `#/credits/${id}`);
+      assert.equal(await page.locator('[role=tab][tabindex="0"]').count(), 1); assert.deepEqual(await layoutFaults(page), [], `${size} ${name}`);
+      const [r, w] = await tab(name).evaluate(e => { const b = e.getBoundingClientRect(); return [[b.left, b.right], innerWidth]; }); assert.ok(r[0] >= 0 && r[1] <= w, `the tab ${name} is in view`);
+    };
+    await is('Preact'); await text.getByText('Jason Miller').waitFor();
+    assert.ok(await page.locator('.nav a[aria-current]').filter({ hasText: 'Settings' }).count());
+    // Each tab opens by tap, with its own text, and the page never scrolls sideways.
+    const count = await tabs.count(); assert.ok(count >= 13);
+    for (let i = 0; i < count; i++) { const name = await tabs.nth(i).textContent(); await (phone ? tabs.nth(i).tap() : tabs.nth(i).click()); await is(name); assert.equal(await text.count(), i < count - 1 ? 1 : 0); }
+    // By keyboard: arrows go round, Home and End jump, Tab goes on to the page and into the licence.
+    const [next, last] = phone ? ['ArrowRight', 'ArrowLeft'] : ['ArrowDown', 'ArrowUp'], focused = name => page.waitForFunction(n => document.activeElement?.role === 'tab' && document.activeElement.textContent === n, name);
+    await page.keyboard.press(next); await is('Preact', 'preact'); await focused('Preact'); await page.keyboard.press(last); await is('Tools', 'tools');
+    await page.keyboard.press('Home'); await is('Preact', 'preact'); await page.keyboard.press(next); await is('Young Serif', 'young-serif'); await focused('Young Serif'); await page.keyboard.press('End'); await is('Tools', 'tools'); await page.keyboard.press('Home');
+    await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.className), 'licence');
+    await tab('ONNX Runtime').click(); await is('ONNX Runtime', 'onnxruntime'); await text.focus(); await page.keyboard.press('PageDown'); await page.waitForFunction(() => document.querySelector('.licence').scrollTop > 100);
+    // Back leaves the page at once. An address opens its tab, and an unknown one the first.
+    await page.goBack(); await page.getByRole('heading', { name: 'Settings', level: 1 }).waitFor();
+    await p.at('credits/e5'); await is('E5 small', 'e5'); await p.at('credits/constructor'); await is('Preact');
+    for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); await p.at('credits/onnxruntime'); await is('ONNX Runtime'); }
+    await p.at('settings'); await p.tap('Normal');
+    for (const [palette, name] of [['a', 'Purple and amber'], ['b', 'Blue-green and coral']]) { await p.at('settings'); await p.tap(name); await p.at('credits/kokoro'); await is('Kokoro'); await fits(page, `credits-${palette}`); }
+    await p.at('credits/tools'); await is('Tools'); await fits(page, 'credits-tools', true);
+    // Without a connection, in a page that has never shown them.
+    await page.evaluate(() => navigator.serviceWorker.ready); await p.context.setOffline(true); await page.goto(`${base}#/home`); await page.reload(); await p.at('credits/moonshine'); await is('Moonshine'); await text.getByText('Useful Sensors').waitFor();
     await p.context.close();
   });
 
@@ -260,7 +295,7 @@ await step('the policies hold: the app is cut off from other sites, the trial pa
 await step('every file is small enough for Cloudflare, and none holds inline code', async () => {
   for (const f of readdirSync(out, { recursive: true })) { const s = statSync(join(out, f)); assert.ok(s.size <= 25 * 1024 * 1024, f); }
   for (const f of ['index.html', 'trial.html', '404.html']) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i, f);
-  const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f);
+  const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), f.startsWith('assets/CreditTabs-') ? /innerHTML|eval\(|fetch\(|XMLHttpRequest|import\(/ : /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f); // the credits name Hugging Face, and only show text
 });
 await browser.close(); server.close();
 console.log(`\n${done.length} checks passed. The site answered ${asked.length} requests, and the app tried to reach no other.`);
