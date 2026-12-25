@@ -13,7 +13,7 @@ const CSP = [
   `connect-src 'self' ${new URL(MODEL_HOST).origin} ${MODEL_FILE_HOSTS.join(' ')}`, "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
 ].join('; ');
 
-/** Headers for hosts that can send them (Cloudflare reads this file; GitHub Pages does not). Isolation lets the engine use several processor cores. */
+/** Headers for Cloudflare, which reads this file. Isolation lets the engine use several processor cores. */
 const HEADERS = `/*
   Content-Security-Policy: ${CSP}; frame-ancestors 'none'
   X-Content-Type-Options: nosniff

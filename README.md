@@ -19,12 +19,14 @@ npm run preview    # serves dist/
 
 ## Publish
 
-The same `dist/` works on both hosts.
+Cloudflare builds and publishes each push to `main`. Its settings are in `wrangler.jsonc`, and these are entered in its dashboard:
 
-- **GitHub Pages:** in Settings, Pages, set the source to **GitHub Actions**. `.github/workflows/deploy.yml` checks, builds and publishes each push to `main`. Pull requests are checked but not published.
-- **Cloudflare:** build command `npm run build`, deploy command `npx wrangler deploy`. Settings are in `wrangler.jsonc`.
+- **Build command:** `npm run typecheck && npm test && npm run build`
+- **Deploy command:** `npx wrangler deploy`
 
-Cloudflare reads `dist/_headers`, which the build writes. It adds security headers and lets the models use several processor cores. GitHub Pages cannot send headers, so there the page relies on the policy in its `<meta>` tag. That tag cannot stop other sites from showing the page in a frame, and models use one core.
+The build writes `dist/_headers`, which Cloudflare reads. It adds security headers and lets the models use several processor cores.
+
+GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
 
 ## Models
 

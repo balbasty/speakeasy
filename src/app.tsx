@@ -146,9 +146,9 @@ export function App() {
             <li>Your recordings never leave this device. They are kept in memory for the current word only, and are never saved.</li>
             <li>The microphone is on only while you record.</li>
             <li>When you load a model, its files come from Hugging Face, a site that shares models. Like any website, it then sees your IP address and browser type, and which site asked. It gets nothing else from this page.</li>
-            <li>The company that hosts this site (GitHub or Cloudflare) also sees your IP address when you open it, as with any website.</li>
+            <li>The company that hosts this site (Cloudflare) also sees your IP address when you open it, as with any website.</li>
             <li>There are no cookies, no accounts and no tracking.</li>
-            <li>Your results and the model files are saved in this browser only. Nobody gets the results unless you share them. On a github.io address, the owner’s other pages could read them too, because they share the same storage.</li>
+            <li>Your results and the model files are saved in this browser only. Nobody gets the results unless you share them.</li>
           </ul>
           <div class="row">
             <button type="button" disabled={!saved.attempts.length && !saved.loads.length && !saved.crashes.length} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearStorage(); setSaved(EMPTY); if (busy) setMarker(busy); } }}>Clear results only</button>
