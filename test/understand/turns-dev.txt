@@ -1,0 +1,140 @@
+# dog
+0 | You said you work all the day. At what time do you leave in the morning?
+0 | Is it possible for you to work from home sometimes?
+1 | Is there a park in your neighbourhood, for the walks?
+2 | Is it a young dog, or an old one? Because a puppy needs more attention.
+2 | Did you see a dog you like in the centre?
+3 | Have you thought of the price of the vet?
+4 | You could ask to a neighbour or to a friend. Do you have somebody who can help?
+5 | Did your parents have pets when you were young?
+q | What does your landlord say about it?
+c | I think it's a great idea, because the dog will be happier with you than in the centre.
+c,4 | You could pay somebody to walk him in the middle of the day. There are applications for this.
+c | A cat would be easier, I think. It can stay alone and it doesn't need to go out.
+r | Pardon? Can you repeat, please?
+# retired
+0 | He was working in what, your father?
+0,1 | It's a big change. Did he love his job, or did he have other interests?
+1 | Has he any hobbies, like fishing or reading?
+2 | Does he see some friends, sometimes?
+3 | Is he in good shape? He could go swimming.
+4 | How does he feel, in your opinion? Did he tell you something?
+5 | Have you tried to find an activity for him?
+c | He should travel, now that he has the time.
+c | It's normal, he needs some time to get used to his new life. My uncle needed one year.
+q | Does he have grandchildren?
+q | What does he watch on television?
+c,5 | Why don't you register him to a club, for example for playing cards?
+q,c | Do you think he could be depressed?
+# loan
+0 | What does he want to do with the money?
+1 | How much does he want?
+1 | It's a big part of your savings, or it's just a little?
+2 | You know him for a long time?
+2,4 | Is he somebody you can count on?
+3 | In how much time can he give it back to you?
+4 | Has he got experience in this kind of business?
+5 | Does he know that you hesitate?
+c | You should be honest with him and explain that you're not comfortable.
+c | Personally I never lend money. I prefer to give a small amount and to forget it.
+q | Did he ask to other friends too?
+q | What does your wife think, or your husband?
+3,c | I think it's better to write a paper, with the dates and the signature of both.
+# remote
+0 | Do you have enough space at home for a desk?
+1 | How long is your journey in the morning?
+2 | Do you get on well with your colleagues?
+2,q | Will you see your colleagues sometimes, or never?
+3 | Does the company help you to buy the furniture?
+3 | Who is going to pay for the chair and the heating?
+4 | When does it begin?
+5 | Are you alone in the house during the day? No children?
+c | On the one hand it's more comfortable, but on the other hand you can feel isolated. I think you should go out every day at lunch.
+c | You could propose to your boss to meet once a week in a café.
+q | Why did they decide to close the office?
+q | And what do the others think about this decision?
+1,c | The advantage is that you won't have to take the car or the train any more, no?
+# reunion
+0 | What kind of things did you do together?
+0 | Were you very close?
+1 | What happened? Did she move to another place?
+2 | Is she married? What's her job?
+3 | What did she say in her message?
+3,q | How did she find you?
+4 | What are you afraid of?
+5 | When does she want to see you?
+5 | Where does she suggest to meet?
+c | You should accept, it could be a very nice surprise.
+c | I met an old friend last year, and it was a bit strange at the beginning, but after we laughed a lot.
+q | Why does she contact you now, after so many years?
+q | Do you want to see her, or not really?
+# music
+0 | When does he practise?
+0 | How long does it last, every day?
+1 | Have you already complained to the parents?
+2 | Is he a beginner, or does he play well?
+3 | Do you know the parents well?
+4 | Are the walls thin in your house?
+5 | What do you do in the evening? Do you need silence?
+c | You could propose him to play only on Saturday, when you are not here.
+c,1 | I think that you have to talk with them, but in a nice way, with a cake for example.
+c | There are electronic drums, it makes no noise. His parents could buy this.
+q | Could he play in the garage, or somewhere else?
+q | Are the other neighbours angry too?
+1,c | If you don't say anything, they can't know. Did you tell them?
+# move
+0 | What must be repaired? The roof, the windows?
+0 | Is the house very old? In what condition is it?
+1 | How far is it from the town?
+1 | Is there a bus or a station near the house?
+2 | Why is your partner in love with this house?
+3 | What do you think about it yourself? Do you hesitate?
+4 | Is there at least one shop in this village?
+5 | What is the price of the house?
+5 | Is it cheaper than your flat? Because the works cost a lot of money.
+c | You could rent a house in the same village before, just to try.
+c | I lived in the country when I was small and I loved it. The air is clean and it's quiet.
+q | When do you have to decide?
+q | Did you visit other houses?
+# piano
+0 | Is your flat big enough?
+1 | Did she use to play for you when you were a child?
+2 | Is it in good condition?
+3 | Does anybody else in the family play the piano?
+3,q | What do your brothers and sisters say about it?
+4 | Does she hope that you'll learn?
+5 | How would you bring it to your home? By the stairs?
+c | You could take lessons. It's never too late to learn an instrument.
+c | Why don't you give it to a school? The children would be very happy.
+q | When does she move?
+q | Can she keep it in her new flat?
+0,c | A piano takes a lot of space. I don't know if you have a big living room.
+q,4 | How would she react if you said no?
+# holiday
+0 | Whose idea was it, and why?
+1 | What about your job? Can you be away for two weeks with no phone?
+2 | What will your mother say if you don't call her?
+3 | What will you do in the evening, without internet?
+4 | What would you do in case of an emergency?
+4 | If there is a problem, can you call somebody from the house?
+5 | Do you use your phone a lot?
+c | I think you should go, because it's a chance to rest and to be with your friends.
+c | You could make a deal with them: one phone for everybody, only for the emergencies.
+c | I couldn't do that! I need my phone to pay, to read the news, for everything.
+q | How will you find your way without a map?
+q | When do you leave?
+q | Would you prefer to stay at home?
+# birthday
+0 | What kind of person is she? Is she shy?
+0 | What makes you think she'd hate it?
+1 | How many people are invited?
+2 | What does she like doing at the weekend?
+3 | How did she celebrate her birthday last year?
+4 | When's the big day?
+5 | What do the others in the family think?
+5 | Did you discuss with your mother about this?
+c | You could make a small party with only the close family, and it will be perfect.
+c | You should ask her directly what she wants, even if it's not a surprise any more.
+q | Does she suspect something?
+q | Have you found a place already?
+q | Is she married? What does her husband think?

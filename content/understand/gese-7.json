@@ -1,0 +1,908 @@
+{
+ "exam": "gese-7",
+ "tasks": {
+  "dog": {
+   "replies": {
+    "dog-reply-1": [
+     "What are your working hours?",
+     "How long are you at work every day?",
+     "What time do you leave home and what time do you get back?",
+     "How long would the dog be on its own?",
+     "How many hours a day would it be alone?",
+     "Can you work from home some days?",
+     "Do you work full time?",
+     "Is there a day when you don't go to work?",
+     "It would be alone all day while you're at work.",
+     "When are you at home during the week?"
+    ],
+    "dog-reply-2": [
+     "Where do you live?",
+     "Do you live in a house or a flat?",
+     "How big is your home?",
+     "Have you got a garden?",
+     "Is there a park nearby where you could walk it?",
+     "Are you allowed to keep animals in your flat?",
+     "Which floor do you live on?",
+     "Is there enough room for a dog where you live?",
+     "Is there anywhere to take it for a walk?"
+    ],
+    "dog-reply-3": [
+     "What kind of dog are you thinking of?",
+     "Have you got a particular dog in mind?",
+     "Have you already met a dog that you like?",
+     "How old is the dog?",
+     "What's the dog called?",
+     "What breed is it?",
+     "What is the dog like? Is it calm?",
+     "Do you want a puppy or an older dog?",
+     "Would you prefer a small dog or a big one?",
+     "Tell me about the dog."
+    ],
+    "dog-reply-4": [
+     "Have you thought about how much it might cost?",
+     "Can you afford a dog?",
+     "How much does a dog cost each month?",
+     "What about the vet's bills?",
+     "Have you thought about the price of food and the vet?",
+     "Is it expensive to keep a dog?",
+     "Have you got enough money for it?",
+     "Have you planned a budget?",
+     "The vet could be very expensive.",
+     "Would you take out insurance for it?"
+    ],
+    "dog-reply-5": [
+     "Is there anyone who could help you?",
+     "Could a neighbour look after the dog?",
+     "Who could take it for a walk at lunchtime?",
+     "Do you know anybody who might look after it?",
+     "Have you got friends or family who live near you?",
+     "Who would take care of it when you're away?",
+     "Do you get on well with your neighbours?",
+     "Could you ask someone to walk the dog?",
+     "Maybe a friend or a neighbour could help you."
+    ],
+    "dog-reply-6": [
+     "Did you use to have a dog when you were younger?",
+     "Have you ever had a pet?",
+     "Have you had a dog before?",
+     "Did you have animals when you were a child?",
+     "Do you know how to look after a dog?",
+     "Have you got any experience with dogs?",
+     "Did your family have a dog?",
+     "Were there animals at home when you were little?"
+    ]
+   },
+   "question": [
+    "What would you do with the dog if you went on holiday?",
+    "Wouldn't a cat be easier for you?",
+    "Could you take the dog to work with you?",
+    "Why do you want a dog?",
+    "When would you get the dog?",
+    "What does your family think about it?",
+    "Does your landlord agree?",
+    "How did you hear about this rescue centre?",
+    "Are you sure you want to do this?"
+   ],
+   "comment": [
+    "You should think about it carefully before you decide.",
+    "I think it's a lovely idea.",
+    "You could pay a dog walker.",
+    "If I were you, I'd get a cat instead.",
+    "You could take it to a dog day centre.",
+    "I agree with you, it's a difficult decision.",
+    "I've got a dog myself, and it's a lot of work but it makes me happy.",
+    "You could look after someone else's dog first, to see if you like it."
+   ]
+  },
+  "retired": {
+   "replies": {
+    "retired-reply-1": [
+     "What did he use to do for a living?",
+     "What was his job?",
+     "What did he do before he retired?",
+     "Where did he work?",
+     "How long did he work there?",
+     "Did he enjoy his job?",
+     "Does he miss his work?",
+     "What kind of work did he do?",
+     "What was his profession?"
+    ],
+    "retired-reply-2": [
+     "Has he got any hobbies that he used to enjoy?",
+     "What did he use to do in his free time?",
+     "What are his interests?",
+     "Did he use to do any sport or play an instrument?",
+     "Is there something he used to love doing?",
+     "Is he interested in music or gardening?",
+     "What does he like doing?",
+     "What was he passionate about when he was younger?",
+     "Did he have a hobby in the past?"
+    ],
+    "retired-reply-3": [
+     "Does he see his old colleagues at all?",
+     "Has he got any friends?",
+     "Does he see his friends often?",
+     "Does he go out with people?",
+     "Is he lonely?",
+     "Does he spend time with other people?",
+     "Does he still meet the people he worked with?",
+     "Has he got friends who are retired too?",
+     "Maybe he misses the people."
+    ],
+    "retired-reply-4": [
+     "Is he fit enough to do some sport?",
+     "How is his health?",
+     "Is he in good health?",
+     "Can he walk a lot?",
+     "Is he ill, or has he got a health problem?",
+     "Is he still active?",
+     "Could he go for long walks?",
+     "Does he do any exercise?",
+     "Is he strong enough to do physical activities?"
+    ],
+    "retired-reply-5": [
+     "How does he feel about being retired?",
+     "What does he say about it?",
+     "Have you talked to him about it?",
+     "Does he say that he's bored?",
+     "Is he unhappy?",
+     "What does he think about the situation?",
+     "Does he realise that it's a problem?",
+     "Has he told you how he feels?",
+     "Do you think he's depressed?"
+    ],
+    "retired-reply-6": [
+     "What have you already suggested to him?",
+     "Have you tried to help him?",
+     "What have you tried so far?",
+     "Have you suggested any activities?",
+     "Has he joined a club?",
+     "Did you find something for him to do?",
+     "Have you already given him some ideas?",
+     "Has he tried anything new since he retired?"
+    ]
+   },
+   "question": [
+    "Does he live alone?",
+    "Has he got any grandchildren?",
+    "How old is he?",
+    "What does he watch on television?",
+    "Would he like to get a part-time job?",
+    "Does he like travelling?",
+    "Can he use a computer?",
+    "How often do you visit him?"
+   ],
+   "comment": [
+    "Why don't you ask him to help you with something?",
+    "You should encourage him to join a club.",
+    "Maybe he just needs time to get used to it.",
+    "If I were you, I'd invite him more often.",
+    "He could learn something new, like a language.",
+    "It must be a big change for him.",
+    "You could go for a walk with him every weekend.",
+    "He could take his trumpet out and play again."
+   ]
+  },
+  "loan": {
+   "replies": {
+    "loan-reply-1": [
+     "What does he need the money for?",
+     "What is he going to do with it?",
+     "Why does he want to borrow money?",
+     "What's it for?",
+     "Did he explain why he needs it?",
+     "Is it for something important?",
+     "Has he asked the bank?",
+     "Why doesn't he go to a bank?",
+     "What is his project?"
+    ],
+    "loan-reply-2": [
+     "How much does he want to borrow?",
+     "How much money is it?",
+     "Is it a lot of money?",
+     "How big is the loan?",
+     "Would you be in trouble if you didn't get it back?",
+     "Can you afford to lend it to him?",
+     "Do you need this money for something else?",
+     "Have you got enough savings?",
+     "What were you going to do with that money?"
+    ],
+    "loan-reply-3": [
+     "How long have you known each other?",
+     "How did you meet?",
+     "Is he a good friend?",
+     "Are you very close?",
+     "Has he ever helped you?",
+     "How important is this friendship for you?",
+     "Have you been friends for a long time?",
+     "Where do you know him from?",
+     "Would he do the same for you?"
+    ],
+    "loan-reply-4": [
+     "When would he be able to pay you back?",
+     "When will he give it back to you?",
+     "How long would the loan be for?",
+     "Has anything been put in writing?",
+     "Have you got a written agreement?",
+     "How will he pay you back?",
+     "Has he told you when he'll return the money?",
+     "Would he pay you back every month?",
+     "Did you sign a contract?",
+     "You'd better write everything down."
+    ],
+    "loan-reply-5": [
+     "Is he reliable?",
+     "Do you trust him?",
+     "Do you think he'd be good at it?",
+     "Is he good with money?",
+     "Can you count on him?",
+     "Do you think his business will work?",
+     "Has he got any experience?",
+     "Is he a serious person?",
+     "Do you believe he can do it?",
+     "What if his business fails?"
+    ],
+    "loan-reply-6": [
+     "What have you told him?",
+     "Have you given him an answer?",
+     "What did you say to him?",
+     "Does he know that you're not sure?",
+     "How did you react when he asked?",
+     "Is he waiting for your answer?",
+     "Have you said yes or no?",
+     "When do you have to decide?",
+     "Have you already talked to him about your doubts?"
+    ]
+   },
+   "question": [
+    "Has he ever borrowed money from you before?",
+    "How do you think he'd react if you said no?",
+    "Has he asked anybody else?",
+    "What does your family think?",
+    "Is he married?",
+    "Would you feel guilty if you refused?",
+    "What would happen to your friendship if he didn't pay?"
+   ],
+   "comment": [
+    "Couldn't you lend him a smaller amount?",
+    "You should only lend what you can afford to lose.",
+    "If I were you, I'd say no.",
+    "Money can destroy a friendship.",
+    "You could help him in another way, without money.",
+    "I once lent money to a friend and I never got it back.",
+    "You should be honest with him.",
+    "I think you should help him, because he's your friend.",
+    "He could try to find another bank."
+   ]
+  },
+  "remote": {
+   "replies": {
+    "remote-reply-1": [
+     "Have you got a room which you could use as an office?",
+     "Have you got a quiet place to work?",
+     "Have you got enough space at home?",
+     "Where will you work at home?",
+     "Have you got a desk?",
+     "Is your home big enough to work in?",
+     "Which room will you work in?",
+     "Is it comfortable to work at home?",
+     "Can you work at the kitchen table?"
+    ],
+    "remote-reply-2": [
+     "How long does it take you to get to work at the moment?",
+     "How far is the office from your home?",
+     "How do you travel to work?",
+     "Do you spend a lot of time on the train?",
+     "You'll save a lot of time, won't you?",
+     "Is your journey to work long?",
+     "How much time do you lose travelling?",
+     "You won't need to take the train any more.",
+     "What time do you have to leave home in the morning?"
+    ],
+    "remote-reply-3": [
+     "What would you miss most about the office?",
+     "Do you get on well with your colleagues?",
+     "How many people work with you?",
+     "Will you miss your colleagues?",
+     "What's your team like?",
+     "Do you eat lunch with your colleagues?",
+     "Are you friends with the people at work?",
+     "What's the atmosphere like in the office?",
+     "Don't you think you might feel lonely?"
+    ],
+    "remote-reply-4": [
+     "Will the company pay for the things you need?",
+     "What does the company offer?",
+     "Will they give you any equipment?",
+     "Will your company buy you a desk?",
+     "Who will pay for the heating and electricity?",
+     "Will they give you money for your internet?",
+     "Is the company going to help you?",
+     "Did your boss promise anything?",
+     "You ought to ask the company for a proper desk."
+    ],
+    "remote-reply-5": [
+     "When is the office going to be closed?",
+     "When does it start?",
+     "When will you begin working from home?",
+     "Is it soon?",
+     "How much time have you got to prepare?",
+     "What's the date of the change?",
+     "Has it already started?",
+     "How long before the office closes?"
+    ],
+    "remote-reply-6": [
+     "Do you live with anyone?",
+     "Is there anyone else at home during the day?",
+     "Have you got children?",
+     "Do you live alone?",
+     "Does your partner work from home as well?",
+     "Will there be other people in the house?",
+     "How many people live with you?",
+     "Will it be noisy at home?",
+     "What does your partner think about it?"
+    ]
+   },
+   "question": [
+    "How do you feel about working from home every day?",
+    "Why is the company closing the office?",
+    "What do your colleagues think about it?",
+    "Could you look for another job?",
+    "What kind of work do you do?",
+    "Will your salary change?",
+    "What worries you most about it?",
+    "Will your boss control what you do?"
+   ],
+   "comment": [
+    "Would it be possible to meet your team once a week?",
+    "You could suggest one lunch a week.",
+    "If I were you, I'd go for a walk every day.",
+    "On the other hand, there must be some advantages.",
+    "You should separate your work from your private life.",
+    "I work from home too, and I love it.",
+    "I agree with you, it's not good to be alone all day.",
+    "You might enjoy it more than you think."
+   ]
+  },
+  "reunion": {
+   "replies": {
+    "reunion-reply-1": [
+     "What did you use to do together when you were children?",
+     "Were you good friends at school?",
+     "Were you close when you were children?",
+     "What do you remember about her?",
+     "What was she like when she was little?",
+     "What games did you use to play?",
+     "How well did you know her?",
+     "What were you like as children?",
+     "Did you spend a lot of time together?"
+    ],
+    "reunion-reply-2": [
+     "Why did you lose touch with each other?",
+     "Why did you stop talking?",
+     "What happened between you?",
+     "When did you last see each other?",
+     "Did you have an argument?",
+     "Did she move away?",
+     "Why haven't you spoken for so long?",
+     "Did you write to each other?",
+     "How did your friendship end?"
+    ],
+    "reunion-reply-3": [
+     "What do you know about her life now?",
+     "What does she do now?",
+     "Is she married?",
+     "Has she got a family?",
+     "What's her job?",
+     "Where does she live now?",
+     "What has she done since then?",
+     "Has her life changed a lot?",
+     "Did you look at her profile?"
+    ],
+    "reunion-reply-4": [
+     "How did you feel when you got her message?",
+     "What did she say in her message?",
+     "What did she write?",
+     "Was her message friendly?",
+     "How did she contact you?",
+     "How did she find you?",
+     "Did she send you a photo?",
+     "Have you answered her message?",
+     "What did she tell you?"
+    ],
+    "reunion-reply-5": [
+     "What are you afraid might happen?",
+     "What's stopping you from saying yes?",
+     "Why don't you want to go?",
+     "What worries you?",
+     "Are you nervous about it?",
+     "Why are you hesitating?",
+     "Do you think it could be awkward?",
+     "Are you afraid that she's changed?",
+     "Do you want to see her again?"
+    ],
+    "reunion-reply-6": [
+     "When does she want to meet?",
+     "Where would you meet?",
+     "Has she suggested anything yet?",
+     "What does she want to do?",
+     "Has she suggested a date?",
+     "Is she coming to your town?",
+     "Would you go to a restaurant?",
+     "When is she free?",
+     "Would you rather meet her for a coffee than for a whole evening?",
+     "Does she live far away?"
+    ]
+   },
+   "question": [
+    "Why do you think she's contacted you now?",
+    "Do you think she wants something from you?",
+    "Would you know her if you saw her in the street?",
+    "Have you got any old photos?",
+    "What was the name of your school?",
+    "Has she contacted other people from your class?"
+   ],
+   "comment": [
+    "If I were you, I'd go.",
+    "You could just have a coffee, because it's shorter than a meal.",
+    "It might be a nice surprise.",
+    "You could look at old photos together.",
+    "I met an old friend again and it was wonderful.",
+    "People change a lot in twenty years.",
+    "She may be just as nervous as you are.",
+    "You could bring another friend with you."
+   ]
+  },
+  "music": {
+   "replies": {
+    "music-reply-1": [
+     "What time does he usually play?",
+     "When does he play?",
+     "How long does he play for?",
+     "Does he play every day?",
+     "Does he play at night?",
+     "How often does he practise?",
+     "Is it in the evening or at the weekend?",
+     "Does he start early in the morning?",
+     "How many hours does he play?"
+    ],
+    "music-reply-2": [
+     "Have you talked to his parents about it?",
+     "Have you said anything to the family?",
+     "Have you complained?",
+     "Do his parents know that you can hear it?",
+     "Have you told them that it bothers you?",
+     "Did you speak to him about it?",
+     "Have you tried to discuss it with them?",
+     "Why don't you tell them?",
+     "They may not realise how loud it is."
+    ],
+    "music-reply-3": [
+     "Is he good at it?",
+     "Does he play well?",
+     "Is he getting better?",
+     "How long has he been playing?",
+     "How long has this been going on?",
+     "When did he start playing the drums?",
+     "Is he a beginner?",
+     "Has he improved?",
+     "Is it real music, or just noise?",
+     "Has he got any talent?"
+    ],
+    "music-reply-4": [
+     "How well do you get on with the family?",
+     "What are the parents like?",
+     "Are they good neighbours?",
+     "Do you know them well?",
+     "What's your relationship with them like?",
+     "Are you friends with them?",
+     "Have you known them for a long time?",
+     "Have you had problems with them before?",
+     "Are they friendly?"
+    ],
+    "music-reply-5": [
+     "Do you live in a house or a flat?",
+     "Are the walls thin?",
+     "What kind of building is it?",
+     "Is the house old?",
+     "Can you hear other noises from next door?",
+     "Is his room next to yours?",
+     "Is there any insulation in the walls?",
+     "Why can you hear it so well?",
+     "Is your house joined to theirs?"
+    ],
+    "music-reply-6": [
+     "How does it affect you?",
+     "Do you work at home?",
+     "Why do you need quiet?",
+     "What do you do in the evening?",
+     "Does it stop you from working?",
+     "Does it wake you up?",
+     "Can't you concentrate?",
+     "Does it give you a headache?",
+     "What's your job?",
+     "Do you need to rest when you come home?"
+    ]
+   },
+   "question": [
+    "Did you use to play an instrument yourself?",
+    "Is there another room that he could play in?",
+    "Do the other neighbours hear it too?",
+    "Is it legal to make so much noise?",
+    "What kind of music does he play?",
+    "Do you like music?"
+   ],
+   "comment": [
+    "Couldn't you agree on certain days with them?",
+    "You could invite them for a drink and explain it calmly.",
+    "He could use drums which you play with headphones.",
+    "I think it's good for him to have a hobby.",
+    "If I were you, I'd be patient.",
+    "They could put something on the walls.",
+    "You could go out when he plays.",
+    "I had the same problem with my neighbour.",
+    "He should play in a garage or in a music school."
+   ]
+  },
+  "move": {
+   "replies": {
+    "move-reply-1": [
+     "What sort of work needs to be done?",
+     "What kind of work does it need?",
+     "What condition is the house in?",
+     "Is the roof in good condition?",
+     "Does it need a lot of repairs?",
+     "How old is the house?",
+     "Has it got a modern kitchen?",
+     "What do you have to repair?",
+     "Is there heating and a bathroom?",
+     "Could you live in it now?"
+    ],
+    "move-reply-2": [
+     "How far is it from your job?",
+     "How far is it from town?",
+     "Where is the house?",
+     "How long does it take to get there?",
+     "Isn't there any public transport?",
+     "Is there a bus or a train?",
+     "How would you get to work?",
+     "Is it a long way from here?",
+     "Is there a station near the house?"
+    ],
+    "move-reply-3": [
+     "What does your partner like so much about it?",
+     "Why does your partner love it?",
+     "What's so special about this house?",
+     "Is there a garden?",
+     "What did your partner fall in love with?",
+     "Why does he want to live there?",
+     "Why does she want to move?",
+     "What's beautiful about it?",
+     "Is there a nice view?"
+    ],
+    "move-reply-4": [
+     "How do you feel about it?",
+     "How would you get around if you moved there?",
+     "What are you worried about?",
+     "You don't sound very sure.",
+     "Can you drive?",
+     "Have you got a car?",
+     "What bothers you about it?",
+     "Don't you like the idea?",
+     "What would be difficult for you?",
+     "Do you want to live in the country?"
+    ],
+    "move-reply-5": [
+     "Are there any shops nearby?",
+     "What's the village like?",
+     "Is there a school?",
+     "Is there anything to do there?",
+     "Is there a shop in the village?",
+     "How many people live in the village?",
+     "Are there any restaurants or cafés?",
+     "Is there a doctor in the village?",
+     "Where would you buy food?"
+    ],
+    "move-reply-6": [
+     "How much is it?",
+     "How much does the house cost?",
+     "Is it expensive?",
+     "Can you afford it?",
+     "What's the price?",
+     "Would you have to sell your flat?",
+     "How much would the repairs cost?",
+     "Have you got enough money to pay for the work?",
+     "Is it a good price?"
+    ]
+   },
+   "question": [
+    "Have you visited the house in bad weather?",
+    "What would you miss most about living in town?",
+    "Have you seen any other houses?",
+    "When do you have to decide?",
+    "Why is it for sale?",
+    "Who lived there before?",
+    "What do your children think?",
+    "Could you work from there?"
+   ],
+   "comment": [
+    "Would it be possible to rent something in the area first?",
+    "You ought to try it first.",
+    "If I were you, I'd learn to drive.",
+    "You could look for a house near a station.",
+    "I'd love to live in the country.",
+    "It's quieter and healthier than the town.",
+    "You could use it as a holiday home.",
+    "You should ask an expert to look at it.",
+    "You might get bored in the countryside.",
+    "You should talk about it together before you decide.",
+    "I agree with you, it's a big decision."
+   ]
+  },
+  "piano": {
+   "replies": {
+    "piano-reply-1": [
+     "Have you got enough space for it?",
+     "Have you got enough room for it?",
+     "Where would you put it?",
+     "Is your home big enough for a piano?",
+     "How big is your flat?",
+     "Would it fit in your living room?",
+     "Do you live in a house or a flat?",
+     "Do you have a place for it?",
+     "A piano takes up a lot of room."
+    ],
+    "piano-reply-2": [
+     "Did you use to listen to her when she played?",
+     "Did she use to play a lot?",
+     "Did she play well?",
+     "Why does it mean so much to her?",
+     "When did she use to play it?",
+     "What are your memories of it?",
+     "Does she still play?",
+     "Did she play for the family?",
+     "What music did she use to play?",
+     "It must be full of memories."
+    ],
+    "piano-reply-3": [
+     "What condition is it in?",
+     "Is it a good piano?",
+     "Does it still work?",
+     "Does it sound good?",
+     "Is it in tune?",
+     "Is it very old?",
+     "Does it need repairing?",
+     "Is it worth a lot of money?",
+     "When was it last tuned?"
+    ],
+    "piano-reply-4": [
+     "Is there anyone else in the family who plays?",
+     "Could somebody else in the family take it?",
+     "Does anybody else want it?",
+     "Have you got brothers or sisters who could take it?",
+     "Are there any musicians in your family?",
+     "Why doesn't she give it to someone else?",
+     "Have you asked your cousins?",
+     "Is there anyone who would use it?"
+    ],
+    "piano-reply-5": [
+     "Does she want you to learn?",
+     "What does she expect from you?",
+     "Does she want you to play it?",
+     "Why did she choose you?",
+     "Why does she want you to have it?",
+     "What does she hope you'll do with it?",
+     "Has she asked you to take lessons?",
+     "Would she be disappointed if you didn't play?"
+    ],
+    "piano-reply-6": [
+     "How would you get it to your home?",
+     "How will you move it?",
+     "Isn't it very heavy?",
+     "Who's going to carry it?",
+     "Would it be difficult to move?",
+     "How much would it cost to move it?",
+     "Do you need a special company to move it?",
+     "Which floor does she live on?",
+     "Is there a lift?"
+    ]
+   },
+   "question": [
+    "Would you be interested in learning to play?",
+    "How long has she had the piano?",
+    "How would she feel if you gave it to a school?",
+    "When is she moving?",
+    "Can't she take it with her?",
+    "What did you tell her?",
+    "Do you like music?",
+    "Would your neighbours complain?",
+    "Do you really want it?"
+   ],
+   "comment": [
+    "You could give it to a school or a community centre.",
+    "Why not take a few lessons?",
+    "You should be honest with her.",
+    "You could lend it to somebody who plays.",
+    "You might surprise yourself and enjoy it.",
+    "It's a beautiful present.",
+    "I started to learn an instrument as an adult.",
+    "You could take a photo of it for her.",
+    "You should ask her what matters most."
+   ]
+  },
+  "holiday": {
+   "replies": {
+    "holiday-reply-1": [
+     "Why do they want to do it without phones?",
+     "Whose idea was it?",
+     "Why do they want you to leave your phones at home?",
+     "What's the reason for it?",
+     "Why don't they want any phones?",
+     "Where does this idea come from?",
+     "What do your friends do for a living?",
+     "Are they tired of screens?"
+    ],
+    "holiday-reply-2": [
+     "Is it a problem for your work?",
+     "Is there anyone who could answer your customers for you?",
+     "What's your job?",
+     "Do you need your phone for work?",
+     "Can you stop working for two weeks?",
+     "Will your boss or your customers need you?",
+     "What will happen with your business?",
+     "Do you have to answer emails when you're on holiday?"
+    ],
+    "holiday-reply-3": [
+     "Will your family worry about you?",
+     "Does your family need to contact you?",
+     "How will your parents know you're all right?",
+     "Who will you miss talking to?",
+     "Do you call your family every day?",
+     "Have you got children?",
+     "What does your family think about it?",
+     "How will you keep in touch with your family?"
+    ],
+    "holiday-reply-4": [
+     "What would you do all day?",
+     "What would you enjoy most about it?",
+     "What can you do on the island?",
+     "What activities are there?",
+     "How will you spend your time?",
+     "Won't you get bored?",
+     "What are your plans for the holiday?",
+     "Is there a television?",
+     "Can you swim there?"
+    ],
+    "holiday-reply-5": [
+     "Is there a phone there that you could use in an emergency?",
+     "What would you do if there was an emergency?",
+     "What if someone is ill?",
+     "What happens if you have an accident?",
+     "Is there a telephone on the island?",
+     "How could people reach you if something happened?",
+     "Is it safe without a phone?",
+     "Is there a doctor there?",
+     "It could be dangerous."
+    ],
+    "holiday-reply-6": [
+     "How much time do you normally spend on your phone?",
+     "How often do you use your phone?",
+     "Do you use your phone too much?",
+     "Could you live without your phone?",
+     "Are you always on your phone?",
+     "Do you look at your phone in bed?",
+     "Is it difficult for you to stop using it?",
+     "What do you use your phone for?"
+    ]
+   },
+   "question": [
+    "How will you get there?",
+    "When are you going?",
+    "How long have you known these friends?",
+    "Have you been there before?",
+    "Have you ever tried to live without a phone?",
+    "Do you want to go?",
+    "What will happen if someone brings a phone?",
+    "How much does the trip cost?"
+   ],
+   "comment": [
+    "Couldn't you all share one phone and use it for ten minutes a day?",
+    "You could take an old phone with no internet.",
+    "You could give the number to your family.",
+    "I think it would do you good.",
+    "If I were you, I'd go.",
+    "You should tell them that you need it for work.",
+    "I don't agree that everybody has to follow the same rule.",
+    "I couldn't live without my phone.",
+    "You'll be able to relax and talk to each other.",
+    "You could read and sleep more."
+   ]
+  },
+  "birthday": {
+   "replies": {
+    "birthday-reply-1": [
+     "What makes you think she wouldn't like it?",
+     "What's your sister like?",
+     "Is she shy?",
+     "Why would she hate it?",
+     "Doesn't she like parties?",
+     "What's her personality?",
+     "Does she like surprises?",
+     "Is she a sociable person?",
+     "How would she react?"
+    ],
+    "birthday-reply-2": [
+     "How many people have been invited?",
+     "Who's going to be there?",
+     "How many guests are there?",
+     "Who have you invited?",
+     "Does she know all the guests?",
+     "Will it be a big party?",
+     "Are you inviting her friends?",
+     "Have the invitations been sent?",
+     "How many people are we talking about?"
+    ],
+    "birthday-reply-3": [
+     "What sort of things does she enjoy?",
+     "What does she like?",
+     "What are her interests?",
+     "What would make her happy?",
+     "Has she got any hobbies?",
+     "What does she do in her free time?",
+     "What's her favourite food?",
+     "What does she really enjoy doing?"
+    ],
+    "birthday-reply-4": [
+     "What did she do for her last birthday?",
+     "How did she celebrate last year?",
+     "What do you usually do for her birthday?",
+     "What was her best birthday?",
+     "Did she have a party last year?",
+     "How does she normally celebrate?",
+     "Has she ever had a big party before?"
+    ],
+    "birthday-reply-5": [
+     "When is the party going to be?",
+     "When's her birthday?",
+     "What day is it?",
+     "How long have you got to organise it?",
+     "Is it soon?",
+     "Is it at the weekend?",
+     "What's the date?",
+     "Have you got enough time to prepare it?"
+    ],
+    "birthday-reply-6": [
+     "Have you told your mother how you feel?",
+     "What does the rest of the family think?",
+     "Does your family agree with you?",
+     "Whose idea was the party?",
+     "What does your brother say?",
+     "Have you talked to your parents about it?",
+     "Is everyone in the family happy about it?",
+     "Do you think your mother would change her mind?",
+     "Does anybody agree with you?"
+    ]
+   },
+   "question": [
+    "What present will you give her?",
+    "What does her husband think?",
+    "Has she got any children?",
+    "Does she know about it?",
+    "Who's paying for it?",
+    "Why did they ask you to organise it?",
+    "What will you eat?",
+    "Will there be music?"
+   ],
+   "comment": [
+    "Why don't you ask her best friend for advice?",
+    "You could organise a walk and a picnic.",
+    "If I were you, I'd tell her.",
+    "You should invite fewer people.",
+    "It might still be a surprise, but a quiet one.",
+    "You should respect what she wants.",
+    "Maybe she'll enjoy it in the end.",
+    "You two should talk to your mother together."
+   ]
+  }
+ }
+}
