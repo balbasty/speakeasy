@@ -10,7 +10,7 @@ import type { Role } from './models.ts';
 import { asksAgain, asksBack, sentences } from './text.ts';
 
 export interface Model extends Loadable { hear(audio: Int16Array<ArrayBuffer>): Promise<string>; vectors(texts: string[]): Promise<Float32Array[]> }
-export type Models = (role: Role, onProgress: (done: number | 'starting') => void) => Model;
+export type Models = (roles: Role[], onProgress: (done: number | 'starting') => void) => Model;
 /** What the content file holds: the examples of each task, by its id. */
 export interface ExampleFile { exam: string; tasks: Record<string, Examples> }
 
@@ -22,26 +22,27 @@ export interface Turn { heard: string; understood: Understood; line: Line | null
 export interface Reply { heard: string; again: boolean; askedBack: boolean; next: Line[] }
 
 /**
- * Understands spoken turns on the device. On a phone there is one model in memory at a time, so each turn swaps them.
+ * Understands spoken turns on the device, with two small models. `together` keeps both in one worker on one engine, which takes hardly
+ * more memory than the speech model alone. Otherwise only one is in memory at a time, and each turn has to swap them, which is slow.
  * Every method rejects if a model cannot run; the app then simply lets the learner tap, as it does without this.
  */
 export class Understanding {
-  private readonly pool: ModelPool<Role, Model>;
+  private readonly pool = new ModelPool<string, Model>(() => 1);
   private work: Promise<unknown> = Promise.resolve();
   private readonly choosers = new Map<string, Chooser>();
   private progress: (share: number) => void = () => {};
 
-  constructor(private readonly start: Models, private readonly examples: ExampleFile, atOnce: () => 1 | 2, private readonly random: Chance = Math.random) { this.pool = new ModelPool(atOnce); }
+  constructor(private readonly start: Models, private readonly examples: ExampleFile, private readonly together: boolean, private readonly random: Chance = Math.random) {}
 
   /** Downloads both models if they are not on the device yet, tries them, and leaves the speech model ready. `onProgress` gets a share from 0 to 1. */
   prepare(onProgress: (share: number) => void = () => {}): Promise<void> {
     return this.inTurn(async () => {
       this.progress = onProgress;
-      try { await this.model('match'); await this.model('hear'); onProgress(1); } finally { this.progress = () => {}; }
+      try { await this.use('match', async () => {}); await this.use('hear', async () => {}); onProgress(1); } finally { this.progress = () => {}; }
     });
   }
   /** Gets the speech model ready early, for example while the examiner speaks. It waits for a turn that is being understood. */
-  warm(): void { this.inTurn(() => this.model('hear')).catch(() => {}); }
+  warm(): void { this.inTurn(() => this.use('hear', async () => {})).catch(() => {}); }
   /** Frees all memory and ends what is going on. Later calls load the models again from the device. */
   stop(): Promise<void> { return this.pool.stopAll(); }
 
@@ -69,8 +70,7 @@ export class Understanding {
     const all = new Int16Array(recording.reduce((n, p) => n + p.length, 0));
     let at = 0;
     for (const p of recording) { all.set(p, at); at += p.length; }
-    await this.model('hear');
-    return this.pool.use('hear', m => m.hear(all));
+    return this.use('hear', m => m.hear(all));
   }
   private async choose(task: Task, heard: string, said: readonly string[]): Promise<Understood> {
     const examples = this.examples.tasks[task.id];
@@ -80,14 +80,15 @@ export class Understanding {
     if (!chooser) this.choosers.set(task.id, chooser = new Chooser(task, examples, vectors));
     return chooser.understand(heard, vectors, said);
   }
-  private model(role: Role): Promise<Model> {
-    const total = sizeOf('match') + sizeOf('hear'), before = role === 'hear' ? sizeOf('match') : 0;
-    return this.pool.request(role, [() => this.start(role, done => { if (done !== 'starting') this.progress((before + done) / total); })]);
+  /** Works with a model, after loading it if it is not in memory. */
+  private async use<T>(role: Role, work: (model: Model) => Promise<T>): Promise<T> {
+    const roles: Role[] = this.together ? ['hear', 'match'] : [role], id = roles.join(), total = sizeOf('match') + sizeOf('hear'), before = id === 'hear' ? sizeOf('match') : 0;
+    await this.pool.request(id, [() => this.start(roles, done => { if (done !== 'starting') this.progress((before + done) / total); })]);
+    return this.pool.use(id, work);
   }
   private async read(texts: string[]): Promise<Vectors> {
     const wanted = [...new Set(texts)];
-    await this.model('match');
-    const found = await this.pool.use('match', m => m.vectors(wanted)), known = new Map(wanted.map((t, i) => [t, found[i]!]));
+    const found = await this.use('match', m => m.vectors(wanted)), known = new Map(wanted.map((t, i) => [t, found[i]!]));
     return text => known.get(text)!;
   }
   /** One piece of work at a time, so that getting one model ready never stops the other while it is needed. */

@@ -88,20 +88,21 @@ describe('cutting a long recording', () => {
 
 describe('the engine', () => {
   /** Pretend models: the recording holds the number of a text. */
-  function setup(atOnce: 1 | 2 = 1, texts: string[] = []) {
+  function setup(together = false, texts: string[] = []) {
     const log: string[] = [];
     let alive = 0, most = 0;
-    const start = (role: Role, onProgress: (n: number | 'starting') => void): Model => {
+    const start = (roles: Role[], onProgress: (n: number | 'starting') => void): Model => {
+      const role = roles.join('+');
       log.push(`start ${role}`); most = Math.max(most, ++alive);
       onProgress(1000);
       let ended = false;
       return { ready: Promise.resolve(), stop: async () => { if (!ended) { ended = true; alive--; log.push(`stop ${role}`); } }, hear: async a => texts[a[0]!]!, vectors: async xs => { log.push(`read ${xs.length}`); return xs.map(vector); } };
     };
-    return { log, most: () => most, u: new Understanding(start, file, () => atOnce, () => 0) };
+    return { log, most: () => most, u: new Understanding(start, file, together, () => 0) };
   }
   const recording = (n: number) => [Int16Array.of(n), Int16Array.of(0, 0)];
   it('hears a turn, chooses the reply, and swaps the two models', async () => {
-    const { u, log, most } = setup(1, ['How long would the dog be on its own?', '', 'Can you repeat, please?']);
+    const { u, log, most } = setup(false, ['How long would the dog be on its own?', '', 'Can you repeat, please?']);
     expect(await u.turn(dog, recording(0), [])).toMatchObject({ heard: 'How long would the dog be on its own?', understood: { kind: 'reply', about: 'your working hours' }, line: { id: 'dog-reply-1' } });
     expect(log).toEqual(['start hear', 'stop hear', 'start match', `read ${textsOf(examples).length}`]);
     u.warm();
@@ -111,12 +112,12 @@ describe('the engine', () => {
     expect((await u.turn(dog, recording(2), [])).line).toBe(dog.prompt);
     expect(most()).toBe(1);
   });
-  it('keeps both models where there is room', async () => {
-    const { u, log } = setup(2, ['Have you got a garden?']);
+  it('can keep both models in one worker', async () => {
+    const { u, log } = setup(true, ['Have you got a garden?']);
     await u.prepare(); await u.turn(dog, recording(0), []); await u.turn(dog, recording(0), []);
-    expect(log.filter(l => l.startsWith('st'))).toEqual(['start match', 'start hear']);
+    expect(log.filter(l => l.startsWith('st'))).toEqual(['start hear+match']);
     await u.stop();
-    expect(log.slice(-2).sort()).toEqual(['stop hear', 'stop match']);
+    expect(log.at(-1)).toBe('stop hear+match');
   });
   it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
   it('understands an answer in the conversation', async () => {
@@ -127,7 +128,7 @@ describe('the engine', () => {
   });
   it('fails, and works again, when a model cannot start', async () => {
     let broken = true;
-    const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, () => 1);
+    const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, true);
     await expect(u.turn(dog, 'Have you got a garden?', [])).rejects.toThrow('no memory');
     broken = false;
     expect((await u.turn(dog, 'Have you got a garden?', [])).line).not.toBeUndefined();

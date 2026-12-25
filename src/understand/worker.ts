@@ -1,9 +1,9 @@
-/** Runs one of the two models. Each has its own worker, so stopping the worker gives back all of its memory. */
+/** Runs one of the two models, or both on one engine. Stopping the worker gives back all of its memory. */
 import { RATE } from '../audio.ts';
 import { modelFiles } from '../files.ts';
 import { library } from '../library.ts';
 import type { Files } from '../library.ts';
-import { CACHE, partPath, SOURCES } from './models.ts';
+import { CACHE, partPath, sizeOf, SOURCES } from './models.ts';
 import type { Role } from './models.ts';
 import { pieces } from './pieces.ts';
 
@@ -40,22 +40,29 @@ async function match(site: string, files: Files): Promise<Run> {
   };
 }
 
-let run: Run | undefined;
-addEventListener('message', async ({ data }: MessageEvent<{ type: 'load'; role: Role; site: string } | ({ type: 'run'; id: number } & Work)>) => {
+const START = { hear, match };
+/** The first run is slower, so it counts as loading. */
+const FIRST: Record<Role, () => Work> = { hear: () => ({ audio: new Int16Array(RATE).map((_, i) => Math.sin(i / 10) * 3000) }), match: () => ({ texts: ['Hello.'] }) };
+const runs: Partial<Record<Role, Run>> = {};
+addEventListener('message', async ({ data }: MessageEvent<{ type: 'load'; roles: Role[]; site: string } | ({ type: 'run'; id: number } & Work)>) => {
   try {
     const begun = performance.now();
     if (data.type === 'load') {
-      const { role, site } = data;
-      let shown = 0;
-      const { files, downloaded } = await modelFiles(SOURCES[role], SOURCES[role].files, done => { if (done - shown > 5e5) { shown = done; postMessage({ type: 'progress', done }); } }, { cache: CACHE, partUrl: hash => site + partPath(hash) });
-      postMessage({ type: 'starting' });
-      const starting = performance.now();
-      run = await (role === 'hear' ? hear : match)(site, files);
-      files.clear();
-      await run(role === 'hear' ? { audio: new Int16Array(RATE).map((_, i) => Math.sin(i / 10) * 3000) } : { texts: ['Hello.'] }); // the first run is slower, so it counts as loading
-      postMessage({ type: 'ready', loadMs: performance.now() - begun, startMs: performance.now() - starting, downloaded });
+      const { roles, site } = data;
+      let shown = 0, before = 0, downloaded = 0, startMs = 0;
+      for (const role of roles) { // one after the other, so that the files of only one are in memory
+        const model = await modelFiles(SOURCES[role], SOURCES[role].files, done => { if (before + done - shown > 5e5) { shown = before + done; postMessage({ type: 'progress', done: shown }); } }, { cache: CACHE, partUrl: hash => site + partPath(hash) });
+        before += sizeOf(role); downloaded += model.downloaded;
+        if (role === roles.at(-1)) postMessage({ type: 'starting' });
+        const starting = performance.now();
+        runs[role] = await START[role](site, model.files);
+        model.files.clear();
+        await runs[role](FIRST[role]());
+        startMs += performance.now() - starting;
+      }
+      postMessage({ type: 'ready', loadMs: performance.now() - begun, startMs, downloaded });
     } else {
-      const answer = await run!(data);
+      const answer = await runs['audio' in data ? 'hear' : 'match']!(data);
       postMessage({ type: 'answer', id: data.id, ms: performance.now() - begun, answer });
     }
   } catch (e) {
