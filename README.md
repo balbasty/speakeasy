@@ -19,10 +19,10 @@ npm run preview    # serves dist/
 
 ## Publish
 
-Cloudflare builds and publishes each push to `main`. Its settings are in `wrangler.jsonc`, and these are entered in its dashboard:
+Cloudflare Pages builds and publishes each push to `main`. These settings are entered in its dashboard:
 
 - **Build command:** `npm run typecheck && npm test && npm run build`
-- **Deploy command:** `npx wrangler deploy`
+- **Build output directory:** `dist`
 
 The build writes `dist/_headers`, which Cloudflare reads. It adds security headers and lets the models use several processor cores.
 
