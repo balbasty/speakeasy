@@ -14,10 +14,11 @@ export const asksAgain = (text: string): boolean => { const s = sentences(text);
 
 const FILLER = /\b(?:you know(?: what i mean)?|you see|do you (?:see|know) what i mean|can you imagine|how (?:do|would|can) you (?:say|call|spell)\b.*|do you understand(?: me)?|if you (?:like|want|prefer|can)|as you (?:know|can see))\b/gi;
 const BACK = new RegExp(String.raw`(?:\b(?:and|what about|how about|or) you\b|\b${YOU}\b|\b(?:the same|like (?:this|that)|here|in (?:england|britain|the uk))\b)`, 'i');
+/** The same at the end of words that came without full stops, as they do from a noisy recording. */
+const BACK_LATE = /\b(?:(?:and|but|what about|how about) you(?: (?:what|which|where|when|how|who|do|did|would|are|is|have)\b.{0,60})?|(?:(?:what|which|where|when|how|who)(?: (?!i |he |she |it |we |they |you )[a-z']+){0,3} )?(?:do|don't|did|would|have|are|were|can|could|will) you(?: [a-z']+){1,12}|(?:is it|was it|is there|are there|does it)(?: [a-z']+){0,6} (?:here|too|(?:for|in|with|near|of) (?:you|your|england|britain|the uk)(?: [a-z']+){0,6}))$/i;
 /** After answering, the learner asks the examiner's own opinion: “And you?”, “Is it the same here?” */
 export function asksBack(text: string): boolean {
-  return sentences(text).slice(-3).some(raw => {
-    const s = raw.replace(FILLER, '').trim();
-    return (isQuestion(s) && BACK.test(s)) || /^(?:and |but |so )*(?:what about|how about|and) you(?: then| yourself)?\b/i.test(s) || /[,;] (?:and|what about|how about) you[.?!]*$/i.test(s);
-  });
+  const all = sentences(text).map(s => s.replace(FILLER, '').trim()), last = all.at(-1) ?? '';
+  return all.slice(-3).some(s => (isQuestion(s) && BACK.test(s)) || /^(?:and |but |so )*(?:what about|how about|and) you(?: then| yourself)?\b/i.test(s) || /[,;] (?:and|what about|how about) you[.?!]*$/i.test(s))
+    || (last.split(' ').length > 6 && BACK_LATE.test(last.replace(/[.?!,;]+/g, '').replace(/ +/g, ' ').trim()));
 }
