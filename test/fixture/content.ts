@@ -1,0 +1,30 @@
+import type { AreaId, Exam, Line, Model } from '../../src/app/lib/types.ts';
+import { AREAS } from '../../src/app/lib/types.ts';
+
+/** Obviously invented content for tests. It is never part of the real app. */
+const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
+const times = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i + 1));
+const phrases = (p: string) => times(3, i => ({ text: `Fake ${p} phrase ${i}`, use: `Fake use ${i}` }));
+const checklist = (p: string) => times(4, i => `Fake ${p} check ${i}`);
+const model = (p: string): Model => ({ text: `Fake model answer for ${p}.`, notes: [`Fake note about ${p}`] });
+
+export const fixture = (): Exam => ({
+  id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello')], closing: [line('bye')],
+  topic: { ideas: times(2, i => ({ title: `Fake idea ${i}`, points: times(4, j => `fake point ${i}.${j}`) })), interruptions: times(3, i => line(`stop-${i}`)), model: { title: 'Fake topic', ...model('the topic') }, phrases: phrases('topic'), checklist: checklist('topic') },
+  interactive: {
+    tasks: times(2, t => ({
+      id: `task-${t}`, title: `Fake situation ${t}`, functions: ['advice', 'elicit'], prompt: { id: `task-${t}-prompt`, text: `Fake prompt ${t}. I am a test and I need more words.` },
+      replies: times(5, i => ({ about: `fake thing ${i}`, line: line(`task-${t}-reply-${i}`) })), other: times(2, i => line(`task-${t}-other-${i}`)), questions: times(6, i => `Fake question ${i}?`),
+      model: times(8, i => ({ who: i % 2 ? 'you' : 'examiner', text: `Fake turn ${i}.` })),
+    })),
+    phrases: phrases('interactive'), checklist: checklist('interactive'),
+  },
+  conversation: {
+    areas: AREAS.map((id: AreaId) => ({
+      id, title: `Fake area ${id}`, words: times(10, i => ({ word: `fakeword${i}`, meaning: `fake meaning ${i}` })),
+      questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: ['agree'], model: model(`${id} ${i}`) })),
+    })),
+    phrases: phrases('conversation'), checklist: checklist('conversation'),
+  },
+});
+export default [fixture()];

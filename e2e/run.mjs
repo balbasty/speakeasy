@@ -1,0 +1,168 @@
+// Runs the built site in a browser. Usage: npm run test:e2e [-- --shots <folder>] [--size phone|tablet|laptop] [--only <part of a name>] [--dist <build made with --mode fixture>]
+import assert from 'node:assert/strict';
+import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { launch, layoutFaults, option, serve } from './serve.mjs';
+
+const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
+const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
+const problems = [], outside = [], done = [];
+const only = option('--only');
+const step = async (name, run) => { if (only && !name.includes(only)) return; const t = Date.now(); try { await run(); } catch (e) { console.error(`FAILED ${name}`, problems, outside); throw e; } assert.deepEqual(problems, [], name); assert.deepEqual(outside, [], name); done.push(name); console.log(`ok ${name} (${Date.now() - t} ms)`); };
+
+/** Notes every policy violation, microphone and audio context of a page. */
+const watch = () => {
+  window.mics = []; window.contexts = [];
+  document.addEventListener('securitypolicyviolation', e => console.error(`POLICY ${e.violatedDirective} ${e.blockedURI}`));
+  const media = navigator.mediaDevices, ask = media.getUserMedia.bind(media), Real = window.AudioContext;
+  media.getUserMedia = async c => { const s = await ask(c); window.mics.push(...s.getTracks()); return s; };
+  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } };
+};
+async function open(options = {}, quiet = /(?!)/) {
+  const context = await browser.newContext({ acceptDownloads: true, ...options });
+  await context.addInitScript(watch);
+  context.on('request', r => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
+  const page = await context.newPage();
+  page.on('pageerror', e => problems.push(String(e)));
+  page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !quiet.test(`${m.text()} ${m.location().url}`)) problems.push(`${m.text()} ${m.location().url}`); });
+  const tap = name => page.getByRole('button', { name, exact: true }).click();
+  const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); };
+  const state = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
+  const micOff = async () => { await page.waitForFunction(() => window.contexts.every(c => c.state === 'closed')); assert.ok(await page.evaluate(() => window.mics.every(t => t.readyState === 'ended')), 'microphone off'); };
+  const hide = hidden => page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
+  return { context, page, tap, at, state, micOff, hide, says: t => page.getByRole('heading', { name: t }).waitFor() };
+}
+// The made-up content leaves some sounds out on purpose. The browser notes each as a 404.
+const NO_SOUND = /404.*audio\/gese-7\/(stop-2|task-2-prompt|\w+-1-back)\.mp3/;
+
+for (const [size, width, height] of SIZES) {
+  const viewport = { width, height }, phone = size === 'phone';
+  const fits = async (page, name, long = false) => {
+    assert.deepEqual(await layoutFaults(page), [], `${size} ${name}`);
+    if (!shots) return;
+    mkdirSync(shots, { recursive: true });
+    for (const t of ['light', 'dark']) { await page.evaluate(x => { document.documentElement.dataset.theme = x; }, t); await page.waitForTimeout(200); await page.screenshot({ path: `${shots}/${name}-${size}-${t}.png`, fullPage: long }); }
+  };
+  const speak = async (p, ms = 2600) => { await p.tap('Start speaking'); await p.says('Speak now. We are recording.'); await p.page.waitForTimeout(ms); };
+
+  await step(`${size}: pages`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND);
+    for (const r of ['home', 'exam', 'practise', 'my-topic', 'progress', 'settings', 'privacy', 'practise/topic', 'practise/interactive', 'practise/conversation', 'nothing', 'practise/nothing', 'constructor']) { await p.at(r); await fits(p.page, r.replace('/', '-'), true); }
+    await p.page.getByText('Page not found').first().waitFor();
+    for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); for (const r of ['home', 'settings', 'practise/interactive', 'progress', 'my-topic']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `${size} ${r} ${t}`); } }
+    if (phone) { await p.page.setViewportSize({ width: 360, height: 640 }); for (const r of ['home', 'settings', 'exam', 'practise/conversation']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `360 ${r}`); } }
+    await p.at('settings'); await p.tap('Dark'); await p.page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'); await p.page.reload(); assert.equal(await p.page.evaluate(() => document.documentElement.dataset.theme), 'dark');
+    await p.context.close();
+  });
+
+  await step(`${size}: topic, with a microphone`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, tap } = p;
+    await p.at('home'); await page.getByRole('link', { name: 'Choose my topic' }).click(); await p.says('My topic');
+    await page.getByLabel('Topic', { exact: true }).fill('My old school'); await page.getByText('This may belong to “Education”').waitFor(); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees');
+    await page.getByLabel('Point 1', { exact: true }).fill('I started to keep bees when I was twelve years old with my grandfather'); await page.getByText('This looks like a full sentence').waitFor(); await fits(page, 'my-topic-hints', true);
+    await page.getByLabel('Point 1', { exact: true }).fill('first hive, age 12'); await page.getByLabel('Point 1', { exact: true }).press('Enter'); await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Point 2'); await page.keyboard.type('honey');
+    assert.deepEqual((await p.state()).topic.points, ['first hive, age 12', 'honey']); await page.reload(); assert.equal(await page.getByLabel('Point 2', { exact: true }).inputValue(), 'honey');
+    await page.getByRole('link', { name: 'Practise my topic' }).click(); assert.ok(await page.getByLabel(/Keeping bees/).isChecked()); assert.equal(await page.evaluate(() => window.mics.length), 0, 'nothing is recorded before a tap');
+    await tap('Start and record'); await p.says('Talk about your topic'); await page.getByText('first hive, age 12').waitFor(); assert.equal(await page.evaluate(() => window.mics.length), 0); await fits(page, 'topic-ready');
+    await speak(p); assert.ok(await page.locator('meter').evaluate(m => m.isConnected)); await fits(page, 'topic-speaking'); assert.ok(await page.evaluate(() => window.mics.at(-1).readyState === 'live'));
+    await tap('Stop for a question'); await p.says('Talk about your topic'); await p.micOff(); await page.locator('.examiner').waitFor();
+    // One line has no sound: its words are shown instead. The others hide theirs until asked.
+    for (let i = 0; i < 3; i++) { await speak(p, 1500); await tap('Stop for a question'); await p.says('Talk about your topic'); await p.micOff(); await page.waitForTimeout(150); const words = await page.locator('.examiner .says').count(), none = await page.getByText('The sound is not available').count(); assert.equal(words, none); if (!none) { await tap('Show the words'); assert.match(await page.locator('.says').textContent(), /Fake examiner line stop-[13]/); await tap('Hide the words'); assert.equal(await page.locator('.says').count(), 0); await tap('Listen again'); } else { assert.match(await page.locator('.says').textContent(), /stop-2/); await fits(page, 'sound-missing'); } }
+    await speak(p, 1500); await tap('Finish'); await p.says('How did it go?'); await p.micOff();
+    assert.equal(await page.locator('audio').count(), 5); assert.ok(await page.locator('audio').first().evaluate(async a => { if (a.readyState < 1) await new Promise(r => a.addEventListener('loadedmetadata', r, { once: true })); return a.duration > 2 && a.duration < 5; }), 'the recording has its length');
+    assert.ok(await page.locator('audio').first().evaluate(async a => { a.muted = true; await a.play(); await new Promise(r => setTimeout(r, 300)); const ok = a.currentTime > 0; a.pause(); return ok; }), 'and plays');
+    assert.equal(await page.getByText('Fake model answer').count(), 0, 'the model comes after the checklist'); await page.getByLabel('Fake topic check 1').check(); await fits(page, 'review-topic');
+    const one = (await p.state()).practices[0]; assert.equal(one.turns, 5); assert.ok(one.secs > 6 && one.secs < 25); await tap('Save and see a model answer'); await page.getByText('Fake model answer for the topic.').waitFor(); await page.getByText('Fake topic phrase 1').waitFor(); await fits(page, 'review-topic-model');
+    const two = (await p.state()).practices[0]; assert.equal(two.ticked.length, 1); assert.equal(two.missed.length, 3); assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
+    const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await tap('Close'); await p.says('Practise'); assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
+    await page.goBack(); await p.says(/^Topic$/); assert.equal(await page.locator('audio').count(), 0);
+    await p.context.close();
+  });
+
+  await step(`${size}: interactive, with a microphone`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, tap } = p;
+    await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start and record'); await p.says('Listen'); await page.getByText('Examiner is speaking').waitFor(); assert.equal(await page.locator('.says').count(), 0, 'the words are hidden'); await fits(page, 'interactive-listen');
+    await tap('Show the words'); await page.getByText('Fake prompt 1.').waitFor(); await fits(page, 'interactive-words'); await speak(p); await tap('I have finished speaking'); await p.says('What did you ask about?'); await p.micOff(); await fits(page, 'interactive-choose');
+    await tap('fake thing 2'); await p.says('Listen'); await page.getByText('is speaking').waitFor(); await tap('Show the words'); await page.getByText('Fake examiner line task-1-reply-2.').waitFor();
+    await speak(p, 1500); await tap('I have finished speaking'); await page.getByRole('button', { name: 'fake thing 2 (already asked)' }).click(); await tap('Show the words'); await page.getByText(/Fake examiner line task-1-other-[12]/).waitFor();
+    await speak(p, 1500); await tap('I have finished speaking'); await tap('Something else'); await tap('Show the words'); await page.getByText(/task-1-other-[12]/).waitFor(); await tap('Finish'); await p.says('How did it go?');
+    await tap('Save and see a model answer'); await page.getByText('Fake question 6?').waitFor(); await page.getByText('Fake turn 8.').waitFor(); await fits(page, 'review-interactive'); assert.deepEqual((await p.state()).practices[0].about, ['task-1']); await tap('Practise again'); await p.says(/^Interactive$/);
+    await p.context.close();
+  });
+
+  await step(`${size}: conversation, without a microphone`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, tap } = p;
+    const aloud = async (ms = 1500) => { await tap('Start speaking'); await p.says('Speak aloud now'); await page.waitForTimeout(ms); await tap('I have finished speaking'); await p.says('What next?'); };
+    await p.at('practise/conversation'); await tap('Start without recording'); await p.says('Your turn: answer'); await aloud(4000); await fits(page, 'conversation-next'); await tap('I asked a question back'); await aloud(); assert.equal(await page.getByRole('button', { name: 'I asked a question back' }).count(), 0, 'once for each question');
+    for (let i = 0; i < 3; i++) { await tap('Next question'); await aloud(200); } await page.getByRole('button', { name: 'I asked a question back' }).waitFor(); await tap('Finish'); await p.says('How did it go?'); assert.equal(await page.locator('audio').count(), 0); await page.getByText('Not recorded').first().waitFor();
+    await tap('Save and see a model answer'); await page.getByText(/^Fake model answer for/).first().waitFor(); assert.equal(await page.evaluate(() => window.mics.length + window.contexts.length), 0, 'the microphone was never asked for'); await fits(page, 'review-conversation', true);
+    const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
+    await tap('Close'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
+  });
+}
+
+const small = { viewport: { width: 375, height: 812 } };
+await step('time runs out, with and without a recording', async () => {
+  const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
+  await p.at('practise/topic'); await tap('Start without recording'); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
+  await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs((await p.state()).practices[0].secs - 76) < 4);
+  await p.at('practise/interactive'); await tap('Start and record'); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
+  await p.context.close();
+});
+await step('the microphone goes off when the page is hidden, left or fails', async () => {
+  const p = await open(small, NO_SOUND), { page, tap } = p;
+  await p.at('practise/interactive'); await tap('Start and record'); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1200); await p.hide(true); await p.micOff(); const clock = await page.locator('.timer').textContent(); await page.waitForTimeout(1500); await p.hide(false); await page.getByText('Recording stopped because you left the page.').waitFor(); assert.equal(await page.locator('.timer').textContent(), clock, 'the time stood still');
+  await tap('Something else'); await tap('Start speaking'); await p.says('Speak now'); await tap('Leave'); await page.getByText('Your recordings will be deleted').waitFor(); if (shots) await page.screenshot({ path: `${shots}/leave.png` }); await tap('Stay'); await p.says('Speak now'); await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await p.says('Practise'); await p.micOff(); assert.equal(await p.state(), null, 'nothing is counted');
+  await p.at('practise/interactive'); await tap('Start and record'); await tap('Start speaking'); await p.says('Speak now'); await page.goBack(); await p.micOff();
+  // Left while the browser is still asking: the microphone must not stay on.
+  await page.evaluate(() => { const m = navigator.mediaDevices, was = m.getUserMedia; m.getUserMedia = async c => { await new Promise(r => { window.allow = r; }); return was(c); }; });
+  await p.at('practise/interactive'); await tap('Start and record'); await tap('Start speaking'); await p.says('Starting the microphone'); await page.waitForFunction(() => window.allow); await page.evaluate(() => { location.hash = '#/home'; }); const n = await page.evaluate(() => window.mics.length); await page.evaluate(() => window.allow()); await page.waitForFunction(n => window.mics.length > n, n); await p.micOff();
+  await p.context.close();
+  for (const [name, says] of [['NotAllowedError', 'The microphone is blocked.'], ['NotFoundError', 'No microphone was found.'], ['NotReadableError', 'The microphone could not start.']]) {
+    const q = await open(small, NO_SOUND); await q.context.addInitScript(n => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('x', n)); }, name);
+    await q.at('practise/conversation'); await q.tap('Start and record'); await q.tap('Start speaking'); await q.page.getByText(says).waitFor(); await q.micOff(); if (shots && name === 'NotAllowedError') await q.page.screenshot({ path: `${shots}/mic-blocked.png` });
+    await q.tap('Start speaking'); await q.says('Speak aloud now'); await q.tap('I have finished speaking'); await q.says('What next?'); await q.context.close();
+  }
+});
+await step('offline after one visit', async () => {
+  const p = await open(small, /ERR_INTERNET_DISCONNECTED|404/), { page, tap } = p; await p.at('settings'); await page.getByText('Everything is stored on this device').waitFor({ timeout: 20000 }); await page.locator('.offline').scrollIntoViewIfNeeded(); if (shots) await page.screenshot({ path: `${shots}/offline.png` });
+  const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|engine|ort|transformers/.test(u)), 'nothing of the trial page');
+  await p.context.setOffline(true); await page.goto(base); await p.says('Speakeasy'); await page.reload(); await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start and record'); await page.getByText('Examiner is speaking').waitFor(); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1000); await tap('I have finished speaking'); await tap('fake thing 1'); await page.getByText('Examiner is speaking').waitFor(); assert.ok(await page.evaluate(() => document.fonts.check('20px Limelight')));
+  await p.context.close();
+});
+await step('export, import and delete', async () => {
+  const p = await open(small, NO_SOUND), { page, tap } = p, practice = (id, at) => ({ id, at, phase: 'topic', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 });
+  await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees'); await page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, practice('one', 1.8e12)]); await page.reload(); await p.at('settings');
+  const [file] = await Promise.all([page.waitForEvent('download'), tap('Save a copy')]); assert.match(file.suggestedFilename(), /^speakeasy-progress-\d{4}-\d\d-\d\d\.json$/); const text = readFileSync(await file.path(), 'utf8'), saved = JSON.parse(text); assert.equal(saved.state.topic.title, 'Keeping bees');
+  const load = body => page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
+  for (const bad of ['hello', '{"app":"other"}', text.replace('"secs":90', '"secs":"<img src=x onerror=alert(1)>"')]) { await load(bad); await page.locator('.data .msg.bad').waitFor(); assert.equal((await p.state()).practices.length, 1); await load(text); await page.locator('.preview').waitFor(); await tap('Cancel'); }
+  saved.state.practices.push(practice('two', 1.81e12)); saved.state.topic = { title: '<b>Boats</b>', points: ['sails'], at: Date.now() + 1e6 }; await load(JSON.stringify(saved)); await page.locator('.preview').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) { await page.locator('.preview').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${shots}/import.png` }); } await tap('Combine'); await page.getByText('Both are now combined.').waitFor(); assert.deepEqual((await p.state()).practices.map(x => x.id), ['one', 'two']);
+  await p.at('practise/topic'); await page.getByRole('heading', { name: '<b>Boats</b>' }).waitFor(); await p.at('settings');
+  await page.evaluate(async () => { localStorage.setItem('speakeasy-trial:results', '{}'); localStorage.setItem('other-app:x', 'keep'); await (await caches.open('speakeasy-trial:models')).put('/x', new Response('x')); await (await caches.open('other-app')).put('/x', new Response('x')); });
+  await tap('Delete everything'); await page.getByText('You cannot undo it').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/delete.png` }); await tap('Keep it'); assert.equal((await p.state()).practices.length, 2); await tap('Delete everything'); await page.locator('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted.').waitFor();
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).sort()), ['other-app:x', KEY]); const s = await p.state(); assert.deepEqual([s.practices, s.topic.title, s.settings.examDate], [[], '', null]); assert.ok(s.resetAt > 0); const caches = await page.evaluate(() => window.caches.keys()); assert.ok(caches.includes('other-app') && !caches.some(c => c.startsWith('speakeasy-trial')));
+  await load(text); await tap('Load it'); await page.getByText('Your progress has been loaded.').waitFor(); assert.equal((await p.state()).practices.length, 1); await p.context.close();
+});
+await step('a new version waits for a practice to end', async () => {
+  const p = await open(small, NO_SOUND), { page, tap } = p; let loads = 0; page.on('load', () => loads++);
+  await p.at('settings'); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.getByText('Up to date.').waitFor({ timeout: 15000 }); await p.at('practise/topic'); await tap('Start without recording'); await tap('Start speaking'); site.edition = 2;
+  await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForFunction(async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
+  await tap('Finish'); await tap('Leave'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[src]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
+});
+await step('the policies hold: the app is cut off from other sites, the trial page is not', async () => {
+  const p = await open(small, /POLICY|Content Security Policy|violates|ERR_NAME_NOT_RESOLVED|Failed to load|Fetch API|No available adapters/), { page } = p, seen = []; page.on('console', m => { if (m.text().startsWith('POLICY')) seen.push(m.text()); });
+  const reach = url => page.evaluate(u => fetch(u, { mode: 'no-cors' }).then(() => 'reached', () => 'failed'), url), HF = 'https://huggingface.co/x';
+  await p.at('home'); await reach(HF); await reach('https://example.com/'); await page.waitForTimeout(100); assert.equal(seen.filter(s => s.includes('connect-src')).length, 4, 'both the header and the page itself block both'); assert.deepEqual(outside, []);
+  await page.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.bad = 1'; document.head.append(s); }); assert.equal(await page.evaluate(() => window.bad), undefined, 'no inline script');
+  seen.length = 0; await page.goto(`${base}#/settings`); await page.getByRole('link', { name: 'Speech model trial' }).click(); await page.waitForURL(`${base}trial`); await page.getByRole('heading', { name: '1. Choose models' }).waitFor(); assert.equal(await page.evaluate(() => crossOriginIsolated), true);
+  await reach(HF); await page.waitForTimeout(100); assert.deepEqual(seen, [], 'the trial page may try'); assert.ok(outside.splice(0).every(u => u === HF)); await reach('https://example.com/'); await page.waitForTimeout(100); assert.equal(seen.length, 2, 'but nowhere else'); outside.length = 0;
+  await page.goto(`${base}trial.html`); assert.equal(page.url(), `${base}trial`); await page.reload(); await page.getByRole('heading', { name: '1. Choose models' }).waitFor(); // also with the service worker in charge
+  assert.equal((await page.goto(`${base}nothing/here`)).status(), 404); await page.getByRole('link', { name: 'Open Speakeasy' }).click(); await p.says('Speakeasy'); await p.context.close();
+});
+await step('every file is small enough for Cloudflare, and none holds inline code', async () => {
+  for (const f of readdirSync(out, { recursive: true })) { const s = statSync(join(out, f)); assert.ok(s.size <= 25 * 1024 * 1024, f); }
+  for (const f of ['index.html', 'trial.html', '404.html']) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i, f);
+  const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f);
+});
+await browser.close(); server.close();
+console.log(`\n${done.length} checks passed. The site answered ${asked.length} requests, and the app tried to reach no other.`);

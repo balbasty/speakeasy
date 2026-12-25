@@ -1,0 +1,52 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { checkAudio, checkExam } from '../scripts/check-exam.ts';
+import { APP_CSP, headersFile, headersFor, trialCsp } from '../scripts/headers.ts';
+import { filesOf, worker } from '../scripts/worker.ts';
+import { linesOf } from '../src/app/lib/types.ts';
+import { fixture } from './fixture/content.ts';
+
+describe('the content check', () => {
+  it('accepts content in the agreed format', () => expect(checkExam(fixture())).toEqual([]));
+  const wrong: [string, (e: any) => void, RegExp][] = [
+    ['an unknown field', e => { e.topic.model.author = 'x'; }, /unknown field “author”/], ['a missing field', e => { delete e.interactive.tasks[0].other; }, /“other” is missing/], ['the wrong level', e => { e.level = 'B1'; }, /level/],
+    ['a line id used twice', e => { e.closing[0].id = 'hello'; }, /“hello” is already used/], ['a question id used twice', e => { e.conversation.areas[1].questions[0].id = 'task-1'; }, /“task-1” is already used/], ['an id that is a path', e => { e.greeting[0].id = '../hello'; }, /needs an id/],
+    ['too few replies', e => { e.interactive.tasks[0].replies.pop(); }, /has 4, but needs 5 to 6/], ['too many words', e => { e.conversation.areas[0].words.push({ word: 'x', meaning: 'x' }, { word: 'y', meaning: 'y' }, { word: 'z', meaning: 'z' }); }, /has 13/], ['too few model turns', e => { e.interactive.tasks[0].model.length = 7; }, /has 7, but needs 8 to 12/],
+    ['a missing area', e => { e.conversation.areas.pop(); }, /needs 6/], ['an unknown area', e => { e.conversation.areas[0].id = 'sport'; }, /unknown subject area/], ['an area twice', e => { e.conversation.areas[0].id = 'customs'; }, /appears twice/], ['an unknown function', e => { e.interactive.tasks[0].functions = ['sing']; }, /unknown function/],
+    ['a prompt that asks', e => { e.interactive.tasks[0].prompt.text = 'I am moving. What do you think?'; }, /not ask a question/], ['a prompt of one sentence', e => { e.interactive.tasks[0].prompt.text = 'I am moving.'; }, /has 1 sentences/], ['empty text', e => { e.topic.phrases[0].use = ' '; }, /must be text/], ['markup', e => { e.topic.checklist[0] = '<b>x</b>'; }, /symbols/],
+    ['the same check twice', e => { e.topic.checklist[1] = e.topic.checklist[0]; }, /appears twice/], ['a list that is not one', e => { e.greeting = 'hello'; }, /must be a list/], ['another source', e => { e.source = 'http://example.com'; }, /source/],
+  ];
+  it.each(wrong)('finds %s', (_, change, says) => { const e = fixture(); change(e); expect(checkExam(e).join('\n')).toMatch(says); });
+  it('copes with anything', () => { for (const x of [null, [], 'x', 1, {}, { topic: null, interactive: [], conversation: { areas: [null] } }]) expect(checkExam(x).length).toBeGreaterThan(0); });
+  it('needs one real MP3 for each line', () => {
+    const e = fixture(), tone = readFileSync(new URL('./fixture/tone.mp3', import.meta.url)), files = new Map<string, Uint8Array>(linesOf(e).map(l => [`${l.id}.mp3`, tone]));
+    expect(checkAudio(e, files)).toEqual([]);
+    files.delete('hello.mp3'); files.set('bye.mp3', new Uint8Array(900)); files.set('old.mp3', tone); files.set('notes.txt', tone);
+    expect(checkAudio(e, files)).toEqual(['audio hello.mp3 is missing', 'audio bye.mp3 is not an MP3 file', 'audio old.mp3 belongs to no line']);
+  });
+});
+
+describe('the headers Cloudflare sends', () => {
+  const hosts = ['https://models.example', 'https://*.files.example'], file = headersFile(hosts), csp = (p: string) => headersFor(file, p)['content-security-policy']!;
+  it('let only the trial page reach another site', () => {
+    for (const p of ['/trial', '/trial.html']) { expect(csp(p)).toBe(`${trialCsp(hosts)}; frame-ancestors 'none'`); expect(csp(p)).toContain('https://models.example'); }
+    for (const p of ['/', '/index.html', '/sw.js', '/assets/index-x.js', '/assets/trial-x.js', '/audio/gese-7/x.mp3', '/trial/', '/trials', '/x/trial', '/TRIAL', '/nothing']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
+    expect(APP_CSP).not.toMatch(/https?:|unsafe|\*|data:/); expect(APP_CSP).toContain("connect-src 'self';");
+  });
+  it('are one policy, never two joined together', () => { for (const p of ['/', '/trial', '/trial.html']) expect(csp(p)).not.toContain(','); });
+  it('keep the other protections everywhere', () => { for (const p of ['/', '/trial', '/x']) expect(headersFor(file, p)).toMatchObject({ 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'require-corp' }); });
+  it('would be cut off without the “!”, as the stand-in for Cloudflare shows', () => { expect(headersFor(file.replaceAll('  ! Content-Security-Policy\n', ''), '/trial')['content-security-policy']).toContain(', '); });
+  it('stay within what Cloudflare reads', () => { for (const l of file.split('\n')) expect(l.length).toBeLessThan(2000); });
+});
+
+describe('the service worker', () => {
+  it('has its blanks filled in', () => {
+    const sw = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'abc123', ['', 'a.js'], { 'audio/x.mp3': new Uint8Array(3) });
+    expect(sw).toContain("VERSION = 'abc123'"); expect(sw).toContain('FILES = ["","a.js"]'); expect(sw).toMatch(/SOUNDS = \{"audio\/x\.mp3":"[0-9a-f]{16}"\}/); expect(sw).toContain('SIZE = 3'); expect(sw).not.toMatch(/__[A-Z]+__/);
+  });
+  it('stores what the app needs and nothing of the trial page', () => {
+    const chunk = (fileName: string, page: string | null, imports: string[] = [], dynamicImports: string[] = [], css: string[] = [], assets: string[] = []) => ({ type: 'chunk' as const, isEntry: !!page, fileName, facadeModuleId: page, imports, dynamicImports, viteMetadata: { importedCss: new Set(css), importedAssets: new Set(assets) } });
+    const bundle = { 'app.js': chunk('app.js', '/x/index.html', ['both.js'], ['later.js'], ['app.css']), 'both.js': chunk('both.js', null, ['app.js'], [], [], ['f.woff2', 'f.woff']), 'later.js': chunk('later.js', null), 'trial.js': chunk('trial.js', '/x/trial.html', ['both.js', 'models.js']), 'models.js': chunk('models.js', null) };
+    expect(filesOf(bundle, '/index.html')).toEqual(['app.css', 'app.js', 'both.js', 'f.woff2', 'later.js']); expect(() => filesOf(bundle, '/none.html')).toThrow();
+  });
+});

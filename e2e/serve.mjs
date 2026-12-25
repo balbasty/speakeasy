@@ -1,0 +1,51 @@
+// Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, /trial for trial.html, and 404.html.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, rmSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join, normalize } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { headersFor } from '../scripts/headers.ts';
+
+export const root = fileURLToPath(new URL('..', import.meta.url));
+export const option = name => { const at = process.argv.indexOf(name); return at < 0 ? null : process.argv[at + 1]; };
+function playwright() {
+  for (const load of [() => createRequire(join(root, 'x.js'))('playwright'), () => createRequire(join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'x.js'))('playwright')]) try { return load(); } catch { /* try the next place */ }
+  throw new Error('Playwright was not found. Install it outside this project.');
+}
+/** A browser with a made-up microphone. It cannot look up any outside name, so nothing can reach a real site. */
+export const launch = () => playwright().chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8' };
+/** `--dist` uses a finished build. Otherwise one is made with the invented content of test/fixture. */
+export function serve() {
+  const ready = option('--dist'), out = join(root, ready ?? `dist-e2e/${process.pid}`);
+  if (!ready) {
+    execFileSync(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--mode', 'fixture', '--outDir', out, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, NODE_ENV: 'production' } });
+    process.on('exit', () => rmSync(out, { recursive: true, force: true }));
+  }
+  const rules = readFileSync(join(out, '_headers'), 'utf8'), site = { edition: 1 }, asked = [];
+  // A later edition is the same app with its script under another name, as after a new release.
+  const renamed = text => (site.edition === 1 ? text : text.replace(/assets\/index-([\w-]+)\.js/g, `assets/index-$1.e${site.edition}.js`).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`));
+  const server = createServer((req, res) => {
+    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), headers = headersFor(rules, path);
+    asked.push(path);
+    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial' }[path];
+    if (to) return res.writeHead(308, { ...headers, location: to }).end();
+    const file = path === '/' ? '/index.html' : path === '/trial' ? '/trial.html' : path.replace(/\.e\d+\.js$/, '.js');
+    try {
+      if (path === '/_headers') throw new Error('not served');
+      let body = readFileSync(join(out, file));
+      if (file === '/index.html' || file === '/sw.js') body = renamed(String(body));
+      res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=0, must-revalidate' }).end(body);
+    } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
+  }).listen(0);
+  return { server, site, asked, out, base: `http://localhost:${server.address().port}/` };
+}
+
+/** Nothing scrolls sideways, and everything to tap is big enough. Links inside text are left out. */
+export const layoutFaults = page => page.evaluate(() => [
+  ...[...document.querySelectorAll('html, .session-body, dialog, .card')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `overflow ${e.className || e.tagName} ${e.scrollWidth}>${e.clientWidth}`),
+  ...[...document.querySelectorAll('button, a.btn, .nav a, .doors a, select, summary, .choice label, .checks label, input[type=text], input[type=date]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }).map(e => `small ${e.className}:${e.textContent.slice(0, 20)}`),
+  ...[...document.querySelectorAll('.btn, .nav li a span, .seg button')].filter(e => e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => `cut ${e.textContent.slice(0, 20)}`),
+]);
