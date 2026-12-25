@@ -1,0 +1,39 @@
+import type { Area, Line, Question, Task } from './types.ts';
+
+/** What the examiner says next. Everything here is plain logic, with the chance passed in, so that it can be tested. */
+export type Chance = () => number;
+export function shuffled<T>(xs: readonly T[], random: Chance = Math.random): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [a[i], a[j]] = [a[j]!, a[i]!]; }
+  return a;
+}
+/** Picks `n` of those used least, in random order. */
+export const leastUsed = <T>(xs: readonly T[], uses: (x: T) => number, n: number, random: Chance = Math.random): T[] => shuffled(xs, random).sort((a, b) => uses(a) - uses(b)).slice(0, n);
+
+/** A line that has not been said, or, once all have, one that was not said last. `said` holds line ids, oldest first. */
+export function freshLine(lines: readonly Line[], said: readonly string[], random: Chance = Math.random): Line | null {
+  const times = (l: Line) => said.filter(id => id === l.id).length, least = Math.min(...lines.map(times));
+  const fresh = lines.filter(l => times(l) === least), other = fresh.filter(l => l.id !== said.at(-1));
+  return shuffled(other.length ? other : fresh, random)[0] ?? null;
+}
+
+/** The examiner's reply in the Interactive part. A thing asked about twice gets a general reply the second time. */
+export function reply(task: Task, about: string | null, said: readonly string[], random: Chance = Math.random): Line | null {
+  const own = task.replies.find(r => r.about === about)?.line;
+  return own && !said.includes(own.id) ? own : freshLine(task.other, said, random);
+}
+
+/** Where a conversation has got to. */
+export interface Course { areas: readonly Area[]; asked: readonly string[]; now: Question | null; left: readonly Line[]; back: Line | null }
+export const newCourse = (areas: readonly Area[]): Course => ({ areas, asked: [], now: null, left: [], back: null });
+/** `share` is how much of the time has gone, from 0 to 1. Each area gets an equal part of it. Null when there is nothing left to ask. */
+export function nextAsk(c: Course, share: number, random: Chance = Math.random): { course: Course; line: Line } | null {
+  if (c.left.length) return { course: { ...c, left: c.left.slice(1) }, line: c.left[0]! };
+  const turn = Math.min(c.areas.length - 1, Math.floor(Math.max(0, share) * c.areas.length));
+  const rest = (a: Area | undefined) => (a?.questions ?? []).filter(q => !c.asked.includes(q.id));
+  const pool = [c.areas[turn], ...c.areas.filter((_, i) => i > turn), ...c.areas.filter((_, i) => i < turn)].map(rest).find(qs => qs.length);
+  const q = pool && shuffled(pool, random)[0];
+  return q ? { course: { ...c, asked: [...c.asked, q.id], now: q, left: q.followUps, back: q.back }, line: q.ask } : null;
+}
+/** The learner asked the question back. The examiner answers once for each question. */
+export const askBack = (c: Course): { course: Course; line: Line } | null => (c.back ? { course: { ...c, back: null }, line: c.back } : null);
