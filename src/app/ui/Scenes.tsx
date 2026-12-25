@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useLayoutEffect, useRef } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import type { Phase } from '../lib/types.ts';
 
 /**
@@ -105,9 +105,15 @@ const Served = ({ n }: { n: number }) => [
   <><Plant x={-44} y={256} /><Coupe x={36} y={256} c="light" /></>,
   <Bottle x={38} y={256} k="gin" c="cream" top="hot" tag="cool" />,
 ][n]!;
+/** A phone held upright shows one bay and the edges of the next two. Drawing only those saves a slow one some time. */
+function useBays(): number {
+  const count = () => (innerWidth <= 480 ? 2 : 6), [bays, set] = useState(count);
+  useEffect(() => { const on = () => set(count()); addEventListener('resize', on); return () => removeEventListener('resize', on); }, []);
+  return bays;
+}
 /** The bar. The floor has the colour of the page, so the page goes on where the drawing ends. `id` keeps two drawings on one page apart. */
-export function Bar({ id = 'bar', bays = 6 }: { id?: string; bays?: number }) {
-  const at = range(-bays, bays), nth = (i: number, n: number) => ((i % n) + n) % n, x = (i: number) => 200 + i * STEP, lamp = (i: number) => x(i) + STEP / 2, W = 200 + (bays + 1) * STEP;
+export function Bar({ id = 'bar', only }: { id?: string; only?: number }) {
+  const most = useBays(), bays = only ?? most, at = range(-bays, bays), nth = (i: number, n: number) => ((i % n) + n) % n, x = (i: number) => 200 + i * STEP, lamp = (i: number) => x(i) + STEP / 2, W = 1700;
   const room = <>
     <path class="a-wall" d={`M${-W} -900H${W + 400}V${FLOOR}H${-W}Z`} />
     {at.map(i => typeof bayOf(i) === 'number' && <use key={i} href={`#${id}-niche`} x={x(i)} />)}
@@ -257,7 +263,7 @@ export function Street() {
       <g class="lit" clip-path="url(#cone)"><Front /></g>
       <g clip-path="url(#doorway)">
         <path class="a-floor" d="M128 414H272V734H128Z" />
-        <svg class="inside" x="128" y="414" width="144" height="136.800" viewBox="0 0 400 380"><Bar id="peek" bays={1} /></svg>
+        <svg class="inside" x="128" y="414" width="144" height="136.800" viewBox="0 0 400 380"><Bar id="peek" only={1} /></svg>
         <path class="path a-light" d="M182 562H218L272 734H128Z" />
       </g>
       <path class="spill a-light" d="M128 734H272L392 1010H8Z" />

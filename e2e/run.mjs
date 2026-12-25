@@ -14,6 +14,9 @@ const step = async (name, run) => { if (only && !name.includes(only)) return; co
 const watch = () => {
   window.mics = []; window.contexts = [];
   document.addEventListener('securitypolicyviolation', e => console.error(`POLICY ${e.violatedDirective} ${e.blockedURI}`));
+  // When the last tap or key came, and when the entrance began to fade: a busy machine is slow to answer, so the page keeps the time.
+  for (const type of ['click', 'keydown']) addEventListener(type, () => { window.used = performance.now(); }, true);
+  new MutationObserver(() => { if (window.faded === undefined && document.querySelector('.entrance[data-step=fade]')) window.faded = performance.now(); }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-step'] });
   const media = navigator.mediaDevices, ask = media.getUserMedia.bind(media), Real = window.AudioContext;
   media.getUserMedia = async c => { const s = await ask(c); window.mics.push(...s.getTracks()); return s; };
   window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } };
@@ -26,7 +29,8 @@ async function open(options = {}, quiet = /(?!)/) {
   page.on('pageerror', e => problems.push(String(e)));
   page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !quiet.test(`${m.text()} ${m.location().url}`)) problems.push(`${m.text()} ${m.location().url}`); });
   const tap = name => page.getByRole('button', { name, exact: true }).click();
-  const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); };
+/** The first time on the home page, this goes in through the door, as a person would. */
+  const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); const door = page.locator('.entrance'); if (await door.count()) { await tap('Open'); await door.click({ position: { x: 5, y: 5 } }); await door.waitFor({ state: 'detached' }); } };
   /** The clock of a practice starts a moment after the page. Moving the time before that would move nothing. */
   const running = () => page.waitForFunction(() => { const t = document.querySelector('.timer span')?.textContent; return t && !/^[54]:00$/.test(t); });
   const state = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
@@ -53,8 +57,61 @@ for (const [size, width, height] of SIZES) {
     await p.page.getByText('Page not found').first().waitFor();
     for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); for (const r of ['home', 'settings', 'practise/interactive', 'progress', 'my-topic']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `${size} ${r} ${t}`); } }
     if (phone) { await p.page.setViewportSize({ width: 360, height: 640 }); for (const r of ['home', 'settings', 'exam', 'practise/conversation']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `360 ${r}`); } }
-    await p.at('settings'); await p.tap('Dark'); await p.page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'); await p.page.reload(); assert.equal(await p.page.evaluate(() => document.documentElement.dataset.theme), 'dark');
     await p.context.close();
+  });
+
+  await step(`${size}: the colours`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light' }, NO_SOUND), { page, tap } = p;
+    const look = () => page.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); });
+    const is = { 'a dark': '#20142c rgb(32, 20, 44)', 'a light': '#f8eff0 rgb(248, 239, 240)', 'b dark': '#0f2831 rgb(15, 40, 49)', 'b light': '#edf3ef rgb(237, 243, 239)' }, now = async v => { await page.waitForFunction(v => { const d = document.documentElement.dataset; return `${d.palette} ${d.theme}` === v; }, v); assert.equal(await look(), `${v} ${is[v]}`); };
+    // Until something is chosen, light or dark comes from the device, also when it changes while the app is open.
+    await p.at('settings'); await now('a light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('a dark'); assert.equal(await p.state(), null);
+    await tap('Blue-green and coral'); await now('b dark'); await page.emulateMedia({ colorScheme: 'light' }); await now('b light'); await tap('Dark'); await now('b dark'); await page.reload(); await now('b dark'); await fits(page, 'settings-b', true); await tap('Same as this device'); await now('b light');
+    await tap('Purple and amber'); await tap('Light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('a light');
+    // The right colours from the very first moment, before the app itself has loaded. Settings from before there was a choice of colours count too.
+    for (const [settings, v] of [[{ palette: 'b', theme: 'light' }, 'b light'], [{ theme: 'light' }, 'a light'], [{ theme: 'system' }, 'a dark'], [{ palette: 'b', theme: 'system' }, 'b dark']]) {
+      const old = await p.state(), q = await open({ viewport, colorScheme: 'dark' }, NO_SOUND), early = q.page; let go; const held = new Promise(r => { go = r; });
+      await q.context.addInitScript(([k, x]) => localStorage.setItem(k, JSON.stringify(x)), [KEY, { ...old, settings: { examDate: null, text: 'normal', ...settings } }]); await early.route(/assets\/index-[^/]*\.js$/, async x => { await held; await x.continue(); }); await early.goto(`${base}#/settings`, { waitUntil: 'commit' });
+      await early.waitForFunction(() => document.body && document.styleSheets.length && getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'); assert.equal(await early.locator('h1').count(), 0, 'the app has not started');
+      assert.equal(await early.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); }), `${v} ${is[v]}`); go(); await early.locator('h1').waitFor(); await q.context.close();
+    }
+    await p.context.close();
+  });
+
+  await step(`${size}: the entrance`, async () => {
+    const door = page => page.locator('.entrance'), gone = (page, timeout = 5000) => door(page).waitFor({ state: 'detached', timeout }), skipped = async page => { await gone(page); const ms = await page.evaluate(() => window.faded - window.used); assert.ok(ms >= 0 && ms < 250, `skipped after ${ms} ms`); }, focus = page => page.evaluate(() => document.activeElement?.closest('main') ? document.activeElement.tagName : null);
+    const flags = page => page.evaluate(() => [localStorage.getItem('speakeasy:been'), sessionStorage.getItem('speakeasy:in')]);
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, tap } = p;
+    // The first visit: it waits for a tap. The page is there already, and a screen reader starts on it.
+    await page.goto(base); await page.getByRole('button', { name: 'Open', exact: true }).waitFor(); await page.waitForTimeout(400); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/entrance-${size}.png` });
+    assert.equal(await focus(page), 'H1'); assert.equal(await page.getByRole('heading', { name: 'Speakeasy' }).count(), 1); assert.deepEqual(await flags(page), [null, null]); await page.reload(); await tap('Open'); await page.locator('.entrance[data-step=open]').waitFor();
+    await gone(page); assert.deepEqual(await flags(page), ['1', '1']); assert.ok(await page.evaluate(() => !document.documentElement.classList.contains('outside'))); await page.getByRole('link', { name: 'Choose my topic' }).click(); await p.says('My topic');
+    await p.page.goto(base); await p.says('Speakeasy'); await page.reload(); await p.says('Speakeasy'); assert.equal(await door(page).count(), 0, 'once for each visit');
+    // A later visit: short, by itself, and gone with a tap.
+    const later = await p.context.newPage(); await later.goto(base); await door(later).waitFor({ timeout: 2000 }); assert.equal(await later.getByRole('button', { name: 'Open', exact: true }).count(), 0); await gone(later); await later.close();
+    const hasty = await p.context.newPage(); await hasty.goto(base, { waitUntil: 'commit' }); await door(hasty).waitFor({ timeout: 5000 }); await hasty.mouse.click(20, 20); await skipped(hasty); await hasty.close();
+    // Straight to somewhere else: no entrance, not even when the home page comes later.
+    const deep = await open({ viewport }, NO_SOUND); await deep.page.goto(`${base}#/practise/topic`); await deep.says(/^Topic$/); assert.equal(await door(deep.page).count(), 0); await deep.page.getByRole('link', { name: 'Home' }).first().click(); await deep.says('Speakeasy'); assert.equal(await door(deep.page).count(), 0); await deep.context.close();
+    // A second tap skips the rest. So does every key: Enter opens, the others go straight to the page.
+    for (const how of ['tap', 'Tab', 'Escape', 'Enter']) {
+      const q = await open({ viewport }, NO_SOUND); await q.page.goto(base); await q.page.getByRole('button', { name: 'Open', exact: true }).waitFor(); const { keyboard } = q.page;
+      if (how === 'tap') { await q.tap('Open'); await q.page.mouse.click(10, 10); await skipped(q.page); }
+      else { await keyboard.press(how); if (how === 'Enter') { await q.page.locator('.entrance:not([data-step=shut])').waitFor(); await keyboard.press('Escape'); } await skipped(q.page); if (how === 'Tab') assert.equal(await q.page.evaluate(() => document.activeElement.closest('.frame') !== null && document.activeElement.tagName), 'A'); else assert.equal(await focus(q.page), 'H1'); }
+      await q.context.close();
+    }
+    // Less movement: it is gone at once, and later visits have none.
+    const still = await open({ viewport, reducedMotion: 'reduce' }, NO_SOUND); await still.page.goto(base); await still.tap('Open'); await skipped(still.page); const next = await still.context.newPage(); await next.goto(base); await next.locator('h1').waitFor(); assert.equal(await door(next).count(), 0); await still.context.close();
+    await p.context.close();
+  });
+
+  await step(`${size}: the lamp turns to whoever speaks`, async () => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      const p = await open({ viewport, hasTouch: phone, isMobile: phone, reducedMotion }, NO_SOUND), { page, tap } = p, lean = () => page.evaluate(() => Number(document.querySelector('.table g[transform^=rotate]').getAttribute('transform').match(/-?[\d.]+/)[0]));
+      await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start without recording'); await page.getByText('Examiner is speaking').waitFor(); assert.equal(await lean(), 12.5);
+      await page.evaluate(() => { window.leans = []; const g = document.querySelector('.table g[transform^=rotate]'); new MutationObserver(() => window.leans.push(Number(g.getAttribute('transform').match(/-?[\d.]+/)[0]))).observe(g, { attributes: true, attributeFilter: ['transform'] }); });
+      await tap('Start speaking'); await page.waitForFunction(() => window.leans.at(-1) === -12.5); const steps = await page.evaluate(() => window.leans); if (reducedMotion === 'reduce') assert.equal(steps.length, 1, 'no movement'); else assert.ok(steps.length > 3 && steps.every(x => Math.abs(x) < 15), `it swings: ${steps}`);
+      await p.context.close();
+    }
   });
 
   await step(`${size}: topic, with a microphone`, async () => {
@@ -108,7 +165,7 @@ await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
   await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
   await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs((await p.state()).practices[0].secs - 76) < 4);
-  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await p.running(); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
+  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await p.running(); await page.clock.fastForward(237_500); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
   await p.context.close();
 });
 await step('the microphone goes off when the page is hidden, left or fails', async () => {
@@ -149,7 +206,7 @@ await step('a new version waits for a practice to end', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; let loads = 0; page.on('load', () => loads++);
   await p.at('settings'); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.getByText('Up to date.').waitFor({ timeout: 15000 }); await p.at('practise/topic'); await tap('Start without recording'); await tap('Start speaking'); site.edition = 2;
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForFunction(async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
-  await tap('Finish'); await tap('Leave'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[src]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
+  await tap('Finish'); await tap('Leave'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[type=module]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
 });
 await step('the policies hold: the app is cut off from other sites, the trial page is not', async () => {
   const p = await open(small, /POLICY|Content Security Policy|violates|ERR_NAME_NOT_RESOLVED|Failed to load|Fetch API|No available adapters/), { page } = p, seen = []; page.on('console', m => { if (m.text().startsWith('POLICY')) seen.push(m.text()); });

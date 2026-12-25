@@ -34,6 +34,7 @@ export function App() {
   const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || phase) ? PAGES[page]! : null;
   useLayoutEffect(applyLook, [palette, theme, text]);
   useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);
-  if (phase && exam) { const P = PRACTICE[phase]; return <P key={key} exam={exam} />; }
-  return <><Entrance /><Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame></>;
+  const P = phase && exam ? PRACTICE[phase] : null;
+  // The entrance stays first whatever the page, so that it decides only once, on arriving, whether to show.
+  return <><Entrance />{P ? <P key={key} exam={exam!} /> : <Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame>}</>;
 }
