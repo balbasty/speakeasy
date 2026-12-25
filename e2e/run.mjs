@@ -27,10 +27,12 @@ async function open(options = {}, quiet = /(?!)/) {
   page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !quiet.test(`${m.text()} ${m.location().url}`)) problems.push(`${m.text()} ${m.location().url}`); });
   const tap = name => page.getByRole('button', { name, exact: true }).click();
   const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); };
+  /** The clock of a practice starts a moment after the page. Moving the time before that would move nothing. */
+  const running = () => page.waitForFunction(() => { const t = document.querySelector('.timer span')?.textContent; return t && !/^[54]:00$/.test(t); });
   const state = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   const micOff = async () => { await page.waitForFunction(() => window.contexts.every(c => c.state === 'closed')); assert.ok(await page.evaluate(() => window.mics.every(t => t.readyState === 'ended')), 'microphone off'); };
   const hide = hidden => page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
-  return { context, page, tap, at, state, micOff, hide, says: t => page.getByRole('heading', { name: t }).waitFor() };
+  return { context, page, tap, at, running, state, micOff, hide, says: t => page.getByRole('heading', { name: t }).waitFor() };
 }
 // The made-up content leaves some sounds out on purpose. The browser notes each as a 404.
 const NO_SOUND = /404.*audio\/gese-7\/(stop-2|task-2-prompt|\w+-1-back)\.mp3/;
@@ -104,9 +106,9 @@ for (const [size, width, height] of SIZES) {
 const small = { viewport: { width: 375, height: 812 } };
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
-  await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
+  await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
   await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs((await p.state()).practices[0].secs - 76) < 4);
-  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
+  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await p.running(); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
   await p.context.close();
 });
 await step('the microphone goes off when the page is hidden, left or fails', async () => {

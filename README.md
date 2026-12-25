@@ -24,6 +24,7 @@ npm test
 npm run build      # validates, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
+npm run test:sizes # the same for phone, tablet and laptop at once, from one build
 ```
 
 `npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
