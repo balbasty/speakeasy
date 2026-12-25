@@ -243,7 +243,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 /* The floor of the page comes up under the bar, so that nothing jumps when the street goes. */
 .floor { position: absolute; inset: var(--floor-top, 100%) 0 0; background: var(--ground); opacity: 0; } .go .floor { animation: show .2s calc(var(--walk) + var(--pace) - .2s) both; }
 .inside { overflow: visible; }
-.entrance .name { position: absolute; inset: calc(var(--t) + 11vh) 0 auto; margin: 0; font: 400 min(3rem, 7vh)/1.1 var(--serif); text-align: center; color: var(--ink); }
+.entrance .name { position: absolute; inset: calc(var(--t) + 10vh) 0 auto; margin: 0; font: 400 min(3rem, 7vh)/1.1 var(--serif); text-align: center; color: var(--ink); }
 .entrance .btn { position: absolute; bottom: calc(var(--b) + 2.2rem); left: calc(50% - 6.5rem); width: 13rem; min-height: 3.4rem; font-size: 1.15rem; }
 .word { font: 400 17px/1 var(--serif); fill: var(--deep2); text-anchor: middle; } .word.number { font: 700 34px/1 var(--sans); fill: var(--light); }
 .spill { opacity: 0; transform-origin: 200px 734px; } .rings, .glow, .entrance .eyes, .table .shut { opacity: 0; }
