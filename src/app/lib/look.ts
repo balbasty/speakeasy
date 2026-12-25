@@ -1,16 +1,19 @@
+import type { Settings } from './state.ts';
 import { PREFIX, store } from './store.ts';
 
-/** The app is a room at night. “Light” is the same room with the lights up. A theme that was never chosen means dark, the look of the app. */
+/** The same drawings in two sets of colours, each by night and with the lights up. “system” follows the device. */
 export type Look = 'dark' | 'light';
-export const lookOf = (theme: string): Look => (theme === 'light' ? 'light' : 'dark');
-/** Two sets of colours for the same drawings, to choose from: add ?palette=b to the address. Only for the design sample. */
-export const PALETTE = new URLSearchParams(location.search).get('palette') === 'b' ? 'b' : 'a';
+export const lookOf = (theme: Settings['theme'], deviceLight: boolean): Look => (theme === 'system' ? (deviceLight ? 'light' : 'dark') : theme);
 
+/** public/look.js does the same before the app has loaded, so that no page starts in the wrong colours. */
 export function applyLook(): void {
-  const { theme, text } = store.state.settings, d = document.documentElement.dataset;
-  d.theme = lookOf(theme); d.text = text; d.palette = PALETTE;
+  const { palette, theme, text } = store.state.settings, d = document.documentElement.dataset;
+  d.palette = palette; d.theme = lookOf(theme, light().matches); d.text = text;
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--ground').trim());
 }
+const light = () => matchMedia('(prefers-color-scheme: light)');
+/** Follows the device while the app is open. */
+export function followDevice(): void { light().addEventListener('change', applyLook); }
 
 const BEEN = `${PREFIX}been`, IN = `${PREFIX}in`;
 export type Arrival = 'first' | 'again' | null;

@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 
 /**
  * Our own flat drawings of one small bar, in the manner of a poster: a few solid colours, no outlines, one darker tone for shade.
@@ -67,24 +68,48 @@ const Niche = () => <>
   <path class="a-niche" d={ARCH} /><path class="a-niche2" d="M-88 262V140A88 88 0 0 1 20 54.300A88 88 0 0 0 -74 140V262Z" />
   <path class="a-shelf" d={`M-87.200 ${A}h174.400v6h-174.400ZM-88 ${B}h176v6h-176Z`} />
 </>;
-const Bottles = ({ other }: { other: boolean }) => other ? <>
-  <Bottle x={-58} y={A} k="jar" c="cream" top="hot" /><Bottle x={-32} y={A} k="round" c="cool" /><Bottle x={-4} y={A} k="tall" c="light" /><Bottle x={18} y={A} k="tall" c="cream" top="hot" tag="cool" /><Bottle x={46} y={A} k="gin" c="cool" />
-  <Bottle x={-66} y={B} k="wine" c="deep" top="hot" /><Bottle x={-44} y={B} k="wine" c="deep" top="hot" /><Bottle x={-14} y={B} k="bell" c="light" /><Bottle x={22} y={B} k="gin" c="cream" top="cool" tag="hot" /><Bottle x={56} y={B} k="round" c="sweet" />
-</> : <>
-  <Bottle x={-54} y={A} k="gin" c="cool" /><Bottle x={-28} y={A} k="wine" c="deep" top="light" /><Bottle x={-2} y={A} k="tall" c="cream" top="hot" tag="cool" /><Bottle x={25} y={A} k="bell" c="light" /><Bottle x={56} y={A} k="jar" c="sweet" />
-  <Bottle x={-62} y={B} k="round" c="cream" top="cool" /><Bottle x={-33} y={B} k="tall" c="cool" /><Bottle x={-10} y={B} k="wine" c="light" top="deep" /><Bottle x={18} y={B} k="wine" c="cool" top="cream" /><Bottle x={53} y={B} k="gin" c="cream" top="hot" tag="deep" />
+type Row = [x: number, kind: Kind, colour: Hue, top?: Hue, tag?: Hue][];
+/** What stands on the two shelves of a bay. On a wide screen many bays show, so there are enough of these not to look copied. */
+const SHELVES: [upper: Row, lower: Row][] = [
+  [[[-54, 'gin', 'cool'], [-28, 'wine', 'deep', 'light'], [-2, 'tall', 'cream', 'hot', 'cool'], [25, 'bell', 'light'], [56, 'jar', 'sweet']], [[-62, 'round', 'cream', 'cool'], [-33, 'tall', 'cool'], [-10, 'wine', 'light'], [18, 'wine', 'cool', 'cream'], [53, 'gin', 'cream', 'hot', 'deep']]],
+  [[[-58, 'jar', 'cream', 'hot'], [-32, 'round', 'cool'], [-4, 'tall', 'light'], [18, 'tall', 'cream', 'hot', 'cool'], [46, 'gin', 'cool']], [[-66, 'wine', 'deep', 'hot'], [-44, 'wine', 'deep', 'hot'], [-14, 'bell', 'light'], [22, 'gin', 'cream', 'cool', 'hot'], [56, 'round', 'sweet']]],
+  [[[-56, 'tall', 'sweet', 'deep'], [-38, 'tall', 'sweet', 'deep'], [48, 'round', 'light']], [[40, 'jar', 'cool', 'cream'], [64, 'jar', 'light', 'hot']]],
+  [[[-54, 'bell', 'cool', 'light'], [-22, 'gin', 'light', 'deep'], [8, 'gin', 'light', 'deep'], [44, 'wine', 'cream', 'hot', 'cool']], [[42, 'tall', 'cool'], [62, 'tall', 'cream', 'hot', 'light']]],
+  [[[-50, 'round', 'sweet'], [-18, 'jar', 'cream'], [6, 'jar', 'cream'], [40, 'bell', 'cool', 'hot']], [[-64, 'gin', 'deep', 'light'], [-34, 'round', 'light'], [-4, 'wine', 'cool', 'light'], [18, 'wine', 'cool', 'light'], [40, 'wine', 'cool', 'light'], [64, 'jar', 'sweet', 'deep']]],
+  [[[-58, 'wine', 'cream', 'hot', 'cool'], [-34, 'wine', 'cream', 'hot', 'cool'], [0, 'round', 'light'], [32, 'tall', 'cool'], [54, 'jar', 'cream', 'cool']], [[-58, 'bell', 'sweet', 'hot'], [-22, 'jar', 'cool', 'light'], [4, 'gin', 'cream', 'deep', 'light'], [36, 'tall', 'light'], [58, 'tall', 'light']]],
+  [[[-60, 'jar', 'light', 'cream'], [-34, 'gin', 'cream', 'cool', 'hot'], [30, 'wine', 'deep', 'hot'], [54, 'wine', 'deep', 'light']], [[-52, 'round', 'cool', 'light'], [-16, 'bell', 'cream', 'light'], [20, 'round', 'cream', 'hot'], [56, 'gin', 'cool', 'deep']]],
+];
+const Books = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -38h9v38h-9Z" /><path class="a-cream" d="M9 -34h12v34h-12Z" /><path class="a-deep" d="M21 -40h8v40h-8Z" /><path class="a-light" d="M30 -1l9 -33 8 2.200 -9 33Z" /><path class="a-dim" d="M0 -30h9v4h-9ZM9 -8h12v4h-12ZM21 -32h8v4h-8Z" /></g>;
+const Radio = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -30q0 -8 8 -8h54q8 0 8 8v27h-70Z" /><path class="a-deep" d="M6 -3h8v3h-8ZM56 -3h8v3h-8Z" /><path class="a-deep" d="M8 -31h26v3h-26ZM8 -25h26v3h-26ZM8 -19h26v3h-26ZM8 -13h26v3h-26Z" /><path class="a-cream" d="M40 -31h22v9h-22Z" /><path class="a-light" d="M41 -14a4 4 0 1 1 8 0 4 4 0 0 1 -8 0ZM53 -14a4 4 0 1 1 8 0 4 4 0 0 1 -8 0Z" /><path class="a-hot" d="M53 -31h2v9h-2Z" /></g>;
+const Plant = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -16C-22 -18 -26 -32 -24 -44C-10 -42 -2 -32 0 -16ZM0 -16C-6 -34 0 -48 8 -56C16 -44 12 -28 0 -16ZM0 -16C4 -30 14 -38 26 -38C26 -24 14 -16 0 -16Z" /><path class="a-dim" d="M0 -16C-6 -34 0 -48 8 -56C6 -42 4 -28 0 -16Z" /><path class="a-cream" d="M-13 -18h26l-4 18h-18Z" /><path class="a-dim" d="M4 -18h9l-4 18h-7Z" /></g>;
+const Bottles = ({ n }: { n: number }) => <>
+  {SHELVES[n]!.map((row, i) => row.map(([x, k, c, top, tag]) => <Bottle key={`${i} ${x}`} x={x} y={i ? B : A} k={k} c={c} top={top} tag={tag} />))}
+  {n === 2 && <><Plant x={2} y={A} /><Books x={-68} y={B} /><Tumbler x={-2} y={B} /></>}{n === 3 && <Radio x={-62} y={B} />}{n === 6 && <Plant x={-2} y={A} />}
 </>;
+/** Hung on the wall in place of shelves: a boat at sea, and a window on the night. The middle is at (0, 0). */
+const Picture = () => <><path class="a-cream" d="M-37 -30H37V30H-37Z" /><path class="a-cool" d="M-31 -24H31V24H-31Z" /><path class="a-light" d="M-23 -14a6 6 0 1 1 12 0 6 6 0 0 1 -12 0Z" /><path class="a-deep" d="M-31 12H31V24H-31Z" /><path class="a-cream" d="M7 8V-18l16 26ZM4 8V-12l-11 20Z" /><path class="a-hot" d="M-11 10h38q-3 7 -9 7h-20q-6 0 -9 -7Z" /></>;
+const Pane = () => <><path class="a-top" d="M-34 26V-26a34 34 0 0 1 68 0v52Z" /><path class="a-sky" d="M-29 20V-26a29 29 0 0 1 58 0v46Z" /><circle class="a-moon" cx="12" cy="-26" r="9" /><path class="a-far" d="M-29 20V4h14v-9h12v14h16v-8h16v19Z" /><path class="a-light" d="M-11 0h4v5h-4ZM18 6h4v5h-4Z" /><path class="a-top" d="M-2 -58h4v80h-4ZM-40 22h80v7h-80Z" /></>;
 const Stool = ({ x }: { x: number }) => <g transform={`translate(${x} 0)`}>
   <path class="a-metal" d="M-3 312h6v76h-6ZM-19 350h38v5h-38ZM-22 392q0 -8 8 -8h28q8 0 8 8Z" />
   <path class="a-seat" d="M-27 306q0 -9 9 -9h36q9 0 9 9v3q0 6 -6 6h-42q-6 0 -6 -6Z" /><path class="a-dim" d="M-27 307h54v2q0 6 -6 6h-42q-6 0 -6 -6Z" />
 </g>;
 
+/** Each bay in turn: shelves, by number, or something on the wall. The middle one is behind the cat. */
+const BAYS = [1, 'pane', 4, 5, 'picture', 2, 0, 1, 3, 'pane', 6, 4, 'picture'] as const;
+const bayOf = (i: number) => BAYS[i + 6] ?? 0;
+/** What is on the counter in front of a bay, and between two bays. */
+const Served = ({ n }: { n: number }) => [
+  <><path class="a-light" d="M34 238a9 8 0 0 1 18 0a9 8 0 0 1 18 0Z" /><path class="a-cool" d="M28 237h48q-3 19 -18 19h-12q-15 0 -18 -19Z" /></>,
+  <><Tumbler x={-40} y={256} /><Tumbler x={-14} y={256} /><Bottle x={46} y={256} k="bell" c="cream" top="light" /></>,
+  <><Plant x={-44} y={256} /><Coupe x={36} y={256} c="light" /></>,
+  <Bottle x={38} y={256} k="gin" c="cream" top="hot" tag="cool" />,
+][n]!;
 /** The bar. The floor has the colour of the page, so the page goes on where the drawing ends. `id` keeps two drawings on one page apart. */
-export function Bar({ id = 'bar', bays = 5 }: { id?: string; bays?: number }) {
-  const at = range(-bays, bays), odd = (i: number) => Math.abs(i % 2) === 1, x = (i: number) => 200 + i * STEP, lamp = (i: number) => x(i) + STEP / 2, W = 200 + (bays + 1) * STEP;
+export function Bar({ id = 'bar', bays = 6 }: { id?: string; bays?: number }) {
+  const at = range(-bays, bays), nth = (i: number, n: number) => ((i % n) + n) % n, x = (i: number) => 200 + i * STEP, lamp = (i: number) => x(i) + STEP / 2, W = 200 + (bays + 1) * STEP;
   const room = <>
     <path class="a-wall" d={`M${-W} -900H${W + 400}V${FLOOR}H${-W}Z`} />
-    {at.map(i => <use key={i} href={`#${id}-niche`} x={x(i)} />)}
+    {at.map(i => typeof bayOf(i) === 'number' && <use key={i} href={`#${id}-niche`} x={x(i)} />)}
     <path class="a-counter" d={`M${-W} ${COUNTER}H${W + 400}V${FLOOR}H${-W}Z`} />
     {at.map(i => <path key={i} class="a-counter2" d={`M${x(i) - 88} 284h80v66h-80ZM${x(i) + 8} 284h80v66h-80Z`} />)}
     <path class="a-kick" d={`M${-W} 360H${W + 400}V${FLOOR}H${-W}Z`} />
@@ -92,16 +117,16 @@ export function Bar({ id = 'bar', bays = 5 }: { id?: string; bays?: number }) {
   </>;
   return (
     <Art name="bar" box="0 20 400 380">
-      <defs><g id={`${id}-niche`}><Niche /></g><g id={`${id}-a`}><Bottles other={false} /></g><g id={`${id}-b`}><Bottles other /></g></defs>
+      <defs><g id={`${id}-niche`}><Niche /></g></defs>
       <clipPath id={`${id}-light`}>{at.map(i => <path key={i} d={`M${lamp(i) - 26} 96h52L${lamp(i) + 92} ${FLOOR + 14}a92 10 0 0 1 -184 0Z`} />)}</clipPath>
       {room}
       <path class="a-ceil" d={`M${-W} -900H${W + 400}V34H${-W}Z`} />
       <g class="lit" clip-path={`url(#${id}-light)`}>{room}</g>
-      {at.map(i => <use key={i} href={`#${id}-${odd(i) ? 'b' : 'a'}`} x={x(i)} />)}
+      {at.map(i => { const b = bayOf(i); return <g key={i} transform={`translate(${x(i)} 0)`}>{typeof b === 'number' ? <Bottles n={b} /> : <g transform="translate(0 150) scale(1.4)">{b === 'pane' ? <Pane /> : <Picture />}</g>}</g>; })}
       <path class="a-top" d={`M${-W} 256H${W + 400}V268H${-W}Z`} /><path class="a-dim" d={`M${-W} 268H${W + 400}V274H${-W}Z`} />
       {at.map(i => <Lamp key={i} x={lamp(i)} y={96} />)}
-      {at.map(i => <g key={i}>{odd(i) ? <><Tumbler x={x(i) - 40} y={256} /><Tumbler x={x(i) - 14} y={256} /><Bottle x={x(i) + 46} y={256} k="bell" c="cream" top="light" /></> : <><path class="a-light" d={`M${x(i) + 34} 238a9 8 0 0 1 18 0a9 8 0 0 1 18 0Z`} /><path class="a-cool" d={`M${x(i) + 28} 237h48q-3 19 -18 19h-12q-15 0 -18 -19Z`} /></>}<Coupe x={lamp(i) - 6} y={256} /></g>)}
-      {at.map(i => <g key={i}><Stool x={x(i)} /><Stool x={lamp(i)} /></g>)}
+      {at.map(i => <g key={i}><g transform={`translate(${x(i)} 0)`}><Served n={nth(i, 4)} /></g>{nth(i, 3) === 2 ? <Tumbler x={lamp(i) - 4} y={256} c="cool" /> : <Coupe x={lamp(i) - 6} y={256} c={nth(i, 3) ? 'light' : 'hot'} />}</g>)}
+      {at.map(i => <g key={i}>{nth(i, 5) !== 3 && <Stool x={x(i)} />}{nth(i, 4) !== 2 && <Stool x={lamp(i)} />}</g>)}
       <g class="sitter"><CatBack x={200} y={298} /></g>
     </Art>
   );
@@ -115,7 +140,7 @@ const Armchair = ({ flip }: { flip?: boolean }) => <g transform={flip ? 'transla
   <path class="a-dim" d="M100 250h46q12 0 12 12v26q0 10 -10 10h-50q-12 0 -12 -12v-22q0 -14 14 -14Z" />
 </g>;
 const Two = () => <>
-  <path class="a-floor" d="M-900 296H1300V900H-900Z" />
+  <path class="a-floor" d="M-2000 296H2400V900H-2000Z" />
   <Armchair /><Armchair flip />
 </>;
 /** Looks the same in and out of the light, so it is drawn once, in front. */
@@ -124,25 +149,48 @@ const Top = () => <>
   <path class="a-top" d="M142 218h116v9h-116Z" /><path class="a-dim" d="M150 227h100l-6 5h-88Z" />
   <Tumbler x={172} y={218} c="cool" /><Tumbler x={228} y={218} c="cool" />
 </>;
-/** The lamp swings towards the one who speaks. */
-const BEAM: Record<Turn, string> = { examiner: 'M129 55L179 67L212 312a104 14 0 0 1 -208 0Z', you: 'M221 67L271 55L396 312a104 14 0 0 1 -208 0Z', wait: 'M174 66H226L304 312a104 14 0 0 1 -208 0Z' };
-const SWING: Record<Turn, string | undefined> = { examiner: 'rotate(13 200 -140)', you: 'rotate(-13 200 -140)', wait: undefined };
+/** The lamp hangs from the ceiling at (200, CEIL) and leans towards the one who speaks: -1 is the examiner, 1 is you. */
+const CEIL = -150, LEAN = 12.500, SIDE: Record<Turn, number> = { examiner: -1, wait: 0, you: 1 };
+export function beam(side: number): string {
+  const a = -side * LEAN * Math.PI / 180, at = (x: number, y: number) => `${(200 + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)} ${(CEIL + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}`, x = 200 + side * 93;
+  return `M${at(-26, 66 - CEIL)}L${at(26, 66 - CEIL)}L${(x + 104).toFixed(1)} 312a104 14 0 0 1 -208 0Z`;
+}
+/** How far a swing has come, from 0 to 1. It goes a little too far and comes back, as a hanging lamp does. */
+export const swing = (t: number) => (t >= 1 ? 1 : 1 - Math.exp(-5.500 * t) * Math.cos(5.200 * t) * (1 - t * t));
+const SWING_MS = 900;
+/** Moves the lamp and its light to whoever's turn it is. Drawn frame by frame, because browsers do not agree on moving a cut-out. */
+function useSwing(turn: Turn) {
+  const light = useRef<SVGPathElement>(null), lamp = useRef<SVGGElement>(null), at = useRef(SIDE[turn]), first = useRef(true);
+  useLayoutEffect(() => {
+    const from = at.current, to = SIDE[turn], start = performance.now(); let frame = 0;
+    const put = (s: number) => { at.current = s; light.current?.setAttribute('d', beam(s)); lamp.current?.setAttribute('transform', `rotate(${(-s * LEAN).toFixed(2)} 200 ${CEIL})`); };
+    if (first.current || matchMedia('(prefers-reduced-motion: reduce)').matches) { first.current = false; put(to); return; }
+    const step = (now: number) => { const t = Math.max(0, now - start) / SWING_MS; put(from + (to - from) * swing(t)); if (t < 1) frame = requestAnimationFrame(step); };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [turn]);
+  return { light, lamp };
+}
 const Bubble = ({ flip }: { flip?: boolean }) => <g class="bubble" transform={flip ? 'translate(400 0) scale(-1 1)' : undefined}>
   <path class="a-cream" d="M22 88h76q8 0 8 8v38q0 8 -8 8h-18v16l-16 -16h-42q-8 0 -8 -8v-38q0 -8 8 -8Z" />
   {[12, 24, 16, 28, 14].map((h, i) => <path key={i} class="a-deep bar" d={`M${33.500 + i * 12} ${115 - h / 2}h5v${h}h-5Z`} />)}
 </g>;
 /** Two chairs under one lamp. The light falls on the one whose turn it is to speak. */
 export function Table({ turn, talking }: { turn: Turn; talking: boolean }) {
+  const { light, lamp } = useSwing(turn);
   return (
     <Art name="table" box="0 -24 400 356">
-      <clipPath id="beam"><path d={BEAM[turn]} /></clipPath>
-      <path class="a-wall" d="M-900 -900H1300V296H-900Z" />
+      <clipPath id="beam"><path ref={light} /></clipPath>
+      <path class="a-wall" d="M-2000 -900H2400V296H-2000Z" /><path class="a-ceil" d={`M-2000 -900H2400V${CEIL}H-2000Z`} />
+      {/* round the table: above it on a tall screen, beside it on a wide one */}
+      <g class="high"><g transform="translate(56 -62)"><Picture /></g><g transform="translate(344 -66)"><Pane /></g></g>
+      {[-1, 1].map(d => <g key={d}>{[0, 1].map(i => <g key={i} transform={`translate(${200 + d * (390 + i * 420)} 34)`}><Niche /><Bottles n={d < 0 ? i + 1 : 4 - i} /></g>)}<g transform={`translate(${200 + d * 600} 130) scale(1.4)`}>{d < 0 ? <Pane /> : <Picture />}</g></g>)}
       <Two />
       <g class="lit" clip-path="url(#beam)"><path class="a-wall" d="M-900 -900H1300V900H-900Z" /><Two /></g>
       <Top />
-      <g transform={SWING[turn]}><Lamp x={200} y={66} cord={-140} /></g>
+      <g ref={lamp}><Lamp x={200} y={66} cord={CEIL} /></g>
       <CatFront x={370} y={308} flip />
-      {talking && <Bubble flip={turn === 'you'} />}
+      {talking && <Bubble key={turn} flip={turn === 'you'} />}
     </Art>
   );
 }
@@ -162,8 +210,7 @@ export function Corner() {
       <Bench />
       <g class="lit" clip-path="url(#corner-beam)"><Bench /></g>
       {/* a window on the street, and a picture of the sea */}
-      <path class="a-top" d="M34 108V56a34 34 0 0 1 68 0v52Z" /><path class="a-sky" d="M39 102V56a29 29 0 0 1 58 0v46Z" /><circle class="a-moon" cx="80" cy="56" r="9" /><path class="a-far" d="M39 102V86h14v-9h12v14h16v-8h16v19Z" /><path class="a-light" d="M57 82h4v5h-4ZM86 88h4v5h-4Z" /><path class="a-top" d="M66 24h4v80h-4ZM28 104h80v7h-80Z" />
-      <path class="a-cream" d="M296 36h74v60h-74Z" /><path class="a-cool" d="M302 42h62v48h-62Z" /><path class="a-light" d="M310 52a6 6 0 1 1 12 0 6 6 0 0 1 -12 0Z" /><path class="a-deep" d="M302 78h62v12h-62Z" /><path class="a-cream" d="M340 74V48l16 26ZM337 74V54l-11 20Z" /><path class="a-hot" d="M322 76h38q-3 7 -9 7h-20q-6 0 -9 -7Z" />
+      <g transform="translate(68 82)"><Pane /></g><g transform="translate(333 66)"><Picture /></g>
       <CatAsleep x={354} y={202} />
       <Lamp x={222} y={74} />
       <path class="a-metal" d="M218 198h8v76h-8ZM192 280q0 -10 10 -10h40q10 0 10 10Z" />
@@ -221,3 +268,16 @@ export function Street() {
     </Art>
   );
 }
+
+/* ---------- The app in small, to show a set of colours in Settings ---------- */
+type Colours = { palette: 'a' | 'b'; look: 'dark' | 'light' };
+const Page = ({ palette, look }: Colours) => <g data-palette={palette} data-theme={look}>
+  <path class="a-floor" d="M0 0H120V84H0Z" /><path class="a-wall" d="M0 0H120V48H0Z" /><path class="a-niche" d="M8 38V24a15 15 0 0 1 30 0V38Z" /><path class="a-cool" d="M15 38V26h2v-5h3v5h2v12Z" /><path class="a-cream" d="M26 38V29h7v9Z" />
+  <path class="s-cone" d="M73 14H87L104 48H56Z" /><path class="a-counter" d="M0 38H120V48H0Z" /><path class="s-counter" d="M61 38H99L104 48H56Z" /><path class="a-top" d="M0 36H120V39H0Z" />
+  <path class="a-cat" d="M74 36c-2 -5 0 -8 1 -11v-5l3 2h4l3 -2v5c1 3 3 6 1 11Z" /><path class="a-lamp" d="M70 14a10 9 0 0 1 20 0Z" /><path class="a-lamp" d="M79 0h2v6h-2Z" />
+  <path class="s-ink" d="M8 56H52V60H8Z" /><path class="s-soft" d="M8 64H70V67H8Z" /><path class="s-main" d="M8 72H42V79H8Z" />
+</g>;
+/** With two looks, one half of the picture shows each. */
+export const Sample = ({ palette, looks }: { palette: 'a' | 'b'; looks: ('dark' | 'light')[] }) => <svg class="sample" viewBox="0 0 120 84" aria-hidden="true">
+  <Page palette={palette} look={looks[0]!} />{looks[1] && <><clipPath id="half"><path d="M72 0H120V84H48Z" /></clipPath><g clip-path="url(#half)"><Page palette={palette} look={looks[1]} /></g></>}
+</svg>;

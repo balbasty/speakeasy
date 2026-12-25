@@ -3,7 +3,7 @@ import { PHASES, type Phase } from './types.ts';
 /** One practice. `about` holds content ids. `ticked` and `missed` hold keys of checklist items, both empty until the list is done. */
 export interface Practice { id: string; at: number; phase: Phase; about: string[]; secs: number; turns: number; ticked: string[]; missed: string[]; markedAt: number }
 export interface Topic { title: string; points: string[]; at: number } // `at`: when it last changed, 0 for never
-export interface Settings { examDate: string | null; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger' }
+export interface Settings { examDate: string | null; palette: 'a' | 'b'; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger' }
 export interface State {
   v: 1; createdAt: number; updatedAt: number; backupAt: number | null;
   resetAt: number; // when everything was last deleted on purpose, 0 for never
@@ -17,7 +17,7 @@ export const MAX_PRACTICES = 2000;
 export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
 const MARK_MAX = Date.UTC(2100, 0, 1), TIME_MAX = 8.64e15;
 
-export const defaultSettings = (): Settings => ({ examDate: null, theme: 'system', text: 'normal' });
+export const defaultSettings = (): Settings => ({ examDate: null, palette: 'a', theme: 'system', text: 'normal' });
 export const newState = (now = Date.now()): State => ({ v: 1, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings() });
 
 export class StateError extends Error {}
@@ -51,7 +51,8 @@ function readPractice(x: unknown, i: number): Practice {
 function readSettings(x: unknown): Settings {
   const o = obj(x, 'settings');
   if (o.examDate !== null && !(typeof o.examDate === 'string' && isDate(o.examDate))) bad('settings.examDate');
-  return { examDate: o.examDate as string | null, theme: oneOf(o.theme, 'settings.theme', ['system', 'light', 'dark']), text: oneOf(o.text, 'settings.text', ['normal', 'large', 'larger']) };
+  // `palette` came later, so older data goes without. An unknown one is no reason to refuse a file.
+  return { examDate: o.examDate as string | null, palette: o.palette === 'b' ? 'b' : 'a', theme: oneOf(o.theme, 'settings.theme', ['system', 'light', 'dark']), text: oneOf(o.text, 'settings.text', ['normal', 'large', 'larger']) };
 }
 
 // Add a step here when VERSION goes up: each turns version n into n + 1.

@@ -20,8 +20,8 @@ export function Home() {
     <>
       <Title sub="Practise for GESE Grade 7, Trinity’s speaking and listening exam at level B2.">Speakeasy</Title>
       {!exam ? <Missing /> : next === 'prepare'
-        ? <section class="card next"><p class="who">Start here</p><h2>Choose your topic</h2><p>In the first part of the exam you talk about a topic of your own. Pick one and write a few notes.</p><p class="row"><a class="btn main" href="#/my-topic">Choose my topic</a><a class="btn" href="#/practise">See all exercises</a></p></section>
-        : <section class="card next"><p class="who">Your next step</p><h2>{PHASE[next].name}</h2><p>{PHASE[next].short} Up to {PHASE[next].minutes} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise {PHASE[next].name}</a><a class="btn" href="#/practise">See all exercises</a></p></section>}
+        ? <section class="card next"><p class="who">Start here</p><h2>Choose your topic</h2><p>In the first part of the exam you talk about a topic of your own. Pick one and write a few notes.</p><p class="row"><a class="btn main" href="#/my-topic">Choose my topic</a><a class="btn" href="#/practise">All exercises</a></p></section>
+        : <section class="card next"><p class="who">Your next step</p><h2>{PHASE[next].name}</h2><p>{PHASE[next].short} Up to {PHASE[next].minutes} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
       <section class="card"><h2>The exam</h2><p>One examiner, 15 minutes, by video call.</p>
         <ol class="parts">{PHASES.map(p => <li key={p}><b>{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span><small>{PHASE[p].short}</small></li>)}</ol>
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>

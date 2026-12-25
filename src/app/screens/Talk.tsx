@@ -112,26 +112,28 @@ export function Talk({ title, limit, player, sound, first, record, notes, ready,
     <Session title={title} onLeave={() => (spoke || step === 'speaking' ? setLeaving(true) : onExit())} actions={actions} scrollKey={step}
       aside={<p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(left / 1000)}`}><span>{minutes(left)}</span> left</p>}>
       <div class="scene"><Table turn={turn} talking={talking} /></div>
-      <div class="seats" data-turn={turn}><p>Examiner{sound === 'playing' && <span> is speaking</span>}</p><p>You{step === 'speaking' && <span> are speaking</span>}</p></div>
-      <section class="turn" data-step={step}>
-        <h1 ref={heading} tabIndex={-1}>{says}</h1>
-        {problem && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{problem}</span></p>}
-        {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
-        {step === 'speaking' && mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
-        {step === 'over' && <p>In the exam, the examiner would stop you here.</p>}
-        {step === 'choose' && choose.body?.(hand)}
-      </section>
-      {line && (
-        <section class="examiner" aria-label="Examiner">
-          {words && <p class="says">{line.text}</p>}
-          {sound === 'missing' && <p class="soft">The sound is not available, so here are the words.</p>}
-          {sound === 'blocked' && <p class="soft">Your browser did not start the sound. Tap Listen.</p>}
-          {step !== 'speaking' && step !== 'opening' && <p class="row"><button type="button" class="btn quiet" disabled={sound === 'loading'} onClick={() => void player.play(line.id)}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>
-            {sound !== 'missing' && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}</p>}
+      <div class="side">
+        <div class="seats" data-turn={turn}><p>Examiner{sound === 'playing' && <span> is speaking</span>}</p><p>You{step === 'speaking' && <span> are speaking</span>}</p></div>
+        <section class="turn" data-step={step}>
+          <h1 ref={heading} tabIndex={-1}>{says}</h1>
+          {problem && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{problem}</span></p>}
+          {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
+          {step === 'speaking' && mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
+          {step === 'over' && <p>In the exam, the examiner would stop you here.</p>}
+          {step === 'choose' && choose.body?.(hand)}
         </section>
-      )}
-      {notes}
-      <p class={left <= 60_000 && step !== 'over' ? 'late' : 'sr'} role="status">{step === 'over' || (late && step !== 'speaking') ? '' : notice(left) || (step === 'ready' && line && !listening ? ready : '')}</p>
+        {line && (
+          <section class="examiner" aria-label="Examiner">
+            {words && <p class="says">{line.text}</p>}
+            {sound === 'missing' && <p class="soft">The sound is not available, so here are the words.</p>}
+            {sound === 'blocked' && <p class="soft">Your browser did not start the sound. Tap Listen.</p>}
+            {step !== 'speaking' && step !== 'opening' && <p class="row"><button type="button" class="btn quiet" disabled={sound === 'loading'} onClick={() => void player.play(line.id)}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>
+              {sound !== 'missing' && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}</p>}
+          </section>
+        )}
+        {notes}
+        <p class={left <= 60_000 && step !== 'over' ? 'late' : 'sr'} role="status">{step === 'over' || (late && step !== 'speaking') ? '' : notice(left) || (step === 'ready' && line && !listening ? ready : '')}</p>
+      </div>
       {leaving && <Dialog title="Leave this practice?" onClose={() => setLeaving(false)}><p>{turns.some(t => t.who === 'you' && t.take) || recording.current ? 'Your recordings will be deleted, and this practice will not be counted.' : 'This practice will not be counted.'}</p>
         <p class="row"><button type="button" class="btn main" onClick={() => setLeaving(false)}>Stay</button><button type="button" class="btn" onClick={onExit}>Leave</button></p></Dialog>}
     </Session>

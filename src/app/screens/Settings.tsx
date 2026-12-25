@@ -4,23 +4,30 @@ import { inWords } from '../lib/clock.ts';
 import { lookOf } from '../lib/look.ts';
 import { spoken } from '../lib/next.ts';
 import { download, useOffline, type Why } from '../lib/offline.ts';
-import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type State } from '../lib/state.ts';
+import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
 import { deleteEverything, store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
 import { InstallSection } from '../ui/Install.tsx';
+import { Sample } from '../ui/Scenes.tsx';
 import { ExamDate } from './Home.tsx';
 
 function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return <div class="setting"><span id={`l-${label}`}>{label}</span><div class="seg" role="group" aria-labelledby={`l-${label}`}>{options.map(([v, name]) => <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{name}</button>)}</div></div>;
 }
-export function Settings() {
-  const { theme, text } = useStore().settings;
+type Look = Settings['palette'] | Settings['theme'];
+/** A choice of colours, each with a small picture of the app in them. */
+function Swatches<T extends Look>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; palette: 'a' | 'b'; looks: ('dark' | 'light')[] }[]; onChange: (v: T) => void }) {
+  return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample palette={o.palette} looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
+}
+export function SettingsPage() {
+  const { palette, theme, text } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
   return (
     <>
       <Title>Settings</Title>
       <section class="card"><h2>Look</h2>
-        <Pick label="Colours" value={lookOf(theme)} options={[['dark', 'Dark'], ['light', 'Light']]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
+        <Swatches label="Colours" value={palette} options={[{ value: 'a', name: 'Purple and amber', palette: 'a', looks: [now] }, { value: 'b', name: 'Blue-green and coral', palette: 'b', looks: [now] }]} onChange={v => store.update(s => changeSettings(s, { palette: v }))} />
+        <Swatches label="Light or dark" value={theme} options={[{ value: 'system', name: 'Same as this device', palette, looks: ['dark', 'light'] }, { value: 'light', name: 'Light', palette, looks: ['light'] }, { value: 'dark', name: 'Dark', palette, looks: ['dark'] }]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} /></section>
       <section class="card"><h2>Exam date</h2><ExamDate /></section>
       <Data />

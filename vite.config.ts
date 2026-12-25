@@ -83,7 +83,7 @@ function offline(fake: boolean): Plugin {
           for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
         } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/gese-7/${f}`] = readFileSync(`${folder}/${f}`);
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
-        const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'turn-recorder.js'], hash = createHash('sha256');
+        const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
         const page = bundle['index.html'];
         for (const f of own) { const o = bundle[f]!; hash.update(f).update(o.type === 'chunk' ? o.code : o.source); }
         for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
