@@ -6,8 +6,9 @@ import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODELS } from './src/models.ts';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
-import { APP_CSP, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
 import { SOURCES } from './src/understand/models.ts';
+import { SOURCES as CHATS } from './src/trial-chat/models.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { linesOf } from './src/app/lib/types.ts';
@@ -18,18 +19,26 @@ const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the tria
 
 /** Cloudflare refuses files over 25 MiB, and one engine file is larger. So the engine is served in parts, which the worker joins and checks. */
 const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
-const engineFile = (f: string) => readFileSync(path(`./node_modules/onnxruntime-web/dist/${f}`));
+const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
-const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
-  const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
-  const wasm = engineFile(`${name}.wasm`);
-  parts[`${name}.mjs`] = engineFile(`${name}.mjs`);
+/** Cuts one engine file into parts, and says what the whole must be. */
+function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];
   for (let at = 0; at < wasm.length; at += PART) {
     names.push(`${name}.${names.length}.wasm`);
     parts[names.at(-1)!] = wasm.subarray(at, at + PART);
   }
-  return [kind, { mjs: `${name}.mjs`, wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] }];
+  return { wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] };
+}
+const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
+  const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
+  parts[`${name}.mjs`] = fromPackage(`onnxruntime-web/dist/${name}.mjs`);
+  return [kind, { mjs: `${name}.mjs`, ...cut(fromPackage(`onnxruntime-web/dist/${name}.wasm`), name) }];
+}));
+/** The engine of the large models, for the chat trial. `older` is for browsers that cannot pause WebAssembly, such as Safari 26. */
+const chatEngine = Object.fromEntries(Object.entries({ fast: 'litertlm_wasm_internal', plain: 'litertlm_wasm_compat_internal', older: 'litertlm_wasm_compat_asyncify_internal' }).map(([kind, name]) => {
+  parts[`${name}.js`] = fromPackage(`@litert-lm/core/wasm/${name}.js`);
+  return [kind, { js: `${name}.js`, ...cut(fromPackage(`@litert-lm/core/wasm/${name}.wasm`), name) }];
 }));
 
 /** The notices that the licences of the software in the page ask us to keep. */
@@ -41,6 +50,8 @@ function notices(served: readonly string[]): string {
   const from = (repo: string) => (repo.includes('e5') ? ['intfloat/e5-small-v2', 'Microsoft Corporation'] : [`UsefulSensors/${repo.split('/')[1]!.replace('-ONNX', '')}`, '2025 Useful Sensors, Inc. (dba Moonshine AI)']);
   const models = SOURCES.filter(s => served.includes(s.id));
   if (models.length) parts.push(`Models that understand the learner, served by this site as they were published, in parts\n\n${models.map(s => `${s.repo} (revision ${s.revision}), an ONNX copy of ${from(s.repo)[0]}: ${s.licence}\nCopyright (c) ${from(s.repo)[1]}\n\n`).join('')}MIT License\n\n${MIT}`);
+  parts.push(`@litert-lm/core, @litertjs/utils (https://github.com/google-ai-edge/LiteRT-LM, https://github.com/google-ai-edge/LiteRT), unchanged, the engine in parts\nCopyright Google LLC. Licensed under the Apache License, Version 2.0. Its text is the same as above, under @huggingface/transformers.`);
+  parts.push(`Large models of the chat trial, downloaded from Hugging Face only when chosen, unchanged\n\n${Object.values(CHATS).map(c => `${c.name} by Google DeepMind: ${c.repo} (revision ${c.revision}): ${c.licence}`).join('\n')}`);
   parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
   return `Software, fonts and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
@@ -58,7 +69,7 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
@@ -110,9 +121,9 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [site(), offline(fake)],
     resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
-    define: { __ENGINE__: JSON.stringify(engine) },
+    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine) },
     worker: { format: 'es' },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html') } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });
