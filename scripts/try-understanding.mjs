@@ -1,16 +1,16 @@
 // Measures how well the app understands the test turns in test/understand. Needs the sentence model on disk:
-//   node scripts/try-understanding.mjs --models <folder with Xenova/e5-small-v2> [--held-out] [--heard <file>] [--list]
+//   node scripts/try-understanding.mjs --models <folder with Xenova/e5-small-v2> [--set held-out|held-out-2] [--heard <file>] [--list]
 // --heard gives what a speech model wrote for each turn: { "turns-12": "...", "answers-3": "..." }, counted from 0.
 // Choose settings with the development turns only. The held-out ones are for the final numbers.
 import { existsSync, readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import { env, pipeline } from '@huggingface/transformers';
 import { followUpOrder } from '../src/understand/answer.ts';
-import { Chooser, parts, SURE, textsOf } from '../src/understand/choose.ts';
+import { Chooser, parts, SURE, SURE_GENERAL, textsOf } from '../src/understand/choose.ts';
 import { asksAgain, asksBack, sentences } from '../src/understand/text.ts';
 
-const { values: args } = parseArgs({ options: { models: { type: 'string' }, 'held-out': { type: 'boolean' }, heard: { type: 'string' }, list: { type: 'boolean' } } });
-const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), set = args['held-out'] ? 'held-out' : 'dev';
+const { values: args } = parseArgs({ options: { models: { type: 'string' }, set: { type: 'string', default: 'dev' }, heard: { type: 'string' }, list: { type: 'boolean' } } });
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), { set } = args;
 const exam = JSON.parse(read('content/gese-7.json')), examples = JSON.parse(read('content/understand/gese-7.json')).tasks;
 const heard = args.heard && existsSync(args.heard) ? JSON.parse(readFileSync(args.heard, 'utf8')) : null;
 
@@ -34,13 +34,13 @@ for (const t of turns) {
   const shares = sentences(t.said).length ? choosers.get(t.task.id).shares(t.said, vectors) : [{ about: null, share: 0 }];
   const ok = u.kind === 'again' ? again : u.kind === 'reply' ? about.includes(u.about) : u.kind === 'general' && general;
   const what = u.kind === 'unsure' || u.kind === 'nothing' ? (u.guesses?.some(g => about.includes(g)) ? 'guesses include it' : general ? 'guesses, needs “something else”' : 'guesses without it') : ok ? 'answers, right' : u.kind === 'general' ? 'answers, wrong: a general reply' : 'answers, wrong: another reply';
-  results.push({ t, u, what, share: shares[0].share, top: again ? u.kind === 'again' : shares[0].about === null ? general : about.includes(shares[0].about) });
+  results.push({ t, u, what, share: shares[0].share, general: shares[0].about === null, top: again ? u.kind === 'again' : shares[0].about === null ? general : about.includes(shares[0].about) });
 }
 const count = {}, n = results.length, percent = x => `${(100 * x / n).toFixed(1)}%`;
 for (const r of results) count[r.what] = (count[r.what] ?? 0) + 1;
-console.log(`${set}, ${heard ? args.heard : 'typed'}: ${n} turns. Best guess right: ${percent(results.filter(r => r.top).length)}`);
+console.log(`${set}, ${heard ? args.heard : 'typed'}: ${n} turns. First guess right: ${percent(results.filter(r => r.top).length)}`);
 for (const [k, c] of Object.entries(count).sort()) console.log(`  ${k}: ${c} (${percent(c)})`);
-for (const least of [0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6]) { const sure = results.filter(r => r.share >= least); console.log(`  if sure at ${least}${least === SURE ? '*' : ' '}: right ${percent(sure.filter(r => r.top).length)}, wrong ${percent(sure.filter(r => !r.top).length)}`); }
+for (const more of [-0.1, -0.05, 0, 0.05, 0.1, 0.2]) { const sure = results.filter(r => r.share >= more + (r.general ? SURE_GENERAL : SURE)); console.log(`  if sure at ${(SURE + more).toFixed(2)}${more ? ' ' : '*'}: right ${percent(sure.filter(r => r.top).length)}, wrong ${percent(sure.filter(r => !r.top).length)}`); }
 if (args.list) for (const r of results) if (/wrong|without/.test(r.what)) console.log(`  - [${r.t.task.id}] ${r.t.said}${heard ? ` (said: ${r.t.text})` : ''}\n      ${r.what} ${r.share.toFixed(2)}: ${r.u.about ?? r.u.guesses?.join(' / ') ?? r.u.to}; right: ${r.t.right.map(x => r.t.task.replies[x]?.about ?? x).join(' / ')}`);
 
 const questions = new Map(exam.conversation.areas.flatMap(a => a.questions).map(q => [q.id, q])), score = { 'asked back': [0, 0], 'follow-up': [0, 0], 'always the first follow-up': [0, 0] };

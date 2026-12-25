@@ -18,6 +18,8 @@ export type Understood =
 
 /** Below this share the app asks instead of answering. Chosen on the development turns, never on the held-out ones. */
 export const SURE = 0.4;
+/** A general reply needs more: a question that was heard badly often looks like a comment. */
+export const SURE_GENERAL = 0.5;
 const KEEP = 1; // how much the examples are smoothed: more is safer with odd examples, less follows them closely
 const SPREAD = 0.2; // turns scores into shares
 
@@ -39,12 +41,14 @@ function solve(K: number[][], ys: number[][]): number[][] {
   });
 }
 
+/** What the sentence model reads. Without punctuation, because the speech model loses much of it in a noisy recording. */
+export const plain = (text: string) => text.toLowerCase().replace(/[.?!,;:]+/g, ' ').replace(/\s+/g, ' ').trim();
 /** The parts of a turn that are compared with the examples, and how much each counts. Next to a question, a statement counts less. */
 export function parts(turn: string): { text: string; weight: number }[] {
   const s = sentences(turn), asks = s.map(isQuestion), any = asks.includes(true);
-  return s.length === 1 ? [{ text: s[0]!, weight: 1 }] : [{ text: s.join(' '), weight: 0.95 }, ...s.map((text, i) => ({ text, weight: any && !asks[i] ? 0.8 : 1 }))];
+  return s.length === 1 ? [{ text: plain(s[0]!), weight: 1 }] : [{ text: plain(s.join(' ')), weight: 0.95 }, ...s.map((x, i) => ({ text: plain(x), weight: any && !asks[i] ? 0.8 : 1 }))];
 }
-export const textsOf = (e: Examples): string[] => [...Object.values(e.replies).flat(), ...e.question, ...e.comment];
+export const textsOf = (e: Examples): string[] => [...Object.values(e.replies).flat(), ...e.question, ...e.comment].map(plain);
 
 /** Learns one task from its examples (ridge regression on the vectors, which takes a few milliseconds). */
 export class Chooser {
@@ -57,7 +61,7 @@ export class Chooser {
     this.task = task;
     const groups = [...task.replies.map(r => [r.about, examples.replies[r.line.id] ?? []] as const), ['?', examples.question] as const, ['.', examples.comment] as const];
     this.kinds = groups.map(([k]) => k);
-    const all = groups.flatMap(([k, xs]) => xs.map(x => [k, vectors(x)] as const));
+    const all = groups.flatMap(([k, xs]) => xs.map(x => [k, vectors(plain(x))] as const));
     this.mean = Array.from(all[0]![1], (_, i) => all.reduce((s, [, v]) => s + v[i]!, 0) / all.length);
     this.points = all.map(([, v]) => this.centred(v));
     this.weights = solve(this.points.map((a, i) => this.points.map((b, j) => dot(a, b) + 1 + (i === j ? KEEP : 0))), this.kinds.map(k => all.map(([own]) => +(own === k))));
@@ -80,7 +84,7 @@ export class Chooser {
   understand(turn: string, vectors: Vectors, said: readonly string[] = []): Understood {
     if (!sentences(turn).length) return { kind: 'nothing' };
     const all = this.shares(turn, vectors), first = all[0]!;
-    if (first.share >= SURE) return first.about === null ? { kind: 'general', to: first.to } : { kind: 'reply', about: first.about };
+    if (first.share >= (first.about === null ? SURE_GENERAL : SURE)) return first.about === null ? { kind: 'general', to: first.to } : { kind: 'reply', about: first.about };
     const old = new Set(this.task.replies.filter(r => said.includes(r.line.id)).map(r => r.about));
     return { kind: 'unsure', guesses: all.flatMap(x => (x.about !== null && !old.has(x.about) ? [x.about] : [])).slice(0, 3) };
   }

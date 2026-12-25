@@ -53,7 +53,7 @@ describe('the chooser', () => {
     expect((chooser.understand('Blue bananas.', vectors, [first.line.id]) as { guesses: string[] }).guesses).not.toContain(guesses[0]);
     expect(chooser.understand(' ... ', vectors)).toEqual({ kind: 'nothing' });
   });
-  it('compares the whole turn and each sentence, and lets questions count most', () => expect(parts('A dog is nice. How old is it?')).toEqual([{ text: 'A dog is nice. How old is it?', weight: 0.95 }, { text: 'A dog is nice.', weight: 0.8 }, { text: 'How old is it?', weight: 1 }]));
+  it('compares the whole turn and each sentence, and lets questions count most', () => expect(parts('A dog is nice. How old is it?')).toEqual([{ text: 'a dog is nice how old is it', weight: 0.95 }, { text: 'a dog is nice', weight: 0.8 }, { text: 'how old is it', weight: 1 }]));
   it('turns a choice into a line', () => {
     const [one, two, three] = dog.other as [Line, Line, Line], say = (u: Understood, said: string[] = []) => lineFor(dog, u, said, () => 0)?.id;
     expect(say({ kind: 'reply', about: dog.replies[2]!.about })).toBe(dog.replies[2]!.line.id);
