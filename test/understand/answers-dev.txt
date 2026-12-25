@@ -1,0 +1,36 @@
+education-1 | n | 2 | I think it's history, because now I understand better the news. When I was a pupil I didn't know that, I found it boring.
+education-1 | y | 1 | Probably geography, because I travel a lot for my job. And you?
+education-2 | n | 1 | Yes, too much. In secondary school my nephew has two hours every evening. It would be better to do it in class, with games or projects.
+education-3 | y | 2 | Now they have tablets and they work in groups. It's much better than before, I think. What was your school like?
+education-4 | n | 1 | I would put more art and music in the programme. Of course, there would be less time for maths, and some parents would not be happy.
+education-5 | y | 2 | I would say, go slowly, and choose something you like. The hardest is to be motivated. Did you go back to school as an adult?
+education-6 | n | 1 | I don't agree completely. School is for learning to think and to live with the others.
+customs-1 | y | 2 | We eat pancakes on the second of February. It has always been like that. Do you have a pancake day too?
+customs-2 | n | 1 | The dances in the villages. There are not many any more, and I'm sad about it, because my parents met there.
+customs-3 | n | 1 | You mustn't arrive too early when you're invited. I did that once in Spain, and the woman was still in the shower!
+customs-4 | y | - | Yes, it's all about money. But we can also make the presents ourselves. Don't you think so?
+customs-5 | n | 1 | I'd cook my own food and I'd invite the neighbours to taste it. Like that they'd understand my culture.
+customs-6 | n | - | I don't know. Who knows what will happen in twenty years? Maybe we'll celebrate with robots!
+places-1 | n | 1 | It's quiet and green. I'd recommend it to families, but not to students.
+places-2 | y | - | There is a big supermarket instead of the small shops. Has your town changed a lot?
+places-3 | n | 1 | I'd live in a village. In the morning I'd feed my chickens, then I'd work in the garden, and in the evening I'd read by the fire.
+places-4 | y | 1 | They need work and transport. In my village there is one bus a day. Is it the same problem in your country?
+places-5 | n | 2 | It's true. Maybe we should organise a party in the street every year, to meet each other.
+places-6 | n | 1 | I imagine more bicycles and gardens on the roofs. In my town I would like a tramway.
+produce-1 | n | 1 | It's lavender. It's especially for the tourists, we don't use it a lot at home.
+produce-2 | y | 1 | Yes, I think it's better for the environment. You just have to read the label. Do you pay attention to that?
+produce-3 | n | 2 | A good knife from Laguiole. You can find it in the village, directly in the workshop. How do you call it, a pocket knife?
+produce-4 | y | 2 | I buy nearly everything online, and I prefer that, it's easier. What about you, do you like shopping?
+produce-5 | n | 1 | The supermarkets should pay them more. It's not fair, is it?
+produce-6 | n | 1 | I'd sell olive oil and soap, to tourists and to people who like cooking.
+memories-1 | y | 1 | I remember a red bicycle. My mother told me about it, but I think I remember it really. What's your first memory?
+memories-1 | r | - | Sorry, can you say that again, please?
+memories-2 | n | 1 | We watched cartoons and we ate a lot of sweets. Children today do exactly the same thing!
+memories-3 | y | - | My teacher, Mister Martin. He was very funny and he read us stories. Do you remember your first teacher?
+memories-4 | n | 1 | I'm not sure. When I see the photos, I think I remember, but maybe it's only the photo.
+memories-5 | n | 1 | Yes and no. I would have liked to call my friends or to listen to music on it. We had only one phone in the house, can you imagine?
+memories-6 | n | 2 | You should write everything in a book, because after you forget.
+pollution-1 | y | 1 | We have to sort the plastic, the glass and the paper. My neighbours do it well. How is it organised in your town?
+pollution-2 | n | 1 | The air. It's the job of the mayor to do something, he should stop the lorries.
+pollution-3 | n | 1 | It's everyone's job. If somebody does nothing, I'd tell him to think about his children.
+pollution-6 | n | 1 | I'd be angry, because I need my car for my job. They would have to build big car parks around the city.

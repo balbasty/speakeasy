@@ -6,3 +6,4 @@ dist-*/
 .vite/
 coverage/
 .wrangler/
+public/models/

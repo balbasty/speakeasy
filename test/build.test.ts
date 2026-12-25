@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkAudio, checkExam } from '../scripts/check-exam.ts';
-import { APP_CSP, headersFile, headersFor, trialCsp } from '../scripts/headers.ts';
+import { APP_CSP, EXAMINER_CSP, headersFile, headersFor, trialCsp } from '../scripts/headers.ts';
 import { filesOf, worker } from '../scripts/worker.ts';
 import { linesOf } from '../src/app/lib/types.ts';
 import { fixture } from './fixture/content.ts';
@@ -33,7 +33,12 @@ describe('the headers Cloudflare sends', () => {
     for (const p of ['/', '/index.html', '/sw.js', '/assets/index-x.js', '/assets/trial-x.js', '/audio/gese-7/x.mp3', '/trial/', '/trials', '/x/trial', '/TRIAL', '/nothing']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
     expect(APP_CSP).not.toMatch(/https?:|unsafe|\*|data:/); expect(APP_CSP).toContain("connect-src 'self';");
   });
-  it('are one policy, never two joined together', () => { for (const p of ['/', '/trial', '/trial.html']) expect(csp(p)).not.toContain(','); });
+  it('let the examiner trial run its models, and reach no other site', () => {
+    for (const p of ['/trial-examiner', '/trial-examiner.html']) expect(csp(p)).toBe(`${EXAMINER_CSP}; frame-ancestors 'none'`);
+    for (const p of ['/trial-examiner/', '/trial-examiners', '/models/x.bin']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
+    expect(EXAMINER_CSP).toContain("connect-src 'self';"); expect(EXAMINER_CSP).not.toMatch(/https?:|\*|data:|'unsafe/);
+  });
+  it('are one policy, never two joined together', () => { for (const p of ['/', '/trial', '/trial.html', '/trial-examiner', '/trial-examiner.html']) expect(csp(p)).not.toContain(','); });
   it('keep the other protections everywhere', () => { for (const p of ['/', '/trial', '/x']) expect(headersFor(file, p)).toMatchObject({ 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'require-corp' }); });
   it('would be cut off without the “!”, as the stand-in for Cloudflare shows', () => { expect(headersFor(file.replaceAll('  ! Content-Security-Policy\n', ''), '/trial')['content-security-policy']).toContain(', '); });
   it('stay within what Cloudflare reads', () => { for (const l of file.split('\n')) expect(l.length).toBeLessThan(2000); });

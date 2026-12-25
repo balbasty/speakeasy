@@ -95,7 +95,7 @@ function Data() {
         <div class="row">{empty ? <button type="button" class="btn main" onClick={() => load(false)}>Load it</button> : <><button type="button" class="btn main" onClick={() => load(true)}>Combine</button><button type="button" class="btn" onClick={() => load(false)}>Replace</button></>}<button type="button" class="btn quiet" onClick={() => setFound(null)}>Cancel</button></div></div>}
       <Message m={msg} />
       <p class="row"><button type="button" class="btn danger" onClick={() => setAsk(true)}>Delete everything</button></p>
-      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, your topic and your settings. It also deletes the results and the speech models of the trial page. You cannot undo it.</p>
+      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, your topic and your settings. It also deletes the results and the models of the trial pages. You cannot undo it.</p>
         <p class="soft">The app keeps the date of this deletion, and its own files, so that it still works offline. To remove those too, clear this site’s data in your browser.</p>
         <div class="row"><button type="button" class="btn main" onClick={() => setAsk(false)}>Keep it</button><button type="button" class="btn danger" onClick={() => void wipe()}>Delete everything</button></div></Dialog>}
     </section>

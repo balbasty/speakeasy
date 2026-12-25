@@ -1,0 +1,46 @@
+education-1 | y | 2 | For me it was English, because I need it every day at work. At school I hated it, I thought it was useless! And you, which one was useful for you?
+education-1 | n | 1 | I would say mathematics. I work in a shop, so I count all the day, and I'm quite fast.
+education-2 | n | 2 | Yes, I think so. Even my daughter who is six has some, and it's ridiculous at this age. Small children need to play.
+education-2 | y | 1 | It depends of the age. For teenagers it's normal to work at home, they have to prepare for exams. What do you think about it?
+education-3 | n | - | The teachers were more strict before. We had to stand up, and we couldn't speak. Now it's more relaxed, isn't it?
+education-3 | y | 1 | In my classroom there was a blackboard and old wooden tables, and now they have computers. Was it the same for you when you were a pupil?
+education-4 | n | 2 | I would like that children finish at three o'clock, like in Germany, and then do sport. My sister is a teacher and all her colleagues want this too.
+education-4 | y | 1 | I would remove the marks, because they create a lot of stress. Do you agree with me?
+education-5 | n | 2 | You should not be afraid. The most difficult is to find the time when you have a family and a job, but it's possible.
+education-6 | y | - | I'm agree with this. I learned to cook with my mother and to repair things with my father. How about you, where did you learn the most?
+customs-1 | n | 2 | In my region there is a carnival in February. It exists since the Middle Ages, but before it was only for men, and today everybody can participate.
+customs-1 | y | 1 | I love the music day, on the twenty-first of June. Everybody plays in the street. Is there something like this in your country?
+customs-2 | n | 2 | Yes, the people don't send postcards any more, because of the mobile phones. It's faster to send a photo, you know what I mean?
+customs-3 | y | 1 | You have to say hello and thank you, and wait for everybody before starting to eat. Is it the same here?
+customs-4 | n | 1 | Yes, I'm agree. At Christmas my children receive too many toys, and personally I don't like to receive presents, I have everything I need.
+customs-5 | n | 2 | I would keep the long meals on Sunday. But I would be very happy to forget the strikes and the people who complain all the time!
+customs-5 | y | - | I think I would keep Christmas with my family traditions. What would you take with you, if you had to leave England?
+customs-6 | n | 2 | Maybe the families will be smaller, and people will see each other on a screen. For me it would be very sad.
+places-1 | y | 1 | I live in a small town near Bordeaux. It's calm and it's not expensive, but there is nothing to do in the evening. Where do you live?
+places-1 | n | 2 | The good point is the sea, it's five minutes from my flat. If I had to leave, it's really the thing that I would miss. The bad point is the tourists in summer.
+places-2 | n | 2 | There were fields around my house and now there are only buildings. I go there every month, because my parents still live in the same house.
+places-3 | y | - | A big city, without hesitation! I like theatres, restaurants and to meet people. Would you prefer the countryside, yourself?
+places-4 | n | 1 | I think they need a cinema, some sport, and a good train. But it's also normal to leave when you're young, it's good to discover the world.
+places-5 | n | 1 | In my building it's true, I don't even know the name of the woman who lives above me. How do you say, we're like strangers.
+places-6 | y | 2 | It will be too hot and too crowded, I think. I'm worried for my children, to be honest. Are you optimistic about that?
+produce-1 | n | 2 | We're famous for the mustard. It's made with seeds and white wine, you mix them and you wait. It's very strong!
+produce-1 | y | 1 | My region is known for a cheese which smells very bad but it's delicious. Have you ever tasted it?
+produce-2 | n | 2 | For the food yes, but for the clothes I'd never pay more, because my children grow too fast.
+produce-3 | y | 1 | I would suggest a bottle of wine, or some biscuits from Brittany. What do your friends usually bring back when they go to France?
+produce-4 | n | 2 | My parents went to the market and I order everything on my phone. I prefer their way, it was more human.
+produce-5 | n | 2 | We could buy directly at the farm. But honestly, I don't think people will change, they like when everything is in the same place.
+produce-6 | y | 1 | I would sell bread and pastries, of course! Would you come to my shop?
+memories-1 | n | 2 | I remember the birth of my brother. I was three and a half, and my grandfather took me to the hospital.
+memories-2 | n | 2 | We used to go to the forest with my cousins, all together, and build houses in the trees.
+memories-2 | y | - | I was playing football all the weekend. My mother was not happy, because my clothes were always dirty! And what did you do as a child?
+memories-3 | n | 2 | My neighbour, Madame Petit. She taught me how to knit and to be patient. I will never forget her.
+memories-4 | y | 1 | I think we invent a lot of things. I look at a photo, and after I believe that I remember the day. Does it happen to you?
+memories-5 | n | 2 | Yes, I agree, because we played outside. My son will not have a phone before twelve years old, it's my rule.
+memories-6 | y | - | We can make albums, and cook the recipes of the grandmothers. Do you have a tradition like this in your family?
+pollution-1 | n | 2 | We have a yellow bin and a green bin. But I never know where to put the yoghurt pots, it's not clear.
+pollution-2 | y | 1 | The noise of the motorbikes in the night. I can't open my window in the summer. Is it quiet where you live?
+pollution-3 | n | 2 | It's the companies, because they have the money and the power to change things. We are only small people.
+pollution-4 | n | 2 | Yes, my grandparents used to repair everything, and they had a garden and chickens to eat the rest of the food.
+pollution-5 | r | - | Excuse me, I'm not sure I understood the question. Could you repeat it?
+pollution-6 | n | 2 | It would be fantastic for the health, but it would be hard for old people and for the people who live outside the city.
+pollution-6 | y | 1 | I'd be happy, because there are too many cars and it smells bad. But they need to put more buses first. And you, would you be for or against?

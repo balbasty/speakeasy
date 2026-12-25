@@ -44,9 +44,12 @@ export async function fill(bytes: Bytes, body: ReadableStream<Bytes>, hashes: st
   if (checked < hashes.length) await check();
 }
 
+/** Where files are saved, and, when a site serves them in parts, the address of the part with a given hash. */
+export interface Place { cache: string; partUrl?: (hash: string) => string }
+
 /** Every file of a model, checked against its known hash. Saved copies are checked again too: other pages on this address can change them. */
-export async function modelFiles(model: Model, wanted: Record<string, FileCheck>, onProgress: (done: number) => void) {
-  const store = await caches.open(MODEL_CACHE).catch(() => undefined); // private windows may refuse storage
+export async function modelFiles(model: Pick<Model, 'repo' | 'revision'>, wanted: Record<string, FileCheck>, onProgress: (done: number) => void, place: Place = { cache: MODEL_CACHE }) {
+  const store = await caches.open(place.cache).catch(() => undefined); // private windows may refuse storage
   const files = new Map<string, Bytes>();
   let done = 0, downloaded = 0;
   for (const [name, check] of Object.entries(wanted)) {
@@ -70,12 +73,15 @@ export async function modelFiles(model: Model, wanted: Record<string, FileCheck>
     if (!await saved().catch(() => false)) {
       await forget();
       done = before;
-      const response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
-      if (!response.ok || !response.body) throw new Error(`Download failed (${response.status})`);
       let room = !!store; // if storage is full, the model still works this time
-      await fill(bytes, response.body, hashes, n => { downloaded += n; progress(n); }, async (part, i) => {
-        if (room) await store!.put(partUrl(i), new Response(part)).catch(async () => { room = false; await forget(); });
-      });
+      const own = place.partUrl, from: [string, string[]][] = own ? hashes.map(h => [own(h), [h]]) : [[url, hashes]];
+      for (const [i, [address, expected]] of from.entries()) {
+        const response = await fetch(address, { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+        if (!response.ok || !response.body) throw new Error(`Download failed (${response.status})`);
+        await fill(own ? bytes.subarray(i * PART, (i + 1) * PART) : bytes, response.body, expected, n => { downloaded += n; progress(n); }, async (part, j) => {
+          if (room) await store!.put(partUrl(i + j), new Response(part)).catch(async () => { room = false; await forget(); });
+        });
+      }
     }
     files.set(url, bytes);
   }

@@ -5,12 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && vite build",
+    "build": "npm run validate && npm run models && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node e2e/run.mjs",
     "test:sizes": "node e2e/sizes.mjs",
+    "test:examiner": "node e2e/examiner.mjs",
+    "models": "node scripts/model-files.mjs",
     "validate": "node scripts/validate.ts"
   },
   "engines": {

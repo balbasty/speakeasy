@@ -1,4 +1,4 @@
-// Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, /trial for trial.html, and 404.html.
+// Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, /trial for trial.html (and so on), and 404.html.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -16,7 +16,7 @@ function playwright() {
 /** A browser with a made-up microphone. It cannot look up any outside name, so nothing can reach a real site. */
 export const launch = () => playwright().chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8' };
 /** `--dist` uses a finished build. Otherwise one is made with the invented content of test/fixture. */
 export function serve() {
   const ready = option('--dist'), out = join(root, ready ?? `dist-e2e/${process.pid}`);
@@ -30,9 +30,9 @@ export function serve() {
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), headers = headersFor(rules, path);
     asked.push(path);
-    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial' }[path];
+    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
-    const file = path === '/' ? '/index.html' : path === '/trial' ? '/trial.html' : path.replace(/\.e\d+\.js$/, '.js');
+    const file = path === '/' ? '/index.html' : path === '/trial' || path === '/trial-examiner' ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));
