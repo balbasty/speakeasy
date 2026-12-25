@@ -16,6 +16,9 @@ export type Understood =
   | { kind: 'again' } // the learner wants to hear the situation again
   | { kind: 'nothing' }; // no words were heard
 
+/** How well a prepared reply suits, from 0 to 1. `about` is null for a general reply, to a question or to a comment. */
+export interface Share { about: string | null; share: number; to: 'question' | 'comment' }
+
 /** Below this share the app asks instead of answering. Chosen on the development turns, never on the held-out ones. */
 export const SURE = 0.4;
 /** A general reply needs more: a question that was heard badly often looks like a comment. */
@@ -69,7 +72,7 @@ export class Chooser {
   private centred(v: Vector) { return unit(this.mean.map((m, i) => v[i]! - m)); }
 
   /** How well each prepared reply suits the turn, best first. The shares add up to 1. The two general kinds count as one, `null`. */
-  shares(turn: string, vectors: Vectors): { about: string | null; share: number; to: 'question' | 'comment' }[] {
+  shares(turn: string, vectors: Vectors): Share[] {
     const best = this.kinds.map(() => -Infinity);
     for (const { text, weight } of parts(turn)) {
       const v = this.centred(vectors(text)), near = this.points.map(p => dot(p, v) + 1);

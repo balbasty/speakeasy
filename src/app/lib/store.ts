@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { EXAMINER_CACHE } from '../../config.ts';
 import { NewerVersionError, combineWith, erase, mergeStates, newState, parseState, type State } from './state.ts';
 
 export const PREFIX = 'speakeasy:';
@@ -87,9 +88,9 @@ export function useStore(): State {
   return store.state;
 }
 
-/** Deletes everything the app and the trial page have saved, except the app's own files. */
+/** Deletes everything the app and the trial pages have saved, except the app's own files. */
 export async function deleteEverything(): Promise<void> {
   store.wipe();
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) sessionStorage.removeItem(k); } catch { /* nothing there to reach */ }
-  for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX)) await caches.delete(name);
+  for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX) || name === EXAMINER_CACHE) await caches.delete(name);
 }

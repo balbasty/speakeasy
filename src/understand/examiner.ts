@@ -1,5 +1,5 @@
 import type { Line, Question, Task } from '../app/lib/types.ts';
-import type { Understood } from './choose.ts';
+import type { Share, Understood } from './choose.ts';
 
 /** A recording as 16 kHz samples, in the parts the recorder gives. It is not kept. Text works too, for tests. */
 export type Recording = readonly Int16Array<ArrayBuffer>[] | string;
@@ -9,7 +9,7 @@ export type Say = { line: Line } | { text: string } | null;
 export interface SoFar { said: readonly string[]; talk?: readonly { who: 'you' | 'examiner'; text: string }[] }
 
 /** One Interactive turn. When `say` is null the learner taps, and `understood` may hold guesses to show first. */
-export interface Turn { heard: string; understood: Understood; say: Say }
+export interface Turn { heard: string; understood: Understood; say: Say; /** How well each prepared reply suits, best first, if the way measures it. */ shares?: Share[] }
 /** One Conversation answer. When `say` is null the examiner goes on with `next`: the follow-ups left, the most suitable first. */
 export interface Reply { heard: string; again: boolean; askedBack: boolean; next: Line[]; say: Say }
 

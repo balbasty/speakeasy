@@ -7,3 +7,5 @@ export const MODEL_FILE_HOSTS = ['https://*.hf.co'];
 /** Browser storage is shared with other apps on the same address, so every name starts with this. */
 export const PREFIX = 'speakeasy-trial:';
 export const MODEL_CACHE = `${PREFIX}models`;
+/** Models that understand the learner. Not shared with the speech model trial, whose “delete” button would empty it. */
+export const EXAMINER_CACHE = 'speakeasy:models';

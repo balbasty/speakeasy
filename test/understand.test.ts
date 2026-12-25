@@ -11,7 +11,7 @@ import { Understanding } from '../src/understand/engine.ts';
 import type { ExampleFile, Model } from '../src/understand/engine.ts';
 import { SafeExaminer, savedWay, saveWay, WAY_KEY } from '../src/understand/examiner.ts';
 import type { Examiner, Say } from '../src/understand/examiner.ts';
-import type { Role } from '../src/understand/models.ts';
+import type { Role, Speech } from '../src/understand/models.ts';
 import { LONGEST, pieces } from '../src/understand/pieces.ts';
 import { asksAgain, asksBack, isQuestion, sentences } from '../src/understand/text.ts';
 
@@ -93,16 +93,16 @@ describe('cutting a long recording', () => {
 describe('the engine', () => {
   /** Pretend models: the recording holds the number of a text. */
   function setup(together = false, texts: string[] = []) {
-    const log: string[] = [];
+    const log: string[] = [], steps: string[] = [];
     let alive = 0, most = 0;
-    const start = (roles: Role[], onProgress: (n: number | 'starting') => void): Model => {
+    const start = (roles: Role[], _: Speech, onProgress: (n: number | 'starting') => void): Model => {
       const role = roles.join('+');
       log.push(`start ${role}`); most = Math.max(most, ++alive);
       onProgress(1000);
       let ended = false;
       return { ready: Promise.resolve(), stop: async () => { if (!ended) { ended = true; alive--; log.push(`stop ${role}`); } }, hear: async a => texts[a[0]!]!, vectors: async xs => { log.push(`read ${xs.length}`); return xs.map(vector); } };
     };
-    return { log, most: () => most, u: new Understanding(start, file, together, () => 0) };
+    return { log, most: () => most, u: new Understanding(start, file, { together, random: () => 0, onStep: (s, r) => steps.push(s ? `${s} ${r.join('+')}` : '.') }), steps };
   }
   const SO = { said: [] }, q = exam.conversation.areas[0]!.questions[0]!;
   const recording = (n: number) => [Int16Array.of(n), Int16Array.of(0, 0)];
@@ -126,6 +126,19 @@ describe('the engine', () => {
     await u.stop();
     expect(log.at(-1)).toBe('stop hear+match');
   });
+  it('says what it is doing, and how sure it is', async () => {
+    const { u, steps } = setup(false, ['Have you got a garden?']), turn = await u.turn(dog, recording(0), SO);
+    expect(steps).toEqual(['load hear', '.', 'hear hear', '.', 'load match', '.', 'learn match', '.']);
+    expect(turn.shares).toHaveLength(dog.replies.length + 1); expect(turn.shares!.reduce((n, s) => n + s.share, 0)).toBeCloseTo(1);
+    steps.length = 0; await u.turn(dog, 'Have you got a garden?', SO); expect(steps).toEqual(['match match', '.']);
+  });
+  it('loads nothing for work that was waiting when it was stopped', async () => {
+    const { u, log } = setup(true), first = u.turn(dog, 'Have you got a garden?', SO), second = u.turn(dog, 'Have you got a garden?', SO);
+    u.warm(exam.interactive.tasks[1]);
+    await Promise.all([u.stop(), expect(first).rejects.toThrow('stopped'), expect(second).rejects.toThrow('stopped')]);
+    await new Promise(r => setTimeout(r, 20)); expect(log).toEqual([]);
+    expect(await u.turn(dog, 'Have you got a garden?', SO)).toMatchObject({ heard: 'Have you got a garden?' });
+  });
   it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
   it('understands an answer in the conversation', async () => {
     const { u } = setup(), left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who came with you?' }];
@@ -135,7 +148,7 @@ describe('the engine', () => {
   });
   it('fails, and works again, when a model cannot start', async () => {
     let broken = true;
-    const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, true);
+    const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, { together: true });
     await expect(u.turn(dog, 'Have you got a garden?', SO)).rejects.toThrow('no memory');
     broken = false;
     expect((await u.turn(dog, 'Have you got a garden?', SO)).say).not.toBeUndefined();
