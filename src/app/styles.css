@@ -232,10 +232,14 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .mark .gap { fill: var(--paper); }
 
 /* The entrance. What is hidden where: ui/entrances. First a small joke (cue), then it opens, then we walk in (walk). */
-.entrance { position: fixed; z-index: 30; inset: 0; overflow: hidden; background: var(--deep); --cue: .5s; --open: .5s; --walk: .92s; --pace: .56s; }
+.entrance { position: fixed; z-index: 30; inset: 0; overflow: hidden; background: var(--deep); --cue: .5s; --open: .5s; --walk: .94s; --pace: .54s; }
 .entrance.again { --cue: .01s; --open: 0s; --walk: .22s; --pace: .5s; }
 .outside { overflow: hidden; }
 .walk { position: absolute; inset: 0; transform-origin: 0 0; }
+/* Close by, the bar is drawn sharply (ui/Entrance.tsx). */
+.close { position: absolute; overflow: hidden; opacity: 0; transform-origin: 0 0; } .close .sitter { animation: none !important; opacity: 1; }
+.go .close { animation: nearer var(--pace) var(--walk) cubic-bezier(.6, 0, .25, 1) both, show .14s calc(var(--walk) + .16s) both; }
+@keyframes nearer { from { transform: var(--away); } }
 /* The floor of the page comes up under the bar, so that nothing jumps when the street goes. */
 .floor { position: absolute; inset: var(--floor-top, 100%) 0 0; background: var(--ground); opacity: 0; } .go .floor { animation: show .2s calc(var(--walk) + var(--pace) - .2s) both; }
 .inside { overflow: visible; }
@@ -265,9 +269,9 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .first.go .bounce { animation: bounce .4s .1s ease-out both; } .go .off { animation: leave .08s both; } .go .glow { animation: show .1s both; }
 .first.go .minute { animation: minute var(--cue) cubic-bezier(.5, 0, .3, 1) both; } .first.go .hour { animation: hour var(--cue) cubic-bezier(.5, 0, .3, 1) both; }
 .go .eyes { opacity: 1; } .go .shut { opacity: 0; }
-.go .leaf { animation: swing .42s var(--open) cubic-bezier(.5, 0, .2, 1) both, leave .15s calc(var(--open) + 540ms) forwards; }
-.go .leaf.back { animation-name: swing-back, leave; animation-delay: calc(var(--open) + 90ms), calc(var(--open) + 540ms); } .bus.go .leaf { animation-name: fold, leave; animation-duration: .32s, .15s; }
-.go .guest { animation: hop .34s calc(var(--open) + 200ms) ease-in both; } .cab.go .guest { animation-name: over; } .go .sitter { animation: show 1ms calc(var(--open) + 540ms) both; }
+.go .leaf { animation: swing .42s var(--open) cubic-bezier(.5, 0, .2, 1) both, leave .1s calc(var(--open) + 500ms) forwards; }
+.go .leaf.back { animation-name: swing-back, leave; animation-delay: calc(var(--open) + 90ms), calc(var(--open) + 510ms); } .bus.go .leaf { animation-name: fold, leave; animation-duration: .32s, .1s; }
+.go .guest { animation: hop .32s calc(var(--open) + 160ms) ease-in both; } .cab.go .guest { animation-name: over; } .go .sitter { animation: show 1ms calc(var(--open) + 480ms) both; }
 .go .spill { animation: fall .42s var(--open) cubic-bezier(.5, 0, .2, 1) both; }
 .go .walk { animation: enter var(--pace) var(--walk) cubic-bezier(.6, 0, .25, 1) both; }
 .entrance:not([data-step='shut']) :is(.name, .btn) { animation: leave .15s both; pointer-events: none; }

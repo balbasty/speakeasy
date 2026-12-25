@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { arrive, chosenWay, inside, lessMovement, playing } from '../lib/look.ts';
 import { Street, type Way } from './entrances/kit.tsx';
+import { Bar } from './Scenes.tsx';
 
 /** What the bar is hidden in this time. Each is loaded only when it is played; public/look.js chooses one and asks for it early. */
 const WAYS: Record<string, () => Promise<Way>> = {
@@ -19,6 +20,10 @@ function measure(box: HTMLElement, { bar: [x, y, w], cat }: Way) {
   if (!home) return;
   box.style.setProperty('--floor-top', `${home.getBoundingClientRect().bottom}px`);
   const end = fit(home, 400, 380), s = end.s / (street.s * k);
+  // The same bar once more at its final size, growing in step with the street: Safari enlarges the street as a picture, which is not sharp.
+  const close = box.querySelector<HTMLElement>('.close')!.style;
+  close.left = `${end.x}px`; close.top = `${end.y}px`; close.width = `${400 * end.s}px`; close.height = `${380 * end.s}px`;
+  box.style.setProperty('--away', `translate(${street.x + x * street.s - end.x}px, ${street.y + (y - 26) * street.s - end.y}px) scale(${1 / s})`);
   box.style.setProperty('--home', `translate(${end.x - (street.x + x * street.s) * s}px, ${end.y - (street.y + (y - 26) * street.s) * s}px) scale(${s})`);
 }
 
@@ -34,7 +39,7 @@ export function Entrance() {
   const skip = () => { if (stopped.current) return; stopped.current = true; inside(); setStep('fade'); };
   const open = () => { inside(); if (still) skip(); else setStep('open'); };
   useEffect(() => { if (on) WAYS[name]!().then(w => { setWay(w); playing(name); }, skip); }, []); // if it cannot be had, nobody waits for it
-  useLayoutEffect(() => { if (way && step === 'open' && box.current) measure(box.current, way); }, [way, step]);
+  useLayoutEffect(() => { if (way && step === 'open' && !still && box.current) measure(box.current, way); }, [way, step]);
   useEffect(() => {
     if (step === null || step === 'shut' || !visit || (step === 'open' && !way)) return;
     const t = setTimeout(() => setStep(step === 'open' ? 'fade' : null), still && step === 'open' ? STILL : LENGTH[visit][step]);
@@ -56,7 +61,7 @@ export function Entrance() {
   const View = way?.View, moving = View && step !== 'shut' && (still ? visit === 'again' && 'opened' : 'go');
   return (
     <div ref={box} class={`entrance ${visit} ${name} ${moving || ''}`} data-step={step} onClick={() => { if (step !== 'shut') skip(); }}>
-      <div class="walk">{View ? <View /> : <Street />}</div><div class="floor" />
+      <div class="walk">{View ? <View /> : <Street />}</div><div class="floor" />{View && !still && <div class="close"><Bar id="close" only={1} /></div>}
       {visit === 'first' && <><p class="name" aria-hidden="true">Speakeasy</p><button type="button" class="btn main" onClick={e => { if (step === 'shut') { e.stopPropagation(); open(); } }}>Open</button></>}
     </div>
   );
