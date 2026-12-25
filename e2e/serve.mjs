@@ -24,19 +24,20 @@ export function serve() {
     execFileSync(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--mode', 'fixture', '--outDir', out, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, NODE_ENV: 'production' } });
     process.on('exit', () => rmSync(out, { recursive: true, force: true }));
   }
-  const rules = readFileSync(join(out, '_headers'), 'utf8'), site = { edition: 1 }, asked = [];
+  const rules = readFileSync(join(out, '_headers'), 'utf8'), site = { edition: 1, /** Changes a file on its way out, for tests with a stand-in. */ change: (_path, body) => body }, asked = [];
   // A later edition is the same app with its script under another name, as after a new release.
   const renamed = text => (site.edition === 1 ? text : text.replace(/assets\/index-([\w-]+)\.js/g, `assets/index-$1.e${site.edition}.js`).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`));
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), headers = headersFor(rules, path);
     asked.push(path);
-    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner' }[path];
+    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
-    const file = path === '/' ? '/index.html' : path === '/trial' || path === '/trial-examiner' ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
+    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));
       if (file === '/index.html' || file === '/sw.js') body = renamed(String(body));
+      body = site.change(path, body);
       res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=0, must-revalidate' }).end(body);
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);
