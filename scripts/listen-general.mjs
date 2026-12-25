@@ -89,7 +89,7 @@ const all = new Map(readFileSync(args.out, 'utf8').trim().split('\n').map((l) =>
 let compared = 0;
 const mixed = content.voices.flatMap((v) => content.sounds.flatMap((t) => t.pairs.flatMap(([a, b]) => {
   const [x, y] = [margin(v, a, b), margin(v, b, a)];
-  if (x === undefined || y === undefined) return [];
+  if (x === undefined || y === undefined || [a, b].some((w) => content.words[w].without?.includes(v))) return [];
   compared++;
   return x + y > 0 ? [] : [`${v}: ${a}, ${b} (${x}, ${y})`];
 })));

@@ -33,7 +33,7 @@ const lines = args.exam === 'general' ? spokenClips(content, manifest)
   : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voice, speed: manifest.speed }));
 
 const hashOf = (line) =>
-  createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate])])).digest('hex').slice(0, 16);
+  createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate]), ...(line.stretch ? [line.stretch] : [])])).digest('hex').slice(0, 16);
 const fileOf = (id) => join(outDir, `${id}.mp3`);
 const save = () => {
   manifest.lines = Object.fromEntries(Object.entries(manifest.lines).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -96,7 +96,7 @@ async function make(line) {
   writeFileSync(pcm, bytes);
   execFileSync('ffmpeg', [
     '-hide_banner', '-loglevel', 'error', '-y', ...input,
-    '-af', `volume=${(loudness - measured).toFixed(2)}dB,alimiter=limit=0.84:level=disabled:latency=1,afade=t=in:d=0.01`,
+    '-af', `${line.stretch ? `atempo=${line.stretch},` : ''}volume=${(loudness - measured).toFixed(2)}dB,alimiter=limit=0.84:level=disabled:latency=1,afade=t=in:d=0.01`,
     '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-id3v2_version', '0', '-write_id3v1', '0',
     '-ac', '1', '-ar', '24000', '-c:a', 'libmp3lame', '-b:a', `${bitrate}k`, fileOf(line.id),
   ]);

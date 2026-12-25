@@ -65,6 +65,7 @@ Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `sentences
 - Four voices: `bf_emma`, `bf_isabella`, `bm_lewis` and `bm_fable`. Words in pairs are said by all four, other words by two. `bf_emma`
   is the examiner, so she says the cues and never the answers.
 - Single words are made from the phonemes in the content, not from the spelling, so that "live" or "read" cannot go wrong.
+- The slower sentences are the normal ones, stretched (`slower`). Kokoro at a slow speed often adds a stray “uh” at the start.
 - `scripts/audio-general.json` holds the speed for each kind. `changes` maps a clip to another `speed`, `input`, `phonemes` or `voice` when
   it came out badly. If a voice cannot say a word, put it in the word's `without`: each pair needs two voices that say both words.
 
@@ -74,5 +75,5 @@ Then let models listen to every clip:
 node scripts/listen-general.mjs --models <folder> --out heard.jsonl
 ```
 
-It measures length, silence and level. A phoneme model compares each word with the close word, and a speech model writes down each
-sentence. This finds bad clips but does not replace a person who listens.
+It measures length, silence and level. A phoneme model compares each word with the close word, and the two clips of a pair with each
+other. A speech model writes down each sentence. This finds bad clips but does not replace a person who listens.
