@@ -3,8 +3,9 @@
  * To add something, add one object. The build stops if it bundles a package that no entry names.
  */
 export const PLACES = {
-  everywhere: 'In the app and on the trial pages.', app: 'In the app.', trials: 'Only on the two trial pages, not in the app.',
-  words: 'Only on the speech model trial page, not in the app.', examiner: 'Only on the examiner trial page, not in the app.',
+  everywhere: 'In the app and on the trial pages.', app: 'In the app.', trials: 'Only on the trial pages, not in the app.',
+  words: 'Only on the speech model trial page, not in the app.', examiner: 'Only on the two examiner trial pages, not in the app.',
+  chat: 'Only on the chat trial page, not in the app.',
 } as const;
 /** `file`: in node_modules, or in licences/ if the package holds no copy. `until`: where the part that concerns us ends. `from`: the page a file in licences/ was copied from. */
 export interface Text { file: string; title?: string; from?: string; until?: string }
@@ -12,7 +13,7 @@ export interface Credit {
   /** Its address: #/credits/<id>. */ id: string;
   name: string; what: string; use: string; where: keyof typeof PLACES; licence: string; home: string;
   /** The npm packages it covers. */ packages?: string[];
-  /** The ids of the models it covers, in src/models.ts and src/understand/models.ts. */ models?: string[];
+  /** The ids of the models it covers, in src/models.ts, src/understand/models.ts and src/trial-chat/models.ts. */ models?: string[];
   texts: Text[];
 }
 
@@ -81,6 +82,16 @@ export const CREDITS: readonly Credit[] = [
     id: 'e5', name: 'E5 small', licence: 'MIT', home: 'https://huggingface.co/intfloat/e5-small-v2', where: 'examiner', models: ['e5-small'],
     what: 'A model by researchers at Microsoft that compares the meaning of sentences.', use: 'It finds the prepared reply that suits what you said.',
     texts: [{ file: 'licences/e5.txt', from: `${COPIED}/microsoft/unilm/master/LICENSE` }],
+  },
+  {
+    id: 'litert-lm', name: 'LiteRT-LM', licence: 'Apache 2.0', home: 'https://github.com/google-ai-edge/LiteRT-LM', where: 'chat', packages: ['@litert-lm/core', '@litertjs/utils'],
+    what: 'An engine from Google that runs large language models. It holds work by many other people, so its list of notices is long.', use: 'It runs the chat models on the graphics chip of your own computer, so your words are not sent anywhere.',
+    texts: [{ ...APACHE, title: 'LiteRT-LM', from: `${COPIED}/google-ai-edge/LiteRT-LM/v0.21.0/LICENSE (the same text)` }, { file: 'licences/litert-lm-notices.txt', title: 'The parts of LiteRT-LM', from: 'the addresses in the text, by scripts/litert-notices.mjs' }],
+  },
+  {
+    id: 'gemma', name: 'Gemma 4', licence: 'Apache 2.0', home: 'https://huggingface.co/google/gemma-4-E2B-it', where: 'chat', models: ['e2b', 'e4b'],
+    what: 'Two language models from Google DeepMind, E2B and the larger E4B.', use: 'They play the examiner in a conversation. Your computer gets them from Hugging Face, and only if you ask for them.',
+    texts: [APACHE],
   },
 ];
 

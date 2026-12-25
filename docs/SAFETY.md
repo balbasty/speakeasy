@@ -1,0 +1,29 @@
+# What we do not trust
+
+These rules bind every part of Speakeasy where a person or a model puts in words. Today that is the chat trial. An examiner
+in the app that uses such a model must keep all of them.
+
+**Not trusted:** typed text, what the speech model heard (a recording can hold another person's voice), everything a model
+gives back, saved data, imported files, and the address of the page.
+
+1. **A model has no powers.** Words in, words out. It gets no tools, no links, no storage and no network. Nothing it says can
+   change the page, the timer, the settings, a result or a mark. Its instructions hold no secret: assume it reads them out.
+2. **Clean what goes in.** Limit the length, normalise the letters, and keep only the characters on the list, so that no text
+   can open a new turn or role in the model's format. The learner's words go only into the learner's turn, never into the
+   instructions.
+3. **Clean and check what comes out.** The same cleaning, then the checks: one short line, no markup, code, address, e-mail or
+   phone number, no claim to be human, an examiner or a mark, no advice on law, health, money or visas. If a check fails, the
+   examiner says a prepared line. Show text only as text, never as HTML. The voice gets the same text.
+4. **Distress has a fixed answer, in code.** The check runs before the model sees the words, and again on its reply. The app
+   leaves the role play and gives the UK help numbers. These come from our code, never from a model, and nothing of it is kept.
+   Threats, abuse and sexual content also have fixed answers.
+5. **Forget what was refused.** A refused exchange does not go back to the model. The history is short, and "start again" empties it.
+6. **Limits in code.** Time, pieces and letters are counted outside the model. Over the limit, its worker is stopped.
+7. **The policy is the second wall.** Each page may reach only the hosts it needs, and the app reaches none but its own. Even a
+   model that is completely tricked must have no way to send anything.
+
+The code is in `src/trial-chat/`: `clean.ts`, `safety.ts`, `check.ts` and `course.ts`. `test/attacks.ts` holds the attacks, and
+the tests run them against a pretend model that obeys every one. When a new attack works, add it there first.
+
+This is not unbreakable. Rules find only what they know: a model can still say something wrong, odd or unkind in words that no
+rule finds, and a rule can stop harmless words. Tell the reader so wherever a model speaks.

@@ -73,6 +73,14 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The app always calls it through `SafeExaminer`. If a model fails, takes too long or gives something unusable, the learner
   taps and the prepared lines go on in their usual order. Tapping is always there.
 
+**Chat trial.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows
+[SAFETY.md](SAFETY.md), and so must an examiner in the app.
+
+- The model has no powers: words in, words out. It has no tools, and the page does nothing because of what it says. The
+  instructions hold no secret. The rules for safety are in code, not in the instructions.
+- The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
+- Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
+
 ## General practice
 
 Useful for any exam, and kept apart from the exam exercises. Three exercises and a review, without time limits.

@@ -7,7 +7,7 @@ import { threads as usual } from './threads.ts';
 export interface Ready { loadMs: number; startMs: number; downloaded: number }
 type FromWorker<Answer> =
   | { type: 'progress'; done: number } | { type: 'starting' } | { type: 'stage'; stage: Stage; model?: string } | ({ type: 'ready' } & Ready)
-  | { type: 'answer'; id: number; ms: number; answer: Answer } | { type: 'error'; id?: number; message: string; stage?: Stage; model?: string };
+  | { type: 'some'; id: number; text: string } | { type: 'answer'; id: number; ms: number; answer: Answer } | { type: 'error'; id?: number; message: string; stage?: Stage; model?: string };
 
 /** An engine that hangs says nothing. This is how long one model may take to start, once its files are there. */
 const START_LIMIT = 60_000;
@@ -18,7 +18,7 @@ export class ModelWorker<Load extends object, Work extends object, Answer> imple
   private readonly lock = `${PREFIX}model-${crypto.randomUUID()}`;
   private ended: Promise<void> | undefined;
   private readonly worker: Worker;
-  private readonly waiting = new Map<number, { resolve: (a: { ms: number; answer: Answer }) => void; reject: (e: Error) => void }>();
+  private readonly waiting = new Map<number, { resolve: (a: { ms: number; answer: Answer }) => void; reject: (e: Error) => void; onSome?: (text: string) => void }>();
   private id = 0;
   readonly ready: Promise<Ready>;
   private dead: Error | null = null;
@@ -26,11 +26,11 @@ export class ModelWorker<Load extends object, Work extends object, Answer> imple
   private stage: Stage = 'page';
   private model: string | undefined;
 
-  constructor(workerUrl: string, load: Load, onProgress: (done: number | 'starting') => void, private readonly threads = usual()) {
+  constructor(workerUrl: string, load: Load, onProgress: (done: number | 'starting') => void, private readonly threads = usual(), /** An engine that comes as an old-style script needs a classic worker. */ type: WorkerType = 'module') {
     const file = new URL(workerUrl, document.baseURI).href;
     // A worker started from its own file would not follow this page's security policy. One started from a blob does.
     const blob = URL.createObjectURL(new Blob([`navigator.locks?.request(${JSON.stringify(this.lock)}, () => new Promise(() => {}));\nimport(${JSON.stringify(file)}).then(() => postMessage('open'), e => postMessage({ type: 'error', message: String(e) }));`], { type: 'text/javascript' }));
-    this.worker = new Worker(blob, { type: 'module' });
+    this.worker = new Worker(blob, { type });
     this.ready = new Promise((resolve, reject) => {
       let clock: ReturnType<typeof setTimeout> | undefined;
       const stop = (e: Error) => { if (this.dead) return; this.dead = e; clearTimeout(clock); URL.revokeObjectURL(blob); reject(e); this.waiting.forEach(w => w.reject(e)); this.waiting.clear(); this.worker.terminate(); };
@@ -51,6 +51,7 @@ export class ModelWorker<Load extends object, Work extends object, Answer> imple
           clearTimeout(clock);
           if (data.stage === 'model' || data.stage === 'first') clock = setTimeout(() => stop(why('It did not start in time.')), START_LIMIT);
         } else if (data.type === 'ready') { clearTimeout(clock); this.stage = 'run'; resolve(data); }
+        else if (data.type === 'some') this.waiting.get(data.id)?.onSome?.(data.text);
         else if (data.type === 'answer') { this.waiting.get(data.id)?.resolve(data); this.waiting.delete(data.id); }
         else if (data.id === undefined) void stopWith(why(data.message, data.stage, data.model));
         else { this.waiting.get(data.id)?.reject(why(data.message, 'run', data.model)); this.waiting.delete(data.id); }
@@ -59,12 +60,12 @@ export class ModelWorker<Load extends object, Work extends object, Answer> imple
     this.ready.catch(() => {}); // whoever needs it hears of it
   }
   /** `limit`: an answer that takes longer never comes, for example because a helper thread died while the engine waits for it. */
-  protected send(work: Work, limit: number, transfer: Transferable[] = []) {
+  protected send(work: Work, limit: number, transfer: Transferable[] = [], /** Gets an answer that comes bit by bit. */ onSome?: (text: string) => void) {
     const id = ++this.id;
     return new Promise<{ ms: number; answer: Answer }>((resolve, reject) => {
       if (this.dead) return reject(this.dead); // it died while it had nothing to do
       const clock = setTimeout(() => this.fail(new ModelFailed('It did not answer in time.', 'run', this.threads, this.model)), limit), end = <T,>(f: (x: T) => void) => (x: T) => { clearTimeout(clock); f(x); };
-      this.waiting.set(id, { resolve: end(resolve), reject: end(reject) });
+      this.waiting.set(id, { resolve: end(resolve), reject: end(reject), ...(onSome && { onSome }) });
       this.worker.postMessage({ type: 'run', id, ...work }, transfer);
     });
   }

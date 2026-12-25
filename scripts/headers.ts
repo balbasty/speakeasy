@@ -11,9 +11,13 @@ export const trialCsp = (hosts: string[]) => join({ ...COMMON, 'script-src': "'s
 /** The examiner trial runs an engine too, but its models come from this site, so it contacts no other. */
 export const EXAMINER_CSP = trialCsp([]);
 
+/** The chat trial gets its two large models from Hugging Face, and everything else from this site. */
+export const chatCsp = trialCsp;
+
 /** Cloudflare serves trial.html at /trial, and sends /trial.html there. */
 export const TRIAL_PATHS = ['/trial', '/trial.html'];
 export const EXAMINER_PATHS = ['/trial-examiner', '/trial-examiner.html'];
+export const CHAT_PATHS = ['/trial-chat', '/trial-chat.html'];
 /** The engine's helper threads are workers started from its own file, so they follow the policy of that file. Safari then refuses WebAssembly unless it is allowed here too. */
 export const ENGINE_PATHS = ['/engine/*'];
 /**
@@ -31,7 +35,7 @@ export function headersFile(hosts: string[]): string {
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-${[...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${only}\n`).join('')}`;
+${[...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${only}\n`).join('')}`;
 }
 
 /** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */

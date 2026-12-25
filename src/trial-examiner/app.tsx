@@ -61,7 +61,7 @@ export function App() {
       <Header sub="Examiner trial" />
       <main>
         <p class="lead">You speak, and small models in your browser choose what the examiner says next. This shows us how often they choose well, and how fast they run on your device.</p>
-        <p><a href="./trial">Back to the speech model trial</a></p>
+        <p><a href="./trial">Back to the speech model trial</a> <a href="./trial-chat">On a computer: try a large model that makes its own replies</a></p>
         {crashed && (
           <p class="note warn" role="status">
             The page probably {crashed.hidden ? 'closed in the background' : 'crashed'} last time, while it was {WHILE[crashed.step]}. It used <strong>{nameOf(crashed.speech)}</strong>, {kept(crashed)}. Nothing has been loaded again.

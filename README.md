@@ -9,8 +9,9 @@ It is a static site. There is no server code, no cookies and no tracking. Record
 | The app | `/` | `index.html`, `src/app/` |
 | Speech model trial | `/trial` | `trial.html`, the files directly in `src/` |
 | Examiner trial | `/trial-examiner` | `trial-examiner.html`, `src/trial-examiner/`, `src/understand/` |
+| Chat trial, computers only | `/trial-chat` | `trial-chat.html`, `src/trial-chat/` |
 
-The app contacts no other site. Neither does the examiner trial. Only the speech model trial may, to get its models from Hugging Face.
+The app contacts no other site. Neither does the examiner trial. Only the speech model trial and the chat trial may, to get their models from Hugging Face.
 
 ## Run
 
@@ -27,6 +28,7 @@ npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
 npm run test:examiner   # tries dist/ with the real models and synthetic speech; takes several minutes
+npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
 ```
 
@@ -56,11 +58,11 @@ GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothin
 
 ## Credits
 
-`src/credits.ts` lists everything in the site that other people made. The page `#/credits` and `dist/third-party.txt` are both made from it. To add something, add one object there. Licence texts come from the packages, or from `licences/` when a package or model holds none. The build stops if it bundles a package that the list does not name.
+`src/credits.ts` lists everything in the site that other people made. The page `#/credits` and `dist/third-party.txt` are both made from it. To add something, add one object there. Licence texts come from the packages, or from `licences/` when a package or model holds none. The build stops if it bundles a package that the list does not name. After an update of `@litert-lm/core`, run `node scripts/litert-notices.mjs`: its package names none of the many projects inside it.
 
 ## Speech models of the trial
 
-`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/config.ts` holds the address they come from. If it changes, the security policy follows.
+`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/hosts.ts` holds the address they come from. If it changes, the security policy follows.
 
 Large files are checked and saved in 16 MiB parts, so a phone never holds a second copy of a whole file. After changing a large file, run `node scripts/part-hashes.mjs` with the path of every large model file. It writes `src/parts.ts`.
 
@@ -77,3 +79,16 @@ The word pairs and their sounds are in `src/pairs.ts`.
 New models need a new release. Change `RELEASE` in `src/understand/models.ts`, the name in `.github/workflows/store-model-files.yml`, and the text of `docs/model-files.md`. After that is on `main`, run the workflow “Store model files” by hand, then build again.
 
 Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.
+
+## Large models of the chat trial
+
+`src/trial-chat/models.ts` fixes Gemma 4 E2B and E4B (2.0 and 3.0 GB) by revision, size and SHA-256. They come from Hugging Face, in 16 MiB parts that are checked before use and saved in the browser. After changing one, run `node scripts/chat-part-hashes.mjs` with the paths of both files.
+
+The engine is `@litert-lm/core`, at an exact version. The build serves it from `/engine/` in parts, and the worker joins and checks them. The worker is a classic one: in a module worker the engine needs `eval`, which the policy forbids. When you change the version, try the page on a real graphics chip. No test here can.
+
+Nothing a person types or says is trusted, and nothing a model says:
+
+- `clean.ts` keeps only the characters of plain spoken English. All control tokens of the model hold others.
+- `safety.ts` looks for danger, threats, sexual content and unkind remarks, before a model sees a turn. The fixed replies and the help numbers are there.
+- `check.ts` decides whether a reply may be shown and read aloud. If not, `course.ts` uses a prepared line, and the exchange never comes back in what the model reads.
+- `test/attacks.ts` holds the attacks. Add every new one that gets through.

@@ -6,6 +6,7 @@ import { licences, packageOf, packagesOf, thirdParty, uncredited } from '../scri
 import { reflow } from '../src/app/lib/reflow.ts';
 import { CREDITS, type Credit } from '../src/credits.ts';
 import { MODELS } from '../src/models.ts';
+import { SOURCES as CHATS } from '../src/trial-chat/models.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), read = (f: string) => readFileSync(`${root}/${f}`, 'utf8');
@@ -19,7 +20,7 @@ describe('the credits', () => {
     // The site's own settings stop a build with an uncredited package, also one that only a worker uses.
     await build({ root, mode: 'fixture', logLevel: 'error', plugins: [bundled], worker: { plugins: () => [bundled] }, build: { write: false } });
     const found = packagesOf(modules);
-    expect([...found]).toEqual(expect.arrayContaining(['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', 'onnxruntime-web']));
+    expect([...found]).toEqual(expect.arrayContaining(['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', 'onnxruntime-web', '@litert-lm/core']));
     expect(uncredited(found)).toEqual([]);
     expect(CREDITS.flatMap(c => c.packages ?? []).filter(p => !found.has(p)), 'no longer in the site').toEqual([]);
   });
@@ -27,7 +28,7 @@ describe('the credits', () => {
     expect(uncredited(['preact', 'left-pad'])).toEqual(['left-pad']);
     expect(['/x/node_modules/@a/b/dist/c.js', '/x/node_modules/.pnpm/d@1/node_modules/d/e.js?worker', '\0vite/preload-helper.js', '\0rolldown/runtime.js', '/x/src/app.tsx'].map(packageOf)).toEqual(['@a/b', 'd', 'vite', 'rolldown', null]);
   });
-  it('name every model', () => expect([...new Set([...MODELS, ...SOURCES].map(m => m.id as string))].sort()).toEqual(CREDITS.flatMap(c => c.models ?? []).sort()));
+  it('name every model', () => expect([...new Set([...MODELS, ...SOURCES, ...Object.values(CHATS)].map(m => m.id as string))].sort()).toEqual(CREDITS.flatMap(c => c.models ?? []).sort()));
   it('name every voice that speaks', () => {
     const exam = JSON.parse(read('scripts/audio-gese-7.json')) as { voice: string }, general = JSON.parse(read('scripts/audio-general.json')) as { voices: Record<string, string>; changes: Record<string, { voice?: string }> };
     for (const v of [exam.voice, ...Object.values(general.voices), ...Object.values(general.changes).flatMap(c => c.voice ?? [])]) expect(CREDITS.find(c => c.id === 'kokoro')!.use).toContain(v);
@@ -42,9 +43,16 @@ describe('the credits', () => {
     const commit = read('node_modules/onnxruntime-web/__commit.txt').trim();
     for (const t of CREDITS.find(c => c.id === 'onnxruntime')!.texts) expect(t.from, 'copy both files again from this commit').toContain(commit);
   });
+  it('hold the notices of the LiteRT-LM that is installed, and name every part that its files name', () => {
+    const { version } = JSON.parse(read('node_modules/@litert-lm/core/package.json')) as { version: string }, notices = read('licences/litert-lm-notices.txt').replaceAll('-', '_').toLowerCase();
+    expect(notices, 'run scripts/litert-notices.mjs').toContain(`litert_lm ${version}\n`); expect(CREDITS.find(c => c.id === 'litert-lm')!.texts[0]!.from).toContain(`/v${version}/`);
+    const named = new Set([...readFileSync(`${root}/node_modules/@litert-lm/core/wasm/litertlm_wasm_internal.wasm`, 'latin1').matchAll(/third_party\/rust\/([a-z0-9_]+)\/v/g)].map(m => m[1]!));
+    expect(named.size).toBeGreaterThan(30); expect([...named].filter(n => !notices.includes(`\n${n} `))).toEqual([]);
+  });
   it('are all in the plain file, whole', () => {
     const all = thirdParty(), texts = licences();
     for (const c of CREDITS) { expect(all).toContain(`${c.name}\n${c.home}\nLicence: ${c.licence}`); expect(all).toContain(texts[c.id]); }
+    for (const m of Object.values(CHATS)) expect(all).toContain(`${m.repo}, a LiteRT-LM copy, unchanged (revision ${m.revision})`);
     for (const m of SOURCES) expect(all).toContain(`${m.repo}, an ONNX copy, unchanged (revision ${m.revision})`);
   });
   it('need one object more for one thing more', () => {

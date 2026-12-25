@@ -22,7 +22,7 @@ async function step(name, run) {
   const until = async (what, script, ms = 120e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(300)) { const x = await js(`return ${script}`); if (x) return x; } throw new Error(`${what} never came. The page says: ${await js('return document.querySelector("main").innerText.slice(0, 3000)')}`); };
   const tap = name => until(`the button ${name}`, `(() => { const b = [...document.querySelectorAll('button')].find(b => !b.disabled && (b.textContent.trim() === ${JSON.stringify(name)} || (${JSON.stringify(name)} === 'Load (' && b.textContent.startsWith('Load (')))); b?.click(); return !!b; })()`);
   const p = {
-    js, until, tap, results: () => js("return JSON.parse(localStorage.getItem('speakeasy:trial-examiner:results'))"),
+    js, until, tap, go: path => ask('POST', `/${sessionId}/url`, { url: base + path }), results: () => js("return JSON.parse(localStorage.getItem('speakeasy:trial-examiner:results'))"),
     async open(together) {
       await ask('POST', `/${sessionId}/url`, { url: `${base}trial-examiner` });
       await until('the choice of models', "document.querySelectorAll('input[name=speech]').length === 2"); assert.deepEqual(await js("return [crossOriginIsolated, typeof SharedArrayBuffer]"), [true, 'function']);
@@ -62,6 +62,14 @@ try {
   await step('a helper thread dies during a turn', async p => {
     site.edit = breaks('dies'); await p.open(true); assert.equal(await p.ready(), true); await p.js("new BroadcastChannel('break').postMessage(1)"); await wait(300);
     assert.match(await p.turn(), /your working hours/); const { starts, attempts } = await p.results(); assert.deepEqual([seen(starts).at(-1), attempts.length, starts[0].failed?.recovered], [[1, true, true], 1, true], JSON.stringify(starts));
+  });
+  // WebKitGTK has no graphics chip to offer, so this only shows that the engine of the large models starts here, under the page's policy, and that the page says what is missing.
+  await step('the engine of the chat trial starts', async p => {
+    const gpu = "Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => ADAPTER } });\n";
+    site.edit = (file, body) => { if (!/\/assets\/(chat|worker)-.*\.js$/.test(file)) return null; const text = String(body).replaceAll('https://huggingface.co/', `${base}none/`); return gpu.replace('ADAPTER', file.includes('/chat-') ? "({ features: new Set(['shader-f16']), limits: {} })" : 'null') + text; };
+    asked.length = 0; await p.go('trial-chat'); await p.tap('Load Gemma 4 E2B while it downloads');
+    const says = await p.until('a reason', "document.querySelector('li[data-chat=e2b] [role=alert]')?.textContent"), files = asked.filter(a => /litertlm/.test(a)); console.log(`   ${says} (${files.join(' ')})`);
+    assert.match(says, /No GPU adapter found/); assert.ok(files.some(f => f.endsWith('.js')) && files.some(f => f.endsWith('.wasm')));
   });
 } finally { driver.kill(); server.close(); }
 process.exit(failures ? 1 : 0);

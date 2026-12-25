@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { CREDITS, PLACES, TOOLS, type Credit, type Text } from '../src/credits.ts';
 import { MODELS } from '../src/models.ts';
+import { SOURCES as CHATS } from '../src/trial-chat/models.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
 const read = (file: string) => readFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), 'utf8');
@@ -20,11 +21,11 @@ export const licences = (credits = CREDITS): Record<string, string> => Object.fr
 
 /** All of it as one plain file. */
 export function thirdParty(credits = CREDITS): string {
-  const models = [...new Map([...MODELS, ...SOURCES].map(m => [m.id as string, m])).values()];
+  const models = [...new Map([...[...MODELS, ...SOURCES].map(m => ({ ...m, made: 'an ONNX copy' })), ...Object.values(CHATS).map(m => ({ ...m, made: 'a LiteRT-LM copy' }))].map(m => [m.id as string, m])).values()];
   const about = (c: Credit) => [
     c.name, c.home, `Licence: ${c.licence}`, '', c.what, c.use, PLACES[c.where],
     ...(c.packages ? [`Packages: ${c.packages.join(', ')}`] : []),
-    ...(c.models ?? []).map(id => { const m = models.find(x => x.id === id); if (!m) throw new Error(`${c.id}: there is no model “${id}”`); return `Model: ${m.repo}, an ONNX copy, unchanged (revision ${m.revision})`; }),
+    ...(c.models ?? []).map(id => { const m = models.find(x => x.id === id); if (!m) throw new Error(`${c.id}: there is no model “${id}”`); return `Model: ${m.repo}, ${m.made}, unchanged (revision ${m.revision})`; }),
     ...c.texts.filter(t => t.from).map(t => `Text from: ${t.from}`),
   ].join('\n');
   const tools = `Tools\n\nWe also work with these. They are not part of the site.\n\n${TOOLS.map(t => `${t.name} (${t.licence}): ${t.use}.`).join('\n')}`;

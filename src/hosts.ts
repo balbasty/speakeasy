@@ -1,0 +1,5 @@
+/** Where the model files come from. Change these two (and nothing else) to serve them from another place, such as this site. */
+export const MODEL_HOST = 'https://huggingface.co/';
+export const MODEL_PATH = '{model}/resolve/{revision}/';
+/** The model host sends large files from these addresses, so the page has to allow them too. */
+export const MODEL_FILE_HOSTS = ['https://*.hf.co'];

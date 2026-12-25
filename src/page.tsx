@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 
-/** What the two trial pages have in common. */
+/** What the trial pages have in common. */
 export const seconds = (ms: number) => `${(ms / 1000).toFixed(ms < 10000 ? 2 : 0)} s`;
 export function Header({ sub }: { sub: string }) {
   return (

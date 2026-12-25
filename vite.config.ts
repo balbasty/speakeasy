@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
-import { APP_CSP, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
@@ -18,19 +18,27 @@ const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the tria
 
 /** Cloudflare refuses files over 25 MiB, and one engine file is larger. So the engine is served in parts, which the worker joins and checks. */
 const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
-const engineFile = (f: string) => readFileSync(path(`./node_modules/onnxruntime-web/dist/${f}`));
+const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
-const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
-  const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
-  const wasm = engineFile(`${name}.wasm`);
-  parts[`${name}.mjs`] = engineFile(`${name}.mjs`);
+/** Cuts one engine file into parts, and says what the whole must be. */
+function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];
   for (let at = 0; at < wasm.length; at += PART) {
     names.push(`${name}.${names.length}.wasm`);
     parts[names.at(-1)!] = wasm.subarray(at, at + PART);
   }
+  return { wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] };
+}
+const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
+  const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
+  parts[`${name}.mjs`] = fromPackage(`onnxruntime-web/dist/${name}.mjs`);
   // Browsers may keep the policy of a stored file when its content is the same, so a new policy means a new address.
-  return [kind, { mjs: `${name}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] }];
+  return [kind, { mjs: `${name}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, ...cut(fromPackage(`onnxruntime-web/dist/${name}.wasm`), name) }];
+}));
+/** The engine of the large models, for the chat trial. `older` is for browsers that cannot pause WebAssembly, such as Safari 26. */
+const chatEngine = Object.fromEntries(Object.entries({ fast: 'litertlm_wasm_internal', plain: 'litertlm_wasm_compat_internal', older: 'litertlm_wasm_compat_asyncify_internal' }).map(([kind, name]) => {
+  parts[`${name}.js`] = fromPackage(`@litert-lm/core/wasm/${name}.js`);
+  return [kind, { js: `${name}.js`, ...cut(fromPackage(`@litert-lm/core/wasm/${name}.wasm`), name) }];
 }));
 
 const TEXTS = 'virtual:licences';
@@ -60,7 +68,7 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
@@ -121,9 +129,9 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [credits(), site(), offline(fake)],
     resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
-    define: { __ENGINE__: JSON.stringify(engine) },
+    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine) },
     worker: { format: 'es', plugins: () => [credits()] },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html') } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });

@@ -12,6 +12,7 @@
     "test:e2e": "node e2e/run.mjs",
     "test:sizes": "node e2e/sizes.mjs",
     "test:examiner": "node e2e/examiner.mjs",
+    "test:chat": "node e2e/chat.mjs",
     "test:webkit": "node e2e/webkit.mjs",
     "models": "node scripts/model-files.mjs",
     "validate": "node scripts/validate.ts"
@@ -23,6 +24,7 @@
     "@fontsource-variable/cabin": "^6.0.0",
     "@fontsource/young-serif": "^6.0.0",
     "@huggingface/transformers": "^4.3.2",
+    "@litert-lm/core": "0.21.0",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "preact": "^11.3.0"
   },

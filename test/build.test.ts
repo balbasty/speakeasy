@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkAudio, checkExam } from '../scripts/check-exam.ts';
-import { APP_CSP, EXAMINER_CSP, headersFile, headersFor, trialCsp } from '../scripts/headers.ts';
+import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, headersFor, trialCsp } from '../scripts/headers.ts';
 import { filesOf, worker } from '../scripts/worker.ts';
 import { linesOf } from '../src/app/lib/types.ts';
 import { fixture } from './fixture/content.ts';
@@ -38,11 +38,16 @@ describe('the headers Cloudflare sends', () => {
     for (const p of ['/trial-examiner/', '/trial-examiners', '/models/x.bin']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
     expect(EXAMINER_CSP).toContain("connect-src 'self';"); expect(EXAMINER_CSP).not.toMatch(/https?:|\*|data:|'unsafe/);
   });
+  it('let the chat trial reach the model host only, and the app no more than before', () => {
+    for (const p of ['/trial-chat', '/trial-chat.html']) expect(csp(p)).toBe(`${chatCsp(hosts)}; frame-ancestors 'none'`);
+    for (const p of ['/trial-chat/', '/trial-chats', '/assets/chat-x.js']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
+    expect(APP_CSP).toContain("connect-src 'self';"); expect(APP_CSP).not.toMatch(/https:|wasm-unsafe/); expect(csp('/trial-chat')).not.toMatch(/'unsafe-eval'|'unsafe-inline'/);
+  });
   it('let the helper threads of the engine use WebAssembly: they follow the policy of their own file', () => {
     for (const p of ['/engine/ort-wasm-simd-threaded.mjs', '/engine/ort-wasm-simd-threaded.asyncify.0.wasm']) { expect(csp(p)).toBe(`${EXAMINER_CSP}; frame-ancestors 'none'`); expect(headersFor(file, p)['cross-origin-embedder-policy']).toBe('require-corp'); }
     for (const p of ['/engine', '/engines/x', '/x/engine/y']) expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`);
   });
-  it('are one policy, never two joined together', () => { for (const p of ['/', '/trial', '/trial.html', '/trial-examiner', '/trial-examiner.html']) expect(csp(p)).not.toContain(','); });
+  it('are one policy, never two joined together', () => { for (const p of ['/', '/trial', '/trial.html', '/trial-examiner', '/trial-examiner.html', '/trial-chat', '/trial-chat.html', '/engine/x.js']) expect(csp(p)).not.toContain(','); });
   it('keep the other protections everywhere', () => { for (const p of ['/', '/trial', '/x']) expect(headersFor(file, p)).toMatchObject({ 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'cross-origin-opener-policy': 'same-origin', 'cross-origin-embedder-policy': 'require-corp' }); });
   it('would be cut off without the “!”, as the stand-in for Cloudflare shows', () => { expect(headersFor(file.replaceAll('  ! Content-Security-Policy\n', ''), '/trial')['content-security-policy']).toContain(', '); });
   it('stay within what Cloudflare reads', () => { for (const l of file.split('\n')) expect(l.length).toBeLessThan(2000); });

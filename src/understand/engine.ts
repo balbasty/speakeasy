@@ -63,6 +63,8 @@ export class Understanding implements Examiner {
   }
   /** Gets ready early, for example while the examiner speaks: learns the task's examples once, then loads the speech model. It waits for a turn that is being understood. */
   warm(task?: Task): void { this.inTurn(async () => { if (task && !this.choosers.has(task.id)) await this.learn(task, []); await this.use('hear', async () => {}); }).catch(() => {}); }
+  /** Only writes down what was said. */
+  write(recording: Recording): Promise<string> { return this.inTurn(() => this.hear(recording)); }
   /** Frees all memory, and ends what is going on and what is waiting. Later calls load the models again from the device. */
   stop(): Promise<void> { this.round++; return this.pool.stopAll(); }
 
