@@ -17,15 +17,15 @@ export function followDevice(): void { light().addEventListener('change', applyL
 
 const BEEN = `${PREFIX}been`, IN = `${PREFIX}in`, LAST = `${PREFIX}entrance`;
 export type Arrival = 'first' | 'again' | null;
-/** Whether to show the door: once for each visit, on the home page only, and all of it only the first time. */
-export function arrival(at: { hash: string; been: boolean; inside: boolean; plain: boolean }): Arrival {
-  if (at.inside || at.plain || !/^#?\/?(home\/?)?$/.test(at.hash)) return null;
-  return at.been ? 'again' : 'first';
+/** Whether to show the door: once for each visit, on the home page only, and all of it only the first time, unless the settings say otherwise. */
+export function arrival(at: { hash: string; been: boolean; inside: boolean; plain: boolean; opening: Settings['opening'] }): Arrival {
+  if (at.inside || at.plain || at.opening === 'off' || !/^#?\/?(home\/?)?$/.test(at.hash)) return null;
+  return at.been && at.opening !== 'full' ? 'again' : 'first';
 }
 const read = (s: () => Storage, k: string) => { try { return s().getItem(k) !== null; } catch { return false; } };
 const note = (s: () => Storage, k: string, v = '1') => { try { s().setItem(k, v); } catch { /* then the door shows again next time */ } };
 export function arrive(): Arrival {
-  const a = arrival({ hash: location.hash, been: read(() => localStorage, BEEN), inside: read(() => sessionStorage, IN), plain: matchMedia('(forced-colors: active)').matches });
+  const a = arrival({ hash: location.hash, been: read(() => localStorage, BEEN), inside: read(() => sessionStorage, IN), plain: matchMedia('(forced-colors: active)').matches, opening: store.state.settings.opening });
   if (a !== 'first') inside(false);
   return a;
 }
