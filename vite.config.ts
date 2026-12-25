@@ -78,11 +78,18 @@ function made(): string {
 }
 const builtMeta = /<meta name="built"[^>]*>/;
 
+/** Where the build put a module, so that public/look.js can ask for it before the app does. */
+function fileOf(bundle: Record<string, { type: string; fileName: string; facadeModuleId?: string | null }>, module: string): string {
+  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.facadeModuleId?.endsWith(module));
+  if (!found) throw new Error(`No file was made of ${module}`);
+  return found.fileName;
+}
+
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
 function offline(fake: boolean): Plugin {
   return {
     name: 'offline', apply: 'build',
-    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`) : html),
+    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
     generateBundle: {
       order: 'post',
       handler(_, bundle) {

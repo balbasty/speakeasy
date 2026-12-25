@@ -36,7 +36,7 @@ export function serve() {
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));
-      if (file === '/index.html' || file === '/sw.js') body = renamed(String(body));
+      if (file === '/index.html' || file.endsWith('.js')) body = renamed(String(body));
       res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=0, must-revalidate' }).end(body);
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);

@@ -1,26 +1,45 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { arrive, inside } from '../lib/look.ts';
-import { Street } from './Scenes.tsx';
+import { arrive, chosenWay, inside, lessMovement, playing } from '../lib/look.ts';
+import { Street, type Way } from './entrances/kit.tsx';
 
-/** What the door does, and for how long (ms). The movements themselves are in styles.css. */
+/** What the bar is hidden in this time. Each is loaded only when it is played; public/look.js chooses one and asks for it early. */
+const WAYS: Record<string, () => Promise<Way>> = {
+  phone: () => import('./entrances/phone.tsx'), cab: () => import('./entrances/cab.tsx'), bus: () => import('./entrances/bus.tsx'), clock: () => import('./entrances/clock.tsx'), door: () => import('./entrances/door.tsx'),
+};
+/** What happens, and for how long (ms). The movements themselves are in styles.css. */
 type Step = 'shut' | 'open' | 'fade';
-const LENGTH = { first: { open: 1190, fade: 220 }, again: { open: 890, fade: 220 } };
+const LENGTH = { first: { open: 1480, fade: 220 }, again: { open: 720, fade: 220 } }, STILL = 500;
+
+/** How the walk ends: with the bar in the street exactly over the one on the home page. And how the cat gets to its stool. */
+function measure(box: HTMLElement, { bar: [x, y, w], cat }: Way) {
+  const walk = box.querySelector<HTMLElement>('.walk')!, fit = (e: Element, w: number, h: number) => { const r = e.getBoundingClientRect(), s = Math.min(r.width / w, r.height / h); return { s, x: r.x + (r.width - w * s) / 2, y: r.bottom - h * s }; }; // both are drawn as wide or as high as fits, in the middle, at the bottom
+  const street = fit(walk, 400, 860), home = document.querySelector('.scene .bar'), k = w / 400, stool = { x: x + 200 * k - cat[0], y: y + 278 * k - cat[1] };
+  box.style.setProperty('--stool', `translate(${stool.x}px, ${stool.y}px) scale(${k})`);
+  box.style.setProperty('--leap', `translate(${stool.x * 0.7}px, ${stool.y * 0.8 - 24}px) scale(${0.35 + 0.65 * k + 0.2})`);
+  if (!home) return;
+  box.style.setProperty('--floor-top', `${home.getBoundingClientRect().bottom}px`);
+  const end = fit(home, 400, 380), s = end.s / (street.s * k);
+  box.style.setProperty('--home', `translate(${end.x - (street.x + x * street.s) * s}px, ${end.y - (street.y + (y - 26) * street.s) * s}px) scale(${s})`);
+}
 
 /**
- * The street and the door, drawn over a page that is already there and usable. It never holds anyone up: any key goes straight
- * to the page, a second tap skips the rest, and a screen reader starts on the page itself.
+ * A street, and something in it that hides the bar, drawn over a page that is already there and usable. It never holds anyone up:
+ * any key goes straight to the page, a second tap skips the rest, and a screen reader starts on the page itself.
  */
 export function Entrance() {
-  const [visit] = useState(arrive), [step, setStep] = useState<Step | null>(visit && (visit === 'first' ? 'shut' : 'open')), stopped = useRef(false), on = step !== null;
+  const [visit] = useState(arrive), [name] = useState(() => chosenWay(Object.keys(WAYS))), [way, setWay] = useState<Way | null>(null), [still] = useState(lessMovement);
+  const [step, setStep] = useState<Step | null>(visit && (visit === 'first' ? 'shut' : 'open')), stopped = useRef(false), box = useRef<HTMLDivElement>(null), on = step !== null;
   useLayoutEffect(() => { const d = document.documentElement; d.classList.toggle('outside', on); if (!on) return; return () => d.classList.remove('outside'); }, [on]);
-  /** Straight in, from wherever the door is. */
+  /** Straight in, from wherever we are. */
   const skip = () => { if (stopped.current) return; stopped.current = true; inside(); setStep('fade'); };
-  const open = () => { inside(); if (matchMedia('(prefers-reduced-motion: reduce)').matches) skip(); else setStep('open'); };
+  const open = () => { inside(); if (still) skip(); else setStep('open'); };
+  useEffect(() => { if (on) WAYS[name]!().then(w => { setWay(w); playing(name); }, skip); }, []); // if it cannot be had, nobody waits for it
+  useLayoutEffect(() => { if (way && step === 'open' && box.current) measure(box.current, way); }, [way, step]);
   useEffect(() => {
-    if (step === null || step === 'shut' || !visit) return;
-    const t = setTimeout(() => setStep(step === 'open' ? 'fade' : null), LENGTH[visit][step]);
+    if (step === null || step === 'shut' || !visit || (step === 'open' && !way)) return;
+    const t = setTimeout(() => setStep(step === 'open' ? 'fade' : null), still && step === 'open' ? STILL : LENGTH[visit][step]);
     return () => clearTimeout(t);
-  }, [step]);
+  }, [step, way]);
   useEffect(() => {
     if (!on) return;
     const key = (e: KeyboardEvent) => {
@@ -34,9 +53,10 @@ export function Entrance() {
   }, [on, step]);
 
   if (!on) return null;
+  const View = way?.View, moving = View && step !== 'shut' && (still ? visit === 'again' && 'opened' : 'go');
   return (
-    <div class={`entrance ${visit}`} data-step={step} onClick={() => { if (step !== 'shut') skip(); }}>
-      <div class="walk"><Street /></div>
+    <div ref={box} class={`entrance ${visit} ${name} ${moving || ''}`} data-step={step} onClick={() => { if (step !== 'shut') skip(); }}>
+      <div class="walk">{View ? <View /> : <Street />}</div><div class="floor" />
       {visit === 'first' && <><p class="name" aria-hidden="true">Speakeasy</p><button type="button" class="btn main" onClick={e => { if (step === 'shut') { e.stopPropagation(); open(); } }}>Open</button></>}
     </div>
   );
