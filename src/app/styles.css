@@ -149,7 +149,7 @@ input[type=checkbox]:checked::before { content: ''; width: .9rem; height: .9rem;
 .choice small:empty { display: none; }
 .setting { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin: .75rem 0; }
 .seg { display: flex; max-width: 100%; border: 1.5px solid var(--control); border-radius: 6px; }
-.seg button { font: inherit; flex: 1 1 auto; min-height: 2.9rem; padding: .4rem clamp(.4rem, 2.6vw, .95rem); border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.seg button { font: inherit; flex: 1 1 auto; min-width: 2.9rem; min-height: 2.9rem; padding: .4rem clamp(.4rem, 2.6vw, .95rem); border: 0; background: transparent; color: var(--ink); cursor: pointer; }
 .seg button + button { border-left: 1.5px solid var(--line); }
 .seg button[aria-pressed=true] { background: var(--main); color: var(--on-main); font-weight: 600; }
 .looks { margin: 1rem 0 1.25rem; }
