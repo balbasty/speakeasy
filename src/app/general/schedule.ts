@@ -1,0 +1,42 @@
+/**
+ * When something comes back. The rule is short enough to tell the learner:
+ *
+ * - What was wrong, or “Not yet”, comes back the next day.
+ * - Each time it then goes well, it comes back later: after 3 days, 7 days and 21 days. After that it is done.
+ * - Whenever it is wrong again, it starts from the next day.
+ *
+ * Practising something before its day changes nothing when it goes well. Something that went well from the start never comes back.
+ * Days are those of the calendar, so what was hard in the evening is there again in the morning.
+ */
+export const STEPS = [1, 3, 7, 21] as const;
+/** The longest time that something can wait, with some room for the change to summer time. */
+export const LONGEST_WAIT = 22 * 86400e3;
+
+/** The kinds of exercise: hear a word of a pair, say a word, say a sentence, find a phrase. */
+export const KINDS = ['hear', 'say', 'sentence', 'phrase'] as const;
+export type Kind = (typeof KINDS)[number];
+/** Whether something can be practised where one cannot speak. These exercises never ask for the microphone. */
+export const isQuiet = (id: string) => id.startsWith('hear/');
+/**
+ * What is remembered of one thing, such as “say/ship”. The part after the slash is an id in the content; for a word, it is the word itself.
+ * `at`: when it was last practised. `step`: its place in STEPS, counted from 1, or 0 if it does not come back. `due`: from when it is back, or 0.
+ */
+export interface Memory { id: string; at: number; times: number; missed: number; step: number; due: number }
+
+/** The start of a day, some days from now, by the clock of this device. */
+export function dayFrom(now: number, days: number): number {
+  const d = new Date(now);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days).getTime();
+}
+export const isDue = (m: Memory, now: number) => m.step > 0 && m.due <= now;
+
+/** What to remember after one more try. */
+export function after(old: Memory | undefined, id: string, good: boolean, now: number): Memory {
+  const m = old ?? { id, at: 0, times: 0, missed: 0, step: 0, due: 0 };
+  const at = Math.max(now, m.at + 1), times = m.times + 1; // a later try always counts as later, even when the clock is slow
+  const put = (step: number): Memory => ({ id, at, times, missed: m.missed + (good ? 0 : 1), step, due: step ? dayFrom(now, STEPS[step - 1]!) : 0 });
+  if (!good) return put(1);
+  if (!m.step) return put(0);
+  if (!isDue(m, now)) return { ...m, at, times };
+  return put(m.step < STEPS.length ? m.step + 1 : 0);
+}

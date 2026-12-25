@@ -1,3 +1,4 @@
+import { KINDS, LONGEST_WAIT, STEPS, after, type Memory } from '../general/schedule.ts';
 import { PHASES, type Phase } from './types.ts';
 
 /** One practice. `about` holds content ids. `ticked` and `missed` hold keys of checklist items, both empty until the list is done. */
@@ -5,20 +6,21 @@ export interface Practice { id: string; at: number; phase: Phase; about: string[
 export interface Topic { title: string; points: string[]; at: number } // `at`: when it last changed, 0 for never
 export interface Settings { examDate: string | null; palette: 'a' | 'b'; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger'; opening: 'short' | 'full' | 'off' }
 export interface State {
-  v: 1; createdAt: number; updatedAt: number; backupAt: number | null;
+  v: 2; createdAt: number; updatedAt: number; backupAt: number | null;
   resetAt: number; // when everything was last deleted on purpose, 0 for never
   prefsAt: number; // when the exam date last changed
   practices: Practice[]; topic: Topic; settings: Settings;
+  general: Memory[]; // the general practice: one entry for each thing practised
 }
 
-export const VERSION = 1;
+export const VERSION = 2;
 export const MAX_FILE = 2 * 1024 * 1024;
-export const MAX_PRACTICES = 2000;
+export const MAX_PRACTICES = 2000, MAX_GENERAL = 3000;
 export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
 const MARK_MAX = Date.UTC(2100, 0, 1), TIME_MAX = 8.64e15;
 
 export const defaultSettings = (): Settings => ({ examDate: null, palette: 'a', theme: 'system', text: 'normal', opening: 'short' });
-export const newState = (now = Date.now()): State => ({ v: 1, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings() });
+export const newState = (now = Date.now()): State => ({ v: 2, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings(), general: [] });
 
 export class StateError extends Error {}
 export class NewerVersionError extends StateError {}
@@ -48,6 +50,13 @@ function readPractice(x: unknown, i: number): Practice {
     secs: num(o.secs, p, 0, 3600), turns: int(o.turns, p, 500), ticked, missed, markedAt: time(o.markedAt, p),
   };
 }
+const MEMORY_ID = new RegExp(`^(?:${KINDS.join('|')})/[A-Za-z0-9][A-Za-z0-9-]{0,60}$`);
+function readMemory(x: unknown, i: number): Memory {
+  const p = `general.${i}`, o = obj(x, p), at = num(o.at, p, 0, MARK_MAX), times = int(o.times, p, 1e6), step = int(o.step, p, STEPS.length), due = num(o.due, p, 0, MARK_MAX);
+  // It comes back exactly when it has a place in the steps, and never later than the steps allow.
+  if (times < 1 || (step === 0) !== (due === 0) || due > at + LONGEST_WAIT) bad(p);
+  return { id: match(o.id, p, MEMORY_ID), at, times, missed: int(o.missed, p, times), step, due };
+}
 function readSettings(x: unknown): Settings {
   const o = obj(x, 'settings');
   if (o.examDate !== null && !(typeof o.examDate === 'string' && isDate(o.examDate))) bad('settings.examDate');
@@ -56,7 +65,9 @@ function readSettings(x: unknown): Settings {
 }
 
 // Add a step here when VERSION goes up: each turns version n into n + 1.
-const migrations: Record<number, (old: Obj) => Obj> = {};
+const migrations: Record<number, (old: Obj) => Obj> = {
+  1: old => ({ ...old, v: 2, general: [] }), // before the general practice
+};
 
 /** Rebuilds a state from untrusted data, field by field. Throws StateError on anything out of place; unknown fields are dropped. */
 export function parseState(input: unknown): State {
@@ -65,12 +76,13 @@ export function parseState(input: unknown): State {
   if ((o.v as number) > VERSION) throw new NewerVersionError('This was saved by a newer version of the app. Reload the page to update, then try again.');
   while ((o.v as number) < VERSION) o = (migrations[o.v as number] ?? (() => bad('version')))(o);
   const practices = arr(o.practices, 'practices', MAX_PRACTICES).map(readPractice), t = obj(o.topic, 'topic');
-  unique(practices.map(p => p.id), 'practices');
+  const general = arr(o.general, 'general', MAX_GENERAL).map(readMemory);
+  unique(practices.map(p => p.id), 'practices'); unique(general.map(m => m.id), 'general');
   return {
-    v: 1, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
+    v: 2, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
     resetAt: num(o.resetAt, 'resetAt', 0, MARK_MAX), prefsAt: num(o.prefsAt, 'prefsAt', 0, MARK_MAX), practices,
     topic: { title: text(t.title, 'topic.title', TITLE_MAX), points: arr(t.points, 'topic.points', POINTS_MAX).map(x => text(x, 'topic.points', POINT_MAX)), at: num(t.at, 'topic.at', 0, MARK_MAX) },
-    settings: readSettings(o.settings),
+    settings: readSettings(o.settings), general,
   };
 }
 
@@ -86,19 +98,25 @@ export function joinPractices(a: Practice[], b: Practice[]): Practice[] {
   for (const p of [...a, ...b]) all.set(p.id, all.has(p.id) ? higher(all.get(p.id)!, p, rank) : p);
   return [...all.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).slice(-MAX_PRACTICES);
 }
+/** For each thing, the copy that was practised last counts, as a whole. */
+export function joinGeneral(a: Memory[], b: Memory[]): Memory[] {
+  const all = new Map<string, Memory>(), rank = (m: Memory) => [m.at, m.missed, m.times, m.step, m.due];
+  for (const m of [...a, ...b]) all.set(m.id, all.has(m.id) ? higher(all.get(m.id)!, m, rank) : m);
+  return [...all.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).slice(-MAX_GENERAL);
+}
 
 /**
  * Combines two copies. Every part takes a maximum or a union, never a sum, so the result is the same in whatever order and
  * however often copies meet. Sync through a plain file can be built on this later.
  *
- * - `resetAt` marks the last deletion. A copy from before the latest one brings no practices and no topic.
+ * - `resetAt` marks the last deletion. A copy from before the latest one brings no practices, no topic and nothing of the general practice.
  * - The topic comes whole from whichever copy changed it last.
  * - Look and backup date belong to a device and stay as they are in `mine`.
  */
 export function mergeStates(mine: State, theirs: State): State {
   const prefs = higher(mine, theirs, s => [s.prefsAt, s.settings.examDate ?? '']), resetAt = Math.max(mine.resetAt, theirs.resetAt);
   const live = [mine, theirs].filter(s => s.resetAt === resetAt);
-  const from = live.length === 2 ? { practices: joinPractices(mine.practices, theirs.practices), topic: higher(mine.topic, theirs.topic, t => [t.at, JSON.stringify(t)]) } : { practices: live[0]!.practices, topic: live[0]!.topic };
+  const from = live.length === 2 ? { practices: joinPractices(mine.practices, theirs.practices), topic: higher(mine.topic, theirs.topic, t => [t.at, JSON.stringify(t)]), general: joinGeneral(mine.general, theirs.general) } : { practices: live[0]!.practices, topic: live[0]!.topic, general: live[0]!.general };
   return {
     ...mine, ...from, resetAt, createdAt: Math.min(mine.createdAt, theirs.createdAt), updatedAt: Math.max(mine.updatedAt, theirs.updatedAt),
     prefsAt: prefs.prefsAt, settings: { ...mine.settings, examDate: prefs.settings.examDate },
@@ -107,7 +125,7 @@ export function mergeStates(mine: State, theirs: State): State {
 
 /** A new mark always comes after the old one, even when the clock is slow. */
 const later = (t: number) => Math.min(Math.max(Date.now(), t + 1), MARK_MAX);
-export const isBlank = (s: State) => !s.practices.length && !hasTopic(s.topic);
+export const isBlank = (s: State) => !s.practices.length && !s.general.length && !hasTopic(s.topic);
 export const hasTopic = (t: Topic) => !!t.title.trim() || t.points.some(p => p.trim());
 /** Leaves nothing but the date of this deletion, so that an old copy open elsewhere cannot bring things back. */
 export const erase = (s: State): State => { const at = later(s.resetAt); return { ...newState(), resetAt: at, prefsAt: Math.max(at, later(s.prefsAt)) }; };
@@ -121,6 +139,8 @@ export const combineWith = (mine: State, file: State): State => parseState(merge
 export const changeSettings = (s: State, change: Partial<Settings>): State => ({ ...s, settings: { ...s.settings, ...change }, prefsAt: 'examDate' in change ? later(s.prefsAt) : s.prefsAt });
 export const changeTopic = (s: State, title: string, points: string[]): State => ({ ...s, topic: { title: title.slice(0, TITLE_MAX), points: points.slice(0, POINTS_MAX).map(p => p.slice(0, POINT_MAX)), at: later(s.topic.at) } });
 export const addPractice = (s: State, p: Practice): State => ({ ...s, practices: joinPractices(s.practices, [p]) });
+/** Remembers how one thing of the general practice went. */
+export const addResult = (s: State, id: string, good: boolean, now = Date.now()): State => ({ ...s, general: joinGeneral(s.general.filter(m => m.id !== id), [after(s.general.find(m => m.id === id), id, good, now)]) });
 /** Notes down the checklist of one practice. */
 export const mark = (s: State, id: string, ticked: string[], missed: string[]): State => ({ ...s, practices: s.practices.map(p => (p.id === id ? { ...p, ticked, missed, markedAt: Math.max(Date.now(), p.markedAt + 1) } : p)) });
 
