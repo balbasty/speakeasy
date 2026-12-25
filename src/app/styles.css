@@ -171,6 +171,14 @@ progress, meter { -webkit-appearance: none; appearance: none; display: block; wi
 ::-webkit-progress-bar, ::-webkit-meter-bar { background: var(--sunk); border: 0; border-radius: 0; height: 100%; } ::-webkit-meter-inner-element { display: grid; grid-template-rows: 100%; height: 100%; }
 ::-webkit-progress-value { background: var(--main); } ::-webkit-meter-optimum-value { background: var(--main); border-radius: 0; height: 100%; } ::-moz-progress-bar { background: var(--main); } ::-moz-meter-bar { background: var(--main); }
 
+/* The credits. On a phone the tabs are one row that scrolls sideways; on a wider screen they stand at the side. */
+.tabs { position: relative; display: flex; gap: .25rem; margin: 0 -1rem; padding: 4px 1rem 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; border-bottom: 1.5px solid var(--line); } .tabs::-webkit-scrollbar { display: none; }
+.tabs button { font: inherit; font-weight: 600; flex: none; min-height: 3rem; min-width: 3rem; padding: .4rem .85rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--soft); text-align: left; cursor: pointer; touch-action: manipulation; }
+.tabs button[aria-selected=true] { color: var(--ink); border-color: var(--mark); background: var(--paper); }
+.tabs :focus-visible { outline-offset: -4px; }
+.credits dl { margin: 1rem 0; } .credits dl > div { padding: .6rem 0; border-top: 1.5px solid var(--line); } .credits dt { font-weight: 600; } .credits dd { margin: 0; }
+.licence { max-height: min(60svh, 34rem); overflow: auto; padding: .9rem 1rem; background: var(--sunk); border-radius: 6px; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+
 dialog { width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 1.25rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--edge); border-radius: 6px; }
 dialog::backdrop { background: rgb(0 0 0 / .6); }
 .dialog-head { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
@@ -325,7 +333,10 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   [data-page='home'] main { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; align-items: start; max-width: 62rem; padding-top: 1.75rem; }
   [data-page='home'] main > :is(.card, .title) { margin: 0; } [data-page='home'] main > .strip { grid-column: 1 / -1; } [data-page='home'] .title h1 { font-size: 2.9rem; } [data-page='home'] .title p { font-size: 1.2rem; }
   .session .scene { margin-top: -2rem; }
-  main:has(> .group) { max-width: 62rem; }
+  main:has(> .group), [data-page='credits'] main { max-width: 62rem; }
+  .credits { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .tabs { flex-direction: column; margin: 0; padding: 0; gap: 0; overflow: visible; border: 0; } .tabs button { border-bottom: 0; border-left: 3px solid var(--line); padding-left: 1.1rem; }
+  .credits .card:first-child { margin-top: 0; }
   .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; } .doors a { grid-template: 9.5rem 1fr / minmax(0, 1fr) auto; height: 100%; margin: 0; padding: 0; gap: 0; align-items: start; } .doors .spot { grid-column: 1 / -1; min-height: 0; } .doors a > div { padding: 1.1rem 0 1.3rem 1.25rem; } .doors .icon { margin: 1.15rem .9rem 0 .5rem; }
   .session:has([data-step='choose']) .scene { height: min(20rem, 34dvh); }
   .examiner .btn { flex: none; padding-inline: 1.15rem; }
@@ -342,5 +353,5 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .session-actions > div { max-width: 52rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .btn, .seg button { transition: background-color .15s, color .15s; } }
-@media (forced-colors: active) { input[type=radio], input[type=checkbox] { -webkit-appearance: auto; appearance: auto; } input::before { display: none !important; } .seg button[aria-pressed=true], .nav a[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; } }
+@media (forced-colors: active) { input[type=radio], input[type=checkbox] { -webkit-appearance: auto; appearance: auto; } input::before { display: none !important; } .seg button[aria-pressed=true], .tabs button[aria-selected=true], .nav a[aria-current] { outline: 3px solid Highlight; outline-offset: -3px; } }
 @media (min-width: 48rem) and (max-width: 60rem) { .brand { min-width: 3rem; } .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .nav li a { padding: 0 .65rem; } }
