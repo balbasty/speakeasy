@@ -1,0 +1,138 @@
+import { PHASES, type Phase } from './types.ts';
+
+/** One practice. `about` holds content ids. `ticked` and `missed` hold keys of checklist items, both empty until the list is done. */
+export interface Practice { id: string; at: number; phase: Phase; about: string[]; secs: number; turns: number; ticked: string[]; missed: string[]; markedAt: number }
+export interface Topic { title: string; points: string[]; at: number } // `at`: when it last changed, 0 for never
+export interface Settings { examDate: string | null; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger' }
+export interface State {
+  v: 1; createdAt: number; updatedAt: number; backupAt: number | null;
+  resetAt: number; // when everything was last deleted on purpose, 0 for never
+  prefsAt: number; // when the exam date last changed
+  practices: Practice[]; topic: Topic; settings: Settings;
+}
+
+export const VERSION = 1;
+export const MAX_FILE = 2 * 1024 * 1024;
+export const MAX_PRACTICES = 2000;
+export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
+const MARK_MAX = Date.UTC(2100, 0, 1), TIME_MAX = 8.64e15;
+
+export const defaultSettings = (): Settings => ({ examDate: null, theme: 'system', text: 'normal' });
+export const newState = (now = Date.now()): State => ({ v: 1, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings() });
+
+export class StateError extends Error {}
+export class NewerVersionError extends StateError {}
+
+type Obj = Record<string, unknown>;
+const ID = /^[a-z0-9][a-z0-9._-]{0,80}$/;
+const KEY = /^[0-9a-f]{8}$/;
+
+function bad(path: string): never { throw new StateError(`The file has something unexpected at “${path}”.`); }
+const obj = (x: unknown, p: string): Obj => (typeof x === 'object' && x !== null && !Array.isArray(x) ? (x as Obj) : bad(p));
+const arr = (x: unknown, p: string, max: number): unknown[] => (Array.isArray(x) && x.length <= max ? x : bad(p));
+const num = (x: unknown, p: string, min: number, max: number): number => (typeof x === 'number' && Number.isFinite(x) && x >= min && x <= max ? x : bad(p));
+const time = (x: unknown, p: string) => num(x, p, 0, TIME_MAX);
+const int = (x: unknown, p: string, max: number): number => (Number.isInteger(x) ? num(x, p, 0, max) : bad(p));
+const match = (x: unknown, p: string, re: RegExp): string => (typeof x === 'string' && re.test(x) ? x : bad(p));
+const text = (x: unknown, p: string, max: number): string => (typeof x === 'string' && x.length <= max ? x : bad(p));
+const oneOf = <T extends string>(x: unknown, p: string, values: readonly T[]): T => (values.includes(x as T) ? (x as T) : bad(p));
+const unique = (xs: string[], p: string) => (new Set(xs).size === xs.length ? xs : bad(p));
+export const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().startsWith(s);
+
+function readPractice(x: unknown, i: number): Practice {
+  const p = `practices.${i}`, o = obj(x, p), keys = (y: unknown) => unique(arr(y, p, 30).map(k => match(k, p, KEY)), p);
+  const ticked = keys(o.ticked), missed = keys(o.missed);
+  if (ticked.some(k => missed.includes(k))) bad(p);
+  return {
+    id: match(o.id, p, /^[a-z0-9-]{1,64}$/), at: time(o.at, p), phase: oneOf(o.phase, p, PHASES), about: arr(o.about, p, 40).map(a => match(a, p, ID)),
+    secs: num(o.secs, p, 0, 3600), turns: int(o.turns, p, 500), ticked, missed, markedAt: time(o.markedAt, p),
+  };
+}
+function readSettings(x: unknown): Settings {
+  const o = obj(x, 'settings');
+  if (o.examDate !== null && !(typeof o.examDate === 'string' && isDate(o.examDate))) bad('settings.examDate');
+  return { examDate: o.examDate as string | null, theme: oneOf(o.theme, 'settings.theme', ['system', 'light', 'dark']), text: oneOf(o.text, 'settings.text', ['normal', 'large', 'larger']) };
+}
+
+// Add a step here when VERSION goes up: each turns version n into n + 1.
+const migrations: Record<number, (old: Obj) => Obj> = {};
+
+/** Rebuilds a state from untrusted data, field by field. Throws StateError on anything out of place; unknown fields are dropped. */
+export function parseState(input: unknown): State {
+  let o = obj(input, 'file');
+  if (typeof o.v !== 'number' || !Number.isInteger(o.v) || o.v < 1) bad('version');
+  if ((o.v as number) > VERSION) throw new NewerVersionError('This was saved by a newer version of the app. Reload the page to update, then try again.');
+  while ((o.v as number) < VERSION) o = (migrations[o.v as number] ?? (() => bad('version')))(o);
+  const practices = arr(o.practices, 'practices', MAX_PRACTICES).map(readPractice), t = obj(o.topic, 'topic');
+  unique(practices.map(p => p.id), 'practices');
+  return {
+    v: 1, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
+    resetAt: num(o.resetAt, 'resetAt', 0, MARK_MAX), prefsAt: num(o.prefsAt, 'prefsAt', 0, MARK_MAX), practices,
+    topic: { title: text(t.title, 'topic.title', TITLE_MAX), points: arr(t.points, 'topic.points', POINTS_MAX).map(x => text(x, 'topic.points', POINT_MAX)), at: num(t.at, 'topic.at', 0, MARK_MAX) },
+    settings: readSettings(o.settings),
+  };
+}
+
+type Rank = readonly (number | string)[];
+/** Picks the higher-ranked value. Ranks cover every field, so a tie means the two are equal and the order asked in never matters. */
+function higher<T>(a: T, b: T, rank: (x: T) => Rank): T {
+  const p = rank(a), q = rank(b);
+  for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i]! > q[i]! ? a : b;
+  return a;
+}
+export function joinPractices(a: Practice[], b: Practice[]): Practice[] {
+  const all = new Map<string, Practice>(), rank = (p: Practice) => [p.markedAt, p.at, p.secs, p.turns, JSON.stringify([p.phase, p.about, p.ticked, p.missed])];
+  for (const p of [...a, ...b]) all.set(p.id, all.has(p.id) ? higher(all.get(p.id)!, p, rank) : p);
+  return [...all.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).slice(-MAX_PRACTICES);
+}
+
+/**
+ * Combines two copies. Every part takes a maximum or a union, never a sum, so the result is the same in whatever order and
+ * however often copies meet. Sync through a plain file can be built on this later.
+ *
+ * - `resetAt` marks the last deletion. A copy from before the latest one brings no practices and no topic.
+ * - The topic comes whole from whichever copy changed it last.
+ * - Look and backup date belong to a device and stay as they are in `mine`.
+ */
+export function mergeStates(mine: State, theirs: State): State {
+  const prefs = higher(mine, theirs, s => [s.prefsAt, s.settings.examDate ?? '']), resetAt = Math.max(mine.resetAt, theirs.resetAt);
+  const live = [mine, theirs].filter(s => s.resetAt === resetAt);
+  const from = live.length === 2 ? { practices: joinPractices(mine.practices, theirs.practices), topic: higher(mine.topic, theirs.topic, t => [t.at, JSON.stringify(t)]) } : { practices: live[0]!.practices, topic: live[0]!.topic };
+  return {
+    ...mine, ...from, resetAt, createdAt: Math.min(mine.createdAt, theirs.createdAt), updatedAt: Math.max(mine.updatedAt, theirs.updatedAt),
+    prefsAt: prefs.prefsAt, settings: { ...mine.settings, examDate: prefs.settings.examDate },
+  };
+}
+
+/** A new mark always comes after the old one, even when the clock is slow. */
+const later = (t: number) => Math.min(Math.max(Date.now(), t + 1), MARK_MAX);
+export const isBlank = (s: State) => !s.practices.length && !hasTopic(s.topic);
+export const hasTopic = (t: Topic) => !!t.title.trim() || t.points.some(p => p.trim());
+/** Leaves nothing but the date of this deletion, so that an old copy open elsewhere cannot bring things back. */
+export const erase = (s: State): State => { const at = later(s.resetAt); return { ...newState(), resetAt: at, prefsAt: Math.max(at, later(s.prefsAt)) }; };
+/** Loads a file in place of what is here. The file's own marks stay out of it: they may come from another history. */
+export const replaceWith = (mine: State, file: State): State => ({
+  ...file, backupAt: mine.backupAt, resetAt: isBlank(mine) ? mine.resetAt : later(mine.resetAt), prefsAt: later(mine.prefsAt), topic: { ...file.topic, at: later(mine.topic.at) }, settings: { ...mine.settings, examDate: file.settings.examDate },
+});
+/** Joins two separate histories. A deletion in one says nothing about the other. */
+export const combineWith = (mine: State, file: State): State => parseState(mergeStates(mine, { ...file, resetAt: mine.resetAt }));
+
+export const changeSettings = (s: State, change: Partial<Settings>): State => ({ ...s, settings: { ...s.settings, ...change }, prefsAt: 'examDate' in change ? later(s.prefsAt) : s.prefsAt });
+export const changeTopic = (s: State, title: string, points: string[]): State => ({ ...s, topic: { title: title.slice(0, TITLE_MAX), points: points.slice(0, POINTS_MAX).map(p => p.slice(0, POINT_MAX)), at: later(s.topic.at) } });
+export const addPractice = (s: State, p: Practice): State => ({ ...s, practices: joinPractices(s.practices, [p]) });
+/** Notes down the checklist of one practice. */
+export const mark = (s: State, id: string, ticked: string[], missed: string[]): State => ({ ...s, practices: s.practices.map(p => (p.id === id ? { ...p, ticked, missed, markedAt: Math.max(Date.now(), p.markedAt + 1) } : p)) });
+
+/** A short name for a checklist item, made from its words. If the words change, it counts as a new item. */
+export function keyOf(phase: Phase, item: string): string {
+  let h = 0x811c9dc5;
+  for (const c of new TextEncoder().encode(`${phase}:${item}`)) h = Math.imul(h ^ c, 0x01000193) >>> 0;
+  return h.toString(16).padStart(8, '0');
+}
+
+/** Local calendar day, so “today” matches the person's clock. */
+export function dayKey(t = Date.now()): string {
+  const d = new Date(t);
+  return `${String(d.getFullYear()).padStart(4, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+export const daysUntil = (date: string, now = Date.now()) => Math.round((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${dayKey(now)}T00:00:00Z`)) / 86400e3);
