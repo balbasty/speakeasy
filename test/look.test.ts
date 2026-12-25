@@ -17,16 +17,16 @@ describe('the entrance', () => {
 
   const ways = file('../index.html').match(/<meta name="entrances" content="([^"]+)"/)![1]!.split(' ');
   /** Runs public/look.js as the page does. Returns the chosen entrance and what it asked for early. */
-  const choose = ({ last = null as string | null, hash = '', inside = null as string | null, content = ways.map(w => `${w}:assets/${w}-1.js`).join(' '), blocked = false } = {}) => {
+  const choose = ({ last = null as string | null, hash = '', inside = null as string | null, content = ways.map(w => `${w}:assets/${w}-1.js`).join(' '), blocked = false, chance = 0.5 } = {}) => {
     const dataset: Record<string, string> = {}, asked: string[] = [], no = () => { throw new Error('blocked'); };
-    runInNewContext(file('../public/look.js'), { document: { documentElement: { dataset }, querySelector: () => ({ content }), createElement: () => ({}), head: { append: (l: { rel: string; href: string }) => asked.push(`${l.rel} ${l.href}`) } }, location: { hash }, matchMedia: () => ({ matches: false }),
+    runInNewContext(file('../public/look.js'), { document: { documentElement: { dataset }, querySelector: () => ({ content }), createElement: () => ({}), head: { append: (l: { rel: string; href: string }) => asked.push(`${l.rel} ${l.href}`) } }, location: { hash }, matchMedia: () => ({ matches: false }), Math: { random: () => chance, floor: Math.floor },
       localStorage: { getItem: (k: string) => (blocked ? no() : k === 'speakeasy:entrance' ? last : null) }, sessionStorage: { getItem: () => (blocked ? no() : inside) } });
     return { way: dataset.entrance, asked };
   };
   it('is any of them, but never the same twice in a row, and only that one is loaded early', () => {
     for (const last of [null, ...ways]) {
       const seen = new Set<string>();
-      for (let i = 0; i < 400; i++) { const { way, asked } = choose({ last }); seen.add(way!); expect(asked).toEqual([`modulepreload ./assets/${way}-1.js`]); }
+      for (let chance = 0; chance < 1; chance += 0.04) { const { way, asked } = choose({ last, chance }); seen.add(way!); expect(asked).toEqual([`modulepreload ./assets/${way}-1.js`]); }
       expect([...seen].sort()).toEqual(ways.filter(w => w !== last).sort());
     }
   });
