@@ -277,7 +277,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .first.go .bounce { animation: bounce .4s .1s ease-out both; } .go .off { animation: leave .08s both; } .go .glow { animation: show .1s both; }
 .first.go .minute { animation: minute var(--cue) cubic-bezier(.5, 0, .3, 1) both; } .first.go .hour { animation: hour var(--cue) cubic-bezier(.5, 0, .3, 1) both; }
 .first.go .tip { animation: tip var(--cue) cubic-bezier(.4, 0, .3, 1) both; } .first.go .wriggle { animation: shake var(--cue) linear; } .first.go .knock { animation: knock var(--cue) linear; } .first.go .rock { animation: bounce .5s ease-in-out; }
-.first.go .walker { animation: stroll var(--cue) linear; } .first.go .pace { animation: blink .22s steps(1) infinite; } .first.go .pace.other { animation-delay: -.11s; } .first.go .leap { animation: leap var(--cue) ease-out; } .first.go .push { animation: blink .22s .2s steps(1); } .go .nap { opacity: 0; }
+.first.go .walker { animation: stroll var(--cue) linear; } .first.go .pace { animation: blink .22s steps(1) infinite; } .first.go .pace.other { animation-delay: -.11s; } .first.go .leap { animation: leap var(--cue) ease-out; } .first.go .push { animation: show 1ms .15s both, leave 1ms var(--open) forwards; } .go .nap { opacity: 0; }
 .go .eyes { opacity: 1; } .go .shut { opacity: 0; }
 .go .leaf { animation: swing .42s var(--open) cubic-bezier(.5, 0, .2, 1) both, leave .1s calc(var(--open) + 500ms) forwards; }
 .go .leaf.back { animation-name: swing-back, leave; animation-delay: calc(var(--open) + 90ms), calc(var(--open) + 510ms); } .bus.go .leaf { animation-name: fold, leave; animation-duration: .32s, .1s; }
