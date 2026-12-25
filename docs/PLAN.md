@@ -125,8 +125,12 @@ interface Examples {                                      // 5-12 sentences in e
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. Language practice with spaced review.
-3. Pronunciation: word pairs, only those the model hears correctly from several British voices.
+2. General practice, useful for any exam and kept apart from the exam exercises:
+   - **Sounds and words:** hear two close words and choose, then say them. Speech is checked only for sounds the model hears reliably; the others are for listening.
+   - **Short sentences:** listen, repeat and compare your recording with the example, with stress and rhythm marked.
+   - **Useful phrases:** asking back, giving an opinion, gaining time, said aloud from a cue.
+   - Lists can be browsed by sound or theme. What was difficult comes back later (spaced review).
+3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
 4. Full 15-minute mock.
 5. Google Drive sync, as in *Life in the UK*.
 6. GESE Grade 5 (B1), then other exams.
