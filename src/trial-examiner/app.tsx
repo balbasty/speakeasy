@@ -4,7 +4,7 @@ import { Header, seconds, Share } from '../page.tsx';
 import { megabytes, MODELS } from '../models.ts';
 import { threads } from '../threads.ts';
 import type { SafeExaminer } from '../understand/examiner.ts';
-import { deleteModels, sizeOf, SPEECH } from '../understand/models.ts';
+import { deleteModels, readStatus, sizeOf, SPEECH, speechIn, STATUS_PATH } from '../understand/models.ts';
 import type { Speech } from '../understand/models.ts';
 import { crashed, load, stop, watchPage } from './live.ts';
 import { clearResults, clearStorage, EMPTY, getChoice, loadSaved, report, save, setChoice, STEPS, summarise } from './results.ts';
@@ -20,12 +20,15 @@ const WHILE: Record<Marker['step'], string> = { ...DOING, record: 'recording', i
 
 export function App() {
   const [saved, setSaved] = useState<Saved>(loadSaved);
-  const [choice, setOwn] = useState(getChoice);
+  const [wish, setOwn] = useState(getChoice);
+  const [offered, setOffered] = useState<Speech[] | null>(null); // null: not known yet
+  const none = offered?.length === 0, choice = offered?.length && !offered.includes(wish.speech) ? { ...wish, speech: offered[0]! } : wish;
   const [status, setStatus] = useState<Status>({ is: 'off' });
   const [cleared, setCleared] = useState(false);
   const update = (change: (s: Saved) => Saved) => setSaved(s => { const n = change(s); save(n); return n; });
   const choose = (more: Partial<Choice>) => { const c = { ...choice, ...more }; setOwn(c); setChoice(c); };
   useEffect(watchPage, []);
+  useEffect(() => { void fetch(`./${STATUS_PATH}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(readStatus).catch(() => null).then(s => setOffered(speechIn(s))); }, []);
 
   async function begin() {
     setCleared(false); setStatus({ is: 'loading', share: 0 });
@@ -61,10 +64,14 @@ export function App() {
 
         <section aria-labelledby="models">
           <h2 id="models">1. Load the models</h2>
+          {!offered && <p role="status">Checking which models are available…</p>}
+          {none && <p class="note" role="status">The models are not available at the moment, so you cannot try the examiner now. Please come back later.</p>}
+          {!!offered?.length && <>
           <p>Nothing is downloaded until you press Load. Everything comes from this site. Use Wi-Fi if you can.</p>
+          {offered.length < SPEECH.length && <p>{SPEECH.filter(s => !offered.includes(s)).map(nameOf).join(' and ')} is not available at the moment.</p>}
           <fieldset disabled={status.is !== 'off'}>
             <legend>Speech model: writes down your words</legend>
-            {SPEECH.map(s => <label key={s}><input type="radio" name="speech" checked={choice.speech === s} onChange={() => choose({ speech: s })} /> {nameOf(s)} ({megabytes(sizeOf('hear', s))})</label>)}
+            {offered.map(s => <label key={s}><input type="radio" name="speech" checked={choice.speech === s} onChange={() => choose({ speech: s })} /> {nameOf(s)} ({megabytes(sizeOf('hear', s))})</label>)}
           </fieldset>
           <p>The second model, e5-small ({megabytes(sizeOf('match', choice.speech))}), compares your words with example questions.</p>
           <label class="tick"><input type="checkbox" disabled={status.is !== 'off'} checked={choice.together} onChange={e => choose({ together: e.currentTarget.checked })} /> Keep both models loaded</label>
@@ -84,11 +91,12 @@ export function App() {
             </>
           )}
           {status.is === 'on' && <><p class="ready" role="status"><strong>Ready</strong></p><p>To change the models, stop these first.</p><button type="button" class="quiet" onClick={() => void end()}>Stop the models</button></>}
+          </>}
         </section>
 
         <section aria-labelledby="talk">
           <h2 id="talk">2. Talk to the examiner</h2>
-          {!exam ? <p>There is no exam content.</p> : status.is !== 'on' ? <p>Load the models first.</p> : (
+          {!exam ? <p>There is no exam content.</p> : status.is !== 'on' ? <p>{none ? 'This needs the models, which are not available at the moment.' : 'Load the models first.'}</p> : (
             <Talk exam={exam} examiner={status.examiner} choice={choice} onAttempt={a => update(s => ({ ...s, attempts: [...s.attempts, a] }))}
               onChange={(old, now) => update(s => ({ ...s, attempts: s.attempts.map(a => (a === old ? now : a)) }))} />
           )}

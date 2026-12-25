@@ -22,7 +22,7 @@ npm run dev        # work on the app. The trial is at /trial.html
 npm run validate   # checks the content and its sound files
 npm run typecheck
 npm test
-npm run build      # validates, gets the models that are missing, then makes dist/
+npm run build      # validates, gets the model files it can, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:examiner   # tries dist/ with the real models and synthetic speech; takes several minutes
@@ -45,7 +45,9 @@ Cloudflare Pages builds and publishes each push to `main`. These settings are en
 
 The build writes `dist/_headers`, which Cloudflare reads. `scripts/headers.ts` holds the security policies and explains how the rules for the pages work together. It also writes `dist/sw.js`, which stores the app at the first visit and the sounds afterwards.
 
-The build also gets 130 MB of model files from Hugging Face, which takes seconds. It tries each file up to six times, for five minutes in all. If it cannot have one, the build fails and the site that is already published stays. Then build again later.
+The build also gets 130 MB of model files for the examiner trial, in this order: from the live site, from the release `models-1` of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 90 seconds.
+
+If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.
 
 GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
 
@@ -64,5 +66,7 @@ The word pairs and their sounds are in `src/pairs.ts`.
 `src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet: only the examiner trial does, to try it on real devices.
 
 `npm run models` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git. `npm run build` does this first and keeps what is already there. The learner's browser then contacts no other site. Node uses a proxy only with `NODE_USE_ENV_PROXY=1`.
+
+New models need a new release. Change `RELEASE` in `src/understand/models.ts`, the name in `.github/workflows/store-model-files.yml`, and the text of `docs/model-files.md`. After that is on `main`, run the workflow “Store model files” by hand, then build again.
 
 Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.

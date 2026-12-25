@@ -86,6 +86,15 @@ for (const model of ['Moonshine tiny', 'Moonshine base']) for (const together of
   await p.context.close();
 });
 
+await step('only the models that the site has are offered', async () => {
+  const p = await open({ viewport: { width: 375, height: 812 } }), { page } = p, button = page.getByRole('button', { name: /^Load \(/ });
+  const offer = async (...available) => { await page.unroute('**/models/status.json').catch(() => {}); await page.route('**/models/status.json', r => r.fulfill(available[0] === null ? { status: 200, contentType: 'text/html', body: '<html>' } : { json: { available, missing: {} } })); await page.reload(); await page.getByText('Checking which models').waitFor({ state: 'detached' }); };
+  await offer('moonshine-tiny', 'e5-small'); await button.waitFor(); assert.equal(await page.getByRole('radio').count(), 1); assert.ok(await page.getByRole('radio', { name: /tiny/ }).isChecked()); await page.getByText('Moonshine base is not available at the moment.').waitFor();
+  await button.click(); await page.getByText('Ready', { exact: true }).waitFor({ timeout: 180e3 }); assert.equal((await p.results()).loads[0].speech, 'moonshine-tiny'); await p.tap('Stop the models');
+  for (const none of [['moonshine-base', 'moonshine-tiny'], ['e5-small'], [], [null]]) { await offer(...none); await page.getByText('The models are not available at the moment, so').waitFor(); assert.equal(await button.count(), 0); assert.equal(await page.getByRole('radio').count(), 0); assert.deepEqual(await layoutFaults(page), []); await page.getByRole('button', { name: 'Clear everything' }).waitFor(); }
+  await p.context.close();
+});
+
 await step('a crash is noted, and nothing loads by itself', async () => {
   const p = await open(), { page } = p;
   await page.evaluate(() => localStorage.setItem('speakeasy:trial-examiner:busy', JSON.stringify({ speech: 'moonshine-base', together: true, step: 'hear', models: ['hear', 'match'], hidden: false })));

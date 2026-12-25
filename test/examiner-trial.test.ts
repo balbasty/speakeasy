@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { download } from '../scripts/download.ts';
 import { EMPTY, readMarker, readSaved, report, summarise } from '../src/trial-examiner/results.ts';
 import type { Attempt } from '../src/trial-examiner/results.ts';
 
@@ -22,20 +21,5 @@ describe('the results of the examiner trial', () => {
     for (const x of [null, '', '{', '[]', '5']) expect(readSaved(x)).toEqual(EMPTY);
     expect(readMarker({ speech: 'moonshine-tiny', together: false, step: 'hear', models: ['hear', 5], hidden: 1 })).toEqual({ speech: 'moonshine-tiny', together: false, step: 'hear', models: ['hear'], hidden: false });
     expect(readMarker({ step: 'hear' })).toBeUndefined();
-  });
-});
-
-describe('getting a model file', () => {
-  const waits: number[] = [], wait = async (ms: number) => { waits.push(ms); }, ok = (b: Uint8Array) => b.length === 3, good = () => new Response(new Uint8Array(3));
-  const site = (...answers: (() => Response)[]) => { let n = 0; return Object.assign(async () => answers[Math.min(n++, answers.length - 1)]!(), { times: () => n }) as unknown as typeof fetch & { times(): number }; };
-  it('tries again when the site is busy, breaks off or sends something else', async () => {
-    waits.length = 0;
-    const get = site(() => new Response('', { status: 429, headers: { 'retry-after': '30' } }), () => { throw new TypeError('fetch failed'); }, () => new Response('<html>'), good);
-    expect(await download('u', { ok, until: Date.now() + 1e6, get, wait })).toHaveLength(3); expect(waits).toEqual([30_000, 10_000, 20_000]);
-  });
-  it('gives up with the reason, after six tries or when the time is up', async () => {
-    const down = site(() => new Response('', { status: 503 })), late = site(() => new Response('', { status: 503 }));
-    await expect(download('u', { ok, until: Date.now() + 1e6, get: down, wait })).rejects.toThrow('status 503, after 6 tries'); expect(down.times()).toBe(6);
-    await expect(download('u', { ok, until: Date.now() + 2000, get: late, wait })).rejects.toThrow('after 1 try');
   });
 });
