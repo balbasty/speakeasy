@@ -12,6 +12,7 @@
     "test:e2e": "node e2e/run.mjs",
     "test:sizes": "node e2e/sizes.mjs",
     "test:examiner": "node e2e/examiner.mjs",
+    "test:webkit": "node e2e/webkit.mjs",
     "models": "node scripts/model-files.mjs",
     "validate": "node scripts/validate.ts"
   },

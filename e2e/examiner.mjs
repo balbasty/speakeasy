@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { headersFor, APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
+import { breaks } from './breaks.mjs';
 import { launch, layoutFaults, option, root, serve } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
-const { server, out, base } = serve(), browser = await launch(), only = option('--only'), shots = option('--shots');
+const { server, site, out, base } = serve(), browser = await launch(), only = option('--only'), shots = option('--shots');
 const speech = Object.fromEntries(['question', 'answer', 'unsure'].map(n => [n, readFileSync(join(root, `test/fixture/speech/${n}.mp3`)).toString('base64')]));
 const problems = [], outside = [];
+let quiet = false; // while things are broken on purpose, the browser's own complaints are expected
 const step = async (name, run) => {
   if (only && !name.includes(only)) return;
   const t = Date.now();
@@ -38,7 +40,7 @@ async function open(options = {}) {
   context.on('request', r => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
   const page = await context.newPage();
   page.on('pageerror', e => problems.push(String(e))); page.on('dialog', d => d.accept());
-  page.on('console', m => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()); });
+  page.on('console', m => { if (!quiet && ['error', 'warning'].includes(m.type())) problems.push(m.text()); });
   await page.goto(`${base}trial-examiner`);
   const tap = name => page.getByRole('button', { name, exact: true }).click();
   const micOff = async () => { await page.waitForFunction(() => window.contexts.every(c => c.state === 'closed')); assert.ok(await page.evaluate(() => window.mics.length && window.mics.every(t => t.readyState === 'ended')), 'microphone off'); };
@@ -61,7 +63,7 @@ async function open(options = {}) {
 for (const model of ['Moonshine tiny', 'Moonshine base']) for (const together of [true, false]) await step(`${model}, ${together ? 'both loaded' : 'one at a time'}`, async () => {
   const p = await open({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true }), { page, tap } = p;
   assert.equal(await page.evaluate(() => crossOriginIsolated), true);
-  await p.load(model, together);
+  await p.load(model, together); assert.deepEqual((await p.results()).starts.map(s => [s.threads, s.works]), Array(together ? 1 : 2).fill([2, true]), 'several threads, at the first try');
   await page.getByRole('combobox', { name: 'Situation' }).selectOption('The rescue dog'); await tap('Start'); await page.getByText('adopt a dog').waitFor();
   await page.getByRole('button', { name: 'Play again' }).waitFor(); assert.equal(await page.getByText(/sound could not|stopped the sound/).count(), 0, 'the examiner is heard');
   assert.deepEqual(await layoutFaults(page), []);
@@ -84,6 +86,50 @@ for (const model of ['Moonshine tiny', 'Moonshine base']) for (const together of
   const saved = await p.results(); console.log(`   ${JSON.stringify(saved.loads[0])}; turns: ${saved.attempts.map(x => `${Math.round(x.ms)} ms`).join(', ')}`);
   await tap('Stop the models'); assert.equal(await p.marker(), null);
   await p.context.close();
+});
+
+for (const [how, stage] of [['fails', 'engine'], ['hangs', 'model']]) await step(`a helper thread ${how} at the start: the engine starts again without`, async () => {
+  const p = await open(), { page } = p; quiet = true;
+  site.edit = breaks(how);
+  await page.getByRole('radio', { name: /tiny/ }).check(); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByText('Starting again in a simpler mode').waitFor({ timeout: 120e3 }); await page.getByText('Ready', { exact: true }).waitFor({ timeout: 180e3 });
+  let { starts } = await p.results(); console.log(`   ${JSON.stringify(starts)}`);
+  assert.deepEqual(starts.map(s => [s.n, s.threads, s.together, s.works, s.failed?.stage, s.failed?.next, s.failed?.recovered]), [[1, 2, true, undefined, stage, 'one thread', true], [2, 1, true, true, undefined, undefined, undefined]]); assert.equal(await page.getByRole('alert').count(), 0);
+  if (how === 'fails') assert.match(starts[0].failed.message, /helper is broken.*ort-wasm-simd-threaded\.mjs, line/);
+  await p.tap('Stop the models'); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByText('Ready', { exact: true }).waitFor({ timeout: 180e3 }); ({ starts } = await p.results()); assert.deepEqual([starts.length, starts.at(-1).threads, starts.at(-1).works], [3, 1, true], 'remembered');
+  await p.tap('Clear results only'); assert.equal(await page.evaluate(() => localStorage.getItem('speakeasy:trial-examiner:one-thread')), null);
+  site.edit = null; quiet = false; problems.length = 0; await p.context.close();
+});
+
+await step('a helper thread dies during a turn: the same recording is used again', async () => {
+  const p = await open(), { page, tap } = p; quiet = true;
+  site.edit = breaks('dies'); await p.load('Moonshine tiny', true); assert.equal((await p.results()).starts[0].threads, 2);
+  await tap('Start'); await page.getByText('adopt a dog').waitFor();
+  await page.evaluate(() => { new BroadcastChannel('break').postMessage('at the next recording'); }); await page.waitForTimeout(300);
+  await page.evaluate(c => { window.clip = c; }, speech.question); await tap('Record'); await page.getByText('Speak now.').waitFor(); await page.evaluate(() => window.spoken); await tap('Stop');
+  await page.getByText('What you said is not lost.').waitFor({ timeout: 60e3 }); await page.getByText('I leave at eight').waitFor({ timeout: 120e3 }); await p.micOff();
+  const { starts, attempts } = await p.results(); console.log(`   ${JSON.stringify(starts)}`); assert.deepEqual(starts.map(s => s.threads), [2, 1]); assert.ok(starts[0].failed.secs > 3 && starts[0].failed.recovered); assert.deepEqual([attempts.length, attempts[0].kind, attempts[0].problem], [1, 'reply', undefined]);
+  site.edit = null; quiet = false; problems.length = 0; await p.context.close();
+});
+
+await step('when nothing helps, the reader is told why and can share it', async () => {
+  const p = await open(), { page } = p; quiet = true;
+  site.edit = breaks('never'); await page.getByRole('radio', { name: /tiny/ }).check(); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByRole('alert').waitFor({ timeout: 120e3 });
+  const says = await page.getByRole('alert').innerText(); console.log(`   ${says}`); assert.match(says, /^The models could not be loaded\. Starting the .*engine is broken/); assert.doesNotMatch(says, /\[object|https?:/);
+  assert.deepEqual((await p.results()).starts.map(s => [s.threads, s.together, s.failed.next]), [[2, true, 'one thread'], [1, true, 'one model at a time'], [1, false, null]]);
+  await p.tap('Share results'); const shared = JSON.parse(await page.getByLabel('Results to share').innerText()); assert.equal(shared.failures.length, 3); assert.equal(shared.device.crossOriginIsolated, true);
+  site.edit = null; quiet = false; problems.length = 0; await p.context.close();
+});
+
+await step('an iPhone starts with the smallest model and without helper threads', async () => {
+  const p = await open({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.1 Mobile/15E148 Safari/604.1' }), { page } = p;
+  assert.equal(await page.getByRole('radio', { name: /tiny/ }).isChecked(), true); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByText('Ready', { exact: true }).waitFor({ timeout: 180e3 });
+  assert.deepEqual((await p.results()).starts.map(s => [s.speech, s.threads, s.works]), [['moonshine-tiny', 1, true]]); await p.context.close();
+});
+
+await step('a page from before an update says so', async () => {
+  const p = await open(), { page } = p; quiet = true;
+  await page.route(/assets\/worker-/, r => r.fulfill({ status: 404, body: 'gone' })); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByText('This page has been updated. Reload it.').waitFor(); assert.equal((await p.results()).starts.length, 1, 'no second try');
+  quiet = false; problems.length = 0; await p.context.close();
 });
 
 await step('only the models that the site has are offered', async () => {

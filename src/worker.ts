@@ -9,22 +9,22 @@ import { chooseByText } from './match.ts';
 import { filesFor, IPA_FILE, MODELS } from './models.ts';
 import type { Engine, Model, ModelId } from './models.ts';
 import type { Word } from './pairs.ts';
+import { at, failed } from './reporting.ts';
 
 export type ToWorker =
-  | { type: 'load'; model: ModelId; engine: Engine; site: string }
+  | { type: 'load'; model: ModelId; engine: Engine; site: string; threads: number }
   | { type: 'run'; id: number; audio: Float32Array; words: [Word, Word] };
 export interface Answer { heard: Heard; text: string; margin?: number; fit?: number }
 export type FromWorker =
   | { type: 'progress'; done: number }
   | { type: 'starting' }
   | { type: 'ready'; loadMs: number; startMs: number; downloaded: number }
-  | { type: 'answer'; id: number; ms: number; answer: Answer }
-  | { type: 'error'; id?: number; message: string };
+  | { type: 'answer'; id: number; ms: number; answer: Answer };
 
 type Run = (audio: Float32Array, words: [Word, Word]) => Promise<Answer>;
 
-async function words(model: Model, engine: Engine, site: string, files: Files): Promise<Run> {
-  const { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer } = await library(model, engine, site, files);
+async function words(model: Model, engine: Engine, site: string, files: Files, threads: number): Promise<Run> {
+  const { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer } = await library(model, engine, site, files, threads);
   const options = { revision: model.revision };
   const processor = await AutoProcessor.from_pretrained(model.repo, options);
   const tokenizer = await AutoTokenizer.from_pretrained(model.repo, options);
@@ -43,9 +43,10 @@ function release({ buffer }: Uint8Array<ArrayBuffer>) {
   if (buffer.transfer) buffer.transfer(0); else structuredClone(buffer, { transfer: [buffer] });
 }
 
-async function sounds(model: Model, engine: Engine, site: string, files: Files): Promise<Run> {
+async function sounds(model: Model, engine: Engine, site: string, files: Files, threads: number): Promise<Run> {
   const ort = await import('onnxruntime-web/webgpu');
-  Object.assign(ort.env.wasm, await engineSettings(site, engine));
+  Object.assign(ort.env.wasm, await engineSettings(site, engine, threads));
+  at('model');
   const vocab = JSON.parse(new TextDecoder().decode(files.get(`${folder(model)}vocab.json`))) as Record<string, number>;
   const bytes = files.get(folder(model) + IPA_FILE[engine])!;
   files.clear();
@@ -75,19 +76,22 @@ addEventListener('message', async ({ data }: MessageEvent<ToWorker>) => {
     if (data.type === 'load') {
       const model = MODELS.find(m => m.id === data.model)!;
       const begun = performance.now();
+      at('download', model.id);
       let shown = 0;
       const { files, downloaded } = await modelFiles(model, filesFor(model, data.engine), done => { if (done - shown > 5e5) { shown = done; send({ type: 'progress', done }); } });
       send({ type: 'starting' });
       const starting = performance.now();
-      run = await (model.id === 'ipa' ? sounds : words)(model, data.engine, data.site, files);
+      run = await (model.id === 'ipa' ? sounds : words)(model, data.engine, data.site, files, data.threads);
+      at('first');
       await run(new Float32Array(16000).map((_, i) => Math.sin(i / 10) / 100), [{ text: '', sounds: ['a'] }, { text: '', sounds: ['b'] }]); // the first run is slower, so it counts as loading
       send({ type: 'ready', loadMs: performance.now() - begun, startMs: performance.now() - starting, downloaded });
+      at('run');
     } else {
       const begun = performance.now();
       const answer = await run!(data.audio, data.words);
       send({ type: 'answer', id: data.id, ms: performance.now() - begun, answer });
     }
   } catch (e) {
-    send({ type: 'error', ...(data.type === 'run' && { id: data.id }), message: e instanceof Error ? e.message : String(e) });
+    failed(e, data.type === 'run' ? data.id : undefined);
   }
 });

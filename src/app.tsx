@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { trim, wav } from './audio.ts';
 import { MODEL_CACHE } from './config.ts';
 import { Running } from './engine.ts';
+import { explain } from './errors.ts';
 import { megabytes, MODELS, modelSize } from './models.ts';
 import type { Engine, Model, ModelId } from './models.ts';
 import { GROUPS, TARGETS } from './pairs.ts';
@@ -92,19 +93,19 @@ export function App() {
   }, [several, ready.join()]);
 
   async function load(model: Model, wanted: Engine) {
-    const start = (on: Engine) => () => {
-      const r = new Running(model.id, on, done => setOne(model.id, { is: 'loading', engine: on, done }));
+    const start = (on: Engine, cores?: number) => () => {
+      const r = new Running(model.id, on, done => setOne(model.id, { is: 'loading', engine: on, done }), cores);
       const now = mark({ model: model.id, engine: on, step: 'loading', hidden: document.hidden, loaded: pool.size + 1 });
       r.ready.then(() => { waiting.delete(model.id); waiting.set(model.id, on); }).finally(() => unmark(now)).catch(() => {});
       return r;
     };
     setOne(model.id, { is: 'loading', engine: wanted, done: 0 });
     try {
-      const { engine: on, ready } = await pool.request(model.id, wanted === 'webgpu' ? [start('webgpu'), start('wasm')] : [start('wasm')]);
+      const { engine: on, ready } = await pool.request(model.id, [...(wanted === 'webgpu' ? [start('webgpu')] : []), start('wasm'), ...(threads() > 1 ? [start('wasm', 1)] : [])]); // last, without helper threads
       const { loadMs, startMs, downloaded } = await ready;
       update(s => ({ ...s, loads: [...s.loads, { model: model.id, engine: on, loadMs, startMs, downloaded: downloaded > 0 }] }));
       setOne(model.id, { is: 'on', engine: on, ...(on !== wanted && { note: 'The graphics chip did not work for this model, so it uses the standard way.' }) });
-    } catch (e) { if (!(e instanceof Stopped)) setOne(model.id, { is: 'off', error: (e as Error).message }); } // whoever stopped it has already said so
+    } catch (e) { if (!(e instanceof Stopped)) setOne(model.id, { is: 'off', error: explain(e) }); } // whoever stopped it has already said so
   }
   function unload(id: ModelId) { forget(id); setOne(id, { is: 'off' }); return pool.stop(id); }
   function chooseSeveral(on: boolean) { policy.several = on; setSeveral(on); setSeveralNow(on); pool.shrink(); }
@@ -283,7 +284,7 @@ function Speak({ models, saved, engineOf, onAttempt }: { models: ModelId[]; save
           set({ model, is: 'done', result: { model, engine, outcome, text: answer.text.slice(0, 60), ms, ...(answer.margin !== undefined && { margin: answer.margin, fit: answer.fit! }) } });
         } finally { unmark(now); }
       });
-    } catch (e) { set({ model, is: 'failed', message: (e as Error).message }); }
+    } catch (e) { set({ model, is: 'failed', message: explain(e) }); }
   }
   function next() { turn.current++; setUrl(undefined); setHeard([]); setStep({ is: 'word' }); setTarget(t => nextTarget(TARGETS, tried(), t)); }
 
