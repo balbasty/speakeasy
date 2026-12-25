@@ -80,7 +80,7 @@ for (const [size, width, height] of SIZES) {
     // By keyboard: arrows go round, Home and End jump, Tab goes on to the page and into the licence.
     const [next, last] = phone ? ['ArrowRight', 'ArrowLeft'] : ['ArrowDown', 'ArrowUp'], focused = name => page.waitForFunction(n => document.activeElement?.role === 'tab' && document.activeElement.textContent === n, name);
     await page.keyboard.press(next); await is('Preact', 'preact'); await focused('Preact'); await page.keyboard.press(last); await is('Tools', 'tools');
-    await page.keyboard.press('Home'); await is('Preact', 'preact'); await page.keyboard.press(next); await is('Young Serif', 'young-serif'); await focused('Young Serif'); await page.keyboard.press('End'); await is('Tools', 'tools'); await page.keyboard.press('Home');
+    await page.keyboard.press('Home'); await is('Preact', 'preact'); await page.keyboard.press(next); await is('Young Serif', 'young-serif'); await focused('Young Serif'); await page.keyboard.press('End'); await is('Tools', 'tools'); await page.keyboard.press('Home'); await is('Preact', 'preact');
     await page.keyboard.press('Tab'); await page.keyboard.press('Tab'); assert.equal(await page.evaluate(() => document.activeElement.className), 'licence');
     await tab('ONNX Runtime').click(); await is('ONNX Runtime', 'onnxruntime'); await text.focus(); await page.keyboard.press('PageDown'); await page.waitForFunction(() => document.querySelector('.licence').scrollTop > 100);
     // Back leaves the page at once. An address opens its tab, and an unknown one the first.
