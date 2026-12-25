@@ -306,7 +306,7 @@ export function Doorstep() {
       <Front />{range(0, 9).map(i => <g key={i}><Window x={-150 - i * 280} lit={i % 3 === 0} /><Window x={550 + i * 280} lit={i % 4 === 1} /></g>)}
       <g class="lit" clip-path="url(#step-light)"><Front /></g>
       <Leaf /><g class="lit" clip-path="url(#step-light)"><Leaf /></g><path class="a-door2" d="M166 483h68v22h-68Z" />
-      <path class="a-arm" d="M246 346V322a23 23 0 0 0 -46 0v10" /><Lamp x={200} y={358} cord={328} />
+      <Lamp x={200} y={358} cord={328} />
       <CatFront x={334} y={742} />
     </Art>
   );
