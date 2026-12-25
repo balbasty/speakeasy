@@ -295,7 +295,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .session-top { padding: .5rem 1.5rem .5rem .75rem; }
   .session-actions > div { padding: .9rem 1.5rem; }
 }
-@media (max-width: 22.4rem) { .nav li a { font-size: 12px; } .doors a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; } .minutes { font-size: .9rem; } }
+@media (max-width: 22.4rem) { .nav li a { font-size: 12px; } th { overflow-wrap: anywhere; } .doors a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; } .minutes { font-size: .9rem; } }
 @media (max-height: 30rem) { .session-top { padding-block: 0; } .session-actions > div { padding-block: .35rem; } .session-body > main { padding-top: .5rem; } }
 /* A phone on its side: the room on the left, the words on the right */
 @media (max-height: 30rem) and (min-width: 34rem) {
