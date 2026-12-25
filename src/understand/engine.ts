@@ -41,8 +41,8 @@ export class Understanding {
       try { await this.use('match', async () => {}); await this.use('hear', async () => {}); onProgress(1); } finally { this.progress = () => {}; }
     });
   }
-  /** Gets the speech model ready early, for example while the examiner speaks. It waits for a turn that is being understood. */
-  warm(): void { this.inTurn(() => this.use('hear', async () => {})).catch(() => {}); }
+  /** Gets ready early, for example while the examiner speaks: learns the task's examples once, then loads the speech model. It waits for a turn that is being understood. */
+  warm(task?: Task): void { this.inTurn(async () => { if (task && !this.choosers.has(task.id)) await this.learn(task, []); await this.use('hear', async () => {}); }).catch(() => {}); }
   /** Frees all memory and ends what is going on. Later calls load the models again from the device. */
   stop(): Promise<void> { return this.pool.stopAll(); }
 
@@ -72,12 +72,16 @@ export class Understanding {
     for (const p of recording) { all.set(p, at); at += p.length; }
     return this.use('hear', m => m.hear(all));
   }
-  private async choose(task: Task, heard: string, said: readonly string[]): Promise<Understood> {
-    const examples = this.examples.tasks[task.id];
+  /** The task's chooser, made from its examples the first time, and the vectors of some more texts. */
+  private async learn(task: Task, texts: string[]): Promise<[Chooser, Vectors]> {
+    const examples = this.examples.tasks[task.id], old = this.choosers.get(task.id);
     if (!examples) throw new Error(`There are no examples for “${task.id}”.`);
-    let chooser = this.choosers.get(task.id);
-    const vectors = await this.read([...parts(heard).map(p => p.text), ...(chooser ? [] : textsOf(examples))]);
-    if (!chooser) this.choosers.set(task.id, chooser = new Chooser(task, examples, vectors));
+    const vectors = await this.read([...texts, ...(old ? [] : textsOf(examples))]), chooser = old ?? new Chooser(task, examples, vectors);
+    this.choosers.set(task.id, chooser);
+    return [chooser, vectors];
+  }
+  private async choose(task: Task, heard: string, said: readonly string[]): Promise<Understood> {
+    const [chooser, vectors] = await this.learn(task, parts(heard).map(p => p.text));
     return chooser.understand(heard, vectors, said);
   }
   /** Works with a model, after loading it if it is not in memory. */

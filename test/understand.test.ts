@@ -108,6 +108,8 @@ describe('the engine', () => {
     u.warm();
     expect(await u.turn(dog, recording(0), [])).toMatchObject({ line: { id: 'dog-reply-1' } });
     expect(log.at(-1)).toBe('read 1'); // the examples are learnt once
+    u.warm(exam.interactive.tasks[1]); await u.turn(dog, 'Pardon?', []);
+    expect(log.slice(-4)).toEqual([`read ${textsOf(file.tasks.retired!).length}`, 'stop match', 'start hear'].toSpliced(0, 0, 'read 1'));
     expect((await u.turn(dog, recording(1), [])).understood.kind).toBe('nothing');
     expect((await u.turn(dog, recording(2), [])).line).toBe(dog.prompt);
     expect(most()).toBe(1);
