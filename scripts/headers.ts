@@ -1,0 +1,45 @@
+/** The security policies, and the file from which Cloudflare Pages reads which headers to send. */
+type Policy = Record<string, string>;
+const COMMON: Policy = { 'default-src': "'none'", 'script-src': "'self'", 'style-src': "'self'", 'img-src': "'self'", 'font-src': "'self'", 'object-src': "'none'", 'base-uri': "'none'", 'form-action': "'none'" };
+const join = (p: Policy) => Object.entries(p).map(([k, v]) => `${k} ${v}`).join('; ');
+
+/** The app contacts its own site only. */
+export const APP_CSP = join({ ...COMMON, 'media-src': "'self' blob:", 'connect-src': "'self'", 'manifest-src': "'self'", 'worker-src': "'self'" });
+/** Only the trial page may also reach the site with the speech models. Its engine needs WebAssembly, and its worker starts from a blob. */
+export const trialCsp = (hosts: string[]) => join({ ...COMMON, 'script-src': "'self' 'wasm-unsafe-eval'", 'media-src': 'blob:', 'connect-src': ["'self'", ...hosts].join(' '), 'worker-src': "'self' blob:" });
+
+/** Cloudflare serves trial.html at /trial, and sends /trial.html there. */
+export const TRIAL_PATHS = ['/trial', '/trial.html'];
+/**
+ * Cloudflare applies every rule that matches, and joins two values of one header with a comma. For a policy that means both
+ * apply at once, which would cut the trial page off. So its rules first take the app's policy away (`!`), then set their own.
+ * If that ever stopped working, the trial would break, and the app would stay as strict as it is.
+ */
+export function headersFile(hosts: string[]): string {
+  const only = "; frame-ancestors 'none'"; // means something in a header only, not in the page itself
+  return `/*
+  Content-Security-Policy: ${APP_CSP}${only}
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: microphone=(self), camera=(), geolocation=(), display-capture=(), payment=(), usb=(), serial=(), hid=(), midi=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  Cross-Origin-Resource-Policy: same-origin
+${TRIAL_PATHS.map(p => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${trialCsp(hosts)}${only}\n`).join('')}`;
+}
+
+/** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */
+export function headersFor(file: string, path: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const block of file.split(/^(?=\/)/m).filter(Boolean)) {
+    const [rule = '', ...lines] = block.trimEnd().split('\n').map(l => l.trim());
+    if (!new RegExp(`^${rule.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace('*', '.*')}$`).test(path)) continue;
+    for (const l of lines) if (l.startsWith('!')) delete out[l.slice(1).trim().toLowerCase()];
+    for (const l of lines) {
+      if (l.startsWith('!')) continue;
+      const at = l.indexOf(':'), name = l.slice(0, at).trim().toLowerCase(), value = l.slice(at + 1).trim();
+      out[name] = name in out ? `${out[name]}, ${value}` : value;
+    }
+  }
+  return out;
+}

@@ -1,28 +1,18 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODELS } from './src/models.ts';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
+import { APP_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { filesOf, worker } from './scripts/worker.ts';
+import { linesOf } from './src/app/lib/types.ts';
+import { fixture } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
-
-const CSP = [
-  "default-src 'none'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src blob:",
-  `connect-src 'self' ${new URL(MODEL_HOST).origin} ${MODEL_FILE_HOSTS.join(' ')}`, "worker-src 'self' blob:", "object-src 'none'", "base-uri 'none'", "form-action 'none'",
-].join('; ');
-
-/** Headers for Cloudflare, which reads this file. Isolation lets the engine use several processor cores. */
-const HEADERS = `/*
-  Content-Security-Policy: ${CSP}; frame-ancestors 'none'
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  Permissions-Policy: microphone=(self), camera=(), geolocation=(), display-capture=(), payment=(), usb=(), serial=(), hid=(), midi=()
-  Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Embedder-Policy: require-corp
-  Cross-Origin-Resource-Policy: same-origin
-`;
+const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the trial page only
 
 /** Cloudflare refuses files over 25 MiB, and one engine file is larger. So the engine is served in parts, which the worker joins and checks. */
 const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
@@ -46,7 +36,7 @@ function notices(): string {
   const parts = ['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', '@fontsource/limelight'].map(p => `${p}\n\n${readFileSync(path(`./node_modules/${p}/LICENSE`), 'utf8').trim()}`);
   parts.push(`onnxruntime-web, onnxruntime-common (https://github.com/microsoft/onnxruntime)\nIts own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt\n\nMIT License\n\nCopyright (c) Microsoft Corporation\n\n${MIT}`);
   parts.push(`Models, downloaded from Hugging Face only when chosen\n\n${MODELS.map(m => `${m.repo} (revision ${m.revision}): ${m.licence}`).join('\n')}`);
-  return `Software, font and models used by this page\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
+  return `Software, font and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
 
 function site(): Plugin {
@@ -60,23 +50,59 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${ctx.path === '/trial.html' ? trialCsp(HOSTS) : APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
       writeFileSync(`${options.dir}/third-party.txt`, notices());
-      writeFileSync(`${options.dir}/_headers`, HEADERS);
+      writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
       for (const f of readdirSync(options.dir!, { recursive: true, encoding: 'utf8' })) if (statSync(`${options.dir}/${f}`).size > LIMIT) throw new Error(`${f} is over 25 MiB, which Cloudflare refuses`);
     },
   };
 }
 
-export default defineConfig({
-  base: './',
-  plugins: [site()],
-  define: { __ENGINE__: JSON.stringify(engine) },
-  worker: { format: 'es' },
-  build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000 },
-  test: { include: ['test/**/*.test.ts'] },
+/** When this version was made: the date of its last commit, so that building the same thing twice gives the same files. */
+function made(): string {
+  try { return new Date(execFileSync('git', ['log', '-1', '--format=%cI'], { cwd: path('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()).toISOString(); } catch { return new Date().toISOString(); }
+}
+const builtMeta = /<meta name="built"[^>]*>/;
+
+/** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
+function offline(fake: boolean): Plugin {
+  return {
+    name: 'offline', apply: 'build',
+    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`) : html),
+    generateBundle: {
+      order: 'post',
+      handler(_, bundle) {
+        const sounds: Record<string, Uint8Array> = {}, folder = path('./public/audio/gese-7');
+        if (fake) { // tests get a short tone for every line but these, to see what happens without
+          for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/gese-7/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+          for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
+        } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/gese-7/${f}`] = readFileSync(`${folder}/${f}`);
+        // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
+        const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'turn-recorder.js'], hash = createHash('sha256');
+        const page = bundle['index.html'];
+        for (const f of own) { const o = bundle[f]!; hash.update(f).update(o.type === 'chunk' ? o.code : o.source); }
+        for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
+        if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
+        const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], sounds) });
+      },
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => {
+  const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
+  return {
+    base: './',
+    plugins: [site(), offline(fake)],
+    resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
+    define: { __ENGINE__: JSON.stringify(engine) },
+    worker: { format: 'es' },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html') } } },
+    test: { include: ['test/**/*.test.ts'] },
+  };
 });

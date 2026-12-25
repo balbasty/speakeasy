@@ -3,7 +3,8 @@
     "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "strict": true, "noUncheckedIndexedAccess": true, "noUnusedLocals": true, "noUnusedParameters": true, "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true, "isolatedModules": true, "skipLibCheck": true, "resolveJsonModule": true, "noEmit": true,
-    "allowImportingTsExtensions": true, "jsx": "react-jsx", "jsxImportSource": "preact", "types": ["vite/client", "node"]
+    "allowImportingTsExtensions": true, "jsx": "react-jsx", "jsxImportSource": "preact", "types": ["vite/client", "node"],
+    "paths": { "#content": ["./src/app/content.ts"] }
   },
-  "include": ["src", "test", "vite.config.ts"]
+  "include": ["src", "scripts", "test", "vite.config.ts"]
 }

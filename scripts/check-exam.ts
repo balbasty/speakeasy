@@ -1,0 +1,100 @@
+import { AREAS, FUNCTIONS, linesOf, type Exam } from '../src/app/lib/types.ts';
+
+type Obj = Record<string, unknown>;
+const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
+const MANY = 1000;
+
+/** Checks the content of one exam against the format in docs/PLAN.md. Returns every problem found, or none. */
+export function checkExam(data: unknown): string[] {
+  const errors: string[] = [], lines = new Map<string, string>(), exercises = new Map<string, string>();
+  const bad = (p: string, what: string) => { errors.push(`${p || 'file'}: ${what}`); };
+  /** Exactly these fields: none missing, none unknown. */
+  const obj = (x: unknown, p: string, fields: string[]): Obj => {
+    if (typeof x !== 'object' || x === null || Array.isArray(x)) { bad(p, 'must be an object'); return {}; }
+    for (const f of fields) if (!Object.hasOwn(x, f)) bad(p, `“${f}” is missing`);
+    for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
+    return x as Obj;
+  };
+  const text = (x: unknown, p: string): string => {
+    if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
+    if (x !== x.trim() || /[\u0000-\u001f\u007f<>]| {2}/.test(x)) bad(p, 'has stray spaces, line breaks or symbols');
+    return x;
+  };
+  const list = <T>(x: unknown, p: string, least: number, most: number, read: (y: unknown, p: string) => T): T[] => {
+    if (x === undefined) return []; // already reported as missing
+    if (!Array.isArray(x)) { bad(p, 'must be a list'); return []; }
+    if (x.length < least || x.length > most) bad(p, `has ${x.length}, but needs ${most === MANY ? `at least ${least}` : least === most ? least : `${least} to ${most}`}`);
+    return x.map((y, i) => read(y, `${p}[${i}]`));
+  };
+  const unique = (xs: string[], p: string) => { const seen = new Set<string>(); for (const x of xs) { const k = x.toLowerCase(); if (seen.has(k)) bad(p, `“${x}” appears twice`); seen.add(k); } };
+  const id = (x: unknown, p: string, all: Map<string, string>) => {
+    if (typeof x !== 'string' || !ID.test(x) || x.length > 80) return bad(p, 'needs an id of lower-case letters, digits and single hyphens');
+    if (all.has(x)) bad(p, `id “${x}” is already used at ${all.get(x)}`); else all.set(x, p);
+  };
+  const line = (x: unknown, p: string) => { if (x === undefined) return ''; const o = obj(x, p, ['id', 'text']); id(o.id, `${p}.id`, lines); return text(o.text, `${p}.text`); };
+  const texts = (x: unknown, p: string, least: number, most = MANY) => { const xs = list(x, p, least, most, text); unique(xs, p); return xs; };
+  const phrases = (x: unknown, p: string) => unique(list(x, p, 1, MANY, (y, q) => { const o = obj(y, q, ['text', 'use']); text(o.use, `${q}.use`); return text(o.text, `${q}.text`); }), p);
+  const functions = (x: unknown, p: string) => unique(list(x, p, 1, FUNCTIONS.length, (y, q) => { if (!FUNCTIONS.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
+  const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
+
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'topic', 'interactive', 'conversation']);
+  if (e.id !== 'gese-7') bad('id', 'must be “gese-7”');
+  if (e.level !== 'B2') bad('level', 'must be “B2”');
+  text(e.name, 'name');
+  if (typeof e.source !== 'string' || !/^https:\/\/www\.trinitycollege\.com\/\S*$/.test(e.source)) bad('source', 'must be an https address at www.trinitycollege.com');
+  list(e.greeting, 'greeting', 1, MANY, line);
+  list(e.closing, 'closing', 1, MANY, line);
+
+  const t = obj(e.topic, 'topic', ['ideas', 'interruptions', 'model', 'phrases', 'checklist']);
+  unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, 4, 5); return text(o.title, `${p}.title`); }), 'topic.ideas');
+  list(t.interruptions, 'topic.interruptions', 2, MANY, line);
+  if (t.model !== undefined) { const m = obj(t.model, 'topic.model', ['title', 'text', 'notes']); text(m.title, 'topic.model.title'); model(m, 'topic.model'); }
+  phrases(t.phrases, 'topic.phrases');
+  texts(t.checklist, 'topic.checklist', 1, 30);
+
+  const i = obj(e.interactive, 'interactive', ['tasks', 'phrases', 'checklist']);
+  list(i.tasks, 'interactive.tasks', 1, MANY, (x, p) => {
+    const o = obj(x, p, ['id', 'title', 'functions', 'prompt', 'replies', 'other', 'questions', 'model']);
+    id(o.id, `${p}.id`, exercises); text(o.title, `${p}.title`); functions(o.functions, `${p}.functions`);
+    const prompt = line(o.prompt, `${p}.prompt`), sentences = prompt.split(/[.!?…]+["”’)]*(?:\s+|$)/).filter(Boolean).length;
+    if (prompt && (sentences < 2 || sentences > 3)) bad(`${p}.prompt`, `has ${sentences} sentences, but needs 2 or 3`);
+    if (prompt.includes('?')) bad(`${p}.prompt`, 'must describe a situation, not ask a question');
+    unique(list(o.replies, `${p}.replies`, 5, 6, (y, q) => { const r = obj(y, q, ['about', 'line']); line(r.line, `${q}.line`); return text(r.about, `${q}.about`); }), `${p}.replies`);
+    list(o.other, `${p}.other`, 2, 3, line);
+    texts(o.questions, `${p}.questions`, 6, 8);
+    list(o.model, `${p}.model`, 8, 12, (y, q) => { const m = obj(y, q, ['who', 'text']); if (m.who !== 'you' && m.who !== 'examiner') bad(`${q}.who`, 'must be “you” or “examiner”'); text(m.text, `${q}.text`); });
+  });
+  phrases(i.phrases, 'interactive.phrases');
+  texts(i.checklist, 'interactive.checklist', 1, 30);
+
+  const c = obj(e.conversation, 'conversation', ['areas', 'phrases', 'checklist']);
+  const areas = list(c.areas, 'conversation.areas', AREAS.length, AREAS.length, (x, p) => {
+    const o = obj(x, p, ['id', 'title', 'words', 'questions']);
+    if (!AREAS.includes(o.id as never)) bad(`${p}.id`, `unknown subject area “${String(o.id)}”`);
+    text(o.title, `${p}.title`);
+    unique(list(o.words, `${p}.words`, 10, 12, (y, q) => { const w = obj(y, q, ['word', 'meaning']); text(w.meaning, `${q}.meaning`); return text(w.word, `${q}.word`); }), `${p}.words`);
+    list(o.questions, `${p}.questions`, 1, MANY, (y, q) => {
+      const k = obj(y, q, ['id', 'ask', 'followUps', 'back', 'functions', 'model']);
+      id(k.id, `${q}.id`, exercises); line(k.ask, `${q}.ask`); list(k.followUps, `${q}.followUps`, 1, MANY, line); line(k.back, `${q}.back`); functions(k.functions, `${q}.functions`);
+      if (k.model !== undefined) model(obj(k.model, `${q}.model`, ['text', 'notes']), `${q}.model`);
+    });
+    return String(o.id);
+  });
+  unique(areas, 'conversation.areas');
+  for (const a of areas) if (exercises.has(a)) bad('conversation.areas', `“${a}” is also the id of an exercise`);
+  phrases(c.phrases, 'conversation.phrases');
+  texts(c.checklist, 'conversation.checklist', 1, 30);
+  return errors;
+}
+
+/** Every line needs its own MP3, and every MP3 its line. `files` maps file names to what is in them. */
+export function checkAudio(exam: Exam, files: ReadonlyMap<string, Uint8Array>): string[] {
+  const errors: string[] = [], wanted = new Set(linesOf(exam).map(l => `${l.id}.mp3`));
+  for (const f of wanted) {
+    const b = files.get(f);
+    if (!b) errors.push(`audio ${f} is missing`);
+    else if (b.length < 500 || !((b[0] === 0xff && (b[1]! & 0xe0) === 0xe0) || (b[0] === 0x49 && b[1] === 0x44 && b[2] === 0x33))) errors.push(`audio ${f} is not an MP3 file`);
+  }
+  for (const f of files.keys()) if (f.endsWith('.mp3') && !wanted.has(f)) errors.push(`audio ${f} belongs to no line`);
+  return errors;
+}
