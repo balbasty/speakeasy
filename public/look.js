@@ -9,6 +9,7 @@
   d.text = s?.text === 'large' || s?.text === 'larger' ? s.text : 'normal';
   document.querySelector('meta[name=theme-color]').content = GROUND[d.palette][d.theme];
 
+  if (s?.opening === 'off') return;
   // On the way to the home page: which entrance to show. Never the last one again. Its drawing is asked for now, so that it is there in time.
   try {
     const ways = document.querySelector('meta[name=entrances]').content.split(' ').filter(Boolean).map(w => w.split(':')), others = ways.filter(([name]) => name !== localStorage.getItem('speakeasy:entrance'));

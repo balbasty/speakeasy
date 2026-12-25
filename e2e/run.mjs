@@ -105,6 +105,25 @@ for (const [size, width, height] of SIZES) {
     await p.context.close();
   });
 
+  await step(`${size}: the opening as chosen`, async () => {
+    const kinds = () => { window.kinds = []; new MutationObserver(() => { const c = document.querySelector('.entrance')?.classList; for (const k of ['first', 'again']) if (c?.contains(k) && !window.kinds.includes(k)) window.kinds.push(k); }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); };
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, door = q => q.locator('.entrance'), button = q => q.getByRole('button', { name: 'Open', exact: true }), pressed = v => page.locator('.setting', { hasText: 'Opening animation' }).getByRole('button', { name: v, exact: true });
+    await context.addInitScript(kinds); await p.at('settings'); assert.equal(await pressed('Short').getAttribute('aria-pressed'), 'true');
+    // In full: like a first visit in each new tab, but neither again nor after a reload in this one.
+    await pressed('Full').click(); assert.equal((await p.state()).settings.opening, 'full'); await page.reload(); await p.says('Settings'); assert.equal(await pressed('Full').getAttribute('aria-pressed'), 'true'); await pressed('Full').scrollIntoViewIfNeeded(); await fits(page, 'settings-opening', true);
+    let been = null; for (const reducedMotion of ['no-preference', 'no-preference', 'reduce']) {
+      const q = await context.newPage(); await q.emulateMedia({ reducedMotion }); await q.goto(base); await button(q).waitFor(); assert.deepEqual(await q.evaluate(() => [localStorage.getItem('speakeasy:been'), sessionStorage.getItem('speakeasy:in')]), [been, null]); been = '1';
+      if (reducedMotion === 'reduce') assert.equal(await door(q).evaluate(e => e.getAnimations({ subtree: true }).length), 0); await button(q).click(); await door(q).waitFor({ state: 'detached' }); assert.deepEqual(await q.evaluate(() => window.kinds), ['first'], 'never the short one, not even for a moment');
+      await q.reload(); await q.locator('h1').waitFor(); assert.equal(await door(q).count(), 0); await q.getByRole('link', { name: 'Choose my topic' }).click(); await q.getByRole('link', { name: 'Home' }).first().click(); await q.getByRole('heading', { name: 'Speakeasy' }).waitFor(); assert.equal(await door(q).count(), 0); await q.close();
+    }
+    // Off: nothing at all, and no drawing is loaded for it.
+    await pressed('Off').click(); { const q = await context.newPage(); await q.goto(base); await q.getByRole('heading', { name: 'Speakeasy' }).waitFor(); assert.deepEqual(await q.evaluate(() => [window.kinds, document.documentElement.dataset.entrance ?? null, document.querySelector('meta[name=entrances]').content.split(' ').map(w => w.split(':')[1]).filter(f => performance.getEntriesByType('resource').some(r => r.name.endsWith(f))).length]), [[], null, 0]); await q.close(); }
+    // Back to the usual: short on a later visit. Deleting everything makes it a first visit again.
+    await pressed('Full').click(); await p.tap('Delete everything'); await page.locator('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted.').waitFor(); assert.equal(await pressed('Short').getAttribute('aria-pressed'), 'true'); assert.equal((await p.state()).settings.opening, 'short');
+    for (const kind of ['first', 'again']) { const q = await context.newPage(); await q.goto(base); await door(q).waitFor(); if (kind === 'first') await button(q).click(); await door(q).waitFor({ state: 'detached' }); assert.deepEqual(await q.evaluate(() => window.kinds), [kind]); await q.close(); }
+    await context.close();
+  });
+
   await step(`${size}: every entrance`, async () => {
     const ways = readFileSync(join(out, 'index.html'), 'utf8').match(/name="entrances" content="([^"]+)"/)[1].split(' ').map(w => w.split(':')), early = ways.map(([, f]) => `/${f}`);
     for (const [i, [name]] of ways.entries()) for (const how of ['tap', 'keyboard']) {
