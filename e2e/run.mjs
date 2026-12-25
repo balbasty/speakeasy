@@ -104,9 +104,9 @@ for (const [size, width, height] of SIZES) {
 const small = { viewport: { width: 375, height: 812 } };
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
-  await p.at('practise/topic'); await tap('Start without recording'); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
+  await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
   await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs((await p.state()).practices[0].secs - 76) < 4);
-  await p.at('practise/interactive'); await tap('Start and record'); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
+  await p.at('practise/interactive'); await tap('Start and record'); await p.says('Listen'); await page.clock.fastForward(239_000); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
   await p.context.close();
 });
 await step('the microphone goes off when the page is hidden, left or fails', async () => {
