@@ -19,10 +19,10 @@ export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n ==
 export const date = (t: number) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** Page heading. Takes focus when the page opens, so keyboard and screen-reader users start in the right place. */
-export function Title({ children, sub }: { children: ComponentChildren; sub?: ComponentChildren }) {
+export function Title({ children, sub, art }: { children: ComponentChildren; sub?: ComponentChildren; art?: ComponentChildren }) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => { ref.current?.focus({ preventScroll: true }); }, []);
-  return <header class="title"><h1 ref={ref} tabIndex={-1}>{children}</h1>{sub && <p>{sub}</p>}</header>;
+  return <header class={art ? 'title pictured' : 'title'}>{art}<div><h1 ref={ref} tabIndex={-1}>{children}</h1>{sub && <p>{sub}</p>}</div></header>;
 }
 /** A link to another site. It opens in a new tab, and that site is not told which page it came from. */
 export const Out = ({ href, children }: { href: string; children: ComponentChildren }) => <a class="onward" href={href} target="_blank" rel="noopener noreferrer">{children}<span class="sr"> (opens in a new tab)</span><Icon name="out" size={16} /></a>;

@@ -1,17 +1,31 @@
+import type { ComponentChildren } from 'preact';
 import { exam } from '../lib/exam.ts';
 import { PHASE } from '../lib/phases.ts';
+import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
 import { PHASES } from '../lib/types.ts';
 import { Icon, Title, date } from '../ui/bits.tsx';
+import { Spot } from '../ui/Scenes.tsx';
 import { Missing } from './Home.tsx';
 
+/** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
+interface Group { id: string; name: string; about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
+const groups = (s: State): Group[] => [
+  ...(exam ? [{ id: 'exam', name: 'Parts of the exam', about: 'Each part has the same time limit as the real exam.', doors: PHASES.map((p, i) => {
+    const last = s.practices.findLast(x => x.phase === p);
+    return { path: p, name: `${i + 1}. ${PHASE[p].name}`, text: PHASE[p].short, note: `Up to ${PHASE[p].minutes} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
+  }) }] : []),
+];
+
 export function Practise() {
-  const s = useStore();
+  const all = groups(useStore());
   return (
     <>
-      <Title sub="Practise each part of the exam with real time limits. Speak aloud, then check yourself.">Practise</Title>
-      {!exam ? <Missing /> : <ul class="doors">{PHASES.map((p, i) => { const last = s.practices.findLast(x => x.phase === p); return <li key={p}><a class="card" href={`#/practise/${p}`}><h2>{i + 1}. {PHASE[p].name}</h2><p>{PHASE[p].short}</p><p class="soft">Up to {PHASE[p].minutes} minutes. {last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}</p><Icon name="next" /></a></li>; })}</ul>}
-      <p><a class="onward" href="#/exam">About the exam</a></p>
+      <Title sub="Speak aloud, then check yourself.">Practise</Title>
+      {!all.length && <Missing />}
+      {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.name}</h2><p class="soft">{g.about}</p>
+        <ul class="doors">{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p><p class="soft">{d.note}</p></div><Icon name="next" /></a></li>)}</ul></section>)}
+      <p><a class="onward" href="#/exam">About the exam <Icon name="next" size={18} /></a></p>
     </>
   );
 }

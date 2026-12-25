@@ -1,3 +1,5 @@
+import { PHASE } from '../lib/phases.ts';
+import { PHASES } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { Settlement } from './Home.tsx';
 
@@ -7,6 +9,7 @@ export function ExamPage() {
     <>
       <Title sub="Trinity GESE Grade 7, level B2">About the exam</Title>
       <section class="card"><h2>The format</h2><p>You talk with one examiner, by video call. It takes 15 minutes in total and has three parts.</p>
+        <ol class="minutes" aria-label="The three parts">{PHASES.map(p => <li key={p} class={`part-${p}`}><i /><b>{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span></li>)}</ol>
         <h3>1. Topic, up to 5 minutes</h3><p>You talk about a topic that you chose and prepared. The examiner interrupts and asks questions.</p>
         <ul class="bullets"><li>You may use notes. The examiner sees them too.</li><li>Do not learn a text by heart. Reciting lowers your mark.</li><li>Your topic must not be one of the six subject areas below.</li></ul>
         <h3>2. Interactive, up to 4 minutes</h3><p>The examiner reads a short text aloud. Then it is your job to keep the talk going.</p>

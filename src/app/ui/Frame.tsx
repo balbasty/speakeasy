@@ -3,13 +3,13 @@ import { useLayoutEffect, useState } from 'preact/hooks';
 import { store } from '../lib/store.ts';
 import { useUpdates } from '../lib/update.ts';
 import { Icon, type IconName } from './bits.tsx';
+import { HEAD } from './Scenes.tsx';
 
 export const NAV: { path: string; name: string; icon: IconName; also?: string[] }[] = [
   { path: 'home', name: 'Home', icon: 'home', also: ['exam'] }, { path: 'practise', name: 'Practise', icon: 'practise' }, { path: 'my-topic', name: 'My topic', icon: 'topic' },
   { path: 'progress', name: 'Progress', icon: 'progress' }, { path: 'settings', name: 'Settings', icon: 'settings', also: ['privacy'] },
 ];
-/** The viewing slot in the door, lit from inside. */
-const Mark = () => <svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path class="plate" d="M4 0H40Q44 0 44 4V26Q44 30 40 30H4Q0 30 0 26V4Q0 0 4 0Z" /><path class="gap" d="M8 9H36V21H8Z" /></svg>;
+const Mark = () => <svg class="mark" viewBox="-17 -72 34 38" aria-hidden="true"><path class="s-ink" d={HEAD} /><path class="gap" d="M-9.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0ZM2.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0Z" /></svg>;
 
 /** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. */
 export function Frame({ page, scene, children }: { page: string; scene?: ComponentChildren; children: ComponentChildren }) {

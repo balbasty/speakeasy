@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useRef } from 'preact/hooks';
+import type { Phase } from '../lib/types.ts';
 
 /**
  * Our own flat drawings of one small bar, in the manner of a poster: a few solid colours, no outlines, one darker tone for shade.
@@ -42,7 +43,7 @@ const Coupe = ({ x, y, c = 'hot' }: { x: number; y: number; c?: Hue }) => <g tra
 const Tumbler = ({ x, y, c = 'light' }: { x: number; y: number; c?: Hue }) => <g transform={`translate(${x} ${y})`}><path class="a-glass" d="M-10 -24H10L8 0H-8Z" /><path class={`a-${c}`} d="M-8.300 -13H8.300L7.300 -2.500H-7.300Z" /></g>;
 
 /* ---------- The cat, who gets in everywhere ---------- */
-const HEAD = 'M-14 -45C-15 -52 -13 -57 -12 -70L-4 -62Q0 -63 4 -62L12 -70C13 -57 15 -52 14 -45C12 -38 6 -36 0 -36S-12 -38 -14 -45Z';
+export const HEAD = 'M-14 -45C-15 -52 -13 -57 -12 -70L-4 -62Q0 -63 4 -62L12 -70C13 -57 15 -52 14 -45C12 -38 6 -36 0 -36S-12 -38 -14 -45Z';
 const BODY = 'M-17 0C-21 -18 -12 -28 -9 -42H9C12 -28 21 -18 17 0Z';
 /** Seated, seen from the front. When the door opens, it is the first one in: it jumps to the very stool where the bar draws it from behind. */
 const CatFront = ({ x, y, flip }: { x: number; y: number; flip?: boolean }) => <g transform={`translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}`}>
@@ -197,10 +198,10 @@ export function Table({ turn, talking }: { turn: Turn; talking: boolean }) {
 
 /* ---------- The corner seat ---------- */
 const Bench = () => <>
-  <path class="a-wall" d="M-1400 -900H1800V400H-1400Z" />
-  <path class="a-floor" d="M-1400 262H1800V900H-1400Z" />
-  {range(-14, 18).map(i => <g key={i}><path class="a-seat" d={`M${i * 54} 216V146Q${i * 54 + 27} 118 ${i * 54 + 54} 146V216Z`} /><path class="a-dim" d={`M${i * 54 + 48} 216V140.500l6 5.500V216Z`} /></g>)}
-  <path class="a-seat" d="M-1400 200H1800V226H-1400Z" /><path class="a-seat2" d="M-1400 226H1800V262H-1400Z" />
+  <path class="a-wall" d="M-4000 -900H4400V400H-4000Z" />
+  <path class="a-floor" d="M-4000 262H4400V900H-4000Z" />
+  {range(-40, 44).map(i => <g key={i}><path class="a-seat" d={`M${i * 54} 216V146Q${i * 54 + 27} 118 ${i * 54 + 54} 146V216Z`} /><path class="a-dim" d={`M${i * 54 + 48} 216V140.500l6 5.500V216Z`} /></g>)}
+  <path class="a-seat" d="M-4000 200H4400V226H-4000Z" /><path class="a-seat2" d="M-4000 226H4400V262H-4000Z" />
 </>;
 export function Corner() {
   const beam = 'M196 74H248L330 266a104 12 0 0 1 -216 0Z';
@@ -211,6 +212,7 @@ export function Corner() {
       <g class="lit" clip-path="url(#corner-beam)"><Bench /></g>
       {/* a window on the street, and a picture of the sea */}
       <g transform="translate(68 82)"><Pane /></g><g transform="translate(333 66)"><Picture /></g>
+      <g transform="translate(-170 74)"><Picture /></g><g transform="translate(560 82)"><Pane /></g><g transform="translate(-440 82)"><Pane /></g><g transform="translate(860 70)"><Picture /></g>
       <CatAsleep x={354} y={202} />
       <Lamp x={222} y={74} />
       <path class="a-metal" d="M218 198h8v76h-8ZM192 280q0 -10 10 -10h40q10 0 10 10Z" />
@@ -227,9 +229,9 @@ const BRICKS: [number, number][] = [[54, 300], [84, 300], [69, 314], [300, 288],
   [-40, 300], [-66, 300], [-53, 314], [-300, 420], [-274, 420], [-287, 434], [-60, 610], [-34, 610], [-47, 624], [-250, 690], [-224, 690], [-330, 560], [-304, 560], [-317, 574], [420, 420], [446, 420], [433, 434], [640, 330], [666, 330], [653, 344], [610, 640], [636, 640], [623, 654], [440, 690], [466, 690], [700, 520], [726, 520], [713, 534]]; // the second lot shows on wide screens only
 /** The house front with its door shut or open. Drawn twice: by night, and in the light of the lamp. */
 const Front = () => <>
-  <path class="a-wall" d="M-1400 262H1800V740H-1400Z" />
+  <path class="a-wall" d="M-4000 262H4400V740H-4000Z" />
   {BRICKS.map(([x, y]) => <path key={`${x} ${y}`} class="a-wall2" d={`M${x} ${y}h26v10h-26Z`} />)}
-  <path class="a-ground" d="M-1400 734H1800V1500H-1400Z" />
+  <path class="a-ground" d="M-4000 734H4400V1500H-4000Z" />
   <path class="a-stone" d="M112 398H288V722H112Z" />
   <path class="a-ground2" d="M96 720H304V734H96Z" />
 </>;
@@ -245,13 +247,13 @@ export function Street() {
   return (
     <Art name="street" box="0 26 400 860">
       <clipPath id="cone"><path d={CONE} /></clipPath><clipPath id="slot"><path d="M166 483h68v22h-68Z" /></clipPath><clipPath id="doorway"><path d="M128 414H272V720H128Z" /></clipPath>
-      <path class="a-sky" d="M-1400 -1400H1800V800H-1400Z" />
+      <path class="a-sky" d="M-4000 -4000H4400V800H-4000Z" />
       <circle class="a-moon" cx="292" cy="236" r="46" />
-      <path class="a-far" d="M-1400 262V210H-900V170H-700V230H-420V190H-180V226H30V214H64V188H78V214H118V236H190V222H244V262H318V230H336V206H350V230H420V180H640V214H900V160H1100V210H1800V900H-1400Z" />
+      <path class="a-far" d="M-4000 262V210H-900V170H-700V230H-420V190H-180V226H30V214H64V188H78V214H118V236H190V222H244V262H318V230H336V206H350V230H420V180H640V214H900V160H1100V210H4400V900H-4000Z" />
       <path class="a-light" d="M136 246h7v9h-7ZM210 234h7v9h-7ZM224 234h7v9h-7Z" />
       <Front />
       <Window x={-150} lit /><Window x={550} />
-      <path class="a-coping" d="M-1400 256H1800V268H-1400Z" />
+      <path class="a-coping" d="M-4000 256H4400V268H-4000Z" />
       <g class="lit" clip-path="url(#cone)"><Front /></g>
       <g clip-path="url(#doorway)">
         <path class="a-floor" d="M128 414H272V734H128Z" />
@@ -262,12 +264,55 @@ export function Street() {
       <g class="leaf"><Leaf /><g class="lit" clip-path="url(#cone)"><Leaf /></g><path class="a-light" d="M166 483h68v22h-68Z" /><g clip-path="url(#slot)"><path class="shutter a-door2" d="M166 483h68v22h-68Z" /></g></g>
       <path class="a-arm" d="M246 334V312a23 23 0 0 0 -46 0v16" /><path class="a-lamp" d="M238 326h16v24h-16Z" /><Lamp x={200} y={358} cord={328} />
       {/* the nearest walls, in shadow */}
-      <g class="near left"><path class="a-deep" d="M-1400 -1400H21V775H-1400Z" /><path class="a-deep2" d="M20 -1400h12V767l-12 8Z" /></g>
-      <g class="near right"><path class="a-deep" d="M381 316H1800V775H381Z" /><path class="a-deep2" d="M370 324l12 -8V775l-12 -8Z" /></g>
+      <g class="near left"><path class="a-deep" d="M-4000 -4000H21V775H-4000Z" /><path class="a-deep2" d="M20 -4000h12V767l-12 8Z" /></g>
+      <g class="near right"><path class="a-deep" d="M381 316H4400V775H381Z" /><path class="a-deep2" d="M370 324l12 -8V775l-12 -8Z" /></g>
       <g class="guest"><CatFront x={334} y={742} /></g>
     </Art>
   );
 }
+
+/* ---------- Low pictures for the quieter pages ---------- */
+const Ledge = () => <>
+  <path class="a-wall" d="M-2000 -900H2400V400H-2000Z" /><path class="a-counter" d="M-2000 126H2400V400H-2000Z" /><path class="a-kick" d="M-2000 146H2400V400H-2000Z" />
+</>;
+/** Progress: a long shelf, with the cat asleep in the warm place. */
+export function Shelf() {
+  return (
+    <Art name="shelf" box="0 0 400 150">
+      <clipPath id="shelf-light"><path d="M174 46H226L272 150H128Z" /></clipPath>
+      <Ledge /><g class="lit" clip-path="url(#shelf-light)"><Ledge /></g>
+      <path class="a-top" d="M-2000 120H2400V128H-2000Z" />
+      <Lamp x={200} y={46} /><CatAsleep x={204} y={120} />
+      <Books x={30} y={120} /><Bottle x={96} y={120} k="round" c="hot" top="cream" /><Plant x={330} y={120} /><Bottle x={372} y={120} k="gin" c="cream" top="cool" tag="hot" />
+      {/* further along, on wide screens */}
+      <g transform="translate(-130 0)"><Radio x={-34} y={120} /><g transform="translate(0 40) scale(.8)"><Picture /></g><Bottle x={70} y={120} k="tall" c="light" /><Bottle x={92} y={120} k="tall" c="sweet" /><Bottle x={-76} y={120} k="bell" c="cool" top="light" /></g>
+      <g transform="translate(530 0)"><Bottle x={-66} y={120} k="jar" c="cream" top="hot" /><Bottle x={-40} y={120} k="jar" c="light" top="cream" /><g transform="translate(20 54) scale(.8)"><Pane /></g><Books x={78} y={120} /><Tumbler x={128} y={120} c="cool" /></g>
+      <g transform="translate(-430 0)"><Plant x={-50} y={120} /><Bottle x={20} y={120} k="wine" c="hot" top="light" /><Bottle x={44} y={120} k="gin" c="cool" /><Bottle x={150} y={120} k="round" c="cream" top="hot" /></g>
+      <g transform="translate(830 0)"><Coupe x={-60} y={120} /><Coupe x={-24} y={120} c="light" /><Plant x={60} y={120} /><Bottle x={-140} y={120} k="bell" c="sweet" top="hot" /></g>
+    </Art>
+  );
+}
+/** Privacy, and a page that does not exist: the door is shut, and so is the slot in it. */
+export function Doorstep() {
+  return (
+    <Art name="doorstep" box="0 316 400 434">
+      <clipPath id="step-light"><path d={CONE} /></clipPath>
+      <Front />{range(0, 9).map(i => <g key={i}><Window x={-150 - i * 280} lit={i % 3 === 0} /><Window x={550 + i * 280} lit={i % 4 === 1} /></g>)}
+      <g class="lit" clip-path="url(#step-light)"><Front /></g>
+      <Leaf /><g class="lit" clip-path="url(#step-light)"><Leaf /></g><path class="a-door2" d="M166 483h68v22h-68Z" />
+      <path class="a-arm" d="M246 346V322a23 23 0 0 0 -46 0v10" /><Lamp x={200} y={358} cord={328} />
+      <CatFront x={334} y={742} />
+    </Art>
+  );
+}
+
+/* ---------- One small picture for each kind of exercise. Its colour stands for that part everywhere. ---------- */
+const SPOT: Record<Phase, ComponentChildren> = {
+  topic: <><path class="a-hot" d="M70 26l38 6 -9 60 -38 -6Z" /><path class="a-cream" d="M22 18H74V92H22Z" /><path class="a-deep" d="M30 30H60V35H30Z" />{[46, 58, 70].map(y => <path key={y} class="a-deep" d={`M30 ${y}h6v5h-6ZM41 ${y + 1}h${y === 58 ? 19 : 25}v3h-${y === 58 ? 19 : 25}Z`} />)}<path class="a-cool" d="M84 88L104 42l7 3 -20 46 -8 6Z" /><path class="a-deep" d="M84 88l7 3 -8 6Z" /></>,
+  interactive: <><path class="a-cream" d="M16 20H72Q78 20 78 26V54Q78 60 72 60H40L28 72V60H16Q10 60 10 54V26Q10 20 16 20Z" />{[[22, 12], [32, 24], [42, 16], [52, 26], [62, 12]].map(([x, h]) => <path key={x} class="a-deep" d={`M${x} ${40 - h! / 2}h5v${h}h-5Z`} />)}<path class="a-deep" d="M62 52H104Q110 52 110 58V84Q110 90 104 90H98V101L87 90H62Q56 90 56 84V58Q56 52 62 52Z" /><path class="s-ask" d="M77 66q0 -6 6.500 -6t6.500 6q0 4 -6.500 6v4" /><path class="a-light" d="M81 80h5v5h-5Z" /></>,
+  conversation: <><path class="a-lamp" d="M58 0h4v14h-4ZM40 32a20 18 0 0 1 40 0Z" /><path class="a-bulb" d="M53 32a7 6 0 0 0 14 0Z" /><path class="a-top" d="M12 84H108V91H12Z" /><path class="a-deep" d="M57 91h6v16h-6Z" /><g transform="translate(-6 -6) scale(1.1)"><Coupe x={36} y={82} c="hot" /><Coupe x={84} y={82} c="light" /></g></>,
+};
+export const Spot = ({ part }: { part: Phase }) => <svg class={`spot part-${part}`} viewBox="0 0 120 108" aria-hidden="true">{SPOT[part]}</svg>;
 
 /* ---------- The app in small, to show a set of colours in Settings ---------- */
 type Colours = { palette: 'a' | 'b'; look: 'dark' | 'light' };

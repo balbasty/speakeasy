@@ -11,6 +11,7 @@ import { askBack, freshLine, leastUsed, newCourse, nextAsk, reply, type Course }
 import type { Area, Exam, FunctionId, Line, Model, Phase, Task } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { Spot } from '../ui/Scenes.tsx';
 import { Review } from './Review.tsx';
 import { Talk, type Turn } from './Talk.tsx';
 
@@ -42,7 +43,7 @@ function Setup({ phase, onStart, blocked, steps, children }: { phase: Phase; onS
   const { name, minutes, short } = PHASE[phase];
   return (
     <Frame page="practise">
-      <Title sub={<>{short} Up to {minutes} minutes.</>}>{name}</Title>
+      <Title sub={<>{short} Up to {minutes} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{steps.map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
       <section class="card start"><h2>Ready?</h2>

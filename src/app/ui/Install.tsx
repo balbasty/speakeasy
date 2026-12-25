@@ -41,7 +41,7 @@ function InstallPanel({ onClose }: { onClose: () => void }) {
   return (
     <Dialog title="Add to your home screen" onClose={onClose}>
       {(me.ios ? IOS.includes(device) : me.device === 'mac' && device === 'mac') && !isBlank(s) && <TakeAlong />}
-      {lead && <p>{lead}</p>}
+      {lead ? <p>{lead}</p> : <p class="look-for"><img src="./icon.svg" width="56" height="56" alt="" /><span>Afterwards, look for this picture.</span></p>}
       <ol class="steps">{steps.map(([icon, text], i) => <li key={`${device}${i}`}><Icon name={icon} size={28} /><span>{text}</span></li>)}</ol>
       {after && <p class="soft">{after}</p>}
       <label class="field"><span>Different device?</span><select value={device} onChange={e => setDevice(e.currentTarget.value as Device)}>{Object.entries(DEVICES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select></label>

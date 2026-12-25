@@ -23,7 +23,7 @@ export function Home() {
         ? <section class="card next"><p class="who">Start here</p><h2>Choose your topic</h2><p>In the first part of the exam you talk about a topic of your own. Pick one and write a few notes.</p><p class="row"><a class="btn main" href="#/my-topic">Choose my topic</a><a class="btn" href="#/practise">All exercises</a></p></section>
         : <section class="card next"><p class="who">Your next step</p><h2>{PHASE[next].name}</h2><p>{PHASE[next].short} Up to {PHASE[next].minutes} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
       <section class="card"><h2>The exam</h2><p>One examiner, 15 minutes, by video call.</p>
-        <ol class="parts">{PHASES.map(p => <li key={p}><b>{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span><small>{PHASE[p].short}</small></li>)}</ol>
+        <ol class="parts">{PHASES.map(p => <li key={p} class={`part-${p}`}><b><i />{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span><small>{PHASE[p].short}</small></li>)}</ol>
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>
       <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. You have spoken for <b>{inWords(spoken(s.practices))}</b>.</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : <p>Your practice will show here.</p>}<ExamDate /></section>
       <Settlement />

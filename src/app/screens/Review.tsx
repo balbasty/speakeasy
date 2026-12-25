@@ -5,6 +5,7 @@ import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import type { Exam, Phase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
+import { Spot } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 import type { Turn } from './Talk.tsx';
 
@@ -26,7 +27,7 @@ export function Review({ exam, phase, title, turns, practice, model, onAgain, on
   let n = 0;
   return (
     <Session title={title} onLeave={onExit} scrollKey="review" actions={open ? <><button type="button" class="btn main" onClick={onAgain}>Practise again</button><button type="button" class="btn" onClick={onExit}>Close</button></> : <><button type="button" class="btn main" onClick={save}>Save and see a model answer</button><button type="button" class="btn quiet" onClick={() => setOpen(true)}>Skip the checklist</button></>}>
-      <Title sub={mine.length ? <>You spoke for {inWords(secs)}{practice ? '.' : ', which is too short to count.'}</> : 'You did not speak this time, so this is not counted.'}>How did it go?</Title>
+      <Title sub={mine.length ? <>You spoke for {inWords(secs)}{practice ? '.' : ', which is too short to count.'}</> : 'You did not speak this time, so this is not counted.'} art={<Spot part={phase} />}>How did it go?</Title>
       <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>
         {recorded && <p class="soft">Your recordings are only on this page. They are deleted when you close it.</p>}
         <ol class="turns">{turns.map((t, i) => (t.who === 'examiner'

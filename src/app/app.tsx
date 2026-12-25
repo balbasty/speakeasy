@@ -18,13 +18,13 @@ import { SettingsPage } from './screens/Settings.tsx';
 import { Title } from './ui/bits.tsx';
 import { Entrance } from './ui/Entrance.tsx';
 import { Frame } from './ui/Frame.tsx';
-import { Bar, Corner } from './ui/Scenes.tsx';
+import { Bar, Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
 
 const PAGES: Record<string, { title: string; view: () => ComponentChildren }> = {
   home: { title: 'Home', view: () => <Home /> }, exam: { title: 'About the exam', view: () => <ExamPage /> }, practise: { title: 'Practise', view: () => <Practise /> }, 'my-topic': { title: 'My topic', view: () => <MyTopic /> },
   progress: { title: 'Progress', view: () => <Progress /> }, settings: { title: 'Settings', view: () => <SettingsPage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> },
 };
-const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner /> };
+const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
 
 applyLook(); followDevice();
@@ -35,5 +35,5 @@ export function App() {
   useLayoutEffect(applyLook, [palette, theme, text]);
   useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);
   if (phase && exam) { const P = PRACTICE[phase]; return <P key={key} exam={exam} />; }
-  return <><Entrance /><Frame key={key} page={page} scene={Object.hasOwn(SCENE, page) ? SCENE[page]!() : undefined}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame></>;
+  return <><Entrance /><Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame></>;
 }
