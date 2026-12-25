@@ -8,19 +8,23 @@ import { beam, swing } from '../src/app/ui/Scenes.tsx';
 const file = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 describe('the entrance', () => {
-  const at = { hash: '', been: false, inside: false, plain: false };
+  const at = { hash: '', been: false, inside: false, plain: false, opening: 'short' as const };
   it('shows in full once, and a short one on later visits', () => {
     for (const hash of ['', '#', '#/', '#/home']) { expect(arrival({ ...at, hash })).toBe('first'); expect(arrival({ ...at, hash, been: true })).toBe('again'); }
+  });
+  it('shows in full each time, or never, for anyone who chose that', () => {
+    for (const been of [true, false]) { expect(arrival({ ...at, been, opening: 'full' })).toBe('first'); expect(arrival({ ...at, been, opening: 'off' })).toBeNull(); }
+    for (const x of [{ inside: true }, { plain: true }, { hash: '#/practise' }]) expect(arrival({ ...at, been: true, opening: 'full', ...x })).toBeNull();
   });
   it('never stands in the way of another page', () => { for (const hash of ['#/practise', '#/practise/topic', '#/my-topic', '#/homes', '#/home/x', '#/nothing']) for (const been of [true, false]) expect(arrival({ ...at, hash, been })).toBeNull(); });
   it('shows once for each visit, and not at all without colours', () => { for (const x of [{ inside: true }, { plain: true }]) for (const been of [true, false]) expect(arrival({ ...at, been, ...x })).toBeNull(); });
 
   const ways = file('../index.html').match(/<meta name="entrances" content="([^"]+)"/)![1]!.split(' ');
   /** Runs public/look.js as the page does. Returns the chosen entrance and what it asked for early. */
-  const choose = ({ last = null as string | null, hash = '', inside = null as string | null, content = ways.map(w => `${w}:assets/${w}-1.js`).join(' '), blocked = false, chance = 0.5 } = {}) => {
+  const choose = ({ last = null as string | null, hash = '', inside = null as string | null, content = ways.map(w => `${w}:assets/${w}-1.js`).join(' '), blocked = false, chance = 0.5, opening = undefined as unknown } = {}) => {
     const dataset: Record<string, string> = {}, asked: string[] = [], no = () => { throw new Error('blocked'); };
     runInNewContext(file('../public/look.js'), { document: { documentElement: { dataset }, querySelector: () => ({ content }), createElement: () => ({}), head: { append: (l: { rel: string; href: string }) => asked.push(`${l.rel} ${l.href}`) } }, location: { hash }, matchMedia: () => ({ matches: false }), Math: { random: () => chance, floor: Math.floor },
-      localStorage: { getItem: (k: string) => (blocked ? no() : k === 'speakeasy:entrance' ? last : null) }, sessionStorage: { getItem: () => (blocked ? no() : inside) } });
+      localStorage: { getItem: (k: string) => (blocked ? no() : k === 'speakeasy:entrance' ? last : k === 'speakeasy:state' && opening !== undefined ? JSON.stringify({ settings: { opening } }) : null) }, sessionStorage: { getItem: () => (blocked ? no() : inside) } });
     return { way: dataset.entrance, asked };
   };
   it('is any of them, but never the same twice in a row, and only that one is loaded early', () => {
@@ -31,7 +35,7 @@ describe('the entrance', () => {
     }
   });
   it('copes with a strange note, and with none', () => { for (const last of ['', 'x', '1', '__proto__', '{"a":1}', 'PHONE']) expect(ways).toContain(choose({ last }).way); expect(choose({ blocked: true })).toEqual({ way: undefined, asked: [] }); });
-  it('asks for nothing when there is none to show', () => { for (const x of [{ hash: '#/practise' }, { hash: '#/homes' }, { inside: '1' }]) expect(choose(x)).toEqual({ way: undefined, asked: [] }); expect(choose({ content: ways.join(' ') }).asked).toEqual([]); });
+  it('asks for nothing when there is none to show', () => { for (const x of [{ hash: '#/practise' }, { hash: '#/homes' }, { inside: '1' }, { opening: 'off' }]) expect(choose(x)).toEqual({ way: undefined, asked: [] }); expect(choose({ content: ways.join(' ') }).asked).toEqual([]); for (const opening of ['short', 'full', 'x', null, ['off']]) expect(ways).toContain(choose({ opening }).way); });
   it('has a drawing for each name', () => { const app = file('../src/app/ui/Entrance.tsx'); for (const w of ways) expect(app).toContain(`${w}: () => import('./entrances/${w}.tsx')`); expect(app.match(/import\('/g)).toHaveLength(ways.length); expect(existsSync(new URL('../src/app/ui/entrances/door.tsx', import.meta.url))).toBe(true); });
 });
 
@@ -42,13 +46,15 @@ describe('the colours', () => {
   });
   it('are read from settings saved before there was a choice', () => {
     const old = structuredClone(newState(1)) as any; delete old.settings.palette; old.settings.theme = 'light';
-    expect(parseState(old).settings).toEqual({ examDate: null, palette: 'a', theme: 'light', text: 'normal' });
+    expect(parseState(old).settings).toEqual({ examDate: null, palette: 'a', theme: 'light', text: 'normal', opening: 'short' });
     expect(parseState(changeSettings(newState(1), { palette: 'b' })).settings.palette).toBe('b');
     old.settings.palette = '<img>'; expect(parseState(old).settings.palette).toBe('a');
+    for (const opening of ['short', 'full', 'off'] as const) expect(parseState(changeSettings(newState(1), { opening })).settings.opening).toBe(opening);
+    for (const x of ['FULL', '', null, 1, true, ['full'], { full: 1 }, '__proto__']) { old.settings.opening = x; expect(parseState(old).settings.opening).toBe('short'); }
   });
   it('stay with the device when a copy is loaded', () => {
-    const mine = changeSettings(newState(1), { palette: 'b', theme: 'dark' }), other = changeSettings(newState(2), { palette: 'a', theme: 'light' });
-    for (const s of [mergeStates(mine, other), replaceWith(mine, other)]) expect([s.settings.palette, s.settings.theme]).toEqual(['b', 'dark']);
+    const mine = changeSettings(newState(1), { palette: 'b', theme: 'dark', opening: 'full' }), other = changeSettings(newState(2), { palette: 'a', theme: 'light', opening: 'off' });
+    for (const s of [mergeStates(mine, other), replaceWith(mine, other)]) expect([s.settings.palette, s.settings.theme, s.settings.opening]).toEqual(['b', 'dark', 'full']);
   });
   it('are the right ones before the app has loaded', () => {
     const css = file('../src/app/styles.css'), code = file('../public/look.js');

@@ -55,6 +55,10 @@ If a model cannot be had, the site is published without it. The end of the build
 
 GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
 
+## Credits
+
+`src/credits.ts` lists everything in the site that other people made. The page `#/credits` and `dist/third-party.txt` are both made from it. To add something, add one object there. Licence texts come from the packages, or from `licences/` when a package or model holds none. The build stops if it bundles a package that the list does not name. After an update of `@litert-lm/core`, run `node scripts/litert-notices.mjs`: its package names none of the many projects inside it.
+
 ## Speech models of the trial
 
 `src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/hosts.ts` holds the address they come from. If it changes, the security policy follows.

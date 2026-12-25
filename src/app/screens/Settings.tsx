@@ -21,14 +21,16 @@ function Swatches<T extends Look>({ label, value, options, onChange }: { label: 
   return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample palette={o.palette} looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
 }
 export function SettingsPage() {
-  const { palette, theme, text } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
+  const { palette, theme, text, opening } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
   return (
     <>
       <Title>Settings</Title>
       <section class="card"><h2>Look</h2>
         <Swatches label="Colours" value={palette} options={[{ value: 'a', name: 'Purple and amber', palette: 'a', looks: [now] }, { value: 'b', name: 'Blue-green and coral', palette: 'b', looks: [now] }]} onChange={v => store.update(s => changeSettings(s, { palette: v }))} />
         <Swatches label="Light or dark" value={theme} options={[{ value: 'system', name: 'Same as this device', palette, looks: ['dark', 'light'] }, { value: 'light', name: 'Light', palette, looks: ['light'] }, { value: 'dark', name: 'Dark', palette, looks: ['dark'] }]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
-        <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} /></section>
+        <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} />
+        <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
+        <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
       <section class="card"><h2>Exam date</h2><ExamDate /></section>
       <Data />
       <OfflineSection />
@@ -36,7 +38,7 @@ export function SettingsPage() {
       <Version />
       <section class="card"><h2>Speech model trial</h2><p>A separate page that tests how well speech models in the browser hear English words. You do not need it to practise. If you choose a model there, it is downloaded from another site, Hugging Face.</p><p><a class="onward" href="./trial">Speech model trial</a></p></section>
       <section class="card"><h2>About this app</h2><p>Speakeasy is free and unofficial. It is not made, checked or approved by Trinity College London or the UK government. All questions and answers here are our own. The examiner’s voice is made by a computer.</p>
-        <p><a class="onward" href="#/privacy">Privacy</a></p><p><a class="onward" href="./third-party.txt">Software, font and voice credits</a></p></section>
+        <p><a class="onward" href="#/privacy">Privacy</a></p><p><a class="onward" href="#/credits">Software, font and voice credits</a></p></section>
     </>
   );
 }

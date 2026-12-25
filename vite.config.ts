@@ -4,11 +4,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
-import { MODELS } from './src/models.ts';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
 import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
-import { SOURCES } from './src/understand/models.ts';
-import { SOURCES as CHATS } from './src/trial-chat/models.ts';
+import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { linesOf } from './src/app/lib/types.ts';
@@ -42,19 +40,18 @@ const chatEngine = Object.fromEntries(Object.entries({ fast: 'litertlm_wasm_inte
   return [kind, { js: `${name}.js`, ...cut(fromPackage(`@litert-lm/core/wasm/${name}.wasm`), name) }];
 }));
 
-/** The notices that the licences of the software in the page ask us to keep. */
-function notices(served: readonly string[]): string {
-  const MIT = 'Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.';
-  const parts = ['preact', '@huggingface/transformers', '@huggingface/jinja', '@huggingface/tokenizers', '@fontsource/young-serif', '@fontsource-variable/cabin'].map(p => `${p}\n\n${readFileSync(path(`./node_modules/${p}/LICENSE`), 'utf8').trim()}`);
-  parts.push(`onnxruntime-web, onnxruntime-common (https://github.com/microsoft/onnxruntime)\nIts own third-party notices: https://github.com/microsoft/onnxruntime/blob/main/ThirdPartyNotices.txt\n\nMIT License\n\nCopyright (c) Microsoft Corporation\n\n${MIT}`);
-  parts.push(`Models, downloaded from Hugging Face only when chosen\n\n${MODELS.map(m => `${m.repo} (revision ${m.revision}): ${m.licence}`).join('\n')}`);
-  const from = (repo: string) => (repo.includes('e5') ? ['intfloat/e5-small-v2', 'Microsoft Corporation'] : [`UsefulSensors/${repo.split('/')[1]!.replace('-ONNX', '')}`, '2025 Useful Sensors, Inc. (dba Moonshine AI)']);
-  const models = SOURCES.filter(s => served.includes(s.id));
-  if (models.length) parts.push(`Models that understand the learner, served by this site as they were published, in parts\n\n${models.map(s => `${s.repo} (revision ${s.revision}), an ONNX copy of ${from(s.repo)[0]}: ${s.licence}\nCopyright (c) ${from(s.repo)[1]}\n\n`).join('')}MIT License\n\n${MIT}`);
-  parts.push(`@litert-lm/core, @litertjs/utils (https://github.com/google-ai-edge/LiteRT-LM, https://github.com/google-ai-edge/LiteRT), unchanged, the engine in parts\nCopyright Google LLC. Licensed under the Apache License, Version 2.0. Its text is the same as above, under @huggingface/transformers.`);
-  parts.push(`Large models of the chat trial, downloaded from Hugging Face only when chosen, unchanged\n\n${Object.values(CHATS).map(c => `${c.name} by Google DeepMind: ${c.repo} (revision ${c.revision}): ${c.licence}`).join('\n')}`);
-  parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
-  return `Software, fonts and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
+const TEXTS = 'virtual:licences';
+/** The texts of the credits page, in a file of their own. The build stops if it holds a package that src/credits.ts does not name. */
+function credits(): Plugin {
+  return {
+    name: 'credits',
+    resolveId: id => (id === TEXTS ? `\0${TEXTS}` : undefined),
+    load: id => (id === `\0${TEXTS}` ? `export default JSON.parse(${JSON.stringify(JSON.stringify(licences()))})` : undefined),
+    generateBundle(_, bundle) {
+      const modules = Object.values(bundle).flatMap(o => (o.type === 'chunk' ? Object.keys(o.modules) : o.originalFileNames)), missing = uncredited(packagesOf(modules));
+      if (missing.length) this.error(`These packages are in the site but not in src/credits.ts: ${missing.join(', ')}`);
+    },
+  };
 }
 
 function site(): Plugin {
@@ -76,7 +73,7 @@ function site(): Plugin {
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
-      writeFileSync(`${options.dir}/third-party.txt`, notices(status.available));
+      writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
       for (const f of readdirSync(options.dir!, { recursive: true, encoding: 'utf8' })) if (statSync(`${options.dir}/${f}`).size > LIMIT) throw new Error(`${f} is over 25 MiB, which Cloudflare refuses`);
       ending = summary(status);
@@ -127,10 +124,10 @@ export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   return {
     base: './',
-    plugins: [site(), offline(fake)],
+    plugins: [credits(), site(), offline(fake)],
     resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
     define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine) },
-    worker: { format: 'es' },
+    worker: { format: 'es', plugins: () => [credits()] },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
