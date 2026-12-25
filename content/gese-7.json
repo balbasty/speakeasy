@@ -1,0 +1,3164 @@
+{
+  "id": "gese-7",
+  "name": "Trinity GESE Grade 7",
+  "level": "B2",
+  "source": "https://www.trinitycollege.com/resource?id=5755",
+  "greeting": [
+    {
+      "id": "greeting-hello",
+      "text": "Hello, come in and make yourself comfortable. It's nice to meet you."
+    },
+    {
+      "id": "greeting-settle",
+      "text": "How are you feeling today?"
+    },
+    {
+      "id": "greeting-start",
+      "text": "Good. Let's begin with your topic. Tell me what you've chosen, and start whenever you're ready."
+    }
+  ],
+  "closing": [
+    {
+      "id": "closing-to-interactive",
+      "text": "Thank you, I enjoyed hearing about that. We'll move on to the next part now. I'm going to describe a situation, and then it's over to you: ask me about it, and tell me what you think."
+    },
+    {
+      "id": "closing-to-conversation",
+      "text": "Thank you, let's leave that there. For the last part, we'll have a chat about two different subjects."
+    },
+    {
+      "id": "closing-next-subject",
+      "text": "That was interesting, thank you. Let's turn to something different."
+    },
+    {
+      "id": "closing-end",
+      "text": "Thank you very much. That's the end of the exam."
+    },
+    {
+      "id": "closing-goodbye",
+      "text": "It was good to talk to you. Goodbye, and enjoy the rest of your day."
+    }
+  ],
+  "topic": {
+    "ideas": [
+      {
+        "title": "A hobby I came back to",
+        "points": [
+          "why I stopped, and what made me start again",
+          "how I used to do it, and how I do it now",
+          "what it costs in time and money",
+          "what I'd tell a beginner"
+        ]
+      },
+      {
+        "title": "My job, and what people get wrong about it",
+        "points": [
+          "what people imagine I do",
+          "what a normal day really looks like",
+          "the part I'd change if I could",
+          "how the job might look in ten years",
+          "who it would suit"
+        ]
+      },
+      {
+        "title": "Learning to cook for other people",
+        "points": [
+          "the first meal I made for guests",
+          "a dish that went wrong, and why",
+          "how I plan now",
+          "cooking alone or with someone else"
+        ]
+      },
+      {
+        "title": "Running my first race",
+        "points": [
+          "why I signed up",
+          "how I trained, and what I used to eat before",
+          "the hardest moment of the day",
+          "whether I'd do it again"
+        ]
+      },
+      {
+        "title": "A film I can watch again and again",
+        "points": [
+          "when I first saw it",
+          "what it's about, without giving away the ending",
+          "a scene which means a lot to me",
+          "why some people might not like it"
+        ]
+      },
+      {
+        "title": "Living with a cat, a dog or another animal",
+        "points": [
+          "how the animal came into my life",
+          "what changed at home",
+          "the advantages and the difficult side",
+          "advice for anyone who's thinking about it"
+        ]
+      },
+      {
+        "title": "Repairing things instead of replacing them",
+        "points": [
+          "the first thing I managed to repair",
+          "the tools I actually use",
+          "what I've broken by trying",
+          "when it's better to ask an expert"
+        ]
+      },
+      {
+        "title": "A journey that didn't go to plan",
+        "points": [
+          "where I was going, and who with",
+          "what went wrong",
+          "what we could have done differently",
+          "what I pack now because of it"
+        ]
+      },
+      {
+        "title": "Singing in a choir or playing in a group",
+        "points": [
+          "how I found the group",
+          "what rehearsals are like",
+          "being nervous in front of people",
+          "what I'd miss if I had to stop"
+        ]
+      },
+      {
+        "title": "My phone and me",
+        "points": [
+          "how much I use it, honestly",
+          "what I used to do before I had one",
+          "rules I've tried, and which ones worked",
+          "what I'd do if I lost it for a week"
+        ]
+      },
+      {
+        "title": "Growing things in a small space",
+        "points": [
+          "what I've got on my balcony or windowsill",
+          "plants which survived, and plants which didn't",
+          "what a beginner should start with",
+          "what I might try next"
+        ]
+      },
+      {
+        "title": "Volunteering in my spare time",
+        "points": [
+          "who the group helps",
+          "what I do there",
+          "something that surprised me",
+          "how other people could get involved"
+        ]
+      }
+    ],
+    "interruptions": [
+      {
+        "id": "topic-example",
+        "text": "Could you give me an example of that?"
+      },
+      {
+        "id": "topic-start",
+        "text": "Sorry, can I just stop you there? How did all this start for you?"
+      },
+      {
+        "id": "topic-meaning",
+        "text": "I'm not sure I followed that last part. Could you explain it in another way?"
+      },
+      {
+        "id": "topic-why",
+        "text": "That's interesting. Why do you think that is?"
+      },
+      {
+        "id": "topic-difficult",
+        "text": "What would you say is the most difficult thing about it?"
+      },
+      {
+        "id": "topic-beginner",
+        "text": "What advice would you give to someone who knows nothing about this?"
+      },
+      {
+        "id": "topic-change",
+        "text": "Has the way you feel about it changed over the years?"
+      },
+      {
+        "id": "topic-others",
+        "text": "What do your friends or family think about it?"
+      },
+      {
+        "id": "topic-disagree",
+        "text": "Some people might not agree with you there. What would you say to them?"
+      },
+      {
+        "id": "topic-future",
+        "text": "How do you think this might change in the future?"
+      },
+      {
+        "id": "topic-if",
+        "text": "If you could change one thing about it, what would it be?"
+      },
+      {
+        "id": "topic-surprise",
+        "text": "Is there anything about it that surprises people?"
+      },
+      {
+        "id": "topic-learnt",
+        "text": "And what have you learnt from it?"
+      },
+      {
+        "id": "topic-important",
+        "text": "You've mentioned a few things. Which one matters most to you?"
+      }
+    ],
+    "model": {
+      "title": "A bike workshop where people help each other",
+      "text": "So, I'd like to tell you about a place where I spend most of my Saturday mornings. It's a small workshop where people repair their own bikes, and it's run by volunteers. I'll say how I found it, what we do there, and why I think it works.\n\nI used to be hopeless with tools. If something broke, I'd just take it to a shop. Then, about three years ago, my chain snapped on the way to work, and a colleague told me about this place. I expected someone to fix the bike for me. But no! I was given a pair of gloves and shown how to do it myself. It took me two hours, and my hands were black, but I was so proud.\n\nNow I'm one of the volunteers. We don't do the work for people, we stand next to them and explain. Um, that's harder than it sounds, because it's quicker to take the tool and do it yourself! The parts are often taken from old bikes that nobody wants, so it's cheap as well. Have you ever tried to repair something like that?\n\nOf course, there are disadvantages. It's slow, it's cold in winter, and sometimes we haven't got the right part. Some people get annoyed because of the wait, and I can understand that. If I were in a hurry, I'd probably go to a shop too.\n\nBut what I love is the mix of people. There's a retired nurse who's brilliant with brakes, and a student who used to be too shy to say hello and who now teaches the beginners. I'm not sure we'd ever have met anywhere else.\n\nAs for the future, we might have to move, because the building's going to be sold. We could share a space with another group, but nothing's been decided yet. If it closed, I'd really miss it. What do you think, would a place like that work where you live?",
+      "notes": [
+        "The first lines say what is coming, so the examiner can follow without a script.",
+        "Past habit and change: \"I used to be hopeless\", \"who used to be too shy\".",
+        "Passives that sound natural: \"it's run by volunteers\", \"I was given a pair of gloves\".",
+        "Second conditional for an honest opinion: \"If it closed, I'd really miss it.\"",
+        "It gives the other side: \"Of course, there are disadvantages.\"",
+        "Two real questions bring the examiner in. Each one comes at the end of a point."
+      ]
+    },
+    "phrases": [
+      {
+        "text": "I'd like to tell you about...",
+        "use": "to introduce your topic"
+      },
+      {
+        "text": "I'll start with..., and then I'll talk about...",
+        "use": "to show the order of your points"
+      },
+      {
+        "text": "What I like most about it is...",
+        "use": "to give your main reason"
+      },
+      {
+        "text": "I used to..., but these days I...",
+        "use": "to compare the past with now"
+      },
+      {
+        "text": "The thing is, ...",
+        "use": "to introduce a problem or an explanation"
+      },
+      {
+        "text": "Let me give you an example.",
+        "use": "to make an idea clear"
+      },
+      {
+        "text": "What I mean is...",
+        "use": "to explain something in another way"
+      },
+      {
+        "text": "That's a good question. Let me think.",
+        "use": "to give yourself a few seconds"
+      },
+      {
+        "text": "As I was saying, ...",
+        "use": "to go back to your point after an interruption"
+      },
+      {
+        "text": "That's mainly because of...",
+        "use": "to give a reason, before a noun"
+      },
+      {
+        "text": "Is that something you've ever tried?",
+        "use": "to bring the examiner into the discussion"
+      },
+      {
+        "text": "That's about it for that part. Shall I go on to...?",
+        "use": "to finish one point and move to the next"
+      }
+    ],
+    "checklist": [
+      "I spoke from short notes. I didn't read or recite sentences.",
+      "I said at the start what my topic was about.",
+      "I gave at least two examples from my own life.",
+      "I explained why, with \"because of\", \"due to\" or \"that's why\" at least once.",
+      "I talked about the past with \"used to\" and an infinitive: \"I used to work\", not \"I used to working\".",
+      "I brought the examiner in with a question of my own, such as \"Have you ever tried it?\"",
+      "When I was interrupted, I answered first and then went back to my point.",
+      "I said the \"h\" in words like \"home\", \"happy\" and \"hobby\", and added no \"h\" to words like \"it\" or \"always\"."
+    ]
+  },
+  "interactive": {
+    "tasks": [
+      {
+        "id": "dog",
+        "title": "The rescue dog",
+        "functions": [
+          "advice",
+          "possible",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "dog-prompt",
+          "text": "I'd love to adopt a dog from a rescue centre. The trouble is, I live alone and I'm out at work most of the day."
+        },
+        "replies": [
+          {
+            "about": "your working hours",
+            "line": {
+              "id": "dog-reply-1",
+              "text": "I leave at eight and I'm usually back by six. I can work from home on Fridays, though."
+            }
+          },
+          {
+            "about": "where you live",
+            "line": {
+              "id": "dog-reply-2",
+              "text": "It's a first-floor flat, quite small, but there's a park at the end of the road."
+            }
+          },
+          {
+            "about": "the dog",
+            "line": {
+              "id": "dog-reply-3",
+              "text": "There's one I've already met. She's called Molly, she's seven, and she's very calm."
+            }
+          },
+          {
+            "about": "the cost",
+            "line": {
+              "id": "dog-reply-4",
+              "text": "I've worked out the food, but I haven't looked at vet's bills yet. That does worry me a bit."
+            }
+          },
+          {
+            "about": "who could help",
+            "line": {
+              "id": "dog-reply-5",
+              "text": "My neighbour's retired and she's offered to help. I don't want to ask too much of her."
+            }
+          },
+          {
+            "about": "past experience",
+            "line": {
+              "id": "dog-reply-6",
+              "text": "We always had dogs when I was a child. But it was my father who did all the work, really."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "dog-other-1",
+            "text": "I couldn't tell you yet. I've got another visit to the centre on Saturday."
+          },
+          {
+            "id": "dog-other-2",
+            "text": "I hadn't thought of that, to be honest."
+          },
+          {
+            "id": "dog-other-3",
+            "text": "You may be right. I keep changing my mind about it."
+          }
+        ],
+        "questions": [
+          "How long would the dog be on its own every day?",
+          "Is there anyone who could take it for a walk at lunchtime?",
+          "What kind of dog are you thinking of?",
+          "Are you allowed to keep animals in your flat?",
+          "Did you use to have a dog when you were younger?",
+          "Have you thought about how much it might cost?",
+          "What would you do with the dog if you went on holiday?",
+          "Wouldn't a cat be easier for you?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "I'd love to adopt a dog from a rescue centre. The trouble is, I live alone and I'm out at work most of the day."
+          },
+          {
+            "who": "you",
+            "text": "Oh, that's a lovely idea! But I can see the problem. How long would the dog be on its own?"
+          },
+          {
+            "who": "examiner",
+            "text": "I leave at eight and I'm usually back by six. I can work from home on Fridays, though."
+          },
+          {
+            "who": "you",
+            "text": "Ten hours, that's quite long, isn't it? If I were you, I'd look for someone who could take it out at lunchtime. Do you know anybody who might do that?"
+          },
+          {
+            "who": "examiner",
+            "text": "My neighbour's retired and she's offered to help. I don't want to ask too much of her."
+          },
+          {
+            "who": "you",
+            "text": "I see what you mean. Perhaps you could pay a dog walker for two or three days, and your neighbour could do the others. And, um, have you got a particular dog in mind?"
+          },
+          {
+            "who": "examiner",
+            "text": "There's one I've already met. She's called Molly, she's seven, and she's very calm."
+          },
+          {
+            "who": "you",
+            "text": "Seven? Well, that might be an advantage, because an older dog usually sleeps more than a puppy. On the other hand, the vet could be expensive. Have you thought about that?"
+          },
+          {
+            "who": "examiner",
+            "text": "I've worked out the food, but I haven't looked at vet's bills yet. That does worry me a bit."
+          },
+          {
+            "who": "you",
+            "text": "Then you'd better find out before you decide. You could ask the centre how healthy she is. But honestly, with an older dog and a kind neighbour, I think it could work!"
+          }
+        ]
+      },
+      {
+        "id": "retired",
+        "title": "Bored in retirement",
+        "functions": [
+          "suggest",
+          "past",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "retired-prompt",
+          "text": "My father retired in the spring, and he doesn't know what to do with himself. He spends most of the day in front of the television, which isn't like him at all."
+        },
+        "replies": [
+          {
+            "about": "his old job",
+            "line": {
+              "id": "retired-reply-1",
+              "text": "He was a bus driver for over thirty years. He knew half of his passengers by name."
+            }
+          },
+          {
+            "about": "what he used to enjoy",
+            "line": {
+              "id": "retired-reply-2",
+              "text": "He used to play the trumpet in a band. It's been in the cupboard for years now."
+            }
+          },
+          {
+            "about": "his friends",
+            "line": {
+              "id": "retired-reply-3",
+              "text": "Most of his friends are still working, so he doesn't see much of them during the week."
+            }
+          },
+          {
+            "about": "his health",
+            "line": {
+              "id": "retired-reply-4",
+              "text": "He's in good health, apart from one knee. Long walks are a bit difficult."
+            }
+          },
+          {
+            "about": "what he says about it",
+            "line": {
+              "id": "retired-reply-5",
+              "text": "He says he's fine and he's just having a rest. I'm not convinced."
+            }
+          },
+          {
+            "about": "what you've tried",
+            "line": {
+              "id": "retired-reply-6",
+              "text": "I signed him up for a gardening club. He went once and never went back."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "retired-other-1",
+            "text": "I honestly don't know. I'd have to ask him."
+          },
+          {
+            "id": "retired-other-2",
+            "text": "That might be worth a try. He can be quite stubborn, though."
+          },
+          {
+            "id": "retired-other-3",
+            "text": "Well, I suppose that's possible."
+          }
+        ],
+        "questions": [
+          "What did he use to do for a living?",
+          "Has he got any hobbies that he used to enjoy?",
+          "How does he feel about being retired?",
+          "Does he see his old colleagues at all?",
+          "Is he fit enough to do some sport?",
+          "What have you already suggested to him?",
+          "Why don't you ask him to help you with something?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "My father retired in the spring, and he doesn't know what to do with himself. He spends most of the day in front of the television, which isn't like him at all."
+          },
+          {
+            "who": "you",
+            "text": "Oh dear, I'm sorry to hear that. It must be a big change for him. What did he use to do?"
+          },
+          {
+            "who": "examiner",
+            "text": "He was a bus driver for over thirty years. He knew half of his passengers by name."
+          },
+          {
+            "who": "you",
+            "text": "Really? So he probably misses the people more than the driving! Does he still see his friends?"
+          },
+          {
+            "who": "examiner",
+            "text": "Most of his friends are still working, so he doesn't see much of them during the week."
+          },
+          {
+            "who": "you",
+            "text": "Ah, that explains a lot. Well, he could join something where he'd meet new people. Did he use to have any hobbies, apart from work?"
+          },
+          {
+            "who": "examiner",
+            "text": "He used to play the trumpet in a band. It's been in the cupboard for years now."
+          },
+          {
+            "who": "you",
+            "text": "The trumpet, that's brilliant! Why don't you look for a local band that takes older players? If someone invited him, it might be easier for him to say yes. What do you think?"
+          },
+          {
+            "who": "examiner",
+            "text": "That might be worth a try. He can be quite stubborn, though."
+          },
+          {
+            "who": "you",
+            "text": "Ha, my dad's the same! Then I wouldn't push him too much. You could just take the trumpet out of the cupboard and ask him to play something for you."
+          }
+        ]
+      },
+      {
+        "id": "loan",
+        "title": "Money between friends",
+        "functions": [
+          "advice",
+          "agree",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "loan-prompt",
+          "text": "An old friend has asked me to lend him quite a large amount of money. I'd like to help him, but I've always believed that friends and money don't mix."
+        },
+        "replies": [
+          {
+            "about": "what it's for",
+            "line": {
+              "id": "loan-reply-1",
+              "text": "He wants to open a small bakery. The bank's already said no to him."
+            }
+          },
+          {
+            "about": "how much",
+            "line": {
+              "id": "loan-reply-2",
+              "text": "It's about half of my savings. I was keeping that money for a new kitchen."
+            }
+          },
+          {
+            "about": "your friendship",
+            "line": {
+              "id": "loan-reply-3",
+              "text": "We've known each other since we were eleven. He helped me a lot when I was ill a few years ago."
+            }
+          },
+          {
+            "about": "when he'd pay you back",
+            "line": {
+              "id": "loan-reply-4",
+              "text": "He says within two years, but nothing's been written down."
+            }
+          },
+          {
+            "about": "whether he's reliable",
+            "line": {
+              "id": "loan-reply-5",
+              "text": "He's a wonderful baker. I'm less sure about him as a businessman."
+            }
+          },
+          {
+            "about": "what you've told him",
+            "line": {
+              "id": "loan-reply-6",
+              "text": "I've told him I need a week to think. That was five days ago."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "loan-other-1",
+            "text": "I'm not sure, to be honest. It's a bit awkward to ask him."
+          },
+          {
+            "id": "loan-other-2",
+            "text": "I hadn't looked at it like that."
+          },
+          {
+            "id": "loan-other-3",
+            "text": "That's exactly the sort of thing I keep asking myself."
+          }
+        ],
+        "questions": [
+          "What does he need the money for?",
+          "How long have you known each other?",
+          "Has he ever borrowed money from you before?",
+          "When would he be able to pay you back?",
+          "Would you be in trouble if you didn't get it back?",
+          "Couldn't you lend him a smaller amount?",
+          "Has anything been put in writing?",
+          "How do you think he'd react if you said no?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "An old friend has asked me to lend him quite a large amount of money. I'd like to help him, but I've always believed that friends and money don't mix."
+          },
+          {
+            "who": "you",
+            "text": "Hmm, that's a difficult one. I agree with you, up to a point. Can I ask what he needs it for?"
+          },
+          {
+            "who": "examiner",
+            "text": "He wants to open a small bakery. The bank's already said no to him."
+          },
+          {
+            "who": "you",
+            "text": "Oh, really? That would worry me a little. If the bank refused, there may be a good reason. Do you think he'd be good at it?"
+          },
+          {
+            "who": "examiner",
+            "text": "He's a wonderful baker. I'm less sure about him as a businessman."
+          },
+          {
+            "who": "you",
+            "text": "I see. So the bread would be great, but the business might fail. And if you never got the money back, how would you feel?"
+          },
+          {
+            "who": "examiner",
+            "text": "That's exactly the sort of thing I keep asking myself."
+          },
+          {
+            "who": "you",
+            "text": "Well, personally, I think you should only lend what you can afford to lose. Maybe a smaller amount? And you'd better write everything down. Has he told you when he'd pay you back?"
+          },
+          {
+            "who": "examiner",
+            "text": "He says within two years, but nothing's been written down."
+          },
+          {
+            "who": "you",
+            "text": "Then that's the first thing I'd do. I know some people think it isn't very friendly, but I don't agree. A clear agreement, signed by both of you, could actually protect your friendship."
+          }
+        ]
+      },
+      {
+        "id": "remote",
+        "title": "Working from home for good",
+        "functions": [
+          "advice",
+          "possible",
+          "agree"
+        ],
+        "prompt": {
+          "id": "remote-prompt",
+          "text": "My company's closing its office, and we've been told that everyone's going to work from home. Some of my colleagues are delighted, but I'm not so sure."
+        },
+        "replies": [
+          {
+            "about": "your space at home",
+            "line": {
+              "id": "remote-reply-1",
+              "text": "I've got a small table in the living room. It's fine for a day, but not for a whole week."
+            }
+          },
+          {
+            "about": "your journey to work",
+            "line": {
+              "id": "remote-reply-2",
+              "text": "It takes me nearly an hour each way, so I'd certainly save time. I do read a lot on the train, though."
+            }
+          },
+          {
+            "about": "your colleagues",
+            "line": {
+              "id": "remote-reply-3",
+              "text": "There are twelve of us and we get on very well. We have lunch together most days."
+            }
+          },
+          {
+            "about": "what the company offers",
+            "line": {
+              "id": "remote-reply-4",
+              "text": "They'll pay for a desk and a good chair. They haven't said anything about heating bills."
+            }
+          },
+          {
+            "about": "when it starts",
+            "line": {
+              "id": "remote-reply-5",
+              "text": "It starts in about two months, so there's still time to prepare."
+            }
+          },
+          {
+            "about": "other people at home",
+            "line": {
+              "id": "remote-reply-6",
+              "text": "There are two of us at home, and we'd both be working there. We both talk quite loudly on the phone!"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "remote-other-1",
+            "text": "It's hard to say at this stage. We haven't been told much."
+          },
+          {
+            "id": "remote-other-2",
+            "text": "I suppose so. I hadn't seen it that way."
+          },
+          {
+            "id": "remote-other-3",
+            "text": "Perhaps. I'll mention it at the next team meeting."
+          }
+        ],
+        "questions": [
+          "How do you feel about working from home every day?",
+          "Have you got a room which you could use as an office?",
+          "How long does it take you to get to work at the moment?",
+          "Will the company pay for the things you need?",
+          "What would you miss most about the office?",
+          "Would it be possible to meet your team once a week?",
+          "When is the office going to be closed?",
+          "Don't you think you might feel lonely?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "My company's closing its office, and we've been told that everyone's going to work from home. Some of my colleagues are delighted, but I'm not so sure."
+          },
+          {
+            "who": "you",
+            "text": "Really? The whole office? That's a big change. What worries you most about it?"
+          },
+          {
+            "who": "examiner",
+            "text": "There are twelve of us and we get on very well. We have lunch together most days."
+          },
+          {
+            "who": "you",
+            "text": "Ah, so you'd miss the people. I can understand that. I used to work from home, and after a few months I was talking to my plants! Could you still meet them sometimes?"
+          },
+          {
+            "who": "examiner",
+            "text": "Perhaps. I'll mention it at the next team meeting."
+          },
+          {
+            "who": "you",
+            "text": "I think you should. You could suggest one lunch a week, for example. On the other hand, there must be some advantages. How long does it take you to get to work now?"
+          },
+          {
+            "who": "examiner",
+            "text": "It takes me nearly an hour each way, so I'd certainly save time. I do read a lot on the train, though."
+          },
+          {
+            "who": "you",
+            "text": "Two hours a day, that's huge! You could read at home instead, or go for a walk. And have you got a quiet place to work?"
+          },
+          {
+            "who": "examiner",
+            "text": "I've got a small table in the living room. It's fine for a day, but not for a whole week."
+          },
+          {
+            "who": "you",
+            "text": "No, I agree, that's not good for your back. You ought to ask the company for a proper desk. It might be better than you think, but only if you're well equipped."
+          }
+        ]
+      },
+      {
+        "id": "reunion",
+        "title": "A message from an old classmate",
+        "functions": [
+          "past",
+          "possible",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "reunion-prompt",
+          "text": "Someone I was at primary school with has just found me online. She'd like to meet up, but we haven't spoken for more than twenty years."
+        },
+        "replies": [
+          {
+            "about": "what you were like as children",
+            "line": {
+              "id": "reunion-reply-1",
+              "text": "We were always together. We used to write plays and make our parents watch them."
+            }
+          },
+          {
+            "about": "why you lost touch",
+            "line": {
+              "id": "reunion-reply-2",
+              "text": "Her family moved to Scotland when we were eleven. We wrote a few letters, and then it stopped."
+            }
+          },
+          {
+            "about": "what she's doing now",
+            "line": {
+              "id": "reunion-reply-3",
+              "text": "She's a vet, and she's got twins. That's all I know, really."
+            }
+          },
+          {
+            "about": "her message",
+            "line": {
+              "id": "reunion-reply-4",
+              "text": "It was very friendly. She'd even added a photo of us in terrible hats."
+            }
+          },
+          {
+            "about": "your worries",
+            "line": {
+              "id": "reunion-reply-5",
+              "text": "I'm afraid we'll have nothing to say to each other after the first ten minutes."
+            }
+          },
+          {
+            "about": "when and where",
+            "line": {
+              "id": "reunion-reply-6",
+              "text": "She'll be in town for work next month. She's suggested dinner at a restaurant."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "reunion-other-1",
+            "text": "I really can't remember. It's such a long time ago."
+          },
+          {
+            "id": "reunion-other-2",
+            "text": "That's a thought. It would make things easier."
+          },
+          {
+            "id": "reunion-other-3",
+            "text": "I've been wondering about that myself."
+          }
+        ],
+        "questions": [
+          "What did you use to do together when you were children?",
+          "Why did you lose touch with each other?",
+          "How did you feel when you got her message?",
+          "What do you know about her life now?",
+          "Why do you think she's contacted you now?",
+          "Would you rather meet her for a coffee than for a whole evening?",
+          "What are you afraid might happen?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "Someone I was at primary school with has just found me online. She'd like to meet up, but we haven't spoken for more than twenty years."
+          },
+          {
+            "who": "you",
+            "text": "Twenty years! Wow. Were you close when you were children?"
+          },
+          {
+            "who": "examiner",
+            "text": "We were always together. We used to write plays and make our parents watch them."
+          },
+          {
+            "who": "you",
+            "text": "Oh, that's so sweet! I used to do that with my cousins, and the plays were awful. So what happened? Why did you lose touch?"
+          },
+          {
+            "who": "examiner",
+            "text": "Her family moved to Scotland when we were eleven. We wrote a few letters, and then it stopped."
+          },
+          {
+            "who": "you",
+            "text": "That's a pity, but it's quite normal at that age. And now, what's stopping you from saying yes?"
+          },
+          {
+            "who": "examiner",
+            "text": "I'm afraid we'll have nothing to say to each other after the first ten minutes."
+          },
+          {
+            "who": "you",
+            "text": "Well, that might happen, I suppose. But you could start with the plays! I'd suggest a coffee, because it's shorter than a meal. If it went well, you could always stay longer. Has she suggested anything yet?"
+          },
+          {
+            "who": "examiner",
+            "text": "She'll be in town for work next month. She's suggested dinner at a restaurant."
+          },
+          {
+            "who": "you",
+            "text": "Mm, I'm not sure about dinner for a first meeting. Maybe you could answer that you're only free in the afternoon. Anyway, I think you should go. She may be just as nervous as you are!"
+          }
+        ]
+      },
+      {
+        "id": "music",
+        "title": "The neighbour's drums",
+        "functions": [
+          "suggest",
+          "agree",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "music-prompt",
+          "text": "The teenager next door has started playing the drums. I don't want to be a difficult neighbour, but I can hear every single beat."
+        },
+        "replies": [
+          {
+            "about": "when he plays",
+            "line": {
+              "id": "music-reply-1",
+              "text": "He starts at about half past five, just when I get home, and he plays for an hour or more."
+            }
+          },
+          {
+            "about": "whether you've complained",
+            "line": {
+              "id": "music-reply-2",
+              "text": "I haven't said anything yet. I smile at his parents, and then I feel cross with myself."
+            }
+          },
+          {
+            "about": "how well he plays",
+            "line": {
+              "id": "music-reply-3",
+              "text": "He's getting better, I must admit. It was much worse in September."
+            }
+          },
+          {
+            "about": "your relationship with the family",
+            "line": {
+              "id": "music-reply-4",
+              "text": "We get on well. They water my plants when I'm away."
+            }
+          },
+          {
+            "about": "the building",
+            "line": {
+              "id": "music-reply-5",
+              "text": "They're old houses, joined together, and the walls are very thin. I can even hear their doorbell."
+            }
+          },
+          {
+            "about": "how it affects you",
+            "line": {
+              "id": "music-reply-6",
+              "text": "I teach in the daytime, so I need some quiet in the evening to mark my students' work."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "music-other-1",
+            "text": "I've no idea, to be honest. I only know what I hear through the wall."
+          },
+          {
+            "id": "music-other-2",
+            "text": "I could try, I suppose. It can't make things any worse."
+          },
+          {
+            "id": "music-other-3",
+            "text": "That's fair. I was young once, too."
+          }
+        ],
+        "questions": [
+          "What time does he usually play?",
+          "How long has this been going on?",
+          "Have you talked to his parents about it?",
+          "How well do you get on with the family?",
+          "Is there another room that he could play in?",
+          "Couldn't you agree on certain days with them?",
+          "Did you use to play an instrument yourself?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "The teenager next door has started playing the drums. I don't want to be a difficult neighbour, but I can hear every single beat."
+          },
+          {
+            "who": "you",
+            "text": "Oh no, poor you! Of all the instruments! When does he play? Not at night, I hope?"
+          },
+          {
+            "who": "examiner",
+            "text": "He starts at about half past five, just when I get home, and he plays for an hour or more."
+          },
+          {
+            "who": "you",
+            "text": "Every day? That would drive me mad. Have you said anything to the family?"
+          },
+          {
+            "who": "examiner",
+            "text": "I haven't said anything yet. I smile at his parents, and then I feel cross with myself."
+          },
+          {
+            "who": "you",
+            "text": "I'm exactly the same, I hate complaining. But they may not realise how loud it is. How do you get on with them, normally?"
+          },
+          {
+            "who": "examiner",
+            "text": "We get on well. They water my plants when I'm away."
+          },
+          {
+            "who": "you",
+            "text": "Well, that's a good start! Why don't you invite them for a drink and explain it calmly? They could hear the noise from your side. And then you could agree on some quiet evenings. How does that sound?"
+          },
+          {
+            "who": "examiner",
+            "text": "I could try, I suppose. It can't make things any worse."
+          },
+          {
+            "who": "you",
+            "text": "Exactly. Some people would say he should just stop, but I don't agree with that. It's good for him to have a hobby. There are drums which you play with headphones, so maybe that's something you could suggest."
+          }
+        ]
+      },
+      {
+        "id": "move",
+        "title": "A house in the country",
+        "functions": [
+          "advice",
+          "possible",
+          "agree"
+        ],
+        "prompt": {
+          "id": "move-prompt",
+          "text": "My partner's fallen in love with an old house in the countryside. It's beautiful, I admit, but it needs a lot of work and we've always lived in town."
+        },
+        "replies": [
+          {
+            "about": "the condition of the house",
+            "line": {
+              "id": "move-reply-1",
+              "text": "The roof was repaired last year, but the kitchen hasn't been touched since the seventies."
+            }
+          },
+          {
+            "about": "how far away it is",
+            "line": {
+              "id": "move-reply-2",
+              "text": "It's about forty minutes from town by car. There's a bus, but only twice a day."
+            }
+          },
+          {
+            "about": "why your partner loves it",
+            "line": {
+              "id": "move-reply-3",
+              "text": "It's the garden, mostly. There are apple trees and even a little stream."
+            }
+          },
+          {
+            "about": "your doubts",
+            "line": {
+              "id": "move-reply-4",
+              "text": "I don't drive, so I'd depend on my partner for everything. That's what bothers me."
+            }
+          },
+          {
+            "about": "the village",
+            "line": {
+              "id": "move-reply-5",
+              "text": "There's a school and a pub, but the only shop closed down two years ago."
+            }
+          },
+          {
+            "about": "the price",
+            "line": {
+              "id": "move-reply-6",
+              "text": "It's cheaper than our flat, which is tempting. Of course, we'd have to pay for all the work."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "move-other-1",
+            "text": "We haven't got that far yet, to be honest."
+          },
+          {
+            "id": "move-other-2",
+            "text": "Yes, maybe. We've got another visit planned for next weekend."
+          },
+          {
+            "id": "move-other-3",
+            "text": "That's what my sister says, too."
+          }
+        ],
+        "questions": [
+          "What does your partner like so much about it?",
+          "What sort of work needs to be done?",
+          "How far is it from your job?",
+          "Are there any shops nearby?",
+          "How would you get around if you moved there?",
+          "Would it be possible to rent something in the area first?",
+          "What would you miss most about living in town?",
+          "Have you visited the house in bad weather?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "My partner's fallen in love with an old house in the countryside. It's beautiful, I admit, but it needs a lot of work and we've always lived in town."
+          },
+          {
+            "who": "you",
+            "text": "Oh, how exciting! And a bit frightening too, I imagine. What kind of work does it need?"
+          },
+          {
+            "who": "examiner",
+            "text": "The roof was repaired last year, but the kitchen hasn't been touched since the seventies."
+          },
+          {
+            "who": "you",
+            "text": "Well, the roof's the most important thing, so that's good news. A kitchen can wait. And how do you feel about it? You don't sound very sure."
+          },
+          {
+            "who": "examiner",
+            "text": "I don't drive, so I'd depend on my partner for everything. That's what bothers me."
+          },
+          {
+            "who": "you",
+            "text": "Ah, I see. Yes, that would bother me too. Isn't there any public transport?"
+          },
+          {
+            "who": "examiner",
+            "text": "It's about forty minutes from town by car. There's a bus, but only twice a day."
+          },
+          {
+            "who": "you",
+            "text": "Twice a day? Hmm, that's a real disadvantage. If I were in your position, I'd learn to drive before I moved, or I'd look for a house near a station. Is there at least a shop in the village?"
+          },
+          {
+            "who": "examiner",
+            "text": "There's a school and a pub, but the only shop closed down two years ago."
+          },
+          {
+            "who": "you",
+            "text": "Right. Then I think you ought to try it first. You could rent something in the area for a month, in the winter if possible. Your partner might change his or her mind, or you might fall in love with it as well!"
+          }
+        ]
+      },
+      {
+        "id": "piano",
+        "title": "Grandmother's piano",
+        "functions": [
+          "suggest",
+          "past",
+          "elicit"
+        ],
+        "prompt": {
+          "id": "piano-prompt",
+          "text": "My grandmother's moving into a smaller flat, and she wants me to have her piano. It means a great deal to her, but I can't play a note."
+        },
+        "replies": [
+          {
+            "about": "your home",
+            "line": {
+              "id": "piano-reply-1",
+              "text": "I could just fit it in the hall, but then I couldn't open the cupboard properly."
+            }
+          },
+          {
+            "about": "her memories of it",
+            "line": {
+              "id": "piano-reply-2",
+              "text": "She used to play every evening after dinner. All the neighbours knew her songs."
+            }
+          },
+          {
+            "about": "the state of the piano",
+            "line": {
+              "id": "piano-reply-3",
+              "text": "It hasn't been tuned for about ten years, and two of the keys are stuck."
+            }
+          },
+          {
+            "about": "the rest of the family",
+            "line": {
+              "id": "piano-reply-4",
+              "text": "My cousin plays beautifully, but she lives abroad and she can't take it."
+            }
+          },
+          {
+            "about": "what she expects",
+            "line": {
+              "id": "piano-reply-5",
+              "text": "She hasn't said so, but I think she hopes I'll learn."
+            }
+          },
+          {
+            "about": "moving it",
+            "line": {
+              "id": "piano-reply-6",
+              "text": "I've been told you need special movers for that. She lives on the third floor, too."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "piano-other-1",
+            "text": "I'll have to find out. She's moving at the end of next month."
+          },
+          {
+            "id": "piano-other-2",
+            "text": "Oh, I'd never thought of that."
+          },
+          {
+            "id": "piano-other-3",
+            "text": "I'd hate to hurt her feelings, you see."
+          }
+        ],
+        "questions": [
+          "Did you use to listen to her when she played?",
+          "How long has she had the piano?",
+          "Have you got enough space for it?",
+          "Is there anyone else in the family who plays?",
+          "What condition is it in?",
+          "Would you be interested in learning to play?",
+          "How would she feel if you gave it to a school?",
+          "How would you get it to your home?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "My grandmother's moving into a smaller flat, and she wants me to have her piano. It means a great deal to her, but I can't play a note."
+          },
+          {
+            "who": "you",
+            "text": "Oh, that's touching. And a bit of a problem, I guess! Did she use to play a lot?"
+          },
+          {
+            "who": "examiner",
+            "text": "She used to play every evening after dinner. All the neighbours knew her songs."
+          },
+          {
+            "who": "you",
+            "text": "How lovely. So it's not just a piece of furniture, it's full of memories. Isn't there anybody else in the family who plays?"
+          },
+          {
+            "who": "examiner",
+            "text": "My cousin plays beautifully, but she lives abroad and she can't take it."
+          },
+          {
+            "who": "you",
+            "text": "What a shame! Well, let's be practical for a moment. Have you got enough room for it?"
+          },
+          {
+            "who": "examiner",
+            "text": "I could just fit it in the hall, but then I couldn't open the cupboard properly."
+          },
+          {
+            "who": "you",
+            "text": "Hmm, that's not ideal. What about giving it to a school, or a community centre, where it would be played every day? Your grandmother could even go and hear it. How do you think she'd feel about that?"
+          },
+          {
+            "who": "examiner",
+            "text": "I'd hate to hurt her feelings, you see."
+          },
+          {
+            "who": "you",
+            "text": "Of course. Then maybe you should ask her what matters most: that it stays in the family, or that somebody plays it. And if you kept it, why not take a few lessons? You might surprise yourself!"
+          }
+        ]
+      },
+      {
+        "id": "holiday",
+        "title": "Two weeks without a screen",
+        "functions": [
+          "advice",
+          "agree",
+          "possible"
+        ],
+        "prompt": {
+          "id": "holiday-prompt",
+          "text": "Two friends have invited me to stay on a small island for a fortnight. It sounds wonderful, except that they want us all to leave our phones at home."
+        },
+        "replies": [
+          {
+            "about": "why they want to do it",
+            "line": {
+              "id": "holiday-reply-1",
+              "text": "They both work with computers all day. They say they've forgotten how to be bored."
+            }
+          },
+          {
+            "about": "your job",
+            "line": {
+              "id": "holiday-reply-2",
+              "text": "I run my own small business, so my customers expect an answer quite quickly."
+            }
+          },
+          {
+            "about": "your family",
+            "line": {
+              "id": "holiday-reply-3",
+              "text": "My mother likes to know I'm all right. I normally send her a message every evening."
+            }
+          },
+          {
+            "about": "what you'd do there",
+            "line": {
+              "id": "holiday-reply-4",
+              "text": "Swimming, reading, cooking together. There's no television there either, I'm told."
+            }
+          },
+          {
+            "about": "emergencies",
+            "line": {
+              "id": "holiday-reply-5",
+              "text": "There's an old telephone in the house, and it does work."
+            }
+          },
+          {
+            "about": "how much you use your phone",
+            "line": {
+              "id": "holiday-reply-6",
+              "text": "Far too much, I'm afraid. I check it before I even get out of bed."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "holiday-other-1",
+            "text": "I really don't know. I haven't asked them much about it yet."
+          },
+          {
+            "id": "holiday-other-2",
+            "text": "That's a fair point. I'll put it to my friends."
+          },
+          {
+            "id": "holiday-other-3",
+            "text": "Maybe I'm worrying too much about it."
+          }
+        ],
+        "questions": [
+          "Whose idea was it?",
+          "Why do they want to do it without phones?",
+          "How much time do you normally spend on your phone?",
+          "Is there a phone there that you could use in an emergency?",
+          "What would you do all day?",
+          "Is there anyone who could answer your customers for you?",
+          "Couldn't you all share one phone and use it for ten minutes a day?",
+          "What would you enjoy most about it?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "Two friends have invited me to stay on a small island for a fortnight. It sounds wonderful, except that they want us all to leave our phones at home."
+          },
+          {
+            "who": "you",
+            "text": "Two weeks with no phone at all? Wow, that's brave! Whose idea was that?"
+          },
+          {
+            "who": "examiner",
+            "text": "They both work with computers all day. They say they've forgotten how to be bored."
+          },
+          {
+            "who": "you",
+            "text": "I understand them, actually. I used to read a book a week, and now I just look at my phone. But what about you? Is it a problem for your work?"
+          },
+          {
+            "who": "examiner",
+            "text": "I run my own small business, so my customers expect an answer quite quickly."
+          },
+          {
+            "who": "you",
+            "text": "Ah, then it's different for you. Your friends are on holiday, but your customers aren't! Perhaps somebody could reply to them for you. And what would you do if there was an emergency?"
+          },
+          {
+            "who": "examiner",
+            "text": "There's an old telephone in the house, and it does work."
+          },
+          {
+            "who": "you",
+            "text": "Oh, well, in that case it's not so dangerous. You could give the number to your family. The main advantage is that you'd really rest. How much do you use your phone normally?"
+          },
+          {
+            "who": "examiner",
+            "text": "Far too much, I'm afraid. I check it before I even get out of bed."
+          },
+          {
+            "who": "you",
+            "text": "Me too! So it might do you good. But I don't agree that everybody has to follow the same rule. If I were you, I'd offer to switch it on for ten minutes a day, just for work."
+          }
+        ]
+      },
+      {
+        "id": "birthday",
+        "title": "A surprise party",
+        "functions": [
+          "suggest",
+          "elicit",
+          "possible"
+        ],
+        "prompt": {
+          "id": "birthday-prompt",
+          "text": "My sister's going to be forty soon, and the family wants to throw her a big surprise party. I'm supposed to organise it, but I have a feeling she'd hate it."
+        },
+        "replies": [
+          {
+            "about": "her personality",
+            "line": {
+              "id": "birthday-reply-1",
+              "text": "She's quite shy. At her wedding, she hid in the kitchen for half an hour."
+            }
+          },
+          {
+            "about": "the guest list",
+            "line": {
+              "id": "birthday-reply-2",
+              "text": "My mother's already invited about fifty people. My sister probably knows half of them."
+            }
+          },
+          {
+            "about": "what she enjoys",
+            "line": {
+              "id": "birthday-reply-3",
+              "text": "She loves walking in the hills, and she's mad about good cheese."
+            }
+          },
+          {
+            "about": "last year's birthday",
+            "line": {
+              "id": "birthday-reply-4",
+              "text": "Last year we just had a picnic by a lake. She said it was the best birthday she'd ever had."
+            }
+          },
+          {
+            "about": "the date",
+            "line": {
+              "id": "birthday-reply-5",
+              "text": "It's in five weeks, on a Saturday, so everyone can come."
+            }
+          },
+          {
+            "about": "what your family thinks",
+            "line": {
+              "id": "birthday-reply-6",
+              "text": "My brother's on my side. My mother says you're only forty once."
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "birthday-other-1",
+            "text": "I'm not certain, but I can find out without telling her why."
+          },
+          {
+            "id": "birthday-other-2",
+            "text": "I like the sound of that."
+          },
+          {
+            "id": "birthday-other-3",
+            "text": "That's what I'd do, but it isn't only up to me."
+          }
+        ],
+        "questions": [
+          "What makes you think she wouldn't like it?",
+          "How many people have been invited?",
+          "What did she do for her last birthday?",
+          "What sort of things does she enjoy?",
+          "Have you told your mother how you feel?",
+          "When is the party going to be?",
+          "Why don't you ask her best friend for advice?"
+        ],
+        "model": [
+          {
+            "who": "examiner",
+            "text": "My sister's going to be forty soon, and the family wants to throw her a big surprise party. I'm supposed to organise it, but I have a feeling she'd hate it."
+          },
+          {
+            "who": "you",
+            "text": "Oh dear, that's an awkward situation! What makes you think she wouldn't like it?"
+          },
+          {
+            "who": "examiner",
+            "text": "She's quite shy. At her wedding, she hid in the kitchen for half an hour."
+          },
+          {
+            "who": "you",
+            "text": "At her own wedding? Poor thing! Then you're probably right. How many people are we talking about?"
+          },
+          {
+            "who": "examiner",
+            "text": "My mother's already invited about fifty people. My sister probably knows half of them."
+          },
+          {
+            "who": "you",
+            "text": "Fifty! If someone did that to me, I'd run away. So, what does she really enjoy doing?"
+          },
+          {
+            "who": "examiner",
+            "text": "She loves walking in the hills, and she's mad about good cheese."
+          },
+          {
+            "who": "you",
+            "text": "Well, there's your answer! You could organise a walk with the people who are closest to her, and then a cheese picnic. It might still be a surprise, but a quiet one. Do you think your mother would accept that?"
+          },
+          {
+            "who": "examiner",
+            "text": "My brother's on my side. My mother says you're only forty once."
+          },
+          {
+            "who": "you",
+            "text": "That's true, but it's your sister's birthday, not your mother's! Maybe you two should talk to her together. And why don't you have a family lunch another day, so that nobody's disappointed?"
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "So, if I've understood correctly, ...",
+        "use": "to check the situation before you ask more"
+      },
+      {
+        "text": "Can I ask why...?",
+        "use": "to ask politely about a reason"
+      },
+      {
+        "text": "What makes you think that?",
+        "use": "to get the other person to say more"
+      },
+      {
+        "text": "Oh dear, that must be difficult.",
+        "use": "to react to a problem"
+      },
+      {
+        "text": "Really? I didn't expect that!",
+        "use": "to show surprise, with your voice going up"
+      },
+      {
+        "text": "Have you thought about...?",
+        "use": "to suggest something, with an \"-ing\" verb or a noun after it"
+      },
+      {
+        "text": "If I were you, I'd...",
+        "use": "to give advice"
+      },
+      {
+        "text": "You'd better...",
+        "use": "to give strong advice, with a simple verb after it: \"You'd better ask\""
+      },
+      {
+        "text": "The advantage is that..., but on the other hand...",
+        "use": "to show two sides"
+      },
+      {
+        "text": "It might be worth...",
+        "use": "to make a careful suggestion, with an \"-ing\" verb after it"
+      },
+      {
+        "text": "I see what you mean, but...",
+        "use": "to disagree politely"
+      },
+      {
+        "text": "How would you feel if...?",
+        "use": "to explore a possibility"
+      },
+      {
+        "text": "Sorry, could you say the situation again, please?",
+        "use": "to hear the prompt again"
+      }
+    ],
+    "checklist": [
+      "I asked at least four questions.",
+      "I reacted to what I heard (\"Really?\", \"Oh dear!\") before my next question.",
+      "Some of my questions followed from the last answer. They weren't all from a list.",
+      "I gave at least one piece of advice or made one suggestion (\"you should\", \"you could\", \"why don't you\").",
+      "I talked about an advantage and a disadvantage, or about something that might happen.",
+      "I kept going without long silences until the end.",
+      "My questions had the right word order: \"Where does he live?\", not \"Where he lives?\"",
+      "I said \"I agree\" or \"I don't agree\", never \"I'm agree\"."
+    ]
+  },
+  "conversation": {
+    "areas": [
+      {
+        "id": "education",
+        "title": "Education",
+        "words": [
+          {
+            "word": "compulsory",
+            "meaning": "that you have to do; not a choice"
+          },
+          {
+            "word": "a pupil",
+            "meaning": "a child who goes to school"
+          },
+          {
+            "word": "secondary school",
+            "meaning": "the school you go to from about eleven"
+          },
+          {
+            "word": "a mark",
+            "meaning": "a number or letter that shows how good your work is"
+          },
+          {
+            "word": "to revise",
+            "meaning": "to study again before an exam"
+          },
+          {
+            "word": "to fail",
+            "meaning": "not to pass an exam"
+          },
+          {
+            "word": "a degree",
+            "meaning": "what you get when you finish university"
+          },
+          {
+            "word": "an apprenticeship",
+            "meaning": "a period when you learn a job by doing it, and are paid"
+          },
+          {
+            "word": "an evening class",
+            "meaning": "a course for adults, after work"
+          },
+          {
+            "word": "to drop out",
+            "meaning": "to leave a course before the end"
+          },
+          {
+            "word": "a skill",
+            "meaning": "something you have learnt to do well"
+          },
+          {
+            "word": "to concentrate",
+            "meaning": "to give all your attention to one thing"
+          }
+        ],
+        "questions": [
+          {
+            "id": "education-1",
+            "ask": {
+              "id": "education-1-ask",
+              "text": "Which subject from school has been the most useful to you since you left?"
+            },
+            "followUps": [
+              {
+                "id": "education-1-follow-1",
+                "text": "Did you realise that when you were at school?"
+              },
+              {
+                "id": "education-1-follow-2",
+                "text": "Would you choose the same subjects again?"
+              }
+            ],
+            "back": {
+              "id": "education-1-back",
+              "text": "For me it was geography, oddly enough. I still love planning a journey with a paper map."
+            },
+            "functions": [
+              "advice",
+              "past",
+              "elicit"
+            ],
+            "model": {
+              "text": "Um, that's a good question. I'd say cooking, actually! We had one hour a week when I was thirteen, and everybody used to laugh about it. But when I left home, I was the only one of my friends who could make a proper meal. Maths has been useful too, because I work in a shop and I do the orders. But nobody needed to convince me that maths was important. Cooking was a surprise. If I had children, I'd want them to learn it at school. What about you, was there a subject that you didn't expect to need?",
+              "notes": [
+                "It chooses one subject and gives a reason from real life.",
+                "\"Used to laugh\" and \"who could make a proper meal\" come in naturally.",
+                "It ends with a question, so the examiner has something to answer."
+              ]
+            }
+          },
+          {
+            "id": "education-2",
+            "ask": {
+              "id": "education-2-ask",
+              "text": "Do you think children are given too much homework?"
+            },
+            "followUps": [
+              {
+                "id": "education-2-follow-1",
+                "text": "What about very young children?"
+              },
+              {
+                "id": "education-2-follow-2",
+                "text": "How could schools make homework more interesting?"
+              }
+            ],
+            "back": {
+              "id": "education-2-back",
+              "text": "I'm in two minds. A little reading every evening seems sensible to me, but not two hours of exercises."
+            },
+            "functions": [
+              "agree",
+              "advice"
+            ],
+            "model": {
+              "text": "Yes, on the whole I do. My son's eleven, and some evenings he's still working at eight o'clock. He's tired, I'm tired, and we end up arguing! I agree that it teaches children to organise themselves, and that's an advantage. But the problem is that it isn't fair. Some pupils are helped by their parents and others aren't, because their parents work late or can't do the exercises themselves. I think it should be done at school, with a teacher who can explain. That way, the evening would be for the family. Did you use to get a lot of homework?",
+              "notes": [
+                "It gives a clear opinion first, then one point for the other side.",
+                "The passive sounds natural here: \"are helped by their parents\", \"should be done at school\".",
+                "\"Did you use to...?\" has no \"d\" on \"use\"."
+              ]
+            }
+          },
+          {
+            "id": "education-3",
+            "ask": {
+              "id": "education-3-ask",
+              "text": "How are schools different now from when you were a pupil?"
+            },
+            "followUps": [
+              {
+                "id": "education-3-follow-1",
+                "text": "Do you think those changes are for the better?"
+              },
+              {
+                "id": "education-3-follow-2",
+                "text": "What did your classroom use to look like?"
+              }
+            ],
+            "back": {
+              "id": "education-3-back",
+              "text": "In my first school, we used to stand up whenever the head teacher came in. I can't imagine that now."
+            },
+            "functions": [
+              "past",
+              "elicit"
+            ],
+            "model": {
+              "text": "Well, the biggest difference is probably the technology. We used to copy everything from the board, and my hand hurt at the end of the day! Now my niece gets her homework on a tablet. The relationship with teachers has changed too, I think. We were a bit afraid of ours. We didn't use to ask many questions, because we didn't want to look stupid. My niece's class seems much more relaxed, and that's a good thing. The only thing I'm not sure about is the screens. They might make it harder to concentrate. Was it strict where you went to school?",
+              "notes": [
+                "It compares then and now, point by point.",
+                "The negative is right: \"We didn't use to ask\".",
+                "\"I'm not sure\" and \"might\" show doubt without stopping the talk."
+              ]
+            }
+          },
+          {
+            "id": "education-4",
+            "ask": {
+              "id": "education-4-ask",
+              "text": "If you could change one thing about schools in your country, what would it be?"
+            },
+            "followUps": [
+              {
+                "id": "education-4-follow-1",
+                "text": "Do you think teachers would agree with you?"
+              },
+              {
+                "id": "education-4-follow-2",
+                "text": "What might be the disadvantages of that?"
+              }
+            ],
+            "back": {
+              "id": "education-4-back",
+              "text": "I'd start the day later for teenagers. Most of the ones I've met are half asleep at eight o'clock."
+            },
+            "functions": [
+              "suggest",
+              "possible",
+              "advice"
+            ],
+            "model": {
+              "text": "Hmm, just one thing? I'd make the classes smaller. I was a very quiet child, and there were more than thirty of us, so I could spend a whole week without saying a word in class. Nobody noticed. If there were only fifteen or twenty pupils, teachers would have time for the shy ones as well. Of course, it'd be expensive, because you'd need more teachers and more rooms. So maybe they could start with languages, because you can't learn to speak if you never speak! I'm speaking from experience there. Do you think that would work, or is it just a dream?",
+              "notes": [
+                "The question uses the second conditional, and so does the answer: \"I'd make\", \"If there were..., teachers would have\".",
+                "It sees the problem, \"it'd be expensive\", and suggests a first step.",
+                "A short personal story makes the opinion easier to believe."
+              ]
+            }
+          },
+          {
+            "id": "education-5",
+            "ask": {
+              "id": "education-5-ask",
+              "text": "What advice would you give to an adult who wants to start studying again?"
+            },
+            "followUps": [
+              {
+                "id": "education-5-follow-1",
+                "text": "What do you think the hardest part would be?"
+              },
+              {
+                "id": "education-5-follow-2",
+                "text": "Is it better to study alone or in a class?"
+              }
+            ],
+            "back": {
+              "id": "education-5-back",
+              "text": "I did an evening course myself a few years ago. The best thing I did was tell all my friends, so I couldn't give up!"
+            },
+            "functions": [
+              "advice",
+              "suggest"
+            ],
+            "model": {
+              "text": "I'd say go for it, but don't try to do everything at once. I went back to college at thirty-four, because I wanted to become a healthcare assistant, and the first month was awful. I'd forgotten how to revise! So you should start with something small, maybe one evening class, and see how it goes. You ought to talk to your family as well, because they'll have to help. My husband used to put the children to bed on Tuesdays and Thursdays, and without that, I'd have stopped. The big advantage is that you know why you're there. Have you ever thought of doing a course?",
+              "notes": [
+                "Several ways to give advice: \"I'd say go for it\", \"you should\", \"you ought to\".",
+                "The advice comes from experience, so there are details.",
+                "\"Because\" is followed by a verb: \"because I wanted\". Before a noun, say \"because of\"."
+              ]
+            }
+          },
+          {
+            "id": "education-6",
+            "ask": {
+              "id": "education-6-ask",
+              "text": "Some people say that you learn more outside school than you do in the classroom. What do you think?"
+            },
+            "followUps": [
+              {
+                "id": "education-6-follow-1",
+                "text": "What's the most useful thing you've learnt outside school?"
+              },
+              {
+                "id": "education-6-follow-2",
+                "text": "So what are schools really for?"
+              }
+            ],
+            "back": {
+              "id": "education-6-back",
+              "text": "I'd say you need both. School gave me the basics, but my first job taught me how to talk to people."
+            },
+            "functions": [
+              "agree",
+              "elicit"
+            ],
+            "model": {
+              "text": "I agree, but only partly. I learnt to drive a tractor, to deal with money and to talk to difficult people on my uncle's farm, not at school. Those things are really useful. On the other hand, I'd never have opened a poetry book on the farm! And there's something else: at school you meet people who aren't like you, and you have to work with them. That's a kind of learning too, isn't it? So, um, I don't think one's better than the other. It depends on the person, and maybe on the teachers you get. What's your view?",
+              "notes": [
+                "\"I agree, but only partly\" is a clear way to say yes and no.",
+                "Real examples come first, then the general idea.",
+                "\"Isn't it?\" and \"What's your view?\" share the conversation."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "customs",
+        "title": "National customs",
+        "words": [
+          {
+            "word": "a custom",
+            "meaning": "something people in a place usually do"
+          },
+          {
+            "word": "a public holiday",
+            "meaning": "a day when most people don't work"
+          },
+          {
+            "word": "to celebrate",
+            "meaning": "to do something special for an important day"
+          },
+          {
+            "word": "a wedding",
+            "meaning": "the day when two people get married"
+          },
+          {
+            "word": "a guest",
+            "meaning": "a person you invite"
+          },
+          {
+            "word": "a host",
+            "meaning": "the person who invites guests"
+          },
+          {
+            "word": "to exchange presents",
+            "meaning": "to give presents to each other"
+          },
+          {
+            "word": "fireworks",
+            "meaning": "lights and loud noises in the sky at a celebration"
+          },
+          {
+            "word": "to be brought up",
+            "meaning": "to be looked after and taught as a child"
+          },
+          {
+            "word": "polite",
+            "meaning": "showing respect for other people"
+          },
+          {
+            "word": "to die out",
+            "meaning": "to disappear slowly"
+          },
+          {
+            "word": "to pass something down",
+            "meaning": "to give or teach something to younger people in the family"
+          }
+        ],
+        "questions": [
+          {
+            "id": "customs-1",
+            "ask": {
+              "id": "customs-1-ask",
+              "text": "Tell me about a custom in your country that you particularly enjoy."
+            },
+            "followUps": [
+              {
+                "id": "customs-1-follow-1",
+                "text": "Has it always been celebrated in the same way?"
+              },
+              {
+                "id": "customs-1-follow-2",
+                "text": "What would a visitor find strange about it?"
+              }
+            ],
+            "back": {
+              "id": "customs-1-back",
+              "text": "I like Bonfire Night, in November. It's cold, you eat outside, and there are fireworks. It doesn't make sense, but it's fun."
+            },
+            "functions": [
+              "elicit",
+              "past"
+            ],
+            "model": {
+              "text": "OK, so, in France, in January, we share a special cake called a galette. A little china figure is hidden inside, and the person who finds it gets a paper crown and is king or queen for the day. The youngest child sits under the table and says who gets each piece, so nobody can cheat. I used to love doing that! Now it's my daughter who goes under the table. We have it at work too, but nobody goes under the desks, unfortunately. What I like is that it doesn't cost much, and it makes January less sad. Is there anything similar here?",
+              "notes": [
+                "It explains the custom step by step for someone who doesn't know it.",
+                "Passive and relative clause together: \"is hidden inside\", \"the person who finds it\".",
+                "Past and present are linked: \"I used to love doing that! Now it's my daughter who...\""
+              ]
+            }
+          },
+          {
+            "id": "customs-2",
+            "ask": {
+              "id": "customs-2-ask",
+              "text": "Are there any customs in your country that are slowly disappearing?"
+            },
+            "followUps": [
+              {
+                "id": "customs-2-follow-1",
+                "text": "Why do you think that's happening?"
+              },
+              {
+                "id": "customs-2-follow-2",
+                "text": "Would you be sad if it disappeared completely?"
+              }
+            ],
+            "back": {
+              "id": "customs-2-back",
+              "text": "People used to send dozens of Christmas cards. I only got six last year, but I kept them all."
+            },
+            "functions": [
+              "past",
+              "possible"
+            ],
+            "model": {
+              "text": "Yes, I think so. When I was little, we used to visit my grandparents every single Sunday, and lunch lasted until four or five. All my cousins were there. These days, people live further apart, mainly because of work, so we do it maybe three times a year. Shops are open on Sundays in some places too, so people have other things to do. I'm not saying it was perfect. As a teenager, I used to be so bored! But I might be the last person in my family who knows how to make my grandmother's soup, and that makes me a bit sad.",
+              "notes": [
+                "\"Because of work\" gives a reason in three words.",
+                "It is honest about the past, not only positive: \"I'm not saying it was perfect.\"",
+                "\"I might be the last person\" shows uncertainty with a real feeling behind it."
+              ]
+            }
+          },
+          {
+            "id": "customs-3",
+            "ask": {
+              "id": "customs-3-ask",
+              "text": "What should a visitor to your country know about good manners?"
+            },
+            "followUps": [
+              {
+                "id": "customs-3-follow-1",
+                "text": "What happens if people get it wrong?"
+              },
+              {
+                "id": "customs-3-follow-2",
+                "text": "Have you ever made a mistake like that abroad?"
+              }
+            ],
+            "back": {
+              "id": "customs-3-back",
+              "text": "Here, I'd say queue, and say sorry a lot, even when it isn't your fault!"
+            },
+            "functions": [
+              "advice"
+            ],
+            "model": {
+              "text": "The first thing is to say hello. It sounds silly, but in France, if you go into a small shop and you just ask for something, people might think you're rude. You should say \"bonjour\" first, and then ask. It took my English friend about a week to understand why nobody smiled at her! And if you're invited for dinner, you could bring flowers or something for dessert. You don't have to arrive exactly on time either. In fact, you'd better not be early, because your host will still be cooking! What about here? Is there anything that I should be careful about?",
+              "notes": [
+                "A clear order: in a shop first, then at someone's home.",
+                "Different kinds of advice: \"you should\", \"you could\", \"you don't have to\", \"you'd better not\".",
+                "A small true-to-life story explains why the rule matters."
+              ]
+            }
+          },
+          {
+            "id": "customs-4",
+            "ask": {
+              "id": "customs-4-ask",
+              "text": "Some people feel that traditional celebrations are now mostly about buying things. Do you agree?"
+            },
+            "followUps": [
+              {
+                "id": "customs-4-follow-1",
+                "text": "What could people do to avoid that?"
+              },
+              {
+                "id": "customs-4-follow-2",
+                "text": "Do you like getting presents yourself?"
+              }
+            ],
+            "back": {
+              "id": "customs-4-back",
+              "text": "I agree to some extent. In my family we stopped buying presents for the adults, and nobody misses them."
+            },
+            "functions": [
+              "agree",
+              "elicit"
+            ],
+            "model": {
+              "text": "To be honest, yes, I do. In my town, the Christmas things are in the shops before the end of October! My children start their lists, and by December everyone's stressed. But I don't think it's all lost. Last year, in my family, each of us was given one name, and we had to make something for that person. My brother made me a lamp. It's horrible, and I love it! So I agree that shops push us to spend, but nobody forces us to follow. If more families tried something like that, it would be a nicer month. Do you think I'm being too optimistic?",
+              "notes": [
+                "It agrees, then says where the idea stops being true.",
+                "\"Each of us was given one name\" is a natural simple passive.",
+                "Reactions and humour keep it like a conversation, not an essay."
+              ]
+            }
+          },
+          {
+            "id": "customs-5",
+            "ask": {
+              "id": "customs-5-ask",
+              "text": "If you moved to another country for good, which customs would you take with you?"
+            },
+            "followUps": [
+              {
+                "id": "customs-5-follow-1",
+                "text": "Are there any that you'd be happy to leave behind?"
+              },
+              {
+                "id": "customs-5-follow-2",
+                "text": "How would you explain them to your new neighbours?"
+              }
+            ],
+            "back": {
+              "id": "customs-5-back",
+              "text": "I'd probably still make tea every time someone had bad news. I don't think I could stop."
+            },
+            "functions": [
+              "possible",
+              "elicit"
+            ],
+            "model": {
+              "text": "Well, I've already done that, in a way, because I grew up in Senegal. There, when we eat together, there's often one big dish in the middle and everybody shares it. If I lived on the other side of the world, I'd still do that with my friends. It changes the conversation, because you're really close to each other. There are other things that I might lose, though, like visiting people without calling first. Here, I'd be afraid to disturb them! I think you should keep what makes you happy and adapt the rest. Which one would you keep, if you left?",
+              "notes": [
+                "Second conditional used for a real choice: \"If I lived..., I'd still do that\".",
+                "It explains the custom simply, then says why it matters.",
+                "\"I might lose\" and \"I'd be afraid\" add some doubt."
+              ]
+            }
+          },
+          {
+            "id": "customs-6",
+            "ask": {
+              "id": "customs-6-ask",
+              "text": "How do you think family celebrations might change over the next twenty years?"
+            },
+            "followUps": [
+              {
+                "id": "customs-6-follow-1",
+                "text": "Would that be a good thing, in your opinion?"
+              },
+              {
+                "id": "customs-6-follow-2",
+                "text": "What would you do to keep the family together?"
+              }
+            ],
+            "back": {
+              "id": "customs-6-back",
+              "text": "I expect there'll be more video calls, but I hope there'll still be too much food on the table."
+            },
+            "functions": [
+              "possible",
+              "suggest"
+            ],
+            "model": {
+              "text": "Hmm, I'm not sure, it's hard to say. I suppose families will be more spread out, so some people might join by video. We already do that with my aunt in Canada. She has her breakfast while we're having our cake! Weddings may get smaller too, because they're so expensive. My cousin only invited twenty people, and honestly it was the nicest wedding I've been to. But I don't think technology will replace everything. You can't share a meal through a screen. If it were up to me, we'd all choose one weekend a year and nobody would be allowed to miss it!",
+              "notes": [
+                "Many ways to say you aren't sure: \"it's hard to say\", \"I suppose\", \"might\", \"may\".",
+                "Each idea about the future starts from something that happens now.",
+                "\"If it were up to me, we'd all choose\" is a second conditional and a suggestion."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "places",
+        "title": "Village and city life",
+        "words": [
+          {
+            "word": "the outskirts",
+            "meaning": "the area at the edge of a town"
+          },
+          {
+            "word": "a suburb",
+            "meaning": "an area outside the centre where many people live"
+          },
+          {
+            "word": "a neighbourhood",
+            "meaning": "the part of a town around your home"
+          },
+          {
+            "word": "rush hour",
+            "meaning": "the time when everyone travels to or from work"
+          },
+          {
+            "word": "crowded",
+            "meaning": "with too many people"
+          },
+          {
+            "word": "peaceful",
+            "meaning": "quiet and calm"
+          },
+          {
+            "word": "public transport",
+            "meaning": "buses, trains, trams and so on"
+          },
+          {
+            "word": "rent",
+            "meaning": "the money you pay every month to live somewhere"
+          },
+          {
+            "word": "local facilities",
+            "meaning": "useful places nearby, such as a library or a pool"
+          },
+          {
+            "word": "to get around",
+            "meaning": "to travel from one place to another in an area"
+          },
+          {
+            "word": "to settle down",
+            "meaning": "to start living in one place for a long time"
+          },
+          {
+            "word": "in the middle of nowhere",
+            "meaning": "a long way from any town"
+          }
+        ],
+        "questions": [
+          {
+            "id": "places-1",
+            "ask": {
+              "id": "places-1-ask",
+              "text": "What are the good and bad points of the place where you live now?"
+            },
+            "followUps": [
+              {
+                "id": "places-1-follow-1",
+                "text": "What would you miss most if you moved away?"
+              },
+              {
+                "id": "places-1-follow-2",
+                "text": "Who would you recommend it to?"
+              }
+            ],
+            "back": {
+              "id": "places-1-back",
+              "text": "I live near a main road, so it's noisy, but I can walk to the cinema. I think that's a fair exchange."
+            },
+            "functions": [
+              "advice",
+              "elicit"
+            ],
+            "model": {
+              "text": "So, I live in a flat on the outskirts of Lyon, on the sixth floor. The main advantage is the transport. There's a metro station five minutes away, so I don't need a car. And there's a market on Saturdays, where I know nearly everyone. The disadvantage is the noise. In summer, if you open the windows, you can hear everybody's television! It gets very hot too. If I had a bit more money, I'd look for something with a balcony. But I'd stay in the same area, because it feels like home now. Do you live near the centre yourself?",
+              "notes": [
+                "It gives two advantages and two disadvantages, each with a detail.",
+                "\"Where I know nearly everyone\" adds information without a new sentence.",
+                "The second conditional keeps it simple: \"If I had..., I'd look for...\""
+              ]
+            }
+          },
+          {
+            "id": "places-2",
+            "ask": {
+              "id": "places-2-ask",
+              "text": "How has the place where you grew up changed since you were a child?"
+            },
+            "followUps": [
+              {
+                "id": "places-2-follow-1",
+                "text": "Do you still go back there?"
+              },
+              {
+                "id": "places-2-follow-2",
+                "text": "Which of those changes do you like?"
+              }
+            ],
+            "back": {
+              "id": "places-2-back",
+              "text": "My village used to have a tiny post office. It's a café now, and a rather good one, I have to say."
+            },
+            "functions": [
+              "past"
+            ],
+            "model": {
+              "text": "Oh, it's completely different! I grew up in a village where there used to be two bakeries, a butcher's and a little school. We used to play football in the road, because there was a car about every half hour. Now the school's been closed, due to a lack of children, I think, and there's only one bakery left. But it isn't all bad. New houses were built near the river, and some young families have moved in. There's even a cinema evening in the village hall once a month. When I go back, I feel a bit like a tourist, though. Is it the same for you?",
+              "notes": [
+                "\"Used to\" for a state, \"there used to be\", and for a habit, \"we used to play\".",
+                "\"Due to\" is followed by a noun: \"due to a lack of children\".",
+                "It balances the sad changes with the good ones."
+              ]
+            }
+          },
+          {
+            "id": "places-3",
+            "ask": {
+              "id": "places-3-ask",
+              "text": "If money weren't a problem, would you live in a village or in a big city?"
+            },
+            "followUps": [
+              {
+                "id": "places-3-follow-1",
+                "text": "Would you feel the same way at a different age?"
+              },
+              {
+                "id": "places-3-follow-2",
+                "text": "What would an ordinary day be like there?"
+              }
+            ],
+            "back": {
+              "id": "places-3-back",
+              "text": "I'd have a small house in a village, as long as there was a train. I'd get restless after three quiet days."
+            },
+            "functions": [
+              "possible",
+              "elicit"
+            ],
+            "model": {
+              "text": "Can I say both? No? OK, then I'd choose a village, but not one in the middle of nowhere. I'd want a doctor, a bakery and a train station. I work on a computer, so I could do my job anywhere, really. What I'd love is a garden, and the silence at night. I live above a restaurant at the moment, so I dream about silence! The thing is, I might feel lonely in winter. I don't know if I'd make friends easily, because everybody already knows each other. So perhaps I'd rent a place for a year before I bought one. Would you ever leave the city?",
+              "notes": [
+                "A little joke at the start gives time to think.",
+                "It stays in the second conditional all the way: \"I'd choose\", \"I'd want\", \"I'd love\".",
+                "It gives the risk as well: \"I might feel lonely in winter.\""
+              ]
+            }
+          },
+          {
+            "id": "places-4",
+            "ask": {
+              "id": "places-4-ask",
+              "text": "A lot of young people leave small villages. What could be done to keep them there?"
+            },
+            "followUps": [
+              {
+                "id": "places-4-follow-1",
+                "text": "Which of those ideas would you try first?"
+              },
+              {
+                "id": "places-4-follow-2",
+                "text": "Is it always a bad thing if they leave?"
+              }
+            ],
+            "back": {
+              "id": "places-4-back",
+              "text": "Better buses would be my first idea. It's hard to be eighteen and need a lift everywhere."
+            },
+            "functions": [
+              "suggest",
+              "possible"
+            ],
+            "model": {
+              "text": "Well, I left mine at eighteen, so I know the reasons! There was no work and nothing to do in the evening. I think the most important thing is jobs, and good internet could help with that, because some people can work from home. Buses are important too. Without a bus, you depend on your parents for everything. And why not give young people a place that they can run themselves, like an old barn where they could organise concerts? It wouldn't solve everything. Some of them would leave anyway, and that's normal. But they might come back later, when they have children. I'm thinking about it myself!",
+              "notes": [
+                "Suggestions in several forms: \"could help\", \"Why not give\", \"a place that they can run themselves\".",
+                "It accepts a limit: \"It wouldn't solve everything.\"",
+                "The speaker's own life opens and closes the answer."
+              ]
+            }
+          },
+          {
+            "id": "places-5",
+            "ask": {
+              "id": "places-5-ask",
+              "text": "People often say that we don't know our neighbours any more. Is that true, in your experience?"
+            },
+            "followUps": [
+              {
+                "id": "places-5-follow-1",
+                "text": "How could people meet their neighbours more easily?"
+              },
+              {
+                "id": "places-5-follow-2",
+                "text": "Can neighbours be too friendly?"
+              }
+            ],
+            "back": {
+              "id": "places-5-back",
+              "text": "It isn't true in my street. We've got a group chat, and it's mostly about lost cats."
+            },
+            "functions": [
+              "agree",
+              "past"
+            ],
+            "model": {
+              "text": "I don't really agree, no. I've lived in three big cities, and I've always known at least a few of my neighbours. In my building, there's an old man who takes in everybody's parcels. He used to be a tailor, and he repaired my coat once and wouldn't take any money! But it's true that you have to make an effort. In my parents' village, people used to walk in without knocking. In a city, you should say hello first, or bring a cake when you move in. If nobody does anything, you could live there for ten years and never talk. How do you get on with yours?",
+              "notes": [
+                "It disagrees politely and gives a person as proof.",
+                "It then accepts part of the idea: \"But it's true that you have to make an effort.\"",
+                "\"How do you get on with yours?\" is natural and avoids repeating \"neighbours\"."
+              ]
+            }
+          },
+          {
+            "id": "places-6",
+            "ask": {
+              "id": "places-6-ask",
+              "text": "What do you think life in big cities will be like when today's children are adults?"
+            },
+            "followUps": [
+              {
+                "id": "places-6-follow-1",
+                "text": "Does that make you feel hopeful or worried?"
+              },
+              {
+                "id": "places-6-follow-2",
+                "text": "What would you like to see in your own town?"
+              }
+            ],
+            "back": {
+              "id": "places-6-back",
+              "text": "I'd like to think there'll be more trees and fewer cars. I'm fairly hopeful, most of the time."
+            },
+            "functions": [
+              "possible",
+              "suggest"
+            ],
+            "model": {
+              "text": "That's difficult to imagine, but I hope they'll be greener. Summers are getting hotter, so cities may have to plant a lot more trees, just to give some shade. There might be fewer cars too. Where I live, one street by the school has been closed to traffic, and now children play there after class. I didn't believe in it at first, but it works! What worries me is the rent. If prices keep going up, nurses and cleaners might not be able to live near their work. I don't know what the answer is. Maybe more flats could be built above shops and offices. What do you think?",
+              "notes": [
+                "It separates hope, \"I hope they'll be\", from doubt, \"may\", \"might\".",
+                "One local example supports the big idea.",
+                "\"I don't know what the answer is\" is fine, because an idea follows."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "produce",
+        "title": "National and local produce and products",
+        "words": [
+          {
+            "word": "produce",
+            "meaning": "food that is grown or made on a farm (say PROD-yooss, stress at the start)"
+          },
+          {
+            "word": "a speciality",
+            "meaning": "a food or product that a place is known for"
+          },
+          {
+            "word": "handmade",
+            "meaning": "made by a person, not a machine"
+          },
+          {
+            "word": "home-grown",
+            "meaning": "grown in your own garden or country"
+          },
+          {
+            "word": "in season",
+            "meaning": "ready to eat at this time of year"
+          },
+          {
+            "word": "to import",
+            "meaning": "to bring goods in from another country"
+          },
+          {
+            "word": "a stall",
+            "meaning": "a table where things are sold at a market"
+          },
+          {
+            "word": "a craft",
+            "meaning": "a job or hobby where you make things by hand"
+          },
+          {
+            "word": "good value",
+            "meaning": "worth the money you pay"
+          },
+          {
+            "word": "a label",
+            "meaning": "the piece of paper or cloth that tells you about a product"
+          },
+          {
+            "word": "ripe",
+            "meaning": "ready to eat, for fruit"
+          },
+          {
+            "word": "to be made of",
+            "meaning": "used for the material: \"It's made of wood\""
+          }
+        ],
+        "questions": [
+          {
+            "id": "produce-1",
+            "ask": {
+              "id": "produce-1-ask",
+              "text": "What food or product is your part of the country known for?"
+            },
+            "followUps": [
+              {
+                "id": "produce-1-follow-1",
+                "text": "How is it made?"
+              },
+              {
+                "id": "produce-1-follow-2",
+                "text": "Do local people really use it, or is it more for tourists?"
+              }
+            ],
+            "back": {
+              "id": "produce-1-back",
+              "text": "Where I grew up, everybody made apple cake, and everybody thought their own was the best. My grandmother's was, of course."
+            },
+            "functions": [
+              "elicit"
+            ],
+            "model": {
+              "text": "I come from Brittany, in the west of France, and we're known for our salted butter. We put it on everything! It's used in a cake called kouign-amann, which is made of bread dough, butter and sugar. I know, it isn't very healthy, but it's delicious when it's still warm. And no, it isn't just for tourists. My mum still buys one when we all come home. When I moved to another region, I couldn't believe that people used butter without salt! I used to bring some back in my suitcase. Have you ever tried it, or something like it?",
+              "notes": [
+                "It says where the place is, for someone who may not know it.",
+                "\"Which is made of\" gives a clear description in one go.",
+                "The suitcase detail makes it a story, not a guidebook."
+              ]
+            }
+          },
+          {
+            "id": "produce-2",
+            "ask": {
+              "id": "produce-2-ask",
+              "text": "Is it worth paying more for things that are made locally?"
+            },
+            "followUps": [
+              {
+                "id": "produce-2-follow-1",
+                "text": "Are there things you'd never pay more for?"
+              },
+              {
+                "id": "produce-2-follow-2",
+                "text": "How can you be sure where something was made?"
+              }
+            ],
+            "back": {
+              "id": "produce-2-back",
+              "text": "For food, I think so, when I can. For a phone charger, I'm afraid I just buy the cheap one."
+            },
+            "functions": [
+              "agree",
+              "advice"
+            ],
+            "model": {
+              "text": "It depends. For vegetables, I'd say yes. I buy mine from a farmer who comes to our market, and they last much longer than the ones from the supermarket. So in the end, I throw less away. For clothes, um, it's more complicated. I'd love to buy a jumper that was made near here, but it can cost far more, and I've got two children who grow very fast! So I don't agree with people who say that everyone should buy local. Not everybody can afford it. But if you buy one good thing instead of three cheap ones, it might be possible. Do you look at the label?",
+              "notes": [
+                "\"It depends\" is only a start. Two clear cases follow.",
+                "It disagrees with an idea politely and gives the reason.",
+                "Relative clauses pack in detail: \"a farmer who comes to our market\"."
+              ]
+            }
+          },
+          {
+            "id": "produce-3",
+            "ask": {
+              "id": "produce-3-ask",
+              "text": "What would you suggest that a visitor should take home from your country as a present?"
+            },
+            "followUps": [
+              {
+                "id": "produce-3-follow-1",
+                "text": "Where's the best place to buy it?"
+              },
+              {
+                "id": "produce-3-follow-2",
+                "text": "Is there anything they should avoid buying?"
+              }
+            ],
+            "back": {
+              "id": "produce-3-back",
+              "text": "I'd say a good wool scarf. It lasts for years, and it doesn't break in your suitcase."
+            },
+            "functions": [
+              "suggest",
+              "advice"
+            ],
+            "model": {
+              "text": "For Belgium, everybody says chocolate, and they're right! But you'd better not buy it at the airport, because it's more expensive and you don't have much choice. I'd go to a small shop where it's made in the back, and you can often taste one first. If you're travelling in summer, though, it might melt, so you could take comic books instead. We've got a long tradition of comics, and you can find some in English. I gave one to my colleague's son, and he read it three times. Actually, who's the present for? That makes a big difference, doesn't it?",
+              "notes": [
+                "It answers the obvious idea quickly, then offers a second one.",
+                "\"You'd better not buy\" and \"you could take\" are two strengths of advice.",
+                "It asks a useful question back instead of a general one."
+              ]
+            }
+          },
+          {
+            "id": "produce-4",
+            "ask": {
+              "id": "produce-4-ask",
+              "text": "How is the way you shop different from the way your parents used to shop?"
+            },
+            "followUps": [
+              {
+                "id": "produce-4-follow-1",
+                "text": "Which way do you prefer?"
+              },
+              {
+                "id": "produce-4-follow-2",
+                "text": "What do you never buy online?"
+              }
+            ],
+            "back": {
+              "id": "produce-4-back",
+              "text": "My mother had a list and never bought anything else. I go in for milk and come out with a plant."
+            },
+            "functions": [
+              "past"
+            ],
+            "model": {
+              "text": "Oh, it's very different. My parents used to do one big shop on Saturday mornings, and it took hours, because my father had to compare every price! I used to hide in the book section. Vegetables came from my grandfather's garden, so we never bought any in summer. I live alone, so I buy a little every two or three days, and I order heavy things online because I've got no lift. It's practical, but I think I spend more than they did. They only bought what was on the list. I ought to do the same, really! What about you, are you organised?",
+              "notes": [
+                "The past habits are varied: \"used to do\", \"came from\", \"never bought\".",
+                "It compares both ways and judges itself with a smile.",
+                "Reasons are given with \"because\" and \"so\" all through."
+              ]
+            }
+          },
+          {
+            "id": "produce-5",
+            "ask": {
+              "id": "produce-5-ask",
+              "text": "Small producers often say they can't compete with supermarkets. How could they be helped?"
+            },
+            "followUps": [
+              {
+                "id": "produce-5-follow-1",
+                "text": "Do you think customers would really change their habits?"
+              },
+              {
+                "id": "produce-5-follow-2",
+                "text": "Should supermarkets do more themselves?"
+              }
+            ],
+            "back": {
+              "id": "produce-5-back",
+              "text": "I'd like to see more of their food in schools. Children might even eat their vegetables."
+            },
+            "functions": [
+              "suggest",
+              "agree"
+            ],
+            "model": {
+              "text": "I think the problem is mostly time. People like small producers, but the market's on Tuesday morning, when everybody's working! So one idea would be to have it in the evening, near the station. Where I live, a group of farmers have opened a shop together, and each of them works there one day a week. It's a great system, because they keep more of the money. The town could also buy local food for school lunches. I don't think supermarkets are the enemy, though. I go there too, and they could easily give more space to local things. Would you go to an evening market, if there was one?",
+              "notes": [
+                "It starts from the cause, then makes suggestions that fit it.",
+                "\"One idea would be to...\" and \"could also\" avoid repeating \"should\".",
+                "It stays fair: \"I don't think supermarkets are the enemy, though.\""
+              ]
+            }
+          },
+          {
+            "id": "produce-6",
+            "ask": {
+              "id": "produce-6-ask",
+              "text": "If you opened a little shop selling things from your country, what would you sell?"
+            },
+            "followUps": [
+              {
+                "id": "produce-6-follow-1",
+                "text": "What would make your shop different from the others?"
+              },
+              {
+                "id": "produce-6-follow-2",
+                "text": "Who do you think your customers would be?"
+              }
+            ],
+            "back": {
+              "id": "produce-6-back",
+              "text": "I'd sell teapots, I think. All different, and none of them perfect."
+            },
+            "functions": [
+              "possible",
+              "elicit"
+            ],
+            "model": {
+              "text": "That's fun! I'd sell soap, because I come from near Marseille and there's a traditional soap there which is made with vegetable oil. It's just a big cube, not very pretty, but my grandmother used to wash everything with it, even the floor. I'd have one wall of soap and one wall of olive oil, and people could try things before they bought them. I'm not sure I'd make much money! I might have to sell online as well. But if I could talk to customers all day, I'd be happy. My shop would probably be very slow. Would you come in, or would you walk past?",
+              "notes": [
+                "The whole answer plays with one idea: \"I'd sell\", \"I'd have\", \"people could try\".",
+                "Uncertainty sounds natural: \"I'm not sure I'd make much money!\"",
+                "The last question is light, but it is a real invitation to speak."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "memories",
+        "title": "Early memories",
+        "words": [
+          {
+            "word": "childhood",
+            "meaning": "the time when you are a child"
+          },
+          {
+            "word": "to remind someone of",
+            "meaning": "to make someone think of something: \"It reminds me of home\""
+          },
+          {
+            "word": "a toy",
+            "meaning": "something a child plays with"
+          },
+          {
+            "word": "to look after",
+            "meaning": "to take care of"
+          },
+          {
+            "word": "to be told off",
+            "meaning": "to hear angry words from an adult because you did something wrong"
+          },
+          {
+            "word": "to get into trouble",
+            "meaning": "to be in a situation where someone is angry with you"
+          },
+          {
+            "word": "to share a room",
+            "meaning": "to sleep in the same room as someone"
+          },
+          {
+            "word": "strict",
+            "meaning": "with a lot of rules"
+          },
+          {
+            "word": "a nickname",
+            "meaning": "a funny or friendly name, not your real one"
+          },
+          {
+            "word": "to miss",
+            "meaning": "to feel sad because someone or something isn't there"
+          },
+          {
+            "word": "to grow up",
+            "meaning": "to become an adult"
+          },
+          {
+            "word": "vague",
+            "meaning": "not clear"
+          }
+        ],
+        "questions": [
+          {
+            "id": "memories-1",
+            "ask": {
+              "id": "memories-1-ask",
+              "text": "What's the earliest thing you can remember?"
+            },
+            "followUps": [
+              {
+                "id": "memories-1-follow-1",
+                "text": "How old do you think you were?"
+              },
+              {
+                "id": "memories-1-follow-2",
+                "text": "Do you remember it yourself, or have you been told about it?"
+              }
+            ],
+            "back": {
+              "id": "memories-1-back",
+              "text": "I remember a yellow raincoat, and being very proud of it. I was at nursery school, I think."
+            },
+            "functions": [
+              "possible",
+              "past"
+            ],
+            "model": {
+              "text": "I think it's a blue door. I must have been about three, because we moved soon after that. I remember standing in front of it, and I couldn't reach the handle, so I just waited. I'm not sure what happened next! My mother says it was the door of the woman who used to look after me while my parents were working. I can remember the smell too, a mix of coffee and floor polish. If I smelt that today, I think I'd be three years old again. It's funny, isn't it? It isn't an important moment at all. Is yours clear, or is it a bit vague as well?",
+              "notes": [
+                "One small picture is enough. It doesn't need a big event.",
+                "Doubt is part of the answer: \"I think\", \"I must have been\", \"I'm not sure\".",
+                "\"The woman who used to look after me\" joins a relative clause and a past habit."
+              ]
+            }
+          },
+          {
+            "id": "memories-2",
+            "ask": {
+              "id": "memories-2-ask",
+              "text": "What did you use to do at weekends when you were small?"
+            },
+            "followUps": [
+              {
+                "id": "memories-2-follow-1",
+                "text": "Who did you use to spend them with?"
+              },
+              {
+                "id": "memories-2-follow-2",
+                "text": "Would children today enjoy that?"
+              }
+            ],
+            "back": {
+              "id": "memories-2-back",
+              "text": "We used to build dams in the stream behind the house. We came home soaked every single time."
+            },
+            "functions": [
+              "past",
+              "elicit"
+            ],
+            "model": {
+              "text": "Weekends, let me see. On Saturdays I used to go to my dad's workshop. He repaired washing machines, and I was given all the old screws and buttons to play with. I built robots which didn't do anything! And on Sundays there were six of us in the car, going to see my aunt, and we used to fight about who sat by the window. We never went anywhere special, I suppose because of the money, but I didn't notice at the time. I'd love to show my own kids that workshop, but it's a gym now. Did you use to go out a lot, or stay at home?",
+              "notes": [
+                "\"Did you use to...?\" in the question, \"I used to...\" in the answer.",
+                "\"Because of the money\" is short and natural before a noun.",
+                "It compares then and now in one sentence: \"but it's a gym now\"."
+              ]
+            }
+          },
+          {
+            "id": "memories-3",
+            "ask": {
+              "id": "memories-3-ask",
+              "text": "Tell me about someone you remember well from when you were little, apart from your parents."
+            },
+            "followUps": [
+              {
+                "id": "memories-3-follow-1",
+                "text": "What did you learn from that person?"
+              },
+              {
+                "id": "memories-3-follow-2",
+                "text": "What would you say to them if you met them today?"
+              }
+            ],
+            "back": {
+              "id": "memories-3-back",
+              "text": "There was a bus driver who used to sing in the mornings. I still know some of the songs."
+            },
+            "functions": [
+              "past"
+            ],
+            "model": {
+              "text": "I'd like to talk about Mrs Diallo, who lived on the floor below us. She wasn't family, but we called her Auntie. When my mum worked late, I used to do my homework at her kitchen table, and she'd be cooking with the radio on. She was quite strict! You had to finish everything on your plate and say thank you properly. But she never made me feel that I was in the way. She taught me to play cards, and she cheated, by the way. If I saw her again, I'd tell her that I still play. Was there anyone like that in your life?",
+              "notes": [
+                "It introduces the person clearly with \"who lived on the floor below us\".",
+                "Little details, the radio and the cards, do more than long adjectives.",
+                "\"If I saw her again, I'd tell her\" brings in the second conditional."
+              ]
+            }
+          },
+          {
+            "id": "memories-4",
+            "ask": {
+              "id": "memories-4-ask",
+              "text": "Do you think we can trust our earliest memories?"
+            },
+            "followUps": [
+              {
+                "id": "memories-4-follow-1",
+                "text": "Have you ever disagreed with your family about a memory?"
+              },
+              {
+                "id": "memories-4-follow-2",
+                "text": "Do photos help us remember, or do they change what we remember?"
+              }
+            ],
+            "back": {
+              "id": "memories-4-back",
+              "text": "Not completely. My brother and I both remember being stung by the same wasp!"
+            },
+            "functions": [
+              "possible",
+              "agree"
+            ],
+            "model": {
+              "text": "Not always, no. I used to tell everybody about the day I fell into a fountain when I was four. I could describe the water and my red shoes. Then, one Christmas, my sister said, \"That wasn't you, that was me!\" And there was a photo, and she was right. So I may have heard the story so often that I made it mine. I think that happens a lot. But I'm not sure it matters very much, unless it's something serious. It's still part of our family. Perhaps the feeling's true, even if the facts are wrong. Has that ever happened to you?",
+              "notes": [
+                "One story answers the question better than a theory.",
+                "\"I may have heard the story so often\" is a careful way to explain something.",
+                "It gives an opinion at the end, softened with \"perhaps\"."
+              ]
+            }
+          },
+          {
+            "id": "memories-5",
+            "ask": {
+              "id": "memories-5-ask",
+              "text": "Some people think childhood was better before mobile phones. Do you agree with them?"
+            },
+            "followUps": [
+              {
+                "id": "memories-5-follow-1",
+                "text": "At what age should a child have a phone, in your view?"
+              },
+              {
+                "id": "memories-5-follow-2",
+                "text": "What would you have used a phone for as a child?"
+              }
+            ],
+            "back": {
+              "id": "memories-5-back",
+              "text": "I'm glad nobody filmed me at fourteen, I'll say that. But I'd have loved a phone on long car journeys."
+            },
+            "functions": [
+              "agree",
+              "advice"
+            ],
+            "model": {
+              "text": "Yes and no. I grew up without one, and I think we had more freedom, in a way. We used to disappear for the whole afternoon, and our parents just waited until dinner. On the other hand, my cousin lived far away, and I only spoke to her twice a year. If we'd been able to send messages, that would've been great! So I don't agree that everything was better. We forget the boring parts. For me, the problem isn't the phone, it's the number of hours. Parents should set some rules, and they should follow them too. I'm not very good at that myself! What do you think?",
+              "notes": [
+                "\"Yes and no\" works because both sides are explained.",
+                "It looks at the past honestly: \"We forget the boring parts.\"",
+                "Advice with \"should\", and a little self-criticism to keep it friendly."
+              ]
+            }
+          },
+          {
+            "id": "memories-6",
+            "ask": {
+              "id": "memories-6-ask",
+              "text": "What can families do to keep their memories alive?"
+            },
+            "followUps": [
+              {
+                "id": "memories-6-follow-1",
+                "text": "Is it better to write things down or to talk about them?"
+              },
+              {
+                "id": "memories-6-follow-2",
+                "text": "What would you like your family to remember about you?"
+              }
+            ],
+            "back": {
+              "id": "memories-6-back",
+              "text": "We label our photos now. We've got a whole box of people that nobody recognises any more."
+            },
+            "functions": [
+              "suggest",
+              "advice"
+            ],
+            "model": {
+              "text": "I think the best thing is to ask questions while you still can. I didn't ask my grandfather enough, and I regret it. So now, when we visit my grandmother, I record her on my phone, if she agrees, of course. She tells the same stories, but there's always a new detail. You could also cook old recipes together, because people talk more easily when their hands are busy. And photos should be printed, in my opinion. Mine are all on an old computer, and I might lose them. I really ought to do something about that! Does your family have someone who keeps everything?",
+              "notes": [
+                "The first idea has a reason behind it: \"I didn't ask..., and I regret it.\"",
+                "Suggestions: \"You could also\", \"should be printed\", \"I really ought to\".",
+                "It uses a passive with a modal without sounding formal."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "pollution",
+        "title": "Pollution and recycling",
+        "words": [
+          {
+            "word": "rubbish",
+            "meaning": "things you throw away"
+          },
+          {
+            "word": "a bin",
+            "meaning": "where you put your rubbish"
+          },
+          {
+            "word": "to sort",
+            "meaning": "to put things into groups, for example paper and glass"
+          },
+          {
+            "word": "packaging",
+            "meaning": "the box, paper or plastic around a product"
+          },
+          {
+            "word": "litter",
+            "meaning": "rubbish left on the ground"
+          },
+          {
+            "word": "single-use",
+            "meaning": "made to be used once and thrown away"
+          },
+          {
+            "word": "to waste",
+            "meaning": "to use more than you need, or throw away something useful"
+          },
+          {
+            "word": "fumes",
+            "meaning": "dirty gas from cars or factories, with a strong smell"
+          },
+          {
+            "word": "to reduce",
+            "meaning": "to make smaller or less"
+          },
+          {
+            "word": "second-hand",
+            "meaning": "not new; used by someone before you"
+          },
+          {
+            "word": "harmful",
+            "meaning": "that hurts people, animals or nature"
+          },
+          {
+            "word": "to ban",
+            "meaning": "to say officially that something is not allowed"
+          }
+        ],
+        "questions": [
+          {
+            "id": "pollution-1",
+            "ask": {
+              "id": "pollution-1-ask",
+              "text": "How does recycling work where you live?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-1-follow-1",
+                "text": "Is there anything you find confusing about it?"
+              },
+              {
+                "id": "pollution-1-follow-2",
+                "text": "Do your neighbours take it seriously?"
+              }
+            ],
+            "back": {
+              "id": "pollution-1-back",
+              "text": "I've got three bins and a small box, and I still have to check the calendar every week."
+            },
+            "functions": [
+              "elicit",
+              "advice"
+            ],
+            "model": {
+              "text": "In my building, there are three bins downstairs. The yellow one's for packaging and paper, one's for glass, and the last one's for everything else. It's easy, but you need space in your kitchen, and mine's tiny! I've got bags hanging everywhere. Food waste is collected as well now, in a small brown box, and that one smells a bit in summer. The problem is that some people don't sort anything. I think they just don't know the rules. A simple poster with pictures could help, because not everybody reads French well. Is it complicated where you live? I've heard that the rules change from one town to another.",
+              "notes": [
+                "Clear and practical: it goes from bin to bin.",
+                "Passive for a system: \"Food waste is collected\".",
+                "It moves from a problem to a cause, then to a suggestion with \"could\"."
+              ]
+            }
+          },
+          {
+            "id": "pollution-2",
+            "ask": {
+              "id": "pollution-2-ask",
+              "text": "What kind of pollution bothers you most in your area?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-2-follow-1",
+                "text": "Has it got better or worse?"
+              },
+              {
+                "id": "pollution-2-follow-2",
+                "text": "Who do you think should deal with it?"
+              }
+            ],
+            "back": {
+              "id": "pollution-2-back",
+              "text": "For me it's noise. There's a road near my window, and I notice it most when it stops."
+            },
+            "functions": [
+              "possible",
+              "elicit"
+            ],
+            "model": {
+              "text": "For me, it's the air, definitely. I live near a big road, and when I clean my windows, the cloth's black. My little boy coughs a lot in winter. It might be due to the traffic, but the doctor isn't sure, so I don't want to say that it is. There's noise as well, but you get used to that. What annoys me is the cars that wait outside the school with the engine on. It isn't necessary! A sign was put up last year, and it's helped a little. If I could, I'd move closer to a park. Do you have the same kind of problem here?",
+              "notes": [
+                "It chooses one kind and shows it with a picture: the black cloth.",
+                "\"It might be due to\" is careful. It doesn't claim something unproved.",
+                "\"Get used to\" (become familiar with) is different from \"used to\" (past habit)."
+              ]
+            }
+          },
+          {
+            "id": "pollution-3",
+            "ask": {
+              "id": "pollution-3-ask",
+              "text": "Whose job is it to reduce waste: ordinary people, companies or the government?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-3-follow-1",
+                "text": "Which of those has the most power, do you think?"
+              },
+              {
+                "id": "pollution-3-follow-2",
+                "text": "What would you say to someone who does nothing?"
+              }
+            ],
+            "back": {
+              "id": "pollution-3-back",
+              "text": "I'd start with the companies. I can't choose less packaging if there isn't any less packaging to choose."
+            },
+            "functions": [
+              "agree",
+              "elicit"
+            ],
+            "model": {
+              "text": "I'd say everybody's, but not in the same way. I can sort my rubbish, but I didn't decide to put three cucumbers in plastic! So companies should do more, because they design the packaging. And the government can make rules. In France, plastic bags at supermarket tills were banned, and people complained for a few weeks, and then they just brought their own. So it can work. But I don't agree with people who say, \"My little effort's useless, so I won't do anything.\" If everyone thought that, nothing would change. That's my opinion, anyway. Do you think rules work better than advice?",
+              "notes": [
+                "It answers all three parts, one after the other.",
+                "A true example supports the point, with a passive: \"were banned\".",
+                "It quotes the other opinion, then disagrees with it."
+              ]
+            }
+          },
+          {
+            "id": "pollution-4",
+            "ask": {
+              "id": "pollution-4-ask",
+              "text": "Do you think people used to waste less in the past?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-4-follow-1",
+                "text": "What did your grandparents do that we don't do now?"
+              },
+              {
+                "id": "pollution-4-follow-2",
+                "text": "Was it because they cared about nature, do you think?"
+              }
+            ],
+            "back": {
+              "id": "pollution-4-back",
+              "text": "My grandmother washed out jam jars and used them for everything. There were buttons in most of them."
+            },
+            "functions": [
+              "past"
+            ],
+            "model": {
+              "text": "Yes, I'm pretty sure they did. My grandmother never threw anything away. Old shirts were cut up and used for cleaning, and she used to keep string in a drawer, tiny pieces! But I don't think she was worried about the planet. It was because of money, or because they'd known hard times. On the other hand, people used to burn all sorts of things in the garden, and nobody thought about the smoke. So it wasn't perfect. I think we could take the good habits and leave the others. I've started repairing my clothes, badly, but I'm learning. Did your family use to do that kind of thing?",
+              "notes": [
+                "Past habits in several forms: \"never threw\", \"were cut up\", \"used to keep\".",
+                "It explains the reason: \"It was because of money, or because they'd known hard times.\"",
+                "It questions the easy idea that the past was always better."
+              ]
+            }
+          },
+          {
+            "id": "pollution-5",
+            "ask": {
+              "id": "pollution-5-ask",
+              "text": "What advice would you give to a busy person who wants to throw less away?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-5-follow-1",
+                "text": "What's the easiest thing to start with?"
+              },
+              {
+                "id": "pollution-5-follow-2",
+                "text": "What have you tried that didn't work?"
+              }
+            ],
+            "back": {
+              "id": "pollution-5-back",
+              "text": "Look in the fridge before you go shopping. It sounds obvious, but it took me years."
+            },
+            "functions": [
+              "advice",
+              "suggest"
+            ],
+            "model": {
+              "text": "First of all, I'd tell them not to try to be perfect! I tried to do everything in one month, and I gave up. You should choose one thing, for example food, because that's what most people throw away without thinking. You could make a list before you shop, and cook soup on Sunday evening with what's left. It takes me half an hour, and I listen to the radio. Another idea is to always keep a bag in your coat. The advantage is that you save money as well. Do you do anything like that, or have you got a better trick?",
+              "notes": [
+                "It starts with encouragement, then gives small steps.",
+                "Four ways to give advice: \"I'd tell them not to\", \"You should\", \"You could\", \"Another idea is to\".",
+                "It gives an advantage that would interest a busy person."
+              ]
+            }
+          },
+          {
+            "id": "pollution-6",
+            "ask": {
+              "id": "pollution-6-ask",
+              "text": "How would you feel if cars were banned from your town centre?"
+            },
+            "followUps": [
+              {
+                "id": "pollution-6-follow-1",
+                "text": "Who would find it most difficult?"
+              },
+              {
+                "id": "pollution-6-follow-2",
+                "text": "What would the town have to organise first?"
+              }
+            ],
+            "back": {
+              "id": "pollution-6-back",
+              "text": "I'd be pleased, I think, but I'd worry about people who can't walk very far."
+            },
+            "functions": [
+              "possible",
+              "agree",
+              "advice"
+            ],
+            "model": {
+              "text": "Personally, I'd be delighted, because I go everywhere by bike. The centre would be quieter, and children could play outside. But I can see the disadvantages. My neighbour's a plumber, and he can't carry his tools on the bus! And some older people would be stuck at home. So if they did it here, they'd have to make some exceptions, and there should be more buses, especially in the evening. Shopkeepers might be against it too, because they'd be afraid of losing customers. I'm not sure they'd be right, but I understand why they'd worry. They could try it on Sundays first. Would you be for it or against it?",
+              "notes": [
+                "The second conditional carries the answer: \"if they did it here, they'd have to...\"",
+                "It thinks about different people: a plumber, older people, shopkeepers.",
+                "It ends with a practical suggestion: \"They could try it on Sundays first.\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "What about you?",
+        "use": "to give the question back after your answer"
+      },
+      {
+        "text": "I'd say that...",
+        "use": "to give an opinion in a soft way"
+      },
+      {
+        "text": "It depends. If..., but if...",
+        "use": "to give two answers for two situations"
+      },
+      {
+        "text": "I agree up to a point, but...",
+        "use": "to agree with only part of an idea"
+      },
+      {
+        "text": "I'm not sure I agree with that.",
+        "use": "to disagree politely"
+      },
+      {
+        "text": "When I was little, I used to...",
+        "use": "to talk about a past habit"
+      },
+      {
+        "text": "It might be because of...",
+        "use": "to give a possible reason, before a noun"
+      },
+      {
+        "text": "Another thing is that...",
+        "use": "to add a second point"
+      },
+      {
+        "text": "If I had the choice, I'd...",
+        "use": "to imagine a different situation"
+      },
+      {
+        "text": "How can I put it? It's a kind of...",
+        "use": "to explain a word you can't remember"
+      },
+      {
+        "text": "Sorry, do you mean...?",
+        "use": "to check that you understood the question"
+      },
+      {
+        "text": "That's true. I hadn't thought of that.",
+        "use": "to react to the examiner's idea"
+      }
+    ],
+    "checklist": [
+      "I gave a reason or an example with every answer.",
+      "I asked two or more questions back.",
+      "I showed interest in the examiner's answers (\"Oh, really?\", \"That's true\").",
+      "I said how sure I was at least once (\"maybe\", \"it might\", \"I'm not sure\").",
+      "I used \"would\" to imagine something: \"If I had more time, I would...\", not \"If I would have\".",
+      "I agreed or disagreed with an idea and said why.",
+      "I said the end of past verbs: \"worked\", \"played\", \"wanted\".",
+      "When I didn't understand or lost a word, I asked or explained it another way, in English."
+    ]
+  }
+}
