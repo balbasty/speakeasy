@@ -4,7 +4,7 @@ import { megabytes } from '../models.ts';
 import { Header, seconds, Share } from '../page.tsx';
 import { threads } from '../threads.ts';
 import { deleteModels, readStatus, sizeOf, speechIn, STATUS_PATH } from '../understand/models.ts';
-import { readable } from './clean.ts';
+import { describe } from '../errors.ts';
 import { Compare, nameOf } from './compare.tsx';
 import { Course } from './course.ts';
 import { COMPUTERS_ONLY, look, room } from './device.ts';
@@ -66,7 +66,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
   useEffect(() => onVoices(setVoices), []);
   useEffect(() => { void count(); void fetch(`./${STATUS_PATH}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(readStatus).catch(() => null).then(s => setSmall({ is: speechIn(s).includes('moonshine-base') ? 'off' : 'none' })); }, []);
 
-  const failed = (chat: Chat, step: Step, e: unknown) => { const text = readable(e); setProblem({ chat, text }); update(s => ({ ...s, failures: [...s.failures, { chat, step, problem: text }] })); };
+  const failed = (chat: Chat, step: Step, e: unknown) => { const text = describe(e); setProblem({ chat, text }); update(s => ({ ...s, failures: [...s.failures, { chat, step, problem: text }] })); };
   async function get(chat: Chat) {
     const { signal } = abort.current = new AbortController(), [size] = SOURCES[chat].check;
     let done = 0;
@@ -91,7 +91,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
   async function remove(chat: Chat) { await deleteWeights(SOURCES[chat], (await world()).store); await count(); setCleared(`${SOURCES[chat].name} has been deleted from this device.`); }
   async function getSmall() {
     setSmall({ is: 'loading', share: 0 });
-    try { const s = await loadSmall(share => setSmall(x => (x.is === 'loading' ? { is: 'loading', share } : x))); setSmall({ is: 'on', small: s }); } catch (e) { setSmall({ is: 'off', error: readable(e) }); }
+    try { const s = await loadSmall(share => setSmall(x => (x.is === 'loading' ? { is: 'loading', share } : x))); setSmall({ is: 'on', small: s }); } catch (e) { setSmall({ is: 'off', error: describe(e) }); }
   }
   async function clearAll() {
     await end(); await stopSmall(); // a worker that is still alive could save files again

@@ -33,7 +33,8 @@ function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, stri
 const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
   const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
   parts[`${name}.mjs`] = fromPackage(`onnxruntime-web/dist/${name}.mjs`);
-  return [kind, { mjs: `${name}.mjs`, ...cut(fromPackage(`onnxruntime-web/dist/${name}.wasm`), name) }];
+  // Browsers may keep the policy of a stored file when its content is the same, so a new policy means a new address.
+  return [kind, { mjs: `${name}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, ...cut(fromPackage(`onnxruntime-web/dist/${name}.wasm`), name) }];
 }));
 /** The engine of the large models, for the chat trial. `older` is for browsers that cannot pause WebAssembly, such as Safari 26. */
 const chatEngine = Object.fromEntries(Object.entries({ fast: 'litertlm_wasm_internal', plain: 'litertlm_wasm_compat_internal', older: 'litertlm_wasm_compat_asyncify_internal' }).map(([kind, name]) => {
@@ -89,11 +90,18 @@ function made(): string {
 }
 const builtMeta = /<meta name="built"[^>]*>/;
 
+/** Where the build put a module, so that public/look.js can ask for it before the app does. */
+function fileOf(bundle: Record<string, { type: string; fileName: string; facadeModuleId?: string | null }>, module: string): string {
+  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.facadeModuleId?.endsWith(module));
+  if (!found) throw new Error(`No file was made of ${module}`);
+  return found.fileName;
+}
+
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
 function offline(fake: boolean): Plugin {
   return {
     name: 'offline', apply: 'build',
-    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`) : html),
+    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
     generateBundle: {
       order: 'post',
       handler(_, bundle) {

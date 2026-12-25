@@ -16,7 +16,7 @@ let tried = 0;
 const step = async (name, run) => {
   if (only && !name.includes(only)) return;
   const t = Date.now(); tried++;
-  site.change = standIns;
+  site.edit = standIns;
   try { await run(); } catch (e) { for (const c of browser.contexts()) for (const p of c.pages()) console.error((await p.locator('main').innerText().catch(() => '')).slice(0, 1800)); console.error(`FAILED ${name}`, problems, outside); throw e; }
   assert.deepEqual(problems.splice(0), [], name); assert.deepEqual(outside.splice(0), [], name);
   console.log(`ok ${name} (${Date.now() - t} ms)`);
@@ -160,7 +160,7 @@ await step('a model that fails is stopped, and the page says why', async () => {
 });
 
 await step('the real worker, without a graphics chip, says what is wrong', async () => {
-  site.change = (path, body) => (isJs(path) ? small(String(body)) : body);
+  site.edit = (path, body) => (isJs(path) ? small(String(body)) : body);
   const p = await open({ hf: (r, from) => send(r, from) }), { page } = p;
   await page.getByRole('button', { name: /^Load Gemma 4 E2B/ }).click(); const alert = page.locator('li[data-chat=e2b] [role=alert]'); await alert.waitFor({ timeout: 60e3 });
   const text = await alert.innerText(); console.log(`   “${text}”`); assert.doesNotMatch(text, /\[object|undefined/); assert.ok(text.length > 40); problems.length = 0; outside.length = 0;

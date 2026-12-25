@@ -15,10 +15,3 @@ export function clean(raw: string, most: number): string {
 }
 /** A minute of quick speech is about 200 words. */
 export const LONGEST_TURN = 1000;
-
-/** What to show of an error, whatever was thrown. A worker that cannot start gives an event without a message. */
-export function readable(e: unknown): string {
-  const { message, type } = (e ?? {}) as { message?: unknown; type?: unknown };
-  for (const x of [e, message]) if (typeof x === 'string' && x && !x.includes('[object')) return x.slice(0, 300);
-  return typeof type === 'string' ? `The browser stopped a part of the engine without saying why (${type.slice(0, 40)}).` : 'Something went wrong, and the browser did not say what.';
-}

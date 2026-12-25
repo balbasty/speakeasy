@@ -5,7 +5,7 @@
 import { Engine, loadLiteRtLm, SamplerType } from '@litert-lm/core';
 import type { Conversation } from '@litert-lm/core';
 import { matches } from '../files.ts';
-import { readable } from './clean.ts';
+import { describe } from '../errors.ts';
 import type { FileCheck } from '../models.ts';
 import type { Made, Said } from './engine.ts';
 import { SOURCES } from './models.ts';
@@ -92,6 +92,6 @@ addEventListener('message', async ({ data }: MessageEvent<{ type: 'load'; chat: 
     const answer: Answer = 'open' in data ? (await open(data.open), null) : await reply(data.turn, text => postMessage({ type: 'some', id: data.id, text }));
     postMessage({ type: 'answer', id: data.id, ms: performance.now() - begun, answer });
   } catch (e) {
-    postMessage({ type: 'error', ...(data.type === 'run' && { id: data.id }), message: readable(e) });
+    postMessage({ type: 'error', ...(data.type === 'run' && { id: data.id }), message: describe(e) });
   }
 });

@@ -99,9 +99,29 @@ for (const [size, width, height] of SIZES) {
       else { await keyboard.press(how); if (how === 'Enter') { await q.page.locator('.entrance:not([data-step=shut])').waitFor(); await keyboard.press('Escape'); } await skipped(q.page); if (how === 'Tab') assert.equal(await q.page.evaluate(() => document.activeElement.closest('.frame') !== null && document.activeElement.tagName), 'A'); else assert.equal(await focus(q.page), 'H1'); }
       await q.context.close();
     }
-    // Less movement: it is gone at once, and later visits have none.
-    const still = await open({ viewport, reducedMotion: 'reduce' }, NO_SOUND); await still.page.goto(base); await still.tap('Open'); await skipped(still.page); const next = await still.context.newPage(); await next.goto(base); await next.locator('h1').waitFor(); assert.equal(await door(next).count(), 0); await still.context.close();
+    // Less movement: a still picture, gone at once with a tap. Later visits show it already open, for a moment.
+    const still = await open({ viewport, reducedMotion: 'reduce' }, NO_SOUND), moves = page => page.evaluate(() => document.querySelector('.entrance').getAnimations({ subtree: true }).map(a => a.animationName).filter(n => n !== 'leave')); await still.page.goto(base); await still.page.getByRole('button', { name: 'Open', exact: true }).waitFor(); assert.deepEqual(await moves(still.page), []); await still.tap('Open'); await skipped(still.page);
+    const next = await still.context.newPage(); await next.goto(base); await next.locator('.entrance.opened').waitFor(); assert.deepEqual(await moves(next), []); await gone(next, 2500); await still.context.close();
     await p.context.close();
+  });
+
+  await step(`${size}: every entrance`, async () => {
+    const ways = readFileSync(join(out, 'index.html'), 'utf8').match(/name="entrances" content="([^"]+)"/)[1].split(' ').map(w => w.split(':')), early = ways.map(([, f]) => `/${f}`);
+    for (const [i, [name]] of ways.entries()) for (const how of ['tap', 'keyboard']) {
+      const loaded = new Set(), p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, note = () => page.evaluate(() => localStorage.getItem('speakeasy:entrance'));
+      page.on('request', r => { const f = new URL(r.url()).pathname; if (early.includes(f)) loaded.add(f); }); // the service worker stores the others later
+      await context.addInitScript(r => { Math.random = () => r; }, (i + 0.5) / ways.length); await page.goto(base); await page.locator(`.entrance.${name} .guest`).waitFor({ state: 'attached' }); assert.equal(await note(), name);
+      assert.deepEqual([...loaded], [early[i]], 'only this drawing is loaded'); if (shots && how === 'tap') { await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/entrance-${name}-${size}.png` }); }
+      // It ends with the bar in the street exactly over the bar of the page: the same picture, so nothing jumps.
+      await page.evaluate(() => { const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? 6000 : t, ...a); }); if (how === 'tap') await p.tap('Open'); else await page.keyboard.press('Enter'); await page.locator('.entrance.go').waitFor(); await page.waitForTimeout(1600);
+      const [street, home] = await page.evaluate(() => ['.entrance .inside', '.scene'].map(s => [...document.querySelectorAll(`${s} .sitter path`)].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }).flat())); assert.ok(street.length === home.length && street.every((v, i) => Math.abs(v - home[i]) < 1.5), `${name} ${street} ${home}`);
+      await page.keyboard.press('Escape'); await page.locator('.entrance').waitFor({ state: 'detached' }); await page.getByRole('link', { name: 'Choose my topic' }).click(); await p.says('My topic');
+      // The next visit hides the bar in something else, whatever chance says.
+      if (how === 'tap') { const again = await context.newPage(); await again.goto(base); await again.locator('.entrance.again').waitFor(); assert.ok(!(await again.locator('.entrance').getAttribute('class')).split(' ').includes(name)); await again.locator('.entrance').waitFor({ state: 'detached' }); }
+      await context.close();
+    }
+    // A drawing that does not come holds nobody up.
+    const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.page.route(u => early.some(f => u.pathname === f), r => r.abort()); await lost.page.goto(base); await lost.page.locator('.entrance').waitFor({ state: 'detached' }); await lost.page.getByRole('link', { name: 'Choose my topic' }).click(); await lost.says('My topic'); await lost.context.close();
   });
 
   await step(`${size}: the lamp turns to whoever speaks`, async () => {

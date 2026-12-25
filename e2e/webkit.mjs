@@ -1,0 +1,67 @@
+// Tries the examiner trial in WebKit, the engine of Safari: npm run build, then xvfb-run -a npm run test:webkit [-- --only <part of a name>]
+// Needs WebKitGTK with its driver (webkit2gtk-driver). Without the setting below it has no shared memory, so the engine's helper threads would never be tried.
+process.env.JSC_useSharedArrayBuffer = '1';
+import assert from 'node:assert/strict';
+import { execFileSync, spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
+import { breaks } from './breaks.mjs';
+import { option, root, serve } from './serve.mjs';
+
+if (!option('--dist')) process.argv.push('--dist', 'dist');
+const { server, site, base, asked } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
+const clip = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', join(root, 'test/fixture/speech/question.mp3'), '-f', 's16le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 }).toString('base64');
+let failures = 0;
+
+async function step(name, run) {
+  if (only && !name.includes(only)) return;
+  const t = Date.now(), { sessionId } = await ask('POST', '', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary: process.env.MINIBROWSER ?? '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser', args: ['--automation'] } } } });
+  const js = (script, ...args) => ask('POST', `/${sessionId}/execute/sync`, { script, args });
+  const until = async (what, script, ms = 120e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(300)) { const x = await js(`return ${script}`); if (x) return x; } throw new Error(`${what} never came. The page says: ${await js('return document.querySelector("main").innerText.slice(0, 3000)')}`); };
+  const tap = name => until(`the button ${name}`, `(() => { const b = [...document.querySelectorAll('button')].find(b => !b.disabled && (b.textContent.trim() === ${JSON.stringify(name)} || (${JSON.stringify(name)} === 'Load (' && b.textContent.startsWith('Load (')))); b?.click(); return !!b; })()`);
+  const p = {
+    js, until, tap, results: () => js("return JSON.parse(localStorage.getItem('speakeasy:trial-examiner:results'))"),
+    async open(together) {
+      await ask('POST', `/${sessionId}/url`, { url: `${base}trial-examiner` });
+      await until('the choice of models', "document.querySelectorAll('input[name=speech]').length === 2"); assert.deepEqual(await js("return [crossOriginIsolated, typeof SharedArrayBuffer]"), [true, 'function']);
+      await js("[...document.querySelectorAll('input[name=speech]')].at(-1).click()"); if (!together) await js("document.querySelector('label.tick input').click()"); await wait(200); await tap('Load (');
+    },
+    ready: () => until('Ready', "!!document.querySelector('.ready') || document.querySelector('.problem')?.textContent", 200e3),
+    /** One turn with synthetic speech from a pretend microphone. */
+    async turn() {
+      await tap('Start');
+      await js(`const raw = new Int16Array(Uint8Array.from(atob(arguments[0]), c => c.charCodeAt(0)).buffer), Real = window.AudioContext;
+        window.MediaDevices.prototype.getUserMedia = async () => { const a = new Real(), s = a.createBufferSource(), to = a.createMediaStreamDestination(), b = a.createBuffer(1, raw.length, 48000); b.getChannelData(0).set(Float32Array.from(raw, x => x / 32768)); s.buffer = b; s.connect(to); s.start(a.currentTime + .4); s.onended = () => { window.spoken = true; }; return to.stream; };`, clip);
+      await until('Record', "[...document.querySelectorAll('button')].some(b => !b.disabled && b.textContent.startsWith('Record'))");
+      const button = Object.values(await ask('POST', `/${sessionId}/element`, { using: 'xpath', value: "//button[starts-with(normalize-space(), 'Record')]" }))[0];
+      await ask('POST', `/${sessionId}/element/${button}/click`, {}); // a real click, or there is no sound
+      await until('the end of the clip', 'window.spoken', 30e3); await tap('Stop'); return until('an answer', "document.querySelector('[data-kind]')?.innerText", 200e3);
+    },
+  };
+  try { await run(p); console.log(`ok ${name} (${Date.now() - t} ms)`); } catch (e) { failures++; console.error(`FAILED ${name}\n${e.stack}`); } finally { site.edit = null; site.headers = null; await ask('DELETE', `/${sessionId}`).catch(() => {}); }
+}
+const seen = starts => starts.map(s => [s.threads, s.together, s.works ?? false]);
+/** What was published at first: the helper threads were not allowed to use WebAssembly. */
+const strict = (path, headers) => (path.startsWith('/engine/') ? { ...headers, 'content-security-policy': headers['content-security-policy'].replace(EXAMINER_CSP, APP_CSP) } : headers);
+const count = (file, body) => (/\/engine\/.*\.mjs$/.test(file) ? `if (globalThis.name?.startsWith('em-pthread')) fetch(new URL('/helper-started', import.meta.url)).catch(() => {});\n${body}` : body);
+
+try {
+  await wait(1500);
+  for (const together of [true, false]) await step(`${together ? 'both models' : 'one at a time'}, with helper threads`, async p => {
+    asked.length = 0; site.edit = count; await p.open(together); assert.equal(await p.ready(), true); assert.ok(asked.filter(a => a === '/helper-started').length >= (together ? 1 : 2), 'helpers were used');
+    const says = await p.turn(); console.log(`   ${says.replaceAll('\n', ' ')}`); assert.match(says, /your working hours/); const { starts } = await p.results(); assert.ok(seen(starts).every(s => s[0] === 2 && s[2]), JSON.stringify(starts));
+  });
+  for (const together of [true, false]) await step(`the first published policy, ${together ? 'both models' : 'one at a time'}: it starts again without helpers`, async p => {
+    site.headers = strict; await p.open(together); assert.equal(await p.ready(), true); console.log(`   loaded: ${JSON.stringify((await p.results()).starts)}`);
+    const says = await p.turn(); assert.match(says, /your working hours/); const { starts } = await p.results(); console.log(`   after a turn: ${JSON.stringify(starts)}`);
+    const bad = starts.filter(s => s.failed); assert.ok(bad.length > 0 && bad.every(s => /Refused to create a WebAssembly object/.test(s.failed.message) && s.failed.recovered)); assert.ok(starts.some(s => s.threads === 1 && s.works)); // the last one may still be getting ready for the next turn
+  });
+  for (const way of ['fails', 'hangs']) await step(`a helper thread ${way} at the start`, async p => { site.edit = breaks(way); await p.open(true); assert.equal(await p.ready(), true); assert.deepEqual(seen((await p.results()).starts), [[2, true, false], [1, true, true]]); });
+  await step('a helper thread dies during a turn', async p => {
+    site.edit = breaks('dies'); await p.open(true); assert.equal(await p.ready(), true); await p.js("new BroadcastChannel('break').postMessage(1)"); await wait(300);
+    assert.match(await p.turn(), /your working hours/); const { starts, attempts } = await p.results(); assert.deepEqual([seen(starts).at(-1), attempts.length, starts[0].failed?.recovered], [[1, true, true], 1, true], JSON.stringify(starts));
+  });
+} finally { driver.kill(); server.close(); }
+process.exit(failures ? 1 : 0);

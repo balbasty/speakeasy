@@ -6,6 +6,6 @@ import type { Answer } from './worker.ts';
 
 /** One model of the trial in its own worker. */
 export class Running extends ModelWorker<{ model: ModelId; engine: Engine }, { audio: Float32Array; words: [Word, Word] }, Answer> {
-  constructor(model: ModelId, readonly engine: Engine, onProgress: (done: number | 'starting') => void) { super(workerUrl, { model, engine }, onProgress); }
-  run(audio: Float32Array, words: [Word, Word]) { return this.send({ audio, words }); }
+  constructor(model: ModelId, readonly engine: Engine, onProgress: (done: number | 'starting') => void, threads?: number) { super(workerUrl, { model, engine }, onProgress, threads); }
+  run(audio: Float32Array, words: [Word, Word]) { return this.send({ audio, words }, 60_000); }
 }

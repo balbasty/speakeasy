@@ -18,7 +18,7 @@ export class ModelPool<Id, M extends Loadable> {
   /** How many models are in memory, including one that is loading (but not yet one that is just being started). */
   get size() { return [...this.entries.values()].filter(e => e.model).length; }
 
-  /** Gets a model ready. Each way to start it is tried in order until one works. Rejects with Stopped if it was stopped meanwhile. */
+  /** Gets a model ready. Each way to start it is tried in order until one works, unless an error says it is `final`. Rejects with Stopped if it was stopped meanwhile. */
   request(id: Id, ways: (() => M)[]): Promise<M> {
     const held = this.entries.get(id);
     if (held) return held.promise!;
@@ -31,7 +31,7 @@ export class ModelPool<Id, M extends Loadable> {
         await Promise.all(this.ending);
         if (this.entries.get(id) !== entry) throw new Stopped();
         const model = entry.model = start();
-        try { await model.ready; } catch (e) { problem = e; await this.end(model); continue; }
+        try { await model.ready; } catch (e) { problem = e; await this.end(model); if ((e as { final?: boolean } | undefined)?.final) break; continue; }
         if (this.entries.get(id) !== entry) throw new Stopped();
         return model;
       }

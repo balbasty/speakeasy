@@ -2,7 +2,7 @@
 import { MODEL_HOST, MODEL_PATH } from './config.ts';
 import { matches } from './files.ts';
 import type { Engine, Model } from './models.ts';
-import { threads } from './threads.ts';
+import { at } from './reporting.ts';
 
 export type Files = Map<string, Uint8Array<ArrayBuffer>>;
 
@@ -10,7 +10,7 @@ export type Files = Map<string, Uint8Array<ArrayBuffer>>;
 declare const __ENGINE__: Record<Engine, { mjs: string; wasm: string[]; check: [number, string] }>;
 
 /** Settings for the engine: its files, joined and checked, and how many processor cores it may use. With `cache`, its files are saved there. */
-export async function engineSettings(site: string, engine: Engine, cache?: string) {
+export async function engineSettings(site: string, engine: Engine, numThreads: number, cache?: string) {
   const { mjs, wasm, check } = __ENGINE__[engine], store = cache ? await caches.open(cache).catch(() => undefined) : undefined;
   const key = (name: string) => `${site}engine/${name}?${check[1]}`;
   const read = async (saved: boolean) => {
@@ -26,11 +26,11 @@ export async function engineSettings(site: string, engine: Engine, cache?: strin
   };
   const wasmBinary = (store && await read(true)) ?? await read(false); // a damaged saved copy is replaced
   if (!wasmBinary) throw new Error('The engine file is not the expected one, so it was not used.');
-  return { wasmPaths: { mjs: `${site}engine/${mjs}` }, wasmBinary, numThreads: threads() };
+  return { wasmPaths: { mjs: `${site}engine/${mjs}` }, wasmBinary, numThreads };
 }
 
 /** Transformers.js, set up for one model. It may only have the files that were checked: it cannot reach the network or any store. */
-export async function library(model: Pick<Model, 'revision'>, engine: Engine, site: string, files: Files, cache?: string) {
+export async function library(model: Pick<Model, 'revision'>, engine: Engine, site: string, files: Files, numThreads: number, cache?: string) {
   const library = await import('@huggingface/transformers'), { env } = library;
   env.allowLocalModels = false;
   env.useBrowserCache = false;
@@ -43,6 +43,7 @@ export async function library(model: Pick<Model, 'revision'>, engine: Engine, si
   };
   env.remoteHost = MODEL_HOST;
   env.remotePathTemplate = MODEL_PATH.replace('{revision}', model.revision); // the library sometimes asks for the newest version instead
-  Object.assign(env.backends.onnx.wasm!, await engineSettings(site, engine, cache));
+  Object.assign(env.backends.onnx.wasm!, await engineSettings(site, engine, numThreads, cache));
+  at('model');
   return library;
 }

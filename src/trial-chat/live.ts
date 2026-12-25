@@ -2,7 +2,7 @@ import examples from '../../content/understand/gese-7.json';
 import { Understanding } from '../understand/engine.ts';
 import { SafeExaminer } from '../understand/examiner.ts';
 import { startModel } from '../understand/start.ts';
-import { readable } from './clean.ts';
+import { describe } from '../errors.ts';
 import type { ChatEngine } from './engine.ts';
 import { SOURCES } from './models.ts';
 import type { Chat } from './models.ts';
@@ -42,7 +42,7 @@ export async function load(which: Chat, save: boolean, onProgress: (done: number
     const { downloaded, startMs } = await real.ready;
     if (engine === mine) doing('idle');
     return { engine: mine, load: { chat: which, ms: performance.now() - from, startMs, downloaded } };
-  } catch (e) { if (engine === mine) await stop(); throw new Error(readable(e)); }
+  } catch (e) { if (engine === mine) await stop(); throw new Error(describe(e)); }
 }
 /** Settles when the memory has been given back. */
 export function stop(): Promise<unknown> {
@@ -57,7 +57,7 @@ export interface Small { chooser: SafeExaminer; hear(sound: Int16Array<ArrayBuff
 export async function loadSmall(onProgress: (share: number) => void): Promise<Small> {
   const own = small = new Understanding(startModel, examples, { speech: 'moonshine-base', together: true });
   writeMarker();
-  try { await own.prepare(onProgress); } catch (e) { await stopSmall(); throw new Error(readable(e)); }
+  try { await own.prepare(onProgress); } catch (e) { await stopSmall(); throw new Error(describe(e)); }
   return { chooser: new SafeExaminer(own, 60_000), hear: async sound => { doing('hear'); try { return await own.write([sound]); } finally { doing(null); } } };
 }
 export async function stopSmall(): Promise<void> { const old = small; small = null; writeMarker(); await old?.stop(); }

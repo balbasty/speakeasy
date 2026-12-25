@@ -5,7 +5,8 @@ import type { Reply, SoFar, Turn } from '../understand/examiner.ts';
 import { asksAgain, asksBack, sentences } from '../understand/text.ts';
 import { usable } from './check.ts';
 import type { Why } from './check.ts';
-import { clean, LONGEST_TURN, readable } from './clean.ts';
+import { clean, LONGEST_TURN } from './clean.ts';
+import { describe } from '../errors.ts';
 import type { ChatEngine, Said, Speed } from './engine.ts';
 import { firstLine, instructions, opening } from './prompts.ts';
 import type { Subject } from './prompts.ts';
@@ -61,7 +62,7 @@ export class Course {
 
   private get patience(): Patience { return this.setup.patience ?? { open: 60_000, first: 30_000, all: 60_000 }; }
   /** Ends the worker. A model that does not keep to its limits is not asked again. */
-  private give(up: unknown): void { this.broken = true; this.problem ||= readable(up); void this.setup.engine?.stop().catch(() => {}); }
+  private give(up: unknown): void { this.broken = true; this.problem ||= describe(up); void this.setup.engine?.stop().catch(() => {}); }
   private reopen(): void {
     const { engine } = this.setup;
     if (!engine || this.broken) return;

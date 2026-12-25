@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { shuffled } from '../app/lib/talk.ts';
 import type { Area } from '../app/lib/types.ts';
 import { seconds } from '../page.tsx';
-import { readable } from './clean.ts';
+import { describe } from '../errors.ts';
 import { Course } from './course.ts';
 import type { Small } from './live.ts';
 import { load, stop } from './live.ts';
@@ -42,7 +42,7 @@ export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Prop
       await r.course.settled();
       await new Promise(go => setTimeout(go, Math.max(0, r.slowest - (performance.now() - from))));
       if (id === r.id) setState({ is: 'talking', block });
-    } catch (e) { if (id === r.id) { end(); setState({ is: 'off', problem: `Examiner ${LETTERS[block]} could not be loaded, so the comparison has ended. ${readable(e)}` }); } }
+    } catch (e) { if (id === r.id) { end(); setState({ is: 'off', problem: `Examiner ${LETTERS[block]} could not be loaded, so the comparison has ended. ${describe(e)}` }); } }
   }
   function start() { Object.assign(run.current, { id: run.current.id + 1, order: shuffled(ARMS), turns: [], loads: [], slowest: usual, hold: HOLD, course: null }); onOpen(true); void prepare(0); }
   function end() { run.current.id++; run.current.course = null; setState({ is: 'off' }); onOpen(false); void stop(); }

@@ -28,7 +28,7 @@ export function serve() {
   // A later edition is the same app with its script under another name, as after a new release.
   const renamed = text => (site.edition === 1 ? text : text.replace(/assets\/index-([\w-]+)\.js/g, `assets/index-$1.e${site.edition}.js`).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`));
   const server = createServer((req, res) => {
-    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), headers = headersFor(rules, path);
+    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(rules, path), headers = site.headers?.(path, sent) ?? sent;
     asked.push(path);
     const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
@@ -36,8 +36,8 @@ export function serve() {
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));
-      if (file === '/index.html' || file === '/sw.js') body = renamed(String(body));
-      body = site.change(path, body);
+      if (file === '/index.html' || file.endsWith('.js')) body = renamed(String(body));
+      body = site.edit?.(file, body) ?? body; // for tests of what happens when a file is broken
       res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=0, must-revalidate' }).end(body);
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);

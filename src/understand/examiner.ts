@@ -1,4 +1,5 @@
 import type { Line, Question, Task } from '../app/lib/types.ts';
+import { explain } from '../errors.ts';
 import type { Share, Understood } from './choose.ts';
 
 /** A recording as 16 kHz samples, in the parts the recorder gives. It is not kept. Text works too, for tests. */
@@ -62,7 +63,7 @@ export class SafeExaminer {
       const done = await Promise.race([work(own), late]);
       return { ...done, say: usable(done.say) };
     } catch (e) {
-      return { ...otherwise, problem: e instanceof Error ? e.message : String(e) };
+      return { ...otherwise, problem: explain(e) };
     } finally { clearTimeout(clock); }
   }
 }

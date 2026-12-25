@@ -4,7 +4,8 @@ import type { Recording } from '../app/lib/recorder.ts';
 import type { Exam } from '../app/lib/types.ts';
 import { seconds } from '../page.tsx';
 import { MIC, MicError } from '../recorder.ts';
-import { LONGEST_TURN, readable } from './clean.ts';
+import { LONGEST_TURN } from './clean.ts';
+import { describe } from '../errors.ts';
 import type { Course, Outcome } from './course.ts';
 import type { Small } from './live.ts';
 import { firstLine, idOf } from './prompts.ts';
@@ -56,7 +57,7 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
     const { signal } = abort.current, from = performance.now();
     hush(); setStage('thinking'); setProblem(''); setHelp(null); setLast(null);
     let o: Outcome;
-    try { o = await course.turn(raw); } catch (e) { if (!signal.aborted) { setProblem(`This turn did not work. ${readable(e)}`); setStage('ready'); } return; }
+    try { o = await course.turn(raw); } catch (e) { if (!signal.aborted) { setProblem(`This turn did not work. ${describe(e)}`); setStage('ready'); } return; }
     if (blind) await new Promise(r => setTimeout(r, Math.max(0, blind.hold - (performance.now() - from))));
     if (signal.aborted) return;
     setWords('');
@@ -88,7 +89,7 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
       if (signal.aborted) return;
       if (!/[a-z]/i.test(heard)) return again('No words were heard. Please try again.');
       await send(heard, performance.now() - from);
-    } catch (e) { if (!signal.aborted) again(`Your words could not be written down. ${readable(e)}`); }
+    } catch (e) { if (!signal.aborted) again(`Your words could not be written down. ${describe(e)}`); }
   }
   function rate(rating: Rating) {
     const all = [...rated, { ...waiting.current!, rating }];

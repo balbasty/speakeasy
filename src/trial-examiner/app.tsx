@@ -2,12 +2,13 @@ import { useEffect, useState } from 'preact/hooks';
 import exams from '#content';
 import { Header, seconds, Share } from '../page.tsx';
 import { megabytes, MODELS } from '../models.ts';
+import { explain } from '../errors.ts';
 import { threads } from '../threads.ts';
 import type { SafeExaminer } from '../understand/examiner.ts';
 import { deleteModels, readStatus, sizeOf, SPEECH, speechIn, STATUS_PATH } from '../understand/models.ts';
 import type { Speech } from '../understand/models.ts';
-import { crashed, load, stop, watchPage } from './live.ts';
-import { clearResults, clearStorage, EMPTY, getChoice, loadSaved, report, save, setChoice, STEPS, summarise } from './results.ts';
+import { crashed, load, onNews, onState, stop, watchPage } from './live.ts';
+import { clearResults, clearStorage, EMPTY, getChoice, getOneThread, loadSaved, noted, report, save, setChoice, STEPS, summarise } from './results.ts';
 import type { Choice, Marker, Saved } from './results.ts';
 import { DOING, Talk } from './talk.tsx';
 
@@ -24,10 +25,16 @@ export function App() {
   const [offered, setOffered] = useState<Speech[] | null>(null); // null: not known yet
   const none = offered?.length === 0, choice = offered?.length && !offered.includes(wish.speech) ? { ...wish, speech: offered[0]! } : wish;
   const [status, setStatus] = useState<Status>({ is: 'off' });
+  const [again, setAgain] = useState(false); // starting again after a failure
   const [cleared, setCleared] = useState(false);
   const update = (change: (s: Saved) => Saved) => setSaved(s => { const n = change(s); save(n); return n; });
   const choose = (more: Partial<Choice>) => { const c = { ...choice, ...more }; setOwn(c); setChoice(c); };
   useEffect(watchPage, []);
+  useEffect(() => onState(s => setAgain(s.recovering)), []);
+  useEffect(() => onNews((news, now, n) => {
+    update(s => { const starts = noted(s.starts, news, now.speech, n); return starts === s.starts ? s : { ...s, starts: starts.slice(-200) }; });
+    if (news.is === 'works') setOwn(c => { if (c.speech !== now.speech || c.together === now.together) return c; setChoice(now); return now; }); // it only worked one at a time
+  }), []);
   useEffect(() => { void fetch(`./${STATUS_PATH}`, { cache: 'no-store' }).then(r => (r.ok ? r.json() : null)).then(readStatus).catch(() => null).then(s => setOffered(speechIn(s))); }, []);
 
   async function begin() {
@@ -36,7 +43,7 @@ export function App() {
       const { examiner, load: l } = await load(choice, share => setStatus(s => (s.is === 'loading' ? { is: 'loading', share } : s)));
       update(s => ({ ...s, loads: [...s.loads, l] }));
       setStatus({ is: 'on', examiner });
-    } catch (e) { setStatus(s => (s.is === 'loading' ? { is: 'off', error: (e as Error).message } : s)); } // stopped by hand: already off
+    } catch (e) { setStatus(s => (s.is === 'loading' ? { is: 'off', error: explain(e) } : s)); } // stopped by hand: already off
   }
   function end() { setStatus({ is: 'off' }); return stop(); }
   async function clearAll() {
@@ -48,7 +55,7 @@ export function App() {
   }
 
   const exam = exams[0], size = total(choice.speech), done = status.is === 'loading' ? status.share : 0;
-  const some = saved.attempts.length > 0 || saved.loads.length > 0 || saved.crashes.length > 0;
+  const some = saved.attempts.length > 0 || saved.loads.length > 0 || saved.crashes.length > 0 || saved.starts.length > 0;
   return (
     <>
       <Header sub="Examiner trial" />
@@ -86,7 +93,7 @@ export function App() {
           {status.is === 'loading' && (
             <>
               <progress max={1} value={done} aria-label="Loading the models" />
-              <p role="status">{done >= 0.99 ? 'Starting…' : done ? `Getting files: ${megabytes(done * size)} of ${megabytes(size)}` : 'Waiting…'}</p>
+              <p role="status">{again ? 'Starting again in a simpler mode. This takes a moment.' : done >= 0.99 ? 'Starting…' : done ? `Getting files: ${megabytes(done * size)} of ${megabytes(size)}` : 'Waiting…'}</p>
               <button type="button" class="quiet" onClick={() => void end()}>Stop</button>
             </>
           )}
@@ -112,7 +119,7 @@ export function App() {
             <li>This page contacts no other site: the models, the engine and the examiner’s voice all come from this one.</li>
             <li>The company that hosts this site (Cloudflare) sees your IP address when you open it, as with any website. Some browsers may send it a technical report if a connection fails. These reports never contain recordings or results.</li>
             <li>There are no cookies, no accounts and no tracking.</li>
-            <li>Your results, the words the model wrote down, your choice of models and the model files are saved in this browser only. Nobody gets the results unless you share them. The words are left out unless you tick a box.</li>
+            <li>Your results, the words the model wrote down, your choice of models, problems with starting the models, and the model files are saved in this browser only. Nobody gets the results unless you share them. The words are left out unless you tick a box.</li>
             <li>“Delete everything” in the app’s settings deletes all this too.</li>
           </ul>
           <div class="row">
@@ -130,7 +137,7 @@ export function App() {
 function Results({ saved, some }: { saved: Saved; some: boolean }) {
   const [words, setWords] = useState(false);
   const memory = (navigator as { deviceMemory?: number }).deviceMemory;
-  const device = { userAgent: navigator.userAgent, threads: threads(), ...(typeof memory === 'number' && { deviceMemoryGB: memory }) };
+  const device = { userAgent: navigator.userAgent, threads: getOneThread() ? 1 : threads(), crossOriginIsolated, serviceWorker: !!navigator.serviceWorker?.controller, ...(typeof memory === 'number' && { deviceMemoryGB: memory }) };
   return (
     <section aria-labelledby="results">
       <h2 id="results">3. Results</h2>

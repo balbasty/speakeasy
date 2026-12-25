@@ -9,13 +9,13 @@ import type { Phase } from '../lib/types.ts';
  *
  * Each drawing goes on far beyond its box on both sides, so that it fills a screen of any width without being cut or stretched.
  */
-const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
+export const range = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
-const Art = ({ name, box, fit = 'xMidYMax meet', children }: { name: string; box: string; fit?: string; children: ComponentChildren }) =>
+export const Art = ({ name, box, fit = 'xMidYMax meet', children }: { name: string; box: string; fit?: string; children: ComponentChildren }) =>
   <svg class={`art ${name}`} viewBox={box} preserveAspectRatio={fit} aria-hidden="true">{children}</svg>;
 
 /** A hanging lamp. Its mouth is 56 wide, at (x, y). */
-const Lamp = ({ x, y, cord = -900 }: { x: number; y: number; cord?: number }) => <>
+export const Lamp = ({ x, y, cord = -900 }: { x: number; y: number; cord?: number }) => <>
   <path class="a-cord" d={`M${x} ${cord}V${y - 30}`} />
   <path class="a-shade" d={`M${x - 5} ${y - 34}h10v10h-10Z`} />
   <path class="a-lamp" d={`M${x - 28} ${y}a28 26 0 0 1 56 0Z`} />
@@ -34,19 +34,19 @@ const BOTTLE: Record<Kind, [body: string, dim: string, extra: string, tag: strin
   jar: ['M-9 0V-19H9V0Z', 'M4 0V-19H9V0Z', 'M-10 -23h20v5h-20Z', ''],
 };
 type Hue = 'cool' | 'cream' | 'light' | 'hot' | 'deep' | 'sweet';
-const Bottle = ({ x, y, k, c, top = 'deep', tag = 'cream' }: { x: number; y: number; k: Kind; c: Hue; top?: Hue; tag?: Hue }) => {
+export const Bottle = ({ x, y, k, c, top = 'deep', tag = 'cream' }: { x: number; y: number; k: Kind; c: Hue; top?: Hue; tag?: Hue }) => {
   const [body, dim, extra, label] = BOTTLE[k];
   return <g transform={`translate(${x} ${y})`}><path class={`a-${c}`} d={body} />{label && <path class={`a-${tag}`} d={label} />}<path class="a-dim" d={dim} /><path class={`a-${top}`} d={extra} /></g>;
 };
 /** A shallow glass on a stem, with something in it. */
 const Coupe = ({ x, y, c = 'hot' }: { x: number; y: number; c?: Hue }) => <g transform={`translate(${x} ${y})`}><path class="a-glass" d="M-15 -30H15C14 -18 6 -14 1.500 -13V-3H9V0H-9V-3H-1.500V-13C-6 -14 -14 -18 -15 -30Z" /><path class={`a-${c}`} d="M-12.500 -26H12.500C11 -19 5 -16.500 0 -16.500S-11 -19 -12.500 -26Z" /></g>;
-const Tumbler = ({ x, y, c = 'light' }: { x: number; y: number; c?: Hue }) => <g transform={`translate(${x} ${y})`}><path class="a-glass" d="M-10 -24H10L8 0H-8Z" /><path class={`a-${c}`} d="M-8.300 -13H8.300L7.300 -2.500H-7.300Z" /></g>;
+export const Tumbler = ({ x, y, c = 'light' }: { x: number; y: number; c?: Hue }) => <g transform={`translate(${x} ${y})`}><path class="a-glass" d="M-10 -24H10L8 0H-8Z" /><path class={`a-${c}`} d="M-8.300 -13H8.300L7.300 -2.500H-7.300Z" /></g>;
 
 /* ---------- The cat, who gets in everywhere ---------- */
 export const HEAD = 'M-14 -45C-15 -52 -13 -57 -12 -70L-4 -62Q0 -63 4 -62L12 -70C13 -57 15 -52 14 -45C12 -38 6 -36 0 -36S-12 -38 -14 -45Z';
 const BODY = 'M-17 0C-21 -18 -12 -28 -9 -42H9C12 -28 21 -18 17 0Z';
-/** Seated, seen from the front. When the door opens, it is the first one in: it jumps to the very stool where the bar draws it from behind. */
-const CatFront = ({ x, y, flip }: { x: number; y: number; flip?: boolean }) => <g transform={`translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}`}>
+/** Seated, seen from the front. At the entrance it is the first one in: it goes to the very stool where the bar draws it from behind. */
+export const CatFront = ({ x, y, flip }: { x: number; y: number; flip?: boolean }) => <g transform={`translate(${x} ${y})${flip ? ' scale(-1 1)' : ''}`}>
   <path class="a-tail" d="M12 -4C30 -1 36 -12 29 -24" /><path class="a-cat" d={BODY} /><path class="a-hot" d="M-9.500 -39H9.500L10.300 -34.500H-10.300Z" /><path class="a-cat" d={HEAD} />
   <g class="eyes"><ellipse class="a-light" cx="-6" cy="-50" rx="3.200" ry="3.800" /><ellipse class="a-light" cx="6" cy="-50" rx="3.200" ry="3.800" /><path class="a-cat" d="M-6.800 -54h1.600v8h-1.600ZM5.200 -54h1.600v8h-1.600Z" /></g>
   <path class="shut" d="M-9 -49q3 2.600 6 0M3 -49q3 2.600 6 0" />
@@ -56,7 +56,7 @@ const CatBack = ({ x, y }: { x: number; y: number }) => <g transform={`translate
   <path class="a-tail hang" d="M10 -5C24 -4 25 8 23 22S28 42 36 38" /><path class="a-cat" d={BODY} /><path class="a-hot" d="M-9.500 -39H9.500L10.300 -34.500H-10.300Z" /><path class="a-cat" d={HEAD} />
 </g>;
 /** Asleep, curled up. */
-const CatAsleep = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}>
+export const CatAsleep = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}>
   <path class="a-cat" d="M-32 0C-40 -16 -20 -31 4 -30C28 -29 40 -14 34 0Z" /><path class="a-cat" d="M-42 -4C-44 -12 -42 -16 -42 -26L-34 -20Q-29 -21 -24 -20L-17 -26C-17 -16 -14 -10 -18 -3C-24 2 -36 2 -42 -4Z" />
   <path class="shut" d="M-37 -10q2.500 2.500 5 0M-27 -10q2.500 2.500 5 0" /><path class="a-tail" d="M31 -4C20 3 2 0 -10 -1" />
 </g>;
@@ -80,7 +80,7 @@ const SHELVES: [upper: Row, lower: Row][] = [
   [[[-58, 'wine', 'cream', 'hot', 'cool'], [-34, 'wine', 'cream', 'hot', 'cool'], [0, 'round', 'light'], [32, 'tall', 'cool'], [54, 'jar', 'cream', 'cool']], [[-58, 'bell', 'sweet', 'hot'], [-22, 'jar', 'cool', 'light'], [4, 'gin', 'cream', 'deep', 'light'], [36, 'tall', 'light'], [58, 'tall', 'light']]],
   [[[-60, 'jar', 'light', 'cream'], [-34, 'gin', 'cream', 'cool', 'hot'], [30, 'wine', 'deep', 'hot'], [54, 'wine', 'deep', 'light']], [[-52, 'round', 'cool', 'light'], [-16, 'bell', 'cream', 'light'], [20, 'round', 'cream', 'hot'], [56, 'gin', 'cool', 'deep']]],
 ];
-const Books = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -38h9v38h-9Z" /><path class="a-cream" d="M9 -34h12v34h-12Z" /><path class="a-deep" d="M21 -40h8v40h-8Z" /><path class="a-light" d="M30 -1l9 -33 8 2.200 -9 33Z" /><path class="a-dim" d="M0 -30h9v4h-9ZM9 -8h12v4h-12ZM21 -32h8v4h-8Z" /></g>;
+export const Books = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -38h9v38h-9Z" /><path class="a-cream" d="M9 -34h12v34h-12Z" /><path class="a-deep" d="M21 -40h8v40h-8Z" /><path class="a-light" d="M30 -1l9 -33 8 2.200 -9 33Z" /><path class="a-dim" d="M0 -30h9v4h-9ZM9 -8h12v4h-12ZM21 -32h8v4h-8Z" /></g>;
 const Radio = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -30q0 -8 8 -8h54q8 0 8 8v27h-70Z" /><path class="a-deep" d="M6 -3h8v3h-8ZM56 -3h8v3h-8Z" /><path class="a-deep" d="M8 -31h26v3h-26ZM8 -25h26v3h-26ZM8 -19h26v3h-26ZM8 -13h26v3h-26Z" /><path class="a-cream" d="M40 -31h22v9h-22Z" /><path class="a-light" d="M41 -14a4 4 0 1 1 8 0 4 4 0 0 1 -8 0ZM53 -14a4 4 0 1 1 8 0 4 4 0 0 1 -8 0Z" /><path class="a-hot" d="M53 -31h2v9h-2Z" /></g>;
 const Plant = ({ x, y }: { x: number; y: number }) => <g transform={`translate(${x} ${y})`}><path class="a-cool" d="M0 -16C-22 -18 -26 -32 -24 -44C-10 -42 -2 -32 0 -16ZM0 -16C-6 -34 0 -48 8 -56C16 -44 12 -28 0 -16ZM0 -16C4 -30 14 -38 26 -38C26 -24 14 -16 0 -16Z" /><path class="a-dim" d="M0 -16C-6 -34 0 -48 8 -56C6 -42 4 -28 0 -16Z" /><path class="a-cream" d="M-13 -18h26l-4 18h-18Z" /><path class="a-dim" d="M4 -18h9l-4 18h-7Z" /></g>;
 const Bottles = ({ n }: { n: number }) => <>
@@ -230,53 +230,29 @@ export function Corner() {
   );
 }
 
-/* ---------- The street ---------- */
+/* ---------- The street. The entrances are in ui/entrances. ---------- */
 const BRICKS: [number, number][] = [[54, 300], [84, 300], [69, 314], [300, 288], [330, 288], [315, 302], [343, 302], [330, 316], [52, 452], [82, 452], [67, 466], [97, 466], [322, 436], [337, 450], [307, 450], [322, 464], [62, 600], [92, 600], [77, 614], [310, 566], [340, 566], [325, 580], [84, 388], [328, 640], [313, 654], [140, 330], [155, 344], [262, 338], [96, 536], [81, 550], [296, 516],
   [-40, 300], [-66, 300], [-53, 314], [-300, 420], [-274, 420], [-287, 434], [-60, 610], [-34, 610], [-47, 624], [-250, 690], [-224, 690], [-330, 560], [-304, 560], [-317, 574], [420, 420], [446, 420], [433, 434], [640, 330], [666, 330], [653, 344], [610, 640], [636, 640], [623, 654], [440, 690], [466, 690], [700, 520], [726, 520], [713, 534]]; // the second lot shows on wide screens only
-/** The house front with its door shut or open. Drawn twice: by night, and in the light of the lamp. */
-const Front = () => <>
+/** The street wall. Drawn twice: by night, and in the light of the lamp. */
+export const Wall = () => <>
   <path class="a-wall" d="M-4000 262H4400V740H-4000Z" />
   {BRICKS.map(([x, y]) => <path key={`${x} ${y}`} class="a-wall2" d={`M${x} ${y}h26v10h-26Z`} />)}
   <path class="a-ground" d="M-4000 734H4400V1500H-4000Z" />
+</>;
+/** The frame and the step of the plain door. */
+export const Frame = () => <>
   <path class="a-stone" d="M112 398H288V722H112Z" />
   <path class="a-ground2" d="M96 720H304V734H96Z" />
 </>;
+const Front = () => <><Wall /><Frame /></>;
 /** A dark window with a lintel and a sill, on either side of the door. On a phone they are out of sight. */
-const Window = ({ x, lit }: { x: number; lit?: boolean }) => <g transform={`translate(${x} 0)`}><path class="a-stone" d="M-58 384H58V398H-58ZM-62 574H62V588H-62ZM-46 398H46V574H-46Z" /><path class="a-far" d="M-38 406H-4V482H-38ZM4 406H38V482H4ZM-38 490H-4V566H-38ZM4 490H38V566H4Z" />{lit && <path class="a-light" d="M4 490H38V566H4Z" />}</g>;
-const Leaf = () => <>
+export const Window = ({ x, lit }: { x: number; lit?: boolean }) => <g transform={`translate(${x} 0)`}><path class="a-stone" d="M-58 384H58V398H-58ZM-62 574H62V588H-62ZM-46 398H46V574H-46Z" /><path class="a-far" d="M-38 406H-4V482H-38ZM4 406H38V482H4ZM-38 490H-4V566H-38ZM4 490H38V566H4Z" />{lit && <path class="a-light" d="M4 490H38V566H4Z" />}</g>;
+export const Leaf = () => <>
   <path class="a-door" d="M128 414H272V720H128Z" /><path class="a-door2" d="M142 540h52v164h-52ZM206 540h52v164h-52ZM142 430h116v28h-116Z" />
   <path class="a-stone" d="M156 474h88v40h-88Z" />
   <circle class="a-light" cx="256" cy="528" r="5.500" />
 </>;
-const CONE = 'M168 358H232L392 744a192 24 0 0 1 -384 0Z';
-export function Street() {
-  return (
-    <Art name="street" box="0 26 400 860">
-      <clipPath id="cone"><path d={CONE} /></clipPath><clipPath id="slot"><path d="M166 483h68v22h-68Z" /></clipPath><clipPath id="doorway"><path d="M128 414H272V720H128Z" /></clipPath>
-      <path class="a-sky" d="M-4000 -4000H4400V800H-4000Z" />
-      <circle class="a-moon" cx="292" cy="236" r="46" />
-      <path class="a-far" d="M-4000 262V210H-900V170H-700V230H-420V190H-180V226H30V214H64V188H78V214H118V236H190V222H244V262H318V230H336V206H350V230H420V180H640V214H900V160H1100V210H4400V900H-4000Z" />
-      <path class="a-light" d="M136 246h7v9h-7ZM210 234h7v9h-7ZM224 234h7v9h-7Z" />
-      <Front />
-      <Window x={-150} lit /><Window x={550} />
-      <path class="a-coping" d="M-4000 256H4400V268H-4000Z" />
-      <g class="lit" clip-path="url(#cone)"><Front /></g>
-      <g clip-path="url(#doorway)">
-        <path class="a-floor" d="M128 414H272V734H128Z" />
-        <svg class="inside" x="128" y="414" width="144" height="136.800" viewBox="0 0 400 380"><Bar id="peek" only={1} /></svg>
-        <path class="path a-light" d="M182 562H218L272 734H128Z" />
-      </g>
-      <path class="spill a-light" d="M128 734H272L392 1010H8Z" />
-      <g class="leaf"><Leaf /><g class="lit" clip-path="url(#cone)"><Leaf /></g><path class="a-light" d="M166 483h68v22h-68Z" /><g clip-path="url(#slot)"><path class="shutter a-door2" d="M166 483h68v22h-68Z" /></g></g>
-      <path class="a-arm" d="M246 334V312a23 23 0 0 0 -46 0v16" /><path class="a-lamp" d="M238 326h16v24h-16Z" /><Lamp x={200} y={358} cord={328} />
-      {/* the nearest walls, in shadow */}
-      <g class="near left"><path class="a-deep" d="M-4000 -4000H21V775H-4000Z" /><path class="a-deep2" d="M20 -4000h12V767l-12 8Z" /></g>
-      <g class="near right"><path class="a-deep" d="M381 316H4400V775H381Z" /><path class="a-deep2" d="M370 324l12 -8V775l-12 -8Z" /></g>
-      <g class="guest"><CatFront x={334} y={742} /></g>
-    </Art>
-  );
-}
-
+export const CONE = 'M168 358H232L392 744a192 24 0 0 1 -384 0Z';
 /* ---------- Low pictures for the quieter pages ---------- */
 const Ledge = () => <>
   <path class="a-wall" d="M-2000 -900H2400V400H-2000Z" /><path class="a-counter" d="M-2000 126H2400V400H-2000Z" /><path class="a-kick" d="M-2000 146H2400V400H-2000Z" />

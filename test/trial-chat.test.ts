@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import exams from '../src/app/content.ts';
 import { PART } from '../src/models.ts';
 import { usable } from '../src/trial-chat/check.ts';
-import { clean, readable } from '../src/trial-chat/clean.ts';
+import { clean } from '../src/trial-chat/clean.ts';
 import { Course } from '../src/trial-chat/course.ts';
 import { COMPUTERS_ONLY, look } from '../src/trial-chat/device.ts';
 import type { ChatEngine, Said } from '../src/trial-chat/engine.ts';
@@ -72,10 +72,6 @@ describe('cleaning', () => {
     expect(clean('!!!!!!!!!!', 99)).toBe('!!!'); expect(clean('one two three', 9)).toBe('one two'); expect(clean('x'.repeat(1e6), 1000).length).toBeLessThanOrEqual(1000);
   });
   it('gives the same when done twice', () => { for (const t of ['a : b', '“Hi” – she said; ok', '9:30: x', "''''''"]) expect(clean(clean(t, 99), 99)).toBe(clean(t, 99)); });
-  it('makes every error readable', () => {
-    expect(readable(new Error('No memory'))).toBe('No memory'); expect(readable(new Event('error'))).toMatch(/without saying why \(error\)/); expect(readable({ type: 'error', message: '' })).not.toContain('[object');
-    for (const x of [undefined, null, {}, 5, '', Object.create(null), '[object ErrorEvent]', new Error('[object ErrorEvent]')]) expect(readable(x)).toMatch(/^Something went wrong/);
-  });
 });
 
 describe('the check of a reply', () => {

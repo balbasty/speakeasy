@@ -7,6 +7,7 @@ import type { Exam, Line } from '../src/app/lib/types.ts';
 import { followUpOrder } from '../src/understand/answer.ts';
 import { Chooser, lineFor, parts, textsOf } from '../src/understand/choose.ts';
 import type { Examples, Understood } from '../src/understand/choose.ts';
+import { ModelFailed } from '../src/errors.ts';
 import { Understanding } from '../src/understand/engine.ts';
 import type { ExampleFile, Model } from '../src/understand/engine.ts';
 import { SafeExaminer, savedWay, saveWay, WAY_KEY } from '../src/understand/examiner.ts';
@@ -138,6 +139,29 @@ describe('the engine', () => {
     await Promise.all([u.stop(), expect(first).rejects.toThrow('stopped'), expect(second).rejects.toThrow('stopped')]);
     await new Promise(r => setTimeout(r, 20)); expect(log).toEqual([]);
     expect(await u.turn(dog, 'Have you got a garden?', SO)).toMatchObject({ heard: 'Have you got a garden?' });
+  });
+  describe('starts again in a simpler mode when the engine fails', () => {
+    const broken = (stage: 'engine' | 'run' | 'download') => new ModelFailed('broken', stage, 2);
+    /** `works` decides which engine works. The others fail when they start, or with their first recording. */
+    function fragile(works: (threads: number, together: boolean) => boolean, when: 'start' | 'use', stage: 'engine' | 'run' | 'download' = 'engine') {
+      const news: string[] = [], got: number[] = [];
+      const start = (roles: Role[], _: Speech, __: unknown, threads: number): Model => {
+        const ok = works(threads, roles.length > 1), go = async <T>(x: T) => { if (!ok && when === 'use') throw broken(stage); return x; };
+        return { ready: !ok && when === 'start' ? Promise.reject(broken(stage)) : Promise.resolve(), stop: async () => {}, hear: a => { got.push(a.length); structuredClone(a.buffer, { transfer: [a.buffer] }); return go('How long would the dog be on its own?'); }, vectors: xs => go(xs.map(vector)) };
+      };
+      const u = new Understanding(start, file, { together: true, threads: 2, random: () => 0, onNews: n => news.push(n.is === 'failed' ? `failed, then ${n.next ? `${n.next.threads} ${n.next.together}` : 'nothing'}` : n.is === 'start' ? `start ${n.mode.threads} ${n.roles.join('+')}` : 'works') });
+      return { u, news, got };
+    }
+    it.each(['start', 'use'] as const)('with one thread, at the first %s', async when => {
+      const { u, news, got } = fragile(threads => threads === 1, when), turn = await u.turn(dog, [new Int16Array(50)], SO);
+      expect(turn.say).toEqual({ line: dog.replies[0]!.line }); expect(news.slice(0, 4)).toEqual(['start 2 hear+match', 'failed, then 1 true', 'start 1 hear+match', 'works']); expect(got).toEqual(when === 'use' ? [50, 50] : [50]);
+    });
+    it.each(['start', 'use'] as const)('then with one model at a time, at the first %s', async when => {
+      const { u, news } = fragile((_, together) => !together, when); await u.prepare(); expect((await u.turn(dog, [new Int16Array(50)], SO)).say).toEqual({ line: dog.replies[0]!.line });
+      expect(news.filter(n => n.startsWith('failed'))).toEqual(['failed, then 1 true', 'failed, then 1 false']);
+    });
+    it('but at most twice', async () => { const { u, news } = fragile(() => false, 'start'); await expect(u.prepare()).rejects.toThrow('broken'); expect(news.filter(n => n.startsWith('start'))).toHaveLength(3); expect(news.at(-1)).toBe('failed, then nothing'); });
+    it('and not when a download failed', async () => { const { u, news } = fragile(() => false, 'start', 'download'); await expect(u.prepare()).rejects.toThrow('broken'); expect(news).toEqual(['start 2 hear+match', 'failed, then nothing']); });
   });
   it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
   it('understands an answer in the conversation', async () => {

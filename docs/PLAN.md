@@ -59,6 +59,8 @@ holds it. So far only the trial page `/trial-examiner` uses it.
   When it is not, the app shows two or three guesses to tap, and always "Something else".
 - **Conversation:** plain rules notice "And you?" and "Could you repeat that?". The follow-up that the answer has not
   covered yet comes first.
+- **When the engine fails:** it starts again by itself, first without helper threads, then also with one model at a time,
+  and does the same turn again. If nothing helps, the learner taps. iPhones and iPads start without helper threads.
 - **Measure:** `scripts/try-understanding.mjs` gives the numbers for the labelled turns in `test/understand/`. Settings
   come from the development turns only.
 
