@@ -1,3 +1,5 @@
+import { dueOf } from '../general/choose.ts';
+import { known } from '../general/pages.tsx';
 import { exam } from '../lib/exam.ts';
 import { inWords } from '../lib/clock.ts';
 import { nextStep, spoken } from '../lib/next.ts';
@@ -15,7 +17,7 @@ export function ExamDate() {
 }
 
 export function Home() {
-  const s = useStore(), next = nextStep(s), n = s.practices.length;
+  const s = useStore(), next = nextStep(s), n = s.practices.length, due = dueOf(known, s.general, Date.now()).length, general = s.general.length;
   return (
     <>
       <Title sub="Practise for GESE Grade 7, Trinity’s speaking and listening exam at level B2.">Speakeasy</Title>
@@ -25,7 +27,8 @@ export function Home() {
       <section class="card"><h2>The exam</h2><p>One examiner, 15 minutes, by video call.</p>
         <ol class="parts">{PHASES.map(p => <li key={p} class={`part-${p}`}><b><i />{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span><small>{PHASE[p].short}</small></li>)}</ol>
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>
-      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. You have spoken for <b>{inWords(spoken(s.practices))}</b>.</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : <p>Your practice will show here.</p>}<ExamDate /></section>
+      <section class="card"><h2>General practice</h2><p>Sounds and words, short sentences and useful phrases. Good for any exam.</p><p class="row"><a class="btn" href="#/practise/sounds">Sounds and words</a><a class="btn" href="#/practise/sentences">Short sentences</a><a class="btn" href="#/practise/phrases">Useful phrases</a>{due > 0 && <a class="btn" href="#/practise/review">Review: {due}</a>}</p></section>
+      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. You have spoken for <b>{inWords(spoken(s.practices))}</b>.</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}<ExamDate /></section>
       <Settlement />
       {n > 0 && <InstallCard />}
     </>

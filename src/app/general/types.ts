@@ -1,0 +1,55 @@
+/** The content of the general exercises, which suit any exam. The format is described in docs/PLAN.md. */
+export const VOICES = ['emma', 'isabella', 'lewis', 'fable'] as const;
+export type Voice = (typeof VOICES)[number];
+const CLEAREST: Voice[] = ['lewis', 'emma', 'fable', 'isabella']; // by how often the sound model of the trial heard their words right
+/** Its sounds in British symbols, with a space between two sounds and ˈ before the stressed syllable. `without`: voices whose clip was not good enough. */
+export interface Word { sounds: string; without?: Voice[] }
+export interface SoundTopic { id: string; name: string; example: string; tip: string; pairs: [string, string][]; say: string[] }
+/** `marked` is the sentence with [strong] syllables, the {main stress}, words_joined and a | where the voice pauses. */
+export interface Sentence { id: string; marked: string }
+export interface SentenceTopic { id: string; name: string; tip: string; items: Sentence[] }
+export interface Way { level: 'B1' | 'B2'; text: string }
+export interface Cue { id: string; cue: string; task: string; ways: Way[] }
+export interface PhraseTopic { id: string; name: string; about: string; items: Cue[] }
+export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; sentences: SentenceTopic[]; phrases: PhraseTopic[] }
+
+export const pairId = ([a, b]: readonly [string, string]) => `${a}-${b}`;
+/** Every word of one topic, each once. */
+export const wordsOf = (t: SoundTopic): string[] => [...new Set([...t.pairs.flat(), ...t.say])];
+const compared = new WeakMap<General, Set<string>>();
+/** The voices that say a word. Close words are said by all, because hearing many speakers trains the ear. For the others, the two clearest are enough. */
+export function voicesOf(g: General, word: string): Voice[] {
+  if (!compared.has(g)) compared.set(g, new Set(g.sounds.flatMap(t => t.pairs.flat())));
+  const good = (all: readonly Voice[]) => all.filter(v => !g.words[word]?.without?.includes(v));
+  return compared.get(g)!.has(word) ? good(g.voices) : good(CLEAREST).slice(0, 2);
+}
+
+export interface Part { text: string; stress: '' | 'strong' | 'main' }
+/** Cuts a marked sentence into the groups said in one breath, and each group into parts. Null if the marks do not fit together. */
+export function groupsOf(marked: string): Part[][] | null {
+  const groups = marked.split(' | ').map(group => {
+    const parts: Part[] = [];
+    let rest = group;
+    while (rest) {
+      const m = /^(?:\[([^[\]{}|]+)\]|\{([^[\]{}|]+)\}|([^[\]{}|]+))/.exec(rest);
+      if (!m) return null;
+      parts.push({ text: (m[1] ?? m[2] ?? m[3])!, stress: m[1] ? 'strong' : m[2] ? 'main' : '' });
+      rest = rest.slice(m[0].length);
+    }
+    return parts;
+  });
+  return groups.every(g => g !== null) ? groups : null;
+}
+export const plain = (marked: string) => marked.replace(/ \| /g, ' ').replace(/[[\]{}]/g, '').replace(/_/g, ' ');
+
+export const clip = {
+  word: (voice: Voice, word: string) => `words/${voice}/${word}`, sentence: (id: string, slow = false) => `sentences/${id}${slow ? '-slow' : ''}`, cue: (id: string) => `cues/${id}`, way: (id: string, i: number) => `ways/${id}-${i + 1}`,
+};
+export type ClipKind = 'word' | 'sentence' | 'slow' | 'cue' | 'way';
+/** Every sound file, without its ending. Only words are always said by a certain voice. */
+export interface Clip { id: string; kind: ClipKind; text: string; voice?: Voice; sounds?: string }
+export const clipsOf = (g: General): Clip[] => [
+  ...Object.entries(g.words).flatMap(([w, { sounds }]) => voicesOf(g, w).map(voice => ({ id: clip.word(voice, w), kind: 'word' as const, text: w, voice, sounds }))),
+  ...g.sentences.flatMap(t => t.items.flatMap(s => [{ id: clip.sentence(s.id), kind: 'sentence' as const, text: plain(s.marked) }, { id: clip.sentence(s.id, true), kind: 'slow' as const, text: plain(s.marked) }])),
+  ...g.phrases.flatMap(t => t.items.flatMap(c => [{ id: clip.cue(c.id), kind: 'cue' as const, text: c.cue }, ...c.ways.map((w, i) => ({ id: clip.way(c.id, i), kind: 'way' as const, text: w.text }))])),
+];

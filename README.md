@@ -36,6 +36,7 @@ xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safar
 
 - `content/gese-7.json` is the exam. `scripts/check-exam.ts` checks its format.
 - `public/audio/gese-7/<line id>.mp3` is the sound of each line the examiner says.
+- `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 
 ## Publish

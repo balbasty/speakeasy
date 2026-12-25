@@ -73,6 +73,52 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The app always calls it through `SafeExaminer`. If a model fails, takes too long or gives something unusable, the learner
   taps and the prepared lines go on in their usual order. Tapping is always there.
 
+## General practice
+
+Useful for any exam, and kept apart from the exam exercises. Three exercises and a review, without time limits.
+
+- **Sounds and words:** "Listen and choose" plays one of two close words, says at once which it was, and lets both be heard
+  again. It never asks for the microphone. "Say the words" shows a word, records it, and plays the example and the learner
+  one after the other.
+- **Short sentences:** listen, repeat, compare. Strong syllables, the main stress, pauses and joined words are marked. Each
+  sentence also has a slower recording.
+- **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
+- **Review:** see below. It can leave out what must be spoken.
+
+**The learner is the judge.** The app does not check pronunciation and says so. `src/app/general/check.ts` is the one place where an
+optional check of a recording could be added. What it says would never be saved, nor decide what comes back.
+
+**What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
+after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well
+from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
+
+**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 2). Two copies are
+merged thing by thing, and the last try counts, so this can be synchronised later. Ids are `hear/<word>-<word>`, `say/<word>`,
+`sentence/<id>` and `phrase/<id>`. Ids that the content no longer has are kept but not shown.
+
+**Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks in Settings.
+
+### Next: without speaking
+
+For places where one cannot speak, such as the Tube. Easy to find in Practise, never asks for the microphone, 3 to 5 minutes, and
+can be stopped at any time without losing what was done. The same review, privacy and input rules. No score, and every answer is
+explained.
+
+1. **Listen and choose**, as above, on its own.
+2. **Understand the examiner** (25 to 30 items): hear a situation or an opinion, then choose what the person's problem or point really
+   is, and which question or reply is best next. One line says why each other choice is weaker. New items, not the exam prompts.
+3. **Fill the gap by ear** (about 30): a sentence is heard, and one or two missing pieces are typed or chosen: weak forms, linking, verb
+   endings.
+4. **Text only** (about 60): the functions and grammar of the grade listed above, by choosing, ordering words or completing, always in
+   a useful spoken sentence, and phrases by situation.
+
+- Each item is marked "needs sound" or "text only", and "no sound now" leaves out the first kind.
+- Typed answers are untrusted: limited in length, compared as text, never put in markup.
+- **Offline:** "Download for offline" shows the size, then the general practice works without a connection. The state is plain
+  (downloaded or not), it can be removed, and an update fetches only the files that changed.
+- **Answer keys:** an independent reader answers every item without the key. An item is fixed or dropped if the reader disagrees or
+  sees two good answers.
+
 ## Content format
 
 One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them.
@@ -124,14 +170,24 @@ interface Examples {                                      // 5-12 sentences in e
 }
 ```
 
+`content/general.json` is the general practice (`src/app/general/types.ts`):
+
+```ts
+interface General {
+  id: 'general'; voices: Voice[];
+  sounds: { id; name; example; tip; pairs: [string, string][]; say: string[] }[];   // a pair differs in one sound only
+  words: Record<string, { sounds: string; without?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
+  sentences: { id; name; tip; items: { id; marked: string }[] }[];                   // [strong], {main stress}, | pause, _ joined words
+  phrases: { id; name; about; items: { id; cue; task; ways: { level: 'B1' | 'B2'; text }[] }[] }[];
+}
+```
+
+The id of a word is the word itself.
+
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. General practice, useful for any exam and kept apart from the exam exercises:
-   - **Sounds and words:** hear two close words and choose, then say them. Speech is checked only for sounds the model hears reliably; the others are for listening.
-   - **Short sentences:** listen, repeat and compare your recording with the example, with stress and rhythm marked.
-   - **Useful phrases:** asking back, giving an opinion, gaining time, said aloud from a cue.
-   - Lists can be browsed by sound or theme. What was difficult comes back later (spaced review).
+2. General practice: sounds and words, short sentences, useful phrases, review (now). Then the exercises without speaking.
 3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
 4. Full 15-minute mock.
 5. Google Drive sync, as in *Life in the UK*.

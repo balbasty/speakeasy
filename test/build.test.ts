@@ -50,8 +50,8 @@ describe('the headers Cloudflare sends', () => {
 
 describe('the service worker', () => {
   it('has its blanks filled in', () => {
-    const sw = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'abc123', ['', 'a.js'], { 'audio/x.mp3': new Uint8Array(3) });
-    expect(sw).toContain("VERSION = 'abc123'"); expect(sw).toContain('FILES = ["","a.js"]'); expect(sw).toMatch(/SOUNDS = \{"audio\/x\.mp3":"[0-9a-f]{16}"\}/); expect(sw).toContain('SIZE = 3'); expect(sw).not.toMatch(/__[A-Z]+__/);
+    const sw = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'abc123', ['', 'a.js'], { 'audio/x.mp3': new Uint8Array(3) }, { 'audio/general/y.mp3': new Uint8Array(4) });
+    expect(sw).toContain("VERSION = 'abc123'"); expect(sw).toContain('FILES = ["","a.js"]'); expect(sw).toMatch(/sounds: \{ of: \{"audio\/x\.mp3":"[0-9a-f]{16}"\}, size: 3 \}, more: \{ of: \{"audio\/general\/y\.mp3":"[0-9a-f]{16}"\}, size: 4 \}/); expect(sw).not.toMatch(/__[A-Z]+__/);
   });
   it('stores what the app needs and nothing of the trial page', () => {
     const chunk = (fileName: string, page: string | null, imports: string[] = [], dynamicImports: string[] = [], css: string[] = [], assets: string[] = []) => ({ type: 'chunk' as const, isEntry: !!page, fileName, facadeModuleId: page, imports, dynamicImports, viteMetadata: { importedCss: new Set(css), importedAssets: new Set(assets) } });

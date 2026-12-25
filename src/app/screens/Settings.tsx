@@ -3,7 +3,7 @@ import { openFile, saveCopy } from '../lib/backup.ts';
 import { inWords } from '../lib/clock.ts';
 import { lookOf } from '../lib/look.ts';
 import { spoken } from '../lib/next.ts';
-import { download, useOffline, type Why } from '../lib/offline.ts';
+import { download, downloadMore, useMore, useOffline, type Why } from '../lib/offline.ts';
 import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
 import { deleteEverything, store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
@@ -48,14 +48,18 @@ const WHY: Partial<Record<Why, string>> = {
 };
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
 function OfflineSection() {
-  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined;
+  const s = useOffline(), more = useMore(), whyMore = more?.why && WHY[more.why], why = 'why' in s && s.why ? WHY[s.why] : undefined;
   return (
     <section class="card offline"><h2>Offline</h2>
       {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
-        : s.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>Everything is stored on this device. You can practise without a connection.</span></p>
+        : s.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>Everything for the exam exercises is stored on this device. You can practise without a connection.</span></p>
         : s.state === 'busy' ? <><p>Storing the examiner’s voice: {s.have} of {s.total}</p><progress value={s.have} max={s.total} aria-label="Sounds stored" /></>
         : <><p>The app works without a connection. The examiner’s voice is not all stored yet: {s.have} of {s.total}. Without it, you read the words.</p><p class="row"><button type="button" class="btn" onClick={download}>Store all sounds</button></p></>}
       <Message m={why ? { bad: true, text: why } : null} />
+      {more && s.state !== 'none' && <div class="more"><h3>General practice</h3>{more.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>All its sounds are stored too.</span></p>
+        : more.state === 'busy' ? <><p>Storing the sounds: {more.have} of {more.total}</p><progress value={more.have} max={more.total} aria-label="Sounds of the general practice stored" /></>
+        : <><p>Each sound is stored when you first hear it: {more.have} of {more.total} so far. To practise without a connection, store them all.</p><p class="row"><button type="button" class="btn" onClick={downloadMore}>Store all sounds of the general practice</button></p></>}
+        <Message m={whyMore ? { bad: true, text: whyMore } : null} /></div>}
     </section>
   );
 }
@@ -67,7 +71,7 @@ function Version() {
     {u && <p class="row">{ready ? <button type="button" class="btn main" disabled={wanted || !saved} onClick={() => u.now()}>{wanted ? 'Updating…' : 'Update'}</button> : <button type="button" class="btn" disabled={asked && (check === 'checking' || check === 'loading')} onClick={() => void u.look(true)}>Check for updates</button>}</p>}</section>;
 }
 
-const holds = (s: State) => `${plural(s.practices.length, 'practice', 'practices')}, ${inWords(spoken(s.practices))} of speaking${hasTopic(s.topic) ? ', and a topic' : ''}`;
+const holds = (s: State) => `${plural(s.practices.length, 'practice', 'practices')}, ${inWords(spoken(s.practices))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${hasTopic(s.topic) ? ', and a topic' : ''}`;
 function Data() {
   const s = useStore(), empty = isBlank(s), [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null), [found, setFound] = useState<State | null>(null), [ask, setAsk] = useState(false);
   const fail = (e: unknown) => setMsg({ bad: true, text: e instanceof StateError ? e.message : 'That file could not be read.' });
@@ -93,7 +97,7 @@ function Data() {
       <p class="soft">{s.backupAt ? `Last copy: ${date(s.backupAt)}.` : 'No copy saved yet.'}</p>
       <div class="row"><button type="button" class="btn" onClick={() => { saveCopy(); setMsg({ text: 'A copy is in your downloads. Anyone who has the file can read it.' }); }}>Save a copy</button>
         <label class="btn filebtn"><input type="file" accept=".json,application/json" onChange={e => void choose(e.currentTarget)} />Load a copy</label></div>
-      {found && <div class="preview"><h3>In this file</h3><p>{holds(found)}. Last used on {date(found.updatedAt)}.</p>{!empty && <p>On this device: {holds(s)}. “Combine” keeps the practices from both and the newer topic. “Replace” deletes what is on this device.</p>}
+      {found && <div class="preview"><h3>In this file</h3><p>{holds(found)}. Last used on {date(found.updatedAt)}.</p>{!empty && <p>On this device: {holds(s)}. “Combine” keeps the practices from both and the newer topic. For the general practice, it keeps the last result of each thing. “Replace” deletes what is on this device.</p>}
         <div class="row">{empty ? <button type="button" class="btn main" onClick={() => load(false)}>Load it</button> : <><button type="button" class="btn main" onClick={() => load(true)}>Combine</button><button type="button" class="btn" onClick={() => load(false)}>Replace</button></>}<button type="button" class="btn quiet" onClick={() => setFound(null)}>Cancel</button></div></div>}
       <Message m={msg} />
       <p class="row"><button type="button" class="btn danger" onClick={() => setAsk(true)}>Delete everything</button></p>

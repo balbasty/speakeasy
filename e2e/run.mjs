@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { generalAt, generalOnce } from './general.mjs';
 import { launch, layoutFaults, option, serve } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
@@ -197,9 +198,11 @@ for (const [size, width, height] of SIZES) {
     const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await tap('Close'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
+  await generalAt({ step, open, fits, size, viewport, phone });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
+await generalOnce({ step, open, small });
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
   await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
@@ -223,7 +226,7 @@ await step('the microphone goes off when the page is hidden, left or fails', asy
   }
 });
 await step('offline after one visit', async () => {
-  const p = await open(small, /ERR_INTERNET_DISCONNECTED|404/), { page, tap } = p; await p.at('settings'); await page.getByText('Everything is stored on this device').waitFor({ timeout: 20000 }); await page.locator('.offline').scrollIntoViewIfNeeded(); if (shots) await page.screenshot({ path: `${shots}/offline.png` });
+  const p = await open(small, /ERR_INTERNET_DISCONNECTED|404/), { page, tap } = p; await p.at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 20000 }); await page.locator('.offline').scrollIntoViewIfNeeded(); if (shots) await page.screenshot({ path: `${shots}/offline.png` });
   const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|engine|ort|transformers/.test(u)), 'nothing of the trial page');
   await p.context.setOffline(true); await page.goto(base); await p.says('Speakeasy'); await page.reload(); await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start and record'); await page.getByText('Examiner is speaking').waitFor(); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1000); await tap('I have finished speaking'); await tap('fake thing 1'); await page.getByText('Examiner is speaking').waitFor(); assert.ok(await page.evaluate(() => document.fonts.check('20px Young Serif')));
   await p.context.close();

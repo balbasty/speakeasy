@@ -11,6 +11,7 @@ import { SOURCES } from './src/understand/models.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { linesOf } from './src/app/lib/types.ts';
+import { clipsOf, type General } from './src/app/general/types.ts';
 import { fixture } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -42,7 +43,7 @@ function notices(served: readonly string[]): string {
   const from = (repo: string) => (repo.includes('e5') ? ['intfloat/e5-small-v2', 'Microsoft Corporation'] : [`UsefulSensors/${repo.split('/')[1]!.replace('-ONNX', '')}`, '2025 Useful Sensors, Inc. (dba Moonshine AI)']);
   const models = SOURCES.filter(s => served.includes(s.id));
   if (models.length) parts.push(`Models that understand the learner, served by this site as they were published, in parts\n\n${models.map(s => `${s.repo} (revision ${s.revision}), an ONNX copy of ${from(s.repo)[0]}: ${s.licence}\nCopyright (c) ${from(s.repo)[1]}\n\n`).join('')}MIT License\n\n${MIT}`);
-  parts.push('The examiner’s voice is synthetic speech, made in advance with Kokoro-82M by hexgrad, voice bf_emma: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
+  parts.push('The voices of the examiner and of the examples are synthetic speech, made in advance with Kokoro-82M by hexgrad, voices bf_emma, bf_isabella, bm_lewis and bm_fable: https://huggingface.co/hexgrad/Kokoro-82M (Apache-2.0)');
   return `Software, fonts and models used by this site\n\n${parts.join(`\n\n${'='.repeat(72)}\n\n`)}\n`;
 }
 
@@ -99,6 +100,8 @@ function offline(fake: boolean): Plugin {
           for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/gese-7/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
           for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
         } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/gese-7/${f}`] = readFileSync(`${folder}/${f}`);
+        const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
+        for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
         const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
         const page = bundle['index.html'];
@@ -106,7 +109,7 @@ function offline(fake: boolean): Plugin {
         for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
         if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], sounds) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], sounds, more) });
       },
     },
   };

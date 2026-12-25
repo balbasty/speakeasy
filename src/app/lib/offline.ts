@@ -6,12 +6,15 @@ export interface Stored { have: number; total: number; state: 'part' | 'busy' | 
 /** `starting` until the worker has answered, `none` where the browser will not run one. */
 export type Offline = Stored | { state: 'starting' } | { state: 'none' };
 
-let status: Offline = { state: 'starting' }, registration: ServiceWorkerRegistration | null = null;
+let status: Offline = { state: 'starting' }, more: Stored | null = null, registration: ServiceWorkerRegistration | null = null;
 let tapped = false, again = 0, watch: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 const set = (s: Offline) => { status = s; for (const fn of [...listeners]) fn(); };
 const send = (sounds: 'fill' | 'look') => registration?.active?.postMessage({ sounds });
 const saving = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+/** The sounds of the general practice: only when somebody asks for all of them. */
+export const downloadMore = () => { if (more) more = { ...more, state: 'busy', why: undefined }; for (const fn of [...listeners]) fn(); registration?.active?.postMessage({ more: 'fill' }); };
+function heardMore(s: Stored) { more = s.state === 'part' && !s.why && more?.state === 'part' && more.have === s.have ? { ...s, why: more.why } : s; for (const fn of [...listeners]) fn(); }
 /** Starts by itself, unless the device has been asked to use less data. */
 const auto = () => send(saving() ? 'look' : 'fill');
 
@@ -35,7 +38,7 @@ async function persist() {
 export function startOffline() {
   const sw = import.meta.env.PROD ? navigator.serviceWorker as ServiceWorkerContainer | undefined : undefined;
   if (!sw) return set({ state: 'none' });
-  sw.addEventListener('message', e => { const s = (e.data as { sounds?: Stored } | null)?.sounds; if (s) heard(s); });
+  sw.addEventListener('message', e => { const s = (e.data as { sounds?: Stored } | null)?.sounds; if (s) heard(s); const m = (e.data as { more?: Stored } | null)?.more; if (m) heardMore(m); });
   sw.addEventListener('controllerchange', () => { if (registration) { again = 0; settled(auto); } }); // a new version may bring new files
   addEventListener('online', () => { if (status.state === 'part') auto(); });
   addEventListener('load', () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); });
@@ -48,4 +51,14 @@ export function useOffline(): Offline {
   const [, tick] = useState(status);
   useEffect(() => { const on = () => tick(status); on(); listeners.add(on); send('look'); return () => { listeners.delete(on); }; }, []);
   return status;
+}
+/** The same for the general practice, or null until the worker has answered. It asks again while it is storing, because a browser may stop the worker. */
+export function useMore(): Stored | null {
+  const [, tick] = useState<object>({});
+  useEffect(() => {
+    const on = () => tick({}), look = () => registration?.active?.postMessage({ more: 'look' }), timer = setInterval(() => { if (more?.state === 'busy' || !more) look(); }, 3000);
+    listeners.add(on); look();
+    return () => { clearInterval(timer); listeners.delete(on); };
+  }, []);
+  return more;
 }

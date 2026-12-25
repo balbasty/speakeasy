@@ -1,8 +1,10 @@
 // Filled in at build time by vite.config.ts.
 const VERSION = '__VERSION__';
 const FILES = __FILES__; // the app itself. The trial page is not among them: it needs a connection
-const SOUNDS = __SOUNDS__; // path to fingerprint: the start of its SHA-256
-const SIZE = __SIZE__; // bytes the sounds take up
+// The sounds, as path to fingerprint (the start of its SHA-256), and the bytes they take up. The page stores the examiner's voice by itself.
+// The general practice has many more sounds: each is kept once it has been played, and all of them are stored only when asked for.
+const SETS = { sounds: { of: __SOUNDS__, size: __SIZE__ }, more: { of: __MORE__, size: __MORE_SIZE__ } };
+const SOUNDS = { ...SETS.sounds.of, ...SETS.more.of };
 const APP = 'speakeasy:app-', CACHE = APP + VERSION, SOUND_CACHE = 'speakeasy:sounds';
 const urlOf = path => new URL(`./${path}`, location.href).href;
 const HOME = urlOf(''), PATHS = new Map(Object.keys(SOUNDS).map(p => [urlOf(p), p])), OWN = new Set(FILES.map(urlOf));
@@ -36,23 +38,22 @@ async function sound(path, keep) {
   return r;
 }
 
-// Storing every sound. The page asks once it is idle; nothing here holds up installing or a request from the page.
-const TOTAL = Object.keys(SOUNDS).length, GROUP = 6;
-let filling = null, progress = null;
-async function missing() {
+// Storing every sound of a set. The page asks once it is idle; nothing here holds up installing or a request from the page.
+const GROUP = 6, filling = {}, progress = {}, totalOf = set => Object.keys(SETS[set].of).length;
+async function missing(set) {
   const kept = new Set((await (await caches.open(SOUND_CACHE)).keys()).map(r => r.url));
-  return Object.keys(SOUNDS).filter(p => !kept.has(keyFor(p)));
+  return Object.keys(SETS[set].of).filter(p => !kept.has(keyFor(p)));
 }
-const report = (have, state, why) => ({ sounds: { have, total: TOTAL, state, why } });
+const report = (set, have, state, why) => ({ [set]: { have, total: totalOf(set), state, why } });
 async function tell(message) { for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })) c.postMessage(message); }
 /** Resolves with what went wrong, or undefined. Everything stored up to that point stays, so the next try starts from there. */
-async function fill(paths) {
+async function fill(set, paths) {
   const signal = AbortSignal.timeout?.(240e3);
-  let have = TOTAL - paths.length, stale = false;
-  const say = () => tell(progress = report(have, 'busy'));
+  let have = totalOf(set) - paths.length, stale = false;
+  const say = () => tell(progress[set] = report(set, have, 'busy'));
   await say();
   const room = await self.navigator.storage?.estimate?.().catch(() => null);
-  if (room?.quota && room.quota - room.usage < SIZE * paths.length / TOTAL) return 'full';
+  if (room?.quota && room.quota - room.usage < SETS[set].size * paths.length / totalOf(set)) return 'full';
   for (let i = 0; i < paths.length; i += GROUP) {
     if (self.registration.waiting) return 'replaced'; // a newer version is ready and carries on from here
     const done = await Promise.all(paths.slice(i, i + GROUP).map(async p => {
@@ -72,21 +73,23 @@ async function fill(paths) {
   }
   return stale ? 'stale' : undefined;
 }
-async function fillOnce() {
+async function fillOnce(set) {
   let why;
-  try { const paths = await missing(); if (paths.length) why = await fill(paths); } catch { why = 'full'; } // the store itself cannot be opened or listed
-  const left = await missing().then(m => m.length, () => TOTAL);
-  progress = null; filling = null;
-  await tell(report(TOTAL - left, left ? 'part' : 'done', left ? why : undefined));
+  try { const paths = await missing(set); if (paths.length) why = await fill(set, paths); } catch { why = 'full'; } // the store itself cannot be opened or listed
+  const left = await missing(set).then(m => m.length, () => totalOf(set));
+  progress[set] = null; filling[set] = null;
+  await tell(report(set, totalOf(set) - left, left ? 'part' : 'done', left ? why : undefined));
 }
 self.addEventListener('message', e => {
   if (e.data?.app === 'which') e.source?.postMessage({ app: { version: VERSION, files: FILES } }); // an open page finds out whether it is still the current one
-  const ask = e.data?.sounds;
-  if (ask === 'fill') e.waitUntil(filling ??= fillOnce());
-  if (ask === 'look') e.waitUntil((async () => {
-    const left = progress ? null : (await missing().catch(() => Object.keys(SOUNDS))).length;
-    e.source?.postMessage(progress ?? report(TOTAL - left, left ? 'part' : 'done'));
-  })());
+  for (const set of Object.keys(SETS)) {
+    const ask = e.data?.[set];
+    if (ask === 'fill') e.waitUntil(filling[set] ??= fillOnce(set));
+    if (ask === 'look') e.waitUntil((async () => {
+      const left = progress[set] ? null : (await missing(set).catch(() => Object.keys(SETS[set].of))).length;
+      e.source?.postMessage(progress[set] ?? report(set, totalOf(set) - left, left ? 'part' : 'done'));
+    })());
+  }
 });
 
 // Only the app's own files are answered here. The trial page, its engine and other sites go straight to the network.

@@ -1,5 +1,6 @@
-import type { ComponentChildren } from 'preact';
+import { Fragment, type ComponentChildren } from 'preact';
 import { useLayoutEffect } from 'preact/hooks';
+import { GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { exam } from './lib/exam.ts';
 import { PHASE } from './lib/phases.ts';
 import { useRoute } from './lib/router.ts';
@@ -27,14 +28,24 @@ const PAGES: Record<string, { title: string; view: () => ComponentChildren }> = 
 const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
 
+/** The general practice, whose addresses are looked up in the lists of the content. */
+function generalPage(a: string, b: string): { title: string; view: () => ComponentChildren } | null {
+  if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
+  if (!isGeneral(a)) return null;
+  if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };
+  const topic = topicOf(a, b);
+  return topic && { title: topic.name, view: () => <GeneralTopic topic={topic} /> };
+}
+
 applyLook(); followDevice();
 
 export function App() {
-  const { palette, theme, text } = useStore().settings, [page = 'home', a = ''] = useRoute(), key = `${page}/${a}`;
-  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || phase) ? PAGES[page]! : null;
+  const { palette, theme, text } = useStore().settings, [page = 'home', a = '', b = ''] = useRoute(), key = `${page}/${a}/${b}`;
+  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || (phase && !b)) ? PAGES[page]! : null;
+  const own = page === 'practise' ? generalPage(a, b) : null;
   useLayoutEffect(applyLook, [palette, theme, text]);
-  useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);
-  const P = phase && exam ? PRACTICE[phase] : null;
+  useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${own ? own.title : found && phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);
+  const P = found && phase && exam ? PRACTICE[phase] : null;
   // The entrance stays first whatever the page, so that it decides only once, on arriving, whether to show.
-  return <><Entrance />{P ? <P key={key} exam={exam!} /> : <Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame>}</>;
+  return <><Entrance />{own ? <Fragment key={key}>{own.view()}</Fragment> : P ? <P key={key} exam={exam!} /> : <Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? found.view() : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame>}</>;
 }

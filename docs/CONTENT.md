@@ -50,3 +50,29 @@ After any change, listen to the new files and run:
 ```sh
 node scripts/check-gese-7.mjs
 ```
+
+## General practice
+
+`content/general.json` is original too. A pair of words must differ in one sound only, in standard southern British English, and both words
+must be common. `npm run validate` checks this against the phonemes, and that every sound file is there.
+
+```sh
+node scripts/make-audio.mjs --exam general --tts ../tts --jobs 3 --limit 2000
+```
+
+Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `sentences/<id>` and `<id>-slow`, `cues/<id>`, `ways/<id>-<n>`.
+
+- Four voices: `bf_emma`, `bf_isabella`, `bm_lewis` and `bm_fable`. Words in pairs are said by all four, other words by two. `bf_emma`
+  is the examiner, so she says the cues and never the answers.
+- Single words are made from the phonemes in the content, not from the spelling, so that "live" or "read" cannot go wrong.
+- `scripts/audio-general.json` holds the speed for each kind. `changes` maps a clip to another `speed`, `input`, `phonemes` or `voice` when
+  it came out badly. If a voice cannot say a word, put it in the word's `without`: each pair needs two voices that say both words.
+
+Then let models listen to every clip:
+
+```sh
+node scripts/listen-general.mjs --models <folder> --out heard.jsonl
+```
+
+It measures length, silence and level. A phoneme model compares each word with the close word, and a speech model writes down each
+sentence. This finds bad clips but does not replace a person who listens.

@@ -16,13 +16,13 @@ type Step = 'ready' | 'opening' | 'speaking' | 'choose' | 'over';
 /** What the part of the exam can do from outside: make the examiner speak, or end the practice. */
 export interface Hand { say: (line: Line, about?: string) => void; share: () => number; said: () => string[]; finish: () => void; carryOn: () => void }
 
-const MIC: Record<MicProblem, string> = {
+export const MIC: Record<MicProblem, string> = {
   denied: 'The microphone is blocked. You can allow it for this page in your browser settings.',
   unsupported: 'This browser cannot record sound here.',
   missing: 'No microphone was found.',
   busy: 'The microphone could not start. Another app may be using it.',
 };
-const CUT: Partial<Record<NonNullable<Take['cut']>, string>> = { hidden: 'Recording stopped because you left the page.', mic: 'Recording stopped because the microphone was switched off.' };
+export const CUT: Partial<Record<NonNullable<Take['cut']>, string>> = { hidden: 'Recording stopped because you left the page.', mic: 'Recording stopped because the microphone was switched off.' };
 
 export function Talk({ title, limit, player, sound, first, record, notes, ready, speaking, choose, onDone, onExit }: {
   title: string; limit: number; player: Player; sound: Sound; first: Line | null; record: boolean; notes?: ComponentChildren;

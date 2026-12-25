@@ -289,12 +289,21 @@ export function Doorstep() {
 }
 
 /* ---------- One small picture for each kind of exercise. Its colour stands for that part everywhere. ---------- */
-const SPOT: Record<Phase, ComponentChildren> = {
+type Pictured = Phase | 'sounds' | 'sentences' | 'phrases' | 'review';
+const SPOT: Record<Pictured, ComponentChildren> = {
   topic: <><path class="a-hot" d="M70 26l38 6 -9 60 -38 -6Z" /><path class="a-cream" d="M22 18H74V92H22Z" /><path class="a-deep" d="M30 30H60V35H30Z" />{[46, 58, 70].map(y => <path key={y} class="a-deep" d={`M30 ${y}h6v5h-6ZM41 ${y + 1}h${y === 58 ? 19 : 25}v3h-${y === 58 ? 19 : 25}Z`} />)}<path class="a-cool" d="M84 88L104 42l7 3 -20 46 -8 6Z" /><path class="a-deep" d="M84 88l7 3 -8 6Z" /></>,
   interactive: <><path class="a-cream" d="M16 20H72Q78 20 78 26V54Q78 60 72 60H40L28 72V60H16Q10 60 10 54V26Q10 20 16 20Z" />{[[22, 12], [32, 24], [42, 16], [52, 26], [62, 12]].map(([x, h]) => <path key={x} class="a-deep" d={`M${x} ${40 - h! / 2}h5v${h}h-5Z`} />)}<path class="a-deep" d="M62 52H104Q110 52 110 58V84Q110 90 104 90H98V101L87 90H62Q56 90 56 84V58Q56 52 62 52Z" /><path class="s-ask" d="M77 66q0 -6 6.500 -6t6.500 6q0 4 -6.500 6v4" /><path class="a-light" d="M81 80h5v5h-5Z" /></>,
   conversation: <><path class="a-lamp" d="M58 0h4v14h-4ZM40 32a20 18 0 0 1 40 0Z" /><path class="a-bulb" d="M53 32a7 6 0 0 0 14 0Z" /><path class="a-top" d="M12 84H108V91H12Z" /><path class="a-deep" d="M57 91h6v16h-6Z" /><g transform="translate(-6 -6) scale(1.1)"><Coupe x={36} y={82} c="hot" /><Coupe x={84} y={82} c="light" /></g></>,
+  // Two bottles that are almost the same
+  sounds: <><path class="a-top" d="M10 88H110V95H10Z" /><path class="a-deep" d="M24 88V50q0 -6 7 -10V20h12v20q7 4 7 10V88Z" /><path class="a-cool" d="M70 88V50q0 -6 7 -10V28h12v12q7 4 7 10V88Z" /><path class="a-hot" d="M30 14h14v7h-14ZM76 22h14v7h-14Z" /><path class="a-cream" d="M24 58H50V76H24ZM70 58H96V76H70Z" /><path class="a-deep" d="M30 65h14v4h-14ZM76 65h14v4h-14Z" /></>,
+  // A record player: the beat of a sentence
+  sentences: <><path class="a-deep" d="M10 22H110V92H10Z" /><circle class="a-hot" cx="50" cy="57" r="29" /><circle class="a-deep" cx="50" cy="57" r="22" /><circle class="a-hot" cx="50" cy="57" r="18" /><circle class="a-cream" cx="50" cy="57" r="9" /><circle class="a-deep" cx="50" cy="57" r="2.500" /><path class="a-cream" d="M91 30h7v30l-22 16 -4 -6 19 -14Z" /><circle class="a-light" cx="94.500" cy="31" r="7" /><path class="a-light" d="M88 78h13v5h-13Z" /></>,
+  // Speech bubbles ready on a tray
+  phrases: <><path class="a-deep" d="M8 80H112L104 91H16Z" /><path class="a-cream" d="M18 26H62Q67 26 67 31V56Q67 61 62 61H40L30 72V61H18Q13 61 13 56V31Q13 26 18 26Z" /><path class="a-deep" d="M22 36H58V40H22ZM22 47H48V51H22Z" /><path class="a-light" d="M76 38H102Q107 38 107 43V61Q107 66 102 66H96V75L87 66H76Q71 66 71 61V43Q71 38 76 38Z" /><path class="a-deep" d="M79 50h5v5h-5ZM87 50h5v5h-5ZM95 50h5v5h-5Z" /></>,
+  // A clock whose hand goes round again
+  review: <><circle class="a-deep" cx="60" cy="54" r="40" /><circle class="a-cream" cx="60" cy="54" r="32" /><path class="a-deep" d="M57 30h6v22l15 9 -3 5 -18 -10Z" /><path class="a-hot" d="M57 22h6v7h-6ZM57 79h6v7h-6ZM28 51h7v6h-7ZM85 51h7v6h-7Z" /></>,
 };
-export const Spot = ({ part }: { part: Phase }) => <svg class={`spot part-${part}`} viewBox="0 0 120 108" aria-hidden="true">{SPOT[part]}</svg>;
+export const Spot = ({ part }: { part: Pictured }) => <svg class={`spot part-${part}`} viewBox="0 0 120 108" aria-hidden="true">{SPOT[part]}</svg>;
 
 /* ---------- The app in small, to show a set of colours in Settings ---------- */
 type Colours = { palette: 'a' | 'b'; look: 'dark' | 'light' };
