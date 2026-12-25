@@ -17,7 +17,8 @@
     "node": ">=22.18"
   },
   "dependencies": {
-    "@fontsource/limelight": "^5.3.1",
+    "@fontsource-variable/cabin": "^6.0.0",
+    "@fontsource/young-serif": "^6.0.0",
     "@huggingface/transformers": "^4.3.2",
     "onnxruntime-web": "1.31.0-dev.20260914-8d85527a0",
     "preact": "^11.3.0"

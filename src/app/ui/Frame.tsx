@@ -8,17 +8,19 @@ export const NAV: { path: string; name: string; icon: IconName; also?: string[] 
   { path: 'home', name: 'Home', icon: 'home', also: ['exam'] }, { path: 'practise', name: 'Practise', icon: 'practise' }, { path: 'my-topic', name: 'My topic', icon: 'topic' },
   { path: 'progress', name: 'Progress', icon: 'progress' }, { path: 'settings', name: 'Settings', icon: 'settings', also: ['privacy'] },
 ];
-export const Fan = () => <svg class="fan" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60V4M60 60 32 11M60 60 88 11M60 60 12 32M60 60l48-28M4 60a56 56 0 0 1 112 0M24 60a36 36 0 0 1 72 0M44 60a16 16 0 0 1 32 0" /></svg>;
+/** The viewing slot in the door, lit from inside. */
+const Mark = () => <svg class="mark" viewBox="0 0 44 30" aria-hidden="true"><path class="plate" d="M4 0H40Q44 0 44 4V26Q44 30 40 30H4Q0 30 0 26V4Q0 0 4 0Z" /><path class="gap" d="M8 9H36V21H8Z" /></svg>;
 
 /** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. */
-export function Frame({ page, children }: { page: string; children: ComponentChildren }) {
+export function Frame({ page, scene, children }: { page: string; scene?: ComponentChildren; children: ComponentChildren }) {
   return (
-    <div class="frame">
+    <div class="frame" data-page={page}>
       <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus(); }}>Skip to the page</a>
       <nav class="nav" aria-label="Main"><div>
-        <a class="brand" href="#/home"><Fan /><span>Speakeasy</span></a>
+        <a class="brand" href="#/home"><Mark /><span>Speakeasy</span></a>
         <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={page === n.path || n.also?.includes(page) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
       </div></nav>
+      {scene && <div class="scene">{scene}</div>}
       <main id="main"><SaveNotice /><UpdateNotice page={page} />{children}</main>
     </div>
   );

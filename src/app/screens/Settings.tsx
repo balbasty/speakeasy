@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { openFile, saveCopy } from '../lib/backup.ts';
 import { inWords } from '../lib/clock.ts';
+import { lookOf } from '../lib/look.ts';
 import { spoken } from '../lib/next.ts';
 import { download, useOffline, type Why } from '../lib/offline.ts';
 import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type State } from '../lib/state.ts';
@@ -19,7 +20,7 @@ export function Settings() {
     <>
       <Title>Settings</Title>
       <section class="card"><h2>Look</h2>
-        <Pick label="Colours" value={theme} options={[['system', 'Device'], ['light', 'Light'], ['dark', 'Dark']]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
+        <Pick label="Colours" value={lookOf(theme)} options={[['dark', 'Dark'], ['light', 'Light']]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} /></section>
       <section class="card"><h2>Exam date</h2><ExamDate /></section>
       <Data />
