@@ -51,4 +51,9 @@ export const PARTS: Record<string, string[]> = {
     '65fa35d373fae31a472b3ef450239fe25c3422d68658ece5889359bb07759b3f',
     'fa60d12794adfabf3aaf870d9e8cc57863e6a48f89a3172ce1ac6a9c6c382925',
   ],
+  '7d9092cb25f2bd1c023b7e8d2aa459044a02030ac880e5a59fdaf27af69f1ded': [
+    'f22de38708c33c2c6fa2f32e2cc53a75ef84c1ce7f48d85f4c2f9a11dee0d421',
+    'ab3a3b2d6eabf4f0996f7ae04657a60ea7ad292d48801cc1f1b4f554035b6d17',
+    'f834f34e248a6b7ea145a6dcb9f35edf56df72e216b2b52c9b6c038c9a9c55ce',
+  ],
 };

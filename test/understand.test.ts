@@ -1,0 +1,148 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { checkExamples } from '../scripts/check-examples.ts';
+import type { Exam, Line } from '../src/app/lib/types.ts';
+import { followUpOrder } from '../src/understand/answer.ts';
+import { Chooser, lineFor, parts, textsOf } from '../src/understand/choose.ts';
+import type { Examples, Understood } from '../src/understand/choose.ts';
+import { Understanding } from '../src/understand/engine.ts';
+import type { ExampleFile, Model } from '../src/understand/engine.ts';
+import type { Role } from '../src/understand/models.ts';
+import { LONGEST, pieces } from '../src/understand/pieces.ts';
+import { asksAgain, asksBack, isQuestion, sentences } from '../src/understand/text.ts';
+
+const json = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
+const exam: Exam = json('content/gese-7.json'), file: ExampleFile = json('content/understand/gese-7.json'), dog = exam.interactive.tasks[0]!, examples = file.tasks[dog.id]!;
+
+/** A pretend sentence model: it only counts words, each in its own place. */
+const SIZE = 512, vector = (text: string) => { const v = new Float32Array(SIZE); for (const w of text.toLowerCase().match(/[a-z']+/g) ?? []) { let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) % SIZE; v[h]! += 1; } const l = Math.hypot(...v) || 1; return v.map(x => x / l); };
+
+describe('rules about speech', () => {
+  it('know a question, also without its mark', () => {
+    for (const s of ['How long would it be alone.', 'And do you have a garden.', 'It is far?', "What's the price."]) expect(isQuestion(s), s).toBe(true);
+    for (const s of ['When I was a child, we had a dog.', 'What I like is the sea.', 'It is far.', 'You could wait.']) expect(isQuestion(s), s).toBe(false);
+  });
+  it('know when the learner wants to hear it again', () => {
+    for (const s of ['Sorry, could you repeat that?', "I didn't understand.", 'Can you say it again, please?', 'Pardon?', 'What did you say?']) expect(asksAgain(s), s).toBe(true);
+    for (const s of ['What did you say when he asked you?', "I'd never do it again.", 'Did he repeat a year at school?', "She didn't understand why he left so early in the morning."]) expect(asksAgain(s), s).toBe(false);
+  });
+  it('know a question asked back', () => {
+    for (const s of ['I liked history. And you?', 'It was maths, what about you.', 'We eat pancakes. Is it the same here?', 'Yes. Have you ever tried it?']) expect(asksBack(s), s).toBe(true);
+    for (const s of ["It's strange, isn't it?", 'It was cold, you know what I mean?', 'How do you say, a pocket knife?', 'Who knows? Maybe robots.', 'You have to say hello first.']) expect(asksBack(s), s).toBe(false);
+  });
+  it('split a text into sentences', () => expect(sentences(' Well. How old is it?  ... Fine')).toEqual(['Well.', 'How old is it?', 'Fine']));
+});
+
+describe('the chooser', () => {
+  const vectors = (t: string) => vector(t), chooser = new Chooser(dog, examples, vectors);
+  it('gives the reply that a known question asks for', () => {
+    for (const r of dog.replies) expect(chooser.shares(examples.replies[r.line.id]![0]!, vectors)[0]!.about).toBe(r.about);
+    const all = chooser.shares('How long would the dog be on its own?', vectors);
+    expect(all.reduce((s, x) => s + x.share, 0)).toBeCloseTo(1);
+    expect(all.map(x => x.share)).toEqual(all.map(x => x.share).toSorted((a, b) => b - a));
+  });
+  it('offers guesses when unsure, but none that has been said', () => {
+    const u = chooser.understand('Blue bananas.', vectors);
+    expect(u.kind).toBe('unsure');
+    const guesses = (u as { guesses: string[] }).guesses, first = dog.replies.find(r => r.about === guesses[0])!;
+    expect(guesses).toHaveLength(3);
+    expect((chooser.understand('Blue bananas.', vectors, [first.line.id]) as { guesses: string[] }).guesses).not.toContain(guesses[0]);
+    expect(chooser.understand(' ... ', vectors)).toEqual({ kind: 'nothing' });
+  });
+  it('compares the whole turn and each sentence, and lets questions count most', () => expect(parts('A dog is nice. How old is it?')).toEqual([{ text: 'A dog is nice. How old is it?', weight: 0.95 }, { text: 'A dog is nice.', weight: 0.8 }, { text: 'How old is it?', weight: 1 }]));
+  it('turns a choice into a line', () => {
+    const [one, two, three] = dog.other as [Line, Line, Line], say = (u: Understood, said: string[] = []) => lineFor(dog, u, said, () => 0)?.id;
+    expect(say({ kind: 'reply', about: dog.replies[2]!.about })).toBe(dog.replies[2]!.line.id);
+    expect(say({ kind: 'reply', about: dog.replies[2]!.about }, [dog.replies[2]!.line.id])).toMatch(/other/); // asked twice
+    expect(say({ kind: 'general', to: 'question' })).toBe(one.id);
+    expect([two.id, three.id]).toContain(say({ kind: 'general', to: 'comment' }));
+    expect(say({ kind: 'general', to: 'comment' }, [two.id, three.id])).toBe(one.id);
+    expect(say({ kind: 'again' })).toBe(dog.prompt.id);
+    expect([say({ kind: 'unsure', guesses: [] }), say({ kind: 'nothing' })]).toEqual([undefined, undefined]);
+  });
+});
+
+it('asks last the follow-up that was already answered', () => {
+  const left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who was with you?' }];
+  expect(followUpOrder(['How old? I was three.'], left, vector).map(l => l.id)).toEqual(['b', 'a']);
+});
+
+describe('cutting a long recording', () => {
+  const RATE = 16000, tone = (s: number) => Int16Array.from({ length: s * RATE }, (_, i) => Math.sin(i / 9) * 8000), quiet = (s: number) => new Int16Array(s * RATE);
+  const put = (...xs: Int16Array[]) => { const out = new Int16Array(xs.reduce((n, x) => n + x.length, 0)); let at = 0; for (const x of xs) { out.set(x, at); at += x.length; } return out; };
+  it('leaves silence out and keeps a margin', () => {
+    expect(pieces(quiet(3))).toEqual([]);
+    const [[from, to]] = pieces(put(quiet(2), tone(3), quiet(2))) as [[number, number]];
+    expect([from / RATE, to / RATE]).toEqual([1.8, 5.2]);
+  });
+  it('cuts in the pauses, and covers all of the voice', () => {
+    const cuts = pieces(put(tone(9), quiet(1), tone(12), quiet(1), tone(10), quiet(1), tone(14)));
+    expect(cuts.length).toBeGreaterThan(3);
+    for (const [a, b] of cuts) expect((b - a) / RATE).toBeLessThanOrEqual(LONGEST + 0.5);
+    expect(cuts.some(([, b]) => b >= 9 * RATE && b <= 10 * RATE)).toBe(true);
+    const inside = (s: number) => cuts.some(([a, b]) => a <= s * RATE && b >= s * RATE);
+    for (const s of [0.1, 8.9, 10.1, 21.9, 23.1, 32.9, 34.1, 47.9]) expect(inside(s), `${s}`).toBe(true);
+  });
+  it('cuts a voice that never stops', () => { const cuts = pieces(tone(50)); expect(cuts.length).toBeGreaterThan(2); expect(cuts[0]![1]).toBe(cuts[1]![0]); });
+});
+
+describe('the engine', () => {
+  /** Pretend models: the recording holds the number of a text. */
+  function setup(atOnce: 1 | 2 = 1, texts: string[] = []) {
+    const log: string[] = [];
+    let alive = 0, most = 0;
+    const start = (role: Role, onProgress: (n: number | 'starting') => void): Model => {
+      log.push(`start ${role}`); most = Math.max(most, ++alive);
+      onProgress(1000);
+      let ended = false;
+      return { ready: Promise.resolve(), stop: async () => { if (!ended) { ended = true; alive--; log.push(`stop ${role}`); } }, hear: async a => texts[a[0]!]!, vectors: async xs => { log.push(`read ${xs.length}`); return xs.map(vector); } };
+    };
+    return { log, most: () => most, u: new Understanding(start, file, () => atOnce, () => 0) };
+  }
+  const recording = (n: number) => [Int16Array.of(n), Int16Array.of(0, 0)];
+  it('hears a turn, chooses the reply, and swaps the two models', async () => {
+    const { u, log, most } = setup(1, ['How long would the dog be on its own?', '', 'Can you repeat, please?']);
+    expect(await u.turn(dog, recording(0), [])).toMatchObject({ heard: 'How long would the dog be on its own?', understood: { kind: 'reply', about: 'your working hours' }, line: { id: 'dog-reply-1' } });
+    expect(log).toEqual(['start hear', 'stop hear', 'start match', `read ${textsOf(examples).length}`]);
+    u.warm();
+    expect(await u.turn(dog, recording(0), [])).toMatchObject({ line: { id: 'dog-reply-1' } });
+    expect(log.at(-1)).toBe('read 1'); // the examples are learnt once
+    expect((await u.turn(dog, recording(1), [])).understood.kind).toBe('nothing');
+    expect((await u.turn(dog, recording(2), [])).line).toBe(dog.prompt);
+    expect(most()).toBe(1);
+  });
+  it('keeps both models where there is room', async () => {
+    const { u, log } = setup(2, ['Have you got a garden?']);
+    await u.prepare(); await u.turn(dog, recording(0), []); await u.turn(dog, recording(0), []);
+    expect(log.filter(l => l.startsWith('st'))).toEqual(['start match', 'start hear']);
+    await u.stop();
+    expect(log.slice(-2).sort()).toEqual(['stop hear', 'stop match']);
+  });
+  it('reports progress up to the end', async () => { const { u } = setup(), seen: number[] = []; await u.prepare(s => seen.push(s)); expect(seen).toEqual(seen.toSorted((a, b) => a - b)); expect(seen.at(-1)).toBe(1); });
+  it('understands an answer in the conversation', async () => {
+    const { u } = setup(), left = [{ id: 'a', text: 'How old were you?' }, { id: 'b', text: 'Who was with you?' }];
+    expect(await u.answer('How old? I was three. And you?', left)).toMatchObject({ askedBack: true, again: false, next: [{ id: 'b' }, { id: 'a' }] });
+    expect(await u.answer('Sorry, can you repeat the question?', left)).toMatchObject({ askedBack: false, again: true, next: left });
+    expect(await u.answer('', left)).toMatchObject({ again: false, askedBack: false, next: left });
+  });
+  it('fails, and works again, when a model cannot start', async () => {
+    let broken = true;
+    const u = new Understanding(() => ({ ready: broken ? Promise.reject(new Error('no memory')) : Promise.resolve(), stop: async () => {}, hear: async () => '', vectors: async xs => xs.map(vector) }), file, () => 1);
+    await expect(u.turn(dog, 'Have you got a garden?', [])).rejects.toThrow('no memory');
+    broken = false;
+    expect((await u.turn(dog, 'Have you got a garden?', [])).line).not.toBeUndefined();
+  });
+});
+
+describe('the examples', () => {
+  it('fit the exam', () => expect(checkExamples(file, exam)).toEqual([]));
+  const change = (f: (e: { exam: string; tasks: Record<string, Examples> }) => void) => { const e = structuredClone(file); f(e); return checkExamples(e, exam).join('\n'); };
+  it('are checked', () => {
+    expect(change(e => { delete e.tasks.dog; })).toMatch(/“dog” is missing/);
+    expect(change(e => { delete e.tasks.dog!.replies['dog-reply-1']; })).toMatch(/“dog-reply-1” is missing/);
+    expect(change(e => { e.tasks.dog!.replies['dog-reply-9'] = []; })).toMatch(/unknown/);
+    expect(change(e => { e.tasks.dog!.replies['dog-reply-1']!.length = 2; })).toMatch(/has 2, but needs/);
+    expect(change(e => { e.tasks.dog!.question[0] = e.tasks.dog!.comment[0]!; })).toMatch(/appears twice/);
+    expect(checkExamples(null, exam).length).toBeGreaterThan(0);
+  });
+});
