@@ -1,5 +1,5 @@
-import { MAX_FILE, hasTopic, isBlank, mergeStates, parseState, type State, type Topic } from '../lib/state.ts';
-import { combine, isAhead, lastUsed, lost, markAhead, openCopy, setRight, sharedText, toShared, topicMark, topicText, writeCopy, type Copy } from './copy.ts';
+import { MAX_FILE, examsIn, hasTopic, isBlank, mergeStates, prepOf, sound, type State, type Topic } from '../lib/state.ts';
+import { combine, isAhead, lastUsed, lost, markAhead, openCopy, setRight, sharedText, toShared, topicMark, topicMarks, topicText, writeCopy, type Copy } from './copy.ts';
 import { DriveError, type Drive, type RemoteFile, type Written } from './drive.ts';
 
 /** A date lies ahead: this device's clock is wrong, or another's was. Nothing has been changed. */
@@ -19,6 +19,8 @@ export class Unseen extends Error { constructor(readonly files: string, readonly
 
 /** The person has agreed that the deletion `mark`, made here, removes what Drive holds up to `at`. `all`: also from a copy this device has never synced with. */
 export interface Consent { mark: number; at: number; all: boolean }
+/** A topic, and the exam that it was for. */
+export interface Kept { exam: string; topic: Topic }
 export interface Local {
   get: () => State;
   /** Applies a change to the newest state there is. Throws if this device has signed out meanwhile, also in another tab. */
@@ -27,17 +29,17 @@ export interface Local {
   still: () => void;
   consent: () => Consent | null;
   /** Keeps topics that a newer one is about to replace. Returns whether that worked. */
-  keep: (topics: Topic[]) => boolean;
+  keep: (topics: Kept[]) => boolean;
 }
 export interface Plan {
   copies: string[]; // the copies it has synced with before
   expect: string[]; // labels of which one must be found before progress is combined. Empty once it is clear that the account is the right one
-  topic: string | null; // the mark of the topic when it last synced
+  topics: string[]; // the marks of the topics when it last synced, one for each exam that has one
   repair?: boolean; // the person has asked to set right dates that lie ahead
   /** Set when the person has just chosen to keep progress: deletions up to `at` no longer count, unless something was deleted here since (the mark is then no longer `mark`). */
   rejoin: { at: number; mark: number } | null;
 }
-export interface Done { copies: string[]; first: boolean; topic: string; mark: number }
+export interface Done { copies: string[]; first: boolean; topics: string[]; mark: number }
 
 /** What one file holds, with marks of the topics it is known to have replaced. */
 interface Held { ids: string[]; topics: string[]; state: State; last: number }
@@ -45,7 +47,8 @@ interface Held { ids: string[]; topics: string[]; state: State; last: number }
 interface Line { ids: string[]; files: Held[]; state: State }
 const meet = (a: string[], b: string[]) => a.some(x => b.includes(x));
 const newId = () => crypto.randomUUID().replaceAll('-', '');
-const mergeChecked = (a: State, b: State) => parseState(mergeStates(a, b));
+/** Nothing may be stored or sent that no app could read again. */
+const mergeChecked = (a: State, b: State) => sound(mergeStates(a, b));
 
 function group(files: Held[]): Line[] {
   let lines: Line[] = [];
@@ -94,11 +97,14 @@ const alive = (lines: Line[], known: Known, after: State) => lines.flatMap(l => 
  * Topics that give way to a newer one, although whoever wrote that one had not seen them. A copy in Drive says which topics it has held,
  * and this device knows the one it last synced. With `keeping`, the person has just chosen to keep what is here, so its topic is never dropped.
  */
-function passedOver(mine: State, files: Held[], after: State, last: string | null, keeping: boolean): Topic[] {
-  const all = [{ topic: mine.topic, topics: last ? [last] : [] }, ...files.map(f => ({ topic: f.state.topic, topics: f.topics }))], won = topicMark(after.topic);
-  const seen = new Set([won, ...all.filter(h => topicMark(h.topic) === won).flatMap(h => h.topics)]), out = new Map<string, Topic>();
-  for (const { topic } of all) if (hasTopic(topic) && (!seen.has(topicMark(topic)) || (keeping && topic === mine.topic)) && topicText(topic) !== topicText(after.topic)) out.set(topicText(topic), topic);
-  return [...out.values()];
+function passedOver(mine: State, files: Held[], after: State, last: string[], keeping: boolean): Kept[] {
+  return examsIn(mine, ...files.map(f => f.state)).flatMap(exam => {
+    const own = prepOf(mine, exam).topic, is = prepOf(after, exam).topic, mark = (t: Topic) => topicMark(exam, t), won = mark(is);
+    const all = [{ topic: own, topics: last }, ...files.map(f => ({ topic: prepOf(f.state, exam).topic, topics: f.topics }))];
+    const seen = new Set([won, ...all.filter(h => mark(h.topic) === won).flatMap(h => h.topics)]), out = new Map<string, Topic>();
+    for (const { topic } of all) if (hasTopic(topic) && (!seen.has(mark(topic)) || (keeping && topic === own)) && topicText(topic) !== topicText(is)) out.set(topicText(topic), topic);
+    return [...out.values()].map(topic => ({ exam, topic }));
+  });
 }
 
 const signature = (files: RemoteFile[]) => files.map(f => `${f.id}:${f.sum}`).join();
@@ -125,7 +131,7 @@ export async function syncOnce(drive: Drive, local: Local, plan: Plan): Promise<
     }
     if (gone) { if (round < 3) continue; throw new DriveError('busy'); }
     first ??= !files.length;
-    if (wrote) plan = { ...plan, copies: [...plan.copies, ...wrote.copies], topic: wrote.topic }; // it has now synced with what it wrote
+    if (wrote) plan = { ...plan, copies: [...plan.copies, ...wrote.copies], topics: wrote.topics }; // it has now synced with what it wrote
     else if (plan.expect.length && (!isBlank(local.get()) || local.consent()) && !found.some(f => meet(f.ids, plan.expect))) throw new OtherCopy();
     if (!plan.repair && (found.some(f => f.ahead) || isAhead(local.get()))) throw new DatesAhead();
     // A copy whose deletion had an impossible date counts as a new one once repaired: every device then joins it afresh, and nobody's progress is taken for deleted.
@@ -136,17 +142,17 @@ export async function syncOnce(drive: Drive, local: Local, plan: Plan): Promise<
       const mine = plan.repair ? setRight(now) : now, consent = local.consent(), { lines, known } = historyOf(mine, there, plan, consent), joined = joinCopies(mine, lines, known);
       heed(mine, lines, joined.state, consent, plan.copies);
       stay = alive(lines, known, joined.state);
-      const over = passedOver(mine, stay, joined.state, plan.topic, plan.rejoin?.mark === mine.resetAt);
+      const over = passedOver(mine, stay, joined.state, plan.topics, plan.rejoin?.mark === mine.resetAt);
       if (over.length && !local.keep(over)) throw new CannotKeep();
       ids = joined.ids; want = joined.state;
       return joined.state;
     });
-    const copies = ids.length ? ids.slice(-20) : [newId()], mine = local.get(), snapshot = toShared(mine), done: Done = { copies, first, topic: topicMark(mine.topic), mark: mine.resetAt };
+    const copies = ids.length ? ids.slice(-20) : [newId()], mine = local.get(), snapshot = toShared(mine), done: Done = { copies, first, topics: topicMarks(mine), mark: mine.resetAt };
     if (!want || sharedText(want) !== sharedText(mine)) throw new Error('not taken in'); // then Drive must not get less than it had
     if (files.length === 1 && !plan.repair && ids.length && sharedText(mine) === sharedText(found[0]!.state)) return done;
 
     // After a deletion, not even the marks of old topics stay: a device that keeps its progress must not take its topic for replaced.
-    const text = writeCopy(snapshot, copies, isBlank(mine) ? [] : [...new Set([...stay.flatMap(f => f.topics), ...stay.map(f => topicMark(f.state.topic)), topicMark(mine.topic)])].slice(-50));
+    const text = writeCopy(snapshot, copies, isBlank(mine) ? [] : [...new Set([...stay.flatMap(f => f.topics), ...stay.flatMap(f => topicMarks(f.state)), ...topicMarks(mine)])].slice(-100));
     if (bytes(text) > MAX_FILE) throw new DriveError('large');
     if (signature(await drive.list()) !== signature(files)) { if (round < 3) continue; throw new DriveError('busy'); }
     local.still();
@@ -193,7 +199,7 @@ export async function deleteCopies(drive: Drive, local: Pick<Local, 'get' | 'sti
     }
     if (!gone) {
       const more = states.filter(s => lost(s, local.get()));
-      if ((more.length || shut) && signature(files) !== agreed) throw new Unseen(signature(files), more.length ? more.reduce(combine) : null, shut);
+      if ((more.length || shut) && signature(files) !== agreed) throw new Unseen(signature(files), more.length ? more.reduce((a, b) => { try { return combine(a, b); } catch { return a; } }) : null, shut);
       if (signature(await drive.list(true)) === signature(files)) {
         local.still(); begin();
         for (const f of files) await drive.remove(f.id);

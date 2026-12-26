@@ -1,6 +1,7 @@
 /** What this page saves: its results, and the mark that shows that a round was going on. Never sound. */
 import { clean } from '../errors.ts';
-import { is, isNumber, isObject, list, median, quietly } from '../results.ts';
+import { median } from '../results.ts';
+import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { BITS } from './files.ts';
 import type { Bits } from './files.ts';
 import { isPhrase, MOST_ROUNDS, TEN } from './phrases.ts';

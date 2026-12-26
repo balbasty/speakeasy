@@ -1,4 +1,5 @@
-import { is, isNumber, isObject, list, median, quietly } from '../results.ts';
+import { median } from '../results.ts';
+import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { clean, STAGES } from '../errors.ts';
 import { isPhone } from '../threads.ts';
 import type { Stage } from '../errors.ts';

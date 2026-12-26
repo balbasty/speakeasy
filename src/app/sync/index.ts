@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { GOOGLE_CLIENT_ID } from '../../config.ts';
 import { claimReply } from '../boot.ts';
-import { NewerVersionError, StateError, hasTopic, isBlank, type State } from '../lib/state.ts';
+import { NewerVersionError, StateError, examsIn, hasTopic, isBlank, prepOf, type State } from '../lib/state.ts';
 import { PREFIX, deleteEverything, store } from '../lib/store.ts';
 import { readAccount, sameAccount, type Account } from './account.ts';
 import { TokenBox, beginSignIn, validClientId, type Reply, type Then } from './auth.ts';
@@ -23,7 +23,7 @@ export const CONFIG_KEY = `${PREFIX}sync`, LAST_KEY = `${PREFIX}last-copies`, RE
 interface Config {
   lastAt: number | null;
   copies: string[]; // which Drive copies this device has already synced with
-  topic: string | null; // the mark of the topic when it last synced, as a sync may drop that one for a newer one from here. `null` after a deletion or a “keep”: if it is in Drive again, somebody has kept it
+  topics: string[]; // the marks of the topics when it last synced, as a sync may drop those for newer ones from here. None after a deletion or a “keep”: if one is in Drive again, somebody has kept it
   account: Account | null; // for show, and to notice a different one. It stays on this device
   erase: (Consent & { leave: boolean }) | null; // a deletion that may reach Drive and the other devices, and has not yet. `leave`: sign out after that
 }
@@ -45,10 +45,11 @@ const date = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : 
 const labels = (x: unknown): string[] => (Array.isArray(x) ? x.filter((c): c is string => typeof c === 'string').slice(0, 100) : []);
 function readConfig(): Config | null {
   try {
-    const x = JSON.parse(localStorage.getItem(CONFIG_KEY) ?? 'null') as Partial<Config> | null;
+    const x = JSON.parse(localStorage.getItem(CONFIG_KEY) ?? 'null') as Partial<Config> & { topic?: unknown } | null;
     if (!x || typeof x !== 'object') return null;
     const mark = date(x.erase?.mark), at = date(x.erase?.at);
-    return { lastAt: date(x.lastAt), copies: labels(x.copies), topic: typeof x.topic === 'string' ? x.topic : null, account: readAccount(x.account?.name, x.account?.email), erase: mark !== null && at !== null ? { mark, at, all: x.erase?.all === true, leave: x.erase?.leave === true } : null };
+    return { lastAt: date(x.lastAt), copies: labels(x.copies), topics: labels(x.topics ?? [x.topic]), // `topic` is from when there was one exam
+      account: readAccount(x.account?.name, x.account?.email), erase: mark !== null && at !== null ? { mark, at, all: x.erase?.all === true, leave: x.erase?.leave === true } : null };
   } catch { return null; }
 }
 let who: Account | null = null, looked = false, accepted = false, people = 0; // about the current sign-in: who, whether that is known, and whether the learner agreed to combine
@@ -129,7 +130,7 @@ function keepLabels(x: string[]) { try { if (x.length) localStorage.setItem(LAST
 let rejoin: Plan['rejoin'] = null;
 export function keptHere(at = Date.now()) {
   rejoin = { at, mark: store.state.resetAt };
-  if (config) setConfig({ ...config, topic: null, erase: null });
+  if (config) setConfig({ ...config, topics: [], erase: null });
   try { localStorage.setItem(REJOIN_KEY, JSON.stringify(rejoin)); } catch { /* until the page closes. After that, a sync asks */ }
 }
 function readRejoin(): Plan['rejoin'] {
@@ -163,17 +164,17 @@ function syncJob(repair = false) {
     const done = await syncOnce(d, {
       get: () => store.state, still: () => still(signal), consent, keep: keepTopics,
       merge: change => { store.update(s => { still(signal); return change(s); }); if ((store.status as string) === 'newer') throw new NewerVersionError('newer'); },
-    }, { repair, rejoin: readRejoin(), copies: config?.copies ?? [], expect: right || accepted ? [] : [...(config?.copies ?? []), ...lastCopies()], topic: config?.topic ?? null });
+    }, { repair, rejoin: readRejoin(), copies: config?.copies ?? [], expect: right || accepted ? [] : [...(config?.copies ?? []), ...lastCopies()], topics: config?.topics ?? [] });
     still(signal);
     const asked = consent(), over = !!asked && asked.mark <= done.mark;
     const nothing = isBlank(store.state), later = over && done.mark > asked.mark; // `later`: another device has deleted everything after this one
     if (over && asked.leave && (nothing || !later)) { await dropAside(d); still(signal); } // if this fails, the next sync does it
-    if (over && asked.leave && nothing && !store.state.settings.examDate) {
+    if (over && asked.leave && nothing && Object.values(store.state.exams).every(e => e.examDate === null)) {
       forgetAll([]); endRejoin();
       return set({ note: 'Your progress is deleted here and in Google Drive. Your other devices will ask you before they delete theirs. You are signed out on this device.' });
     }
     keepLabels([]); endRejoin();
-    setConfig({ lastAt: Date.now(), copies: done.copies, topic: done.topic, account: who ?? (accepted ? null : config?.account ?? null), erase: over ? null : asked });
+    setConfig({ lastAt: Date.now(), copies: done.copies, topics: done.topics, account: who ?? (accepted ? null : config?.account ?? null), erase: over ? null : asked });
     synced = sharedText(store.state);
     if (over && asked.leave) return set({ note: later ? 'You deleted everything on this device. Since then, another device has saved newer progress in Google Drive, so that is now here too. You are still signed in.' : 'What you deleted is no longer in Google Drive. What you did after that is saved there, so you are still signed in.' });
     set({ note: done.first && !bare ? 'There was no copy in this Google account yet. This device has made the first one.' : null, came: bare ? { nothing, email: status.account?.email ?? null } : null });
@@ -205,9 +206,9 @@ export async function keepProgress() {
 export async function eraseToo() {
   const { ask } = status;
   if (ask?.kind !== 'erase' || !config) return;
-  if (ask.here) { store.update(s => acceptErase(s, ask.mark)); setConfig({ ...config, topic: null }); }
+  if (ask.here) { store.update(s => acceptErase(s, ask.mark)); setConfig({ ...config, topics: [] }); }
   // Only what the question was about: something may have come to Drive while it stood there.
-  else setConfig({ ...config, topic: null, erase: { mark: ask.mark, at: ask.last, all: true, leave: config.erase?.leave ?? false } });
+  else setConfig({ ...config, topics: [], erase: { mark: ask.mark, at: ask.last, all: true, leave: config.erase?.leave ?? false } });
   await goOn(paused);
 }
 /** Writes dates that lie ahead anew, and keeps the progress. */
@@ -245,7 +246,7 @@ export async function eraseEverywhere(): Promise<void> {
   if (!config?.copies.length) return eraseHere(); // it has never synced, so there is nothing of it in Drive
   const rest = deleteEverything([CONFIG_KEY]); // the progress is gone when this returns, and what takes longer goes on
   endRejoin();
-  setConfig({ ...config, topic: null, erase: { mark: store.state.resetAt, at: Date.now(), all: false, leave: true } });
+  setConfig({ ...config, topics: [], erase: { mark: store.state.resetAt, at: Date.now(), all: false, leave: true } });
   set({ ask: null, search: null });
   try { await rest; } finally { if (store.status === 'ok') await goOn(); }
 }
@@ -290,11 +291,11 @@ export async function lookEarlier() { await turn(); set({ asked: false }); if (t
 /** After a file was loaded: that is the learner's latest word, so an earlier deletion elsewhere does not undo it. */
 export function loaded() { if (config && !config.erase) keptHere(); }
 /** Whether bringing this version back would add something. */
-export const adds = ({ state }: Version, now: State): boolean => lost(state, now) || (hasTopic(state.topic) && ![now.topic, ...olderTopics()].some(t => topicText(t) === topicText(state.topic)));
+export const adds = ({ state }: Version, now: State): boolean => lost(state, now) || examsIn(state).some(id => { const { topic } = prepOf(state, id); return hasTopic(topic) && ![prepOf(now, id).topic, ...olderTopics().filter(t => t.exam === id).map(t => t.topic)].some(t => topicText(t) === topicText(topic)); });
 /** Combines an earlier version with what is here. An older topic goes to the older topics, because the one here is newer. Returns whether that worked. */
 export async function bringBack({ state }: Version): Promise<boolean> {
   try {
-    const next = combine(store.state, setRight(state)), over = [store.state.topic, state.topic].filter(t => hasTopic(t) && topicText(t) !== topicText(next.topic));
+    const next = combine(store.state, setRight(state)), over = examsIn(store.state, state).flatMap(exam => [store.state, state].map(s => ({ exam, topic: prepOf(s, exam).topic })).filter(({ topic }) => hasTopic(topic) && topicText(topic) !== topicText(prepOf(next, exam).topic)));
     if (over.length && !keepTopics(over)) return false;
     store.update(s => combine(s, setRight(state)));
   } catch { return false; }
@@ -327,7 +328,7 @@ export function resume() {
   token.set(r.token, r.expiresAt);
   set({ signedIn: !!token.get() });
   if (r.then === 'delete') return void signOutEverywhere();
-  if (!config) setConfig({ lastAt: null, copies: [], topic: null, account: null, erase: null });
+  if (!config) setConfig({ lastAt: null, copies: [], topics: [], account: null, erase: null });
   void syncJob();
 }
 /** Takes in what another tab has made of the settings. A sign-in does not outlive signing out, or a change of account. */

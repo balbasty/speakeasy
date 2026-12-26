@@ -1,3 +1,5 @@
+import { SOUND_CHECK } from './config.ts';
+
 /**
  * Everything in this site that other people made. The credits page and third-party.txt are both made from this list.
  * To add something, add one object. The build stops if it bundles a package that no entry names.
@@ -74,8 +76,8 @@ export const CREDITS: readonly Credit[] = [
     texts: [{ file: 'licences/moonshine.txt', from: `${COPIED}/moonshine-ai/moonshine/main/LICENSE (section 1, which covers the English models)` }],
   },
   {
-    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: 'everywhere', models: ['ipa'],
-    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: 'It checks how you said a sound. In the app it runs only if you switch on “Check my sounds”.',
+    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: SOUND_CHECK ? 'everywhere' : 'trials', models: ['ipa'],
+    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: `It checks how you said a sound. ${SOUND_CHECK ? 'In the app it runs only if you switch on “Check my sounds”.' : 'For now, only a trial page uses it.'}`,
     texts: [APACHE],
   },
   {

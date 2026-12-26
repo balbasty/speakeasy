@@ -4,7 +4,7 @@ import type { Phase } from '../lib/types.ts';
 
 /**
  * Our own flat drawings of one small bar, in the manner of a poster: a few solid colours, no outlines, one darker tone for shade.
- * Every shape takes its colour from a class, so that the palettes and the light version recolour the same drawing (styles.css).
+ * Every shape takes its colour from a class, so that the light version recolours the same drawing (styles.css).
  * The rule of the light: what is inside a lamp's cone is the same drawing again in its lit colours, cut out along the cone.
  *
  * Each drawing goes on far beyond its box on both sides, so that it fills a screen of any width without being cut or stretched.
@@ -311,15 +311,14 @@ const SPOT: Record<Pictured, ComponentChildren> = {
 };
 export const Spot = ({ part }: { part: Pictured }) => <svg class={`spot part-${part}`} viewBox="0 0 120 108" aria-hidden="true">{SPOT[part]}</svg>;
 
-/* ---------- The app in small, to show a set of colours in Settings ---------- */
-type Colours = { palette: 'a' | 'b'; look: 'dark' | 'light' };
-const Page = ({ palette, look }: Colours) => <g data-palette={palette} data-theme={look}>
+/* ---------- The app in small, to show light and dark in Settings ---------- */
+const Page = ({ look }: { look: 'dark' | 'light' }) => <g data-theme={look}>
   <path class="a-floor" d="M0 0H120V84H0Z" /><path class="a-wall" d="M0 0H120V48H0Z" /><path class="a-niche" d="M8 38V24a15 15 0 0 1 30 0V38Z" /><path class="a-cool" d="M15 38V26h2v-5h3v5h2v12Z" /><path class="a-cream" d="M26 38V29h7v9Z" />
   <path class="s-cone" d="M73 14H87L104 48H56Z" /><path class="a-counter" d="M0 38H120V48H0Z" /><path class="s-counter" d="M61 38H99L104 48H56Z" /><path class="a-top" d="M0 36H120V39H0Z" />
   <path class="a-cat" d="M74 36c-2 -5 0 -8 1 -11v-5l3 2h4l3 -2v5c1 3 3 6 1 11Z" /><path class="a-lamp" d="M70 14a10 9 0 0 1 20 0Z" /><path class="a-lamp" d="M79 0h2v6h-2Z" />
   <path class="s-ink" d="M8 56H52V60H8Z" /><path class="s-soft" d="M8 64H70V67H8Z" /><path class="s-main" d="M8 72H42V79H8Z" />
 </g>;
 /** With two looks, one half of the picture shows each. */
-export const Sample = ({ palette, looks }: { palette: 'a' | 'b'; looks: ('dark' | 'light')[] }) => <svg class="sample" viewBox="0 0 120 84" aria-hidden="true">
-  <Page palette={palette} look={looks[0]!} />{looks[1] && <><clipPath id="half"><path d="M72 0H120V84H48Z" /></clipPath><g clip-path="url(#half)"><Page palette={palette} look={looks[1]} /></g></>}
+export const Sample = ({ looks }: { looks: ('dark' | 'light')[] }) => <svg class="sample" viewBox="0 0 120 84" aria-hidden="true">
+  <Page look={looks[0]!} />{looks[1] && <><clipPath id="half"><path d="M72 0H120V84H48Z" /></clipPath><g clip-path="url(#half)"><Page look={looks[1]} /></g></>}
 </svg>;

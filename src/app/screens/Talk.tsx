@@ -4,6 +4,7 @@ import { MicError, type MicProblem } from '../../recorder.ts';
 import { GRACE, elapsed, inWords, minutes, newClock, notice, pause, run } from '../lib/clock.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
+import { answerSecs } from '../lib/talk.ts';
 import type { Line } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon } from '../ui/bits.tsx';
@@ -14,7 +15,8 @@ import { Session } from '../ui/Session.tsx';
 export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you'; secs: number; take: Take | null };
 type Step = 'ready' | 'opening' | 'speaking' | 'choose' | 'over';
 /** What the part of the exam can do from outside: make the examiner speak, or end the practice. */
-export interface Hand { say: (line: Line, about?: string) => void; share: () => number; said: () => string[]; finish: () => void; carryOn: () => void }
+export interface Said { line: Line; about?: string }
+export interface Hand { say: (...what: Said[]) => void; share: () => number; said: () => string[]; secs: () => number; finish: () => void; carryOn: () => void }
 
 export const MIC: Record<MicProblem, string> = {
   denied: 'The microphone is blocked. You can allow it for this page in your browser settings.',
@@ -29,22 +31,21 @@ export const Problem = ({ text }: { text: string }) => (text ? <p class="msg bad
 
 export const SILENT = 'We could not hear anything. Check that your microphone is on.';
 
-export function Talk({ title, limit, player, sound, first, record, notes, ready, speaking, choose, onDone, onExit }: {
-  title: string; limit: number; player: Player; sound: Sound; first: Line | null; record: boolean; notes?: ComponentChildren;
+export function Talk({ title, limit, player, sound, first, record, notes, point, ready, speaking, choose, onDone, onExit }: {
+  title: string; limit: number; player: Player; sound: Sound; first: readonly Line[]; record: boolean; notes?: ComponentChildren; point?: ComponentChildren; // `point`: what the turn is about, while it lasts
   /** What to do when it is the learner's turn. */
   ready: string;
   /** Where one tap ends the turn and brings the next question. Without it, `choose` comes after each turn. */
-  speaking?: { label: string; then: (h: Hand) => void };
+  speaking?: { label: string; then: (h: Hand) => void; other?: { label: string; then: () => void } }; // `other`: ends the turn and brings `choose`
   choose: { title: string; body?: (h: Hand) => ComponentChildren; actions: (h: Hand) => ComponentChildren };
   onDone: (turns: Turn[]) => void; onExit: () => void;
 }) {
-  const [step, setStep] = useState<Step>('ready'), [turns, setTurns] = useState<Turn[]>(first ? [{ who: 'examiner', line: first }] : []);
+  const [step, setStep] = useState<Step>('ready'), [turns, setTurns] = useState<Turn[]>(() => first.map(line => ({ who: 'examiner', line }))), [lines, setLines] = useState(first); // `lines`: what the examiner said last
   const [mic, setMic] = useState(record), [problem, setProblem] = useState(''), [shown, setShown] = useState(false), [leaving, setLeaving] = useState(false);
   const [left, setLeft] = useState(limit), clock = useRef(newClock()), all = useRef(turns), begun = useRef(0);
   const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), then = useRef<(() => void) | 'finish' | null>(null);
   const meter = useRef<HTMLMeterElement>(null), heading = useRef<HTMLHeadingElement>(null), now = useRef(step);
   now.current = step;
-  const line = turns.findLast(t => t.who === 'examiner')?.line ?? null;
   const add = (t: Turn) => { all.current = [...all.current, t]; setTurns(all.current); };
   const tick = () => { const l = limit - elapsed(clock.current, Date.now()); setLeft(l); return l; };
 
@@ -99,14 +100,14 @@ export function Talk({ title, limit, player, sound, first, record, notes, ready,
   function endTurn(next: (() => void) | 'finish' | null) { then.current = next; if (recording.current) recording.current.stop(); else endAloud(); }
   function finish() { player.stop(); stop.current?.abort(); onDone(all.current); }
   const hand: Hand = {
-    say: (l, about) => { setShown(false); add({ who: 'examiner', line: l, ...(about && { about }) }); setStep('ready'); void player.play(l.id); },
-    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), finish, carryOn: () => void start(),
+    say: (...what) => { setShown(false); for (const { line, about } of what) add({ who: 'examiner', line, ...(about && { about }) }); setLines(what.map(w => w.line)); setStep('ready'); void player.play(...what.map(w => w.line.id)); },
+    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), secs: () => answerSecs(all.current), finish, carryOn: () => void start(),
   };
   const spoke = turns.some(t => t.who === 'you'), words = shown || sound === 'missing', late = left <= 0;
 
   const actions = step === 'ready' ? <><button type="button" class="btn main" onClick={() => void start()}>Start speaking</button>{spoke && <button type="button" class="btn quiet" onClick={finish}>Finish</button>}</>
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
-    : step === 'speaking' ? <>{speaking && !late ? <><button type="button" class="btn main" onClick={() => endTurn(() => speaking.then(hand))}>{speaking.label}</button><button type="button" class="btn" onClick={() => endTurn('finish')}>Finish</button></>
+    : step === 'speaking' ? <>{speaking && !late ? <><button type="button" class="btn main" onClick={() => endTurn(() => speaking.then(hand))}>{speaking.label}</button>{speaking.other ? <button type="button" class="btn" onClick={() => { speaking.other!.then(); endTurn(null); }}>{speaking.other.label}</button> : <button type="button" class="btn" onClick={() => endTurn('finish')}>Finish</button>}</>
       : <button type="button" class="btn main" onClick={() => endTurn(late ? 'finish' : null)}>I have finished speaking</button>}</>
     : step === 'over' ? <button type="button" class="btn main" onClick={finish}>See how it went</button> : choose.actions(hand);
   const listening = sound === 'loading' || sound === 'playing';
@@ -122,22 +123,23 @@ export function Talk({ title, limit, player, sound, first, record, notes, ready,
         <section class="turn" data-step={step}>
           <h1 ref={heading} tabIndex={-1}>{says}</h1>
           <Problem text={problem} />
+          {(step === 'ready' || step === 'opening' || step === 'speaking') && point}
           {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
           {step === 'speaking' && mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
           {step === 'over' && <p>In the exam, the examiner would stop you here.</p>}
           {step === 'choose' && choose.body?.(hand)}
         </section>
-        {line && (
+        {lines.length > 0 && (
           <section class="examiner" aria-label="Examiner">
-            {words && <p class="says">{line.text}</p>}
+            {words && lines.map(l => <p key={l.id} class="says">{l.text}</p>)}
             {sound === 'missing' && <p class="soft">The sound is not available, so here are the words.</p>}
             {sound === 'blocked' && <p class="soft">Your browser did not start the sound. Tap Listen.</p>}
-            {step !== 'speaking' && step !== 'opening' && <p class="row"><button type="button" class="btn quiet" disabled={sound === 'loading'} onClick={() => void player.play(line.id)}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>
+            {step !== 'speaking' && step !== 'opening' && <p class="row"><button type="button" class="btn quiet" disabled={sound === 'loading'} onClick={() => void player.play(...lines.map(l => l.id))}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>
               {sound !== 'missing' && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}</p>}
           </section>
         )}
         {notes}
-        <p class={left <= 60_000 && step !== 'over' ? 'late' : 'sr'} role="status">{step === 'over' || (late && step !== 'speaking') ? '' : notice(left) || (step === 'ready' && line && !listening ? ready : '')}</p>
+        <p class={left <= 60_000 && step !== 'over' ? 'late' : 'sr'} role="status">{step === 'over' || (late && step !== 'speaking') ? '' : notice(left) || (step === 'ready' && lines.length > 0 && !listening ? ready : '')}</p>
       </div>
       {leaving && <Dialog title="Leave this practice?" onClose={() => setLeaving(false)}><p>{turns.some(t => t.who === 'you' && t.take) || recording.current ? 'Your recordings will be deleted, and this practice will not be counted.' : 'This practice will not be counted.'}</p>
         <p class="row"><button type="button" class="btn main" onClick={() => setLeaving(false)}>Stay</button><button type="button" class="btn" onClick={onExit}>Leave</button></p></Dialog>}

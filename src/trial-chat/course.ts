@@ -54,7 +54,7 @@ export class Course {
     const line = this.last = firstLine(subject), { question } = subject;
     this.talk = opening(subject);
     this.said = [line.id];
-    this.asked = question ? { areas: areas.filter(a => a.id === subject.area), asked: [question.id], now: question, left: question.followUps, back: question.back } : null;
+    this.asked = question ? { areas: areas.filter(a => a.id === subject.area), asked: [question.id], now: question, left: question.followUps, back: question.back, unclear: null } : null;
     this.reopen();
   }
   /** Settles when the model has read the talk so far. The learner can speak before that. */
@@ -121,7 +121,7 @@ export class Course {
   /** The next prepared question. After the last one of the area, the last is said again. */
   private ask(): Line {
     const next = nextAsk(this.asked!, 0, this.setup.random);
-    if (next) { this.asked = next.course; this.last = next.line; this.said.push(next.line.id); }
+    if (next) { this.asked = next.course; this.last = next.lines.at(-1)!; this.said.push(this.last.id); }
     return this.last;
   }
   private general(): string {

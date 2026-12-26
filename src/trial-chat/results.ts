@@ -1,4 +1,5 @@
-import { is, isNumber, isObject, list, median, quietly } from '../results.ts';
+import { median } from '../results.ts';
+import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { WHY } from './check.ts';
 import { clean } from './clean.ts';
 import type { By, Outcome } from './course.ts';

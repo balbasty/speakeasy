@@ -12,3 +12,11 @@ export const CHAT_CACHE = 'speakeasy:chat-models';
 export const GOOGLE_CLIENT_ID = '761091060227-t8c8832urd0ehu8d2h349snff0djnbrs.apps.googleusercontent.com';
 /** The model that hears sounds, for the check after a round of the general practice. */
 export const SOUND_MODEL_CACHE = 'speakeasy:sound-model';
+
+declare const __SOUND_CHECK__: boolean | undefined;
+/**
+ * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say
+ * themselves how a word went. What it noted before is still read, joined and synced. The trial pages have their own.
+ * One build can differ: SOUND_CHECK=on or SOUND_CHECK=off before the command. The tests of a build find out by themselves.
+ */
+export const SOUND_CHECK: boolean = (typeof __SOUND_CHECK__ === 'boolean' ? __SOUND_CHECK__ : undefined) ?? false;

@@ -5,7 +5,7 @@ import { Downsampler, wavBlob } from '../src/app/lib/pcm.ts';
 import { askBack, freshLine, leastUsed, newCourse, nextAsk, reply, shuffled } from '../src/app/lib/talk.ts';
 import { areaOf, looksLikeScript } from '../src/app/lib/topic.ts';
 import type { Area } from '../src/app/lib/types.ts';
-import { fixture } from './fixture/content.ts';
+import { fixture, led } from './fixture/content.ts';
 
 const exam = fixture();
 
@@ -36,9 +36,15 @@ describe('what the examiner says', () => {
   });
   it('asks a question, its follow-ups, then the next, and moves on to the second area half way', () => {
     const [a, b] = exam.conversation.areas as [Area, Area]; let c = newCourse([a, b]); const ids: string[] = [];
-    for (const share of [0, 0.1, 0.2, 0.3, 0.6, 0.7, 0.8, 0.9, 1, 1.2]) { const n = nextAsk(c, share)!; c = n.course; ids.push(n.line.id); }
+    for (const share of [0, 0.1, 0.2, 0.3, 0.6, 0.7, 0.8, 0.9, 1, 1.2]) { const n = nextAsk(c, share)!; c = n.course; ids.push(...n.lines.map(l => l.id)); }
     expect(ids[0]).toMatch(/^education-\d-ask$/); expect(ids.slice(1, 3)).toEqual([1, 2].map(i => ids[0]!.replace('ask', `more-${i}`))); expect(ids[3]).toMatch(/^education-\d-ask$/); expect(ids[3]).not.toBe(ids[0]);
     expect(ids[6]).toMatch(/^customs-\d-ask$/); expect(new Set(ids).size).toBe(ids.length); expect(c.asked).toHaveLength(4);
+  });
+  it('names each new subject first, where the exam has words for that', () => {
+    const [a, b] = led().conversation.areas as [Area, Area]; let c = newCourse([a, b]); const all: string[][] = [];
+    for (const share of [0, 0.1, 0.2, 0.3, 0.6, 0.7]) { const n = nextAsk(c, share)!; c = n.course; all.push(n.lines.map(l => l.id)); }
+    expect(all[0]![0]).toBe('festivals-intro'); expect(all[0]).toHaveLength(2); expect(all.slice(1).flat().filter(id => id.endsWith('-intro'))).toEqual([]);
+    const n = nextAsk({ ...c, left: [] }, 0.8)!; expect(n.lines.map(l => l.id)[0]).toBe('transport-intro'); expect(nextAsk({ ...n.course, left: [] }, 0.9)!.lines).toHaveLength(1); // another question about the same subject
   });
   it('stops when nothing is left, and answers a question back once', () => {
     let c = newCourse([exam.conversation.areas[0]!]), n = nextAsk(c, 0), count = 0; expect(askBack(c)).toBe(null);
@@ -53,8 +59,10 @@ describe('what the examiner says', () => {
 
 describe('my topic', () => {
   it('notices a subject area', () => {
-    expect(areaOf('My old school in Lyon')).toBe('Education'); expect(areaOf('Recycling at home')).toBe('Pollution and recycling'); expect(areaOf('Christmas in Alsace')).toBe('National customs'); expect(areaOf('Life in a small village')).toBe('Village and city life');
-    for (const t of ['', 'Learning to sail', 'My motorbike', 'How I became a nurse', 'The history of jazz', 'Bees']) expect(areaOf(t)).toBe(null);
+    expect(areaOf('My old school in Lyon', 'gese-7')).toBe('Education'); expect(areaOf('Recycling at home', 'gese-7')).toBe('Pollution and recycling'); expect(areaOf('Christmas in Alsace', 'gese-7')).toBe('National customs'); expect(areaOf('Life in a small village', 'gese-7')).toBe('Village and city life');
+    for (const t of ['', 'Learning to sail', 'My motorbike', 'How I became a nurse', 'The history of jazz', 'Bees']) expect(areaOf(t, 'gese-7')).toBe(null);
+    for (const [t, name] of [['Learning the guitar', 'Music'], ['My sister’s wedding', 'Special occasions'], ['Eid in my village', 'Festivals'], ['Old films', 'Entertainment'], ['Trains', 'Means of transport'], ['My first car', 'Means of transport'], ['What I did last week', 'Recent personal experiences']] as const) expect(areaOf(t, 'gese-5'), t).toBe(name);
+    for (const t of ['', 'Training for a marathon', 'The planet Mars', 'Eastern food', 'Caring for my garden', 'My busy kitchen', 'Learning to swim at thirty', 'My old school in Lyon', 'TVs']) expect(areaOf(t, 'gese-5'), t).toBe(null);
   });
   it('notices full sentences, not notes', () => {
     for (const p of ['I started to play the guitar when I was twelve years old at home', 'I love bees because they work. They are small.']) expect(looksLikeScript(p)).toBe(true);

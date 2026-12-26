@@ -23,7 +23,7 @@ const TASKS = ['dog', 'loan', 'holiday'], QUESTIONS = ['customs-1', 'pollution-1
 export function subjects(exam: Exam): Subject[] {
   const some = <T extends { id: string }>(xs: T[], ids: string[]) => { const mine = xs.filter(x => ids.includes(x.id)); return mine.length ? mine : xs.slice(0, 1); };
   const questions = exam.conversation.areas.flatMap(a => a.questions.map(q => ({ id: q.id, question: q, area: a.id })));
-  return [...some(exam.interactive.tasks, TASKS).map(task => ({ task })), ...some(questions, QUESTIONS).map(({ question, area }) => ({ question, area }))];
+  return [...some(exam.interactive!.tasks, TASKS).map(task => ({ task })), ...some(questions, QUESTIONS).map(({ question, area }) => ({ question, area }))];
 }
 export function Choose({ all, value, disabled, onPick }: { all: Subject[]; value: Subject; disabled: boolean; onPick(s: Subject): void }) {
   return (

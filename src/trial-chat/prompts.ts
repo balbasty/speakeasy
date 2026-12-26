@@ -1,8 +1,8 @@
-import type { AreaId, Question, Task } from '../app/lib/types.ts';
+import type { Question, Task } from '../app/lib/types.ts';
 import type { Said } from './engine.ts';
 
 /** What the talk is about. */
-export type Subject = { task: Task; question?: undefined; area?: undefined } | { question: Question; area: AreaId; task?: undefined };
+export type Subject = { task: Task; question?: undefined; area?: undefined } | { question: Question; area: string; task?: undefined };
 export const idOf = (s: Subject) => (s.task ?? s.question).id;
 export const firstLine = (s: Subject) => s.task?.prompt ?? s.question!.ask;
 
@@ -29,7 +29,7 @@ You: Now and then, mostly for apples. Do you think young people still go?
 You asked: If money weren't a problem, would you live in a village or in a big city?
 Candidate: Village.
 You: Oh, a village. What would you like about it?`;
-const ABOUT: Record<AreaId, string> = { education: 'education', customs: 'national customs', places: 'village and city life', produce: 'national and local produce and products', memories: 'early memories', pollution: 'pollution and recycling' };
+const ABOUT: Record<string, string> = { education: 'education', customs: 'national customs', places: 'village and city life', produce: 'national and local produce and products', memories: 'early memories', pollution: 'pollution and recycling' };
 
 export function instructions(s: Subject): string {
   return s.task ? `You are an examiner in a spoken English exam at B2 level. In this part you play a person with a problem, and the candidate must lead the talk by asking you questions and giving you advice. You are talking aloud, face to face.

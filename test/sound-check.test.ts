@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CHECKED, EXPERIMENTAL, TRUSTED, checkedWords, experimentalIn, limitedIn, soundIn, soundsFor, trustedIn } from '../src/check/sounds.ts';
 import { MARGIN, MOST_SAMPLES } from '../src/check/protocol.ts';
 import { chooseBySound } from '../src/ctc.ts';
-import { MOST_STOPS, readChoice } from '../src/app/check/choice.ts';
+import { MOST_STOPS, choice, isOn, possible, readChoice } from '../src/app/check/choice.ts';
+import { SOUND_CHECK } from '../src/config.ts';
+import { withCheck } from '../scripts/check-parts.ts';
 import { nearerTo, remarkOn, verdictOf } from '../src/app/check/say.ts';
 import { SOUNDS } from '../src/sounds/words.ts';
 import { NO_HISS, hiss, samples } from '../src/app/check/sound.ts';
@@ -99,7 +101,7 @@ describe('a round with the check on', () => {
 describe('what the check saves', () => {
   const t = say('h-start', -1.234, 5), s = addTried(newState(1), t, NOW);
   it('is rounded, kept within limits, and comes back', () => { expect(triesOf(s.tries, 'h-start')[0]!.margin).toBe(-1.23); expect(tried('house', 1, 1e9, true).margin).toBe(MARGIN); expect(Object.is(tried('house', 1, -0.001, true).margin, 0)).toBe(true); expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(isBlank(s)).toBe(false); expect(openFile(exportState(s), NOW + 60)).toEqual(s); });
-  it('starts empty for state from before', () => { const { tries: _, ...old } = newState(1); expect(parseState({ ...old, v: 3 }).tries).toEqual(noTries()); expect(parseState({ ...old, v: 3, tries: { evil: 1 } }).tries).toEqual(noTries()); expect(() => parseState(old)).toThrow(StateError); });
+  it('starts empty for state from before', () => { const { v: _, tries: _t, exams: _e, ...rest } = newState(1), old = { ...rest, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: { ...rest.settings, examDate: null } }; expect(parseState({ ...old, v: 3 }).tries).toEqual(noTries()); expect(parseState({ ...old, v: 3, tries: { evil: 1 } }).tries).toEqual(noTries()); expect(() => parseState({ ...old, v: 4 })).toThrow(StateError); expect(() => parseState({ ...newState(1), tries: undefined })).toThrow(StateError); });
   const broken: [string, (x: any) => void][] = [
     ['nothing', x => { x.tries = null; }], ['a list', x => { x.tries = []; }], ['no date', x => { delete x.tries.forgotAt; }], ['a date that never ends', x => { x.tries.forgotAt = 9e15; }], ['a negative date', x => { x.tries.forgotAt = -1; }], ['no lists', x => { x.tries.lists = {}; }], ['many lists', x => { x.tries.lists = Array(101).fill(x.tries.lists[0]); }],
     ['the same sound twice', x => { x.tries.lists.push(x.tries.lists[0]); }], ['an odd id', x => { x.tries.lists[0].id = '__proto__'; }], ['a set that is text', x => { x.tries.lists[0].set = '1'; }], ['too many tries', x => { x.tries.lists[0].tries = Array(MOST_TRIES + 1).fill(x.tries.lists[0].tries[0]); }],
@@ -130,4 +132,22 @@ describe('the recording', () => {
   const wave = (parts: [hz: number, loud: number][]) => Float32Array.from({ length: 16000 }, (_, i) => parts.reduce((n, [hz, loud]) => n + loud * Math.sin((2 * Math.PI * hz * i) / 16000), 0));
   it('needs sound above 4 kHz for th and s', () => { expect(hiss(wave([[200, 0.5]]))).toBeLessThan(NO_HISS); expect(hiss(wave([[200, 0.5], [6000, 0.05]]))).toBeGreaterThan(NO_HISS); expect(hiss(new Float32Array(16000))).toBe(-Infinity); expect(hiss(new Float32Array(3))).toBe(-Infinity); });
   it('is read from our own WAV files', async () => { const pcm = Int16Array.of(0, 16384, -32768), x = await samples(new Blob([new Uint8Array(44), pcm])); expect([...x]).toEqual([0, 0.5, -1]); expect(MOST_SAMPLES).toBeGreaterThan(16000); });
+});
+
+describe('the switch', () => {
+  const notice = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  it('is what the build was told, and what src/config.ts says otherwise', () => {
+    const way = process.env.SOUND_CHECK, said = /\?\? (true|false);\n$/.exec(readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8'))![1];
+    expect(SOUND_CHECK).toBe(way ? way === 'on' : said === 'true');
+  });
+  it('counts more than what a device has chosen, so nothing starts when it is off', () => {
+    vi.stubGlobal('localStorage', { getItem: (k: string) => (k.endsWith('check') ? '{"on":true,"got":true,"no":false,"stops":0,"told":false}' : null) }); vi.stubGlobal('caches', {}); vi.stubGlobal('navigator', { locks: { request() { /* never */ } } });
+    expect([choice().on, possible(), isOn()]).toEqual([true, SOUND_CHECK, SOUND_CHECK]); vi.unstubAllGlobals();
+  });
+  it('takes everything about the check out of the privacy notice, and nothing else', () => {
+    const on = withCheck(notice, true), off = withCheck(notice, false); expect(on).toBe(notice.replace(/<span data-check>([\s\S]*?)<\/span>/g, '$1').replaceAll(' data-check', ''));
+    expect(on.match(/Check my sounds/g)!.length).toBeGreaterThan(4); expect(off).not.toMatch(/my sounds|the check|a model on your device/i); const lines = off.split('\n'); expect(lines.length).toBe(on.split('\n').length - 4); expect(lines.filter(l => !on.includes(l)).length).toBe(2);
+    expect(off).toContain('and your exam date. It never holds recordings.'); expect(off).toContain('your name and email address there. The app keeps'); for (const x of ['p', 'li', 'ul', 'span']) expect(off.match(new RegExp(`<${x}[ >]`, 'g'))?.length, x).toBe(off.match(new RegExp(`</${x}>`, 'g'))?.length);
+  });
+  it('stops the build when something about the check is left', () => { expect(() => withCheck('<p>Check my sounds</p>', false)).toThrow(/speaks of/); expect(() => withCheck('<b data-check>x</b>', true)).toThrow(/could not be read/); });
 });

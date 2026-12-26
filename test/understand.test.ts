@@ -17,7 +17,7 @@ import { LONGEST, pieces } from '../src/understand/pieces.ts';
 import { asksAgain, asksBack, isQuestion, sentences } from '../src/understand/text.ts';
 
 const json = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'));
-const exam: Exam = json('content/gese-7.json'), file: ExampleFile = json('content/understand/gese-7.json'), dog = exam.interactive.tasks[0]!, examples = file.tasks[dog.id]!;
+const exam: Required<Exam> = json('content/gese-7.json'), file: ExampleFile = json('content/understand/gese-7.json'), dog = exam.interactive.tasks[0]!, examples = file.tasks[dog.id]!;
 
 /** A pretend sentence model: it only counts words, each in its own place. */
 const SIZE = 512, vector = (text: string) => { const v = new Float32Array(SIZE); for (const w of text.toLowerCase().match(/[a-z']+/g) ?? []) { let h = 7; for (const c of w) h = (h * 31 + c.charCodeAt(0)) % SIZE; v[h]! += 1; } const l = Math.hypot(...v) || 1; return v.map(x => x / l); };

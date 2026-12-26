@@ -8,7 +8,9 @@ import { CHECK_CSP } from '../scripts/headers.ts';
 import { both, TESTED, wait, webkit } from './both.mjs';
 import { layoutFaults, serve } from './serve.mjs';
 
-const place = serve(), { site, asked, out } = place, CACHE = 'speakeasy:sound-model', CHOICE = 'speakeasy:check', BUSY = 'speakeasy:check:busy', SOUNDS = '#/practise/sounds/', FAILED = 'We could not check your words this time.';
+const place = serve();
+if (!place.checks) { console.log('This build has no check of sounds, so there is nothing to try. Build with SOUND_CHECK=on'); process.exit(0); }
+const { site, asked, out } = place, CACHE = 'speakeasy:sound-model', CHOICE = 'speakeasy:check', BUSY = 'speakeasy:check:busy', SOUNDS = '#/practise/sounds/', FAILED = 'We could not check your words this time.';
 const checker = `/check/${readdirSync(join(out, 'check')).find(f => f.startsWith('checker-'))}`, plain = p => p.replace(/^\//, '');
 /** An answer for every word, from a worker that stands in for ours. */
 const answers = margin => `onmessage = ({ data }) => postMessage(data.type === 'load' ? { type: 'ready', heapMB: 1 } : { type: 'answer', heard: ${margin < 0 ? 1 : 0}, margin: ${margin}, fit: -0.5, symbols: 's eɪ', heapMB: 1 }); postMessage(${TESTED});`;
