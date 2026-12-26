@@ -50,7 +50,8 @@ export function serve() {
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);
   /** Whether this build has the check of sounds. */
-  const checks = readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds');
+  const checks = readFileSync(join(out, 'sw.js'), 'utf8').includes('check/checker');
+  if (checks !== readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds')) throw new Error('The privacy notice and the stored files disagree about the check of sounds');
   return { server, site, asked, out, checks, base: `http://localhost:${server.address().port}/` };
 }
 
