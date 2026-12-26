@@ -92,8 +92,8 @@ try {
   });
   await step('nothing stood out: these count as practised, and what is due comes later', async p => {
     hostile(answers(3)); await p.ready(); await p.round('h', 3); const says = await p.over(); assert.match(says, /Nothing stood out/); assert.doesNotMatch(says, /come back|comes back|right|well done/i); assert.equal(await p.counted('nothing stood out'), 10);
-    await p.js("(() => { const s = JSON.parse(localStorage.getItem('speakeasy:state')); for (const m of s.general) Object.assign(m, { missed: 1, step: 4, at: Date.now(), due: Date.now() - 1e3 }); localStorage.setItem('speakeasy:state', JSON.stringify(s)); })()"); await p.go('?due'); const tried = (await p.tries()).length;
-    await p.pretend(); await p.round('h', 7); await p.over(); const heard = (await p.tries()).slice(tried).map(t => `say/${t.word}`), due = (await p.known()).filter(m => heard.some(h => m.id.startsWith(h))); assert.ok(due.length); assert.ok(due.every(m => m.step === 4 && m.due > Date.now()), 'it never leaves Review by the check alone');
+    await p.js("(() => { const s = JSON.parse(localStorage.getItem('speakeasy:state')); for (const m of s.general) Object.assign(m, { missed: 1, step: 4, at: Date.now(), due: Date.now() - 1e3 }); localStorage.setItem('speakeasy:state', JSON.stringify(s)); })()"); await p.go('?due'); const start = Date.now();
+    await p.pretend(); await p.round('h', 7); await p.over(); const heard = (await p.tries()).filter(t => t.at > start).map(t => `say/${t.word}`), due = (await p.known()).filter(m => heard.includes(m.id)); assert.ok(due.length); assert.ok(due.every(m => m.step === 4 && m.due > Date.now()), `it never leaves Review by the check alone: ${JSON.stringify([heard, due])}`);
   });
   await step('not heard well: these count as practised', async p => {
     hostile(answers(0).replace('heard: 0', 'heard: null')); await p.ready(); await p.round('ch-sh', 3); assert.match(await p.over(), /We could not hear these well/); assert.equal(await p.counted('not heard'), 10); await p.shot('after-unclear');
