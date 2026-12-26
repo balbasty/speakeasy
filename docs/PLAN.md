@@ -1,8 +1,8 @@
 # Speakeasy: plan and content format
 
-A free web app for practising the exact tasks of official English speaking exams. First exam: Trinity GESE Grade 7 (B2),
-the speaking and listening test Trinity offers for UK settlement. First audience: French speakers. It prepares for the exam;
-it is not a language course.
+A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
+two, both by Trinity: GESE Grade 5 (B1) and GESE Grade 7 (B2). First audience: French speakers. It prepares for an exam; it is not
+a language course.
 
 ## Principles
 
@@ -42,7 +42,7 @@ communicative skills, functions, range and accuracy of grammar, vocabulary and p
 
 ## The exam: GESE Grade 5
 
-The content is ready (`content/gese-5.json`), but the app does not offer it yet. Checked on 26 December 2026. Sources, by letter:
+Content: `content/gese-5.json`. Checked on 26 December 2026. Sources, by letter:
 
 - **A** [Exam guide, "Specifications from January 2026"](https://www.trinitycollege.com/resource?id=5755), the same file as for Grade 7: pages 19 to 22 and
   25 to 26, with the general pages 5 to 9.
@@ -271,8 +271,9 @@ For places where one cannot speak, such as the Tube. It has its own page in Prac
 ## The saved state
 
 `src/app/lib/state.ts`, version 5. For each exam, under its id in `exams`: the practices, the topic, and the exam date with the time it was last
-changed. `exam` is the one that the learner has chosen, `null` if none, and `examAt` says when. Nothing in the app lets anybody choose yet: `null` stands
-for the first exam of the list. The general practice, the numbers of the sound check and the settings belong to no exam.
+changed. `exam` is the one that the learner has chosen, `null` if none, and `examAt` says when. A device with `null` and
+something done for one exam only takes that one (`preparing`), without writing it down, so it never beats a choice made elsewhere. In any other case Home asks.
+Nothing is preselected. The general practice, the numbers of the sound check and the settings belong to no exam.
 
 - **Unknown is not wrong.** An exam id and the name of a part are only checked for their form, so an app that does not know one still checks, keeps, merges
   and syncs what is there. It shows only the parts of the chosen exam. If it does not have the chosen exam, it asks for an update, and the rest works.
@@ -291,13 +292,24 @@ One file per exam in `content/`: `gese-7.json` and `gese-5.json`. Ids are perman
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
-**Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers, with their provider, name and level. No other
+**Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers: provider, name, level, skills, minutes, and whether GOV.UK's
+list of approved tests had it when somebody last looked (`LIST.checked`). The chooser is made from it, by level and then by provider. No other
 file may assume how many there are, who gives them, or which parts they have. A new exam needs:
 
 - its content, loaded as a file of its own when it is chosen, and stored with the app for offline use;
 - its sounds in `public/audio/<id>/`. The service worker knows each exam's voice as a set, and the page asks only for the chosen one;
 - `SYLLABUS` in `src/app/lib/types.ts` (the areas and functions of its guide), `ABOUT` in `src/app/screens/abouts.tsx` (our short
-  summary of the guide, and the note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`.
+  summary of the guide, and the note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`;
+- `RULES` in `scripts/check-exam.ts` (its parts, how many points a topic has, whether the examiner leads) and `PLANS` in
+  `scripts/check-content.ts` (how much content there is). Both are tables by exam, and an exam that is missing in one stops the build.
+
+**Before each release,** look again at the list on GOV.UK and at the dates in `SETTLEMENT` (`abouts.tsx`), then change `listed` and `LIST.checked`. The app
+says what the list says and never which exam or level somebody needs.
+
+**A topic that the examiner leads** (`src/app/lib/lead.ts`, where an exam has `topic.openers`): the examiner asks what the topic is, picks the points
+of the form in any order, asks at most two more things about each, and moves on sooner when time is short, so that at least `least` of them are talked
+about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
+the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
 Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are three
 kinds of parts, and `interactive` is left out where the exam has no such part. `test/exams.test.ts` checks that nothing is missing.
@@ -317,8 +329,10 @@ interface Exam {
       next: { item: string; go: string; name: string }[] }[];                     // an exercise for a checklist item that was not ticked
   };
   topic: {
-    ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each, never a subject area
+    ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each (always 5 if the examiner leads), never a subject area
     interruptions: Line[];                                // suit any topic
+    openers?: Line[]; least?: number; invite?: string;    // the examiner leads: one line for each point, in this order; how many to talk about; the id of the interruption that makes room for a question
+    answers?: { about: string; line: Line }[];            // replies to the question that the learner must ask; `about` as in a task
     model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
   };
   interactive?: {                                         // only in an exam with this part
@@ -333,27 +347,14 @@ interface Exam {
     phrases: Phrase[]; checklist: string[];
   };
   conversation: {
+    subjects: number;                                     // how many areas the examiner picks
     areas: {
+      intro?: Line;                                       // names the subject: "Let's talk about music."
       id: string; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings
       questions: { id: string; ask: Line; followUps: Line[]; back: Line; functions: string[]; model: Model }[];
     }[];
     phrases: Phrase[]; checklist: string[];
   };
-}
-```
-
-Grade 5 is the same but for this:
-
-```ts
-type FunctionId5 = 'future' | 'prefer' | 'recent' | 'reason' | 'duration' | 'quantity';
-type AreaId5 = 'festivals' | 'transport' | 'occasions' | 'entertainment' | 'songs' | 'experiences';
-interface Exam5 {                                         // id 'gese-5', level 'B1', two parts in `mock`, 5 points for each idea
-  topic: {                                                // as above, and:
-    openers: Line[];                                      // 5: the examiner picks a point of the form, which the app must show
-    answers: { about: string; line: Line }[];             // replies to the question that the learner must ask; `about` as in a task
-  };
-  // no `interactive`
-  conversation: { areas: { intro: Line }[] };             // as above, and `intro` names the subject: "Let's talk about music."
 }
 ```
 
@@ -389,9 +390,9 @@ The id of a word is the word itself.
 
 ## Order of work
 
-1. Base and exam practice for Grade 7 (now).
+1. Base and exam practice for Grade 7, then Grade 5, and a choice between them (now).
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
-4. Full 15-minute mock (now).
+4. Full mock exam (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
-6. GESE Grade 5 (B1): the content and its sounds are ready, and the app comes next. Then other exams.
+6. Other exams, levels and providers. Later: parts for reading, which the app can mark, and for writing, which it cannot.
