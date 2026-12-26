@@ -123,7 +123,7 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
 
   await step(`${size}: a faint microphone`, async () => {
     const p = await enter(), { page, tap, one } = p; await p.context.addInitScript(faint, args); await p.at('practise/sounds/th-s'); await tap('Say the words'); await one('Record').waitFor(); await page.waitForFunction(() => window.quiet.played === 1);
-    await tap('Record'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(3000); await tap('Stop'); await one('Close enough').waitFor(); await page.waitForFunction(() => window.quiet.played >= 3, null, { timeout: 15000 });
+    await tap('Record'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(3000); await tap('Stop'); await one(W.good).waitFor(); await page.waitForFunction(() => window.quiet.played >= 3, null, { timeout: 15000 });
     judge(await page.evaluate(last)); await p.context.close();
   });
 
