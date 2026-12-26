@@ -1,12 +1,18 @@
 // Filled in at build time by vite.config.ts.
 const VERSION = '__VERSION__';
 const FILES = __FILES__; // the app itself. The trial page is not among them: it needs a connection
-// The sounds, as path to fingerprint (the start of its SHA-256), and the bytes they take up. The page stores the examiner's voice by itself.
-// The general practice has many more sounds: each is kept once it has been played, and all of them are stored only when asked for.
-const SETS = { sounds: { of: __SOUNDS__, size: __SIZE__ }, more: { of: __MORE__, size: __MORE_SIZE__ } };
-const SOUNDS = { ...SETS.sounds.of, ...SETS.more.of };
+// The sounds, as path to fingerprint (the start of its SHA-256), and the bytes they take up: the examiner's voice of each exam under its id, and
+// under `more` the general practice. The page stores the voice of the chosen exam by itself. The general practice has many more sounds: each is kept
+// once it has been played, and all of them are stored only when asked for. An update keeps what belongs to any of the sets, so that nobody who
+// changes the exam loses the other one.
+const SETS = __SETS__;
+const SOUNDS = Object.assign({}, ...Object.values(SETS).map(s => s.of));
+const ALIAS = { 'gese-7': 'sounds' }; // what the set was called when there was one exam. For pages of that version that are still open: to be removed after one release
 const APP = 'speakeasy:app-', CACHE = APP + VERSION, SOUND_CACHE = 'speakeasy:sounds';
 const urlOf = path => new URL(`./${path}`, location.href).href;
+// The worker of the sound check follows the policy that comes with its file. A copy that this script builds has none, so it is only ever passed on
+// as it came, and never without exactly this policy.
+const CHECK = urlOf('check/'), POLICY = __CHECK_POLICY__, closed = r => r?.headers.get('content-security-policy') === POLICY;
 const HOME = urlOf(''), PATHS = new Map(Object.keys(SOUNDS).map(p => [urlOf(p), p])), OWN = new Set(FILES.map(urlOf));
 
 // Every version is stored whole or not at all, so the stored page always matches its scripts.
@@ -47,7 +53,10 @@ async function missing(set) {
   return Object.keys(SETS[set].of).filter(p => !kept.has(keyFor(p)));
 }
 const isWanted = async () => !!await (await caches.open(SOUND_CACHE)).match(WANTED).catch(() => null);
-const report = async (set, have, state, why) => ({ [set]: { have, total: totalOf(set), state, why, ...(set === 'more' ? { size: SETS.more.size, wanted: await isWanted().catch(() => false) } : {}) } });
+async function report(set, have, state, why) {
+  const now = { have, total: totalOf(set), state, why, ...(set === 'more' ? { size: SETS.more.size, wanted: await isWanted().catch(() => false) } : {}) };
+  return { [set]: now, ...(ALIAS[set] && { [ALIAS[set]]: now }) };
+}
 async function tell(message) { for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })) c.postMessage(message); }
 /** Resolves with what went wrong, or undefined. Everything stored up to that point stays, so the next try starts from there. */
 async function fill(set, paths) {
@@ -97,7 +106,7 @@ async function drop() {
 self.addEventListener('message', e => {
   if (e.data?.app === 'which') e.source?.postMessage({ app: { version: VERSION, files: FILES } }); // an open page finds out whether it is still the current one
   for (const set of Object.keys(SETS)) {
-    const ask = e.data?.[set];
+    const ask = e.data?.[set] ?? e.data?.[ALIAS[set]];
     if (ask === 'drop' && set === 'more') e.waitUntil(dropping ??= drop());
     if (ask === 'fill') e.waitUntil(filling[set] ??= fillOnce(set));
     if (ask === 'look') e.waitUntil((async () => {
@@ -119,5 +128,6 @@ self.addEventListener('fetch', e => {
     const slow = new Promise((resolve, reject) => setTimeout(() => stored().then(r => (r ? resolve(r) : reject(new Error('not stored')))), 4000));
     e.respondWith(Promise.any([net, slow]).catch(() => stored().then(r => r ?? Response.error())));
   } else if (PATHS.has(at) && !e.request.headers.has('range')) e.respondWith(sound(PATHS.get(at), p => e.waitUntil(p)).catch(() => Response.error()));
+  else if (at.startsWith(CHECK)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())));
   else if (OWN.has(at)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => r ?? fetch(e.request)));
 });

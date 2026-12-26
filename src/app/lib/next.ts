@@ -1,20 +1,31 @@
-import { keyOf, hasTopic, type Practice, type State } from './state.ts';
-import { PHASES, type Exam, type Phase } from './types.ts';
+import { keyOf, hasTopic, prepOf, type Practice, type State, type Topic } from './state.ts';
+import { PHASES, helpOf, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
 
+/** A practice of a part that the screens can show. */
+export type Shown = Practice & { phase: Phase };
+/** What was done for one exam, oldest first. Parts that this exam does not have here are left out: a newer version of the app may have more. */
+export function doneIn(s: State, id: ExamId, exam: Exam | null): Shown[] {
+  const parts = new Set<string>(exam ? phasesOf(exam) : PHASES);
+  return prepOf(s, id).practices.filter((p): p is Shown => parts.has(p.phase));
+}
+/** Whether a topic is ready to be practised: for some exams it needs a certain number of points. */
+export const isPrepared = (t: Topic, exam: Exam) => hasTopic(t) && t.points.filter(p => p.trim()).length >= pointsOf(exam);
 /** The one thing to do next: a topic first, then a part not yet practised, then the one practised longest ago. */
-export function nextStep(s: State): Phase | 'prepare' {
-  if (!hasTopic(s.topic) && !s.practices.length) return 'prepare';
-  const last = (p: Phase) => Math.max(0, ...s.practices.filter(x => x.phase === p).map(x => x.at));
-  return PHASES.toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
+export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
+  const done = doneIn(s, exam.id, exam);
+  if (!done.length && !isPrepared(prepOf(s, exam.id).topic, exam)) return 'prepare';
+  const last = (p: Phase) => Math.max(0, ...done.filter(x => x.phase === p).map(x => x.at));
+  return phasesOf(exam).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
 }
 export const spoken = (ps: readonly Practice[]) => ps.reduce((t, p) => t + p.secs, 0);
-export const uses = (s: State, id: string) => s.practices.filter(p => p.about.includes(id)).length;
+export const uses = (s: State, exam: Exam, id: string) => doneIn(s, exam.id, exam).filter(p => p.about.includes(id)).length;
 
 export interface Miss { phase: Phase; item: string; missed: number; of: number }
 /** Checklist items left unticked at least twice, most often first. Items whose words have changed since are left out. */
 export function oftenMissed(s: State, exam: Exam, most = 6): Miss[] {
-  return PHASES.flatMap(phase => exam[phase].checklist.map(item => {
-    const key = keyOf(phase, item), missed = s.practices.filter(p => p.missed.includes(key)).length;
-    return { phase, item, missed, of: missed + s.practices.filter(p => p.ticked.includes(key)).length };
+  const done = doneIn(s, exam.id, exam);
+  return phasesOf(exam).flatMap(phase => helpOf(exam, phase).checklist.map(item => {
+    const key = keyOf(phase, item), missed = done.filter(p => p.missed.includes(key)).length;
+    return { phase, item, missed, of: missed + done.filter(p => p.ticked.includes(key)).length };
   })).filter(m => m.missed >= 2).sort((a, b) => b.missed / b.of - a.missed / a.of || b.missed - a.missed).slice(0, most);
 }

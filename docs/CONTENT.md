@@ -8,10 +8,25 @@ All of it is original. Ids are permanent: change the text of a line, never its i
   `closing-next-subject` changes subject inside the conversation, then `closing-end` and `closing-goodbye`.
 - `mock`: the parts of the full mock exam, in order, with their minutes, the ids of the lines that lead into them, and exercises for the
   checklist items. An `item` has the same words as in the checklist. `npm run validate` checks both.
+- GESE Grade 5 has no `interactive` part. It has more lines for the topic, because the examiner leads it: `openers` pick one of the five
+  points on the form (the app shows which, because the line cannot say it), in the order of the list. `advice` is for the learner to read before the topic. `answers` reply to the question
+  that the learner must ask. In the conversation, `intro` names the subject and comes after the linking line, and `clarify` asks what an answer meant. It fits any answer of a sentence or more, but not “no” or “I don't know”.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
   or a comment.
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.
 - The topic's model text has paragraphs, separated by an empty line.
+
+## Checking an exam
+
+`npm run validate` checks every exam: the format, the ids, the amounts, the length of sentences and the sound files. For Grade 5 it also stops at
+
+- a word of the examiner or of a model answer that is not in `scripts/words-gese-5.txt`. A subject's own useful words are allowed in its
+  model answers. Add a word only if a B1 learner knows it.
+- a subject that does not need all six functions of the grade, because the exam asks about two subjects only.
+- a line of the examiner about health, money, papers, beliefs or politics.
+
+It cannot tell whether a line is natural or an answer is really B1. Read everything again after a change, and read the follow-ups after a
+“yes”, a “no” and “I don't know”: each must still make sense.
 
 ## Example questions
 
@@ -31,6 +46,8 @@ examples, so real learners will do somewhat worse.
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with
 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`.
 
+Use `--exam gese-5` for Grade 5. Without it, the script works on Grade 7.
+
 Kokoro and ffmpeg are not dependencies of the project. Install ffmpeg, then put Kokoro in a folder of its own:
 
 ```sh
@@ -47,11 +64,16 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
 
-After any change, listen to the new files and run:
+After any change, listen to the new files and run `npm run validate`. Then let a speech model write down what it hears:
 
 ```sh
-node scripts/check-gese-7.mjs
+node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 ```
+
+For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
+short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
+full stop or question mark in `spoken` cures that and does not change the melody, because this voice falls in questions too. Six questions got other words. What
+is still not heard as written is only spelling, numbers, words that sound the same (one, won) and small endings (love, loved). No person has listened yet.
 
 ## General practice
 
@@ -85,7 +107,7 @@ other. A speech model writes down each sentence. This finds bad clips but does n
 
 Both listen to “Say … again.”: the sound model compares the word with the mistake that its topic is about (“sink” for “think”), and the speech
 model writes down the phrase. 26 of 256 were not heard right at first. 24 were remade at another speed, and 2 were left out (“arm” and “wood”
-by `bm_lewis`). Of the 254 that stay, both models hear every one as written, or as a word that sounds the same, such as “whether”. No person
+by `bm_lewis`). “nurse” by the same voice went later: a phone and Safari's engine heard it as “norse”. Of the 253 that stay, both models hear every one as written, or as a word that sounds the same, such as “whether”. No person
 has listened to them.
 
 Choices need one more check, because the author knows the answer. Give an independent reader every question of `points`, `gaps` and `texts`

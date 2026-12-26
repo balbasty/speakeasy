@@ -31,7 +31,7 @@ const WAYS = {
 /** For two sounds that are easily confused: what it writes for the first and for the second. Measured with clear British speech. */
 const AW = ['ɔː', 'ɔ', 'oː', 'ɔːɹ', 'oːɹ'];
 const APART = [
-  ['ɪ', 'iː', ['ɪ', 'e', 'ɛ'], ['iː', 'i']], ['ʊ', 'uː', ['ʊ', 'ə', 'ɔ', 'o', 'ʌ'], ['uː', 'u', 'ʉ', 'y', 'yː']], ['æ', 'ʌ', ['æ'], ['ʌ', 'ɐ']], ['ɜː', 'ɔː', ['ɜː', 'ɜ', 'ɚ', 'əː1', 'ə', 'ɛ'], AW], ['əʊ', 'ɔː', ['oʊ', 'əʊ', 'ɐ ʊ'], [...AW, 'o']],
+  ['ɪ', 'iː', ['ɪ', 'e', 'ɛ'], ['iː', 'i']], ['ʊ', 'uː', ['ʊ', 'ə', 'ɔ', 'o', 'ʌ'], ['uː', 'u', 'ʉ', 'y', 'yː']], ['æ', 'ʌ', ['æ', 'a'], ['ʌ', 'ɐ']], ['ɜː', 'ɔː', ['ɜː', 'ɜ', 'ɚ', 'əː1', 'ə', 'ɛ'], AW], ['əʊ', 'ɔː', ['oʊ', 'əʊ', 'ɐ ʊ'], [...AW, 'o']],
   ['θ', 's', ['θ', 'f'], ['s', 'z']], ['θ', 't', ['θ', 'f'], ['t', 'tʃ']], ['ð', 'd', ['ð', 'v', 'z'], ['d']], ['tʃ', 'ʃ', ['tʃ', 't ʃ', 'tɕ'], ['ʃ']], ['dʒ', 'tʃ', ['dʒ', 'd ʒ'], ['tʃ', 't ʃ', 'tɕ']],
 ];
 const vocab = JSON.parse(readFileSync(join(args.models, 'onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX/vocab.json'), 'utf8'));
@@ -46,7 +46,7 @@ function against(a, b) {
 const rivals = (w) => content.sounds.flatMap((t) => t.pairs.filter((p) => p.includes(w)).map((p) => p.find((x) => x !== w)));
 
 /** The mistake that each topic is about: another sound, or a sound that is missing or added. */
-const SWAP = { 'i-ee': { ɪ: 'iː', 'iː': 'ɪ' }, 'u-oo': { ʊ: 'uː' }, 'or-er': { 'ɜː': 'ɔː' }, 'th-s': { θ: 's' }, 'th-voiced': { ð: 'd' }, 'ch-sh': { tʃ: 'ʃ' } };
+const SWAP = { 'i-ee': { ɪ: 'iː', 'iː': 'ɪ' }, 'u-oo': { ʊ: 'uː' }, 'or-er': { 'ɜː': 'ɔː' }, 'a-u': { æ: 'ʌ', ʌ: 'æ' }, 'a-e': { æ: 'e' }, 'oh-aw': { əʊ: 'ɔː' }, 'th-s': { θ: 's' }, 'th-voiced': { ð: 'd' }, 'ch-sh': { tʃ: 'ʃ' } };
 /** “Say … again.”, right and with that mistake, in the ways in which the sound model may write them. */
 function phrasesOf(word) {
   const topic = content.sounds.find((t) => t.again?.includes(word)).id, right = content.words[word].sounds.replaceAll('ˈ', '').split(' '), swap = SWAP[topic], at = swap ? right.findIndex((s) => s in swap) : topic === 'h' ? right.indexOf('h') : right.length - 1;

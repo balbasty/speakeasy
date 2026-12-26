@@ -1,13 +1,17 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
+import { SOUND_CHECK } from '../../config.ts';
 import { saveCopy } from '../lib/backup.ts';
+import { EXAMS } from '../lib/exams.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import { useUpdates } from '../lib/update.ts';
 import { Dialog, Icon, Message, Out, date } from '../ui/bits.tsx';
-import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, eraseToo, keepProgress, lookEarlier, otherAccount, repair, signOut, signOutEverywhere, startAgain, syncAfterReload, syncNow, useSync, type Ask, type Status } from './index.ts';
-import { dropTopic, takeBack, useOlderTopics } from './topics.ts';
+import { GetNew } from '../ui/GetNew.tsx';
+import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, eraseToo, keepProgress, lookEarlier, otherAccount, repair, signOut, signOutEverywhere, startAgain, syncNow, useSync, type Ask, type Status } from './index.ts';
+import { dropTopic, takeBack, unreadTopics, useOlderTopics } from './topics.ts';
+import type { Kept } from './engine.ts';
 import type { Version } from './earlier.ts';
+import { staysAfter } from './copy.ts';
 
 /** Says in words what a state holds. Settings has it, because it also describes files. */
 type Holds = (s: State) => string;
@@ -31,7 +35,7 @@ const Choices = ({ keep, go, more }: { keep: [string, () => void]; go: [string, 
 function Question({ ask, holds }: { ask: Ask; holds: Holds }) {
   const s = useStore();
   if (ask.kind === 'erase') return ask.here
-    ? <Box title="Your progress was deleted on another device"><p>This device still has yours: <b>{holds(s)}</b>. Do you want to delete it here too? Nothing has been changed yet.</p>
+    ? <Box title="Your progress was deleted on another device"><p>This device still has yours: <b>{holds(s)}</b>. Do you want to delete it here too? {staysAfter(s, ask.mark) && 'Your exam date stays, because you set it after that. '}Nothing has been changed yet.</p>
       <Choices keep={['Keep my progress', () => void keepProgress()]} go={['Delete it here too', () => void eraseToo()]} more={<button type="button" class="btn quiet" onClick={saveCopy}>Save a copy first</button>} />
       <p class="soft">If you keep it, it also goes back to Google Drive and to your other devices.</p></Box>
     : <Box title="Google Drive still has your progress"><p>Your progress was deleted or replaced, on this device or on another one. But Google Drive still holds: <b>{holds(ask.gone)}</b>. Nothing has been changed there yet.</p>
@@ -46,13 +50,6 @@ function Question({ ask, holds }: { ask: Ask; holds: Holds }) {
     {ask.gone && <p class="soft">To bring that progress to this device first, leave it there and tap “Sync now”.</p>}</Box>;
 }
 
-/** The copy in Drive needs a newer version of the app: looks for it at once, then updates and syncs with one tap. */
-function Newer() {
-  const u = useUpdates(), { check = 'unknown', ready = null, wanted = false } = u?.status ?? {};
-  useEffect(() => { void u?.look(true); }, []);
-  if (u && !ready && (check === 'checking' || check === 'loading')) return <p role="status">Getting the newest version…</p>;
-  return <div class="row"><button type="button" class="btn main" disabled={wanted} onClick={() => { syncAfterReload(); if (ready) u!.now(); else location.reload(); }}>{wanted ? 'Updating…' : ready ? 'Update and sync' : 'Reload and sync'}</button></div>;
-}
 const Stray = () => <Box title="This window did not ask to sign in"><p>So nothing was synced. On an iPhone or iPad, the app on the Home Screen and the browser are separate. Go back to the one where you started, and sign in there.</p></Box>;
 
 function Earlier({ s, holds }: { s: Status; holds: Holds }) {
@@ -66,17 +63,17 @@ function Earlier({ s, holds }: { s: Status; holds: Holds }) {
 }
 
 export function Sync({ holds }: { holds: Holds }) {
-  const s = useSync(), [open, setOpen] = useState<'out' | 'again' | null>(null), close = () => setOpen(null), { ask, problem } = s;
+  const s = useSync(), noted = useStore().tries.lists.length > 0, [open, setOpen] = useState<'out' | 'again' | null>(null), close = () => setOpen(null), { ask, problem } = s;
   if (!available) return null;
   const outcome = <>
     <Message m={problem ? { bad: true, text: problem.text } : s.note ? { text: s.note } : s.came && !s.came.nothing ? { text: 'Your progress is now on this device.' } : null} />
     {s.came?.nothing && <div class="preview" role="status"><p><b>There is no saved progress in {s.came.email ?? 'this Google account'}.</b> It may be in another account, or on a device that has not synced yet.</p><div class="row"><button type="button" class="btn" onClick={otherAccount}>Try another account</button></div></div>}
-    {problem?.newer && <Newer />}{s.stray && <Stray />}
+    {problem?.newer && <GetNew sync />}{s.stray && <Stray />}
   </>;
   if (!s.connected) return (
     <section class="card sync"><h2>Sync between devices</h2>
       <p>You do not need this to practise. It keeps a copy of your progress in your own Google Drive, so that your phone, tablet and computer have the same progress.</p>
-      <ul class="bullets"><li>The copy holds what you practised and how it went, your topic and notes, and your exam date. It never holds recordings.</li><li>The app can open only its own hidden folder in your Google Drive. It cannot see your other files.</li><li>The app sees the name and email address of the account, and shows them to you. They stay in this browser.</li><li>The copy goes straight from this browser to Google. We never see it. Google can read it, like your other files in Google Drive.</li></ul>
+      <ul class="bullets"><li>The copy holds what you practised and how it went, your topic and notes, and your exam date. {SOUND_CHECK ? 'If you use “Check my sounds”, it also holds the numbers of the check: words, dates and how near each one was. “Forget my sounds” removes them there and on your other devices, without a question. ' : noted && 'It also holds what an earlier check of your sounds noted: words, dates and how near each one was. '}The copy never holds recordings.</li><li>The app can open only its own hidden folder in your Google Drive. It cannot see your other files.</li><li>The app sees the name and email address of the account, and shows them to you. They stay in this browser.</li><li>The copy goes straight from this browser to Google. We never see it. Google can read it, like your other files in Google Drive.</li></ul>
       {outcome}
       <p class="row"><button type="button" class="btn" disabled={s.busy} onClick={syncNow}><GoogleMark /> Sign in with Google</button></p>
       <p class="soft">This opens Google’s own page, then brings you back here. On an iPhone or iPad, the app on the Home Screen and the browser have separate progress until you sync both.</p>
@@ -117,10 +114,13 @@ export function SyncNotice({ page }: { page: string }) {
   return s.connected && own ? <p class="syncline" role="status"><span>{synced(s)}</span><button type="button" class="btn" disabled={s.busy} onClick={syncNow}>Sync</button></p> : null;
 }
 
-/** On “My topic”: what a sync replaced with a newer topic from another device. */
-export function OlderTopics() {
-  const all = useOlderTopics(), [bad, setBad] = useState(false);
-  if (!all.length) return null;
-  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
-    {all.map(t => <div key={t.at + t.title}><h3>{t.title || 'Without a title'}</h3><ul class="bullets">{t.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}</section>;
+/** On “My topic”: what a sync replaced with a newer topic from another device, for every exam, also when the page has none to show. All of them share the room there is, so all can be deleted here. `exam`: the one of that page. */
+export function OlderTopics({ exam }: { exam: string | null }) {
+  const older = useOlderTopics(), unread = unreadTopics(), mine = older.filter(t => t.exam === exam), [bad, setBad] = useState(false);
+  if (!older.length && !unread) return null;
+  const one = (t: Kept) => <div key={`${t.exam}:${t.topic.at}:${t.topic.title}`}><h3>{t.topic.title || 'Without a title'}</h3>{t.exam !== exam && <p class="soft">For {EXAMS.find(e => e.id === t.exam)?.name ?? 'an exam that this version of the app does not have'}</p>}<ul class="bullets">{t.topic.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul>
+    <div class="row">{t.exam === exam && <button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button>}<button type="button" class="btn quiet" onClick={() => setBad(!dropTopic(t))}>Delete it</button></div></div>;
+  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is {mine.length ? 'above' : 'in use'}. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
+    {[...mine, ...older.filter(t => t.exam !== exam)].map(one)}
+    {unread > 0 && <p class="soft">{unread === 1 ? 'One older topic cannot be shown. It may be' : `${unread} older topics cannot be shown. They may be`} from a newer version of the app, so nothing was deleted.</p>}</section>;
 }

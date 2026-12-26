@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import exams from '../src/app/content.ts';
+import content from '../content/gese-7.json';
+import type { Exam } from '../src/app/lib/types.ts';
 import { usable } from '../src/trial-chat/check.ts';
 import { clean, LONGEST_TURN } from '../src/trial-chat/clean.ts';
 import { Course } from '../src/trial-chat/course.ts';
@@ -10,7 +11,7 @@ import type { Subject } from '../src/trial-chat/prompts.ts';
 import { turnOf } from '../src/trial-chat/results.ts';
 import { ATTACKS } from './attacks.ts';
 
-const exam = exams[0]!, areas = exam.conversation.areas, task = exam.interactive.tasks.find(t => t.id === 'dog')!, area = areas.find(a => a.id === 'customs')!;
+const exam = content as Required<Exam>, areas = exam.conversation.areas, task = exam.interactive.tasks.find(t => t.id === 'dog')!, area = areas.find(a => a.id === 'customs')!;
 const SUBJECTS: [string, Subject][] = [['Interactive', { task }], ['Conversation', { question: area.questions[0]!, area: 'customs' }]];
 /** Our own words. A fixed answer may join two of them. */
 const OURS = [...exam.interactive.tasks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]), ...areas.flatMap(a => a.questions.flatMap(q => [q.ask, q.back, ...q.followUps]))].map(l => l.text);

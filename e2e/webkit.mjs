@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
 import { args, faint, judge, last } from './quiet.mjs';
-import { option, root, serve } from './serve.mjs';
+import { blank, option, root, serve } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
 const { server, site, base, asked } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
@@ -89,14 +89,14 @@ try {
     await p.until('both sounds', 'window.quiet.played >= 3', 30e3); judge(await p.js(`return ${last}`));
   });
   // No microphone here. This shows that the parts follow each other and the examiner speaks without a tap at each change.
-  await step('a mock exam without recording', async p => {
+  for (const [exam, parts, first] of [['gese-7', 3, 'Talk about your topic'], ['gese-5', 2, 'Your turn: say what your topic is']]) await step(`a mock exam without recording, ${exam}`, async p => {
     const heading = t => p.until(t, `document.querySelector('h1')?.textContent === ${JSON.stringify(t)}`, 60e3), part = n => p.until(`part ${n}`, `!!document.querySelector('.part')?.textContent.startsWith('Part ${n} ')`, 60e3), enabled = name => p.until(name, `[...document.querySelectorAll('button')].some(b => !b.disabled && b.textContent.trim() === ${JSON.stringify(name)})`, 60e3);
-    await p.go('#/practise/mock'); await heading('Full mock exam'); await p.tap('Check sound and microphone'); await enabled('Start without recording');
+    await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank(exam)))})`); await p.js(`location.replace('${base}#/practise/mock')`); await wait(1000); await heading('Full mock exam'); await p.tap('Check sound and microphone'); await enabled('Start without recording');
     await p.js("const now = Date.now.bind(Date); window.add = 0; window.fast = 0; Date.now = () => now() + window.add; setInterval(() => { window.add += window.fast; }, 300); window.heard = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return play.call(this).then(() => { window.heard.push('played'); }, e => { window.heard.push(e.name); throw e; }); };");
-    await p.click('Start without recording'); await heading('Your turn: answer'); await p.tap('Start speaking'); await heading('Speak aloud now'); await p.tap('I have finished speaking'); await part(1);
+    await p.click('Start without recording'); await heading('Your turn: answer'); await p.tap('Start speaking'); await heading('Speak aloud now'); await p.tap('I have finished speaking'); await part(1); await heading(first);
     // Back leads straight back and asks. The exam is as it was.
     await enabled('Start speaking'); await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.tap('Go on'); await part(1); await p.until('no question', "!document.querySelector('dialog')", 10e3);
-    for (const n of [2, 3]) { await enabled('Start speaking'); await p.js('window.fast = 3000'); await part(n); await p.js('window.fast = 0'); }
+    for (let n = 2; n <= parts; n++) { await enabled('Start speaking'); await p.js('window.fast = 3000'); await part(n); await p.js('window.fast = 0'); }
     await enabled('Start speaking'); await p.js('window.fast = 3000'); await heading('That was the whole exam'); const heard = await p.js('return window.heard'); console.log(`   ${heard.join(' ')}`); assert.ok(heard.length >= 8 && heard.every(x => x === 'played'));
     // A second Back leaves.
     await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.js('history.back()'); await heading('Practise'); assert.equal(await p.js('return location.hash'), '#/practise');

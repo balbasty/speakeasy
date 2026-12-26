@@ -1,8 +1,8 @@
 # Speakeasy: plan and content format
 
-A free web app for practising the exact tasks of official English speaking exams. First exam: Trinity GESE Grade 7 (B2),
-the speaking and listening test Trinity offers for UK settlement. First audience: French speakers. It prepares for the exam;
-it is not a language course.
+A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
+two, both by Trinity: GESE Grade 5 (B1) and GESE Grade 7 (B2). First audience: French speakers. It prepares for an exam; it is not
+a language course.
 
 ## Principles
 
@@ -39,6 +39,100 @@ phrases for possibility; connectors such as because of, due to.
 
 **Marking:** each phase gets A, B, C (pass) or D (fail), and counts equally. Two Ds fail the exam. Examiners look at
 communicative skills, functions, range and accuracy of grammar, vocabulary and pronunciation, and fluency.
+
+## The exam: GESE Grade 5
+
+Content: `content/gese-5.json`. Checked on 26 December 2026. Sources, by letter:
+
+- **A** [Exam guide, "Specifications from January 2026"](https://www.trinitycollege.com/resource?id=5755), the same file as for Grade 7: pages 19 to 22 and
+  25 to 26, with the general pages 5 to 9.
+- **B** [Guide for Teachers, Elementary stage](https://www.trinitycollege.com/resource?id=5649) (2019), pages 2 to 6 and 17 to 26.
+- **C** [Guide for candidates, Grade 5](https://www.trinitycollege.com/resource?id=6476) (2020), pages 3 to 8.
+- **D** [Conversion tables](https://www.trinitycollege.com/resource?id=3744) and [performance descriptors](https://www.trinitycollege.com/resource?id=9721).
+- **E** Trinity's pages for visas: [B1 test](https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5),
+  [preparing](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1),
+  [on the day](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/what-happens-on-the-day-B1),
+  [results](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/results-certificates-B1). The form:
+  [empty](https://www.trinitycollege.com/resource/?id=3609), [example](https://www.trinitycollege.com/resource/?id=7249).
+
+Total 10 minutes, one examiner. That includes coming in, leaving and the examiner's report (A, page 6). The level is B1.1, the lower half of B1 (A).
+Two parts only: there is **no interactive part** (A, B, E). The greeting and the goodbye are not marked (B).
+
+| Phase | Time | What happens |
+|---|---|---|
+| Topic | up to 5 min | The examiner leads. The candidate brings a **topic form with five points**, each a short sentence or phrase. The examiner picks points **in any order**, asks questions, and goes on until **at least four** are done. The candidate must ask **at least one question** about the topic. (A) |
+| Conversation | up to 5 min | The examiner picks **two of the six subject areas** (A), names each one, and gives it about 2 to 2½ minutes (B). The candidate must ask **at least one question** about them. (A) |
+
+**The form (A):** Trinity's own or a home-made one, handed to the examiner when the exam is face to face. Someone else may write it, because writing is not marked,
+but the ideas must be the candidate's. No points such as "Introduction". No script: reciting lowers the mark. Without a form, the topic part does not take place, and without a prepared topic the whole exam is failed (also C).
+The topic must not come from the subject areas below. Another Trinity lesson advises against "my family", "my best friend" and "my pet"
+([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A), but
+see below for the test for visas.
+
+**Subject areas (A):** festivals; means of transport; special occasions, such as birthday celebrations; entertainment, such as cinema, television and clubs; music;
+recent personal experiences.
+
+**Functions (A):** talking about the future (informing and predicting); expressing preferences; talking about events in the indefinite and recent past; giving
+reasons; stating how long events last; quantifying. Those of the grades below count too, such as past events, plans, comparisons, likes and dislikes.
+Language above the grade earns nothing extra (B, page 4), so someone whose English is better must still show these functions (C, page 3).
+
+**Grammar (A):** present perfect, also with for, since, ever, never and just; clauses with because; will for informing and predicting; adjectives and adverbials of
+quantity (a lot of, not very much, many); I prefer, I'd rather.
+
+**Vocabulary (A):** words for the topic and for the subject areas; expressions of past and future time (two days ago, in the future); phrases for the functions.
+**Pronunciation (A):** the words of the topic and the subjects; weak forms together with contractions (I've been to...); no sound of reciting.
+
+**Marking (A, D):** each phase gets A, B, C (pass) or D (fail), and counts equally, on the same four things as in Grade 7. **Two Ds fail**, so one D
+with an A, B or C is still a pass. The other way to fail is to come without a prepared topic. AA and AB are a distinction; AC, BB and BC a merit; AD, BD, CC and CD a pass.
+Trinity may change how the marks are added up (E, results), so the app must not promise it.
+
+**In the test for visas:** the same exam and the same rules. What differs (E, and page 4, 52 and 53 of A):
+
+- It must be taken at an approved centre in the UK. The examiner is on a screen, by video call. The ordinary exam can also be face to face, or online at home.
+- The completed form is brought to the centre, with the original ID. Someone who registered with an eVisa has it checked online. Bags, phones and other personal items stay outside the exam room.
+- A **provisional** result comes by email by 9 a.m. the next day. The final one takes four to seven days, and only then can it be used for an application (E, results).
+  The ordinary exam says within two days, also provisional.
+- The guide gives one month of waiting before a new attempt, and then says that the rules for visas are different. It does not say what they are.
+
+**What it is accepted for:**
+
+- **Settlement:** B1 for applications **before 26 March 2027**, B2 **from that day on** for most routes, for example
+  [Skilled Worker](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker),
+  [Family Life](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-settlement-family-life) and
+  [KoLL](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll). It stays B1 for
+  [Hong Kong BN(O)](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hong-kong-british-national-overseas) (HK 60.1) and
+  [HM Armed Forces](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hm-armed-forces) (AF 29.1). Trinity adds domestic workers in a private household.
+- **Citizenship:** [B1 or higher](https://www.gov.uk/government/publications/form-an-guidance/form-an-guidance-accessible) (guide to form AN, updated 14 December 2026). It names no change in 2027.
+  Someone who used a B1 test for settlement needs no new one.
+- **Two years:** a test counts for an application for two years (KoLL, and the guide to form AN).
+- **The list:** "GESE Grade 5, B1, pass" is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt).
+  GESE Grade 7 is **not** on it, and no other B2 test of speaking and listening only. That is the file linked there on 26 December 2026, last changed in September 2025.
+  Trinity offers Grade 7 for B2 all the same. Look again before the app says that it is accepted.
+- These rules change. The app should send people to GOV.UK for their own case, and not decide which test they need.
+
+**Not verified:** how the examiner sees the form in a video call; whether pictures or objects may be taken into the exam room of a visa centre (personal items may not, so nobody should count on it); whether a retake there has a
+waiting time; whether examiners remind a candidate who has not asked a question; how strictly that question counts in the mark (it is a requirement, but no
+document gives a penalty); what happens with a form of fewer than five points. Trinity's help desk site could not be opened from here. No sample video was watched.
+The examiner's questions are about what is in a point: for a favourite city, how many times the candidate has been there ([source](https://www.trinitycollege.com/resource?id=9613)).
+One conflict: the page on preparing says that a candidate without a form cannot take the test, while the page "on the day" names only the ID.
+
+**So the app does this** (`src/app/lib/lead.ts` and `talk.ts`; how often is our choice, not Trinity's: the question comes in half of all topics, a line of `clarify` in half of all conversations, after an answer of 8 seconds or more):
+
+- show `advice` before the topic.
+- keep “Is there anything you'd like to ask me?” (`topic-question`) for a learner who has asked nothing near the end of the topic, and even then not every time. Without it, the
+  part ends and the review says that the question was missing. The conversation has no such line, and the review says the same there.
+- use a line of `clarify` at most once in a conversation, not in every one, and only after an answer of some length. The learner explains, and then the normal follow-ups go on.
+
+**What differs from Grade 7:**
+
+| | Grade 7 | Grade 5 |
+|---|---|---|
+| Length and parts | 15 min, 3 parts | 10 min, 2 parts, no interactive part |
+| Who leads the topic | the candidate | the examiner, point by point, in any order |
+| What is prepared | notes in any form, not required | a form with exactly five points, required |
+| Questions to the examiner | the interactive part depends on them | at least one in each part |
+| Functions, grammar, subjects | those above | all others |
+| To fail | two Ds of three | both parts D |
 
 ## Practice, phase by phase
 
@@ -102,11 +196,11 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
 
-**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before an optional check of “Say … again.” is built. No page links to it.
+**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before anybody relies on the check of “Say … again.” below. No page links to it.
 
 - The model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
   and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before every round.
-- The engine reads the weights one by one from the Blob (`src/trial-check/lazy.ts`), which nearly halves the highest memory. This depends on the
+- The engine reads the weights one by one from the Blob (`src/check/lazy.ts`), which nearly halves the highest memory. This depends on the
   engine's version, so another version stops the build until it has been tried.
 - A mark in `localStorage` says which stage a round was in. If it is still there when the page opens, and no other tab holds the lock, the page had closed.
 
@@ -128,19 +222,50 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
   exercises from all three, or only what is heard. No topic comes twice until each has had a turn, and none follows itself. Up to
   about half is due for review; then comes what was practised least. The end names the topics that were hard, not the way there.
 
-**The learner is the judge.** The app does not check pronunciation and says so. `src/app/general/check.ts` is the one place where an
-optional check of a recording could be added. What it says would never be saved, nor decide what comes back.
+**The switch.** `SOUND_CHECK` in `src/config.ts` says whether the app has the check of sounds at all. **It is off for now**, until the check has been repaired for later
+rounds in Safari. Then nothing offers it, nothing of it is downloaded or started, also where a device had switched it on, and the privacy notice does not speak of it
+(`data-check` in `public/privacy.html`). What it noted before is still read, joined and synced. After saying something, the learner decides: "Not yet", or "Close enough"
+("Yes" for a phrase). `SOUND_CHECK=on npm run build` makes one build with it, and `SOUND_CHECK=on npm test` tests that way. What follows here is for when it is on.
+
+**Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
+With the check below switched on, a recording of a word that it knows well has only "Next", and the check decides after the round. Without a recording, the second button is there.
+
+**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, or at the end of a round. The last two offer it
+only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
+
+- **The round:** in a topic that can be checked, "Say the words" then has only phrases ("Say … again.") that can be checked. Other topics say that they cannot be checked.
+- **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
+  One check runs at a time, over all tabs, because of the memory.
+- **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
+  The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
+- **What comes back:** a word counts as practised at "Next", so nothing is lost if the check is skipped, fails or never ends. After a check, words worth another go come back the
+  next day. Where nothing stood out, a word that is due comes later, but it never leaves Review by the check alone, because the check misses many mistakes: every 21 days at most.
+- **When a word is named:** only below a strict limit, `strong` in `src/sounds/words.json`. A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **Experimental sounds** (`experimental` in the same file) are short i, short oo, a (hat), u (cup), o (boat), er, both th, and -ed said t or d: few British samples, many mistakes missed, or good words named too often. They have the label
+  "Experimental" and their own group after the round. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, and its words in a topic, with a line in `NEARER` (`src/app/check/say.ts`). j is not checked.
+- **What it says about a sound:** at most one sentence in a round, "Long ee, as in green: this sound may need practice." It needs at least five clear tries with three words.
+  `src/sounds/difficulty.ts` weighs the last tries with how often the model is wrong (`phrase` in `src/sounds/words.json`).
+- **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
+- **When it goes wrong:** missing or damaged files are never downloaded again by themselves, and the check is then off. A mark (`speakeasy:check:busy`) shows that the page died during
+  a check. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
+- **How far it can be trusted:** see `docs/PRONUNCIATION.md`.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
 after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well
 from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
 
-**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 3). Two copies are
+**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state. Two copies are
 merged thing by thing, and the last try counts, so this can be synchronised later. Merging gives the same result in any order, in any groups
 and however often, also with equal times (`test/merge.test.ts` tries thousands of copies). In a file that is loaded, a time more than a day
 ahead of this device becomes now, so that a wrong clock or a hostile file cannot win for ever. A day in Review that is further away than
 anything can wait counts as ready. Ids are `hear/<word>-<word>`, `say/<word>`,
 `sentence/<id>`, `phrase/<id>`, `point/<id>`, `gap/<id>` and `text/<id>`. Ids that the content no longer has are kept but not shown.
+
+The check of sounds has `tries` (saved state, version 4): `{ forgotAt, lists: { id, set, tries: { word, at, margin, clear }[] }[] }`, the last 20
+tries at each sound. Two copies are merged by taking all different tries and keeping the newest 20, so the order does not matter here either.
+`forgotAt` is the last "Forget my sounds": nothing up to then comes back, from a copy or a file. `set` is the number of the limits in
+`src/sounds/words.json`. **Raise it whenever the limits, the model or the compared sounds change**: tries with another number are dropped, also
+those from a newer version. A try dated in the future is dropped when a file is loaded.
 
 **Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks (see Offline below).
 
@@ -164,18 +289,63 @@ For places where one cannot speak, such as the Tube. It has its own page in Prac
 - **Checks of the choices** (`scripts/check-general.ts`): the right one is the longest, or the shortest, in at most 40% of each group, and
   each set of choices must share more words with its own text than with any other, so that choices cannot slip to another text.
 
+## The saved state
+
+`src/app/lib/state.ts`, version 5. For each exam, under its id in `exams`: the practices, the topic, and the exam date with the time it was last
+changed. `exam` is the one that the learner has chosen, `null` if none, and `examAt` says when. A device with `null` and
+something done for one exam only takes that one (`preparing`), without writing it down, so it never beats a choice made elsewhere. In any other case Home asks.
+Nothing is preselected. The general practice, the numbers of the sound check and the settings belong to no exam.
+
+- **Unknown is not wrong.** An exam id and the name of a part are only checked for their form, so an app that does not know one still checks, keeps, merges
+  and syncs what is there. It shows only the parts of the chosen exam. If it does not have the chosen exam, it asks for an update, and the rest works.
+- **An unknown field is refused** as "from a newer version", everywhere but in `settings`, so that an older app cannot delete it from
+  the copy in Drive. So a new field locks out older apps wherever it is used. Leave it out while it has its usual value. Such fields need no new version.
+- **A value outside today's limits** (a score out of more than 200, a longer id, more points in a topic) looks damaged to an older app, not newer. So such a change
+  needs a new version number.
+- **Limits:** 2000 practices in all exams together, and the oldest go first; 64 exams; a file of 2 MiB. Two states that together pass the last two are
+  not joined: nothing changes on either side.
+- **Ready for later:** a practice can have a `score` (`[right, of]`) and `words` (how many were written). Nothing makes them yet. **Written texts never go
+  into the state.** Whoever adds the first exercise with a score or with writing also adds it to both privacy pages.
+- **Merging** gives the same in any order, in any groups and however often. A deletion covers all exams, but not an exam date that
+  was set after it on another device. The chosen exam is the one chosen last.
+- Versions 1 to 4 had one exam. What they saved goes under `gese-7`. `test/fixture/golden.ts` holds what each of them wrote.
+
 ## Content format
 
-One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them.
+One file per exam in `content/`: `gese-7.json` and `gese-5.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
+its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
+
+**Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers: provider, name, level, skills, minutes, and whether GOV.UK's
+list of approved tests had it when somebody last looked (`LIST.checked`). The chooser is made from it, by level and then by provider. No other
+file may assume how many there are, who gives them, or which parts they have. A new exam needs:
+
+- its content, loaded as a file of its own when it is chosen, and stored with the app for offline use;
+- its sounds in `public/audio/<id>/`. The service worker knows each exam's voice as a set, and the page asks only for the chosen one;
+- `SYLLABUS` in `src/app/lib/types.ts` (the areas and functions of its guide), `ABOUT` in `src/app/screens/abouts.tsx` (our short
+  summary of the guide, and the note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`;
+- `RULES` in `scripts/check-exam.ts` (its parts, how many points a topic has, whether the examiner leads) and `PLANS` in
+  `scripts/check-content.ts` (how much content there is). Both are tables by exam, and an exam that is missing in one stops the build.
+
+**Before each release,** look again at the list on GOV.UK and at the dates in `SETTLEMENT` (`abouts.tsx`), then change `listed` and `LIST.checked`. The app
+says what the list says and never which exam or level somebody needs.
+
+**A topic that the examiner leads** (`src/app/lib/lead.ts`, where an exam has `topic.openers`): the examiner asks what the topic is, picks the points
+of the form in any order, asks at most two more things about each, and moves on sooner when time is short, so that at least `least` of them are talked
+about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
+the learner's words. The app cannot understand a question, so the learner taps what it was about.
+
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are three
+kinds of parts, and `interactive` is left out where the exam has no such part. `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
-type FunctionId = 'advice' | 'suggest' | 'past' | 'possible' | 'elicit' | 'agree';
-type AreaId = 'education' | 'customs' | 'places' | 'produce' | 'memories' | 'pollution';
-interface Line { id: string; text: string }              // spoken by the examiner; audio is audio/gese-7/<id>.mp3
+// The ids of functions and areas are those of the exam in SYLLABUS. For Grade 7: advice, suggest, past, possible, elicit, agree;
+// education, customs, places, produce, memories, pollution.
+interface Line { id: string; text: string }              // spoken by the examiner; audio is audio/<exam>/<id>.mp3
 interface Phrase { text: string; use: string }           // a useful phrase and when to use it
-interface Model { text: string; notes: string[] }        // a spoken-style B2 answer (the topic's has paragraphs, split by an empty line); notes say what makes it work
+interface Model { text: string; notes: string[] }        // a spoken-style answer at the level of the exam (the topic's has paragraphs, split by an empty line); notes say what makes it work
 interface Exam {
-  id: 'gese-7'; name: string; level: 'B2'; source: string;
+  id: string; name: string; level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
   mock: {                                                 // the full mock exam; lines by their id in greeting or closing
     minutes: number; start: string[]; end: string[];      // minutes: all of it
@@ -183,13 +353,16 @@ interface Exam {
       next: { item: string; go: string; name: string }[] }[];                     // an exercise for a checklist item that was not ticked
   };
   topic: {
-    ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each, never a subject area
+    ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each (always 5 if the examiner leads), never a subject area
     interruptions: Line[];                                // suit any topic
+    openers?: Line[]; least?: number; invite?: string;    // the examiner leads: one line for each point, in this order; how many to talk about; the id of the interruption that makes room for a question
+    advice?: string[];                                    // read before the topic: what the examiner asks, the learner's question, no pictures
+    answers?: { about: string; line: Line }[];            // replies to the question that the learner must ask; `about` as in a task
     model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
   };
-  interactive: {
+  interactive?: {                                         // only in an exam with this part
     tasks: {
-      id: string; title: string; functions: FunctionId[];
+      id: string; title: string; functions: string[];
       prompt: Line;                                       // 2-3 sentences: a situation, never a direct question
       replies: { about: string; line: Line }[];           // 5-6; `about` is a short label such as "the cost"
       other: Line[];                                      // 2-3 general replies for anything else
@@ -199,9 +372,12 @@ interface Exam {
     phrases: Phrase[]; checklist: string[];
   };
   conversation: {
+    subjects: number;                                     // how many areas the examiner picks
+    clarify?: Line[];                                     // the examiner did not understand; suits any answer of a sentence or more
     areas: {
-      id: AreaId; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings
-      questions: { id: string; ask: Line; followUps: Line[]; back: Line; functions: FunctionId[]; model: Model }[];
+      intro?: Line;                                       // names the subject: "Let's talk about music."
+      id: string; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings
+      questions: { id: string; ask: Line; followUps: Line[]; back: Line; functions: string[]; model: Model }[];
     }[];
     phrases: Phrase[]; checklist: string[];
   };
@@ -209,6 +385,7 @@ interface Exam {
 ```
 
 The example questions are in a second file, `content/understand/gese-7.json`, because only the optional models need them.
+Grade 5 needs none, because it has no tasks.
 Its replies are named by the id of their line.
 
 ```ts
@@ -239,9 +416,9 @@ The id of a word is the word itself.
 
 ## Order of work
 
-1. Base and exam practice for Grade 7 (now).
-2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
-3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
-4. Full 15-minute mock (now).
+1. Base and exam practice for Grade 7, then Grade 5, and a choice between them (now).
+2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
+3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
+4. Full mock exam (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
-6. GESE Grade 5 (B1), then other exams.
+6. Other exams, levels and providers. Later: parts for reading, which the app can mark, and for writing, which it cannot.

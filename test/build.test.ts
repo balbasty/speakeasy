@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkAudio, checkExam } from '../scripts/check-exam.ts';
+import { checkContent, wordList } from '../scripts/check-content.ts';
 import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, headersFor, PAGE_CSP, SYNC_HOSTS, TEXT_CSP, trialCsp } from '../scripts/headers.ts';
 import { filesOf, worker } from '../scripts/worker.ts';
 import { linesOf } from '../src/app/lib/types.ts';
@@ -25,6 +26,20 @@ describe('the content check', () => {
     files.delete('hello.mp3'); files.set('bye.mp3', new Uint8Array(900)); files.set('old.mp3', tone); files.set('notes.txt', tone);
     expect(checkAudio(e, files)).toEqual(['audio hello.mp3 is missing', 'audio bye.mp3 is not an MP3 file', 'audio old.mp3 belongs to no line']);
   });
+});
+
+describe('the check of GESE Grade 5', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), known = wordList(read('scripts/words-gese-5.txt')), real = () => JSON.parse(read('content/gese-5.json'));
+  const all = (e: any) => [...checkExam(e), ...checkContent(e, known)].join('\n');
+  it('finds nothing wrong in either exam', () => { expect(all(real())).toBe(''); const seven = JSON.parse(read('content/gese-7.json')); expect([...checkExam(seven), ...checkContent(seven)]).toEqual([]); });
+  const wrong: [string, (e: any) => void, RegExp][] = [
+    ['a part that this exam does not have', e => { e.interactive = { tasks: [], phrases: [], checklist: [] }; }, /unknown field “interactive”/], ['a function of another grade', e => { e.conversation.areas[0].questions[0].functions = ['advice']; }, /unknown function “advice”/], ['an area of another grade', e => { e.conversation.areas[0].id = 'education'; }, /unknown subject area/],
+    ['a topic form without five points', e => { e.topic.ideas[0].points.pop(); }, /has 4, but needs 5/], ['too few lines for the points', e => { e.topic.openers.pop(); }, /openers: has 4, but needs 5/], ['a subject that nobody names', e => { delete e.conversation.areas[0].intro; }, /“intro” is missing/], ['a mock exam without the conversation', e => { e.mock.parts.pop(); }, /mock.parts: has 1/],
+    ['a subject with few questions', e => { e.conversation.areas[2].questions.pop(); }, /occasions: has 7, but needs 8/], ['a subject that never needs a function', e => { for (const q of e.conversation.areas[4].questions) q.functions = ['reason']; }, /songs: no question needs the function “future”/], ['a follow-up that does not ask', e => { e.conversation.areas[0].questions[0].followUps[0].text = 'I like it.'; }, /festivals-1-follow-1: is not a question/],
+    ['a long sentence', e => { e.conversation.areas[0].questions[0].back.text = 'I like it because it is good and it is free and all my friends go there with me every year.'; }, /a sentence of 21 words/], ['a hard word', e => { e.greeting[0].text = 'Hello. Kindly elaborate.'; }, /greeting-hello: “elaborate” is not in the list/], ['a hard word in an answer', e => { e.conversation.areas[1].questions[0].model.text += ' It is ubiquitous.'; }, /transport-1 model: “ubiquitous”/],
+    ['a personal question', e => { e.conversation.areas[5].questions[0].ask.text = 'Have you been to a doctor recently?'; }, /too personal: “doctor”/], ['the same line twice', e => { e.closing[0].text = e.closing[1].text; }, /says the same as/], ['a short answer', e => { e.conversation.areas[0].questions[0].model.text = 'Yes, I do.'; }, /has 3, but needs 45 to 85/], ['curly quotes', e => { e.topic.phrases[0].use = 'to say ‘hello’'; }, /curly/],
+  ];
+  it.each(wrong)('finds %s', (_, change, says) => { const e = real(); change(e); expect(all(e)).toMatch(says); });
 });
 
 describe('the headers Cloudflare sends', () => {
@@ -62,8 +77,8 @@ describe('the headers Cloudflare sends', () => {
 
 describe('the service worker', () => {
   it('has its blanks filled in', () => {
-    const sw = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'abc123', ['', 'a.js'], { 'audio/x.mp3': new Uint8Array(3) }, { 'audio/general/y.mp3': new Uint8Array(4) });
-    expect(sw).toContain("VERSION = 'abc123'"); expect(sw).toContain('FILES = ["","a.js"]'); expect(sw).toMatch(/sounds: \{ of: \{"audio\/x\.mp3":"[0-9a-f]{16}"\}, size: 3 \}, more: \{ of: \{"audio\/general\/y\.mp3":"[0-9a-f]{16}"\}, size: 4 \}/); expect(sw).not.toMatch(/__[A-Z]+__/);
+    const sw = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'abc123', ['', 'a.js'], { 'exam-1': { 'audio/x.mp3': new Uint8Array(3) }, 'exam-2': {} }, { 'audio/general/y.mp3': new Uint8Array(4) });
+    expect(sw).toContain("VERSION = 'abc123'"); expect(sw).toContain('FILES = ["","a.js"]'); expect(sw).toMatch(/SETS = \{"exam-1":\{"of":\{"audio\/x\.mp3":"[0-9a-f]{16}"\},"size":3\},"exam-2":\{"of":\{\},"size":0\},"more":\{"of":\{"audio\/general\/y\.mp3":"[0-9a-f]{16}"\},"size":4\}\}/); expect(sw).not.toMatch(/__[A-Z]+__/);
   });
   it('stores what the app needs and nothing of the trial page', () => {
     const chunk = (fileName: string, page: string | null, imports: string[] = [], dynamicImports: string[] = [], css: string[] = [], assets: string[] = []) => ({ type: 'chunk' as const, isEntry: !!page, fileName, facadeModuleId: page, imports, dynamicImports, viteMetadata: { importedCss: new Set(css), importedAssets: new Set(assets) } });

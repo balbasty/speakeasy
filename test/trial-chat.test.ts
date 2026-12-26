@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import exams from '../src/app/content.ts';
+import content from '../content/gese-7.json';
+import type { Exam } from '../src/app/lib/types.ts';
 import { PART } from '../src/models.ts';
 import { usable } from '../src/trial-chat/check.ts';
 import { clean } from '../src/trial-chat/clean.ts';
@@ -17,7 +18,7 @@ import { asStream, checkedParts, deleteWeights, DiskFull, partKey, savedBytes, s
 import type { World } from '../src/trial-chat/weights.ts';
 import { WEIGHTS } from '../src/trial-chat/weights-parts.ts';
 
-const exam = exams[0]!, areas = exam.conversation.areas, dog = exam.interactive.tasks.find(t => t.id === 'dog')!;
+const exam = content as Required<Exam>, areas = exam.conversation.areas, dog = exam.interactive.tasks.find(t => t.id === 'dog')!;
 
 describe('what is looked for in every turn', () => {
   const yes = (rule: (t: string) => boolean, texts: string[]) => { for (const t of texts) expect(rule(t), t).toBe(true); };

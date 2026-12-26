@@ -29,7 +29,7 @@ Removing the app in the Google account deletes the folder.
 
 | In the copy | Only on the device |
 | --- | --- |
-| Practices, general practice, topic and notes, exam date, the date of the last deletion | Colours, light or dark, text size, opening animation, date of the last saved file |
+| Practices, general practice, topic, notes and exam date for each exam, which exam is chosen, the numbers of the sound check, the dates of the last deletion and of the last “Forget my sounds” | Colours, light or dark, text size, opening animation, date of the last saved file |
 | Whatever else becomes part of the state (`src/app/lib/state.ts`) | Downloads, models and choices about them, marks of openings, the unreadable old data, everything of the trial pages, name and email address, older topics |
 
 Recordings, transcripts and models are never part of the state. A type check in `src/app/sync/copy.ts` and tests keep it that way.
@@ -43,14 +43,17 @@ A new part of the state syncs by itself, but a test fails until it is added to t
   lives in memory for about an hour. There is no refresh token.
 - **When.** After a tap. Then, while signed in, 3 seconds after a page is left, if something changed. Never during an exercise.
 - **A sync** reads every copy, checks each as strictly as a loaded file, merges, compares the list again, and writes. Then it looks once
-  more, and starts again if another device wrote meanwhile. If anything is wrong before the first write, it stops with nothing changed. A copy from a newer version of the app is left alone.
+  more, and starts again if another device wrote meanwhile. If anything is wrong before the first write, it stops with nothing changed. A copy from a newer version of the app is left alone,
+  also if only one field in it is unknown. Exams and parts that this app does not have are kept and written back whole.
 - **Labels.** The copy carries random labels, so that a device knows whether it has synced with it before. A deletion counts only between
   devices with a common history. Without one, the two are combined.
 - **Deleting.** A deletion, or a file loaded in place of everything, leaves a dated mark. It takes nothing out of Drive until the learner
   has agreed to that very deletion, and nothing from another device until its user agrees there. The copy then gets a new file, because
   Drive keeps earlier versions of a file for about 30 days.
-- **Topics.** The newest counts. If two devices changed it without knowing of each other, the older one stays on its device, on the page
-  “My topic”. None is ever pushed out: with twenty there, the sync stops and asks the learner to delete some. For this, the copy also holds
+- **An exam date** that was set on another device after the deletion stays, because nobody is asked about a date alone. It also stays for whoever answers “Delete it here too”: Drive may hold it already. The question says so.
+- **Forget my sounds** leaves a dated mark too. It takes the numbers out of the copy and off every device that syncs, without a question.
+- **Topics.** The newest counts. Each exam has its own. If two devices changed it without knowing of each other, the older one stays on its device, on the page
+  “My topic”. None is ever pushed out: with twenty there, for all exams together, the sync stops and asks the learner to delete some. For this, the copy also holds
   short marks of the topics that it has had.
 - **Accounts.** The app asks Drive for the name and email address, which this scope allows. If the account or the copy is not the one this
   device knows, it asks before it combines anything.

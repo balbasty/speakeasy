@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
-import exams from '#content';
+import content from '#content/gese-7';
+import type { Exam } from '../app/lib/types.ts';
 import { Header, seconds, Share } from '../page.tsx';
 import { megabytes, MODELS } from '../models.ts';
 import { explain } from '../errors.ts';
@@ -13,6 +14,7 @@ import type { Choice, Marker, Saved } from './results.ts';
 import { DOING, Talk } from './talk.tsx';
 
 type Status = { is: 'off'; error?: string } | { is: 'loading'; share: number } | { is: 'on'; examiner: SafeExaminer };
+const exam = content as Exam;
 const ENGINE = 14e6; // the engine's own file
 const nameOf = (s: Speech) => MODELS.find(m => m.id === s)!.name;
 const kept = (c: Choice) => (c.together ? 'both kept loaded' : 'one at a time');
@@ -54,7 +56,7 @@ export function App() {
     setCleared(true);
   }
 
-  const exam = exams[0], size = total(choice.speech), done = status.is === 'loading' ? status.share : 0;
+  const size = total(choice.speech), done = status.is === 'loading' ? status.share : 0;
   const some = saved.attempts.length > 0 || saved.loads.length > 0 || saved.crashes.length > 0 || saved.starts.length > 0;
   return (
     <>

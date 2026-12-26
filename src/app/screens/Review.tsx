@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { inWords } from '../lib/clock.ts';
+import { offered } from '../lib/exams.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import type { Exam, Phase, Phrase } from '../lib/types.ts';
+import { helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -27,12 +28,12 @@ export const Checks = ({ list, ticks, disabled, onChange }: { list: string[]; ti
 export const Phrases = ({ of }: { of: Phrase[] }) => <section class="card"><h2>Useful phrases</h2><dl class="phrases">{of.map(p => <div key={p.text}><dt>{p.text}</dt><dd>{p.use}</dd></div>)}</dl></section>;
 
 /** After a practice: listen back, tick the checklist, and only then compare with a model answer. */
-export function Review({ exam, phase, title, turns, practice, model, onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; onAgain: () => void; onExit: () => void }) {
-  const { checklist, phrases } = exam[phase], [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
+export function Review({ exam, phase, title, turns, practice, model, notes = [], onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; notes?: string[]; onAgain: () => void; onExit: () => void }) {
+  const { checklist, phrases } = helpOf(exam, phase), [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
   const mine = turns.filter(t => t.who === 'you'), secs = mine.reduce((t, x) => t + x.secs, 0), recorded = mine.some(t => t.take);
   useEffect(() => { if (open) { next.current?.scrollIntoView({ block: 'start' }); next.current?.focus({ preventScroll: true }); } }, [open]);
   const save = () => {
-    if (practice) store.update(s => mark(s, practice, checklist.filter(c => ticks.includes(c)).map(c => keyOf(phase, c)), checklist.filter(c => !ticks.includes(c)).map(c => keyOf(phase, c))));
+    if (practice) store.update(s => mark(s, exam.id, practice, checklist.filter(c => ticks.includes(c)).map(c => keyOf(phase, c)), checklist.filter(c => !ticks.includes(c)).map(c => keyOf(phase, c))));
     setOpen(true);
   };
   return (
@@ -41,13 +42,14 @@ export function Review({ exam, phase, title, turns, practice, model, onAgain, on
       <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>
         {recorded && <p class="soft">Your recordings are only on this page. They are deleted when you close it.</p>}
         <Turns turns={turns} />
+        {notes.length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{notes.map(n => <li key={n}>{n}</li>)}</ul></>}
       </section>
       <section class="card"><h2>2. Check yourself</h2><p>Tick what you did. Be honest: only you see this.</p>
         <Checks list={checklist} ticks={ticks} disabled={open} onChange={setTicks} />
       </section>
       {open && <><section class="card"><h2 ref={next} tabIndex={-1}>3. Compare</h2><p>This app cannot understand your answer, so it gives no mark. Compare what you said with this example. There are many other good answers.</p>{model}</section>
         <Phrases of={phrases} />
-        <p class="soft">Exam format: <Out href={exam.source}>Trinity’s exam guide</Out></p></>}
+        <p class="soft">Exam format: <Out href={exam.source}>{offered(exam.id).provider}’s exam guide</Out></p></>}
     </Session>
   );
 }

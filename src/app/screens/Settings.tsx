@@ -3,16 +3,21 @@ import { openFile, saveCopy } from '../lib/backup.ts';
 import { inWords } from '../lib/clock.ts';
 import { lookOf } from '../lib/look.ts';
 import { spoken } from '../lib/next.ts';
+import { SOUND_CHECK } from '../../config.ts';
+import { CheckSounds } from '../check/Sounds.tsx';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
-import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
+import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, preparing, replaceWith, type Settings, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
 import { eraseEverywhere, eraseHere, loaded, useSync } from '../sync/index.ts';
 import { Sync } from '../sync/Sync.tsx';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
+import { offered } from '../lib/exams.ts';
+import type { ExamId } from '../lib/types.ts';
 import { InstallSection } from '../ui/Install.tsx';
 import { Sample } from '../ui/Scenes.tsx';
+import { WHICH, listed } from './Choose.tsx';
 import { ExamDate } from './Home.tsx';
 
 function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
@@ -23,8 +28,8 @@ type Look = Settings['palette'] | Settings['theme'];
 function Swatches<T extends Look>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; palette: 'a' | 'b'; looks: ('dark' | 'light')[] }[]; onChange: (v: T) => void }) {
   return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample palette={o.palette} looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
 }
-export function SettingsPage() {
-  const { palette, theme, text, opening } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
+export function SettingsPage({ id }: { id: ExamId | null }) {
+  const { connected } = useSync(), { palette, theme, text, opening } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
   return (
     <>
       <Title>Settings</Title>
@@ -34,10 +39,11 @@ export function SettingsPage() {
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} />
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
-      <section class="card"><h2>Exam date</h2><ExamDate /></section>
+      <YourExam id={id} />
+      {SOUND_CHECK && <CheckSounds synced={connected} />}
       <Data />
       <Sync holds={holds} />
-      <OfflineSection />
+      <OfflineSection exam={id} />
       <InstallSection />
       <Version />
       <section class="card"><h2>Speech model trial</h2><p>A separate page that tests how well speech models in the browser hear English words. You do not need it to practise. If you choose a model there, it is downloaded from another site, Hugging Face.</p><p><a class="onward" href="./trial">Speech model trial</a></p></section>
@@ -47,12 +53,18 @@ export function SettingsPage() {
   );
 }
 
+function YourExam({ id }: { id: ExamId | null }) {
+  const s = useStore(), of = id && offered(id);
+  return <section class="card"><h2>Your exam</h2>
+    {of ? <><p><b>{of.provider} {of.name}</b>, level {of.level}. {of.skills}, {of.minutes} minutes.</p><p class="soft">{listed(of)}. What you did for each exam is kept when you change.</p></> : <p>{preparing(s) === null ? WHICH : 'You chose an exam that this version of the app does not have.'}</p>}
+    <p class="row"><a class={of ? 'btn' : 'btn main'} href="#/choose">{of ? 'Change exam' : 'Choose your exam'}</a></p>{id && <ExamDate exam={id} />}</section>;
+}
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
-function OfflineSection() {
+function OfflineSection({ exam }: { exam: ExamId | null }) {
   const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined;
   return (
     <section class="card offline"><h2>Offline</h2>
-      {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
+      {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : exam === null ? <p>The app works without a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
         : s.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>Everything for the exam exercises is stored on this device. You can practise without a connection.</span></p>
         : s.state === 'busy' ? <><p>Storing the examiner’s voice: {s.have} of {s.total}</p><progress value={s.have} max={s.total} aria-label="Sounds stored" /></>
         : <><p>The app works without a connection. The examiner’s voice is not all stored yet: {s.have} of {s.total}. Without it, you read the words.</p><p class="row"><button type="button" class="btn" onClick={download}>Store all sounds</button></p></>}
@@ -69,7 +81,11 @@ function Version() {
     {u && <p class="row">{ready ? <button type="button" class="btn main" disabled={wanted || !saved} onClick={() => u.now()}>{wanted ? 'Updating…' : 'Update'}</button> : <button type="button" class="btn" disabled={asked && (check === 'checking' || check === 'loading')} onClick={() => void u.look(true)}>Check for updates</button>}</p>}</section>;
 }
 
-const holds = (s: State) => `${plural(s.practices.length, 'practice', 'practices')}, ${inWords(spoken(s.practices))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${hasTopic(s.topic) ? ', and a topic' : ''}`;
+/** All of it, whatever the exam. */
+function holds(s: State): string {
+  const done = allPractices(s), topics = Object.values(s.exams).filter(e => hasTopic(e.topic)).length;
+  return `${plural(done.length, 'practice', 'practices')}, ${inWords(spoken(done))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${s.tries.lists.length ? ', what the check of your sounds noted' : ''}${topics ? `, and ${topics === 1 ? 'a topic' : `${topics} topics`}` : ''}`;
+}
 function Data() {
   const s = useStore(), empty = isBlank(s), [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null), [found, setFound] = useState<State | null>(null), [ask, setAsk] = useState(false), sync = useSync(), [all, setAll] = useState(false);
   const fail = (e: unknown) => setMsg({ bad: true, text: e instanceof StateError ? e.message : 'That file could not be read.' });
@@ -100,7 +116,7 @@ function Data() {
         <div class="row">{empty ? <button type="button" class="btn main" onClick={() => load(false)}>Load it</button> : <><button type="button" class="btn main" onClick={() => load(true)}>Combine</button><button type="button" class="btn" onClick={() => load(false)}>Replace</button></>}<button type="button" class="btn quiet" onClick={() => setFound(null)}>Cancel</button></div></div>}
       <Message m={msg} />
       <p class="row"><button type="button" class="btn danger" onClick={() => { setAll(false); setAsk(true); }}>Delete everything</button></p>
-      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, your topic and your settings. It also deletes the results and the models of the trial pages. You cannot undo it.</p>
+      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, {SOUND_CHECK ? 'your topic and your settings, and the model of “Check my sounds”' : 'your topic and your settings'}. It also deletes the results and the models of the trial pages. You cannot undo it.</p>
         {sync.lastAt && <fieldset class="choice"><legend>Where?</legend>{([[false, 'Only on this device', 'You are signed out here. The copy in Google Drive stays. If you sign in again, your progress comes back.'], [true, 'Here, in Google Drive and on my other devices', 'Each of your other devices asks you before it deletes anything.']] as const).map(([v, name, more]) => <label key={name}><input type="radio" name="where" checked={all === v} onChange={() => setAll(v)} /> <span>{name}<small>{more}</small></span></label>)}</fieldset>}
         <p class="soft">The app keeps the date of this deletion, and its own files, so that it still works offline. To remove those too, clear this site’s data in your browser.</p>
         <div class="row"><button type="button" class="btn main" onClick={() => setAsk(false)}>Keep it</button><button type="button" class="btn danger" onClick={() => void wipe()}>Delete everything</button></div></Dialog>}

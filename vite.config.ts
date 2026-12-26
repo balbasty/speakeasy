@@ -4,15 +4,18 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
-import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
+import './scripts/switch.ts'; // before src/config.ts
+import { MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
+import { withCheck } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
-import { ENGINE_VERSION } from './src/trial-check/lazy.ts';
+import { ENGINE_VERSION } from './src/check/lazy.ts';
+import { EXAMS } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
-import { fixture } from './test/fixture/content.ts';
+import { FAKE } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the trial page only
@@ -22,7 +25,7 @@ const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
 const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
 const installed = (JSON.parse(String(fromPackage('onnxruntime-web/package.json'))) as { version: string }).version;
-if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/trial-check/lazy.ts`);
+if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/check/lazy.ts`);
 /** Cuts one engine file into parts, and says what the whole must be. */
 function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];
@@ -76,6 +79,7 @@ function site(): Plugin {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
+      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
@@ -91,11 +95,32 @@ function made(): string {
 }
 const builtMeta = /<meta name="built"[^>]*>/;
 
-/** Where the build put a module, so that public/look.js can ask for it before the app does. */
-function fileOf(bundle: Record<string, { type: string; fileName: string; facadeModuleId?: string | null }>, module: string): string {
-  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.facadeModuleId?.endsWith(module));
+/** Where the build put a module, so that it can be asked for before the app does. */
+function fileOf(bundle: Record<string, { type: string; fileName: string; moduleIds?: string[] }>, module: string): string {
+  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => m.endsWith(module)));
   if (!found) throw new Error(`No file was made of ${module}`);
   return found.fileName;
+}
+
+/** Words that say that a module may read the address or the storage. */
+const PRIVATE = /\b(localStorage|sessionStorage|indexedDB|cookie|location|history|navigation|referrer|documentURI|baseURI|document\.URL|performance\.getEntries\w*|PerformanceObserver)\b/;
+/** The address of one of our own files. What follows the # is not part of it. */
+const OWN_FILE = /new URL\('\.\/[\w.-]+', document\.baseURI\)/g;
+/**
+ * Whatever runs before src/app/boot.ts can still see a reply from Google in the address: the files that the app's own file imports, and what comes before
+ * it in that file. The build stops if one of these modules has a word of PRIVATE in it. This is a tripwire for mistakes, not a proof: it reads words, not
+ * what the code does, and it trusts the packages.
+ */
+function firstOf(bundle: Record<string, { type: string; fileName: string; moduleIds?: string[]; imports?: string[] }>): void {
+  const app = fileOf(bundle, '/src/app/boot.ts'), before = new Set<string>(), add = (f: string) => { for (const g of bundle[f]?.imports ?? []) if (g !== app && !before.has(g)) { before.add(g); add(g); } };
+  add(app);
+  const own = bundle[app]!.moduleIds!, first = [...[...before].flatMap(f => bundle[f]?.moduleIds ?? []), ...own.slice(0, own.findIndex(m => m.endsWith('/src/app/boot.ts')))];
+  for (const m of first) {
+    const file = m.split('?')[0]!; // the same file under another name
+    if (file.includes('/node_modules/') || file.startsWith('\0')) continue;
+    const word = PRIVATE.exec(readFileSync(file, 'utf8').replace(OWN_FILE, ''))?.[0];
+    if (word) throw new Error(`${m} would run before src/app/boot.ts, and it has the word “${word}”`);
+  }
 }
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
@@ -106,21 +131,25 @@ function offline(fake: boolean): Plugin {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const sounds: Record<string, Uint8Array> = {}, folder = path('./public/audio/gese-7');
-        if (fake) { // tests get a short tone for every line but these, to see what happens without
-          for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/gese-7/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
-          for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
-        } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/gese-7/${f}`] = readFileSync(`${folder}/${f}`);
+        firstOf(bundle);
+        const voices: Record<string, Record<string, Uint8Array>> = {};
+        for (const { id } of EXAMS) {
+          const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
+          if (fake) { // tests get a short tone for every line but these, to see what happens without
+            for (const l of linesOf(FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+            for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
+          } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
+        }
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
-        const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
+        const own = filesOf(bundle, '/index.html').filter(f => SOUND_CHECK || !f.startsWith('check/')), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
         const page = bundle['index.html'];
         for (const f of own) { const o = bundle[f]!; hash.update(f).update(o.type === 'chunk' ? o.code : o.source); }
         for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
         if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], sounds, more) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], voices, more) });
       },
     },
   };
@@ -131,8 +160,8 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: [credits(), site(), offline(fake)],
-    resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
-    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
+    define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     // The worker of the check gets a folder of its own, because it has a policy of its own.
     worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), check: path('./trial-check.html') } } },

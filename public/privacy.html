@@ -20,10 +20,13 @@
       <p>Speakeasy is a free app to practise for an English speaking exam. It is run by Yael Balbastre, called “the operator” below.</p>
       <h2>Your voice</h2>
       <p>The microphone is on only after you tap a button that starts recording. Recordings stay in the memory of the page and are deleted when you leave the exercise. They are never saved, never sent, and never part of the copy in Google Drive.</p>
+      <p data-check>“Check my sounds” is optional. If you switch it on in Settings, the words that you say in “Say … again.” stay in memory until the end of the round. Then a model on your device listens to them, and the app shows which words are worth another go. You can hear those words again there. The recordings are deleted when you leave that page, even for a moment. Nothing is sent for this.</p>
       <h2>What is stored in your browser</h2>
       <ul>
         <li>What you practised, when, for how long, and how it went.</li>
-        <li>The topic and notes that you write, your exam date and your settings.</li>
+        <li>The topic and notes that you write, which exam you prepare for, your exam date and your settings.</li>
+        <li data-check>If you use “Check my sounds”: the numbers of the check. The app keeps them for the last 20 words of each sound that the check knows well: the word, the date, whether the recording was clear, and a number. The number says if the word was nearer to the right sound or to a likely mistake, and by how much. They do not hold recordings.</li>
+        <li data-check>Also for “Check my sounds”: its model, whether the check is on or you said no, and how often in a row the browser closed the app during a check. These stay on this device.</li>
         <li>If you use sync: the name and email address of your Google account, when you last synced, and random labels for the copies that this device has synced with. If you changed your topic on two devices, also the older topic, until you delete it.</li>
         <li>The app’s own files and sounds, so that it works offline, and small notes such as which opening animation you saw last.</li>
         <li>If you use a trial page: its results, which can include the words it wrote down, and the speech models. Recordings are not saved there either.</li>
@@ -33,7 +36,7 @@
       <h2>If you sign in with Google</h2>
       <p>This is optional, and only for sync between your devices. The app asks for one permission. With it, the app can use:</p>
       <ul>
-        <li><strong>Its own hidden folder in your Google Drive.</strong> The app saves a copy of your progress there: what you practised and how it went, your topic and notes, and your exam date. It cannot open your other files.</li>
+        <li><strong>Its own hidden folder in your Google Drive.</strong> The app saves a copy of your progress there: what you practised and how it went, your topic and notes, which exam you prepare for, and your exam date.<span data-check> If you use “Check my sounds”, the copy also holds the numbers of the check, as described above.</span> It never holds recordings. The app cannot open your other files.</li>
         <li><strong>The name and email address of the account.</strong> The app shows them to you and notices if you use another account. They stay in your browser, and they are never put in the copy. When you sign in again, the app gives the email address back to Google, so that you do not have to choose the account again.</li>
       </ul>
       <p>Your browser talks to Google directly. The app contacts Google only after you tap a button to sign in or to sync. While you are signed in, for about an hour, it also syncs by itself when you leave an exercise. It keeps the sign-in in memory only, but your browser may keep the address of Google’s reply in its own records, such as its history.</p>
@@ -47,8 +50,9 @@
       <p>Two trial pages can get speech models from Hugging Face, if you ask for them. Hugging Face then sees the same kind of data. <a href="https://huggingface.co/privacy">Its privacy policy</a> covers that.</p>
       <h2>How to delete everything</h2>
       <ul>
-        <li><strong>On one device:</strong> Settings, then “Delete everything”. This also signs you out and deletes your name and email address there. The app keeps only the date of the deletion and its own files.</li>
+        <li><strong>On one device:</strong> Settings, then “Delete everything”. This also signs you out, and deletes your name and email address <span data-check>and the model of “Check my sounds” </span>there. The app keeps only the date of the deletion and its own files.</li>
         <li><strong>On all your devices:</strong> if you use sync, “Delete everything” lets you choose Google Drive and your other devices too. The old copy in Google Drive is then deleted with its earlier versions. A new one holds the date of the deletion, and no progress. Each of your other devices asks you before it deletes anything.</li>
+        <li data-check><strong>Only the numbers of “Check my sounds”:</strong> Settings, then “Forget my sounds”. If you use sync, the next sync also removes them from the copy in Google Drive and from your other devices, without a question. Google Drive may keep earlier versions of the copy for about 30 days.</li>
         <li><strong>The copy in Google Drive:</strong> Settings, “Sign out”, then “Delete the copy and sign out everywhere”. Until you do this, Google Drive may keep earlier versions of the copy for about 30 days.</li>
         <li><strong>Your name and email address only:</strong> “Sign out here”. The random labels stay, so that the app can notice a different account later. “Delete everything” removes them.</li>
         <li><strong>The app’s access to your Google account:</strong> you can also end it at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</li>

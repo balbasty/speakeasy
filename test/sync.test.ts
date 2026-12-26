@@ -5,21 +5,26 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GOOGLE_CLIENT_ID } from '../src/config.ts';
 import { exportState, openFile, readFile } from '../src/app/lib/backup.ts';
-import { MAX_PRACTICES, NewerVersionError, StateError, addPractice, addResult, changeSettings, changeTopic, combineWith, erase, isBlank, newState, parseState, replaceWith, type Practice, type State, type Topic } from '../src/app/lib/state.ts';
+import { MAX_PRACTICES, NewerVersionError, StateError, VERSION, addPractice as addFor, addResult, addTried, allPractices, changeDate, changeSettings, changeTopic as changeFor, combineWith, erase, forgetTries, isBlank, keyOf, newState, parseState, prepOf, replaceWith, type Practice, type State } from '../src/app/lib/state.ts';
+import { NewerVersionError as Newer4, addPractice as add4, changeTopic as topic4, mergeStates as merge4, newState as new4, parseState as parse4, type State as State4 } from './fixture/state-4.ts';
 import { readAccount, sameAccount } from '../src/app/sync/account.ts';
 import { PENDING_KEY, SCOPE, TokenBox, beginSignIn, takeReply, validClientId } from '../src/app/sync/auth.ts';
-import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, toShared, topicText, writeCopy, type Odd } from '../src/app/sync/copy.ts';
+import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, staysAfter, toShared, topicMark, topicText, writeCopy, type Odd } from '../src/app/sync/copy.ts';
 import { Drive, DriveError, type RemoteFile } from '../src/app/sync/drive.ts';
 import { findEarlier } from '../src/app/sync/earlier.ts';
-import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Local, type Plan } from '../src/app/sync/engine.ts';
-import { MOST, TOPICS_KEY, dropTopic, keepTopics, olderTopics } from '../src/app/sync/topics.ts';
+import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Kept, type Local, type Plan } from '../src/app/sync/engine.ts';
+import { MOST, TOPICS_KEY, dropTopic, keepTopics, olderTopics, unreadTopics } from '../src/app/sync/topics.ts';
+import { GOLDEN } from './fixture/golden.ts';
+import { G7, addPractice, changeTopic, of, put, setDate } from './fixture/states.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), DAY = 864e5;
 function rng(seed: number) { return (n: number) => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return (seed >>> 16) % n; }; }
+/** The one of today, one to come, and one with a name that every object has. */
+const EXAMS = [G7, 'ielts-life-b1', 'constructor'] as const;
 let made = 0;
 const practice = (id = `p-${++made}`, at = Date.now()): Practice => ({ id, at, phase: 'topic', about: ['x.y'], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 });
 const withPractice = (...ids: string[]) => ids.reduce((s, id) => addPractice(s, practice(id)), newState());
-const ids = (d: { s: State }) => d.s.practices.map(p => p.id).sort();
+const ids = (d: { s: State }) => allPractices(d.s).map(p => p.id).sort();
 
 class Box { data = new Map<string, string>(); full = false; getItem(k: string) { return this.data.get(k) ?? null; } setItem(k: string, v: string) { if (this.full) throw new Error('full'); this.data.set(k, v); } removeItem(k: string) { this.data.delete(k); } }
 describe('signing in', () => {
@@ -92,15 +97,15 @@ class Cloud {
   get all() { return [...this.files.values()]; }
   get state() { expect(this.files.size).toBe(1); return openCopy(this.all[0]!).state; }
 }
-interface Device { s: State; copies: string[]; topic: string | null; consent: Consent | null; kept: Topic[]; room: boolean; local: Local }
+interface Device { s: State; copies: string[]; topics: string[]; consent: Consent | null; kept: Kept[]; room: boolean; local: Local }
 const device = (s: State = newState()): Device => {
-  const d: Device = { s, copies: [], topic: null, consent: null, kept: [], room: true, local: null as unknown as Local };
+  const d: Device = { s, copies: [], topics: [], consent: null, kept: [], room: true, local: null as unknown as Local };
   d.local = { get: () => d.s, merge: f => { d.s = f(d.s); }, still: () => {}, consent: () => d.consent, keep: t => { if (!d.room) return false; d.kept.push(...t); return true; } };
   return d;
 };
 const run = async (c: Cloud, d: Device, plan: Partial<Plan> = {}) => {
-  const done = await syncOnce(c as unknown as Drive, d.local, { expect: [], rejoin: null, copies: d.copies, topic: d.topic, ...plan });
-  d.copies = done.copies; d.topic = done.topic; if (d.consent && d.consent.mark <= done.mark) d.consent = null; return done;
+  const done = await syncOnce(c as unknown as Drive, d.local, { expect: [], rejoin: null, copies: d.copies, topics: d.topics, ...plan });
+  d.copies = done.copies; d.topics = done.topics; if (d.consent && d.consent.mark <= done.mark) d.consent = null; return done;
 };
 /** Runs a sync that must stop with a question, and checks that nothing has changed on either side. */
 async function stops<E>(type: new (...a: never[]) => E, c: Cloud, d: Device, plan: Partial<Plan> = {}): Promise<E> {
@@ -111,17 +116,17 @@ const deleteAll = (d: Device, everywhere: boolean) => { d.s = erase(d.s); d.cons
 const agree = async (c: Cloud, d: Device) => { const e = await stops(EraseAhead, c, d); expect(e.here).toBe(true); d.s = acceptErase(d.s, e.mark); await run(c, d); };
 
 describe('the copy', () => {
-  const full = (): State => { const s = addResult(changeTopic(changeSettings(withPractice('p-1'), { examDate: '2027-03-04', palette: 'b', theme: 'dark', text: 'larger', opening: 'off' }), 'My topic', ['One', 'Two']), 'say/x', true); return { ...s, backupAt: 5, practices: [{ ...s.practices[0]!, ticked: ['0123abcd'] }] }; };
+  const full = (): State => { const s = addResult(changeTopic(changeSettings(setDate(withPractice('p-1'), '2027-03-04'), { palette: 'b', theme: 'dark', text: 'larger', opening: 'off' }), 'My topic', ['One', 'Two']), 'say/x', true); return { ...s, backupAt: 5, exams: put(s, { practices: [{ ...of(s).practices[0]!, ticked: ['0123abcd'] }] }).exams }; };
   it('holds these fields and no others', () => {
     const paths = new Set<string>(), walk = (x: unknown, p: string) => { if (Array.isArray(x)) for (const y of x) walk(y, `${p}[]`); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); else paths.add(p); };
     const s = parseState(full());
     walk(JSON.parse(writeCopy(toShared(s), ['0'.repeat(32)], ['0123abcd'])), '');
     // A new part of the state must be added here by hand, and to the privacy notice.
-    const allowed = ['app', 'format', 'exportedAt', 'copies[]', 'topics[]', 'state.v', 'state.createdAt', 'state.updatedAt', 'state.backupAt', 'state.resetAt', 'state.prefsAt', ...['id', 'at', 'phase', 'about[]', 'secs', 'turns', 'ticked[]', 'markedAt'].map(k => `state.practices[].${k}`), ...['title', 'points[]', 'at'].map(k => `state.topic.${k}`), ...['id', 'at', 'times', 'missed', 'step', 'due'].map(k => `state.general[].${k}`), ...['examDate', 'palette', 'theme', 'text', 'opening'].map(k => `state.settings.${k}`),
+    const allowed = ['app', 'format', 'exportedAt', 'copies[]', 'topics[]', 'state.v', 'state.createdAt', 'state.updatedAt', 'state.backupAt', 'state.resetAt', 'state.exam', 'state.examAt', 'state.exams.gese-7.examDate', 'state.exams.gese-7.dateAt', ...['id', 'at', 'phase', 'about[]', 'secs', 'turns', 'ticked[]', 'markedAt'].map(k => `state.exams.gese-7.practices[].${k}`), ...['title', 'points[]', 'at'].map(k => `state.exams.gese-7.topic.${k}`), ...['id', 'at', 'times', 'missed', 'step', 'due'].map(k => `state.general[].${k}`), ...['palette', 'theme', 'text', 'opening'].map(k => `state.settings.${k}`),
       ...['forgotAt', 'lists[].id', 'lists[].set', ...['word', 'at', 'margin', 'clear'].map(k => `lists[].tries[].${k}`)].map(k => `state.tries.${k}`)]; // version 4 of the state: how often a sound was heard, as numbers
     expect([...paths].filter(p => !allowed.includes(p))).toEqual([]);
   });
-  it('leaves out what belongs to the device', () => { expect(toShared(full())).toMatchObject({ backupAt: null, settings: { ...newState().settings, examDate: '2027-03-04' } }); expect(sharedText(full())).not.toMatch(/dark|larger|"off"/); });
+  it('leaves out what belongs to the device', () => { expect(toShared(full())).toMatchObject({ backupAt: null, settings: newState().settings }); expect(sharedText(full())).not.toMatch(/dark|larger|"off"/); });
   it('cannot take a recording: the types refuse it', () => {
     type With<T> = State & { extra: T }; type Plain<T> = [Odd<T>] extends [never] ? true : false;
     const yes: [Plain<State>, Plain<With<string[]>>] = [true, true], no: [Plain<With<Blob>>, Plain<With<Float32Array[]>>, Plain<With<{ a: ArrayBuffer }>>, Plain<With<() => void>>] = [false, false, false, false];
@@ -134,19 +139,19 @@ describe('the copy', () => {
     for (const f of readdirSync(dir)) { files.push(join(dir, f)); seen.set(f, [...readFileSync(join(dir, f), 'utf8').matchAll(/(?:from|import\()\s*'([^']+)'/g)].map(m => m[1]!)); }
     const inner = ['auth.ts', 'account.ts', 'copy.ts', 'drive.ts', 'earlier.ts', 'engine.ts', 'topics.ts', 'index.ts', 'Sync.tsx']; expect([...seen.keys()].sort()).toEqual([...inner].sort());
     const outside = new Set([...seen.values()].flat().filter(i => i.startsWith('..')).map(i => relative(join(root, 'src'), join(dir, i))));
-    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/lib/update.ts', 'app/ui/bits.tsx', 'config.ts']);
+    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/exams.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/ui/GetNew.tsx', 'app/ui/bits.tsx', 'config.ts']);
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/AudioBuffer|MediaRecorder|getUserMedia|Float32Array|transcript/i);
     // And no page or exercise hands anything to it: only these files know it at all.
     const users = execFileSync('grep', ['-rlE', "from '\\.\\.?/(\\.\\./)?sync/", 'src'], { cwd: root, encoding: 'utf8' }).trim().split('\n').sort();
-    expect(users).toEqual(['src/app/boot.ts', 'src/app/main.tsx', 'src/app/screens/MyTopic.tsx', 'src/app/screens/Settings.tsx', 'src/app/ui/Frame.tsx']);
+    expect(users).toEqual(['src/app/boot.ts', 'src/app/main.tsx', 'src/app/screens/MyTopic.tsx', 'src/app/screens/Settings.tsx', 'src/app/ui/Frame.tsx', 'src/app/ui/GetNew.tsx']);
   });
   it('is read as strictly as a file, labels included', () => {
     const text = (change: (x: { [k: string]: unknown; state: Record<string, unknown> }) => void) => { const x = JSON.parse(exportState(full(), { copies: ['0'.repeat(32)], topics: ['0123abcd', '<b>'] })); change(x); return JSON.stringify(x); };
     expect(openCopy(text(() => {}))).toMatchObject({ ids: ['0'.repeat(32)], topics: ['0123abcd'] });
     for (const bad of ['x', [1], [{}], ['<b>'], ['0'.repeat(33)], Array(101).fill('0'.repeat(32)), { length: 1 }]) expect(openCopy(text(x => { x.copies = bad; })).ids).toEqual([]);
-    for (const [change, type] of [[(x: { state: Record<string, unknown> }) => { x.state.topic = 'x'; }, StateError], [(x: { state: Record<string, unknown> }) => { x.state.practices = [{ __proto__: 1 }]; }, StateError], [(x: { state: Record<string, unknown> }) => { x.state.v = 99; }, NewerVersionError]] as const) expect(() => openCopy(text(change))).toThrow(type);
+    for (const [change, type] of [[(x: { state: Record<string, unknown> }) => { x.state.topic = 'x'; }, StateError], [(x: { state: Record<string, unknown> }) => { x.state.exams = { 'gese-7': { practices: [{ id: 1 }] } }; }, StateError], [(x: { state: Record<string, unknown> }) => { x.state.v = 99; }, NewerVersionError]] as const) expect(() => openCopy(text(change))).toThrow(type);
     expect(() => openCopy(text(x => { x.sealed = {}; }))).toThrow(NewerVersionError); expect(() => openCopy(text(x => { x.format = 2; }))).toThrow(NewerVersionError); expect(() => openCopy(text(x => { x.app = 'life'; }))).toThrow(StateError);
-    expect(readFile(exportState(full())).copies).toBeUndefined(); expect(openFile(exportState(full())).topic.title).toBe('My topic');
+    expect(readFile(exportState(full())).copies).toBeUndefined(); expect(of(openFile(exportState(full()))).topic.title).toBe('My topic');
     expect(openCopy(text(x => { x.state.updatedAt = 8e15; })).state.updatedAt).toBeLessThan(Date.now() + 2 * DAY);
   });
 });
@@ -159,23 +164,23 @@ describe('syncing', () => {
     c.calls = []; await run(c, a); await run(c, b); expect(c.calls).not.toContain('write');
   });
   it('leaves look and backup date to each device', async () => {
-    const c = new Cloud(), a = device(changeSettings(withPractice('a'), { theme: 'dark', palette: 'b', examDate: '2027-01-02' })), b = device({ ...changeSettings(newState(), { text: 'larger' }), backupAt: 7 });
-    await run(c, a); await run(c, b); await run(c, a); expect(b.s.settings).toEqual({ ...newState().settings, text: 'larger', examDate: '2027-01-02' }); expect(b.s.backupAt).toBe(7); expect(a.s.settings.theme).toBe('dark'); expect(c.all[0]).not.toMatch(/dark|larger/);
+    const c = new Cloud(), a = device(changeSettings(setDate(withPractice('a'), '2027-01-02'), { theme: 'dark', palette: 'b' })), b = device({ ...changeSettings(newState(), { text: 'larger' }), backupAt: 7 });
+    await run(c, a); await run(c, b); await run(c, a); expect(b.s.settings).toEqual({ ...newState().settings, text: 'larger' }); expect(of(b.s).examDate).toBe('2027-01-02'); expect(b.s.backupAt).toBe(7); expect(a.s.settings.theme).toBe('dark'); expect(c.all[0]).not.toMatch(/dark|larger/);
   });
   it('folds several first copies into one, and deletes only after writing', async () => {
     const two = () => { const c = new Cloud(); for (const x of ['a', 'b']) c.put(exportState(withPractice(x))); return c; };
-    const c = two(), d = device(); c.before.write = () => expect(c.files.size).toBe(2); await run(c, d); expect(c.state.practices).toHaveLength(2);
+    const c = two(), d = device(); c.before.write = () => expect(c.files.size).toBe(2); await run(c, d); expect(of(c.state).practices).toHaveLength(2);
     const e = two(); e.before.write = () => { throw new DriveError('full'); }; await expect(run(e, device())).rejects.toMatchObject({ kind: 'full' }); expect(e.files.size).toBe(2);
-    const f = two(), g = device(); f.before.remove = () => { throw new DriveError('offline'); }; await expect(run(f, g)).rejects.toMatchObject({ kind: 'offline' }); expect(ids(g)).toEqual(['a', 'b']); await run(f, g); expect(f.state.practices).toHaveLength(2);
+    const f = two(), g = device(); f.before.remove = () => { throw new DriveError('offline'); }; await expect(run(f, g)).rejects.toMatchObject({ kind: 'offline' }); expect(ids(g)).toEqual(['a', 'b']); await run(f, g); expect(of(f.state).practices).toHaveLength(2);
   });
   it('looks again after writing, and takes in what another device wrote meanwhile', async () => {
     // Both make their first copy at once.
     const c = new Cloud(), a = device(withPractice('a')), b = device(withPractice('b')); c.before.write = () => { c.put(writeCopy(toShared(b.s), ['b'.repeat(32)], [])); };
-    expect((await run(c, a)).first).toBe(true); expect(ids(a)).toEqual(['a', 'b']); expect(c.state.practices).toHaveLength(2);
+    expect((await run(c, a)).first).toBe(true); expect(ids(a)).toEqual(['a', 'b']); expect(of(c.state).practices).toHaveLength(2);
     // Another device writes over ours before we have looked.
     b.s = a.s; b.copies = a.copies; a.s = addPractice(a.s, practice('a2')); b.s = addPractice(b.s, practice('b2')); const update = c.update.bind(c); let once = true;
     c.update = async (id, t) => { const w = await update(id, t); if (once) { once = false; c.files.set(id, writeCopy(toShared(b.s), b.copies, [])); } return w; };
-    await run(c, a); expect(ids(a)).toEqual(['a', 'a2', 'b', 'b2']); expect(c.state.practices).toHaveLength(4);
+    await run(c, a); expect(ids(a)).toEqual(['a', 'a2', 'b', 'b2']); expect(of(c.state).practices).toHaveLength(4);
     // If that never ends, it says so. A list that is a little behind is no reason to start again.
     let n = 0; c.update = async (id, t) => { const w = await update(id, t); c.files.set(id, exportState(withPractice(`n${++n}`), { copies: a.copies, topics: [] })); return w; };
     a.s = addPractice(a.s, practice('a3')); await expect(run(c, a)).rejects.toMatchObject({ kind: 'busy' }); expect(n).toBe(4); expect(ids(a)).toContain('n3');
@@ -184,18 +189,18 @@ describe('syncing', () => {
   it('starts again when another device writes meanwhile, and gives up if that never ends', async () => {
     const c = new Cloud(), id = c.put(exportState(withPractice('a'))), d = device(withPractice('b'));
     c.before.read = () => { c.before.list = () => { c.files.set(id, exportState(withPractice('c'))); }; };
-    await run(c, d); expect(c.state.practices.map(p => p.id).sort()).toEqual(['a', 'b', 'c']);
+    await run(c, d); expect(of(c.state).practices.map(p => p.id).sort()).toEqual(['a', 'b', 'c']);
     let n = 0; const list = c.list.bind(c); c.list = async () => { c.files.set(id, exportState(withPractice(`n${++n}`))); return list(); }; await expect(run(c, d)).rejects.toMatchObject({ kind: 'busy' }); expect(n).toBeLessThan(12);
   });
   it('brings back what a write at the same moment covered, at the next sync', async () => {
     const c = new Cloud(), a = device(withPractice('a')), b = device(withPractice('b')); await run(c, a); await run(c, b);
     a.s = addPractice(a.s, practice('a2')); b.s = addPractice(b.s, practice('b2'));
-    c.before.write = async () => { await run(c, b); }; await run(c, a); expect(c.state.practices.some(p => p.id === 'b2')).toBe(false);
+    c.before.write = async () => { await run(c, b); }; await run(c, a); expect(of(c.state).practices.some(p => p.id === 'b2')).toBe(false);
     await run(c, b); await run(c, a); expect(ids(a)).toEqual(['a', 'a2', 'b', 'b2']); expect(ids(b)).toEqual(ids(a));
   });
   it('keeps what is practised while a sync is under way', async () => {
     const c = new Cloud(), d = device(withPractice('b')); c.put(exportState(withPractice('a'))); c.before.write = () => { d.s = addPractice(d.s, practice('c')); };
-    await run(c, d); expect(ids(d)).toEqual(['a', 'b', 'c']); await run(c, d); expect(c.state.practices).toHaveLength(3);
+    await run(c, d); expect(ids(d)).toEqual(['a', 'b', 'c']); await run(c, d); expect(of(c.state).practices).toHaveLength(3);
   });
   it.each<[string, () => string, new (...a: never[]) => Error]>([
     ['a damaged copy', () => '{"app":', StateError], ['an empty copy', () => '', StateError], ['a foreign copy', () => '{"app":"x"}', StateError], ['a newer state', () => exportState(newState()).replace(/"v":\d+/, '"v":99'), NewerVersionError], ['a newer file', () => exportState(newState()).replace('"format":1', '"format":2'), NewerVersionError],
@@ -207,12 +212,12 @@ describe('syncing', () => {
   });
   it('writes nothing if this device did not take in the merged progress', async () => { const c = new Cloud(), d = device(withPractice('a')); c.put(exportState(withPractice('b'))); d.local.merge = f => { f(d.s); }; await expect(run(c, d)).rejects.toThrow('not taken in'); expect(c.calls).not.toContain('write'); });
   it('copes with a full list', async () => {
-    const many = (x: string, from: number) => ({ ...newState(), practices: Array.from({ length: MAX_PRACTICES }, (_, i) => practice(`${x}${i}`, from + i * 2)) }), c = new Cloud(), a = device(many('a', 1000)), b = device(many('b', 1001));
-    await run(c, a); await run(c, b); await run(c, a); expect(a.s.practices).toHaveLength(MAX_PRACTICES); expect(sharedText(a.s)).toBe(sharedText(b.s)); c.calls = []; await run(c, b); expect(c.calls).not.toContain('write');
+    const many = (x: string, from: number) => put(newState(), { practices: Array.from({ length: MAX_PRACTICES }, (_, i) => practice(`${x}${i}`, from + i * 2)) }), c = new Cloud(), a = device(many('a', 1000)), b = device(many('b', 1001));
+    await run(c, a); await run(c, b); await run(c, a); expect(of(a.s).practices).toHaveLength(MAX_PRACTICES); expect(sharedText(a.s)).toBe(sharedText(b.s)); c.calls = []; await run(c, b); expect(c.calls).not.toContain('write');
   });
 });
 
-describe('two and three devices, at random', () => {
+describe('two and three devices, at random', { timeout: 60e3 }, () => { // a few seconds each, and more on a busy machine
   /** What the learner did, without deletions. Nothing of it may ever go missing. */
   it('end up the same in any order, and lose nothing', async () => {
     for (let seed = 1; seed <= 150; seed++) {
@@ -220,17 +225,17 @@ describe('two and three devices, at random', () => {
       const now = vi.spyOn(Date, 'now').mockImplementation(() => (clock += 1 + r(3)));
       for (let step = 0; step < 40; step++) {
         const d = all[r(all.length)]!, k = r(7);
-        if (k < 2) { const p = practice(`s${seed}-${step}`, clock - r(5000)); d.s = addPractice(d.s, p); done.add(p.id); }
+        if (k < 2) { const p = practice(`s${seed}-${step}`, clock - r(5000)); d.s = addFor(d.s, EXAMS[r(3)]!, p); done.add(p.id); }
         else if (k === 2) { const id = `say/w${r(6)}`; d.s = addResult(d.s, id, !r(2), clock); things.add(id); }
-        else if (k === 3) { const was = topicText(d.s.topic); topics.delete(was); d.s = changeTopic(d.s, `Topic ${seed}-${step}`, ['p']); topics.add(topicText(d.s.topic)); }
-        else if (k === 4) d.s = changeSettings(d.s, { examDate: `2027-0${1 + r(9)}-01` });
+        else if (k === 3) { const e = EXAMS[r(3)]!, was = topicText(prepOf(d.s, e).topic); topics.delete(was); d.s = changeFor(d.s, e, `Topic ${seed}-${step}`, ['p']); topics.add(topicText(prepOf(d.s, e).topic)); }
+        else if (k === 4) d.s = changeDate(d.s, EXAMS[r(3)]!, `2027-0${1 + r(9)}-01`);
         else { if (!r(4)) c.before.write = () => { throw new DriveError('offline'); }; else if (!r(4)) { const o = all[r(all.length)]!; if (o !== d) c.before.write = async () => { await run(c, o); }; } await run(c, d).catch(e => { if (!(e instanceof DriveError)) throw e; }); c.before = {}; }
       }
       for (const d of [...all, ...all].sort(() => r(3) - 1)) await run(c, d); for (const d of all) await run(c, d); for (const d of all) await run(c, d);
       now.mockRestore();
       for (const d of all) { expect(sharedText(d.s)).toBe(sharedText(all[0]!.s)); expect(ids(d)).toEqual([...done].sort()); expect(d.s.general.map(m => m.id).sort()).toEqual([...things].sort()); }
       // Every topic that nobody has changed or replaced knowingly is in use, or set aside on some device.
-      const safe = new Set(all.flatMap(d => [topicText(d.s.topic), ...d.kept.map(topicText)])); expect([...topics].filter(t => !safe.has(t)), `seed ${seed}`).toEqual([]);
+      const safe = new Set(all.flatMap(d => [...EXAMS.map(e => topicText(prepOf(d.s, e).topic)), ...d.kept.map(k => topicText(k.topic))])); expect([...topics].filter(t => !safe.has(t)), `seed ${seed}`).toEqual([]);
     }
   });
   it('never lose anything to a deletion that nobody agreed to', async () => {
@@ -248,14 +253,14 @@ describe('two and three devices, at random', () => {
       now.mockRestore();
     }
   });
-  /** With deletions everywhere, both answers, and syncs that break off half way. `topic = null` is what index.ts does to its own note; test/sync-jobs.test.ts holds index.ts itself to it. */
+  /** With deletions everywhere, both answers, and syncs that break off half way. `topics = []` is what index.ts does to its own note; test/sync-jobs.test.ts holds index.ts itself to it. */
   const gone = async (seed: number) => {
     const r = rng(seed), c = new Cloud(), all = Array.from({ length: 3 }, () => device()), made = new Set<string>(), over = new Set<string>(), edited = new Set<string>(), off = () => { throw new DriveError('offline'); }; let clock = 1.79e12;
-    const asks = new Map<Device, EraseAhead>(), rejoin = new Map<Device, Plan['rejoin']>(), things = (d: { s: State }, kept: Topic[] = []) => [...d.s.practices.map(p => p.id), ...[d.s.topic, ...kept].map(topicText)];
+    const asks = new Map<Device, EraseAhead>(), rejoin = new Map<Device, Plan['rejoin']>(), things = (d: { s: State }, kept: Kept[] = []) => [...allPractices(d.s).map(p => p.id), ...[...EXAMS.map(e => prepOf(d.s, e).topic), ...kept.map(k => k.topic)].map(topicText)];
     const now = vi.spyOn(Date, 'now').mockImplementation(() => (clock += 1 + r(3))), name = vi.spyOn(crypto, 'randomUUID').mockImplementation(() => `${String(++clock).padStart(8, '0').slice(-8)}-0000-4000-8000-000000000000`);
     const sync = async (d: Device) => { try { await run(c, d, { rejoin: rejoin.get(d) ?? null }); rejoin.delete(d); } catch (e) { if (e instanceof EraseAhead) asks.set(d, e); else if (!(e instanceof DriveError)) throw e; } c.before = {}; };
     const answer = (d: Device, keep: boolean) => {
-      const e = asks.get(d)!; asks.delete(d); d.topic = null;
+      const e = asks.get(d)!; asks.delete(d); d.topics = [];
       // What somebody keeps must survive, whatever others have deleted before.
       if (keep) { rejoin.set(d, { at: Math.max(clock, e.upTo), mark: d.s.resetAt }); d.consent = null; for (const x of things(d, d.kept)) over.delete(x); }
       else if (e.here) { for (const x of things(d)) over.add(x); d.s = acceptErase(d.s, e.mark); }
@@ -266,9 +271,9 @@ describe('two and three devices, at random', () => {
       for (let step = 0; step < 100; step++) {
         const d = all[r(3)]!, k = r(20);
         if (asks.has(d) && r(3)) { answer(d, !r(2)); if (r(2)) await sync(d); }
-        else if (k < 5) { d.s = addPractice(d.s, practice(`s${step}`, clock)); made.add(`s${step}`); }
-        else if (k < 8) { edited.add(topicText(d.s.topic)); d.s = changeTopic(d.s, `Topic ${step}`, []); made.add(topicText(d.s.topic)); }
-        else if (k < 10) { for (const x of things(d, d.kept)) over.add(x); deleteAll(d, true); d.kept = []; d.topic = null; asks.delete(d); rejoin.delete(d); if (r(3)) { if (r(2)) c.before.remove = off; await sync(d); } }
+        else if (k < 5) { d.s = addFor(d.s, EXAMS[r(3)]!, practice(`s${step}`, clock)); made.add(`s${step}`); }
+        else if (k < 8) { const x = EXAMS[r(3)]!; edited.add(topicText(prepOf(d.s, x).topic)); d.s = changeFor(d.s, x, `Topic ${step}`, []); made.add(topicText(prepOf(d.s, x).topic)); }
+        else if (k < 10) { for (const x of things(d, d.kept)) over.add(x); deleteAll(d, true); d.kept = []; d.topics = []; asks.delete(d); rejoin.delete(d); if (r(3)) { if (r(2)) c.before.remove = off; await sync(d); } }
         else { const f = r(8); if (f === 0) c.before.write = off; else if (f === 1) c.before.remove = off; else if (f === 2) c.before.write = () => { c.before.list = off; }; await sync(d); }
         const x = missing(); if (x.length) return x;
       }
@@ -293,7 +298,7 @@ describe('deleting everything', () => {
   it('asks before a deletion made here without that choice, or a file loaded in place of everything, reaches Drive', async () => {
     const c = new Cloud(), a = device(withPractice('a')); await run(c, a); deleteAll(a, false); expect((await stops(EraseAhead, c, a)).here).toBe(false);
     const b = device(withPractice('a')); await run(c, b); b.s = replaceWith(b.s, withPractice('z')); const e = await stops(EraseAhead, c, b); expect(e.here).toBe(false); expect(ids({ s: e.gone })).toEqual(['a']);
-    b.consent = { mark: e.mark, at: e.last, all: true }; await run(c, b); expect(c.state.practices.map(p => p.id)).toEqual(['z']);
+    b.consent = { mark: e.mark, at: e.last, all: true }; await run(c, b); expect(of(c.state).practices.map(p => p.id)).toEqual(['z']);
   });
   it('asks again about what came to Drive after the person agreed', async () => {
     const c = new Cloud(), a = device(withPractice('a')), b = device(); await run(c, a); await run(c, b); deleteAll(a, true); a.consent!.at -= 1000; b.s = addPractice(b.s, practice('later', Date.now() + 1)); await run(c, b);
@@ -310,9 +315,9 @@ describe('deleting everything', () => {
     }
   });
   it('sets aside the topic of whoever keeps their progress, also if Drive counts it as replaced', async () => {
-    const c = new Cloud(), topic = { title: 'T', points: [], at: 1000 }, a = device({ ...withPractice('a'), topic }), b = device(); await run(c, a); await run(c, b);
+    const c = new Cloud(), topic = { title: 'T', points: [], at: 1000 }, a = device(put(withPractice('a'), { topic })), b = device(); await run(c, a); await run(c, b);
     b.s = changeTopic(b.s, 'Newer', []); await run(c, b); deleteAll(b, true); c.before.remove = () => { throw new DriveError('offline'); }; await expect(run(c, b)).rejects.toThrow(); expect(c.files.size).toBe(2); // the copy with the newer topic is still there
-    const e = await stops(EraseAhead, c, a); a.topic = null; await run(c, a, { rejoin: { at: Math.max(Date.now(), e.upTo), mark: a.s.resetAt } }); expect(a.s.topic.title).toBe('Newer'); expect(a.kept).toEqual([topic]);
+    const e = await stops(EraseAhead, c, a); a.topics = []; await run(c, a, { rejoin: { at: Math.max(Date.now(), e.upTo), mark: a.s.resetAt } }); expect(of(a.s).topic.title).toBe('Newer'); expect(a.kept).toEqual([{ exam: G7, topic }]);
   });
   it('an old deletion is not taken for a new one when histories first meet', async () => {
     for (const [mark, copyMark] of [[0, 100], [100, 0]] as const) {
@@ -321,22 +326,31 @@ describe('deleting everything', () => {
       deleteAll(fresh, true); await run(c, fresh); await agree(c, old); // from here on it counts
     }
   });
-  it('an exam date that only one side has survives the first meeting', async () => { const c = new Cloud(), a = device(erase(withPractice('a'))), b = device(changeSettings(withPractice('b'), { examDate: '2027-02-03' })); b.s = { ...b.s, prefsAt: 5 }; await run(c, a); await run(c, b); await run(c, a); expect(a.s.settings.examDate).toBe('2027-02-03'); });
+  it('an exam date that only one side has survives the first meeting', async () => { const c = new Cloud(), a = device(erase(withPractice('a'))), b = device(setDate(withPractice('b'), '2027-02-03')); b.s = put(b.s, { dateAt: 5 }); await run(c, a); await run(c, b); await run(c, a); expect(of(a.s).examDate).toBe('2027-02-03'); });
   it('asks about each file, also when two share a label because a deletion was cut short', async () => {
     const half = async () => { const c = new Cloud(), a = device(withPractice('a')), z = device(); await run(c, a); await run(c, z); const [old] = c.all; deleteAll(a, true); await run(c, a); c.files.clear(); c.put(old!); a.s = erase(withPractice('x')); a.s = { ...a.s, resetAt: a.s.resetAt + 5 }; c.put(writeCopy(toShared(a.s), a.copies, [])); return { c, a, z }; };
     for (const fresh of [true, false]) {
       const { c, z } = await half(); const d = fresh ? device() : z; if (!fresh) d.s = newState();
       const e = await stops(EraseAhead, c, d); expect(e.here).toBe(false); expect(ids({ s: e.gone })).toEqual(['a']);
-      await run(c, d, { rejoin: { at: Math.max(Date.now(), e.mark) + 1000, mark: d.s.resetAt } }); expect(ids(d)).toEqual(['a']); expect(c.state.practices).toHaveLength(1); await run(c, d); expect(ids(d)).toEqual(['a']); // “keep” ends the question
+      await run(c, d, { rejoin: { at: Math.max(Date.now(), e.mark) + 1000, mark: d.s.resetAt } }); expect(ids(d)).toEqual(['a']); expect(of(c.state).practices).toHaveLength(1); await run(c, d); expect(ids(d)).toEqual(['a']); // “keep” ends the question
     }
     const { c, z } = await half(), e = await stops(EraseAhead, c, z); expect(e.here).toBe(true); z.s = acceptErase(z.s, e.mark); // its own first, then what Drive still holds
     const f = await stops(EraseAhead, c, z); expect(f.here).toBe(false); z.consent = { mark: f.mark, at: f.last, all: true }; await run(c, z); expect(isBlank(c.state)).toBe(true); expect(c.files.size).toBe(1);
   });
+  it('keeps an exam date that was set after a deletion elsewhere, without a question, and brings it to every device', async () => {
+    const c = new Cloud(), a = device(withPractice('a')), b = device(), z = device(); for (const d of [a, b, z]) await run(c, d); b.s = newState(); deleteAll(a, true); a.consent!.at += 10; await run(c, a); b.s = put(setDate(b.s, '2027-06-07'), { dateAt: a.s.resetAt + 5 }); // B had nothing left to ask about
+    await run(c, b); await run(c, a); for (const s of [a.s, b.s, c.state]) { expect(of(s).examDate).toBe('2027-06-07'); expect(isBlank(s)).toBe(true); } await agree(c, z); expect(of(z.s).examDate).toBe('2027-06-07'); expect(ids(z)).toEqual([]);
+  });
+  it('keeps a date that was set after the deletion for whoever answers “Delete it here too”, and says so, also when Drive has it already', async () => {
+    const s = put(setDate(withPractice('a'), '2027-06-07'), { dateAt: 500 }), g = acceptErase(s, 400); expect([g.resetAt, prepOf(g, G7).practices, prepOf(g, G7).examDate, staysAfter(s, 400)]).toEqual([400, [], '2027-06-07', true]);
+    const old = acceptErase(s, 600); expect([old.exams, staysAfter(s, 600), staysAfter(put(s, { examDate: null }), 400)]).toEqual([{}, false, false]);
+    const drive = { ...newState(), resetAt: 400, exams: g.exams }; expect(combineWith(g, drive).exams).toEqual(g.exams); // what the question said is what the next sync leaves
+  });
   it('keeps the topic of a device that keeps its progress, although a new one was written after the deletion', async () => {
     for (const more of [[], ['a']]) {
-      const c = new Cloud(), a = device({ ...withPractice(...more), topic: { title: 'Old', points: [], at: Date.now() - 1000 } }), b = device(); await run(c, a); await run(c, b); deleteAll(b, true); b.consent!.at += 10; b.s = changeTopic(b.s, 'New', []); await run(c, b);
+      const c = new Cloud(), a = device(put(withPractice(...more), { topic: { title: 'Old', points: [], at: Date.now() - 1000 } })), b = device(); await run(c, a); await run(c, b); deleteAll(b, true); b.consent!.at += 10; b.s = changeTopic(b.s, 'New', []); await run(c, b);
       if (more.length) { const e = await stops(EraseAhead, c, a); await run(c, a, { rejoin: { at: Math.max(Date.now(), e.upTo), mark: a.s.resetAt } }); } else await run(c, a); // a newer topic alone is no question
-      expect([a.s.topic.title, ...a.kept.map(t => t.title)]).toEqual(['New', 'Old']);
+      expect([of(a.s).topic.title, ...a.kept.map(t => t.topic.title)]).toEqual(['New', 'Old']);
     }
   });
   it('does not set aside a topic that was deleted on purpose when the deletion was cut short', async () => {
@@ -350,13 +364,13 @@ describe('deleting everything', () => {
 describe('topics', () => {
   it('keeps the older one when two devices changed it, and only then', async () => {
     const c = new Cloud(), a = device(changeTopic(newState(), 'Old', ['x'])), b = device(); await run(c, a); await run(c, b); b.s = changeTopic(b.s, 'Newer', []); await run(c, b); await run(c, a); expect([...a.kept, ...b.kept]).toEqual([]);
-    a.s = changeTopic(a.s, 'Mine', ['m']); b.s = changeTopic(b.s, 'Yours', ['y']); await run(c, a); await run(c, b); await run(c, a); expect(a.s.topic.title).toBe('Yours'); expect([...a.kept, ...b.kept].map(t => t.title)).toEqual(['Mine']);
+    a.s = changeTopic(a.s, 'Mine', ['m']); b.s = changeTopic(b.s, 'Yours', ['y']); await run(c, a); await run(c, b); await run(c, a); expect(of(a.s).topic.title).toBe('Yours'); expect([...a.kept, ...b.kept].map(t => t.topic.title)).toEqual(['Mine']);
   });
-  it('changes nothing if the older one cannot be kept', async () => { const c = new Cloud(), a = device(changeTopic(newState(), 'Mine', [])); c.put(exportState(changeTopic({ ...newState(), topic: a.s.topic }, 'Yours', []))); a.room = false; await stops(CannotKeep, c, a); });
+  it('changes nothing if the older one cannot be kept', async () => { const c = new Cloud(), a = device(changeTopic(newState(), 'Mine', [])); c.put(exportState(changeTopic(put(newState(), { topic: of(a.s).topic }), 'Yours', []))); a.room = false; await stops(CannotKeep, c, a); });
   describe('on the disk', () => {
     let box: Box; beforeEach(() => { box = new Box(); vi.stubGlobal('localStorage', box); }); afterEach(() => vi.unstubAllGlobals());
-    const t = (title: string): Topic => ({ title, points: [], at: 1 });
-    const titles = () => olderTopics().map(x => x.title);
+    const t = (title: string, exam = G7): Kept => ({ exam, topic: { title, points: [], at: 1 } });
+    const titles = () => olderTopics().map(x => x.topic.title);
     it('are never pushed out: a full list takes in no more, and says so', () => {
       const all = Array.from({ length: MOST }, (_, i) => `t${i}`); for (const x of all) expect(keepTopics([t(x)])).toBe(true); expect(titles()).toEqual([...all].reverse());
       expect(keepTopics([t('one more')])).toBe(false); expect(titles()).toEqual([...all].reverse()); expect(keepTopics([t('t3')])).toBe(true); expect(titles()).toHaveLength(MOST); // one that is there needs no room
@@ -365,23 +379,33 @@ describe('topics', () => {
     it('can be taken back from a full list, and none is lost', async () => {
       vi.stubGlobal('window', { localStorage: box, addEventListener: () => {} }); vi.resetModules(); const { store } = await import('../src/app/lib/store.ts'), topics = await import('../src/app/sync/topics.ts');
       const all = Array.from({ length: topics.MOST }, (_, i) => `t${i}`); for (const x of all) topics.keepTopics([t(x)]); store.update(s => changeTopic(s, 'Current', []));
-      expect(topics.takeBack(t('t5'))).toBe(true); expect(store.state.topic.title).toBe('t5'); expect(titles().sort()).toEqual(['Current', ...all.filter(x => x !== 't5')].sort());
-      const was = titles(); box.full = true; expect(topics.takeBack(t('t6'))).toBe(false); expect(titles()).toEqual(was); expect(store.state.topic.title).toBe('t5');
+      expect(topics.takeBack(t('t5'))).toBe(true); expect(of(store.state).topic.title).toBe('t5'); expect(titles().sort()).toEqual(['Current', ...all.filter(x => x !== 't5')].sort());
+      const was = titles(); box.full = true; expect(topics.takeBack(t('t6'))).toBe(false); expect(titles()).toEqual(was); expect(of(store.state).topic.title).toBe('t5');
+    });
+    it('take over those from when there was one exam, once', () => {
+      box.data.set('speakeasy:older-topics', JSON.stringify([t('a').topic, { title: 1 }, t('b').topic])); expect(olderTopics()).toEqual([t('a'), t('b')]); expect(keepTopics([t('b', 'ielts-ukvi')])).toBe(true);
+      expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a'), t('b')]); expect(box.data.has('speakeasy:older-topics')).toBe(false); dropTopic(t('b')); expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a')]); // the same words for another exam are another topic
+    });
+    it('stay when this version cannot read them, take no room, and are said to be there', () => {
+      const newer = { exam: G7, topic: { title: 'Newer', points: [], at: 1, level: 'B2' } }; box.data.set(TOPICS_KEY, JSON.stringify([newer, t('a'), 7])); box.data.set('speakeasy:older-topics', JSON.stringify([{ title: 1 }]));
+      const stored = () => JSON.parse(box.data.get(TOPICS_KEY)!) as unknown[], old = { exam: G7, topic: { title: 1 } }; expect(titles()).toEqual(['a']); expect(unreadTopics()).toBe(3); expect(dropTopic(t('a'))).toBe(true); expect(stored()).toEqual([newer, 7, old]); expect(titles()).toEqual([]);
+      expect(keepTopics(Array.from({ length: MOST }, (_, i) => t(`t${i}`)))).toBe(true); expect(stored()).toHaveLength(MOST + 3); expect(stored()).toContainEqual(newer); expect(keepTopics([t('more')])).toBe(false);
+      for (const bad of ['{"list":[]}', '{', '']) { box.data.set(TOPICS_KEY, bad); expect(titles()).toEqual([]); expect(unreadTopics()).toBe(1); keepTopics([t('b')]); dropTopic(t('b')); expect(stored()).toEqual([bad]); }
     });
     it('are kept once, newest first, and read strictly', () => {
       expect(keepTopics([t('a')])).toBe(true); keepTopics([t('b')]); keepTopics([t('a')]); expect(titles()).toEqual(['a', 'b']);
       dropTopic(t('a')); expect(titles()).toEqual(['b']); box.full = true; expect(keepTopics([t('z')])).toBe(false);
-      for (const bad of ['{', '{}', '[1]', '[{"title":1,"points":[],"at":1}]', JSON.stringify([{ title: 'x'.repeat(101), points: [], at: 1 }])]) { box.data.set(TOPICS_KEY, bad); expect(olderTopics()).toEqual([]); }
+      for (const bad of ['{', '{}', '[1]', '[{"exam":"gese-7","topic":{"title":1,"points":[],"at":1}}]', JSON.stringify([t('x'.repeat(101))]), JSON.stringify([t('a', '__proto__')]), JSON.stringify([{ topic: t('a').topic }])]) { box.data.set(TOPICS_KEY, bad); expect(olderTopics()).toEqual([]); }
     });
   });
 });
 
 describe('dates that lie ahead', () => {
-  it.each(['resetAt', 'prefsAt', 'topic', 'practice', 'general'])('leaves a copy with a future %s alone until it is put right, and loses nothing', async part => {
+  it.each(['resetAt', 'examAt', 'dateAt', 'topic', 'practice', 'general'])('leaves a copy with a future %s alone until it is put right, and loses nothing', async part => {
     for (const ahead of [Date.UTC(2100, 0, 1), Date.now() + 3 * DAY]) {
-      let s = withPractice('a'); s = part === 'topic' ? { ...s, topic: { title: 'T', points: [], at: ahead } } : part === 'practice' ? addPractice(s, practice('f', ahead)) : part === 'general' ? addResult(s, 'say/x', true, ahead) : { ...s, [part]: ahead };
+      let s = withPractice('a'); s = part === 'topic' ? put(s, { topic: { title: 'T', points: [], at: ahead } }) : part === 'practice' ? addPractice(s, practice('f', ahead)) : part === 'general' ? addResult(s, 'say/x', true, ahead) : part === 'dateAt' ? put(setDate(s, '2027-02-03'), { dateAt: ahead }) : { ...s, ...(part === 'examAt' ? { exam: 'gese-5' } : {}), [part]: ahead };
       const c = new Cloud(), b = device(withPractice('b')); c.put(exportState(s)); await stops(DatesAhead, c, b); await run(c, b, { repair: true });
-      expect(ids(b)).toEqual(part === 'practice' ? ['a', 'b', 'f'] : ['a', 'b']); expect(b.s.topic.title).toBe(part === 'topic' ? 'T' : ''); expect(b.s.general).toHaveLength(part === 'general' ? 1 : 0); expect(isAhead(c.state)).toBe(false); expect(isAhead(b.s)).toBe(false); await run(c, b);
+      expect(ids(b)).toEqual(part === 'practice' ? ['a', 'b', 'f'] : ['a', 'b']); expect(of(b.s).topic.title).toBe(part === 'topic' ? 'T' : ''); expect(b.s.general).toHaveLength(part === 'general' ? 1 : 0); expect(isAhead(c.state)).toBe(false); expect(isAhead(b.s)).toBe(false); await run(c, b);
     }
   });
   it('says so for dates on this device as well, and does not write them to Drive', async () => { const c = new Cloud(), a = device({ ...withPractice('a'), resetAt: Date.now() + 9 * DAY }); await stops(DatesAhead, c, a); await run(c, a, { repair: true }); expect(ids(a)).toEqual(['a']); expect(isAhead(a.s)).toBe(false); });
@@ -392,12 +416,94 @@ describe('dates that lie ahead', () => {
   it('a small difference between clocks is no reason to stop', async () => { const c = new Cloud(); c.put(exportState(addPractice(newState(), practice('a', Date.now() + 3600e3)))); const b = device(); await run(c, b); expect(ids(b)).toEqual(['a']); expect(setRight(b.s)).toBe(b.s); });
 });
 
+describe('several exams', () => {
+  const B = 'ielts-ukvi', later = (s: State): State => { const next = addFor(changeFor(s, B, 'Their topic', ['x']), B, { ...practice('r-1', 5000), phase: 'reading', score: [7, 10] }); return { ...changeDate(addFor(next, B, { ...practice('w-1', 6000), phase: 'constructor', words: 180 }), 'constructor', '2028-01-01'), exam: B, examAt: 9 }; };
+  it('carries exams, parts, scores and words that this app cannot show, and writes them back whole', async () => {
+    const c = new Cloud(), theirs = later(newState(1)); c.put(exportState(theirs)); const d = device(withPractice('mine')); await run(c, d);
+    for (const s of [d.s, c.state]) { for (const id of [B, 'constructor']) expect(JSON.stringify(prepOf(s, id))).toBe(JSON.stringify(prepOf(theirs, id))); expect(s.exam).toBe(B); expect(of(s).practices.map(p => p.id)).toEqual(['mine']); }
+    expect(sharedText(parseState(JSON.parse(JSON.stringify(theirs))))).toBe(sharedText(theirs)); const other = device(); await run(c, other); expect(sharedText(other.s)).toBe(sharedText(d.s)); c.calls = []; await run(c, d); expect(c.calls).not.toContain('write');
+  });
+  it('leaves a copy alone that has a field it does not know', async () => {
+    for (const at of [(s: any) => s, (s: any) => s.exams[B], (s: any) => s.exams[B].topic, (s: any) => s.exams[B].practices[0]]) { const x = JSON.parse(exportState(later(newState(1)))); at(x.state).level = 'B2'; const c = new Cloud(); c.put(JSON.stringify(x)); await stops(NewerVersionError, c, device(withPractice('mine'))); }
+  });
+  it('changes nothing on either side when both together are more than the app can hold', async () => {
+    const side = (x: string, n: number): State => parseState({ ...newState(1), exams: Object.fromEntries(Array.from({ length: n }, (_, i) => [`${x}${i}`, { practices: [], topic: { title: `${x}${i}`, points: [], at: 1 }, examDate: null, dateAt: 0 }])) });
+    for (const label of [[], ['a'.repeat(32)]]) { const c = new Cloud(); c.put(exportState(side('a', 33), { copies: label, topics: [] })); const d = device(side('b', 32)); d.copies = label; await stops(StateError, c, d); expect(d.kept).toEqual([]); }
+    const fat = (x: string): State => put(newState(1), { practices: Array.from({ length: 700 }, (_, i) => ({ ...practice(`${x}${i}`, i + 1), about: Array.from({ length: 30 }, (_, n) => `${'long'.repeat(14)}${n}`) })) });
+    for (const label of [[], ['a'.repeat(32)]]) { const c = new Cloud(); c.put(exportState(fat('a'), { copies: label, topics: [] })); const d = device(fat('b')); d.copies = label; await stops(StateError, c, d); }
+  });
+  it('sets aside the older topic of each exam, and asks once', async () => {
+    const c = new Cloud(), a = device(changeFor(changeTopic(newState(), 'Bees', []), B, 'Boats', [])), b = device(); await run(c, a); await run(c, b); expect(a.topics).toHaveLength(2);
+    for (const [d, x] of [[a, 'A'], [b, 'B']] as const) { d.s = changeFor(changeTopic(d.s, `Bees ${x}`, []), B, `Boats ${x}`, []); await run(c, d); } await run(c, a);
+    expect([...a.kept, ...b.kept].map(k => [k.exam, k.topic.title])).toEqual([[G7, 'Bees A'], [B, 'Boats A']]); expect([of(a.s), prepOf(a.s, B)].map(e => e.topic.title)).toEqual(['Bees B', 'Boats B']);
+  });
+  it('keeps the date of each exam that only one side has, and the choice, when histories first meet', async () => {
+    const c = new Cloud(), dates = (s: State, d: string, e: string) => put(put(s, { examDate: d, dateAt: 5 }), { examDate: e, dateAt: 5 }, B), a = device({ ...dates(withPractice('a'), '2027-02-03', '2027-03-04'), exam: B, examAt: 5 });
+    const b = device({ ...changeDate(setDate(withPractice('b'), null), B, null), exam: null, examAt: 9 }); await run(c, a); await run(c, b); await run(c, a); // taken away later there, but in another history
+    for (const d of [a, b]) { expect(of(d.s).examDate).toBe('2027-02-03'); expect(prepOf(d.s, B).examDate).toBe('2027-03-04'); expect(d.s.exam).toBe(B); }
+  });
+  it('marks a topic of Grade 7 as before, for the copies that hold such marks, and others with their exam', () => {
+    const t = { title: ' Bees ', points: ['hives', '', 'honey “2”'], at: 1800000006000 }; expect(topicMark(G7, t)).toBe('79226fa3'); expect(topicMark(B, t)).toBe(keyOf('topic', `${B}:1800000006000:["Bees",["hives","honey “2”"]]`)); expect(new Set([G7, B, 'constructor'].map(e => topicMark(e, t))).size).toBe(3);
+  });
+});
+
+describe('a device with version 4 beside one with the current version', { timeout: 60e3 }, () => {
+  const label = 'a'.repeat(32), old4 = (id: string) => ({ ...practice(id, 1), phase: 'topic' as const });
+  /** What the app of version 4 does with Drive: it reads everything first, and stops at what is newer. */
+  class Old {
+    s = topic4(new4(), 'Old', []); refused = 0; kept: string[] = []; n = 0;
+    practise() { this.s = add4(this.s, old4(`old-${++this.n}`)); }
+    sync(c: Cloud) {
+      const was = [...c.files], read = (): State4 | null => { let s = this.s; for (const [, text] of was) { const x = JSON.parse(text); s = merge4(s, parse4(x.state)); } return s; };
+      try {
+        const next = read()!, before = this.s.topic.title; this.s = next; if (before && next.topic.title !== before) this.kept.push(before);
+        const text = JSON.stringify({ app: 'speakeasy-progress', format: 1, exportedAt: 'x', copies: [label], topics: [], state: { ...next, backupAt: null } }); if (was.length) c.files.set(was[0]![0], text); else c.put(text);
+      } catch (e) { if (!(e instanceof Newer4)) throw e; this.refused++; expect([...c.files]).toEqual(was); }
+    }
+  }
+  it('leaves Drive as it is once the newer one has written, whatever came first, and nothing is lost when it is updated', async () => {
+    const steps = ['old', 'new', 'old practises', 'new practises'] as const; let refused = 0;
+    for (let code = 0; code < 4 ** 5; code++) {
+      const c = new Cloud(), old = new Old(), d = device(changeFor(newState(), 'ielts-ukvi', 'Mine', [])); let n = 0, wrote = false;
+      for (let i = 0, x = code; i < 5; i++, x = x >> 2) { const step = steps[x & 3]!;
+        if (step === 'old') { const was = old.refused; old.sync(c); if (wrote) expect(old.refused).toBe(was + 1); } else if (step === 'old practises') old.practise(); else if (step === 'new practises') d.s = addFor(d.s, 'ielts-ukvi', practice(`new-${++n}`, 2));
+        else { await run(c, d); wrote = c.all[0]!.includes('"v":5'); } }
+      const updated = device(parseState(JSON.parse(JSON.stringify(old.s)))); updated.copies = [label]; await run(c, updated); await run(c, d); await run(c, updated); refused += old.refused;
+      expect(sharedText(updated.s)).toBe(sharedText(d.s)); expect(ids(d)).toEqual([...Array.from({ length: n }, (_, i) => `new-${i + 1}`), ...Array.from({ length: old.n }, (_, i) => `old-${i + 1}`)].sort()); expect([of(d.s).topic.title, prepOf(d.s, 'ielts-ukvi').topic.title]).toEqual(['Old', 'Mine']);
+    }
+    expect(refused).toBeGreaterThan(300);
+  });
+  it('a copy of version 4 stays as it is while there is nothing new to say', async () => {
+    const c = new Cloud(), old = new Old(); old.practise(); old.sync(c); const was = c.all, d = device(); d.copies = [label]; await run(c, d); expect(c.all).toEqual(was); expect(c.calls).not.toContain('write'); expect(ids(d)).toEqual(['old-1']);
+  });
+});
+
+describe('the numbers of the sound check', () => {
+  const heard = (s: State, at: number, word = 'green'): State => addTried(s, [{ word, at, margin: 1, clear: true }], at), count = (s: State) => s.tries.lists.flatMap(l => l.tries).length;
+  it('go everywhere, and “Forget my sounds” takes them away everywhere, without a question', async () => {
+    const then = Date.now() - 5000, c = new Cloud(), a = device(heard(withPractice('a'), then)), b = device(heard(withPractice('b'), then + 1)); await run(c, a); await run(c, b); await run(c, a); expect([a.s, b.s, c.state].map(count)).toEqual([2, 2, 2]);
+    a.s = forgetTries(a.s); await run(c, a); expect(count(c.state)).toBe(0);
+    // Not even a device that joins now, or one that comes back later, brings older ones back.
+    const late = device(heard(withPractice('late'), then + 2)); await run(c, late); expect(count(c.state)).toBe(0); await run(c, b); expect([late.s, b.s, c.state].map(count)).toEqual([0, 0, 0]); expect(ids(b)).toEqual(['a', 'b', 'late']);
+    b.s = heard(b.s, Date.now() + 1000); await run(c, b); await run(c, a); expect(count(a.s)).toBe(1); // new ones count again
+  });
+  it('are added to a copy from before the check, which loses nothing', async () => {
+    const old = JSON.parse(exportState(changeTopic(addResult(withPractice('old'), 'say/x', true), 'T', ['p']), { copies: ['0'.repeat(32)], topics: [] })); old.state = { ...JSON.parse(GOLDEN[3]!), prefsAt: 5, practices: old.state.exams[G7].practices, topic: old.state.exams[G7].topic, general: old.state.general };
+    const c = new Cloud(); c.put(JSON.stringify(old)); const d = device(heard(withPractice('new'), Date.now() - 5000)); await run(c, d); expect(ids(d)).toEqual(['new', 'old']); expect([of(d.s).topic.title, d.s.general.length, count(d.s)]).toEqual(['T', 1, 1]);
+    expect(JSON.parse(c.all[0]!).state.v).toBe(VERSION); expect(sharedText(c.state)).toBe(sharedText(d.s)); // from now on, a device with the older app leaves it alone and asks for an update
+  });
+  it('come only from the general practice: the exam and its mock never offer the check', () => {
+    const users = execFileSync('grep', ['-rlE', "'(\\.\\./|\\./)+check/", 'src/app'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(f => !f.startsWith('src/app/check/')).sort();
+    expect(users).toEqual(['src/app/general/Mix.tsx', 'src/app/general/Round.tsx', 'src/app/general/Speak.tsx', 'src/app/general/choose.ts', 'src/app/general/pages.tsx', 'src/app/lib/state.ts', 'src/app/lib/tries.ts', 'src/app/screens/Settings.tsx']);
+  });
+});
+
 describe('putting dates right', () => {
   // Version 4 of the state brings the tries of the sound check.
   it.runIf('tries' in newState())('keeps every try, also one dated a few hours ahead', async () => {
     const { addTried } = await import('../src/app/lib/state.ts') as unknown as { addTried: (s: State, more: object[], now: number) => State }, { TRUSTED, trustedIn } = await import(/* @vite-ignore */ `../src/check/${'sounds.ts'}`) as { TRUSTED: unknown[]; trustedIn: (w: string) => unknown };
     const word = [...new Set(readFileSync(join(root, 'content/general.json'), 'utf8').match(/[a-z]{2,12}/g))].find(w => { try { return trustedIn(w); } catch { return false; } })!, now = Date.now(); expect(TRUSTED.length).toBeGreaterThan(0);
-    const s = addTried({ ...withPractice('a'), topic: { title: 'T', points: [], at: now + 9 * DAY } }, [{ word, at: now + 3 * 3600e3, margin: 1, clear: true }, { word, at: now + 9 * DAY, margin: 2, clear: true }], now + 10 * DAY), count = (x: State) => (x as unknown as { tries: { lists: { tries: unknown[] }[] } }).tries.lists.flatMap(l => l.tries).length;
+    const s = addTried(put(withPractice('a'), { topic: { title: 'T', points: [], at: now + 9 * DAY } }), [{ word, at: now + 3 * 3600e3, margin: 1, clear: true }, { word, at: now + 9 * DAY, margin: 2, clear: true }], now + 10 * DAY), count = (x: State) => (x as unknown as { tries: { lists: { tries: unknown[] }[] } }).tries.lists.flatMap(l => l.tries).length;
     expect(count(s)).toBe(2); expect(count(setRight(s, now))).toBe(2); expect(isAhead(setRight(s, now), now)).toBe(false);
   });
   it('moves what comes back later along with its date', () => { const now = Date.now(), s = addResult(newState(), 'say/x', false, now + 9 * DAY), m = setRight(s, now).general[0]!; expect(m.at).toBe(now); expect(m.due).toBeLessThanOrEqual(now + (s.general[0]!.due - s.general[0]!.at)); });
@@ -431,9 +537,9 @@ describe('deleting the copy', () => {
 describe('earlier versions', () => {
   it('are found, newest first, each once, and only read', async () => {
     const c = new Cloud(), a = device(withPractice('a')); await run(c, a); a.s = addPractice(a.s, practice('b')); await run(c, a); const id = [...c.files.keys()][0]!; c.past.get(id)!.splice(1, 0, 'not json'); c.calls = [];
-    const { versions, skipped } = await findEarlier(c as unknown as Drive); expect(versions.map(v => v.state.practices.length).sort()).toEqual([1, 2]); expect(skipped).toBe(1); expect(c.calls).not.toContain('write'); expect(c.calls).not.toContain('remove');
+    const { versions, skipped } = await findEarlier(c as unknown as Drive); expect(versions.map(v => of(v.state).practices.length).sort()).toEqual([1, 2]); expect(skipped).toBe(1); expect(c.calls).not.toContain('write'); expect(c.calls).not.toContain('remove');
   });
-  it('can bring back what a deletion took, by joining', () => { const old = withPractice('a'), now = erase(old); expect(lost(old, now)).toBe(true); const s = combineWith(now, old); expect(s.practices).toHaveLength(1); expect(lost(old, s)).toBe(false); });
+  it('can bring back what a deletion took, by joining', () => { const old = withPractice('a'), now = erase(old); expect(lost(old, now)).toBe(true); const s = combineWith(now, old); expect(of(s).practices).toHaveLength(1); expect(lost(old, s)).toBe(false); });
 });
 
 describe('calls to Drive', () => {

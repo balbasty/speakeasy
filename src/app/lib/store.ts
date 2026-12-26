@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import { CHAT_CACHE, EXAMINER_CACHE } from '../../config.ts';
+import { CHAT_CACHE, EXAMINER_CACHE, SOUND_MODEL_CACHE } from '../../config.ts';
 import { NewerVersionError, combineWith, erase, mergeStates, newState, parseState, type State } from './state.ts';
 
 export const PREFIX = 'speakeasy:';
@@ -88,9 +88,12 @@ export function useStore(): State {
   return store.state;
 }
 
+/** Tells a download that is still running to stop. */
+export const DELETED = 'speakeasy-deleted';
 /** Deletes everything the app and the trial pages have saved, except the app's own files. */
 export async function deleteEverything(keep?: readonly string[]): Promise<void> {
   store.wipe(keep);
+  dispatchEvent(new Event(DELETED));
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) sessionStorage.removeItem(k); } catch { /* nothing there to reach */ }
-  for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX) || name === EXAMINER_CACHE || name === CHAT_CACHE) await caches.delete(name);
+  for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX) || name === EXAMINER_CACHE || name === CHAT_CACHE || name === SOUND_MODEL_CACHE) await caches.delete(name);
 }

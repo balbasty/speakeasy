@@ -1713,6 +1713,7 @@
     ]
   },
   "conversation": {
+    "subjects": 2,
     "areas": [
       {
         "id": "education",

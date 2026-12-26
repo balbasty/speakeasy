@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import exams from '#content';
+import content from '#content/gese-7';
+import type { Exam } from '../app/lib/types.ts';
 import { megabytes } from '../models.ts';
 import { Header, seconds, Share } from '../page.tsx';
 import { threads } from '../threads.ts';
@@ -21,6 +22,7 @@ import { Choose, Session, subjects } from './session.tsx';
 import { onVoices } from './voice.ts';
 import { deleteWeights, savedBytes, world } from './weights.ts';
 
+const exam = content as Exam;
 const WHILE: Record<Step, string> = { download: 'downloading a model', load: 'loading a model', open: 'reading the talk', reply: 'making a reply', hear: 'writing down your words', idle: 'loaded and waiting' };
 const ENGINE = 26e6;
 
@@ -101,7 +103,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
     await count(); setCleared('Everything this page had saved has been deleted.');
   }
 
-  const exam = exams[0], smallSize = sizeOf('hear', 'moonshine-base') + sizeOf('match', 'moonshine-base'), all = exam ? subjects(exam) : [];
+  const smallSize = sizeOf('hear', 'moonshine-base') + sizeOf('match', 'moonshine-base'), all = subjects(exam);
   const some = saved.turns.length + saved.loads.length + saved.comparisons.length + saved.failures.length + saved.crashes.length > 0, both = CHATS.every(c => held[c] === SOURCES[c].check[0]);
   const usual = Math.max(0, ...saved.loads.filter(l => !l.downloaded).map(l => l.ms));
   return (
@@ -196,7 +198,7 @@ function Talk({ all, work, small, voice, onTurn, onBroken }: { all: ReturnType<t
   const [subject, setSubject] = useState(all[0]!);
   const [talk, setTalk] = useState<{ n: number; course: Course } | null>(null);
   const [busy, setBusy] = useState(false);
-  const start = () => { setBusy(false); setTalk(t => ({ n: (t?.n ?? 0) + 1, course: new Course(subject, exams[0]!.conversation.areas, { engine: work.engine, chooser: small?.chooser ?? null }) })); };
+  const start = () => { setBusy(false); setTalk(t => ({ n: (t?.n ?? 0) + 1, course: new Course(subject, exam.conversation.areas, { engine: work.engine, chooser: small?.chooser ?? null }) })); };
   return (
     <>
       <Choose all={all} value={subject} disabled={busy} onPick={setSubject} />

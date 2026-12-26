@@ -126,7 +126,7 @@ ul.bullets, ol.how { margin: .5rem 0; padding-left: 1.3rem; }
 .part-topic { --part: var(--light); } .part-interactive { --part: var(--hot); } .part-conversation { --part: var(--cool); }
 .s-part { fill: var(--part); } .s-ask { fill: none; stroke: var(--light); stroke-width: 5; }
 .parts i, .log i, th i { display: inline-block; width: .8em; height: .8em; margin-right: .55em; background: var(--part); }
-.minutes { list-style: none; display: grid; grid-template-columns: minmax(min-content, 5fr) minmax(min-content, 4fr) minmax(min-content, 5fr); gap: .4rem; margin: 1.1rem 0; padding: 0; } .minutes li { min-width: 0; font-size: .95rem; line-height: 1.3; } .minutes i { display: block; height: 1.1rem; margin-bottom: .4rem; background: var(--part); } .minutes :is(b, span) { display: block; } .minutes span { color: var(--soft); }
+.minutes { list-style: none; display: grid; gap: .4rem; margin: 1.1rem 0; padding: 0; } .minutes li { min-width: 0; font-size: .95rem; line-height: 1.3; } .minutes i { display: block; height: 1.1rem; margin-bottom: .4rem; background: var(--part); } .minutes :is(b, span) { display: block; } .minutes span { color: var(--soft); }
 .shares { display: block; width: 100%; height: 1.1rem; margin-top: 1rem; }
 table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
 th, td { padding: .5rem .25rem; border-top: 1.5px solid var(--line); text-align: right; font-weight: 400; vertical-align: top; }
@@ -381,7 +381,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .drill blockquote { margin: .25rem auto 1.5rem; font-size: 1.3rem; line-height: 1.4; max-width: 30rem; } .drill .now { font-weight: 600; } .drill .ask { font-weight: 600; margin-top: 1.4rem; }
 .drill .btn[data-now=true] { border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
 .marked b { font-weight: 700; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } .key b { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } :is(.marked, .key) b.main { text-decoration-thickness: 5px; text-decoration-color: var(--mark); color: inherit; } .marked { line-height: 1.8; } .marked .pause { font-style: normal; color: var(--soft); }
-.ways li, .again li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; padding: .7rem 0; border-top: 1.5px solid var(--line); text-align: left; } .ways p { flex: 1 1 12rem; min-width: 0; margin: 0; } .again span { flex: 1 1 8rem; }
+.ways li, .again li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; padding: .7rem 0; border-top: 1.5px solid var(--line); text-align: left; } .ways p { flex: 1 1 12rem; min-width: 0; margin: 0; } .again span { flex: 1 1 8rem; } .after .again span { flex-basis: 14rem; }
 .level { display: inline-block; padding: 0 .4rem; border: 1.5px solid var(--edge); border-radius: 4px; font-size: .85rem; font-weight: 600; color: var(--soft); }
 .session-actions .even { flex: 1 1 0; } .session-actions p { margin: .6rem auto; }
 .general tbody th { padding-left: 0; }
@@ -404,3 +404,12 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 /* The mock exam */
 @media (max-height: 40rem) and (max-width: 33.9rem) { .session:has([data-step='stopped']) .scene { display: none; } }
 .turn .part { margin-bottom: .25rem; } .ready-list h2 { display: flex; align-items: center; gap: .5rem; } .ready-list h2 .icon { color: var(--main); } .ready-list meter { max-width: 24rem; margin: .9rem 0; }
+
+/* The exam that somebody prepares for */
+.level-group h3 { margin-top: 1.5rem; } .choose > .level-group:first-child h3 { margin-top: 0; } .level-group .who { margin: .5rem 0 0; } .level-group .topics { margin-top: .25rem; } .topics .mine { display: flex; align-items: center; gap: .3rem; color: var(--ink); font-weight: 600; }
+/* A topic that the examiner leads: the form, and the point that is talked about */
+.form ol { list-style: none; margin: .5rem 0 0; padding: 0; } .form li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; padding: .5rem .6rem; border-top: 1.5px solid var(--line); text-align: left; } .form li b { color: var(--soft); }
+.form li[aria-current] { background: var(--sunk); box-shadow: inset 4px 0 0 var(--spot); font-weight: 600; } .form li[aria-current] b { color: var(--ink); }
+.point { margin: .75rem auto; padding: .6rem .8rem; max-width: 30rem; border: 1.5px solid var(--edge); border-radius: 6px; background: var(--paper); }
+/* On a short phone, the picture leaves room for the point that the examiner is asking about. */
+@media (max-height: 44rem) and (max-width: 33.9rem) { .session:has(.point) .scene { flex: 1 0 min(8rem, 24dvh); } .session:has(.point) .turn { margin-top: .6rem; } }

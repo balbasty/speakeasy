@@ -1,29 +1,30 @@
-import { PHASE } from '../lib/phases.ts';
-import { PHASES } from '../lib/types.ts';
+import { offered } from '../lib/exams.ts';
+import { PHASE, inLetters as count } from '../lib/phases.ts';
+import type { Exam } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
-import { Settlement } from './Home.tsx';
+import { ABOUT, Settlement } from './abouts.tsx';
+import { NoExam } from './NoExam.tsx';
 
-const GUIDE = 'https://www.trinitycollege.com/resource?id=5755';
-export function ExamPage() {
+const List = ({ of }: { of: readonly string[] }) => <>{of.length > 0 && <ul class="bullets">{of.map(x => <li key={x}>{x}</li>)}</ul>}</>;
+export function ExamPage({ exam }: { exam: Exam | null }) {
+  const about = exam && ABOUT[exam.id];
+  if (!exam || !about) return <><Title>About the exam</Title><NoExam /></>;
+  const { provider, name, level } = offered(exam.id), { minutes, parts } = exam.mock, { areas } = exam.conversation;
   return (
     <>
-      <Title sub="Trinity GESE Grade 7, level B2">About the exam</Title>
-      <section class="card"><h2>The format</h2><p>You talk with one examiner, by video call. It takes 15 minutes in total and has three parts.</p>
-        <ol class="minutes" aria-label="The three parts">{PHASES.map(p => <li key={p} class={`part-${p}`}><i /><b>{PHASE[p].name}</b><span>up to {PHASE[p].minutes} min</span></li>)}</ol>
-        <h3>1. Topic, up to 5 minutes</h3><p>You talk about a topic that you chose and prepared. The examiner interrupts and asks questions.</p>
-        <ul class="bullets"><li>You may use notes. The examiner sees them too.</li><li>Do not learn a text by heart. Reciting lowers your mark.</li><li>Your topic must not be one of the six subject areas below.</li></ul>
-        <h3>2. Interactive, up to 4 minutes</h3><p>The examiner reads a short text aloud. Then it is your job to keep the talk going.</p>
-        <ul class="bullets"><li>Ask questions and make comments.</li><li>The examiner says much less than you. If you stop, the examiner does not help.</li><li>You can ask to hear the text again.</li></ul>
-        <h3>3. Conversation, up to 5 minutes</h3><p>The examiner picks two of the six subject areas. You both keep the conversation going.</p></section>
-      <section class="card"><h2>The six subject areas</h2><ul class="bullets"><li>Education</li><li>National customs</li><li>Village and city life</li><li>National and local produce and products</li><li>Early memories</li><li>Pollution and recycling</li></ul></section>
+      <Title sub={<>{provider} {name}, level {level}. <a href="#/choose">Change<span class="sr"> the exam</span></a></>}>About the exam</Title>
+      <section class="card"><h2>The format</h2><p>{about.how} It takes {minutes} minutes in total and has {count(parts.length)} parts.</p>
+        <ol class="minutes" style={{ gridTemplateColumns: parts.map(p => `minmax(min-content, ${p.minutes}fr)`).join(' ') }} aria-label={`The ${count(parts.length)} parts`}>{parts.map(p => <li key={p.phase} class={`part-${p.phase}`}><i /><b>{PHASE[p.phase].name}</b><span>up to {p.minutes} min</span></li>)}</ol>
+        {parts.map((p, i) => { const own = about.parts[p.phase]; return <><h3>{i + 1}. {PHASE[p.phase].name}, up to {p.minutes} minutes</h3><p>{own?.text}</p><List of={own?.points ?? []} /></>; })}</section>
+      <section class="card"><h2>The {count(areas.length)} subject areas</h2><List of={areas.map(a => a.title)} /></section>
       <section class="card"><h2>What to show</h2>
-        <h3>Things to do in English</h3><ul class="bullets"><li>Give advice, and talk about advantages and disadvantages</li><li>Make suggestions</li><li>Describe past habits</li><li>Say what is possible or uncertain</li><li>Ask for more information and opinions</li><li>Agree and disagree</li></ul>
-        <h3>Grammar</h3><ul class="bullets"><li>Second conditional: “If I had more time, I would…”</li><li>Simple passive: “It is made in…”</li><li>“Used to”: “We used to live…”</li><li>Relative clauses: “the teacher who helped me”</li><li>Modals for advice and suggestions: “You should…”, “We could…”</li><li>Words for possibility: “It might…”, “Perhaps…”</li><li>Connectors: “because of”, “due to”</li></ul></section>
-      <section class="card"><h2>Marking</h2><p>Each part gets A, B, C or D. A, B and C are passes. D is a fail. All three parts count the same. Two Ds fail the exam.</p>
+        <h3>Things to do in English</h3><List of={about.functions} />
+        <h3>Grammar</h3><List of={about.grammar} /></section>
+      <section class="card"><h2>Marking</h2><p>{about.marks}</p>
         <p>Examiners look at how well you communicate, whether you can do the things above, your grammar, your vocabulary, your pronunciation, and how smoothly you speak.</p>
         <p>This app does not mark you. It cannot understand your answers.</p></section>
-      <section class="card"><h2>Source</h2><p>This page is our own short summary. The full rules are in Trinity’s guide, pages 29 to 34. If something differs, the guide is right.</p><p><Out href={GUIDE}>Trinity’s exam guide</Out></p></section>
-      <Settlement />
+      <section class="card"><h2>Source</h2><p>This page is our own short summary. The full rules are in {provider}’s guide, pages {about.pages}. If something differs, the guide is right.</p><p><Out href={exam.source}>{provider}’s exam guide</Out></p></section>
+      <Settlement of={exam.id} />
     </>
   );
 }

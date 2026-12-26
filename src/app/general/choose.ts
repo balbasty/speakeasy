@@ -1,3 +1,4 @@
+import { experimentalIn, trustedIn } from '../../check/sounds.ts';
 import { isDue, type Memory } from './schedule.ts';
 import { againVoicesOf, clip, isAgain, pairId, voicesOf, wordsOf, type Cue, type Gap, type General, type Point, type PhraseTopic, type Sentence, type SentenceTopic, type SoundTopic, type Text, type TextTopic, type Voice } from './types.ts';
 
@@ -14,7 +15,7 @@ type Ready = SentenceItem | PhraseItem | PointItem | GapItem | TextItem;
 export type Item = HearItem | SayItem | Ready;
 /** The same before a voice is chosen. */
 export type Bare = Omit<HearItem, 'target' | 'voice'> | Omit<SayItem, 'voice'> | Ready;
-export const SOUNDS_ROUND = 10, SPEAKING_ROUND = 6, REVIEW_ROUND = 10, POINTS_ROUND = 5, GAPS_ROUND = 10, TEXTS_ROUND = 6, ALONE = 3;
+export const SOUNDS_ROUND = 10, SPEAKING_ROUND = 6, REVIEW_ROUND = 10, POINTS_ROUND = 5, GAPS_ROUND = 10, TEXTS_ROUND = 6, ALONE = 3, FEW = 8;
 /** A number from 0 up to 1, as from Math.random. */
 export type Chance = () => number;
 export type Memories = readonly Memory[];
@@ -59,9 +60,19 @@ export function hearRound(g: General, topic: SoundTopic, memories: Memories, now
   if (again.length > 1 && again[0]!.id === first.at(-1)!.id) again.push(again.shift()!); // not the same pair twice running
   return finish(g, [...first, ...again], chance);
 }
-/** First a few words alone, then the others in “Say … again.”, which is harder: the mouth has to go on. Without such words in the topic, all are said alone. */
-export function sayRound(g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance): Item[] {
-  const all = inTurn(wordsOf(topic).map(say(g)), memories, now, chance), alone = all.filter(x => !x.again), again = all.filter(x => x.again), first = Math.min(alone.length, Math.max(ALONE, SOUNDS_ROUND - again.length));
+/** Whether the check can judge an exercise: only “Say … again.”, and only the sounds that it knows well. */
+export const canCheck = (x: Bare): x is Omit<SayItem, 'voice'> => x.kind === 'say' && x.again && !!trustedIn(x.word);
+/** Whether it can listen, but is often wrong. The learner decides about these, as without the check. */
+export const canTry = (x: Bare): x is Omit<SayItem, 'voice'> => x.kind === 'say' && x.again && !!experimentalIn(x.word);
+export const canHear = (x: Bare): x is Omit<SayItem, 'voice'> => canCheck(x) || canTry(x);
+/** What it can listen to inside one topic: only its own phrases, because a word there from another topic would be checked for another sound. */
+export const checksIn = (topic: SoundTopic) => (x: Bare): boolean => canHear(x) && !!topic.again?.includes(x.word);
+/** First a few words alone, then the others in “Say … again.”, which is harder: the mouth has to go on. Without such words in the topic, all are said alone.
+ *  With `check`, a topic that has phrases for the check brings only those, or first those if they are too few for a round. */
+export function sayRound(g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance, check = false): Item[] {
+  const all = inTurn(wordsOf(topic).map(say(g)), memories, now, chance), judged = check ? all.filter(checksIn(topic)) : [];
+  if (judged.length) return finish(g, shuffle([...judged, ...(judged.length < FEW ? all.filter(x => !judged.includes(x)) : [])].slice(0, SOUNDS_ROUND), chance), chance);
+  const alone = all.filter(x => !x.again), again = all.filter(x => x.again), first = Math.min(alone.length, Math.max(ALONE, SOUNDS_ROUND - again.length));
   return finish(g, [...shuffle(alone.slice(0, first), chance), ...shuffle(again.slice(0, SOUNDS_ROUND - first), chance)], chance);
 }
 export const sentenceRound = (topics: readonly SentenceTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(sentence)), memories, now, chance).slice(0, SPEAKING_ROUND);

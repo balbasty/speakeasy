@@ -1,0 +1,34 @@
+import { preparing, type State } from './state.ts';
+import { LEVELS, type Exam, type ExamId, type Level } from './types.ts';
+
+/** The exams that the app offers. Each has its content in a file of its own, which is loaded only when it is needed and is stored with the app. */
+export interface Offered {
+  id: ExamId; provider: string; name: string; level: Level; skills: string; minutes: number;
+  listed: boolean; // whether it is on the list of tests that GOV.UK approves for visas: see LIST. The app only says what the list says
+  load: () => Promise<Exam>;
+}
+/** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
+export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-26' };
+export const EXAMS: readonly Offered[] = [
+  { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
+  { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false, load: () => import('#content/gese-7').then(m => m.default as Exam) },
+];
+/** One of the list. Only for an id that comes from `inUse` or from the content of an exam. */
+export const offered = (id: ExamId): Offered => EXAMS.find(e => e.id === id)!;
+/** Which exam the screens are about: the one that the learner prepares for, or null for none, and for one that this version of the app does not have. */
+export const inUse = (s: Pick<State, 'exam' | 'exams'>): ExamId | null => EXAMS.find(e => e.id === preparing(s))?.id ?? null;
+/** The content of an exam, or null if it could not be loaded. */
+export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load().catch(() => null);
+/** The list in the order of a chooser: by level, the easiest first, and then by who gives the exam. */
+export const byLevel = (all: readonly Offered[] = EXAMS): { level: Level; providers: { provider: string; exams: Offered[] }[] }[] => LEVELS.flatMap(level => {
+  const of = all.filter(e => e.level === level), names = [...new Set(of.map(e => e.provider))].sort();
+  return of.length ? [{ level, providers: names.map(provider => ({ provider, exams: of.filter(e => e.provider === provider) })) }] : [];
+});
+
+export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
+/** What a practice was about, in words, from the ids stored with it. Ids that no longer exist are left out. */
+export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
+  if (!exam) return [];
+  const names = new Map([...(exam.interactive?.tasks ?? []), ...exam.conversation.areas].map(x => [x.id, x.title]));
+  return ids.flatMap(id => names.get(id) ?? []);
+}

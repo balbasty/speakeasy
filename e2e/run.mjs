@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
-import { launch, layoutFaults, option, serve } from './serve.mjs';
+import { examsAt } from './exams.mjs';
+import { g7, launch, layoutFaults, option, prepare, saying, serve } from './serve.mjs';
 
-const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
+const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
 const problems = [], outside = [], done = [];
 const only = option('--only');
@@ -24,8 +25,10 @@ const watch = () => {
   media.getUserMedia = async c => { const s = await ask(c); window.mics.push(...s.getTracks()); return s; };
   window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } };
 };
-async function open(options = {}, quiet = /(?!)/) {
+/** `exam`: the one that has been chosen, null for a first visit. */
+async function open({ exam = 'gese-7', ...options } = {}, quiet = /(?!)/) {
   const context = await browser.newContext({ acceptDownloads: true, ...options });
+  if (exam) await prepare(context, exam);
   await context.addInitScript(watch);
   context.on('request', r => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
   const page = await context.newPage();
@@ -101,7 +104,7 @@ for (const [size, width, height] of SIZES) {
   });
 
   await step(`${size}: the colours`, async () => {
-    const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light' }, NO_SOUND), { page, tap } = p;
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light', exam: null }, NO_SOUND), { page, tap } = p;
     const look = () => page.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); });
     const is = { 'a dark': '#20142c rgb(32, 20, 44)', 'a light': '#f8eff0 rgb(248, 239, 240)', 'b dark': '#0f2831 rgb(15, 40, 49)', 'b light': '#edf3ef rgb(237, 243, 239)' }, now = async v => { await page.waitForFunction(v => { const d = document.documentElement.dataset; return `${d.palette} ${d.theme}` === v; }, v); assert.equal(await look(), `${v} ${is[v]}`); };
     // Until something is chosen, light or dark comes from the device, also when it changes while the app is open.
@@ -199,7 +202,7 @@ for (const [size, width, height] of SIZES) {
     await page.getByLabel('Topic', { exact: true }).fill('My old school'); await page.getByText('This may belong to “Education”').waitFor(); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees');
     await page.getByLabel('Point 1', { exact: true }).fill('I started to keep bees when I was twelve years old with my grandfather'); await page.getByText('This looks like a full sentence').waitFor(); await fits(page, 'my-topic-hints', true);
     await page.getByLabel('Point 1', { exact: true }).fill('first hive, age 12'); await page.getByLabel('Point 1', { exact: true }).press('Enter'); await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Point 2'); await page.keyboard.type('honey');
-    assert.deepEqual((await p.state()).topic.points, ['first hive, age 12', 'honey']); await page.reload(); assert.equal(await page.getByLabel('Point 2', { exact: true }).inputValue(), 'honey');
+    assert.deepEqual(g7(await p.state()).topic.points, ['first hive, age 12', 'honey']); await page.reload(); assert.equal(await page.getByLabel('Point 2', { exact: true }).inputValue(), 'honey');
     await page.getByRole('link', { name: 'Practise my topic' }).click(); assert.ok(await page.getByLabel(/Keeping bees/).isChecked()); assert.equal(await page.evaluate(() => window.mics.length), 0, 'nothing is recorded before a tap');
     await tap('Start and record'); await p.says('Talk about your topic'); await page.getByText('first hive, age 12').waitFor(); assert.equal(await page.evaluate(() => window.mics.length), 0); await fits(page, 'topic-ready');
     await speak(p); assert.ok(await page.locator('meter').evaluate(m => m.isConnected)); await fits(page, 'topic-speaking'); assert.ok(await page.evaluate(() => window.mics.at(-1).readyState === 'live'));
@@ -210,8 +213,8 @@ for (const [size, width, height] of SIZES) {
     assert.equal(await page.locator('audio').count(), 5); assert.ok(await page.locator('audio').first().evaluate(async a => { if (a.readyState < 1) await new Promise(r => a.addEventListener('loadedmetadata', r, { once: true })); return a.duration > 2 && a.duration < 5; }), 'the recording has its length');
     assert.ok(await page.locator('audio').first().evaluate(async a => { a.muted = true; await a.play(); await new Promise(r => setTimeout(r, 300)); const ok = a.currentTime > 0; a.pause(); return ok; }), 'and plays');
     assert.equal(await page.getByText('Fake model answer').count(), 0, 'the model comes after the checklist'); await page.getByLabel('Fake topic check 1').check(); await fits(page, 'review-topic');
-    const one = (await p.state()).practices[0]; assert.equal(one.turns, 5); assert.ok(one.secs > 6 && one.secs < 25); await tap('Save and see a model answer'); await page.getByText('Fake model answer for the topic.').waitFor(); await page.getByText('Fake topic phrase 1').waitFor(); await fits(page, 'review-topic-model');
-    const two = (await p.state()).practices[0]; assert.equal(two.ticked.length, 1); assert.equal(two.missed.length, 3); assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
+    const one = g7(await p.state()).practices[0]; assert.equal(one.turns, 5); assert.ok(one.secs > 6 && one.secs < 25); await tap('Save and see a model answer'); await page.getByText('Fake model answer for the topic.').waitFor(); await page.getByText('Fake topic phrase 1').waitFor(); await fits(page, 'review-topic-model');
+    const two = g7(await p.state()).practices[0]; assert.equal(two.ticked.length, 1); assert.equal(two.missed.length, 3); assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
     const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await p.leave('Practise'); await p.says('Practise'); for (let i = 0; i < 20 && await page.evaluate(loads, url); i++) await page.waitForTimeout(50); /* it goes a frame after the new page is there */ assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
     await page.goBack(); await p.says(/^Topic$/); assert.equal(await page.locator('audio').count(), 0);
     await p.context.close();
@@ -224,7 +227,7 @@ for (const [size, width, height] of SIZES) {
     await tap('fake thing 2'); await p.says('Listen'); await page.getByText('is speaking').waitFor(); await tap('Show the words'); await page.getByText('Fake examiner line task-1-reply-2.').waitFor();
     await speak(p, 1500); await tap('I have finished speaking'); await page.getByRole('button', { name: 'fake thing 2 (already asked)' }).click(); await tap('Show the words'); await page.getByText(/Fake examiner line task-1-other-[12]/).waitFor();
     await speak(p, 1500); await tap('I have finished speaking'); await tap('Something else'); await tap('Show the words'); await page.getByText(/task-1-other-[12]/).waitFor(); await tap('Finish'); await p.says('How did it go?');
-    await tap('Save and see a model answer'); await page.getByText('Fake question 6?').waitFor(); await page.getByText('Fake turn 8.').waitFor(); await fits(page, 'review-interactive'); assert.deepEqual((await p.state()).practices[0].about, ['task-1']); await tap('Practise again'); await p.says(/^Interactive$/);
+    await tap('Save and see a model answer'); await page.getByText('Fake question 6?').waitFor(); await page.getByText('Fake turn 8.').waitFor(); await fits(page, 'review-interactive'); assert.deepEqual(g7(await p.state()).practices[0].about, ['task-1']); await tap('Practise again'); await p.says(/^Interactive$/);
     await p.context.close();
   });
 
@@ -234,28 +237,29 @@ for (const [size, width, height] of SIZES) {
     await p.at('practise/conversation'); await tap('Start without recording'); await p.says('Your turn: answer'); await aloud(4000); await fits(page, 'conversation-next'); await tap('I asked a question back'); await aloud(); assert.equal(await page.getByRole('button', { name: 'I asked a question back' }).count(), 0, 'once for each question');
     for (let i = 0; i < 3; i++) { await tap('Next question'); await aloud(200); } await page.getByRole('button', { name: 'I asked a question back' }).waitFor(); await tap('Finish'); await p.says('How did it go?'); assert.equal(await page.locator('audio').count(), 0); await page.getByText('Not recorded').first().waitFor();
     await tap('Save and see a model answer'); await page.getByText(/^Fake model answer for/).first().waitFor(); assert.equal(await page.evaluate(() => window.mics.length + window.contexts.length), 0, 'the microphone was never asked for'); await fits(page, 'review-conversation', true);
-    const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
+    const about = g7(await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
+  await examsAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
-  await generalAt({ step, open, fits, size, viewport, phone, asked });
-  await mixAt({ step, open, fits, size, viewport, phone });
+  await generalAt({ step, open, fits, size, viewport, phone, asked, W });
+  await mixAt({ step, open, fits, size, viewport, phone, W });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
-await generalOnce({ step, open, small, site, asked });
+await generalOnce({ step, open, small, site, asked, W, checks, base });
 await mockOnce({ step, open, small, shots });
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
   await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });
-  await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs((await p.state()).practices[0].secs - 76) < 4);
-  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await p.running(); await page.clock.fastForward(237_500); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = (await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
+  await page.clock.fastForward(16_000); await p.says('Time is up'); await tap('See how it went'); await p.says('How did it go?'); assert.ok(Math.abs(g7(await p.state()).practices[0].secs - 76) < 4);
+  await p.at('practise/interactive'); await tap('Start and record'); await page.locator('.turn').waitFor(); await p.running(); await page.clock.fastForward(237_500); await tap('Start speaking'); await p.says('Speak now'); await p.says('Time is up'); await p.micOff(); await tap('See how it went'); const { secs } = g7(await p.state()).practices[1]; assert.ok(secs > 14 && secs < 17, `stops by itself after ${secs}`);
   await p.context.close();
 });
 await step('the microphone goes off when the page is hidden, left or fails', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p;
   await p.at('practise/interactive'); await tap('Start and record'); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1200); await p.hide(true); await p.micOff(); const clock = await page.locator('.timer').textContent(); await page.waitForTimeout(1500); await p.hide(false); await page.getByText('Recording stopped because you left the page.').waitFor(); assert.equal(await page.locator('.timer').textContent(), clock, 'the time stood still');
-  await tap('Something else'); await tap('Start speaking'); await p.says('Speak now'); await tap('Leave'); await page.getByText('Your recordings will be deleted').waitFor(); if (shots) await page.screenshot({ path: `${shots}/leave.png` }); await tap('Stay'); await p.says('Speak now'); await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await p.says('Practise'); await p.micOff(); assert.equal(await p.state(), null, 'nothing is counted');
+  await tap('Something else'); await tap('Start speaking'); await p.says('Speak now'); await tap('Leave'); await page.getByText('Your recordings will be deleted').waitFor(); if (shots) await page.screenshot({ path: `${shots}/leave.png` }); await tap('Stay'); await p.says('Speak now'); await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await p.says('Practise'); await p.micOff(); assert.deepEqual((await p.state()).exams, {}, 'nothing is counted');
   await p.at('practise/interactive'); await tap('Start and record'); await tap('Start speaking'); await p.says('Speak now'); await page.goBack(); await p.micOff();
   // Left while the browser is still asking: the microphone must not stay on.
   await page.evaluate(() => { const m = navigator.mediaDevices, was = m.getUserMedia; m.getUserMedia = async c => { await new Promise(r => { window.allow = r; }); return was(c); }; });
@@ -269,25 +273,25 @@ await step('the microphone goes off when the page is hidden, left or fails', asy
 });
 await step('offline after one visit', async () => {
   const p = await open(small, /ERR_INTERNET_DISCONNECTED|404/), { page, tap } = p; await p.at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 20000 }); await page.locator('.offline').scrollIntoViewIfNeeded(); if (shots) await page.screenshot({ path: `${shots}/offline.png` });
-  const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|engine|ort|transformers/.test(u)), 'nothing of the trial page');
+  const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|\/engine\/|ort|transformers/.test(u)), 'nothing of the trial page');
   await p.context.setOffline(true); await page.goto(base); await p.says('Speakeasy'); await page.reload(); await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start and record'); await page.getByText('Examiner is speaking').waitFor(); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1000); await tap('I have finished speaking'); await tap('fake thing 1'); await page.getByText('Examiner is speaking').waitFor(); assert.ok(await page.evaluate(() => document.fonts.check('20px Young Serif')));
   await p.context.close();
 });
 await step('export, import and delete', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p, practice = (id, at) => ({ id, at, phase: 'topic', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 });
-  await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees'); await page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, practice('one', 1.7e12)]); await page.reload(); await p.at('settings');
-  const [file] = await Promise.all([page.waitForEvent('download'), tap('Save a copy')]); assert.match(file.suggestedFilename(), /^speakeasy-progress-\d{4}-\d\d-\d\d\.json$/); const text = readFileSync(await file.path(), 'utf8'), saved = JSON.parse(text); assert.equal(saved.state.topic.title, 'Keeping bees');
+  await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees'); await page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.exams['gese-7'].practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, practice('one', 1.7e12)]); await page.reload(); await p.at('settings');
+  const [file] = await Promise.all([page.waitForEvent('download'), tap('Save a copy')]); assert.match(file.suggestedFilename(), /^speakeasy-progress-\d{4}-\d\d-\d\d\.json$/); const text = readFileSync(await file.path(), 'utf8'), saved = JSON.parse(text); assert.equal(g7(saved.state).topic.title, 'Keeping bees');
   const load = body => page.locator('input[type=file]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from(body) });
-  for (const bad of ['hello', '{"app":"other"}', text.replace('"secs":90', '"secs":"<img src=x onerror=alert(1)>"')]) { await load(bad); await page.locator('.data .msg.bad').waitFor(); assert.equal((await p.state()).practices.length, 1); await load(text); await page.locator('.preview').waitFor(); await tap('Cancel'); }
-  saved.state.practices.push(practice('two', 1.71e12)); saved.state.topic = { title: '<b>Boats</b>', points: ['sails'], at: Date.now() + 1e6 }; await load(JSON.stringify(saved)); await page.locator('.preview').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) { await page.locator('.preview').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${shots}/import.png` }); } await tap('Combine'); await page.getByText('Both are now combined.').waitFor(); assert.deepEqual((await p.state()).practices.map(x => x.id), ['one', 'two']);
+  for (const bad of ['hello', '{"app":"other"}', text.replace('"secs":90', '"secs":"<img src=x onerror=alert(1)>"')]) { await load(bad); await page.locator('.data .msg.bad').waitFor(); assert.equal(g7(await p.state()).practices.length, 1); await load(text); await page.locator('.preview').waitFor(); await tap('Cancel'); }
+  g7(saved.state).practices.push(practice('two', 1.71e12)); g7(saved.state).topic = { title: '<b>Boats</b>', points: ['sails'], at: Date.now() + 1e6 }; await load(JSON.stringify(saved)); await page.locator('.preview').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) { await page.locator('.preview').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${shots}/import.png` }); } await tap('Combine'); await page.getByText('Both are now combined.').waitFor(); assert.deepEqual(g7(await p.state()).practices.map(x => x.id), ['one', 'two']);
   await p.at('practise/topic'); await page.getByRole('heading', { name: '<b>Boats</b>' }).waitFor(); await p.at('settings');
   await page.evaluate(async () => { localStorage.setItem('speakeasy-trial:results', '{}'); localStorage.setItem('other-app:x', 'keep'); await (await caches.open('speakeasy-trial:models')).put('/x', new Response('x')); await (await caches.open('other-app')).put('/x', new Response('x')); });
-  await tap('Delete everything'); await page.getByText('You cannot undo it').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/delete.png` }); await tap('Keep it'); assert.equal((await p.state()).practices.length, 2); await tap('Delete everything'); await page.locator('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted.').waitFor();
-  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).sort()), ['other-app:x', KEY]); const s = await p.state(); assert.deepEqual([s.practices, s.topic.title, s.settings.examDate], [[], '', null]); assert.ok(s.resetAt > 0); const caches = await page.evaluate(() => window.caches.keys()); assert.ok(caches.includes('other-app') && !caches.some(c => c.startsWith('speakeasy-trial')));
-  await load(text); await tap('Load it'); await page.getByText('Your progress has been loaded.').waitFor(); assert.equal((await p.state()).practices.length, 1);
+  await tap('Delete everything'); await page.getByText('You cannot undo it').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/delete.png` }); await tap('Keep it'); assert.equal(g7(await p.state()).practices.length, 2); await tap('Delete everything'); await page.locator('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted.').waitFor();
+  assert.deepEqual(await page.evaluate(() => Object.keys(localStorage).sort()), ['other-app:x', KEY]); const s = await p.state(); assert.deepEqual([s.exams, s.exam], [{}, null]); assert.ok(s.resetAt > 0); const caches = await page.evaluate(() => window.caches.keys()); assert.ok(caches.includes('other-app') && !caches.some(c => c.startsWith('speakeasy-trial')));
+  await load(text); await tap('Load it'); await page.getByText('Your progress has been loaded.').waitFor(); assert.equal(g7(await p.state()).practices.length, 1);
   // Times that have not come yet are taken as now, in every part of the file.
-  const end = Date.UTC(2100, 0, 1); saved.state = { ...saved.state, updatedAt: 8e15, prefsAt: end, resetAt: end, practices: [practice('late', 8e15)], topic: { title: 'Late', points: [], at: end }, general: [{ id: 'say/ship', at: end - 86400e3, times: 1, missed: 1, step: 1, due: end }] };
-  await load(JSON.stringify(saved)); await page.locator('.preview').waitFor(); await tap('Combine'); await page.getByText('Both are now combined.').waitFor(); const t = await p.state(), soon = Date.now() + 1000; assert.equal(t.practices.length, 2); assert.ok([...t.practices.map(x => x.at), t.topic.at, t.prefsAt, t.resetAt, t.updatedAt, t.general[0].at].every(x => x <= soon), JSON.stringify(t)); assert.ok(t.general[0].due < soon + 2 * 86400e3);
+  const end = Date.UTC(2100, 0, 1); saved.state = { ...saved.state, updatedAt: 8e15, examAt: end, resetAt: end, exams: { 'gese-7': { practices: [practice('late', 8e15)], topic: { title: 'Late', points: [], at: end }, examDate: '2099-01-01', dateAt: end } }, general: [{ id: 'say/ship', at: end - 86400e3, times: 1, missed: 1, step: 1, due: end }] };
+  await load(JSON.stringify(saved)); await page.locator('.preview').waitFor(); await tap('Combine'); await page.getByText('Both are now combined.').waitFor(); const t = await p.state(), soon = Date.now() + 1000; assert.equal(g7(t).practices.length, 2); assert.ok([...g7(t).practices.map(x => x.at), g7(t).topic.at, g7(t).dateAt, t.examAt, t.resetAt, t.updatedAt, t.general[0].at].every(x => x <= soon), JSON.stringify(t)); assert.ok(t.general[0].due < soon + 2 * 86400e3);
   await p.context.close();
 });
 await step('a new version waits for a practice to end', async () => {

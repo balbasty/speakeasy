@@ -17,7 +17,7 @@ export async function findEarlier(drive: Drive): Promise<Search> {
   let skipped = 0;
   for (const w of wanted.sort((a, b) => b.at - a.at).filter(w => !w.sum || (!sums.has(w.sum) && sums.add(w.sum))).slice(0, NEWEST)) try {
     if (w.size > MAX_FILE) throw new DriveError('large');
-    const { state } = openCopy(await w.read()), text = sharedText({ ...state, resetAt: 0, prefsAt: 0, createdAt: 0 });
+    const { state } = openCopy(await w.read()), text = sharedText({ ...state, resetAt: 0, exam: null, examAt: 0, createdAt: 0, exams: Object.fromEntries(Object.entries(state.exams).map(([id, e]) => [id, { ...e, dateAt: 0 }])) });
     if (!isBlank(state) && !texts.has(text)) { texts.add(text); versions.push({ at: w.at, state }); }
   } catch (e) {
     if (e instanceof DriveError ? ['signed-out', 'offline', 'busy'].includes(e.kind) : e instanceof DOMException) throw e;

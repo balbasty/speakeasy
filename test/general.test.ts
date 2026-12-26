@@ -8,6 +8,8 @@ import { noteOf, topicOf } from '../src/app/general/pages.tsx';
 import { STEPS, after, dayFrom, isDue, type Memory } from '../src/app/general/schedule.ts';
 import { clipsOf, groupsOf, plain, voicesOf } from '../src/app/general/types.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
+import { GOLDEN } from './fixture/golden.ts';
+import { of } from './fixture/states.ts';
 import { MAX_GENERAL, NewerVersionError, StateError, addResult, combineWith, erase, isBlank, mergeStates, newState, parseState, replaceWith, type State } from '../src/app/lib/state.ts';
 
 const noon = (day: number, hour = 12) => new Date(2027, 2, day, hour).getTime();
@@ -66,9 +68,9 @@ describe('what is saved of it', () => {
   const s = addResult(addResult(newState(1), 'say/Thursday', false, noon(1)), 'hear/ship-sheep', true, noon(1) + 1);
   it('comes back from a copy', () => { expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(openFile(exportState(s), noon(1))).toEqual(s); expect(isBlank(s)).toBe(false); });
   it('starts empty for progress saved before it existed, on the device and in a file', () => {
-    const { general: _, ...rest } = newState(5), old = { ...rest, v: 1, practices: [{ id: 'a', at: 5, phase: 'topic', about: [], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 }] };
-    const now = parseState(old); expect(parseState({ ...now, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, now.practices.length]).toEqual([3, [], 1]); expect(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old })).practices).toHaveLength(1);
-    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 4 })).toThrow(NewerVersionError);
+    const old = JSON.parse(GOLDEN[1]!); old.practices.length = 1;
+    const now = parseState(old); expect(parseState({ ...old, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, of(now).practices.length]).toEqual([5, [], 1]); expect(of(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old }))).practices).toHaveLength(1);
+    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 6 })).toThrow(NewerVersionError);
   });
   const hostile: [string, (g: any[], s: any) => void][] = [
     ['no list', (_, x) => { delete x.general; }], ['not a list', (_, x) => { x.general = { length: 1 }; }], ['too many', (g, x) => { x.general = Array.from({ length: MAX_GENERAL + 1 }, (_, i) => ({ ...g[0], id: `say/w${i}` })); }], ['the same twice', g => { g.push(g[0]); }],
@@ -77,7 +79,10 @@ describe('what is saved of it', () => {
     ['more mistakes than tries', g => { g[0].missed = 9; }], ['no try', g => { g[0].times = 0; g[0].missed = 0; }], ['a day without a step', g => { g[0].step = 0; }], ['a step without a day', g => { g[0].due = 0; }], ['a day far away', g => { g[0].due = g[0].at + 30 * 86400e3; }], ['nothing', g => { g[0] = null; }],
   ];
   it.each(hostile)('is refused with %s', (_, change) => { const x = JSON.parse(JSON.stringify(s)); change(x.general, x); expect(() => parseState(x)).toThrow(StateError); expect(() => openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: x }))).toThrow(StateError); });
-  it('drops unknown fields', () => { const x = JSON.parse(JSON.stringify(s)); x.general[0].html = '<b>'; expect(parseState(x)).toEqual(s); });
+  it('refuses an unknown field as newer, instead of deleting it from every copy, and drops one up to version 4', () => {
+    const x = JSON.parse(JSON.stringify(s)); x.general[0].hint = 'x'; expect(() => parseState(x)).toThrow(NewerVersionError);
+    const old = JSON.parse(GOLDEN[4]!), was = parseState(old); old.general[0].hint = 'x'; expect(parseState(old)).toEqual(was);
+  });
   const part = (x: State) => x.general;
   it('merges thing by thing: the last try counts, in any order and however often', () => {
     const a = addResult(s, 'say/Thursday', true, noon(2)), b = addResult(addResult(s, 'say/Thursday', false, noon(4)), 'phrase/ask-why', true, noon(3)), c = addResult(newState(1), 'sentence/tea-not-coffee', false, noon(5));
@@ -95,6 +100,7 @@ describe('the content of the general practice', () => {
   const wrong: [string, (g: any) => void, RegExp][] = [
     ['two words that differ in more', g => { g.sounds[0].pairs[0] = ['ship', 'seat']; }, /differ in more than one sound/], ['an unknown word', g => { g.sounds[0].pairs[0][1] = 'sheap'; }, /not among the words/], ['an unused word', g => { g.words.zoo = { sounds: 'z uː' }; }, /used nowhere/], ['a wrong sound', g => { g.words.ship.sounds = 'sh ɪ p'; }, /unknown sound/],
     ['no stress', g => { g.words.Thursday.sounds = 'θ ɜː z d eɪ'; }, /needs one ˈ/], ['a pair without a common voice', g => { g.words.ship.without = ['emma', 'isabella']; g.words.sheep.without = ['lewis', 'fable']; }, /two voices/], ['open marks', g => { g.sentences[0].items[0].marked = 'Where [is it?'; }, /marks/], ['no main stress', g => { g.sentences[0].items[0].marked = '[Where] is it?'; }, /main stress/],
+    ['a harder phrase before an easier one', g => { g.phrases[0].items[0].ways.reverse(); }, /the easiest must come first/],
     ['an id used twice', g => { g.phrases[1].items[0].id = g.phrases[0].items[0].id; }, /already used/], ['an id that is a path', g => { g.phrases[0].items[0].id = '../x'; }, /needs an id/], ['one way only', g => { g.phrases[0].items[0].ways.length = 1; }, /needs 2 to 3/], ['a wrong level', g => { g.phrases[0].items[0].ways[0].level = 'C1'; }, /B1 or B2/], ['markup', g => { g.phrases[0].items[0].task = '<b>x</b>'; }, /symbols/], ['another field', g => { g.author = 'x'; }, /unknown field/],
   ];
   it.each(wrong)('is refused with %s', (_, change, says) => { const g = file(); change(g); expect(checkGeneral(g).join('\n')).toMatch(says); });

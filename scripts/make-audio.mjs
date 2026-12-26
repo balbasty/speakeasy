@@ -1,6 +1,6 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
-//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
+//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { linesOf } from './exam-lines.mjs';
+import { linesOf } from '../src/app/lib/types.ts';
 import { spokenClips } from './general-clips.ts';
 
 const { values: args } = parseArgs({

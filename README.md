@@ -1,8 +1,8 @@
 # Speakeasy
 
-A free, unofficial web app for practising the tasks of an official English speaking exam: Trinity GESE Grade 7 (B2). [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
+A free, unofficial web app for practising the tasks of official English speaking exams: Trinity GESE Grade 5 (B1) and Grade 7 (B2) for now. The learner chooses one. [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
 
-It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved. Progress stays in the browser.
+It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved, also when the optional check of sounds is on. Progress stays in the browser.
 
 | Page | Address | Source |
 |---|---|---|
@@ -33,14 +33,16 @@ npm run test:examiner   # tries dist/ with the real models and synthetic speech;
 npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
 npm run test:check -- --dist dist --models <folder>   # the check trial with the real model, in Chromium. Add --browser webkit under xvfb-run for WebKit
+npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with the real model. WebKit as above. Only for a build that has it: SOUND_CHECK=on npm run build
 ```
 
-`npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
+`npm run dev` works without content. `npm run build` does not: it stops if the content of an exam or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
 
 ## Content
 
-- `content/gese-7.json` is the exam. `scripts/check-exam.ts` checks its format.
-- `public/audio/gese-7/<line id>.mp3` is the sound of each line the examiner says.
+- `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
+- `content/<exam>.json` is the content of an exam: `gese-7` and `gese-5`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
+- `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 
