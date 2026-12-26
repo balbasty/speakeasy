@@ -88,6 +88,7 @@ describe('what older versions saved', () => {
   });
   it('a device where nothing was done does not decide the exam for others, not even with a date left behind by a deletion', () => {
     const empty = parseState(new4(5)); expect(empty.exams).toEqual({}); expect(empty.exam).toBe(null); expect(parseState(erase4({ ...parse4(JSON.parse(GOLDEN[4]!)), prefsAt: 7 })).exams).toEqual({});
+    const old = erase4(parse4(JSON.parse(GOLDEN[4]!))); expect(parseState({ ...old, prefsAt: old.resetAt + 1 })).toMatchObject({ exams: {}, exam: null }); // the clock could go on by a moment between the two
     const chosen = { ...newState(1), exam: 'ielts-life-b1', examAt: 9 }; for (const m of [mergeStates(empty, chosen), mergeStates(chosen, empty), mergeStates(now(4), chosen), mergeStates(chosen, now(4))]) expect(m.exam).toBe('ielts-life-b1');
     for (const m of [mergeStates(newState(), now(4)), mergeStates(now(4), newState())]) expect(m.exam).toBe('gese-7');
     expect(parseState({ ...new4(5), prefsAt: 7 }).exams[G7]).toMatchObject({ examDate: null, dateAt: 7 }); // a date that somebody took away

@@ -134,10 +134,10 @@ const migrations: Record<number, (old: Obj) => Obj> = {
   3: old => ({ ...old, v: 4, tries: noTries() }), // before the check of “Say … again.”
   4: old => { // when Grade 7 was the only exam
     const { practices, topic, prefsAt, settings } = old, { examDate } = obj(settings, 'settings'), was = readPrep({ practices, topic, examDate, dateAt: prefsAt }, 'gese-7', false), resetAt = num(old.resetAt, 'resetAt', 0, MARK_MAX);
-    // “Delete everything” used to leave the date of the exam date behind. A deletion now covers it, so an app that was emptied is as empty as a new one.
+    // “Delete everything” used to leave the date of the exam date behind, sometimes a moment later than its own. A deletion now covers it, so an app that was emptied is as empty as a new one.
     // Somebody who agreed to “Delete it here too” kept their date by mistake. It is from before the deletion, and nothing has been done here since.
     const left = isBare({ ...was, examDate: null, dateAt: 0 }) && Array.isArray(old.general) && !old.general.length && was.dateAt < resetAt;
-    const prep = (was.examDate === null && was.dateAt <= resetAt) || left ? { ...was, examDate: null, dateAt: 0 } : was, exams = inOrder([['gese-7', prep]]);
+    const prep = (was.examDate === null && was.dateAt <= (resetAt && resetAt + 1000)) || left ? { ...was, examDate: null, dateAt: 0 } : was, exams = inOrder([['gese-7', prep]]);
     // Where nothing was done for the exam, nothing says that it is the right one. That must not decide for another device.
     return { ...old, v: 5, exam: Object.keys(exams).length ? 'gese-7' : null, examAt: 0, exams };
   },
