@@ -1,16 +1,14 @@
 import { phraseWith } from '../../sounds/words.ts';
-import { TRUSTED, trustedIn } from '../../check/sounds.ts';
+import { limitedIn, TRUSTED, trustedIn } from '../../check/sounds.ts';
 import { advice, difficulty } from '../../sounds/difficulty.ts';
 import { triesOf, type Tried, type Tries } from '../lib/tries.ts';
 
-/** Never named as a sound that may need practice, until there are recordings of real learners: see docs/PLAN.md. */
-export const CAREFUL: readonly string[] = ['short-i'];
-const PLACE: Record<string, string> = { 'h-start': 'H at the start, as in house', 'no-h': 'Words that start without an h, such as orange', 'ed-t': 'The ending -ed said t, as in worked', 'ed-d': 'The ending -ed said d, as in played', 's-end': 'The s at the end, as in cats' };
+const PLACE: Record<string, string> = { 'h-start': 'H at the start, as in house', 'no-h': 'Words that start without an h, such as orange', 's-end': 'The s at the end, as in cats' };
 const named = (id: string, name: string) => PLACE[id] ?? name[0]!.toUpperCase() + name.slice(1);
 
 export type Verdict = 'again' | 'fine' | 'unclear';
 /** What to do with one word. “fine” only means that nothing stood out: the evidence for a mistake has to be strong before a word is named. */
-export const verdictOf = (t: Tried): Verdict => (!t.clear ? 'unclear' : t.margin <= (trustedIn(t.word)?.strong ?? -Infinity) ? 'again' : 'fine');
+export const verdictOf = (t: Tried): Verdict => (!t.clear ? 'unclear' : t.margin <= (limitedIn(t.word)?.strong ?? -Infinity) ? 'again' : 'fine');
 
 const LONGER = ['ᵻ d', 'ɪ d', 'ə d', 'ɛ d', 'ɪ t', 'ə t', 'ɛ t', 'ᵻ t'];
 /** What the model heard in place of the right sound, in words. The first that fits is taken; without a list of sounds, it always fits. */
@@ -22,7 +20,7 @@ const NEARER: Record<string, [text: string, sounds?: string[]][]> = {
 };
 /** “It sounded nearer to …”. `way`: the spelling with the mistake that fitted best. */
 export function nearerTo(word: string, way: string | undefined): string {
-  const s = trustedIn(word)!;
+  const s = limitedIn(word)!;
   return NEARER[s.id]!.find(([, sounds]) => !sounds || (way !== undefined && phraseWith(s, word, sounds).includes(way)))![0];
 }
 
@@ -32,7 +30,7 @@ export function nearerTo(word: string, way: string | undefined): string {
  */
 export function remarkOn(saved: Tries, now: readonly Tried[]): string | null {
   const practised = new Set(now.flatMap(t => (t.clear ? [trustedIn(t.word)?.id] : [])));
-  const [first] = TRUSTED.filter(s => practised.has(s.id) && !CAREFUL.includes(s.id) && advice(s.phrase, triesOf(saved, s.id)) === 'practise')
+  const [first] = TRUSTED.filter(s => practised.has(s.id) && advice(s.phrase, triesOf(saved, s.id)) === 'practise')
     .sort((a, b) => difficulty(b.phrase, triesOf(saved, b.id)) - difficulty(a.phrase, triesOf(saved, a.id)));
   return first ? `${named(first.id, first.name)}: this sound may need practice.` : null;
 }

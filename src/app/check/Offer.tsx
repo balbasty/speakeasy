@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { Icon, Message } from '../ui/bits.tsx';
-import { choice, choose, possible, useChoice } from './choice.ts';
+import { trustedIn } from '../../check/sounds.ts';
+import { Rough, RoughNote, roughOf } from './Rough.tsx';
+import { choice, choose, MOST_STOPS, possible, useChoice } from './choice.ts';
 
 type Model = typeof import('./model.ts');
 const inMB = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
@@ -8,8 +10,16 @@ const inMB = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 /** Before a round that the check could judge: finds out whether its files are still here. */
 export function useFiles(): void { useEffect(() => { if (possible() && choice().on) void import('./model.ts').then(m => m.look(), () => {}); }, []); }
 
+/** Says once that the app has switched the check off by itself, on the first page of the general practice that is opened after that. */
+export function SwitchedOff() {
+  const { on, stops, told } = useChoice();
+  if (on || told || stops < MOST_STOPS) return null;
+  return <section class="card"><p class="msg" role="status"><Icon name="info" size={20} /> <span>Your browser closed the app twice while it was checking your words, so we have switched the check off. This device may not have enough memory for it. You can switch it on again in <a href="#/settings">Settings</a>.</span></p>
+    <p class="row"><button type="button" class="btn" onClick={() => choose({ told: true })}>OK</button></p></section>;
+}
+
 /** Offers the check once, where it would help. Whoever says no is not asked again, and nothing is downloaded before a tap. */
-export function Offer() {
+export function Offer({ words }: { /** What was or will be said here, to name the experimental sounds. */ words: readonly string[] }) {
   const { on, no } = useChoice(), [was] = useState(on), [m, setModel] = useState<Model | null>(null), [missing, setMissing] = useState<number | null>(null), [, tick] = useState({});
   const ask = possible() && !on && !no;
   useEffect(() => {
@@ -23,6 +33,7 @@ export function Offer() {
   const doing = m.progress(), bytes = doing && 'bytes' in doing ? doing.bytes : null;
   return <section class="card offer"><h2>Let the app check your words</h2>
     <p>You do not have to judge yourself. After a round, a model on this device can show you which words are worth another go.</p>
+    {roughOf(words).length > 0 && <p><Rough /> <RoughNote words={words} mixed={words.some(w => trustedIn(w))} /></p>}
     {bytes !== null ? <><p>Downloading: {inMB(bytes)} of {inMB(m.SIZE)}. You can go on practising, but keep the app open.</p><progress value={bytes} max={m.SIZE} aria-label="Downloading the model" /><p class="row"><button type="button" class="btn" onClick={m.stopGetting}>Stop</button></p></>
       : <>{missing > 0 && <p class="soft">It needs {inMB(m.SIZE)} on this device. Use Wi-Fi.</p>}
         <p class="row"><button type="button" class="btn" onClick={() => (missing ? void m.get() : choose({ on: true, got: true, stops: 0 }))}>Turn on the check{missing > 0 && ` (${inMB(missing)})`}</button><button type="button" class="btn quiet" onClick={() => choose({ no: true })}>No, thanks</button></p>

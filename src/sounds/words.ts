@@ -16,8 +16,10 @@ export interface Sound {
   /** How the model hears it in a word said alone, and in a word inside a phrase. Null: too often wrong, so for listening only. */
   alone: Ear | null;
   phrase: Ear | null;
-  /** At this margin or below, the evidence for the mistake is so strong that the word may be named: of 100 good ones, fewer than 5 land there. Null: no such limit was found. */
+  /** At this margin or below, the evidence for the mistake is so strong that the word may be named: hardly any good ones landed there. See docs/PLAN.md. Null: no such limit was found, so the app does not check it. */
   strong: number | null;
+  /** The model misses many mistakes here, or too few British people were measured. The app then calls whatever it says experimental, and nothing follows from it. */
+  experimental?: true;
   /** Word → its sounds, with “_” before the one that is checked. */
   words: Record<string, string>;
   /** Words that the model often mishears: for listening only. */

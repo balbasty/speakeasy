@@ -1,12 +1,12 @@
 /** The check after a round: one worker for all recordings, then it ends and gives its memory back. Loaded only when it is needed. */
 import { alone, Busy, canLock } from '../../check/alone.ts';
 import { MOST_SAMPLES } from '../../check/protocol.ts';
-import { soundsFor, trustedIn } from '../../check/sounds.ts';
+import { limitedIn, soundsFor } from '../../check/sounds.ts';
 import { Checker, Refused } from '../../check/start.ts';
 import { quietly } from '../../results.ts';
 import { trim } from '../../audio.ts';
 import { tried, type Tried } from '../lib/tries.ts';
-import { choice, choose, MOST_STOPS, setBusy, wasBusy } from './choice.ts';
+import { choose, countStop, setBusy } from './choice.ts';
 import { load, mend, missing } from './model.ts';
 import { hasHiss, NEEDS_HISS, samples } from './sound.ts';
 
@@ -26,12 +26,7 @@ export async function checkRound(items: readonly Held[], signal: AbortSignal, on
   try {
     if (!canLock()) return { is: 'failed' };
     return await alone(async () => {
-      if (wasBusy()) { // the last check never ended
-        setBusy(false);
-        const stops = choice().stops + 1;
-        choose(stops >= MOST_STOPS ? { on: false, no: true, stops } : { stops });
-        if (stops >= MOST_STOPS) return { is: 'off' } as const;
-      }
+      if (countStop()) { choose({ told: true }); return { is: 'off' } as const; }
       if (await missing()) { choose({ on: false }); return { is: 'gone' } as const; }
       signal.throwIfAborted();
       addEventListener('pagehide', stop);
@@ -49,7 +44,7 @@ export async function checkRound(items: readonly Held[], signal: AbortSignal, on
           const { word, blob, at } = held; let one: Checked = { held, tried: tried(word, at, 0, false) };
           signal.throwIfAborted();
           const whole = trim(await samples(blob)), audio = whole?.slice(0, MOST_SAMPLES);
-          if (audio && (hasHiss(audio) || !NEEDS_HISS.includes(trustedIn(word)!.id))) {
+          if (audio && (hasHiss(audio) || !NEEDS_HISS.includes(limitedIn(word)!.id))) {
             const sounds = soundsFor(word);
             try { const a = await checker.run(audio, sounds, WORD); one = { held, tried: tried(word, at, a.margin, a.heard !== null), way: a.margin < 0 ? sounds[1][a.way] : undefined }; } catch (e) { if (!(e instanceof Refused)) throw e; }
           }
@@ -62,7 +57,10 @@ export async function checkRound(items: readonly Held[], signal: AbortSignal, on
     });
   } catch (e) {
     if (signal.aborted) return { is: 'stopped' };
-    if (reading && !(e instanceof Busy)) await quietly(mend)?.catch(() => {});
+    if (reading && !(e instanceof Busy)) {
+      await quietly(mend)?.catch(() => {});
+      if (await missing()) { choose({ on: false }); return { is: 'gone' }; }
+    }
     return { is: 'failed' };
   } finally { signal.removeEventListener('abort', stop); }
 }

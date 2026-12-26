@@ -1,4 +1,4 @@
-import { KINDS, LAST, LONGEST_WAIT, STEPS, after, type Memory } from '../general/schedule.ts';
+import { KINDS, LAST, LONGEST_WAIT, STEPS, after, judged, practised, type Memory } from '../general/schedule.ts';
 import { MARGIN } from '../../check/protocol.ts';
 import { TRUSTED, trustedIn } from '../../check/sounds.ts';
 import { MOST_TRIES, addTries, joinTries, noTries, triesUpTo, type Tried, type Tries, type TriedList } from './tries.ts';
@@ -187,11 +187,14 @@ export const addPractice = (s: State, p: Practice): State => ({ ...s, practices:
 export const addResult = (s: State, id: string, good: boolean, now = Date.now()): State => ({ ...s, general: joinGeneral(s.general.filter(m => m.id !== id), [after(s.general.find(m => m.id === id), id, good, now)]) });
 /** Notes down what the check heard in one round. */
 export const addTried = (s: State, more: readonly Tried[], now = Date.now()): State => ({ ...s, tries: addTries(s.tries, more, now + AHEAD) });
-/** Notes down one round of the check: the numbers, and what comes back. A word that was not heard well stays as it was. */
+const change = (s: State, id: string, to: (m: Memory | undefined) => Memory): State => ({ ...s, general: joinGeneral(s.general.filter(m => m.id !== id), [to(s.general.find(m => m.id === id))]) });
+/** Counts one try whose result only the check can give, or nobody. */
+export const addPractised = (s: State, id: string, now = Date.now()): State => change(s, id, m => practised(m, id, now));
+/** Notes down one round of the check: the numbers, and what comes back. The tries were counted before. A word that was not heard well stays as it was. */
 export const addChecked = (s: State, more: readonly { tried: Tried; id: string; again: boolean }[], now = Date.now()): State =>
-  more.reduce((to, { tried, id, again }) => (tried.clear ? addResult(to, id, !again, now) : to), addTried(s, more.map(m => m.tried), now));
-/** Forgets what the check heard, and keeps the date, so that an old copy cannot bring it back. */
-export const forgetTries = (s: State): State => ({ ...s, tries: { forgotAt: Math.max(later(s.tries.forgotAt), ...s.tries.lists.flatMap(l => l.tries.map(t => t.at))), lists: [] } });
+  more.reduce((to, { tried, id, again }) => (tried.clear ? change(to, id, m => judged(m ?? practised(m, id, now), again, now)) : to), addTried(s, more.map(m => m.tried), now));
+/** Forgets what the check heard, and keeps the date, so that an old copy cannot bring it back. A day ahead at most: with a date years away, by a wrong clock, nothing new would ever be kept. */
+export const forgetTries = (s: State, now = Date.now()): State => ({ ...s, tries: { forgotAt: Math.min(now + 86400e3, Math.max(later(s.tries.forgotAt), ...s.tries.lists.flatMap(l => l.tries.map(t => t.at)))), lists: [] } });
 /** Notes down the checklist of one practice. */
 export const mark = (s: State, id: string, ticked: string[], missed: string[]): State => ({ ...s, practices: s.practices.map(p => (p.id === id ? { ...p, ticked, missed, markedAt: Math.max(Date.now(), p.markedAt + 1) } : p)) });
 
