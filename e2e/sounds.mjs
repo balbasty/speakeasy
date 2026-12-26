@@ -28,10 +28,11 @@ const { step, hostile, renderers, finish } = both(place, {
     /** One round of “Say the words”. `say`: how many of “Say … again.” are recorded. */
     async round(topic = 'ch-sh', say = 7, last) {
       await p.at('#/practise'); await p.at(`#/practise/sounds${topic && `/${topic}`}`); await p.tap('Say the words'); let said = 0;
-      for (let n = 1; n <= 10; n++) {
-        await p.says(`${n} of 10`);
+      const all = Number(await p.until('the first exercise', "/1 of (\\d+)/.exec(document.body.innerText)?.[1]")); // two topics have only 8 phrases
+      for (let n = 1; n <= all; n++) {
+        await p.says(`${n} of ${all}`);
         if (said < say && await p.js("!!document.querySelector('h1.word b')")) { said++; await p.js('window.spoken = false'); await p.tap('Record'); await p.until('the end of the clip', 'window.spoken === true', 20e3); await wait(250); await p.tap('Stop'); } else { await p.tap('Without recording'); await p.tap('I have said it'); }
-        if (n === 10) await last?.();
+        if (n === all) await last?.();
         await p.tap('Next');
       }
       await p.says('End of the round');
@@ -98,7 +99,12 @@ try {
   await step('not heard well: these count as practised', async p => {
     hostile(answers(0).replace('heard: 0', 'heard: null')); await p.ready(); await p.round('ch-sh', 3); assert.match(await p.over(), /We could not hear these well/); assert.equal(await p.counted('not heard'), 10); await p.shot('after-unclear');
   });
-  await step('a topic that cannot be checked says so', async p => { await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}th-s`); await p.says('The app cannot check this sound.'); await p.shot('cannot'); await p.round('th-s', 2); await p.gone('Your words'); assert.deepEqual(await p.tries(), []); });
+  await step('a topic that cannot be checked says so', async p => { await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}j`); await p.says('The app cannot check this sound.'); await p.shot('cannot'); await p.round('j', 2); await p.gone('Your words'); assert.deepEqual(await p.tries(), []); });
+  await step('the real model with our own clips of the experimental sounds', async p => {
+    await p.ready(); let odd = 0, all = 0;
+    for (const topic of ['a-u', 'a-e', 'oh-aw', 'th-s', 'th-voiced']) { await p.at('#/practise'); await p.at(`${SOUNDS}${topic}`); await p.says('Experimental'); await p.says('Trust your ear more than this.'); await p.round(topic, 10); const says = await p.over(); all += 8; odd += (says.match(/nearer to/g) ?? []).length; console.log(`   ${topic}: ${JSON.stringify(says.slice(90, 500))}`); assert.match(says, /Nothing stood out/); await p.gone('Your words'); }
+    assert.ok(odd <= all / 10, `${odd} of our own clips were named`); assert.deepEqual(await p.tries(), []); assert.ok((await p.known()).every(m => !m.missed && !m.step)); await p.shot('rough-real');
+  });
   await step('experimental sounds have their own group, and change nothing by themselves', async p => {
     hostile(answers(-9)); await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}u-oo`); await p.says('Experimental'); await p.says('The model often gets this sound wrong. Trust your ear more than this.'); await p.shot('rough-topic');
     await p.round('u-oo', 3); let says = await p.over(); console.log(`   ${JSON.stringify(says)}`); assert.match(says, /The model heard something nearer to long oo, as in food\./); assert.doesNotMatch(says, /Your words|Worth another go|may need|\d|%/); await p.gone('What was hard'); await p.gone('These come back tomorrow');
@@ -116,7 +122,7 @@ try {
     const says = await p.text(); console.log(`   ${JSON.stringify(says.slice(0, 600))}`); assert.match(says, /Worth another go/); assert.match(says, /What was hard/); assert.equal((await p.tries()).length, await p.js("document.querySelectorAll('.after:not(.rough) .again li').length")); assert.ok((await p.js("JSON.parse(localStorage.getItem('speakeasy:state')).general")).length >= 9); await p.shot('after-mix'); assert.ok(await p.out());
   });
   await step('one offer, where it helps, and never again after no', async p => {
-    const ask = 'Let the app check your words'; await p.start(); await p.pretend(); await p.at(`${SOUNDS}a-u`); await wait(1500); await p.gone(ask); await p.at(`${SOUNDS}i-ee`); await p.says(ask); await p.says('Turn on the check (332 MB)'); await p.shot('offer', '.offer'); assert.deepEqual([parts(), engines()], [[], []]);
+    const ask = 'Let the app check your words'; await p.start(); await p.pretend(); await p.at(`${SOUNDS}j`); await wait(1500); await p.gone(ask); await p.at(`${SOUNDS}i-ee`); await p.says(ask); await p.says('Turn on the check (332 MB)'); await p.shot('offer', '.offer'); assert.deepEqual([parts(), engines()], [[], []]);
     await p.round('h', 0); await p.says(ask); await p.shot('offer-end'); assert.ok(await p.out()); assert.deepEqual([parts(), engines()], [[], []]);
     await p.tap('Turn on the check (332 MB)'); await p.says('Downloading:'); await p.shot('offer-busy', '.offer'); await p.says('The check is on. It starts with your next round.', 180e3); await p.at('#/practise'); await p.at(`${SOUNDS}i-ee`); await p.says('the app shows which words are worth another go'); await p.gone(ask);
     await p.js(`localStorage.removeItem('${CHOICE}')`); await p.go('?z#/settings'); await p.at(`${SOUNDS}i-ee`); await p.says(ask); await p.tap('No, thanks'); await p.gone(ask); await p.at('#/practise'); await p.at(`${SOUNDS}h`); await wait(1500); await p.gone(ask); await p.go(`?y${SOUNDS}ch-sh`); await wait(1500); await p.gone(ask); assert.equal((await p.choice()).no, true);
