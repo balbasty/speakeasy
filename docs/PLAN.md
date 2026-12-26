@@ -66,7 +66,8 @@ Two parts only: there is **no interactive part** (A, B, E). The greeting and the
 **The form (A):** Trinity's own or a home-made one, handed to the examiner when the exam is face to face. Someone else may write it, because writing is not marked,
 but the ideas must be the candidate's. No points such as "Introduction". No script: reciting lowers the mark. Without a form, the topic part does not take place, and without a prepared topic the whole exam is failed (also C).
 The topic must not come from the subject areas below. Another Trinity lesson advises against "my family", "my best friend" and "my pet"
-([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A).
+([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A), but
+see below for the test for visas.
 
 **Subject areas (A):** festivals; means of transport; special occasions, such as birthday celebrations; entertainment, such as cinema, television and clubs; music;
 recent personal experiences.
@@ -112,7 +113,15 @@ Trinity may change how the marks are added up (E, results), so the app must not 
 **Not verified:** how the examiner sees the form in a video call; whether pictures or objects may be taken into the exam room of a visa centre (personal items may not, so nobody should count on it); whether a retake there has a
 waiting time; whether examiners remind a candidate who has not asked a question; how strictly that question counts in the mark (it is a requirement, but no
 document gives a penalty); what happens with a form of fewer than five points. Trinity's help desk site could not be opened from here. No sample video was watched.
+The examiner's questions are about what is in a point: for a favourite city, how many times the candidate has been there ([source](https://www.trinitycollege.com/resource?id=9613)).
 One conflict: the page on preparing says that a candidate without a form cannot take the test, while the page "on the day" names only the ID.
+
+**So the app must:**
+
+- show `advice` before the topic.
+- keep “Is there anything you'd like to ask me?” (`topic-question`) for a learner who has asked nothing near the end of the topic, and even then not every time. Without it, the
+  part ends and the review says that the question was missing. The conversation has no such line, and the review says the same there.
+- use a line of `clarify` at most once in a conversation, not in every one, and only after an answer of some length. The learner explains, and then the normal follow-ups go on.
 
 **What differs from Grade 7:**
 
@@ -301,11 +310,13 @@ type FunctionId5 = 'future' | 'prefer' | 'recent' | 'reason' | 'duration' | 'qua
 type AreaId5 = 'festivals' | 'transport' | 'occasions' | 'entertainment' | 'songs' | 'experiences';
 interface Exam5 {                                         // id 'gese-5', level 'B1', two parts in `mock`, 5 points for each idea
   topic: {                                                // as above, and:
+    advice: string[];                                     // read before the topic: what the examiner asks, the learner's question, no pictures
     openers: Line[];                                      // 5: the examiner picks a point of the form, which the app must show
     answers: { about: string; line: Line }[];             // replies to the question that the learner must ask; `about` as in a task
   };
   // no `interactive`
-  conversation: { areas: { intro: Line }[] };             // as above, and `intro` names the subject: "Let's talk about music."
+  conversation: { areas: { intro: Line }[];               // as above, and `intro` names the subject: "Let's talk about music."
+    clarify: Line[] };                                    // the examiner did not understand; suits any answer of a sentence or more
 }
 ```
 

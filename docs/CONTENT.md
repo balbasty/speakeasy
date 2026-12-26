@@ -9,8 +9,8 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - `mock`: the parts of the full mock exam, in order, with their minutes, the ids of the lines that lead into them, and exercises for the
   checklist items. An `item` has the same words as in the checklist. `npm run validate` checks both.
 - GESE Grade 5 has no `interactive` part. It has more lines for the topic, because the examiner leads it: `openers` pick one of the five
-  points on the form (the app shows which, because the line cannot say it), in the order of the list. `answers` reply to the question
-  that the learner must ask. In the conversation, `intro` names the subject and comes after the linking line.
+  points on the form (the app shows which, because the line cannot say it), in the order of the list. `advice` is for the learner to read before the topic. `answers` reply to the question
+  that the learner must ask. In the conversation, `intro` names the subject and comes after the linking line, and `clarify` asks what an answer meant. It fits any answer of a sentence or more, but not “no” or “I don't know”.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
   or a comment.
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.
@@ -70,7 +70,7 @@ After any change, listen to the new files and run `npm run validate`. Then let a
 node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 ```
 
-For Grade 5 two models listened to all 231 files (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
+For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
 full stop or question mark in `spoken` cures that and does not change the melody, because this voice falls in questions too. Six questions got other words. What
 is still not heard as written is only spelling, numbers, words that sound the same (one, won) and small endings (love, loved). No person has listened yet.
