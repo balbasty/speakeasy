@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { args, faint, judge, last } from './quiet.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const content = JSON.parse(readFileSync(new URL('../content/general.json', import.meta.url), 'utf8')), KEY = 'speakeasy:state', DAY = 86400e3;
@@ -118,6 +119,12 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
     assert.equal(await page.evaluate(() => window.mics.length + window.contexts.length), 0, 'the microphone was never asked for');
     // Leaving in the middle loses nothing.
     await tap('Another round'); await page.locator('.pair button').first().click(); await tap('Next'); await p.says('Which word do you hear?'); await tap('Leave'); await p.says('Short i and long ee'); assert.equal(Object.values(await known(p)).reduce((n, m) => n + m.times, 0), 11); await p.context.close();
+  });
+
+  await step(`${size}: a faint microphone`, async () => {
+    const p = await enter(), { page, tap, one } = p; await p.context.addInitScript(faint, args); await p.at('practise/sounds/th-s'); await tap('Say the words'); await one('Record').waitFor(); await page.waitForFunction(() => window.quiet.played === 1);
+    await tap('Record'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(3000); await tap('Stop'); await one('Close enough').waitFor(); await page.waitForFunction(() => window.quiet.played >= 3, null, { timeout: 15000 });
+    judge(await page.evaluate(last)); await p.context.close();
   });
 
   await step(`${size}: say words, with a microphone`, async () => {

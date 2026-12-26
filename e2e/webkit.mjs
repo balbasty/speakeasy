@@ -6,6 +6,7 @@ import { execFileSync, spawn } from 'node:child_process';
 import { join } from 'node:path';
 import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
+import { args, faint, judge, last } from './quiet.mjs';
 import { option, root, serve } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
@@ -81,6 +82,11 @@ try {
     asked.length = 0; await p.go('trial-chat'); await p.tap('Load Gemma 4 E2B while it downloads');
     const says = await p.until('a reason', "document.querySelector('li[data-chat=e2b] [role=alert]')?.textContent"), files = asked.filter(a => /litertlm/.test(a)); console.log(`   ${says} (${files.join(' ')})`);
     assert.match(says, /No GPU adapter found/); assert.ok(files.some(f => f.endsWith('.js')) && files.some(f => f.endsWith('.wasm')));
+  });
+  await step('a faint microphone', async p => {
+    await p.go('#/practise/sounds/th-s'); await p.until('the page', "[...document.querySelectorAll('button')].some(b => b.textContent.trim() === 'Say the words')"); await p.js(`(${faint})(arguments[0])`, args);
+    await p.click('Say the words'); await p.until('the example', 'window.quiet.played === 1', 20e3); await p.click('Record'); await p.until('the recording', "document.querySelector('meter') !== null", 20e3); await wait(3000); await p.click('Stop');
+    await p.until('both sounds', 'window.quiet.played >= 3', 30e3); judge(await p.js(`return ${last}`));
   });
   // No microphone here. This shows that the parts follow each other and the examiner speaks without a tap at each change.
   await step('a mock exam without recording', async p => {

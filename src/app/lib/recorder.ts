@@ -1,12 +1,13 @@
 import { RATE } from '../../audio.ts';
 import { MicError } from '../../recorder.ts';
+import { even, speechLevel } from './loudness.ts';
 import { Downsampler, wavBlob } from './pcm.ts';
 
-/** One finished recording. It exists in memory only. `cut` says why it ended when nobody pressed Stop. */
+/** One finished recording, as loud as the examiner. It exists in memory only. `silent` goes by the sound as it came in. `cut` says why it ended when nobody pressed Stop. */
 export interface Take { blob: Blob; secs: number; silent: boolean; cut?: 'hidden' | 'limit' | 'mic' }
 export interface Recording { stop(): void; done: Promise<Take | null> }
 
-const QUIET = 0.008; // a peak below this is an empty room, or a microphone that is off
+const QUIET = 0.008; // a peak below this is an empty room, a microphone that is off, or a quiet phone: then it is silent only if nothing in it is like speech
 
 /**
  * Records one turn of up to `most` seconds. The rules are those of src/recorder.ts: it must be called from a tap, and the
@@ -60,8 +61,12 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
       clearTimeout(timer);
       signal.removeEventListener('abort', drop); document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', drop);
       source.disconnect(); node.disconnect(); release();
-      if (keep) add(down.end());
-      finish(keep ? { blob: wavBlob(parts), secs: length / RATE, silent: peak < QUIET, ...(cut && { cut }) } : null);
+      if (keep) {
+        add(down.end());
+        const level = speechLevel(parts);
+        even(parts, level);
+        finish({ blob: wavBlob(parts), secs: length / RATE, silent: peak < QUIET && level === null, ...(cut && { cut }) });
+      } else finish(null);
       parts.length = 0;
     };
     const drop = () => end(false), hide = () => { if (document.hidden) end(true, 'hidden'); };
