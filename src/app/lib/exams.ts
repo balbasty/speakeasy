@@ -7,6 +7,8 @@ export const EXAMS: readonly Offered[] = [
 ];
 export const DEFAULT = EXAMS[0]!;
 export const offered = (id: ExamId): Offered => EXAMS.find(e => e.id === id) ?? DEFAULT;
+/** Which exam the screens are about: the chosen one, or the first while none is chosen. `null` if this version of the app does not have it. */
+export const inUse = (chosen: ExamId | null): ExamId | null => (chosen === null ? DEFAULT.id : EXAMS.some(e => e.id === chosen) ? chosen : null);
 /** The content of an exam, or null if it could not be loaded. */
 export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load().catch(() => null);
 

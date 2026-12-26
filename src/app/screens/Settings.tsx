@@ -6,12 +6,13 @@ import { spoken } from '../lib/next.ts';
 import { CheckSounds } from '../check/Sounds.tsx';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
-import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
+import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
 import { eraseEverywhere, eraseHere, loaded, useSync } from '../sync/index.ts';
 import { Sync } from '../sync/Sync.tsx';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
+import type { ExamId } from '../lib/types.ts';
 import { InstallSection } from '../ui/Install.tsx';
 import { Sample } from '../ui/Scenes.tsx';
 import { ExamDate } from './Home.tsx';
@@ -24,7 +25,7 @@ type Look = Settings['palette'] | Settings['theme'];
 function Swatches<T extends Look>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; palette: 'a' | 'b'; looks: ('dark' | 'light')[] }[]; onChange: (v: T) => void }) {
   return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample palette={o.palette} looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
 }
-export function SettingsPage() {
+export function SettingsPage({ id }: { id: ExamId | null }) {
   const { connected } = useSync(), { palette, theme, text, opening } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
   return (
     <>
@@ -35,11 +36,11 @@ export function SettingsPage() {
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} />
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
-      <section class="card"><h2>Exam date</h2><ExamDate /></section>
+      {id && <section class="card"><h2>Exam date</h2><ExamDate exam={id} /></section>}
       <CheckSounds synced={connected} />
       <Data />
       <Sync holds={holds} />
-      <OfflineSection />
+      <OfflineSection exam={id} />
       <InstallSection />
       <Version />
       <section class="card"><h2>Speech model trial</h2><p>A separate page that tests how well speech models in the browser hear English words. You do not need it to practise. If you choose a model there, it is downloaded from another site, Hugging Face.</p><p><a class="onward" href="./trial">Speech model trial</a></p></section>
@@ -50,11 +51,11 @@ export function SettingsPage() {
 }
 
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
-function OfflineSection() {
+function OfflineSection({ exam }: { exam: ExamId | null }) {
   const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined;
   return (
     <section class="card offline"><h2>Offline</h2>
-      {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
+      {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : exam === null ? <p>The app works without a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
         : s.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>Everything for the exam exercises is stored on this device. You can practise without a connection.</span></p>
         : s.state === 'busy' ? <><p>Storing the examiner’s voice: {s.have} of {s.total}</p><progress value={s.have} max={s.total} aria-label="Sounds stored" /></>
         : <><p>The app works without a connection. The examiner’s voice is not all stored yet: {s.have} of {s.total}. Without it, you read the words.</p><p class="row"><button type="button" class="btn" onClick={download}>Store all sounds</button></p></>}
@@ -71,7 +72,11 @@ function Version() {
     {u && <p class="row">{ready ? <button type="button" class="btn main" disabled={wanted || !saved} onClick={() => u.now()}>{wanted ? 'Updating…' : 'Update'}</button> : <button type="button" class="btn" disabled={asked && (check === 'checking' || check === 'loading')} onClick={() => void u.look(true)}>Check for updates</button>}</p>}</section>;
 }
 
-const holds = (s: State) => `${plural(s.practices.length, 'practice', 'practices')}, ${inWords(spoken(s.practices))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${s.tries.lists.length ? ', what the check of your sounds noted' : ''}${hasTopic(s.topic) ? ', and a topic' : ''}`;
+/** All of it, whatever the exam. */
+function holds(s: State): string {
+  const done = allPractices(s), topics = Object.values(s.exams).filter(e => hasTopic(e.topic)).length;
+  return `${plural(done.length, 'practice', 'practices')}, ${inWords(spoken(done))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${s.tries.lists.length ? ', what the check of your sounds noted' : ''}${topics ? `, and ${topics === 1 ? 'a topic' : `${topics} topics`}` : ''}`;
+}
 function Data() {
   const s = useStore(), empty = isBlank(s), [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null), [found, setFound] = useState<State | null>(null), [ask, setAsk] = useState(false), sync = useSync(), [all, setAll] = useState(false);
   const fail = (e: unknown) => setMsg({ bad: true, text: e instanceof StateError ? e.message : 'That file could not be read.' });

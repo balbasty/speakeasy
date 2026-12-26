@@ -36,8 +36,8 @@ describe('an exam with other parts', () => {
     expect(linesOf(e).some(l => l.id.startsWith('task-'))).toBe(false); expect(aboutNames(e, ['task-1', 'education', 'gone'])).toEqual(['Fake area education']); expect(aboutNames(fixture(), ['task-1'])).toEqual(['Fake situation 1']); expect(aboutNames(null, ['education'])).toEqual([]);
   });
   it('is never led to a part that it does not have', () => {
-    let s = changeTopic(newState(), 'Bees', []); expect(nextStep(s, e)).toBe('topic'); s = addPractice(s, done('topic', 5)); expect(nextStep(s, e)).toBe('conversation'); s = addPractice(s, done('conversation', 6)); expect(nextStep(s, e)).toBe('topic');
-    for (const at of [7, 8]) s = addPractice(s, done('interactive', at, ['Fake interactive check 1'])); expect(nextStep(s, e)).toBe('topic'); expect(oftenMissed(s, e)).toEqual([]); expect(oftenMissed(s, fixture())).toHaveLength(1);
+    let s = changeTopic(newState(), e.id, 'Bees', []); expect(nextStep(s, e)).toBe('topic'); s = addPractice(s, e.id, done('topic', 5)); expect(nextStep(s, e)).toBe('conversation'); s = addPractice(s, e.id, done('conversation', 6)); expect(nextStep(s, e)).toBe('topic');
+    for (const at of [7, 8]) s = addPractice(s, e.id, done('interactive', at, ['Fake interactive check 1'])); expect(nextStep(s, e)).toBe('topic'); expect(oftenMissed(s, e)).toEqual([]); expect(oftenMissed(s, { ...fixture(), id: e.id })).toHaveLength(1);
   });
 });
 

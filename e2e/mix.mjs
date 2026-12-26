@@ -29,7 +29,7 @@ export async function mixAt({ step, open, fits, size, viewport, phone }) {
     // Everything together, from the first place in the general practice.
     await p.at('practise'); const doors = page.locator('#g-general ~ .doors a'); assert.match(await doors.first().textContent(), /Mix of everything/); await fits(page, 'practise-mix', true); await doors.first().click(); await p.says('Mix of everything'); assert.equal(await page.locator('.up a').getAttribute('href'), '#/practise');
     assert.equal(await one('Speaking').getAttribute('aria-pressed'), 'true'); await fits(page, 'mix', true); await tap('Start'); const all = await go(10, 'Mix of everything'); assert.deepEqual([...new Set(all)].sort(), ['hear', 'phrase', 'say', 'sentence']); assert.equal(all.filter(k => k === 'sentence').length, 2);
-    const first = await saved(); assert.equal(first.length, 10); assert.equal((await p.state()).v, 4);
+    const first = await saved(); assert.equal(first.length, 10); assert.equal((await p.state()).v, 5);
     // The end names what was hard, and leads there.
     await page.getByRole('heading', { name: 'What was hard' }).waitFor(); assert.ok(await links.count() >= 4); for (const n of await links.allTextContents()) assert.ok(names.includes(n), n); await fits(page, 'mix-end', true); assert.deepEqual(await layoutFaults(page), []);
     await tap('Another round'); await go(10, 'Mix of everything'); const second = (await saved()).filter(id => !first.includes(id)); assert.equal(second.length, 10, 'other things than in the first round');

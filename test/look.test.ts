@@ -46,7 +46,7 @@ describe('the colours', () => {
   });
   it('are read from settings saved before there was a choice', () => {
     const old = structuredClone(newState(1)) as any; delete old.settings.palette; old.settings.theme = 'light';
-    expect(parseState(old).settings).toEqual({ examDate: null, palette: 'a', theme: 'light', text: 'normal', opening: 'short' });
+    expect(parseState(old).settings).toEqual({ palette: 'a', theme: 'light', text: 'normal', opening: 'short' });
     expect(parseState(changeSettings(newState(1), { palette: 'b' })).settings.palette).toBe('b');
     old.settings.palette = '<img>'; expect(parseState(old).settings.palette).toBe('a');
     for (const opening of ['short', 'full', 'off'] as const) expect(parseState(changeSettings(newState(1), { opening })).settings.opening).toBe(opening);

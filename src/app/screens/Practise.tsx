@@ -3,19 +3,20 @@ import { dueOf } from '../general/choose.ts';
 import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
 import { MIXED } from '../general/names.ts';
 import { PHASE } from '../lib/phases.ts';
+import { doneIn } from '../lib/next.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import type { Exam } from '../lib/types.ts';
+import type { Exam, ExamId } from '../lib/types.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { Missing } from './Home.tsx';
 import { MOCK } from './Mock.tsx';
+import { NoExam } from './NoExam.tsx';
 
 /** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
 interface Group { id: string; name: string; about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
 const groups = (s: State, exam: Exam | null): Group[] => [
   ...(exam ? [{ id: 'exam', name: 'Parts of the exam', about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase: p, minutes }, i) => {
-    const last = s.practices.findLast(x => x.phase === p);
+    const last = doneIn(s, exam.id, exam).findLast(x => x.phase === p);
     return { path: p, name: `${i + 1}. ${PHASE[p].name}`, text: PHASE[p].short, note: `Up to ${minutes} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
   }) }] : []),
   ...(exam ? [{ id: 'mock', name: 'The whole exam', about: 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: MOCK, text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `About ${exam.mock.minutes} minutes.`, art: <Spot part="mock" /> }] }] : []),
@@ -27,12 +28,12 @@ const groups = (s: State, exam: Exam | null): Group[] => [
   ] },
 ];
 
-export function Practise({ exam }: { exam: Exam | null }) {
+export function Practise({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
   const all = groups(useStore(), exam);
   return (
     <>
       <Title sub="Speak aloud, or listen and read.">Practise</Title>
-      {!exam && <Missing />}
+      {!exam && <NoExam exam={id} />}
       {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.name}</h2><p class="soft">{g.about}</p>
         <ul class="doors">{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p><p class="soft">{d.note}</p></div><Icon name="next" /></a></li>)}</ul></section>)}
       <p><a class="onward" href="#/exam">About the exam <Icon name="next" size={18} /></a></p>

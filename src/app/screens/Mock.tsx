@@ -34,7 +34,7 @@ export function MockExam({ exam }: { exam: Exam }) {
   const keep = (m: Mock, at: number) => {
     const { phase } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? (m.plan.task ? [m.plan.task.id] : []) : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : [];
     const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
-    if (practice) { store.update(s => addPractice(s, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
+    if (practice) { store.update(s => addPractice(s, exam.id, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
   };
   const run = useExam(player, keep);
   on.current = run;
@@ -73,7 +73,7 @@ export function MockExam({ exam }: { exam: Exam }) {
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
       <section class="card start"><h2>Next</h2><p>First we check the sound and the microphone.</p>
-        <p class="row"><button type="button" class="btn main" onClick={() => { setPlan(planOf(exam, id => uses(store.state, id))); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
+        <p class="row"><button type="button" class="btn main" onClick={() => { setPlan(planOf(exam, id => uses(store.state, exam, id))); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
     </Frame>
   );
 }

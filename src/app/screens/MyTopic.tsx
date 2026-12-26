@@ -1,14 +1,16 @@
 import { useRef } from 'preact/hooks';
-import { POINTS_MAX, POINT_MAX, TITLE_MAX, changeTopic, hasTopic } from '../lib/state.ts';
+import { POINTS_MAX, POINT_MAX, TITLE_MAX, changeTopic, hasTopic, prepOf } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { areaOf, looksLikeScript } from '../lib/topic.ts';
-import type { Exam } from '../lib/types.ts';
+import type { Exam, ExamId } from '../lib/types.ts';
 import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
+import { NoExam } from './NoExam.tsx';
 
-export function MyTopic({ exam }: { exam: Exam | null }) {
-  const { topic } = useStore(), points = topic.points.length ? topic.points : [''], area = exam && areaOf(topic.title, exam.id), list = useRef<HTMLOListElement>(null);
-  const save = (title: string, ps: string[]) => store.update(s => changeTopic(s, title, ps));
+export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam exam={null} /></>);
+function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
+  const { topic } = prepOf(useStore(), id), points = topic.points.length ? topic.points : [''], area = areaOf(topic.title, id), list = useRef<HTMLOListElement>(null);
+  const save = (title: string, ps: string[]) => store.update(s => changeTopic(s, id, title, ps));
   const focus = (i: number) => setTimeout(() => list.current?.querySelectorAll('input')[i]?.focus());
   return (
     <>
@@ -25,7 +27,7 @@ export function MyTopic({ exam }: { exam: Exam | null }) {
         <p class="soft">Saved as you type. The examiner sees your notes in the real exam.</p>
         {hasTopic(topic) && exam && <p class="row"><a class="btn main" href="#/practise/topic">Practise my topic</a></p>}
       </section>
-      <OlderTopics />
+      <OlderTopics exam={id} />
       {exam && <section class="card"><h2>Ideas</h2><p>These show how short your notes can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
     </>
   );

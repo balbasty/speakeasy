@@ -1,15 +1,15 @@
 import { offered } from '../lib/exams.ts';
 import { PHASE } from '../lib/phases.ts';
-import type { Exam } from '../lib/types.ts';
+import type { Exam, ExamId } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { ABOUT, Settlement } from './abouts.tsx';
-import { Missing } from './Home.tsx';
+import { NoExam } from './NoExam.tsx';
 
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'], count = (n: number) => NUMBER[n] ?? String(n);
 const List = ({ of }: { of: readonly string[] }) => <>{of.length > 0 && <ul class="bullets">{of.map(x => <li key={x}>{x}</li>)}</ul>}</>;
-export function ExamPage({ exam }: { exam: Exam | null }) {
+export function ExamPage({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
   const about = exam && ABOUT[exam.id];
-  if (!exam || !about) return <><Title>About the exam</Title><Missing /></>;
+  if (!exam || !about) return <><Title>About the exam</Title><NoExam exam={id} /></>;
   const { provider, name, level } = offered(exam.id), { minutes, parts } = exam.mock, { areas } = exam.conversation;
   return (
     <>

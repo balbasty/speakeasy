@@ -48,8 +48,8 @@ async function persist() {
   try { if (!await navigator.storage.persisted()) await navigator.storage.persist(); } catch { /* it stays as it was */ }
 }
 
-/** The exam that the learner prepares for: only its voice is stored without being asked. The voice of another exam stays where it is. */
-export function soundsFor(id: ExamId) {
+/** The exam that the learner prepares for: only its voice is stored without being asked. The voice of another exam stays where it is. `null`: this version of the app does not have it. */
+export function soundsFor(id: ExamId | null) {
   if (id === exam) return;
   exam = id; again = 0; clearInterval(watch);
   if (status.state === 'none') return;
@@ -57,11 +57,11 @@ export function soundsFor(id: ExamId) {
   if (registration) { send('look'); settled(auto); }
 }
 /** Installs the service worker, then has it store every sound file of the exam once the page has settled. */
-export function startOffline(id: ExamId) {
+export function startOffline(id: ExamId | null) {
   soundsFor(id);
   const sw = import.meta.env.PROD ? navigator.serviceWorker as ServiceWorkerContainer | undefined : undefined;
   if (!sw) return set({ state: 'none' });
-  sw.addEventListener('message', e => { const said = e.data as Heard, s = said?.[exam!] ?? (exam === OLD ? said?.sounds : undefined); if (s) heard(s); if (said?.more) heardMore(said.more); });
+  sw.addEventListener('message', e => { const said = e.data as Heard, s = (exam ? said?.[exam] : undefined) ?? (exam === OLD ? said?.sounds : undefined); if (s) heard(s); if (said?.more) heardMore(said.more); });
   sw.addEventListener('controllerchange', () => { if (registration) { again = 0; topUps = 3; settled(auto); settled(lookMore); } }); // a new version may bring new files
   addEventListener('online', () => { if (status.state === 'part') auto(); if (more?.wanted && more.state === 'part') { more = { ...more, why: undefined }; topUps = 3; lookMore(); } });
   addEventListener('load', () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); });

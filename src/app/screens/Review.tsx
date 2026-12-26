@@ -33,7 +33,7 @@ export function Review({ exam, phase, title, turns, practice, model, onAgain, on
   const mine = turns.filter(t => t.who === 'you'), secs = mine.reduce((t, x) => t + x.secs, 0), recorded = mine.some(t => t.take);
   useEffect(() => { if (open) { next.current?.scrollIntoView({ block: 'start' }); next.current?.focus({ preventScroll: true }); } }, [open]);
   const save = () => {
-    if (practice) store.update(s => mark(s, practice, checklist.filter(c => ticks.includes(c)).map(c => keyOf(phase, c)), checklist.filter(c => !ticks.includes(c)).map(c => keyOf(phase, c))));
+    if (practice) store.update(s => mark(s, exam.id, practice, checklist.filter(c => ticks.includes(c)).map(c => keyOf(phase, c)), checklist.filter(c => !ticks.includes(c)).map(c => keyOf(phase, c))));
     setOpen(true);
   };
   return (

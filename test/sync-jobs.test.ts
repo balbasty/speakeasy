@@ -1,14 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { exportState, readFile } from '../src/app/lib/backup.ts';
 import { topicMark } from '../src/app/sync/copy.ts';
-import { addPractice, changeTopic, erase, newState, replaceWith, type Practice, type State } from '../src/app/lib/state.ts';
+import { erase, newState, replaceWith, type Practice, type State } from '../src/app/lib/state.ts';
+import { G7, addPractice, changeTopic, of, put } from './fixture/states.ts';
 
 /** The whole of sync on one device, but for the pages: src/app/sync/index.ts with a Drive made of `fetch`. */
 vi.mock('../src/app/boot.ts', () => ({ claimReply: () => ({ kind: 'token', token: 'ya29.token', expiresAt: Date.now() + 3e6, then: 'sync' }) }));
 const DAY = 864e5, SYNC = 'https://www.googleapis.com', practice = (id: string, at = Date.now()): Practice => ({ id, at, phase: 'topic', about: [], secs: 60, turns: 1, ticked: [], missed: [], markedAt: 0 });
 const label = 'a'.repeat(32), copy = (s: State) => exportState(s, { copies: [label], topics: [] });
 let files: Map<string, string>, fail = false, failNext = false, n = 0; // `failNext`: the first write after a deletion arrives, and then the connection is gone
-const ids = (s: State) => s.practices.map(p => p.id).sort(), drive = () => { expect(files.size).toBe(1); return readFile([...files.values()][0]!).state; };
+const ids = (s: State) => of(s).practices.map(p => p.id).sort(), drive = () => { expect(files.size).toBe(1); return readFile([...files.values()][0]!).state; };
 
 beforeEach(() => {
   vi.resetModules(); files = new Map(); fail = failNext = false;
@@ -43,7 +44,7 @@ describe('“Delete everything” that has not reached Drive yet', () => {
   });
   it('stays signed in when the learner has practised here since', async () => { const d = await pending(); d.store.update(s => addPractice(s, practice('after'))); await d.tap(); expect(ids(drive())).toEqual(['after']); expect(d.sync.now()).toMatchObject({ connected: true, erasing: false, note: expect.stringMatching(/What you did after that is saved/) }); });
   it('stays a deletion when its date is put right, but asks again', async () => {
-    const d = await pending(), ahead = Date.now() + 30 * DAY; d.store.update(s => ({ ...s, resetAt: ahead, prefsAt: ahead })); const c = JSON.parse(localStorage.getItem('speakeasy:sync')!); c.erase.mark = c.erase.at = ahead; localStorage.setItem('speakeasy:sync', JSON.stringify(c)); vi.resetModules();
+    const d = await pending(), ahead = Date.now() + 30 * DAY; d.store.update(s => ({ ...s, resetAt: ahead, examAt: ahead })); const c = JSON.parse(localStorage.getItem('speakeasy:sync')!); c.erase.mark = c.erase.at = ahead; localStorage.setItem('speakeasy:sync', JSON.stringify(c)); vi.resetModules();
     const { store } = await import('../src/app/lib/store.ts'), sync = await import('../src/app/sync/index.ts'), done = () => vi.waitFor(() => expect(sync.now().busy).toBe(false)); sync.resume(); await done(); expect(sync.now().problem).toMatchObject({ repair: true });
     await sync.repair(); expect(sync.now().ask).toMatchObject({ kind: 'erase', here: false }); expect(ids(store.state)).toEqual([]); expect(ids(drive())).toEqual(['x']); // before: the progress came back, and the deletion waited for ever
     await sync.eraseToo(); expect(ids(drive())).toEqual([]); expect(sync.now()).toMatchObject({ connected: false, erasing: false, note: expect.stringMatching(/deleted here and in Google Drive/) });
@@ -59,34 +60,40 @@ it('one answer is enough when dates have to be put right as well', async () => {
   await d.sync.repair(); expect(d.sync.now().ask).toMatchObject({ kind: 'erase', here: false }); await new Promise(r => setTimeout(r, 5)); await d.sync.eraseToo(); expect(d.sync.now()).toMatchObject({ ask: null, problem: null }); expect(ids(drive())).toEqual(['file']);
 });
 describe('a topic that another device has kept', () => {
-  const old = { title: 'T', points: ['p'], at: Date.now() - 5000 }, start = () => device({ ...addPractice(newState(), practice('x', Date.now() - 5000)), topic: old });
+  const old = { title: 'T', points: ['p'], at: Date.now() - 5000 }, start = () => device(put(addPractice(newState(), practice('x', Date.now() - 5000)), { topic: old }));
   /** What the other device leaves in Drive after “Keep my progress”: its topic, under the date of the deletion. */
-  const kept = (mark: number) => { fail = failNext = false; files = new Map([['file9', exportState({ ...addPractice(newState(), practice('x', Date.now() - 5000)), topic: old, resetAt: mark }, { copies: [label], topics: [topicMark(old)] })]]); };
-  const older = async () => (await import('../src/app/sync/topics.ts')).olderTopics().map(t => t.title);
+  const kept = (mark: number) => { fail = failNext = false; files = new Map([['file9', exportState({ ...put(addPractice(newState(), practice('x', Date.now() - 5000)), { topic: old }), resetAt: mark }, { copies: [label], topics: [topicMark(G7, old)] })]]); };
+  const older = async () => (await import('../src/app/sync/topics.ts')).olderTopics().map(t => t.topic.title);
   it.each(['at once', 'while a sync is under way'])('is set aside after “delete everywhere” %s, if that sync did not finish', async way => {
     const d = await start(); failNext = true; if (way !== 'at once') d.sync.syncNow(); await d.sync.eraseEverywhere(); await d.settled(); expect(fail).toBe(true); expect(d.sync.now().erasing).toBe(true);
-    kept(d.store.state.resetAt); d.store.update(s => changeTopic(s, 'New', [])); await d.tap(); expect(d.sync.now()).toMatchObject({ problem: null, ask: null }); expect(d.store.state.topic.title).toBe('New'); expect(await older()).toEqual(['T']);
+    kept(d.store.state.resetAt); d.store.update(s => changeTopic(s, 'New', [])); await d.tap(); expect(d.sync.now()).toMatchObject({ problem: null, ask: null }); expect(of(d.store.state).topic.title).toBe('New'); expect(await older()).toEqual(['T']);
   });
   it('is set aside after “delete it here too”, if that sync did not finish', async () => {
     const d = await start(), mark = Date.now(); files.set('file0', copy({ ...newState(), resetAt: mark })); await d.tap(); expect(d.sync.now().ask).toMatchObject({ here: true }); fail = true; await d.sync.eraseToo();
-    kept(mark); d.store.update(s => changeTopic(s, 'New', [])); await d.tap(); expect(d.store.state.topic.title).toBe('New'); expect(await older()).toEqual(['T']);
+    kept(mark); d.store.update(s => changeTopic(s, 'New', [])); await d.tap(); expect(of(d.store.state).topic.title).toBe('New'); expect(await older()).toEqual(['T']);
   });
   it('is set aside after a file was loaded in place of everything and “delete it there too” did not finish', async () => {
     const d = await start(); d.store.update(s => replaceWith(s, changeTopic(newState(), 'File', []))); await d.tap(); expect(d.sync.now().ask).toMatchObject({ here: false }); failNext = true; await d.sync.eraseToo(); expect(fail).toBe(true);
-    kept(d.store.state.resetAt); await d.tap(); expect(d.store.state.topic.title).toBe('File'); expect(await older()).toEqual(['T']);
+    kept(d.store.state.resetAt); await d.tap(); expect(of(d.store.state).topic.title).toBe('File'); expect(await older()).toEqual(['T']);
   });
   it('is set aside if the learner keeps what Drive holds after loading a file', async () => {
-    const d = await start(); d.store.update(s => replaceWith(s, changeTopic(newState(), 'File', []))); await d.tap(); await d.sync.keepProgress(); expect(ids(d.store.state)).toEqual(['x']); expect(d.store.state.topic.title).toBe('File'); expect(await older()).toEqual(['T']);
+    const d = await start(); d.store.update(s => replaceWith(s, changeTopic(newState(), 'File', []))); await d.tap(); await d.sync.keepProgress(); expect(ids(d.store.state)).toEqual(['x']); expect(of(d.store.state).topic.title).toBe('File'); expect(await older()).toEqual(['T']);
   });
   it('is set aside after deleting “only on this device” and signing in again', async () => {
-    const d = await start(); await d.sync.eraseHere(); expect(localStorage.getItem('speakeasy:sync')).toBeNull(); d.store.update(s => changeTopic(s, 'New', [])); d.sync.resume(); await d.settled(); expect(d.store.state.topic.title).toBe('New'); expect(await older()).toEqual(['T']);
+    const d = await start(); await d.sync.eraseHere(); expect(localStorage.getItem('speakeasy:sync')).toBeNull(); d.store.update(s => changeTopic(s, 'New', [])); d.sync.resume(); await d.settled(); expect(of(d.store.state).topic.title).toBe('New'); expect(await older()).toEqual(['T']);
   });
+});
+it.each([['T', []], ['another', ['T']]])('what it noted of its topic when there was one exam still counts: %s', async (title, kept) => {
+  const topic = { title: 'T', points: ['p'], at: Date.now() - 5000 }, d = await device(put(newState(), { topic })); d.store.update(s => changeTopic(s, 'New', []));
+  const { topics, ...rest } = JSON.parse(localStorage.getItem('speakeasy:sync')!); expect(topics).toEqual([topicMark(G7, topic)]); localStorage.setItem('speakeasy:sync', JSON.stringify({ ...rest, topic: topicMark(G7, { ...topic, title }) })); vi.resetModules();
+  const sync = await import('../src/app/sync/index.ts'); sync.resume(); await vi.waitFor(() => expect(sync.now()).toMatchObject({ busy: false, signedIn: true })); expect(sync.now().problem).toBeNull(); expect(drive().exams[G7]!.topic.title).toBe('New');
+  expect((await import('../src/app/sync/topics.ts')).olderTopics().map(t => t.topic.title)).toEqual(kept);
 });
 it('a file loaded in place of what is here does not bring back the copy in Drive unasked', async () => {
   const d = await device(addPractice(newState(), practice('x'))); d.store.update(s => replaceWith(s, addPractice(newState(), practice('file')))); await d.tap();
   expect(d.sync.now().ask).toMatchObject({ kind: 'erase', here: false }); expect(ids(d.store.state)).toEqual(['file']); await d.sync.eraseToo(); expect(ids(drive())).toEqual(['file']); expect(d.sync.now().connected).toBe(true);
 });
 it('an earlier version is not half brought back when its topic cannot be kept', async () => {
-  const d = await device({ ...newState(), topic: { title: 'Now', points: [], at: Date.now() } }), { MOST, keepTopics } = await import('../src/app/sync/topics.ts'); keepTopics(Array.from({ length: MOST }, (_, i) => ({ title: `t${i}`, points: [], at: 1 })));
-  expect(await d.sync.bringBack({ at: 1, state: { ...addPractice(newState(), practice('old')), topic: { title: 'Then', points: [], at: 5 } } })).toBe(false); expect(ids(d.store.state)).toEqual([]);
+  const d = await device(put(newState(), { topic: { title: 'Now', points: [], at: Date.now() } })), { MOST, keepTopics } = await import('../src/app/sync/topics.ts'); keepTopics(Array.from({ length: MOST }, (_, i) => ({ exam: G7, topic: { title: `t${i}`, points: [], at: 1 } })));
+  expect(await d.sync.bringBack({ at: 1, state: put(addPractice(newState(), practice('old')), { topic: { title: 'Then', points: [], at: 5 } }) })).toBe(false); expect(ids(d.store.state)).toEqual([]);
 });

@@ -6,7 +6,7 @@ import { uses } from '../lib/next.ts';
 import { PHASE } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { go } from '../lib/router.ts';
-import { addPractice, hasTopic } from '../lib/state.ts';
+import { addPractice, hasTopic, prepOf } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, type Course } from '../lib/talk.ts';
 import { minutesOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
@@ -31,7 +31,7 @@ function useStages(exam: Exam, phase: Phase, about: () => string[]) {
     start(record: boolean, first: Line | null) { if (first) void player.play(first.id); setStage({ is: 'talk', record }); },
     done(turns: Turn[]) {
       const practice = practiceOf(phase, about(), turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
-      if (practice) store.update(s => addPractice(s, practice));
+      if (practice) store.update(s => addPractice(s, exam.id, practice));
       setStage({ is: 'review', turns, practice: practice?.id ?? null });
     },
   };
@@ -60,9 +60,9 @@ export const Abouts = ({ task, said, onTell }: { task: Task; said: string[]; onT
 
 /** The learner's own topic, or one of the ideas. */
 export function useTopicPick(exam: Exam) {
-  const s = useStore(), own = hasTopic(s.topic), { ideas } = exam.topic, [pick, setPick] = useState(own ? 'own' : '0'), idea = ideas[Number(pick)];
-  const chosen = pick === 'own' ? { title: s.topic.title.trim() || 'My topic', points: s.topic.points.filter(p => p.trim()) } : { title: idea?.title ?? '', points: idea?.points ?? [] };
-  return { own, mine: pick === 'own', chosen, choice: <Choice label="Talk about" value={pick} onChange={setPick} options={[...(own ? [{ value: 'own', name: chosen.title && pick === 'own' ? chosen.title : s.topic.title || 'My topic', more: 'Your own topic' }] : []), ...ideas.map((x, i) => ({ value: String(i), name: x.title, more: 'An idea to try' }))]} /> };
+  const { topic } = prepOf(useStore(), exam.id), own = hasTopic(topic), { ideas } = exam.topic, [pick, setPick] = useState(own ? 'own' : '0'), idea = ideas[Number(pick)];
+  const chosen = pick === 'own' ? { title: topic.title.trim() || 'My topic', points: topic.points.filter(p => p.trim()) } : { title: idea?.title ?? '', points: idea?.points ?? [] };
+  return { own, mine: pick === 'own', chosen, choice: <Choice label="Talk about" value={pick} onChange={setPick} options={[...(own ? [{ value: 'own', name: chosen.title && pick === 'own' ? chosen.title : topic.title || 'My topic', more: 'Your own topic' }] : []), ...ideas.map((x, i) => ({ value: String(i), name: x.title, more: 'An idea to try' }))]} /> };
 }
 export const Notes = ({ of }: { of: { title: string; points: string[] } }) => <section class="card notes"><h2>{of.title}</h2><ul class="bullets">{of.points.map((p, i) => <li key={i}>{p}</li>)}</ul></section>;
 
@@ -86,7 +86,7 @@ export function TopicPractice({ exam }: { exam: Exam }) {
 
 /** Only for an exam with this part: app.tsx looks first. */
 export function InteractivePractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { tasks } = exam.interactive!, draw = () => leastUsed(tasks, t => uses(s, t.id), 1)[0]!;
+  const s = useStore(), { tasks } = exam.interactive!, draw = () => leastUsed(tasks, t => uses(s, exam, t.id), 1)[0]!;
   const [pick, setPick] = useState('any'), [any, setAny] = useState(draw), task: Task = tasks.find(t => t.id === pick) ?? any;
   const st = useStages(exam, 'interactive', () => [task.id]);
   useEffect(() => { st.player.prepare([task.prompt, ...task.replies.map(r => r.line), ...task.other].map(l => l.id)); }, [task.id]);
@@ -100,13 +100,13 @@ export function InteractivePractice({ exam }: { exam: Exam }) {
   if (st.stage.is === 'review') return <Review exam={exam} phase="interactive" title="Interactive" turns={st.stage.turns} practice={st.stage.practice} onAgain={() => { setAny(draw()); st.again(); }} onExit={st.exit} model={<TaskModel task={task} />} />;
   return (
     <Setup exam={exam} phase="interactive" onStart={r => st.start(r, task.prompt)} steps={['The examiner describes a situation. Listen first, without the words.', 'Ask questions and give your opinion. You must keep the talk going: the examiner will not help.', 'After each turn, tap what you asked about. The examiner answers.']}>
-      <section class="card"><h2>Situation</h2><Choice label="Practise with" value={pick} onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the exam' }, ...tasks.map(t => ({ value: t.id, name: t.title, more: uses(s, t.id) ? 'Practised before' : '' }))]} /></section>
+      <section class="card"><h2>Situation</h2><Choice label="Practise with" value={pick} onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the exam' }, ...tasks.map(t => ({ value: t.id, name: t.title, more: uses(s, exam, t.id) ? 'Practised before' : '' }))]} /></section>
     </Setup>
   );
 }
 
 export function ConversationPractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { areas } = exam.conversation, draw = () => leastUsed(areas, a => uses(s, a.id), 2);
+  const s = useStore(), { areas } = exam.conversation, draw = () => leastUsed(areas, a => uses(s, exam, a.id), 2);
   const [pick, setPick] = useState('two'), [two, setTwo] = useState(draw), one = areas.find(a => a.id === pick), chosen: Area[] = one ? [one] : two;
   // The first question is drawn before the start, so that its sound is ready when the learner taps.
   const [opening, setOpening] = useState(() => nextAsk(newCourse(two), 0)), course = useRef<Course>(newCourse(two));
@@ -126,7 +126,7 @@ export function ConversationPractice({ exam }: { exam: Exam }) {
   }
   return (
     <Setup exam={exam} phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.line); }} steps={['The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', 'Ask something back when you can. Both of you keep the conversation going.']}>
-      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : two); }} options={[{ value: 'two', name: 'Two areas, chosen for me', more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, a.id) ? 'Practised before' : '' }))]} />
+      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : two); }} options={[{ value: 'two', name: 'Two areas, chosen for me', more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, exam, a.id) ? 'Practised before' : '' }))]} />
         {one && <Words a={one} />}</section>
     </Setup>
   );

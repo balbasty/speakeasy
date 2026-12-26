@@ -32,8 +32,8 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
     const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
     return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<Turns turns={m.runs[at]!.turns} />} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
       next={nextFor(exam.mock.parts[at - 1]!, helpOf(exam, phase).checklist, look(at).ticks).map(n => n.name)}
-      onTicks={ticks => { set({ ticks, done: null }); keep(saved[at], phase, ticks, []); }}
-      onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
+      onTicks={ticks => { set({ ticks, done: null }); keep(exam, saved[at], phase, ticks, []); }}
+      onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(exam, saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
       onBack={() => setAt(0)} onNext={waiting && waiting !== at ? { name: first(waiting), go: () => setAt(waiting) } : null} />{question}</>;
   }
   const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? PHASE[parts[i - 1]!.phase].name : 'the greeting');
@@ -60,7 +60,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   );
 }
 /** Ticks are saved as they are made. What was left out is saved only when the whole list is done. */
-const keep = (id: string | undefined, phase: Phase, ticked: string[], missed: string[]) => { if (id) store.update(s => mark(s, id, ticked.map(c => keyOf(phase, c)), missed.map(c => keyOf(phase, c)))); };
+const keep = (exam: Exam, id: string | undefined, phase: Phase, ticked: string[], missed: string[]) => { if (id) store.update(s => mark(s, exam.id, id, ticked.map(c => keyOf(phase, c)), missed.map(c => keyOf(phase, c)))); };
 
 function PartReview({ exam, phase, sub, turns, recorded, model, look, next, onTicks, onDone, onBack, onNext }: {
   exam: Exam; phase: Phase; sub: string; turns: ComponentChildren; recorded: boolean; model: ComponentChildren; look: Look; next: string[]; onTicks: (ticks: string[]) => void; onDone: (save: boolean) => void; onBack: () => void; onNext: { name: string; go: () => void } | null;

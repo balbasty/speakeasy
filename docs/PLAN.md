@@ -190,9 +190,27 @@ For places where one cannot speak, such as the Tube. It has its own page in Prac
 - **Checks of the choices** (`scripts/check-general.ts`): the right one is the longest, or the shortest, in at most 40% of each group, and
   each set of choices must share more words with its own text than with any other, so that choices cannot slip to another text.
 
+## The saved state
+
+`src/app/lib/state.ts`, version 5. For each exam, under its id in `exams`: the practices, the topic, and the exam date with the time it was last
+changed. `exam` is the one that the learner has chosen, `null` if none, and `examAt` says when. Nothing in the app lets anybody choose yet: `null` stands
+for the first exam of the list. The general practice, the numbers of the sound check and the settings belong to no exam.
+
+- **Unknown is not wrong.** An exam id and the name of a part are only checked for their form, so an app that does not know one still checks, keeps, merges
+  and syncs what is there. It shows only the parts of the chosen exam. If it does not have the chosen exam, it asks for an update, and the rest works.
+- **An unknown field is refused** as "from a newer version", in the state, an exam, a practice and a topic, so that an older app cannot delete it from
+  the copy in Drive. So a new field locks out older apps wherever it is used. Leave it out while it has its usual value. Such fields need no new version.
+- **Limits:** 2000 practices in all exams together, and the oldest go first; 64 exams; a file of 2 MiB. Two states that together pass the last two are
+  not joined: nothing changes on either side.
+- **Ready for later:** a practice can have a `score` (`[right, of]`) and `words` (how many were written). Nothing makes them yet. **Written texts never go
+  into the state.** Whoever adds the first exercise with a score or with writing also adds it to both privacy pages.
+- **Merging** gives the same in any order, in any groups and however often. A deletion covers all exams. The chosen exam is the one chosen last.
+- Versions 1 to 4 had one exam. What they saved goes under `gese-7`. `test/fixture/golden.ts` holds what each of them wrote.
+
 ## Content format
 
-One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them.
+One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them. The id of an exam
+has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
 **Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers, with their provider, name and level. No other
 file may assume how many there are, who gives them, or which parts they have. A new exam needs:

@@ -8,6 +8,8 @@ import { noteOf, topicOf } from '../src/app/general/pages.tsx';
 import { STEPS, after, dayFrom, isDue, type Memory } from '../src/app/general/schedule.ts';
 import { clipsOf, groupsOf, plain, voicesOf } from '../src/app/general/types.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
+import { GOLDEN } from './fixture/golden.ts';
+import { of } from './fixture/states.ts';
 import { MAX_GENERAL, NewerVersionError, StateError, addResult, combineWith, erase, isBlank, mergeStates, newState, parseState, replaceWith, type State } from '../src/app/lib/state.ts';
 
 const noon = (day: number, hour = 12) => new Date(2027, 2, day, hour).getTime();
@@ -66,9 +68,9 @@ describe('what is saved of it', () => {
   const s = addResult(addResult(newState(1), 'say/Thursday', false, noon(1)), 'hear/ship-sheep', true, noon(1) + 1);
   it('comes back from a copy', () => { expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(openFile(exportState(s), noon(1))).toEqual(s); expect(isBlank(s)).toBe(false); });
   it('starts empty for progress saved before it existed, on the device and in a file', () => {
-    const { general: _, ...rest } = newState(5), old = { ...rest, v: 1, practices: [{ id: 'a', at: 5, phase: 'topic', about: [], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 }] };
-    const now = parseState(old); expect(parseState({ ...now, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, now.practices.length]).toEqual([4, [], 1]); expect(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old })).practices).toHaveLength(1);
-    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 5 })).toThrow(NewerVersionError);
+    const old = JSON.parse(GOLDEN[1]!); old.practices.length = 1;
+    const now = parseState(old); expect(parseState({ ...old, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, of(now).practices.length]).toEqual([5, [], 1]); expect(of(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old }))).practices).toHaveLength(1);
+    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 6 })).toThrow(NewerVersionError);
   });
   const hostile: [string, (g: any[], s: any) => void][] = [
     ['no list', (_, x) => { delete x.general; }], ['not a list', (_, x) => { x.general = { length: 1 }; }], ['too many', (g, x) => { x.general = Array.from({ length: MAX_GENERAL + 1 }, (_, i) => ({ ...g[0], id: `say/w${i}` })); }], ['the same twice', g => { g.push(g[0]); }],

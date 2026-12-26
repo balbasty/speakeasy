@@ -1,11 +1,11 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { saveCopy } from '../lib/backup.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import { useUpdates } from '../lib/update.ts';
-import { Dialog, Icon, Message, Out, date } from '../ui/bits.tsx';
-import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, eraseToo, keepProgress, lookEarlier, otherAccount, repair, signOut, signOutEverywhere, startAgain, syncAfterReload, syncNow, useSync, type Ask, type Status } from './index.ts';
+import { Dialog, Icon, Message, Out, date, plural } from '../ui/bits.tsx';
+import { GetNew } from '../ui/GetNew.tsx';
+import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, eraseToo, keepProgress, lookEarlier, otherAccount, repair, signOut, signOutEverywhere, startAgain, syncNow, useSync, type Ask, type Status } from './index.ts';
 import { dropTopic, takeBack, useOlderTopics } from './topics.ts';
 import type { Version } from './earlier.ts';
 
@@ -46,13 +46,6 @@ function Question({ ask, holds }: { ask: Ask; holds: Holds }) {
     {ask.gone && <p class="soft">To bring that progress to this device first, leave it there and tap “Sync now”.</p>}</Box>;
 }
 
-/** The copy in Drive needs a newer version of the app: looks for it at once, then updates and syncs with one tap. */
-function Newer() {
-  const u = useUpdates(), { check = 'unknown', ready = null, wanted = false } = u?.status ?? {};
-  useEffect(() => { void u?.look(true); }, []);
-  if (u && !ready && (check === 'checking' || check === 'loading')) return <p role="status">Getting the newest version…</p>;
-  return <div class="row"><button type="button" class="btn main" disabled={wanted} onClick={() => { syncAfterReload(); if (ready) u!.now(); else location.reload(); }}>{wanted ? 'Updating…' : ready ? 'Update and sync' : 'Reload and sync'}</button></div>;
-}
 const Stray = () => <Box title="This window did not ask to sign in"><p>So nothing was synced. On an iPhone or iPad, the app on the Home Screen and the browser are separate. Go back to the one where you started, and sign in there.</p></Box>;
 
 function Earlier({ s, holds }: { s: Status; holds: Holds }) {
@@ -71,7 +64,7 @@ export function Sync({ holds }: { holds: Holds }) {
   const outcome = <>
     <Message m={problem ? { bad: true, text: problem.text } : s.note ? { text: s.note } : s.came && !s.came.nothing ? { text: 'Your progress is now on this device.' } : null} />
     {s.came?.nothing && <div class="preview" role="status"><p><b>There is no saved progress in {s.came.email ?? 'this Google account'}.</b> It may be in another account, or on a device that has not synced yet.</p><div class="row"><button type="button" class="btn" onClick={otherAccount}>Try another account</button></div></div>}
-    {problem?.newer && <Newer />}{s.stray && <Stray />}
+    {problem?.newer && <GetNew sync />}{s.stray && <Stray />}
   </>;
   if (!s.connected) return (
     <section class="card sync"><h2>Sync between devices</h2>
@@ -117,10 +110,12 @@ export function SyncNotice({ page }: { page: string }) {
   return s.connected && own ? <p class="syncline" role="status"><span>{synced(s)}</span><button type="button" class="btn" disabled={s.busy} onClick={syncNow}>Sync</button></p> : null;
 }
 
-/** On “My topic”: what a sync replaced with a newer topic from another device. */
-export function OlderTopics() {
-  const all = useOlderTopics(), [bad, setBad] = useState(false);
-  if (!all.length) return null;
+/** On “My topic”: what a sync replaced with a newer topic from another device. Only for the exam of that page. */
+export function OlderTopics({ exam }: { exam: string }) {
+  const older = useOlderTopics(), all = older.filter(t => t.exam === exam), more = older.length - all.length, [bad, setBad] = useState(false);
+  if (!older.length) return null;
+  const others = more > 0 && <p class="soft">{`This device also keeps ${plural(more, 'older topic', 'older topics')} for other exams.`}</p>;
+  if (!all.length) return <section class="card older"><h2>Topics you replaced</h2>{others}</section>;
   return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
-    {all.map(t => <div key={t.at + t.title}><h3>{t.title || 'Without a title'}</h3><ul class="bullets">{t.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}</section>;
+    {all.map(t => <div key={t.topic.at + t.topic.title}><h3>{t.topic.title || 'Without a title'}</h3><ul class="bullets">{t.topic.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}{others}</section>;
 }
