@@ -9,6 +9,7 @@ export type Phase = (typeof PHASES)[number];
 /** What the official guide of each exam lists. The content is checked against it: its areas, and the functions of its tasks and questions. */
 export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly string[]; functions: readonly string[] }>> = {
   'gese-7': { level: 'B2', areas: ['education', 'customs', 'places', 'produce', 'memories', 'pollution'], functions: ['advice', 'suggest', 'past', 'possible', 'elicit', 'agree'] },
+  'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 
 export interface Line { id: string; text: string }
@@ -19,7 +20,8 @@ export interface Task {
   model: { who: 'you' | 'examiner'; text: string }[];
 }
 export interface Question { id: string; ask: Line; followUps: Line[]; back: Line; functions: string[]; model: Model }
-export interface Area { id: string; title: string; words: { word: string; meaning: string }[]; questions: Question[] }
+/** `intro` names the subject. Only in an exam where the examiner does that. */
+export interface Area { id: string; title: string; intro?: Line; words: { word: string; meaning: string }[]; questions: Question[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
 export interface MockPlan {
   minutes: number; start: string[]; end: string[]; // minutes: all of it, with the greeting and the goodbye
@@ -29,7 +31,11 @@ export interface MockPlan {
 export interface Next { item: string; go: string; name: string }
 export interface Exam {
   id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan;
-  topic: { ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[] };
+  topic: {
+    ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
+    openers?: Line[]; // only where the examiner leads the topic: each picks one of the learner's points, as many as there are lines
+    answers?: { about: string; line: Line }[]; // and these reply to the question that the learner must ask
+  };
   interactive?: { tasks: Task[]; phrases: Phrase[]; checklist: string[] }; // only in an exam with this part
   conversation: { areas: Area[]; phrases: Phrase[]; checklist: string[] };
 }
@@ -40,7 +46,7 @@ export const minutesOf = (e: Exam, phase: Phase): number => e.mock.parts.find(p 
 export const helpOf = (e: Exam, phase: Phase): { checklist: string[]; phrases: Phrase[] } => e[phase] ?? { checklist: [], phrases: [] };
 /** Everything the examiner can say, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Exam): Line[] => [
-  ...e.greeting, ...e.closing, ...e.topic.interruptions,
+  ...e.greeting, ...e.closing, ...(e.topic.openers ?? []), ...e.topic.interruptions, ...(e.topic.answers ?? []).map(a => a.line),
   ...(e.interactive?.tasks ?? []).flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]),
-  ...e.conversation.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])),
+  ...e.conversation.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]),
 ];

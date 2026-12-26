@@ -36,12 +36,12 @@ npm run test:check -- --dist dist --models <folder>   # the check trial with the
 npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with the real model. WebKit as above
 ```
 
-`npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
+`npm run dev` works without content. `npm run build` does not: it stops if the content of an exam or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
 
 ## Content
 
 - `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
-- `content/<exam>.json` is the content of an exam, first `gese-7`. `scripts/check-exam.ts` checks its format.
+- `content/<exam>.json` is the content of an exam: `gese-7` and `gese-5`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
 - `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.

@@ -40,6 +40,84 @@ phrases for possibility; connectors such as because of, due to.
 **Marking:** each phase gets A, B, C (pass) or D (fail), and counts equally. Two Ds fail the exam. Examiners look at
 communicative skills, functions, range and accuracy of grammar, vocabulary and pronunciation, and fluency.
 
+## The exam: GESE Grade 5
+
+The content is ready (`content/gese-5.json`), but the app does not offer it yet. Checked on 26 December 2026. Sources, by letter:
+
+- **A** [Exam guide, "Specifications from January 2026"](https://www.trinitycollege.com/resource?id=5755), the same file as for Grade 7: pages 19 to 22 and
+  25 to 26, with the general pages 5 to 9.
+- **B** [Guide for Teachers, Elementary stage](https://www.trinitycollege.com/resource?id=5649) (2019), pages 2 to 6 and 17 to 26.
+- **C** [Guide for candidates, Grade 5](https://www.trinitycollege.com/resource?id=6476) (2020), pages 4 to 7.
+- **D** [Conversion tables](https://www.trinitycollege.com/resource?id=3744) and [performance descriptors](https://www.trinitycollege.com/resource?id=9721).
+- **E** Trinity's pages for visas: [B1 test](https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5),
+  [preparing](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1),
+  [on the day](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/what-happens-on-the-day-B1). The form:
+  [empty](https://www.trinitycollege.com/resource/?id=3609), [example](https://www.trinitycollege.com/resource/?id=7249).
+
+Total 10 minutes, one examiner (A). Two parts only: there is **no interactive part** (A, B, E). The greeting and the goodbye are not marked (B).
+
+| Phase | Time | What happens |
+|---|---|---|
+| Topic | up to 5 min | The examiner leads. The candidate brings a **topic form with five points**, each a short sentence or phrase. The examiner picks points **in any order**, asks questions, and goes on until **at least four** are done. The candidate must ask **at least one question** about the topic. (A) |
+| Conversation | up to 5 min | The examiner picks **two of the six subject areas**, about 2 to 2½ minutes each (B), and names each one. The candidate must ask **at least one question** about them. (A) |
+
+**The form (A):** Trinity's own or a home-made one. Someone else may write it, because writing is not marked, but the ideas must be the candidate's. No points such
+as "Introduction". No script: reciting lowers the mark. Without a form, the topic part does not take place, and without a prepared topic the whole exam is failed (also C).
+The topic must not come from the subject areas below. Another Trinity lesson advises against "my family", "my best friend" and "my pet"
+([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A).
+
+**Subject areas (A):** festivals; means of transport; special occasions, such as birthday celebrations; entertainment, such as cinema, television and clubs; music;
+recent personal experiences.
+
+**Functions (A):** talking about the future (informing and predicting); expressing preferences; talking about events in the indefinite and recent past; giving
+reasons; stating how long events last; quantifying. Those of the grades below count too, such as past events, plans, comparisons, likes and dislikes.
+
+**Grammar (A):** present perfect, also with for, since, ever, never and just; clauses with because; will for informing and predicting; adjectives and adverbials of
+quantity (a lot of, not very much, many); I prefer, I'd rather.
+
+**Vocabulary (A):** words for the topic and for the subject areas; expressions of past and future time (two days ago, in the future); phrases for the functions.
+**Pronunciation (A):** the words of the topic and the subjects; weak forms together with contractions (I've been to...); no sound of reciting.
+
+**Marking (A, D):** each phase gets A, B, C (pass) or D (fail), and counts equally, on the same four things as in Grade 7. **Only two Ds fail**, so one D
+with an A, B or C is still a pass. AA and AB are a distinction; AC, BB and BC a merit; AD, BD, CC and CD a pass.
+
+**In the test for visas:** the same exam and the same rules. What differs (E, and page 4, 52 and 53 of A):
+
+- It must be taken at an approved centre in the UK. The examiner is on a screen, by video call. The ordinary exam can also be face to face, or online at home.
+- The completed form is brought to the centre, with an ID. Bags, phones and other personal items stay outside the exam room.
+- Results come by email by 9 a.m. the next day. The ordinary exam says within two days.
+- The one month of waiting before a new attempt is a rule of the ordinary exam only. The guide says that the rules for visas are different.
+
+**What it is accepted for:**
+
+- **Settlement:** B1 for applications **before 26 March 2027**, B2 **from that day on** for most routes, for example
+  [Skilled Worker](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker),
+  [Family Life](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-settlement-family-life) and
+  [KoLL](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll). It stays B1 for
+  [Hong Kong BN(O)](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hong-kong-british-national-overseas) (HK 60.1) and
+  [HM Armed Forces](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hm-armed-forces) (AF 29.1). Trinity adds domestic workers in a private household.
+- **Citizenship:** [B1 or higher](https://www.gov.uk/government/publications/form-an-guidance/form-an-guidance-accessible) (guide to form AN, updated 14 December 2026). It names no change in 2027.
+- **The list:** "GESE Grade 5, B1, pass" is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt).
+  GESE Grade 7 is **not** on it, and no other B2 test of speaking and listening only. That is the file linked there on 26 December 2026, last changed in September 2025.
+  Trinity offers Grade 7 for B2 all the same. Look again before the app says that it is accepted.
+- These rules change. The app should send people to GOV.UK for their own case, and not decide which test they need.
+
+**Not verified:** how the examiner sees the form in a video call; whether pictures or objects may be taken into the exam room of a visa centre; whether a retake there has a
+waiting time; whether examiners remind a candidate who has not asked a question; how strictly that question counts in the mark (it is a requirement, but no
+document gives a penalty); what happens with a form of fewer than five points. Trinity's help desk site could not be opened from here. No sample video was watched.
+One conflict: the page on preparing says that a candidate without a form cannot take the test, while the page "on the day" names only the ID.
+
+**What differs from Grade 7:**
+
+| | Grade 7 | Grade 5 |
+|---|---|---|
+| Length and parts | 15 min, 3 parts | 10 min, 2 parts, no interactive part |
+| Who leads the topic | the candidate | the examiner, point by point, in any order |
+| What is prepared | notes in any form, not required | a form with exactly five points, required |
+| Questions to the examiner | the interactive part depends on them | at least one in each part |
+| Functions, grammar, subjects | those above | all others |
+| To fail | two Ds of three | both parts D |
+
 ## Practice, phase by phase
 
 - **Topic:** choose a topic, write short notes (points, not sentences), then talk. When the speaker pauses and taps, the
@@ -209,8 +287,9 @@ for the first exam of the list. The general practice, the numbers of the sound c
 
 ## Content format
 
-One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them. The id of an exam
-has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
+One file per exam in `content/`: `gese-7.json` and `gese-5.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
+its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
 **Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers, with their provider, name and level. No other
 file may assume how many there are, who gives them, or which parts they have. A new exam needs:
@@ -263,7 +342,23 @@ interface Exam {
 }
 ```
 
+Grade 5 is the same but for this:
+
+```ts
+type FunctionId5 = 'future' | 'prefer' | 'recent' | 'reason' | 'duration' | 'quantity';
+type AreaId5 = 'festivals' | 'transport' | 'occasions' | 'entertainment' | 'songs' | 'experiences';
+interface Exam5 {                                         // id 'gese-5', level 'B1', two parts in `mock`, 5 points for each idea
+  topic: {                                                // as above, and:
+    openers: Line[];                                      // 5: the examiner picks a point of the form, which the app must show
+    answers: { about: string; line: Line }[];             // replies to the question that the learner must ask; `about` as in a task
+  };
+  // no `interactive`
+  conversation: { areas: { intro: Line }[] };             // as above, and `intro` names the subject: "Let's talk about music."
+}
+```
+
 The example questions are in a second file, `content/understand/gese-7.json`, because only the optional models need them.
+Grade 5 needs none, because it has no tasks.
 Its replies are named by the id of their line.
 
 ```ts
@@ -299,4 +394,4 @@ The id of a word is the word itself.
 3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full 15-minute mock (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
-6. GESE Grade 5 (B1), then other exams.
+6. GESE Grade 5 (B1): the content and its sounds are ready, and the app comes next. Then other exams.
