@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
-import { g7, launch, layoutFaults, option, serve } from './serve.mjs';
+import { examsAt } from './exams.mjs';
+import { g7, launch, layoutFaults, option, prepare, serve } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
@@ -24,8 +25,10 @@ const watch = () => {
   media.getUserMedia = async c => { const s = await ask(c); window.mics.push(...s.getTracks()); return s; };
   window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } };
 };
-async function open(options = {}, quiet = /(?!)/) {
+/** `exam`: the one that has been chosen, null for a first visit. */
+async function open({ exam = 'gese-7', ...options } = {}, quiet = /(?!)/) {
   const context = await browser.newContext({ acceptDownloads: true, ...options });
+  if (exam) await prepare(context, exam);
   await context.addInitScript(watch);
   context.on('request', r => { if (!r.url().startsWith(base) && !/^(blob|data):/.test(r.url())) outside.push(r.url()); });
   const page = await context.newPage();
@@ -101,7 +104,7 @@ for (const [size, width, height] of SIZES) {
   });
 
   await step(`${size}: the colours`, async () => {
-    const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light' }, NO_SOUND), { page, tap } = p;
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light', exam: null }, NO_SOUND), { page, tap } = p;
     const look = () => page.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); });
     const is = { 'a dark': '#20142c rgb(32, 20, 44)', 'a light': '#f8eff0 rgb(248, 239, 240)', 'b dark': '#0f2831 rgb(15, 40, 49)', 'b light': '#edf3ef rgb(237, 243, 239)' }, now = async v => { await page.waitForFunction(v => { const d = document.documentElement.dataset; return `${d.palette} ${d.theme}` === v; }, v); assert.equal(await look(), `${v} ${is[v]}`); };
     // Until something is chosen, light or dark comes from the device, also when it changes while the app is open.
@@ -237,6 +240,7 @@ for (const [size, width, height] of SIZES) {
     const about = g7(await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
+  await examsAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked });
   await mixAt({ step, open, fits, size, viewport, phone });

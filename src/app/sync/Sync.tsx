@@ -10,6 +10,7 @@ import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, era
 import { dropTopic, takeBack, unreadTopics, useOlderTopics } from './topics.ts';
 import type { Kept } from './engine.ts';
 import type { Version } from './earlier.ts';
+import { staysAfter } from './copy.ts';
 
 /** Says in words what a state holds. Settings has it, because it also describes files. */
 type Holds = (s: State) => string;
@@ -33,7 +34,7 @@ const Choices = ({ keep, go, more }: { keep: [string, () => void]; go: [string, 
 function Question({ ask, holds }: { ask: Ask; holds: Holds }) {
   const s = useStore();
   if (ask.kind === 'erase') return ask.here
-    ? <Box title="Your progress was deleted on another device"><p>This device still has yours: <b>{holds(s)}</b>. Do you want to delete it here too? Nothing has been changed yet.</p>
+    ? <Box title="Your progress was deleted on another device"><p>This device still has yours: <b>{holds(s)}</b>. Do you want to delete it here too? {staysAfter(s, ask.mark) && 'Your exam date stays, because you set it after that. '}Nothing has been changed yet.</p>
       <Choices keep={['Keep my progress', () => void keepProgress()]} go={['Delete it here too', () => void eraseToo()]} more={<button type="button" class="btn quiet" onClick={saveCopy}>Save a copy first</button>} />
       <p class="soft">If you keep it, it also goes back to Google Drive and to your other devices.</p></Box>
     : <Box title="Google Drive still has your progress"><p>Your progress was deleted or replaced, on this device or on another one. But Google Drive still holds: <b>{holds(ask.gone)}</b>. Nothing has been changed there yet.</p>

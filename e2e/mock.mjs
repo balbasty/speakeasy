@@ -6,7 +6,7 @@ const NO_SOUND = /404.*audio\/gese-7\/(stop-2|task-2-prompt|\w+-1-back)\.mp3/;
 const MIN = 60_000;
 
 /** What a person does in an exam. The clock of the page can be moved on, but sound and microphone take their real time. */
-function person(p) {
+export function person(p, parts = 3) {
   const { page, tap, says } = p, h1 = () => page.locator('h1').textContent();
   const me = {
     async check() { await p.at('practise'); await p.at('practise/mock'); await tap('Check sound and microphone'); await says('Sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); },
@@ -15,11 +15,11 @@ function person(p) {
     turn: () => page.getByRole('button', { name: 'Start speaking', disabled: false, exact: true }).waitFor(),
     async speak(ms = 1000) { await me.turn(); await tap('Start speaking'); await says(/Speak now. We are recording.|Speak aloud now/); await page.waitForTimeout(ms); },
     async stop() { await page.getByRole('button', { name: /Stop for a question|I have finished speaking/ }).click(); },
-    part: n => page.locator('.part', { hasText: `Part ${n} of 3` }).waitFor(),
+    part: n => page.locator('.part', { hasText: `Part ${n} of ${parts}` }).waitFor(),
     /** In steps that are shorter than what the app takes for sleep. */
     async forward(ms) { for (let left = ms; left > 0; left -= 4000) await page.clock.fastForward(Math.min(left, 4000)); },
     /** Nothing but the time ends a part. The learner has nothing more to say. */
-    async out(n) { await me.turn(); await me.forward(5 * MIN + 1000); if (n < 3) await me.part(n + 1); }, h1,
+    async out(n) { await me.turn(); await me.forward(5 * MIN + 1000); if (n < parts) await me.part(n + 1); }, h1,
   };
   return me;
 }

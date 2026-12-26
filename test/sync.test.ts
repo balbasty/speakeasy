@@ -9,7 +9,7 @@ import { MAX_PRACTICES, NewerVersionError, StateError, VERSION, addPractice as a
 import { NewerVersionError as Newer4, addPractice as add4, changeTopic as topic4, mergeStates as merge4, newState as new4, parseState as parse4, type State as State4 } from './fixture/state-4.ts';
 import { readAccount, sameAccount } from '../src/app/sync/account.ts';
 import { PENDING_KEY, SCOPE, TokenBox, beginSignIn, takeReply, validClientId } from '../src/app/sync/auth.ts';
-import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, toShared, topicMark, topicText, writeCopy, type Odd } from '../src/app/sync/copy.ts';
+import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, staysAfter, toShared, topicMark, topicText, writeCopy, type Odd } from '../src/app/sync/copy.ts';
 import { Drive, DriveError, type RemoteFile } from '../src/app/sync/drive.ts';
 import { findEarlier } from '../src/app/sync/earlier.ts';
 import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Kept, type Local, type Plan } from '../src/app/sync/engine.ts';
@@ -341,7 +341,11 @@ describe('deleting everything', () => {
     const c = new Cloud(), a = device(withPractice('a')), b = device(), z = device(); for (const d of [a, b, z]) await run(c, d); b.s = newState(); deleteAll(a, true); a.consent!.at += 10; await run(c, a); b.s = put(setDate(b.s, '2027-06-07'), { dateAt: a.s.resetAt + 5 }); // B had nothing left to ask about
     await run(c, b); await run(c, a); for (const s of [a.s, b.s, c.state]) { expect(of(s).examDate).toBe('2027-06-07'); expect(isBlank(s)).toBe(true); } await agree(c, z); expect(of(z.s).examDate).toBe('2027-06-07'); expect(ids(z)).toEqual([]);
   });
-  it('takes a date along for whoever answers that everything goes', () => { const s = put(setDate(withPractice('a'), '2027-06-07'), { dateAt: 500 }); const g = acceptErase(s, 400); expect(g.resetAt).toBe(400); expect(g.exams).toEqual({}); });
+  it('keeps a date that was set after the deletion for whoever answers “Delete it here too”, and says so, also when Drive has it already', async () => {
+    const s = put(setDate(withPractice('a'), '2027-06-07'), { dateAt: 500 }), g = acceptErase(s, 400); expect([g.resetAt, prepOf(g, G7).practices, prepOf(g, G7).examDate, staysAfter(s, 400)]).toEqual([400, [], '2027-06-07', true]);
+    const old = acceptErase(s, 600); expect([old.exams, staysAfter(s, 600), staysAfter(put(s, { examDate: null }), 400)]).toEqual([{}, false, false]);
+    const drive = { ...newState(), resetAt: 400, exams: g.exams }; expect(combineWith(g, drive).exams).toEqual(g.exams); // what the question said is what the next sync leaves
+  });
   it('keeps the topic of a device that keeps its progress, although a new one was written after the deletion', async () => {
     for (const more of [[], ['a']]) {
       const c = new Cloud(), a = device(put(withPractice(...more), { topic: { title: 'Old', points: [], at: Date.now() - 1000 } })), b = device(); await run(c, a); await run(c, b); deleteAll(b, true); b.consent!.at += 10; b.s = changeTopic(b.s, 'New', []); await run(c, b);

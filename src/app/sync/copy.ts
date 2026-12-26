@@ -61,8 +61,10 @@ export function combine(mine: State, other: State): State {
   const dates = examsIn(both).map(id => { const e = prepOf(both, id), examDate = e.examDate ?? prepOf(mine, id).examDate ?? prepOf(other, id).examDate; return [id, examDate === e.examDate ? e : { ...e, examDate, dateAt: e.dateAt + 1 }] as const; });
   return sound({ ...both, exam, examAt: exam === both.exam ? both.examAt : both.examAt + 1, exams: Object.fromEntries(dates) });
 }
-/** Follows a deletion made on another device: all progress here goes. The learner has just said so, so a date that was set after the deletion goes too. */
-export const acceptErase = (s: State, mark: number): State => (mark > s.resetAt ? { ...mergeStates(s, { ...newState(), resetAt: mark }), exams: {} } : s);
+/** Follows a deletion made on another device: all progress here goes. An exam date that was set after the deletion stays, and the question says so: Drive may hold it already, and it would only come back. */
+export const acceptErase = (s: State, mark: number): State => (mark > s.resetAt ? mergeStates(s, { ...newState(), resetAt: mark }) : s);
+/** Whether something stays all the same. */
+export const staysAfter = (s: State, mark: number): boolean => Object.values(s.exams).some(e => e.examDate !== null && e.dateAt > mark);
 
 export const topicText = (t: Topic): string => JSON.stringify([t.title.trim(), t.points.map(p => p.trim()).filter(Boolean)]);
 

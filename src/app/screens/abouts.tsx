@@ -33,7 +33,7 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
     },
     functions: ['Talk about the future, and say what you think will happen', 'Say what you prefer', 'Talk about things you have done, and what happened recently', 'Give reasons', 'Say how long things last', 'Say how much and how many'],
     grammar: ['Present perfect, with “for”, “since”, “ever”, “never” and “just”: “I’ve lived here for two years”', 'Reasons with “because”: “I like it because…”', '“Will” for the future: “I think it will rain”', 'Words for how much and how many: “a lot of”, “not very much”, “many”', '“I prefer…” and “I’d rather…”'],
-    marks: 'The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. Both parts count the same. You fail the exam with D in both parts, or if you come without a prepared topic.', pages: '19 to 22',
+    marks: 'The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. Both parts count the same. You fail the exam with D in both parts, or if you come without a prepared topic. Trinity can change how it adds up the marks.', pages: '19 to 22',
     settlement: 'trinity',
   },
 };

@@ -50,7 +50,7 @@ A new part of the state syncs by itself, but a test fails until it is added to t
 - **Deleting.** A deletion, or a file loaded in place of everything, leaves a dated mark. It takes nothing out of Drive until the learner
   has agreed to that very deletion, and nothing from another device until its user agrees there. The copy then gets a new file, because
   Drive keeps earlier versions of a file for about 30 days.
-- **An exam date** that was set on another device after the deletion stays, because nobody is asked about a date alone. Whoever answers “Delete it here too” loses it.
+- **An exam date** that was set on another device after the deletion stays, because nobody is asked about a date alone. It also stays for whoever answers “Delete it here too”: Drive may hold it already. The question says so.
 - **Forget my sounds** leaves a dated mark too. It takes the numbers out of the copy and off every device that syncs, without a question.
 - **Topics.** The newest counts. Each exam has its own. If two devices changed it without knowing of each other, the older one stays on its device, on the page
   “My topic”. None is ever pushed out: with twenty there, for all exams together, the sync stops and asks the learner to delete some. For this, the copy also holds

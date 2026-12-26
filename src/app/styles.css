@@ -406,7 +406,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .turn .part { margin-bottom: .25rem; } .ready-list h2 { display: flex; align-items: center; gap: .5rem; } .ready-list h2 .icon { color: var(--main); } .ready-list meter { max-width: 24rem; margin: .9rem 0; }
 
 /* The exam that somebody prepares for */
-.level-group h3 { margin-top: 1.5rem; } .level-group .who { margin: .5rem 0 0; } .level-group .topics { margin-top: .25rem; } .topics .mine { display: flex; align-items: center; gap: .3rem; color: var(--ink); font-weight: 600; }
+.level-group h3 { margin-top: 1.5rem; } .choose > .level-group:first-child h3 { margin-top: 0; } .level-group .who { margin: .5rem 0 0; } .level-group .topics { margin-top: .25rem; } .topics .mine { display: flex; align-items: center; gap: .3rem; color: var(--ink); font-weight: 600; }
 /* A topic that the examiner leads: the form, and the point that is talked about */
 .form ol { list-style: none; margin: .5rem 0 0; padding: 0; } .form li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; padding: .5rem .6rem; border-top: 1.5px solid var(--line); text-align: left; } .form li b { color: var(--soft); }
 .form li[aria-current] { background: var(--sunk); box-shadow: inset 4px 0 0 var(--spot); font-weight: 600; } .form li[aria-current] b { color: var(--ink); }

@@ -153,6 +153,7 @@ for (const [size, width, height] of SIZES) {
   await b.press('Use this one'); assert.equal(g7(await b.state()).topic.title, 'Trains'); await b.see('Bicycles'); await b.press('Delete it'); await b.page.locator('.older').waitFor({ state: 'detached' });
 
   // An ended sign-in: nothing is lost, one tap signs in again and goes back to the same page.
+  await b.go('settings'); await b.sync(); // nothing is left there that would sync by itself in the meantime
   google.tokens.clear(); await a.go('settings'); await a.press('Sync now'); await a.see(/permission has ended/); await a.look('ended'); const asked = google.asked.length;
   await a.go('home'); await a.see('Open Settings'); await a.look('strip'); assert.equal(google.asked.length, asked, 'no visit to Google without a tap');
   await a.page.reload(); await a.page.locator('.syncline').getByRole('button').click(); await a.synced(); assert.equal(new URL(a.page.url()).hash, '#/home'); assert.equal(google.asked.at(-1).login_hint, 'ada@example.org');
@@ -160,7 +161,7 @@ for (const [size, width, height] of SIZES) {
   await a.context.setOffline(true); await a.page.reload(); await a.press('Sync now'); await a.see(/could not reach Google Drive/); await a.context.setOffline(false); await a.press('Sync now'); await a.synced();
 
   // The numbers of the sound check go along, and “Forget my sounds” takes them out of Drive and off the other device, without a question.
-  await b.go('settings'); await b.press('Sync now'); await b.see(/permission has ended/); await b.press('Sync now'); await b.see(/signed in for about an hour/);
+  await b.press('Sync now'); await b.see(/permission has ended/); await b.press('Sync now'); await b.see(/signed in for about an hour/);
   for (let n = -1; n !== google.calls.length;) { n = google.calls.length; await a.page.waitForTimeout(1000); } // both are back from Google, and those syncs are over
   { const [id, good] = [...google.files][0], x = JSON.parse(good), heard = (d, n) => d.page.waitForFunction(([k, n]) => JSON.parse(localStorage.getItem(k)).tries.lists.length === n, [KEY, n]); x.state.tries.lists = [{ id: 'long-ee', set: 1, tries: [{ word: 'green', at: Date.now() - 5000, margin: 1, clear: true }] }]; google.files.set(id, JSON.stringify(x));
     for (const d of [a, b]) { await d.go('settings'); await d.sync(); await heard(d, 1); }
@@ -192,7 +193,8 @@ for (const [size, width, height] of SIZES) {
     // Interrupted on the way: gone here at once, said plainly, and done with the next sync.
     google.fail = 'offline'; await a.press('Delete everything'); await box.getByRole('radio').nth(1).check(); await box.getByRole('button', { name: /^Delete/ }).click(); await a.has(); await a.see(/could not reach Google Drive/); await a.see(/still in Google Drive/); assert.equal(await p.getByText(/Your progress is safe/).count(), 0); await a.look('pending', ['light', 'dark']); google.fail = null; assert.deepEqual(names(google.state), ['a1', 'b1']);
     await p.reload(); await a.see(/still in Google Drive/); await a.press('Sync now'); await a.see(/deleted here and in Google Drive/); assert.deepEqual(names(google.state), []);
-    await b.press('Sync now'); await b.press('Delete it here too'); await b.synced(); await b.has(); }
+    // A date set after the deletion stays, and the question says so.
+    await b.page.getByLabel(/^Exam date/).fill('2031-02-03'); await b.press('Sync now'); await b.see(/Your exam date stays, because you set it after that/); await b.look('ask-date'); await b.press('Delete it here too'); await b.synced(); await b.has(); assert.equal(g7(await b.state()).examDate, '2031-02-03'); await b.sync(); assert.equal(g7(google.state).examDate, '2031-02-03'); await b.page.getByLabel(/^Exam date/).fill(''); await b.sync(); }
 
   // Earlier versions: found, and brought back by joining.
   { const state = { ...await b.state(), resetAt: 0, exams: { 'gese-7': { ...g7(await b.state()), practices: [practice('e1', 5), practice('e2', 6)] } } }, id = [...google.files.keys()][0]; google.note(id, JSON.stringify({ app: 'speakeasy-progress', format: 1, state }), 3); google.note(id, 'broken', 2);
@@ -228,6 +230,12 @@ for (const [size, width, height] of SIZES) {
     await c.page.evaluate(x => localStorage.setItem('speakeasy:older-topics-2', JSON.stringify(x)), [...kept, newer]); await c.go('my-topic'); await c.page.reload(); await c.see('For GESE Grade 7'); await c.see('For an exam that this version of the app does not have'); await c.see(/One older topic cannot be shown/); await c.look('older-any');
     assert.equal(await c.page.getByRole('button', { name: 'Use this one' }).count(), 0); for (let i = 0; i < 2; i++) await c.page.getByRole('button', { name: 'Delete it' }).first().click(); await c.page.getByText('Ships').waitFor({ state: 'detached' }); assert.deepEqual(await left(), [newer]);
     await c.go('practise/sounds'); await c.page.locator('h1').first().waitFor(); assert.equal(await c.page.getByText('Update the app to practise').count(), 0); assert.deepEqual((await c.state()).exams['ielts-ukvi'], theirs); await c.context.close(); }
+
+  // Two devices for two exams: both hold everything, and the later choice of exam counts on both.
+  { google.files = new Map(); const [c, d] = [await device('c1'), await device()], choose = async (x, name) => { await x.go('choose'); await x.page.getByRole('button', { name: new RegExp(name) }).click(); await x.see(`Practise for ${name}`); }, five = { ...practice('d1'), phase: 'conversation' };
+    await c.connect(); await c.synced(); await choose(d, 'GESE Grade 5'); await d.go('my-topic'); await d.page.getByLabel('Topic', { exact: true }).fill('Boats'); await d.page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.exams['gese-5'].practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, five]); await d.go('settings'); await d.page.reload(); await d.connect(); await d.synced();
+    await c.sync(); for (const x of [c, d]) { const s = await x.state(); assert.equal(s.exam, 'gese-5'); assert.deepEqual(names(s), ['c1']); assert.deepEqual([s.exams['gese-5'].topic.title, s.exams['gese-5'].practices], ['Boats', [five]]); }
+    await c.see(/GESE Grade 5/); await c.go('home'); await c.see('Practise for GESE Grade 5'); await c.see('1 practice.'); await choose(c, 'GESE Grade 7'); await c.go('settings'); await c.sync(); await d.sync(); await d.go('home'); await d.see('Practise for GESE Grade 7'); const [x, y] = [await c.state(), await d.state()]; assert.deepEqual(x.exams, y.exams); assert.deepEqual([x.exam, y.exam], ['gese-7', 'gese-7']); await c.look('two-exams'); await c.context.close(); await d.context.close(); }
 
   // The two pages for Google: answered where the form names them, without a script.
   { const page = await a.context.newPage(); for (const p of ['privacy', 'terms']) { const r = await page.goto(base + p); assert.equal(r.status(), 200); assert.equal(r.request().redirectedFrom(), null); assert.match(r.headers()['content-security-policy'], /default-src 'none'; style-src 'self'/); assert.equal(await page.locator('script').count(), 0); assert.deepEqual(await layoutFaults(page), []); assert.equal(await page.locator('main i').first().textContent(), 'at'); if (shots) await page.screenshot({ path: `${shots}/${p}-${size}.png`, fullPage: true }); }

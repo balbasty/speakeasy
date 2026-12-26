@@ -1,0 +1,74 @@
+// Choosing an exam, and the one where the examiner leads the topic: called by e2e/run.mjs.
+import assert from 'node:assert/strict';
+import { person } from './mock.mjs';
+
+const KEY = 'speakeasy:state', WHICH = 'Which exam are you preparing for?', MIN = 60_000;
+const NO_SOUND = /404.*audio\/gese-[57]\/(stop-2|task-2-prompt|\w+-1-back)\.mp3/;
+const prep = (s, exam) => s?.exams[exam] ?? { practices: [], topic: { title: '', points: [], at: 0 }, examDate: null };
+const POINTS = ['why I started', 'my first <b>hive</b>', 'last summer', 'how long it takes', 'my plans'];
+
+export async function examsAt({ step, open, fits, size, viewport, phone }) {
+  const device = { viewport, hasTouch: phone, isMobile: phone };
+  const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor();
+  await step(`${size}: the first visit asks which exam`, async () => {
+    const p = await open({ ...device, exam: null }, NO_SOUND), { page } = p; await p.at('home'); await page.getByRole('heading', { name: WHICH }).waitFor(); await fits(page, 'first-visit', true);
+    const text = await page.locator('main').innerText(); assert.match(text, /Level B1[\s\S]*GESE Grade 5[\s\S]*Speaking and listening, 10 minutes[\s\S]*\nOn the GOV\.UK list on 26 December 2026[\s\S]*Level B2[\s\S]*GESE Grade 7[\s\S]*Speaking and listening, 15 minutes[\s\S]*\nNot on the GOV\.UK list on 26 December 2026/);
+    assert.equal(await page.locator('.choose [aria-pressed=true], .choose input, .mine').count(), 0, 'nothing is preselected'); assert.equal(await page.getByRole('link', { name: /list of approved tests on GOV.UK/ }).getAttribute('href'), 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt');
+    // The general practice needs no exam, and doing some of it answers nothing. Every page of an exam leads to the question.
+    await page.getByRole('link', { name: 'Sounds and words' }).click(); await page.getByRole('heading', { name: 'Sounds and words' }).first().waitFor();
+    for (const r of ['practise', 'my-topic', 'progress', 'exam', 'settings', 'practise/topic', 'practise/interactive', 'practise/mock']) { await p.at(r); await fits(page, `no-exam-${r.replace('/', '-')}`, true); assert.ok(await page.locator('a[href="#/choose"], a[href="#/practise"]').count() > 0, r); }
+    await p.at('practise/quiet'); await page.locator('.topics a, .topics button').first().waitFor(); assert.equal((await p.state())?.exam ?? null, null);
+    await p.at('home'); await row(page, 'GESE Grade 5').click(); await chosen(page, 'GESE Grade 5'); assert.equal(await page.getByRole('heading', { name: WHICH }).count(), 0); assert.equal((await p.state()).exam, 'gese-5'); await page.getByRole('heading', { name: 'Choose your topic' }).waitFor(); await page.reload(); await chosen(page, 'GESE Grade 5'); await fits(page, 'home-5', true);
+    await p.context.close();
+  });
+  await step(`${size}: another exam and back, with nothing lost`, async () => {
+    const p = await open(device, NO_SOUND), { page } = p, practice = { id: 'a', at: Date.now(), phase: 'interactive', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 };
+    await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Bees'); await page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.exams['gese-7'].practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, practice]); await p.at('settings'); await page.reload(); await page.getByLabel(/Exam date/).fill('2031-02-03'); const was = prep(await p.state(), 'gese-7'); assert.equal(was.examDate, '2031-02-03');
+    await page.getByRole('link', { name: /Change/ }).first().click(); await page.getByRole('heading', { name: WHICH }).waitFor(); await page.getByText('Your exam now').waitFor(); await fits(page, 'choose', true); await row(page, 'GESE Grade 5').click(); await chosen(page, 'GESE Grade 5');
+    await page.getByText('Your practice will show here.').waitFor(); for (const r of ['settings', 'exam', 'practise', 'my-topic', 'progress']) { await p.at(r); await fits(page, `${r}-5`, true); assert.equal(await page.getByText('Interactive').count(), 0, r); }
+    await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), ''); await page.getByLabel('Topic', { exact: true }).fill('Boats'); await p.at('settings'); assert.equal(await page.getByLabel(/Exam date/).inputValue(), '');
+    await p.at('choose'); await row(page, 'GESE Grade 7').click(); await chosen(page, 'GESE Grade 7'); await page.getByText('1 practice.').waitFor(); await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), 'Bees'); const s = await p.state(); assert.deepEqual(prep(s, 'gese-7'), was); assert.equal(prep(s, 'gese-5').topic.title, 'Boats');
+    await p.at('practise'); await page.getByRole('link', { name: /Interactive/ }).first().waitFor(); await p.context.close();
+  });
+  await step(`${size}: a topic with five points, led by the examiner`, async () => {
+    const p = await open({ ...device, exam: 'gese-5' }, NO_SOUND), { page, tap, says } = p, me = person(p, 2); await p.at('my-topic');
+    assert.equal(await page.getByLabel(/^Point \d$/).count(), 5); assert.equal(await page.getByRole('button', { name: /Add a point|Remove point/ }).count(), 0); await page.getByText('You have zero of five.').or(page.getByText(/You have .* of five/)).first().waitFor();
+    await page.getByLabel('Topic', { exact: true }).fill('Keeping bees'); for (const i of [0, 1, 2]) await page.getByLabel(`Point ${i + 1}`, { exact: true }).fill(POINTS[i]); await page.getByText('You have three of five. The exam needs five, so think of two more.').waitFor(); await fits(page, 'my-topic-three', true);
+    await p.at('practise/topic'); await page.getByText('Your form has three of the five points that the exam needs.').waitFor(); await page.getByText('Fake advice').waitFor(); await fits(page, 'topic-three', true); assert.ok(await page.getByRole('button', { name: 'Start and record' }).isEnabled());
+    await p.at('my-topic'); for (const i of [3, 4]) await page.getByLabel(`Point ${i + 1}`, { exact: true }).fill(POINTS[i]); await page.getByText('All five points are here.').waitFor(); await fits(page, 'my-topic-five', true);
+    await p.at('practise/topic'); await fits(page, 'topic-5', true); await tap('Start and record'); await says('Your turn: say what your topic is'); assert.equal(await page.locator('.point').count(), 0); await me.speak(); await tap('I have finished speaking'); await says('Your turn: answer'); await p.micOff();
+    const point = async () => { const text = await page.locator('.point').innerText(), n = Number(/number (\d)/.exec(text)[1]); assert.equal(text, `The examiner points to number ${n}: ${POINTS[n - 1]}`); assert.match(await page.locator('.form [aria-current=true]').innerText(), new RegExp(`^${n}\\s`)); assert.equal(await page.locator('.form [aria-current]').count(), 1); return n; };
+    const seen = new Set([await point()]); await tap('Show the words'); await page.getByText('Fake examiner line point-1.').waitFor(); await fits(page, 'topic-5-point', true); await me.speak(); await point(); await fits(page, 'topic-5-speaking', true);
+    // A question from the learner: the answer and what comes next are said in one go.
+    await tap('I asked a question'); await says('What did you ask?'); await fits(page, 'topic-5-asked', true); await tap('fake subject 2'); await says('Your turn: answer'); await tap('Show the words'); await page.getByText('Fake examiner line answer-2.').waitFor(); assert.equal(await page.locator('.examiner .says').count(), 2);
+    for (let i = 0; i < 12 && seen.size < 5; i++) { await me.speak(500); await tap('I have finished speaking'); await says('Your turn: answer'); seen.add(await point()); } assert.equal(seen.size, 5, 'all of them, once each');
+    await me.speak(500); await tap('I asked a question'); await tap('Finish'); await page.getByText('The examiner asked about 5 of your 5 points.').waitFor(); await page.getByText('You asked the examiner a question.').waitFor(); await fits(page, 'topic-5-review', true); assert.deepEqual(prep(await p.state(), 'gese-5').practices.map(x => x.phase), ['topic']);
+    // Without a point there is nothing to ask about. An idea helps.
+    await p.at('my-topic'); for (const i of [0, 1, 2, 3, 4]) await page.getByLabel(`Point ${i + 1}`, { exact: true }).fill(''); await p.at('home'); await p.at('practise/topic'); await page.getByRole('radio', { name: /Keeping bees/ }).check({ force: true }); await page.getByText('Your topic has no points yet').waitFor(); assert.ok(await page.getByRole('button', { name: 'Start and record' }).isDisabled()); await page.getByRole('radio', { name: /Fake form 1/ }).check({ force: true }); assert.ok(await page.getByRole('button', { name: 'Start and record' }).isEnabled());
+    await p.context.close();
+  });
+  await step(`${size}: a conversation where the examiner names the subject`, async () => {
+    const p = await open({ ...device, exam: 'gese-5' }, NO_SOUND), { page, tap, says } = p, me = person(p, 2); await p.at('practise/conversation'); await tap('Start without recording'); await says('Your turn: answer'); await tap('Show the words'); await page.getByText(/^Fake examiner line \w+-intro\.$/).waitFor(); assert.equal(await page.locator('.says').count(), 2); await me.speak(300); await tap('I have finished speaking'); await fits(page, 'conversation-5', true);
+    await tap('Finish'); await page.getByText('You did not ask the examiner a question.').waitFor(); await fits(page, 'conversation-5-review', true); await p.context.close();
+  });
+  await step(`${size}: a mock exam where the examiner leads`, async () => {
+    const p = await open({ ...device, exam: 'gese-5' }, NO_SOUND), { page, tap, says } = p, me = person(p, 2), asked = []; page.on('request', r => asked.push(r.url())); await page.clock.install();
+    await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Keeping bees'); for (const [i, x] of POINTS.entries()) await page.getByLabel(`Point ${i + 1}`, { exact: true }).fill(x);
+    await p.at('home'); await page.getByRole('link', { name: 'Full mock exam' }).click(); await says('Full mock exam'); await page.getByText('Keeping bees').first().waitFor(); assert.match(await page.locator('main').innerText(), /10 minutes/); await fits(page, 'mock-5-before', true);
+    await tap('Check sound and microphone'); await says('Sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); await tap('Start and record'); await me.turn(); await me.speak(); await me.stop();
+    await me.part(1); await says('Your turn: say what your topic is'); assert.match(await page.locator('.timer').textContent(), /^(5:00|4:5\d) left$/); assert.equal(await page.locator('.says').count(), 0); await me.speak(); await me.stop(); await me.turn();
+    const points = new Set(), note = async () => points.add(await page.locator('.point b').innerText()); await note(); await fits(page, 'mock-5-point', true); await me.speak(); await tap('I asked a question'); await says('What did you ask?'); await fits(page, 'mock-5-asked', true); await tap('fake subject 1'); await me.turn(); await note();
+    for (let i = 0; i < 12 && points.size < 4; i++) { await me.speak(300); await me.stop(); await me.turn(); await note(); } assert.ok(points.size >= 4); for (const x of points) assert.ok(POINTS.includes(x));
+    await me.out(1); await says('Your turn: answer'); assert.equal(await page.locator('.point, .form').count(), 0); await me.speak(6000); await me.stop(); await says('What next?'); await fits(page, 'mock-5-conversation', true); await tap('Next question'); await me.turn(); await me.forward(2.6 * MIN); await me.speak(); await me.stop(); await tap('Next question'); await me.out(2);
+    await says('That was the whole exam'); await tap('Look back at it'); await says('Your exam'); await fits(page, 'mock-5-review', true); await page.getByRole('button', { name: /^1\. Topic/ }).click(); await page.getByText(/The examiner asked about [45] of your 5 points\./).waitFor(); await page.getByText('You asked the examiner a question.').waitFor(); await fits(page, 'mock-5-topic', true); await tap('Back to Your exam');
+    await page.getByRole('button', { name: /^2\. Conversation/ }).click(); await page.getByText('You did not ask the examiner a question.').waitFor(); assert.deepEqual(prep(await p.state(), 'gese-5').practices.map(x => x.phase), ['topic', 'conversation']);
+    assert.equal(await page.getByText(/Check my sounds|Worth another go/).count(), 0); assert.ok(!asked.some(u => /\/(check|engine|models)\//.test(u)), 'no check of sounds'); await p.context.close();
+  });
+  await step(`${size}: offline, with the sounds of the chosen exam only`, async () => {
+    const p = await open(device, /404|Failed to load|ERR_INTERNET_DISCONNECTED/), { page, tap } = p, stored = async exam => (await page.evaluate(async () => { const out = []; for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname); return out; })).filter(x => x.includes(`/audio/${exam}/`)).length;
+    const ready = () => page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 30000 }); await p.at('settings'); await ready(); assert.ok(await stored('gese-7') > 20); assert.equal(await stored('gese-5'), 0);
+    await p.at('choose'); await row(page, 'GESE Grade 5').click(); await p.at('settings'); await ready(); const five = await stored('gese-5'); assert.ok(five > 20); await p.context.setOffline(true); await page.reload();
+    await p.at('practise/topic'); await tap('Start without recording'); await p.says('Your turn: say what your topic is'); assert.equal(await page.getByText('The sound is not available').count(), 0);
+    await tap('Leave'); await p.at('choose'); await row(page, 'GESE Grade 7').click(); await p.at('practise/interactive'); await page.getByRole('radio', { name: /Fake situation 1/ }).check({ force: true }); await tap('Start without recording'); await p.says('Your turn: ask or comment'); assert.equal(await page.getByText('The sound is not available').count(), 0, 'the first set is still there'); await p.context.close();
+  });
+}
