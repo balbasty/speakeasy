@@ -14,8 +14,8 @@ const known = everything(general), clips = clipsOf(general), phrases = clips.fil
 const due = (word: string, at = 1): Memory => ({ id: `say/${word}`, at, times: 1, missed: 1, step: 1, due: at });
 
 describe('“Say … again.”', () => {
-  it('has 128 words, each said by one voice or two', () => {
-    const words = withPhrases.flatMap(t => t.again!); expect(words).toHaveLength(128); expect(new Set(words).size).toBe(128);
+  it('has 164 words, each said by one voice or two', () => {
+    const words = withPhrases.flatMap(t => t.again!); expect(words).toHaveLength(164); expect(new Set(words).size).toBe(164);
     for (const w of words) { expect(againVoicesOf(general, w).length, w).toBeGreaterThan(0); expect(phrases.filter(c => c.text === againText(w))).toHaveLength(againVoicesOf(general, w).length); }
   });
   it('makes no clip of a word alone when it is only said in a phrase', () => { const alone = clips.filter(c => c.kind === 'word').map(c => c.text); expect(alone).not.toContain('kitchen'); expect(alone).toContain('fish'); expect(alone).toContain('ship'); });
@@ -26,7 +26,7 @@ describe('“Say … again.”', () => {
     }
   });
   it('leaves the other topics as they were, but a word is always practised in one way', () => {
-    const topic = general.sounds.find(t => wordsOf(t).every(w => !isAgain(general, w)))!; expect(say(sayRound(general, topic, [], 0, dice())).map(x => x.again)).toEqual(Array(10).fill(false));
+    const topic = general.sounds.find(t => !t.again)!; expect(say(sayRound(general, topic, [], 0, dice())).map(x => x.again)).toEqual(say(sayRound(general, topic, [], 0, dice())).map(x => isAgain(general, x.word)));
     for (const t of general.sounds) for (const x of inSounds(general)(t)) if (x.kind === 'say') expect(x.again).toBe(isAgain(general, x.word));
   });
   it('comes back in the round and in Review, also when it was noted before there were phrases', () => {

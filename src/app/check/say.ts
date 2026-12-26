@@ -16,6 +16,8 @@ const NEARER: Record<string, [text: string, sounds?: string[]][]> = {
   'short-i': [['long ee, as in green']], 'long-ee': [['short i, as in big']], 'short-u': [['long oo, as in food']], 'er-work': [['or, as in door']],
   'h-start': [['the word without its h']], 'no-h': [['the word with an h at the start']], 's-end': [['the word without its s']],
   'ed-t': [['the word with one syllable more', LONGER], ['the word without its ending']], 'ed-d': [['the word with one syllable more', LONGER], ['the word without its ending']],
+  'a-hat': [['e, as in bed', ['ɛ', 'e']], ['ar, as in car', ['ɑː', 'ɑ']], ['u, as in cup']], 'u-cup': [['oo, as in food', ['uː', 'u', 'ʉ', 'y', 'yː']], ['e, as in bed', ['ɛ']], ['a, as in hat']], 'o-boat': [['or, as in door']],
+  'th-think': [['t, as in ten', ['t', 'tʃ', 'd']], ['s, as in sun']], 'th-this': [['d, as in day', ['d', 't']], ['z, as in zoo']],
   'ch-chair': [['s, as in sun', ['s']], ['sh, as in shop']],
 };
 /** “It sounded nearer to …”. `way`: the spelling with the mistake that fitted best. */
