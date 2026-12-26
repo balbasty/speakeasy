@@ -81,11 +81,11 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
 
-**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before an optional check of “Say … again.” is built. No page links to it.
+**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before anybody relies on the check of “Say … again.” below. No page links to it.
 
 - The model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
   and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before every round.
-- The engine reads the weights one by one from the Blob (`src/trial-check/lazy.ts`), which nearly halves the highest memory. This depends on the
+- The engine reads the weights one by one from the Blob (`src/check/lazy.ts`), which nearly halves the highest memory. This depends on the
   engine's version, so another version stops the build until it has been tried.
 - A mark in `localStorage` says which stage a round was in. If it is still there when the page opens, and no other tab holds the lock, the page had closed.
 
@@ -104,19 +104,46 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
 - **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
 - **Review:** see below. It can leave out what must be spoken.
 
-**The learner is the judge.** The app does not check pronunciation and says so. `src/app/general/check.ts` is the one place where an
-optional check of a recording could be added. What it says would never be saved, nor decide what comes back.
+**The learner is the judge.** What comes back depends only on the learner's own answers, never on the check below.
+
+**The check of sounds** is optional and off until it is switched on in Settings, which downloads the model (about 330 MB) from our own site.
+After a round of "Say the words", it listens to what was said in "Say … again." and says at most one sentence. The code that the trial page
+also uses is in `src/check/`, and the rest in `src/app/check/`.
+
+- **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
+  One check runs at a time, over all tabs, because of the memory.
+- **What it says:** "Long ee, as in green: this sound may need practice.", "We are not sure.", or that it has nothing to tell. It never says that a word was right or
+  wrong, gives no number, and needs at least three clear tries with two different words. A recording that fits neither side says nothing.
+- **How it decides:** the model says how much better the word fits when said right than with a likely mistake. `src/sounds/difficulty.ts` weighs
+  the last tries at a sound with how often the model is wrong about it (`phrase` in `src/sounds/words.json`).
+- **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
+- **When it goes wrong:** missing files are never downloaded again by themselves. A mark (`speakeasy:check:busy`) shows that the page died during
+  a check. Twice in a row switches the check off, and Settings says why.
+- **How far it can be trusted:** each word was spoken in the phrase by 10 to 18 synthetic British voices, right and with every likely mistake.
+  With all words right, no sound was ever named in 20 tries, and "We are not sure" came for at most 1% of the learners. With 8 of 10 wrong, a sound
+  was named for 77 to 96%, after several rounds. These voices are clear and have no French accent, and part of them also set the limits, so real life is worse.
+  With single words from British people (Wiktionary), no mistake was named for ch, er or -ed. **There is no measurement with real learners yet.**
+- **th** is compared with s, z, t and d, whichever is nearest. f and v say nothing: the model often writes them when British people say th well,
+  so "fink" cannot be found. About one British word in four with th still looked like a mistake. So th, like short i, is never more than "We are not sure" (`CAREFUL` in `src/app/check/say.ts`).
+- **What it does not hear:** "e" or "ar" for the vowel of "work", "u" as in cup for the vowel of "good", and "e" for short i. It writes the first of these for good British speech too.
+- th and s are not checked in a recording without sound above 4 kHz, such as from some headsets.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
 after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well
 from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
 
-**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 3). Two copies are
+**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state. Two copies are
 merged thing by thing, and the last try counts, so this can be synchronised later. Merging gives the same result in any order, in any groups
 and however often, also with equal times (`test/merge.test.ts` tries thousands of copies). In a file that is loaded, a time more than a day
 ahead of this device becomes now, so that a wrong clock or a hostile file cannot win for ever. A day in Review that is further away than
 anything can wait counts as ready. Ids are `hear/<word>-<word>`, `say/<word>`,
 `sentence/<id>`, `phrase/<id>`, `point/<id>`, `gap/<id>` and `text/<id>`. Ids that the content no longer has are kept but not shown.
+
+The check of sounds has `tries` (saved state, version 4): `{ forgotAt, lists: { id, set, tries: { word, at, margin, clear }[] }[] }`, the last 20
+tries at each sound. Two copies are merged by taking all different tries and keeping the newest 20, so the order does not matter here either.
+`forgotAt` is the last "Forget my sounds": nothing up to then comes back, from a copy or a file. `set` is the number of the limits in
+`src/sounds/words.json`. **Raise it whenever the limits, the model or the compared sounds change**: tries with another number are dropped, also
+those from a newer version. A try dated in the future is dropped when a file is loaded.
 
 **Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks (see Offline below).
 
@@ -211,8 +238,8 @@ The id of a word is the word itself.
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
-3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
+2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
+3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full 15-minute mock.
 5. Google Drive sync, as in *Life in the UK*.
 6. GESE Grade 5 (B1), then other exams.

@@ -23,6 +23,9 @@ export const checkPageCsp = (hosts: string[]) => join({ ...COMMON, 'media-src': 
  */
 export const CHECK_CSP = "default-src 'none'; script-src 'wasm-unsafe-eval'";
 
+/** Sent after every policy. It means something in a header only, not in the page itself. */
+export const ONLY = "; frame-ancestors 'none'";
+
 /** Cloudflare serves trial.html at /trial, and sends /trial.html there. */
 export const TRIAL_PATHS = ['/trial', '/trial.html'];
 export const EXAMINER_PATHS = ['/trial-examiner', '/trial-examiner.html'];
@@ -37,16 +40,15 @@ export const ENGINE_PATHS = ['/engine/*'];
  * If that ever stopped working, the trials would break, and the app would stay as strict as it is.
  */
 export function headersFile(hosts: string[]): string {
-  const only = "; frame-ancestors 'none'"; // means something in a header only, not in the page itself
   return `/*
-  Content-Security-Policy: ${APP_CSP}${only}
+  Content-Security-Policy: ${APP_CSP}${ONLY}
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   Permissions-Policy: microphone=(self), camera=(), geolocation=(), display-capture=(), payment=(), usb=(), serial=(), hid=(), midi=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-${[...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CHECK_PAGE_PATHS.map(p => [p, checkPageCsp(hosts)]), ...CHECK_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${only}\n${CHECK_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
+${[...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CHECK_PAGE_PATHS.map(p => [p, checkPageCsp(hosts)]), ...CHECK_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${ONLY}\n${CHECK_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
 }
 
 /** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */

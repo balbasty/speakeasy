@@ -2,7 +2,7 @@
 
 A free, unofficial web app for practising the tasks of an official English speaking exam: Trinity GESE Grade 7 (B2). [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
 
-It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved. Progress stays in the browser.
+It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved, also when the optional check of sounds is on. Progress stays in the browser.
 
 | Page | Address | Source |
 |---|---|---|

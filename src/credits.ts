@@ -4,7 +4,7 @@
  */
 export const PLACES = {
   everywhere: 'In the app and on the trial pages.', app: 'In the app.', trials: 'Only on the trial pages, not in the app.',
-  words: 'Only on trial pages, not in the app.', examiner: 'Only on the two examiner trial pages, not in the app.',
+  examiner: 'Only on the two examiner trial pages, not in the app.',
   chat: 'Only on the chat trial page, not in the app.',
 } as const;
 /** `file`: in node_modules, or in licences/ if the package holds no copy. `until`: where the part that concerns us ends. `from`: the page a file in licences/ was copied from. */
@@ -64,7 +64,7 @@ export const CREDITS: readonly Credit[] = [
     texts: [{ file: 'node_modules/@huggingface/jinja/LICENSE' }],
   },
   {
-    id: 'onnxruntime', name: 'ONNX Runtime', licence: 'MIT', home: 'https://onnxruntime.ai', where: 'trials', packages: ['onnxruntime-web', 'onnxruntime-common'],
+    id: 'onnxruntime', name: 'ONNX Runtime', licence: 'MIT', home: 'https://onnxruntime.ai', where: 'everywhere', packages: ['onnxruntime-web', 'onnxruntime-common'],
     what: 'An engine from Microsoft that does the calculations of a model. It holds work by many other people, so its list of notices is long.', use: 'It runs the models on your own device, so your voice is not sent anywhere.',
     texts: [{ file: 'licences/onnxruntime.txt', title: 'ONNX Runtime', from: `${ORT}/LICENSE` }, { file: 'licences/onnxruntime-notices.txt', title: 'The notices of ONNX Runtime', from: `${ORT}/ThirdPartyNotices.txt` }],
   },
@@ -74,8 +74,8 @@ export const CREDITS: readonly Credit[] = [
     texts: [{ file: 'licences/moonshine.txt', from: `${COPIED}/moonshine-ai/moonshine/main/LICENSE (section 1, which covers the English models)` }],
   },
   {
-    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: 'words', models: ['ipa'],
-    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: 'It checks which of two similar sounds you made.',
+    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: 'everywhere', models: ['ipa'],
+    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: 'It checks how you said a sound. In the app it runs only if you switch on “Check my sounds”.',
     texts: [APACHE],
   },
   {

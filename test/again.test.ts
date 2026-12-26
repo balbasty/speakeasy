@@ -32,7 +32,7 @@ describe('“Say … again.”', () => {
   it('comes back in the round and in Review, also when it was noted before there were phrases', () => {
     const topic = withPhrases[0]!, memories = ['fish', 'kitchen', 'ship'].map(w => due(w)), round = say(sayRound(general, topic, memories, 5, dice())); for (const w of ['fish', 'kitchen', 'ship']) expect(round.map(x => x.word)).toContain(w);
     const saved = parseState({ ...newState(1), general: memories }); expect(dueOf(known, saved.general, 5)).toHaveLength(3); const review = say(reviewRound(general, known, saved.general, 5, dice())); expect(Object.fromEntries(review.map(x => [x.word, x.again]))).toEqual({ fish: true, kitchen: true, ship: false });
-    expect(parseState(addResult(newState(1), 'say/kitchen', false, 5)).v).toBe(3); expect(labelOf(known.get('say/kitchen')!)).toBe('kitchen');
+    expect(parseState(addResult(newState(1), 'say/kitchen', false, 5)).v).toBe(4); expect(labelOf(known.get('say/kitchen')!)).toBe('kitchen');
   });
   it('changes the voice when a word has both', () => { const items = say(finish(general, ['fish', 'milk', 'give', 'six'].map(w => known.get(`say/${w}`)!), dice())); items.forEach((x, i) => { if (i && againVoicesOf(general, x.word).length > 1) expect(x.voice).not.toBe(items[i - 1]!.voice); }); });
   it('is made from the sounds, not from the spelling', () => { expect(sayAgain('r iː d')).toBe('sˈA ɹˈiːd əɡˈɛn.'); const settings = JSON.parse(readFileSync(new URL('../scripts/audio-general.json', import.meta.url), 'utf8')); for (const c of spokenClips(general, settings)) if (c.kind === 'again') { expect(c.input).toBeUndefined(); expect(c.phonemes).toMatch(/^sˈA .+ əɡˈɛn[.!]$/); } });

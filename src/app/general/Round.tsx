@@ -1,6 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { After } from '../check/After.tsx';
+import { choice } from '../check/choice.ts';
+import type { Held } from '../check/run.ts';
 import { Player, type Sound } from '../lib/player.ts';
+import type { Take } from '../lib/recorder.ts';
 import { addResult } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
@@ -11,6 +15,7 @@ import { Hear } from './Hear.tsx';
 import { Missing, Read, Understand } from './Quiet.tsx';
 import { Listen, Speak, type Playing } from './Speak.tsx';
 import { labelOf } from './label.ts';
+import { soundIn } from '../../check/sounds.ts';
 import { clip } from './types.ts';
 
 const start = (player: Player, x: Item) => { const id = opening(x); if (id) void player.play(id); else player.stop(); };
@@ -29,27 +34,33 @@ export function Rounds({ children }: { children: (begin: (b: Begin) => void, pla
 function Round({ title, items, playing, more, onAgain, onClose }: { title: string; items: Item[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
   const [n, setN] = useState(0), [results, setResults] = useState<{ item: Item; good: boolean | null }[]>([]), item = items[n], { player } = playing;
   useEffect(() => { const next = items[n + 1], id = next && opening(next); if (id) player.prepare([id]); }, [n]);
-  const done = (good: boolean | null) => {
+  // For the check, if it is on: the last recording of each “Say … again.” They wait in memory until the round is over, and go when the page is left.
+  const held = useRef<Held[]>([]);
+  useEffect(() => { const hide = () => { if (document.hidden) held.current = []; }; document.addEventListener('visibilitychange', hide); return () => { document.removeEventListener('visibilitychange', hide); held.current = []; }; }, []);
+  const done = (good: boolean | null, take: Take | null = null) => {
     if (good !== null) store.update(s => addResult(s, item!.id, good));
+    if (take && item!.kind === 'say' && item!.again && soundIn(item!.word) && choice().on) held.current.push({ word: item!.word, blob: take.blob, at: Date.now() });
     setResults(r => [...r, { item: item!, good }]);
     const next = items[n + 1];
     if (next) start(player, next); else player.stop();
     setN(n + 1);
   };
-  if (!item) return <Summary title={title} results={results} playing={playing} more={more} onAgain={onAgain} onClose={onClose} />;
+  if (!item) return <Summary title={title} results={results} held={held.current} playing={playing} more={more} onAgain={onAgain} onClose={onClose} />;
   const frame = (body: ComponentChildren, actions: ComponentChildren, step: string) => <Session title={title} onLeave={onClose} aside={<p class="timer">{n + 1} of {items.length}</p>} actions={actions} scrollKey={`${n} ${step}`}>{body}</Session>;
   const rest = { playing, frame, onDone: done };
   return item.kind === 'hear' ? <Hear key={n} item={item} {...rest} /> : item.kind === 'point' ? <Understand key={n} item={item} {...rest} /> : item.kind === 'gap' ? <Missing key={n} item={item} {...rest} /> : item.kind === 'text' ? <Read key={n} item={item} {...rest} />
     : <Speak key={n} item={item} {...rest} />;
 }
 
-function Summary({ title, results, playing: { player }, more, onAgain, onClose }: { title: string; results: { item: Item; good: boolean | null }[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
+function Summary({ title, results, held: all, playing: { player }, more, onAgain, onClose }: { title: string; results: { item: Item; good: boolean | null }[]; held: Held[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
   const did = results.filter(r => r.good !== null), again = [...new Map(did.filter(r => !r.good).map(r => [r.item.id, r.item])).values()], next = useMemo(more, []);
+  const [held, setHeld] = useState(all), [checked] = useState(all.length > 0), checking = held.length > 0; // the check has the microphone and the player off
   return (
     <Session title={title} onLeave={onClose} scrollKey="end" actions={<><button type="button" class="btn main" onClick={onClose}>Done</button>{next.length > 0 && <button type="button" class="btn" onClick={() => onAgain(next)}>Another round</button>}</>}>
       <Title sub={did.length ? `You did ${plural(did.length, 'exercise')}.` : 'You did not practise anything this time.'}>End of the round</Title>
+      {checked && <After held={held} onOver={() => { all.length = 0; setHeld([]); }} />}
       {again.length > 0 ? <section class="card"><h2>These come back tomorrow</h2><ul class="again">{again.map(x => <li key={x.id}><span>{labelOf(x)}</span>
-        {(x.kind === 'hear' ? x.pair : x.kind === 'text' ? [] : [null]).map(w => <Listen key={w} player={player} id={w && x.kind === 'hear' ? clip.word(x.voice, w) : opening(x)!} name={w ?? 'Listen'} label={`Listen to ${w ?? labelOf(x)}`} />)}</li>)}</ul>
+        {(x.kind === 'hear' ? x.pair : x.kind === 'text' ? [] : [null]).map(w => <Listen key={w} player={player} id={w && x.kind === 'hear' ? clip.word(x.voice, w) : opening(x)!} name={w ?? 'Listen'} disabled={checking} label={`Listen to ${w ?? labelOf(x)}`} />)}</li>)}</ul>
         <p class="row"><button type="button" class="btn" onClick={() => onAgain(repeat(general, again, Math.random))}>Practise these again now</button></p></section>
         : did.length > 0 && <p class="msg"><Icon name="tick" size={20} /> <span>Nothing from this round needs to come back.</span></p>}
     </Session>
