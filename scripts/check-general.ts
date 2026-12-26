@@ -1,5 +1,5 @@
 import { marks, plainly } from '../src/app/general/answers.ts';
-import { VOICES, around, clipsOf, gapsOf, groupsOf, pairId, plain, voicesOf, type General } from '../src/app/general/types.ts';
+import { AGAIN_VOICES, VOICES, around, clipsOf, gapsOf, groupsOf, pairId, plain, voicesOf, type General } from '../src/app/general/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, WORD = /^[A-Za-z]+$/;
@@ -41,16 +41,17 @@ export function checkGeneral(data: unknown): string[] {
   if (JSON.stringify(g.voices) !== JSON.stringify(VOICES)) bad('voices', `must be ${VOICES.join(', ')}`);
   const words = obj(g.words, 'words', [], typeof g.words === 'object' && g.words ? Object.keys(g.words) : []), used = new Set<string>(), files = new Set<string>();
   for (const [w, x] of Object.entries(words)) {
-    const p = `words.${w}`, o = obj(x, p, ['sounds'], ['without']), sounds = text(o.sounds, p).split(' ');
+    const p = `words.${w}`, o = obj(x, p, ['sounds'], ['without', 'withoutAgain']), sounds = text(o.sounds, p).split(' ');
     if (!WORD.test(w)) bad(p, 'must be one word of letters');
     if (files.has(w.toLowerCase())) bad(p, 'differs from another word only in its capitals'); files.add(w.toLowerCase()); // some disks could not hold both files
     for (const s of sounds) if (![...VOWELS, ...CONSONANTS].includes(s.replace(/^ˈ/, ''))) bad(p, `unknown sound “${s}”`);
     if (sounds.filter(s => VOWELS.includes(s.replace(/^ˈ/, ''))).length > 1 && sounds.filter(s => s.startsWith('ˈ')).length !== 1) bad(p, 'needs one ˈ, before its stressed syllable');
     if (o.without !== undefined && list(o.without, `${p}.without`, 1, VOICES.length - 2, y => y).some(v => !VOICES.includes(v as never))) bad(p, 'leaves out an unknown voice');
+    if (o.withoutAgain !== undefined && list(o.withoutAgain, `${p}.withoutAgain`, 1, AGAIN_VOICES.length - 1, y => y).some(v => !AGAIN_VOICES.includes(v as never))) bad(p, 'leaves out a voice that does not say “Say … again.”');
   }
-  const word = (x: unknown, p: string): string => { const w = String(x); if (!Object.hasOwn(words, w)) bad(p, `“${w}” is not among the words`); used.add(w); return w; }, soundId = ids(), pairs = ids();
+  const word = (x: unknown, p: string): string => { const w = String(x); if (!Object.hasOwn(words, w)) bad(p, `“${w}” is not among the words`); used.add(w); return w; }, soundId = ids(), pairs = ids(), phrased = new Set<string>();
   list(g.sounds, 'sounds', 1, 40, (x, p) => {
-    const o = obj(x, p, ['id', 'name', 'example', 'tip', 'pairs', 'say']); soundId(o.id, p); text(o.name, p, 40); text(o.example, p, 40); text(o.tip, `${p}.tip`, 260);
+    const o = obj(x, p, ['id', 'name', 'example', 'tip', 'pairs', 'say'], ['again']); soundId(o.id, p); text(o.name, p, 40); text(o.example, p, 40); text(o.tip, `${p}.tip`, 260);
     const mine = list(o.pairs, `${p}.pairs`, 3, 12, (y, q) => {
       const [a = '', b = ''] = list(y, q, 2, 2, word);
       pairs(pairId([a, b]).toLowerCase(), q);
@@ -61,7 +62,9 @@ export function checkGeneral(data: unknown): string[] {
       return [a, b];
     }).flat(), say = list(o.say, `${p}.say`, 6, 16, word);
     if (new Set(say).size !== say.length || say.some(w => mine.includes(w))) bad(`${p}.say`, 'has a word twice');
+    if (o.again !== undefined) for (const w of list(o.again, `${p}.again`, 6, 30, word)) { if (phrased.has(w)) bad(`${p}.again`, `“${w}” is already said in “Say … again.”`); phrased.add(w); }
   });
+  for (const [w, x] of Object.entries(words)) if ((x as Obj | null)?.withoutAgain !== undefined && !phrased.has(w)) bad(`words.${w}`, 'is not said in “Say … again.”');
   for (const w of Object.keys(words)) if (!used.has(w)) bad(`words.${w}`, 'is used nowhere');
   const topicId = ids(), sentenceId = ids(), purposeId = ids(), cueId = ids();
   list(g.sentences, 'sentences', 1, 20, (x, p) => {
@@ -131,7 +134,7 @@ function slipped(points: unknown): string[] {
   }));
 }
 
-const MOST = 12_500_000; // bytes in all
+const MOST = 14_000_000; // bytes in all
 /** Every clip needs its own MP3, and every MP3 its clip. `files` maps paths such as cues/ask-why.mp3 to what is in them. */
 export function checkGeneralAudio(g: General, files: ReadonlyMap<string, Uint8Array>): string[] {
   const errors: string[] = [], wanted = new Set(clipsOf(g).map(c => `${c.id}.mp3`));

@@ -14,6 +14,9 @@ export function phonemesOf(sounds: string): string {
   return all.map((p, i) => (i === stressed ? 'ˈ' : '') + (KOKORO[p] ?? p)).join('') + '.';
 }
 
+/** The same word in “Say … again.” */
+export const sayAgain = (sounds: string) => `sˈA ${phonemesOf(sounds).slice(0, -1)} əɡˈɛn.`;
+
 /** Always the same number for the same text, so that adding a line does not change the voice of the others. */
 const pick = <T>(text: string, list: readonly T[]): T => list[[...text].reduce((h, c) => (h * 31 + c.codePointAt(0)!) >>> 0, 7) % list.length]!;
 
@@ -22,7 +25,7 @@ export function spokenClips(content: General, { voices, speeds, slower, changes 
   const names = Object.keys(voices) as Voice[];
   return clipsOf(content).map(({ id, kind, text, voice, sounds }) => {
     const who = voice ?? (kind === 'cue' ? 'emma' : kind === 'way' ? pick(id, names.filter((n) => n !== 'emma')) : pick(id.replace(/-slow$/, ''), names));
-    const line = { id, kind, text, voice: voices[who], speed: speeds[kind === 'slow' ? 'sentence' : kind]!, ...(sounds ? { phonemes: phonemesOf(sounds) } : { input: text }) };
+    const line = { id, kind, text, voice: voices[who], speed: speeds[kind === 'slow' ? 'sentence' : kind]!, ...(sounds ? { phonemes: kind === 'again' ? sayAgain(sounds) : phonemesOf(sounds) } : { input: text }) };
     // The slower recording is the normal one, stretched. Said slowly by the model itself, it often began with a stray “uh”.
     return { ...line, ...(kind === 'slow' ? { ...changes[id.replace(/-slow$/, '')], stretch: slower } : {}), ...changes[id] };
   });

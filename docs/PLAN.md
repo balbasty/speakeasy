@@ -87,7 +87,10 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
 
 - **Sounds and words:** "Listen and choose" plays one of two close words, says at once which it was, and lets both be heard
   again. It never asks for the microphone. "Say the words" shows a word, records it, and plays the example and the learner
-  one after the other.
+  one after the other. A round starts with at least three words alone. For the sounds that are hard for many learners, up to seven
+  words then come in "Say … again.", because a word between two others is closer to real speech. A word is always
+  practised in one way, so `say/<word>` stays one thing to remember, whichever way it was said when it was first noted.
+- A recording is deleted when the learner goes on, leaves the round, or hides the page, even for a moment.
 - **Short sentences:** listen, repeat, compare. Strong syllables, the main stress, pauses and joined words are marked. Each
   sentence also has a slower recording.
 - **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
@@ -182,8 +185,8 @@ interface Examples {                                      // 5-12 sentences in e
 ```ts
 interface General {
   id: 'general'; voices: Voice[];
-  sounds: { id; name; example; tip; pairs: [string, string][]; say: string[] }[];   // a pair differs in one sound only
-  words: Record<string, { sounds: string; without?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
+  sounds: { id; name; example; tip; pairs: [string, string][]; say: string[]; again?: string[] }[];   // a pair differs in one sound only; `again`: words said in “Say … again.”
+  words: Record<string, { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
   sentences: { id; name; tip; items: { id; marked: string }[] }[];                   // [strong], {main stress}, | pause, _ joined words
   phrases: { id; name; about; items: { id; cue; task; ways: { level: 'B1' | 'B2'; text }[] }[] }[];
   points: { id; name; kind: 'situation' | 'opinion'; text; point: Ask; next: Ask }[];   // Ask = { right; wrong: [text, why][] }
@@ -197,7 +200,7 @@ The id of a word is the word itself.
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). Then "Say … again" with the sound model.
+2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
 4. Full 15-minute mock.
 5. Google Drive sync, as in *Life in the UK*.

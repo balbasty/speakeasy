@@ -1,6 +1,7 @@
 // Listens to the audio of the general practice with speech models, because isolated words from synthetic speech are often wrong.
 // It measures each clip, then: the sound model of the trial says which word of a pair it hears, and Moonshine writes down the sentences.
-//   node scripts/listen-general.mjs --models <folder> --out <file.jsonl> [--kind word|sentence|slow|cue|way] [--only part,part]
+// For “Say … again.” both listen: the sound model compares the word with the mistake that its topic is about, such as “sink” for “think”.
+//   node scripts/listen-general.mjs --models <folder> --out <file.jsonl> [--kind word|again|sentence|slow|cue|way] [--only part,part]
 // The folder holds onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX and onnx-community/moonshine-base-ONNX, as on Hugging Face.
 // A second run goes on where the first stopped, and listens again to clips that have changed. The models are often wrong too: see docs/CONTENT.md.
 import { execFileSync } from 'node:child_process';
@@ -19,7 +20,7 @@ const root = resolve(import.meta.dirname, '..'), content = JSON.parse(readFileSy
 const print = (file) => createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 12);
 const seen = new Set(existsSync(args.out) ? readFileSync(args.out, 'utf8').trim().split('\n').filter(Boolean).map((l) => { const x = JSON.parse(l); return `${x.id} ${x.print}`; }) : []);
 const only = args.only?.split(',');
-const clips = clipsOf(content).filter((c) => (!args.kind || (args.kind === 'word') === (c.kind === 'word') && (args.kind === c.kind || args.kind !== 'word')) && (!only || only.some((o) => c.id.includes(o))))
+const clips = clipsOf(content).filter((c) => (!args.kind || args.kind === c.kind) && (!only || only.some((o) => c.id.includes(o))))
   .map((c) => ({ ...c, file: join(root, 'public/audio/general', `${c.id}.mp3`) })).filter((c) => existsSync(c.file)).map((c) => ({ ...c, print: print(c.file) })).filter((c) => !seen.has(`${c.id} ${c.print}`));
 
 /** How the sound model may write our British symbols. The dictionary symbol is not always what it writes. */
@@ -44,6 +45,18 @@ function against(a, b) {
 }
 const rivals = (w) => content.sounds.flatMap((t) => t.pairs.filter((p) => p.includes(w)).map((p) => p.find((x) => x !== w)));
 
+/** The mistake that each topic is about: another sound, or a sound that is missing or added. */
+const SWAP = { 'i-ee': { ɪ: 'iː', 'iː': 'ɪ' }, 'u-oo': { ʊ: 'uː' }, 'or-er': { 'ɜː': 'ɔː' }, 'th-s': { θ: 's' }, 'th-voiced': { ð: 'd' }, 'ch-sh': { tʃ: 'ʃ' } };
+/** “Say … again.”, right and with that mistake, in the ways in which the sound model may write them. */
+function phrasesOf(word) {
+  const topic = content.sounds.find((t) => t.again?.includes(word)).id, right = content.words[word].sounds.replaceAll('ˈ', '').split(' '), swap = SWAP[topic], at = swap ? right.findIndex((s) => s in swap) : topic === 'h' ? right.indexOf('h') : right.length - 1;
+  const wrong = swap ? right.with(at, swap[right[at]]) : topic === 'h' ? (at < 0 ? ['h', ...right] : right.toSpliced(at, 1)) : right.slice(0, -1);
+  const known = swap && APART.find(([p, q]) => [p, q].includes(right[at]) && [p, q].includes(wrong[at])), special = known ? { [known[0]]: known[2], [known[1]]: known[3] } : { t: ['t', 'd'], d: ['d', 't'], s: ['s', 'z'] };
+  // Only the sound in question gets the stricter spellings. The same sound elsewhere in the word may be written in any way.
+  const whole = (all) => [all.slice(0, Math.max(at, 0)), all.slice(Math.max(at, 0), at + 1), all.slice(at + 1)].map((part, i) => (part.length ? spellings(part.join(' '), i === 1 && (known || all === right) ? special : {}) : [''])).reduce((made, next) => made.flatMap((m) => next.map((n) => [m, n].filter(Boolean).join(' '))));
+  return [right, wrong].map((all, i) => ({ text: i ? 'mistake' : 'right', sounds: whole(all).flatMap((w) => ['ɐ', 'ə'].flatMap((a) => ['ɛ', 'eɪ'].map((e) => `s eɪ ${w} ${a} ɡ ${e} n`))) }));
+}
+
 /** Length, silence at both ends and loudness of a clip at 24 kHz. */
 function measure(file) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1e8 });
@@ -55,11 +68,15 @@ function measure(file) {
 
 const ort = createRequire(createRequire(join(root, 'package.json')).resolve('@huggingface/transformers'))('onnxruntime-node');
 let sounds, writer;
-async function hear(audio, word) {
+async function framesOf(audio) {
   sounds ??= await ort.InferenceSession.create(join(args.models, 'onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX/onnx/model_quantized.onnx'), { intraOpNumThreads: 1, interOpNumThreads: 1, logSeverityLevel: 3 });
   const x = trim(audio) ?? audio, mean = x.reduce((s, v) => s + v, 0) / x.length, spread = Math.sqrt(x.reduce((s, v) => s + (v - mean) ** 2, 0) / x.length + 1e-7);
   const out = (await sounds.run({ [sounds.inputNames[0]]: new ort.Tensor('float32', x.map((v) => (v - mean) / spread), [1, x.length]) }))[sounds.outputNames[0]];
-  const frames = logSoftmax(out.data, out.dims[1], out.dims[2]), all = rivals(word).map((r) => { const h = chooseBySound(frames, against(word, r), vocab); return { rival: r, margin: +h.margin.toFixed(2) }; });
+  return logSoftmax(out.data, out.dims[1], out.dims[2]);
+}
+async function hearAgain(audio, word) { const h = chooseBySound(await framesOf(audio), phrasesOf(word), vocab); return { clear: h.heard !== null, fit: +h.fit.toFixed(2), rivals: [{ rival: 'mistake', margin: +h.margin.toFixed(2) }] }; }
+async function hear(audio, word) {
+  const frames = await framesOf(audio), all = rivals(word).map((r) => { const h = chooseBySound(frames, against(word, r), vocab); return { rival: r, margin: +h.margin.toFixed(2) }; });
   const alone = chooseBySound(frames, [wordOf(word), wordOf(word)], vocab);
   return { heard: alone.text, fit: +alone.fit.toFixed(2), rivals: all };
 }
@@ -78,8 +95,9 @@ for (const c of clips) {
   const { audio, ...m } = measure(c.file), r = { id: c.id, print: c.print, text: c.text, ...m };
   if (c.kind === 'word') Object.assign(r, await hear(audio, c.text));
   else { r.heard = await write(audio); r.same = normalise(r.heard).join(' ') === normalise(c.text).join(' '); }
+  if (c.kind === 'again') Object.assign(r, await hearAgain(audio, c.id.split('/').at(-1)));
   appendFileSync(args.out, JSON.stringify(r) + '\n');
-  if (r.same === false || r.rivals?.some((x) => x.margin < 0)) odd++;
+  if (r.same === false || r.clear === false || r.rivals?.some((x) => x.margin < 0)) odd++;
 }
 console.log(`Listened to ${clips.length} clips. ${odd} were not heard as written.`);
 

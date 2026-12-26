@@ -12,7 +12,7 @@ import { Download } from './Download.tsx';
 import { taskOf } from './label.ts';
 import { isQuiet, isTextOnly, type Memory } from './schedule.ts';
 import { Listen, Unheard, type Playing } from './Speak.tsx';
-import { clip, plain, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
+import { againText, clip, isAgain, plain, wordsOf, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
 
 export type GeneralKind = 'sounds' | 'sentences' | 'phrases';
 export const GENERAL: Record<GeneralKind, { name: string; short: string }> = {
@@ -24,7 +24,7 @@ export const isGeneral = (x: string): x is GeneralKind => Object.hasOwn(GENERAL,
 export const known = everything(general);
 type Topic = { id: string; name: string; hint: string; items: Bare[] } & ({ kind: 'sounds'; of: SoundTopic } | { kind: 'sentences'; of: SentenceTopic } | { kind: 'phrases'; of: PhraseTopic });
 const TOPICS: Record<GeneralKind, Topic[]> = {
-  sounds: general.sounds.map(of => ({ kind: 'sounds', of, id: of.id, name: of.name, hint: of.example, items: inSounds(of) })),
+  sounds: general.sounds.map(of => ({ kind: 'sounds', of, id: of.id, name: of.name, hint: of.example, items: inSounds(general)(of) })),
   sentences: general.sentences.map(of => ({ kind: 'sentences', of, id: of.id, name: of.name, hint: plain(of.items[0]!.marked), items: inSentences(of) })),
   phrases: general.phrases.map(of => ({ kind: 'phrases', of, id: of.id, name: of.name, hint: of.about, items: inPhrases(of) })),
 };
@@ -57,7 +57,7 @@ const Back = ({ to, children }: { to: string; children: ComponentChildren }) => 
 
 /** One topic: a short tip, the exercises, and everything in it to listen to. */
 export function GeneralTopic({ topic: t }: { topic: Topic }) {
-  const all = useStore().general;
+  const all = useStore().general, example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
   return <Rounds>{(begin, playing) => <Frame page="practise">
     <Title sub={t.kind === 'phrases' ? t.of.about : t.hint} art={<Spot part={t.kind} />}>{t.name}</Title>
     {t.kind !== 'phrases' && <section class="card"><h2>How to say it</h2><p>{t.of.tip}</p></section>}
@@ -65,7 +65,8 @@ export function GeneralTopic({ topic: t }: { topic: Topic }) {
       <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance) })}>Say the words</button></>
         : <button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => (t.kind === 'sentences' ? sentenceRound([t.of], memories(), now(), chance) : phraseRound([t.of], memories(), now(), chance)) })}>Start</button>}</div>
       <p class="soft">{noteOf(t.items, all)}</p>
-      <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page and are deleted when you go on.</p></section>
+      {example && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
+      <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you go on or leave the page.</p></section>
     <Unheard sound={playing.sound} />
     {t.kind === 'sounds' ? <Words of={t.of} playing={playing} /> : t.kind === 'sentences' ? <Sentences of={t.of} playing={playing} /> : <Phrases of={t.of} playing={playing} />}
     <Back to={`practise/${t.kind}`}>{GENERAL[t.kind].name}: all</Back>

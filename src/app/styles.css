@@ -365,7 +365,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .sounds { display: block; font-weight: 400; color: var(--soft); }
 .session .drill { text-align: center; margin-top: clamp(.5rem, 11dvh, 7rem); } .drill .msg { justify-content: center; text-align: left; } .drill .msg span { flex: 0 1 auto; } .drill .row { justify-content: center; } .drill h1 { margin: .35rem auto .75rem; } .drill meter { margin: .9rem auto; }
 .drill .pair { margin: 1.25rem auto; max-width: 28rem; } .drill .pair .btn { flex-direction: column; min-height: 6.5rem; font-size: 1.5rem; } .drill .pair small { font-size: .95rem; font-weight: 400; }
-.drill h1.word { font-size: 3rem; } .word .sounds { font: 400 1.2rem/1.6 var(--sans); } .drill h1.sentence { font: 400 1.6rem/1.9 var(--sans); }
+.drill h1.word { font-size: 3rem; } .drill h1.again { font-size: 1.95rem; line-height: 1.25; } .word .sounds { font: 400 1.2rem/1.6 var(--sans); } .drill h1.sentence { font: 400 1.6rem/1.9 var(--sans); }
 .drill blockquote { margin: .25rem auto 1.5rem; font-size: 1.3rem; line-height: 1.4; max-width: 30rem; } .drill .now { font-weight: 600; } .drill .ask { font-weight: 600; margin-top: 1.4rem; }
 .drill .btn[data-now=true] { border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
 .marked b { font-weight: 700; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } .key b { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } :is(.marked, .key) b.main { text-decoration-thickness: 5px; text-decoration-color: var(--mark); color: inherit; } .marked { line-height: 1.8; } .marked .pause { font-style: normal; color: var(--soft); }

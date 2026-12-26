@@ -23,12 +23,20 @@ export const Listen = ({ player, id, name = 'Listen', label, disabled }: { playe
 
 /** A word, a sentence or an answer to a cue: listen, say it aloud, hear both, and judge for yourself. The recording goes with this component. */
 export function Speak({ item, playing: { player, sound, at }, frame, onDone }: { item: SayItem | SentenceItem | PhraseItem; playing: Playing; frame: Frame; onDone: (good: boolean) => void }) {
-  const [step, setStep] = useState<Step>('ready'), [take, setTake] = useState<Take | null>(null), [mic, setMic] = useState(true), [problem, setProblem] = useState(''), [opinion, setOpinion] = useState<string | null>(null);
+  const [step, setStep] = useState<Step>('ready'), [take, setTake] = useState<Take | null>(null), [mic, setMic] = useState(true), [problem, setProblem] = useState(''), [opinion, setOpinion] = useState<string | null>(null), [gone, setGone] = useState(false);
   const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), heading = useRef<HTMLHeadingElement>(null);
-  const free = item.kind === 'phrase', id = item.kind === 'say' ? clip.word(item.voice, item.word) : item.kind === 'sentence' ? clip.sentence(item.sentence.id) : clip.cue(item.cue.id);
+  const free = item.kind === 'phrase', id = item.kind === 'say' ? (item.again ? clip.again : clip.word)(item.voice, item.word) : item.kind === 'sentence' ? clip.sentence(item.sentence.id) : clip.cue(item.cue.id), again = item.kind === 'say' && item.again;
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [step === 'compare']);
   useEffect(() => () => stop.current?.abort(), []);
   useEffect(() => (step === 'speaking' ? stayAwake() : undefined), [step]);
+  // Whoever leaves the page, even for a moment, leaves no recording behind.
+  useEffect(() => {
+    if (!take) return;
+    const hide = () => { if (document.hidden) { player.stop(); setTake(null); setGone(true); } };
+    hide(); // it may already be hidden
+    document.addEventListener('visibilitychange', hide);
+    return () => document.removeEventListener('visibilitychange', hide);
+  }, [take]);
   useEffect(() => {
     if (!take || !checker?.can(item.id)) return;
     const c = new AbortController();
@@ -40,7 +48,7 @@ export function Speak({ item, playing: { player, sound, at }, frame, onDone }: {
   const both = (mine: Take | null) => { if (!free) void player.play(id, ...(mine ? [mine.blob] : [])); else if (mine) void player.play(mine.blob); };
   function compare(mine: Take | null) { setTake(mine); setStep('compare'); both(mine); }
   async function start(record: boolean) {
-    player.stop(); setProblem(''); setOpinion(null); setTake(null); setMic(record);
+    player.stop(); setProblem(''); setOpinion(null); setTake(null); setGone(false); setMic(record);
     if (!record) return setStep('speaking');
     setStep('opening');
     const mine = stop.current = new AbortController();
@@ -62,7 +70,8 @@ export function Speak({ item, playing: { player, sound, at }, frame, onDone }: {
   const finish = () => { if (recording.current) recording.current.stop(); else compare(null); };
 
   const now = step === 'compare' && (sound === 'playing' || sound === 'loading') ? (free ? null : at === 0 ? 'example' : 'you') : null;
-  const what = item.kind === 'say' ? <h1 class="word" ref={heading} tabIndex={-1}>{item.word}<Sounds of={general.words[item.word]!.sounds} /></h1>
+  const what = again ? <h1 class="word again" ref={heading} tabIndex={-1}><span>“Say <b>{item.word}</b> again.”</span><Sounds of={general.words[item.word]!.sounds} /></h1>
+    : item.kind === 'say' ? <h1 class="word" ref={heading} tabIndex={-1}>{item.word}<Sounds of={general.words[item.word]!.sounds} /></h1>
     : item.kind === 'sentence' ? <h1 class="sentence" ref={heading} tabIndex={-1}><Marked text={item.sentence.marked} /></h1>
     : <h1 ref={heading} tabIndex={-1}>{step === 'compare' ? 'Some good ways' : item.cue.task}</h1>;
   const body = <section class="turn drill" data-step={step}>
@@ -72,7 +81,7 @@ export function Speak({ item, playing: { player, sound, at }, frame, onDone }: {
     {problem && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{problem}</span></p>}
     <Unheard sound={sound} />
     {step === 'ready' && <><div class="row"><Listen player={player} id={id} name={free ? 'Listen again' : 'Listen'} />{item.kind === 'sentence' && <Listen player={player} id={clip.sentence(item.sentence.id, true)} name="Slower" />}</div>
-      <p class="soft">{free ? 'Answer aloud with a phrase you know. Then see some good ways.' : item.kind === 'say' ? 'Listen, then say the word.' : 'Listen, then say the sentence in the same rhythm.'}</p></>}
+      <p class="soft">{free ? 'Answer aloud with a phrase you know. Then see some good ways.' : again ? 'Listen, then say all three words, without a stop between them.' : item.kind === 'say' ? 'Listen, then say the word.' : 'Listen, then say the sentence in the same rhythm.'}</p></>}
     {step === 'opening' && <p role="status">Starting the microphone. Your browser may ask to use it.</p>}
     {step === 'speaking' && <><p class="now" role="status">{mic ? 'Speak now. We are recording.' : 'Say it aloud now.'}</p>{mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}</>}
     {step === 'compare' && <>
@@ -84,8 +93,9 @@ export function Speak({ item, playing: { player, sound, at }, frame, onDone }: {
         {take && !free && <button type="button" class="btn" onClick={() => both(take)}><Icon name="play" size={20} />Both</button>}
         <button type="button" class="btn quiet" onClick={() => void start(mic)}>{take ? 'Record again' : 'Say it again'}</button>
       </div>
+      {gone && <p class="soft" role="status">You left the page, so your recording was deleted.</p>}
       {opinion && <p role="status">{opinion}</p>}
-      <p class="ask">{free ? 'Did you have a good phrase ready?' : item.kind === 'say' ? 'Did your word sound like the example?' : 'Did your sentence sound like the example?'}</p>
+      <p class="ask">{free ? 'Did you have a good phrase ready?' : again ? `Did “${item.word}” sound like the example?` : item.kind === 'say' ? 'Did your word sound like the example?' : 'Did your sentence sound like the example?'}</p>
       <p class="soft">You decide. “Not yet” brings it back tomorrow.</p>
     </>}
     <p class="sr" role="status">{now === 'example' ? 'The example' : now === 'you' ? 'You' : ''}</p>

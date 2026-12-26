@@ -1,9 +1,10 @@
 import { isDue, type Memory } from './schedule.ts';
-import { clip, pairId, voicesOf, wordsOf, type Cue, type Gap, type General, type Point, type PhraseTopic, type Sentence, type SentenceTopic, type SoundTopic, type Text, type TextTopic, type Voice } from './types.ts';
+import { againVoicesOf, clip, isAgain, pairId, voicesOf, wordsOf, type Cue, type Gap, type General, type Point, type PhraseTopic, type Sentence, type SentenceTopic, type SoundTopic, type Text, type TextTopic, type Voice } from './types.ts';
 
 /** One thing to do. `id` is what is remembered of it. */
 export type HearItem = { id: string; kind: 'hear'; pair: [string, string]; target: 0 | 1; voice: Voice };
-export type SayItem = { id: string; kind: 'say'; word: string; voice: Voice };
+/** `again`: the word is heard and said in “Say … again.”, not alone. */
+export type SayItem = { id: string; kind: 'say'; word: string; again: boolean; voice: Voice };
 export type SentenceItem = { id: string; kind: 'sentence'; sentence: Sentence };
 export type PhraseItem = { id: string; kind: 'phrase'; cue: Cue };
 export type PointItem = { id: string; kind: 'point'; point: Point };
@@ -13,7 +14,7 @@ type Ready = SentenceItem | PhraseItem | PointItem | GapItem | TextItem;
 export type Item = HearItem | SayItem | Ready;
 /** The same before a voice is chosen. */
 export type Bare = Omit<HearItem, 'target' | 'voice'> | Omit<SayItem, 'voice'> | Ready;
-export const SOUNDS_ROUND = 10, SPEAKING_ROUND = 6, REVIEW_ROUND = 10, POINTS_ROUND = 5, GAPS_ROUND = 10, TEXTS_ROUND = 6;
+export const SOUNDS_ROUND = 10, SPEAKING_ROUND = 6, REVIEW_ROUND = 10, POINTS_ROUND = 5, GAPS_ROUND = 10, TEXTS_ROUND = 6, ALONE = 3;
 /** A number from 0 up to 1, as from Math.random. */
 export type Chance = () => number;
 export type Memories = readonly Memory[];
@@ -31,7 +32,7 @@ export function inTurn<T extends { id: string }>(xs: readonly T[], memories: Mem
 }
 
 const hear = (pair: [string, string]): Bare => ({ id: `hear/${pairId(pair)}`, kind: 'hear', pair });
-const say = (word: string): Bare => ({ id: `say/${word}`, kind: 'say', word });
+const say = (g: General) => (word: string) => ({ id: `say/${word}`, kind: 'say' as const, word, again: isAgain(g, word) });
 const sentence = (s: Sentence): SentenceItem => ({ id: `sentence/${s.id}`, kind: 'sentence', sentence: s });
 const phrase = (cue: Cue): PhraseItem => ({ id: `phrase/${cue.id}`, kind: 'phrase', cue });
 const point = (p: Point): PointItem => ({ id: `point/${p.id}`, kind: 'point', point: p });
@@ -46,8 +47,8 @@ export function finish(g: General, items: readonly Bare[], chance: Chance): Item
   const asked = new Map<string, 0 | 1>();
   return items.map(x => {
     if (x.kind !== 'hear' && x.kind !== 'say') return x;
-    const all = voicesFor(g, x.kind === 'hear' ? x.pair : [x.word]), others = all.filter(v => v !== last), voice = last = any(others.length ? others : all, chance);
-    if (x.kind === 'say') return { id: x.id, kind: x.kind, word: x.word, voice };
+    const all = x.kind === 'hear' ? voicesFor(g, x.pair) : x.again ? againVoicesOf(g, x.word) : voicesFor(g, [x.word]), others = all.filter(v => v !== last), voice = last = any(others.length ? others : all, chance);
+    if (x.kind === 'say') return { id: x.id, kind: x.kind, word: x.word, again: x.again, voice };
     const before = asked.get(x.id), target = before === undefined ? (chance() < 0.5 ? 0 : 1) : before ? 0 : 1; // the second time, the other word
     asked.set(x.id, target);
     return { id: x.id, kind: x.kind, pair: x.pair, target, voice };
@@ -58,8 +59,11 @@ export function hearRound(g: General, topic: SoundTopic, memories: Memories, now
   if (again.length > 1 && again[0]!.id === first.at(-1)!.id) again.push(again.shift()!); // not the same pair twice running
   return finish(g, [...first, ...again], chance);
 }
-export const sayRound = (g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance): Item[] =>
-  finish(g, shuffle(inTurn(wordsOf(topic).map(say), memories, now, chance).slice(0, SOUNDS_ROUND), chance), chance);
+/** First a few words alone, then the others in “Say … again.”, which is harder: the mouth has to go on. Without such words in the topic, all are said alone. */
+export function sayRound(g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance): Item[] {
+  const all = inTurn(wordsOf(topic).map(say(g)), memories, now, chance), alone = all.filter(x => !x.again), again = all.filter(x => x.again), first = Math.min(alone.length, Math.max(ALONE, SOUNDS_ROUND - again.length));
+  return finish(g, [...shuffle(alone.slice(0, first), chance), ...shuffle(again.slice(0, SOUNDS_ROUND - first), chance)], chance);
+}
 export const sentenceRound = (topics: readonly SentenceTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(sentence)), memories, now, chance).slice(0, SPEAKING_ROUND);
 export const phraseRound = (topics: readonly PhraseTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(phrase)), memories, now, chance).slice(0, SPEAKING_ROUND);
 
@@ -75,12 +79,12 @@ export const mixRound = (g: General, sound: boolean, memories: Memories, now: nu
   return finish(g, sound ? shuffle([...some(inPoints(g), 2), ...some(inGaps(g), 3), ...some(inPairs(g), 3), ...some(allTexts(g), 3)], chance) : some(allTexts(g), 12), chance);
 };
 
-export const inSounds = (t: SoundTopic): Bare[] => [...t.pairs.map(hear), ...wordsOf(t).map(say)];
+export const inSounds = (g: General) => (t: SoundTopic): Bare[] => [...t.pairs.map(hear), ...wordsOf(t).map(say(g))];
 export const inSentences = (t: SentenceTopic): Bare[] => t.items.map(sentence);
 export const inPhrases = (t: PhraseTopic): Bare[] => t.items.map(phrase);
 export type Known = ReadonlyMap<string, Bare>;
 /** Everything that can be practised, by id. What is remembered of something that is no longer in the content is left out everywhere. */
-export const everything = (g: General): Known => new Map([...g.sounds.flatMap(inSounds), ...g.sentences.flatMap(inSentences), ...g.phrases.flatMap(inPhrases), ...inPoints(g), ...inGaps(g), ...allTexts(g)].map(x => [x.id, x]));
+export const everything = (g: General): Known => new Map([...g.sounds.flatMap(inSounds(g)), ...g.sentences.flatMap(inSentences), ...g.phrases.flatMap(inPhrases), ...inPoints(g), ...inGaps(g), ...allTexts(g)].map(x => [x.id, x]));
 /** What has come back, longest waiting first. */
 export const dueOf = (known: Known, memories: Memories, now: number): Memory[] => memories.filter(m => known.has(m.id) && isDue(m, now)).sort((a, b) => a.due - b.due || a.at - b.at);
 /** A short round of what has waited longest, with the kinds mixed. */
@@ -90,4 +94,4 @@ export const reviewRound = (g: General, known: Known, memories: Memories, now: n
 export const repeat = (g: General, items: readonly Item[], chance: Chance): Item[] => finish(g, shuffle([...new Map(items.map(x => [x.id, x])).values()], chance), chance);
 
 /** The sound with which an exercise opens, or null if it has none. */
-export const opening = (x: Item): string | null => (x.kind === 'hear' ? clip.word(x.voice, x.pair[x.target]) : x.kind === 'say' ? clip.word(x.voice, x.word) : x.kind === 'sentence' ? clip.sentence(x.sentence.id) : x.kind === 'phrase' ? clip.cue(x.cue.id) : x.kind === 'point' ? clip.point(x.point.id) : x.kind === 'gap' ? clip.gap(x.gap.id) : null);
+export const opening = (x: Item): string | null => (x.kind === 'hear' ? clip.word(x.voice, x.pair[x.target]) : x.kind === 'say' ? (x.again ? clip.again : clip.word)(x.voice, x.word) : x.kind === 'sentence' ? clip.sentence(x.sentence.id) : x.kind === 'phrase' ? clip.cue(x.cue.id) : x.kind === 'point' ? clip.point(x.point.id) : x.kind === 'gap' ? clip.gap(x.gap.id) : null);

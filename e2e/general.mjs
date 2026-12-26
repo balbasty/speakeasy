@@ -47,7 +47,7 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
 
   await step(`${size}: say words, with a microphone`, async () => {
     const p = await enter(), { page, tap, one } = p; await p.at('practise/sounds/th-s'); await tap('Say the words'); await one('Record').waitFor(); await fits(page, 'say'); assert.equal(await page.evaluate(() => window.mics.length), 0, 'nothing is recorded before a tap');
-    const word = async () => (await page.locator('h1.word').evaluate(h => h.firstChild.textContent)), one1 = await word();
+    const word = () => page.locator('h1.word').evaluate(h => (h.querySelector('b') ?? h.firstChild).textContent), one1 = await word();
     await page.waitForFunction(() => window.played.length === 1); await tap('Record'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(1500); await fits(page, 'say-recording'); await tap('Stop'); await one('Close enough').waitFor(); await p.micOff();
     await page.waitForFunction(() => window.played.length === 3, null, { timeout: 8000 }); await fits(page, 'say-compare'); const mine = await page.evaluate(() => window.played[2]); assert.notEqual(mine, await page.evaluate(() => window.played[1]), 'first the example, then the learner');
     await tap('You'); await page.waitForFunction(() => window.played.length === 4); await tap('Record again'); await page.waitForTimeout(1500); await tap('Stop'); await one('Not yet').waitFor(); await p.micOff(); await tap('Not yet'); await page.getByText('2 of 10').waitFor();
@@ -55,6 +55,26 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
     assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i); assert.deepEqual(await page.evaluate(() => window.mine.filter(([u]) => !window.revoked.includes(u))), [], 'every recording has been let go'); assert.ok(await page.evaluate(() => window.mine.length >= 2));
     // Leaving while recording switches the microphone off.
     await tap('Record'); await page.getByText('Speak now').waitFor(); await tap('Leave'); await p.says('th and s'); await p.micOff(); await p.context.close();
+  });
+
+  await step(`${size}: say words in “Say … again.”`, async () => {
+    const p = await enter(), { page, tap, one } = p, words = content.sounds.find(t => t.id === 'i-ee').again, h1 = page.locator('h1.word'), recordings = () => page.evaluate(() => window.mine.filter(([u]) => !window.revoked.includes(u)).length);
+    await p.at('practise/sounds/i-ee'); await page.getByText('Then you say others in a short phrase').waitFor(); await fits(page, 'again-topic', true); await tap('Say the words');
+    for (let n = 1; n <= 3; n++) { await page.getByText(`${n} of 10`).waitFor(); assert.equal(await h1.locator('b').count(), 0, 'first alone'); await tap('Without recording'); await tap('I have said it'); await tap('Close enough'); }
+    // Heard, said, then both, one after the other.
+    await page.getByText('4 of 10').waitFor(); const first = await h1.locator('b').textContent(); assert.ok(words.includes(first)); assert.match(await h1.textContent(), new RegExp(`^“Say ${first} again\\.”`)); const before = await p.count(); await fits(page, 'again');
+    await tap('Record'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(1500); await fits(page, 'again-recording'); await tap('Stop'); await page.getByText(`Did “${first}” sound like the example?`).waitFor(); await p.micOff();
+    await page.waitForFunction(b => window.played.length >= b + 2, before, { timeout: 9000 }); await fits(page, 'again-compare'); const [example, mine] = await page.evaluate(() => window.played.slice(-2)); assert.notEqual(example, mine); await tap('Both'); await page.waitForFunction(b => window.played.length >= b + 4, before, { timeout: 9000 });
+    // Whoever leaves the page for a moment finds the recording gone, and can go on.
+    await p.hide(true); await p.hide(false); await page.getByText('your recording was deleted').waitFor(); assert.equal(await one('You').count(), 0); assert.equal(await one('Both').count(), 0); assert.equal(await recordings(), 0, 'let go'); await fits(page, 'again-gone');
+    await tap('Say it again'); await page.getByText('Speak now. We are recording.').waitFor(); await page.waitForTimeout(1200); await tap('Stop'); await one('You').waitFor(); assert.equal(await page.getByText('your recording was deleted').count(), 0); await tap('Not yet'); await page.getByText('5 of 10').waitFor(); await page.waitForTimeout(200); assert.equal(await recordings(), 0);
+    // Leaving midway loses nothing, and what was “Not yet” is there on the next day.
+    await tap('Record'); await page.getByText('Speak now').waitFor(); await tap('Leave'); await p.says('Short i and long ee'); await p.micOff(); const k = await known(p); assert.equal(Object.keys(k).length, 4); assert.equal(k[`say/${first}`].step, 1); assert.equal((await p.state()).v, 3);
+    await page.evaluate(([key, id]) => { const s = JSON.parse(localStorage.getItem(key)); s.general.find(m => m.id === id).due = 1; localStorage.setItem(key, JSON.stringify(s)); }, [KEY, `say/${first}`]); await page.reload(); await p.at('practise/review'); await tap('Start'); await page.getByText('1 of 1').waitFor(); assert.equal(await h1.locator('b').textContent(), first); await tap('Without recording'); await tap('I have said it'); await tap('Close enough'); await p.says('End of the round'); assert.equal((await known(p))[`say/${first}`].step, 2);
+    assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
+    // The longest phrase with the larger text on a narrow phone.
+    await p.at('settings'); await tap('Larger'); if (phone) await page.setViewportSize({ width: 360, height: 640 }); await p.at('practise/sounds/th-s'); assert.deepEqual(await layoutFaults(page), []); await tap('Say the words'); for (let n = 1; n <= 10; n++) { await page.getByText(`${n} of 10`).waitFor(); assert.deepEqual(await layoutFaults(page), [], `phrase ${n}, larger`); await tap('Without recording'); await tap('I have said it'); assert.deepEqual(await layoutFaults(page), []); await tap('Close enough'); }
+    await p.context.close();
   });
 
   await step(`${size}: sentences and phrases`, async () => {
@@ -127,6 +147,7 @@ export async function generalOnce({ step, open, small, site, asked }) {
     assert.equal(sounds() - had, 1, 'only the changed sound was asked for'); assert.equal((await stored()).length, all.length);
     // Everything works with the network off, also after starting again.
     await p.context.setOffline(true); await page.reload(); await p.at('practise/quiet'); await page.getByText(/^Downloaded \(/).waitFor({ timeout: 15000 }); for (const name of [/^Understand/, /^Missing/, /^Close words/]) { await page.getByRole('button', { name }).click(); await page.getByRole('button', { name: 'Listen again' }).waitFor(); await page.waitForTimeout(600); assert.equal(await missing.count(), 0, String(name)); await tap('Leave'); }
+    await p.at('practise/sounds/ed'); await tap('Say the words'); for (let n = 1; n <= 5; n++) { await page.getByText(`${n} of 10`).waitFor(); await page.waitForTimeout(500); assert.equal(await missing.count(), 0, `word ${n}`); await tap('Without recording'); await tap('I have said it'); await tap('Close enough'); } await page.locator('h1.word b').waitFor(); await tap('Leave');
     await p.at('practise/phrases/suggesting'); await tap('Start'); await page.getByText('The examiner says').waitFor(); await page.waitForTimeout(600); assert.equal(await missing.count(), 0); await tap('Leave');
     // It can be removed. The examiner's voice stays, and nothing comes back by itself.
     await p.at('practise/quiet'); await tap('Remove the download'); assert.deepEqual(await layoutFaults(page), []); await tap('Keep'); await tap('Remove the download'); await tap('Remove'); await page.getByText('Not downloaded.').waitFor(); assert.equal((await stored()).length, 0); await p.context.setOffline(false); await page.reload(); await p.at('settings'); await page.getByText('Everything for the exam exercises is stored').waitFor(); await page.getByText('Not downloaded.').waitFor(); await page.waitForTimeout(3000); assert.equal((await stored()).length, 0); site.edition = 1; site.edit = undefined; await p.context.close();

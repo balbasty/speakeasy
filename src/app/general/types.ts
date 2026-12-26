@@ -2,9 +2,11 @@
 export const VOICES = ['emma', 'isabella', 'lewis', 'fable'] as const;
 export type Voice = (typeof VOICES)[number];
 const CLEAREST: Voice[] = ['lewis', 'emma', 'fable', 'isabella']; // by how often the sound model of the trial heard their words right
-/** Its sounds in British symbols, with a space between two sounds and ˈ before the stressed syllable. `without`: voices whose clip was not good enough. */
-export interface Word { sounds: string; without?: Voice[] }
-export interface SoundTopic { id: string; name: string; example: string; tip: string; pairs: [string, string][]; say: string[] }
+export const AGAIN_VOICES: Voice[] = ['emma', 'lewis'];
+/** Its sounds in British symbols, with a space between two sounds and ˈ before the stressed syllable. `without`: voices whose clip was not good enough; `withoutAgain`: the same for “Say … again.” */
+export interface Word { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }
+/** The words of `say` are said alone, those of `again` in “Say … again.” */
+export interface SoundTopic { id: string; name: string; example: string; tip: string; pairs: [string, string][]; say: string[]; again?: string[] }
 /** `marked` is the sentence with [strong] syllables, the {main stress}, words_joined and a | where the voice pauses. */
 export interface Sentence { id: string; marked: string }
 export interface SentenceTopic { id: string; name: string; tip: string; items: Sentence[] }
@@ -27,14 +29,22 @@ export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[];
 
 export const pairId = ([a, b]: readonly [string, string]) => `${a}-${b}`;
 /** Every word of one topic, each once. */
-export const wordsOf = (t: SoundTopic): string[] => [...new Set([...t.pairs.flat(), ...t.say])];
-const compared = new WeakMap<General, Set<string>>();
+export const wordsOf = (t: SoundTopic): string[] => [...new Set([...t.pairs.flat(), ...t.say, ...(t.again ?? [])])];
+const compared = new WeakMap<General, Set<string>>(), phrased = new WeakMap<General, Set<string>>();
 /** The voices that say a word. Close words are said by all, because hearing many speakers trains the ear. For the others, the two clearest are enough. */
 export function voicesOf(g: General, word: string): Voice[] {
   if (!compared.has(g)) compared.set(g, new Set(g.sounds.flatMap(t => t.pairs.flat())));
   const good = (all: readonly Voice[]) => all.filter(v => !g.words[word]?.without?.includes(v));
   return compared.get(g)!.has(word) ? good(g.voices) : good(CLEAREST).slice(0, 2);
 }
+
+/** Whether a word is said in “Say … again.” It then always is, in every topic, because what is remembered of it is one thing. */
+export function isAgain(g: General, word: string): boolean {
+  if (!phrased.has(g)) phrased.set(g, new Set(g.sounds.flatMap(t => t.again ?? [])));
+  return phrased.get(g)!.has(word);
+}
+export const againVoicesOf = (g: General, word: string): Voice[] => AGAIN_VOICES.filter(v => !g.words[word]?.withoutAgain?.includes(v));
+export const againText = (word: string) => `Say ${word} again.`;
 
 export interface Part { text: string; stress: '' | 'strong' | 'main' }
 /** Cuts a marked sentence into the groups said in one breath, and each group into parts. Null if the marks do not fit together. */
@@ -61,13 +71,14 @@ export const around = (text: string): string[] => text.split(/\[[^[\]]+\]/);
 export const filled = (text: string) => text.replace(GAP, '$1');
 
 export const clip = {
-  word: (voice: Voice, word: string) => `words/${voice}/${word}`, sentence: (id: string, slow = false) => `sentences/${id}${slow ? '-slow' : ''}`, cue: (id: string) => `cues/${id}`, way: (id: string, i: number) => `ways/${id}-${i + 1}`, point: (id: string) => `points/${id}`, gap: (id: string) => `gaps/${id}`,
+  word: (voice: Voice, word: string) => `words/${voice}/${word}`, again: (voice: Voice, word: string) => `again/${voice}/${word}`, sentence: (id: string, slow = false) => `sentences/${id}${slow ? '-slow' : ''}`, cue: (id: string) => `cues/${id}`, way: (id: string, i: number) => `ways/${id}-${i + 1}`, point: (id: string) => `points/${id}`, gap: (id: string) => `gaps/${id}`,
 };
-export type ClipKind = 'word' | 'sentence' | 'slow' | 'cue' | 'way' | 'point' | 'gap';
-/** Every sound file, without its ending. Only words are always said by a certain voice. */
+export type ClipKind = 'word' | 'again' | 'sentence' | 'slow' | 'cue' | 'way' | 'point' | 'gap';
+/** Every sound file, without its ending. Only words, alone or in “Say … again.”, are always said by a certain voice. */
 export interface Clip { id: string; kind: ClipKind; text: string; voice?: Voice; sounds?: string }
 export const clipsOf = (g: General): Clip[] => [
-  ...Object.entries(g.words).flatMap(([w, { sounds }]) => voicesOf(g, w).map(voice => ({ id: clip.word(voice, w), kind: 'word' as const, text: w, voice, sounds }))),
+  ...Object.entries(g.words).filter(([w]) => g.sounds.some(t => t.say.includes(w) || t.pairs.some(p => p.includes(w)))).flatMap(([w, { sounds }]) => voicesOf(g, w).map(voice => ({ id: clip.word(voice, w), kind: 'word' as const, text: w, voice, sounds }))),
+  ...[...new Set(g.sounds.flatMap(t => t.again ?? []))].flatMap(w => againVoicesOf(g, w).map(voice => ({ id: clip.again(voice, w), kind: 'again' as const, text: againText(w), voice, sounds: g.words[w]!.sounds }))),
   ...g.sentences.flatMap(t => t.items.flatMap(s => [{ id: clip.sentence(s.id), kind: 'sentence' as const, text: plain(s.marked) }, { id: clip.sentence(s.id, true), kind: 'slow' as const, text: plain(s.marked) }])),
   ...g.phrases.flatMap(t => t.items.flatMap(c => [{ id: clip.cue(c.id), kind: 'cue' as const, text: c.cue }, ...c.ways.map((w, i) => ({ id: clip.way(c.id, i), kind: 'way' as const, text: w.text }))])),
   ...g.points.map(p => ({ id: clip.point(p.id), kind: 'point' as const, text: p.text })), ...g.gaps.map(x => ({ id: clip.gap(x.id), kind: 'gap' as const, text: filled(x.text) })),

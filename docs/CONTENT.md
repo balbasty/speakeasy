@@ -60,12 +60,14 @@ must be common. `npm run validate` checks this against the phonemes, and that ev
 node scripts/make-audio.mjs --exam general --tts ../tts --jobs 3 --limit 2000
 ```
 
-Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `sentences/<id>` and `<id>-slow`, `cues/<id>`, `ways/<id>-<n>`,
+Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `again/<voice>/<word>` (“Say … again.”), `sentences/<id>` and `<id>-slow`, `cues/<id>`, `ways/<id>-<n>`,
 `points/<id>`, `gaps/<id>`.
 
 - Four voices: `bf_emma`, `bf_isabella`, `bm_lewis` and `bm_fable`. Words in pairs are said by all four, other words by two. `bf_emma`
   is the examiner, so she says the cues and never the answers.
 - Single words are made from the phonemes in the content, not from the spelling, so that "live" or "read" cannot go wrong.
+- “Say … again.” is said by `bf_emma` and `bm_lewis`, also from the phonemes. If one of them says a word badly, put it in the word's
+  `withoutAgain`. One voice must stay.
 - The slower sentences are the normal ones, stretched (`slower`). Kokoro at a slow speed often adds a stray “uh” at the start.
 - `scripts/audio-general.json` holds the speed for each kind. `changes` maps a clip to another `speed`, `input`, `phonemes` or `voice` when
   it came out badly. If a voice cannot say a word, put it in the word's `without`: each pair needs two voices that say both words.
@@ -78,6 +80,11 @@ node scripts/listen-general.mjs --models <folder> --out heard.jsonl
 
 It measures length, silence and level. A phoneme model compares each word with the close word, and the two clips of a pair with each
 other. A speech model writes down each sentence. This finds bad clips but does not replace a person who listens.
+
+Both listen to “Say … again.”: the sound model compares the word with the mistake that its topic is about (“sink” for “think”), and the speech
+model writes down the phrase. 26 of 256 were not heard right at first. 24 were remade at another speed, and 2 were left out (“arm” and “wood”
+by `bm_lewis`). Of the 254 that stay, both models hear every one as written, or as a word that sounds the same, such as “whether”. No person
+has listened to them.
 
 Choices need one more check, because the author knows the answer. Give an independent reader every question of `points`, `gaps` and `texts`
 without the key, written by a script from the real file, and ask for the best answer and for any second one that could be right. Fix or drop an
