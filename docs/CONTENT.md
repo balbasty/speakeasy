@@ -6,6 +6,8 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - `greeting`: hello, a first question, then the start of the topic, in that order.
 - `closing`: chosen by id. `closing-to-interactive` and `closing-to-conversation` open the next phase,
   `closing-next-subject` changes subject inside the conversation, then `closing-end` and `closing-goodbye`.
+- `mock`: the parts of the full mock exam, in order, with their minutes, the ids of the lines that lead into them, and exercises for the
+  checklist items. An `item` has the same words as in the checklist. `npm run validate` checks both.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
   or a comment.
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.

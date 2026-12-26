@@ -5,7 +5,7 @@ const above = (path: string) => parentOf(path.split('/'));
 it('gives every page below a tab one parent, and the main pages none', () => {
   for (const p of ['home', 'practise', 'my-topic', 'progress', 'settings']) expect(above(p), p).toBeNull();
   expect(parentOf([])).toBeNull();
-  for (const p of ['topic', 'interactive', 'conversation', 'quiet', 'mix', 'review', 'sounds', 'sentences', 'phrases']) expect(above(`practise/${p}`), p).toEqual({ path: 'practise', name: 'Practise' });
+  for (const p of ['topic', 'interactive', 'conversation', 'mock', 'quiet', 'mix', 'review', 'sounds', 'sentences', 'phrases']) expect(above(`practise/${p}`), p).toEqual({ path: 'practise', name: 'Practise' });
   expect(above('practise/sounds/i-ee')).toEqual({ path: 'practise/sounds', name: 'Sounds and words' });
   expect(above('practise/sentences/longer')).toEqual({ path: 'practise/sentences', name: 'Short sentences' });
   expect(above('practise/phrases/opinions')).toEqual({ path: 'practise/phrases', name: 'Useful phrases' });

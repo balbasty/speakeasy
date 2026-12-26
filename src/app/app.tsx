@@ -13,6 +13,7 @@ import { firstPlace } from './lib/update.ts';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
 import { Home } from './screens/Home.tsx';
+import { MOCK, MockExam } from './screens/Mock.tsx';
 import { MyTopic } from './screens/MyTopic.tsx';
 import { ConversationPractice, InteractivePractice, TopicPractice } from './screens/Practice.tsx';
 import { Practise } from './screens/Practise.tsx';
@@ -31,11 +32,12 @@ const PAGES: Record<string, { title: string; view: () => ComponentChildren }> = 
 const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
 
-/** The general practice, whose addresses are looked up in the lists of the content. */
+/** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
 function generalPage(a: string, b: string): { title: string; view: () => ComponentChildren } | null {
   if (a === 'quiet' && !b) return { title: QUIET.name, view: () => <QuietPage /> };
   if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
+  if (a === 'mock' && !b && exam) return { title: MOCK, view: () => <MockExam exam={exam!} /> };
   if (!isGeneral(a)) return null;
   if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };
   const topic = topicOf(a, b);

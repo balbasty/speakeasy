@@ -1,4 +1,4 @@
-import { AREAS, FUNCTIONS, linesOf, type Exam } from '../src/app/lib/types.ts';
+import { AREAS, FUNCTIONS, PHASES, linesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
@@ -38,7 +38,7 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, FUNCTIONS.length, (y, q) => { if (!FUNCTIONS.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'topic', 'interactive', 'conversation']);
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', 'topic', 'interactive', 'conversation']);
   if (e.id !== 'gese-7') bad('id', 'must be “gese-7”');
   if (e.level !== 'B2') bad('level', 'must be “B2”');
   text(e.name, 'name');
@@ -85,6 +85,28 @@ export function checkExam(data: unknown): string[] {
   for (const a of areas) if (exercises.has(a)) bad('conversation.areas', `“${a}” is also the id of an exercise`);
   phrases(c.phrases, 'conversation.phrases');
   texts(c.checklist, 'conversation.checklist', 1, 30);
+
+  const m = obj(e.mock, 'mock', ['minutes', 'start', 'parts', 'end']), leads = new Set([e.greeting, e.closing].flatMap(x => (Array.isArray(x) ? x.map(l => (l as Obj | null)?.id) : [])));
+  const known = (x: unknown, p: string) => { if (!leads.has(x)) bad(p, `“${String(x)}” is not a line of the greeting or the closing`); return String(x); };
+  const long = (x: unknown, p: string) => (Number.isInteger(x) && (x as number) > 0 && (x as number) <= 60 ? x as number : (bad(p, 'must be whole minutes'), 0));
+  list(m.start, 'mock.start', 1, 5, known); list(m.end, 'mock.end', 1, 5, known);
+  const parts = list(m.parts, 'mock.parts', 1, PHASES.length, (x, p) => {
+    const o = obj({ between: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'opening', 'between', 'next']), phase = o.phase as Phase;
+    if (!PHASES.includes(phase)) bad(`${p}.phase`, `unknown part “${String(phase)}”`);
+    list(o.opening, `${p}.opening`, 1, 5, known);
+    if (o.between !== undefined) known(o.between, `${p}.between`);
+    const items = ((e[phase] as Obj | undefined)?.checklist ?? []) as unknown[];
+    unique(list(o.next, `${p}.next`, 0, 30, (y, q) => {
+      const n = obj(y, q, ['item', 'go', 'name']);
+      if (!Array.isArray(items) || !items.includes(n.item)) bad(`${q}.item`, 'is not in the checklist of this part');
+      if (typeof n.go !== 'string' || !/^(?:my-topic|practise(?:\/[a-z-]+){1,2})$/.test(n.go)) bad(`${q}.go`, 'must be a page of the app');
+      text(n.name, `${q}.name`);
+      return String(n.item);
+    }), `${p}.next`);
+    return { phase, minutes: long(o.minutes, `${p}.minutes`) };
+  });
+  unique(parts.map(x => String(x.phase)), 'mock.parts');
+  if (parts.reduce((t, x) => t + x.minutes, 0) > long(m.minutes, 'mock.minutes')) bad('mock.minutes', 'is less than the parts together');
   return errors;
 }
 

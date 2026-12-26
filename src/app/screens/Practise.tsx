@@ -10,6 +10,7 @@ import { PHASES } from '../lib/types.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { Missing } from './Home.tsx';
+import { MOCK } from './Mock.tsx';
 
 /** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
 interface Group { id: string; name: string; about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
@@ -18,6 +19,7 @@ const groups = (s: State): Group[] => [
     const last = s.practices.findLast(x => x.phase === p);
     return { path: p, name: `${i + 1}. ${PHASE[p].name}`, text: PHASE[p].short, note: `Up to ${PHASE[p].minutes} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
   }) }] : []),
+  ...(exam ? [{ id: 'mock', name: 'The whole exam', about: 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: MOCK, text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `About ${exam.mock.minutes} minutes.`, art: <Spot part="mock" /> }] }] : []),
   { id: 'quiet', name: 'When you cannot speak', about: 'Short exercises on your own. The microphone is never used.', doors: [{ path: 'quiet', name: QUIET.name, text: QUIET.short, note: quietNote(s.general), art: <Spot part="quiet" /> }] },
   { id: 'general', name: 'General practice', about: 'Useful for any exam, and for every day. No time limit.', doors: [
     { path: 'mix', name: MIXED.name, text: MIXED.short, note: 'Ten exercises, different each time.', art: <Spot part="mix" /> },

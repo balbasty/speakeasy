@@ -289,11 +289,13 @@ export function Doorstep() {
 }
 
 /* ---------- One small picture for each kind of exercise. Its colour stands for that part everywhere. ---------- */
-type Pictured = Phase | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review' | 'mix';
+type Pictured = Phase | 'mock' | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review' | 'mix';
 const SPOT: Record<Pictured, ComponentChildren> = {
   topic: <><path class="a-hot" d="M70 26l38 6 -9 60 -38 -6Z" /><path class="a-cream" d="M22 18H74V92H22Z" /><path class="a-deep" d="M30 30H60V35H30Z" />{[46, 58, 70].map(y => <path key={y} class="a-deep" d={`M30 ${y}h6v5h-6ZM41 ${y + 1}h${y === 58 ? 19 : 25}v3h-${y === 58 ? 19 : 25}Z`} />)}<path class="a-cool" d="M84 88L104 42l7 3 -20 46 -8 6Z" /><path class="a-deep" d="M84 88l7 3 -8 6Z" /></>,
   interactive: <><path class="a-cream" d="M16 20H72Q78 20 78 26V54Q78 60 72 60H40L28 72V60H16Q10 60 10 54V26Q10 20 16 20Z" />{[[22, 12], [32, 24], [42, 16], [52, 26], [62, 12]].map(([x, h]) => <path key={x} class="a-deep" d={`M${x} ${40 - h! / 2}h5v${h}h-5Z`} />)}<path class="a-deep" d="M62 52H104Q110 52 110 58V84Q110 90 104 90H98V101L87 90H62Q56 90 56 84V58Q56 52 62 52Z" /><path class="s-ask" d="M77 66q0 -6 6.500 -6t6.500 6q0 4 -6.500 6v4" /><path class="a-light" d="M81 80h5v5h-5Z" /></>,
   conversation: <><path class="a-lamp" d="M58 0h4v14h-4ZM40 32a20 18 0 0 1 40 0Z" /><path class="a-bulb" d="M53 32a7 6 0 0 0 14 0Z" /><path class="a-top" d="M12 84H108V91H12Z" /><path class="a-deep" d="M57 91h6v16h-6Z" /><g transform="translate(-6 -6) scale(1.1)"><Coupe x={36} y={82} c="hot" /><Coupe x={84} y={82} c="light" /></g></>,
+  // A clock with a slice for each part
+  mock: <><circle class="a-deep" cx="60" cy="54" r="42" /><path class="a-light" d="M60 54V20A34 34 0 0 1 86.600 75.200Z" /><path class="a-hot" d="M60 54L86.600 75.200A34 34 0 0 1 33.400 75.200Z" /><path class="a-cool" d="M60 54L33.400 75.200A34 34 0 0 1 60 20Z" /><circle class="a-cream" cx="60" cy="54" r="15" /><path class="a-deep" d="M58 34h4v18l9 6 -2.500 3.500 -10.500 -6.500Z" /></>,
   // Two bottles that are almost the same
   sounds: <><path class="a-top" d="M10 88H110V95H10Z" /><path class="a-deep" d="M24 88V50q0 -6 7 -10V20h12v20q7 4 7 10V88Z" /><path class="a-cool" d="M70 88V50q0 -6 7 -10V28h12v12q7 4 7 10V88Z" /><path class="a-hot" d="M30 14h14v7h-14ZM76 22h14v7h-14Z" /><path class="a-cream" d="M24 58H50V76H24ZM70 58H96V76H70Z" /><path class="a-deep" d="M30 65h14v4h-14ZM76 65h14v4h-14Z" /></>,
   // A record player: the beat of a sentence

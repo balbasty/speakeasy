@@ -50,6 +50,26 @@ communicative skills, functions, range and accuracy of grammar, vocabulary and p
   examiner's own answer.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
+## The full mock exam
+
+`/practise/mock`: all the parts in one go, with the greeting, the linking lines and the goodbye. `src/app/lib/mock.ts` holds the course as plain
+logic, with the time and the chance passed in. The parts, their order, minutes and linking lines come from `mock` in the content.
+
+- **Before:** the learner's own topic or an idea, then a check of sound and microphone. All the sounds that this exam may need are loaded there, so
+  a lost connection does no harm later. If some are missing, it says so. The situation and the subjects are not shown.
+- **During:** a clock for each part, and no pause, hints or phrases. The next part starts by itself. Whoever is speaking when time runs out has 15
+  seconds to finish. With less than 10 seconds left, the examiner asks nothing new. The words show only when a sound is missing, or when chosen
+  before the start, and the review says so. “Ask to hear it again” is allowed: the guide says so for the prompt, and we do it in every part.
+- **Taps:** the learner still taps what a turn was about. An examiner that listens takes the place of that tap in one spot, `spoken` in `mock.ts`.
+- **An interruption** (hidden page, call, lost microphone, sleeping device) turns the microphone off and stops the clock. The learner begins the same
+  turn again or ends there. The review names each interruption.
+- **Back:** during the exam, and in the review while there are recordings, Back or another address inside the app leads straight back and asks first.
+  A second Back leaves. `useGuard` in `router.ts` does it. The single parts do not ask.
+- **After:** a page for all of it and one for each part: time, share of speaking, recordings, checklist, model answer, and one or two exercises for
+  what was not ticked. No grade.
+- **Saved:** each finished part, at once, as an ordinary practice of that part. Nothing says that it was a mock exam.
+- **Memory:** recordings are 16 kHz, 16-bit WAV files, 1.9 MB a minute, so 14 minutes of speaking take 27 MB. Only one part is on the page at a time.
+
 ## The examiner without tapping
 
 An optional download, on the device only. The learner speaks, and the examiner answers without a tap. `src/understand/`
@@ -157,6 +177,11 @@ interface Model { text: string; notes: string[] }        // a spoken-style B2 an
 interface Exam {
   id: 'gese-7'; name: string; level: 'B2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
+  mock: {                                                 // the full mock exam; lines by their id in greeting or closing
+    minutes: number; start: string[]; end: string[];      // minutes: all of it
+    parts: { phase: Phase; minutes: number; opening: string[]; between?: string;  // between: when the subject changes
+      next: { item: string; go: string; name: string }[] }[];                     // an exercise for a checklist item that was not ticked
+  };
   topic: {
     ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each, never a subject area
     interruptions: Line[];                                // suit any topic
@@ -217,6 +242,6 @@ The id of a word is the word itself.
 1. Base and exam practice for Grade 7 (now).
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
-4. Full 15-minute mock.
+4. Full 15-minute mock (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
 6. GESE Grade 5 (B1), then other exams.

@@ -28,6 +28,8 @@ async function step(name, run) {
       await until('the choice of models', "document.querySelectorAll('input[name=speech]').length === 2"); assert.deepEqual(await js("return [crossOriginIsolated, typeof SharedArrayBuffer]"), [true, 'function']);
       await js("[...document.querySelectorAll('input[name=speech]')].at(-1).click()"); if (!together) await js("document.querySelector('label.tick input').click()"); await wait(200); await tap('Load (');
     },
+    /** A real click, which lets the page make a sound. */
+    async click(name) { const b = Object.values(await ask('POST', `/${sessionId}/element`, { using: 'xpath', value: `//button[normalize-space()='${name}']` }))[0]; await ask('POST', `/${sessionId}/element/${b}/click`, {}); },
     ready: () => until('Ready', "!!document.querySelector('.ready') || document.querySelector('.problem')?.textContent", 200e3),
     /** One turn with synthetic speech from a pretend microphone. */
     async turn() {
@@ -79,6 +81,19 @@ try {
     asked.length = 0; await p.go('trial-chat'); await p.tap('Load Gemma 4 E2B while it downloads');
     const says = await p.until('a reason', "document.querySelector('li[data-chat=e2b] [role=alert]')?.textContent"), files = asked.filter(a => /litertlm/.test(a)); console.log(`   ${says} (${files.join(' ')})`);
     assert.match(says, /No GPU adapter found/); assert.ok(files.some(f => f.endsWith('.js')) && files.some(f => f.endsWith('.wasm')));
+  });
+  // No microphone here. This shows that the parts follow each other and the examiner speaks without a tap at each change.
+  await step('a mock exam without recording', async p => {
+    const heading = t => p.until(t, `document.querySelector('h1')?.textContent === ${JSON.stringify(t)}`, 60e3), part = n => p.until(`part ${n}`, `!!document.querySelector('.part')?.textContent.startsWith('Part ${n} ')`, 60e3), enabled = name => p.until(name, `[...document.querySelectorAll('button')].some(b => !b.disabled && b.textContent.trim() === ${JSON.stringify(name)})`, 60e3);
+    await p.go('#/practise/mock'); await heading('Full mock exam'); await p.tap('Check sound and microphone'); await enabled('Start without recording');
+    await p.js("const now = Date.now.bind(Date); window.add = 0; window.fast = 0; Date.now = () => now() + window.add; setInterval(() => { window.add += window.fast; }, 300); window.heard = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return play.call(this).then(() => { window.heard.push('played'); }, e => { window.heard.push(e.name); throw e; }); };");
+    await p.click('Start without recording'); await heading('Your turn: answer'); await p.tap('Start speaking'); await heading('Speak aloud now'); await p.tap('I have finished speaking'); await part(1);
+    // Back leads straight back and asks. The exam is as it was.
+    await enabled('Start speaking'); await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.tap('Go on'); await part(1); await p.until('no question', "!document.querySelector('dialog')", 10e3);
+    for (const n of [2, 3]) { await enabled('Start speaking'); await p.js('window.fast = 3000'); await part(n); await p.js('window.fast = 0'); }
+    await enabled('Start speaking'); await p.js('window.fast = 3000'); await heading('That was the whole exam'); const heard = await p.js('return window.heard'); console.log(`   ${heard.join(' ')}`); assert.ok(heard.length >= 8 && heard.every(x => x === 'played'));
+    // A second Back leaves.
+    await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.js('history.back()'); await heading('Practise'); assert.equal(await p.js('return location.hash'), '#/practise');
   });
 } finally { driver.kill(); server.close(); }
 process.exit(failures ? 1 : 0);

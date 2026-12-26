@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 export const parseHash = (hash: string): string[] => {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   try { return parts.map(decodeURIComponent); } catch { return []; }
@@ -17,12 +17,46 @@ export const go = (path: string) => { location.hash = `#/${path}`; };
 /** Changes the route without a new history entry. The note about the page before this one stays true, so it is kept. */
 export const replace = (path: string) => { history.replaceState(history.state, '', `#/${path}`); dispatchEvent(new HashChangeEvent('hashchange')); };
 
-/** Every history entry notes which page came before it (`from`), so that the way up can tell whether that was the parent page. */
+/** Every history entry notes which page came before it (`from`), so that the way up can tell whether that was the parent page, and its place in the row (`at`), so that a page with a guard can tell Back from a new page. */
 export function noteHistory() {
   let last: string | null = null;
-  const note = () => { if (history.state?.from === undefined) history.replaceState({ from: last }, ''); last = location.hash; leaving = false; };
+  const note = (e?: Event) => {
+    const { from, at } = history.state ?? {}, fresh = from === undefined;
+    here = typeof at === 'number' ? at : !e ? 0 : fresh ? here + 1 : here - 1; // an entry with a note but no place comes from an older version of the app
+    if (fresh || typeof at !== 'number') history.replaceState({ from: fresh ? last : from, at: here }, '');
+    leaving = false;
+    if (guard && e) {
+      if (here === guard.at) return e.stopImmediatePropagation(); // back again, and the page never knew
+      if (guard.wants === null) { guard.wants = here - guard.at; history.go(-guard.wants); e.stopImmediatePropagation(); return guard.ask(); }
+      guard = null;
+    }
+    last = location.hash;
+  };
   note();
-  addEventListener('hashchange', note);
+  addEventListener('hashchange', note); // the first to hear of it, before any page
+}
+let here = 0, guard: { at: number; wants: number | null; ask: () => void } | null = null;
+/**
+ * While `on`, whatever leads away inside the app (Back, a link, another address) leads straight back here and sets `asked`, so that the page can ask first.
+ * The page stays as it is meanwhile. Whoever leads away once more while `asked` is set gets there. `parent` is the page above.
+ */
+export function useGuard(on: boolean, parent: string) {
+  const [asked, setAsked] = useState(false);
+  useLayoutEffect(() => {
+    if (!on) return;
+    // Opened by its address: Back would leave the app, which cannot be stopped everywhere. So the page above takes a place before this one.
+    if (typeof history.state?.from !== 'string') { const mine = location.hash; history.replaceState({ from: null, at: here }, '', `#/${parent}`); history.pushState({ from: `#/${parent}`, at: ++here }, '', mine); }
+    const own = guard = { at: here, wants: null, ask: () => setAsked(true) };
+    return () => { if (guard === own) guard = null; setAsked(false); };
+  }, [on]);
+  return {
+    asked,
+    stay() { if (guard) guard.wants = null; setAsked(false); },
+    /** To where the learner wanted to go. */
+    leave() { const wants = guard?.wants; guard = null; if (wants) history.go(wants); else up(parent); },
+    /** The page's own way out, which does not ask. */
+    exit() { guard = null; up(parent); },
+  };
 }
 let leaving = false;
 /** Goes to the page above. If the learner came from there, this is one step back; otherwise it takes the place of this page. So the browser's Back never leads down again. */

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
+import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { launch, layoutFaults, option, serve } from './serve.mjs';
 
@@ -57,7 +58,7 @@ for (const [size, width, height] of SIZES) {
 
   await step(`${size}: pages`, async () => {
     const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND);
-    for (const r of ['home', 'exam', 'practise', 'my-topic', 'progress', 'settings', 'privacy', 'credits', 'practise/topic', 'practise/interactive', 'practise/conversation', 'nothing', 'practise/nothing', 'constructor']) { await p.at(r); await fits(p.page, r.replace('/', '-'), true); }
+    for (const r of ['home', 'exam', 'practise', 'my-topic', 'progress', 'settings', 'privacy', 'credits', 'practise/topic', 'practise/interactive', 'practise/conversation', 'practise/mock', 'practise/mock/x', 'nothing', 'practise/nothing', 'constructor']) { await p.at(r); await fits(p.page, r.replace('/', '-'), true); }
     await p.page.getByText('Page not found').first().waitFor();
     for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); for (const r of ['home', 'settings', 'practise/interactive', 'progress', 'my-topic']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `${size} ${r} ${t}`); } }
     if (phone) { await p.page.setViewportSize({ width: 360, height: 640 }); for (const r of ['home', 'settings', 'exam', 'practise/conversation']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `360 ${r}`); } }
@@ -211,7 +212,7 @@ for (const [size, width, height] of SIZES) {
     assert.equal(await page.getByText('Fake model answer').count(), 0, 'the model comes after the checklist'); await page.getByLabel('Fake topic check 1').check(); await fits(page, 'review-topic');
     const one = (await p.state()).practices[0]; assert.equal(one.turns, 5); assert.ok(one.secs > 6 && one.secs < 25); await tap('Save and see a model answer'); await page.getByText('Fake model answer for the topic.').waitFor(); await page.getByText('Fake topic phrase 1').waitFor(); await fits(page, 'review-topic-model');
     const two = (await p.state()).practices[0]; assert.equal(two.ticked.length, 1); assert.equal(two.missed.length, 3); assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
-    const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await p.leave('Practise'); await p.says('Practise'); assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
+    const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await p.leave('Practise'); await p.says('Practise'); for (let i = 0; i < 20 && await page.evaluate(loads, url); i++) await page.waitForTimeout(50); /* it goes a frame after the new page is there */ assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
     await page.goBack(); await p.says(/^Topic$/); assert.equal(await page.locator('audio').count(), 0);
     await p.context.close();
   });
@@ -236,12 +237,14 @@ for (const [size, width, height] of SIZES) {
     const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
+  await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked });
   await mixAt({ step, open, fits, size, viewport, phone });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
 await generalOnce({ step, open, small, site, asked });
+await mockOnce({ step, open, small, shots });
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
   await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });

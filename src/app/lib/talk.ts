@@ -37,3 +37,5 @@ export function nextAsk(c: Course, share: number, random: Chance = Math.random):
 }
 /** The learner asked the question back. The examiner answers once for each question. */
 export const askBack = (c: Course): { course: Course; line: Line } | null => (c.back ? { course: { ...c, back: null }, line: c.back } : null);
+/** What a practice of a conversation was about: its areas, then its questions. */
+export const aboutOf = (areas: readonly Area[], asked: readonly string[]): string[] => [...new Set<string>(areas.filter(a => a.questions.some(q => asked.includes(q.id))).map(a => a.id)), ...asked].slice(0, 40);
