@@ -116,7 +116,7 @@ document gives a penalty); what happens with a form of fewer than five points. T
 The examiner's questions are about what is in a point: for a favourite city, how many times the candidate has been there ([source](https://www.trinitycollege.com/resource?id=9613)).
 One conflict: the page on preparing says that a candidate without a form cannot take the test, while the page "on the day" names only the ID.
 
-**So the app must:**
+**So the app does this** (`src/app/lib/lead.ts` and `talk.ts`; how often is our choice, not Trinity's: the question comes in half of all topics, a line of `clarify` in half of all conversations, after an answer of 8 seconds or more):
 
 - show `advice` before the topic.
 - keep “Is there anything you'd like to ask me?” (`topic-question`) for a learner who has asked nothing near the end of the topic, and even then not every time. Without it, the
