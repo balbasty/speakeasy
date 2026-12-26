@@ -11,8 +11,11 @@ const topics = ['sounds', 'sentences', 'phrases'].flatMap(k => content[k].map(t 
 const listen = () => { window.played = []; window.mine = []; window.revoked = []; const make = URL.createObjectURL; URL.createObjectURL = b => { const u = make.call(URL, b); if (b.type !== 'audio/mpeg') window.mine.push([u, b.type]); return u; }; const drop = URL.revokeObjectURL; URL.revokeObjectURL = u => { window.revoked.push(u); drop.call(URL, u); }; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.played.push(this.src); return play.call(this); }; };
 const old = () => ({ v: 1, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, prefsAt: 0, practices: [{ id: 'a', at: 5, phase: 'topic', about: [], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 }], topic: { title: 'Bees', points: [], at: 1 }, settings: { examDate: null, theme: 'system', text: 'normal' } });
 
+/** The made-up exam leaves some sounds out on purpose, and the browser notes each. */
+const NO_SOUND = /404.*audio\/gese-7\//;
+
 export async function generalAt({ step, open, fits, size, viewport, phone, asked }) {
-  const enter = async () => { const p = await open({ viewport, hasTouch: phone, isMobile: phone }); await p.context.addInitScript(listen); return { ...p, count: () => p.page.evaluate(() => window.played.length), one: n => p.page.getByRole('button', { name: n, exact: true }) }; };
+  const enter = async quiet => { const p = await open({ viewport, hasTouch: phone, isMobile: phone }, quiet); await p.context.addInitScript(listen); return { ...p, count: () => p.page.evaluate(() => window.played.length), one: n => p.page.getByRole('button', { name: n, exact: true }) }; };
   const known = async p => Object.fromEntries((await p.state()).general.map(m => [m.id, m]));
 
   await step(`${size}: general practice, pages`, async () => {
@@ -23,6 +26,77 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
     for (const r of ['practise/sounds/nothing', 'practise/sounds/__proto__', 'practise/phrases/i-ee', 'practise/review/x', 'practise/topic/x']) { await p.at(r); await p.says('Page not found'); }
     await p.at('settings'); await p.tap('Larger'); if (phone) await page.setViewportSize({ width: 360, height: 640 });
     for (const r of ['practise', 'practise/sounds/i-ee', 'practise/sentences/longer', 'practise/phrases/gaining-time', 'practise/review']) { await p.at(r); assert.deepEqual(await layoutFaults(page), [], `${r}, larger`); }
+    await p.context.close();
+  });
+
+  await step(`${size}: the way back`, async () => {
+    const p = await enter(NO_SOUND), { page } = p, way = page.locator('.up a'), hash = () => page.evaluate(() => location.hash.slice(2)), name = { sounds: 'Sounds and words', sentences: 'Short sentences', phrases: 'Useful phrases' };
+    const parents = [['exam', 'home', 'Home'], ['privacy', 'settings', 'Settings'], ['credits', 'settings', 'Settings'], ['credits/e5', 'settings', 'Settings'], ...['topic', 'interactive', 'conversation', 'quiet', 'review', ...Object.keys(name)].map(r => [`practise/${r}`, 'practise', 'Practise']), ...topics.map(r => { const kind = r.split('/')[1]; return [r, `practise/${kind}`, name[kind]]; })];
+    for (const r of ['home', 'practise', 'my-topic', 'progress', 'settings', 'nothing', 'practise/nothing']) { await p.at(r); assert.equal(await page.locator('.up').count(), 0, `${r} has no way back`); }
+    // In sight also at the end of the page, tall enough, and leading to the right place for somebody who opened the page directly.
+    for (const [r, to, called] of parents) {
+      await p.at(r); await way.waitFor(); if (to === 'settings' && r !== 'privacy') await page.getByRole('tablist').waitFor(); await page.evaluate(() => scrollTo(0, 1e6)); assert.equal(await way.textContent(), called, r); assert.equal(await page.getByRole('link', { name: `Back to ${called}`, exact: true }).count(), 1); assert.equal(await way.getAttribute('href'), `#/${to}`);
+      assert.deepEqual(await way.evaluate(e => { const b = e.getBoundingClientRect(), top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return [e.contains(top), b.height >= 44, b.top < 2 || scrollY < document.querySelector('.nav').offsetHeight]; }), [true, true, true], `${r} at the end of the page`);
+    }
+    for (const [r, to] of parents.slice(0, 13)) { const q = await p.context.newPage(); await q.goto(`${new URL(page.url()).origin}/#/${r}`); await q.locator('.up a').click(); await q.waitForFunction(t => location.hash === `#/${t}`, to); await q.waitForFunction(() => document.activeElement?.tagName === 'H1'); assert.equal(await q.evaluate(() => scrollY), 0); await q.close(); }
+    // Back in the browser never leads down again, wherever the learner came from.
+    const goes = async to => { await page.waitForFunction(t => location.hash === `#/${t}`, to); await page.locator('h1').waitFor(); };
+    await p.at('home'); await page.getByRole('link', { name: 'Practise', exact: true }).click(); await goes('practise'); await page.getByRole('link', { name: /Sounds and words/ }).click(); await goes('practise/sounds'); await page.getByRole('link', { name: /Short i and long ee/ }).click(); await goes('practise/sounds/i-ee');
+    await way.click(); await goes('practise/sounds'); await way.click(); await goes('practise'); await page.goBack(); await goes('home');
+    await page.locator('main').getByRole('link', { name: 'Without speaking' }).click(); await goes('practise/quiet'); await page.reload(); await way.click(); await goes('practise'); await page.goBack(); await goes('home');
+    await p.at('settings'); await page.getByRole('link', { name: 'Software, font and voice credits' }).click(); await page.getByRole('tab', { name: 'Kokoro' }).click(); await goes('credits/kokoro'); await way.click(); await goes('settings'); await page.goBack(); await goes('home');
+    // By keyboard: one step before the heading, with a ring that can be seen. What gets the focus is not under the bar.
+    await p.at('practise/sounds/i-ee'); await page.waitForFunction(() => document.activeElement?.tagName === 'H1'); await page.keyboard.press('Shift+Tab'); assert.equal(await way.evaluate(e => e === document.activeElement && getComputedStyle(e).outlineStyle), 'solid');
+    await page.evaluate(() => scrollTo(0, 1e6)); const buttons = page.locator('main button'); await buttons.last().focus(); for (let i = await buttons.count(); i > 1; i--) { await page.keyboard.press('Shift+Tab'); assert.ok(await page.evaluate(() => document.activeElement.getBoundingClientRect().top >= document.querySelector('.up').getBoundingClientRect().bottom), 'the focus is hidden'); }
+    await way.focus(); await page.keyboard.press('Enter'); await goes('practise/sounds');
+    // The safe area of a phone with a notch, the smallest phones, and the largest text.
+    await p.at('privacy'); await page.evaluate(() => { document.documentElement.style.setProperty('--t', '47px'); scrollTo(0, 500); }); await page.waitForFunction(() => scrollY > 100); assert.deepEqual(await page.evaluate(() => [Math.round(document.querySelector('.up').getBoundingClientRect().top), document.elementFromPoint(100, 20).className]), [47, 'up']);
+    await p.at('settings'); await p.tap('Larger'); if (phone) await page.setViewportSize({ width: 320, height: 568 }); for (const [r] of parents) { await p.at(r); assert.deepEqual(await layoutFaults(page), [], `${r}, larger`); assert.ok(await way.evaluate(e => e.getBoundingClientRect().height < 70), `${r} on one line`); }
+    await p.context.close();
+  });
+
+  await step(`${size}: the way out at every end`, async () => {
+    const p = await enter(NO_SOUND), { page, tap, one } = p, sizes = phone ? [[375, 629], [320, 568]] : [[viewport.width, viewport.height]];
+    /** Both ways out, and all the main choices, are in sight without scrolling. */
+    const ends = async (to, buttons, look) => {
+      for (const [width, height] of sizes) for (const text of ['normal', 'larger']) {
+        await page.setViewportSize({ width, height }); await page.evaluate(t => { document.documentElement.dataset.text = t; }, text); assert.deepEqual(await layoutFaults(page), [], `${look} ${width} ${text}`);
+        assert.equal(await page.locator('.session-top .back').textContent(), to); assert.deepEqual(await page.locator('.session-actions button').allTextContents(), buttons);
+        for (const b of await page.locator('.session-top .back, .session-actions button').all()) assert.ok(await b.evaluate(e => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.height >= 44 && e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)); }), `${look} ${width} ${text}: ${await b.textContent()}`);
+      }
+      await page.evaluate(() => { document.documentElement.dataset.text = 'normal'; }); await page.setViewportSize({ width: sizes[0][0], height: sizes[0][1] }); await fits(page, `end-${look}`); await page.setViewportSize(viewport);
+    };
+    const during = async () => assert.ok(await one('Leave').evaluate(e => { const r = e.getBoundingClientRect(); return r.width >= 44 && r.height >= 44 && r.top >= 0; }));
+    const top = () => page.locator('.session-top .back').click();
+    const round = async (route, start, name, answer, look) => {
+      await p.at(route); await start(); const n = Number((await page.locator('.timer').textContent()).split(' of ')[1]); await during(); for (let i = 1; i <= n; i++) { await page.getByText(`${i} of ${n}`).waitFor(); await answer(); }
+      await p.says('End of the round'); await ends(name, ['Another round', `Back to ${name}`], look); await top(); await p.says(name);
+    };
+    const say = async () => { await tap('Without recording'); await tap('I have said it'); await page.locator('.even').first().click(); };
+    const topic = kind => content[kind].reduce((x, t) => (t.name.length > x.name.length ? t : x)), sounds = topic('sounds'), sentences = topic('sentences'), phrases = topic('phrases');
+    await round(`practise/sounds/${sounds.id}`, () => tap('Listen and choose'), sounds.name, async () => { await page.locator('.pair button').first().click(); await tap('Next'); }, 'hear');
+    await round(`practise/sounds/${sounds.id}`, () => tap('Say the words'), sounds.name, say, 'say');
+    await round(`practise/sentences/${sentences.id}`, () => tap('Start'), sentences.name, say, 'sentences'); await round('practise/sentences', () => tap('Start with a mix'), 'Short sentences', say, 'sentences-mix');
+    await round(`practise/phrases/${phrases.id}`, () => tap('Start'), phrases.name, say, 'phrases'); await round('practise/phrases', () => tap('Start with a mix'), 'Useful phrases', say, 'phrases-mix');
+    // Everything without speaking, answered by whatever comes first.
+    const quiet = async () => {
+      const count = await page.locator('.timer').textContent();
+      for (let i = 0; i < 4 && await page.locator('.timer').count() && await page.locator('.timer').textContent() === count; i++) {
+        if (await one('Show choices').count()) await tap('Show choices');
+        if (await page.locator('.tray').count()) { for (const b of await page.locator('.tray button').all()) await b.click(); await tap('Check'); } else await page.locator('.options button, .pair button').first().click();
+        await tap('Next');
+      }
+    };
+    await round('practise/quiet', () => tap('Start'), 'Without speaking', quiet, 'mix'); for (const [name, look] of [[/^Understand the examiner/, 'points'], [/^Missing words/, 'gaps'], [/^Close words/, 'pairs'], [/^Because of/, 'text']]) await round('practise/quiet', () => page.getByRole('button', { name }).click(), 'Without speaking', quiet, look);
+    // Review, with nothing left for another round.
+    await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.general = [{ id: 'say/think', at: 1, times: 1, missed: 1, step: 1, due: 1 }]; localStorage.setItem(k, JSON.stringify(s)); }, KEY); await page.reload();
+    await p.at('practise/review'); await tap('Start'); await say(); await p.says('End of the round'); await ends('Review', ['Back to Review'], 'review'); await top(); await p.says('Nothing to review now');
+    // The parts of the exam: stopped at once, and after speaking, before and after the model answer. Leaving midway leads to the same page.
+    for (const part of ['topic', 'interactive', 'conversation']) {
+      await p.at(`practise/${part}`); await tap('Start without recording'); await during(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.waitForTimeout(300); if (part !== 'topic') await tap('I have finished speaking'); await tap('Finish');
+      await p.says('How did it go?'); await ends('Practise', ['Save and see a model answer', 'Skip the checklist'], `${part}-checklist`); await tap('Skip the checklist'); await ends('Practise', ['Practise again', 'Back to Practise'], part); await top(); await p.says('Practise');
+      await p.at(`practise/${part}`); await tap('Start without recording'); await tap('Start speaking'); await p.says('Speak aloud now'); await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await p.says('Practise');
+    }
     await p.context.close();
   });
 
@@ -92,9 +166,9 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
     await p.at('settings'); await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [KEY, old()]); await page.reload(); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await p.at('practise/review'); await p.says('Nothing to review now'); await fits(page, 'review-empty', true);
     await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [KEY, { ...old(), v: 2, general: [m('hear/ship-sheep'), m('say/think'), m('sentence/tea-not-coffee'), m('phrase/ask-why'), m('say/gone')] }]); await page.reload();
     await p.at('home'); await page.getByRole('link', { name: 'Review: 4' }).click(); await p.says('4 things to review'); await fits(page, 'review', true);
-    await tap('Without speaking: 1'); await p.says('Which word do you hear?'); await page.getByText('1 of 1').waitFor(); await page.locator('.pair button').first().click(); await tap('Next'); await p.says('End of the round'); await tap('Done'); await p.says('3 things to review'); assert.equal(await page.evaluate(() => window.mics.length), 0);
+    await tap('Without speaking: 1'); await p.says('Which word do you hear?'); await page.getByText('1 of 1').waitFor(); await page.locator('.pair button').first().click(); await tap('Next'); await p.says('End of the round'); await p.leave('Review'); await p.says('3 things to review'); assert.equal(await page.evaluate(() => window.mics.length), 0);
     await tap('Start'); for (let i = 1; i <= 3; i++) { await page.getByText(`${i} of 3`).waitFor(); await tap('Without recording'); await tap('I have said it'); await page.locator('.even').last().click(); }
-    await page.getByText('Nothing from this round needs to come back.').waitFor(); await tap('Done'); await p.says('Nothing to review now'); const k = await known(p); assert.equal(k['say/think'].step, 2); assert.ok(k['say/think'].due > Date.now() + 2 * DAY); assert.equal(k['say/gone'].step, 1); await p.context.close();
+    await page.getByText('Nothing from this round needs to come back.').waitFor(); await p.leave('Review'); await p.says('Nothing to review now'); const k = await known(p); assert.equal(k['say/think'].step, 2); assert.ok(k['say/think'].due > Date.now() + 2 * DAY); assert.equal(k['say/gone'].step, 1); await p.context.close();
   });
 
   await step(`${size}: without speaking`, async () => {
@@ -121,7 +195,7 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
         else if (x.type === 'write') { await page.locator('.fill input').fill(x.also?.[0]?.[0] ?? x.text.match(/\[(.*)\]/)[1]); await tap('Check'); } else await option(x.right).click();
         await answered(); await p.says('Yes'); await look(`text-${x.type}-answer`); await tap('Next');
       }
-      await page.getByText('Nothing from this round needs to come back.').waitFor(); await tap('Done');
+      await page.getByText('Nothing from this round needs to come back.').waitFor(); await p.leave('Without speaking');
     }
     assert.equal(kinds.size, 3); await tap('Start'); await page.getByText('1 of 12').waitFor(); await tap('Leave'); assert.equal(await p.count(), before, 'no sound at all');
     await one('Sound').click(); await tap('Start'); await page.getByText('1 of 11').waitFor(); await tap('Leave');

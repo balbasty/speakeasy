@@ -1,5 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useState } from 'preact/hooks';
+import { parentOf } from '../lib/parent.ts';
+import { up, useRoute } from '../lib/router.ts';
 import { store } from '../lib/store.ts';
 import { useUpdates } from '../lib/update.ts';
 import { Icon, type IconName } from './bits.tsx';
@@ -11,8 +13,9 @@ export const NAV: { path: string; name: string; icon: IconName; also?: string[] 
 ];
 const Mark = () => <svg class="mark" viewBox="-17 -72 34 38" aria-hidden="true"><path class="s-ink" d={HEAD} /><path class="gap" d="M-9.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0ZM2.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0Z" /></svg>;
 
-/** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. */
+/** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. A page below a tab also has the way up, which stays in view. */
 export function Frame({ page, scene, children }: { page: string; scene?: ComponentChildren; children: ComponentChildren }) {
+  const route = useRoute(), parent = page === 'nothing' ? null : parentOf(route);
   return (
     <div class="frame" data-page={page}>
       <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus(); }}>Skip to the page</a>
@@ -20,6 +23,7 @@ export function Frame({ page, scene, children }: { page: string; scene?: Compone
         <a class="brand" href="#/home"><Mark /><span>Speakeasy</span></a>
         <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={page === n.path || n.also?.includes(page) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
       </div></nav>
+      {parent && <nav class="up" aria-label="Back"><a class="back" href={`#/${parent.path}`} aria-label={`Back to ${parent.name}`} onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); up(parent.path); }}><Icon name="back" /><span>{parent.name}</span></a></nav>}
       {scene && <div class="scene">{scene}</div>}
       <main id="main"><SaveNotice /><UpdateNotice page={page} />{children}</main>
     </div>
