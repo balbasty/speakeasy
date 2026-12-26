@@ -1,19 +1,20 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { stayAwake } from '../app/lib/wake.ts';
+import { alone } from '../check/alone.ts';
 import { describe } from '../errors.ts';
 import { megabytes } from '../models.ts';
 import { Header, seconds, Share } from '../page.tsx';
 import { decode, getClips } from './clips.ts';
 import { BITS, download, ENGINE, isKept, removeFiles, sizeOf } from './files.ts';
 import { MOST_ROUNDS, phrasesFor, sides, TEN } from './phrases.ts';
-import { LONGEST } from './protocol.ts';
+import { LONGEST } from '../check/protocol.ts';
 import { clearStorage, getSettings, loadRounds, report, saveRounds, setMark, setSettings, usual, WHILE } from './results.ts';
 import type { Mark, Round, Said, Settings, Stage } from './results.ts';
-import { alone, leftover, runRound } from './run.ts';
+import { leftover, runRound } from './run.ts';
 import type { Item, Why } from './run.ts';
 import { Speak } from './speak.tsx';
-import { Checker, passed } from './start.ts';
-import type { Test } from './start.ts';
+import { Checker, passed } from '../check/start.ts';
+import type { Test } from '../check/start.ts';
 
 type Model = { is: 'looking' | 'none' | 'ready'; error?: string } | { is: 'getting'; bytes: number };
 interface Now { part: 1 | 2; round: number; of: number; stage: Stage | 'clips' | 'rest'; done: number }

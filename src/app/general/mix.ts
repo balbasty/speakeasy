@@ -65,10 +65,11 @@ export const mixRound = (g: General, sound: boolean, memories: Memories, now: nu
 
 export interface Hard { kind: GeneralKind; id: string; name: string }
 /** The topics of what was hard in a round, those with most of it first. None if the whole round was about one topic: the learner knows that already. Missing words and texts have no page of their own. */
-export function hardTopics(g: General, did: readonly Bare[], hard: readonly Bare[]): Hard[] {
+export function hardTopics(g: General, did: readonly Bare[], hard: readonly Bare[], /** Words that the check marked. It hears only the sound of the topic that has them in “Say … again.”, so they count for that one. */ marked: readonly Bare[] = []): Hard[] {
   const all = [...g.sounds.map(t => ({ kind: 'sounds' as const, id: t.id, name: t.name, items: inSounds(g)(t) })), ...g.sentences.map(t => ({ kind: 'sentences' as const, id: t.id, name: t.name, items: inSentences(t) })), ...g.phrases.map(t => ({ kind: 'phrases' as const, id: t.id, name: t.name, items: inPhrases(t) }))].map(({ items, ...t }) => ({ ...t, ids: new Set(items.map(x => x.id)) }));
   if (all.some(t => did.every(x => t.ids.has(x.id)))) return [];
   const count = new Map<(typeof all)[number], number>();
   for (const x of hard) { const t = all.find(t => t.ids.has(x.id)); if (t) count.set(t, (count.get(t) ?? 0) + 1); }
+  for (const x of marked) { const own = x.kind === 'say' && g.sounds.find(t => t.again?.includes(x.word)), t = own && all.find(t => t.kind === 'sounds' && t.id === own.id); if (t) count.set(t, (count.get(t) ?? 0) + 1); }
   return [...count].sort((a, b) => b[1] - a[1]).map(([{ kind, id, name }]) => ({ kind, id, name }));
 }

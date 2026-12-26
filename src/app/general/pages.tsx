@@ -2,8 +2,12 @@ import { useState } from 'preact/hooks';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { trustedIn } from '../../check/sounds.ts';
+import { Rough, RoughNote, roughOf } from '../check/Rough.tsx';
+import { isOn, useChoice } from '../check/choice.ts';
+import { Offer, SwitchedOff, useFiles } from '../check/Offer.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { GAPS_ROUND, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
+import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
 import { MixCard } from './Mix.tsx';
 import { mixRound } from './mix.ts';
@@ -39,9 +43,11 @@ export const generalNote = (kind: GeneralKind, all: readonly Memory[]) => noteOf
 
 /** All the topics of one kind of exercise. */
 export function GeneralPage({ kind }: { kind: GeneralKind }) {
+  useFiles();
   const all = useStore().general, { name, short } = GENERAL[kind];
   return <Rounds page={name}>{begin => <Frame page="practise">
     <Title sub={short} art={<Spot part={kind} />}>{name}</Title>
+    <SwitchedOff />
     <MixCard kind={kind} begin={begin} />
     <section class="card"><h2>{kind === 'sounds' ? 'Or choose a sound' : 'Or choose a subject'}</h2>
       <ul class="topics">{TOPICS[kind].map(t => <li key={t.id}><a href={`#/practise/${kind}/${t.id}`}><span><b>{t.name}</b><span>{t.hint}</span><small>{noteOf(t.items, all)}</small></span><Icon name="next" /></a></li>)}</ul></section>
@@ -50,16 +56,20 @@ export function GeneralPage({ kind }: { kind: GeneralKind }) {
 
 /** One topic: a short tip, the exercises, and everything in it to listen to. */
 export function GeneralTopic({ topic: t }: { topic: Topic }) {
-  const all = useStore().general, example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
+  useFiles();
+  const all = useStore().general, checks = useChoice().on && isOn(), judged = t.kind === 'sounds' && t.items.some(checksIn(t.of)), words = t.kind === 'sounds' ? t.of.again ?? [] : [], rough = roughOf(words).length > 0, sure = words.some(w => trustedIn(w)), example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
   return <Rounds page={t.name}>{(begin, playing) => <Frame page="practise">
     <Title sub={t.kind === 'phrases' ? t.of.about : t.hint} art={<Spot part={t.kind} />}>{t.name}</Title>
+    <SwitchedOff />
     {t.kind !== 'phrases' && <section class="card"><h2>How to say it</h2><p>{t.of.tip}</p></section>}
     <section class="card"><h2>Practise</h2>
-      <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance) })}>Say the words</button></>
+      <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance, isOn()), checks: checksIn(t.of) })}>Say the words</button></>
         : <button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => (t.kind === 'sentences' ? sentenceRound([t.of], memories(), now(), chance) : phraseRound([t.of], memories(), now(), chance)) })}>Start</button>}</div>
       <p class="soft">{noteOf(t.items, all)}</p>
-      {example && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
-      <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you go on or leave the page.</p></section>
+      {checks && t.kind === 'sounds' && <p>{!judged ? 'The app cannot check this sound. You can still practise it.' : <>{sure ? 'After “Say the words”, the app shows which words are worth another go.' : 'After “Say the words”, the app tells you what the model heard.'}{rough && <> <Rough /> <RoughNote words={words} mixed={sure} /></>}</>}</p>}
+      {example && !(checks && judged) && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
+      <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you {checks && judged ? 'finish the round' : 'go on'} or leave the page.</p></section>
+    {t.kind === 'sounds' && judged && <Offer words={words} />}
     <Unheard sound={playing.sound} />
     {t.kind === 'sounds' ? <Words of={t.of} playing={playing} /> : t.kind === 'sentences' ? <Sentences of={t.of} playing={playing} /> : <Phrases of={t.of} playing={playing} />}
   </Frame>}</Rounds>;
@@ -86,15 +96,17 @@ const Phrases = ({ of, playing: { player } }: { of: PhraseTopic; playing: Playin
 const reviewOf = (which: (id: string) => boolean): Begin => ({ title: 'Review', make: () => reviewRound(general, known, memories().filter(m => which(m.id)), now(), chance) });
 /** What was hard and has come back, from all kinds together. */
 export function GeneralReview() {
+  useFiles();
   const all = useStore().general, due = dueOf(known, all, now()).length, later = all.filter(m => m.step && known.has(m.id)).length - due, some = (which: (id: string) => boolean) => dueOf(known, all.filter(m => which(m.id)), now()).length, quiet = some(isQuiet), read = some(isTextOnly);
   return <Rounds page="Review">{begin => <Frame page="practise">
     <Title sub="A short mix of what was hard for you." art={<Spot part="review" />}>Review</Title>
+    <SwitchedOff />
     <section class="card"><h2>{due ? `${plural(due, 'thing')} to review` : 'Nothing to review now'}</h2>
       {due > 0 && <p class="row"><button type="button" class="btn main" onClick={() => begin({ title: 'Review', make: () => reviewRound(general, known, memories(), now(), chance) })}>Start</button>
         {quiet > 0 && quiet < due && <button type="button" class="btn" onClick={() => begin(reviewOf(isQuiet))}>Without speaking: {quiet}</button>}
         {read > 0 && read < quiet && <button type="button" class="btn" onClick={() => begin(reviewOf(isTextOnly))}>Without sound: {read}</button>}</p>}
       <p>{later ? `${plural(later, 'thing')} will come back later.` : due ? 'Nothing else is waiting.' : 'When something is hard in an exercise, it comes back here.'}</p></section>
-    <section class="card"><h2>When things come back</h2><p>What was wrong, or “Not yet”, comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
+    <section class="card"><h2>When things come back</h2><p>What was wrong, and what you bring back yourself, comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
   </Frame>}</Rounds>;
 }
 

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { KINDS, LONGEST_WAIT, STEPS, isDue, type Memory } from '../src/app/general/schedule.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
+import { MOST_TRIES, addTries, joinTries, noTries, type Tried, type Tries } from '../src/app/lib/tries.ts';
 import { MAX_GENERAL, MAX_PRACTICES, addPractice, addResult, combineWith, erase, isBlank, mergeStates, newState, parseState, replaceWith, type Practice, type State } from '../src/app/lib/state.ts';
 
 const DAY = 86400e3, NOW = Date.UTC(2027, 2, 10, 12), END = Date.UTC(2100, 0, 1);
@@ -11,8 +12,10 @@ const upTo = (r: () => number, n: number) => Math.floor(r() * (n + 1)), one = <T
 const practice = (r: () => number, id: string, most = 3): Practice => ({ id, at: upTo(r, most), phase: one(r, ['topic', 'interactive', 'conversation'] as const), about: r() < 0.5 ? [] : ['a'], secs: upTo(r, 2), turns: upTo(r, 1), ticked: r() < 0.5 ? [] : ['0000000a'], missed: [], markedAt: upTo(r, 2) });
 const memory = (r: () => number, id: string, most = 3): Memory => { const step = upTo(r, STEPS.length), times = 1 + upTo(r, 2); return { id, at: upTo(r, most), times, missed: upTo(r, times), step, due: step ? 1 + upTo(r, 3) : 0 }; };
 const some = <T>(r: () => number, ids: string[], make: (r: () => number, id: string) => T): T[] => ids.filter(() => r() < 0.6).sort(() => r() - 0.5).map(id => make(r, id));
+const attempt = (r: () => number, words: string[], most = 3): Tried => ({ word: one(r, words), at: upTo(r, most), margin: one(r, [-1.5, 0, 2]), clear: r() < 0.7 });
+const heard = (r: () => number, most = 3, size = 4): Tries => joinTries({ forgotAt: upTo(r, 1), lists: [['long-ee', ['green', 'people']], ['h-start', ['house', 'help']]].filter(() => r() < 0.7).map(([id, words]) => ({ id: id as string, set: 1, tries: Array.from({ length: upTo(r, size) }, () => attempt(r, words as string[], most)) })) }, noTries());
 const random = (r: () => number): State => parseState({
-  ...newState(upTo(r, 3)), updatedAt: upTo(r, 3), resetAt: upTo(r, 1), prefsAt: upTo(r, 1), practices: some(r, ['a', 'b', 'c', 'd'], practice), general: some(r, KINDS.map(k => `${k}/x`), memory),
+  ...newState(upTo(r, 3)), updatedAt: upTo(r, 3), resetAt: upTo(r, 1), prefsAt: upTo(r, 1), practices: some(r, ['a', 'b', 'c', 'd'], practice), general: some(r, KINDS.map(k => `${k}/x`), memory), tries: heard(r),
   topic: { title: one(r, ['', 'Bees', 'Boats']), points: r() < 0.5 ? [] : ['hives'], at: upTo(r, 1) }, settings: { ...newState().settings, examDate: one(r, [null, '2027-05-01', '2027-06-01']) },
 });
 /** Everything but the look and the backup date, which stay with each device. */
@@ -30,8 +33,8 @@ describe('merging any copies', () => {
   it('does so when the lists are full, too', () => {
     const list = <T>(r: () => number, prefix: string, most: number, make: (r: () => number, id: string, most: number) => T) => Array.from({ length: most * 1.4 }, (_, i) => `${prefix}${i}`).filter(() => r() < 0.6).slice(0, most).map(id => make(r, id, 500));
     for (let seed = 1; seed <= 12; seed++) {
-      const r = dice(seed * 104729), full = (): State => ({ ...newState(1), practices: list(r, 'p', MAX_PRACTICES, practice), general: list(r, 'say/w', MAX_GENERAL, memory) }), [a, b, c] = [full(), full(), full()], ab = mergeStates(a, b);
-      expect(ab.practices).toHaveLength(MAX_PRACTICES); expect(shared(mergeStates(b, a))).toEqual(shared(ab)); expect(shared(mergeStates(a, mergeStates(b, c)))).toEqual(shared(mergeStates(ab, c))); expect(shared(mergeStates(ab, a))).toEqual(shared(ab));
+      const r = dice(seed * 104729), full = (): State => ({ ...newState(1), practices: list(r, 'p', MAX_PRACTICES, practice), general: list(r, 'say/w', MAX_GENERAL, memory), tries: heard(r, 500, 60) }), [a, b, c] = [full(), full(), full()], ab = mergeStates(a, b);
+      expect(ab.practices).toHaveLength(MAX_PRACTICES); expect(Math.max(0, ...ab.tries.lists.map(l => l.tries.length))).toBeLessThanOrEqual(MOST_TRIES); expect(shared(mergeStates(b, a))).toEqual(shared(ab)); expect(shared(mergeStates(a, mergeStates(b, c)))).toEqual(shared(mergeStates(ab, c))); expect(shared(mergeStates(ab, a))).toEqual(shared(ab));
     }
   });
 });
@@ -65,4 +68,27 @@ describe('progress that was saved here while the clock was wrong', () => {
     for (const at of [NOW + 400 * DAY, END - 1, END]) { const s = parseState(stuck(at)); expect(isDue(s.general[0]!, NOW)).toBe(true); let next = s; for (const good of [true, false, true]) next = parseState(addResult(next, 'say/ship', good, NOW)); expect(next.general[0]!.times).toBe(4); expect(next.general[0]!.due).toBeLessThan(NOW + LONGEST_WAIT); }
   });
   it('waits as usual when the day is near', () => { for (const days of STEPS) expect(isDue({ id: 'say/ship', at: NOW, times: 1, missed: 1, step: 1, due: NOW + days * DAY }, NOW)).toBe(false); });
+});
+
+describe('merging what the check heard', () => {
+  const NONE = noTries(), t = (at: number, more: Partial<Tried> = {}): Tried => ({ word: 'green', at, margin: -1, clear: true, ...more }), of = (tries: Tried[], forgotAt = 0, set = 1): Tries => ({ forgotAt, lists: [{ id: 'long-ee', set, tries }] });
+  it('gives the same in any order and any groups when the lists overflow and times are equal', () => {
+    for (let seed = 1; seed <= 3000; seed++) {
+      const r = dice(seed * 6007), [a, b, c] = [heard(r, 8, 40), heard(r, 8, 40), heard(r, 8, 40)], ab = joinTries(a, b);
+      expect(joinTries(b, a)).toEqual(ab); expect(joinTries(a, joinTries(b, c))).toEqual(joinTries(ab, c)); expect(joinTries(ab, a)).toEqual(ab); expect(joinTries(ab, ab)).toEqual(ab);
+    }
+  });
+  it('keeps the newest, and tries that differ in one value only', () => {
+    const many = Array.from({ length: 30 }, (_, i) => t(i + 1)); expect(joinTries(of(many), NONE).lists[0]!.tries.map(x => x.at)).toEqual(many.slice(-MOST_TRIES).map(x => x.at));
+    expect(joinTries(of([t(5)]), of([t(5), t(5, { margin: 2 }), t(5, { clear: false }), t(5, { word: 'people' })])).lists[0]!.tries).toHaveLength(4);
+  });
+  it('never mixes tries that were measured with other limits', () => { for (const set of [0, 2, 999]) { expect(joinTries(of([t(5)]), of([t(9)], 0, set)).lists[0]!.tries).toEqual([t(5)]); expect(joinTries(of([t(9)], 0, set), NONE).lists).toEqual([]); } });
+  it('does not bring back what was forgotten, whichever copy forgot', () => {
+    for (const [x, y] of [[of([t(3), t(8)]), { forgotAt: 5, lists: [] }], [{ forgotAt: 5, lists: [] }, of([t(3), t(8)])]] as [Tries, Tries][]) expect(joinTries(x, y)).toEqual(of([t(8)], 5));
+    expect(joinTries(of([t(5)]), { forgotAt: 5, lists: [] }).lists).toEqual([]); // up to that moment
+  });
+  it('notes new tries down by sound, and lets those go that a wrong clock dated far ahead', () => {
+    const full = of(Array.from({ length: MOST_TRIES }, (_, i) => t(END - i))), now = addTries(full, [t(NOW), t(NOW, { word: 'house' }), t(NOW, { word: 'nonsense' })], NOW + DAY);
+    expect(now.lists.map(l => [l.id, l.tries.length])).toEqual([['long-ee', 1], ['h-start', 1]]);
+  });
 });

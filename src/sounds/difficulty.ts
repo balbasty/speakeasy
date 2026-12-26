@@ -1,5 +1,5 @@
 /** Decides, from all of a learner's tries at one sound, whether to say anything about it. The sound model is often wrong, so one bad result means little.
- *  The numbers come from the measurements in docs/PRONUNCIATION.md. This is never a score, and nothing here should be shown as one. */
+ *  The numbers come from the measurements in docs/PLAN.md. This is never a score, and nothing here should be shown as one. */
 
 /** How the model behaves for one sound: ln(chance of this margin if the other sound was said ÷ chance if the right one was) = shift − slope × margin. */
 export interface Ear { shift: number; slope: number }
@@ -13,7 +13,7 @@ export interface Try {
 export type Advice =
   /** Show “This sound may need practice”. */
   | 'practise'
-  /** Show “We are not sure. Try again, with other words”. */
+  /** Perhaps. The app says nothing. */
   | 'unsure'
   /** Say nothing. */
   | 'quiet';

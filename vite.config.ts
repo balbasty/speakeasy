@@ -9,7 +9,7 @@ import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, 
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
-import { ENGINE_VERSION } from './src/trial-check/lazy.ts';
+import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
 import { fixture } from './test/fixture/content.ts';
@@ -22,7 +22,7 @@ const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
 const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
 const installed = (JSON.parse(String(fromPackage('onnxruntime-web/package.json'))) as { version: string }).version;
-if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/trial-check/lazy.ts`);
+if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/check/lazy.ts`);
 /** Cuts one engine file into parts, and says what the whole must be. */
 function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];

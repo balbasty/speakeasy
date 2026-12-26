@@ -1,7 +1,7 @@
 import workerUrl from './checker.ts?worker&url';
 import { describe } from '../errors.ts';
 import { readMessage } from './protocol.ts';
-import type { Answer, FromWorker, Load, Tested, ToWorker } from './protocol.ts';
+import type { Answer, FromWorker, Load, Spoken, Tested, ToWorker } from './protocol.ts';
 
 /** Changes with the worker's policy. A browser may keep the old policy of a stored file whose content is the same. */
 declare const __CHECK_POLICY__: string;
@@ -50,18 +50,18 @@ export class Checker {
   }
   private send(m: ToWorker, transfer: Transferable[]) { if (!this.dead) this.worker.postMessage(m, transfer); }
 
-  load(files: Omit<Load, 'type'>, onStage: (stage: 'files' | 'start') => void) {
+  load(files: Omit<Load, 'type'>, onStage: (stage: 'files' | 'start') => void, limit = 180_000) {
     this.vocab = files.vocab; this.onStage = onStage;
-    const ready = this.wait('ready', 180_000);
+    const ready = this.wait('ready', limit);
     this.send({ type: 'load', ...files }, [files.wasm.buffer as ArrayBuffer]);
     return ready;
   }
   /** Gives a Refused if the answer makes no sense. The worker goes on. */
-  async run(audio: Float32Array, sounds: [string[], string[]]): Promise<Answer> {
-    const answer = this.wait('answer', 90_000);
+  async run(audio: Float32Array, sounds: Spoken, limit = 90_000): Promise<Answer> {
+    const answer = this.wait('answer', limit);
     this.send({ type: 'run', audio, sounds }, []);
-    const { heard, margin, fit, symbols, heapMB } = await answer;
-    return { heard, margin, fit, symbols, heapMB };
+    const { heard, margin, fit, symbols, heapMB, way } = await answer;
+    return { heard, margin, fit, symbols, heapMB, way };
   }
   end(why = new Error('stopped')) {
     if (this.dead) return;

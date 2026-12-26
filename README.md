@@ -2,7 +2,7 @@
 
 A free, unofficial web app for practising the tasks of an official English speaking exam: Trinity GESE Grade 7 (B2). [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
 
-It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved. Progress stays in the browser.
+It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved, also when the optional check of sounds is on. Progress stays in the browser.
 
 | Page | Address | Source |
 |---|---|---|
@@ -33,6 +33,7 @@ npm run test:examiner   # tries dist/ with the real models and synthetic speech;
 npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
 npm run test:check -- --dist dist --models <folder>   # the check trial with the real model, in Chromium. Add --browser webkit under xvfb-run for WebKit
+npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with the real model. WebKit as above
 ```
 
 `npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.

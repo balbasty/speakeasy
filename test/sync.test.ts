@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GOOGLE_CLIENT_ID } from '../src/config.ts';
 import { exportState, openFile, readFile } from '../src/app/lib/backup.ts';
-import { MAX_PRACTICES, NewerVersionError, StateError, addPractice, addResult, changeSettings, changeTopic, combineWith, erase, isBlank, newState, parseState, replaceWith, type Practice, type State, type Topic } from '../src/app/lib/state.ts';
+import { MAX_PRACTICES, NewerVersionError, StateError, VERSION, addPractice, addResult, addTried, changeSettings, changeTopic, combineWith, erase, forgetTries, isBlank, newState, parseState, replaceWith, type Practice, type State, type Topic } from '../src/app/lib/state.ts';
 import { readAccount, sameAccount } from '../src/app/sync/account.ts';
 import { PENDING_KEY, SCOPE, TokenBox, beginSignIn, takeReply, validClientId } from '../src/app/sync/auth.ts';
 import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, toShared, topicText, writeCopy, type Odd } from '../src/app/sync/copy.ts';
@@ -390,6 +390,26 @@ describe('dates that lie ahead', () => {
     await run(c, b, { repair: true }); await run(c, a); expect(ids(a)).toEqual(['a']); await run(c, b); expect(ids(b)).toEqual(['a']);
   });
   it('a small difference between clocks is no reason to stop', async () => { const c = new Cloud(); c.put(exportState(addPractice(newState(), practice('a', Date.now() + 3600e3)))); const b = device(); await run(c, b); expect(ids(b)).toEqual(['a']); expect(setRight(b.s)).toBe(b.s); });
+});
+
+describe('the numbers of the sound check', () => {
+  const heard = (s: State, at: number, word = 'green'): State => addTried(s, [{ word, at, margin: 1, clear: true }], at), count = (s: State) => s.tries.lists.flatMap(l => l.tries).length;
+  it('go everywhere, and “Forget my sounds” takes them away everywhere, without a question', async () => {
+    const then = Date.now() - 5000, c = new Cloud(), a = device(heard(withPractice('a'), then)), b = device(heard(withPractice('b'), then + 1)); await run(c, a); await run(c, b); await run(c, a); expect([a.s, b.s, c.state].map(count)).toEqual([2, 2, 2]);
+    a.s = forgetTries(a.s); await run(c, a); expect(count(c.state)).toBe(0);
+    // Not even a device that joins now, or one that comes back later, brings older ones back.
+    const late = device(heard(withPractice('late'), then + 2)); await run(c, late); expect(count(c.state)).toBe(0); await run(c, b); expect([late.s, b.s, c.state].map(count)).toEqual([0, 0, 0]); expect(ids(b)).toEqual(['a', 'b', 'late']);
+    b.s = heard(b.s, Date.now() + 1000); await run(c, b); await run(c, a); expect(count(a.s)).toBe(1); // new ones count again
+  });
+  it('are added to a copy from before the check, which loses nothing', async () => {
+    const old = JSON.parse(exportState(changeTopic(addResult(withPractice('old'), 'say/x', true), 'T', ['p']), { copies: ['0'.repeat(32)], topics: [] })); old.state.v = 3; delete old.state.tries;
+    const c = new Cloud(); c.put(JSON.stringify(old)); const d = device(heard(withPractice('new'), Date.now() - 5000)); await run(c, d); expect(ids(d)).toEqual(['new', 'old']); expect([d.s.topic.title, d.s.general.length, count(d.s)]).toEqual(['T', 1, 1]);
+    expect(JSON.parse(c.all[0]!).state.v).toBe(VERSION); expect(sharedText(c.state)).toBe(sharedText(d.s)); // from now on, a device with the older app leaves it alone and asks for an update
+  });
+  it('come only from the general practice: the exam and its mock never offer the check', () => {
+    const users = execFileSync('grep', ['-rlE', "'(\\.\\./|\\./)+check/", 'src/app'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(f => !f.startsWith('src/app/check/')).sort();
+    expect(users).toEqual(['src/app/general/Mix.tsx', 'src/app/general/Round.tsx', 'src/app/general/Speak.tsx', 'src/app/general/choose.ts', 'src/app/general/pages.tsx', 'src/app/lib/state.ts', 'src/app/lib/tries.ts', 'src/app/screens/Settings.tsx']);
+  });
 });
 
 describe('putting dates right', () => {

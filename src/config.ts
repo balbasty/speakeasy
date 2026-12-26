@@ -10,3 +10,5 @@ export const EXAMINER_CACHE = 'speakeasy:models';
 export const CHAT_CACHE = 'speakeasy:chat-models';
 /** Names the app to Google when somebody signs in to sync. Public by design. There is no secret, and one must never be added: see docs/GOOGLE_SYNC.md. */
 export const GOOGLE_CLIENT_ID = '761091060227-t8c8832urd0ehu8d2h349snff0djnbrs.apps.googleusercontent.com';
+/** The model that hears sounds, for the check after a round of the general practice. */
+export const SOUND_MODEL_CACHE = 'speakeasy:sound-model';

@@ -4,7 +4,7 @@ import { is, isNumber, isObject, list, median, quietly } from '../results.ts';
 import { BITS } from './files.ts';
 import type { Bits } from './files.ts';
 import { isPhrase, MOST_ROUNDS, TEN } from './phrases.ts';
-import { MARGIN } from './protocol.ts';
+import { MARGIN } from '../check/protocol.ts';
 
 /** Starts with the app's own prefix, so that the app's “Delete everything” takes these too. */
 export const PREFIX = 'speakeasy:trial-check:';

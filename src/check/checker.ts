@@ -4,14 +4,14 @@
  */
 import { heapMB, test } from './guard.ts'; // first: it runs before the engine
 import * as ort from 'onnxruntime-web/wasm';
-import { matches } from '../files.ts';
+import { matches } from '../pieces.ts';
 import { chooseBySound, logSoftmax } from '../ctc.ts';
 import { describe } from '../errors.ts';
 import { PART } from '../models.ts';
 import { apart } from './apart.ts';
 import { lazyFile, release } from './lazy.ts';
 import { MOST_SAMPLES } from './protocol.ts';
-import type { FromWorker, Load, ToWorker } from './protocol.ts';
+import type { FromWorker, Load, Spoken, ToWorker } from './protocol.ts';
 
 /** Only workers have it, and the types here are those of a page. */
 declare const FileReaderSync: new () => { readAsArrayBuffer(b: Blob): ArrayBuffer };
@@ -44,16 +44,16 @@ async function load({ wasm, parts, hashes, vocab: symbols, pieces }: Load) {
   say({ type: 'ready', heapMB: heapMB() });
 }
 
-async function run(samples: Float32Array, sounds: [string[], string[]]) {
+async function run(samples: Float32Array, sounds: Spoken) {
   const audio = samples.subarray(0, MOST_SAMPLES);
   let mean = 0, spread = 0;
   for (const x of audio) mean += x / audio.length;
   for (const x of audio) spread += (x - mean) ** 2 / audio.length;
   const input = new ort.Tensor('float32', audio.map(x => (x - mean) / Math.sqrt(spread + 1e-7)), [1, audio.length]);
   const output = (await session.run({ [session.inputNames[0]!]: input }))[session.outputNames[0]!]!;
-  const { heard, text, margin, fit } = chooseBySound(logSoftmax(output.data as Float32Array, output.dims[1]!, output.dims[2]!), [{ text: '', sounds: sounds[0] }, { text: '', sounds: sounds[1] }], vocab);
+  const { heard, text, margin, fit, way } = chooseBySound(logSoftmax(output.data as Float32Array, output.dims[1]!, output.dims[2]!), [{ text: '', sounds: sounds[0] }, { text: '', sounds: sounds[1] }], vocab, 0, sounds[2]);
   output.dispose();
-  say({ type: 'answer', heard, margin, fit, symbols: text, heapMB: heapMB() });
+  say({ type: 'answer', heard, margin, fit, symbols: text, heapMB: heapMB(), way: sounds[margin >= 0 ? 0 : 1].indexOf(way) });
 }
 
 onmessage = async ({ data }: MessageEvent<ToWorker>) => {

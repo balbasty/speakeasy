@@ -7,6 +7,9 @@ const SETS = { sounds: { of: __SOUNDS__, size: __SIZE__ }, more: { of: __MORE__,
 const SOUNDS = { ...SETS.sounds.of, ...SETS.more.of };
 const APP = 'speakeasy:app-', CACHE = APP + VERSION, SOUND_CACHE = 'speakeasy:sounds';
 const urlOf = path => new URL(`./${path}`, location.href).href;
+// The worker of the sound check follows the policy that comes with its file. A copy that this script builds has none, so it is only ever passed on
+// as it came, and never without exactly this policy.
+const CHECK = urlOf('check/'), POLICY = __CHECK_POLICY__, closed = r => r?.headers.get('content-security-policy') === POLICY;
 const HOME = urlOf(''), PATHS = new Map(Object.keys(SOUNDS).map(p => [urlOf(p), p])), OWN = new Set(FILES.map(urlOf));
 
 // Every version is stored whole or not at all, so the stored page always matches its scripts.
@@ -119,5 +122,6 @@ self.addEventListener('fetch', e => {
     const slow = new Promise((resolve, reject) => setTimeout(() => stored().then(r => (r ? resolve(r) : reject(new Error('not stored')))), 4000));
     e.respondWith(Promise.any([net, slow]).catch(() => stored().then(r => r ?? Response.error())));
   } else if (PATHS.has(at) && !e.request.headers.has('range')) e.respondWith(sound(PATHS.get(at), p => e.waitUntil(p)).catch(() => Response.error()));
+  else if (at.startsWith(CHECK)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())));
   else if (OWN.has(at)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => r ?? fetch(e.request)));
 });

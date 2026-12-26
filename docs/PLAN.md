@@ -102,11 +102,11 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
 
-**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before an optional check of “Say … again.” is built. No page links to it.
+**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before anybody relies on the check of “Say … again.” below. No page links to it.
 
 - The model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
   and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before every round.
-- The engine reads the weights one by one from the Blob (`src/trial-check/lazy.ts`), which nearly halves the highest memory. This depends on the
+- The engine reads the weights one by one from the Blob (`src/check/lazy.ts`), which nearly halves the highest memory. This depends on the
   engine's version, so another version stops the build until it has been tried.
 - A mark in `localStorage` says which stage a round was in. If it is still there when the page opens, and no other tab holds the lock, the page had closed.
 
@@ -128,19 +128,68 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
   exercises from all three, or only what is heard. No topic comes twice until each has had a turn, and none follows itself. Up to
   about half is due for review; then comes what was practised least. The end names the topics that were hard, not the way there.
 
-**The learner is the judge.** The app does not check pronunciation and says so. `src/app/general/check.ts` is the one place where an
-optional check of a recording could be added. What it says would never be saved, nor decide what comes back.
+**Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
+With the check below switched on, a recording of a word that it knows well has only "Next", and the check decides after the round. Without a recording, the second button is there.
+
+**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, or at the end of a round. The last two offer it
+only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
+
+- **The round:** in a topic that can be checked, "Say the words" then has only phrases ("Say … again.") that can be checked. Other topics say that they cannot be checked.
+- **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
+  One check runs at a time, over all tabs, because of the memory.
+- **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
+  The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
+- **What comes back:** a word counts as practised at "Next", so nothing is lost if the check is skipped, fails or never ends. After a check, words worth another go come back the
+  next day. Where nothing stood out, a word that is due comes later, but it never leaves Review by the check alone, because the check misses many mistakes: every 21 days at most.
+- **When a word is named:** only below a strict limit, `strong` in `src/sounds/words.json`. A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **Experimental sounds** (`experimental` in the same file) are short i, short oo, er, and -ed said t or d: few British samples, or many mistakes missed. They have the label
+  "Experimental" and their own group after the round. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, and its words in a topic.
+- **What it says about a sound:** at most one sentence in a round, "Long ee, as in green: this sound may need practice." It needs at least five clear tries with three words.
+  `src/sounds/difficulty.ts` weighs the last tries with how often the model is wrong (`phrase` in `src/sounds/words.json`).
+- **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
+- **When it goes wrong:** missing or damaged files are never downloaded again by themselves, and the check is then off. A mark (`speakeasy:check:busy`) shows that the page died during
+  a check. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
+- **How far it can be trusted:** measured with words in the phrase from 10 synthetic British voices, and single words from British people (Wiktionary). "Named" is how often a good word was
+  named, "missed" how often a wrong one was not. **On clear synthetic British voices, about 2 in 100 good words or fewer were named.** The British samples are small, so the real
+  figure may be higher: the last column but one gives the upper bound (95%, one side). The limits were set on the same data, so all of this looks better than it is.
+  **For real people in the phrase, and for learners, it is unknown.** In 20 tries with all words right, no sentence about a sound ever came.
+
+  | Sound | Limit | Named, synthetic | Named, British people | At most, in 100 | Missed |
+  |---|---|---|---|---|---|
+  | short i, experimental | −3.5 | 0 of 420 | 1 of 88 | 6 | long ee: 108 of 140 |
+  | long ee | −2.5 | 0 of 420 | 1 of 69 | 7 | short i: 46 of 140 |
+  | short oo (good), experimental | −3.5 | 0 of 300 | 1 of 41 | 12 | long oo: 60 of 100 |
+  | er (work), experimental | −3 | 5 of 270 | 0 of 21 | 14 | or: 26 of 90 |
+  | h | −3 | 0 of 360 | 1 of 52 | 9 | no h: 13 of 120 |
+  | no h | −4 | 0 of 330 | 0 of 57 | 6 | h: 5 of 110 |
+  | -ed as t, experimental | −4 | 4 of 270 | 0 of 14 | 20 | no ending: 9 of 90, one syllable more: 22 of 90 |
+  | -ed as d, experimental | −4 | 0 of 270 | 0 of 25 | 12 | no ending: 7 of 90, one syllable more: 46 of 90 |
+  | s at the end | −5 | 0 of 300 | 0 of 58 | 5 | no s: 1 of 100 |
+  | ch | −3.5 | 0 of 300 | 1 of 66 | 7 | sh: 19 of 100, s: 0 of 100 |
+
+  The synthetic good words were heard clean, with echo and with noise. "Girl" and "helped" were each named 3 times in 30, so they are no longer checked.
+  In fast, free conversation (EdAcc), good sounds are often weak or left out, so far more of them would be named. The app only checks "Say … again.", where words are said with more care.
+
+- **th** is not checked. The model often writes other sounds when British people say th well. Under a limit strict enough for single words, about half of the s and z in its place are missed, and in free conversation 12 in 100 good th as in "think" were still named.
+- **What it does not hear:** "e" or "ar" for the vowel of "work", "u" as in cup for the vowel of "good", and "e" for short i. It writes the first of these for good British speech too.
+- The s at the end is not checked in a recording without sound above 4 kHz, such as from some headsets.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
 after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well
 from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
 
-**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 3). Two copies are
+**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state. Two copies are
 merged thing by thing, and the last try counts, so this can be synchronised later. Merging gives the same result in any order, in any groups
 and however often, also with equal times (`test/merge.test.ts` tries thousands of copies). In a file that is loaded, a time more than a day
 ahead of this device becomes now, so that a wrong clock or a hostile file cannot win for ever. A day in Review that is further away than
 anything can wait counts as ready. Ids are `hear/<word>-<word>`, `say/<word>`,
 `sentence/<id>`, `phrase/<id>`, `point/<id>`, `gap/<id>` and `text/<id>`. Ids that the content no longer has are kept but not shown.
+
+The check of sounds has `tries` (saved state, version 4): `{ forgotAt, lists: { id, set, tries: { word, at, margin, clear }[] }[] }`, the last 20
+tries at each sound. Two copies are merged by taking all different tries and keeping the newest 20, so the order does not matter here either.
+`forgotAt` is the last "Forget my sounds": nothing up to then comes back, from a copy or a file. `set` is the number of the limits in
+`src/sounds/words.json`. **Raise it whenever the limits, the model or the compared sounds change**: tries with another number are dropped, also
+those from a newer version. A try dated in the future is dropped when a file is loaded.
 
 **Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks (see Offline below).
 
@@ -240,8 +289,8 @@ The id of a word is the word itself.
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
-3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
+2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
+3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full 15-minute mock (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
 6. GESE Grade 5 (B1), then other exams.

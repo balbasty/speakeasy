@@ -158,6 +158,14 @@ for (const [size, width, height] of SIZES) {
   await a.go('settings'); for (const [fail, text] of [[503, /Google Drive is busy/], ['offline', /could not reach Google Drive/]]) { google.fail = fail; await a.press('Sync now'); await a.see(text); } google.fail = null;
   await a.context.setOffline(true); await a.page.reload(); await a.press('Sync now'); await a.see(/could not reach Google Drive/); await a.context.setOffline(false); await a.press('Sync now'); await a.synced();
 
+  // The numbers of the sound check go along, and “Forget my sounds” takes them out of Drive and off the other device, without a question.
+  await b.go('settings'); await b.press('Sync now'); await b.see(/permission has ended/); await b.press('Sync now'); await b.see(/signed in for about an hour/);
+  for (let n = -1; n !== google.calls.length;) { n = google.calls.length; await a.page.waitForTimeout(1000); } // both are back from Google, and those syncs are over
+  { const [id, good] = [...google.files][0], x = JSON.parse(good), heard = (d, n) => d.page.waitForFunction(([k, n]) => JSON.parse(localStorage.getItem(k)).tries.lists.length === n, [KEY, n]); x.state.tries.lists = [{ id: 'long-ee', set: 1, tries: [{ word: 'green', at: Date.now() - 5000, margin: 1, clear: true }] }]; google.files.set(id, JSON.stringify(x));
+    for (const d of [a, b]) { await d.go('settings'); await d.sync(); await heard(d, 1); }
+    await a.press('Forget my sounds'); await a.see(/also removes them from Google Drive and your other devices, without a question/); await a.look('forget'); await a.press('Delete them'); await a.sync(); for (let i = 0; google.state.tries.lists.length && i < 100; i++) await a.page.waitForTimeout(50); assert.deepEqual(google.state.tries.lists, []);
+    await b.sync(); await heard(b, 0); assert.equal(await b.page.getByText('was deleted on another device').count(), 0); assert.deepEqual(names(google.state), ['a1', 'b1']); }
+
   // Files that the app cannot use are left exactly as they are.
   { const [id, good] = [...google.files][0];
     for (const [text, says] of [['{"app":"speakeasy-progress","format":1,"state":{"v":3}}', /could not read the copy/], ['not json', /could not read the copy/], [good.replace(/"v":\d+/, '"v":99'), /newer version of the app/]]) {

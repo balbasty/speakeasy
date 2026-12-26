@@ -105,7 +105,7 @@ await step('a phone or tablet loads nothing and says so', async () => {
     asked.length = 0;
     const { page, context } = await open({ userAgent, viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, setup: () => { navigator.gpu.requestAdapter = () => { throw new Error('asked for the graphics chip'); }; } });
     await page.getByText('This page is for computers only.').waitFor(); assert.equal(await page.getByRole('button').count(), 0); assert.deepEqual(await layoutFaults(page), []);
-    assert.ok(!asked.some(p => /engine|models|worker/.test(p)), asked.join()); await context.close();
+    assert.ok(!asked.some(p => /\/(engine|models|check)\/|worker/.test(p)), asked.join()); await context.close();
   }
 });
 

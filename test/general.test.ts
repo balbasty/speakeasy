@@ -67,8 +67,8 @@ describe('what is saved of it', () => {
   it('comes back from a copy', () => { expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(openFile(exportState(s), noon(1))).toEqual(s); expect(isBlank(s)).toBe(false); });
   it('starts empty for progress saved before it existed, on the device and in a file', () => {
     const { general: _, ...rest } = newState(5), old = { ...rest, v: 1, practices: [{ id: 'a', at: 5, phase: 'topic', about: [], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 }] };
-    const now = parseState(old); expect(parseState({ ...now, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, now.practices.length]).toEqual([3, [], 1]); expect(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old })).practices).toHaveLength(1);
-    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 4 })).toThrow(NewerVersionError);
+    const now = parseState(old); expect(parseState({ ...now, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, now.practices.length]).toEqual([4, [], 1]); expect(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old })).practices).toHaveLength(1);
+    expect(parseState({ ...old, general: [{ evil: 1 }] }).general).toEqual([]); expect(() => parseState({ ...s, v: 5 })).toThrow(NewerVersionError);
   });
   const hostile: [string, (g: any[], s: any) => void][] = [
     ['no list', (_, x) => { delete x.general; }], ['not a list', (_, x) => { x.general = { length: 1 }; }], ['too many', (g, x) => { x.general = Array.from({ length: MAX_GENERAL + 1 }, (_, i) => ({ ...g[0], id: `say/w${i}` })); }], ['the same twice', g => { g.push(g[0]); }],

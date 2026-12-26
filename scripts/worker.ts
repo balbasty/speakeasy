@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { CHECK_CSP, ONLY } from './headers.ts';
 
 const print = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 
@@ -6,7 +7,7 @@ const print = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('
 export function worker(source: string, version: string, files: string[], sounds: Record<string, Uint8Array>, more: Record<string, Uint8Array> = {}): string {
   const prints = (x: Record<string, Uint8Array>) => Object.fromEntries(Object.entries(x).map(([p, b]) => [p, print(b)])), size = (x: Record<string, Uint8Array>) => Object.values(x).reduce((n, b) => n + b.length, 0);
   const blanks: Record<string, unknown> = { __FILES__: files, __SOUNDS__: prints(sounds), __SIZE__: size(sounds), __MORE__: prints(more), __MORE_SIZE__: size(more) };
-  return source.replace('__VERSION__', version).replace(/__(?:FILES|SOUNDS|SIZE|MORE|MORE_SIZE)__/g, k => JSON.stringify(blanks[k]));
+  return source.replace('__VERSION__', version).replace('__CHECK_POLICY__', JSON.stringify(CHECK_CSP + ONLY)).replace(/__(?:FILES|SOUNDS|SIZE|MORE|MORE_SIZE)__/g, k => JSON.stringify(blanks[k]));
 }
 
 interface Chunk { type: 'chunk'; isEntry: boolean; fileName: string; facadeModuleId: string | null; imports: string[]; dynamicImports: string[]; viteMetadata?: { importedCss: Set<string>; importedAssets: Set<string> } }

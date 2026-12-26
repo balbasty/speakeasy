@@ -51,9 +51,9 @@ export function setRight(s: State, now = Date.now()): State {
 }
 export const markAhead = (s: State, now = Date.now()): boolean => s.resetAt > now + DAY;
 
-/** Joins two copies that have no history in common. An exam date that only one has is kept: a deletion on the other side says nothing about it. */
+/** Joins two copies that have no history in common. An exam date that only one has is kept: a deletion on the other side says nothing about it. What somebody has asked the app to forget goes on both sides, unlike when a file is loaded. */
 export function combine(mine: State, other: State): State {
-  const both = combineWith(mine, other), examDate = both.settings.examDate ?? mine.settings.examDate ?? other.settings.examDate;
+  const both = parseState(mergeStates(mine, { ...other, resetAt: mine.resetAt })), examDate = both.settings.examDate ?? mine.settings.examDate ?? other.settings.examDate;
   return examDate === both.settings.examDate ? both : { ...both, prefsAt: both.prefsAt + 1, settings: { ...both.settings, examDate } };
 }
 /** Follows a deletion made on another device: what is here from before it goes. */

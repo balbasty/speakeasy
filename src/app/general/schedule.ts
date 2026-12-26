@@ -1,9 +1,11 @@
 /**
  * When something comes back. The rule is short enough to tell the learner:
  *
- * - What was wrong, or “Not yet”, comes back the next day.
+ * - What was wrong, worth another go, or brought back by the learner, comes back the next day.
  * - Each time it then goes well, it comes back later: after 3 days, 7 days and 21 days. After that it is done.
  * - Whenever it is wrong again, it starts from the next day.
+ *
+ * A word that the check has heard moves on more slowly: if nothing stood out, its next day is later too, but it never leaves, because the check misses many mistakes.
  *
  * Practising something before its day changes nothing when it goes well. Something that went well from the start never comes back.
  * Days are those of the calendar, so what was hard in the evening is there again in the morning.
@@ -44,4 +46,15 @@ export function after(old: Memory | undefined, id: string, good: boolean, now: n
   if (!m.step) return put(0);
   if (!isDue(m, now)) return { ...m, at, times };
   return put(m.step < STEPS.length ? m.step + 1 : 0);
+}
+/** Practised, and nobody has said how it went. That is noted at once, so that nothing is lost whatever happens next. What is due stays due. */
+export function practised(old: Memory | undefined, id: string, now: number): Memory {
+  const m = old ?? { id, at: 0, times: 0, missed: 0, step: 0, due: 0 };
+  return { ...m, at: Math.min(Math.max(now, m.at + 1), LAST), times: m.times + 1 };
+}
+/** What the check says about it afterwards. The try itself is counted already. */
+export function judged(m: Memory, again: boolean, now: number): Memory {
+  if (!again && !isDue(m, now)) return m;
+  const step = again ? 1 : Math.min(m.step + 1, STEPS.length);
+  return { ...m, at: Math.min(Math.max(now, m.at + 1), LAST), missed: Math.min(m.missed + (again ? 1 : 0), m.times), step, due: dayFrom(now, STEPS[step - 1]!) };
 }

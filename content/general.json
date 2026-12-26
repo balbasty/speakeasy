@@ -210,7 +210,7 @@
     "girl": { "sounds": "ɡ ɜː l" },
     "learn": { "sounds": "l ɜː n" },
     "early": { "sounds": "ˈɜː l i" },
-    "nurse": { "sounds": "n ɜː s" },
+    "nurse": { "sounds": "n ɜː s", "withoutAgain": ["lewis"] },
     "person": { "sounds": "ˈp ɜː s ə n" },
     "world": { "sounds": "w ɜː l d" },
     "thirty": { "sounds": "ˈθ ɜː t i" },
