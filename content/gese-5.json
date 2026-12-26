@@ -115,12 +115,12 @@
           "why I started",
           "how long I've played",
           "my team, and how much we train",
-          "playing it or watching it: what I prefer",
+          "playing it or watching it: which I prefer",
           "my plans for next season"
         ]
       },
       {
-        "title": "Cooking food from home",
+        "title": "Cooking the food I grew up with",
         "points": [
           "who taught me to cook",
           "a dish I've made many times",
@@ -144,7 +144,7 @@
         "points": [
           "why I need it",
           "how long I've studied",
-          "alone or in a class: what I prefer",
+          "alone or in a class: which I prefer",
           "the best advice I've had",
           "what I'll do after this exam"
         ]
@@ -154,7 +154,7 @@
         "points": [
           "how I found it",
           "how many times I've read it",
-          "the person I like most in the story",
+          "the character I like best",
           "paper books or a screen",
           "the next book on my list"
         ]
@@ -174,7 +174,7 @@
         "points": [
           "the first photos I took",
           "my camera and my phone",
-          "people or places: what I prefer",
+          "people or places: which I prefer",
           "a photo I'm proud of",
           "a place where I'll take photos one day"
         ]
@@ -216,7 +216,7 @@
           "how long I stayed",
           "the people I worked with",
           "what I liked and didn't like",
-          "what I've used from it since then"
+          "what I learnt there that still helps me"
         ]
       },
       {
@@ -357,13 +357,13 @@
     ],
     "model": {
       "title": "Learning to swim at thirty",
-      "text": "I'm going to talk about learning to swim. I didn't learn when I was a child, so it's quite a new thing for me. I grew up a long way from the sea, and there wasn't a swimming pool near us. Then, three years ago, I went to the beach with some friends. They all ran into the water, and I stayed on the sand and looked after the bags! That day I decided to change something, because I was tired of sitting and watching.\n\nI found a class for adults at the pool near my flat, and I've had lessons there since that summer. In the first lesson, I couldn't put my face in the water. But there were only six people in the group, and that helped me a lot, because nobody laughed. After about two months, I swam from one end of the pool to the other. It was only twenty-five metres, but I was so happy!\n\nNow I go twice a week. I prefer swimming early in the morning, because there aren't many people and it's quiet. I'd rather get up at six than swim in a crowd.\n\nI've made a lot of friends too. We've just started having breakfast together after the lesson, and we talk for about an hour. I'm not sure which part I like best, the swimming or the breakfast! Have you ever learnt something new with a group of people?\n\nNext summer, I'll swim in the sea for the first time. I haven't done it yet, because I'm still a bit afraid of the waves. But I think I'll be fine, because two friends from the group will come with me. And this time, somebody else will look after the bags!",
+      "text": "I'm going to talk about learning to swim. I didn't learn when I was a child, so it's quite a new thing for me. I grew up a long way from the sea, and there wasn't a swimming pool near us. Then, three years ago, I went to the beach with some friends. They all ran into the water, and I stayed on the sand and looked after the bags! That day I decided to do something about it, because I was tired of sitting and watching.\n\nI found a class for adults at the pool near my flat, and I've had lessons there since that summer. In the first lesson, I couldn't put my face in the water. But there were only six people in the group, and that helped me a lot, because nobody laughed. After about two months, I swam from one end of the pool to the other. It was only twenty-five metres, but I was so happy!\n\nNow I go twice a week. I prefer swimming early in the morning, because there aren't many people and it's quiet. I'd rather get up at six than swim in a crowd.\n\nI've made a lot of friends too. We've just started having breakfast together after the lesson, and we talk for about an hour. I'm not sure which part I like best, the swimming or the breakfast! Have you ever learnt something new with a group of people?\n\nNext summer, I'll swim in the sea for the first time. I haven't done it yet, because I'm still a bit afraid of the waves. But I think I'll be fine, because two friends from the group will come with me. And this time, somebody else will look after the bags!",
       "notes": [
-        "Each paragraph is one of the five points on the form: \"why I started\", \"my lessons\", \"when I like to swim\", \"the group\", \"next summer\". The examiner can ask about them in any order.",
-        "\"Three years ago, I went to the beach\" has a finished time. \"I've had lessons since that summer\" is still true.",
+        "These are five answers, not a speech to learn. Each paragraph is about one point on the form: \"why I started\", \"my lessons\", \"when I like to swim\", \"the group\", \"next summer\". The examiner chooses the order and asks questions in between.",
+        "\"Three years ago, I went to the beach\" has a finished time. \"I've had lessons there since that summer\" is still true.",
         "There is a reason in almost every part, with \"because\" and a verb.",
-        "It says what it prefers in two ways: \"I prefer swimming early\", \"I'd rather get up at six than swim in a crowd\".",
-        "It talks about quantity: \"only six people\", \"not many people\", \"a lot of friends\".",
+        "There are two ways to say what you prefer: \"I prefer swimming early\", \"I'd rather get up at six than swim in a crowd\".",
+        "It talks about quantity: \"only six people\", \"there aren't many people\", \"a lot of friends\".",
         "It ends with the future: \"I'll swim\", \"will come with me\". The question for the examiner fits what comes just before it."
       ]
     },
@@ -552,7 +552,7 @@
               "duration"
             ],
             "model": {
-              "text": "No, not recently. I haven't been to one since last summer, because I've worked most weekends this year. The last one was a small jazz festival near the river. We stayed for about five hours, and we danced a lot, even in the rain! I've already looked at the dates for this year, and I'll ask for a free weekend. Have you been to any good ones?",
+              "text": "No, not recently. I haven't been to one since last summer, because I've worked most weekends this year. The last one was a small jazz festival near the river. We stayed for about five hours, and we danced a lot, even in the rain! I've already looked at the dates for this year, and I'll ask for a weekend off. Have you been to any good ones?",
               "notes": [
                 "\"No\" is a good answer when a reason and a story come after it.",
                 "\"I haven't been to one since last summer\": \"since\" goes with a point in time.",
@@ -588,7 +588,7 @@
             "model": {
               "text": "I prefer small ones. At a big festival there are too many people, and I can't see very much because I'm quite short! In my village there's a small festival every September. There are only about three hundred people, and I know a lot of them. You can talk to everyone, and the food is cheap. My sister's different. She'd rather go to a big one, because she loves the noise.",
               "notes": [
-                "It says what it prefers first, and then why.",
+                "It starts with the choice and then gives the reason.",
                 "\"Too many people\" but \"very much\": \"many\" is for things you can count.",
                 "After \"I'd rather\" or \"she'd rather\", the verb has no \"to\": \"she'd rather go\"."
               ]
@@ -624,7 +624,7 @@
               "notes": [
                 "The past simple tells the story: \"we wore\", \"I was a tiger\", \"my mother worked\".",
                 "\"A few things have changed\" links the past with today, so it is in the present perfect.",
-                "\"A lot of parents\", \"not much time\": two easy ways to talk about quantity."
+                "\"A lot of parents\", \"they haven't got much time\": two easy ways to talk about quantity."
               ]
             }
           },
@@ -721,7 +721,7 @@
               "prefer"
             ],
             "model": {
-              "text": "No, there aren't many. I live in a small town, and we only have two each year. There's a book festival in spring, and a market with music in December. I've lived there for five years, and I've been to both of them every year, because there isn't much to do in winter! I usually go with my neighbours. Next year there'll be a new one for street food, and I'll be there on the first day.",
+              "text": "No, there aren't many. I live in a small town, and we only have two each year. There's a book festival in spring, and a market with music in December. I've lived there for five years, and I've been to both of them every year, because there isn't much else to do! I usually go with my neighbours. Next year there'll be a new one for street food, and I'll be there on the first day.",
               "notes": [
                 "\"There aren't many\" and \"we only have two\" answer the question \"how many?\" clearly.",
                 "\"I've lived there for five years\": it is still true, so it is not \"I live there since\".",
@@ -953,7 +953,7 @@
               "text": "It's changed a lot. Ten years ago, there were only buses, and they were old and slow. Since then, the city has built two tram lines and a lot of cycle paths. There are fewer cars in the centre now, so it's nicer to walk there. The only problem is parking, because there isn't much space. My father has complained about it for years! But I think it's better now, because I can get everywhere without a car.",
               "notes": [
                 "\"Ten years ago\" goes with the past simple, and \"since then\" with the present perfect.",
-                "\"Fewer cars\" (you can count them), \"not much space\" (you can't).",
+                "\"Fewer cars\" (you can count them), \"there isn't much space\" (you can't).",
                 "\"It's changed\" is the short form of \"it has changed\"."
               ]
             }
@@ -1086,9 +1086,9 @@
               "future"
             ],
             "model": {
-              "text": "There's enough in the centre, but not where I live. We only have one bus an hour, and there aren't any on Sundays. The last bus home is at nine, so I've left a lot of parties early! That's why I've just bought an electric bike, and it's really changed my week. I think there'll be more buses soon, because a lot of new families have moved here. What's it like in your area?",
+              "text": "There's enough in the centre, but not where I live. We only have one bus an hour, and there aren't any on Sundays. The last bus home is at nine, so I've left a lot of parties early! That's why I've just bought an electric bike, and it's made a big difference. I think there'll be more buses soon, because a lot of new families have moved here. Is there enough in your area?",
               "notes": [
-                "\"Enough\", \"only one\", \"not any\", \"a lot of\": the whole answer is about how much and how many.",
+                "\"Enough\", \"only have one\", \"there aren't any\", \"a lot of\": the whole answer is about how much and how many.",
                 "\"I've just bought\" is for something very recent.",
                 "It makes a guess about the future and says why."
               ]
@@ -1182,7 +1182,7 @@
             "model": {
               "text": "I usually invite a few friends for dinner, and I cook something easy, because I'd rather talk than stay in the kitchen. My birthday's in November, so it's always dark and cold. We eat soup, and then we play games for hours. Last year I tried something different. I went to the mountains for two days with my brother. I've never seen so many stars! Next time, I think I'll do both.",
               "notes": [
-                "\"I'd rather talk than stay\": use \"than\" after \"rather\", and no \"to\".",
+                "\"I'd rather talk than stay in the kitchen\": \"than\" comes between the two choices, and neither verb has \"to\".",
                 "\"Usually\" for the habit, \"last year\" for one time, \"next time\" for the future.",
                 "\"I've never seen so many stars!\" is a strong and natural reaction."
               ]
@@ -1316,7 +1316,7 @@
               "quantity"
             ],
             "model": {
-              "text": "Yes, I am. My parents have been married for nearly forty years, and we're having a big party for them in August. It's a secret, so please don't tell them! About sixty people will come, and some of them haven't seen each other since the wedding. I'll make the cake, because I love baking. I've never made one for so many people, so I'm a little worried. Do you like baking?",
+              "text": "Yes, I am. My parents have been married for nearly forty years, and we're having a big party for them in August. It's a secret, so please don't tell them! About sixty people will come, and some of them haven't seen each other since the wedding. I'll make the cake, because I love baking. I've never made one for so many people, so I'm a little worried. And you? Are you looking forward to anything?",
               "notes": [
                 "\"My parents have been married for nearly forty years\": \"for\" and a length of time, and it is still true.",
                 "\"Since the wedding\": \"since\" and the moment when it started.",
@@ -1418,9 +1418,9 @@
               "reason"
             ],
             "model": {
-              "text": "I'm not sure. I think there'll be fewer cards, because it's quicker to send a message. I haven't bought a card for about two years, and that's a bit sad. My grandmother has always sent me one, every single year, and I've kept them in a box. A message disappears after a week, but a card stays. So I'll send her one this year. Do you still send cards?",
+              "text": "I'm not sure. I think there'll be fewer cards, because it's quicker to send a message. I haven't bought a card for about two years, and that's a bit sad. My grandmother has always sent me one, every single year, and I've kept them in a box. A message disappears after a week, but a card stays. So I'll send her one this year. Do you think people will still send them?",
               "notes": [
-                "\"I'm not sure\" is honest, and then it says what it thinks.",
+                "\"I'm not sure\" is honest, and an opinion with a reason comes after it.",
                 "\"I haven't bought a card for about two years\" says how long ago in another way.",
                 "\"So I'll send her one\" is a decision that the speaker makes while talking."
               ]
@@ -1512,7 +1512,7 @@
               "reason"
             ],
             "model": {
-              "text": "I really enjoy going to the theatre. I've liked it since I was twelve, because my school took us to see a funny play, and I laughed so much! Now I go about once a month with a friend. We buy the cheap seats at the back. We can't always see very well, but we don't mind. I prefer it to the cinema, because every evening is a bit different. Do you like the theatre?",
+              "text": "I really enjoy going to the theatre. I've liked it since I was twelve, because my school took us to see a funny play, and I laughed so much! Now I go about once a month with a friend. We buy the cheap seats at the back. We can't always see very well, but we don't mind. I prefer it to the cinema, because every evening is a bit different. What do you enjoy most?",
               "notes": [
                 "\"I've liked it since I was twelve\": after \"since\" you can put a short sentence in the past.",
                 "\"I prefer it to the cinema\": not \"I prefer it than\".",
@@ -1584,7 +1584,7 @@
               "notes": [
                 "It chooses clearly, but it also gives one good thing about the other side.",
                 "\"I've only been to the cinema twice this year\": the year isn't finished, so it is in the present perfect.",
-                "\"I saw one last winter\": a finished time, so it is in the past simple."
+                "\"I saw one about space last winter\": a finished time, so it is in the past simple."
               ]
             }
           },
@@ -1650,7 +1650,7 @@
             "model": {
               "text": "There's quite a lot, because I live near the university. There are two cinemas, lots of cafés and a small comedy club. A bowling centre has just opened too, and I've already been there three times. There isn't much for older people, though. My neighbour's seventy, and she says that it's too noisy for her. I think there'll be more concerts soon, because they're building a new hall next to the station.",
               "notes": [
-                "\"Quite a lot\", \"two\", \"lots of\", \"not much\": it says how much there is of each thing.",
+                "\"Quite a lot\", \"two\", \"lots of\", \"there isn't much\": it says how much there is of each thing.",
                 "\"Has just opened\" and \"I've already been\" are for news.",
                 "It also talks about older people, so there is more to say."
               ]
@@ -1720,7 +1720,7 @@
               "notes": [
                 "\"I've never been so nervous\" is stronger than \"I was very nervous\".",
                 "\"I don't think I'll ever be an actor\": put \"not\" with \"think\".",
-                "\"I'd rather sit in the audience\" says what it prefers with a smile."
+                "\"I'd rather sit in the audience\" is a friendly way to say what you prefer."
               ]
             }
           },
@@ -1948,7 +1948,7 @@
             "model": {
               "text": "Yes, I had guitar lessons for about a year when I was at school. I stopped because my fingers hurt, and I wasn't very good. But last month I found my old guitar at my parents' house, so I've just started again. I practise for ten minutes every evening, and I only know three songs. My neighbours know them too! I think I'll take some lessons in September, because I can't do it alone.",
               "notes": [
-                "\"I had lessons for about a year\": \"for\" also works with a finished time in the past.",
+                "\"I had guitar lessons for about a year\": \"for\" also works with a finished time in the past.",
                 "\"I've just started again\" brings the story to today.",
                 "You don't need to be good at something to talk about it well!"
               ]
@@ -1982,7 +1982,7 @@
             "model": {
               "text": "Quite a lot, I think. I listen on the bus in the morning, and that's about forty minutes. Then I work in a restaurant kitchen, and we have the radio on all day. But I don't listen to any music in the evening, because I've had enough noise by then. At home, I'd rather sit and talk. My son's different. He even wears his headphones at dinner, and we've had a few conversations about that!",
               "notes": [
-                "\"Quite a lot\", \"about forty minutes\", \"not any\", \"enough\": many ways to say how much.",
+                "\"Quite a lot\", \"about forty minutes\", \"I don't listen to any\", \"enough\": many ways to say how much.",
                 "\"I'd rather sit and talk\": two verbs, both without \"to\".",
                 "It tells the examiner about a normal day, step by step."
               ]
@@ -2085,7 +2085,7 @@
               "text": "At family parties, we always start with traditional music, because the older people love it. There's one dance where everyone holds hands, and it lasts for about ten minutes. Nearly everybody joins in, even the children. After dinner it's different. My cousins choose the music, and it's much louder. The party usually goes on until two or three in the morning. I prefer the first part, because I know all the steps!",
               "notes": [
                 "\"Nearly everybody\" is more exact than \"people\".",
-                "\"It lasts for about ten minutes\" and \"it goes on until two\": two ways to talk about time.",
+                "\"It lasts for about ten minutes\" and \"usually goes on until two\": two ways to talk about time.",
                 "It ends with a preference and a reason."
               ]
             }
@@ -2110,7 +2110,7 @@
           },
           {
             "word": "lately",
-            "meaning": "in the last days or weeks"
+            "meaning": "in the last few days or weeks"
           },
           {
             "word": "for the first time",
@@ -2246,8 +2246,8 @@
             "model": {
               "text": "I've just been to Wales for the first time. I went for a long weekend with two friends, because we were all tired of the city. We stayed in a little house near a lake. We walked a lot, about fifteen kilometres a day, and it didn't rain once! There weren't many people, because it was the beginning of March. My friends want to go back in summer, but I'd rather go in spring again, because it's quieter.",
               "notes": [
-                "\"I've been to Wales\": use \"to\" after \"been\" for a visit, not \"in\".",
-                "\"About fifteen kilometres a day\" and \"not many people\" add details.",
+                "\"I've just been to Wales\": use \"to\" after \"been\" for a visit, not \"in\".",
+                "\"About fifteen kilometres a day\" and \"there weren't many people\" add details.",
                 "It compares two wishes: \"My friends want to...\", \"but I'd rather...\"."
               ]
             }
@@ -2278,11 +2278,11 @@
               "duration"
             ],
             "model": {
-              "text": "Yes, I've learnt to type without looking at my hands. It sounds boring, but I write a lot of emails at work, so it saves me about half an hour a day. I practised for ten minutes every evening for six weeks. At first I was slower than before, and I nearly stopped. I'm glad I didn't! Next, I'd like to learn to sew, because I've never repaired my own clothes. Can you sew?",
+              "text": "Yes, I've learnt to type without looking at my hands. It sounds boring, but I write a lot of emails at work, so it saves me about half an hour a day. I practised for ten minutes every evening for six weeks. At first I was slower than before, and I nearly gave up. I'm glad I didn't! Next, I'd like to learn to sew, because I've never repaired my own clothes. Have you learnt anything new?",
               "notes": [
                 "\"I practised for ten minutes every evening for six weeks\" says how long each time, and how long in all.",
                 "\"It sounds boring, but...\" keeps the examiner interested.",
-                "\"Can you sew?\" is a simple question, and it fits the subject."
+                "\"Have you learnt anything new?\" gives the examiner's question back in a shorter form."
               ]
             }
           },
@@ -2346,7 +2346,7 @@
               "quantity"
             ],
             "model": {
-              "text": "That was last Tuesday. I got on the bus, I saw my colleague in front of me, and I talked to her for about two minutes. I told her all about my weekend! Then she turned round, and it wasn't my colleague. I didn't know her at all! She was very kind, and she said that my weekend sounded nice. I've seen her three times since then, and now we always say hello.",
+              "text": "That was last Tuesday. I got on the bus, saw my colleague in front of me, and talked to her for about two minutes. I told her all about my weekend! Then she turned round, and it wasn't my colleague. I didn't know her at all! She was very kind, and she said that my weekend sounded nice. I've seen her three times since then, and now we always say hello.",
               "notes": [
                 "Short sentences keep a funny story clear.",
                 "\"I told her\" but \"she said that\": \"tell\" needs a person after it.",
@@ -2380,7 +2380,7 @@
               "future"
             ],
             "model": {
-              "text": "Yes, very busy! We've moved to a new office, so I've carried a lot of boxes. And I've had an English lesson every evening, because my exam is very soon. I haven't had much time for my friends, and I've eaten too many sandwiches. But I don't mind, because I know it won't last. Next month, I'll sleep until ten on Saturdays, and I'll cook a real meal. Have you been busy too?",
+              "text": "Yes, very busy! We've moved to a new office, so I've carried a lot of boxes. And I've had an English lesson every evening, because my exam is very soon. I haven't had much time for my friends, and I've eaten too many sandwiches. But I don't mind, because I know it won't last. Next month, I'll sleep until ten on Saturdays, and I'll cook a proper meal. Have you been busy too?",
               "notes": [
                 "\"Much time\" but \"many sandwiches\": it uses both correctly.",
                 "\"I know it won't last\": \"last\" also works for something that you want to end.",
