@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { SYNC_HOSTS } from '../scripts/headers.ts';
 import { g7, launch, layoutFaults, option, serve } from './serve.mjs';
 
-const { server, out, base } = serve(), browser = await launch(), shots = option('--shots');
+const { server, out, checks: checked, base } = serve(), browser = await launch(), shots = option('--shots');
 const KEY = 'speakeasy:state', SCOPE = 'https://www.googleapis.com/auth/drive.appdata', CLIENT = '761091060227-t8c8832urd0ehu8d2h349snff0djnbrs.apps.googleusercontent.com';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
 let checks = 0;
@@ -166,8 +166,12 @@ for (const [size, width, height] of SIZES) {
   for (let n = -1; n !== google.calls.length;) { n = google.calls.length; await a.page.waitForTimeout(1000); } // both are back from Google, and those syncs are over
   { const [id, good] = [...google.files][0], x = JSON.parse(good), heard = (d, n) => d.page.waitForFunction(([k, n]) => JSON.parse(localStorage.getItem(k)).tries.lists.length === n, [KEY, n]); x.state.tries.lists = [{ id: 'long-ee', set: 1, tries: [{ word: 'green', at: Date.now() - 5000, margin: 1, clear: true }] }]; google.files.set(id, JSON.stringify(x));
     for (const d of [a, b]) { await d.go('settings'); await d.sync(); await heard(d, 1); }
+    // Without the check in the app, the numbers go along all the same, through a change on each device, and nothing speaks of the check.
+    if (!checked) { for (const [d, x] of [[a, 'Large'], [b, 'Normal']]) { await d.press(x); await d.press('Normal'); await d.sync(); await heard(d, 1); assert.equal(await d.page.getByText(/my sounds/i).count(), 0); } assert.deepEqual(google.state.tries.lists, x.state.tries.lists); }
+    else {
     await a.press('Forget my sounds'); await a.see(/also removes them from Google Drive and your other devices, without a question/); await a.look('forget'); await a.press('Delete them'); await a.sync(); for (let i = 0; google.state.tries.lists.length && i < 100; i++) await a.page.waitForTimeout(50); assert.deepEqual(google.state.tries.lists, []);
-    await b.sync(); await heard(b, 0); assert.equal(await b.page.getByText('was deleted on another device').count(), 0); assert.deepEqual(names(google.state), ['a1', 'b1']); }
+    await b.sync(); await heard(b, 0); }
+    assert.equal(await b.page.getByText('was deleted on another device').count(), 0); assert.deepEqual(names(google.state), ['a1', 'b1']); }
 
   // Files that the app cannot use are left exactly as they are.
   { const [id, good] = [...google.files][0];
