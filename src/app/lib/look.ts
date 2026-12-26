@@ -1,14 +1,14 @@
 import type { Settings } from './state.ts';
 import { PREFIX, store } from './store.ts';
 
-/** The same drawings in two sets of colours, each by night and with the lights up. “system” follows the device. */
+/** The same drawings by night and with the lights up. “system” follows the device. */
 export type Look = 'dark' | 'light';
 export const lookOf = (theme: Settings['theme'], deviceLight: boolean): Look => (theme === 'system' ? (deviceLight ? 'light' : 'dark') : theme);
 
 /** public/look.js does the same before the app has loaded, so that no page starts in the wrong colours. */
 export function applyLook(): void {
-  const { palette, theme, text } = store.state.settings, d = document.documentElement.dataset;
-  d.palette = palette; d.theme = lookOf(theme, light().matches); d.text = text;
+  const { theme, text } = store.state.settings, d = document.documentElement.dataset;
+  d.theme = lookOf(theme, light().matches); d.text = text;
   document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--ground').trim());
 }
 const light = () => matchMedia('(prefers-color-scheme: light)');

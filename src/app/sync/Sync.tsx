@@ -91,7 +91,7 @@ export function Sync({ holds }: { holds: Holds }) {
           {problem?.repair && <button type="button" class="btn" disabled={s.busy} onClick={() => void repair()}>Correct the dates</button>}
           {problem?.startAgain && <button type="button" class="btn" disabled={s.busy} onClick={() => setOpen('again')}>Make a new copy</button>}
           <button type="button" class="btn quiet" disabled={s.busy} onClick={() => setOpen('out')}>Sign out</button></div>
-        <p class="soft">{s.signedIn ? 'You are signed in for about an hour. Until then, the app also syncs by itself when you leave an exercise.' : 'Tap “Sync now” when you start and when you stop on a device. Google may ask you to sign in again.'} Colours, text size, downloads and recordings are not part of the copy.</p>
+        <p class="soft">{s.signedIn ? 'You are signed in for about an hour. Until then, the app also syncs by itself when you leave an exercise.' : 'Tap “Sync now” when you start and when you stop on a device. Google may ask you to sign in again.'} The choice of light or dark, text size, downloads and recordings are not part of the copy.</p>
         <Earlier s={s} holds={holds} /></>}
       {open === 'out' && <Dialog title="Sign out" onClose={close}>
         <h3>On this device</h3><p>Your progress stays here, and the copy stays in Google Drive for your other devices. The app forgets your name and email address.</p>

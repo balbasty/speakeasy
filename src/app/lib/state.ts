@@ -11,7 +11,7 @@ import { MOST_TRIES, addTries, joinTries, noTries, triesUpTo, type Tried, type T
  */
 export interface Practice { id: string; at: number; phase: string; about: string[]; secs: number; turns: number; ticked: string[]; missed: string[]; markedAt: number; score?: [right: number, of: number]; words?: number }
 export interface Topic { title: string; points: string[]; at: number } // `at`: when it last changed, 0 for never
-export interface Settings { palette: 'a' | 'b'; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger'; opening: 'short' | 'full' | 'off' }
+export interface Settings { theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger'; opening: 'short' | 'full' | 'off' }
 /** What somebody has done for one exam. Every exam has the same, so an app checks, keeps and syncs also what is for an exam, or a part of one, that it does not know. */
 export interface Prep { practices: Practice[]; topic: Topic; examDate: string | null; dateAt: number } // `dateAt`: when the date last changed, 0 for never
 export interface State {
@@ -35,7 +35,7 @@ const MAX_SCORE = 200, MAX_WORDS = 20000, MAX_SECS = 4 * 3600; // seconds: a pap
 export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
 const MARK_MAX = LAST, TIME_MAX = 8.64e15;
 
-export const defaultSettings = (): Settings => ({ palette: 'a', theme: 'system', text: 'normal', opening: 'short' });
+export const defaultSettings = (): Settings => ({ theme: 'system', text: 'normal', opening: 'short' });
 export const newState = (now = Date.now()): State => ({ v: 5, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, exam: null, examAt: 0, exams: {}, settings: defaultSettings(), general: [], tries: noTries() });
 
 const noPrep = (): Prep => ({ practices: [], topic: { title: '', points: [], at: 0 }, examDate: null, dateAt: 0 });
@@ -123,8 +123,8 @@ function readTried(x: unknown, strict: boolean): Tried {
 }
 function readSettings(x: unknown): Settings {
   const o = obj(x, 'settings');
-  // `palette` and `opening` came later, so older data goes without. An unknown one is no reason to refuse a file.
-  return { palette: o.palette === 'b' ? 'b' : 'a', theme: oneOf(o.theme, 'settings.theme', ['system', 'light', 'dark']), text: oneOf(o.text, 'settings.text', ['normal', 'large', 'larger']), opening: o.opening === 'full' || o.opening === 'off' ? o.opening : 'short' };
+  // `opening` came later, so older data goes without. An unknown one is no reason to refuse a file, nor is the `palette` of earlier versions.
+  return { theme: oneOf(o.theme, 'settings.theme', ['system', 'light', 'dark']), text: oneOf(o.text, 'settings.text', ['normal', 'large', 'larger']), opening: o.opening === 'full' || o.opening === 'off' ? o.opening : 'short' };
 }
 
 // Add a step here when VERSION goes up: each turns version n into n + 1.

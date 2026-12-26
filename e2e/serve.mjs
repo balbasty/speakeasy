@@ -11,7 +11,7 @@ export const root = fileURLToPath(new URL('..', import.meta.url));
 /** What a saved state holds for Grade 7. */
 export const g7 = s => s?.exams['gese-7'] ?? { practices: [], topic: { title: '', points: [], at: 0 }, examDate: null, dateAt: 0 };
 /** A state in which nothing has been done yet, with an exam chosen. */
-export const blank = exam => ({ v: 5, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, exam, examAt: 1, exams: {}, settings: { palette: 'a', theme: 'system', text: 'normal', opening: 'short' }, general: [], tries: { forgotAt: 0, lists: [] } });
+export const blank = exam => ({ v: 5, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, exam, examAt: 1, exams: {}, settings: { theme: 'system', text: 'normal', opening: 'short' }, general: [], tries: { forgotAt: 0, lists: [] } });
 /** Written before a page loads, unless something is saved. */
 export const prepare = (context, exam) => context.addInitScript(([key, s]) => { try { if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(s)); } catch { /* a page without storage */ } }, ['speakeasy:state', blank(exam)]);
 export const option = name => { const at = process.argv.indexOf(name); return at < 0 ? null : process.argv[at + 1]; };

@@ -29,7 +29,7 @@ Removing the app in the Google account deletes the folder.
 
 | In the copy | Only on the device |
 | --- | --- |
-| Practices, general practice, topic, notes and exam date for each exam, which exam is chosen, the numbers of the sound check, the dates of the last deletion and of the last “Forget my sounds” | Colours, light or dark, text size, opening animation, date of the last saved file |
+| Practices, general practice, topic, notes and exam date for each exam, which exam is chosen, the numbers of the sound check, the dates of the last deletion and of the last “Forget my sounds” | Light or dark, text size, opening animation, date of the last saved file |
 | Whatever else becomes part of the state (`src/app/lib/state.ts`) | Downloads, models and choices about them, marks of openings, the unreadable old data, everything of the trial pages, name and email address, older topics |
 
 Recordings, transcripts and models are never part of the state. A type check in `src/app/sync/copy.ts` and tests keep it that way.

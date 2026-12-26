@@ -62,14 +62,14 @@ function useContent(id: ExamId | null, first: Chosen): Exam | null | undefined {
 
 /** `first` is the content of the exam that was chosen when the page was opened. */
 export function App({ first }: { first: Chosen }) {
-  const state = useStore(), { palette, theme, text } = state.settings, id = inUse(state), now = useContent(id, first), [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
+  const state = useStore(), { theme, text } = state.settings, id = inUse(state), now = useContent(id, first), [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
   const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && a === 'mock' && !b) || tabs) ? PAGES[page]! : null;
   // A practice or a mock exam goes on with the exam that it was opened with, whatever a sync brings meanwhile. It also says which exam it belongs to.
   const opened = useRef<{ key: string; exam: Exam | null }>({ key: '', exam: null });
   if (opened.current.key !== key || !opened.current.exam) opened.current = { key, exam: now ?? null };
   const { exam } = opened.current;
   const own = page === 'practise' ? generalPage(a, b, exam) : null;
-  useLayoutEffect(applyLook, [palette, theme, text]);
+  useLayoutEffect(applyLook, [theme, text]);
   useLayoutEffect(() => { scrollTo(0, firstPlace()); document.title = `${own ? own.title : found && phase ? PHASE[phase].name : found?.title ?? 'Page not found'} · Speakeasy`; }, [key]);
   const has = phase && exam ? phasesOf(exam).includes(phase) : null, P = found && phase && has ? PRACTICE[phase] : null;
   // The entrance stays first whatever the page, so that it decides only once, on arriving, whether to show.

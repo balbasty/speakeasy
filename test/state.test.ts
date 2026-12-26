@@ -70,7 +70,7 @@ describe('what older versions saved', () => {
   const p = (id: string, at: number, phase: string, about: string[], ticked: string[] = [], missed: string[] = [], markedAt = 0) => ({ id, at, phase, about, secs: 61.5, turns: 3, ticked, missed, markedAt });
   const now = (v: number) => parseState(JSON.parse(GOLDEN[v]!));
   it.each([1, 2, 3, 4])('version %i becomes the current one, with everything under Grade 7', v => {
-    const s = now(v); expect(s).toMatchObject({ v: 5, createdAt: 1800000001000, resetAt: 0, exam: 'gese-7', examAt: 0, settings: { palette: 'a', theme: 'dark', text: 'large', opening: 'short' } }); expect(Object.keys(s)).toEqual(Object.keys(newState())); expect(Object.keys(s.settings)).not.toContain('examDate');
+    const s = now(v); expect(s).toMatchObject({ v: 5, createdAt: 1800000001000, resetAt: 0, exam: 'gese-7', examAt: 0, settings: { theme: 'dark', text: 'large', opening: 'short' } }); expect(Object.keys(s)).toEqual(Object.keys(newState())); expect(Object.keys(s.settings)).not.toContain('examDate');
     expect(s.exams).toEqual({ 'gese-7': {
       practices: [p('p-1', 1800000002000, 'topic', [], ['6fa249c3'], ['80908445'], 1800000005000), p('p-2', 1800000003000, 'interactive', ['task-1']), p('p-3', 1800000004000, 'conversation', ['education', 'memories'])],
       topic: { title: 'Bees', points: ['hives', 'honey “2”'], at: 1800000006000 }, examDate: '2027-05-01', dateAt: 1800000007000,

@@ -116,13 +116,13 @@ const deleteAll = (d: Device, everywhere: boolean) => { d.s = erase(d.s); d.cons
 const agree = async (c: Cloud, d: Device) => { const e = await stops(EraseAhead, c, d); expect(e.here).toBe(true); d.s = acceptErase(d.s, e.mark); await run(c, d); };
 
 describe('the copy', () => {
-  const full = (): State => { const s = addResult(changeTopic(changeSettings(setDate(withPractice('p-1'), '2027-03-04'), { palette: 'b', theme: 'dark', text: 'larger', opening: 'off' }), 'My topic', ['One', 'Two']), 'say/x', true); return { ...s, backupAt: 5, exams: put(s, { practices: [{ ...of(s).practices[0]!, ticked: ['0123abcd'] }] }).exams }; };
+  const full = (): State => { const s = addResult(changeTopic(changeSettings(setDate(withPractice('p-1'), '2027-03-04'), { theme: 'dark', text: 'larger', opening: 'off' }), 'My topic', ['One', 'Two']), 'say/x', true); return { ...s, backupAt: 5, exams: put(s, { practices: [{ ...of(s).practices[0]!, ticked: ['0123abcd'] }] }).exams }; };
   it('holds these fields and no others', () => {
     const paths = new Set<string>(), walk = (x: unknown, p: string) => { if (Array.isArray(x)) for (const y of x) walk(y, `${p}[]`); else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); else paths.add(p); };
     const s = parseState(full());
     walk(JSON.parse(writeCopy(toShared(s), ['0'.repeat(32)], ['0123abcd'])), '');
     // A new part of the state must be added here by hand, and to the privacy notice.
-    const allowed = ['app', 'format', 'exportedAt', 'copies[]', 'topics[]', 'state.v', 'state.createdAt', 'state.updatedAt', 'state.backupAt', 'state.resetAt', 'state.exam', 'state.examAt', 'state.exams.gese-7.examDate', 'state.exams.gese-7.dateAt', ...['id', 'at', 'phase', 'about[]', 'secs', 'turns', 'ticked[]', 'markedAt'].map(k => `state.exams.gese-7.practices[].${k}`), ...['title', 'points[]', 'at'].map(k => `state.exams.gese-7.topic.${k}`), ...['id', 'at', 'times', 'missed', 'step', 'due'].map(k => `state.general[].${k}`), ...['palette', 'theme', 'text', 'opening'].map(k => `state.settings.${k}`),
+    const allowed = ['app', 'format', 'exportedAt', 'copies[]', 'topics[]', 'state.v', 'state.createdAt', 'state.updatedAt', 'state.backupAt', 'state.resetAt', 'state.exam', 'state.examAt', 'state.exams.gese-7.examDate', 'state.exams.gese-7.dateAt', ...['id', 'at', 'phase', 'about[]', 'secs', 'turns', 'ticked[]', 'markedAt'].map(k => `state.exams.gese-7.practices[].${k}`), ...['title', 'points[]', 'at'].map(k => `state.exams.gese-7.topic.${k}`), ...['id', 'at', 'times', 'missed', 'step', 'due'].map(k => `state.general[].${k}`), ...['theme', 'text', 'opening'].map(k => `state.settings.${k}`),
       ...['forgotAt', 'lists[].id', 'lists[].set', ...['word', 'at', 'margin', 'clear'].map(k => `lists[].tries[].${k}`)].map(k => `state.tries.${k}`)]; // version 4 of the state: how often a sound was heard, as numbers
     expect([...paths].filter(p => !allowed.includes(p))).toEqual([]);
   });
@@ -164,7 +164,7 @@ describe('syncing', () => {
     c.calls = []; await run(c, a); await run(c, b); expect(c.calls).not.toContain('write');
   });
   it('leaves look and backup date to each device', async () => {
-    const c = new Cloud(), a = device(changeSettings(setDate(withPractice('a'), '2027-01-02'), { theme: 'dark', palette: 'b' })), b = device({ ...changeSettings(newState(), { text: 'larger' }), backupAt: 7 });
+    const c = new Cloud(), a = device(changeSettings(setDate(withPractice('a'), '2027-01-02'), { theme: 'dark' })), b = device({ ...changeSettings(newState(), { text: 'larger' }), backupAt: 7 });
     await run(c, a); await run(c, b); await run(c, a); expect(b.s.settings).toEqual({ ...newState().settings, text: 'larger' }); expect(of(b.s).examDate).toBe('2027-01-02'); expect(b.s.backupAt).toBe(7); expect(a.s.settings.theme).toBe('dark'); expect(c.all[0]).not.toMatch(/dark|larger/);
   });
   it('folds several first copies into one, and deletes only after writing', async () => {

@@ -2,8 +2,11 @@ import { existsSync, readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { arrival, lookOf } from '../src/app/lib/look.ts';
+import { exportState, openFile } from '../src/app/lib/backup.ts';
 import { changeSettings, mergeStates, newState, parseState, replaceWith } from '../src/app/lib/state.ts';
 import { beam, swing } from '../src/app/ui/Scenes.tsx';
+import { GOLDEN } from './fixture/golden.ts';
+import { parseState as parse4 } from './fixture/state-4.ts';
 
 const file = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
@@ -44,17 +47,21 @@ describe('the colours', () => {
     expect([lookOf('system', true), lookOf('system', false)]).toEqual(['light', 'dark']);
     for (const device of [true, false]) expect([lookOf('light', device), lookOf('dark', device)]).toEqual(['light', 'dark']);
   });
-  it('are read from settings saved before there was a choice', () => {
-    const old = structuredClone(newState(1)) as any; delete old.settings.palette; old.settings.theme = 'light';
-    expect(parseState(old).settings).toEqual({ palette: 'a', theme: 'light', text: 'normal', opening: 'short' });
-    expect(parseState(changeSettings(newState(1), { palette: 'b' })).settings.palette).toBe('b');
-    old.settings.palette = '<img>'; expect(parseState(old).settings.palette).toBe('a');
+  it('were once a choice: a saved one is dropped, and nothing else', () => {
+    const old = structuredClone(newState(1)) as any, settings = { theme: 'light', text: 'large', opening: 'full' };
+    for (const palette of ['a', 'b', '<img>', '__proto__', null, 1, {}, ['b']]) { old.settings = { palette, ...settings }; expect(parseState(old)).toEqual({ ...newState(1), settings }); expect(openFile(JSON.stringify({ ...JSON.parse(exportState(newState(1))), state: old })).settings).toEqual(settings); }
+    // An earlier app takes its own colours when a file names none.
+    const file = JSON.parse(GOLDEN[4]!); delete file.settings.palette; expect(parse4(file).settings.palette).toBe('a');
+  });
+  it('and the opening are read from settings of any age', () => {
+    const old = structuredClone(newState(1)) as any; delete old.settings.opening; old.settings.theme = 'light';
+    expect(parseState(old).settings).toEqual({ theme: 'light', text: 'normal', opening: 'short' });
     for (const opening of ['short', 'full', 'off'] as const) expect(parseState(changeSettings(newState(1), { opening })).settings.opening).toBe(opening);
     for (const x of ['FULL', '', null, 1, true, ['full'], { full: 1 }, '__proto__']) { old.settings.opening = x; expect(parseState(old).settings.opening).toBe('short'); }
   });
   it('stay with the device when a copy is loaded', () => {
-    const mine = changeSettings(newState(1), { palette: 'b', theme: 'dark', opening: 'full' }), other = changeSettings(newState(2), { palette: 'a', theme: 'light', opening: 'off' });
-    for (const s of [mergeStates(mine, other), replaceWith(mine, other)]) expect([s.settings.palette, s.settings.theme, s.settings.opening]).toEqual(['b', 'dark', 'full']);
+    const mine = changeSettings(newState(1), { theme: 'dark', opening: 'full' }), other = changeSettings(newState(2), { theme: 'light', opening: 'off' });
+    for (const s of [mergeStates(mine, other), replaceWith(mine, other)]) expect([s.settings.theme, s.settings.opening]).toEqual(['dark', 'full']);
   });
   it('are the right ones before the app has loaded', () => {
     const css = file('../src/app/styles.css'), code = file('../public/look.js');
@@ -63,12 +70,12 @@ describe('the colours', () => {
       runInNewContext(code, { document: { documentElement: { dataset }, querySelector: () => meta }, localStorage: { getItem: () => saved }, matchMedia: () => ({ matches: light }) });
       return { ...dataset, ground: meta.content };
     };
-    const ground = (palette: string, look: string) => css.slice(css.indexOf(look === 'light' ? `[data-theme='light'][data-palette='${palette}'] {` : `[data-palette='${palette}'] {`)).match(/--ground: (#\w+)/)![1];
-    for (const palette of ['a', 'b'] as const) for (const theme of ['system', 'light', 'dark'] as const) for (const text of ['normal', 'large', 'larger'] as const) for (const light of [true, false]) {
+    const ground = (look: string) => css.slice(css.indexOf(`[data-theme='${look}'] {`)).match(/--ground: (#\w+)/)![1];
+    for (const palette of ['a', 'b', undefined]) for (const theme of ['system', 'light', 'dark'] as const) for (const text of ['normal', 'large', 'larger'] as const) for (const light of [true, false]) {
       const look = lookOf(theme, light);
-      expect(run(JSON.stringify(changeSettings(newState(1), { palette, theme, text })), light)).toEqual({ palette, theme: look, text, ground: ground(palette, look) });
+      expect(run(JSON.stringify({ settings: { palette, theme, text } }), light)).toEqual({ palette: 'a', theme: look, text, ground: ground(look) });
     }
-    for (const nothing of [null, '', '{', '{}', '[]', 'null', '{"settings":null}', '{"settings":{"palette":"x","theme":"x","text":"x"}}']) expect(run(nothing, true)).toEqual({ palette: 'a', theme: 'light', text: 'normal', ground: ground('a', 'light') });
+    for (const nothing of [null, '', '{', '{}', '[]', 'null', '{"settings":null}', '{"settings":{"palette":"x","theme":"x","text":"x"}}']) expect(run(nothing, true)).toEqual({ palette: 'a', theme: 'light', text: 'normal', ground: ground('light') });
   });
 });
 

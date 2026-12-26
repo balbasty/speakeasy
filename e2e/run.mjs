@@ -96,7 +96,7 @@ for (const [size, width, height] of SIZES) {
     await p.at('credits/e5'); await is('E5 small', 'e5'); await p.at('credits/constructor'); await is('Preact');
     for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); await p.at('credits/onnxruntime'); await is('ONNX Runtime'); }
     await p.at('settings'); await p.tap('Normal');
-    for (const [palette, name] of [['a', 'Purple and amber'], ['b', 'Blue-green and coral']]) { await p.at('settings'); await p.tap(name); await p.at('credits/kokoro'); await is('Kokoro'); await fits(page, `credits-${palette}`); }
+    await p.at('credits/kokoro'); await is('Kokoro'); await fits(page, 'credits');
     await p.at('credits/tools'); await is('Tools'); await fits(page, 'credits-tools', true);
     // Without a connection, in a page that has never shown them.
     await page.evaluate(() => navigator.serviceWorker.ready); await p.context.setOffline(true); await page.goto(`${base}#/home`); await page.reload(); await p.at('credits/moonshine'); await is('Moonshine'); await text.getByText('Useful Sensors').waitFor();
@@ -105,18 +105,18 @@ for (const [size, width, height] of SIZES) {
 
   await step(`${size}: the colours`, async () => {
     const p = await open({ viewport, hasTouch: phone, isMobile: phone, colorScheme: 'light', exam: null }, NO_SOUND), { page, tap } = p;
-    const look = () => page.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); });
-    const is = { 'a dark': '#20142c rgb(32, 20, 44)', 'a light': '#f8eff0 rgb(248, 239, 240)', 'b dark': '#0f2831 rgb(15, 40, 49)', 'b light': '#edf3ef rgb(237, 243, 239)' }, now = async v => { await page.waitForFunction(v => { const d = document.documentElement.dataset; return `${d.palette} ${d.theme}` === v; }, v); assert.equal(await look(), `${v} ${is[v]}`); };
+    const look = () => page.evaluate(() => { const d = document.documentElement.dataset; return [d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); });
+    const is = { dark: '#20142c rgb(32, 20, 44)', light: '#f8eff0 rgb(248, 239, 240)' }, now = async v => { await page.waitForFunction(v => document.documentElement.dataset.theme === v, v); assert.equal(await look(), `${v} ${is[v]}`); };
     // Until something is chosen, light or dark comes from the device, also when it changes while the app is open.
-    await p.at('settings'); await now('a light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('a dark'); assert.equal(await p.state(), null);
-    await tap('Blue-green and coral'); await now('b dark'); await page.emulateMedia({ colorScheme: 'light' }); await now('b light'); await tap('Dark'); await now('b dark'); await page.reload(); await now('b dark'); await fits(page, 'settings-b', true); await tap('Same as this device'); await now('b light');
-    await tap('Purple and amber'); await tap('Light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('a light');
-    // The right colours from the very first moment, before the app itself has loaded. Settings from before there was a choice of colours count too.
-    for (const [settings, v] of [[{ palette: 'b', theme: 'light' }, 'b light'], [{ theme: 'light' }, 'a light'], [{ theme: 'system' }, 'a dark'], [{ palette: 'b', theme: 'system' }, 'b dark']]) {
+    await p.at('settings'); await now('light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('dark'); assert.equal(await p.state(), null);
+    await page.emulateMedia({ colorScheme: 'light' }); await now('light'); await tap('Dark'); await now('dark'); await page.reload(); await now('dark'); await fits(page, 'settings-dark', true); await tap('Same as this device'); await now('light');
+    assert.equal(await page.getByText(/Purple and amber|Blue-green/).count(), 0); await tap('Light'); await page.emulateMedia({ colorScheme: 'dark' }); await now('light');
+    // The right colours from the very first moment, before the app itself has loaded. Settings that still name a set of colours count too, and the name does nothing.
+    for (const [settings, v] of [[{ palette: 'b', theme: 'light' }, 'light'], [{ theme: 'light' }, 'light'], [{ theme: 'system' }, 'dark'], [{ palette: 'b', theme: 'system' }, 'dark']]) {
       const old = await p.state(), q = await open({ viewport, colorScheme: 'dark' }, NO_SOUND), early = q.page; let go; const held = new Promise(r => { go = r; });
       await q.context.addInitScript(([k, x]) => localStorage.setItem(k, JSON.stringify(x)), [KEY, { ...old, settings: { examDate: null, text: 'normal', ...settings } }]); await early.route(/assets\/index-[^/]*\.js$/, async x => { await held; await x.continue(); }); await early.goto(`${base}#/settings`, { waitUntil: 'commit' });
       await early.waitForFunction(() => document.body && document.styleSheets.length && getComputedStyle(document.body).backgroundColor !== 'rgba(0, 0, 0, 0)'); assert.equal(await early.locator('h1').count(), 0, 'the app has not started');
-      assert.equal(await early.evaluate(() => { const d = document.documentElement.dataset; return [d.palette, d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); }), `${v} ${is[v]}`); go(); await early.locator('h1').waitFor(); await q.context.close();
+      assert.equal(await early.evaluate(() => { const d = document.documentElement.dataset; return [d.theme, document.querySelector('meta[name=theme-color]').content, getComputedStyle(document.body).backgroundColor].join(' '); }), `${v} ${is[v]}`); go(); await early.locator('h1').waitFor(); await q.context.close();
     }
     await p.context.close();
   });

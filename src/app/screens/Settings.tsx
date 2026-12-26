@@ -1,7 +1,6 @@
 import { useState } from 'preact/hooks';
 import { openFile, saveCopy } from '../lib/backup.ts';
 import { inWords } from '../lib/clock.ts';
-import { lookOf } from '../lib/look.ts';
 import { spoken } from '../lib/next.ts';
 import { SOUND_CHECK } from '../../config.ts';
 import { CheckSounds } from '../check/Sounds.tsx';
@@ -23,19 +22,17 @@ import { ExamDate } from './Home.tsx';
 function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return <div class="setting"><span id={`l-${label}`}>{label}</span><div class="seg" role="group" aria-labelledby={`l-${label}`}>{options.map(([v, name]) => <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}>{name}</button>)}</div></div>;
 }
-type Look = Settings['palette'] | Settings['theme'];
-/** A choice of colours, each with a small picture of the app in them. */
-function Swatches<T extends Look>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; palette: 'a' | 'b'; looks: ('dark' | 'light')[] }[]; onChange: (v: T) => void }) {
-  return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample palette={o.palette} looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
+/** Light or dark, each with a small picture of the app in them. */
+function Swatches({ label, value, options, onChange }: { label: string; value: Settings['theme']; options: { value: Settings['theme']; name: string; looks: ('dark' | 'light')[] }[]; onChange: (v: Settings['theme']) => void }) {
+  return <div class="looks"><span id={`l-${label}`}>{label}</span><div role="group" aria-labelledby={`l-${label}`}>{options.map(o => <button key={o.value} type="button" aria-pressed={o.value === value} onClick={() => onChange(o.value)}><Sample looks={o.looks} /><span>{o.name}</span></button>)}</div></div>;
 }
 export function SettingsPage({ id }: { id: ExamId | null }) {
-  const { connected } = useSync(), { palette, theme, text, opening } = useStore().settings, now = lookOf(theme, matchMedia('(prefers-color-scheme: light)').matches);
+  const { connected } = useSync(), { theme, text, opening } = useStore().settings;
   return (
     <>
       <Title>Settings</Title>
       <section class="card"><h2>Look</h2>
-        <Swatches label="Colours" value={palette} options={[{ value: 'a', name: 'Purple and amber', palette: 'a', looks: [now] }, { value: 'b', name: 'Blue-green and coral', palette: 'b', looks: [now] }]} onChange={v => store.update(s => changeSettings(s, { palette: v }))} />
-        <Swatches label="Light or dark" value={theme} options={[{ value: 'system', name: 'Same as this device', palette, looks: ['dark', 'light'] }, { value: 'light', name: 'Light', palette, looks: ['light'] }, { value: 'dark', name: 'Dark', palette, looks: ['dark'] }]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
+        <Swatches label="Light or dark" value={theme} options={[{ value: 'system', name: 'Same as this device', looks: ['dark', 'light'] }, { value: 'light', name: 'Light', looks: ['light'] }, { value: 'dark', name: 'Dark', looks: ['dark'] }]} onChange={v => store.update(s => changeSettings(s, { theme: v }))} />
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} />
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
