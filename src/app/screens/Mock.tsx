@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { MicError } from '../../recorder.ts';
 import { practiceOf } from '../lib/count.ts';
-import { SOUNDS } from '../lib/exam.ts';
+import { soundsOf } from '../lib/exams.ts';
 import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
 import { PHASE } from '../lib/phases.ts';
@@ -28,11 +28,11 @@ type Stage = 'before' | 'check' | 'exam' | 'review';
 export function MockExam({ exam }: { exam: Exam }) {
   const [stage, setStage] = useState<Stage>('before'), topic = useTopicPick(exam), [words, setWords] = useState(false), [plan, setPlan] = useState<Plan | null>(null);
   const [sound, setSound] = useState<Sound>('idle'), [saved, setSaved] = useState<Record<number, string>>({}), ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
-  const player = ref.current ??= new Player(SOUNDS, (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut());
+  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut());
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   /** A part that is finished is saved at once, as a practice of that part. */
   const keep = (m: Mock, at: number) => {
-    const { phase } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? [m.plan.task.id] : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : [];
+    const { phase } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? (m.plan.task ? [m.plan.task.id] : []) : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : [];
     const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
     if (practice) { store.update(s => addPractice(s, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
   };
@@ -59,8 +59,8 @@ export function MockExam({ exam }: { exam: Exam }) {
       <section class="card"><h2>What will happen</h2>
         <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {p.minutes} minutes.</b> {PHASE[p.phase].short}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
         <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints and no written questions.</p>
-        <p>The app picks the situation and the subjects, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say what you asked about. The real examiner needs no taps.</p></section>
+        <p>The app picks {exam.interactive ? 'the situation and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
+        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : 'that you asked something'}. The real examiner needs no taps.</p></section>
       <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}

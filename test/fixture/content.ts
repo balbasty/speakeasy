@@ -1,5 +1,5 @@
-import type { AreaId, Exam, Line, Model } from '../../src/app/lib/types.ts';
-import { AREAS } from '../../src/app/lib/types.ts';
+import type { Exam, Line, Model } from '../../src/app/lib/types.ts';
+import { SYLLABUS } from '../../src/app/lib/types.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -8,7 +8,7 @@ const phrases = (p: string) => times(3, i => ({ text: `Fake ${p} phrase ${i}`, u
 const checklist = (p: string) => times(4, i => `Fake ${p} check ${i}`);
 const model = (p: string): Model => ({ text: `Fake model answer for ${p}.`, notes: [`Fake note about ${p}`] });
 
-export const fixture = (): Exam => ({
+export const fixture = (): Required<Exam> => ({
   id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello'), line('begin')], closing: [line('to-talk'), line('to-chat'), line('change'), line('bye')],
   mock: { minutes: 15, start: ['hello'], end: ['bye'], parts: [
     { phase: 'topic', minutes: 5, opening: ['begin'], next: [{ item: 'Fake topic check 1', go: 'my-topic', name: 'Fake exercise: notes' }, { item: 'Fake topic check 2', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }, { item: 'Fake topic check 3', go: 'practise/quiet', name: 'Fake exercise: reading' }] },
@@ -25,11 +25,16 @@ export const fixture = (): Exam => ({
     phrases: phrases('interactive'), checklist: checklist('interactive'),
   },
   conversation: {
-    areas: AREAS.map((id: AreaId) => ({
+    areas: SYLLABUS['gese-7']!.areas.map(id => ({
       id, title: `Fake area ${id}`, words: times(10, i => ({ word: `fakeword${i}`, meaning: `fake meaning ${i}` })),
       questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: ['agree'], model: model(`${id} ${i}`) })),
     })),
     phrases: phrases('conversation'), checklist: checklist('conversation'),
   },
 });
-export default [fixture()];
+/** Another invented exam, of another provider, with two parts: without the one where the learner leads. */
+export function short(): Exam {
+  const { interactive: _, ...e } = fixture();
+  return { ...e, id: 'fake-a2', level: 'A2', source: 'https://exams.example/guide', closing: e.closing.filter(l => l.id !== 'to-talk'), mock: { ...e.mock, minutes: 10, parts: e.mock.parts.filter(p => p.phase !== 'interactive') } };
+}
+export default fixture();

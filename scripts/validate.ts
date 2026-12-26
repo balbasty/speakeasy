@@ -23,7 +23,7 @@ const odd = checkExamples(examples, exam);
 if (odd.length) fail(odd);
 const missing = checkAudio(exam, files);
 if (missing.length) fail(missing);
-console.log(`${exam.name}: ${exam.interactive.tasks.length} interactive tasks, ${exam.conversation.areas.flatMap(a => a.questions).length} questions, ${linesOf(exam).length} lines, all with sound.`);
+console.log(`${exam.name}: ${exam.interactive!.tasks.length} interactive tasks, ${exam.conversation.areas.flatMap(a => a.questions).length} questions, ${linesOf(exam).length} lines, all with sound.`);
 
 let more: unknown;
 try { more = JSON.parse(readFileSync(GENERAL, 'utf8')); } catch (e) { fail([`${GENERAL} cannot be read: ${(e as Error).message}`]); }

@@ -129,7 +129,7 @@ export function MockTalk({ run, mock: m, sound, words, way, notes, onDone }: { r
           {step !== 'stopped' && step !== 'over' && <Problem text={run.problem} />}
           {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
           {step === 'speaking' && run.mic && <meter ref={run.meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
-          {step === 'choose' && part?.phase === 'interactive' && <Abouts task={m.plan.task} said={said} onTell={about => run.tell({ about })} />}
+          {step === 'choose' && part?.phase === 'interactive' && m.plan.task && <Abouts task={m.plan.task} said={said} onTell={about => run.tell({ about })} />}
           {step === 'choose' && part?.phase === 'conversation' && m.course.back && <p>Did you ask the examiner a question too? Then tap “I asked a question back”.</p>}
           {step === 'stopped' && stopped && <><p role="alert">It stopped because {WHY[stopped.why]}. The microphone is off, and the clock stands still.</p>
             <p>{m.before === 'speaking' || m.before === 'opening' ? 'If you go on, you begin this turn again. What you said in it is not kept.' : 'If you go on, you begin again at the start of this turn.'}</p>

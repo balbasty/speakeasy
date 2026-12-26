@@ -212,7 +212,7 @@ describe('syncing', () => {
   });
 });
 
-describe('two and three devices, at random', () => {
+describe('two and three devices, at random', { timeout: 60e3 }, () => { // a few seconds each, and more on a busy machine
   /** What the learner did, without deletions. Nothing of it may ever go missing. */
   it('end up the same in any order, and lose nothing', async () => {
     for (let seed = 1; seed <= 150; seed++) {

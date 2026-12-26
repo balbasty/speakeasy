@@ -40,8 +40,9 @@ npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with th
 
 ## Content
 
-- `content/gese-7.json` is the exam. `scripts/check-exam.ts` checks its format.
-- `public/audio/gese-7/<line id>.mp3` is the sound of each line the examiner says.
+- `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
+- `content/<exam>.json` is the content of an exam, first `gese-7`. `scripts/check-exam.ts` checks its format.
+- `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 

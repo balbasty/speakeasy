@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import type { ExamId } from './types.ts';
 
 /** What the service worker says about the examiner's sound files. `why` is set when an attempt to store them all fell short. */
 export type Why = 'failed' | 'full' | 'stale' | 'replaced';
@@ -10,10 +11,14 @@ export const WHY: Partial<Record<Why, string>> = {
 export type Offline = Stored | { state: 'starting' } | { state: 'none' };
 
 let status: Offline = { state: 'starting' }, more: Stored | null = null, registration: ServiceWorkerRegistration | null = null;
+let exam: ExamId | null = null; // whose voice is stored
 let tapped = false, again = 0, watch: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 const set = (s: Offline) => { status = s; for (const fn of [...listeners]) fn(); };
-const send = (sounds: 'fill' | 'look') => registration?.active?.postMessage({ sounds });
+// Until this version the only voice was called `sounds`, and the worker of that version may still be in charge. To be removed after one release.
+const OLD: ExamId = 'gese-7';
+const send = (ask: 'fill' | 'look') => { if (exam) registration?.active?.postMessage({ [exam]: ask, ...(exam === OLD && { sounds: ask }) }); };
+type Heard = Partial<Record<string, Stored>> | null;
 const saving = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 /** The sounds of the general practice: only when somebody asks for all of them. */
 export const removeMore = () => registration?.active?.postMessage({ more: 'drop' });
@@ -43,11 +48,20 @@ async function persist() {
   try { if (!await navigator.storage.persisted()) await navigator.storage.persist(); } catch { /* it stays as it was */ }
 }
 
-/** Installs the service worker, then has it store every sound file once the page has settled. */
-export function startOffline() {
+/** The exam that the learner prepares for: only its voice is stored without being asked. The voice of another exam stays where it is. */
+export function soundsFor(id: ExamId) {
+  if (id === exam) return;
+  exam = id; again = 0; clearInterval(watch);
+  if (status.state === 'none') return;
+  set({ state: 'starting' });
+  if (registration) { send('look'); settled(auto); }
+}
+/** Installs the service worker, then has it store every sound file of the exam once the page has settled. */
+export function startOffline(id: ExamId) {
+  soundsFor(id);
   const sw = import.meta.env.PROD ? navigator.serviceWorker as ServiceWorkerContainer | undefined : undefined;
   if (!sw) return set({ state: 'none' });
-  sw.addEventListener('message', e => { const s = (e.data as { sounds?: Stored } | null)?.sounds; if (s) heard(s); const m = (e.data as { more?: Stored } | null)?.more; if (m) heardMore(m); });
+  sw.addEventListener('message', e => { const said = e.data as Heard, s = said?.[exam!] ?? (exam === OLD ? said?.sounds : undefined); if (s) heard(s); if (said?.more) heardMore(said.more); });
   sw.addEventListener('controllerchange', () => { if (registration) { again = 0; topUps = 3; settled(auto); settled(lookMore); } }); // a new version may bring new files
   addEventListener('online', () => { if (status.state === 'part') auto(); if (more?.wanted && more.state === 'part') { more = { ...more, why: undefined }; topUps = 3; lookMore(); } });
   addEventListener('load', () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); });

@@ -1,13 +1,13 @@
 import { useRef } from 'preact/hooks';
-import { exam } from '../lib/exam.ts';
 import { POINTS_MAX, POINT_MAX, TITLE_MAX, changeTopic, hasTopic } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { areaOf, looksLikeScript } from '../lib/topic.ts';
+import type { Exam } from '../lib/types.ts';
 import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
 
-export function MyTopic() {
-  const { topic } = useStore(), points = topic.points.length ? topic.points : [''], area = areaOf(topic.title), list = useRef<HTMLOListElement>(null);
+export function MyTopic({ exam }: { exam: Exam | null }) {
+  const { topic } = useStore(), points = topic.points.length ? topic.points : [''], area = exam && areaOf(topic.title, exam.id), list = useRef<HTMLOListElement>(null);
   const save = (title: string, ps: string[]) => store.update(s => changeTopic(s, title, ps));
   const focus = (i: number) => setTimeout(() => list.current?.querySelectorAll('input')[i]?.focus());
   return (

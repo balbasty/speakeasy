@@ -53,8 +53,8 @@ describe('what the examiner says', () => {
 
 describe('my topic', () => {
   it('notices a subject area', () => {
-    expect(areaOf('My old school in Lyon')).toBe('Education'); expect(areaOf('Recycling at home')).toBe('Pollution and recycling'); expect(areaOf('Christmas in Alsace')).toBe('National customs'); expect(areaOf('Life in a small village')).toBe('Village and city life');
-    for (const t of ['', 'Learning to sail', 'My motorbike', 'How I became a nurse', 'The history of jazz', 'Bees']) expect(areaOf(t)).toBe(null);
+    expect(areaOf('My old school in Lyon', 'gese-7')).toBe('Education'); expect(areaOf('Recycling at home', 'gese-7')).toBe('Pollution and recycling'); expect(areaOf('Christmas in Alsace', 'gese-7')).toBe('National customs'); expect(areaOf('Life in a small village', 'gese-7')).toBe('Village and city life');
+    for (const t of ['', 'Learning to sail', 'My motorbike', 'How I became a nurse', 'The history of jazz', 'Bees']) expect(areaOf(t, 'gese-7')).toBe(null);
   });
   it('notices full sentences, not notes', () => {
     for (const p of ['I started to play the guitar when I was twelve years old at home', 'I love bees because they work. They are small.']) expect(looksLikeScript(p)).toBe(true);

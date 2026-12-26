@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { practiceOf } from '../lib/count.ts';
-import { SOUNDS } from '../lib/exam.ts';
+import { soundsOf } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
 import { PHASE } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
@@ -9,7 +9,7 @@ import { go } from '../lib/router.ts';
 import { addPractice, hasTopic } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, type Course } from '../lib/talk.ts';
-import type { Area, Exam, Line, Phase, Task } from '../lib/types.ts';
+import { minutesOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -20,9 +20,9 @@ import { Talk, type Turn } from './Talk.tsx';
 type Stage = { is: 'setup' } | { is: 'talk'; record: boolean } | { is: 'review'; turns: Turn[]; practice: string | null };
 
 /** Setting up, talking and looking back, which work the same way for every part of the exam. */
-function useStages(phase: Phase, about: () => string[]) {
+function useStages(exam: Exam, phase: Phase, about: () => string[]) {
   const [stage, setStage] = useState<Stage>({ is: 'setup' }), [sound, setSound] = useState<Sound>('idle'), ref = useRef<Player | null>(null);
-  const player = ref.current ??= new Player(SOUNDS, setSound);
+  const player = ref.current ??= new Player(soundsOf(exam), setSound);
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   const exit = () => go('practise');
   return {
@@ -37,11 +37,11 @@ function useStages(phase: Phase, about: () => string[]) {
   };
 }
 
-function Setup({ phase, onStart, blocked, steps, children }: { phase: Phase; onStart: (record: boolean) => void; blocked?: boolean; steps: string[]; children: ComponentChildren }) {
-  const { name, minutes, short } = PHASE[phase];
+function Setup({ exam, phase, onStart, blocked, steps, children }: { exam: Exam; phase: Phase; onStart: (record: boolean) => void; blocked?: boolean; steps: string[]; children: ComponentChildren }) {
+  const { name, short } = PHASE[phase];
   return (
     <Frame page="practise">
-      <Title sub={<>{short} Up to {minutes} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
+      <Title sub={<>{short} Up to {minutesOf(exam, phase)} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{steps.map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
       <section class="card start"><h2>Ready?</h2>
@@ -67,15 +67,15 @@ export function useTopicPick(exam: Exam) {
 export const Notes = ({ of }: { of: { title: string; points: string[] } }) => <section class="card notes"><h2>{of.title}</h2><ul class="bullets">{of.points.map((p, i) => <li key={i}>{p}</li>)}</ul></section>;
 
 export function TopicPractice({ exam }: { exam: Exam }) {
-  const { own, chosen, choice } = useTopicPick(exam), { interruptions } = exam.topic, st = useStages('topic', () => []);
+  const { own, chosen, choice } = useTopicPick(exam), { interruptions } = exam.topic, st = useStages(exam, 'topic', () => []);
   useEffect(() => { st.player.prepare(interruptions.map(l => l.id)); }, []);
   const notes = <Notes of={chosen} />;
-  if (st.stage.is === 'talk') return <Talk title="Topic" limit={PHASE.topic.minutes * 60_000} player={st.player} sound={st.sound} first={null} record={st.stage.record} notes={notes} ready="Talk about your topic" onDone={st.done} onExit={st.exit}
+  if (st.stage.is === 'talk') return <Talk title="Topic" limit={minutesOf(exam, 'topic') * 60_000} player={st.player} sound={st.sound} first={null} record={st.stage.record} notes={notes} ready="Talk about your topic" onDone={st.done} onExit={st.exit}
     speaking={{ label: 'Stop for a question', then: h => { const l = freshLine(interruptions, h.said()); if (l) h.say(l); else h.finish(); } }}
     choose={{ title: 'What next?', actions: h => <><button type="button" class="btn main" onClick={() => { const l = freshLine(interruptions, h.said()); if (l) h.say(l); }}>Hear a question</button><button type="button" class="btn" onClick={h.carryOn}>Carry on talking</button><Finish onClick={h.finish} /></> }} />;
   if (st.stage.is === 'review') return <Review exam={exam} phase="topic" title="Topic" turns={st.stage.turns} practice={st.stage.practice} onAgain={st.again} onExit={st.exit} model={<TopicModel exam={exam} />} />;
   return (
-    <Setup phase="topic" onStart={r => st.start(r, null)} steps={['Talk about your topic. Your notes stay on the screen.', 'When you pause, tap “Stop for a question”. The examiner asks something.', 'Answer, then go on with your topic.']}>
+    <Setup exam={exam} phase="topic" onStart={r => st.start(r, null)} steps={['Talk about your topic. Your notes stay on the screen.', 'When you pause, tap “Stop for a question”. The examiner asks something.', 'Answer, then go on with your topic.']}>
       <section class="card"><h2>Your topic</h2>
         {choice}
         <p><a class="onward" href="#/my-topic">{own ? 'Change my topic' : 'Write my own topic'}</a></p></section>
@@ -84,12 +84,13 @@ export function TopicPractice({ exam }: { exam: Exam }) {
   );
 }
 
+/** Only for an exam with this part: app.tsx looks first. */
 export function InteractivePractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { tasks } = exam.interactive, draw = () => leastUsed(tasks, t => uses(s, t.id), 1)[0]!;
+  const s = useStore(), { tasks } = exam.interactive!, draw = () => leastUsed(tasks, t => uses(s, t.id), 1)[0]!;
   const [pick, setPick] = useState('any'), [any, setAny] = useState(draw), task: Task = tasks.find(t => t.id === pick) ?? any;
-  const st = useStages('interactive', () => [task.id]);
+  const st = useStages(exam, 'interactive', () => [task.id]);
   useEffect(() => { st.player.prepare([task.prompt, ...task.replies.map(r => r.line), ...task.other].map(l => l.id)); }, [task.id]);
-  if (st.stage.is === 'talk') return <Talk title="Interactive" limit={PHASE.interactive.minutes * 60_000} player={st.player} sound={st.sound} first={task.prompt} record={st.stage.record} ready="Your turn: ask or comment" onDone={st.done} onExit={st.exit}
+  if (st.stage.is === 'talk') return <Talk title="Interactive" limit={minutesOf(exam, 'interactive') * 60_000} player={st.player} sound={st.sound} first={task.prompt} record={st.stage.record} ready="Your turn: ask or comment" onDone={st.done} onExit={st.exit}
     choose={{
       title: 'What did you ask about?',
       body: h => { const tell = (about: string | null) => { const l = reply(task, about, h.said()); if (l) h.say(l, about ?? undefined); }; return (
@@ -98,7 +99,7 @@ export function InteractivePractice({ exam }: { exam: Exam }) {
     }} />;
   if (st.stage.is === 'review') return <Review exam={exam} phase="interactive" title="Interactive" turns={st.stage.turns} practice={st.stage.practice} onAgain={() => { setAny(draw()); st.again(); }} onExit={st.exit} model={<TaskModel task={task} />} />;
   return (
-    <Setup phase="interactive" onStart={r => st.start(r, task.prompt)} steps={['The examiner describes a situation. Listen first, without the words.', 'Ask questions and give your opinion. You must keep the talk going: the examiner will not help.', 'After each turn, tap what you asked about. The examiner answers.']}>
+    <Setup exam={exam} phase="interactive" onStart={r => st.start(r, task.prompt)} steps={['The examiner describes a situation. Listen first, without the words.', 'Ask questions and give your opinion. You must keep the talk going: the examiner will not help.', 'After each turn, tap what you asked about. The examiner answers.']}>
       <section class="card"><h2>Situation</h2><Choice label="Practise with" value={pick} onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the exam' }, ...tasks.map(t => ({ value: t.id, name: t.title, more: uses(s, t.id) ? 'Practised before' : '' }))]} /></section>
     </Setup>
   );
@@ -109,13 +110,13 @@ export function ConversationPractice({ exam }: { exam: Exam }) {
   const [pick, setPick] = useState('two'), [two, setTwo] = useState(draw), one = areas.find(a => a.id === pick), chosen: Area[] = one ? [one] : two;
   // The first question is drawn before the start, so that its sound is ready when the learner taps.
   const [opening, setOpening] = useState(() => nextAsk(newCourse(two), 0)), course = useRef<Course>(newCourse(two));
-  const st = useStages('conversation', () => aboutOf(chosen, course.current.asked));
+  const st = useStages(exam, 'conversation', () => aboutOf(chosen, course.current.asked));
   const redraw = (from: Area[]) => setOpening(nextAsk(newCourse(from), 0));
   const ready = (c: Course | undefined) => { if (c?.now) st.player.prepare([c.now.ask, ...c.now.followUps, c.now.back].map(l => l.id)); };
   useEffect(() => ready(opening?.course), [opening]);
   if (st.stage.is === 'talk') {
     const ask = (h: { say: (l: Line) => void; share: () => number; finish: () => void }) => { const n = nextAsk(course.current, h.share()); if (!n) return h.finish(); course.current = n.course; ready(n.course); h.say(n.line); };
-    return <Talk title="Conversation" limit={PHASE.conversation.minutes * 60_000} player={st.player} sound={st.sound} first={opening?.line ?? null} record={st.stage.record} ready="Your turn: answer" onDone={st.done} onExit={st.exit}
+    return <Talk title="Conversation" limit={minutesOf(exam, 'conversation') * 60_000} player={st.player} sound={st.sound} first={opening?.line ?? null} record={st.stage.record} ready="Your turn: answer" onDone={st.done} onExit={st.exit}
       choose={{ title: 'What next?', body: () => (course.current.back ? <p>Did you ask the examiner a question too? Tap “I asked a question back” to hear an answer.</p> : null),
         actions: h => <><button type="button" class="btn main" onClick={() => ask(h)}>Next question</button>{course.current.back && <button type="button" class="btn" onClick={() => { const b = askBack(course.current); if (b) { course.current = b.course; h.say(b.line, 'your question'); } }}>I asked a question back</button>}<Finish onClick={h.finish} /></> }} />;
   }
@@ -124,8 +125,8 @@ export function ConversationPractice({ exam }: { exam: Exam }) {
       model={<TalkModel areas={chosen} asked={course.current.asked} />} />;
   }
   return (
-    <Setup phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.line); }} steps={['The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', 'Ask something back when you can. Both of you keep the conversation going.']}>
-      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : two); }} options={[{ value: 'two', name: 'Two areas, chosen for me', more: 'As in the exam' }, ...areas.map(a => ({ value: a.id as string, name: a.title, more: uses(s, a.id) ? 'Practised before' : '' }))]} />
+    <Setup exam={exam} phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.line); }} steps={['The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', 'Ask something back when you can. Both of you keep the conversation going.']}>
+      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : two); }} options={[{ value: 'two', name: 'Two areas, chosen for me', more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, a.id) ? 'Practised before' : '' }))]} />
         {one && <Words a={one} />}</section>
     </Setup>
   );

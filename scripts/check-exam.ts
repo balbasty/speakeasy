@@ -1,8 +1,9 @@
-import { AREAS, FUNCTIONS, PHASES, linesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
+import { PHASES, SYLLABUS, linesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
+const { areas: AREAS, functions: FUNCTIONS } = SYLLABUS['gese-7']!;
 
 /** Checks the content of one exam against the format in docs/PLAN.md. Returns every problem found, or none. */
 export function checkExam(data: unknown): string[] {

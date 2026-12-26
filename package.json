@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "imports": { "#content/*": "./content/*.json" },
   "scripts": {
     "dev": "vite",
     "build": "npm run validate && npm run models && vite build",

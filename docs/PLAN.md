@@ -194,14 +194,25 @@ For places where one cannot speak, such as the Tube. It has its own page in Prac
 
 One file per exam in `content/`, first `content/gese-7.json`. Ids are permanent: progress is stored against them.
 
+**Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers, with their provider, name and level. No other
+file may assume how many there are, who gives them, or which parts they have. A new exam needs:
+
+- its content, loaded as a file of its own when it is chosen, and stored with the app for offline use;
+- its sounds in `public/audio/<id>/`. The service worker knows each exam's voice as a set, and the page asks only for the chosen one;
+- `SYLLABUS` in `src/app/lib/types.ts` (the areas and functions of its guide), `ABOUT` in `src/app/screens/abouts.tsx` (our short
+  summary of the guide, and the note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`.
+
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are three
+kinds of parts, and `interactive` is left out where the exam has no such part. `test/exams.test.ts` checks that nothing is missing.
+
 ```ts
-type FunctionId = 'advice' | 'suggest' | 'past' | 'possible' | 'elicit' | 'agree';
-type AreaId = 'education' | 'customs' | 'places' | 'produce' | 'memories' | 'pollution';
-interface Line { id: string; text: string }              // spoken by the examiner; audio is audio/gese-7/<id>.mp3
+// The ids of functions and areas are those of the exam in SYLLABUS. For Grade 7: advice, suggest, past, possible, elicit, agree;
+// education, customs, places, produce, memories, pollution.
+interface Line { id: string; text: string }              // spoken by the examiner; audio is audio/<exam>/<id>.mp3
 interface Phrase { text: string; use: string }           // a useful phrase and when to use it
-interface Model { text: string; notes: string[] }        // a spoken-style B2 answer (the topic's has paragraphs, split by an empty line); notes say what makes it work
+interface Model { text: string; notes: string[] }        // a spoken-style answer at the level of the exam (the topic's has paragraphs, split by an empty line); notes say what makes it work
 interface Exam {
-  id: 'gese-7'; name: string; level: 'B2'; source: string;
+  id: string; name: string; level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
   mock: {                                                 // the full mock exam; lines by their id in greeting or closing
     minutes: number; start: string[]; end: string[];      // minutes: all of it
@@ -213,9 +224,9 @@ interface Exam {
     interruptions: Line[];                                // suit any topic
     model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
   };
-  interactive: {
+  interactive?: {                                         // only in an exam with this part
     tasks: {
-      id: string; title: string; functions: FunctionId[];
+      id: string; title: string; functions: string[];
       prompt: Line;                                       // 2-3 sentences: a situation, never a direct question
       replies: { about: string; line: Line }[];           // 5-6; `about` is a short label such as "the cost"
       other: Line[];                                      // 2-3 general replies for anything else
@@ -226,8 +237,8 @@ interface Exam {
   };
   conversation: {
     areas: {
-      id: AreaId; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings
-      questions: { id: string; ask: Line; followUps: Line[]; back: Line; functions: FunctionId[]; model: Model }[];
+      id: string; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings
+      questions: { id: string; ask: Line; followUps: Line[]; back: Line; functions: string[]; model: Model }[];
     }[];
     phrases: Phrase[]; checklist: string[];
   };

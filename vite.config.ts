@@ -10,6 +10,7 @@ import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
+import { DEFAULT, EXAMS } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
 import { fixture } from './test/fixture/content.ts';
@@ -91,26 +92,37 @@ function made(): string {
 }
 const builtMeta = /<meta name="built"[^>]*>/;
 
-/** Where the build put a module, so that public/look.js can ask for it before the app does. */
-function fileOf(bundle: Record<string, { type: string; fileName: string; facadeModuleId?: string | null }>, module: string): string {
-  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.facadeModuleId?.endsWith(module));
+/** Where the build put a module, so that it can be asked for before the app does. */
+function fileOf(bundle: Record<string, { type: string; fileName: string; moduleIds?: string[] }>, module: string): string {
+  const found = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => m.endsWith(module)));
   if (!found) throw new Error(`No file was made of ${module}`);
   return found.fileName;
+}
+
+/** Files that the app's own file imports run before it, and so before src/app/boot.ts has taken a reply from Google out of the address. None may hold what reads the address or the storage. */
+function firstOf(bundle: Record<string, { type: string; fileName: string; moduleIds?: string[]; imports?: string[] }>): void {
+  const app = fileOf(bundle, '/src/app/boot.ts'), before = new Set<string>(), add = (f: string) => { for (const g of bundle[f]?.imports ?? []) if (g !== app && !before.has(g)) { before.add(g); add(g); } };
+  add(app);
+  for (const f of before) for (const m of bundle[f]?.moduleIds ?? []) if (/\/src\/app\/.*\.tsx?$/.test(m) && /\b(localStorage|sessionStorage|location)\b/.test(readFileSync(m, 'utf8'))) throw new Error(`${m} would run before src/app/boot.ts, in ${f}`);
 }
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
 function offline(fake: boolean): Plugin {
   return {
     name: 'offline', apply: 'build',
-    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
+    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />\n    <link rel="modulepreload" href="./${fileOf(ctx.bundle ?? {}, fake ? '/test/fixture/content.ts' : `/content/${DEFAULT.id}.json`)}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const sounds: Record<string, Uint8Array> = {}, folder = path('./public/audio/gese-7');
-        if (fake) { // tests get a short tone for every line but these, to see what happens without
-          for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/gese-7/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
-          for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
-        } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/gese-7/${f}`] = readFileSync(`${folder}/${f}`);
+        firstOf(bundle);
+        const voices: Record<string, Record<string, Uint8Array>> = {};
+        for (const { id } of EXAMS) {
+          const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
+          if (fake) { // tests get a short tone for every line but these, to see what happens without
+            for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+            for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
+          } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
+        }
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
@@ -120,7 +132,7 @@ function offline(fake: boolean): Plugin {
         for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
         if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], sounds, more) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], voices, more) });
       },
     },
   };
@@ -131,7 +143,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: [credits(), site(), offline(fake)],
-    resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
+    resolve: { alias: fake ? [{ find: /^#content\/.+$/, replacement: path('./test/fixture/content.ts') }] : [] /* the real ones: `imports` in package.json */ },
     define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     // The worker of the check gets a folder of its own, because it has a policy of its own.
     worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },

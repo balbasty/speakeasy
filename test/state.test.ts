@@ -99,11 +99,11 @@ describe('the store', () => {
 describe('what the home and progress pages say', () => {
   const exam = fixture(), [first, second] = exam.topic.checklist as [string, string], key = (i: string) => keyOf('topic', i);
   it('starts with a topic, then the part that has waited longest', () => {
-    const s = newState(); expect(nextStep(s)).toBe('prepare');
-    const t = changeTopic(s, 'Bees', []); expect(nextStep(t)).toBe('topic');
-    const u = withs(t, practice('a', 5)); expect(nextStep(u)).toBe('interactive');
-    expect(nextStep(withs(u, practice('b', 6, { phase: 'interactive' })))).toBe('conversation');
-    expect(nextStep(withs(u, practice('b', 6, { phase: 'interactive' }), practice('c', 7, { phase: 'conversation' })))).toBe('topic');
+    const s = newState(); expect(nextStep(s, exam)).toBe('prepare');
+    const t = changeTopic(s, 'Bees', []); expect(nextStep(t, exam)).toBe('topic');
+    const u = withs(t, practice('a', 5)); expect(nextStep(u, exam)).toBe('interactive');
+    expect(nextStep(withs(u, practice('b', 6, { phase: 'interactive' })), exam)).toBe('conversation');
+    expect(nextStep(withs(u, practice('b', 6, { phase: 'interactive' }), practice('c', 7, { phase: 'conversation' })), exam)).toBe('topic');
   });
   it('lists checklist items missed at least twice, worst first', () => {
     let s = withs(newState(), practice('a', 1), practice('b', 2), practice('c', 3));

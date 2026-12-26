@@ -11,8 +11,8 @@ export function checkExamples(data: unknown, exam: Exam): string[] {
   };
   const file = fields(data, 'file', ['exam', 'tasks']);
   if (file.exam !== exam.id) bad('exam', `must be “${exam.id}”`);
-  const tasks = fields(file.tasks, 'tasks', exam.interactive.tasks.map(t => t.id));
-  for (const t of exam.interactive.tasks) {
+  const tasks = fields(file.tasks, 'tasks', exam.interactive!.tasks.map(t => t.id));
+  for (const t of exam.interactive!.tasks) {
     if (!Object.hasOwn(tasks, t.id)) continue;
     const seen = new Set<string>(), task = fields(tasks[t.id], t.id, ['replies', 'question', 'comment']), replies = fields(task.replies, `${t.id}.replies`, t.replies.map(r => r.line.id));
     const list = (x: unknown, p: string) => {

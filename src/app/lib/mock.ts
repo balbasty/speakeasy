@@ -9,7 +9,7 @@ import type { Area, Exam, Line, MockPlan, Phase, Task } from './types.ts';
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
 export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; stops: readonly Line[]; task: Task; areas: Area[] }
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; stops: readonly Line[]; task: Task | null; areas: Area[] }
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
 export interface Speech { lines: Line[]; opening: number; about?: string }
 export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'stopped' | 'over';
@@ -45,12 +45,12 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
   return {
     start: mock.start.map(line), end: mock.end.map(line), stops: exam.topic.interruptions,
     parts: mock.parts.map(p => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null })),
-    task: leastUsed(exam.interactive.tasks, t => uses(t.id), 1, random)[0]!, areas: leastUsed(exam.conversation.areas, a => uses(a.id), 2, random),
+    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation.areas, a => uses(a.id), 2, random),
   };
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.phase === 'topic' ? p.stops : x.phase === 'interactive' ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : p.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])))]), ...p.end,
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.phase === 'topic' ? p.stops : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : p.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])))]), ...p.end,
 ].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
@@ -73,7 +73,7 @@ export function begin(plan: Plan, now: number): Mock {
 function next(m: Mock, now: number, random: Chance): Mock {
   const at = m.at + 1, runs = change(m, r => ({ ...r, used: elapsed(m.clock, now), finished: true })), p = m.plan.parts[at - 1], to: Mock = { ...m, at, runs, clock: newClock() };
   if (!p) return say(to, { lines: m.plan.end, opening: m.plan.end.length }, now);
-  const ask = p.phase === 'conversation' ? nextAsk(m.course, 0, random) : null, first = p.phase === 'interactive' ? m.plan.task.prompt : ask?.line;
+  const ask = p.phase === 'conversation' ? nextAsk(m.course, 0, random) : null, first = p.phase === 'interactive' ? m.plan.task?.prompt : ask?.line;
   return say({ ...to, course: ask?.course ?? m.course }, { lines: [...p.opening, ...(first ? [first] : [])], opening: p.opening.length }, now);
 }
 
@@ -119,7 +119,7 @@ export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
   if (m.step !== 'choose' || !p) return m;
   const one = (l: Line | null, about?: string | null) => (l ? say(m, { lines: [l], opening: 0, ...(about && { about }) }, now) : next(m, now, random));
   if (p.phase === 'topic') return one(freshLine(m.plan.stops, said(m), random));
-  if (p.phase === 'interactive') { const about = typeof cue === 'object' ? cue.about : null; return one(reply(m.plan.task, about, said(m), random), about); }
+  if (p.phase === 'interactive') { const about = typeof cue === 'object' ? cue.about : null; return one(m.plan.task && reply(m.plan.task, about, said(m), random), about); }
   const back = cue === 'back' && askBack(m.course);
   if (back) return say({ ...m, course: back.course }, { lines: [back.line], opening: 0, about: 'your question' }, now);
   // Every subject gets its share of the time, so the rest of a question is dropped when the next subject is due.

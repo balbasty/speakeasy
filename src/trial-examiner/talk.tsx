@@ -26,7 +26,7 @@ type Stage = 'choose' | 'ready' | 'opening' | 'recording' | 'working' | 'tap' | 
 interface Props { exam: Exam; examiner: SafeExaminer; choice: Choice; onAttempt(a: Attempt): void; onChange(old: Attempt, now: Attempt): void }
 
 export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
-  const { tasks } = exam.interactive, { areas } = exam.conversation, questions = areas.flatMap(a => a.questions);
+  const { tasks } = exam.interactive!, { areas } = exam.conversation, questions = areas.flatMap(a => a.questions);
   const [part, setPart] = useState<'interactive' | 'conversation'>('interactive');
   const [picked, setPicked] = useState({ interactive: tasks[0]!.id, conversation: questions[0]!.id });
   const [stage, setStage] = useState<Stage>('choose');

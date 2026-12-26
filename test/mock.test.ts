@@ -3,10 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { GRACE, elapsed } from '../src/app/lib/clock.ts';
 import { GAP, GREETING, LAST, LINE_MOST, again, aloud, answer, begin, blocked, end, goOn, heard, left, linesIn, nextFor, noMic, opening, partOf, planOf, sounds, speaking, spoken, spokenIn, stop, tick, tooLate, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { PHASE } from '../src/app/lib/phases.ts';
-import { linesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
-import { fixture } from './fixture/content.ts';
+import { linesOf, minutesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
+import { fixture, short } from './fixture/content.ts';
 
-const exam = fixture(), real = JSON.parse(readFileSync(new URL('../content/gese-7.json', import.meta.url), 'utf8')) as Exam;
+const exam = fixture(), real = JSON.parse(readFileSync(new URL('../content/gese-7.json', import.meta.url), 'utf8')) as Required<Exam>;
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 const MIN = 60_000;
 
@@ -29,13 +29,13 @@ const planWith = (e: Exam, parts: Exam['mock']['parts']) => planOf({ ...e, mock:
 const plan = () => planOf(exam, () => 0, chance(3));
 
 describe('the plan of the exam', () => {
-  it('comes from the content, with the minutes that the app names everywhere', () => {
-    for (const p of real.mock.parts) expect(p.minutes, p.phase).toBe(PHASE[p.phase].minutes);
+  it('comes from the content, with its minutes', () => {
+    for (const p of planOf(real, () => 0).parts) expect(p.limit, p.phase).toBe(minutesOf(real, p.phase) * MIN);
     expect(real.mock.parts.map(p => p.phase)).toEqual(['topic', 'interactive', 'conversation']); expect(real.mock.minutes).toBe(15);
     const p = planOf(real, () => 0); expect([...p.start, ...p.end, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : [])])].map(l => l.id).sort()).toEqual([...real.greeting, ...real.closing].map(l => l.id).sort());
   });
   it('takes what was practised least', () => {
-    for (let i = 0; i < 20; i++) { const p = planOf(real, id => (['dog', 'education'].includes(id) ? 1 : id === real.interactive.tasks[4]!.id || ['places', 'memories'].includes(id) ? 0 : 2), chance(i)); expect(p.task.id).toBe(real.interactive.tasks[4]!.id); expect(p.areas.map(a => a.id).sort()).toEqual(['memories', 'places']); }
+    for (let i = 0; i < 20; i++) { const p = planOf(real, id => (['dog', 'education'].includes(id) ? 1 : id === real.interactive.tasks[4]!.id || ['places', 'memories'].includes(id) ? 0 : 2), chance(i)); expect(p.task!.id).toBe(real.interactive.tasks[4]!.id); expect(p.areas.map(a => a.id).sort()).toEqual(['memories', 'places']); }
   });
   it('has a sound for every line of every possible exam', () => {
     const files = new Set(readdirSync(new URL('../public/audio/gese-7/', import.meta.url))), p = planOf(real, () => 0, chance(1)), { tasks } = real.interactive, { areas } = real.conversation, used = new Set<string>(); let plans = 0;
@@ -53,8 +53,8 @@ describe('the course of the exam', () => {
     const x = new Play(plan()); expect(ids(x.m)).toEqual(['hello']); x.listen(); expect([x.m.step, partOf(x.m)]).toEqual(['ready', null]);
     x.talk().done(5000); expect([x.m.at, x.m.step, ids(x.m)]).toEqual([1, 'examiner', ['begin']]); x.listen(); expect([x.m.step, x.left]).toEqual(['ready', 5 * MIN]);
     x.talk().done(20_000); expect(ids(x.m)[0]).toMatch(/^stop-/); expect(x.m.step).toBe('examiner');
-    x.to(2); expect(ids(x.m)).toEqual(['to-talk', `${x.m.plan.task.id}-prompt`]); expect(x.m.step).toBe('ready');
-    x.talk().done(9000); expect(x.m.step).toBe('choose'); x.tell({ about: 'fake thing 2' }); expect(ids(x.m)).toEqual([`${x.m.plan.task.id}-reply-2`]);
+    x.to(2); expect(ids(x.m)).toEqual(['to-talk', `${x.m.plan.task!.id}-prompt`]); expect(x.m.step).toBe('ready');
+    x.talk().done(9000); expect(x.m.step).toBe('choose'); x.tell({ about: 'fake thing 2' }); expect(ids(x.m)).toEqual([`${x.m.plan.task!.id}-reply-2`]);
     x.to(3); expect(ids(x.m)[0]).toBe('to-chat'); expect(x.m.course.asked).toHaveLength(1);
     x.talk().done(9000).tell('back'); expect(ids(x.m)[0]).toMatch(/-back$/); expect(x.m.course.back).toBe(null);
     x.to(4); expect(ids(x.m)).toEqual(['bye']); expect(x.m.step).toBe('over'); expect(x.m.runs.every(r => r.finished && r.used > 0)).toBe(true); expect(x.m.early).toBe(false);
@@ -75,7 +75,7 @@ describe('the course of the exam', () => {
     const x = new Play(plan()); x.to(3); let n = 0; while (x.m.at === 3) { x.talk().done(500); if (x.m.step === 'choose') x.tell('next'); if (x.m.step === 'examiner') x.listen(500); expect(++n).toBeLessThan(40); } expect([x.m.at, x.m.step]).toEqual([4, 'over']);
   });
   it('says again only what was asked', () => {
-    const x = new Play(plan()); x.to(2); const at = x.m.runs[2]!.turns.length; x.m = again(x.m, x.t); expect(ids(x.m)).toEqual([`${x.m.plan.task.id}-prompt`]); expect(x.m.runs[2]!.turns).toHaveLength(at); const before = x.left; x.listen(5000); expect(x.left).toBe(before - 5000); expect([x.m.step, x.m.runs[2]!.again]).toEqual(['ready', 1]);
+    const x = new Play(plan()); x.to(2); const at = x.m.runs[2]!.turns.length; x.m = again(x.m, x.t); expect(ids(x.m)).toEqual([`${x.m.plan.task!.id}-prompt`]); expect(x.m.runs[2]!.turns).toHaveLength(at); const before = x.left; x.listen(5000); expect(x.left).toBe(before - 5000); expect([x.m.step, x.m.runs[2]!.again]).toEqual(['ready', 1]);
     const y = new Play(plan()); y.to(1); y.m = again(y.m, y.t); expect(ids(y.m)).toEqual(['begin']);
   });
   it('ignores what does not belong to the moment', () => {
@@ -144,6 +144,11 @@ describe('an early end', () => {
 
 it('shows the words from a sound that is missing until the next one', () => {
   const x = new Play(plan()); x.to(1); x.talk().done(5000); x.m = heard(x.m, x.t, x.r, true); expect([x.m.step, x.m.words, x.m.runs[1]!.lost, x.m.runs[2]!.lost]).toEqual(['ready', true, true, false]); x.talk().done(5000); expect(x.m.words).toBe(false);
+});
+it('has nothing of a part that the exam does not have', () => {
+  const e = short(), p = planOf(e, () => 0, chance(2)), x = new Play(p, 2), lines = linesIn(p); expect(p.task).toBe(null); expect(p.parts.map(y => [y.phase, y.limit])).toEqual([['topic', 5 * MIN], ['conversation', 5 * MIN]]);
+  expect(lines.filter(id => /^task-|^to-talk$/.test(id))).toEqual([]); const all = linesOf(e).map(l => l.id); expect(lines.filter(id => !all.includes(id))).toEqual([]);
+  x.to(2); expect(ids(x.m)[0]).toBe('to-chat'); x.to(3); expect([ids(x.m), x.m.step]).toEqual([['bye'], 'over']); for (const t of x.m.runs.flatMap(r => r.turns)) if (t.who === 'examiner') expect(lines).toContain(t.line.id);
 });
 it('counts the time from the start of the turn, not of the part', () => { const x = new Play(plan()); x.to(1).wait(20_000); x.talk().wait(4000); expect(aloud(x.m, x.t)).toEqual({ who: 'you', secs: 4, take: null }); expect(elapsed(x.m.clock, x.t)).toBe(24_000); });
 

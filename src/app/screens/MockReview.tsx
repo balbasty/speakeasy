@@ -1,14 +1,16 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { inWords } from '../lib/clock.ts';
+import { offered } from '../lib/exams.ts';
 import { nextFor, spokenIn, type Mock } from '../lib/mock.ts';
 import { PHASE } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import type { Exam, Phase } from '../lib/types.ts';
+import { helpOf, type Exam, type Phase } from '../lib/types.ts';
 import { Icon, Out, Title, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
+import { ABOUT } from './abouts.tsx';
 import { LeaveQuestion, WHY, type Way } from './MockTalk.tsx';
 import { TalkModel, TaskModel, TopicModel } from './Models.tsx';
 import { Checks, Phrases, Turns } from './Review.tsx';
@@ -27,11 +29,11 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your recordings are only on this page. If you leave it, they are deleted.</LeaveQuestion>;
   if (at) {
     const { phase } = parts[at - 1]!, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
-    const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
+    const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
     return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<Turns turns={m.runs[at]!.turns} />} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
-      next={nextFor(exam.mock.parts[at - 1]!, exam[phase].checklist, look(at).ticks).map(n => n.name)}
+      next={nextFor(exam.mock.parts[at - 1]!, helpOf(exam, phase).checklist, look(at).ticks).map(n => n.name)}
       onTicks={ticks => { set({ ticks, done: null }); keep(saved[at], phase, ticks, []); }}
-      onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(saved[at], phase, look(at).ticks, exam[phase].checklist.filter(c => !look(at).ticks.includes(c))); }}
+      onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
       onBack={() => setAt(0)} onNext={waiting && waiting !== at ? { name: first(waiting), go: () => setAt(waiting) } : null} />{question}</>;
   }
   const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? PHASE[parts[i - 1]!.phase].name : 'the greeting');
@@ -40,7 +42,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
     ...(words ? ['You chose to see the examiner’s words. In the real exam you only listen.'] : []), ...(lost ? ['A sound was missing, so you read some of the examiner’s words.'] : []),
     ...(again ? [`You asked to hear the examiner again ${again === 1 ? 'once' : `${again} times`}.`] : []), ...(recorded ? [] : ['Some or all of it was not recorded.']),
   ];
-  const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, exam[p.phase].checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
+  const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, helpOf(exam, p.phase).checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
   return (
     <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
       <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : 'You did the whole exam. Take your time to look back.'} art={<Spot part="mock" />}>{YOURS}</Title>
@@ -51,8 +53,8 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
       {notes.length > 0 && <section class="card"><h2>About this exam</h2><ul class="bullets">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
       <section class="card"><h2>What to practise next</h2>{next.length ? <><p>These exercises fit what you did not tick.</p><ul class="bullets">{next.map(n => <li key={n.name}><a class="onward" href={`#/${n.go}`}>{n.name}</a></li>)}</ul><p class="soft">They open another page, and your recordings are then deleted.</p></>
         : <p>{any ? 'You ticked everything so far. Try another mock exam in a few days.' : 'When you have ticked the list of a part, exercises that fit show here.'}</p>}</section>
-      <section class="card"><h2>How the real exam is marked</h2><p>The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. All parts count the same, and two Ds fail the exam.</p>
-        <p>This app cannot mark you. It does not understand what you say, so it gives no grade and cannot tell you if you would pass.</p><p><Out href={exam.source}>Trinity’s exam guide</Out></p></section>
+      <section class="card"><h2>How the real exam is marked</h2><p>{ABOUT[exam.id]?.marks}</p>
+        <p>This app cannot mark you. It does not understand what you say, so it gives no grade and cannot tell you if you would pass.</p><p><Out href={exam.source}>{offered(exam.id).provider}’s exam guide</Out></p></section>
       {question}
     </Session>
   );
@@ -63,7 +65,7 @@ const keep = (id: string | undefined, phase: Phase, ticked: string[], missed: st
 function PartReview({ exam, phase, sub, turns, recorded, model, look, next, onTicks, onDone, onBack, onNext }: {
   exam: Exam; phase: Phase; sub: string; turns: ComponentChildren; recorded: boolean; model: ComponentChildren; look: Look; next: string[]; onTicks: (ticks: string[]) => void; onDone: (save: boolean) => void; onBack: () => void; onNext: { name: string; go: () => void } | null;
 }) {
-  const { checklist, phrases } = exam[phase], open = !!look.done, before = useRef(open), compare = useRef<HTMLHeadingElement>(null);
+  const { checklist, phrases } = helpOf(exam, phase), open = !!look.done, before = useRef(open), compare = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (open && !before.current) { compare.current?.scrollIntoView({ block: 'start' }); compare.current?.focus({ preventScroll: true }); } before.current = open; }, [open]);
   return (
     <Session title={PHASE[phase].name} back={YOURS} onLeave={onBack} scrollKey={phase} actions={open ? <>{onNext && <button type="button" class="btn main" onClick={onNext.go}><span class="short">Look at {onNext.name}</span></button>}<BackButton to="your exam" main={!onNext} onClick={onBack} /></>

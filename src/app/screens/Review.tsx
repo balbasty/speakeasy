@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { inWords } from '../lib/clock.ts';
+import { offered } from '../lib/exams.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import type { Exam, Phase, Phrase } from '../lib/types.ts';
+import { helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -28,7 +29,7 @@ export const Phrases = ({ of }: { of: Phrase[] }) => <section class="card"><h2>U
 
 /** After a practice: listen back, tick the checklist, and only then compare with a model answer. */
 export function Review({ exam, phase, title, turns, practice, model, onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; onAgain: () => void; onExit: () => void }) {
-  const { checklist, phrases } = exam[phase], [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
+  const { checklist, phrases } = helpOf(exam, phase), [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
   const mine = turns.filter(t => t.who === 'you'), secs = mine.reduce((t, x) => t + x.secs, 0), recorded = mine.some(t => t.take);
   useEffect(() => { if (open) { next.current?.scrollIntoView({ block: 'start' }); next.current?.focus({ preventScroll: true }); } }, [open]);
   const save = () => {
@@ -47,7 +48,7 @@ export function Review({ exam, phase, title, turns, practice, model, onAgain, on
       </section>
       {open && <><section class="card"><h2 ref={next} tabIndex={-1}>3. Compare</h2><p>This app cannot understand your answer, so it gives no mark. Compare what you said with this example. There are many other good answers.</p>{model}</section>
         <Phrases of={phrases} />
-        <p class="soft">Exam format: <Out href={exam.source}>Trinity’s exam guide</Out></p></>}
+        <p class="soft">Exam format: <Out href={exam.source}>{offered(exam.id).provider}’s exam guide</Out></p></>}
     </Session>
   );
 }
