@@ -1,8 +1,11 @@
-// Passes the raw sound from the microphone to the app, in pieces of about a twentieth of a second.
+// Passes the raw sound from the microphone to the app, in pieces of about a twentieth of a second. When the app says that it is over, it ends and answers with null.
 registerProcessor('turn-recorder', class extends AudioWorkletProcessor {
   piece = new Float32Array(2048);
   at = 0;
+  over = false;
+  constructor() { super(); this.port.onmessage = () => { this.over = true; }; }
   process([input]) {
+    if (this.over) { this.port.postMessage(null); return false; }
     const sound = input?.[0];
     if (sound) {
       this.piece.set(sound, this.at);

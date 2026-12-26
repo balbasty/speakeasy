@@ -51,7 +51,7 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
       /** The microphone gives our own clip of the phrase on the screen, and `window.spoken` says when it is over. */
       pretend: () => js(`(() => { const Real = window.AudioContext; window.mics = []; MediaDevices.prototype.getUserMedia = async () => {
         const word = ${clip}, a = new Real(), to = a.createMediaStreamDestination(), s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await (await fetch('./audio/general/again/emma/' + word + '.mp3')).arrayBuffer());
-        s.connect(to); s.start(a.currentTime + .3); window.spoken = false; s.onended = () => { window.spoken = true; }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
+        s.connect(to); s.start(a.currentTime + .3); window.spoken = false; s.onended = () => { window.spoken = true; setTimeout(() => a.close(), 3000); }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
     };
     return Object.assign(p, more(p));
   }
@@ -79,7 +79,7 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
   }
   /** A worker that says whatever a test wants, in place of ours. */
   const hostile = code => { site.edit = (file, body) => (file.startsWith('/check/') ? code : body); };
-  return { step, hostile, renderers, finish() { if (stalls.length) console.error(`${stalls.length} stalled: ${stalls.join('; ')}`); else if (webkit) console.log('0 stalled'); end(); void browser?.close(); server.close(); process.exit(failures ? 1 : 0); } };
+  return { step, hostile, renderers, worklets, finish() { if (stalls.length) console.error(`${stalls.length} stalled: ${stalls.join('; ')}`); else if (webkit) console.log('0 stalled'); end(); void browser?.close(); server.close(); process.exit(failures ? 1 : 0); } };
 }
 
 /** A process and all that it started, parents first. Only those: other browsers on this computer are none of our business. */
@@ -88,4 +88,6 @@ function family(root) {
   const found = [root]; for (const pid of found) for (const [x, { parent }] of all) if (parent === pid) found.push(x);
   return found.filter(pid => all.has(pid)).map(pid => [pid, all.get(pid)]);
 }
+/** The threads for sound worklets in the pages of WebKit. Each holds a JavaScript engine of its own. */
+const worklets = () => family(process.pid).filter(([, { command }]) => command.includes('WebKitWebProcess')).flatMap(([pid]) => readdirSync(`/proc/${pid}/task`).filter(t => { try { return readFileSync(`/proc/${pid}/task/${t}/comm`, 'utf8').includes('AudioWorklet'); } catch { return false; } })).length;
 const renderers = () => family(process.pid).filter(([, { command }]) => /type=renderer/.test(command)).map(([pid]) => pid);

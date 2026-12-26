@@ -14,7 +14,7 @@ const checker = `/check/${readdirSync(join(out, 'check')).find(f => f.startsWith
 const answers = margin => `onmessage = ({ data }) => postMessage(data.type === 'load' ? { type: 'ready', heapMB: 1 } : { type: 'answer', heard: ${margin < 0 ? 1 : 0}, margin: ${margin}, fit: -0.5, symbols: 's eɪ', heapMB: 1 }); postMessage(${TESTED});`;
 const parts = () => asked.filter(a => a.startsWith('/models/') && a.endsWith('.bin')), engines = () => asked.filter(a => a.startsWith('/engine/'));
 const H = JSON.parse(readFileSync(new URL('../content/general.json', import.meta.url), 'utf8')).sounds.find(t => t.id === 'h').again;
-const { step, hostile, renderers, finish } = both(place, {
+const { step, hostile, renderers, worklets, finish } = both(place, {
   clip: "document.querySelector('h1.word b').textContent", reset() { site.answer = null; },
   more: p => ({
     tries: () => p.js("(JSON.parse(localStorage.getItem('speakeasy:state'))?.tries.lists ?? []).flatMap(l => l.tries.map(t => ({ id: l.id, ...t })))"),
@@ -104,6 +104,7 @@ try {
     await p.ready(); let odd = 0, all = 0;
     for (const topic of ['a-u', 'a-e', 'oh-aw', 'th-s', 'th-voiced']) { await p.at('#/practise'); await p.at(`${SOUNDS}${topic}`); await p.says('Experimental'); await p.says('Trust your ear more than this.'); await p.round(topic, 10); const says = await p.over(); all += 8; odd += (says.match(/nearer to/g) ?? []).length; console.log(`   ${topic}: ${JSON.stringify(says.slice(90, 500))}`); assert.match(says, /Nothing stood out/); await p.gone('Your words'); }
     assert.ok(odd <= all / 10, `${odd} of our own clips were named`); assert.deepEqual(await p.tries(), []); assert.ok((await p.known()).every(m => !m.missed && !m.step)); await p.shot('rough-real');
+    if (webkit) { console.log(`   ${worklets()} worklets of 46 recordings are left`); assert.ok(worklets() < 25, 'recordings that are over leave their threads behind'); }
   });
   await step('experimental sounds have their own group, and change nothing by themselves', async p => {
     hostile(answers(-9)); await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}u-oo`); await p.says('Experimental'); await p.says('The model often gets this sound wrong. Trust your ear more than this.'); await p.shot('rough-topic');
@@ -132,6 +133,11 @@ try {
       hostile(code); await p.ready(); await p.round('h', 1); const t = Date.now(); await p.says(FAILED, 90e3); console.log(`   after ${Date.now() - t} ms`); await p.shot('after-failed');
       assert.equal(await p.js("document.querySelectorAll('.after img').length"), 0); assert.equal(await p.busy(), null); assert.deepEqual(await p.tries(), []); assert.deepEqual(await p.choice(), { on: true, got: true, no: false, told: false, stops: 0 }); await p.at('#/settings'); await p.says('Check after a round');
     });
+  await step('a worker that hangs once: a second one checks the round, and leaving stops that one too', async p => {
+    hostile(answers(3)); await p.ready(); await p.js("(() => { const Real = Worker; window.made = 0; window.ended = 0; window.hang = 1; window.Worker = class extends Real { constructor(...a) { super(...a); window.made++; } postMessage(...a) { if (window.made > window.hang) super.postMessage(...a); } terminate() { window.ended++; super.terminate(); } }; })()");
+    await p.round('h', 2); const t = Date.now(); assert.match(await p.over(), /Nothing stood out/); console.log(`   after ${Date.now() - t} ms`); assert.equal(await p.js('window.made'), 2); assert.equal((await p.tries()).length, 2); assert.equal(await p.busy(), null); assert.equal(await p.counted('hung once'), 10);
+    await p.js('window.hang = 4'); await p.round('h', 1); await p.until('the second worker', 'window.made === 4', 60e3); assert.equal(await p.busy(), '1'); await p.tap('Back to h, or no h'); await p.until('its end', 'window.ended >= 4', 5e3); assert.equal(await p.busy(), null); assert.equal((await p.choice()).on, true);
+  });
   await step('answers that make no sense are left out, and the others count', async p => {
     const all = ["{ type: 'answer', heard: 0, margin: NaN, fit: 0, symbols: '', heapMB: 1 }", "{ type: 'answer', heard: 7, margin: 1, fit: 0, symbols: '', heapMB: 1 }", "{ type: 'answer', heard: 0, margin: 1, fit: 0, symbols: '<img src=x>', heapMB: 1 }", "{ type: 'answer', heard: 1, margin: -2, fit: -1, symbols: 's eɪ', heapMB: 1, word: 'evil' }", "{ type: 'answer', heard: null, margin: 0, fit: -9, symbols: '', heapMB: 1 }"];
     hostile(`let n = 0; const all = [${all}]; onmessage = ({ data }) => postMessage(data.type === 'load' ? { type: 'ready', heapMB: 1 } : all[n++]); postMessage(${TESTED});`);

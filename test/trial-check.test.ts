@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import * as ort from 'onnxruntime-web/wasm';
 import { describe, expect, it } from 'vitest';
 import { APP_CSP, CHECK_CSP, checkPageCsp, headersFile, headersFor } from '../scripts/headers.ts';
-import { apart } from '../src/check/apart.ts';
+import { apart, nearby } from '../src/check/apart.ts';
 import { ENGINE_VERSION, lazyFile } from '../src/check/lazy.ts';
 import { clipOf, isPhrase, MOST_ROUNDS, phraseOf, PHRASES, phrasesFor, sides, soundsFor, TEN } from '../src/trial-check/phrases.ts';
 import { readMessage } from '../src/check/protocol.ts';
@@ -22,6 +22,11 @@ describe('a model whose weights are read one by one', () => {
   it('is a plan without weights', () => {
     const plan = apart(read, file.length, 'weights');
     expect(file.length).toBeGreaterThan(8192); expect(plan.length).toBeLessThan(300); expect(new TextDecoder().decode(plan)).toContain('weights');
+  });
+  it('is found with few readings, because each takes time in Safari', () => {
+    let n = 0; const many = new Uint8Array([...number(1, 8), ...bytes(7, Array.from({ length: 500 }, (_, i) => bytes(1, text(1, `node ${i}`))).flat())]), of = (x: Uint8Array) => (from: number, to: number) => { n++; return x.slice(from, to); };
+    expect([...apart(of(many), many.length, 'w')].length).toBeGreaterThan(5000); expect(n).toBeLessThan(5); n = 0; apart(of(file), file.length, 'w'); expect(n).toBeLessThan(5);
+    const read = nearby(of(file), file.length, 100), first = read(0, 50), kept = first.slice(); read(20, 90); read(300, 380); read(0, 5000); expect(first).toEqual(kept); expect(first.buffer.byteLength).toBe(50); expect(read(390, 420)).toEqual(file.slice(390, 420));
   });
   it('is refused when it is cut short or odd', () => {
     for (const size of [5, 60, file.length - 3]) expect(() => apart((a, b) => file.slice(a, Math.min(b, size)), size, 'w')).toThrow(/cut short/);

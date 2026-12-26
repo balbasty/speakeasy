@@ -6,12 +6,16 @@ import { Downsampler, wavBlob } from './pcm.ts';
 export interface Take { blob: Blob; secs: number; silent: boolean; cut?: 'hidden' | 'limit' | 'mic' }
 export interface Recording { stop(): void; done: Promise<Take | null> }
 
+/** So long may the processor take to end, in ms. It never needs that, unless the context has stopped already. */
+const LAST = 300;
 const QUIET = 0.008; // a peak below this is an empty room, or a microphone that is off
 
 /**
  * Records one turn of up to `most` seconds. The rules are those of src/recorder.ts: it must be called from a tap, and the
- * microphone and the audio context are closed as soon as the turn ends, fails or the page is hidden. Aborting `signal`
+ * microphone is off as soon as the turn ends, fails or the page is hidden, and the audio context goes with it. Aborting `signal`
  * closes them too and throws the sound away; then the result is null.
+ * Safari's engine keeps a thread with a whole JavaScript engine for every context with a worklet that was closed while its processor
+ * still ran, until the page is left. Dozens of them made everything slower. So the processor ends first, within a moment.
  */
 export async function recordTurn(most: number, signal: AbortSignal, onLevel: (level: number) => void): Promise<Recording | null> {
   if (typeof AudioContext === 'undefined' || !navigator.mediaDevices?.getUserMedia) throw new MicError('unsupported');
@@ -26,7 +30,8 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
     const name = (e as Error).name;
     throw new MicError(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'missing' : 'busy', String(e));
   }
-  const release = () => { mic.getTracks().forEach(t => t.stop()); if (audio.state !== 'closed') void audio.close(); };
+  let quit = async () => {};
+  const release = () => { mic.getTracks().forEach(t => t.stop()); void quit().finally(() => { if (audio.state !== 'closed') void audio.close(); }); };
   const gone = () => signal.aborted || document.hidden;
   if (gone()) { release(); return null; }
   // From here on, every way out goes through release().
@@ -41,12 +46,15 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
       if (!gone()) await audio.audioWorklet.addModule(new URL('./turn-recorder.js', document.baseURI).href);
       if (gone()) { settled(); release(); return null; }
       const worklet = new AudioWorkletNode(audio, 'turn-recorder', { channelCount: 1, channelCountMode: 'explicit' });
-      listen = take => { worklet.port.onmessage = e => take(e.data as Float32Array); };
+      const { port } = worklet;
+      listen = take => { port.onmessage = e => { if (e.data) take(e.data as Float32Array); }; };
+      quit = async () => { quit = async () => {}; await new Promise<unknown>(r => { port.onmessage = e => { if (!e.data) r(0); }; port.postMessage(0); setTimeout(r, LAST); }); port.onmessage = null; port.close(); worklet.disconnect(); };
       node = worklet;
     } else { // older browsers
       if (gone()) { settled(); release(); return null; }
       const old = audio.createScriptProcessor(4096, 1, 1);
       listen = take => { old.onaudioprocess = e => take(e.inputBuffer.getChannelData(0).slice()); };
+      quit = async () => { old.onaudioprocess = null; old.disconnect(); };
       node = old;
     }
     const source = audio.createMediaStreamSource(mic), parts: Int16Array<ArrayBuffer>[] = [], down = new Downsampler(audio.sampleRate);
@@ -58,17 +66,18 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
       if (finished) return;
       finished = true;
       clearTimeout(timer);
-      signal.removeEventListener('abort', drop); document.removeEventListener('visibilitychange', hide); removeEventListener('pagehide', drop);
-      source.disconnect(); node.disconnect(); release();
+      ears.abort();
+      source.disconnect(); release();
       if (keep) add(down.end());
       finish(keep ? { blob: wavBlob(parts), secs: length / RATE, silent: peak < QUIET, ...(cut && { cut }) } : null);
       parts.length = 0;
     };
     const drop = () => end(false), hide = () => { if (document.hidden) end(true, 'hidden'); };
     settled();
-    signal.addEventListener('abort', drop); document.addEventListener('visibilitychange', hide); addEventListener('pagehide', drop);
-    mic.getTracks().forEach(t => t.addEventListener('ended', () => end(true, 'mic'))); // unplugged, or permission taken back
-    audio.addEventListener('statechange', () => { if (audio.state !== 'running') end(true, 'mic'); }); // a phone call, for example
+    const ears = new AbortController(), on = { signal: ears.signal }; // nothing may hold on to the context afterwards
+    signal.addEventListener('abort', drop, on); document.addEventListener('visibilitychange', hide, on); addEventListener('pagehide', drop, on);
+    mic.getTracks().forEach(t => t.addEventListener('ended', () => end(true, 'mic'), on)); // unplugged, or permission taken back
+    audio.addEventListener('statechange', () => { if (audio.state !== 'running') end(true, 'mic'); }, on); // a phone call, for example
     const timer = setTimeout(end, (most + 1) * 1000, true, 'limit'); // in case no sound arrives at all
     listen(part => {
       if (finished) return;

@@ -16,7 +16,7 @@ const pageRefuses = () => WebAssembly.instantiate(TINY).then(() => false, () => 
 /** The page's side of one worker. Everything that goes wrong ends the worker, and then nothing more is sent to it. */
 export class Checker {
   private readonly worker: Worker;
-  private waiting: { resolve(m: FromWorker): void; reject(e: Error): void; clock: ReturnType<typeof setTimeout> } | null = null;
+  private waiting: { resolve(m: FromWorker): void; reject(e: Error): void; clock: ReturnType<typeof setTimeout>; /** It gave a sign, so it gets more time. */ alive(): void } | null = null;
   private dead: Error | null = null;
   private vocab: Record<string, number> = {};
   private onStage: (stage: 'files' | 'start') => void = () => {};
@@ -27,7 +27,7 @@ export class Checker {
     this.worker.onmessageerror = () => this.end(new Error('The worker sent something that cannot be read.'));
     this.worker.onmessage = ({ data }: MessageEvent<unknown>) => {
       const m = readMessage(data, this.vocab);
-      if (m?.type === 'stage') return this.onStage(m.stage);
+      if (m?.type === 'stage') { this.waiting?.alive(); return this.onStage(m.stage); }
       if (m?.type === 'error') return this.end(new Error(m.message));
       const w = this.waiting;
       if (!w) return this.end(new Error('The worker spoke without being asked.'));
@@ -42,17 +42,19 @@ export class Checker {
     if (!passed(test)) c.end(new Error('The safety test failed.'));
     return { checker: passed(test) ? c : null, test };
   }
-  private wait<T extends FromWorker['type']>(type: T, limit: number) {
+  /** Without a sign of life for `limit` ms, or without an answer after `most`, the worker is ended. */
+  private wait<T extends FromWorker['type']>(type: T, limit: number, most = limit) {
     return new Promise<Extract<FromWorker, { type: T }>>((resolve, reject) => {
       if (this.dead) return reject(this.dead);
-      this.waiting = { reject, clock: setTimeout(() => this.end(new Error('It did not answer in time.')), limit), resolve: m => { if (m.type === type) resolve(m as Extract<FromWorker, { type: T }>); else { const e = new Refused(); this.end(e); reject(e); } } };
+      const end = performance.now() + most, clock = () => setTimeout(() => this.end(new Silent()), Math.min(limit, end - performance.now()));
+      this.waiting = { reject, clock: clock(), alive() { clearTimeout(this.clock); this.clock = clock(); }, resolve: m => { if (m.type === type) resolve(m as Extract<FromWorker, { type: T }>); else { const e = new Refused(); this.end(e); reject(e); } } };
     });
   }
   private send(m: ToWorker, transfer: Transferable[]) { if (!this.dead) this.worker.postMessage(m, transfer); }
 
-  load(files: Omit<Load, 'type'>, onStage: (stage: 'files' | 'start') => void, limit = 180_000) {
+  load(files: Omit<Load, 'type'>, onStage: (stage: 'files' | 'start') => void, limit = 180_000, most = limit) {
     this.vocab = files.vocab; this.onStage = onStage;
-    const ready = this.wait('ready', limit);
+    const ready = this.wait('ready', limit, most);
     this.send({ type: 'load', ...files }, [files.wasm.buffer as ArrayBuffer]);
     return ready;
   }
@@ -69,5 +71,7 @@ export class Checker {
     if (this.waiting) { clearTimeout(this.waiting.clock); this.waiting.reject(why); this.waiting = null; }
   }
 }
+/** It said nothing for too long. */
+export class Silent extends Error { constructor() { super('It did not answer in time.'); } }
 /** The worker said something that is not allowed. */
 export class Refused extends Error { constructor() { super('The worker gave an answer that makes no sense, so it was not used.'); } }

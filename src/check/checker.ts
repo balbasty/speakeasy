@@ -16,6 +16,8 @@ import type { FromWorker, Load, Spoken, ToWorker } from './protocol.ts';
 /** Only workers have it, and the types here are those of a page. */
 declare const FileReaderSync: new () => { readAsArrayBuffer(b: Blob): ArrayBuffer };
 const say = (m: FromWorker) => postMessage(m);
+/** After so many bytes of weights, the page hears that the start goes on. */
+const SIGN = 16e6;
 let session: ort.InferenceSession, vocab: Record<string, number>;
 
 async function load({ wasm, parts, hashes, vocab: symbols, pieces }: Load) {
@@ -32,7 +34,8 @@ async function load({ wasm, parts, hashes, vocab: symbols, pieces }: Load) {
   if (pieces) {
     const reader = new FileReaderSync(), read = (from: number, to: number) => new Uint8Array(reader.readAsArrayBuffer(file.slice(from, to)));
     model = apart(read, file.size, 'weights');
-    options.externalData = [{ path: 'weights', data: lazyFile(file.size, read) }];
+    let since = 0;
+    options.externalData = [{ path: 'weights', data: lazyFile(file.size, (from, to) => { if ((since += to - from) > SIGN) { since = 0; say({ type: 'stage', stage: 'start' }); } return read(from, to); }) }];
   } else {
     const whole = new Uint8Array(await file.arrayBuffer());
     model = whole;

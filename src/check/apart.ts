@@ -6,6 +6,18 @@
  * The format is that of protobuf: a row of fields, each with a number, a type and, for type 2, a length.
  */
 export type Read = (from: number, to: number) => Uint8Array;
+/**
+ * The plan of our model takes thousands of small pieces, close together. In Safari's engine each reading of a Blob takes half a millisecond or more, so they come from
+ * larger ones. Each piece is a copy: nothing keeps a large one alive.
+ */
+export function nearby(read: Read, size: number, window = 65536): Read {
+  let last: Uint8Array = new Uint8Array(0), base = 0;
+  return (from, to) => {
+    if (to - from > window) return read(from, to);
+    if (from < base || to > base + last.length) { base = from; last = read(from, Math.min(from + window, size)); }
+    return last.slice(from - base, to - base);
+  };
+}
 const BIG = 1024; // smaller ones stay in the graph: the engine needs some of them to understand it
 
 function* fields(read: Read, from: number, to: number): Generator<{ field: number; start: number; body: number; end: number }> {
@@ -25,7 +37,8 @@ const block = (field: number, ...parts: (Uint8Array | number[])[]): Uint8Array =
 const entry = (key: string, value: string | number) => block(13, block(1, text.encode(key)), block(2, text.encode(String(value))));
 
 // ModelProto.graph is field 7, GraphProto.initializer 5. In TensorProto, raw_data is 9, external_data 13, and data_location 14 with 1 for “elsewhere”.
-export function apart(read: Read, size: number, name: string): Uint8Array<ArrayBuffer> {
+export function apart(file: Read, size: number, name: string): Uint8Array<ArrayBuffer> {
+  const read = nearby(file, size);
   const whole: Uint8Array[] = [];
   for (const m of fields(read, 0, size)) {
     if (m.field !== 7) { whole.push(read(m.start, m.end)); continue; }
