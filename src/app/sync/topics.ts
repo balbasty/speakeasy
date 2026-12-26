@@ -11,23 +11,36 @@ export const OLD_KEY = `${PREFIX}older-topics`;
 /** For all exams together. Never exceeded by dropping one: when it is full, nothing more is taken in, and the learner is told to delete some. */
 export const MOST = 20;
 const listeners = new Set<() => void>();
-/** Checked as strictly as in a file. One that cannot be read says nothing about the others. */
-function read(key: string, as: (x: unknown) => unknown): Kept[] {
+/** What is stored, as it is, and the topic if it can be read. It is checked as strictly as in a file. */
+interface Entry { raw: unknown; kept: Kept | null }
+function readOne(raw: unknown): Entry {
   try {
-    const all: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
-    return !Array.isArray(all) ? [] : all.slice(0, 2 * MOST).flatMap((x): Kept[] => {
-      try { const { exam, topic } = as(x) as Kept; if (typeof exam !== 'string') return []; return [{ exam, topic: prepOf(parseState({ ...newState(), exams: { [exam]: { practices: [], topic, examDate: null, dateAt: 0 } } }), exam).topic }]; } catch { return []; }
-    });
-  } catch { return []; }
+    const { exam, topic } = raw as Kept;
+    if (typeof exam === 'string') return { raw, kept: { exam, topic: prepOf(parseState({ ...newState(), exams: { [exam]: { practices: [], topic, examDate: null, dateAt: 0 } } }), exam).topic } };
+  } catch { /* damaged, or from a newer version of the app */ }
+  return { raw, kept: null };
 }
-export function olderTopics(): Kept[] {
-  const all = read(TOPICS_KEY, x => x), old = read(OLD_KEY, topic => ({ exam: 'gese-7', topic }));
-  return old.length ? [...all, ...all.reduce(without, old)] : all;
+function read(key: string, as: (x: unknown) => unknown = x => x): Entry[] {
+  let text: string | null;
+  try { text = localStorage.getItem(key); } catch { return []; }
+  if (text === null) return [];
+  try { const all: unknown = JSON.parse(text); if (Array.isArray(all)) return all.map(x => readOne(as(x))); } catch { /* not a list */ }
+  return [{ raw: text, kept: null }];
 }
+const entries = () => [...read(TOPICS_KEY), ...read(OLD_KEY, topic => ({ exam: 'gese-7', topic }))];
+/** Those that this version cannot read. Nobody can write them again, so they stay where they are, and take no room from the others. */
+export const unreadTopics = (): number => entries().filter(e => !e.kept).length;
+export const olderTopics = (): Kept[] => entries().reduce<Kept[]>((all, { kept }) => (kept && !all.some(x => same(x, kept)) ? [...all, kept] : all), []);
+/** Stores these in place of the ones that can be read. */
 function write(all: Kept[]): boolean {
-  try { if (all.length) localStorage.setItem(TOPICS_KEY, JSON.stringify(all)); else localStorage.removeItem(TOPICS_KEY); localStorage.removeItem(OLD_KEY); return true; } catch { return false; } finally { for (const fn of [...listeners]) fn(); }
+  try {
+    const next = [...all, ...entries().flatMap(e => (e.kept ? [] : [e.raw]))];
+    if (next.length) localStorage.setItem(TOPICS_KEY, JSON.stringify(next)); else localStorage.removeItem(TOPICS_KEY);
+    localStorage.removeItem(OLD_KEY); return true;
+  } catch { return false; } finally { for (const fn of [...listeners]) fn(); }
 }
-const without = (all: Kept[], t: Kept) => all.filter(x => x.exam !== t.exam || topicText(x.topic) !== topicText(t.topic));
+const same = (a: Kept, b: Kept) => a.exam === b.exam && topicText(a.topic) === topicText(b.topic);
+const without = (all: Kept[], t: Kept) => all.filter(x => !same(x, t));
 /** Newest first. Returns whether they are safe: false, with nothing changed, if there is no room for all of them. */
 export function keepTopics(more: Kept[]): boolean {
   const all = [...more, ...more.reduce(without, olderTopics())];

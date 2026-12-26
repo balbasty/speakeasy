@@ -2,7 +2,7 @@
 import { matches, partHashes } from '../pieces.ts';
 import { PART } from '../models.ts';
 import type { FileCheck } from '../models.ts';
-import { isNumber, isObject } from '../results.ts';
+import { isNumber, isObject } from '../untrusted.ts';
 
 /** Where a page keeps the model: the name of the store, and of each file in it. The large file is in parts. */
 export interface Home { cache: string; vocab: { url: string; check: FileCheck }; model: { check: FileCheck; url(part: number, hash: string): string } }

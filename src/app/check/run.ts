@@ -3,7 +3,7 @@ import { alone, Busy, canLock } from '../../check/alone.ts';
 import { MOST_SAMPLES } from '../../check/protocol.ts';
 import { limitedIn, soundsFor } from '../../check/sounds.ts';
 import { Checker, Refused } from '../../check/start.ts';
-import { quietly } from '../../results.ts';
+import { quietly } from '../../untrusted.ts';
 import { trim } from '../../audio.ts';
 import { tried, type Tried } from '../lib/tries.ts';
 import { choose, countStop, setBusy } from './choice.ts';

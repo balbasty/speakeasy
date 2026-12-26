@@ -24,6 +24,10 @@ export interface State {
   tries: Tries; // what the check of “Say … again.” heard, as numbers
 }
 
+/**
+ * It must go up for every value that this version would refuse: a score out of more than 200, a longer id, a raised limit, another text size. To an older
+ * app such a value looks damaged, not newer, so it would offer to make a new copy instead of asking for an update. Only an unknown field says “newer” by itself: see `only`.
+ */
 export const VERSION = 5;
 export const MAX_FILE = 2 * 1024 * 1024;
 export const MAX_PRACTICES = 2000, MAX_GENERAL = 3000, MAX_EXAMS = 64; // practices: of all exams together
@@ -94,26 +98,26 @@ function readPrep(x: unknown, exam: string, strict: boolean): Prep {
   };
 }
 const MEMORY_ID = new RegExp(`^(?:${KINDS.join('|')})/[A-Za-z0-9][A-Za-z0-9-]{0,60}$`);
-function readMemory(x: unknown, i: number): Memory {
-  const p = `general.${i}`, o = obj(x, p), at = num(o.at, p, 0, MARK_MAX), times = int(o.times, p, 1e6), step = int(o.step, p, STEPS.length), due = num(o.due, p, 0, MARK_MAX);
+function readMemory(x: unknown, i: number, strict: boolean): Memory {
+  const p = `general.${i}`, o = only(obj(x, p), ['id', 'at', 'times', 'missed', 'step', 'due'], strict), at = num(o.at, p, 0, MARK_MAX), times = int(o.times, p, 1e6), step = int(o.step, p, STEPS.length), due = num(o.due, p, 0, MARK_MAX);
   // It comes back exactly when it has a place in the steps, and never later than the steps allow.
   if (times < 1 || (step === 0) !== (due === 0) || due > at + LONGEST_WAIT) bad(p);
   return { id: match(o.id, p, MEMORY_ID), at, times, missed: int(o.missed, p, times), step, due };
 }
-/** A list whose set of limits is not the current one is dropped unread: its numbers mean something else, even if it says that it is newer. So are words that are no longer checked. */
-function readTries(x: unknown): Tries {
-  const o = obj(x, 'tries'), forgotAt = num(o.forgotAt, 'tries.forgotAt', 0, MARK_MAX), seen: string[] = [];
+/** A list whose set of limits is not the current one is dropped unread: its numbers mean something else, even if it says that it is newer. So are words that are no longer checked. A new field is refused like any other. */
+function readTries(x: unknown, strict: boolean): Tries {
+  const o = only(obj(x, 'tries'), ['forgotAt', 'lists'], strict), forgotAt = num(o.forgotAt, 'tries.forgotAt', 0, MARK_MAX), seen: string[] = [];
   const lists = arr(o.lists, 'tries.lists', 100).flatMap((y): TriedList[] => {
-    const l = obj(y, 'tries.lists'), id = match(l.id, 'tries.id', ID), set = int(l.set, 'tries.set', 1e6), known = TRUSTED.find(s => s.id === id);
+    const l = only(obj(y, 'tries.lists'), ['id', 'set', 'tries'], strict), id = match(l.id, 'tries.id', ID), set = int(l.set, 'tries.set', 1e6), known = TRUSTED.find(s => s.id === id);
     seen.push(id);
     if (known?.set !== set) return [];
-    return [{ id, set, tries: arr(l.tries, `tries.${id}`, MOST_TRIES).map(readTried).filter(t => trustedIn(t.word) === known) }];
+    return [{ id, set, tries: arr(l.tries, `tries.${id}`, MOST_TRIES).map(t => readTried(t, strict)).filter(t => trustedIn(t.word) === known) }];
   });
   unique(seen, 'tries.lists');
   return joinTries({ forgotAt, lists }, noTries()); // in the usual order
 }
-function readTried(x: unknown): Tried {
-  const p = 'tries', o = obj(x, p);
+function readTried(x: unknown, strict: boolean): Tried {
+  const p = 'tries', o = only(obj(x, p), ['word', 'at', 'margin', 'clear'], strict);
   if (typeof o.clear !== 'boolean') bad(p);
   return { word: match(o.word, p, /^[A-Za-z]{1,30}$/), at: num(o.at, p, 0, MARK_MAX), margin: num(o.margin, p, -MARGIN, MARGIN), clear: o.clear as boolean };
 }
@@ -131,7 +135,9 @@ const migrations: Record<number, (old: Obj) => Obj> = {
   4: old => { // when Grade 7 was the only exam
     const { practices, topic, prefsAt, settings } = old, { examDate } = obj(settings, 'settings'), was = readPrep({ practices, topic, examDate, dateAt: prefsAt }, 'gese-7', false), resetAt = num(old.resetAt, 'resetAt', 0, MARK_MAX);
     // “Delete everything” used to leave the date of the exam date behind, sometimes a moment later than its own. A deletion now covers it, so an app that was emptied is as empty as a new one.
-    const prep = was.examDate === null && was.dateAt <= (resetAt && resetAt + 1000) ? { ...was, dateAt: 0 } : was, exams = inOrder([['gese-7', prep]]);
+    // Somebody who agreed to “Delete it here too” kept their date by mistake. It is from before the deletion, and nothing has been done here since.
+    const left = isBare({ ...was, examDate: null, dateAt: 0 }) && Array.isArray(old.general) && !old.general.length && was.dateAt < resetAt;
+    const prep = (was.examDate === null && was.dateAt <= (resetAt && resetAt + 1000)) || left ? { ...was, examDate: null, dateAt: 0 } : was, exams = inOrder([['gese-7', prep]]);
     // Where nothing was done for the exam, nothing says that it is the right one. That must not decide for another device.
     return { ...old, v: 5, exam: Object.keys(exams).length ? 'gese-7' : null, examAt: 0, exams };
   },
@@ -140,7 +146,7 @@ const migrations: Record<number, (old: Obj) => Obj> = {
 /**
  * Rebuilds a state from untrusted data, field by field. Throws StateError on anything out of place. An exam or a part that is not known here is kept as it
  * is. An unknown field is dropped up to version 4, and throws NewerVersionError from version 5 on: a field that is added later is left out while it has its
- * usual value, and otherwise only an app that knows it may write. `settings` and `tries` belong to one device or can be made again, so there it is dropped.
+ * usual value, and otherwise only an app that knows it may write. `settings` belong to one device and never go to Drive, so there it is dropped.
  */
 export function parseState(input: unknown): State {
   let o = obj(input, 'file');
@@ -154,7 +160,7 @@ export function parseState(input: unknown): State {
   let practices = 0; // counted before they are read, so that a hostile file is soon refused
   for (const id of ids) { match(id, 'exams', EXAM); practices += arr(obj(all[id], `exams.${id}`).practices, `exams.${id}.practices`, MAX_PRACTICES).length; }
   if (practices > MAX_PRACTICES) bad('practices');
-  const general = arr(o.general, 'general', MAX_GENERAL).map(readMemory), tries = readTries(o.tries);
+  const general = arr(o.general, 'general', MAX_GENERAL).map((m, i) => readMemory(m, i, strict)), tries = readTries(o.tries, strict);
   unique(general.map(m => m.id), 'general');
   return {
     v: 5, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
@@ -215,11 +221,13 @@ export function joinGeneral(a: Memory[], b: Memory[]): Memory[] {
   return [...all.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).slice(-MAX_GENERAL);
 }
 
+/** What a deletion elsewhere leaves of a copy from before it: the exam dates that were set later. Nobody is asked about a date alone, so one that is newer must not go without a word. */
+const datesAfter = (s: State, resetAt: number): State['exams'] => inOrder(Object.entries(s.exams).filter(([, e]) => e.dateAt > resetAt).map(([id, { examDate, dateAt }]) => [id, { ...noPrep(), examDate, dateAt }] as const));
 /**
  * Combines two copies. Every part takes a maximum or a union, never a sum, so the result is the same in whatever order and
  * however often copies meet. Sync through a plain file can be built on this later.
  *
- * - `resetAt` marks the last deletion. A copy from before the latest one brings nothing for any exam, and nothing of the general practice.
+ * - `resetAt` marks the last deletion. A copy from before the latest one brings nothing of the general practice, and for an exam only a date that was set after it.
  * - `tries.forgotAt` does the same for what the check heard. See joinTries.
  * - The topic and the date of an exam each come whole from whichever copy changed them last. So does the choice of an exam, also across a deletion.
  * - Together, two copies can have more exams than a state may have. Whoever stores or sends the result checks it first: see `sound`.
@@ -227,7 +235,7 @@ export function joinGeneral(a: Memory[], b: Memory[]): Memory[] {
  */
 export function mergeStates(mine: State, theirs: State): State {
   const { exam, examAt } = higher(mine, theirs, s => [s.examAt, s.exam ?? '']), resetAt = Math.max(mine.resetAt, theirs.resetAt);
-  const live = [mine, theirs].filter(s => s.resetAt === resetAt), one = live[0]!, two = live[1] ?? one; // joined with itself, a copy only gets the usual order
+  const [one, two] = [mine, theirs].map(s => (s.resetAt === resetAt ? s : { exams: datesAfter(s, resetAt), general: [], tries: noTries() })) as [State, State];
   const from = { exams: joinExams(one.exams, two.exams), general: joinGeneral(one.general, two.general), tries: joinTries(one.tries, two.tries) };
   return {
     ...mine, ...from, resetAt, createdAt: Math.min(mine.createdAt, theirs.createdAt), updatedAt: Math.max(mine.updatedAt, theirs.updatedAt),
@@ -262,13 +270,15 @@ export const isBlank = (s: State) => !s.general.length && !s.tries.lists.length 
 /** Every practice, whatever the exam. */
 export const allPractices = (s: State): Practice[] => Object.values(s.exams).flatMap(e => e.practices);
 export const hasTopic = (t: Topic) => !!t.title.trim() || t.points.some(p => p.trim());
+/** A mark for a deletion made now. It also comes after every exam date here that a slightly fast clock wrote, or an old copy would bring that date back. One from a clock that is further off does not count: the deletion would then also cover what is done elsewhere until that time. */
+const afterAll = (s: State) => later(Math.max(s.resetAt, ...Object.values(s.exams).map(e => e.dateAt).filter(t => t <= Date.now() + 600e3)));
 /** Leaves nothing but the date of this deletion, so that an old copy open elsewhere cannot bring things back. */
-export const erase = (s: State): State => { const at = later(s.resetAt); return { ...newState(), resetAt: at, examAt: Math.max(at, later(s.examAt)) }; };
+export const erase = (s: State): State => { const at = afterAll(s); return { ...newState(), resetAt: at, examAt: Math.max(at, later(s.examAt)) }; };
 /** What a file holds of the check, by our own date of forgetting: “Forget my sounds” also counts for old copies, and the file's own date may come from another history. */
 const withoutForgotten = (mine: State, file: State): Tries => joinTries({ forgotAt: mine.tries.forgotAt, lists: [] }, { ...file.tries, forgotAt: 0 });
 /** Loads a file in place of what is here. The file's own marks stay out of it: they may come from another history. */
 export const replaceWith = (mine: State, file: State): State => sound({
-  ...file, backupAt: mine.backupAt, resetAt: isBlank(mine) ? mine.resetAt : later(mine.resetAt), tries: withoutForgotten(mine, file), settings: mine.settings,
+  ...file, backupAt: mine.backupAt, resetAt: isBlank(mine) ? mine.resetAt : afterAll(mine), tries: withoutForgotten(mine, file), settings: mine.settings,
   ...(file.exam === null ? { exam: mine.exam, examAt: mine.examAt } : { examAt: later(mine.examAt) }), // a file without one does not take away the choice made here
   // Also for an exam that only this device has: without a mark, an older copy elsewhere would bring its date back.
   exams: inOrder(examsIn(mine, file).map(id => { const was = prepOf(mine, id), is = prepOf(file, id), at = (a: number, b: number) => (a || b ? later(a) : 0); return [id, { ...is, topic: { ...is.topic, at: at(was.topic.at, is.topic.at) }, dateAt: at(was.dateAt, is.dateAt) }] as const; })),

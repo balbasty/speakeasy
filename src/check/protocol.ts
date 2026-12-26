@@ -1,7 +1,7 @@
 /** What the page and the worker say to each other. The worker runs a large engine and a model, so the page believes nothing it says without a check. */
 import { RATE } from '../audio.ts';
 import { clean } from '../errors.ts';
-import { is, isNumber, isObject } from '../results.ts';
+import { is, isNumber, isObject } from '../untrusted.ts';
 
 /** The longest recording, in seconds. It is cut in the page and again in the worker. */
 export const LONGEST = 4;

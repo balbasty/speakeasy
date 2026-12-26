@@ -8,7 +8,7 @@ import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
 import { NoExam } from './NoExam.tsx';
 
-export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam /></>);
+export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam /><OlderTopics exam={null} /></>);
 function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
   const { topic } = prepOf(useStore(), id), form = pointsOf(exam), rows = Math.max(form, topic.points.length, 1), points = Array.from({ length: rows }, (_, i) => topic.points[i] ?? ''), filled = points.filter(p => p.trim()).length, area = areaOf(topic.title, id), list = useRef<HTMLOListElement>(null);
   /** Empty places at the end are not kept: a form shows them anyway. */
