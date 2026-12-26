@@ -64,7 +64,7 @@ describe('the choice of exercises', () => {
 
 describe('what is saved of it', () => {
   const s = addResult(addResult(newState(1), 'say/Thursday', false, noon(1)), 'hear/ship-sheep', true, noon(1) + 1);
-  it('comes back from a copy', () => { expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(openFile(exportState(s))).toEqual(s); expect(isBlank(s)).toBe(false); });
+  it('comes back from a copy', () => { expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(openFile(exportState(s), noon(1))).toEqual(s); expect(isBlank(s)).toBe(false); });
   it('starts empty for progress saved before it existed, on the device and in a file', () => {
     const { general: _, ...rest } = newState(5), old = { ...rest, v: 1, practices: [{ id: 'a', at: 5, phase: 'topic', about: [], secs: 60, turns: 2, ticked: [], missed: [], markedAt: 0 }] };
     const now = parseState(old); expect(parseState({ ...now, v: 2, general: [{ id: 'say/ship', at: 5, times: 1, missed: 0, step: 0, due: 0 }] }).general).toHaveLength(1); expect([now.v, now.general, now.practices.length]).toEqual([3, [], 1]); expect(openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: old })).practices).toHaveLength(1);

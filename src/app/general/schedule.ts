@@ -30,12 +30,15 @@ export function dayFrom(now: number, days: number): number {
   const d = new Date(now);
   return new Date(d.getFullYear(), d.getMonth(), d.getDate() + days).getTime();
 }
-export const isDue = (m: Memory, now: number) => m.step > 0 && m.due <= now;
+/** The latest time that can be noted down. */
+export const LAST = Date.UTC(2100, 0, 1);
+/** A day further away than anything can wait was set by a clock that was wrong. Without this, it would not come back for years. */
+export const isDue = (m: Memory, now: number) => m.step > 0 && (m.due <= now || m.due > now + LONGEST_WAIT);
 
 /** What to remember after one more try. */
 export function after(old: Memory | undefined, id: string, good: boolean, now: number): Memory {
   const m = old ?? { id, at: 0, times: 0, missed: 0, step: 0, due: 0 };
-  const at = Math.max(now, m.at + 1), times = m.times + 1; // a later try always counts as later, even when the clock is slow
+  const at = Math.min(Math.max(now, m.at + 1), LAST), times = m.times + 1; // a later try always counts as later, even when the clock is slow
   const put = (step: number): Memory => ({ id, at, times, missed: m.missed + (good ? 0 : 1), step, due: step ? dayFrom(now, STEPS[step - 1]!) : 0 });
   if (!good) return put(1);
   if (!m.step) return put(0);

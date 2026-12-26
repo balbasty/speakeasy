@@ -1,4 +1,4 @@
-import { KINDS, LONGEST_WAIT, STEPS, after, type Memory } from '../general/schedule.ts';
+import { KINDS, LAST, LONGEST_WAIT, STEPS, after, type Memory } from '../general/schedule.ts';
 import { PHASES, type Phase } from './types.ts';
 
 /** One practice. `about` holds content ids. `ticked` and `missed` hold keys of checklist items, both empty until the list is done. */
@@ -17,7 +17,7 @@ export const VERSION = 3;
 export const MAX_FILE = 2 * 1024 * 1024;
 export const MAX_PRACTICES = 2000, MAX_GENERAL = 3000;
 export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
-const MARK_MAX = Date.UTC(2100, 0, 1), TIME_MAX = 8.64e15;
+const MARK_MAX = LAST, TIME_MAX = 8.64e15;
 
 export const defaultSettings = (): Settings => ({ examDate: null, palette: 'a', theme: 'system', text: 'normal', opening: 'short' });
 export const newState = (now = Date.now()): State => ({ v: 3, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings(), general: [] });
@@ -87,6 +87,22 @@ export function parseState(input: unknown): State {
   };
 }
 
+/** How far another clock may be ahead of this one. */
+const AHEAD = 86400e3;
+/**
+ * Brings the times of a file back to now, if they have not come yet. A device whose clock was wrong may have written them, or somebody on
+ * purpose. Left as they are, they would win every merge, push newer practices out of a full list and keep things out of Review for years.
+ * Nothing is dropped, so progress from a device with a wrong clock is not lost.
+ */
+export function upToNow(file: State, now = Date.now()): State {
+  const back = (t: number) => (t > now + AHEAD ? now : t);
+  return {
+    ...file, createdAt: back(file.createdAt), updatedAt: back(file.updatedAt), backupAt: file.backupAt === null ? null : back(file.backupAt), resetAt: back(file.resetAt), prefsAt: back(file.prefsAt), topic: { ...file.topic, at: back(file.topic.at) },
+    practices: file.practices.map(p => ({ ...p, at: back(p.at), markedAt: back(p.markedAt) })),
+    general: file.general.map(m => { const at = back(m.at); return { ...m, at, due: m.due && Math.max(1, m.due - (m.at - at)) }; }), // it still waits as long as it did
+  };
+}
+
 type Rank = readonly (number | string)[];
 /** Picks the higher-ranked value. Ranks cover every field, so a tie means the two are equal and the order asked in never matters. */
 function higher<T>(a: T, b: T, rank: (x: T) => Rank): T {
@@ -94,8 +110,9 @@ function higher<T>(a: T, b: T, rank: (x: T) => Rank): T {
   for (let i = 0; i < p.length; i++) if (p[i] !== q[i]) return p[i]! > q[i]! ? a : b;
   return a;
 }
+/** The time comes first in the rank, as in the list: otherwise, what a full list drops would depend on the order in which copies meet. */
 export function joinPractices(a: Practice[], b: Practice[]): Practice[] {
-  const all = new Map<string, Practice>(), rank = (p: Practice) => [p.markedAt, p.at, p.secs, p.turns, JSON.stringify([p.phase, p.about, p.ticked, p.missed])];
+  const all = new Map<string, Practice>(), rank = (p: Practice) => [p.at, p.markedAt, p.secs, p.turns, JSON.stringify([p.phase, p.about, p.ticked, p.missed])];
   for (const p of [...a, ...b]) all.set(p.id, all.has(p.id) ? higher(all.get(p.id)!, p, rank) : p);
   return [...all.values()].sort((x, y) => x.at - y.at || (x.id < y.id ? -1 : 1)).slice(-MAX_PRACTICES);
 }
@@ -116,8 +133,8 @@ export function joinGeneral(a: Memory[], b: Memory[]): Memory[] {
  */
 export function mergeStates(mine: State, theirs: State): State {
   const prefs = higher(mine, theirs, s => [s.prefsAt, s.settings.examDate ?? '']), resetAt = Math.max(mine.resetAt, theirs.resetAt);
-  const live = [mine, theirs].filter(s => s.resetAt === resetAt);
-  const from = live.length === 2 ? { practices: joinPractices(mine.practices, theirs.practices), topic: higher(mine.topic, theirs.topic, t => [t.at, JSON.stringify(t)]), general: joinGeneral(mine.general, theirs.general) } : { practices: live[0]!.practices, topic: live[0]!.topic, general: live[0]!.general };
+  const live = [mine, theirs].filter(s => s.resetAt === resetAt), one = live[0]!, two = live[1] ?? one; // joined with itself, a copy only gets the usual order
+  const from = { practices: joinPractices(one.practices, two.practices), topic: higher(one.topic, two.topic, t => [t.at, JSON.stringify(t)]), general: joinGeneral(one.general, two.general) };
   return {
     ...mine, ...from, resetAt, createdAt: Math.min(mine.createdAt, theirs.createdAt), updatedAt: Math.max(mine.updatedAt, theirs.updatedAt),
     prefsAt: prefs.prefsAt, settings: { ...mine.settings, examDate: prefs.settings.examDate },

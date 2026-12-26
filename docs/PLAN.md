@@ -104,7 +104,10 @@ after 3 days, then 7, then 21, and then no more. A miss starts again at one day.
 from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
 
 **What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 3). Two copies are
-merged thing by thing, and the last try counts, so this can be synchronised later. Ids are `hear/<word>-<word>`, `say/<word>`,
+merged thing by thing, and the last try counts, so this can be synchronised later. Merging gives the same result in any order, in any groups
+and however often, also with equal times (`test/merge.test.ts` tries thousands of copies). In a file that is loaded, a time more than a day
+ahead of this device becomes now, so that a wrong clock or a hostile file cannot win for ever. A day in Review that is further away than
+anything can wait counts as ready. Ids are `hear/<word>-<word>`, `say/<word>`,
 `sentence/<id>`, `phrase/<id>`, `point/<id>`, `gap/<id>` and `text/<id>`. Ids that the content no longer has are kept but not shown.
 
 **Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks (see Offline below).

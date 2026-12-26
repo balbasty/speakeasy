@@ -10,7 +10,7 @@ import { Key, Marked, Sounds } from './Marked.tsx';
 import { Rounds, type Begin } from './Round.tsx';
 import { Download } from './Download.tsx';
 import { taskOf } from './label.ts';
-import { isQuiet, isTextOnly, type Memory } from './schedule.ts';
+import { isDue, isQuiet, isTextOnly, type Memory } from './schedule.ts';
 import { Listen, Unheard, type Playing } from './Speak.tsx';
 import { againText, clip, isAgain, plain, wordsOf, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
 
@@ -116,7 +116,7 @@ export function GeneralProgress() {
     {([['hear', 'Word pairs heard'], ['say', 'Words said'], ['sentence', 'Sentences'], ['phrase', 'Phrases'], ['point', 'People understood'], ['gap', 'Missing words'], ['text', 'Reading']] as const).map(([k, name]) => <tr key={k}><th scope="row">{name}</th><td>{count(k)} of {of(k)}</td></tr>)}</tbody></table>
     <h3>What still comes back</h3>{!waiting.length ? <p>Nothing at the moment.</p> : <><p>{plural(waiting.length, 'thing')}{due ? `, ${due === waiting.length ? 'all' : due} ready now` : ''}.</p>
       {due > 0 && <p class="row"><a class="btn" href="#/practise/review">Review</a></p>}
-      <details><summary>Show what comes back</summary><ul class="log">{waiting.map(m => <li key={m.id}><span>{taskOf(known.get(m.id)!)}</span><small>{m.due <= now() ? 'Ready now' : `From ${date(m.due)}`}</small></li>)}</ul></details></>}</section>;
+      <details><summary>Show what comes back</summary><ul class="log">{waiting.map(m => <li key={m.id}><span>{taskOf(known.get(m.id)!)}</span><small>{isDue(m, now()) ? 'Ready now' : `From ${date(m.due)}`}</small></li>)}</ul></details></>}</section>;
 }
 
 export const QUIET = { name: 'Without speaking', short: 'Listen or read, then choose or write. For the Tube, or any place where you cannot talk.' };
