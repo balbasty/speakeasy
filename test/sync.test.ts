@@ -13,7 +13,7 @@ import { acceptErase, isAhead, lost, openCopy, setRight, sharedText, toShared, t
 import { Drive, DriveError, type RemoteFile } from '../src/app/sync/drive.ts';
 import { findEarlier } from '../src/app/sync/earlier.ts';
 import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Kept, type Local, type Plan } from '../src/app/sync/engine.ts';
-import { MOST, TOPICS_KEY, dropTopic, keepTopics, olderTopics } from '../src/app/sync/topics.ts';
+import { MOST, TOPICS_KEY, dropTopic, keepTopics, olderTopics, unreadTopics } from '../src/app/sync/topics.ts';
 import { GOLDEN } from './fixture/golden.ts';
 import { G7, addPractice, changeTopic, of, put, setDate } from './fixture/states.ts';
 
@@ -139,7 +139,7 @@ describe('the copy', () => {
     for (const f of readdirSync(dir)) { files.push(join(dir, f)); seen.set(f, [...readFileSync(join(dir, f), 'utf8').matchAll(/(?:from|import\()\s*'([^']+)'/g)].map(m => m[1]!)); }
     const inner = ['auth.ts', 'account.ts', 'copy.ts', 'drive.ts', 'earlier.ts', 'engine.ts', 'topics.ts', 'index.ts', 'Sync.tsx']; expect([...seen.keys()].sort()).toEqual([...inner].sort());
     const outside = new Set([...seen.values()].flat().filter(i => i.startsWith('..')).map(i => relative(join(root, 'src'), join(dir, i))));
-    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/ui/GetNew.tsx', 'app/ui/bits.tsx', 'config.ts']);
+    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/exams.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/ui/GetNew.tsx', 'app/ui/bits.tsx', 'config.ts']);
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/AudioBuffer|MediaRecorder|getUserMedia|Float32Array|transcript/i);
     // And no page or exercise hands anything to it: only these files know it at all.
     const users = execFileSync('grep', ['-rlE', "from '\\.\\.?/(\\.\\./)?sync/", 'src'], { cwd: root, encoding: 'utf8' }).trim().split('\n').sort();
@@ -337,6 +337,11 @@ describe('deleting everything', () => {
     const { c, z } = await half(), e = await stops(EraseAhead, c, z); expect(e.here).toBe(true); z.s = acceptErase(z.s, e.mark); // its own first, then what Drive still holds
     const f = await stops(EraseAhead, c, z); expect(f.here).toBe(false); z.consent = { mark: f.mark, at: f.last, all: true }; await run(c, z); expect(isBlank(c.state)).toBe(true); expect(c.files.size).toBe(1);
   });
+  it('keeps an exam date that was set after a deletion elsewhere, without a question, and brings it to every device', async () => {
+    const c = new Cloud(), a = device(withPractice('a')), b = device(), z = device(); for (const d of [a, b, z]) await run(c, d); b.s = newState(); deleteAll(a, true); a.consent!.at += 10; await run(c, a); b.s = put(setDate(b.s, '2027-06-07'), { dateAt: a.s.resetAt + 5 }); // B had nothing left to ask about
+    await run(c, b); await run(c, a); for (const s of [a.s, b.s, c.state]) { expect(of(s).examDate).toBe('2027-06-07'); expect(isBlank(s)).toBe(true); } await agree(c, z); expect(of(z.s).examDate).toBe('2027-06-07'); expect(ids(z)).toEqual([]);
+  });
+  it('takes a date along for whoever answers that everything goes', () => { const s = put(setDate(withPractice('a'), '2027-06-07'), { dateAt: 500 }); const g = acceptErase(s, 400); expect(g.resetAt).toBe(400); expect(g.exams).toEqual({}); });
   it('keeps the topic of a device that keeps its progress, although a new one was written after the deletion', async () => {
     for (const more of [[], ['a']]) {
       const c = new Cloud(), a = device(put(withPractice(...more), { topic: { title: 'Old', points: [], at: Date.now() - 1000 } })), b = device(); await run(c, a); await run(c, b); deleteAll(b, true); b.consent!.at += 10; b.s = changeTopic(b.s, 'New', []); await run(c, b);
@@ -376,6 +381,12 @@ describe('topics', () => {
     it('take over those from when there was one exam, once', () => {
       box.data.set('speakeasy:older-topics', JSON.stringify([t('a').topic, { title: 1 }, t('b').topic])); expect(olderTopics()).toEqual([t('a'), t('b')]); expect(keepTopics([t('b', 'ielts-ukvi')])).toBe(true);
       expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a'), t('b')]); expect(box.data.has('speakeasy:older-topics')).toBe(false); dropTopic(t('b')); expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a')]); // the same words for another exam are another topic
+    });
+    it('stay when this version cannot read them, take no room, and are said to be there', () => {
+      const newer = { exam: G7, topic: { title: 'Newer', points: [], at: 1, level: 'B2' } }; box.data.set(TOPICS_KEY, JSON.stringify([newer, t('a'), 7])); box.data.set('speakeasy:older-topics', JSON.stringify([{ title: 1 }]));
+      const stored = () => JSON.parse(box.data.get(TOPICS_KEY)!) as unknown[], old = { exam: G7, topic: { title: 1 } }; expect(titles()).toEqual(['a']); expect(unreadTopics()).toBe(3); expect(dropTopic(t('a'))).toBe(true); expect(stored()).toEqual([newer, 7, old]); expect(titles()).toEqual([]);
+      expect(keepTopics(Array.from({ length: MOST }, (_, i) => t(`t${i}`)))).toBe(true); expect(stored()).toHaveLength(MOST + 3); expect(stored()).toContainEqual(newer); expect(keepTopics([t('more')])).toBe(false);
+      for (const bad of ['{"list":[]}', '{', '']) { box.data.set(TOPICS_KEY, bad); expect(titles()).toEqual([]); expect(unreadTopics()).toBe(1); keepTopics([t('b')]); dropTopic(t('b')); expect(stored()).toEqual([bad]); }
     });
     it('are kept once, newest first, and read strictly', () => {
       expect(keepTopics([t('a')])).toBe(true); keepTopics([t('b')]); keepTopics([t('a')]); expect(titles()).toEqual(['a', 'b']);

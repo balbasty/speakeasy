@@ -198,13 +198,16 @@ for the first exam of the list. The general practice, the numbers of the sound c
 
 - **Unknown is not wrong.** An exam id and the name of a part are only checked for their form, so an app that does not know one still checks, keeps, merges
   and syncs what is there. It shows only the parts of the chosen exam. If it does not have the chosen exam, it asks for an update, and the rest works.
-- **An unknown field is refused** as "from a newer version", in the state, an exam, a practice and a topic, so that an older app cannot delete it from
+- **An unknown field is refused** as "from a newer version", everywhere but in `settings`, so that an older app cannot delete it from
   the copy in Drive. So a new field locks out older apps wherever it is used. Leave it out while it has its usual value. Such fields need no new version.
+- **A value outside today's limits** (a score out of more than 200, a longer id, more points in a topic) looks damaged to an older app, not newer. So such a change
+  needs a new version number.
 - **Limits:** 2000 practices in all exams together, and the oldest go first; 64 exams; a file of 2 MiB. Two states that together pass the last two are
   not joined: nothing changes on either side.
 - **Ready for later:** a practice can have a `score` (`[right, of]`) and `words` (how many were written). Nothing makes them yet. **Written texts never go
   into the state.** Whoever adds the first exercise with a score or with writing also adds it to both privacy pages.
-- **Merging** gives the same in any order, in any groups and however often. A deletion covers all exams. The chosen exam is the one chosen last.
+- **Merging** gives the same in any order, in any groups and however often. A deletion covers all exams, but not an exam date that
+  was set after it on another device. The chosen exam is the one chosen last.
 - Versions 1 to 4 had one exam. What they saved goes under `gese-7`. `test/fixture/golden.ts` holds what each of them wrote.
 
 ## Content format

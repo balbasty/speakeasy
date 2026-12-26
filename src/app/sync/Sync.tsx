@@ -1,12 +1,14 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { saveCopy } from '../lib/backup.ts';
+import { EXAMS } from '../lib/exams.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import { Dialog, Icon, Message, Out, date, plural } from '../ui/bits.tsx';
+import { Dialog, Icon, Message, Out, date } from '../ui/bits.tsx';
 import { GetNew } from '../ui/GetNew.tsx';
 import { PERMISSIONS, adds, available, bringBack, closeAsk, combineAccounts, eraseToo, keepProgress, lookEarlier, otherAccount, repair, signOut, signOutEverywhere, startAgain, syncNow, useSync, type Ask, type Status } from './index.ts';
-import { dropTopic, takeBack, useOlderTopics } from './topics.ts';
+import { dropTopic, takeBack, unreadTopics, useOlderTopics } from './topics.ts';
+import type { Kept } from './engine.ts';
 import type { Version } from './earlier.ts';
 
 /** Says in words what a state holds. Settings has it, because it also describes files. */
@@ -110,12 +112,13 @@ export function SyncNotice({ page }: { page: string }) {
   return s.connected && own ? <p class="syncline" role="status"><span>{synced(s)}</span><button type="button" class="btn" disabled={s.busy} onClick={syncNow}>Sync</button></p> : null;
 }
 
-/** On “My topic”: what a sync replaced with a newer topic from another device. Only for the exam of that page. */
-export function OlderTopics({ exam }: { exam: string }) {
-  const older = useOlderTopics(), all = older.filter(t => t.exam === exam), more = older.length - all.length, [bad, setBad] = useState(false);
-  if (!older.length) return null;
-  const others = more > 0 && <p class="soft">{`This device also keeps ${plural(more, 'older topic', 'older topics')} for other exams.`}</p>;
-  if (!all.length) return <section class="card older"><h2>Topics you replaced</h2>{others}</section>;
-  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
-    {all.map(t => <div key={t.topic.at + t.topic.title}><h3>{t.topic.title || 'Without a title'}</h3><ul class="bullets">{t.topic.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}{others}</section>;
+/** On “My topic”: what a sync replaced with a newer topic from another device, for every exam, also when the page has none to show. All of them share the room there is, so all can be deleted here. `exam`: the one of that page. */
+export function OlderTopics({ exam }: { exam: string | null }) {
+  const older = useOlderTopics(), unread = unreadTopics(), mine = older.filter(t => t.exam === exam), [bad, setBad] = useState(false);
+  if (!older.length && !unread) return null;
+  const one = (t: Kept) => <div key={`${t.exam}:${t.topic.at}:${t.topic.title}`}><h3>{t.topic.title || 'Without a title'}</h3>{t.exam !== exam && <p class="soft">For {EXAMS.find(e => e.id === t.exam)?.name ?? 'an exam that this version of the app does not have'}</p>}<ul class="bullets">{t.topic.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul>
+    <div class="row">{t.exam === exam && <button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button>}<button type="button" class="btn quiet" onClick={() => setBad(!dropTopic(t))}>Delete it</button></div></div>;
+  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is {mine.length ? 'above' : 'in use'}. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
+    {[...mine, ...older.filter(t => t.exam !== exam)].map(one)}
+    {unread > 0 && <p class="soft">{unread === 1 ? 'One older topic cannot be shown. It may be' : `${unread} older topics cannot be shown. They may be`} from a newer version of the app, so nothing was deleted.</p>}</section>;
 }

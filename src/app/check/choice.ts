@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { canLock } from '../../check/alone.ts';
-import { isObject, quietly } from '../../results.ts';
+import { isObject, quietly } from '../../untrusted.ts';
 import { PREFIX } from '../lib/store.ts';
 
 /**

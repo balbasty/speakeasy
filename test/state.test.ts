@@ -59,6 +59,10 @@ describe('reading saved data', () => {
     for (const more of [{ score: [200, 200] }, { score: [0, 1], words: 0 }, { words: 20000 }] as Partial<Practice>[]) { const s = withs(base(1), practice('a', 5, more)); expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); }
     expect(Object.keys(of(parseState(full)).practices[0]!)).toEqual(['id', 'at', 'phase', 'about', 'secs', 'turns', 'ticked', 'missed', 'markedAt']);
   });
+  it.each([['of the check', (t: any) => { t.new = 1; }], ['of one sound', (t: any) => { t.lists[0].new = 1; }], ['of one try', (t: any) => { t.lists[0].tries[0].new = 1; }], ['of a list for other limits', (t: any) => { t.lists[0].set = 99; t.lists[0].new = 1; }]])('refuses an unknown field %s as newer, and drops one up to version 4', (_, change) => {
+    const s = JSON.parse(JSON.stringify(parseState(JSON.parse(GOLDEN[4]!)))); expect(s.tries.lists).toHaveLength(1); change(s.tries); expect(() => parseState(s)).toThrow(NewerVersionError);
+    const old = JSON.parse(GOLDEN[4]!); change(old.tries); expect(() => parseState(old)).not.toThrow();
+  });
   it('knows real dates', () => { expect(isDate('2028-02-29')).toBe(true); for (const d of ['2027-02-29', '2027-2-1', '', 'x']) expect(isDate(d)).toBe(false); });
 });
 
@@ -87,6 +91,33 @@ describe('what older versions saved', () => {
     const chosen = { ...newState(1), exam: 'ielts-life-b1', examAt: 9 }; for (const m of [mergeStates(empty, chosen), mergeStates(chosen, empty), mergeStates(now(4), chosen), mergeStates(chosen, now(4))]) expect(m.exam).toBe('ielts-life-b1');
     for (const m of [mergeStates(newState(), now(4)), mergeStates(now(4), newState())]) expect(m.exam).toBe('gese-7');
     expect(parseState({ ...new4(5), prefsAt: 7 }).exams[G7]).toMatchObject({ examDate: null, dateAt: 7 }); // a date that somebody took away
+  });
+  it('a date from before a deletion that somebody agreed to does not come back, and one that is still in use stays', () => {
+    const old = date4(parse4(JSON.parse(GOLDEN[4]!)), { examDate: '2027-09-09' }), gone = merge4(old, { ...new4(5), resetAt: old.prefsAt + 1000 }); expect(gone).toMatchObject({ settings: { examDate: '2027-09-09' }, practices: [], general: [] });
+    expect(parseState(gone)).toMatchObject({ exams: {}, exam: null }); expect(mergeStates(parseState(gone), { ...newState(), resetAt: gone.resetAt }).exams).toEqual({});
+    for (const s of [add4(gone, { ...practice('new', gone.resetAt + 5), phase: 'topic' }), { ...gone, general: old.general }, { ...gone, prefsAt: gone.resetAt }, { ...gone, prefsAt: gone.resetAt + 1 }]) expect(of(parseState(s)).examDate).toBe('2027-09-09');
+  });
+});
+
+describe('a deletion', () => {
+  const at = (s: State, dateAt: number) => put(s, { dateAt }), gone = { ...newState(1), resetAt: 100 };
+  it('leaves an exam date that was set after it on another device, and nothing else', () => {
+    const s = at(setDate(changeTopic(withs(base(1), practice('a', 200)), 'Bees', ['wax']), '2027-05-01'), 101), only = { [G7]: { practices: [], topic: { title: '', points: [], at: 0 }, examDate: '2027-05-01', dateAt: 101 } };
+    for (const m of [mergeStates(s, gone), mergeStates(gone, s)]) { expect(m.exams).toEqual(only); expect(m.resetAt).toBe(100); expect(isBlank(m)).toBe(true); }
+    for (const t of [99, 100]) expect(mergeStates(at(s, t), gone).exams).toEqual({});
+    expect(mergeStates(put(s, { examDate: null, dateAt: 101 }), gone).exams[G7]).toMatchObject({ examDate: null, dateAt: 101 }); // one that was taken away after it
+  });
+  it('comes after every date that is here, also one from a clock that is a little fast, but not one that is far ahead', () => {
+    const soon = Date.now() + 60e3, s = put(setDate(withs(base(1), practice('a', 5)), '2027-05-01'), { dateAt: soon });
+    for (const g of [erase(s), replaceWith(s, newState())]) { expect(g.resetAt).toBe(soon + 1); expect(of(mergeStates(g, s))).toMatchObject({ examDate: null, practices: [] }); } expect(erase(put(s, { dateAt: Date.now() + 3600e3 })).resetAt).toBeLessThan(Date.now() + 1000);
+  });
+  it('gives the same in any order, with dates around several deletions', () => {
+    const all = [0, 100, 200].flatMap(resetAt => [50, 100, 150, 201].map((t, i) => ({ ...at(setDate(newState(1), `2027-0${i + 1}-01`), t), resetAt })));
+    for (const a of all) for (const b of all) { expect(shared(mergeStates(a, b))).toEqual(shared(mergeStates(b, a))); for (const c of all) expect(shared(mergeStates(mergeStates(a, b), c))).toEqual(shared(mergeStates(a, mergeStates(b, c)))); }
+  });
+  it('takes the choice of an exam away once, and never one that is made later, whatever the clocks say', () => {
+    const chosen = { ...newState(1), exam: 'gese-5', examAt: Date.now() + 5000 }, a = erase(chosen); expect(a.exam).toBe(null); expect(a.examAt).toBeGreaterThan(chosen.examAt); let b = mergeStates(chosen, a); expect(b.exam).toBe(null); // the other device had a fast clock
+    b = { ...b, exam: 'gese-7', examAt: Math.max(Date.now(), b.examAt + 1) }; for (let i = 0; i < 3; i++) for (const m of [mergeStates(a, b), mergeStates(b, a), mergeStates(mergeStates(a, b), chosen)]) expect(m.exam).toBe('gese-7');
   });
 });
 

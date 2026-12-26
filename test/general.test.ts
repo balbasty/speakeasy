@@ -79,7 +79,10 @@ describe('what is saved of it', () => {
     ['more mistakes than tries', g => { g[0].missed = 9; }], ['no try', g => { g[0].times = 0; g[0].missed = 0; }], ['a day without a step', g => { g[0].step = 0; }], ['a step without a day', g => { g[0].due = 0; }], ['a day far away', g => { g[0].due = g[0].at + 30 * 86400e3; }], ['nothing', g => { g[0] = null; }],
   ];
   it.each(hostile)('is refused with %s', (_, change) => { const x = JSON.parse(JSON.stringify(s)); change(x.general, x); expect(() => parseState(x)).toThrow(StateError); expect(() => openFile(JSON.stringify({ app: 'speakeasy-progress', format: 1, state: x }))).toThrow(StateError); });
-  it('drops unknown fields', () => { const x = JSON.parse(JSON.stringify(s)); x.general[0].html = '<b>'; expect(parseState(x)).toEqual(s); });
+  it('refuses an unknown field as newer, instead of deleting it from every copy, and drops one up to version 4', () => {
+    const x = JSON.parse(JSON.stringify(s)); x.general[0].hint = 'x'; expect(() => parseState(x)).toThrow(NewerVersionError);
+    const old = JSON.parse(GOLDEN[4]!), was = parseState(old); old.general[0].hint = 'x'; expect(parseState(old)).toEqual(was);
+  });
   const part = (x: State) => x.general;
   it('merges thing by thing: the last try counts, in any order and however often', () => {
     const a = addResult(s, 'say/Thursday', true, noon(2)), b = addResult(addResult(s, 'say/Thursday', false, noon(4)), 'phrase/ask-why', true, noon(3)), c = addResult(newState(1), 'sentence/tea-not-coffee', false, noon(5));

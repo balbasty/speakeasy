@@ -99,11 +99,25 @@ function fileOf(bundle: Record<string, { type: string; fileName: string; moduleI
   return found.fileName;
 }
 
-/** Files that the app's own file imports run before it, and so before src/app/boot.ts has taken a reply from Google out of the address. None may hold what reads the address or the storage. */
+/** Words that say that a module may read the address or the storage. */
+const PRIVATE = /\b(localStorage|sessionStorage|indexedDB|cookie|location|history|navigation|referrer|documentURI|baseURI|document\.URL|performance\.getEntries\w*|PerformanceObserver)\b/;
+/** The address of one of our own files. What follows the # is not part of it. */
+const OWN_FILE = /new URL\('\.\/[\w.-]+', document\.baseURI\)/g;
+/**
+ * Whatever runs before src/app/boot.ts can still see a reply from Google in the address: the files that the app's own file imports, and what comes before
+ * it in that file. The build stops if one of these modules has a word of PRIVATE in it. This is a tripwire for mistakes, not a proof: it reads words, not
+ * what the code does, and it trusts the packages.
+ */
 function firstOf(bundle: Record<string, { type: string; fileName: string; moduleIds?: string[]; imports?: string[] }>): void {
   const app = fileOf(bundle, '/src/app/boot.ts'), before = new Set<string>(), add = (f: string) => { for (const g of bundle[f]?.imports ?? []) if (g !== app && !before.has(g)) { before.add(g); add(g); } };
   add(app);
-  for (const f of before) for (const m of bundle[f]?.moduleIds ?? []) if (/\/src\/app\/.*\.tsx?$/.test(m) && /\b(localStorage|sessionStorage|location)\b/.test(readFileSync(m, 'utf8'))) throw new Error(`${m} would run before src/app/boot.ts, in ${f}`);
+  const own = bundle[app]!.moduleIds!, first = [...[...before].flatMap(f => bundle[f]?.moduleIds ?? []), ...own.slice(0, own.findIndex(m => m.endsWith('/src/app/boot.ts')))];
+  for (const m of first) {
+    const file = m.split('?')[0]!; // the same file under another name
+    if (file.includes('/node_modules/') || file.startsWith('\0')) continue;
+    const word = PRIVATE.exec(readFileSync(file, 'utf8').replace(OWN_FILE, ''))?.[0];
+    if (word) throw new Error(`${m} would run before src/app/boot.ts, and it has the word “${word}”`);
+  }
 }
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */

@@ -7,7 +7,7 @@ import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
 import { NoExam } from './NoExam.tsx';
 
-export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam exam={null} /></>);
+export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam exam={null} /><OlderTopics exam={null} /></>);
 function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
   const { topic } = prepOf(useStore(), id), points = topic.points.length ? topic.points : [''], area = areaOf(topic.title, id), list = useRef<HTMLOListElement>(null);
   const save = (title: string, ps: string[]) => store.update(s => changeTopic(s, id, title, ps));
