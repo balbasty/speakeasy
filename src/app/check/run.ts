@@ -2,7 +2,7 @@
 import { alone, Busy, canLock } from '../../check/alone.ts';
 import { MOST_SAMPLES } from '../../check/protocol.ts';
 import { limitedIn, soundsFor } from '../../check/sounds.ts';
-import { Checker, Refused, Silent } from '../../check/start.ts';
+import { Checker, Refused, Silent, Slow } from '../../check/start.ts';
 import { quietly } from '../../results.ts';
 import { trim } from '../../audio.ts';
 import { tried, type Tried } from '../lib/tries.ts';
@@ -61,9 +61,9 @@ export async function checkRound(items: readonly Held[], signal: AbortSignal, on
       };
       try {
         return await once().catch(async e => {
-          // One quiet second try, if not a single word was reached. Not after a crash: the next one could close the page again. Not with damaged files either.
+          // One quiet second try, if not a single word was reached. Not after a crash: the next one could close the page again. Not with damaged files or a slow device either.
           checker?.end();
-          if (signal.aborted || started || choice().stops || e instanceof Refused || (reading && !(e instanceof Silent))) throw e;
+          if (signal.aborted || started || choice().stops || e instanceof Refused || e instanceof Slow || (reading && !(e instanceof Silent))) throw e;
           await new Promise(r => setTimeout(r, PAUSE));
           signal.throwIfAborted();
           reading = false;

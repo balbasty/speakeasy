@@ -140,7 +140,7 @@ only until the learner says no. Switching it on downloads the model (332 MB) fro
 - **When it does not start:** the worker gives signs while it starts. After 25 s of silence it is ended, and one quiet second try follows, with a new worker. Not after a crash, with damaged
   files, after a failed safety test, or once a word has been checked. The model never stays between two rounds: on a phone, recordings and other models need that memory.
 - **After a recording:** the sound worklet ends before its audio context is closed (`src/app/lib/recorder.ts`). Otherwise WebKit keeps a thread with a JavaScript engine for each recording until
-  the page is closed. After 20 recordings the check took more than twice as long to start, and on a busy computer it did not start at all.
+  the page is closed. After 40 recordings the check took about twice as long to start, and on a busy computer it did not start at all.
 - **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
   The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
 - **What comes back:** a word counts as practised at "Next", so nothing is lost if the check is skipped, fails or never ends. After a check, words worth another go come back the

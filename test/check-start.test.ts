@@ -30,7 +30,7 @@ describe('waiting for a worker', () => {
   const files = { parts: [], hashes: [], vocab: { s: 1 }, wasm: new Uint8Array(1), pieces: true }, open = async () => (await settled(Checker.open()))[0].checker!;
   it('goes on while it gives signs, and not after the whole limit', async () => {
     act = (_, _m, say) => { for (let i = 1; i <= 6; i++) setTimeout(() => say(start), i * 800); setTimeout(() => say({ type: 'ready', heapMB: 1 }), 5500); }; const [, ms] = await settled((await open()).load({ ...files, wasm: new Uint8Array(1) }, () => {}, 1000, 9000)); expect(ms).toBeGreaterThan(5000);
-    act = (_, _m, say) => { for (let i = 1; i < 99; i++) setTimeout(() => say(start), i * 800); }; const c = await open(), from = Date.now(); await expect(settled(c.load({ ...files, wasm: new Uint8Array(1) }, () => {}, 1000, 9000))).rejects.toThrow(Silent); expect(Date.now() - from).toBeLessThan(9300); expect(made.at(-1)!.ended).toBe(true);
+    act = (_, _m, say) => { for (let i = 1; i < 99; i++) setTimeout(() => say(start), i * 800); }; const c = await open(), from = Date.now(); await expect(settled(c.load({ ...files, wasm: new Uint8Array(1) }, () => {}, 1000, 9000))).rejects.toThrow('It took too long.'); expect(Date.now() - from).toBeLessThan(9300); expect(made.at(-1)!.ended).toBe(true);
   });
   it('ends one that gives no sign', async () => { act = () => {}; const c = await open(), from = Date.now(); await expect(settled(c.load({ ...files, wasm: new Uint8Array(1) }, () => {}, 1000, 9000))).rejects.toThrow(Silent); expect(Date.now() - from).toBeLessThan(1300); expect(made.at(-1)!.ended).toBe(true); });
 });
@@ -45,6 +45,9 @@ describe('a start that fails', () => {
     made = []; act = (_, m, say) => { if (m.type === 'load' || !words++) good(m, say); }; expect((await run())[0].is).toBe('failed'); expect(made).toHaveLength(1);
   });
   it('is given up after the second time, within a minute', async () => { act = () => {}; const [o, ms] = await run(); expect(o.is).toBe('failed'); expect(made).toHaveLength(2); expect(made.every(w => w.ended)).toBe(true); expect(ms).toBeLessThan(60e3); expect(store.has(BUSY)).toBe(false); });
+  it('is not tried again when it was only slow, so nobody waits longer than two minutes', async () => {
+    act = (_, _m, say) => { for (let i = 1; i < 60; i++) setTimeout(() => say(start), i * 10_000); }; const [o, ms] = await run(); expect(o.is).toBe('failed'); expect(made).toHaveLength(1); expect(ms).toBeLessThan(125e3);
+  });
   it('is not tried again after a crash, with damaged files, after a failed safety test or after nonsense', async () => {
     act = () => {}; store.set(BUSY, '1'); expect((await run())[0].is).toBe('failed'); expect(made).toHaveLength(1); expect(JSON.parse(store.get(CHOICE)!).stops).toBe(1);
     store.set(CHOICE, '{"on":true,"got":true}'); made = []; act = (_, _m, say) => { say(start); say({ type: 'ready', heapMB: 'much' }); }; expect((await run())[0].is).toBe('failed'); expect(made).toHaveLength(1);

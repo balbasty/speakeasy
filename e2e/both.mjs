@@ -48,10 +48,10 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
       text: () => js('document.querySelector("main").innerText'),
       hide: () => js(`(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); })()`),
       show: () => js(`(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); })()`),
-      /** The microphone gives our own clip of the phrase on the screen, and `window.spoken` says when it is over. */
+      /** The microphone gives our own clip of the phrase on the screen, as soon as the page says that it records. On a busy computer that takes a while. Then `window.spoken` says when it is over. */
       pretend: () => js(`(() => { const Real = window.AudioContext; window.mics = []; MediaDevices.prototype.getUserMedia = async () => {
         const word = ${clip}, a = new Real(), to = a.createMediaStreamDestination(), s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await (await fetch('./audio/general/again/emma/' + word + '.mp3')).arrayBuffer());
-        s.connect(to); s.start(a.currentTime + .3); window.spoken = false; s.onended = () => { window.spoken = true; setTimeout(() => a.close(), 3000); }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
+        s.connect(to); window.spoken = false; const go = setInterval(() => { if (/We are recording|Speak now/.test(document.body.innerText) || a.currentTime > 10) { clearInterval(go); s.start(a.currentTime + .3); } }, 50); s.onended = () => { window.spoken = true; setTimeout(() => a.close(), 3000); }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
     };
     return Object.assign(p, more(p));
   }
@@ -69,11 +69,11 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
       if (!known || again) { failures++; return console.error(`FAILED ${name}`); }
     }
   }
-  /** Saves what the main thread of each page is doing. True only if one of them hangs in GStreamer. */
+  /** Saves what the threads of each page are doing. The main thread decides. True only if one of them hangs in GStreamer. */
   function inGStreamer() {
     const pages = driver ? family(driver.pid).filter(([, { command }]) => command.includes('WebKitWebProcess')) : [], folder = mkdtempSync(join(tmpdir(), 'stalled-'));
     return pages.map(([pid]) => {
-      const { stdout } = spawnSync('gdb', ['-batch', '-iex', 'set debuginfod enabled off', '-p', String(pid), '-ex', 'thread 1', '-ex', 'bt'], { encoding: 'utf8', timeout: 180e3 }), stack = stdout?.slice(stdout.lastIndexOf('[Switching to thread 1')) ?? '', file = join(folder, `${pid}.txt`);
+      const { stdout } = spawnSync('gdb', ['-batch', '-iex', 'set debuginfod enabled off', '-p', String(pid), '-ex', 'thread 1', '-ex', 'bt', '-ex', 'echo ---all---\\n', '-ex', 'thread apply all bt'], { encoding: 'utf8', timeout: 180e3 }), main = stdout?.split('---all---')[0] ?? '', stack = main.slice(main.lastIndexOf('[Switching to thread 1')), file = join(folder, `${pid}.txt`);
       writeFileSync(file, stdout || 'gdb gave nothing. Is it installed?'); console.error(`   the stack: ${file}`); return /^#\d+ .*\bgst_/m.test(stack);
     }).includes(true);
   }

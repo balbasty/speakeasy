@@ -46,7 +46,7 @@ export class Checker {
   private wait<T extends FromWorker['type']>(type: T, limit: number, most = limit) {
     return new Promise<Extract<FromWorker, { type: T }>>((resolve, reject) => {
       if (this.dead) return reject(this.dead);
-      const end = performance.now() + most, clock = () => setTimeout(() => this.end(new Silent()), Math.min(limit, end - performance.now()));
+      const end = performance.now() + most, clock = () => { const left = end - performance.now(); return setTimeout(() => this.end(left < limit ? new Slow() : new Silent()), Math.min(limit, left)); };
       this.waiting = { reject, clock: clock(), alive() { clearTimeout(this.clock); this.clock = clock(); }, resolve: m => { if (m.type === type) resolve(m as Extract<FromWorker, { type: T }>); else { const e = new Refused(); this.end(e); reject(e); } } };
     });
   }
@@ -71,6 +71,8 @@ export class Checker {
     if (this.waiting) { clearTimeout(this.waiting.clock); this.waiting.reject(why); this.waiting = null; }
   }
 }
+/** It gave signs, but it did not get ready in the time that it had. A second one would be as slow. */
+export class Slow extends Error { constructor() { super('It took too long.'); } }
 /** It said nothing for too long. */
 export class Silent extends Error { constructor() { super('It did not answer in time.'); } }
 /** The worker said something that is not allowed. */
