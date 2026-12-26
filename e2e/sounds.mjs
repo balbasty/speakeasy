@@ -52,6 +52,19 @@ try {
     await p.start(); await p.says('Check my sounds'); await p.says('Download ('); await p.shot('settings-before', '.sounds'); assert.match(await p.text(), /It needs 3\d\d MB on this device\. Use Wi-Fi\./);
     await p.pretend(); await p.round('h', 2); await p.gone('Your words'); assert.deepEqual([parts(), engines()], [[], []]); assert.ok(!(await p.js('caches.keys()')).includes(CACHE)); assert.equal(await p.choice(), null); assert.deepEqual(await p.tries(), []);
   });
+  // The version before this one was live with the check left out, and learners said themselves how a word went.
+  for (const [exam, name] of [['gese-7', 'GESE Grade 7'], ['gese-5', 'GESE Grade 5']]) await step(`progress from before the check stays as it was, and nobody rates themselves, with ${name}`, async p => {
+    const at = Date.now() - 3 * 864e5, m = (id, step) => ({ id, at, times: 2, missed: step ? 1 : 0, step, due: step ? at + 864e5 : 0 });
+    const old = { v: 5, createdAt: at, updatedAt: at, backupAt: null, resetAt: 0, exam, examAt: at, exams: { [exam]: { practices: [{ id: 'a', at, phase: 'conversation', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 }], topic: { title: 'Bees', points: ['Hives'], at }, examDate: '2099-01-01', dateAt: at } }, settings: { theme: 'system', text: 'normal', opening: 'off' }, general: [m('say/house', 1), m('say/think', 0)], tries: { forgotAt: 0, lists: [{ id: 'long-ee', set: 1, tries: [{ word: 'green', at, margin: 1, clear: true }] }] } };
+    const saved = () => p.js("JSON.parse(localStorage.getItem('speakeasy:state'))"), rated = /Not yet|Close enough|You decide|sound like the example|Did you have/;
+    await p.start(); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(old))})`); await p.js('setTimeout(() => location.reload(), 50)'); await wait(1500); await p.says('Check my sounds');
+    for (const [hash, text] of [['#/', name], ['#/practise', 'Practise'], ['#/practise/review', 'what you bring back yourself'], ['#/progress', 'Progress'], ['#/privacy', 'If you switch on “Check my sounds”'], ['#/practise/sounds/th-s', 'Experimental'], ['#/settings', 'Forget my sounds']]) { await p.at(hash); await p.says(text); assert.doesNotMatch(await p.text(), rated, hash); }
+    assert.deepEqual(await saved(), old, 'only looking changes nothing');
+    await p.pretend(); await p.at('#/practise/sounds/h'); await p.tap('Say the words');
+    for (let n = 1; n <= 8; n++) { await p.says(`${n} of 10`); if (n === 8) { await p.js('window.spoken = false'); await p.tap('Record'); await p.until('the end of the clip', 'window.spoken === true', 20e3); await wait(250); await p.tap('Stop'); } else { await p.tap('Without recording'); await p.tap('I have said it'); } await p.says('or see it again tomorrow'); assert.doesNotMatch(await p.text(), rated); await p.tap('Next'); }
+    await p.js("document.querySelector('[aria-label=Leave], [title=Leave]').click()"); await p.at('#/practise/phrases/suggesting'); await p.tap('Start'); await p.tap('Without recording'); await p.tap('I have said it'); await p.says('Some good ways'); assert.doesNotMatch(await p.text(), rated);
+    const now = await saved(); assert.deepEqual({ ...now, updatedAt: 0, general: [] }, { ...old, updatedAt: 0, general: [] }); assert.ok(now.general.some(x => x.id === 'say/think')); assert.deepEqual([parts(), engines()], [[], []]);
+  });
   await step('a site without the model does not offer it', async p => {
     site.answer = (path, req, res, headers) => path === '/models/status.json' && (res.writeHead(200, { ...headers, 'content-type': 'application/json' }).end('{"available":["e5-small"],"missing":{"ipa":"x"}}'), true);
     await p.start(); await wait(1500); await p.gone('Let the app'); assert.equal(await p.js("document.querySelector('.sounds') === null && !!document.querySelector('.data')"), true); assert.ok(asked.includes('/models/status.json'));

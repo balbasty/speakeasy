@@ -44,6 +44,12 @@ Here the data was split first: some voices, and half of the British words, were 
 - f and v in place of th are not counted as mistakes on purpose: the model often writes them for a good British th.
 - "Month", "health", "north", "something" and "clothes" are not checked, because the model often mishears them.
 
+## Louder recordings
+
+The app brings each recording to the loudness of the examiner before the check hears it. That changes nothing that matters: 1,134 recordings (synthetic voices, and British people saying single words)
+were checked with and without it, at -20 dB and made faint, at -40 dB, with a quiet room behind them. Of the sounds that are not experimental, no good word was named that was not named without it, and
+as many mistakes were found (65 and 65 of 85, and 67 against 66 when faint). The typical margin moved by 0.13 or less. Handling noise and real phones were not measured.
+
 ## What it does not hear
 
 - "E" or "ar" for the vowel of "work", "u" as in cup for the vowel of "good", and "e" for short i. It writes the first of these for good British speech too.

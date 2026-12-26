@@ -19,4 +19,4 @@ declare const __SOUND_CHECK__: boolean | undefined;
  * themselves how a word went. What it noted before is still read, joined and synced. The trial pages have their own.
  * One build can differ: SOUND_CHECK=on or SOUND_CHECK=off before the command. The tests of a build find out by themselves.
  */
-export const SOUND_CHECK: boolean = (typeof __SOUND_CHECK__ === 'boolean' ? __SOUND_CHECK__ : undefined) ?? false;
+export const SOUND_CHECK: boolean = (typeof __SOUND_CHECK__ === 'boolean' ? __SOUND_CHECK__ : undefined) ?? true;

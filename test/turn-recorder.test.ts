@@ -3,20 +3,20 @@ import { readFileSync } from 'node:fs';
 import { recordTurn } from '../src/app/lib/recorder.ts';
 
 /** What happened, in order. The processor is the real one, on the other side of a made-up port. */
-let events: string[], ends: boolean, context: EventTarget & { state: string }, track: EventTarget & { stop(): void }, feed: (level: number) => void;
+let events: string[], ends: boolean, context: EventTarget & { state: string }, track: EventTarget & { stop(): void }, feed: (level: number) => void, level: number, fail: string;
 type Port = { onmessage: ((e: { data: unknown }) => void) | null; postMessage(x: unknown): void; close(): void };
 const real = (port: Port) => { let made!: new () => { process(x: Float32Array[][]): boolean }; new Function('AudioWorkletProcessor', 'registerProcessor', readFileSync(new URL('../public/turn-recorder.js', import.meta.url), 'utf8'))(class { port = port; }, (_: string, c: typeof made) => { made = c; }); return new made(); };
 const audioNode = (name: string) => ({ connect() {}, disconnect() { events.push(`${name} apart`); } });
 
 beforeEach(() => {
-  vi.useFakeTimers(); events = []; ends = true;
-  context = Object.assign(new EventTarget(), { state: 'running', sampleRate: 48000, destination: {}, resume: async () => {}, audioWorklet: { addModule: async () => {} }, createMediaStreamSource: () => audioNode('microphone'), close: async () => { events.push('closed'); context.state = 'closed'; } });
+  vi.useFakeTimers(); events = []; ends = true; level = 0.2; fail = '';
+  context = Object.assign(new EventTarget(), { state: 'running', sampleRate: 48000, destination: {}, resume: async () => {}, audioWorklet: { addModule: async () => { if (fail === 'module') throw new Error('x'); } }, createMediaStreamSource: () => { if (fail === 'source') throw new Error('x'); return audioNode('microphone'); }, close: async () => { events.push('closed'); context.state = 'closed'; } });
   track = Object.assign(new EventTarget(), { stop: () => { events.push('microphone off'); } });
   vi.stubGlobal('AudioContext', function () { return context; }); vi.stubGlobal('navigator', { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [track] }) } });
   vi.stubGlobal('document', Object.assign(new EventTarget(), { hidden: false, baseURI: 'http://localhost/' })); const page = new EventTarget(); vi.stubGlobal('addEventListener', page.addEventListener.bind(page));
   vi.stubGlobal('AudioWorkletNode', class {
     port: Port = { onmessage: null, postMessage: x => { setTimeout(() => there.onmessage?.({ data: x }), 1); }, close: () => { events.push('port closed'); } }; connect() {} disconnect() { events.push('processor apart'); }
-    constructor() { const p = real(there = { onmessage: null, postMessage: x => { setTimeout(() => this.port.onmessage?.({ data: x }), 1); }, close() {} }); let on = true; feed = level => { if (on && context.state === 'running') on = p.process([[new Float32Array(128).fill(level)]]); if (!on && !events.includes('processor ended')) events.push('processor ended'); }; const go = setInterval(() => { if (ends) feed(0.2); if (!on) clearInterval(go); }, 3); }
+    constructor() { if (fail === 'node') throw new Error('x'); const p = real(there = { onmessage: null, postMessage: x => { setTimeout(() => this.port.onmessage?.({ data: x }), 1); }, close() {} }); let on = true; feed = level => { if (on && context.state === 'running') on = p.process([[new Float32Array(128).fill(level)]]); if (!on && !events.includes('processor ended')) events.push('processor ended'); }; const go = setInterval(() => { if (ends) feed(level); if (!on) clearInterval(go); }, 3); }
   });
 });
 let there: Port;
@@ -29,6 +29,18 @@ describe('the end of a recording', () => {
   });
   it('switches the microphone off at once and closes in any case when the page is left', async () => {
     ends = false; const leave = new AbortController(), r = (await recordTurn(5, leave.signal, () => {}))!; leave.abort(); expect(events).toContain('microphone off'); expect(await r.done).toBeNull(); expect(events).not.toContain('closed'); await vi.advanceTimersByTimeAsync(400); expect(events.at(-1)).toBe('closed'); expect(events.filter(e => e === 'closed')).toHaveLength(1);
+  });
+  // The loudness step comes after the end and uses no audio context. Whatever it finds, everything has been let go.
+  it.each<[string, () => void, (r: { stop(): void }, leave: AbortController) => void, object | null]>([
+    ['stop', () => {}, r => r.stop(), { silent: false }], ['silence', () => { level = 0; }, r => r.stop(), { silent: true }], ['a very faint sound that is no speech', () => { level = 0.0005; }, r => r.stop(), { silent: true }],
+    ['the limit', () => {}, () => {}, { cut: 'limit' }], ['leaving', () => {}, (_, leave) => leave.abort(), null], ['a page that is hidden', () => {}, () => { (document as unknown as { hidden: boolean }).hidden = true; document.dispatchEvent(new Event('visibilitychange')); }, { cut: 'hidden' }],
+    ['a microphone that is unplugged', () => {}, () => track.dispatchEvent(new Event('ended')), { cut: 'mic' }], ['a phone call', () => {}, () => { context.state = 'suspended'; context.dispatchEvent(new Event('statechange')); }, { cut: 'mic' }],
+  ])('lets go of everything after %s', async (_, before, act, want) => {
+    before(); const leave = new AbortController(), r = (await recordTurn(1, leave.signal, () => {}))!; await vi.advanceTimersByTimeAsync(300); act(r, leave); await vi.advanceTimersByTimeAsync(2500); const take = await r.done;
+    if (want) expect(take).toMatchObject(want); else expect(take).toBeNull(); for (const e of ['microphone off', 'port closed', 'processor apart', 'closed']) expect(events.filter(x => x === e), e).toHaveLength(1); expect(events.at(-1)).toBe('closed'); expect(vi.getTimerCount()).toBeLessThanOrEqual(1);
+  });
+  it.each(['module', 'node', 'source'])('lets go of everything when it cannot start: %s', async what => {
+    fail = what; await expect(recordTurn(1, new AbortController().signal, () => {})).rejects.toThrow('x'); await vi.advanceTimersByTimeAsync(500); expect(events).toContain('microphone off'); expect(events.at(-1)).toBe('closed'); expect(events.filter(x => x === 'closed')).toHaveLength(1); if (what === 'source') expect(events).toContain('port closed');
   });
   it('leaves no listener that holds on to the context', async () => {
     const held = [track, context, document].map(x => { const on = new Set<unknown>(), add = x.addEventListener.bind(x); x.addEventListener = ((t: string, fn: EventListener, o?: AddEventListenerOptions) => { on.add(fn); o?.signal?.addEventListener('abort', () => on.delete(fn)); add(t, fn, o); }) as typeof x.addEventListener; const drop = x.removeEventListener.bind(x); x.removeEventListener = ((t: string, fn: EventListener) => { on.delete(fn); drop(t, fn); }) as typeof x.removeEventListener; return on; });
