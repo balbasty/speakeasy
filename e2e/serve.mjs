@@ -10,8 +10,10 @@ import { headersFor } from '../scripts/headers.ts';
 export const root = fileURLToPath(new URL('..', import.meta.url));
 /** What a saved state holds for Grade 7. */
 export const g7 = s => s?.exams['gese-7'] ?? { practices: [], topic: { title: '', points: [], at: 0 }, examDate: null, dateAt: 0 };
-/** A state in which nothing has been done yet, with an exam chosen, or none. Written before the page loads, unless something is saved. */
-export const prepare = (context, exam) => context.addInitScript(([key, s]) => { try { if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(s)); } catch { /* a page without storage */ } }, ['speakeasy:state', { v: 5, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, exam, examAt: 1, exams: {}, settings: { palette: 'a', theme: 'system', text: 'normal', opening: 'short' }, general: [], tries: { forgotAt: 0, lists: [] } }]);
+/** A state in which nothing has been done yet, with an exam chosen. */
+export const blank = exam => ({ v: 5, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, exam, examAt: 1, exams: {}, settings: { palette: 'a', theme: 'system', text: 'normal', opening: 'short' }, general: [], tries: { forgotAt: 0, lists: [] } });
+/** Written before a page loads, unless something is saved. */
+export const prepare = (context, exam) => context.addInitScript(([key, s]) => { try { if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(s)); } catch { /* a page without storage */ } }, ['speakeasy:state', blank(exam)]);
 export const option = name => { const at = process.argv.indexOf(name); return at < 0 ? null : process.argv[at + 1]; };
 function playwright() {
   for (const load of [() => createRequire(join(root, 'x.js'))('playwright'), () => createRequire(join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'x.js'))('playwright')]) try { return load(); } catch { /* try the next place */ }

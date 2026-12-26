@@ -153,7 +153,6 @@ for (const [size, width, height] of SIZES) {
   await b.press('Use this one'); assert.equal(g7(await b.state()).topic.title, 'Trains'); await b.see('Bicycles'); await b.press('Delete it'); await b.page.locator('.older').waitFor({ state: 'detached' });
 
   // An ended sign-in: nothing is lost, one tap signs in again and goes back to the same page.
-  await b.go('settings'); await b.sync(); // nothing is left there that would sync by itself in the meantime
   google.tokens.clear(); await a.go('settings'); await a.press('Sync now'); await a.see(/permission has ended/); await a.look('ended'); const asked = google.asked.length;
   await a.go('home'); await a.see('Open Settings'); await a.look('strip'); assert.equal(google.asked.length, asked, 'no visit to Google without a tap');
   await a.page.reload(); await a.page.locator('.syncline').getByRole('button').click(); await a.synced(); assert.equal(new URL(a.page.url()).hash, '#/home'); assert.equal(google.asked.at(-1).login_hint, 'ada@example.org');
@@ -161,7 +160,9 @@ for (const [size, width, height] of SIZES) {
   await a.context.setOffline(true); await a.page.reload(); await a.press('Sync now'); await a.see(/could not reach Google Drive/); await a.context.setOffline(false); await a.press('Sync now'); await a.synced();
 
   // The numbers of the sound check go along, and “Forget my sounds” takes them out of Drive and off the other device, without a question.
-  await b.press('Sync now'); await b.see(/permission has ended/); await b.press('Sync now'); await b.see(/signed in for about an hour/);
+  { const visits = google.asked.length; await b.go('settings'); await b.press('Sync now'); // the app may have found out by itself just before: then this tap already goes to Google
+    await b.see(/permission has ended|signed in for about an hour/); if (google.asked.length === visits) await b.press('Sync now');
+    await b.see(/signed in for about an hour/); assert.equal(google.asked.length, visits + 1, 'one visit to Google'); }
   for (let n = -1; n !== google.calls.length;) { n = google.calls.length; await a.page.waitForTimeout(1000); } // both are back from Google, and those syncs are over
   { const [id, good] = [...google.files][0], x = JSON.parse(good), heard = (d, n) => d.page.waitForFunction(([k, n]) => JSON.parse(localStorage.getItem(k)).tries.lists.length === n, [KEY, n]); x.state.tries.lists = [{ id: 'long-ee', set: 1, tries: [{ word: 'green', at: Date.now() - 5000, margin: 1, clear: true }] }]; google.files.set(id, JSON.stringify(x));
     for (const d of [a, b]) { await d.go('settings'); await d.sync(); await heard(d, 1); }
