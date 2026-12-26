@@ -62,7 +62,7 @@ describe('the phrases', () => {
   });
 });
 
-const VOCAB = { s: 5, 'eɪ': 7 }, ANSWER = { type: 'answer', heard: 0, margin: 1.5, fit: -1, symbols: 's eɪ', heapMB: 375 };
+const VOCAB = { s: 5, 'eɪ': 7 }, ANSWER = { type: 'answer', heard: 0, margin: 1.5, fit: -1, symbols: 's eɪ', heapMB: 375, way: 3 };
 describe('what the worker says', () => {
   it('is copied out, without anything that was not asked for', () => {
     expect(readMessage({ ...ANSWER, html: '<b>' }, VOCAB)).toEqual(ANSWER); expect(readMessage({ type: 'error', message: '<img src=x>\n\u0000bad' }, VOCAB)).toEqual({ type: 'error', message: 'img src=x bad' });

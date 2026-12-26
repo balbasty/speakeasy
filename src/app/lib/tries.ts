@@ -1,4 +1,4 @@
-import { CHECKED, soundIn } from '../../check/sounds.ts';
+import { TRUSTED, trustedIn } from '../../check/sounds.ts';
 import { MARGIN } from '../../check/protocol.ts';
 
 /**
@@ -22,7 +22,7 @@ const together = (tries: readonly Tried[], forgotAt: number): Tried[] => tries.f
 /** Takes a maximum and unions, so the order in which copies meet never matters. A list that was measured with other limits is left out. */
 export function joinTries(a: Tries, b: Tries): Tries {
   const forgotAt = Math.max(a.forgotAt, b.forgotAt);
-  return { forgotAt, lists: CHECKED.flatMap(({ id, set }) => { const tries = together([...a.lists, ...b.lists].flatMap(l => (l.id === id && l.set === set ? l.tries : [])), forgotAt); return tries.length ? [{ id, set, tries }] : []; }) };
+  return { forgotAt, lists: TRUSTED.flatMap(({ id, set }) => { const tries = together([...a.lists, ...b.lists].flatMap(l => (l.id === id && l.set === set ? l.tries : [])), forgotAt); return tries.length ? [{ id, set, tries }] : []; }) };
 }
 export const triesOf = (t: Tries, id: string): Tried[] => t.lists.find(l => l.id === id)?.tries ?? [];
 /** `at` and the margin as they are stored: a margin has two places after the point, so that a file stays small. */
@@ -30,7 +30,7 @@ export const tried = (word: string, at: number, margin: number, clear: boolean):
 /** Notes down new tries. Those that an earlier, wrong clock dated far ahead go, because they would hold the list for ever. */
 export function addTries(old: Tries, more: readonly Tried[], latest: number): Tries {
   const now: Tries = { forgotAt: old.forgotAt, lists: old.lists.map(l => ({ ...l, tries: l.tries.filter(t => t.at <= latest) })) };
-  return joinTries(now, { forgotAt: 0, lists: CHECKED.map(({ id, set }) => ({ id, set, tries: more.filter(t => soundIn(t.word)?.id === id) })) });
+  return joinTries(now, { forgotAt: 0, lists: TRUSTED.map(({ id, set }) => ({ id, set, tries: more.filter(t => trustedIn(t.word)?.id === id) })) });
 }
 /** Drops what is dated after `now`. */
 export const triesUpTo = (t: Tries, now: number): Tries => ({ ...t, lists: t.lists.map(l => ({ ...l, tries: l.tries.filter(x => x.at <= now) })).filter(l => l.tries.length) });

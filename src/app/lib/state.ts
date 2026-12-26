@@ -1,6 +1,6 @@
 import { KINDS, LAST, LONGEST_WAIT, STEPS, after, type Memory } from '../general/schedule.ts';
 import { MARGIN } from '../../check/protocol.ts';
-import { CHECKED, soundIn } from '../../check/sounds.ts';
+import { TRUSTED, trustedIn } from '../../check/sounds.ts';
 import { MOST_TRIES, addTries, joinTries, noTries, triesUpTo, type Tried, type Tries, type TriedList } from './tries.ts';
 import { PHASES, type Phase } from './types.ts';
 
@@ -65,10 +65,10 @@ function readMemory(x: unknown, i: number): Memory {
 function readTries(x: unknown): Tries {
   const o = obj(x, 'tries'), forgotAt = num(o.forgotAt, 'tries.forgotAt', 0, MARK_MAX), seen: string[] = [];
   const lists = arr(o.lists, 'tries.lists', 100).flatMap((y): TriedList[] => {
-    const l = obj(y, 'tries.lists'), id = match(l.id, 'tries.id', ID), set = int(l.set, 'tries.set', 1e6), known = CHECKED.find(s => s.id === id);
+    const l = obj(y, 'tries.lists'), id = match(l.id, 'tries.id', ID), set = int(l.set, 'tries.set', 1e6), known = TRUSTED.find(s => s.id === id);
     seen.push(id);
     if (known?.set !== set) return [];
-    return [{ id, set, tries: arr(l.tries, `tries.${id}`, MOST_TRIES).map(readTried).filter(t => soundIn(t.word) === known) }];
+    return [{ id, set, tries: arr(l.tries, `tries.${id}`, MOST_TRIES).map(readTried).filter(t => trustedIn(t.word) === known) }];
   });
   unique(seen, 'tries.lists');
   return joinTries({ forgotAt, lists }, noTries()); // in the usual order
@@ -187,6 +187,9 @@ export const addPractice = (s: State, p: Practice): State => ({ ...s, practices:
 export const addResult = (s: State, id: string, good: boolean, now = Date.now()): State => ({ ...s, general: joinGeneral(s.general.filter(m => m.id !== id), [after(s.general.find(m => m.id === id), id, good, now)]) });
 /** Notes down what the check heard in one round. */
 export const addTried = (s: State, more: readonly Tried[], now = Date.now()): State => ({ ...s, tries: addTries(s.tries, more, now + AHEAD) });
+/** Notes down one round of the check: the numbers, and what comes back. A word that was not heard well stays as it was. */
+export const addChecked = (s: State, more: readonly { tried: Tried; id: string; again: boolean }[], now = Date.now()): State =>
+  more.reduce((to, { tried, id, again }) => (tried.clear ? addResult(to, id, !again, now) : to), addTried(s, more.map(m => m.tried), now));
 /** Forgets what the check heard, and keeps the date, so that an old copy cannot bring it back. */
 export const forgetTries = (s: State): State => ({ ...s, tries: { forgotAt: Math.max(later(s.tries.forgotAt), ...s.tries.lists.flatMap(l => l.tries.map(t => t.at))), lists: [] } });
 /** Notes down the checklist of one practice. */

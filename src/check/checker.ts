@@ -51,9 +51,9 @@ async function run(samples: Float32Array, sounds: Spoken) {
   for (const x of audio) spread += (x - mean) ** 2 / audio.length;
   const input = new ort.Tensor('float32', audio.map(x => (x - mean) / Math.sqrt(spread + 1e-7)), [1, audio.length]);
   const output = (await session.run({ [session.inputNames[0]!]: input }))[session.outputNames[0]!]!;
-  const { heard, text, margin, fit } = chooseBySound(logSoftmax(output.data as Float32Array, output.dims[1]!, output.dims[2]!), [{ text: '', sounds: sounds[0] }, { text: '', sounds: sounds[1] }], vocab, 0, sounds[2]);
+  const { heard, text, margin, fit, way } = chooseBySound(logSoftmax(output.data as Float32Array, output.dims[1]!, output.dims[2]!), [{ text: '', sounds: sounds[0] }, { text: '', sounds: sounds[1] }], vocab, 0, sounds[2]);
   output.dispose();
-  say({ type: 'answer', heard, margin, fit, symbols: text, heapMB: heapMB() });
+  say({ type: 'answer', heard, margin, fit, symbols: text, heapMB: heapMB(), way: sounds[margin >= 0 ? 0 : 1].indexOf(way) });
 }
 
 onmessage = async ({ data }: MessageEvent<ToWorker>) => {

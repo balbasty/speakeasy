@@ -11,5 +11,9 @@ export const checkedWords = (s: Checked): string[] => Object.keys(s.words).filte
 const BY_WORD = new Map(CHECKED.flatMap(s => checkedWords(s).map(w => [w, s] as const)));
 /** The sound that is checked in a word, if there is one. */
 export const soundIn = (word: string): Checked | undefined => BY_WORD.get(word);
+/** The sounds that the app checks: those whose mistakes can be named with few false alarms. */
+export type Trusted = Checked & { strong: number };
+export const TRUSTED = CHECKED.filter((s): s is Trusted => s.strong !== null);
+export const trustedIn = (word: string): Trusted | undefined => TRUSTED.find(s => s === soundIn(word));
 /** The phrase said right, with each likely mistake, and in ways that say nothing about it, as the model may write them. */
 export const soundsFor = (word: string): Spoken => { const s = soundIn(word); if (!s) throw new Error(`“${word}” is not checked`); const { right, wrong, neither } = phraseWays(s, word); return [right, wrong, neither]; };

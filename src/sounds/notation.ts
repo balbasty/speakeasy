@@ -53,7 +53,7 @@ export function waysOf(spelling: string, right: string, wrong: string, written =
   return [put(a), put(b)];
 }
 /** Puts sounds in the marked place of a word. */
-function placed(spelling: string, right: string, written = false) {
+export function placed(spelling: string, right: string, written = false) {
   const parts = spelling.split(' ').filter(Boolean);
   const near = (p: string) => (written ? [strip(p)] : usual(strip(p)));
   // With no right sound, the mark is on the sound before which the wrong one is added.

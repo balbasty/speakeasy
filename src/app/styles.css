@@ -381,9 +381,9 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .drill blockquote { margin: .25rem auto 1.5rem; font-size: 1.3rem; line-height: 1.4; max-width: 30rem; } .drill .now { font-weight: 600; } .drill .ask { font-weight: 600; margin-top: 1.4rem; }
 .drill .btn[data-now=true] { border-color: var(--main); box-shadow: 0 0 0 2px var(--main); }
 .marked b { font-weight: 700; text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } .key b { text-decoration: underline; text-underline-offset: .28em; text-decoration-thickness: 1.5px; } :is(.marked, .key) b.main { text-decoration-thickness: 5px; text-decoration-color: var(--mark); color: inherit; } .marked { line-height: 1.8; } .marked .pause { font-style: normal; color: var(--soft); }
-.ways li, .again li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; padding: .7rem 0; border-top: 1.5px solid var(--line); text-align: left; } .ways p { flex: 1 1 12rem; min-width: 0; margin: 0; } .again span { flex: 1 1 8rem; }
+.ways li, .again li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .75rem; padding: .7rem 0; border-top: 1.5px solid var(--line); text-align: left; } .ways p { flex: 1 1 12rem; min-width: 0; margin: 0; } .again span { flex: 1 1 8rem; } .after .again span { flex-basis: 14rem; }
 .level { display: inline-block; padding: 0 .4rem; border: 1.5px solid var(--edge); border-radius: 4px; font-size: .85rem; font-weight: 600; color: var(--soft); }
-.session-actions .even { flex: 1 1 0; } .session-actions p { margin: .6rem auto; }
+.session-actions p { margin: .6rem auto; }
 .general tbody th { padding-left: 0; }
 @media (max-height: 30rem) { .session .drill { margin-top: .25rem; } .drill h1.word { font-size: 2.2rem; } .drill .pair .btn { min-height: 4.5rem; } .drill blockquote { margin-bottom: .75rem; } }
 /* Without speaking */

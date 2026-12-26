@@ -104,29 +104,47 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
 - **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
 - **Review:** see below. It can leave out what must be spoken.
 
-**The learner is the judge.** What comes back depends only on the learner's own answers, never on the check below.
+**Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
+With the check below switched on, words that it can judge have only "Next", and the check decides after the round.
 
-**The check of sounds** is optional and off until it is switched on in Settings, which downloads the model (about 330 MB) from our own site.
-After a round of "Say the words", it listens to what was said in "Say … again." and says at most one sentence. The code that the trial page
-also uses is in `src/check/`, and the rest in `src/app/check/`.
+**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, or at the end of a round. The last two offer it
+only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
 
+- **The round:** in a topic that can be checked, "Say the words" then has only phrases ("Say … again.") that can be checked. Other topics say that they cannot be checked.
 - **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
   One check runs at a time, over all tabs, because of the memory.
-- **What it says:** "Long ee, as in green: this sound may need practice.", "We are not sure.", or that it has nothing to tell. It never says that a word was right or
-  wrong, gives no number, and needs at least three clear tries with two different words. A recording that fits neither side says nothing.
-- **How it decides:** the model says how much better the word fits when said right than with a likely mistake. `src/sounds/difficulty.ts` weighs
-  the last tries at a sound with how often the model is wrong about it (`phrase` in `src/sounds/words.json`).
+- **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
+  The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
+- **What comes back:** words worth another go come back the next day. Where nothing stood out, they move on. Words that were not heard well, or not checked, stay as they were.
+- **When a word is named:** only below a strict limit, `strong` in `src/sounds/words.json`, chosen so that fewer than 5 in 100 good words land there. A sound without such a limit is not checked in the app.
+- **What it says about a sound:** at most one sentence in a round, "Long ee, as in green: this sound may need practice." It needs at least five clear tries with three words.
+  `src/sounds/difficulty.ts` weighs the last tries with how often the model is wrong (`phrase` in `src/sounds/words.json`). It is never said about short i (`CAREFUL` in `src/app/check/say.ts`).
 - **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
-- **When it goes wrong:** missing files are never downloaded again by themselves. A mark (`speakeasy:check:busy`) shows that the page died during
+- **When it goes wrong:** missing files are never downloaded again by themselves, and the check is then off. A mark (`speakeasy:check:busy`) shows that the page died during
   a check. Twice in a row switches the check off, and Settings says why.
-- **How far it can be trusted:** each word was spoken in the phrase by 10 to 18 synthetic British voices, right and with every likely mistake.
-  With all words right, no sound was ever named in 20 tries, and "We are not sure" came for at most 1% of the learners. With 8 of 10 wrong, a sound
-  was named for 77 to 96%, after several rounds. These voices are clear and have no French accent, and part of them also set the limits, so real life is worse.
-  With single words from British people (Wiktionary), no mistake was named for ch, er or -ed. **There is no measurement with real learners yet.**
-- **th** is compared with s, z, t and d, whichever is nearest. f and v say nothing: the model often writes them when British people say th well,
-  so "fink" cannot be found. About one British word in four with th still looked like a mistake. So th, like short i, is never more than "We are not sure" (`CAREFUL` in `src/app/check/say.ts`).
+- **How far it can be trusted:** measured with words in the phrase from 10 synthetic British voices, and single words from British people (Wiktionary). "Named" is how often a good word was
+  named, "missed" how often a wrong one was not. In 20 tries with all words right, no sentence about a sound ever came. The synthetic voices are clear and have no French accent, and part of them also set the limits,
+  so real life is worse. **There is no measurement with real learners yet.**
+
+  | Sound | Limit | Named, synthetic | Named, British people | Missed |
+  |---|---|---|---|---|
+  | short i | −3.5 | 0 of 420 | 1 of 88 | long ee: 108 of 140 |
+  | long ee | −2.5 | 0 of 420 | 1 of 69 | short i: 46 of 140 |
+  | short oo (good) | −3.5 | 0 of 300 | 1 of 41 | long oo: 60 of 100 |
+  | er (work) | −3 | 5 of 270 | 0 of 21 | or: 26 of 90 |
+  | h | −3 | 0 of 360 | 1 of 52 | no h: 13 of 120 |
+  | no h | −4 | 0 of 330 | 0 of 57 | h: 5 of 110 |
+  | -ed as t | −4 | 4 of 270 | 0 of 14 | no ending: 9 of 90, one syllable more: 22 of 90 |
+  | -ed as d | −4 | 0 of 270 | 0 of 25 | no ending: 7 of 90, one syllable more: 46 of 90 |
+  | s at the end | −5 | 0 of 300 | 0 of 58 | no s: 1 of 100 |
+  | ch | −3.5 | 0 of 300 | 1 of 66 | sh: 19 of 100, s: 0 of 100 |
+
+  The synthetic good words were heard clean, with echo and with noise. "Girl" and "helped" were each named 3 times in 30.
+  In fast, free conversation (EdAcc), good sounds are often weak or left out, so far more of them would be named. The app only checks "Say … again.", where words are said with more care.
+
+- **th** is not checked. The model often writes other sounds when British people say th well. Under a limit strict enough for single words, about half of the s and z in its place are missed, and in free conversation 12 in 100 good th as in "think" were still named.
 - **What it does not hear:** "e" or "ar" for the vowel of "work", "u" as in cup for the vowel of "good", and "e" for short i. It writes the first of these for good British speech too.
-- th and s are not checked in a recording without sound above 4 kHz, such as from some headsets.
+- The s at the end is not checked in a recording without sound above 4 kHz, such as from some headsets.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
 after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well

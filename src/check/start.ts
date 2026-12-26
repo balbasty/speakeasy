@@ -60,8 +60,8 @@ export class Checker {
   async run(audio: Float32Array, sounds: Spoken, limit = 90_000): Promise<Answer> {
     const answer = this.wait('answer', limit);
     this.send({ type: 'run', audio, sounds }, []);
-    const { heard, margin, fit, symbols, heapMB } = await answer;
-    return { heard, margin, fit, symbols, heapMB };
+    const { heard, margin, fit, symbols, heapMB, way } = await answer;
+    return { heard, margin, fit, symbols, heapMB, way };
   }
   end(why = new Error('stopped')) {
     if (this.dead) return;

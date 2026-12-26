@@ -1,3 +1,4 @@
+import { trustedIn } from '../../check/sounds.ts';
 import { isDue, type Memory } from './schedule.ts';
 import { againVoicesOf, clip, isAgain, pairId, voicesOf, wordsOf, type Cue, type Gap, type General, type Point, type PhraseTopic, type Sentence, type SentenceTopic, type SoundTopic, type Text, type TextTopic, type Voice } from './types.ts';
 
@@ -59,9 +60,16 @@ export function hearRound(g: General, topic: SoundTopic, memories: Memories, now
   if (again.length > 1 && again[0]!.id === first.at(-1)!.id) again.push(again.shift()!); // not the same pair twice running
   return finish(g, [...first, ...again], chance);
 }
-/** First a few words alone, then the others in “Say … again.”, which is harder: the mouth has to go on. Without such words in the topic, all are said alone. */
-export function sayRound(g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance): Item[] {
-  const all = inTurn(wordsOf(topic).map(say(g)), memories, now, chance), alone = all.filter(x => !x.again), again = all.filter(x => x.again), first = Math.min(alone.length, Math.max(ALONE, SOUNDS_ROUND - again.length));
+/** Whether the check can listen to an exercise: only to “Say … again.”, and only for the sounds that it can judge. */
+export const canCheck = (x: Bare): x is Omit<SayItem, 'voice'> => x.kind === 'say' && x.again && !!trustedIn(x.word);
+/** The same inside one topic: only its own phrases, because a word there from another topic would be checked for another sound. */
+export const checksIn = (topic: SoundTopic) => (x: Bare): boolean => canCheck(x) && !!topic.again?.includes(x.word);
+/** First a few words alone, then the others in “Say … again.”, which is harder: the mouth has to go on. Without such words in the topic, all are said alone.
+ *  With `check`, a topic that has phrases for the check brings only those. */
+export function sayRound(g: General, topic: SoundTopic, memories: Memories, now: number, chance: Chance, check = false): Item[] {
+  const all = inTurn(wordsOf(topic).map(say(g)), memories, now, chance), judged = check ? all.filter(checksIn(topic)) : [];
+  if (judged.length) return finish(g, shuffle(judged.slice(0, SOUNDS_ROUND), chance), chance);
+  const alone = all.filter(x => !x.again), again = all.filter(x => x.again), first = Math.min(alone.length, Math.max(ALONE, SOUNDS_ROUND - again.length));
   return finish(g, [...shuffle(alone.slice(0, first), chance), ...shuffle(again.slice(0, SOUNDS_ROUND - first), chance)], chance);
 }
 export const sentenceRound = (topics: readonly SentenceTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(sentence)), memories, now, chance).slice(0, SPEAKING_ROUND);

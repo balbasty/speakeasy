@@ -13,7 +13,7 @@ export interface Try {
 export type Advice =
   /** Show “This sound may need practice”. */
   | 'practise'
-  /** Show “We are not sure. Try again, with other words”. */
+  /** Perhaps. The app says nothing. */
   | 'unsure'
   /** Say nothing. */
   | 'quiet';

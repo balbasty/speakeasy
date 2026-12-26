@@ -1,7 +1,7 @@
 /**
  * When something comes back. The rule is short enough to tell the learner:
  *
- * - What was wrong, or “Not yet”, comes back the next day.
+ * - What was wrong, worth another go, or brought back by the learner, comes back the next day.
  * - Each time it then goes well, it comes back later: after 3 days, 7 days and 21 days. After that it is done.
  * - Whenever it is wrong again, it starts from the next day.
  *
