@@ -48,7 +48,7 @@ describe('the policies of the check trial', () => {
   it('let the page fetch the model but not run it, and change nothing for the app', () => {
     for (const p of ['/trial-check', '/trial-check.html']) expect(csp(p)).toBe(`${checkPageCsp(hosts)}; frame-ancestors 'none'`);
     expect(checkPageCsp(hosts)).not.toMatch(/unsafe|worker-src[^;]*blob/);
-    for (const p of ['/', '/check', '/checks/x', '/x/check/y', '/trial-checks', '/assets/check-x.js']) { expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`); expect(headersFor(file, p)['cache-control']).toBeUndefined(); }
+    for (const p of ['/check', '/checks/x', '/x/check/y', '/trial-checks', '/assets/check-x.js']) { expect(csp(p)).toBe(`${APP_CSP}; frame-ancestors 'none'`); expect(headersFor(file, p)['cache-control']).toBeUndefined(); }
   });
 });
 

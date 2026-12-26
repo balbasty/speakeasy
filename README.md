@@ -12,7 +12,7 @@ It is a static site. There is no server code, no cookies and no tracking. Record
 | Chat trial, computers only | `/trial-chat` | `trial-chat.html`, `src/trial-chat/` |
 | Check trial, linked from nowhere | `/trial-check` | `trial-check.html`, `src/trial-check/`, `src/sounds/` |
 
-The app contacts no other site. Neither does the examiner trial. Only the speech model trial, the chat trial and the check trial may, to get their models from Hugging Face.
+The app contacts no other site, except Google if the learner turns on [sync](docs/GOOGLE_SYNC.md). The examiner trial contacts none. Only the speech model trial, the chat trial and the check trial may, to get their models from Hugging Face.
 
 ## Run
 
@@ -28,6 +28,7 @@ npm run build      # validates, gets the model files it can, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
+npm run test:sync  # Google Drive sync, against a made-up Google
 npm run test:examiner   # tries dist/ with the real models and synthetic speech; takes several minutes
 npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg

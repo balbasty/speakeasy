@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
-import { APP_CSP, chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
@@ -71,7 +71,7 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS), '/trial-check.html': checkPageCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS), '/trial-check.html': checkPageCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);

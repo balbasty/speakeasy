@@ -59,10 +59,10 @@ export class Store {
   private write(raw: string) {
     try { this.disk().setItem(KEY, raw); this.raw = raw; this.status = 'ok'; } catch (e) { this.status = quota(e) ? 'full' : 'unavailable'; }
   }
-  /** Deletes what this app and the trial page have in this kind of storage. Other apps on the same address keep theirs. */
-  wipe(): void {
+  /** Deletes what this app and the trial page have in this kind of storage, but for `keep`. Other apps on the same address keep theirs. */
+  wipe(keep: readonly string[] = []): void {
     this.pull();
-    try { const d = this.disk(); for (const k of Object.keys(d)) if (k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) d.removeItem(k); } catch { /* nothing there to reach */ }
+    try { const d = this.disk(); for (const k of Object.keys(d)) if ((k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) && !keep.includes(k)) d.removeItem(k); } catch { /* nothing there to reach */ }
     this.raw = null; this.rescued = this.refused = false;
     this.state = erase(this.state);
     this.write(JSON.stringify(this.state));
@@ -89,8 +89,8 @@ export function useStore(): State {
 }
 
 /** Deletes everything the app and the trial pages have saved, except the app's own files. */
-export async function deleteEverything(): Promise<void> {
-  store.wipe();
+export async function deleteEverything(keep?: readonly string[]): Promise<void> {
+  store.wipe(keep);
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) sessionStorage.removeItem(k); } catch { /* nothing there to reach */ }
   for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX) || name === EXAMINER_CACHE || name === CHAT_CACHE) await caches.delete(name);
 }

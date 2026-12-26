@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_CSP, CHECK_CSP, checkPageCsp, headersFor } from '../scripts/headers.ts';
+import { CHECK_CSP, checkPageCsp, headersFor, PAGE_CSP } from '../scripts/headers.ts';
 import { modelHost } from './model.mjs';
 import { launch, layoutFaults, option, serve } from './serve.mjs';
 
@@ -66,7 +66,7 @@ const TESTED = "{ type: 'tested', network: true, text: true, left: [] }";
 try {
   await step('the app and the other pages keep their policies', async p => {
     const rules = readFileSync(join(out, '_headers'), 'utf8');
-    assert.equal(headersFor(rules, checker)['content-security-policy'], `${CHECK_CSP}; frame-ancestors 'none'`); assert.equal(headersFor(rules, '/')['content-security-policy'], `${APP_CSP}; frame-ancestors 'none'`);
+    assert.equal(headersFor(rules, checker)['content-security-policy'], `${CHECK_CSP}; frame-ancestors 'none'`); assert.equal(headersFor(rules, '/')['content-security-policy'], `${PAGE_CSP}; frame-ancestors 'none'`);
     for (const f of ['index', 'trial', 'trial-examiner', 'trial-chat']) assert.ok(!readFileSync(join(out, `${f}.html`), 'utf8').includes('trial-check'), `${f} does not name it`);
     for (const f of readdirSync(join(out, 'assets')).filter(f => /^(index|trial|examiner|chat|main)-.*\.js$/.test(f))) assert.ok(!readFileSync(join(out, 'assets', f), 'utf8').includes('trial-check'), `${f} does not name it`);
     assert.ok(!readFileSync(join(out, 'sw.js'), 'utf8').includes('check/'), 'the app does not store it');

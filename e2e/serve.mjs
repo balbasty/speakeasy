@@ -31,9 +31,9 @@ export function serve() {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(rules, path), headers = site.headers?.(path, sent) ?? sent;
     asked.push(path);
     if (site.answer?.(path, req, res, headers)) return; // addresses that only a test has
-    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/trial-check.html': '/trial-check' }[path];
+    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/trial-check.html': '/trial-check', '/privacy.html': '/privacy', '/terms.html': '/terms' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
-    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat', '/trial-check'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
+    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat', '/trial-check', '/privacy', '/terms'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));

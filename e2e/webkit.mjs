@@ -1,4 +1,4 @@
-// Tries the examiner trial in WebKit, the engine of Safari: npm run build, then xvfb-run -a npm run test:webkit [-- --only <part of a name>]
+// Tries the examiner trial, and the way back from Google, in WebKit, the engine of Safari: npm run build, then xvfb-run -a npm run test:webkit [-- --only <part of a name>]
 // Needs WebKitGTK with its driver (webkit2gtk-driver). Without the setting below it has no shared memory, so the engine's helper threads would never be tried.
 process.env.JSC_useSharedArrayBuffer = '1';
 import assert from 'node:assert/strict';
@@ -42,6 +42,15 @@ async function step(name, run) {
   };
   try { await run(p); console.log(`ok ${name} (${Date.now() - t} ms)`); } catch (e) { failures++; console.error(`FAILED ${name}\n${e.stack}`); } finally { site.edit = null; site.headers = null; await ask('DELETE', `/${sessionId}`).catch(() => {}); }
 }
+await step('the way back from Google', async p => {
+  // Another origin that closes itself off, as Google's page does. A refusal is enough to show that this tab still knows what it asked for, and nothing goes to Google.
+  site.answer = (path, req, res, headers) => { if (path !== '/away') return false; res.writeHead(200, { ...headers, 'content-type': 'text/html', 'content-security-policy': '', 'cross-origin-opener-policy': 'same-origin' }).end(`<script>location.replace(${JSON.stringify(`${base}#error=access_denied&state=${'a'.repeat(64)}`)})</script>`); return true; };
+  await p.go('#/settings'); await p.until('Settings', "document.querySelector('.sync') !== null");
+  await p.js("sessionStorage.setItem('speakeasy:sign-in', JSON.stringify({ state: 'a'.repeat(64), at: Date.now(), route: '#/settings', then: 'sync' })); location.assign(arguments[0])", `${base.replace('localhost', '127.0.0.1')}away`);
+  await p.until('the answer', "document.querySelector('.sync')?.innerText.includes('You did not give the app access')", 20e3);
+  assert.deepEqual(await p.js("return [location.href, sessionStorage.getItem('speakeasy:sign-in')]"), [`${base}#/settings`, null]);
+  site.answer = null;
+});
 const seen = starts => starts.map(s => [s.threads, s.together, s.works ?? false]);
 /** What was published at first: the helper threads were not allowed to use WebAssembly. */
 const strict = (path, headers) => (path.startsWith('/engine/') ? { ...headers, 'content-security-policy': headers['content-security-policy'].replace(EXAMINER_CSP, APP_CSP) } : headers);

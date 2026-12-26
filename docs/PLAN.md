@@ -8,8 +8,9 @@ it is not a language course.
 
 - **Real exam tasks.** Phases, order and timings follow the published exam guide. Exercises use plain names. The speakeasy
   theme is in the look only: never in names, instructions or the examiner.
-- **Private.** No cookies, accounts, tracking or server code. Recordings stay in memory and are never saved. Progress and
-  notes stay on the device. The app itself contacts no other site.
+- **Private.** No cookies, tracking or server code, and no account needed. Recordings stay in memory and are never saved. Progress and
+  notes stay on the device, unless the learner turns on sync with their own Google Drive ([GOOGLE_SYNC.md](GOOGLE_SYNC.md)). The app
+  itself contacts no other site but that.
 - **Honest.** The app never predicts a pass or gives a grade. It cannot judge answers, and says so. With the optional
   models it guesses which reply suits a turn, and it can guess wrong. Feedback is playback, a checklist, a model answer and
   time spoken.
@@ -217,5 +218,5 @@ The id of a word is the word itself.
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." is there without any check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
 4. Full 15-minute mock.
-5. Google Drive sync, as in *Life in the UK*.
+5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
 6. GESE Grade 5 (B1), then other exams.

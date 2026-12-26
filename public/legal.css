@@ -1,0 +1,14 @@
+/* The privacy notice and the terms. They stand alone, without the app and its fonts. */
+:root { color-scheme: light dark; --ground: #f8eff0; --paper: #fff; --line: #cdb8c4; --ink: #2b1c3a; --soft: #5f4c6b; --mark: #b4540a; }
+@media (prefers-color-scheme: dark) { :root { --ground: #20142c; --paper: #2b1c3a; --line: #4b3860; --ink: #f8eee1; --soft: #c6b6cc; --mark: #f8b84a; } }
+* { box-sizing: border-box; }
+html { font-size: 106.25%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1rem/1.55 'Gill Sans', 'Trebuchet MS', system-ui, sans-serif; overflow-wrap: break-word; }
+header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.2rem; }
+header { padding-top: 1rem; } footer { padding-bottom: 3rem; }
+.home { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; font-weight: 600; } .home img { width: 2.4rem; height: 2.4rem; }
+h1, h2 { font-family: Georgia, serif; font-weight: 400; line-height: 1.2; } h1 { font-size: 2.1rem; margin: 1.6rem 0 .3rem; } h2 { font-size: 1.35rem; margin: 1.9rem 0 .4rem; }
+p { margin: .6rem 0; } ul { margin: .6rem 0; padding: 0 0 0 1.3rem; } li { padding: .2rem 0; } li::marker { color: var(--mark); }
+a { color: inherit; text-underline-offset: .18em; } :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+.soft { color: var(--soft); } .short { background: var(--paper); border: 1.5px solid var(--line); border-radius: 6px; padding: .4rem 1.1rem; margin: 1.3rem 0; }
+footer p { border-top: 1.5px solid var(--line); padding-top: .6rem; display: flex; flex-wrap: wrap; gap: 0 1.4rem; } footer a { display: inline-flex; align-items: center; min-height: 44px; }

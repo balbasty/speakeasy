@@ -395,3 +395,8 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .drill details { margin: 1rem auto; max-width: 32rem; text-align: left; } .drill:has(.answers, .options) { margin-top: clamp(.25rem, 3dvh, 2rem); }
 /* One door alone, and the first of five, takes the whole row */
 @media (min-width: 48rem) { .doors:has(> li:only-child) { grid-template-columns: 1fr; } .doors > li:first-child:nth-last-child(5) { grid-column: 1 / -1; } .doors > li:is(:only-child, :first-child:nth-last-child(5)) a { grid-template: auto / 13rem minmax(0, 1fr) auto; align-items: center; padding-right: 1rem; } .doors > li:is(:only-child, :first-child:nth-last-child(5)) .spot { grid-column: 1; } .doors > li:is(:only-child, :first-child:nth-last-child(5)) a > div { padding: 1.1rem; } }
+/* Sync */
+.gmark { display: inline-flex; padding: .3rem; border-radius: 4px; background: #fff; }
+.person { overflow-wrap: anywhere; } .person span { display: block; color: var(--soft); }
+.syncline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; margin: 0 0 .75rem; color: var(--soft); }
+.legal { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }

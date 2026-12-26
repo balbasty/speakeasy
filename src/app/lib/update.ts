@@ -91,7 +91,7 @@ let touched = false, lastTouch = Date.now();
 function moment(): Moment {
   const at = document.activeElement, on = (css: string) => !!document.querySelector(css);
   return {
-    session: !on('.frame'), plain: !on('dialog[open], .preview, main details[open]'),
+    session: !on('.frame'), plain: !on('dialog[open], .preview, main details[open], [aria-busy=true]'),
     typing: !!at?.matches('input:not([type=checkbox], [type=radio]), textarea, select') || [...document.querySelectorAll<HTMLInputElement>(TYPED)].some(i => i.value !== ''),
     saved: store.status === 'ok', still: Date.now() - lastTouch, untouched: !touched,
   };

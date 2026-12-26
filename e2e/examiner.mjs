@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { headersFor, APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
+import { headersFor, EXAMINER_CSP, PAGE_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
 import { launch, layoutFaults, option, root, serve } from './serve.mjs';
 
@@ -163,8 +163,8 @@ await step('everything can be deleted, here and in the app', async () => {
 
 await step('the policies are as intended', async () => {
   const p = await open(), { page } = p, policy = async path => (await page.request.get(base + path)).headers()['content-security-policy'];
-  assert.equal(await policy(''), `${APP_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-examiner'), `${EXAMINER_CSP}; frame-ancestors 'none'`); assert.match(await policy('trial'), /connect-src 'self' https:\/\/huggingface\.co/);
-  for (const [f, csp] of [['index.html', APP_CSP], ['trial-examiner.html', EXAMINER_CSP]]) assert.ok(readFileSync(join(out, f), 'utf8').includes(`content="${csp}"`), f);
+  assert.equal(await policy(''), `${PAGE_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-examiner'), `${EXAMINER_CSP}; frame-ancestors 'none'`); assert.match(await policy('trial'), /connect-src 'self' https:\/\/huggingface\.co/);
+  for (const [f, csp] of [['index.html', PAGE_CSP], ['trial-examiner.html', EXAMINER_CSP]]) assert.ok(readFileSync(join(out, f), 'utf8').includes(`content="${csp}"`), f);
   assert.doesNotMatch(readFileSync(join(out, 'sw.js'), 'utf8'), /assets\/examiner|models\//, 'the app does not store this page'); assert.doesNotMatch(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i);
   assert.match(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /name="robots" content="noindex"/); assert.equal(headersFor(readFileSync(join(out, '_headers'), 'utf8'), '/trial-examiner')['cross-origin-embedder-policy'], 'require-corp');
   await page.goto(`${base}trial`); await page.getByRole('link', { name: 'Try the examiner that listens' }).click(); await page.waitForURL(`${base}trial-examiner`);

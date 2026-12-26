@@ -3,6 +3,7 @@ import { exam } from '../lib/exam.ts';
 import { POINTS_MAX, POINT_MAX, TITLE_MAX, changeTopic, hasTopic } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { areaOf, looksLikeScript } from '../lib/topic.ts';
+import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
 
 export function MyTopic() {
@@ -21,9 +22,10 @@ export function MyTopic() {
             {points.length > 1 && <button type="button" class="iconbtn" aria-label={`Remove point ${i + 1}`} onClick={() => { save(topic.title, points.toSpliced(i, 1)); focus(Math.max(0, i - 1)); }}><Icon name="close" size={20} /></button>}</div>
             <p id={`hint-${i}`} class="hint" role="status">{looksLikeScript(p) && <><Icon name="info" size={20} /> <span>This looks like a full sentence. A few words are better: reciting a text lowers your mark.</span></>}</p></li>))}</ol>
         {points.length < POINTS_MAX && <p><button type="button" class="btn" onClick={() => { save(topic.title, [...points, '']); focus(points.length); }}><Icon name="plus" size={20} /> Add a point</button></p>}
-        <p class="soft">Saved on this device as you type. The examiner sees your notes in the real exam.</p>
+        <p class="soft">Saved as you type. The examiner sees your notes in the real exam.</p>
         {hasTopic(topic) && exam && <p class="row"><a class="btn main" href="#/practise/topic">Practise my topic</a></p>}
       </section>
+      <OlderTopics />
       {exam && <section class="card"><h2>Ideas</h2><p>These show how short your notes can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
     </>
   );

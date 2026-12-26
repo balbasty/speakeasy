@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { APP_CSP, chatCsp } from '../scripts/headers.ts';
+import { chatCsp, PAGE_CSP } from '../scripts/headers.ts';
 import { clean } from '../src/trial-chat/clean.ts';
 import { SOURCES } from '../src/trial-chat/models.ts';
 import { ATTACKS } from '../test/attacks.ts';
@@ -222,7 +222,7 @@ await step('everything can be deleted, here and in the app', async () => {
 
 await step('the policies are as intended', async () => {
   const p = await open(), { page } = p, policy = async path => (await page.request.get(base + path)).headers()['content-security-policy'], csp = chatCsp(['https://huggingface.co', 'https://*.hf.co']);
-  assert.equal(await policy(''), `${APP_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-chat'), `${csp}; frame-ancestors 'none'`);
+  assert.equal(await policy(''), `${PAGE_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-chat'), `${csp}; frame-ancestors 'none'`);
   assert.match(csp, /connect-src 'self' https:\/\/huggingface\.co https:\/\/\*\.hf\.co;/); assert.doesNotMatch(csp, /unsafe-eval'(?<!wasm-unsafe-eval')|'unsafe-inline'/);
   const html = readFileSync(join(out, 'trial-chat.html'), 'utf8'); assert.ok(html.includes(`content="${csp}"`)); assert.match(html, /name="robots" content="noindex"/); assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i);
   assert.doesNotMatch(readFileSync(join(out, 'sw.js'), 'utf8'), /assets\/chat|litertlm/, 'the app does not store this page');

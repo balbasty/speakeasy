@@ -4,6 +4,7 @@ import { parentOf } from '../lib/parent.ts';
 import { up, useRoute } from '../lib/router.ts';
 import { store } from '../lib/store.ts';
 import { useUpdates } from '../lib/update.ts';
+import { SyncNotice } from '../sync/Sync.tsx';
 import { Icon, type IconName } from './bits.tsx';
 import { HEAD } from './Scenes.tsx';
 
@@ -25,7 +26,7 @@ export function Frame({ page, scene, children }: { page: string; scene?: Compone
       </div></nav>
       {parent && <nav class="up" aria-label="Back"><a class="back" href={`#/${parent.path}`} aria-label={`Back to ${parent.name}`} onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); up(parent.path); }}><Icon name="back" /><span>{parent.name}</span></a></nav>}
       {scene && <div class="scene">{scene}</div>}
-      <main id="main"><SaveNotice /><UpdateNotice page={page} />{children}</main>
+      <main id="main"><SaveNotice /><UpdateNotice page={page} /><SyncNotice page={page} />{children}</main>
     </div>
   );
 }

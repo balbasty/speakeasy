@@ -6,8 +6,10 @@ import { spoken } from '../lib/next.ts';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
 import { MAX_FILE, StateError, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
-import { deleteEverything, store, useStore } from '../lib/store.ts';
+import { store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
+import { eraseEverywhere, eraseHere, loaded, useSync } from '../sync/index.ts';
+import { Sync } from '../sync/Sync.tsx';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
 import { InstallSection } from '../ui/Install.tsx';
 import { Sample } from '../ui/Scenes.tsx';
@@ -34,6 +36,7 @@ export function SettingsPage() {
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
       <section class="card"><h2>Exam date</h2><ExamDate /></section>
       <Data />
+      <Sync holds={holds} />
       <OfflineSection />
       <InstallSection />
       <Version />
@@ -68,7 +71,7 @@ function Version() {
 
 const holds = (s: State) => `${plural(s.practices.length, 'practice', 'practices')}, ${inWords(spoken(s.practices))} of speaking${s.general.length ? `, ${plural(s.general.length, 'thing')} of the general practice` : ''}${hasTopic(s.topic) ? ', and a topic' : ''}`;
 function Data() {
-  const s = useStore(), empty = isBlank(s), [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null), [found, setFound] = useState<State | null>(null), [ask, setAsk] = useState(false);
+  const s = useStore(), empty = isBlank(s), [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null), [found, setFound] = useState<State | null>(null), [ask, setAsk] = useState(false), sync = useSync(), [all, setAll] = useState(false);
   const fail = (e: unknown) => setMsg({ bad: true, text: e instanceof StateError ? e.message : 'That file could not be read.' });
   const choose = async (input: HTMLInputElement) => {
     const file = input.files?.[0];
@@ -79,24 +82,26 @@ function Data() {
   const load = (join: boolean) => {
     const f = found!;
     try { store.update(x => (join ? combineWith(x, f) : replaceWith(x, f))); } catch (e) { return fail(e); }
+    if (join || empty) loaded();
     setFound(null); setMsg({ text: join ? 'Both are now combined.' : 'Your progress has been loaded.' });
   };
   const wipe = async () => {
     setAsk(false); setFound(null);
-    try { await deleteEverything(); setMsg(store.status === 'ok' ? { text: 'Everything has been deleted.' } : { bad: true, text: 'This browser did not let the app delete everything. Clear this site’s data in your browser settings.' }); }
+    try { await (all ? eraseEverywhere() : eraseHere()); setMsg(store.status === 'ok' ? { text: all ? 'Everything on this device has been deleted.' : 'Everything has been deleted.' } : { bad: true, text: 'This browser did not let the app delete everything. Clear this site’s data in your browser settings.' }); }
     catch { setMsg({ bad: true, text: 'Your progress has been deleted, but the speech models could not be. Clear this site’s data in your browser settings.' }); }
   };
   return (
     <section class="card data"><h2>Your data</h2>
-      <p>Your progress and your topic are only in this browser. If you clear the browser’s data, they are gone. Save a copy, or use one to move to another device.</p>
+      <p>{sync.connected ? 'Your progress and your topic are in this browser and in your Google Drive. You can also save a copy as a file.' : 'Your progress and your topic are only in this browser. If you clear the browser’s data, they are gone. Save a copy, or use one to move to another device.'}</p>
       <p class="soft">{s.backupAt ? `Last copy: ${date(s.backupAt)}.` : 'No copy saved yet.'}</p>
       <div class="row"><button type="button" class="btn" onClick={() => { saveCopy(); setMsg({ text: 'A copy is in your downloads. Anyone who has the file can read it.' }); }}>Save a copy</button>
         <label class="btn filebtn"><input type="file" accept=".json,application/json" onChange={e => void choose(e.currentTarget)} />Load a copy</label></div>
       {found && <div class="preview"><h3>In this file</h3><p>{holds(found)}. Last used on {date(found.updatedAt)}.</p>{!empty && <p>On this device: {holds(s)}. “Combine” keeps the practices from both and the newer topic. For the general practice, it keeps the last result of each thing. “Replace” deletes what is on this device.</p>}
         <div class="row">{empty ? <button type="button" class="btn main" onClick={() => load(false)}>Load it</button> : <><button type="button" class="btn main" onClick={() => load(true)}>Combine</button><button type="button" class="btn" onClick={() => load(false)}>Replace</button></>}<button type="button" class="btn quiet" onClick={() => setFound(null)}>Cancel</button></div></div>}
       <Message m={msg} />
-      <p class="row"><button type="button" class="btn danger" onClick={() => setAsk(true)}>Delete everything</button></p>
+      <p class="row"><button type="button" class="btn danger" onClick={() => { setAll(false); setAsk(true); }}>Delete everything</button></p>
       {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, your topic and your settings. It also deletes the results and the models of the trial pages. You cannot undo it.</p>
+        {sync.lastAt && <fieldset class="choice"><legend>Where?</legend>{([[false, 'Only on this device', 'You are signed out here. The copy in Google Drive stays. If you sign in again, your progress comes back.'], [true, 'Here, in Google Drive and on my other devices', 'Each of your other devices asks you before it deletes anything.']] as const).map(([v, name, more]) => <label key={name}><input type="radio" name="where" checked={all === v} onChange={() => setAll(v)} /> <span>{name}<small>{more}</small></span></label>)}</fieldset>}
         <p class="soft">The app keeps the date of this deletion, and its own files, so that it still works offline. To remove those too, clear this site’s data in your browser.</p>
         <div class="row"><button type="button" class="btn main" onClick={() => setAsk(false)}>Keep it</button><button type="button" class="btn danger" onClick={() => void wipe()}>Delete everything</button></div></Dialog>}
     </section>
