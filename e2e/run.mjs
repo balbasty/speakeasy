@@ -233,11 +233,11 @@ for (const [size, width, height] of SIZES) {
     const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await tap('Close'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
-  await generalAt({ step, open, fits, size, viewport, phone });
+  await generalAt({ step, open, fits, size, viewport, phone, asked });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
-await generalOnce({ step, open, small });
+await generalOnce({ step, open, small, site, asked });
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();
   await p.at('practise/topic'); await tap('Start without recording'); await p.says('Talk about your topic'); await p.running(); await page.clock.fastForward(241_000); await page.getByText('One minute left.').waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await page.clock.fastForward(60_000); await page.getByText('Time is up. Finish your sentence.').waitFor(); if (shots) await page.screenshot({ path: `${shots}/time-late.png` });

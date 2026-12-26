@@ -11,7 +11,19 @@ export interface SentenceTopic { id: string; name: string; tip: string; items: S
 export interface Way { level: 'B1' | 'B2'; text: string }
 export interface Cue { id: string; cue: string; task: string; ways: Way[] }
 export interface PhraseTopic { id: string; name: string; about: string; items: Cue[] }
-export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; sentences: SentenceTopic[]; phrases: PhraseTopic[] }
+/** A question with one best answer. Each of the others comes with the reason why it is weaker. */
+export interface Ask { right: string; wrong: [text: string, why: string][] }
+/** Somebody speaks. What is the point, and what is best to say next? */
+export interface Point { id: string; name: string; kind: 'situation' | 'opinion'; text: string; point: Ask; next: Ask }
+/** `text` has one or two [missing pieces]. `also`: other right answers for each. `wrong`: choices, each with a text for every gap. */
+export interface Gap { id: string; text: string; also?: string[][]; wrong: string[][]; about: string }
+/** Exercises that need no sound. In `choose`, ___ is the gap, if there is one. In `order`, the parts are in the right order. */
+export type Text = { id: string; situation?: string } & (
+  | { type: 'choose'; text: string } & Ask
+  | { type: 'order'; situation: string; start: string; parts: string[]; about: string }
+  | { type: 'write'; hint: string } & Gap);
+export interface TextTopic { id: string; name: string; about: string; items: Text[] }
+export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; sentences: SentenceTopic[]; phrases: PhraseTopic[]; points: Point[]; gaps: Gap[]; texts: TextTopic[] }
 
 export const pairId = ([a, b]: readonly [string, string]) => `${a}-${b}`;
 /** Every word of one topic, each once. */
@@ -42,14 +54,21 @@ export function groupsOf(marked: string): Part[][] | null {
 }
 export const plain = (marked: string) => marked.replace(/ \| /g, ' ').replace(/[[\]{}]/g, '').replace(/_/g, ' ');
 
+const GAP = /\[([^[\]]+)\]/g;
+/** The right words for each gap, the text around the gaps, and the whole sentence. */
+export const gapsOf = (text: string): string[] => [...text.matchAll(GAP)].map(m => m[1]!);
+export const around = (text: string): string[] => text.split(/\[[^[\]]+\]/);
+export const filled = (text: string) => text.replace(GAP, '$1');
+
 export const clip = {
-  word: (voice: Voice, word: string) => `words/${voice}/${word}`, sentence: (id: string, slow = false) => `sentences/${id}${slow ? '-slow' : ''}`, cue: (id: string) => `cues/${id}`, way: (id: string, i: number) => `ways/${id}-${i + 1}`,
+  word: (voice: Voice, word: string) => `words/${voice}/${word}`, sentence: (id: string, slow = false) => `sentences/${id}${slow ? '-slow' : ''}`, cue: (id: string) => `cues/${id}`, way: (id: string, i: number) => `ways/${id}-${i + 1}`, point: (id: string) => `points/${id}`, gap: (id: string) => `gaps/${id}`,
 };
-export type ClipKind = 'word' | 'sentence' | 'slow' | 'cue' | 'way';
+export type ClipKind = 'word' | 'sentence' | 'slow' | 'cue' | 'way' | 'point' | 'gap';
 /** Every sound file, without its ending. Only words are always said by a certain voice. */
 export interface Clip { id: string; kind: ClipKind; text: string; voice?: Voice; sounds?: string }
 export const clipsOf = (g: General): Clip[] => [
   ...Object.entries(g.words).flatMap(([w, { sounds }]) => voicesOf(g, w).map(voice => ({ id: clip.word(voice, w), kind: 'word' as const, text: w, voice, sounds }))),
   ...g.sentences.flatMap(t => t.items.flatMap(s => [{ id: clip.sentence(s.id), kind: 'sentence' as const, text: plain(s.marked) }, { id: clip.sentence(s.id, true), kind: 'slow' as const, text: plain(s.marked) }])),
   ...g.phrases.flatMap(t => t.items.flatMap(c => [{ id: clip.cue(c.id), kind: 'cue' as const, text: c.cue }, ...c.ways.map((w, i) => ({ id: clip.way(c.id, i), kind: 'way' as const, text: w.text }))])),
+  ...g.points.map(p => ({ id: clip.point(p.id), kind: 'point' as const, text: p.text })), ...g.gaps.map(x => ({ id: clip.gap(x.id), kind: 'gap' as const, text: filled(x.text) })),
 ];

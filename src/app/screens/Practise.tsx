@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { dueOf } from '../general/choose.ts';
-import { GENERAL, generalNote, isGeneral, known } from '../general/pages.tsx';
+import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
 import { exam } from '../lib/exam.ts';
 import { PHASE } from '../lib/phases.ts';
 import type { State } from '../lib/state.ts';
@@ -17,6 +17,7 @@ const groups = (s: State): Group[] => [
     const last = s.practices.findLast(x => x.phase === p);
     return { path: p, name: `${i + 1}. ${PHASE[p].name}`, text: PHASE[p].short, note: `Up to ${PHASE[p].minutes} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
   }) }] : []),
+  { id: 'quiet', name: 'When you cannot speak', about: 'Short exercises on your own. The microphone is never used.', doors: [{ path: 'quiet', name: QUIET.name, text: QUIET.short, note: quietNote(s.general), art: <Spot part="quiet" /> }] },
   { id: 'general', name: 'General practice', about: 'Useful for any exam, and for every day. No time limit.', doors: [
     ...Object.keys(GENERAL).filter(isGeneral).map(k => ({ path: k, name: GENERAL[k].name, text: GENERAL[k].short, note: generalNote(k, s.general), art: <Spot part={k} /> })),
     { path: 'review', name: 'Review', text: 'What was hard comes back here, in a short mix.', note: ((n: number) => (n ? `${plural(n, 'thing')} to review.` : 'Nothing to review now.'))(dueOf(known, s.general, Date.now()).length), art: <Spot part="review" /> },
@@ -27,7 +28,7 @@ export function Practise() {
   const all = groups(useStore());
   return (
     <>
-      <Title sub="Speak aloud, then check yourself.">Practise</Title>
+      <Title sub="Speak aloud, or listen and read.">Practise</Title>
       {!exam && <Missing />}
       {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.name}</h2><p class="soft">{g.about}</p>
         <ul class="doors">{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p><p class="soft">{d.note}</p></div><Icon name="next" /></a></li>)}</ul></section>)}

@@ -12,11 +12,13 @@ export const STEPS = [1, 3, 7, 21] as const;
 /** The longest time that something can wait, with some room for the change to summer time. */
 export const LONGEST_WAIT = 22 * 86400e3;
 
-/** The kinds of exercise: hear a word of a pair, say a word, say a sentence, find a phrase. */
-export const KINDS = ['hear', 'say', 'sentence', 'phrase'] as const;
+/** The kinds of exercise: hear a word of a pair, say a word, say a sentence, find a phrase, understand somebody, hear missing words, read. */
+export const KINDS = ['hear', 'say', 'sentence', 'phrase', 'point', 'gap', 'text'] as const;
 export type Kind = (typeof KINDS)[number];
 /** Whether something can be practised where one cannot speak. These exercises never ask for the microphone. */
-export const isQuiet = (id: string) => id.startsWith('hear/');
+export const isQuiet = (id: string) => /^(?:hear|point|gap|text)\//.test(id);
+/** Whether it needs no sound either. */
+export const isTextOnly = (id: string) => id.startsWith('text/');
 /**
  * What is remembered of one thing, such as “say/ship”. The part after the slash is an id in the content; for a word, it is the word itself.
  * `at`: when it was last practised. `step`: its place in STEPS, counted from 1, or 0 if it does not come back. `due`: from when it is back, or 0.

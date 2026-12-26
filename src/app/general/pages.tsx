@@ -1,13 +1,16 @@
 import type { ComponentChildren } from 'preact';
+import { useState } from 'preact/hooks';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { dueOf, everything, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
+import { GAPS_ROUND, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, mixRound, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
 import { Key, Marked, Sounds } from './Marked.tsx';
 import { Rounds, type Begin } from './Round.tsx';
-import { isQuiet, type Memory } from './schedule.ts';
+import { Download } from './Download.tsx';
+import { taskOf } from './label.ts';
+import { isQuiet, isTextOnly, type Memory } from './schedule.ts';
 import { Listen, Unheard, type Playing } from './Speak.tsx';
 import { clip, plain, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
 
@@ -87,14 +90,16 @@ const Sentences = ({ of, playing: { player } }: { of: SentenceTopic; playing: Pl
 const Phrases = ({ of, playing: { player } }: { of: PhraseTopic; playing: Playing }) => <section class="card"><h2>The phrases</h2><p class="soft">Try the exercise first. You learn more when you look for a phrase in your memory.</p>
   <details><summary>Show the phrases</summary>{of.items.map(c => <div key={c.id}><h3>{c.task}</h3><ul class="ways">{c.ways.map((w, i) => <li key={w.text}><p>{w.text} <span class="level">{w.level}</span></p><Listen player={player} id={clip.way(c.id, i)} label={`Listen to: ${w.text}`} /></li>)}</ul></div>)}<p class="soft">B1 and B2 are levels of English. Phrases marked B2 are a little harder.</p></details></section>;
 
-/** What was hard and has come back, from all three kinds together. */
+const reviewOf = (which: (id: string) => boolean): Begin => ({ title: 'Review', make: () => reviewRound(general, known, memories().filter(m => which(m.id)), now(), chance) });
+/** What was hard and has come back, from all kinds together. */
 export function GeneralReview() {
-  const all = useStore().general, due = dueOf(known, all, now()).length, later = all.filter(m => m.step && known.has(m.id)).length - due, quiet = dueOf(known, all.filter(m => isQuiet(m.id)), now()).length;
+  const all = useStore().general, due = dueOf(known, all, now()).length, later = all.filter(m => m.step && known.has(m.id)).length - due, some = (which: (id: string) => boolean) => dueOf(known, all.filter(m => which(m.id)), now()).length, quiet = some(isQuiet), read = some(isTextOnly);
   return <Rounds>{begin => <Frame page="practise">
     <Title sub="A short mix of what was hard for you." art={<Spot part="review" />}>Review</Title>
     <section class="card"><h2>{due ? `${plural(due, 'thing')} to review` : 'Nothing to review now'}</h2>
       {due > 0 && <p class="row"><button type="button" class="btn main" onClick={() => begin({ title: 'Review', make: () => reviewRound(general, known, memories(), now(), chance) })}>Start</button>
-        {quiet > 0 && quiet < due && <button type="button" class="btn" onClick={() => begin({ title: 'Review', make: () => reviewRound(general, known, memories().filter(m => isQuiet(m.id)), now(), chance) })}>Without speaking: {quiet}</button>}</p>}
+        {quiet > 0 && quiet < due && <button type="button" class="btn" onClick={() => begin(reviewOf(isQuiet))}>Without speaking: {quiet}</button>}
+        {read > 0 && read < quiet && <button type="button" class="btn" onClick={() => begin(reviewOf(isTextOnly))}>Without sound: {read}</button>}</p>}
       <p>{later ? `${plural(later, 'thing')} will come back later.` : due ? 'Nothing else is waiting.' : 'When something is hard in an exercise, it comes back here.'}</p></section>
     <section class="card"><h2>When things come back</h2><p>What was wrong, or “Not yet”, comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
     <Back to="practise">All exercises</Back>
@@ -107,9 +112,32 @@ export function GeneralProgress() {
   if (!all.length) return null;
   const waiting = all.filter(m => m.step).sort((a, b) => a.due - b.due), due = dueOf(known, all, now()).length, count = (k: string) => all.filter(m => m.id.startsWith(`${k}/`)).length, of = (k: string) => [...known.keys()].filter(id => id.startsWith(`${k}/`)).length;
   return <section class="card general"><h2>General practice</h2><table><thead><tr><th scope="col">Exercise</th><th scope="col">Practised</th></tr></thead><tbody>
-    {([['hear', 'Word pairs heard'], ['say', 'Words said'], ['sentence', 'Sentences'], ['phrase', 'Phrases']] as const).map(([k, name]) => <tr key={k}><th scope="row">{name}</th><td>{count(k)} of {of(k)}</td></tr>)}</tbody></table>
+    {([['hear', 'Word pairs heard'], ['say', 'Words said'], ['sentence', 'Sentences'], ['phrase', 'Phrases'], ['point', 'People understood'], ['gap', 'Missing words'], ['text', 'Reading']] as const).map(([k, name]) => <tr key={k}><th scope="row">{name}</th><td>{count(k)} of {of(k)}</td></tr>)}</tbody></table>
     <h3>What still comes back</h3>{!waiting.length ? <p>Nothing at the moment.</p> : <><p>{plural(waiting.length, 'thing')}{due ? `, ${due === waiting.length ? 'all' : due} ready now` : ''}.</p>
       {due > 0 && <p class="row"><a class="btn" href="#/practise/review">Review</a></p>}
-      <details><summary>Show what comes back</summary><ul class="log">{waiting.map(m => <li key={m.id}><span>{labelOf(known.get(m.id)!)}</span><small>{m.due <= now() ? 'Ready now' : `From ${date(m.due)}`}</small></li>)}</ul></details></>}</section>;
+      <details><summary>Show what comes back</summary><ul class="log">{waiting.map(m => <li key={m.id}><span>{taskOf(known.get(m.id)!)}</span><small>{m.due <= now() ? 'Ready now' : `From ${date(m.due)}`}</small></li>)}</ul></details></>}</section>;
 }
-const labelOf = (x: Bare) => (x.kind === 'hear' ? `Hear: ${x.pair.join(', ')}` : x.kind === 'say' ? `Say: ${x.word}` : x.kind === 'sentence' ? plain(x.sentence.marked) : `Answer: “${x.cue.cue}”`);
+
+export const QUIET = { name: 'Without speaking', short: 'Listen or read, then choose or write. For the Tube, or any place where you cannot talk.' };
+export const quietNote = (all: readonly Memory[]) => noteOf([...inPoints(general), ...inGaps(general), ...allTexts(general), ...inPairs(general)], all);
+/** Kept while the app is open: whoever has no sound now has none in the next round either. */
+let sound = true;
+/** Everything that needs no microphone, in one place. */
+export function QuietPage() {
+  const all = useStore().general, [on, turn] = useState(sound), due = dueOf(known, all.filter(m => (on ? isQuiet : isTextOnly)(m.id)), now()).length;
+  const row = (begin: (b: Begin) => void, title: string, about: string, from: readonly Bare[], size: number, heard = false) => <li key={title}><button type="button" disabled={heard && !on} onClick={() => begin({ title, make: () => quietRound(general, from, size, memories(), now(), chance) })}><span><b>{title}</b><span>{about}</span><small><span class="level">{heard ? 'Needs sound' : 'Text only'}</span> {noteOf(from, all)}</small></span><Icon name="next" /></button></li>;
+  return <Rounds>{begin => <Frame page="practise">
+    <Title sub="Listen or read, then choose or write. The microphone is never used." art={<Spot part="quiet" />}>{QUIET.name}</Title>
+    <section class="card"><h2>A mix of 3 to 5 minutes</h2>
+      <div class="field"><p id="sound-now">Can you hear sound now?</p><div class="seg" role="group" aria-labelledby="sound-now">{([[true, 'Sound'], [false, 'No sound now']] as const).map(([v, name]) => <button key={name} type="button" aria-pressed={on === v} onClick={() => { sound = v; turn(v); }}>{name}</button>)}</div></div>
+      <p class="row"><button type="button" class="btn main" onClick={() => begin({ title: QUIET.name, make: () => mixRound(general, on, memories(), now(), chance) })}>Start</button>{due > 0 && <button type="button" class="btn" onClick={() => begin(reviewOf(on ? isQuiet : isTextOnly))}>Review: {due}</button>}</p>
+      <p class="soft">Stop at any time. What you have done is kept.</p></section>
+    <section class="card"><h2>Listen</h2><ul class="topics">
+      {row(begin, 'Understand the examiner', 'Somebody tells you about a problem or gives an opinion. Find the point, then the best reply.', inPoints(general), POINTS_ROUND, true)}
+      {row(begin, 'Missing words', 'Hear a sentence, and write the small words that are hard to hear.', inGaps(general), GAPS_ROUND, true)}
+      {row(begin, 'Close words', 'Hear one of two words, such as “ship” and “sheep”, and choose.', inPairs(general), SOUNDS_ROUND, true)}</ul></section>
+    <section class="card"><h2>Read</h2><ul class="topics">{general.texts.map(t => row(begin, t.name, t.about, inTexts(t), TEXTS_ROUND))}</ul></section>
+    <section class="card"><h2>Without a connection</h2><Download /></section>
+    <Back to="practise">All exercises</Back>
+  </Frame>}</Rounds>;
+}

@@ -19,8 +19,10 @@ self.addEventListener('activate', e => {
 
 // Sounds are kept under a name that includes their fingerprint, so that an update keeps the unchanged ones.
 const keyFor = path => `${urlOf(path)}?${SOUNDS[path]}`;
+// Notes that somebody has asked for the whole general practice. It lies among the sounds, so an update finds it and gets only what is new.
+const WANTED = urlOf('wanted/more');
 async function sweep() {
-  const kept = await caches.open(SOUND_CACHE), current = new Set(Object.keys(SOUNDS).map(keyFor));
+  const kept = await caches.open(SOUND_CACHE), current = new Set([WANTED, ...Object.keys(SOUNDS).map(keyFor)]);
   await Promise.all((await kept.keys()).filter(r => !current.has(r.url)).map(r => kept.delete(r)));
 }
 /** Keeps a sound only if it is the one this version expects: while a new version is being published, the site can still send the old one. */
@@ -44,17 +46,19 @@ async function missing(set) {
   const kept = new Set((await (await caches.open(SOUND_CACHE)).keys()).map(r => r.url));
   return Object.keys(SETS[set].of).filter(p => !kept.has(keyFor(p)));
 }
-const report = (set, have, state, why) => ({ [set]: { have, total: totalOf(set), state, why } });
+const isWanted = async () => !!await (await caches.open(SOUND_CACHE)).match(WANTED).catch(() => null);
+const report = async (set, have, state, why) => ({ [set]: { have, total: totalOf(set), state, why, ...(set === 'more' ? { size: SETS.more.size, wanted: await isWanted().catch(() => false) } : {}) } });
 async function tell(message) { for (const c of await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })) c.postMessage(message); }
 /** Resolves with what went wrong, or undefined. Everything stored up to that point stays, so the next try starts from there. */
 async function fill(set, paths) {
   const signal = AbortSignal.timeout?.(240e3);
   let have = totalOf(set) - paths.length, stale = false;
-  const say = () => tell(progress[set] = report(set, have, 'busy'));
+  const say = async () => tell(progress[set] = await report(set, have, 'busy'));
   await say();
   const room = await self.navigator.storage?.estimate?.().catch(() => null);
   if (room?.quota && room.quota - room.usage < SETS[set].size * paths.length / totalOf(set)) return 'full';
   for (let i = 0; i < paths.length; i += GROUP) {
+    if (dropping) return 'replaced';
     if (self.registration.waiting) return 'replaced'; // a newer version is ready and carries on from here
     const done = await Promise.all(paths.slice(i, i + GROUP).map(async p => {
       let bytes;
@@ -75,19 +79,30 @@ async function fill(set, paths) {
 }
 async function fillOnce(set) {
   let why;
+  if (set === 'more') await caches.open(SOUND_CACHE).then(c => c.put(WANTED, new Response(''))).catch(() => { /* no room: said below */ });
   try { const paths = await missing(set); if (paths.length) why = await fill(set, paths); } catch { why = 'full'; } // the store itself cannot be opened or listed
   const left = await missing(set).then(m => m.length, () => totalOf(set));
   progress[set] = null; filling[set] = null;
-  await tell(report(set, totalOf(set) - left, left ? 'part' : 'done', left ? why : undefined));
+  if (!dropping) await tell(await report(set, totalOf(set) - left, left ? 'part' : 'done', left ? why : undefined));
+}
+/** Lets the general practice go again. The examiner's voice stays. */
+let dropping = null;
+async function drop() {
+  await filling.more;
+  try { const kept = await caches.open(SOUND_CACHE), mine = new Set([WANTED, ...Object.keys(SETS.more.of).map(keyFor)]); await Promise.all((await kept.keys()).filter(r => mine.has(r.url)).map(r => kept.delete(r))); } catch { /* what is left is counted below */ }
+  dropping = null;
+  const left = (await missing('more').catch(() => [])).length;
+  await tell(await report('more', totalOf('more') - left, left ? 'part' : 'done'));
 }
 self.addEventListener('message', e => {
   if (e.data?.app === 'which') e.source?.postMessage({ app: { version: VERSION, files: FILES } }); // an open page finds out whether it is still the current one
   for (const set of Object.keys(SETS)) {
     const ask = e.data?.[set];
+    if (ask === 'drop' && set === 'more') e.waitUntil(dropping ??= drop());
     if (ask === 'fill') e.waitUntil(filling[set] ??= fillOnce(set));
     if (ask === 'look') e.waitUntil((async () => {
       const left = progress[set] ? null : (await missing(set).catch(() => Object.keys(SETS[set].of))).length;
-      e.source?.postMessage(progress[set] ?? report(set, totalOf(set) - left, left ? 'part' : 'done'));
+      e.source?.postMessage(progress[set] ?? await report(set, totalOf(set) - left, left ? 'part' : 'done'));
     })());
   }
 });

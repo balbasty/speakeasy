@@ -100,32 +100,31 @@ optional check of a recording could be added. What it says would never be saved,
 after 3 days, then 7, then 21, and then no more. A miss starts again at one day. Trying early changes nothing. What went well
 from the start is not scheduled. Days begin at midnight on the device. There are no scores and no streaks.
 
-**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 2). Two copies are
+**What is saved:** for each thing, `{ id, at, times, missed, step, due }` in `general` of the saved state (version 3). Two copies are
 merged thing by thing, and the last try counts, so this can be synchronised later. Ids are `hear/<word>-<word>`, `say/<word>`,
-`sentence/<id>` and `phrase/<id>`. Ids that the content no longer has are kept but not shown.
+`sentence/<id>`, `phrase/<id>`, `point/<id>`, `gap/<id>` and `text/<id>`. Ids that the content no longer has are kept but not shown.
 
-**Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks in Settings.
+**Sounds:** each file is stored on the device once it has been played. All of them are stored only when somebody asks (see Offline below).
 
-### Next: without speaking
+### Without speaking
 
-For places where one cannot speak, such as the Tube. Easy to find in Practise, never asks for the microphone, 3 to 5 minutes, and
-can be stopped at any time without losing what was done. The same review, privacy and input rules. No score, and every answer is
-explained.
+For places where one cannot speak, such as the Tube. It has its own page in Practise, never asks for the microphone, and a mix takes
+3 to 5 minutes. It can be stopped at any time: each thing is saved when it is done. The same review and privacy rules, and no score.
 
-1. **Listen and choose**, as above, on its own.
-2. **Understand the examiner** (25 to 30 items): hear a situation or an opinion, then choose what the person's problem or point really
-   is, and which question or reply is best next. One line says why each other choice is weaker. New items, not the exam prompts.
-3. **Fill the gap by ear** (about 30): a sentence is heard, and one or two missing pieces are typed or chosen: weak forms, linking, verb
-   endings.
-4. **Text only** (about 60): the functions and grammar of the grade listed above, by choosing, ordering words or completing, always in
-   a useful spoken sentence, and phrases by situation.
+1. **Close words:** "Listen and choose", as above.
+2. **Understand the examiner** (26): hear a situation or an opinion, choose what the problem or the point really is, then the best
+   question or reply. One line says why each other choice is weaker. These are not the exam prompts.
+3. **Missing words** (30): a sentence is heard, and one or two missing pieces are typed or chosen: weak forms, linking, verb endings.
+4. **Text only** (60, in 10 topics): the functions and grammar of the grade, by choosing, ordering or completing useful spoken sentences.
 
-- Each item is marked "needs sound" or "text only", and "no sound now" leaves out the first kind.
-- Typed answers are untrusted: limited in length, compared as text, never put in markup.
-- **Offline:** "Download for offline" shows the size, then the general practice works without a connection. The state is plain
-  (downloaded or not), it can be removed, and an update fetches only the files that changed.
-- **Answer keys:** an independent reader answers every item without the key. An item is fixed or dropped if the reader disagrees or
-  sees two good answers.
+- Each row says "Needs sound" or "Text only", and "No sound now" leaves out the first kind.
+- Typed answers are untrusted: at most 40 characters, compared as text, never put in markup, never saved. Capitals, apostrophes and
+  full stops do not count (`src/app/general/answers.ts`).
+- **Offline:** "Download for offline" (on this page and in Settings) shows the size, then stores all sounds of the general practice.
+  A note among the sounds (`wanted/more`) says that somebody asked for it, so an update fetches the new or changed files by itself.
+  "Remove" deletes the sounds and the note, but never the examiner's voice.
+- **Checks of the choices** (`scripts/check-general.ts`): the right one is the longest, or the shortest, in at most 40% of each group, and
+  each set of choices must share more words with its own text than with any other, so that choices cannot slip to another text.
 
 ## Content format
 
@@ -187,6 +186,9 @@ interface General {
   words: Record<string, { sounds: string; without?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
   sentences: { id; name; tip; items: { id; marked: string }[] }[];                   // [strong], {main stress}, | pause, _ joined words
   phrases: { id; name; about; items: { id; cue; task; ways: { level: 'B1' | 'B2'; text }[] }[] }[];
+  points: { id; name; kind: 'situation' | 'opinion'; text; point: Ask; next: Ask }[];   // Ask = { right; wrong: [text, why][] }
+  gaps: Gap[];                                                                          // Gap = { id; text: 'I [should have] called'; also?; wrong: string[][]; about }
+  texts: { id; name; about; items: ({ type: 'choose'; id; situation?; text; right; wrong } | { type: 'order'; id; situation; start; parts; about } | Gap & { type: 'write'; hint })[] }[];
 }
 ```
 
@@ -195,7 +197,7 @@ The id of a word is the word itself.
 ## Order of work
 
 1. Base and exam practice for Grade 7 (now).
-2. General practice: sounds and words, short sentences, useful phrases, review (now). Then the exercises without speaking.
+2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). Then "Say … again" with the sound model.
 3. Feedback on pronunciation, weighted by how often the model itself is wrong. Only repeated difficulties are mentioned, never a score.
 4. Full 15-minute mock.
 5. Google Drive sync, as in *Life in the UK*.

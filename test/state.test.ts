@@ -30,7 +30,7 @@ describe('reading saved data', () => {
   it('refuses other files, and says when one is newer', () => {
     for (const t of ['', '[]', 'null', '{"app":"other"}', '{"app":"speakeasy-progress","format":1}']) expect(() => openFile(t)).toThrow(StateError);
     expect(() => openFile(' '.repeat(3e6))).toThrow('too large');
-    expect(() => parseState({ ...full, v: 3 })).toThrow(NewerVersionError);
+    expect(() => parseState({ ...full, v: 4 })).toThrow(NewerVersionError);
     expect(() => openFile('{"app":"speakeasy-progress","format":2}')).toThrow(NewerVersionError);
   });
   it('knows real dates', () => { expect(isDate('2028-02-29')).toBe(true); for (const d of ['2027-02-29', '2027-2-1', '', 'x']) expect(isDate(d)).toBe(false); });

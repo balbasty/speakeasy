@@ -60,7 +60,8 @@ must be common. `npm run validate` checks this against the phonemes, and that ev
 node scripts/make-audio.mjs --exam general --tts ../tts --jobs 3 --limit 2000
 ```
 
-Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `sentences/<id>` and `<id>-slow`, `cues/<id>`, `ways/<id>-<n>`.
+Files are 40 kbps in `public/audio/general/`: `words/<voice>/<word>`, `sentences/<id>` and `<id>-slow`, `cues/<id>`, `ways/<id>-<n>`,
+`points/<id>`, `gaps/<id>`.
 
 - Four voices: `bf_emma`, `bf_isabella`, `bm_lewis` and `bm_fable`. Words in pairs are said by all four, other words by two. `bf_emma`
   is the examiner, so she says the cues and never the answers.
@@ -77,3 +78,8 @@ node scripts/listen-general.mjs --models <folder> --out heard.jsonl
 
 It measures length, silence and level. A phoneme model compares each word with the close word, and the two clips of a pair with each
 other. A speech model writes down each sentence. This finds bad clips but does not replace a person who listens.
+
+Choices need one more check, because the author knows the answer. Give an independent reader every question of `points`, `gaps` and `texts`
+without the key, written by a script from the real file, and ask for the best answer and for any second one that could be right. Fix or drop an
+item where the reader disagrees or hesitates, then let another reader see what has changed. This was done four times with a language
+model as the reader, until it agreed with every key. No teacher has read them.

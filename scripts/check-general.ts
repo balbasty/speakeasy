@@ -1,4 +1,5 @@
-import { VOICES, clipsOf, groupsOf, pairId, plain, voicesOf, type General } from '../src/app/general/types.ts';
+import { marks, plainly } from '../src/app/general/answers.ts';
+import { VOICES, around, clipsOf, gapsOf, groupsOf, pairId, plain, voicesOf, type General } from '../src/app/general/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, WORD = /^[A-Za-z]+$/;
@@ -35,7 +36,7 @@ export function checkGeneral(data: unknown): string[] {
   };
   const ids = () => { const seen = new Set<string>(); return (x: unknown, p: string) => { if (typeof x !== 'string' || !ID.test(x) || x.length > 50) return bad(p, 'needs an id of lower-case letters, digits and single hyphens'); if (seen.has(x)) bad(p, `id “${x}” is already used`); seen.add(x); }; };
 
-  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'sentences', 'phrases']);
+  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'sentences', 'phrases', 'points', 'gaps', 'texts']);
   if (g.id !== 'general') bad('id', 'must be “general”');
   if (JSON.stringify(g.voices) !== JSON.stringify(VOICES)) bad('voices', `must be ${VOICES.join(', ')}`);
   const words = obj(g.words, 'words', [], typeof g.words === 'object' && g.words ? Object.keys(g.words) : []), used = new Set<string>(), files = new Set<string>();
@@ -81,14 +82,60 @@ export function checkGeneral(data: unknown): string[] {
       if (new Set(ways).size !== ways.length) bad(q, 'has the same phrase twice');
     });
   });
+  const pointId = ids(), gapId = ids(), textTopic = ids(), textId = ids(), asks: { p: string; right: string; wrong: string[] }[] = [];
+  const ask = (o: Obj, p: string) => {
+    const right = text(o.right, `${p}.right`, 110), wrong = list(o.wrong, `${p}.wrong`, 2, 2, (y, q) => { const [a = '', why = ''] = list(y, q, 2, 2, (z, r) => text(z, r, 180)); if (why && !/[.?!”]$/.test(why)) bad(q, 'needs a whole sentence that says why'); return a; });
+    if (new Set([right, ...wrong].map(plainly)).size !== wrong.length + 1) bad(p, 'has the same choice twice');
+    asks.push({ p, right, wrong });
+  };
+  list(g.points, 'points', 1, 100, (x, p) => {
+    const o = obj(x, p, ['id', 'name', 'kind', 'text', 'point', 'next']); pointId(o.id, p); text(o.name, p, 40); text(o.text, `${p}.text`, 260);
+    if (o.kind !== 'situation' && o.kind !== 'opinion') bad(p, 'kind must be situation or opinion');
+    for (const k of ['point', 'next']) ask(obj(o[k], `${p}.${k}`, ['right', 'wrong']), `${p}.${k}`);
+  });
+  const gap = (o: Obj, p: string) => {
+    const t = text(o.text, `${p}.text`), right = gapsOf(t), many = right.length; text(o.about, `${p}.about`);
+    if (many < 1 || many > 2 || /[[\]]/.test(around(t).join(''))) return bad(p, 'needs one or two [missing pieces]');
+    if (right.some(r => !plainly(r) || r.length > 30)) bad(p, 'has a missing piece that cannot be typed');
+    const also = o.also === undefined ? undefined : list(o.also, `${p}.also`, 1, many, (y, q) => list(y, q, 0, 10, (z, r) => text(z, r, 40)));
+    for (const w of list(o.wrong, `${p}.wrong`, 2, 3, (y, q) => list(y, q, many, many, (z, r) => text(z, r, 40)))) if (marks(also ? { also } : {}, right, w).every(Boolean)) bad(p, `the choice “${w.join(' … ')}” is right`);
+  };
+  list(g.gaps, 'gaps', 1, 100, (x, p) => { const o = obj(x, p, ['id', 'text', 'wrong', 'about'], ['also']); gapId(o.id, p); gap(o, p); });
+  list(g.texts, 'texts', 1, 20, (x, p) => {
+    const t = obj(x, p, ['id', 'name', 'about', 'items']); textTopic(t.id, p); text(t.name, p, 40); text(t.about, p);
+    list(t.items, `${p}.items`, 3, 20, (y, q) => {
+      const type = (y as Obj | null)?.type, o = type === 'order' ? obj(y, q, ['id', 'type', 'situation', 'start', 'parts', 'about']) : type === 'write' ? obj(y, q, ['id', 'type', 'text', 'hint', 'wrong', 'about'], ['also']) : obj(y, q, ['id', 'type', 'text', 'right', 'wrong'], ['situation']);
+      textId(o.id, q); if (o.situation !== undefined) text(o.situation, `${q}.situation`);
+      if (type === 'order') { text(o.start, q); text(o.about, q); const parts = list(o.parts, `${q}.parts`, 3, 7, (z, r) => text(z, r, 40)); if (!/[.?!]$/.test(parts.at(-1) ?? '')) bad(q, 'the last part needs the end of the sentence'); }
+      else if (type === 'write') { gap(o, q); text(o.hint, q, 60); }
+      else if (type === 'choose') { if (text(o.text, q).split('___').length > 2) bad(q, 'has more than one gap'); ask(o, q); }
+      else bad(q, 'type must be choose, order or write');
+    });
+  });
+  // Whoever always takes the longest or the shortest choice must not do well, in any of the three groups.
+  for (const [name, some] of [['point', asks.filter(a => a.p.endsWith('.point'))], ['next', asks.filter(a => a.p.endsWith('.next'))], ['texts', asks.filter(a => a.p.startsWith('texts'))]] as const) if (some.length >= 20) for (const [end, sign] of [['longest', 1], ['shortest', -1]] as const) {
+    const many = some.filter(a => a.wrong.every(w => (a.right.length - w.length) * sign > 0)).length;
+    if (many > some.length * 0.4) bad(name, `the right choice is the ${end} in ${many} of ${some.length}; at most 40% is allowed`);
+  }
+  for (const p of slipped(g.points)) bad(p, 'the choices do not fit the text: they share more words with another one');
   return errors;
 }
+/** Choices that have slipped to another text would all be well formed. But choices and reasons repeat the words of their own text, so each set must be closest to that one. */
+function slipped(points: unknown): string[] {
+  const list = (Array.isArray(points) ? points : []).filter((p): p is Obj => !!p && typeof p === 'object');
+  const words = (x: unknown) => new Set((JSON.stringify(x ?? '').toLowerCase().replace(/[’']\w+/g, '').match(/[a-z]{3,}/g) ?? []).map(w => w.replace(/(ing|ed|es|s)$/, '').slice(0, 6)));
+  const own = list.map(p => words([p.name, p.text])), rare = (w: string) => 1 / own.filter(o => o.has(w)).length;
+  return list.flatMap((p, i) => (['point', 'next'] as const).flatMap(k => {
+    const o = p[k] as Obj | null, here = [...words([o?.right, o?.wrong])], score = own.map(t => here.filter(w => t.has(w)).reduce((n, w) => n + rare(w), 0));
+    return score.some((x, j) => j !== i && x >= score[i]!) ? [`points[${i}].${k}`] : [];
+  }));
+}
 
-const MOST = 10_000_000; // bytes in all
+const MOST = 12_500_000; // bytes in all
 /** Every clip needs its own MP3, and every MP3 its clip. `files` maps paths such as cues/ask-why.mp3 to what is in them. */
 export function checkGeneralAudio(g: General, files: ReadonlyMap<string, Uint8Array>): string[] {
   const errors: string[] = [], wanted = new Set(clipsOf(g).map(c => `${c.id}.mp3`));
-  for (const f of wanted) { const b = files.get(f); if (!b) errors.push(`audio ${f} is missing`); else if (b.length < 1500 || b.length > 60_000 || b[0] !== 0xff || (b[1]! & 0xe0) !== 0xe0) errors.push(`audio ${f} is not an MP3 file of the usual size`); }
+  for (const f of wanted) { const b = files.get(f); if (!b) errors.push(`audio ${f} is missing`); else if (b.length < 1500 || b.length > 90_000 || b[0] !== 0xff || (b[1]! & 0xe0) !== 0xe0) errors.push(`audio ${f} is not an MP3 file of the usual size`); }
   for (const f of files.keys()) if (!wanted.has(f)) errors.push(`audio ${f} belongs to nothing`);
   const size = [...files.values()].reduce((n, b) => n + b.length, 0);
   if (size > MOST) errors.push(`the audio is ${(size / 1e6).toFixed(1)} MB, but at most ${MOST / 1e6} is allowed`);

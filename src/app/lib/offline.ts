@@ -2,7 +2,10 @@ import { useEffect, useState } from 'preact/hooks';
 
 /** What the service worker says about the examiner's sound files. `why` is set when an attempt to store them all fell short. */
 export type Why = 'failed' | 'full' | 'stale' | 'replaced';
-export interface Stored { have: number; total: number; state: 'part' | 'busy' | 'done'; why?: Why }
+export interface Stored { have: number; total: number; state: 'part' | 'busy' | 'done'; why?: Why; /** Only for the general practice: its bytes, and whether somebody has asked for all of it. */ size?: number; wanted?: boolean }
+export const WHY: Partial<Record<Why, string>> = {
+  failed: 'The sounds could not be downloaded. Check your connection, then try again.', full: 'There is not enough room on this device. Free some space, then try again.', stale: 'The app was being updated. Reload the page, then try again.',
+};
 /** `starting` until the worker has answered, `none` where the browser will not run one. */
 export type Offline = Stored | { state: 'starting' } | { state: 'none' };
 
@@ -13,8 +16,14 @@ const set = (s: Offline) => { status = s; for (const fn of [...listeners]) fn();
 const send = (sounds: 'fill' | 'look') => registration?.active?.postMessage({ sounds });
 const saving = () => (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
 /** The sounds of the general practice: only when somebody asks for all of them. */
-export const downloadMore = () => { if (more) more = { ...more, state: 'busy', why: undefined }; for (const fn of [...listeners]) fn(); registration?.active?.postMessage({ more: 'fill' }); };
-function heardMore(s: Stored) { more = s.state === 'part' && !s.why && more?.state === 'part' && more.have === s.have ? { ...s, why: more.why } : s; for (const fn of [...listeners]) fn(); }
+export const removeMore = () => registration?.active?.postMessage({ more: 'drop' });
+export const downloadMore = () => { tapped = true; if (more) more = { ...more, state: 'busy', why: undefined }; for (const fn of [...listeners]) fn(); registration?.active?.postMessage({ more: 'fill' }); };
+function heardMore(s: Stored) { more = s.state === 'part' && !s.why && more?.state === 'part' && more.have === s.have ? { ...s, why: more.why } : s; for (const fn of [...listeners]) fn();
+  // Whoever has downloaded everything gets the sounds that an update has added or changed, without another tap.
+  if (more.state === 'part' && more.wanted && !more.why && topUps-- > 0 && !saving()) registration?.active?.postMessage({ more: 'fill' });
+  if (more.state === 'done' && more.wanted) void persist();
+}
+let topUps = 3;
 /** Starts by itself, unless the device has been asked to use less data. */
 const auto = () => send(saving() ? 'look' : 'fill');
 
@@ -39,11 +48,12 @@ export function startOffline() {
   const sw = import.meta.env.PROD ? navigator.serviceWorker as ServiceWorkerContainer | undefined : undefined;
   if (!sw) return set({ state: 'none' });
   sw.addEventListener('message', e => { const s = (e.data as { sounds?: Stored } | null)?.sounds; if (s) heard(s); const m = (e.data as { more?: Stored } | null)?.more; if (m) heardMore(m); });
-  sw.addEventListener('controllerchange', () => { if (registration) { again = 0; settled(auto); } }); // a new version may bring new files
-  addEventListener('online', () => { if (status.state === 'part') auto(); });
+  sw.addEventListener('controllerchange', () => { if (registration) { again = 0; topUps = 3; settled(auto); settled(lookMore); } }); // a new version may bring new files
+  addEventListener('online', () => { if (status.state === 'part') auto(); if (more?.wanted && more.state === 'part') { more = { ...more, why: undefined }; topUps = 3; lookMore(); } });
   addEventListener('load', () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); });
-  void sw.ready.then(r => { registration = r; send('look'); settled(auto); });
+  void sw.ready.then(r => { registration = r; send('look'); settled(auto); settled(lookMore); });
 }
+const lookMore = () => registration?.active?.postMessage({ more: 'look' });
 const settled = (then: () => void) => setTimeout(() => ('requestIdleCallback' in window ? requestIdleCallback(() => then(), { timeout: 10000 }) : then()), 2000);
 
 export function download() { tapped = true; again = 0; if (status.state === 'part') heard({ ...status, state: 'busy', why: undefined }); send('fill'); }

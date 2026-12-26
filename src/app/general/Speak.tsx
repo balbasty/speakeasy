@@ -10,7 +10,7 @@ import { checker } from './check.ts';
 import type { PhraseItem, SayItem, SentenceItem } from './choose.ts';
 import { Marked, Sounds } from './Marked.tsx';
 import { general } from './content.ts';
-import { clip, plain } from './types.ts';
+import { clip } from './types.ts';
 
 /** What every kind of exercise gets from the round around it. `sound` and `at` say what is playing now: `at` counts from 0 in a row of sounds. */
 export interface Playing { player: Player; sound: Sound; at: number }
@@ -96,4 +96,3 @@ export function Speak({ item, playing: { player, sound, at }, frame, onDone }: {
     : <><button type="button" class="btn main" onClick={() => void start(true)}>Record</button><button type="button" class="btn quiet" onClick={() => void start(false)}>Without recording</button></>;
   return frame(body, actions, step);
 }
-export const nameOf = (item: { kind: string } & Partial<{ word: string; pair: [string, string]; sentence: { marked: string }; cue: { cue: string } }>): string => item.word ?? item.pair?.join(', ') ?? (item.sentence ? plain(item.sentence.marked) : `“${item.cue!.cue}”`);

@@ -6,21 +6,21 @@ export interface Practice { id: string; at: number; phase: Phase; about: string[
 export interface Topic { title: string; points: string[]; at: number } // `at`: when it last changed, 0 for never
 export interface Settings { examDate: string | null; palette: 'a' | 'b'; theme: 'system' | 'light' | 'dark'; text: 'normal' | 'large' | 'larger'; opening: 'short' | 'full' | 'off' }
 export interface State {
-  v: 2; createdAt: number; updatedAt: number; backupAt: number | null;
+  v: 3; createdAt: number; updatedAt: number; backupAt: number | null;
   resetAt: number; // when everything was last deleted on purpose, 0 for never
   prefsAt: number; // when the exam date last changed
   practices: Practice[]; topic: Topic; settings: Settings;
   general: Memory[]; // the general practice: one entry for each thing practised
 }
 
-export const VERSION = 2;
+export const VERSION = 3;
 export const MAX_FILE = 2 * 1024 * 1024;
 export const MAX_PRACTICES = 2000, MAX_GENERAL = 3000;
 export const TITLE_MAX = 100, POINT_MAX = 200, POINTS_MAX = 10;
 const MARK_MAX = Date.UTC(2100, 0, 1), TIME_MAX = 8.64e15;
 
 export const defaultSettings = (): Settings => ({ examDate: null, palette: 'a', theme: 'system', text: 'normal', opening: 'short' });
-export const newState = (now = Date.now()): State => ({ v: 2, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings(), general: [] });
+export const newState = (now = Date.now()): State => ({ v: 3, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, prefsAt: 0, practices: [], topic: { title: '', points: [], at: 0 }, settings: defaultSettings(), general: [] });
 
 export class StateError extends Error {}
 export class NewerVersionError extends StateError {}
@@ -67,6 +67,7 @@ function readSettings(x: unknown): Settings {
 // Add a step here when VERSION goes up: each turns version n into n + 1.
 const migrations: Record<number, (old: Obj) => Obj> = {
   1: old => ({ ...old, v: 2, general: [] }), // before the general practice
+  2: old => ({ ...old, v: 3 }), // before the exercises without speaking: an app that does not know them must not read their results
 };
 
 /** Rebuilds a state from untrusted data, field by field. Throws StateError on anything out of place; unknown fields are dropped. */
@@ -79,7 +80,7 @@ export function parseState(input: unknown): State {
   const general = arr(o.general, 'general', MAX_GENERAL).map(readMemory);
   unique(practices.map(p => p.id), 'practices'); unique(general.map(m => m.id), 'general');
   return {
-    v: 2, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
+    v: 3, createdAt: time(o.createdAt, 'createdAt'), updatedAt: time(o.updatedAt, 'updatedAt'), backupAt: o.backupAt === null ? null : time(o.backupAt, 'backupAt'),
     resetAt: num(o.resetAt, 'resetAt', 0, MARK_MAX), prefsAt: num(o.prefsAt, 'prefsAt', 0, MARK_MAX), practices,
     topic: { title: text(t.title, 'topic.title', TITLE_MAX), points: arr(t.points, 'topic.points', POINTS_MAX).map(x => text(x, 'topic.points', POINT_MAX)), at: num(t.at, 'topic.at', 0, MARK_MAX) },
     settings: readSettings(o.settings), general,
