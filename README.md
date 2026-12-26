@@ -35,12 +35,12 @@ xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safar
 npm run test:check -- --dist dist --models <folder>   # the check trial with the real model, in Chromium. Add --browser webkit under xvfb-run for WebKit
 ```
 
-`npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
+`npm run dev` works without content. `npm run build` does not: it stops if the content of an exam or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
 
 ## Content
 
-- `content/gese-7.json` is the exam. `scripts/check-exam.ts` checks its format.
-- `public/audio/gese-7/<line id>.mp3` is the sound of each line the examiner says.
+- `content/gese-7.json` and `content/gese-5.json` are the exams. The app shows only Grade 7 so far. `scripts/check-exam.ts` checks their format, and `scripts/check-content.ts` how much there is and how hard it is.
+- `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 

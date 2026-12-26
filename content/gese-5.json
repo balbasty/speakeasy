@@ -1,0 +1,2493 @@
+{
+  "id": "gese-5",
+  "name": "Trinity GESE Grade 5",
+  "level": "B1",
+  "source": "https://www.trinitycollege.com/resource?id=5755",
+  "greeting": [
+    {
+      "id": "greeting-hello",
+      "text": "Hello, and welcome. It's nice to meet you."
+    },
+    {
+      "id": "greeting-settle",
+      "text": "How are you today?"
+    },
+    {
+      "id": "greeting-start",
+      "text": "Good. Let's start with your topic. What have you chosen to talk about?"
+    }
+  ],
+  "closing": [
+    {
+      "id": "closing-to-conversation",
+      "text": "Thank you. I enjoyed that. Now we'll talk about two other subjects."
+    },
+    {
+      "id": "closing-next-subject",
+      "text": "Thank you. That was very interesting. Now for the second subject."
+    },
+    {
+      "id": "closing-end",
+      "text": "Thank you very much. That's the end of the exam."
+    },
+    {
+      "id": "closing-goodbye",
+      "text": "I've enjoyed talking to you. Goodbye, and have a good day."
+    }
+  ],
+  "mock": {
+    "minutes": 10,
+    "start": [
+      "greeting-hello",
+      "greeting-settle"
+    ],
+    "parts": [
+      {
+        "phase": "topic",
+        "minutes": 5,
+        "opening": [
+          "greeting-start"
+        ],
+        "next": [
+          {
+            "item": "I spoke freely from my five points. I didn't read or recite.",
+            "go": "my-topic",
+            "name": "My topic: make your points shorter"
+          },
+          {
+            "item": "I gave reasons with \"because\" at least twice.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I asked the examiner at least one question about my topic.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I used short forms, such as \"I've\", \"it's\" and \"I'll\".",
+            "go": "practise/sentences/weak-words",
+            "name": "Short sentences: Short, quiet words"
+          }
+        ]
+      },
+      {
+        "phase": "conversation",
+        "minutes": 5,
+        "opening": [
+          "closing-to-conversation"
+        ],
+        "between": "closing-next-subject",
+        "next": [
+          {
+            "item": "I gave a reason with most of my answers.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I asked the examiner at least one question about the subjects.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I said the end of past verbs: \"visited\", \"worked\", \"played\".",
+            "go": "practise/sounds/ed",
+            "name": "Sounds and words: The past with -ed"
+          },
+          {
+            "item": "When I didn't understand, I asked in English: \"Sorry, could you say that again, please?\"",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          }
+        ]
+      }
+    ],
+    "end": [
+      "closing-end",
+      "closing-goodbye"
+    ]
+  },
+  "topic": {
+    "ideas": [
+      {
+        "title": "A sport I play every week",
+        "points": [
+          "why I started",
+          "how long I've played",
+          "my team, and how much we train",
+          "playing it or watching it: what I prefer",
+          "my plans for next season"
+        ]
+      },
+      {
+        "title": "Cooking food from home",
+        "points": [
+          "who taught me to cook",
+          "a dish I've made many times",
+          "cooking for one or for ten people",
+          "something that went wrong recently",
+          "what I'll learn to cook next"
+        ]
+      },
+      {
+        "title": "The street where I live",
+        "points": [
+          "how long I've lived there",
+          "what has changed since then",
+          "the shops and cafés I like best",
+          "how many people I know there",
+          "what it will be like in ten years"
+        ]
+      },
+      {
+        "title": "Learning English",
+        "points": [
+          "why I need it",
+          "how long I've studied",
+          "alone or in a class: what I prefer",
+          "the best advice I've had",
+          "what I'll do after this exam"
+        ]
+      },
+      {
+        "title": "A book I've read more than once",
+        "points": [
+          "how I found it",
+          "how many times I've read it",
+          "the person I like most in the story",
+          "paper books or a screen",
+          "the next book on my list"
+        ]
+      },
+      {
+        "title": "Growing vegetables at home",
+        "points": [
+          "why I began",
+          "how much space and time I need",
+          "my best and my worst vegetable",
+          "what I've learnt since last year",
+          "what I'll plant next spring"
+        ]
+      },
+      {
+        "title": "Taking photos",
+        "points": [
+          "the first photos I took",
+          "my camera and my phone",
+          "people or places: what I prefer",
+          "a photo I'm proud of",
+          "a place where I'll take photos one day"
+        ]
+      },
+      {
+        "title": "A city I know well",
+        "points": [
+          "why I know it so well",
+          "how many times I've been there",
+          "the best time of year to visit",
+          "the city centre or the quiet parts",
+          "my next visit"
+        ]
+      },
+      {
+        "title": "Something I've made with my hands",
+        "points": [
+          "what it is, and why I made it",
+          "how long it took",
+          "how much it cost",
+          "the most difficult part",
+          "my next project"
+        ]
+      },
+      {
+        "title": "Walking in the countryside",
+        "points": [
+          "why I like it",
+          "the longest walk I've done",
+          "alone or with friends",
+          "what I always carry in my bag",
+          "a walk I'll do this year"
+        ]
+      },
+      {
+        "title": "The first job I ever had",
+        "points": [
+          "how I found it",
+          "how long I stayed",
+          "the people I worked with",
+          "what I liked and didn't like",
+          "what I've used from it since then"
+        ]
+      },
+      {
+        "title": "A game I love",
+        "points": [
+          "how to play it",
+          "who taught me",
+          "how much time I spend on it",
+          "winning or having fun",
+          "why more people will play it one day"
+        ]
+      }
+    ],
+    "openers": [
+      {
+        "id": "topic-point-1",
+        "text": "Thank you. Let's look at this point first. What can you tell me about it?"
+      },
+      {
+        "id": "topic-point-2",
+        "text": "Now I'd like to hear about this point."
+      },
+      {
+        "id": "topic-point-3",
+        "text": "This one looks interesting. Tell me more about it."
+      },
+      {
+        "id": "topic-point-4",
+        "text": "And what about this point here?"
+      },
+      {
+        "id": "topic-point-5",
+        "text": "Let's talk about one more point. What do you want to say about this one?"
+      }
+    ],
+    "interruptions": [
+      {
+        "id": "topic-example",
+        "text": "Can you give me an example?"
+      },
+      {
+        "id": "topic-why",
+        "text": "That's interesting. Why is that?"
+      },
+      {
+        "id": "topic-chose",
+        "text": "Why did you choose this topic?"
+      },
+      {
+        "id": "topic-long",
+        "text": "How long have you been interested in this?"
+      },
+      {
+        "id": "topic-start",
+        "text": "When did it all begin?"
+      },
+      {
+        "id": "topic-recent",
+        "text": "Has anything changed in the last few years?"
+      },
+      {
+        "id": "topic-again",
+        "text": "I'm sorry, I didn't quite understand. Can you say that in a different way?"
+      },
+      {
+        "id": "topic-more",
+        "text": "Really? Can you tell me a bit more about that?"
+      },
+      {
+        "id": "topic-best",
+        "text": "Which part of it do you like best?"
+      },
+      {
+        "id": "topic-difficult",
+        "text": "Has anything about it been difficult for you?"
+      },
+      {
+        "id": "topic-many",
+        "text": "Do many of your friends feel the same?"
+      },
+      {
+        "id": "topic-lot",
+        "text": "Is there a lot to learn about it?"
+      },
+      {
+        "id": "topic-new",
+        "text": "Have you learnt anything new from it recently?"
+      },
+      {
+        "id": "topic-later",
+        "text": "What do you think will be different in a few years?"
+      },
+      {
+        "id": "topic-future",
+        "text": "Will you still be interested in this in ten years?"
+      },
+      {
+        "id": "topic-question",
+        "text": "Is there anything you'd like to ask me?"
+      }
+    ],
+    "answers": [
+      {
+        "about": "if the examiner has ever tried it",
+        "line": {
+          "id": "topic-answer-tried",
+          "text": "Yes, but only once, a long time ago. I'd like to try it again."
+        }
+      },
+      {
+        "about": "if the examiner likes it",
+        "line": {
+          "id": "topic-answer-like",
+          "text": "Yes, I do. But I don't know very much about it, so I've enjoyed listening to you."
+        }
+      },
+      {
+        "about": "what the examiner prefers",
+        "line": {
+          "id": "topic-answer-prefer",
+          "text": "That's a difficult choice! I think I prefer the same as you, because you've explained it so well."
+        }
+      },
+      {
+        "about": "what the examiner thinks will happen",
+        "line": {
+          "id": "topic-answer-future",
+          "text": "I'm not sure, but I think more people will be interested in it."
+        }
+      },
+      {
+        "about": "something else",
+        "line": {
+          "id": "topic-answer-other",
+          "text": "That's a good question. I'll need some time to think about it!"
+        }
+      }
+    ],
+    "model": {
+      "title": "Learning to swim at thirty",
+      "text": "I'm going to talk about learning to swim. I didn't learn when I was a child, so it's quite a new thing for me. I grew up a long way from the sea, and there wasn't a swimming pool near us. Then, three years ago, I went to the beach with some friends. They all ran into the water, and I stayed on the sand and looked after the bags! That day I decided to change something, because I was tired of sitting and watching.\n\nI found a class for adults at the pool near my flat, and I've had lessons there since that summer. In the first lesson, I couldn't put my face in the water. But there were only six people in the group, and that helped me a lot, because nobody laughed. After about two months, I swam from one end of the pool to the other. It was only twenty-five metres, but I was so happy!\n\nNow I go twice a week. I prefer swimming early in the morning, because there aren't many people and it's quiet. I'd rather get up at six than swim in a crowd.\n\nI've made a lot of friends too. We've just started having breakfast together after the lesson, and we talk for about an hour. I'm not sure which part I like best, the swimming or the breakfast! Have you ever learnt something new with a group of people?\n\nNext summer, I'll swim in the sea for the first time. I haven't done it yet, because I'm still a bit afraid of the waves. But I think I'll be fine, because two friends from the group will come with me. And this time, somebody else will look after the bags!",
+      "notes": [
+        "Each paragraph is one of the five points on the form: \"why I started\", \"my lessons\", \"when I like to swim\", \"the group\", \"next summer\". The examiner can ask about them in any order.",
+        "\"Three years ago, I went to the beach\" has a finished time. \"I've had lessons since that summer\" is still true.",
+        "There is a reason in almost every part, with \"because\" and a verb.",
+        "It says what it prefers in two ways: \"I prefer swimming early\", \"I'd rather get up at six than swim in a crowd\".",
+        "It talks about quantity: \"only six people\", \"not many people\", \"a lot of friends\".",
+        "It ends with the future: \"I'll swim\", \"will come with me\". The question for the examiner fits what comes just before it."
+      ]
+    },
+    "phrases": [
+      {
+        "text": "I'm going to talk about...",
+        "use": "to say what your topic is"
+      },
+      {
+        "text": "I chose this topic because...",
+        "use": "to give your first reason"
+      },
+      {
+        "text": "I've been interested in it since...",
+        "use": "to say when it started: \"since I was ten\", \"since 2020\""
+      },
+      {
+        "text": "I've done it for about two years.",
+        "use": "to say how long, with a length of time"
+      },
+      {
+        "text": "I've just...",
+        "use": "to talk about something very recent"
+      },
+      {
+        "text": "What I like best is..., because...",
+        "use": "to choose one thing and say why"
+      },
+      {
+        "text": "I prefer cooking to eating out.",
+        "use": "to compare two things: \"prefer\" and \"to\""
+      },
+      {
+        "text": "For example, last week I...",
+        "use": "to make an idea clear with a short story"
+      },
+      {
+        "text": "It takes a lot of time, but not much money.",
+        "use": "to say how much"
+      },
+      {
+        "text": "What I mean is...",
+        "use": "to explain something again in other words"
+      },
+      {
+        "text": "That's a good question. Let me think.",
+        "use": "to give yourself a few seconds"
+      },
+      {
+        "text": "One day, I think I'll...",
+        "use": "to talk about the future"
+      },
+      {
+        "text": "Have you ever tried it?",
+        "use": "to ask the examiner a question about your topic"
+      }
+    ],
+    "checklist": [
+      "I spoke freely from my five points. I didn't read or recite.",
+      "I talked about at least four of my points.",
+      "I answered every question with more than a few words.",
+      "I gave reasons with \"because\" at least twice.",
+      "I said how long: \"for three years\" or \"since 2021\", but never \"since three years\".",
+      "I said something about the future with \"I'll\" or \"I think it will\".",
+      "I asked the examiner at least one question about my topic.",
+      "I used short forms, such as \"I've\", \"it's\" and \"I'll\"."
+    ]
+  },
+  "conversation": {
+    "areas": [
+      {
+        "id": "festivals",
+        "title": "Festivals",
+        "intro": {
+          "id": "festivals-intro",
+          "text": "Let's talk about festivals."
+        },
+        "words": [
+          {
+            "word": "a festival",
+            "meaning": "a special day or a few days with music, food or old customs"
+          },
+          {
+            "word": "to celebrate",
+            "meaning": "to do something special for an important day"
+          },
+          {
+            "word": "to take place",
+            "meaning": "to happen, at a certain time or in a certain place"
+          },
+          {
+            "word": "to last",
+            "meaning": "to go on for an amount of time"
+          },
+          {
+            "word": "a crowd",
+            "meaning": "a lot of people in one place"
+          },
+          {
+            "word": "a parade",
+            "meaning": "people who walk through the streets together, often with music"
+          },
+          {
+            "word": "a costume",
+            "meaning": "special clothes, for example to look like an animal or a king"
+          },
+          {
+            "word": "fireworks",
+            "meaning": "lights and loud noises in the sky at a celebration"
+          },
+          {
+            "word": "a tradition",
+            "meaning": "something that people have done in the same way for many years"
+          },
+          {
+            "word": "a stall",
+            "meaning": "a table or a small open shop at a market or a festival"
+          },
+          {
+            "word": "to join in",
+            "meaning": "to do something together with other people"
+          },
+          {
+            "word": "the atmosphere",
+            "meaning": "the feeling in a place"
+          }
+        ],
+        "questions": [
+          {
+            "id": "festivals-1",
+            "ask": {
+              "id": "festivals-1-ask",
+              "text": "What's the most popular festival in your country?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-1-follow-1",
+                "text": "Why do so many people like it?"
+              },
+              {
+                "id": "festivals-1-follow-2",
+                "text": "How long does it last?"
+              }
+            ],
+            "back": {
+              "id": "festivals-1-back",
+              "text": "In my town it's the summer fair. It only lasts one day, but everyone goes because it's free."
+            },
+            "functions": [
+              "reason",
+              "duration",
+              "quantity"
+            ],
+            "model": {
+              "text": "I think it's the Festival of Lights in Lyon, in December. It lasts four days, and there are a lot of visitors, more than a million! People put small candles in their windows, and artists show huge pictures made of light on the buildings. I like it because the whole city looks different. I've seen it about ten times, and I've never been bored. What about here? What's the most popular one?",
+              "notes": [
+                "It names one festival and then gives details: how long, how many people and why.",
+                "\"I've seen it about ten times\" gives no date, so the present perfect is right.",
+                "It ends with a short question for the examiner."
+              ]
+            }
+          },
+          {
+            "id": "festivals-2",
+            "ask": {
+              "id": "festivals-2-ask",
+              "text": "Have you been to a festival recently?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-2-follow-1",
+                "text": "When did you last go to one?"
+              },
+              {
+                "id": "festivals-2-follow-2",
+                "text": "Do you like being in a big crowd?"
+              }
+            ],
+            "back": {
+              "id": "festivals-2-back",
+              "text": "Yes, I've just been to a food festival. I tried cheese from about ten different farms!"
+            },
+            "functions": [
+              "recent",
+              "reason",
+              "duration"
+            ],
+            "model": {
+              "text": "No, not recently. I haven't been to one since last summer, because I've worked most weekends this year. The last one was a small jazz festival near the river. We stayed for about five hours, and we danced a lot, even in the rain! I've already looked at the dates for this year, and I'll ask for a free weekend. Have you been to any good ones?",
+              "notes": [
+                "\"No\" is a good answer when a reason and a story come after it.",
+                "\"I haven't been to one since last summer\": \"since\" goes with a point in time.",
+                "\"We stayed for about five hours\": \"for\" goes with a length of time."
+              ]
+            }
+          },
+          {
+            "id": "festivals-3",
+            "ask": {
+              "id": "festivals-3-ask",
+              "text": "Do you prefer big festivals or small ones?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-3-follow-1",
+                "text": "What don't you like about the other kind?"
+              },
+              {
+                "id": "festivals-3-follow-2",
+                "text": "How much time do you usually spend at a festival?"
+              }
+            ],
+            "back": {
+              "id": "festivals-3-back",
+              "text": "I'd rather go to a small one. I don't like waiting in long queues."
+            },
+            "functions": [
+              "prefer",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "I prefer small ones. At a big festival there are too many people, and I can't see very much because I'm quite short! In my village there's a small festival every September. There are only about three hundred people, and I know a lot of them. You can talk to everyone, and the food is cheap. My sister's different. She'd rather go to a big one, because she loves the noise.",
+              "notes": [
+                "It says what it prefers first, and then why.",
+                "\"Too many people\" but \"very much\": \"many\" is for things you can count.",
+                "After \"I'd rather\" or \"she'd rather\", the verb has no \"to\": \"she'd rather go\"."
+              ]
+            }
+          },
+          {
+            "id": "festivals-4",
+            "ask": {
+              "id": "festivals-4-ask",
+              "text": "Which festival did you like best when you were a child?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-4-follow-1",
+                "text": "Do children still enjoy it today?"
+              },
+              {
+                "id": "festivals-4-follow-2",
+                "text": "Has it changed since then?"
+              }
+            ],
+            "back": {
+              "id": "festivals-4-back",
+              "text": "I loved the kite festival on the beach. My kite never stayed up for very long."
+            },
+            "functions": [
+              "recent",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "My favourite was the carnival in February. We wore costumes to school, and we didn't have any lessons in the afternoon! One year I was a tiger, and my mother worked on the costume for three weeks. I think children still enjoy it, because they can be someone different for a day. But a few things have changed. Now a lot of parents buy the costumes, because they haven't got much time.",
+              "notes": [
+                "The past simple tells the story: \"we wore\", \"I was a tiger\", \"my mother worked\".",
+                "\"A few things have changed\" links the past with today, so it is in the present perfect.",
+                "\"A lot of parents\", \"not much time\": two easy ways to talk about quantity."
+              ]
+            }
+          },
+          {
+            "id": "festivals-5",
+            "ask": {
+              "id": "festivals-5-ask",
+              "text": "Do you think festivals will be different in the future?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-5-follow-1",
+                "text": "Will there be more of them, or fewer?"
+              },
+              {
+                "id": "festivals-5-follow-2",
+                "text": "Will young people still go to them?"
+              }
+            ],
+            "back": {
+              "id": "festivals-5-back",
+              "text": "I think we'll see more screens and lights, but people will still come for the food."
+            },
+            "functions": [
+              "future",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "Yes, I think so. I think there'll be more technology, for example small flying lights, and not so many fireworks. I've already seen a show like that on my phone, and it was beautiful and much quieter. My dog will be very happy about that! But some things won't change. People will still want to eat together and dance, because you can't do that on a screen. I just hope that tickets won't be too expensive.",
+              "notes": [
+                "\"There'll be\", \"will be\" and \"won't change\" all say what the speaker expects.",
+                "\"I think\" and \"I hope\" show that it is only an opinion.",
+                "A small joke about the dog makes it sound like a real conversation."
+              ]
+            }
+          },
+          {
+            "id": "festivals-6",
+            "ask": {
+              "id": "festivals-6-ask",
+              "text": "How long do people spend preparing for festivals in your country?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-6-follow-1",
+                "text": "Who does most of the work?"
+              },
+              {
+                "id": "festivals-6-follow-2",
+                "text": "Do you enjoy helping?"
+              }
+            ],
+            "back": {
+              "id": "festivals-6-back",
+              "text": "In my family we start about a week before. There's always a lot of cooking, and we never finish on time."
+            },
+            "functions": [
+              "duration",
+              "quantity",
+              "reason"
+            ],
+            "model": {
+              "text": "It depends on the festival. For New Year, my mother starts cooking three days before. She makes hundreds of small dumplings, and we all help her, because there's too much work for one person. I'm not very fast, so my aunt always laughs at me! People also clean their houses and put up red lights. It takes a long time, and I prefer cooking to cleaning!",
+              "notes": [
+                "\"It depends on...\" is a good start when there is more than one answer.",
+                "\"It takes a long time\": use \"take\" for the time you need to do something.",
+                "\"I prefer cooking to cleaning\": say \"prefer one thing to another\"."
+              ]
+            }
+          },
+          {
+            "id": "festivals-7",
+            "ask": {
+              "id": "festivals-7-ask",
+              "text": "Are there many festivals where you live now?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-7-follow-1",
+                "text": "Do you think that's enough?"
+              },
+              {
+                "id": "festivals-7-follow-2",
+                "text": "Do you usually go with friends or with family?"
+              }
+            ],
+            "back": {
+              "id": "festivals-7-back",
+              "text": "There are a lot in summer, but not very many in winter. I'd like one in January, because it's such a long month."
+            },
+            "functions": [
+              "quantity",
+              "prefer"
+            ],
+            "model": {
+              "text": "No, there aren't many. I live in a small town, and we only have two each year. There's a book festival in spring, and a market with music in December. I've lived there for five years, and I've been to both of them every year, because there isn't much to do in winter! I usually go with my neighbours. Next year there'll be a new one for street food, and I'll be there on the first day.",
+              "notes": [
+                "\"There aren't many\" and \"we only have two\" answer the question \"how many?\" clearly.",
+                "\"I've lived there for five years\": it is still true, so it is not \"I live there since\".",
+                "It finishes with news about the future: \"there'll be a new one\"."
+              ]
+            }
+          },
+          {
+            "id": "festivals-8",
+            "ask": {
+              "id": "festivals-8-ask",
+              "text": "Which festival in another country would you like to see one day?"
+            },
+            "followUps": [
+              {
+                "id": "festivals-8-follow-1",
+                "text": "What have you heard about it?"
+              },
+              {
+                "id": "festivals-8-follow-2",
+                "text": "Who do you think you'll go with?"
+              }
+            ],
+            "back": {
+              "id": "festivals-8-back",
+              "text": "There's a big flower festival in Portugal. I've seen lots of photos, but I've never been there."
+            },
+            "functions": [
+              "future",
+              "recent",
+              "reason"
+            ],
+            "model": {
+              "text": "I'd like to see the snow festival in the north of Japan. I've never been to Asia, but I've watched a lot of videos about it. People build huge animals and houses out of snow, and at night there are coloured lights. I think it lasts about a week. I'll need a very warm coat, because I'm always cold! My cousin lived in Japan for two years, so I'll ask her to come. She can order the food.",
+              "notes": [
+                "\"I've never been to Asia, but...\" turns a \"no\" into something interesting.",
+                "\"My cousin lived in Japan for two years\": that time is finished, so it is in the past simple.",
+                "\"I'll need\", \"I'll ask her\": \"I'll\" is one short sound."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "transport",
+        "title": "Means of transport",
+        "intro": {
+          "id": "transport-intro",
+          "text": "Let's talk about transport."
+        },
+        "words": [
+          {
+            "word": "public transport",
+            "meaning": "buses, trains and trams that everyone can use"
+          },
+          {
+            "word": "a journey",
+            "meaning": "when you travel from one place to another"
+          },
+          {
+            "word": "a fare",
+            "meaning": "the money you pay for a journey"
+          },
+          {
+            "word": "a return ticket",
+            "meaning": "a ticket to go somewhere and come back"
+          },
+          {
+            "word": "a platform",
+            "meaning": "the place in a station where you wait for a train"
+          },
+          {
+            "word": "a delay",
+            "meaning": "when something happens later than planned"
+          },
+          {
+            "word": "a traffic jam",
+            "meaning": "a long line of cars that can't move"
+          },
+          {
+            "word": "the rush hour",
+            "meaning": "the time when most people go to work or go home"
+          },
+          {
+            "word": "to miss a train",
+            "meaning": "to arrive too late to catch it"
+          },
+          {
+            "word": "to get on",
+            "meaning": "to go onto a bus, a train or a plane; the opposite is \"to get off\""
+          },
+          {
+            "word": "to break down",
+            "meaning": "to stop working, for example a car"
+          },
+          {
+            "word": "a cycle path",
+            "meaning": "a small road that is only for bikes"
+          }
+        ],
+        "questions": [
+          {
+            "id": "transport-1",
+            "ask": {
+              "id": "transport-1-ask",
+              "text": "How do you usually travel around your town?"
+            },
+            "followUps": [
+              {
+                "id": "transport-1-follow-1",
+                "text": "How long does a normal journey take?"
+              },
+              {
+                "id": "transport-1-follow-2",
+                "text": "Why do you travel that way?"
+              }
+            ],
+            "back": {
+              "id": "transport-1-back",
+              "text": "I usually take the bus, because it stops outside my house. The journey takes about twenty minutes."
+            },
+            "functions": [
+              "reason",
+              "duration",
+              "quantity"
+            ],
+            "model": {
+              "text": "I usually walk, because my town isn't very big. It takes me about fifteen minutes to get to the centre, and I listen to podcasts on the way. When it rains, I take the tram. It comes every ten minutes, so I never have to wait very long. I had a car for six years, but I sold it last spring, because I only used it on Sundays. I haven't missed it yet!",
+              "notes": [
+                "\"It takes me about fifteen minutes to get to...\" is very useful for journeys.",
+                "\"I had a car for six years, but I sold it\": this is finished, so it is in the past simple.",
+                "\"I haven't missed it yet\" says that this could change later."
+              ]
+            }
+          },
+          {
+            "id": "transport-2",
+            "ask": {
+              "id": "transport-2-ask",
+              "text": "Do you prefer travelling by train or by car?"
+            },
+            "followUps": [
+              {
+                "id": "transport-2-follow-1",
+                "text": "What do you do during a long journey?"
+              },
+              {
+                "id": "transport-2-follow-2",
+                "text": "Would you choose the same in winter?"
+              }
+            ],
+            "back": {
+              "id": "transport-2-back",
+              "text": "I'd rather take the train. I can read a book, and I never have to look for a parking space."
+            },
+            "functions": [
+              "prefer",
+              "reason"
+            ],
+            "model": {
+              "text": "I prefer the train, because I can sleep a little or call a friend. I can't do those things when I'm driving! It's often faster too, and I'm less tired when I arrive. But when I visit my parents, I'd rather go by car. They live in a small village, and there are only two buses a day. So it depends on the journey. Which do you prefer?",
+              "notes": [
+                "Two ways to say the same thing: \"I prefer the train\" and \"I'd rather go by car\".",
+                "Each choice has its own reason.",
+                "It gives the question back: \"Which do you prefer?\""
+              ]
+            }
+          },
+          {
+            "id": "transport-3",
+            "ask": {
+              "id": "transport-3-ask",
+              "text": "Have you had any problems on a journey recently?"
+            },
+            "followUps": [
+              {
+                "id": "transport-3-follow-1",
+                "text": "What do you do when a train or a bus is late?"
+              },
+              {
+                "id": "transport-3-follow-2",
+                "text": "Do you get angry when you have to wait?"
+              }
+            ],
+            "back": {
+              "id": "transport-3-back",
+              "text": "Yes, I had one this week. My train was forty minutes late, because there was snow on the line."
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "reason"
+            ],
+            "model": {
+              "text": "Yes, I have. Last Friday I was on my way home, and the bus broke down. We waited for nearly an hour, and there were about forty of us in the street. At first, everyone was quiet and a bit angry. Then a man shared his biscuits, and people started talking. I've taken that bus for two years, and I've never talked to so many people. Have you had any bad journeys lately?",
+              "notes": [
+                "\"Last Friday\" is a finished time, so the story is in the past simple: \"the bus broke down\".",
+                "\"I've taken that bus for two years\": this is still true now.",
+                "\"Nearly an hour\", \"about forty of us\": you don't need exact numbers."
+              ]
+            }
+          },
+          {
+            "id": "transport-4",
+            "ask": {
+              "id": "transport-4-ask",
+              "text": "How has transport changed in your town in the last ten years?"
+            },
+            "followUps": [
+              {
+                "id": "transport-4-follow-1",
+                "text": "Is it better now, or worse?"
+              },
+              {
+                "id": "transport-4-follow-2",
+                "text": "What hasn't changed?"
+              }
+            ],
+            "back": {
+              "id": "transport-4-back",
+              "text": "We've had electric buses since last year. They're so quiet that I didn't hear the first one!"
+            },
+            "functions": [
+              "recent",
+              "quantity",
+              "duration"
+            ],
+            "model": {
+              "text": "It's changed a lot. Ten years ago, there were only buses, and they were old and slow. Since then, the city has built two tram lines and a lot of cycle paths. There are fewer cars in the centre now, so it's nicer to walk there. The only problem is parking, because there isn't much space. My father has complained about it for years! But I think it's better now, because I can get everywhere without a car.",
+              "notes": [
+                "\"Ten years ago\" goes with the past simple, and \"since then\" with the present perfect.",
+                "\"Fewer cars\" (you can count them), \"not much space\" (you can't).",
+                "\"It's changed\" is the short form of \"it has changed\"."
+              ]
+            }
+          },
+          {
+            "id": "transport-5",
+            "ask": {
+              "id": "transport-5-ask",
+              "text": "Do many people cycle where you live?"
+            },
+            "followUps": [
+              {
+                "id": "transport-5-follow-1",
+                "text": "Why do you think that is?"
+              },
+              {
+                "id": "transport-5-follow-2",
+                "text": "Have you ever cycled to work or to school?"
+              }
+            ],
+            "back": {
+              "id": "transport-5-back",
+              "text": "Yes, quite a lot. There are more bikes than cars in my street. I cycle too, but only when it's dry."
+            },
+            "functions": [
+              "quantity",
+              "reason",
+              "recent"
+            ],
+            "model": {
+              "text": "Yes, a lot of people cycle here, especially students. The city's flat, and there are many cycle paths, so it's quite safe. I've cycled to work since May, because the buses were always full in the morning. It's quicker, and I don't need to look at my watch all the time. But not many people cycle in winter, and I understand why! I've got a good coat, but I still don't like the rain.",
+              "notes": [
+                "\"A lot of people\", \"many cycle paths\", \"not many people\": three quantities in one answer.",
+                "\"I've cycled to work since May\": it started in May and it is still true.",
+                "It answers \"why?\" before the examiner asks."
+              ]
+            }
+          },
+          {
+            "id": "transport-6",
+            "ask": {
+              "id": "transport-6-ask",
+              "text": "Do you think people will still drive their own cars in twenty years?"
+            },
+            "followUps": [
+              {
+                "id": "transport-6-follow-1",
+                "text": "Will most cars be electric, do you think?"
+              },
+              {
+                "id": "transport-6-follow-2",
+                "text": "What kind of transport will you use?"
+              }
+            ],
+            "back": {
+              "id": "transport-6-back",
+              "text": "Yes, but I think there'll be fewer of them in cities. I'll probably sell mine one day."
+            },
+            "functions": [
+              "future",
+              "quantity",
+              "reason"
+            ],
+            "model": {
+              "text": "I think some people will, but not so many. In big cities there won't be enough space, and people will share cars or take the train. My sister's twenty-two, and she hasn't learnt to drive, because she doesn't need to. But it'll be different in the countryside. There isn't much public transport there, so people will still need a car. Maybe the cars will drive themselves! I'd like that, because I hate parking.",
+              "notes": [
+                "It gives two answers for two places: the city and the countryside.",
+                "\"Will\", \"won't\" and \"it'll\" are used for what the speaker expects.",
+                "An example from today, the sister, gives a reason for the idea."
+              ]
+            }
+          },
+          {
+            "id": "transport-7",
+            "ask": {
+              "id": "transport-7-ask",
+              "text": "What's the longest journey you've ever made?"
+            },
+            "followUps": [
+              {
+                "id": "transport-7-follow-1",
+                "text": "How did you travel?"
+              },
+              {
+                "id": "transport-7-follow-2",
+                "text": "Would you do it again?"
+              }
+            ],
+            "back": {
+              "id": "transport-7-back",
+              "text": "I've travelled from London to the north of Scotland by bus. It took thirteen hours. Never again!"
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "future"
+            ],
+            "model": {
+              "text": "I've been to New Zealand, and that was the longest one. It took about thirty hours from Paris, with two stops. I watched five films, and I didn't sleep very much. When we arrived, I fell asleep at the table before I drank my coffee! But I was so happy, because I saw my best friend for the first time in four years. I'll do it again one day, but next time I'll stay for longer.",
+              "notes": [
+                "\"I've been to New Zealand\" says that it happened. The details are in the past simple: \"it took\", \"I watched\".",
+                "\"For the first time in four years\" says how long the wait was.",
+                "It ends with a plan: \"next time I'll stay for longer\"."
+              ]
+            }
+          },
+          {
+            "id": "transport-8",
+            "ask": {
+              "id": "transport-8-ask",
+              "text": "Is there enough public transport in your area?"
+            },
+            "followUps": [
+              {
+                "id": "transport-8-follow-1",
+                "text": "What about late at night?"
+              },
+              {
+                "id": "transport-8-follow-2",
+                "text": "What would you like to change?"
+              }
+            ],
+            "back": {
+              "id": "transport-8-back",
+              "text": "During the day, yes. But there aren't many buses after ten o'clock, so I often walk home."
+            },
+            "functions": [
+              "quantity",
+              "reason",
+              "future"
+            ],
+            "model": {
+              "text": "There's enough in the centre, but not where I live. We only have one bus an hour, and there aren't any on Sundays. The last bus home is at nine, so I've left a lot of parties early! That's why I've just bought an electric bike, and it's really changed my week. I think there'll be more buses soon, because a lot of new families have moved here. What's it like in your area?",
+              "notes": [
+                "\"Enough\", \"only one\", \"not any\", \"a lot of\": the whole answer is about how much and how many.",
+                "\"I've just bought\" is for something very recent.",
+                "It makes a guess about the future and says why."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "occasions",
+        "title": "Special occasions",
+        "intro": {
+          "id": "occasions-intro",
+          "text": "Let's talk about special occasions."
+        },
+        "words": [
+          {
+            "word": "an occasion",
+            "meaning": "a special day or event"
+          },
+          {
+            "word": "to invite",
+            "meaning": "to ask someone to come to your party or your home"
+          },
+          {
+            "word": "a guest",
+            "meaning": "a person you invite"
+          },
+          {
+            "word": "an anniversary",
+            "meaning": "a day when you remember something important from an earlier year"
+          },
+          {
+            "word": "a wedding",
+            "meaning": "the day when two people get married"
+          },
+          {
+            "word": "a speech",
+            "meaning": "a short talk to a group of people"
+          },
+          {
+            "word": "a surprise",
+            "meaning": "something you didn't know about before"
+          },
+          {
+            "word": "to wrap a present",
+            "meaning": "to put paper around it"
+          },
+          {
+            "word": "to blow out the candles",
+            "meaning": "to stop the small fires on a birthday cake with your breath"
+          },
+          {
+            "word": "to get dressed up",
+            "meaning": "to put on your best clothes"
+          },
+          {
+            "word": "to organise",
+            "meaning": "to plan something and prepare it"
+          },
+          {
+            "word": "to look forward to something",
+            "meaning": "to be happy because it is going to happen"
+          }
+        ],
+        "questions": [
+          {
+            "id": "occasions-1",
+            "ask": {
+              "id": "occasions-1-ask",
+              "text": "How do you usually celebrate your birthday?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-1-follow-1",
+                "text": "Did you do anything different last year?"
+              },
+              {
+                "id": "occasions-1-follow-2",
+                "text": "What will you do next time?"
+              }
+            ],
+            "back": {
+              "id": "occasions-1-back",
+              "text": "I usually have dinner with a few friends. I don't want a big party, because I don't like it when everybody sings!"
+            },
+            "functions": [
+              "reason",
+              "recent",
+              "future"
+            ],
+            "model": {
+              "text": "I usually invite a few friends for dinner, and I cook something easy, because I'd rather talk than stay in the kitchen. My birthday's in November, so it's always dark and cold. We eat soup, and then we play games for hours. Last year I tried something different. I went to the mountains for two days with my brother. I've never seen so many stars! Next time, I think I'll do both.",
+              "notes": [
+                "\"I'd rather talk than stay\": use \"than\" after \"rather\", and no \"to\".",
+                "\"Usually\" for the habit, \"last year\" for one time, \"next time\" for the future.",
+                "\"I've never seen so many stars!\" is a strong and natural reaction."
+              ]
+            }
+          },
+          {
+            "id": "occasions-2",
+            "ask": {
+              "id": "occasions-2-ask",
+              "text": "What was the last special occasion you went to?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-2-follow-1",
+                "text": "How many people were there?"
+              },
+              {
+                "id": "occasions-2-follow-2",
+                "text": "How long did it last?"
+              }
+            ],
+            "back": {
+              "id": "occasions-2-back",
+              "text": "My neighbour has just finished university, so we had a party in the garden. There was a lot of cake!"
+            },
+            "functions": [
+              "recent",
+              "quantity",
+              "duration"
+            ],
+            "model": {
+              "text": "It was my cousin's wedding, two weeks ago. There were about a hundred and fifty guests, and I only knew half of them. It started at three in the afternoon and finished at four in the morning! We ate a lot, and my grandmother danced more than me. I was tired for three days, but I'd go again tomorrow. I haven't had so much fun for a long time.",
+              "notes": [
+                "\"Two weeks ago\" goes with the past simple: \"it was\", \"there were\".",
+                "\"Half of them\", \"a hundred and fifty guests\": it tells the examiner how many.",
+                "\"I haven't had so much fun for a long time\" links the past with now."
+              ]
+            }
+          },
+          {
+            "id": "occasions-3",
+            "ask": {
+              "id": "occasions-3-ask",
+              "text": "Would you rather have a big party or a quiet meal?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-3-follow-1",
+                "text": "Why is that better for you?"
+              },
+              {
+                "id": "occasions-3-follow-2",
+                "text": "What do your friends prefer?"
+              }
+            ],
+            "back": {
+              "id": "occasions-3-back",
+              "text": "A quiet meal, because I like talking to people. At a big party, the music's always too loud for me."
+            },
+            "functions": [
+              "prefer",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "I'd rather have a quiet meal, because I'm not a very loud person. At a big party, I spend half the evening looking for someone I know! With five or six people, you can have a real conversation. My husband's different. He prefers big parties, and he's always the last person to leave. So now we do it like this: I go home at eleven, and he takes the last train. It works very well!",
+              "notes": [
+                "The answer uses the words of the question: \"Would you rather...?\", \"I'd rather...\".",
+                "It compares two people: \"I'd rather\", \"He prefers\".",
+                "\"He prefers\" needs an \"s\" at the end."
+              ]
+            }
+          },
+          {
+            "id": "occasions-4",
+            "ask": {
+              "id": "occasions-4-ask",
+              "text": "What kind of present do you like to get?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-4-follow-1",
+                "text": "Do you prefer giving presents or getting them?"
+              },
+              {
+                "id": "occasions-4-follow-2",
+                "text": "Have you ever got a present that you didn't like?"
+              }
+            ],
+            "back": {
+              "id": "occasions-4-back",
+              "text": "I like small things. A friend gave me a plant six years ago, and I've still got it!"
+            },
+            "functions": [
+              "prefer",
+              "reason",
+              "recent"
+            ],
+            "model": {
+              "text": "I like presents that I can use or eat! My friend makes jam, and she gives me three jars every year. They never last very long. I don't need many things, because my flat's small. But the best present I've ever had was a day out. My sister took me to a cheese farm, and we learnt to make butter. I prefer that kind of present, because I'll remember it for years.",
+              "notes": [
+                "\"The best present I've ever had\" is a useful pattern: the best, then \"I've ever\" and the verb.",
+                "A small story is better than a list of presents.",
+                "It gives a reason twice with \"because\"."
+              ]
+            }
+          },
+          {
+            "id": "occasions-5",
+            "ask": {
+              "id": "occasions-5-ask",
+              "text": "Are you looking forward to any special days this year?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-5-follow-1",
+                "text": "Who do you like to spend special days with?"
+              },
+              {
+                "id": "occasions-5-follow-2",
+                "text": "Do you buy new clothes for special days?"
+              }
+            ],
+            "back": {
+              "id": "occasions-5-back",
+              "text": "Yes, my best friend's wedding in June. I'll give a short speech, so I'm a little nervous."
+            },
+            "functions": [
+              "future",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "Yes, I am. My parents have been married for nearly forty years, and we're having a big party for them in August. It's a secret, so please don't tell them! About sixty people will come, and some of them haven't seen each other since the wedding. I'll make the cake, because I love baking. I've never made one for so many people, so I'm a little worried. Do you like baking?",
+              "notes": [
+                "\"My parents have been married for nearly forty years\": \"for\" and a length of time, and it is still true.",
+                "\"Since the wedding\": \"since\" and the moment when it started.",
+                "\"Will come\" and \"I'll make\" tell the examiner more about the plan."
+              ]
+            }
+          },
+          {
+            "id": "occasions-6",
+            "ask": {
+              "id": "occasions-6-ask",
+              "text": "How do people celebrate weddings in your country?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-6-follow-1",
+                "text": "How long do they usually last?"
+              },
+              {
+                "id": "occasions-6-follow-2",
+                "text": "Do people invite a lot of guests?"
+              }
+            ],
+            "back": {
+              "id": "occasions-6-back",
+              "text": "They're often quite long. The last one I went to lasted twelve hours, and my feet hurt the next day."
+            },
+            "functions": [
+              "duration",
+              "quantity",
+              "reason"
+            ],
+            "model": {
+              "text": "They're usually big. Most people invite a lot of guests, often more than two hundred, because they don't want to forget anyone. The party can last for two or three days, with a lot of music, and everybody wears bright colours. But it's changing. My friend got married last year with only twenty people in a garden, and it was lovely. I think small weddings will become more popular, because they're easier to organise.",
+              "notes": [
+                "It speaks about most people first, and then about one friend.",
+                "\"The party can last for two or three days\" says how long, with a natural verb.",
+                "It ends with a guess about the future and a reason."
+              ]
+            }
+          },
+          {
+            "id": "occasions-7",
+            "ask": {
+              "id": "occasions-7-ask",
+              "text": "Have you ever organised a party for someone?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-7-follow-1",
+                "text": "What's the most difficult thing about organising a party?"
+              },
+              {
+                "id": "occasions-7-follow-2",
+                "text": "Do you like surprise parties?"
+              }
+            ],
+            "back": {
+              "id": "occasions-7-back",
+              "text": "Yes, I've organised two. The second one was a surprise, but my friend came home too early!"
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "quantity"
+            ],
+            "model": {
+              "text": "Yes, I have. Last year I organised a party for my old teacher, because she stopped working after thirty years at the school. I wrote to a lot of her students, and almost fifty people came. One man travelled for six hours! It took me about two months to prepare, and the hardest thing was keeping the secret. She cried when she saw us, and then we all cried. I've kept the photos on my phone.",
+              "notes": [
+                "\"Have you ever...?\" \"Yes, I have.\" Then the story is in the past simple, because \"last year\" is a finished time.",
+                "\"It took me about two months to prepare\" answers \"how long?\".",
+                "\"Almost fifty people\", \"a lot of her students\" show the size of the party."
+              ]
+            }
+          },
+          {
+            "id": "occasions-8",
+            "ask": {
+              "id": "occasions-8-ask",
+              "text": "Do you think people will still send birthday cards in the future?"
+            },
+            "followUps": [
+              {
+                "id": "occasions-8-follow-1",
+                "text": "Have you sent any cards this year?"
+              },
+              {
+                "id": "occasions-8-follow-2",
+                "text": "How do you say happy birthday to friends who live far away?"
+              }
+            ],
+            "back": {
+              "id": "occasions-8-back",
+              "text": "I hope so, because I've kept all of mine. But I've only had three cards this year!"
+            },
+            "functions": [
+              "future",
+              "recent",
+              "reason"
+            ],
+            "model": {
+              "text": "I'm not sure. I think there'll be fewer cards, because it's quicker to send a message. I haven't bought a card for about two years, and that's a bit sad. My grandmother has always sent me one, every single year, and I've kept them in a box. A message disappears after a week, but a card stays. So I'll send her one this year. Do you still send cards?",
+              "notes": [
+                "\"I'm not sure\" is honest, and then it says what it thinks.",
+                "\"I haven't bought a card for about two years\" says how long ago in another way.",
+                "\"So I'll send her one\" is a decision that the speaker makes while talking."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "entertainment",
+        "title": "Entertainment",
+        "intro": {
+          "id": "entertainment-intro",
+          "text": "Let's talk about entertainment."
+        },
+        "words": [
+          {
+            "word": "a play",
+            "meaning": "a story that actors perform in a theatre"
+          },
+          {
+            "word": "an audience",
+            "meaning": "the people who watch a show"
+          },
+          {
+            "word": "a stage",
+            "meaning": "the place where actors or musicians stand"
+          },
+          {
+            "word": "a performance",
+            "meaning": "when people act, sing or dance for others"
+          },
+          {
+            "word": "a comedy",
+            "meaning": "a film, a play or a show that makes you laugh"
+          },
+          {
+            "word": "a series",
+            "meaning": "a story on television in many parts"
+          },
+          {
+            "word": "an episode",
+            "meaning": "one part of a series"
+          },
+          {
+            "word": "a screen",
+            "meaning": "the flat part of a television, a phone or a cinema where you see the picture"
+          },
+          {
+            "word": "the ending",
+            "meaning": "the last part of a story"
+          },
+          {
+            "word": "to book",
+            "meaning": "to buy a ticket or ask for a seat before the day"
+          },
+          {
+            "word": "What's on?",
+            "meaning": "What can we see at the cinema or the theatre?"
+          },
+          {
+            "word": "live",
+            "meaning": "happening now, in front of you, not recorded"
+          }
+        ],
+        "questions": [
+          {
+            "id": "entertainment-1",
+            "ask": {
+              "id": "entertainment-1-ask",
+              "text": "What kind of entertainment do you enjoy most?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-1-follow-1",
+                "text": "How long have you been interested in it?"
+              },
+              {
+                "id": "entertainment-1-follow-2",
+                "text": "Do you enjoy it more alone or with other people?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-1-back",
+              "text": "I love comedy shows. I've been interested in them since I was a student, because my flatmate told jokes all day."
+            },
+            "functions": [
+              "prefer",
+              "duration",
+              "reason"
+            ],
+            "model": {
+              "text": "I really enjoy going to the theatre. I've liked it since I was twelve, because my school took us to see a funny play, and I laughed so much! Now I go about once a month with a friend. We buy the cheap seats at the back. We can't always see very well, but we don't mind. I prefer it to the cinema, because every evening is a bit different. Do you like the theatre?",
+              "notes": [
+                "\"I've liked it since I was twelve\": after \"since\" you can put a short sentence in the past.",
+                "\"I prefer it to the cinema\": not \"I prefer it than\".",
+                "\"We don't mind\" means that it is not a problem."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-2",
+            "ask": {
+              "id": "entertainment-2-ask",
+              "text": "Have you seen any good films recently?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-2-follow-1",
+                "text": "What kind of films do you prefer?"
+              },
+              {
+                "id": "entertainment-2-follow-2",
+                "text": "Do you have a favourite actor?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-2-back",
+              "text": "Yes, I've just watched an old black and white film. It was very slow, but I loved the ending."
+            },
+            "functions": [
+              "recent",
+              "prefer",
+              "reason"
+            ],
+            "model": {
+              "text": "Yes, I've just seen one about a man who walks across France with his dog. I saw it on Saturday with my flatmate. Not much happens, but the mountains are beautiful, and the dog's a very good actor! I usually prefer comedies, because I want to laugh after work. But this one made me think. I'll probably watch it again with my mum, because she loves walking.",
+              "notes": [
+                "First \"I've just seen one\", with no date. Then \"I saw it on Saturday\", with a day.",
+                "\"Not much happens\" is a short way to say that the story is quiet.",
+                "It says what the film is about in one sentence, not the whole story."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-3",
+            "ask": {
+              "id": "entertainment-3-ask",
+              "text": "Would you rather watch a film at home or at the cinema?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-3-follow-1",
+                "text": "What makes it better?"
+              },
+              {
+                "id": "entertainment-3-follow-2",
+                "text": "How often do you go to the cinema?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-3-back",
+              "text": "At the cinema, because I can't stop the film and look at my phone. At home, I do that all the time."
+            },
+            "functions": [
+              "prefer",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "I'd rather watch at home, because I can wear my pyjamas and stop the film when I want some tea. Cinema tickets are quite expensive here too. But some films are better on a big screen. I saw one about space last winter, and the sound was amazing. I've only been to the cinema twice this year, and both times someone near me talked all through the film! So for me, the sofa is the best place.",
+              "notes": [
+                "It chooses clearly, but it also gives one good thing about the other side.",
+                "\"I've only been to the cinema twice this year\": the year isn't finished, so it is in the present perfect.",
+                "\"I saw one last winter\": a finished time, so it is in the past simple."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-4",
+            "ask": {
+              "id": "entertainment-4-ask",
+              "text": "How much television do you watch in a normal week?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-4-follow-1",
+                "text": "Which programmes do you never miss?"
+              },
+              {
+                "id": "entertainment-4-follow-2",
+                "text": "Do you watch less now than you did five years ago?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-4-back",
+              "text": "Not very much, maybe four or five hours. I love the baking shows, but I never bake anything."
+            },
+            "functions": [
+              "quantity",
+              "recent",
+              "reason"
+            ],
+            "model": {
+              "text": "Not very much, maybe three hours a week. I haven't got a television, so I watch programmes on my laptop. I like cooking competitions, because people get so nervous about a cake! When I was a student, I watched much more, sometimes all evening. But I started playing basketball last year, so I don't have much free time now. My flatmate watches a lot, and he tells me everything at breakfast.",
+              "notes": [
+                "\"Not very much\" goes with things you can't count, such as television or time.",
+                "\"Much more\" compares the past with now.",
+                "\"Maybe three hours a week\": say \"three hours a week\", not \"by week\"."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-5",
+            "ask": {
+              "id": "entertainment-5-ask",
+              "text": "Is there a lot to do in the evening where you live?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-5-follow-1",
+                "text": "What about young people?"
+              },
+              {
+                "id": "entertainment-5-follow-2",
+                "text": "Has anything new opened in the last few years?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-5-back",
+              "text": "There's a theatre and a lot of restaurants. But there isn't much for teenagers, and that's a pity."
+            },
+            "functions": [
+              "quantity",
+              "recent",
+              "future"
+            ],
+            "model": {
+              "text": "There's quite a lot, because I live near the university. There are two cinemas, lots of cafés and a small comedy club. A bowling centre has just opened too, and I've already been there three times. There isn't much for older people, though. My neighbour's seventy, and she says that it's too noisy for her. I think there'll be more concerts soon, because they're building a new hall next to the station.",
+              "notes": [
+                "\"Quite a lot\", \"two\", \"lots of\", \"not much\": it says how much there is of each thing.",
+                "\"Has just opened\" and \"I've already been\" are for news.",
+                "It also talks about older people, so there is more to say."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-6",
+            "ask": {
+              "id": "entertainment-6-ask",
+              "text": "Do you think cinemas will disappear one day?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-6-follow-1",
+                "text": "What will people do in their free time in the future?"
+              },
+              {
+                "id": "entertainment-6-follow-2",
+                "text": "Will you still go to the cinema in ten years?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-6-back",
+              "text": "No, I don't think so. My local cinema has been there since 1935, and it's always full on Fridays."
+            },
+            "functions": [
+              "future",
+              "reason",
+              "duration"
+            ],
+            "model": {
+              "text": "No, I don't think so. A lot of small ones have closed, and that's a pity. But people will always want to go out, because it's different when two hundred people laugh together. Maybe there'll be fewer cinemas, but they'll be more comfortable. The one in my town has had sofas since last year, and it's full every weekend. I'll keep going, because at home someone always calls me in the middle of the film!",
+              "notes": [
+                "\"I don't think so\" is the natural short answer. Not \"I think no\".",
+                "\"A lot of small ones have closed\" is a fact about the past that is important now.",
+                "\"Has had sofas since last year\": you need both \"has\" and \"had\", because \"had\" comes from \"have\"."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-7",
+            "ask": {
+              "id": "entertainment-7-ask",
+              "text": "Have you ever been on stage?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-7-follow-1",
+                "text": "Do you get nervous in front of a lot of people?"
+              },
+              {
+                "id": "entertainment-7-follow-2",
+                "text": "Would you like to be an actor?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-7-back",
+              "text": "Only once, in a school play. I was a tree, so I didn't have many words to learn."
+            },
+            "functions": [
+              "recent",
+              "quantity",
+              "prefer"
+            ],
+            "model": {
+              "text": "Yes, once, at work. I had to speak in front of about eighty people, and I've never been so nervous. My hands were shaking, and I forgot the first sentence! But I looked at a friend in the front row, and then it was OK. It only lasted ten minutes, but it felt like an hour. I don't think I'll ever be an actor. I'd rather sit in the audience. What about you?",
+              "notes": [
+                "\"I've never been so nervous\" is stronger than \"I was very nervous\".",
+                "\"I don't think I'll ever be an actor\": put \"not\" with \"think\".",
+                "\"I'd rather sit in the audience\" says what it prefers with a smile."
+              ]
+            }
+          },
+          {
+            "id": "entertainment-8",
+            "ask": {
+              "id": "entertainment-8-ask",
+              "text": "What's the best show or match you've ever seen?"
+            },
+            "followUps": [
+              {
+                "id": "entertainment-8-follow-1",
+                "text": "Why was it so good?"
+              },
+              {
+                "id": "entertainment-8-follow-2",
+                "text": "Do you think you'll see something like that again?"
+              }
+            ],
+            "back": {
+              "id": "entertainment-8-back",
+              "text": "I saw some dancers in a park, about ten years ago. I've never forgotten them, because they danced in the rain."
+            },
+            "functions": [
+              "recent",
+              "reason",
+              "future"
+            ],
+            "model": {
+              "text": "It was a basketball match, about three years ago. I've seen a lot of matches, but that one was special, because my team won in the last second. Nobody sat down for the last ten minutes! I went with my uncle, and he couldn't speak the next day. I've had the ticket on my fridge since then. I hope I'll see something like that again, but I don't think I'll be so lucky twice.",
+              "notes": [
+                "\"I've seen a lot of matches, but that one was special\": first all of them, then one.",
+                "\"I've had the ticket on my fridge since then\": it is still there today.",
+                "\"I hope I'll see\" and \"I don't think I'll be\" look at the future."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "songs",
+        "title": "Music",
+        "intro": {
+          "id": "songs-intro",
+          "text": "Let's talk about music."
+        },
+        "words": [
+          {
+            "word": "a band",
+            "meaning": "a group of people who play music together"
+          },
+          {
+            "word": "a singer",
+            "meaning": "a person who sings"
+          },
+          {
+            "word": "the lyrics",
+            "meaning": "the words of a song"
+          },
+          {
+            "word": "a tune",
+            "meaning": "the notes of a song, without the words"
+          },
+          {
+            "word": "an instrument",
+            "meaning": "a thing that you play to make music, for example a piano"
+          },
+          {
+            "word": "to practise",
+            "meaning": "to do something again and again to get better"
+          },
+          {
+            "word": "a concert",
+            "meaning": "an event where people play or sing for others"
+          },
+          {
+            "word": "live music",
+            "meaning": "music that people play in front of you"
+          },
+          {
+            "word": "a choir",
+            "meaning": "a group of people who sing together"
+          },
+          {
+            "word": "a playlist",
+            "meaning": "a list of songs that you have chosen"
+          },
+          {
+            "word": "headphones",
+            "meaning": "you wear them on your ears to listen to music"
+          },
+          {
+            "word": "a voice",
+            "meaning": "the sound you make when you speak or sing"
+          }
+        ],
+        "questions": [
+          {
+            "id": "songs-1",
+            "ask": {
+              "id": "songs-1-ask",
+              "text": "What do you listen to when you want to feel happy?"
+            },
+            "followUps": [
+              {
+                "id": "songs-1-follow-1",
+                "text": "How long have you liked that music?"
+              },
+              {
+                "id": "songs-1-follow-2",
+                "text": "And what do you listen to when you're tired?"
+              }
+            ],
+            "back": {
+              "id": "songs-1-back",
+              "text": "Old love songs, always. I've listened to them since I was a teenager, and I still know all the words."
+            },
+            "functions": [
+              "reason",
+              "duration",
+              "prefer"
+            ],
+            "model": {
+              "text": "I listen to salsa, because I can't stay still with that music! I've loved it since I was about fifteen. My aunt had a lot of old records, and she taught me to dance in her kitchen. Now I play it when I clean the flat, and the time goes much faster. I don't listen to much sad music. Well, only when it rains! What do you listen to?",
+              "notes": [
+                "\"I've loved it since I was about fifteen\": it started then, and it is still true.",
+                "\"I don't listen to much sad music\": you can't count music, so it is \"much\".",
+                "\"Because\" gives the reason in the first sentence."
+              ]
+            }
+          },
+          {
+            "id": "songs-2",
+            "ask": {
+              "id": "songs-2-ask",
+              "text": "Have you discovered any new music recently?"
+            },
+            "followUps": [
+              {
+                "id": "songs-2-follow-1",
+                "text": "How do you usually find new music?"
+              },
+              {
+                "id": "songs-2-follow-2",
+                "text": "Do your friends like the same music as you?"
+              }
+            ],
+            "back": {
+              "id": "songs-2-back",
+              "text": "Yes, my niece has just shown me a band from Iceland. I don't understand a word, but I really like it."
+            },
+            "functions": [
+              "recent",
+              "reason",
+              "future"
+            ],
+            "model": {
+              "text": "Yes, I have. A friend has just sent me some songs by a singer from Mali. I've listened to them every day this week, because her voice is so warm. I don't understand the words, but I don't mind. I usually find new music through friends, because the radio plays the same ten songs all day. I've already looked for concerts, and she'll be here in March! I'll buy tickets tomorrow.",
+              "notes": [
+                "\"A friend has just sent me\" and \"I've already looked\": \"just\" and \"already\" go before the main verb.",
+                "\"Every day this week\": the week isn't finished, so it is in the present perfect.",
+                "It goes from the past to the future: \"she'll be here in March\"."
+              ]
+            }
+          },
+          {
+            "id": "songs-3",
+            "ask": {
+              "id": "songs-3-ask",
+              "text": "Do you prefer live music or listening at home?"
+            },
+            "followUps": [
+              {
+                "id": "songs-3-follow-1",
+                "text": "What do you like about it?"
+              },
+              {
+                "id": "songs-3-follow-2",
+                "text": "How many concerts have you been to in the last year?"
+              }
+            ],
+            "back": {
+              "id": "songs-3-back",
+              "text": "I'd rather hear live music. I've been to three concerts this year, and two of them were free."
+            },
+            "functions": [
+              "prefer",
+              "reason",
+              "quantity"
+            ],
+            "model": {
+              "text": "I prefer live music, because you can feel it in your whole body. I've been to two concerts this year. Both were in small places, with only about a hundred people. You're close to the musicians, and sometimes they talk to you afterwards. I listen to a lot of music at home too, but I'm always doing something else at the same time. The only bad thing about concerts is the noise. I'd rather have it a bit quieter!",
+              "notes": [
+                "It gives a clear choice and three details about it.",
+                "\"Both\" means the two of them, and it needs a plural verb: \"both were\".",
+                "\"The only bad thing about...\" is a natural way to give the other side."
+              ]
+            }
+          },
+          {
+            "id": "songs-4",
+            "ask": {
+              "id": "songs-4-ask",
+              "text": "Have you ever had music lessons?"
+            },
+            "followUps": [
+              {
+                "id": "songs-4-follow-1",
+                "text": "Which instrument would you choose today, and why?"
+              },
+              {
+                "id": "songs-4-follow-2",
+                "text": "Is it more difficult to learn when you're an adult?"
+              }
+            ],
+            "back": {
+              "id": "songs-4-back",
+              "text": "I played the violin for two years. My parents were very kind about it, but our dog always left the room."
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "reason"
+            ],
+            "model": {
+              "text": "Yes, I had guitar lessons for about a year when I was at school. I stopped because my fingers hurt, and I wasn't very good. But last month I found my old guitar at my parents' house, so I've just started again. I practise for ten minutes every evening, and I only know three songs. My neighbours know them too! I think I'll take some lessons in September, because I can't do it alone.",
+              "notes": [
+                "\"I had lessons for about a year\": \"for\" also works with a finished time in the past.",
+                "\"I've just started again\" brings the story to today.",
+                "You don't need to be good at something to talk about it well!"
+              ]
+            }
+          },
+          {
+            "id": "songs-5",
+            "ask": {
+              "id": "songs-5-ask",
+              "text": "How much music do you listen to in a day?"
+            },
+            "followUps": [
+              {
+                "id": "songs-5-follow-1",
+                "text": "Can you work or study with music on?"
+              },
+              {
+                "id": "songs-5-follow-2",
+                "text": "Do you think there's too much music in shops?"
+              }
+            ],
+            "back": {
+              "id": "songs-5-back",
+              "text": "A lot, probably three or four hours. I always have the radio on when I'm cooking."
+            },
+            "functions": [
+              "quantity",
+              "reason",
+              "prefer"
+            ],
+            "model": {
+              "text": "Quite a lot, I think. I listen on the bus in the morning, and that's about forty minutes. Then I work in a restaurant kitchen, and we have the radio on all day. But I don't listen to any music in the evening, because I've had enough noise by then. At home, I'd rather sit and talk. My son's different. He even wears his headphones at dinner, and we've had a few conversations about that!",
+              "notes": [
+                "\"Quite a lot\", \"about forty minutes\", \"not any\", \"enough\": many ways to say how much.",
+                "\"I'd rather sit and talk\": two verbs, both without \"to\".",
+                "It tells the examiner about a normal day, step by step."
+              ]
+            }
+          },
+          {
+            "id": "songs-6",
+            "ask": {
+              "id": "songs-6-ask",
+              "text": "How has the way you listen to music changed?"
+            },
+            "followUps": [
+              {
+                "id": "songs-6-follow-1",
+                "text": "Which way do you prefer?"
+              },
+              {
+                "id": "songs-6-follow-2",
+                "text": "Have you kept any old CDs or records?"
+              }
+            ],
+            "back": {
+              "id": "songs-6-back",
+              "text": "I've bought a record player again! I had hundreds of CDs, but I've given nearly all of them away."
+            },
+            "functions": [
+              "recent",
+              "prefer",
+              "quantity"
+            ],
+            "model": {
+              "text": "It's changed completely. When I was a child, we had a cassette player in the car, but only four cassettes. I still know every song! Then I bought CDs for years. Now I've got an app on my phone, with millions of songs, and I often can't choose. I think I preferred the old way, because I really listened. I've kept about fifty CDs, but I haven't got anything to play them on.",
+              "notes": [
+                "\"When I was a child\", \"then\" and \"now\" keep the order clear.",
+                "\"Four\", \"about fifty\", \"millions of\": numbers make the difference easy to see.",
+                "\"I've kept about fifty CDs\": they are still at home, so it is in the present perfect."
+              ]
+            }
+          },
+          {
+            "id": "songs-7",
+            "ask": {
+              "id": "songs-7-ask",
+              "text": "Do you think people will still listen to today's songs in fifty years?"
+            },
+            "followUps": [
+              {
+                "id": "songs-7-follow-1",
+                "text": "Which song will people remember?"
+              },
+              {
+                "id": "songs-7-follow-2",
+                "text": "Do you like any songs that are older than you?"
+              }
+            ],
+            "back": {
+              "id": "songs-7-back",
+              "text": "Some of them, yes. People still sing songs from the nineteen sixties, and they know all the words."
+            },
+            "functions": [
+              "future",
+              "quantity",
+              "reason"
+            ],
+            "model": {
+              "text": "Some of them, yes, but not many. There are thousands of new songs every week, and most of them disappear after a month. I think people will remember the simple ones, because everybody can sing them. My parents still love the songs from when they were twenty, and I'll probably be the same. In fifty years, I'll be an old man, and I'll say that modern music is terrible! Do you like old songs?",
+              "notes": [
+                "\"Some of them\", \"not many\", \"most of them\" are more exact than \"yes\" or \"no\".",
+                "\"I'll probably be the same\": \"probably\" goes after \"will\".",
+                "The picture of an old man makes the answer personal and funny."
+              ]
+            }
+          },
+          {
+            "id": "songs-8",
+            "ask": {
+              "id": "songs-8-ask",
+              "text": "What music do people play at parties in your country?"
+            },
+            "followUps": [
+              {
+                "id": "songs-8-follow-1",
+                "text": "Do a lot of people dance?"
+              },
+              {
+                "id": "songs-8-follow-2",
+                "text": "How long do the parties go on?"
+              }
+            ],
+            "back": {
+              "id": "songs-8-back",
+              "text": "At the parties I go to, it's always songs from the eighties. Everyone dances, and nobody dances well."
+            },
+            "functions": [
+              "quantity",
+              "duration",
+              "prefer"
+            ],
+            "model": {
+              "text": "At family parties, we always start with traditional music, because the older people love it. There's one dance where everyone holds hands, and it lasts for about ten minutes. Nearly everybody joins in, even the children. After dinner it's different. My cousins choose the music, and it's much louder. The party usually goes on until two or three in the morning. I prefer the first part, because I know all the steps!",
+              "notes": [
+                "\"Nearly everybody\" is more exact than \"people\".",
+                "\"It lasts for about ten minutes\" and \"it goes on until two\": two ways to talk about time.",
+                "It ends with a preference and a reason."
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "experiences",
+        "title": "Recent personal experiences",
+        "intro": {
+          "id": "experiences-intro",
+          "text": "Let's talk about things you've done recently."
+        },
+        "words": [
+          {
+            "word": "an experience",
+            "meaning": "something that has happened to you"
+          },
+          {
+            "word": "recently",
+            "meaning": "not long ago"
+          },
+          {
+            "word": "lately",
+            "meaning": "in the last days or weeks"
+          },
+          {
+            "word": "for the first time",
+            "meaning": "never before"
+          },
+          {
+            "word": "to have a go",
+            "meaning": "to try something"
+          },
+          {
+            "word": "to take up a hobby",
+            "meaning": "to start doing it"
+          },
+          {
+            "word": "to get to know someone",
+            "meaning": "to learn more about a person"
+          },
+          {
+            "word": "to get lost",
+            "meaning": "not to know where you are"
+          },
+          {
+            "word": "to be proud of something",
+            "meaning": "to be happy because you did it well"
+          },
+          {
+            "word": "to feel nervous",
+            "meaning": "to be a little afraid before something happens"
+          },
+          {
+            "word": "to enjoy yourself",
+            "meaning": "to have a good time"
+          },
+          {
+            "word": "a habit",
+            "meaning": "something you do often, without thinking about it"
+          }
+        ],
+        "questions": [
+          {
+            "id": "experiences-1",
+            "ask": {
+              "id": "experiences-1-ask",
+              "text": "Have you done anything interesting this week?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-1-follow-1",
+                "text": "What was the best moment of your week?"
+              },
+              {
+                "id": "experiences-1-follow-2",
+                "text": "What will you do at the weekend?"
+              }
+            ],
+            "back": {
+              "id": "experiences-1-back",
+              "text": "I've just started a photography course. I've only been to one lesson, but I've already taken two hundred photos."
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "future"
+            ],
+            "model": {
+              "text": "Yes, I've just finished painting my bedroom! It took me three evenings, because I chose the wrong colour the first time. I wanted a soft yellow, but it looked like a taxi. Now it's light green, and I really like it. I think I've still got some paint in my hair. This weekend I won't do anything difficult. I'll just lie on my bed and look at the walls. Have you had a good week?",
+              "notes": [
+                "\"I've just finished painting\": after \"finish\", the verb ends in \"-ing\".",
+                "A small thing is enough. You don't need a big adventure.",
+                "It gives the question back in the present perfect: \"Have you had a good week?\""
+              ]
+            }
+          },
+          {
+            "id": "experiences-2",
+            "ask": {
+              "id": "experiences-2-ask",
+              "text": "Have you tried anything for the first time this year?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-2-follow-1",
+                "text": "Do you find it easy to try new things?"
+              },
+              {
+                "id": "experiences-2-follow-2",
+                "text": "What would you like to try next?"
+              }
+            ],
+            "back": {
+              "id": "experiences-2-back",
+              "text": "Yes, I've tried swimming in the sea in winter. It was horrible for two minutes, and then it was wonderful."
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "future"
+            ],
+            "model": {
+              "text": "Yes, I've tried climbing, at a sports centre near my work. A friend invited me, and I said yes because I didn't want to look afraid. I went up about three metres, and then I couldn't move! But the teacher was very patient. I've been back five times since then, and last week I got to the top. My arms hurt for two days. I think I'll try it outside next spring.",
+              "notes": [
+                "\"I've tried climbing\" gives the news. \"I went up\" and \"I couldn't move\" tell the story.",
+                "\"Five times since then\" says how often from that day until now.",
+                "\"Next spring\" with \"I'll\" gives a clear plan."
+              ]
+            }
+          },
+          {
+            "id": "experiences-3",
+            "ask": {
+              "id": "experiences-3-ask",
+              "text": "Tell me about a place you've visited recently."
+            },
+            "followUps": [
+              {
+                "id": "experiences-3-follow-1",
+                "text": "Why did you choose that place?"
+              },
+              {
+                "id": "experiences-3-follow-2",
+                "text": "Do you think you'll go back?"
+              }
+            ],
+            "back": {
+              "id": "experiences-3-back",
+              "text": "I've just been to a little town by the sea. I stayed for two nights, because the weather was so good."
+            },
+            "functions": [
+              "recent",
+              "reason",
+              "future"
+            ],
+            "model": {
+              "text": "I've just been to Wales for the first time. I went for a long weekend with two friends, because we were all tired of the city. We stayed in a little house near a lake. We walked a lot, about fifteen kilometres a day, and it didn't rain once! There weren't many people, because it was the beginning of March. My friends want to go back in summer, but I'd rather go in spring again, because it's quieter.",
+              "notes": [
+                "\"I've been to Wales\": use \"to\" after \"been\" for a visit, not \"in\".",
+                "\"About fifteen kilometres a day\" and \"not many people\" add details.",
+                "It compares two wishes: \"My friends want to...\", \"but I'd rather...\"."
+              ]
+            }
+          },
+          {
+            "id": "experiences-4",
+            "ask": {
+              "id": "experiences-4-ask",
+              "text": "Have you learnt to do anything new lately?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-4-follow-1",
+                "text": "How do you like to learn new things?"
+              },
+              {
+                "id": "experiences-4-follow-2",
+                "text": "What do you want to learn next?"
+              }
+            ],
+            "back": {
+              "id": "experiences-4-back",
+              "text": "I've learnt to make bread. The first one was like a stone, but I've made five since then."
+            },
+            "functions": [
+              "recent",
+              "prefer",
+              "duration"
+            ],
+            "model": {
+              "text": "Yes, I've learnt to type without looking at my hands. It sounds boring, but I write a lot of emails at work, so it saves me about half an hour a day. I practised for ten minutes every evening for six weeks. At first I was slower than before, and I nearly stopped. I'm glad I didn't! Next, I'd like to learn to sew, because I've never repaired my own clothes. Can you sew?",
+              "notes": [
+                "\"I practised for ten minutes every evening for six weeks\" says how long each time, and how long in all.",
+                "\"It sounds boring, but...\" keeps the examiner interested.",
+                "\"Can you sew?\" is a simple question, and it fits the subject."
+              ]
+            }
+          },
+          {
+            "id": "experiences-5",
+            "ask": {
+              "id": "experiences-5-ask",
+              "text": "Have you met anyone interesting in the last few months?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-5-follow-1",
+                "text": "What do you like talking about with new people?"
+              },
+              {
+                "id": "experiences-5-follow-2",
+                "text": "Is it easy to make friends where you live?"
+              }
+            ],
+            "back": {
+              "id": "experiences-5-back",
+              "text": "Yes, on a train. I sat next to a woman who makes hats for the theatre. We talked for three hours!"
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "quantity"
+            ],
+            "model": {
+              "text": "Yes, I have. I've met an old man who plays chess in the park near my house. I stopped to watch in April, and he asked me to play. I lost in about five minutes! We've played almost every Sunday since then, and I've never won. He's told me a lot of stories about the town, because he's lived here all his life. I think I'll win one day, but he doesn't agree!",
+              "notes": [
+                "\"We've played almost every Sunday since then\": it started in April and it goes on.",
+                "\"I've never won\": \"never\" goes between \"have\" and the verb.",
+                "\"He doesn't agree\", not \"he isn't agree\"."
+              ]
+            }
+          },
+          {
+            "id": "experiences-6",
+            "ask": {
+              "id": "experiences-6-ask",
+              "text": "What's the funniest thing that has happened to you recently?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-6-follow-1",
+                "text": "Did you laugh at the time?"
+              },
+              {
+                "id": "experiences-6-follow-2",
+                "text": "Who did you tell about it?"
+              }
+            ],
+            "back": {
+              "id": "experiences-6-back",
+              "text": "Last week I said sorry to someone in a shop. Then I saw that it was a mirror!"
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "quantity"
+            ],
+            "model": {
+              "text": "That was last Tuesday. I got on the bus, I saw my colleague in front of me, and I talked to her for about two minutes. I told her all about my weekend! Then she turned round, and it wasn't my colleague. I didn't know her at all! She was very kind, and she said that my weekend sounded nice. I've seen her three times since then, and now we always say hello.",
+              "notes": [
+                "Short sentences keep a funny story clear.",
+                "\"I told her\" but \"she said that\": \"tell\" needs a person after it.",
+                "The last sentence links the story with now: \"I've seen her three times since then\"."
+              ]
+            }
+          },
+          {
+            "id": "experiences-7",
+            "ask": {
+              "id": "experiences-7-ask",
+              "text": "Have you been busy in the last few weeks?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-7-follow-1",
+                "text": "What takes most of your time?"
+              },
+              {
+                "id": "experiences-7-follow-2",
+                "text": "Will next month be easier?"
+              }
+            ],
+            "back": {
+              "id": "experiences-7-back",
+              "text": "Yes, very. I've had a lot of work, and not much sleep. My neighbours have got a noisy new dog!"
+            },
+            "functions": [
+              "quantity",
+              "recent",
+              "future"
+            ],
+            "model": {
+              "text": "Yes, very busy! We've moved to a new office, so I've carried a lot of boxes. And I've had an English lesson every evening, because my exam is very soon. I haven't had much time for my friends, and I've eaten too many sandwiches. But I don't mind, because I know it won't last. Next month, I'll sleep until ten on Saturdays, and I'll cook a real meal. Have you been busy too?",
+              "notes": [
+                "\"Much time\" but \"many sandwiches\": it uses both correctly.",
+                "\"I know it won't last\": \"last\" also works for something that you want to end.",
+                "The question at the end is easy and polite."
+              ]
+            }
+          },
+          {
+            "id": "experiences-8",
+            "ask": {
+              "id": "experiences-8-ask",
+              "text": "Have you changed any of your habits this year?"
+            },
+            "followUps": [
+              {
+                "id": "experiences-8-follow-1",
+                "text": "Is it difficult for you to change a habit?"
+              },
+              {
+                "id": "experiences-8-follow-2",
+                "text": "What do you think you'll change next year?"
+              }
+            ],
+            "back": {
+              "id": "experiences-8-back",
+              "text": "Yes, I've stopped looking at my phone in bed. I've read eleven books since January!"
+            },
+            "functions": [
+              "recent",
+              "duration",
+              "future"
+            ],
+            "model": {
+              "text": "Yes, I've changed one thing. I've started walking to work, and I haven't taken the bus since February. It takes me thirty-five minutes, but I like it, because I have time to think. The first week was the hardest, because it was still dark in the morning. I've also tried to drink less coffee, but that only lasted two days! Next year, I think I'll learn the names of the birds I hear.",
+              "notes": [
+                "\"I haven't taken the bus since February\" gives the starting point.",
+                "\"That only lasted two days\" is honest and funny.",
+                "The answer goes from what has changed to what comes next."
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I've never..., but I'd like to.",
+        "use": "to say more than \"no\""
+      },
+      {
+        "text": "Yes, I have. Last year I...",
+        "use": "to say yes, and then tell the story"
+      },
+      {
+        "text": "I haven't been to one since...",
+        "use": "to say when the last time was"
+      },
+      {
+        "text": "It lasts about two hours.",
+        "use": "to say how long an event is"
+      },
+      {
+        "text": "It takes me twenty minutes to...",
+        "use": "to say how long you need"
+      },
+      {
+        "text": "I'd rather stay at home, because...",
+        "use": "to say what you prefer and why"
+      },
+      {
+        "text": "There are a lot of..., but not many...",
+        "use": "to say how many"
+      },
+      {
+        "text": "It depends. Usually I..., but sometimes...",
+        "use": "to give two answers"
+      },
+      {
+        "text": "I think there'll be more... in the future.",
+        "use": "to say what you expect"
+      },
+      {
+        "text": "Really? That sounds fun!",
+        "use": "to show interest in the examiner's answer"
+      },
+      {
+        "text": "What about you? Do you...?",
+        "use": "to ask the examiner a question"
+      },
+      {
+        "text": "Sorry, could you say that again, please?",
+        "use": "to hear the question again"
+      },
+      {
+        "text": "I don't know the word in English. It's a thing for...",
+        "use": "to explain a word that you can't find"
+      }
+    ],
+    "checklist": [
+      "I gave a reason with most of my answers.",
+      "I asked the examiner at least one question about the subjects.",
+      "I talked about something I've done, or something I've never done: \"I've been\", \"I've never tried\".",
+      "I used the past simple with a finished time: \"I went last week\", not \"I've been last week\".",
+      "I said what I prefer: \"I prefer...\" or \"I'd rather...\".",
+      "I said how much or how many: \"a lot of\", \"not much\", \"not many\".",
+      "I said the end of past verbs: \"visited\", \"worked\", \"played\".",
+      "When I didn't understand, I asked in English: \"Sorry, could you say that again, please?\""
+    ]
+  }
+}

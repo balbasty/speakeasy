@@ -1,12 +1,19 @@
-import { AREAS, FUNCTIONS, PHASES, linesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
+import { AREAS, AREAS_5, FUNCTIONS, FUNCTIONS_5, PHASES, PHASES_5, linesOf, type AnyExam, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean }
+/** What differs between the exams. `points`: how many each idea for a topic has. `led`: the examiner leads the topic and names the subjects, so there are lines for that. */
+export const RULES: Record<AnyExam['id'], Rules> = {
+  'gese-7': { level: 'B2', functions: FUNCTIONS, areas: AREAS, phases: PHASES, points: [4, 5], led: false },
+  'gese-5': { level: 'B1', functions: FUNCTIONS_5, areas: AREAS_5, phases: PHASES_5, points: [5, 5], led: true },
+};
 
 /** Checks the content of one exam against the format in docs/PLAN.md. Returns every problem found, or none. */
 export function checkExam(data: unknown): string[] {
   const errors: string[] = [], lines = new Map<string, string>(), exercises = new Map<string, string>();
+  const named = (data as Obj | null)?.id, exam = typeof named === 'string' && Object.hasOwn(RULES, named) ? named as AnyExam['id'] : 'gese-7', rules = RULES[exam], led = (...fields: string[]) => (rules.led ? fields : []);
   const bad = (p: string, what: string) => { errors.push(`${p || 'file'}: ${what}`); };
   /** Exactly these fields: none missing, none unknown. */
   const obj = (x: unknown, p: string, fields: string[]): Obj => {
@@ -35,44 +42,50 @@ export function checkExam(data: unknown): string[] {
   const line = (x: unknown, p: string) => { if (x === undefined) return ''; const o = obj(x, p, ['id', 'text']); id(o.id, `${p}.id`, lines); return text(o.text, `${p}.text`); };
   const texts = (x: unknown, p: string, least: number, most = MANY) => { const xs = list(x, p, least, most, text); unique(xs, p); return xs; };
   const phrases = (x: unknown, p: string) => unique(list(x, p, 1, MANY, (y, q) => { const o = obj(y, q, ['text', 'use']); text(o.use, `${q}.use`); return text(o.text, `${q}.text`); }), p);
-  const functions = (x: unknown, p: string) => unique(list(x, p, 1, FUNCTIONS.length, (y, q) => { if (!FUNCTIONS.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
+  const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', 'topic', 'interactive', 'conversation']);
-  if (e.id !== 'gese-7') bad('id', 'must be “gese-7”');
-  if (e.level !== 'B2') bad('level', 'must be “B2”');
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...rules.phases]);
+  if (e.id !== exam) bad('id', `must be one of ${Object.keys(RULES).map(x => `“${x}”`).join(', ')}`);
+  if (e.level !== rules.level) bad('level', `must be “${rules.level}”`);
   text(e.name, 'name');
   if (typeof e.source !== 'string' || !/^https:\/\/www\.trinitycollege\.com\/\S*$/.test(e.source)) bad('source', 'must be an https address at www.trinitycollege.com');
   list(e.greeting, 'greeting', 1, MANY, line);
   list(e.closing, 'closing', 1, MANY, line);
 
-  const t = obj(e.topic, 'topic', ['ideas', 'interruptions', 'model', 'phrases', 'checklist']);
-  unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, 4, 5); return text(o.title, `${p}.title`); }), 'topic.ideas');
+  const t = obj(e.topic, 'topic', ['ideas', ...led('openers'), 'interruptions', ...led('answers'), 'model', 'phrases', 'checklist']);
+  unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, ...rules.points); return text(o.title, `${p}.title`); }), 'topic.ideas');
   list(t.interruptions, 'topic.interruptions', 2, MANY, line);
+  if (rules.led) {
+    list(t.openers, 'topic.openers', rules.points[1], rules.points[1], line);
+    unique(list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }), 'topic.answers');
+  }
   if (t.model !== undefined) { const m = obj(t.model, 'topic.model', ['title', 'text', 'notes']); text(m.title, 'topic.model.title'); model(m, 'topic.model'); }
   phrases(t.phrases, 'topic.phrases');
   texts(t.checklist, 'topic.checklist', 1, 30);
 
-  const i = obj(e.interactive, 'interactive', ['tasks', 'phrases', 'checklist']);
-  list(i.tasks, 'interactive.tasks', 1, MANY, (x, p) => {
-    const o = obj(x, p, ['id', 'title', 'functions', 'prompt', 'replies', 'other', 'questions', 'model']);
-    id(o.id, `${p}.id`, exercises); text(o.title, `${p}.title`); functions(o.functions, `${p}.functions`);
-    const prompt = line(o.prompt, `${p}.prompt`), sentences = prompt.split(/[.!?…]+["”’)]*(?:\s+|$)/).filter(Boolean).length;
-    if (prompt && (sentences < 2 || sentences > 3)) bad(`${p}.prompt`, `has ${sentences} sentences, but needs 2 or 3`);
-    if (prompt.includes('?')) bad(`${p}.prompt`, 'must describe a situation, not ask a question');
-    unique(list(o.replies, `${p}.replies`, 5, 6, (y, q) => { const r = obj(y, q, ['about', 'line']); line(r.line, `${q}.line`); return text(r.about, `${q}.about`); }), `${p}.replies`);
-    list(o.other, `${p}.other`, 2, 3, line);
-    texts(o.questions, `${p}.questions`, 6, 8);
-    list(o.model, `${p}.model`, 8, 12, (y, q) => { const m = obj(y, q, ['who', 'text']); if (m.who !== 'you' && m.who !== 'examiner') bad(`${q}.who`, 'must be “you” or “examiner”'); text(m.text, `${q}.text`); });
-  });
-  phrases(i.phrases, 'interactive.phrases');
-  texts(i.checklist, 'interactive.checklist', 1, 30);
+  if (rules.phases.includes('interactive')) {
+    const i = obj(e.interactive, 'interactive', ['tasks', 'phrases', 'checklist']);
+    list(i.tasks, 'interactive.tasks', 1, MANY, (x, p) => {
+      const o = obj(x, p, ['id', 'title', 'functions', 'prompt', 'replies', 'other', 'questions', 'model']);
+      id(o.id, `${p}.id`, exercises); text(o.title, `${p}.title`); functions(o.functions, `${p}.functions`);
+      const prompt = line(o.prompt, `${p}.prompt`), sentences = prompt.split(/[.!?…]+["”’)]*(?:\s+|$)/).filter(Boolean).length;
+      if (prompt && (sentences < 2 || sentences > 3)) bad(`${p}.prompt`, `has ${sentences} sentences, but needs 2 or 3`);
+      if (prompt.includes('?')) bad(`${p}.prompt`, 'must describe a situation, not ask a question');
+      unique(list(o.replies, `${p}.replies`, 5, 6, (y, q) => { const r = obj(y, q, ['about', 'line']); line(r.line, `${q}.line`); return text(r.about, `${q}.about`); }), `${p}.replies`);
+      list(o.other, `${p}.other`, 2, 3, line);
+      texts(o.questions, `${p}.questions`, 6, 8);
+      list(o.model, `${p}.model`, 8, 12, (y, q) => { const m = obj(y, q, ['who', 'text']); if (m.who !== 'you' && m.who !== 'examiner') bad(`${q}.who`, 'must be “you” or “examiner”'); text(m.text, `${q}.text`); });
+    });
+    phrases(i.phrases, 'interactive.phrases');
+    texts(i.checklist, 'interactive.checklist', 1, 30);
+  }
 
   const c = obj(e.conversation, 'conversation', ['areas', 'phrases', 'checklist']);
-  const areas = list(c.areas, 'conversation.areas', AREAS.length, AREAS.length, (x, p) => {
-    const o = obj(x, p, ['id', 'title', 'words', 'questions']);
-    if (!AREAS.includes(o.id as never)) bad(`${p}.id`, `unknown subject area “${String(o.id)}”`);
-    text(o.title, `${p}.title`);
+  const areas = list(c.areas, 'conversation.areas', rules.areas.length, rules.areas.length, (x, p) => {
+    const o = obj(x, p, ['id', 'title', ...led('intro'), 'words', 'questions']);
+    if (!rules.areas.includes(o.id as never)) bad(`${p}.id`, `unknown subject area “${String(o.id)}”`);
+    text(o.title, `${p}.title`); if (rules.led) line(o.intro, `${p}.intro`);
     unique(list(o.words, `${p}.words`, 10, 12, (y, q) => { const w = obj(y, q, ['word', 'meaning']); text(w.meaning, `${q}.meaning`); return text(w.word, `${q}.word`); }), `${p}.words`);
     list(o.questions, `${p}.questions`, 1, MANY, (y, q) => {
       const k = obj(y, q, ['id', 'ask', 'followUps', 'back', 'functions', 'model']);
@@ -90,9 +103,9 @@ export function checkExam(data: unknown): string[] {
   const known = (x: unknown, p: string) => { if (!leads.has(x)) bad(p, `“${String(x)}” is not a line of the greeting or the closing`); return String(x); };
   const long = (x: unknown, p: string) => (Number.isInteger(x) && (x as number) > 0 && (x as number) <= 60 ? x as number : (bad(p, 'must be whole minutes'), 0));
   list(m.start, 'mock.start', 1, 5, known); list(m.end, 'mock.end', 1, 5, known);
-  const parts = list(m.parts, 'mock.parts', 1, PHASES.length, (x, p) => {
+  const parts = list(m.parts, 'mock.parts', rules.phases.length, rules.phases.length, (x, p) => {
     const o = obj({ between: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'opening', 'between', 'next']), phase = o.phase as Phase;
-    if (!PHASES.includes(phase)) bad(`${p}.phase`, `unknown part “${String(phase)}”`);
+    if (!rules.phases.includes(phase)) bad(`${p}.phase`, `unknown part “${String(phase)}”`);
     list(o.opening, `${p}.opening`, 1, 5, known);
     if (o.between !== undefined) known(o.between, `${p}.between`);
     const items = ((e[phase] as Obj | undefined)?.checklist ?? []) as unknown[];
@@ -111,7 +124,7 @@ export function checkExam(data: unknown): string[] {
 }
 
 /** Every line needs its own MP3, and every MP3 its line. `files` maps file names to what is in them. */
-export function checkAudio(exam: Exam, files: ReadonlyMap<string, Uint8Array>): string[] {
+export function checkAudio(exam: AnyExam, files: ReadonlyMap<string, Uint8Array>): string[] {
   const errors: string[] = [], wanted = new Set(linesOf(exam).map(l => `${l.id}.mp3`));
   for (const f of wanted) {
     const b = files.get(f);
