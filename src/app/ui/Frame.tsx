@@ -16,13 +16,13 @@ const Mark = () => <svg class="mark" viewBox="-17 -72 34 38" aria-hidden="true">
 
 /** Navigation around an ordinary page: tabs at the bottom on phones, a bar at the top on wider screens. A page below a tab also has the way up, which stays in view. */
 export function Frame({ page, scene, children }: { page: string; scene?: ComponentChildren; children: ComponentChildren }) {
-  const route = useRoute(), parent = page === 'nothing' ? null : parentOf(route, cameFrom());
+  const route = useRoute(), parent = page === 'nothing' ? null : parentOf(route, cameFrom()), under = page === 'choose' && parent ? parent.path : page; // the page whose tab is marked
   return (
     <div class="frame" data-page={page}>
       <a class="skip" href="#main" onClick={e => { e.preventDefault(); document.querySelector<HTMLElement>('main h1')?.focus(); }}>Skip to the page</a>
       <nav class="nav" aria-label="Main"><div>
         <a class="brand" href="#/home"><Mark /><span>Speakeasy</span></a>
-        <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={page === n.path || n.also?.includes(page) || (page === 'choose' && parent?.path === n.path) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
+        <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={under === n.path || n.also?.includes(under) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
       </div></nav>
       {parent && <nav class="up" aria-label="Back"><a class="back" href={`#/${parent.path}`} aria-label={`Back to ${parent.name}`} onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); up(parent.path); }}><Icon name="back" /><span>{parent.name}</span></a></nav>}
       {scene && <div class="scene">{scene}</div>}

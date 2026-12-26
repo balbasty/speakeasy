@@ -9,7 +9,7 @@ const POINTS = ['why I started', 'my first <b>hive</b>', 'last summer', 'how lon
 
 export async function examsAt({ step, open, fits, size, viewport, phone }) {
   const device = { viewport, hasTouch: phone, isMobile: phone };
-  const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor();
+  const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor(), left = page => page.waitForFunction(() => location.hash !== '#/choose');
   await step(`${size}: the first visit asks which exam`, async () => {
     const p = await open({ ...device, exam: null }, NO_SOUND), { page } = p; await p.at('home'); await page.getByRole('heading', { name: WHICH }).waitFor(); await fits(page, 'first-visit', true);
     const text = await page.locator('main').innerText(); assert.match(text, /Level B1[\s\S]*GESE Grade 5[\s\S]*Speaking and listening, 10 minutes[\s\S]*\nOn the GOV\.UK list on 26 December 2026[\s\S]*Level B2[\s\S]*GESE Grade 7[\s\S]*Speaking and listening, 15 minutes[\s\S]*\nNot on the GOV\.UK list on 26 December 2026/);
@@ -24,13 +24,13 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
   await step(`${size}: another exam and back, with nothing lost`, async () => {
     const p = await open(device, NO_SOUND), { page } = p, practice = { id: 'a', at: Date.now(), phase: 'interactive', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 };
     await p.at('my-topic'); await page.getByLabel('Topic', { exact: true }).fill('Bees'); await page.evaluate(([k, x]) => { const s = JSON.parse(localStorage.getItem(k)); s.exams['gese-7'].practices = [x]; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, practice]); await p.at('settings'); await page.reload(); await page.getByLabel(/Exam date/).fill('2031-02-03'); const was = prep(await p.state(), 'gese-7'); assert.equal(was.examDate, '2031-02-03');
-    await page.getByRole('link', { name: /Change/ }).first().click(); await page.getByRole('heading', { name: WHICH }).waitFor(); await page.getByText('Your exam now').waitFor(); await fits(page, 'choose', true); await row(page, 'GESE Grade 5').click(); await chosen(page, 'GESE Grade 5');
+    await page.getByRole('link', { name: /Change/ }).first().click(); await page.getByRole('heading', { name: WHICH }).waitFor(); await page.getByText('Your exam now').waitFor(); await fits(page, 'choose', true); await row(page, 'GESE Grade 5').click(); await page.getByRole('heading', { name: 'Settings', level: 1 }).waitFor(); await page.getByText('GESE Grade 5').first().waitFor(); await p.at('home'); await chosen(page, 'GESE Grade 5');
     await page.getByText('Your practice will show here.').waitFor(); for (const r of ['settings', 'exam', 'practise', 'my-topic', 'progress']) { await p.at(r); await fits(page, `${r}-5`, true); assert.equal(await page.getByText('Interactive').count(), 0, r); }
     await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), ''); await page.getByLabel('Topic', { exact: true }).fill('Boats'); await p.at('settings'); assert.equal(await page.getByLabel(/Exam date/).inputValue(), '');
-    await p.at('choose'); await row(page, 'GESE Grade 7').click(); await chosen(page, 'GESE Grade 7'); await page.getByText('1 practice.').waitFor(); await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), 'Bees'); const s = await p.state(); assert.deepEqual(prep(s, 'gese-7'), was); assert.equal(prep(s, 'gese-5').topic.title, 'Boats');
+    await p.at('choose'); await row(page, 'GESE Grade 7').click(); await left(page); await p.at('home'); await chosen(page, 'GESE Grade 7'); await page.getByText('1 practice.').waitFor(); await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), 'Bees'); const s = await p.state(); assert.deepEqual(prep(s, 'gese-7'), was); assert.equal(prep(s, 'gese-5').topic.title, 'Boats');
     await p.at('practise'); await page.getByRole('link', { name: /Interactive/ }).first().waitFor(); await p.context.close();
   });
-  await step(`${size}: another exam from Practise and from Home, and back to where it was`, async () => {
+  await step(`${size}: another exam from Practise, Home and other pages, and back to where it was`, async () => {
     const p = await open(device, NO_SOUND), { page } = p, change = page.getByRole('link', { name: 'Change the exam', exact: true }), at = to => page.waitForFunction(t => location.hash === `#/${t}`, to), back = name => page.getByRole('link', { name: `Back to ${name}`, exact: true }), marked = name => page.locator('.nav a[aria-current]').filter({ hasText: name }).waitFor(), asks = () => page.getByRole('heading', { name: WHICH }).waitFor();
     const way = { home: 'Home', practise: 'Practise' }, long = () => page.evaluate(() => history.length);
     for (const [r, name] of Object.entries(way)) {
@@ -44,8 +44,14 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
       await change.click(); await asks(); await page.reload(); await asks(); await back('Home').waitFor(); await marked('Home'); const n = await long(); await row(page, 'GESE Grade 7').click(); await at('home'); assert.ok(await long() <= n);
     }
     { const q = await p.context.newPage(); await q.goto(`${new URL(page.url()).origin}/#/choose`); await q.getByRole('link', { name: 'Back to Home', exact: true }).waitFor(); await row(q, 'GESE Grade 5').click(); await chosen(q, 'GESE Grade 5'); assert.equal(new URL(q.url()).hash, '#/home'); await q.close(); }
-    // From other pages as before. Never on the page of an exercise, or in one.
-    await p.at('settings'); await page.getByRole('link', { name: 'Change exam' }).click(); await back('Home').waitFor();
+    // The same from Settings and from the page about the exam, which is under Home.
+    for (const [r, name, tab] of [['settings', 'Settings', 'Settings'], ['exam', 'About the exam', 'Home']]) {
+      await p.at(r); const link = page.locator('main a[href="#/choose"]');
+      for (const to of ['GESE Grade 7', 'GESE Grade 5']) { await link.click(); await asks(); await back(name).waitFor(); await marked(tab); if (to.endsWith('7')) await fits(page, `choose-from-${r}`, true); await row(page, to).click(); await at(r); await page.locator('main').getByText(to).first().waitFor(); await marked(tab); }
+      await link.click(); await asks(); await back(name).click(); await at(r); await link.click(); await asks(); await page.goBack(); await at(r);
+    }
+    await back('Home').click(); await at('home');
+    // Never on the page of an exercise, or in one.
     for (const r of ['topic', 'mock', 'quiet', 'mix', 'sounds', 'sounds/i-ee', 'review']) { await p.at(`practise/${r}`); assert.equal(await page.locator('main a[href="#/choose"]').count(), 0, r); }
     await p.at('practise/quiet'); await p.tap('Start'); await page.getByText(/^1 of \d+/).waitFor(); assert.equal(await page.locator('a[href="#/choose"]').count(), 0);
     await p.at('practise'); if (await page.getByRole('button', { name: 'Leave the page' }).count()) await p.tap('Leave the page');
@@ -54,6 +60,7 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
     for (const r of Object.keys(way)) { await p.at(r); await chosen(page, 'GESE Grade 5'); await fits(page, `${r}-change-larger`); const [w, h, clear] = await change.evaluate(e => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), hit = (x, y) => e.contains(document.elementFromPoint(x, y)); return [b.width, b.height, [.1, .5, .9].every(k => hit(b.x + b.width * k, b.y + 2) && hit(b.x + b.width * k, b.bottom - 2))]; }); assert.ok(w >= 44 && h >= 44 && clear, `${r}: ${w} x ${h}, ${clear}`); }
     await p.context.close();
     // Without an exam there is no name, and the question leads back too.
+    for (const [r, name] of [['my-topic', 'My topic'], ['progress', 'Progress']]) { const q = await open({ ...device, exam: null }, NO_SOUND); await q.at(r); await q.page.getByRole('link', { name: 'Choose your exam' }).click(); await q.page.getByRole('link', { name: `Back to ${name}`, exact: true }).waitFor(); await q.page.locator('.nav a[aria-current]').filter({ hasText: name }).waitFor(); await row(q.page, 'GESE Grade 5').click(); await q.page.waitForFunction(t => location.hash === `#/${t}`, r); await q.page.getByRole('heading', { name: WHICH }).waitFor({ state: 'detached' }); await q.context.close(); }
     const e = await open({ ...device, exam: null }, NO_SOUND); await e.at('practise'); await e.page.getByRole('heading', { name: WHICH }).waitFor(); assert.equal(await e.page.getByText('Practise for GESE').count(), 0); await e.page.getByRole('link', { name: 'Choose your exam' }).click(); await e.page.getByRole('link', { name: 'Back to Practise', exact: true }).waitFor(); await row(e.page, 'GESE Grade 5').click(); await chosen(e.page, 'GESE Grade 5'); assert.equal(await e.page.evaluate(() => location.hash), '#/practise'); await e.context.close();
   });
   await step(`${size}: a topic with five points, led by the examiner`, async () => {
@@ -95,8 +102,8 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
   await step(`${size}: offline, with the sounds of the chosen exam only`, async () => {
     const p = await open(device, /404|Failed to load|ERR_INTERNET_DISCONNECTED/), { page, tap } = p, stored = async exam => (await page.evaluate(async () => { const out = []; for (const n of await caches.keys()) for (const r of await (await caches.open(n)).keys()) out.push(new URL(r.url).pathname); return out; })).filter(x => x.includes(`/audio/${exam}/`)).length;
     const ready = () => page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 30000 }); await p.at('settings'); await ready(); assert.ok(await stored('gese-7') > 20); assert.equal(await stored('gese-5'), 0);
-    await p.at('choose'); await row(page, 'GESE Grade 5').click(); await p.at('settings'); await ready(); const five = await stored('gese-5'); assert.ok(five > 20); await p.context.setOffline(true); await page.reload();
+    await p.at('choose'); await row(page, 'GESE Grade 5').click(); await left(page); await p.at('settings'); await ready(); const five = await stored('gese-5'); assert.ok(five > 20); await p.context.setOffline(true); await page.reload();
     await p.at('practise/topic'); await tap('Start without recording'); await p.says('Your turn: say what your topic is'); assert.equal(await page.getByText('The sound is not available').count(), 0);
-    await tap('Leave'); await p.at('choose'); await row(page, 'GESE Grade 7').click(); await p.at('practise/interactive'); await page.getByRole('radio', { name: /Fake situation 1/ }).check({ force: true }); await tap('Start without recording'); await p.says('Your turn: ask or comment'); assert.equal(await page.getByText('The sound is not available').count(), 0, 'the first set is still there'); await p.context.close();
+    await tap('Leave'); await p.at('choose'); await row(page, 'GESE Grade 7').click(); await left(page); await p.at('practise/interactive'); await page.getByRole('radio', { name: /Fake situation 1/ }).check({ force: true }); await tap('Start without recording'); await p.says('Your turn: ask or comment'); assert.equal(await page.getByText('The sound is not available').count(), 0, 'the first set is still there'); await p.context.close();
   });
 }
