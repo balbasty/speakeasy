@@ -3,7 +3,7 @@ import { useLayoutEffect } from 'preact/hooks';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { exam } from './lib/exam.ts';
 import { PHASE } from './lib/phases.ts';
-import { useRoute } from './lib/router.ts';
+import { noteHistory, useRoute } from './lib/router.ts';
 import { applyLook, followDevice } from './lib/look.ts';
 import { useStore } from './lib/store.ts';
 import { PHASES, type Phase } from './lib/types.ts';
@@ -39,7 +39,7 @@ function generalPage(a: string, b: string): { title: string; view: () => Compone
   return topic && { title: topic.name, view: () => <GeneralTopic topic={topic} /> };
 }
 
-applyLook(); followDevice();
+applyLook(); followDevice(); noteHistory();
 
 export function App() {
   const { palette, theme, text } = useStore().settings, [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page

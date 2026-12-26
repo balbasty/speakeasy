@@ -37,7 +37,9 @@ async function open(options = {}, quiet = /(?!)/) {
   const state = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   const micOff = async () => { await page.waitForFunction(() => window.contexts.every(c => c.state === 'closed')); assert.ok(await page.evaluate(() => window.mics.every(t => t.readyState === 'ended')), 'microphone off'); };
   const hide = hidden => page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
-  return { context, page, tap, at, running, state, micOff, hide, says: t => page.getByRole('heading', { name: t }).waitFor() };
+  /** The way out at the end of an exercise, among the actions. The bar at the top has another. */
+  const leave = name => page.locator('.session-actions').getByRole('button', { name: `Back to ${name}`, exact: true }).click();
+  return { context, page, tap, leave, at, running, state, micOff, hide, says: t => page.getByRole('heading', { name: t }).waitFor() };
 }
 // The made-up content leaves some sounds out on purpose. The browser notes each as a 404.
 const NO_SOUND = /404.*audio\/gese-7\/(stop-2|task-2-prompt|\w+-1-back)\.mp3/;
@@ -208,7 +210,7 @@ for (const [size, width, height] of SIZES) {
     assert.equal(await page.getByText('Fake model answer').count(), 0, 'the model comes after the checklist'); await page.getByLabel('Fake topic check 1').check(); await fits(page, 'review-topic');
     const one = (await p.state()).practices[0]; assert.equal(one.turns, 5); assert.ok(one.secs > 6 && one.secs < 25); await tap('Save and see a model answer'); await page.getByText('Fake model answer for the topic.').waitFor(); await page.getByText('Fake topic phrase 1').waitFor(); await fits(page, 'review-topic-model');
     const two = (await p.state()).practices[0]; assert.equal(two.ticked.length, 1); assert.equal(two.missed.length, 3); assert.doesNotMatch(JSON.stringify(await p.state()), /blob:|wav|audio/i);
-    const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await tap('Close'); await p.says('Practise'); assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
+    const loads = u => new Promise(r => { const a = new Audio(u); a.onloadedmetadata = () => r(true); a.onerror = () => r(false); }), url = await page.locator('audio').first().getAttribute('src'); assert.equal(await page.evaluate(loads, url), true); await p.leave('Practise'); await p.says('Practise'); assert.equal(await page.evaluate(loads, url), false, 'the recording is gone'); assert.ok(problems.splice(0).every(x => x.includes('ERR_FILE_NOT_FOUND'))); // the failed look for it is noted as an error
     await page.goBack(); await p.says(/^Topic$/); assert.equal(await page.locator('audio').count(), 0);
     await p.context.close();
   });
@@ -231,7 +233,7 @@ for (const [size, width, height] of SIZES) {
     for (let i = 0; i < 3; i++) { await tap('Next question'); await aloud(200); } await page.getByRole('button', { name: 'I asked a question back' }).waitFor(); await tap('Finish'); await p.says('How did it go?'); assert.equal(await page.locator('audio').count(), 0); await page.getByText('Not recorded').first().waitFor();
     await tap('Save and see a model answer'); await page.getByText(/^Fake model answer for/).first().waitFor(); assert.equal(await page.evaluate(() => window.mics.length + window.contexts.length), 0, 'the microphone was never asked for'); await fits(page, 'review-conversation', true);
     const about = (await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
-    await tap('Close'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
+    await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
   await generalAt({ step, open, fits, size, viewport, phone, asked });
 }
@@ -287,7 +289,7 @@ await step('a new version waits for a practice to end', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; let loads = 0; page.on('load', () => loads++);
   await p.at('settings'); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.getByText('Up to date.').waitFor({ timeout: 15000 }); await p.at('practise/topic'); await tap('Start without recording'); await tap('Start speaking'); site.edition = 2;
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForFunction(async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
-  await tap('Finish'); await tap('Leave'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[type=module]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
+  await tap('Finish'); await tap('Back to Practise'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[type=module]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
 });
 await step('the policies hold: the app is cut off from other sites, the trial page is not', async () => {
   const p = await open(small, /POLICY|Content Security Policy|violates|ERR_NAME_NOT_RESOLVED|Failed to load|Fetch API|No available adapters/), { page } = p, seen = []; page.on('console', m => { if (m.text().startsWith('POLICY')) seen.push(m.text()); });

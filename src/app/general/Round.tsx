@@ -8,7 +8,7 @@ import type { Take } from '../lib/recorder.ts';
 import { addResult } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
-import { Session } from '../ui/Session.tsx';
+import { BackButton, Session } from '../ui/Session.tsx';
 import { opening, repeat, type Item } from './choose.ts';
 import { GENERAL_SOUNDS, general } from './content.ts';
 import { Hear } from './Hear.tsx';
@@ -21,17 +21,17 @@ import { clip } from './types.ts';
 const start = (player: Player, x: Item) => { const id = opening(x); if (id) void player.play(id); else player.stop(); };
 export interface Begin { title: string; make: () => Item[] }
 /** A page from which rounds can start. The sound starts right in the tap, because iPhones allow it only there. */
-export function Rounds({ children }: { children: (begin: (b: Begin) => void, playing: Playing) => ComponentChildren }) {
+export function Rounds({ page, children }: { /** The name of the page, where every round leads back to. */ page: string; children: (begin: (b: Begin) => void, playing: Playing) => ComponentChildren }) {
   const [sound, setSound] = useState<{ sound: Sound; at: number }>({ sound: 'idle', at: 0 }), [round, setRound] = useState<(Begin & { items: Item[]; n: number }) | null>(null), ref = useRef<Player | null>(null);
   const player = ref.current ??= new Player(GENERAL_SOUNDS, (s, at) => setSound({ sound: s, at }));
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   const begin = (b: Begin, items = b.make()) => { if (!items.length) return setRound(null); start(player, items[0]!); setRound(r => ({ ...b, items, n: (r?.n ?? 0) + 1 })); };
   const playing = { player, ...sound };
-  return <>{round ? <Round key={round.n} title={round.title} items={round.items} playing={playing} more={round.make} onAgain={items => begin(round, items)} onClose={() => { player.stop(); setRound(null); scrollTo(0, 0); }} /> : children(b => begin(b), playing)}</>;
+  return <>{round ? <Round key={round.n} page={page} title={round.title} items={round.items} playing={playing} more={round.make} onAgain={items => begin(round, items)} onClose={() => { player.stop(); setRound(null); scrollTo(0, 0); }} /> : children(b => begin(b), playing)}</>;
 }
 
 /** Goes through some exercises, one by one. Each result is kept at once, so leaving early loses nothing. */
-function Round({ title, items, playing, more, onAgain, onClose }: { title: string; items: Item[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
+function Round({ page, title, items, playing, more, onAgain, onClose }: { page: string; title: string; items: Item[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
   const [n, setN] = useState(0), [results, setResults] = useState<{ item: Item; good: boolean | null }[]>([]), item = items[n], { player } = playing;
   useEffect(() => { const next = items[n + 1], id = next && opening(next); if (id) player.prepare([id]); }, [n]);
   // For the check, if it is on: the last recording of each “Say … again.” They wait in memory until the round is over, and go when the page is left.
@@ -45,18 +45,18 @@ function Round({ title, items, playing, more, onAgain, onClose }: { title: strin
     if (next) start(player, next); else player.stop();
     setN(n + 1);
   };
-  if (!item) return <Summary title={title} results={results} held={held.current} playing={playing} more={more} onAgain={onAgain} onClose={onClose} />;
+  if (!item) return <Summary page={page} title={title} results={results} held={held.current} playing={playing} more={more} onAgain={onAgain} onClose={onClose} />;
   const frame = (body: ComponentChildren, actions: ComponentChildren, step: string) => <Session title={title} onLeave={onClose} aside={<p class="timer">{n + 1} of {items.length}</p>} actions={actions} scrollKey={`${n} ${step}`}>{body}</Session>;
   const rest = { playing, frame, onDone: done };
   return item.kind === 'hear' ? <Hear key={n} item={item} {...rest} /> : item.kind === 'point' ? <Understand key={n} item={item} {...rest} /> : item.kind === 'gap' ? <Missing key={n} item={item} {...rest} /> : item.kind === 'text' ? <Read key={n} item={item} {...rest} />
     : <Speak key={n} item={item} {...rest} />;
 }
 
-function Summary({ title, results, held: all, playing: { player }, more, onAgain, onClose }: { title: string; results: { item: Item; good: boolean | null }[]; held: Held[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
+function Summary({ page, title, results, held: all, playing: { player }, more, onAgain, onClose }: { page: string; title: string; results: { item: Item; good: boolean | null }[]; held: Held[]; playing: Playing; more: () => Item[]; onAgain: (items: Item[]) => void; onClose: () => void }) {
   const did = results.filter(r => r.good !== null), again = [...new Map(did.filter(r => !r.good).map(r => [r.item.id, r.item])).values()], next = useMemo(more, []);
   const [held, setHeld] = useState(all), [checked] = useState(all.length > 0), checking = held.length > 0; // the check has the microphone and the player off
   return (
-    <Session title={title} onLeave={onClose} scrollKey="end" actions={<><button type="button" class="btn main" onClick={onClose}>Done</button>{next.length > 0 && <button type="button" class="btn" onClick={() => onAgain(next)}>Another round</button>}</>}>
+    <Session title={title} back={page} onLeave={onClose} scrollKey="end" actions={<>{next.length > 0 && <button type="button" class="btn main" onClick={() => onAgain(next)}>Another round</button>}<BackButton main={!next.length} to={page} onClick={onClose} /></>}>
       <Title sub={did.length ? `You did ${plural(did.length, 'exercise')}.` : 'You did not practise anything this time.'}>End of the round</Title>
       {checked && <After held={held} onOver={() => { all.length = 0; setHeld([]); }} />}
       {again.length > 0 ? <section class="card"><h2>These come back tomorrow</h2><ul class="again">{again.map(x => <li key={x.id}><span>{labelOf(x)}</span>

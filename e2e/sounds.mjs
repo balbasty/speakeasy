@@ -35,6 +35,7 @@ const { step, hostile, renderers, finish } = both(place, {
       }
       await p.says('End of the round');
     },
+    /** Both ways on are in sight, whatever the check says. */ out: () => p.js("[...document.querySelectorAll('.session-actions button')].map(b => b.getBoundingClientRect()).every(r => r.top >= 0 && r.bottom <= innerHeight && r.height >= 43.5)"),
     over: ms => p.until('the end of the check', "(t => /often wrong/.test(t) && t)(document.querySelector('.after')?.innerText)", ms ?? 180e3),
   }),
 });
@@ -69,7 +70,7 @@ try {
     const idle = async n => { await p.until('the end of the worker', `window.ended >= ${n}`, 5e3); assert.equal(await p.busy(), null); assert.deepEqual(await p.tries(), []); };
     await p.round('i-ee', 2); await p.until('the mark', `!!localStorage.getItem('${BUSY}')`); await p.tap('Skip the check'); await idle(1); await p.gone('Your sounds');
     await p.round('i-ee', 1); await p.until('the mark', `!!localStorage.getItem('${BUSY}')`); await p.hide(); await idle(2); await p.show(); await p.says('You left the page, so the check stopped.'); await p.shot('after-left');
-    await p.round('i-ee', 1); await p.until('the mark', `!!localStorage.getItem('${BUSY}')`); await p.tap('Done'); await idle(3);
+    await p.round('i-ee', 1); await p.until('the mark', `!!localStorage.getItem('${BUSY}')`); await p.tap('Back to Short i and long ee'); await idle(3);
     // Hidden in the middle of the round: what was said before that is gone, and the rest is checked.
     await p.at('#/practise'); await p.at(`${SOUNDS}i-ee`); await p.tap('Say the words'); let said = 0;
     for (let n = 1; n <= 10; n++) { await p.says(`${n} of 10`); if (said < 1 && await p.js("!!document.querySelector('h1.word b')")) { said++; await p.js('window.spoken = false'); await p.tap('Record'); await p.until('the clip', 'window.spoken === true', 20e3); await p.tap('Stop'); await p.tap('Close enough'); await p.hide(); await p.show(); } else { await p.tap('Without recording'); await p.tap('I have said it'); await p.tap('Close enough'); } }
@@ -136,6 +137,6 @@ try {
   if (!webkit) for (const [name, w, h, scheme] of [['phone', 375, 812, 'dark'], ['tablet', 768, 1024, 'light'], ['laptop', 1280, 800, 'dark'], ['small', 320, 640, 'light']]) await step(`the layout on a ${name}`, async p => {
     hostile(answers(-9)); await p.start(); await p.says('Check my sounds'); assert.deepEqual(await layoutFaults(p.page), []); await p.download(); await p.pretend(); assert.deepEqual(await layoutFaults(p.page), []); await p.shot(`${name}-settings`, '.sounds');
     await p.js("(() => { const Real = Worker; window.Worker = class extends Real { postMessage(...a) { setTimeout(() => super.postMessage(...a), a[0].type === 'load' ? 1500 : 10); } }; })()");
-    await p.round('i-ee', 7); await p.says('We are checking'); assert.deepEqual(await layoutFaults(p.page), []); await p.shot(`${name}-busy`); await p.over(); assert.deepEqual(await layoutFaults(p.page), []); await p.shot(`${name}-after`); await p.at('#/settings'); await p.says('What the check has noted'); assert.deepEqual(await layoutFaults(p.page), []);
+    await p.round('i-ee', 7); await p.says('We are checking'); assert.ok(await p.out()); assert.deepEqual(await layoutFaults(p.page), []); await p.shot(`${name}-busy`); await p.over(); assert.ok(await p.out()); assert.deepEqual(await layoutFaults(p.page), []); await p.shot(`${name}-after`); await p.at('#/settings'); await p.says('What the check has noted'); assert.deepEqual(await layoutFaults(p.page), []);
   }, [w, h], scheme);
 } finally { finish(); }

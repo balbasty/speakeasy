@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
@@ -6,6 +5,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { GAPS_ROUND, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, mixRound, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
+import { GENERAL, isGeneral, type GeneralKind } from './names.ts';
 import { Key, Marked, Sounds } from './Marked.tsx';
 import { Rounds, type Begin } from './Round.tsx';
 import { Download } from './Download.tsx';
@@ -14,13 +14,7 @@ import { isDue, isQuiet, isTextOnly, type Memory } from './schedule.ts';
 import { Listen, Unheard, type Playing } from './Speak.tsx';
 import { againText, clip, isAgain, plain, wordsOf, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
 
-export type GeneralKind = 'sounds' | 'sentences' | 'phrases';
-export const GENERAL: Record<GeneralKind, { name: string; short: string }> = {
-  sounds: { name: 'Sounds and words', short: 'Hear the difference between two close words, then say them.' },
-  sentences: { name: 'Short sentences', short: 'Listen, repeat, and compare your rhythm with the example.' },
-  phrases: { name: 'Useful phrases', short: 'React to what you hear with a good phrase, from memory.' },
-};
-export const isGeneral = (x: string): x is GeneralKind => Object.hasOwn(GENERAL, x);
+export { GENERAL, isGeneral, type GeneralKind };
 export const known = everything(general);
 type Topic = { id: string; name: string; hint: string; items: Bare[] } & ({ kind: 'sounds'; of: SoundTopic } | { kind: 'sentences'; of: SentenceTopic } | { kind: 'phrases'; of: PhraseTopic });
 const TOPICS: Record<GeneralKind, Topic[]> = {
@@ -45,20 +39,18 @@ export const generalNote = (kind: GeneralKind, all: readonly Memory[]) => noteOf
 export function GeneralPage({ kind }: { kind: GeneralKind }) {
   const all = useStore().general, { name, short } = GENERAL[kind];
   const mixed: Begin | null = kind === 'sentences' ? { title: name, make: () => sentenceRound(general.sentences, memories(), now(), chance) } : kind === 'phrases' ? { title: name, make: () => phraseRound(general.phrases, memories(), now(), chance) } : null;
-  return <Rounds>{begin => <Frame page="practise">
+  return <Rounds page={name}>{begin => <Frame page="practise">
     <Title sub={short} art={<Spot part={kind} />}>{name}</Title>
     {mixed && <p class="row"><button type="button" class="btn main" onClick={() => begin(mixed)}>Start with a mix</button></p>}
     <section class="card"><h2>{kind === 'sounds' ? 'Choose a sound' : 'Or choose a subject'}</h2>
       <ul class="topics">{TOPICS[kind].map(t => <li key={t.id}><a href={`#/practise/${kind}/${t.id}`}><span><b>{t.name}</b><span>{t.hint}</span><small>{noteOf(t.items, all)}</small></span><Icon name="next" /></a></li>)}</ul></section>
-    <Back to="practise">All exercises</Back>
   </Frame>}</Rounds>;
 }
-const Back = ({ to, children }: { to: string; children: ComponentChildren }) => <p><a class="onward" href={`#/${to}`}>{children} <Icon name="next" size={18} /></a></p>;
 
 /** One topic: a short tip, the exercises, and everything in it to listen to. */
 export function GeneralTopic({ topic: t }: { topic: Topic }) {
   const all = useStore().general, example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
-  return <Rounds>{(begin, playing) => <Frame page="practise">
+  return <Rounds page={t.name}>{(begin, playing) => <Frame page="practise">
     <Title sub={t.kind === 'phrases' ? t.of.about : t.hint} art={<Spot part={t.kind} />}>{t.name}</Title>
     {t.kind !== 'phrases' && <section class="card"><h2>How to say it</h2><p>{t.of.tip}</p></section>}
     <section class="card"><h2>Practise</h2>
@@ -69,7 +61,6 @@ export function GeneralTopic({ topic: t }: { topic: Topic }) {
       <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you go on or leave the page.</p></section>
     <Unheard sound={playing.sound} />
     {t.kind === 'sounds' ? <Words of={t.of} playing={playing} /> : t.kind === 'sentences' ? <Sentences of={t.of} playing={playing} /> : <Phrases of={t.of} playing={playing} />}
-    <Back to={`practise/${t.kind}`}>{GENERAL[t.kind].name}: all</Back>
   </Frame>}</Rounds>;
 }
 
@@ -95,7 +86,7 @@ const reviewOf = (which: (id: string) => boolean): Begin => ({ title: 'Review', 
 /** What was hard and has come back, from all kinds together. */
 export function GeneralReview() {
   const all = useStore().general, due = dueOf(known, all, now()).length, later = all.filter(m => m.step && known.has(m.id)).length - due, some = (which: (id: string) => boolean) => dueOf(known, all.filter(m => which(m.id)), now()).length, quiet = some(isQuiet), read = some(isTextOnly);
-  return <Rounds>{begin => <Frame page="practise">
+  return <Rounds page="Review">{begin => <Frame page="practise">
     <Title sub="A short mix of what was hard for you." art={<Spot part="review" />}>Review</Title>
     <section class="card"><h2>{due ? `${plural(due, 'thing')} to review` : 'Nothing to review now'}</h2>
       {due > 0 && <p class="row"><button type="button" class="btn main" onClick={() => begin({ title: 'Review', make: () => reviewRound(general, known, memories(), now(), chance) })}>Start</button>
@@ -103,7 +94,6 @@ export function GeneralReview() {
         {read > 0 && read < quiet && <button type="button" class="btn" onClick={() => begin(reviewOf(isTextOnly))}>Without sound: {read}</button>}</p>}
       <p>{later ? `${plural(later, 'thing')} will come back later.` : due ? 'Nothing else is waiting.' : 'When something is hard in an exercise, it comes back here.'}</p></section>
     <section class="card"><h2>When things come back</h2><p>What was wrong, or “Not yet”, comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
-    <Back to="practise">All exercises</Back>
   </Frame>}</Rounds>;
 }
 
@@ -127,7 +117,7 @@ let sound = true;
 export function QuietPage() {
   const all = useStore().general, [on, turn] = useState(sound), due = dueOf(known, all.filter(m => (on ? isQuiet : isTextOnly)(m.id)), now()).length;
   const row = (begin: (b: Begin) => void, title: string, about: string, from: readonly Bare[], size: number, heard = false) => <li key={title}><button type="button" disabled={heard && !on} onClick={() => begin({ title, make: () => quietRound(general, from, size, memories(), now(), chance) })}><span><b>{title}</b><span>{about}</span><small><span class="level">{heard ? 'Needs sound' : 'Text only'}</span> {noteOf(from, all)}</small></span><Icon name="next" /></button></li>;
-  return <Rounds>{begin => <Frame page="practise">
+  return <Rounds page={QUIET.name}>{begin => <Frame page="practise">
     <Title sub="Listen or read, then choose or write. The microphone is never used." art={<Spot part="quiet" />}>{QUIET.name}</Title>
     <section class="card"><h2>A mix of 3 to 5 minutes</h2>
       <div class="field"><p id="sound-now">Can you hear sound now?</p><div class="seg" role="group" aria-labelledby="sound-now">{([[true, 'Sound'], [false, 'No sound now']] as const).map(([v, name]) => <button key={name} type="button" aria-pressed={on === v} onClick={() => { sound = v; turn(v); }}>{name}</button>)}</div></div>
@@ -139,6 +129,5 @@ export function QuietPage() {
       {row(begin, 'Close words', 'Hear one of two words, such as “ship” and “sheep”, and choose.', inPairs(general), SOUNDS_ROUND, true)}</ul></section>
     <section class="card"><h2>Read</h2><ul class="topics">{general.texts.map(t => row(begin, t.name, t.about, inTexts(t), TEXTS_ROUND))}</ul></section>
     <section class="card"><h2>Without a connection</h2><Download /></section>
-    <Back to="practise">All exercises</Back>
   </Frame>}</Rounds>;
 }
