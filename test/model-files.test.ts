@@ -4,12 +4,15 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { getModels, LIMIT, publish, RELEASED, SITE, summary } from '../scripts/models.ts';
-import { folder } from '../src/files.ts';
-import { readStatus, RELEASE, speechIn } from '../src/understand/models.ts';
+import { folder, partHashes } from '../src/files.ts';
+import { PART } from '../src/models.ts';
+import { PARTS } from '../src/parts.ts';
+import { NEWEST, SERVED, SOUND_MODEL } from '../src/served.ts';
+import { readStatus, SOURCES, speechIn } from '../src/understand/models.ts';
 
 /** Three small models. The two speech models share a file. */
 const bytes = (s: string) => new TextEncoder().encode(s), hash = (s: string) => createHash('sha256').update(s).digest('hex');
-const model = (id: string, ...files: string[]) => ({ id, repo: `someone/${id}`, revision: 'r1', licence: 'MIT', files: Object.fromEntries(files.map(f => [f, [f.length, hash(f)] as const])) });
+const model = (id: string, ...files: string[]) => ({ id, repo: `someone/${id}`, revision: 'r1', licence: 'MIT', release: `r-${id}`, files: Object.fromEntries(files.map(f => [f, [f.length, hash(f)] as const])) });
 const sources = [model('moonshine-base', 'shared', 'base'), model('moonshine-tiny', 'shared', 'tiny'), model('e5-small', 'words', 'match')];
 const FILES = ['shared', 'base', 'tiny', 'words', 'match'], ALL = FILES.map(f => `${hash(f)}.bin`).sort();
 type Answer = (file: string) => Response | Promise<Response>;
@@ -25,7 +28,7 @@ function places(site: Answer, release: Answer, hub: Answer, slow = 0) {
   const asked: string[] = [], log: string[] = [];
   let time = 0;
   const get = (async (url: string) => {
-    const f = FILES.find(x => url === SITE(hash(x)) || url === RELEASED(hash(x)) || sources.some(s => url === folder(s) + x))!, where = url === SITE(hash(f)) ? 's' : url === RELEASED(hash(f)) ? 'r' : 'h';
+    const f = FILES.find(x => url === SITE(hash(x)) || sources.some(s => url === RELEASED(hash(x), s.release)) || sources.some(s => url === folder(s) + x))!, where = url === SITE(hash(f)) ? 's' : url.includes('/releases/') ? 'r' : 'h';
     asked.push(`${where} ${f}`); time += slow;
     return { s: site, r: release, h: hub }[where]!(f);
   }) as typeof fetch;
@@ -55,21 +58,35 @@ describe('getting the models for the site', () => {
     expect(status).toEqual({ available: [], missing: Object.fromEntries(sources.map(s => [s.id, 'Our site: status 429; Our release: status 404; Hugging Face: status 429'])) });
     expect(p.time()).toBeLessThan(10_000);
   });
+  it('gets a large file whole from Hugging Face', async () => { // its size sets how long it may take, which has to be a number that a timer accepts
+    const big = new Uint8Array(200_000_001), check = createHash('sha256').update(big).digest('hex'); PARTS[check] = Array.from({ length: 12 }, (_, i) => createHash('sha256').update(big.subarray(i * PART, (i + 1) * PART)).digest('hex'));
+    const source = { ...sources[0]!, files: { big: [big.length, check] as const } }, get = (async (url: string) => (url.startsWith('https://huggingface.co/') ? new Response(big) : new Response('', { status: 404 }))) as typeof fetch;
+    try { expect((await getModels(dir, { sources: [source], get, wait: async () => {} })).status.missing).toEqual({}); } finally { delete PARTS[check]; }
+  });
   it('tries again after a short break, as asked', async () => {
     let n = 0;
     const p = places(none, none, f => (n++ ? has(f) : new Response('', { status: 503, headers: { 'retry-after': '12' } })));
     expect((await p.run()).status.missing).toEqual({}); expect(p.time()).toBe(12_000);
   });
   it('begins nothing after its limit', async () => {
-    const p = places(has, has, has, 40_000), { status } = await p.run();
-    expect(p.asked).toHaveLength(3); expect(p.time()).toBeLessThan(LIMIT + 40_000); expect(status.available).toEqual(['e5-small']); expect(status.missing['moonshine-base']).toMatch(/out of time/);
+    const p = places(has, has, has, 0.45 * LIMIT), { status } = await p.run();
+    expect(p.asked).toHaveLength(3); expect(p.time()).toBeLessThan(1.45 * LIMIT); expect(status.available).toEqual(['e5-small']); expect(status.missing['moonshine-base']).toMatch(/out of time/);
   });
   it('gives reasons that hold no address', async () => {
     const p = places(unreachable, unreachable, unreachable), { status } = await p.run();
     expect(status.missing['e5-small']).toBe('Our site: no connection (ENOTFOUND); Our release: no connection (ENOTFOUND); Hugging Face: no connection (ENOTFOUND)'); expect(JSON.stringify(status) + p.log.join()).not.toMatch(/https?:|secret/);
     expect(p.time()).toBeLessThan(60_000);
   });
-  it('looks in the release that the workflow makes', () => expect(readFileSync(new URL('../.github/workflows/store-model-files.yml', import.meta.url), 'utf8')).toContain(`gh release create ${RELEASE} `));
+  it('gets the largest model last, from a release of its own', () => {
+    expect(SERVED[0]).toBe(SOUND_MODEL); expect(SERVED.slice(1).map(s => [s.id, s.release])).toEqual(SOURCES.map(s => [s.id, 'models-1'])); expect(SOUND_MODEL.release).toBe(NEWEST);
+    const parts = Object.values(SOUND_MODEL.files).flatMap(partHashes); expect(new Set(parts).size).toBe(20); expect(parts.every(p => /^[0-9a-f]{64}$/.test(p))).toBe(true);
+    expect(SERVED.slice(1).flatMap(s => Object.values(s.files).flatMap(partHashes)).filter(p => parts.includes(p)), 'no part is in both releases').toEqual([]);
+  });
+  it('looks in the release that the workflow makes, with its licence', () => {
+    const flow = readFileSync(new URL('../.github/workflows/store-model-files.yml', import.meta.url), 'utf8'), notes = readFileSync(new URL('../docs/model-files-2.md', import.meta.url), 'utf8');
+    for (const x of [`--release ${NEWEST}\n`, `check-parts.mjs parts ${NEWEST}\n`, `gh release create ${NEWEST} `]) expect(flow).toContain(x); expect(flow).not.toMatch(/(create|upload|edit|delete) models-1/);
+    expect(notes).toContain(`${SOUND_MODEL.repo} (revision ${SOUND_MODEL.revision})`); expect(notes).toContain(readFileSync(new URL('../licences/apache-2.0.txt', import.meta.url), 'utf8').trim());
+  });
 });
 
 describe('what is published', () => {

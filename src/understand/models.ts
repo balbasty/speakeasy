@@ -19,9 +19,9 @@ const MATCH: Source & { id: string } = {
   } satisfies Record<string, FileCheck>,
 };
 export const sourceOf = (role: Role, speech: Speech): Source & { id: string } => (role === 'match' ? MATCH : MODELS.find(m => m.id === speech)!);
-/** Every model our site serves, if the build could get it. */
+/** The models of the examiner. src/served.ts lists all that our site serves. */
 export const SOURCES: (Source & { id: string })[] = [...SPEECH.map(s => sourceOf('hear', s)), MATCH];
-/** The release of our repository that holds the parts of these models. New models need a new one: change it here and in .github/workflows/store-model-files.yml. */
+/** The release of our repository that holds the parts of these models. It never changes. */
 export const RELEASE = 'models-1';
 export const sizeOf = (role: Role, speech: Speech) => Object.values(sourceOf(role, speech).files).reduce((a, [size]) => a + size, 0);
 
