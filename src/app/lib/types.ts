@@ -36,21 +36,21 @@ export interface Exam {
 }
 /**
  * GESE Grade 5. The examiner leads the topic: `openers` pick one of the five points on the learner's form, `interruptions` ask for more,
- * and `answers` reply to the question that the learner must ask. In the conversation, `intro` names the subject.
+ * and `answers` reply to the question that the learner must ask. In the conversation, `intro` names the subject, and `clarify` asks what an answer meant.
  */
 export interface Exam5 {
   id: 'gese-5'; name: string; level: 'B1'; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan;
-  topic: Exam['topic'] & { openers: Line[]; answers: { about: string; line: Line }[] };
-  conversation: { areas: (Area<AreaId5, FunctionId5> & { intro: Line })[]; phrases: Phrase[]; checklist: string[] };
+  topic: Exam['topic'] & { advice: string[]; openers: Line[]; answers: { about: string; line: Line }[] };
+  conversation: { areas: (Area<AreaId5, FunctionId5> & { intro: Line })[]; clarify: Line[]; phrases: Phrase[]; checklist: string[] };
 }
 export type AnyExam = Exam | Exam5;
 type Spoken = Pick<AnyExam, 'greeting' | 'closing'> & {
   topic: { openers?: Line[]; interruptions: Line[]; answers?: { line: Line }[] }; interactive?: { tasks: Pick<Task, 'prompt' | 'replies' | 'other'>[] };
-  conversation: { areas: { intro?: Line; questions: Pick<Question, 'ask' | 'followUps' | 'back'>[] }[] };
+  conversation: { areas: { intro?: Line; questions: Pick<Question, 'ask' | 'followUps' | 'back'>[] }[]; clarify?: Line[] };
 };
 /** Everything the examiner can say, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Spoken): Line[] => [
   ...e.greeting, ...e.closing, ...(e.topic.openers ?? []), ...e.topic.interruptions, ...(e.topic.answers ?? []).map(a => a.line),
   ...(e.interactive?.tasks ?? []).flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]),
-  ...e.conversation.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]),
+  ...e.conversation.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]), ...(e.conversation.clarify ?? []),
 ];

@@ -53,10 +53,11 @@ export function checkExam(data: unknown): string[] {
   list(e.greeting, 'greeting', 1, MANY, line);
   list(e.closing, 'closing', 1, MANY, line);
 
-  const t = obj(e.topic, 'topic', ['ideas', ...led('openers'), 'interruptions', ...led('answers'), 'model', 'phrases', 'checklist']);
+  const t = obj(e.topic, 'topic', ['ideas', ...led('advice', 'openers'), 'interruptions', ...led('answers'), 'model', 'phrases', 'checklist']);
   unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, ...rules.points); return text(o.title, `${p}.title`); }), 'topic.ideas');
   list(t.interruptions, 'topic.interruptions', 2, MANY, line);
   if (rules.led) {
+    texts(t.advice, 'topic.advice', 1, 10);
     list(t.openers, 'topic.openers', rules.points[1], rules.points[1], line);
     unique(list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }), 'topic.answers');
   }
@@ -81,7 +82,7 @@ export function checkExam(data: unknown): string[] {
     texts(i.checklist, 'interactive.checklist', 1, 30);
   }
 
-  const c = obj(e.conversation, 'conversation', ['areas', 'phrases', 'checklist']);
+  const c = obj(e.conversation, 'conversation', ['areas', ...led('clarify'), 'phrases', 'checklist']);
   const areas = list(c.areas, 'conversation.areas', rules.areas.length, rules.areas.length, (x, p) => {
     const o = obj(x, p, ['id', 'title', ...led('intro'), 'words', 'questions']);
     if (!rules.areas.includes(o.id as never)) bad(`${p}.id`, `unknown subject area “${String(o.id)}”`);
@@ -96,6 +97,7 @@ export function checkExam(data: unknown): string[] {
   });
   unique(areas, 'conversation.areas');
   for (const a of areas) if (exercises.has(a)) bad('conversation.areas', `“${a}” is also the id of an exercise`);
+  if (rules.led) list(c.clarify, 'conversation.clarify', 2, MANY, line);
   phrases(c.phrases, 'conversation.phrases');
   texts(c.checklist, 'conversation.checklist', 1, 30);
 

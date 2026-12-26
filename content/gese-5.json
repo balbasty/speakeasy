@@ -60,7 +60,7 @@
             "name": "Useful phrases: Giving an opinion"
           },
           {
-            "item": "I asked the examiner at least one question about my topic.",
+            "item": "I asked the examiner at least one question about my topic. I didn't wait to be invited.",
             "go": "practise/phrases/asking-back",
             "name": "Useful phrases: Asking back"
           },
@@ -85,7 +85,7 @@
             "name": "Useful phrases: Giving an opinion"
           },
           {
-            "item": "I asked the examiner at least one question about the subjects.",
+            "item": "I asked the examiner at least one question about the subjects. I didn't wait to be invited.",
             "go": "practise/phrases/asking-back",
             "name": "Useful phrases: Asking back"
           },
@@ -230,10 +230,17 @@
         ]
       }
     ],
+    "advice": [
+      "The examiner asks about what is in your points. For \"why I started\", the question may be \"Why did you start?\", not \"Tell me about this point\". This app can't say your own words, so it shows you the point and asks something more general.",
+      "Look at each point and think of questions with \"why\", \"when\", \"how long\", \"how many\" and \"what will you\". Practise different answers, but don't learn them by heart.",
+      "Be ready to talk about all five points. The examiner asks about at least four of them, in any order.",
+      "In each part, you have to ask something too: one question or more. Ask when it fits, and don't wait: the examiner may not invite you to.",
+      "Don't plan to show pictures or objects in the test for a visa. You can't take personal items into the exam room, so your words must be enough."
+    ],
     "openers": [
       {
         "id": "topic-point-1",
-        "text": "Thank you. Let's look at this point first. What can you tell me about it?"
+        "text": "Thank you. Let's look at this point first. Why did you put it on your form?"
       },
       {
         "id": "topic-point-2",
@@ -241,7 +248,7 @@
       },
       {
         "id": "topic-point-3",
-        "text": "This one looks interesting. Tell me more about it."
+        "text": "This one looks interesting. What do you mean by it?"
       },
       {
         "id": "topic-point-4",
@@ -249,7 +256,7 @@
       },
       {
         "id": "topic-point-5",
-        "text": "Let's talk about one more point. What do you want to say about this one?"
+        "text": "Let's talk about one more point. What should I know about this one?"
       }
     ],
     "interruptions": [
@@ -418,7 +425,11 @@
       },
       {
         "text": "Have you ever tried it?",
-        "use": "to ask the examiner a question about your topic"
+        "use": "to ask the examiner a question about your topic, even if the examiner does not invite you to"
+      },
+      {
+        "text": "Sorry, I don't understand the question. Could you explain it, please?",
+        "use": "to get help when you heard the words but don't know what they mean. It is fine to ask, but not every time"
       }
     ],
     "checklist": [
@@ -428,7 +439,7 @@
       "I gave reasons with \"because\" at least twice.",
       "I said how long: \"for three years\" or \"since 2021\", but never \"since three years\".",
       "I said something about the future with \"I'll\" or \"I think it will\".",
-      "I asked the examiner at least one question about my topic.",
+      "I asked the examiner at least one question about my topic. I didn't wait to be invited.",
       "I used short forms, such as \"I've\", \"it's\" and \"I'll\"."
     ]
   },
@@ -586,7 +597,7 @@
               "quantity"
             ],
             "model": {
-              "text": "I prefer small ones. At a big festival there are too many people, and I can't see very much because I'm quite short! In my village there's a small festival every September. There are only about three hundred people, and I know a lot of them. You can talk to everyone, and the food is cheap. My sister's different. She'd rather go to a big one, because she loves the noise.",
+              "text": "I prefer small ones. At a big festival there are too many people, and I can't see very much because I'm quite short! In my village there's a small festival every September. There are only about three hundred people, and I know a lot of them. You can talk to everyone, and the food is cheap. My sister doesn't agree. She'd rather go to a big one, because she loves the noise.",
               "notes": [
                 "It starts with the choice and then gives the reason.",
                 "\"Too many people\" but \"very much\": \"many\" is for things you can count.",
@@ -632,7 +643,7 @@
             "id": "festivals-5",
             "ask": {
               "id": "festivals-5-ask",
-              "text": "Do you think festivals will be different in the future?"
+              "text": "Do you think festivals will change much in the next ten years?"
             },
             "followUps": [
               {
@@ -1044,7 +1055,7 @@
             ],
             "back": {
               "id": "transport-7-back",
-              "text": "I've travelled from London to the north of Scotland by bus. It took thirteen hours. Never again!"
+              "text": "I've travelled from London to the north of Scotland by coach. It took thirteen hours. Never again!"
             },
             "functions": [
               "recent",
@@ -1465,8 +1476,8 @@
             "meaning": "one part of a series"
           },
           {
-            "word": "a screen",
-            "meaning": "the flat part of a television, a phone or a cinema where you see the picture"
+            "word": "a club",
+            "meaning": "a place to dance or listen to music at night, or a group of people who do something together"
           },
           {
             "word": "the ending",
@@ -1614,7 +1625,7 @@
               "reason"
             ],
             "model": {
-              "text": "Not very much, maybe three hours a week. I haven't got a television, so I watch programmes on my laptop. I like cooking competitions, because people get so nervous about a cake! When I was a student, I watched much more, sometimes all evening. But I started playing basketball last year, so I don't have much free time now. My flatmate watches a lot, and he tells me everything at breakfast.",
+              "text": "Not very much, maybe three hours a week. I haven't got a television, so I watch programmes on my laptop. I like cooking competitions, because people get so nervous about a cake! When I was a student, I watched much more, sometimes all evening. But I started playing basketball last year, so I'm often out in the evening now. My flatmate watches a lot, and he tells me everything at breakfast.",
               "notes": [
                 "\"Not very much\" goes with things you can't count, such as television or time.",
                 "\"Much more\" compares the past with now.",
@@ -1631,7 +1642,7 @@
             "followUps": [
               {
                 "id": "entertainment-5-follow-1",
-                "text": "What about young people?"
+                "text": "Are there any clubs, for example for music or dancing?"
               },
               {
                 "id": "entertainment-5-follow-2",
@@ -1648,7 +1659,7 @@
               "future"
             ],
             "model": {
-              "text": "There's quite a lot, because I live near the university. There are two cinemas, lots of cafés and a small comedy club. A bowling centre has just opened too, and I've already been there three times. There isn't much for older people, though. My neighbour's seventy, and she says that it's too noisy for her. I think there'll be more concerts soon, because they're building a new hall next to the station.",
+              "text": "There's quite a lot, because I live near the university. There are two cinemas, lots of cafés and a small comedy club. A bowling alley has just opened too, and I've already been there three times. There isn't much for older people, though. My neighbour's seventy, and she says that it's too noisy for her. I think there'll be more concerts soon, because they're building a new hall next to the station.",
               "notes": [
                 "\"Quite a lot\", \"two\", \"lots of\", \"there isn't much\": it says how much there is of each thing.",
                 "\"Has just opened\" and \"I've already been\" are for news.",
@@ -1946,7 +1957,7 @@
               "reason"
             ],
             "model": {
-              "text": "Yes, I had guitar lessons for about a year when I was at school. I stopped because my fingers hurt, and I wasn't very good. But last month I found my old guitar at my parents' house, so I've just started again. I practise for ten minutes every evening, and I only know three songs. My neighbours know them too! I think I'll take some lessons in September, because I can't do it alone.",
+              "text": "Yes, I had guitar lessons for about a year when I was at school. I stopped because my fingers hurt, and I wasn't very good. But last month I found my old guitar at my parents' house, so I've just started again. I practise a little after dinner, and I only know three songs. My neighbours know them too! I think I'll take some lessons in September, because I can't do it alone.",
               "notes": [
                 "\"I had guitar lessons for about a year\": \"for\" also works with a finished time in the past.",
                 "\"I've just started again\" brings the story to today.",
@@ -1980,7 +1991,7 @@
               "prefer"
             ],
             "model": {
-              "text": "Quite a lot, I think. I listen on the bus in the morning, and that's about forty minutes. Then I work in a restaurant kitchen, and we have the radio on all day. But I don't listen to any music in the evening, because I've had enough noise by then. At home, I'd rather sit and talk. My son's different. He even wears his headphones at dinner, and we've had a few conversations about that!",
+              "text": "Quite a lot, I think. I listen on the bus in the morning, and that's about forty minutes. Then I work in a restaurant kitchen, and we have the radio on all day. But I don't listen to any music in the evening, because I've had enough noise by then. At home, I'd rather sit and talk. But my son never stops listening. He even wears his headphones at dinner, and we've had a few conversations about that!",
               "notes": [
                 "\"Quite a lot\", \"about forty minutes\", \"I don't listen to any\", \"enough\": many ways to say how much.",
                 "\"I'd rather sit and talk\": two verbs, both without \"to\".",
@@ -1992,7 +2003,7 @@
             "id": "songs-6",
             "ask": {
               "id": "songs-6-ask",
-              "text": "How has the way you listen to music changed?"
+              "text": "How did you listen to music when you were younger? Is it different now?"
             },
             "followUps": [
               {
@@ -2014,7 +2025,7 @@
               "quantity"
             ],
             "model": {
-              "text": "It's changed completely. When I was a child, we had a cassette player in the car, but only four cassettes. I still know every song! Then I bought CDs for years. Now I've got an app on my phone, with millions of songs, and I often can't choose. I think I preferred the old way, because I really listened. I've kept about fifty CDs, but I haven't got anything to play them on.",
+              "text": "Yes, it's changed completely. When I was a child, we had a cassette player in the car, but only four cassettes. I still know every song! Then I bought CDs for years. Now I've got an app on my phone, with millions of songs, and I often can't choose. I think I preferred the old way, because I really listened. I've kept about fifty CDs, but I haven't got anything to play them on.",
               "notes": [
                 "\"When I was a child\", \"then\" and \"now\" keep the order clear.",
                 "\"Four\", \"about fifty\", \"millions of\": numbers make the difference easy to see.",
@@ -2425,6 +2436,20 @@
         ]
       }
     ],
+    "clarify": [
+      {
+        "id": "clarify-again",
+        "text": "Sorry, I didn't hear all of that. Could you say it again, please?"
+      },
+      {
+        "id": "clarify-mean",
+        "text": "What exactly do you mean?"
+      },
+      {
+        "id": "clarify-explain",
+        "text": "I'm not sure that I understand. Can you explain it a little more?"
+      }
+    ],
     "phrases": [
       {
         "text": "I've never..., but I'd like to.",
@@ -2468,7 +2493,7 @@
       },
       {
         "text": "What about you? Do you...?",
-        "use": "to ask the examiner a question"
+        "use": "to ask the examiner a question at the end of your answer, even if nobody invites you to"
       },
       {
         "text": "Sorry, could you say that again, please?",
@@ -2477,11 +2502,15 @@
       {
         "text": "I don't know the word in English. It's a thing for...",
         "use": "to explain a word that you can't find"
+      },
+      {
+        "text": "Sorry, what does ... mean?",
+        "use": "to ask about one word in the question"
       }
     ],
     "checklist": [
       "I gave a reason with most of my answers.",
-      "I asked the examiner at least one question about the subjects.",
+      "I asked the examiner at least one question about the subjects. I didn't wait to be invited.",
       "I talked about something I've done, or something I've never done: \"I've been\", \"I've never tried\".",
       "I used the past simple with a finished time: \"I went last week\", not \"I've been last week\".",
       "I said what I prefer: \"I prefer...\" or \"I'd rather...\".",
