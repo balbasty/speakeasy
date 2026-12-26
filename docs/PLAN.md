@@ -103,6 +103,9 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
   sentence also has a slower recording.
 - **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
 - **Review:** see below. It can leave out what must be spoken.
+- **Mixes** (`src/app/general/mix.ts`): each of the three pages starts with a mix of all its topics. "Mix of everything" takes ten
+  exercises from all three, or only what is heard. No topic comes twice until each has had a turn, and none follows itself. Up to
+  about half is due for review; then comes what was practised least. The end names the topics that were hard, not the way there.
 
 **The learner is the judge.** The app does not check pronunciation and says so. `src/app/general/check.ts` is the one place where an
 optional check of a recording could be added. What it says would never be saved, nor decide what comes back.

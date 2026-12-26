@@ -7,6 +7,7 @@ import { Icon, Title, plural } from '../ui/bits.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { opening, repeat, type Item } from './choose.ts';
 import { GENERAL_SOUNDS, general } from './content.ts';
+import { HardTopics } from './Hard.tsx';
 import { Hear } from './Hear.tsx';
 import { Missing, Read, Understand } from './Quiet.tsx';
 import { Listen, Speak, type Playing } from './Speak.tsx';
@@ -52,6 +53,7 @@ function Summary({ page, title, results, playing: { player }, more, onAgain, onC
         {(x.kind === 'hear' ? x.pair : x.kind === 'text' ? [] : [null]).map(w => <Listen key={w} player={player} id={w && x.kind === 'hear' ? clip.word(x.voice, w) : opening(x)!} name={w ?? 'Listen'} label={`Listen to ${w ?? labelOf(x)}`} />)}</li>)}</ul>
         <p class="row"><button type="button" class="btn" onClick={() => onAgain(repeat(general, again, Math.random))}>Practise these again now</button></p></section>
         : did.length > 0 && <p class="msg"><Icon name="tick" size={20} /> <span>Nothing from this round needs to come back.</span></p>}
+      <HardTopics did={results.map(r => r.item)} hard={again} />
     </Session>
   );
 }
