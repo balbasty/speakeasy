@@ -39,6 +39,142 @@
       "text": "It was good to talk to you. Goodbye, and enjoy the rest of your day."
     }
   ],
+  "mock": {
+    "minutes": 15,
+    "start": [
+      "greeting-hello",
+      "greeting-settle"
+    ],
+    "parts": [
+      {
+        "phase": "topic",
+        "minutes": 5,
+        "opening": [
+          "greeting-start"
+        ],
+        "next": [
+          {
+            "item": "I spoke from short notes. I didn't read or recite sentences.",
+            "go": "my-topic",
+            "name": "My topic: make your notes shorter"
+          },
+          {
+            "item": "I explained why, with \"because of\", \"due to\" or \"that's why\" at least once.",
+            "go": "practise/quiet",
+            "name": "Without speaking: “Because of, due to”"
+          },
+          {
+            "item": "I talked about the past with \"used to\" and an infinitive: \"I used to work\", not \"I used to working\".",
+            "go": "practise/quiet",
+            "name": "Without speaking: “I used to…”"
+          },
+          {
+            "item": "I brought the examiner in with a question of my own, such as \"Have you ever tried it?\"",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "When I was interrupted, I answered first and then went back to my point.",
+            "go": "practise/phrases/moving-on",
+            "name": "Useful phrases: Moving on"
+          },
+          {
+            "item": "I said the \"h\" in words like \"home\", \"happy\" and \"hobby\", and added no \"h\" to words like \"it\" or \"always\".",
+            "go": "practise/sounds/h",
+            "name": "Sounds and words: h, or no h"
+          }
+        ]
+      },
+      {
+        "phase": "interactive",
+        "minutes": 4,
+        "opening": [
+          "closing-to-interactive"
+        ],
+        "next": [
+          {
+            "item": "I asked at least four questions.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I gave at least one piece of advice or made one suggestion (\"you should\", \"you could\", \"why don't you\").",
+            "go": "practise/phrases/suggesting",
+            "name": "Useful phrases: Making suggestions"
+          },
+          {
+            "item": "I talked about an advantage and a disadvantage, or about something that might happen.",
+            "go": "practise/quiet",
+            "name": "Without speaking: “Good and bad sides”"
+          },
+          {
+            "item": "I kept going without long silences until the end.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "My questions had the right word order: \"Where does he live?\", not \"Where he lives?\"",
+            "go": "practise/sentences/questions",
+            "name": "Short sentences: Questions"
+          },
+          {
+            "item": "I said \"I agree\" or \"I don't agree\", never \"I'm agree\".",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          }
+        ]
+      },
+      {
+        "phase": "conversation",
+        "minutes": 5,
+        "opening": [
+          "closing-to-conversation"
+        ],
+        "between": "closing-next-subject",
+        "next": [
+          {
+            "item": "I gave a reason or an example with every answer.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I asked two or more questions back.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I said how sure I was at least once (\"maybe\", \"it might\", \"I'm not sure\").",
+            "go": "practise/quiet",
+            "name": "Without speaking: “Perhaps”"
+          },
+          {
+            "item": "I used \"would\" to imagine something: \"If I had more time, I would...\", not \"If I would have\".",
+            "go": "practise/quiet",
+            "name": "Without speaking: “If I had…”"
+          },
+          {
+            "item": "I agreed or disagreed with an idea and said why.",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          },
+          {
+            "item": "I said the end of past verbs: \"worked\", \"played\", \"wanted\".",
+            "go": "practise/sounds/ed",
+            "name": "Sounds and words: The past with -ed"
+          },
+          {
+            "item": "When I didn't understand or lost a word, I asked or explained it another way, in English.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          }
+        ]
+      }
+    ],
+    "end": [
+      "closing-end",
+      "closing-goodbye"
+    ]
+  },
   "topic": {
     "ideas": [
       {

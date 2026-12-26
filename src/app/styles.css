@@ -320,7 +320,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .session-top { background: var(--ceil); }
 .session:has(.scene) main { display: flex; flex-direction: column; min-height: 100%; }
 .session .scene { flex: 1 0 14rem; max-height: min(32rem, 62dvh); width: 100vw; margin: -1.1rem calc(50% - 50vw) 0; container-type: size; }
-.session:has([data-step='choose']) .scene { flex: none; height: min(50vw, 12rem, 26dvh); }
+.session:has(:is([data-step='choose'], [data-step='stopped'])) .scene { flex: none; height: min(50vw, 12rem, 26dvh); }
 .high { visibility: hidden; } @container (min-height: 25rem) { .high { visibility: visible; } }
 .side { flex: none; }
 .session:has(.scene) .turn { text-align: center; margin: 1.1rem 0 .4rem; }
@@ -350,7 +350,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .tabs { flex-direction: column; margin: 0; padding: 0; gap: 0; overflow: visible; border: 0; } .tabs button { border-bottom: 0; border-left: 3px solid var(--line); padding-left: 1.1rem; }
   .credits .card:first-child { margin-top: 0; }
   .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; } .doors a { grid-template: 9.5rem 1fr / minmax(0, 1fr) auto; height: 100%; margin: 0; padding: 0; gap: 0; align-items: start; } .doors .spot { grid-column: 1 / -1; min-height: 0; } .doors a > div { padding: 1.1rem 0 1.3rem 1.25rem; } .doors .icon { margin: 1.15rem .9rem 0 .5rem; }
-  .session:has([data-step='choose']) .scene { height: min(20rem, 34dvh); }
+  .session:has(:is([data-step='choose'], [data-step='stopped'])) .scene { height: min(20rem, 34dvh); }
   .examiner .btn { flex: none; padding-inline: 1.15rem; }
   .session-top { padding: .5rem 1.5rem .5rem .75rem; }
   .session-actions > div { padding: .9rem 1.5rem; }
@@ -360,7 +360,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 /* A phone on its side: the room on the left, the words on the right */
 @media (max-height: 30rem) and (min-width: 34rem) {
   .session .session-body > main:has(> .scene) { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 1.25rem; max-width: none; padding: 0 1rem 0 0; }
-  .session-body > main > .scene, .session:has([data-step='choose']) .scene { position: sticky; top: 0; width: auto; height: calc(100dvh - var(--t) - var(--b) - 6.85rem); max-height: none; margin: 0; }
+  .session-body > main > .scene, .session:has(:is([data-step='choose'], [data-step='stopped'])) .scene { position: sticky; top: 0; width: auto; height: calc(100dvh - var(--t) - var(--b) - 6.85rem); max-height: none; margin: 0; }
   .side { align-self: center; padding-block: .5rem 1rem; } .session:has(.scene) .turn { margin: .6rem 0 .4rem; } .turn h1 { font-size: 1.7rem; } .side .row { margin-block: .6rem .25rem; }
   .session-actions > div { max-width: 52rem; }
 }
@@ -369,7 +369,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 @media (min-width: 48rem) and (max-width: 60rem) { .brand { min-width: 3rem; } .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .nav li a { padding: 0 .65rem; } }
 
 /* The general practice */
-.part-sounds { --part: var(--light); } .part-sentences { --part: var(--cool); } .part-phrases { --part: var(--hot); } .part-review { --part: var(--sweet); } .part-quiet { --part: var(--cool); }
+.part-sounds { --part: var(--light); } .part-sentences { --part: var(--cool); } .part-phrases { --part: var(--hot); } .part-review { --part: var(--sweet); } .part-mock { --part: var(--sweet); } .part-quiet { --part: var(--cool); }
 .topics, .ways, .again, .pairs { list-style: none; margin: .5rem 0 0; padding: 0; }
 .topics :is(a, button) { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .8rem 0; border-top: 1.5px solid var(--line); color: inherit; text-decoration: none; } .topics :is(a, button) > span > :is(b, span, small) { display: block; } .topics b { font-size: 1.125rem; } .topics .icon { color: var(--main); }
 .pair, .pairs li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .pairs li + li { margin-top: .6rem; } .words { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr)); gap: .6rem; margin-top: .75rem; }
@@ -394,3 +394,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .cue { font-size: 1.15rem; margin: 0 auto .75rem; max-width: 30rem; } .whole { font-size: 1.35rem; line-height: 1.5; margin: 1rem auto; max-width: 32rem; } .fill { font-size: 1.35rem; line-height: 3.2rem; max-width: 32rem; margin: .5rem auto; } .fill input { width: auto; max-width: 100%; margin: 0 .15rem; min-height: 0; height: 2.8rem; padding: 0 .5rem; font-size: 1.2rem; text-align: center; display: inline-block; vertical-align: middle; } .fill:not(:has(input)) { line-height: 1.6; } .blank { letter-spacing: .05em; color: var(--soft); }
 .drill details { margin: 1rem auto; max-width: 32rem; text-align: left; } .drill:has(.answers, .options) { margin-top: clamp(.25rem, 3dvh, 2rem); }
 @media (min-width: 48rem) { .doors:has(> li:only-child) { grid-template-columns: 1fr; } .doors > li:only-child a { grid-template: auto / 13rem minmax(0, 1fr) auto; align-items: center; padding-right: 1rem; } .doors > li:only-child .spot { grid-column: 1; } .doors > li:only-child a > div { padding: 1.1rem; } }
+
+/* The mock exam */
+@media (max-height: 40rem) and (max-width: 33.9rem) { .session:has([data-step='stopped']) .scene { display: none; } }
+.turn .part { margin-bottom: .25rem; } .ready-list h2 { display: flex; align-items: center; gap: .5rem; } .ready-list h2 .icon { color: var(--main); } .ready-list meter { max-width: 24rem; margin: .9rem 0; }

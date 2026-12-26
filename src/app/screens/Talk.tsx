@@ -7,7 +7,7 @@ import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import type { Line } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon } from '../ui/bits.tsx';
-import { Table } from '../ui/Scenes.tsx';
+import { Table, type Turn as Seat } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 
 /** What was said, in order. A recording exists only here, in memory, and goes when the practice is left. */
@@ -23,6 +23,11 @@ export const MIC: Record<MicProblem, string> = {
   busy: 'The microphone could not start. Another app may be using it.',
 };
 export const CUT: Partial<Record<NonNullable<Take['cut']>, string>> = { hidden: 'Recording stopped because you left the page.', mic: 'Recording stopped because the microphone was switched off.' };
+
+export const Seats = ({ turn, examiner, you }: { turn: Seat; examiner: boolean; you: boolean }) => <div class="seats" data-turn={turn}><p>Examiner{examiner && <span> is speaking</span>}</p><p>You{you && <span> are speaking</span>}</p></div>;
+export const Problem = ({ text }: { text: string }) => (text ? <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{text}</span></p> : null);
+
+export const SILENT = 'We could not hear anything. Check that your microphone is on.';
 
 export function Talk({ title, limit, player, sound, first, record, notes, ready, speaking, choose, onDone, onExit }: {
   title: string; limit: number; player: Player; sound: Sound; first: Line | null; record: boolean; notes?: ComponentChildren;
@@ -78,7 +83,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, ready,
       recording.current = null;
       if (mine.signal.aborted || !take) { if (!mine.signal.aborted) { setProblem(CUT.hidden!); setStep('ready'); } return; }
       if (take.secs > 0) add({ who: 'you', secs: take.secs, take });
-      ended((take.cut && CUT[take.cut]) || (take.silent ? 'We could not hear anything. Check that your microphone is on.' : ''));
+      ended((take.cut && CUT[take.cut]) || (take.silent ? SILENT : ''));
     } catch (e) {
       if (mine.signal.aborted) return;
       again(); setMic(false); setProblem(`${MIC[e instanceof MicError ? e.problem : 'busy']} You can carry on without recording: speak aloud, and tap when you finish.`); setStep('ready');
@@ -113,10 +118,10 @@ export function Talk({ title, limit, player, sound, first, record, notes, ready,
       aside={<p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(left / 1000)}`}><span>{minutes(left)}</span> left</p>}>
       <div class="scene"><Table turn={turn} talking={talking} /></div>
       <div class="side">
-        <div class="seats" data-turn={turn}><p>Examiner{sound === 'playing' && <span> is speaking</span>}</p><p>You{step === 'speaking' && <span> are speaking</span>}</p></div>
+        <Seats turn={turn} examiner={sound === 'playing'} you={step === 'speaking'} />
         <section class="turn" data-step={step}>
           <h1 ref={heading} tabIndex={-1}>{says}</h1>
-          {problem && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{problem}</span></p>}
+          <Problem text={problem} />
           {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
           {step === 'speaking' && mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
           {step === 'over' && <p>In the exam, the examiner would stop you here.</p>}

@@ -1,0 +1,136 @@
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { MicError } from '../../recorder.ts';
+import { practiceOf } from '../lib/count.ts';
+import { SOUNDS } from '../lib/exam.ts';
+import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
+import { uses } from '../lib/next.ts';
+import { PHASE } from '../lib/phases.ts';
+import { Player, type Sound } from '../lib/player.ts';
+import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
+import { go } from '../lib/router.ts';
+import { addPractice } from '../lib/state.ts';
+import { store } from '../lib/store.ts';
+import { aboutOf } from '../lib/talk.ts';
+import type { Exam } from '../lib/types.ts';
+import { Icon, Title } from '../ui/bits.tsx';
+import { Frame } from '../ui/Frame.tsx';
+import { Spot } from '../ui/Scenes.tsx';
+import { Session } from '../ui/Session.tsx';
+import { MockReview } from './MockReview.tsx';
+import { MockTalk, useExam } from './MockTalk.tsx';
+import { Notes, useTopicPick } from './Practice.tsx';
+import { CUT, MIC, Problem, SILENT } from './Talk.tsx';
+
+export const MOCK = 'Full mock exam';
+type Stage = 'before' | 'check' | 'exam' | 'review';
+
+/** The whole exam in one go: what will happen, a check of the sound, the exam itself, and a look back. Its logic is in lib/mock.ts. */
+export function MockExam({ exam }: { exam: Exam }) {
+  const [stage, setStage] = useState<Stage>('before'), topic = useTopicPick(exam), [words, setWords] = useState(false), [plan, setPlan] = useState<Plan | null>(null);
+  const [sound, setSound] = useState<Sound>('idle'), [saved, setSaved] = useState<Record<number, string>>({}), ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
+  const player = ref.current ??= new Player(SOUNDS, (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut());
+  useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
+  /** A part that is finished is saved at once, as a practice of that part. */
+  const keep = (m: Mock, at: number) => {
+    const { phase } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? [m.plan.task.id] : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : [];
+    const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
+    if (practice) { store.update(s => addPractice(s, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
+  };
+  const run = useExam(player, keep);
+  on.current = run;
+  // A computer asks before it closes the page, because the recordings are nowhere else.
+  useEffect(() => {
+    if (stage !== 'exam' && stage !== 'review') return;
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    addEventListener('beforeunload', ask);
+    return () => removeEventListener('beforeunload', ask);
+  }, [stage]);
+  const to = (s: Stage) => { setStage(s); scrollTo(0, 0); }, exit = () => go('practise');
+
+  if (stage === 'check' && plan) return <Check player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
+  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} notes={<Notes of={topic.chosen} />} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : exit())} />;
+  if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} onExit={exit} />;
+
+  const { mock } = exam;
+  return (
+    <Frame page="practise">
+      <Title sub={<>The whole exam in one go. It takes about {mock.minutes} minutes.</>} art={<Spot part="mock" />}>{MOCK}</Title>
+      <section class="card"><h2>What will happen</h2>
+        <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {p.minutes} minutes.</b> {PHASE[p.phase].short}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
+        <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints and no written questions.</p>
+        <p>The app picks the situation and the subjects, and does not show them before. It starts with what you have practised least.</p>
+        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say what you asked about. The real examiner needs no taps.</p></section>
+      <section class="card"><h2>Your topic</h2>
+        {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
+          : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
+        <p><a class="onward" href="#/my-topic">{topic.own ? 'Change my topic' : 'Write my own topic'}</a></p>
+        <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>
+      <section class="card"><h2>What you need</h2><ul class="bullets">
+        <li>A quiet place, and {mock.minutes} minutes without a break. A phone call stops the exam.</li>
+        <li>Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.</li>
+        <li>Nothing else. Put lists of phrases away.</li></ul></section>
+      <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
+        <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
+      <section class="card start"><h2>Next</h2><p>First we check the sound and the microphone.</p>
+        <p class="row"><button type="button" class="btn main" onClick={() => { setPlan(planOf(exam, id => uses(store.state, id))); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
+    </Frame>
+  );
+}
+
+const TRY = 5; // seconds
+/** Before the start: is the examiner's voice here, can it be heard, and does the microphone work? The recording is only for this check. */
+function Check({ player, sound, plan, minutes, onBack, onStart }: { player: Player; sound: Sound; plan: Plan; minutes: number; onBack: () => void; onStart: (record: boolean) => void }) {
+  const lines = [...new Set(linesIn(plan))], [tried, setTried] = useState(0), [lost, setLost] = useState<number | null>(null), [played, setPlayed] = useState(false);
+  const [step, setStep] = useState<'idle' | 'opening' | 'speaking'>('idle'), [take, setTake] = useState<Take | null>(null), [problem, setProblem] = useState(''), [noMic, setNoMic] = useState(false);
+  const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null);
+  const load = () => { setLost(null); setTried(0); void player.load(lines, setTried).then(setLost); };
+  useEffect(() => { load(); return () => stop.current?.abort(); }, []);
+  // Whoever leaves the page, even for a moment, leaves no recording behind.
+  useEffect(() => { const hide = () => { if (document.hidden) { player.stop(); setTake(null); } }; document.addEventListener('visibilitychange', hide); return () => document.removeEventListener('visibilitychange', hide); }, []);
+  async function record() {
+    player.stop(); setProblem(''); setTake(null); setStep('opening');
+    const mine = stop.current = new AbortController();
+    try {
+      const r = await recordTurn(TRY, mine.signal, l => { if (meter.current) meter.current.value = l; });
+      if (mine.signal.aborted) return;
+      if (!r) { setProblem(CUT.hidden!); return setStep('idle'); }
+      recording.current = r; setNoMic(false); setStep('speaking');
+      const t = await r.done;
+      recording.current = null;
+      if (mine.signal.aborted) return;
+      setStep('idle');
+      if (!t || t.silent || t.cut === 'hidden' || t.cut === 'mic') return setProblem((t?.cut && CUT[t.cut]) || (t?.silent ? SILENT : CUT.hidden!));
+      setTake(t); void player.play(t.blob);
+    } catch (e) {
+      if (mine.signal.aborted) return;
+      setStep('idle'); setNoMic(true); setProblem(`${MIC[e instanceof MicError ? e.problem : 'busy']} You can also do the exam without recording: you speak aloud, but you cannot listen to yourself afterwards.`);
+    }
+  }
+  const start = (rec: boolean) => { stop.current?.abort(); setTake(null); onStart(rec); }, busy = lost === null || step !== 'idle';
+  return (
+    <Session title={MOCK} back={MOCK} onLeave={onBack} scrollKey="check" actions={<>{!noMic && <button type="button" class="btn main" disabled={busy} onClick={() => start(true)}>Start and record</button>}<button type="button" class={noMic ? 'btn main' : 'btn'} disabled={busy} onClick={() => start(false)}>Start without recording</button></>}>
+      <Title sub="Do this in the place where you will sit.">Sound and microphone</Title>
+      <div class="ready-list">
+        <section class="card"><h2>1. The examiner{lost === 0 && <Icon name="tick" />}</h2>
+          <p role="status">{lost === null ? <>Getting the examiner’s voice ready.</> : lost === 0 ? 'The examiner’s voice is ready. The exam also works without a connection now.' : ''}</p>
+          {lost === null && <progress max={lines.length} value={tried} aria-label="The examiner’s voice" />}
+          {!!lost && <div role="alert"><p class="msg bad"><Icon name="info" size={20} /> <span>{lost === lines.length ? 'The examiner’s voice is not here.' : `Some of the examiner’s voice is not here: ${lost} of ${lines.length} sounds.`} {navigator.onLine ? 'Check your connection, then try again.' : 'There is no connection. Connect, then try again.'}</span></p>
+            <p>If you start now, you read the words where a sound is missing. The review will say so.</p><p class="row"><button type="button" class="btn" onClick={load}>Try again</button></p></div>}
+          {lost !== null && lost < lines.length && <><p class="row"><button type="button" class="btn" disabled={step !== 'idle'} onClick={() => { setPlayed(true); void player.play(plan.start[0]!.id); }}><Icon name="play" size={20} />Play the examiner</button></p>
+            {played && sound === 'idle' && <p class="soft">Too quiet? Turn up the sound of your device, or use headphones.</p>}
+            {sound === 'blocked' && <p role="alert">Your browser did not start the sound. Tap again.</p>}</>}
+        </section>
+        <section class="card"><h2>2. Your microphone{take && <Icon name="tick" />}</h2>
+          <p>Say one or two sentences. We record {TRY} seconds, then you hear yourself.</p>
+          <Problem text={problem} />
+          {step === 'speaking' && <><p role="status"><b>Speak now. We are recording.</b></p><meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" /></>}
+          {step === 'opening' && <p role="status">Starting the microphone. Your browser may ask to use it.</p>}
+          <p class="row">{step === 'speaking' ? <button type="button" class="btn" onClick={() => recording.current?.stop()}>Stop</button> : <button type="button" class="btn" disabled={step === 'opening'} onClick={() => void record()}>{take || problem ? 'Record again' : 'Try the microphone'}</button>}
+            {take && <button type="button" class="btn" onClick={() => void player.play(take.blob)}><Icon name="play" size={20} />Listen to yourself</button>}</p>
+          {take && <p class="soft" role="status">Could you hear yourself well? If not, move closer to the microphone and try again.</p>}
+        </section>
+        <section class="card"><h2>3. Ready?</h2><ul class="bullets"><li>You have {minutes} quiet minutes, and calls are switched off.</li><li>Keep this page open. If it is hidden or the screen is locked, the exam stops.</li><li>Your recordings stay on this page. If you close it, they are deleted.</li></ul></section>
+      </div>
+    </Session>
+  );
+}

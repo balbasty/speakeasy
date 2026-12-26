@@ -9,7 +9,12 @@ const checklist = (p: string) => times(4, i => `Fake ${p} check ${i}`);
 const model = (p: string): Model => ({ text: `Fake model answer for ${p}.`, notes: [`Fake note about ${p}`] });
 
 export const fixture = (): Exam => ({
-  id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello')], closing: [line('bye')],
+  id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello'), line('begin')], closing: [line('to-talk'), line('to-chat'), line('change'), line('bye')],
+  mock: { minutes: 15, start: ['hello'], end: ['bye'], parts: [
+    { phase: 'topic', minutes: 5, opening: ['begin'], next: [{ item: 'Fake topic check 1', go: 'my-topic', name: 'Fake exercise: notes' }, { item: 'Fake topic check 2', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }, { item: 'Fake topic check 3', go: 'practise/quiet', name: 'Fake exercise: reading' }] },
+    { phase: 'interactive', minutes: 4, opening: ['to-talk'], next: [{ item: 'Fake interactive check 1', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }] },
+    { phase: 'conversation', minutes: 5, opening: ['to-chat'], between: 'change', next: [] },
+  ] },
   topic: { ideas: times(2, i => ({ title: `Fake idea ${i}`, points: times(4, j => `fake point ${i}.${j}`) })), interruptions: times(3, i => line(`stop-${i}`)), model: { title: 'Fake topic', ...model('the topic') }, phrases: phrases('topic'), checklist: checklist('topic') },
   interactive: {
     tasks: times(2, t => ({

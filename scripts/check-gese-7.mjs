@@ -36,7 +36,7 @@ const phrase = (v, where) => {
 const functions = (v, where) =>
   list(v, 1, 6, where, (f) => check(FUNCTIONS.includes(f), `${where}: unknown function ${f}`));
 
-keys(exam, ['id', 'name', 'level', 'source', 'greeting', 'closing', 'topic', 'interactive', 'conversation'], 'exam');
+keys(exam, ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', 'topic', 'interactive', 'conversation'], 'exam');
 check(exam.id === 'gese-7' && exam.level === 'B2', 'exam: wrong id or level');
 list(exam.greeting, 1, 5, 'greeting', line);
 list(exam.closing, 1, 6, 'closing', line);
