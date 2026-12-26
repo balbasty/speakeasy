@@ -9,6 +9,7 @@ const API = 'https://www.googleapis.com', NAME = 'speakeasy-progress.json', ASID
 const REVOKE = 'https://oauth2.googleapis.com/revoke';
 const ID = /^[\w-]{5,200}$/;
 export interface RemoteFile { id: string; sum: string; created: string; size: number; changed?: string }
+export type Written = Pick<RemoteFile, 'id' | 'sum'>;
 /** An earlier version of a file. Drive keeps them for about 30 days. */
 export interface Revision { id: string; sum: string; at: number; size: number }
 
@@ -104,15 +105,19 @@ export class Drive {
   async setAside(id: string): Promise<void> {
     try { await this.call(`/drive/v3/files/${id}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: ASIDE }) }); } catch (e) { if (!(e instanceof DriveError && e.kind === 'gone')) throw e; }
   }
-  async update(id: string, text: string): Promise<void> {
-    await this.call(`/upload/drive/v3/files/${id}?uploadType=media&fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: text });
+  /** Both return what the list should now show for the file. */
+  async update(id: string, text: string): Promise<Written> {
+    return this.written(await this.call(`/upload/drive/v3/files/${id}?uploadType=media&fields=id,md5Checksum`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: text }));
   }
-  async create(text: string): Promise<string> {
+  async create(text: string): Promise<Written> {
     const edge = `part-${crypto.randomUUID()}`, meta = JSON.stringify({ name: NAME, mimeType: 'application/json', parents: ['appDataFolder'] });
     const body = `--${edge}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${edge}\r\nContent-Type: application/json\r\n\r\n${text}\r\n--${edge}--`;
-    const x = await this.json(await this.call('/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${edge}` }, body }));
-    if (typeof x.id !== 'string' || !ID.test(x.id)) throw new DriveError('other');
-    return x.id;
+    return this.written(await this.call('/upload/drive/v3/files?uploadType=multipart&fields=id,md5Checksum', { method: 'POST', headers: { 'Content-Type': `multipart/related; boundary=${edge}` }, body }));
+  }
+  private async written(r: Response): Promise<Written> {
+    const { id, md5Checksum: sum } = await this.json(r);
+    if (typeof id !== 'string' || !ID.test(id) || typeof sum !== 'string') throw new DriveError('other');
+    return { id, sum };
   }
   /** Permanent: files in this folder do not go to the bin. */
   async remove(id: string): Promise<void> {

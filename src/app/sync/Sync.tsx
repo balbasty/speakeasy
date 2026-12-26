@@ -34,7 +34,7 @@ function Question({ ask, holds }: { ask: Ask; holds: Holds }) {
     ? <Box title="Your progress was deleted on another device"><p>This device still has yours: <b>{holds(s)}</b>. Do you want to delete it here too? Nothing has been changed yet.</p>
       <Choices keep={['Keep my progress', () => void keepProgress()]} go={['Delete it here too', () => void eraseToo()]} more={<button type="button" class="btn quiet" onClick={saveCopy}>Save a copy first</button>} />
       <p class="soft">If you keep it, it also goes back to Google Drive and to your other devices.</p></Box>
-    : <Box title="Google Drive still has your progress"><p>You deleted or replaced the progress on this device. The copy in Google Drive holds: <b>{holds(ask.gone)}</b>. Nothing has been changed there yet.</p>
+    : <Box title="Google Drive still has your progress"><p>Your progress was deleted or replaced, on this device or on another one. But Google Drive still holds: <b>{holds(ask.gone)}</b>. Nothing has been changed there yet.</p>
       <Choices keep={['Keep that progress', () => void keepProgress()]} go={['Delete it there too', () => void eraseToo()]} />
       <p class="soft">If you keep it, it comes back to this device. If you delete it, each of your other devices asks you before it deletes anything.</p></Box>;
   if (ask.kind === 'account') return <Box title="Is this the right account?"><p>{ask.was && ask.now && ask.was.toLowerCase() !== ask.now.toLowerCase() ? <>This device used <b>{ask.was}</b> for sync. Now you are signed in as <b>{ask.now}</b>.</> : <>{ask.now ? <b>{ask.now}</b> : 'This Google account'} does not have the copy that this device used for sync.</>} Nothing has been changed.</p>
@@ -57,7 +57,7 @@ const Stray = () => <Box title="This window did not ask to sign in"><p>So nothin
 
 function Earlier({ s, holds }: { s: Status; holds: Holds }) {
   const now = useStore(), { search } = s, [msg, setMsg] = useState<{ bad?: boolean; text: string } | null>(null);
-  const bring = async (v: Version) => setMsg(await bringBack(v) ? { text: 'It is combined with what is on this device. An older topic is on the page “My topic”.' } : { bad: true, text: 'That did not work, so your progress was not changed.' });
+  const bring = async (v: Version) => setMsg(await bringBack(v) ? { text: 'It is combined with what is on this device. An older topic is on the page “My topic”.' } : { bad: true, text: 'That did not work, so your progress was not changed. This device may have no room for another older topic. You can delete some on the page “My topic”.' });
   return <div class="more"><h3>Earlier versions</h3><p>Google Drive keeps older versions of the copy for about 30 days. If something is missing, look for it there. Looking changes nothing.</p>
     {s.signedIn ? <p class="row"><button type="button" class="btn" disabled={s.busy} onClick={() => { setMsg(null); void lookEarlier(); }}>Look for earlier versions</button></p> : <p class="soft">Sync first, so that you are signed in.</p>}
     {search && <div role="status"><p>{search.versions.length ? 'Newest first:' : 'There are no earlier versions with progress.'}{search.skipped > 0 && ` ${search.skipped} could not be read.`}</p></div>}
@@ -119,8 +119,8 @@ export function SyncNotice({ page }: { page: string }) {
 
 /** On “My topic”: what a sync replaced with a newer topic from another device. */
 export function OlderTopics() {
-  const all = useOlderTopics();
+  const all = useOlderTopics(), [bad, setBad] = useState(false);
   if (!all.length) return null;
-  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p>
-    {all.map(t => <div key={t.at + t.title}><h3>{t.title || 'Without a title'}</h3><ul class="bullets">{t.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => takeBack(t)}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}</section>;
+  return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
+    {all.map(t => <div key={t.at + t.title}><h3>{t.title || 'Without a title'}</h3><ul class="bullets">{t.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}</section>;
 }

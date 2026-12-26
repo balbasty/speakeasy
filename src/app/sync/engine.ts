@@ -1,6 +1,6 @@
 import { MAX_FILE, hasTopic, isBlank, mergeStates, parseState, type State, type Topic } from '../lib/state.ts';
 import { combine, isAhead, lastUsed, lost, markAhead, openCopy, setRight, sharedText, toShared, topicMark, topicText, writeCopy, type Copy } from './copy.ts';
-import { DriveError, type Drive, type RemoteFile } from './drive.ts';
+import { DriveError, type Drive, type RemoteFile, type Written } from './drive.ts';
 
 /** A date lies ahead: this device's clock is wrong, or another's was. Nothing has been changed. */
 export class DatesAhead extends Error { constructor() { super('dates ahead'); } }
@@ -8,9 +8,10 @@ export class DatesAhead extends Error { constructor() { super('dates ahead'); } 
 export class OtherCopy extends Error { constructor() { super('another copy'); } }
 /**
  * Following a deletion would remove progress: from this device (`here`) for one made elsewhere, or from Drive for one made here
- * that nobody has agreed to send on. `gone` is where it would go from, `last` when that was last used. Nothing has been changed.
+ * that nobody has agreed to send on. `gone` is where it would go from, `last` when that was last used, by the dates it came with.
+ * `upTo` is the latest deletion there is. Nothing has been changed.
  */
-export class EraseAhead extends Error { constructor(readonly here: boolean, readonly mark: number, readonly gone: State, readonly last: number) { super('erase ahead'); } }
+export class EraseAhead extends Error { constructor(readonly here: boolean, readonly mark: number, readonly gone: State, readonly last: number, readonly upTo: number) { super('erase ahead'); } }
 /** This device could not set aside a topic that a newer one replaces. Nothing has been changed. */
 export class CannotKeep extends Error { constructor() { super('cannot keep'); } }
 /** Files about to be deleted hold something this device lacks (`gone`), or cannot be opened (`shut`). `files` stands for exactly these. Nothing has been changed. */
@@ -38,29 +39,30 @@ export interface Plan {
 }
 export interface Done { copies: string[]; first: boolean; topic: string; mark: number }
 
+/** What one file holds, with marks of the topics it is known to have replaced. */
+interface Held { ids: string[]; topics: string[]; state: State; last: number }
 /** Files that share a label, and so a common history. */
-interface Line { ids: string[]; held: Held[]; state: State }
-/** The topic of one file or device, and marks of those it is known to have replaced. */
-interface Held { topic: Topic; topics: string[] }
+interface Line { ids: string[]; files: Held[]; state: State }
 const meet = (a: string[], b: string[]) => a.some(x => b.includes(x));
 const newId = () => crypto.randomUUID().replaceAll('-', '');
 const mergeChecked = (a: State, b: State) => parseState(mergeStates(a, b));
 
-function group(files: Line[]): Line[] {
+function group(files: Held[]): Line[] {
   let lines: Line[] = [];
   for (const f of files) {
     const kin = lines.filter(l => meet(l.ids, f.ids));
-    lines = [...lines.filter(l => !kin.includes(l)), { ids: [...new Set([...kin.flatMap(l => l.ids), ...f.ids])], held: [...kin.flatMap(l => l.held), ...f.held], state: kin.reduce((s, l) => mergeChecked(s, l.state), f.state) }];
+    lines = [...lines.filter(l => !kin.includes(l)), { ids: [...new Set([...kin.flatMap(l => l.ids), ...f.ids])], files: [...kin.flatMap(l => l.files), f], state: kin.reduce((s, l) => mergeChecked(s, l.state), f.state) }];
   }
   return lines;
 }
 /** Which copies share a history with this device, so that a deletion on one side counts on the other. */
 type Known = (l: Line) => boolean;
-function knownFor(mine: State, lines: Line[], { rejoin, copies }: Plan, consent: Consent | null): Known {
-  // Someone who has just chosen to keep progress joins like a new device, so that no earlier deletion applies, whichever side made it.
-  if (rejoin && rejoin.mark === mine.resetAt && lines.every(l => l.state.resetAt <= rejoin.at)) return () => false;
+const rejoins = (mine: State, files: Held[], { rejoin }: Plan) => !!rejoin && rejoin.mark === mine.resetAt && files.every(f => f.state.resetAt <= rejoin.at);
+function historyOf(mine: State, files: Held[], plan: Plan, consent: Consent | null): { lines: Line[]; known: Known } {
+  // Someone who has just chosen to keep progress joins like a new device, and each file by itself, so that no earlier deletion applies, whichever side made it.
+  if (rejoins(mine, files, plan)) return { lines: files.map(f => ({ ids: f.ids, files: [f], state: f.state })), known: () => false };
   // Someone who wants everything deleted must not get another copy instead. If it is an unknown one, `heed` asks first.
-  return l => consent?.mark === mine.resetAt || meet(l.ids, copies);
+  return { lines: group(files), known: l => consent?.mark === mine.resetAt || meet(l.ids, plan.copies) };
 }
 
 /**
@@ -79,20 +81,21 @@ export function joinCopies(mine: State, lines: Line[], known: Known): { state: S
   return { state, ids: lines.filter(l => (own.includes(l) ? ownMark : l.state.resetAt) === mark).flatMap(l => l.ids) };
 }
 
-/** Refuses to let a deletion take away what the person has not agreed to lose. */
+/** Refuses to let a deletion take away what the person has not agreed to lose. Looks at each file: two that share a label can differ, if a deletion was cut short or two writes crossed. */
 function heed(mine: State, lines: Line[], after: State, consent: Consent | null, copies: string[]) {
-  if (lost(mine, after)) throw new EraseAhead(true, after.resetAt, mine, lastUsed(mine));
-  for (const { ids, state } of lines) if (lost(state, after)) {
-    const last = lastUsed(state);
-    if (consent?.mark !== mine.resetAt || last > consent.at || !(consent.all || meet(ids, copies))) throw new EraseAhead(false, mine.resetAt, state, last);
+  if (lost(mine, after)) throw new EraseAhead(true, after.resetAt, mine, lastUsed(mine), after.resetAt);
+  for (const { ids, state, last } of lines.flatMap(l => l.files)) if (lost(state, after)) {
+    if (consent?.mark !== mine.resetAt || last > consent.at || !(consent.all || meet(ids, copies))) throw new EraseAhead(false, mine.resetAt, state, last, after.resetAt);
   }
 }
+/** The files that a deletion has not emptied. One that is agreed to covers the topic too, and what is known of earlier ones. */
+const alive = (lines: Line[], known: Known, after: State) => lines.flatMap(l => l.files.filter(f => f.state.resetAt >= (known(l) ? after : l.state).resetAt));
 /**
  * Topics that give way to a newer one, although whoever wrote that one had not seen them. A copy in Drive says which topics it has held,
- * and this device knows the one it last synced. A deletion that was agreed to covers what it takes from Drive.
+ * and this device knows the one it last synced.
  */
-function passedOver(mine: State, lines: Line[], known: Known, after: State, last: string | null): Topic[] {
-  const all: Held[] = [{ topic: mine.topic, topics: last ? [last] : [] }, ...lines.filter(l => !(known(l) && l.state.resetAt < after.resetAt)).flatMap(l => l.held)], won = topicMark(after.topic);
+function passedOver(mine: State, files: Held[], after: State, last: string | null): Topic[] {
+  const all = [{ topic: mine.topic, topics: last ? [last] : [] }, ...files.map(f => ({ topic: f.state.topic, topics: f.topics }))], won = topicMark(after.topic);
   const seen = new Set([won, ...all.filter(h => topicMark(h.topic) === won).flatMap(h => h.topics)]), out = new Map<string, Topic>();
   for (const { topic } of all) if (hasTopic(topic) && !seen.has(topicMark(topic)) && topicText(topic) !== topicText(after.topic)) out.set(topicText(topic), topic);
   return [...out.values()];
@@ -105,10 +108,12 @@ const bytes = (text: string) => new TextEncoder().encode(text).length;
  * Reads every copy, merges them here, then writes one back.
  *
  * Nothing is changed, here or there, until every copy in Drive has been read, opened and checked. Drive cannot refuse
- * a write made over someone else's, so the list is compared again just before writing. In the instant that remains,
- * another device's write can be overtaken; its progress is still on that device and returns the next time it syncs.
+ * a write made over someone else's, so the list is compared again just before writing, and once more after it: if another
+ * device wrote meanwhile, it all starts again. A write can still be overtaken by one that comes a moment after that look.
+ * Its progress is still on that device and returns the next time it syncs.
  */
 export async function syncOnce(drive: Drive, local: Local, plan: Plan): Promise<Done> {
+  let first: boolean | null = null, wrote: Done | null = null;
   for (let round = 0; ; round++) {
     const files = await drive.list(), found: Copy[] = [];
     let gone = false;
@@ -119,40 +124,45 @@ export async function syncOnce(drive: Drive, local: Local, plan: Plan): Promise<
       found.push(openCopy(text));
     }
     if (gone) { if (round < 3) continue; throw new DriveError('busy'); }
-    if (plan.expect.length && (!isBlank(local.get()) || local.consent()) && !found.some(f => meet(f.ids, plan.expect))) throw new OtherCopy();
+    first ??= !files.length;
+    if (wrote) plan = { ...plan, copies: [...plan.copies, ...wrote.copies], topic: wrote.topic }; // it has now synced with what it wrote
+    else if (plan.expect.length && (!isBlank(local.get()) || local.consent()) && !found.some(f => meet(f.ids, plan.expect))) throw new OtherCopy();
     if (!plan.repair && (found.some(f => f.ahead) || isAhead(local.get()))) throw new DatesAhead();
     // A copy whose deletion had an impossible date counts as a new one once repaired: every device then joins it afresh, and nobody's progress is taken for deleted.
-    const held = (s: State, f: Copy): Held[] => [{ topic: s.topic, topics: f.topics }];
-    const lines = group(found.map(f => (f.ahead ? { ids: markAhead(f.state) ? [] : f.ids, held: held(setRight(f.state), f), state: setRight(f.state) } : { ids: f.ids, held: held(f.state, f), state: f.state })));
+    const there = found.map((f): Held => (f.ahead ? { ...f, ids: markAhead(f.state) ? [] : f.ids, state: setRight(f.state), last: lastUsed(f.state) } : { ...f, last: lastUsed(f.state) }));
 
-    let ids: string[] = [], want: State | null = null;
+    let ids: string[] = [], stay: Held[] = [], want: State | null = null;
     local.merge(now => {
-      const mine = plan.repair ? setRight(now) : now, consent = local.consent(), known = knownFor(mine, lines, plan, consent), joined = joinCopies(mine, lines, known);
+      const mine = plan.repair ? setRight(now) : now, consent = local.consent(), { lines, known } = historyOf(mine, there, plan, consent), joined = joinCopies(mine, lines, known);
       heed(mine, lines, joined.state, consent, plan.copies);
-      const over = passedOver(mine, lines, known, joined.state, plan.topic);
+      stay = alive(lines, known, joined.state);
+      const over = passedOver(mine, stay, joined.state, plan.topic);
       if (over.length && !local.keep(over)) throw new CannotKeep();
       ids = joined.ids; want = joined.state;
       return joined.state;
     });
-    const copies = ids.length ? ids.slice(-20) : [newId()], mine = local.get(), snapshot = toShared(mine), done: Done = { copies, first: !files.length, topic: topicMark(mine.topic), mark: mine.resetAt };
+    const copies = ids.length ? ids.slice(-20) : [newId()], mine = local.get(), snapshot = toShared(mine), done: Done = { copies, first, topic: topicMark(mine.topic), mark: mine.resetAt };
     if (!want || sharedText(want) !== sharedText(mine)) throw new Error('not taken in'); // then Drive must not get less than it had
     if (files.length === 1 && !plan.repair && ids.length && sharedText(mine) === sharedText(found[0]!.state)) return done;
 
-    // After a deletion, not even the marks of old topics stay.
-    const text = writeCopy(snapshot, copies, isBlank(mine) ? [] : [...new Set([...found.flatMap(f => f.topics), ...lines.flatMap(l => l.held.map(h => topicMark(h.topic))), topicMark(mine.topic)])].slice(-50));
+    // After a deletion, not even the marks of old topics stay: a device that keeps its progress must not take its topic for replaced.
+    const text = writeCopy(snapshot, copies, isBlank(mine) ? [] : [...new Set([...stay.flatMap(f => f.topics), ...stay.map(f => topicMark(f.state.topic)), topicMark(mine.topic)])].slice(-50));
     if (bytes(text) > MAX_FILE) throw new DriveError('large');
     if (signature(await drive.list()) !== signature(files)) { if (round < 3) continue; throw new DriveError('busy'); }
     local.still();
 
     // After a deletion the copy gets a new file: Drive keeps earlier versions of a file for weeks, and those would still hold what was deleted.
-    let kept: string;
+    let kept: Written;
     if (!files.length || found.some(f => lost(f.state, mine))) kept = await drive.create(text);
     else {
-      kept = files[0]!.id;
-      try { await drive.update(kept, text); } catch (e) { if (e instanceof DriveError && e.kind === 'gone' && round < 3) continue; throw e; }
+      try { kept = await drive.update(files[0]!.id, text); } catch (e) { if (e instanceof DriveError && e.kind === 'gone' && round < 3) continue; throw e; }
     }
-    for (const f of files) if (f.id !== kept) await drive.remove(f.id); // what they held is in the copy just written, or was agreed to go
-    return done;
+    for (const f of files) if (f.id !== kept.id) await drive.remove(f.id); // what they held is in the copy just written, or was agreed to go
+    // Only what is new counts: the list may be a little behind.
+    const seen = [...files, kept].map(f => `${f.id}:${f.sum}`);
+    if ((await drive.list()).every(f => seen.includes(`${f.id}:${f.sum}`))) return done;
+    if (round >= 3) throw new DriveError('busy');
+    wrote = done;
   }
 }
 

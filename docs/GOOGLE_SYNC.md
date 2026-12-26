@@ -42,15 +42,16 @@ A new part of the state syncs by itself, but a test fails until it is added to t
   of the app runs. Only `public/look.js` comes earlier: it compares the address with that of the home page and keeps nothing. The token
   lives in memory for about an hour. There is no refresh token.
 - **When.** After a tap. Then, while signed in, 3 seconds after a page is left, if something changed. Never during an exercise.
-- **A sync** reads every copy, checks each as strictly as a loaded file, merges, compares the list again, and writes. If anything is
-  wrong, it stops with nothing changed. A copy from a newer version of the app is left alone.
+- **A sync** reads every copy, checks each as strictly as a loaded file, merges, compares the list again, and writes. Then it looks once
+  more, and starts again if another device wrote meanwhile. If anything is wrong before the first write, it stops with nothing changed. A copy from a newer version of the app is left alone.
 - **Labels.** The copy carries random labels, so that a device knows whether it has synced with it before. A deletion counts only between
   devices with a common history. Without one, the two are combined.
 - **Deleting.** A deletion, or a file loaded in place of everything, leaves a dated mark. It takes nothing out of Drive until the learner
   has agreed to that very deletion, and nothing from another device until its user agrees there. The copy then gets a new file, because
   Drive keeps earlier versions of a file for about 30 days.
 - **Topics.** The newest counts. If two devices changed it without knowing of each other, the older one stays on its device, on the page
-  “My topic”. For this, the copy also holds short marks of the topics that it has had.
+  “My topic”. None is ever pushed out: with twenty there, the sync stops and asks the learner to delete some. For this, the copy also holds
+  short marks of the topics that it has had.
 - **Accounts.** The app asks Drive for the name and email address, which this scope allows. If the account or the copy is not the one this
   device knows, it asks before it combines anything.
 - **Clocks.** Progress dated more than a day ahead stops the sync. “Correct the dates” brings the dates back to today and keeps the progress.
@@ -63,8 +64,8 @@ A new part of the state syncs by itself, but a test fails until it is added to t
   the rest of the app goes on.
 - The browser may keep the address of Google's reply in its own records, such as its history. The token in it opens only the hidden
   folder and lasts about an hour. On a shared computer, do not sign in, or use a private window.
-- Drive cannot refuse a write made over another. If two devices write in the same instant, one is covered. Its progress is still on that
-  device and returns the next time it syncs.
+- Drive cannot refuse a write made over another. If one device's write is covered just after it has looked again, “Last synced just now” is
+  wrong there for a while. Its progress is still on that device and returns the next time it syncs.
 - The copy is not encrypted, so Google can read it. There is no passphrase, unlike in *Life in the UK*.
 - On an iPhone or iPad, removing the app from the Home Screen deletes its progress there. Sync first.
 

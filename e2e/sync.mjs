@@ -42,11 +42,11 @@ class Google {
       if (r.method() === 'GET' && !id) { assert.equal(u.searchParams.get('spaces'), 'appDataFolder'); const q = u.searchParams.get('q'); assert.match(q, /name = 'speakeasy-progress\.json'/); return json(200, { files: [...this.files].filter(([k]) => q.includes('set-aside') || !this.aside.has(k)).map(([k, t]) => ({ id: k, md5Checksum: sum(t), createdTime: `2026-01-01T00:00:${k.slice(-2)}Z`, size: String(Buffer.byteLength(t)) })) }); }
       const [file, revision] = (id ?? '').split('/revisions');
       if (revision !== undefined) { const all = this.past.get(file) ?? []; if (!revision) return json(200, { revisions: all.map(v => ({ id: v.id, modifiedTime: new Date(v.at).toISOString(), size: String(v.text.length), md5Checksum: sum(v.text) })) }); return route.fulfill({ headers: cors, body: all.find(v => v.id === revision.slice(1)).text }); }
-      if (r.method() === 'POST') { const parts = r.postData().split('\r\n\r\n'); assert.match(parts[1], /"name":"speakeasy-progress\.json".*"parents":\["appDataFolder"\]/); const k = `file${String(++this.n).padStart(2, '0')}`; this.put(k, parts[2].split('\r\n--')[0]); return json(200, { id: k }); }
+      if (r.method() === 'POST') { const parts = r.postData().split('\r\n\r\n'); assert.match(parts[1], /"name":"speakeasy-progress\.json".*"parents":\["appDataFolder"\]/); const k = `file${String(++this.n).padStart(2, '0')}`; this.put(k, parts[2].split('\r\n--')[0]); return json(200, { id: k, md5Checksum: sum(this.files.get(k)) }); }
       if (!this.files.has(id)) return json(404, {});
       if (r.method() === 'GET') return route.fulfill({ headers: cors, body: this.files.get(id) });
       if (r.method() === 'PATCH' && !u.pathname.startsWith('/upload')) { assert.deepEqual(JSON.parse(r.postData()), { name: 'speakeasy-progress-set-aside.json' }); this.aside.add(id); return json(200, { id }); }
-      if (r.method() === 'PATCH') { this.put(id, r.postData()); return json(200, { id }); }
+      if (r.method() === 'PATCH') { this.put(id, r.postData()); return json(200, { id, md5Checksum: sum(r.postData()) }); }
       if (r.method() === 'DELETE') { this.files.delete(id); this.past.delete(id); this.aside.delete(id); return route.fulfill({ status: 204, headers: cors }); }
       return json(400, {});
     });

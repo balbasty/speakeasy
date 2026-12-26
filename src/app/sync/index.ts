@@ -5,7 +5,7 @@ import { NewerVersionError, StateError, hasTopic, isBlank, type State } from '..
 import { PREFIX, deleteEverything, store } from '../lib/store.ts';
 import { readAccount, sameAccount, type Account } from './account.ts';
 import { TokenBox, beginSignIn, validClientId, type Reply, type Then } from './auth.ts';
-import { acceptErase, combine, lost, setRight, sharedText, topicText } from './copy.ts';
+import { acceptErase, combine, lost, markAhead, setRight, sharedText, topicText } from './copy.ts';
 import { Drive, DriveError, revoke, type Trouble } from './drive.ts';
 import { findEarlier, type Search, type Version } from './earlier.ts';
 import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Plan } from './engine.ts';
@@ -27,7 +27,7 @@ interface Config {
   account: Account | null; // for show, and to notice a different one. It stays on this device
   erase: (Consent & { leave: boolean }) | null; // a deletion that may reach Drive and the other devices, and has not yet. `leave`: sign out after that
 }
-export type Ask = { kind: 'account'; was: string | null; now: string | null } | { kind: 'erase'; here: boolean; mark: number; gone: State; last: number } | { kind: 'unseen'; files: string; gone: State | null; shut: number };
+export type Ask = { kind: 'account'; was: string | null; now: string | null } | { kind: 'erase'; here: boolean; mark: number; gone: State; last: number; upTo: number } | { kind: 'unseen'; files: string; gone: State | null; shut: number };
 export interface Status {
   connected: boolean; lastAt: number | null; busy: boolean; signedIn: boolean;
   erasing: boolean; // everything was deleted here, and Drive has not heard of it yet
@@ -61,6 +61,7 @@ function setConfig(c: Config | null) {
   try { if (c) localStorage.setItem(CONFIG_KEY, JSON.stringify(c)); else localStorage.removeItem(CONFIG_KEY); written = true; } catch { written = false; /* sync still works until the page closes */ }
   set({ connected: !!c, lastAt: c?.lastAt ?? null, erasing: !!c?.erase });
 }
+export const now = (): Status => status;
 export function useSync(): Status {
   const [, tick] = useState(status);
   useEffect(() => { const on = () => tick(status); on(); listeners.add(on); return () => { listeners.delete(on); }; }, []);
@@ -84,10 +85,10 @@ const TROUBLE: Record<Trouble, string> = {
 };
 function explain(e: unknown) {
   if (e instanceof OtherCopy) return set({ ask: { kind: 'account', was: config?.account?.email ?? null, now: who?.email ?? null } });
-  if (e instanceof EraseAhead) return set({ ask: { kind: 'erase', here: e.here, mark: e.mark, gone: e.gone, last: e.last } });
+  if (e instanceof EraseAhead) return set({ ask: { kind: 'erase', here: e.here, mark: e.mark, gone: e.gone, last: e.last, upTo: e.upTo } });
   if (e instanceof Unseen) return set({ ask: { kind: 'unseen', files: e.files, gone: e.gone, shut: e.shut } });
   if (e instanceof DatesAhead) return set({ problem: { text: 'Some of your progress has a date in the future, so nothing was changed. First check the date and time on this device. If they are wrong, correct them and sync again. If they are right, another device had the wrong date: tap “Correct the dates”. This keeps your progress.', repair: true } });
-  if (e instanceof CannotKeep) return set({ problem: { text: 'You changed your topic on two devices. The newer one would replace the other, and this browser has no room to keep both. Nothing was changed. Free some space, then try again.' } });
+  if (e instanceof CannotKeep) return set({ problem: { text: 'You changed your topic on two devices. The newer one would replace the other, and this device has no room to keep both. Nothing was changed. Delete older topics on the page “My topic”, or free some space on the device, then sync again.' } });
   if (e instanceof DriveError) return set({ problem: { text: config?.erase ? TROUBLE[e.kind].replace(SAFE, '') : TROUBLE[e.kind], startAgain: e.kind === 'large' } });
   if (e instanceof NewerVersionError) return set({ problem: { text: 'A newer version of the app saved your progress in Google Drive. Nothing was changed. Update the app on this device, then sync again.', newer: true } });
   if (e instanceof StateError) return set({ problem: { text: 'The app could not read the copy in Google Drive, so nothing was changed. Your progress is safe on this device.', startAgain: true } });
@@ -137,6 +138,17 @@ function readRejoin(): Plan['rejoin'] {
 }
 function endRejoin() { rejoin = null; try { localStorage.removeItem(REJOIN_KEY); } catch { /* it no longer matches anything */ } }
 
+/**
+ * The learner deleted everything here while the clock was ahead, and Drive has not heard of it. The deletion gets a possible date, and stays
+ * a deletion. What it was meant to cover is not certain any more, so the sync asks before it takes anything out of Drive.
+ */
+function redate() {
+  if (!config?.erase || config.erase.mark !== store.state.resetAt || !markAhead(store.state)) return;
+  const mark = Date.now();
+  store.update(s => ({ ...setRight(s), resetAt: mark }));
+  setConfig({ ...config, erase: { ...config.erase, mark, at: 0 } });
+}
+
 let paused = false; // whether the sync that ended in a question was a repair
 function syncJob(repair = false) {
   return job(async (d, signal) => {
@@ -146,6 +158,7 @@ function syncJob(repair = false) {
     if (right === false && !accepted) throw new OtherCopy();
     store.external(); // another tab may have moved on
     paused = repair;
+    if (repair) redate();
     const bare = isBlank(store.state) && !config?.lastAt, consent = () => (written ? readConfig() : config)?.erase ?? null; // from the disk: another tab may have been told
     const done = await syncOnce(d, {
       get: () => store.state, still: () => still(signal), consent, keep: keepTopics,
@@ -153,15 +166,16 @@ function syncJob(repair = false) {
     }, { repair, rejoin: readRejoin(), copies: config?.copies ?? [], expect: right || accepted ? [] : [...(config?.copies ?? []), ...lastCopies()], topic: config?.topic ?? null });
     still(signal);
     const asked = consent(), over = !!asked && asked.mark <= done.mark;
-    if (over && asked.leave) {
-      await dropAside(d); still(signal); // if this fails, the next sync does it
+    const nothing = isBlank(store.state), later = over && done.mark > asked.mark; // `later`: another device has deleted everything after this one
+    if (over && asked.leave && (nothing || !later)) { await dropAside(d); still(signal); } // if this fails, the next sync does it
+    if (over && asked.leave && nothing && !store.state.settings.examDate) {
       forgetAll([]); endRejoin();
       return set({ note: 'Your progress is deleted here and in Google Drive. Your other devices will ask you before they delete theirs. You are signed out on this device.' });
     }
     keepLabels([]); endRejoin();
     setConfig({ lastAt: Date.now(), copies: done.copies, topic: done.topic, account: who ?? (accepted ? null : config?.account ?? null), erase: over ? null : asked });
     synced = sharedText(store.state);
-    const nothing = isBlank(store.state);
+    if (over && asked.leave) return set({ note: later ? 'You deleted everything on this device. Since then, another device has saved newer progress in Google Drive, so that is now here too. You are still signed in.' : 'What you deleted is no longer in Google Drive. What you did after that is saved there, so you are still signed in.' });
     set({ note: done.first && !bare ? 'There was no copy in this Google account yet. This device has made the first one.' : null, came: bare ? { nothing, email: status.account?.email ?? null } : null });
   });
 }
@@ -185,14 +199,15 @@ export function otherAccount() { lapse(); set({ ask: null }); leaveForGoogle('sy
 /** Answers to “delete this progress?”. */
 export async function keepProgress() {
   if (status.ask?.kind !== 'erase') return;
-  keptHere(Math.max(Date.now(), status.ask.mark));
+  keptHere(Math.max(Date.now(), status.ask.upTo));
   await goOn(paused);
 }
 export async function eraseToo() {
   const { ask } = status;
   if (ask?.kind !== 'erase' || !config) return;
   if (ask.here) store.update(s => acceptErase(s, ask.mark));
-  else setConfig({ ...config, erase: { mark: ask.mark, at: Math.max(Date.now(), ask.last), all: true, leave: config.erase?.leave ?? false } });
+  // Only what the question was about: something may have come to Drive while it stood there.
+  else setConfig({ ...config, erase: { mark: ask.mark, at: ask.last, all: true, leave: config.erase?.leave ?? false } });
   await goOn(paused);
 }
 /** Writes dates that lie ahead anew, and keeps the progress. */
@@ -278,8 +293,12 @@ export function loaded() { if (config && !config.erase) keptHere(); }
 export const adds = ({ state }: Version, now: State): boolean => lost(state, now) || (hasTopic(state.topic) && ![now.topic, ...olderTopics()].some(t => topicText(t) === topicText(state.topic)));
 /** Combines an earlier version with what is here. An older topic goes to the older topics, because the one here is newer. Returns whether that worked. */
 export async function bringBack({ state }: Version): Promise<boolean> {
-  try { store.update(s => combine(s, setRight(state))); } catch { return false; }
-  if (store.refused || (hasTopic(state.topic) && topicText(state.topic) !== topicText(store.state.topic) && !keepTopics([state.topic]))) return false;
+  try {
+    const next = combine(store.state, setRight(state)), over = [store.state.topic, state.topic].filter(t => hasTopic(t) && topicText(t) !== topicText(next.topic));
+    if (over.length && !keepTopics(over)) return false;
+    store.update(s => combine(s, setRight(state)));
+  } catch { return false; }
+  if (store.refused) return false;
   keptHere();
   await goOn();
   return true;

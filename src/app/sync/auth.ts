@@ -57,8 +57,9 @@ export function takeReply(place: Place, clean: (path: string) => void, box: () =
   const hash = new URLSearchParams(inApp ? '' : place.hash.slice(1)), query = new URLSearchParams(place.search);
   const has = (p: URLSearchParams) => MARKS.some(m => p.has(m));
   if (!has(hash) && !has(query)) return null;
-  clean(place.pathname); // before anything that could fail
+  clean(place.pathname + (inApp ? place.hash : '')); // before anything that could fail
   const asked = isAsked(box), pending = takePending(box, now);
+  if (!asked && !has(hash)) return null; // `?state=` or `?code=`: Google answers behind the #, so this is somebody else's link and says nothing about a sign-in
   if (!pending) return asked ? { kind: 'failed', reason: 'mismatch' } : { kind: 'stray' };
   clean(place.pathname + pending.route);
   const one = (k: string) => { const all = hash.getAll(k); return all.length === 1 ? all[0]! : ''; };

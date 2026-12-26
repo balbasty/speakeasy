@@ -45,8 +45,9 @@ export const isAhead = (s: State, now = Date.now()): boolean => latest(s, ['crea
 /** Brings the dates back, once the person has checked the clock. A deletion with an impossible date counts as none: nobody can say what it was meant to cover. */
 export function setRight(s: State, now = Date.now()): State {
   if (!isAhead(s, now)) return s;
-  const back = (k: string, v: unknown) => (typeof v === 'number' && isTime(k) && v > now + DAY ? now : v); // whatever upToNow leaves
-  return parseState(JSON.parse(JSON.stringify({ ...upToNow(s, now), ...(markAhead(s, now) ? { resetAt: 0 } : {}) }, back)));
+  const back = (k: string, v: unknown) => (typeof v === 'number' && isTime(k) && v > now + DAY ? now : v);
+  // `upToNow` may drop what it cannot bring back, which is right for a file, but here everything is kept. Only the general practice needs it: what comes back later moves along.
+  return parseState(JSON.parse(JSON.stringify({ ...s, general: upToNow(s, now).general, ...(markAhead(s, now) ? { resetAt: 0 } : {}) }, back)));
 }
 export const markAhead = (s: State, now = Date.now()): boolean => s.resetAt > now + DAY;
 
