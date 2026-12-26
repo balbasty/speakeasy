@@ -30,6 +30,32 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
     await p.at('choose'); await row(page, 'GESE Grade 7').click(); await chosen(page, 'GESE Grade 7'); await page.getByText('1 practice.').waitFor(); await p.at('my-topic'); assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), 'Bees'); const s = await p.state(); assert.deepEqual(prep(s, 'gese-7'), was); assert.equal(prep(s, 'gese-5').topic.title, 'Boats');
     await p.at('practise'); await page.getByRole('link', { name: /Interactive/ }).first().waitFor(); await p.context.close();
   });
+  await step(`${size}: another exam from Practise and from Home, and back to where it was`, async () => {
+    const p = await open(device, NO_SOUND), { page } = p, change = page.getByRole('link', { name: 'Change the exam', exact: true }), at = to => page.waitForFunction(t => location.hash === `#/${t}`, to), back = name => page.getByRole('link', { name: `Back to ${name}`, exact: true }), marked = name => page.locator('.nav a[aria-current]').filter({ hasText: name }).waitFor(), asks = () => page.getByRole('heading', { name: WHICH }).waitFor();
+    const way = { home: 'Home', practise: 'Practise' }, long = () => page.evaluate(() => history.length);
+    for (const [r, name] of Object.entries(way)) {
+      const other = r === 'home' ? 'practise' : 'home'; await p.at(other); await p.at(r); await chosen(page, 'GESE Grade 7'); assert.equal(await change.count(), 1); const line = await page.locator('main p', { has: change }).innerText(); assert.match(line, /^Practise for GESE Grade 7, Trinity’s speaking and listening exam at level B2\. Change\s+the exam$/);
+      // To the other exam, and back to the first. The browser's Back then never leads into the choice again.
+      for (const to of ['GESE Grade 5', 'GESE Grade 7']) { await change.click(); await asks(); await back(name).waitFor(); await marked(name); if (to.endsWith('5')) await fits(page, `choose-from-${r}`, true); await row(page, to).click(); await at(r); await chosen(page, to); await marked(name); }
+      await page.goBack(); await at(other); await page.goForward(); await at(r);
+      // Out again without a choice: by the link at the top, and by the browser.
+      await change.click(); await asks(); await back(name).click(); await at(r); await change.click(); await asks(); await page.goBack(); await at(r); await chosen(page, 'GESE Grade 7'); await page.goForward(); await asks(); await back(name).waitFor(); await page.goBack(); await at(r);
+      // After a reload it goes to Home, like an address that was opened directly.
+      await change.click(); await asks(); await page.reload(); await asks(); await back('Home').waitFor(); await marked('Home'); const n = await long(); await row(page, 'GESE Grade 7').click(); await at('home'); assert.ok(await long() <= n);
+    }
+    { const q = await p.context.newPage(); await q.goto(`${new URL(page.url()).origin}/#/choose`); await q.getByRole('link', { name: 'Back to Home', exact: true }).waitFor(); await row(q, 'GESE Grade 5').click(); await chosen(q, 'GESE Grade 5'); assert.equal(new URL(q.url()).hash, '#/home'); await q.close(); }
+    // From other pages as before. Never on the page of an exercise, or in one.
+    await p.at('settings'); await page.getByRole('link', { name: 'Change exam' }).click(); await back('Home').waitFor();
+    for (const r of ['topic', 'mock', 'quiet', 'mix', 'sounds', 'sounds/i-ee', 'review']) { await p.at(`practise/${r}`); assert.equal(await page.locator('main a[href="#/choose"]').count(), 0, r); }
+    await p.at('practise/quiet'); await p.tap('Start'); await page.getByText(/^1 of \d+/).waitFor(); assert.equal(await page.locator('a[href="#/choose"]').count(), 0);
+    await p.at('practise'); if (await page.getByRole('button', { name: 'Leave the page' }).count()) await p.tap('Leave the page');
+    // Easy to hit, also on the smallest phone with the largest text.
+    await p.at('settings'); await p.tap('Larger'); if (phone) await page.setViewportSize({ width: 320, height: 568 });
+    for (const r of Object.keys(way)) { await p.at(r); await chosen(page, 'GESE Grade 5'); await fits(page, `${r}-change-larger`); const [w, h, clear] = await change.evaluate(e => { e.scrollIntoView({ block: 'center' }); const b = e.getBoundingClientRect(), hit = (x, y) => e.contains(document.elementFromPoint(x, y)); return [b.width, b.height, [.1, .5, .9].every(k => hit(b.x + b.width * k, b.y + 2) && hit(b.x + b.width * k, b.bottom - 2))]; }); assert.ok(w >= 44 && h >= 44 && clear, `${r}: ${w} x ${h}, ${clear}`); }
+    await p.context.close();
+    // Without an exam there is no name, and the question leads back too.
+    const e = await open({ ...device, exam: null }, NO_SOUND); await e.at('practise'); await e.page.getByRole('heading', { name: WHICH }).waitFor(); assert.equal(await e.page.getByText('Practise for GESE').count(), 0); await e.page.getByRole('link', { name: 'Choose your exam' }).click(); await e.page.getByRole('link', { name: 'Back to Practise', exact: true }).waitFor(); await row(e.page, 'GESE Grade 5').click(); await chosen(e.page, 'GESE Grade 5'); assert.equal(await e.page.evaluate(() => location.hash), '#/practise'); await e.context.close();
+  });
   await step(`${size}: a topic with five points, led by the examiner`, async () => {
     const p = await open({ ...device, exam: 'gese-5' }, NO_SOUND), { page, tap, says } = p, me = person(p, 2); await p.at('my-topic');
     assert.equal(await page.getByLabel(/^Point \d$/).count(), 5); assert.equal(await page.getByRole('button', { name: /Add a point|Remove point/ }).count(), 0); await page.getByText('You have zero of five.').or(page.getByText(/You have .* of five/)).first().waitFor();

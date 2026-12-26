@@ -21,6 +21,7 @@ export const replace = (path: string) => { history.replaceState(history.state, '
 export function noteHistory() {
   let last: string | null = null;
   const note = (e?: Event) => {
+    moved ||= !!e;
     const { from, at } = history.state ?? {}, fresh = from === undefined;
     here = typeof at === 'number' ? at : !e ? 0 : fresh ? here + 1 : here - 1; // an entry with a note but no place comes from an older version of the app
     if (fresh || typeof at !== 'number') history.replaceState({ from: fresh ? last : from, at: here }, '');
@@ -35,7 +36,9 @@ export function noteHistory() {
   note();
   addEventListener('hashchange', note); // the first to hear of it, before any page
 }
-let here = 0, guard: { at: number; wants: number | null; ask: () => void } | null = null;
+/** The page before this one, if the learner came from it since the app was opened. */
+export const cameFrom = (): string | null => (moved && typeof history.state?.from === 'string' ? parseHash(history.state.from).join('/') : null);
+let moved = false, here = 0, guard: { at: number; wants: number | null; ask: () => void } | null = null;
 /**
  * While `on`, whatever leads away inside the app (Back, a link, another address) leads straight back here and sets `asked`, so that the page can ask first.
  * The page stays as it is meanwhile. Whoever leads away once more while `asked` is set gets there. `parent` is the page above.

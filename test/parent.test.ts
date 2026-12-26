@@ -10,5 +10,7 @@ it('gives every page below a tab one parent, and the main pages none', () => {
   expect(above('practise/sentences/longer')).toEqual({ path: 'practise/sentences', name: 'Short sentences' });
   expect(above('practise/phrases/opinions')).toEqual({ path: 'practise/phrases', name: 'Useful phrases' });
   expect(above('exam')).toEqual({ path: 'home', name: 'Home' });
+  for (const from of [null, 'home', 'settings', 'practise/topic', 'nothing']) expect(parentOf(['choose'], from), String(from)).toEqual({ path: 'home', name: 'Home' });
+  expect(parentOf(['choose'], 'practise')).toEqual({ path: 'practise', name: 'Practise' }); expect(parentOf(['exam'], 'practise')).toEqual({ path: 'home', name: 'Home' });
   for (const p of ['privacy', 'credits', 'credits/e5']) expect(above(p), p).toEqual({ path: 'settings', name: 'Settings' });
 });

@@ -10,7 +10,7 @@ import { minutesOf, pointsOf, type Exam, type ExamId } from '../lib/types.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
 import { InstallCard } from '../ui/Install.tsx';
 import { ABOUT, Settlement } from './abouts.tsx';
-import { Ask } from './Choose.tsx';
+import { Ask, Now } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
 export function ExamDate({ exam }: { exam: ExamId }) {
@@ -23,7 +23,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
   const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, due = dueOf(known, s.general, Date.now()).length, general = s.general.length;
   return (
     <>
-      <Title sub={of ? <>Practise for <b>{of.name}</b>, {of.provider}’s {of.skills.toLowerCase()} exam at level {of.level}. <a href="#/choose">Change<span class="sr"> the exam</span></a></> : 'Practise for your English exam, and for every day.'}>Speakeasy</Title>
+      <Title sub={of ? <Now id={of.id} /> : 'Practise for your English exam, and for every day.'}>Speakeasy</Title>
       {preparing(s) === null ? <Ask /> : !exam || !next ? <NoExam /> : next === 'prepare'
         ? <section class="card next"><p class="who">Start here</p><h2>{hasTopic(prepOf(s, exam.id).topic) ? 'Finish your topic' : 'Choose your topic'}</h2><p>In the first part of the exam you talk about a topic of your own. {pointsOf(exam) ? `Pick one and write ${inLetters(pointsOf(exam))} short points about it.` : 'Pick one and write a few notes.'}</p><p class="row"><a class="btn main" href="#/my-topic">{hasTopic(prepOf(s, exam.id).topic) ? 'Go to my topic' : 'Choose my topic'}</a><a class="btn" href="#/practise">All exercises</a></p></section>
         : <section class="card next"><p class="who">Your next step</p><h2>{PHASE[next].name}</h2><p>{shortOf(exam, next)} Up to {minutesOf(exam, next)} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}

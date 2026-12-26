@@ -1,7 +1,9 @@
-import { EXAMS, LIST, byLevel, type Offered } from '../lib/exams.ts';
-import { up } from '../lib/router.ts';
+import { EXAMS, LIST, byLevel, offered, type Offered } from '../lib/exams.ts';
+import { parentOf } from '../lib/parent.ts';
+import { cameFrom, up } from '../lib/router.ts';
 import { chooseExam, preparing } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
+import type { ExamId } from '../lib/types.ts';
 import { Icon, Out, Title, date } from '../ui/bits.tsx';
 
 export const WHICH = 'Which exam are you preparing for?';
@@ -21,7 +23,13 @@ export function Chooser({ after, all = EXAMS }: { after: () => void; all?: reado
     <p class="soft">Levels go from A1, for beginners, to C2. GOV.UK has a list of the tests that it approves for visas, settlement and citizenship. This app cannot say which exam or level you need, so check on GOV.UK before you book.</p>
     <p><ListLink /></p></>;
 }
+export const Change = () => <a class="change" href="#/choose">Change<span class="sr"> the exam</span></a>;
+/** Which exam it is now, on Home and Practise. */
+export function Now({ id }: { id: ExamId }) {
+  const { name, provider, skills, level } = offered(id);
+  return <>Practise for <b>{name}</b>, {provider}’s {skills.toLowerCase()} exam at level {level}. <Change /></>;
+}
 /** On the first visit, in place of what belongs to an exam. */
 export const Ask = () => <section class="card choose"><h2>{WHICH}</h2><p>You can change this at any time, and nothing is lost. The general practice works without an exam.</p><Chooser after={() => scrollTo(0, 0)} /></section>;
 /** Another choice, on a page of its own. */
-export const ChoosePage = () => <><Title sub="What you did for each exam is kept, so you can change back at any time.">{WHICH}</Title><section class="card choose"><Chooser after={() => up('home')} /></section></>;
+export const ChoosePage = () => <><Title sub="What you did for each exam is kept, so you can change back at any time.">{WHICH}</Title><section class="card choose"><Chooser after={() => up(parentOf(['choose'], cameFrom())!.path)} /></section></>;
