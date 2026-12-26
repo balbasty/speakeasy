@@ -1,13 +1,12 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { trustedIn } from '../../check/sounds.ts';
 import { After } from '../check/After.tsx';
 import { isOn } from '../check/choice.ts';
 import { Offer } from '../check/Offer.tsx';
 import type { Held } from '../check/run.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import type { Take } from '../lib/recorder.ts';
-import { addResult } from '../lib/state.ts';
+import { addPractised, addResult } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -33,8 +32,8 @@ export function Rounds({ page, children }: { /** The name of the page, where eve
   return <>{round ? <Round key={round.n} page={page} title={round.title} items={round.items} playing={playing} more={round.make} can={round.checks ?? canHear} onAgain={items => begin(round, items)} onClose={() => { player.stop(); setRound(null); scrollTo(0, 0); }} /> : children(b => begin(b), playing)}</>;
 }
 
-/** `good`: null for what has no result, or not yet. `waits`: the learner has said it, and only the check can say more. */
-interface Result { item: Item; good: boolean | null; waits: boolean }
+/** `good`: null for what has no result, or not yet. `waits`: the learner has said it, and only the check can say more. `heard`: its recording was kept for the check. */
+interface Result { item: Item; good: boolean | null; waits: boolean; heard: boolean }
 
 /** Goes through some exercises, one by one. Each result is kept at once, so leaving early loses nothing. */
 function Round({ page, title, items, playing, more, can, onAgain, onClose }: { page: string; title: string; items: Item[]; playing: Playing; more: () => Item[]; can: (x: Item) => boolean; onAgain: (items: Item[]) => void; onClose: () => void }) {
@@ -44,11 +43,12 @@ function Round({ page, title, items, playing, more, can, onAgain, onClose }: { p
   const held = useRef<Held[]>([]), [checks] = useState(isOn);
   useEffect(() => { const hide = () => { if (document.hidden) held.current = []; }; document.addEventListener('visibilitychange', hide); return () => { document.removeEventListener('visibilitychange', hide); held.current = []; }; }, []);
   const done = (good: boolean | null, take: Take | null = null) => {
-    const heard = checks && can(item!), waits = heard && canCheck(item!); // the check decides after the round
+    const heard = checks && !!take && can(item!), waits = heard && canCheck(item!); // the check decides after the round. Without a recording, the learner does
     if (waits) good = null;
+    if (waits) store.update(s => addPractised(s, item!.id)); // at once, because the check may never end
     if (good !== null) store.update(s => addResult(s, item!.id, good));
-    if (take && heard && item!.kind === 'say') held.current.push({ id: item!.id, word: item!.word, clip: opening(item!)!, blob: take.blob, at: Date.now() });
-    setResults(r => [...r, { item: item!, good, waits }]);
+    if (heard && item!.kind === 'say') held.current.push({ id: item!.id, word: item!.word, clip: opening(item!)!, blob: take!.blob, at: Date.now() });
+    setResults(r => [...r, { item: item!, good, waits, heard }]);
     const next = items[n + 1];
     if (next) start(player, next); else player.stop();
     setN(n + 1);
@@ -62,17 +62,17 @@ function Round({ page, title, items, playing, more, can, onAgain, onClose }: { p
 
 function Summary({ page, title, results, held: all, playing: { player }, more, can, onAgain, onClose }: { page: string; title: string; results: Result[]; held: Held[]; playing: Playing; more: () => Item[]; can: (x: Item) => boolean; onAgain: (items: Item[]) => void; onClose: () => void }) {
   const did = results.filter(r => r.good !== null || r.waits), waiting = did.filter(r => r.waits), again = [...new Map(did.filter(r => r.good === false).map(r => [r.item.id, r.item])).values()], next = useMemo(more, []);
-  const [held, setHeld] = useState(all), [checked] = useState(all.length > 0), [count] = useState(() => all.filter(h => trustedIn(h.word)).length), [marked, mark] = useState<string[]>([]), checking = held.length > 0; // the check has the microphone and the player off
+  const [held, setHeld] = useState(all), [checked] = useState(all.length > 0), [lost] = useState(() => results.filter(r => r.heard).length > all.length), [marked, mark] = useState<string[]>([]), checking = held.length > 0; // the check has the microphone and the player off
   return (
     <Session title={title} back={page} onLeave={onClose} scrollKey="end" actions={<>{next.length > 0 && <button type="button" class="btn main" onClick={() => onAgain(next)}>Another round</button>}<BackButton main={!next.length} to={page} onClick={onClose} /></>}>
       <Title sub={did.length ? `You did ${plural(did.length, 'exercise')}.` : 'You did not practise anything this time.'}>End of the round</Title>
       {checked && <After held={held} player={player} back={again.map(x => x.id)} onOver={() => { all.length = 0; setHeld([]); }} onMarked={mark} onAgain={ids => onAgain(repeat(general, results.map(r => r.item).filter(x => ids.includes(x.id)), Math.random))} />}
-      {waiting.length > count && <p class="msg"><Icon name="info" size={20} /> <span>{count ? 'Words without a recording stay as they were.' : 'There is no recording to check, so these words stay as they were.'}</span></p>}
+      {lost && <p class="msg"><Icon name="info" size={20} /> <span>You left the page, so the recordings from before that are deleted. The app cannot check those words. They count as practised.</span></p>}
       {again.length > 0 ? <section class="card"><h2>These come back tomorrow</h2><ul class="again">{again.map(x => <li key={x.id}><span>{labelOf(x)}</span>
         {(x.kind === 'hear' ? x.pair : x.kind === 'text' ? [] : [null]).map(w => <Listen key={w} player={player} id={w && x.kind === 'hear' ? clip.word(x.voice, w) : opening(x)!} name={w ?? 'Listen'} disabled={checking} label={`Listen to ${w ?? labelOf(x)}`} />)}</li>)}</ul>
         <p class="row"><button type="button" class="btn" onClick={() => onAgain(repeat(general, again, Math.random))}>Practise these again now</button></p></section>
         : did.length > 0 && !waiting.length && !checked && <p class="msg"><Icon name="tick" size={20} /> <span>Nothing from this round comes back tomorrow.</span></p>}
-      {did.some(r => !r.waits && can(r.item)) && <Offer rough={!did.some(r => canCheck(r.item))} />}
+      {did.some(r => !r.waits && can(r.item)) && <Offer words={did.flatMap(r => (r.item.kind === 'say' ? [r.item.word] : []))} />}
       {!checking && <HardTopics did={results.map(r => r.item)} hard={again} marked={results.map(r => r.item).filter(x => marked.includes(x.id))} />}
     </Session>
   );

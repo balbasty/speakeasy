@@ -90,11 +90,11 @@ export function Speak({ item, check = 'off', playing: { player, sound, at }, fra
       </div>
       {gone && <p class="soft" role="status">You left the page, so your recording was deleted.</p>}
       {check === 'try' && take && <p class="soft"><Rough /> The app listens to this word after the round, but it is often wrong.</p>}
-      <p class="soft">{check === 'yes' ? (take ? 'The app checks this word after the round.' : 'Without a recording, the app cannot check this word.') : `${check === 'no' ? 'The app cannot check this one. ' : ''}You can go on, or see it again tomorrow.`}</p>
+      <p class="soft">{check === 'yes' && take ? 'The app checks this word after the round.' : `${check === 'no' ? 'The app cannot check this one. ' : check === 'yes' ? 'Without a recording, the app cannot check this word. ' : ''}You can go on, or see it again tomorrow.`}</p>
     </>}
     <p class="sr" role="status">{now === 'example' ? 'The example' : now === 'you' ? 'You' : ''}</p>
   </section>;
-  const actions = step === 'compare' ? <><button type="button" class="btn main" onClick={() => onDone(true, take)}>Next</button>{check !== 'yes' && <button type="button" class="btn" onClick={() => onDone(false, take)}>Bring it back tomorrow</button>}</>
+  const actions = step === 'compare' ? <><button type="button" class="btn main" onClick={() => onDone(true, take)}>Next</button>{!(check === 'yes' && take) && <button type="button" class="btn" onClick={() => onDone(false, take)}>Bring it back tomorrow</button>}</>
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <button type="button" class="btn main" onClick={finish}>{mic ? 'Stop' : 'I have said it'}</button>
     : <><button type="button" class="btn main" onClick={() => void start(true)}>Record</button><button type="button" class="btn quiet" onClick={() => void start(false)}>Without recording</button></>;

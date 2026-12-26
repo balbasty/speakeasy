@@ -13,7 +13,7 @@ const practice = (r: () => number, id: string, most = 3): Practice => ({ id, at:
 const memory = (r: () => number, id: string, most = 3): Memory => { const step = upTo(r, STEPS.length), times = 1 + upTo(r, 2); return { id, at: upTo(r, most), times, missed: upTo(r, times), step, due: step ? 1 + upTo(r, 3) : 0 }; };
 const some = <T>(r: () => number, ids: string[], make: (r: () => number, id: string) => T): T[] => ids.filter(() => r() < 0.6).sort(() => r() - 0.5).map(id => make(r, id));
 const attempt = (r: () => number, words: string[], most = 3): Tried => ({ word: one(r, words), at: upTo(r, most), margin: one(r, [-1.5, 0, 2]), clear: r() < 0.7 });
-const heard = (r: () => number, most = 3, size = 4): Tries => joinTries({ forgotAt: upTo(r, 1), lists: [['short-i', ['fish', 'milk']], ['h-start', ['house', 'help']]].filter(() => r() < 0.7).map(([id, words]) => ({ id: id as string, set: 1, tries: Array.from({ length: upTo(r, size) }, () => attempt(r, words as string[], most)) })) }, noTries());
+const heard = (r: () => number, most = 3, size = 4): Tries => joinTries({ forgotAt: upTo(r, 1), lists: [['long-ee', ['green', 'people']], ['h-start', ['house', 'help']]].filter(() => r() < 0.7).map(([id, words]) => ({ id: id as string, set: 1, tries: Array.from({ length: upTo(r, size) }, () => attempt(r, words as string[], most)) })) }, noTries());
 const random = (r: () => number): State => parseState({
   ...newState(upTo(r, 3)), updatedAt: upTo(r, 3), resetAt: upTo(r, 1), prefsAt: upTo(r, 1), practices: some(r, ['a', 'b', 'c', 'd'], practice), general: some(r, KINDS.map(k => `${k}/x`), memory), tries: heard(r),
   topic: { title: one(r, ['', 'Bees', 'Boats']), points: r() < 0.5 ? [] : ['hives'], at: upTo(r, 1) }, settings: { ...newState().settings, examDate: one(r, [null, '2027-05-01', '2027-06-01']) },
@@ -71,7 +71,7 @@ describe('progress that was saved here while the clock was wrong', () => {
 });
 
 describe('merging what the check heard', () => {
-  const NONE = noTries(), t = (at: number, more: Partial<Tried> = {}): Tried => ({ word: 'fish', at, margin: -1, clear: true, ...more }), of = (tries: Tried[], forgotAt = 0, set = 1): Tries => ({ forgotAt, lists: [{ id: 'short-i', set, tries }] });
+  const NONE = noTries(), t = (at: number, more: Partial<Tried> = {}): Tried => ({ word: 'green', at, margin: -1, clear: true, ...more }), of = (tries: Tried[], forgotAt = 0, set = 1): Tries => ({ forgotAt, lists: [{ id: 'long-ee', set, tries }] });
   it('gives the same in any order and any groups when the lists overflow and times are equal', () => {
     for (let seed = 1; seed <= 3000; seed++) {
       const r = dice(seed * 6007), [a, b, c] = [heard(r, 8, 40), heard(r, 8, 40), heard(r, 8, 40)], ab = joinTries(a, b);
@@ -80,7 +80,7 @@ describe('merging what the check heard', () => {
   });
   it('keeps the newest, and tries that differ in one value only', () => {
     const many = Array.from({ length: 30 }, (_, i) => t(i + 1)); expect(joinTries(of(many), NONE).lists[0]!.tries.map(x => x.at)).toEqual(many.slice(-MOST_TRIES).map(x => x.at));
-    expect(joinTries(of([t(5)]), of([t(5), t(5, { margin: 2 }), t(5, { clear: false }), t(5, { word: 'milk' })])).lists[0]!.tries).toHaveLength(4);
+    expect(joinTries(of([t(5)]), of([t(5), t(5, { margin: 2 }), t(5, { clear: false }), t(5, { word: 'people' })])).lists[0]!.tries).toHaveLength(4);
   });
   it('never mixes tries that were measured with other limits', () => { for (const set of [0, 2, 999]) { expect(joinTries(of([t(5)]), of([t(9)], 0, set)).lists[0]!.tries).toEqual([t(5)]); expect(joinTries(of([t(9)], 0, set), NONE).lists).toEqual([]); } });
   it('does not bring back what was forgotten, whichever copy forgot', () => {
@@ -89,6 +89,6 @@ describe('merging what the check heard', () => {
   });
   it('notes new tries down by sound, and lets those go that a wrong clock dated far ahead', () => {
     const full = of(Array.from({ length: MOST_TRIES }, (_, i) => t(END - i))), now = addTries(full, [t(NOW), t(NOW, { word: 'house' }), t(NOW, { word: 'nonsense' })], NOW + DAY);
-    expect(now.lists.map(l => [l.id, l.tries.length])).toEqual([['short-i', 1], ['h-start', 1]]);
+    expect(now.lists.map(l => [l.id, l.tries.length])).toEqual([['long-ee', 1], ['h-start', 1]]);
   });
 });

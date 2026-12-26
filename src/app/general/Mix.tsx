@@ -6,7 +6,7 @@ import { Spot } from '../ui/Scenes.tsx';
 import { general } from './content.ts';
 import { everythingRound, topicsRound, type Way } from './mix.ts';
 import { isOn, useChoice } from '../check/choice.ts';
-import { useFiles } from '../check/Offer.tsx';
+import { SwitchedOff, useFiles } from '../check/Offer.tsx';
 import { GENERAL, MIXED, type GeneralKind } from './names.ts';
 import { Rounds, type Begin } from './Round.tsx';
 
@@ -24,6 +24,7 @@ export function MixPage() {
   const [on, turn] = useState(speak), checks = useChoice().on && isOn();
   return <Rounds page={MIXED.name}>{begin => <Frame page="practise">
     <Title sub={MIXED.short} art={<Spot part="mix" />}>{MIXED.name}</Title>
+    <SwitchedOff />
     <section class="card"><h2>Ten exercises</h2>
       <div class="field"><p id="speak-now">Can you speak now?</p><div class="seg" role="group" aria-labelledby="speak-now">{([[true, 'Speaking'], [false, 'Listening only']] as const).map(([v, name]) => <button key={name} type="button" aria-pressed={on === v} onClick={() => { speak = v; turn(v); }}>{name}</button>)}</div></div>
       <p role="status">{on ? 'Tell close words apart, say words and sentences, and answer with a good phrase.' : 'Tell close words apart, write missing words, and understand somebody.'}</p>

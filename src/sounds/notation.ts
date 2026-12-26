@@ -34,11 +34,6 @@ const IN_PHRASE: Record<string, Apart> = {
   'tʃ ʃ': { right: ['tʃ', 't ʃ', 'tɕ', 'tʃʰ'], wrong: ['ʃ', 's'], neither: ['t', 'ts', 't s'] },
   't ': { right: ['t', 'd'], wrong: ['', ...EXTRA], neither: [] },
   'd ': { right: ['d', 't'], wrong: ['', ...EXTRA], neither: [] },
-  // The model writes “a” for most British people, both in “hat” and in “cup”, so an “a” is never a mistake in either.
-  'æ ʌ': { right: ['æ', 'a', 'aː'], wrong: ['ʌ', 'ɐ', 'ɑː', 'ɑ', 'ɔ', 'ɛ', 'e'], neither: [] },
-  'ʌ æ': { right: ['ʌ', 'ɐ', 'a', 'aː', 'ɑ', 'ɑː', 'ɔ'], wrong: ['æ', 'ɛ', 'uː', 'u', 'ʉ', 'y', 'yː'], neither: [] },
-  'əʊ ɔː': { right: ['oʊ', 'əʊ', 'ɐ ʊ', 'ə ʊ', 'ʌ ʊ', 'ɛ ʊ', 'əɨ', 'aʊ', 'ʌ', 'a', 'ə', 'ɛ'], wrong: [...AW, 'o'], neither: [] },
-  'dʒ ʒ': { right: ['dʒ', 'd ʒ', 'dʑ'], wrong: ['ʒ', 'ʃ', 'ʑ', 'tʃ', 'tɕ'], neither: [] },
   'ð z': { right: ['ð', 'θ'], wrong: ['z', 's', 'd', 't'], neither: ['v', 'f'] },
 };
 

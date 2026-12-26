@@ -25,14 +25,14 @@ export function CheckSounds() {
   const noted = lists.reduce((n, l) => n + l.tries.length, 0), doing = m?.progress() ?? null, error = doing && 'error' in doing ? doing.error : '';
   const saved = noted > 0 && <div class="more"><h3>What the check has noted</h3>
     <p>Numbers about {plural(noted, 'word')} that you said, no recordings. The check needs a few rounds before it can say anything about a sound. The numbers are part of a saved copy.</p>
-    {asked === 'forget' ? <><p>Delete these numbers? An older copy cannot bring them back.</p><p class="row"><button type="button" class="btn main" onClick={() => { store.update(forgetTries); ask(null); setNote({ text: 'The numbers have been deleted.' }); }}>Delete them</button><button type="button" class="btn" onClick={() => ask(null)}>Keep them</button></p></>
+    {asked === 'forget' ? <><p>Delete these numbers? An older copy cannot bring them back.</p><p class="row"><button type="button" class="btn main" onClick={() => { store.update(s => forgetTries(s)); ask(null); setNote({ text: 'The numbers have been deleted.' }); }}>Delete them</button><button type="button" class="btn" onClick={() => ask(null)}>Keep them</button></p></>
       : <p class="row"><button type="button" class="btn" onClick={() => ask('forget')}>Forget my sounds</button></p>}</div>;
   const frame = (body: preact.ComponentChildren) => <section class="card sounds"><h2>Check my sounds</h2>{body}{saved}<Message m={note} /></section>;
   if (!can) return frame(<p>This browser cannot check your sounds. Try a newer one.</p>);
   if (!m || missing === null || offered === undefined) return noted ? frame(null) : null;
   const here = missing === 0, size = inMB(missing);
   if (!here && !got && offered === false) return noted ? frame(<p>The check is not available at the moment.</p>) : null; // this version of the site came without the model
-  const about = <p>After a round of “Say the words”, a model on this device listens to what you said and shows which words are worth another go. So you do not have to judge yourself. It is sometimes wrong, and it never gives a score.</p>;
+  const about = <p>After a round of “Say the words”, a model on this device listens to what you said and shows which words are worth another go. So you do not have to judge yourself. The check misses many mistakes, and it is sometimes wrong about a word that it names. Trust your own ear too. It never gives a score.</p>;
   if (doing && 'bytes' in doing) return frame(<>{about}<p>Downloading: {inMB(doing.bytes)} of {inMB(m.SIZE)}. You can go on using the app, but keep it open.</p><progress value={doing.bytes} max={m.SIZE} aria-label="Downloading the model" /><p class="row"><button type="button" class="btn" onClick={m.stopGetting}>Stop</button></p></>);
   const get = () => { setNote(null); void m.get(); }, remove = () => { ask(null); void m.remove().then(() => setNote({ text: 'The files have been removed.' }), () => setNote({ bad: true, text: 'The files could not be removed. Clear this site’s data in your browser settings.' })); };
   return frame(<>

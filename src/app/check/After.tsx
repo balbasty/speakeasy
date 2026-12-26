@@ -6,13 +6,13 @@ import { store } from '../lib/store.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Icon } from '../ui/bits.tsx';
 import type { Held } from './run.ts';
-import { Rough } from './Rough.tsx';
-import { experimentalIn, trustedIn } from '../../check/sounds.ts';
+import { Rough, RoughNote } from './Rough.tsx';
+import { trustedIn } from '../../check/sounds.ts';
 import { nearerTo, remarkOn, verdictOf, type Verdict } from './say.ts';
 
 interface Word { held: Held; verdict: Verdict; near: string }
 type Now = { is: 'busy'; done: number } | { is: 'over'; text: string } | { is: 'done'; words: Word[]; remark: string | null };
-const STAY = 'These words stay as they were.';
+const STAY = 'Your words count as practised.';
 const OVER = {
   stopped: null, failed: `We could not check your words this time. ${STAY}`, gone: `The files for the check are no longer on this device. You can get them again in Settings. ${STAY}`,
   off: `Your browser closed this page twice during the check, so we have switched the check off. This device may not have enough memory for it. You can switch it on again in Settings. ${STAY}`,
@@ -33,7 +33,7 @@ export function After({ held, player, back, onOver, onMarked, onAgain }: { held:
       const o = await checkRound(held, skip.signal, done => setNow(n => (n.is === 'busy' ? { is: 'busy', done } : n)));
       if (skip.signal.aborted) return;
       if (o.is !== 'done') return setNow({ is: 'over', text: OVER[o.is] ?? OVER.failed });
-      const words = o.checked.map(c => ({ ...c, verdict: verdictOf(c.tried) })), sure = words.filter(w => trustedIn(w.held.word)); // the others leave no trace
+      const words = o.checked.map(c => ({ ...c, verdict: verdictOf(c.tried) })), sure = words.filter(w => trustedIn(w.held.word)); // for the experimental ones, only the learner's own answer counts
       store.update(s => addChecked(s, sure.map(w => ({ tried: w.tried, id: w.held.id, again: w.verdict === 'again' }))));
       onMarked(sure.flatMap(w => (w.verdict === 'again' ? [w.held.id] : [])));
       setNow({ is: 'done', remark: remarkOn(store.state.tries, sure.map(w => w.tried)), words: words.map(({ held: h, verdict, way }) => (verdict === 'again' ? { held: h, verdict, near: nearerTo(h.word, way) } : { held: { ...h, blob: new Blob() }, verdict, near: '' })) });
@@ -56,9 +56,9 @@ export function After({ held, player, back, onOver, onMarked, onAgain }: { held:
     {fine.length > 0 && <><h3>Nothing stood out</h3><p>{names(fine)}</p></>}
     {unclear.length > 0 && <><h3>We could not hear these well</h3><p>{names(unclear)}</p></>}
     {now.remark && <p class="msg"><Icon name="info" size={20} /> <span>{now.remark}</span></p>}
-    <p class="soft">The check is sometimes wrong. Trust your own ear too.</p>
+    <p class="soft">The check misses many mistakes, and it is sometimes wrong about a word that it names. Trust your own ear too.</p>
   </>)}
-  {rough.length > 0 && <section class="card after rough"><h2>Experimental</h2><p>The model often gets {new Set(rough.map(w => experimentalIn(w.held.word))).size > 1 ? 'these sounds' : 'this sound'} wrong. Trust your ear more than this.</p>
+  {rough.length > 0 && <section class="card after rough"><h2>Experimental</h2><p><RoughNote words={rough.map(w => w.held.word)} /></p>
     {odd.length > 0 && <ul class="again">{odd.map(({ held: h, near }) => <li key={h.id}><span><b>{h.word}</b> <Rough /><br />The model heard something nearer to {near}.</span>{play(h)}
       {later.includes(h.id) ? <p role="status">It comes back tomorrow.</p> : <button type="button" class="btn quiet" aria-label={`Bring ${h.word} back tomorrow`} onClick={() => { store.update(s => addResult(s, h.id, false)); setLater(x => [...x, h.id]); }}>Bring it back tomorrow</button>}</li>)}</ul>}
     {of(rough, 'fine').length > 0 && <><h3>Nothing stood out <Rough /></h3><p>{names(of(rough, 'fine'))}</p></>}
