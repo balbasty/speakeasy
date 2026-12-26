@@ -248,6 +248,39 @@ describe('two and three devices, at random', () => {
       now.mockRestore();
     }
   });
+  /** With deletions everywhere, both answers, and syncs that break off half way. `topic = null` is what index.ts does to its own note; test/sync-jobs.test.ts holds index.ts itself to it. */
+  const gone = async (seed: number) => {
+    const r = rng(seed), c = new Cloud(), all = Array.from({ length: 3 }, () => device()), made = new Set<string>(), over = new Set<string>(), edited = new Set<string>(), off = () => { throw new DriveError('offline'); }; let clock = 1.79e12;
+    const asks = new Map<Device, EraseAhead>(), rejoin = new Map<Device, Plan['rejoin']>(), things = (d: { s: State }, kept: Topic[] = []) => [...d.s.practices.map(p => p.id), ...[d.s.topic, ...kept].map(topicText)];
+    const now = vi.spyOn(Date, 'now').mockImplementation(() => (clock += 1 + r(3))), name = vi.spyOn(crypto, 'randomUUID').mockImplementation(() => `${String(++clock).padStart(8, '0').slice(-8)}-0000-4000-8000-000000000000`);
+    const sync = async (d: Device) => { try { await run(c, d, { rejoin: rejoin.get(d) ?? null }); rejoin.delete(d); } catch (e) { if (e instanceof EraseAhead) asks.set(d, e); else if (!(e instanceof DriveError)) throw e; } c.before = {}; };
+    const answer = (d: Device, keep: boolean) => {
+      const e = asks.get(d)!; asks.delete(d); d.topic = null;
+      // What somebody keeps must survive, whatever others have deleted before.
+      if (keep) { rejoin.set(d, { at: Math.max(clock, e.upTo), mark: d.s.resetAt }); d.consent = null; for (const x of things(d, d.kept)) over.delete(x); }
+      else if (e.here) { for (const x of things(d)) over.add(x); d.s = acceptErase(d.s, e.mark); }
+      else { for (const x of things({ s: e.gone })) over.add(x); d.consent = { mark: e.mark, at: e.last, all: true }; }
+    };
+    const missing = () => { const have = new Set([...all.flatMap(d => things(d, d.kept)), ...c.all.flatMap(t => things({ s: openCopy(t).state }))]); return [...made].filter(x => !over.has(x) && !edited.has(x) && !have.has(x)); };
+    try {
+      for (let step = 0; step < 100; step++) {
+        const d = all[r(3)]!, k = r(20);
+        if (asks.has(d) && r(3)) { answer(d, !r(2)); if (r(2)) await sync(d); }
+        else if (k < 5) { d.s = addPractice(d.s, practice(`s${step}`, clock)); made.add(`s${step}`); }
+        else if (k < 8) { edited.add(topicText(d.s.topic)); d.s = changeTopic(d.s, `Topic ${step}`, []); made.add(topicText(d.s.topic)); }
+        else if (k < 10) { for (const x of things(d, d.kept)) over.add(x); deleteAll(d, true); d.kept = []; d.topic = null; asks.delete(d); rejoin.delete(d); if (r(3)) { if (r(2)) c.before.remove = off; await sync(d); } }
+        else { const f = r(8); if (f === 0) c.before.write = off; else if (f === 1) c.before.remove = off; else if (f === 2) c.before.write = () => { c.before.list = off; }; await sync(d); }
+        const x = missing(); if (x.length) return x;
+      }
+      for (let i = 0; i < 6; i++) for (const d of all) { await sync(d); if (asks.has(d)) { answer(d, true); await sync(d); } const x = missing(); if (x.length) return x; }
+      for (const d of all) expect(sharedText(d.s), `seed ${seed}`).toBe(sharedText(all[0]!.s));
+      return [];
+    } finally { now.mockRestore(); name.mockRestore(); }
+  };
+  it('lose nothing that somebody kept after a deletion', async () => {
+    // The last three lose a topic if a device goes on counting it as seen after a deletion.
+    for (const seed of [...Array(120).keys(), 1037, 1134, 1391]) expect(await gone(2000 + seed), `seed ${2000 + seed}`).toEqual([]);
+  }, 20e3);
 });
 
 describe('deleting everything', () => {
@@ -275,6 +308,11 @@ describe('deleting everything', () => {
       if (side === 'here') { const e = await stops(EraseAhead, c, a); await run(c, a, { rejoin: { at: Math.max(Date.now(), e.mark), mark: a.s.resetAt } }); await run(c, a); expect(ids(a)).toEqual(['a', 'a2']); await run(c, b); expect(ids(b)).toEqual(['a', 'a2']); }
       else { const d = device(withPractice('d')), e = new Cloud(); await run(e, d); deleteAll(d, false); const q = await stops(EraseAhead, e, d); await run(e, d, { rejoin: { at: Math.max(Date.now(), q.mark), mark: d.s.resetAt } }); expect(ids(d)).toEqual(['d']); await run(e, d); expect(ids(d)).toEqual(['d']); }
     }
+  });
+  it('sets aside the topic of whoever keeps their progress, also if Drive counts it as replaced', async () => {
+    const c = new Cloud(), topic = { title: 'T', points: [], at: 1000 }, a = device({ ...withPractice('a'), topic }), b = device(); await run(c, a); await run(c, b);
+    b.s = changeTopic(b.s, 'Newer', []); await run(c, b); deleteAll(b, true); c.before.remove = () => { throw new DriveError('offline'); }; await expect(run(c, b)).rejects.toThrow(); expect(c.files.size).toBe(2); // the copy with the newer topic is still there
+    const e = await stops(EraseAhead, c, a); a.topic = null; await run(c, a, { rejoin: { at: Math.max(Date.now(), e.upTo), mark: a.s.resetAt } }); expect(a.s.topic.title).toBe('Newer'); expect(a.kept).toEqual([topic]);
   });
   it('an old deletion is not taken for a new one when histories first meet', async () => {
     for (const [mark, copyMark] of [[0, 100], [100, 0]] as const) {

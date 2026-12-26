@@ -23,7 +23,7 @@ export const CONFIG_KEY = `${PREFIX}sync`, LAST_KEY = `${PREFIX}last-copies`, RE
 interface Config {
   lastAt: number | null;
   copies: string[]; // which Drive copies this device has already synced with
-  topic: string | null; // the mark of the topic when it last synced
+  topic: string | null; // the mark of the topic when it last synced, as a sync may drop that one for a newer one from here. `null` after a deletion or a “keep”: if it is in Drive again, somebody has kept it
   account: Account | null; // for show, and to notice a different one. It stays on this device
   erase: (Consent & { leave: boolean }) | null; // a deletion that may reach Drive and the other devices, and has not yet. `leave`: sign out after that
 }
@@ -129,7 +129,7 @@ function keepLabels(x: string[]) { try { if (x.length) localStorage.setItem(LAST
 let rejoin: Plan['rejoin'] = null;
 export function keptHere(at = Date.now()) {
   rejoin = { at, mark: store.state.resetAt };
-  if (config?.erase) setConfig({ ...config, erase: null });
+  if (config) setConfig({ ...config, topic: null, erase: null });
   try { localStorage.setItem(REJOIN_KEY, JSON.stringify(rejoin)); } catch { /* until the page closes. After that, a sync asks */ }
 }
 function readRejoin(): Plan['rejoin'] {
@@ -205,9 +205,9 @@ export async function keepProgress() {
 export async function eraseToo() {
   const { ask } = status;
   if (ask?.kind !== 'erase' || !config) return;
-  if (ask.here) store.update(s => acceptErase(s, ask.mark));
+  if (ask.here) { store.update(s => acceptErase(s, ask.mark)); setConfig({ ...config, topic: null }); }
   // Only what the question was about: something may have come to Drive while it stood there.
-  else setConfig({ ...config, erase: { mark: ask.mark, at: ask.last, all: true, leave: config.erase?.leave ?? false } });
+  else setConfig({ ...config, topic: null, erase: { mark: ask.mark, at: ask.last, all: true, leave: config.erase?.leave ?? false } });
   await goOn(paused);
 }
 /** Writes dates that lie ahead anew, and keeps the progress. */
@@ -245,7 +245,7 @@ export async function eraseEverywhere(): Promise<void> {
   if (!config?.copies.length) return eraseHere(); // it has never synced, so there is nothing of it in Drive
   const rest = deleteEverything([CONFIG_KEY]); // the progress is gone when this returns, and what takes longer goes on
   endRejoin();
-  setConfig({ ...config, erase: { mark: store.state.resetAt, at: Date.now(), all: false, leave: true } });
+  setConfig({ ...config, topic: null, erase: { mark: store.state.resetAt, at: Date.now(), all: false, leave: true } });
   set({ ask: null, search: null });
   try { await rest; } finally { if (store.status === 'ok') await goOn(); }
 }

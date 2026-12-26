@@ -92,12 +92,12 @@ function heed(mine: State, lines: Line[], after: State, consent: Consent | null,
 const alive = (lines: Line[], known: Known, after: State) => lines.flatMap(l => l.files.filter(f => f.state.resetAt >= (known(l) ? after : l.state).resetAt));
 /**
  * Topics that give way to a newer one, although whoever wrote that one had not seen them. A copy in Drive says which topics it has held,
- * and this device knows the one it last synced.
+ * and this device knows the one it last synced. With `keeping`, the person has just chosen to keep what is here, so its topic is never dropped.
  */
-function passedOver(mine: State, files: Held[], after: State, last: string | null): Topic[] {
+function passedOver(mine: State, files: Held[], after: State, last: string | null, keeping: boolean): Topic[] {
   const all = [{ topic: mine.topic, topics: last ? [last] : [] }, ...files.map(f => ({ topic: f.state.topic, topics: f.topics }))], won = topicMark(after.topic);
   const seen = new Set([won, ...all.filter(h => topicMark(h.topic) === won).flatMap(h => h.topics)]), out = new Map<string, Topic>();
-  for (const { topic } of all) if (hasTopic(topic) && !seen.has(topicMark(topic)) && topicText(topic) !== topicText(after.topic)) out.set(topicText(topic), topic);
+  for (const { topic } of all) if (hasTopic(topic) && (!seen.has(topicMark(topic)) || (keeping && topic === mine.topic)) && topicText(topic) !== topicText(after.topic)) out.set(topicText(topic), topic);
   return [...out.values()];
 }
 
@@ -136,7 +136,7 @@ export async function syncOnce(drive: Drive, local: Local, plan: Plan): Promise<
       const mine = plan.repair ? setRight(now) : now, consent = local.consent(), { lines, known } = historyOf(mine, there, plan, consent), joined = joinCopies(mine, lines, known);
       heed(mine, lines, joined.state, consent, plan.copies);
       stay = alive(lines, known, joined.state);
-      const over = passedOver(mine, stay, joined.state, plan.topic);
+      const over = passedOver(mine, stay, joined.state, plan.topic, plan.rejoin?.mark === mine.resetAt);
       if (over.length && !local.keep(over)) throw new CannotKeep();
       ids = joined.ids; want = joined.state;
       return joined.state;
