@@ -11,6 +11,7 @@ import { applyLook, followDevice } from './lib/look.ts';
 import { useStore } from './lib/store.ts';
 import { PHASES, phasesOf, type Exam, type ExamId, type Phase } from './lib/types.ts';
 import { firstPlace } from './lib/update.ts';
+import { ChoosePage } from './screens/Choose.tsx';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
 import { Home } from './screens/Home.tsx';
@@ -26,11 +27,11 @@ import { Entrance } from './ui/Entrance.tsx';
 import { Frame } from './ui/Frame.tsx';
 import { Bar, Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
 
-/** The exam that is chosen, and its content. `id` is null for one that this version of the app does not have. */
+/** The exam that is chosen, and its content. `id` is null for none, and for one that this version of the app does not have: see NoExam. */
 interface Chosen { id: ExamId | null; exam: Exam | null }
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
-  home: { title: 'Home', view: of => <Home {...of} /> }, exam: { title: 'About the exam', view: of => <ExamPage {...of} /> }, practise: { title: 'Practise', view: of => <Practise {...of} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
-  progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
+  home: { title: 'Home', view: of => <Home {...of} /> }, exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
+  progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
 };
 const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
@@ -61,7 +62,7 @@ function useContent(id: ExamId | null, first: Chosen): Exam | null | undefined {
 
 /** `first` is the content of the exam that was chosen when the page was opened. */
 export function App({ first }: { first: Chosen }) {
-  const { settings: { palette, theme, text }, exam: chosen } = useStore(), id = inUse(chosen), now = useContent(id, first), [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
+  const state = useStore(), { palette, theme, text } = state.settings, id = inUse(state), now = useContent(id, first), [page = 'home', a = '', b = ''] = useRoute(), tabs = page === 'credits', key = tabs ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
   const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && a === 'mock' && !b) || tabs) ? PAGES[page]! : null;
   // A practice or a mock exam goes on with the exam that it was opened with, whatever a sync brings meanwhile. It also says which exam it belongs to.
   const opened = useRef<{ key: string; exam: Exam | null }>({ key: '', exam: null });

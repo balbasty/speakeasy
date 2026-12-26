@@ -4,21 +4,21 @@ import { practiceOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
-import { PHASE } from '../lib/phases.ts';
+import { PHASE, inLetters, shortOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { useGuard } from '../lib/router.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
-import type { Exam } from '../lib/types.ts';
+import { isLed, pointsOf, type Exam } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 import { MockReview } from './MockReview.tsx';
 import { MockTalk, useExam } from './MockTalk.tsx';
-import { Notes, useTopicPick } from './Practice.tsx';
+import { ASKED, useTopicPick } from './Practice.tsx';
 import { CUT, MIC, Problem, SILENT } from './Talk.tsx';
 
 export const MOCK = 'Full mock exam';
@@ -49,31 +49,32 @@ export function MockExam({ exam }: { exam: Exam }) {
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
   if (stage === 'check' && plan) return <Check player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} notes={<Notes of={topic.chosen} />} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
+  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} form={topic.chosen} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
-  const { mock } = exam;
+  const { mock } = exam, led = isLed(exam);
   return (
     <Frame page="practise">
       <Title sub={<>The whole exam in one go. It takes about {mock.minutes} minutes.</>} art={<Spot part="mock" />}>{MOCK}</Title>
       <section class="card"><h2>What will happen</h2>
-        <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {p.minutes} minutes.</b> {PHASE[p.phase].short}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
+        <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {p.minutes} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
         <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints and no written questions.</p>
         <p>The app picks {exam.interactive ? 'the situation and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : 'that you asked something'}. The real examiner needs no taps.</p></section>
+        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : 'that you asked something'}. {led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
       <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
+        {topic.few}
         <p><a class="onward" href="#/my-topic">{topic.own ? 'Change my topic' : 'Write my own topic'}</a></p>
         <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>
       <section class="card"><h2>What you need</h2><ul class="bullets">
         <li>A quiet place, and {mock.minutes} minutes without a break. A phone call stops the exam.</li>
-        <li>Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.</li>
+        <li>{led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
       <section class="card start"><h2>Next</h2><p>First we check the sound and the microphone.</p>
-        <p class="row"><button type="button" class="btn main" onClick={() => { setPlan(planOf(exam, id => uses(store.state, exam, id))); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
+        <p class="row"><button type="button" class="btn main" disabled={topic.none} onClick={() => { setPlan(planOf(exam, id => uses(store.state, exam, id), Math.random, topic.chosen.points)); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
     </Frame>
   );
 }

@@ -8,6 +8,13 @@ export const SIGNS: Partial<Record<ExamId, Record<string, { name: string; words:
   produce: { name: 'National and local produce and products', words: 'produce|product|cheese|wine|local food|french food|regional food' },
   memories: { name: 'Early memories', words: 'childhood|memor|when i was (?:a child|young|little)|my first school' },
   pollution: { name: 'Pollution and recycling', words: 'pollut|recycl|plastic|rubbish|litter' },
+}, 'gese-5': {
+  festivals: { name: 'Festivals', words: 'festival|carnival|christmas|easter(?![\\p{L}])|new year|eid|diwali|ramadan|halloween' },
+  transport: { name: 'Means of transport', words: 'transport|trains?(?![\\p{L}])|bus(?:es)?(?![\\p{L}])|planes?(?![\\p{L}])|airport|travelling by|underground|cars?(?![\\p{L}])|cycling to work' },
+  occasions: { name: 'Special occasions', words: 'birthday|wedding|anniversar|special occasion|party|parties|celebrat' },
+  entertainment: { name: 'Entertainment', words: 'entertainment|cinema|film|movie|tv(?![\\p{L}])|television|series|nightclub|theatre' },
+  songs: { name: 'Music', words: 'music|song|singer|singing|concert|band(?![\\p{L}])|guitar|piano' },
+  experiences: { name: 'Recent personal experiences', words: 'last (?:week|weekend|month)|yesterday|recent' },
 } };
 /** The name of the subject area a title seems to belong to, or null. It only looks at words, so it can be wrong. */
 export function areaOf(title: string, exam: ExamId): string | null {

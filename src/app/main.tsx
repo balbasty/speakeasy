@@ -11,7 +11,7 @@ import { store } from './lib/store.ts';
 import { startUpdates } from './lib/update.ts';
 import { resume } from './sync/index.ts';
 
-const id = inUse(store.state.exam);
+const id = inUse(store.state);
 startOffline(id); // first: it waits for the page's `load`, which may come before the exam
 // Not `await`: with one here, the build puts the saved state into a file that runs before ./boot.ts. The build checks that: see `firstOf` in vite.config.ts.
 void (id ? loadExam(id) : Promise.resolve(null)).then(exam => {

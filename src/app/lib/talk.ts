@@ -26,15 +26,19 @@ export function reply(task: Task, about: string | null, said: readonly string[],
 /** Where a conversation has got to. */
 export interface Course { areas: readonly Area[]; asked: readonly string[]; now: Question | null; left: readonly Line[]; back: Line | null }
 export const newCourse = (areas: readonly Area[]): Course => ({ areas, asked: [], now: null, left: [], back: null });
-/** `share` is how much of the time has gone, from 0 to 1. Each area gets an equal part of it. Null when there is nothing left to ask. */
-export function nextAsk(c: Course, share: number, random: Chance = Math.random): { course: Course; line: Line } | null {
-  if (c.left.length) return { course: { ...c, left: c.left.slice(1) }, line: c.left[0]! };
+/** `share` is how much of the time has gone, from 0 to 1. Each area gets an equal part of it. `lines` can begin with one that names a new subject. Null when there is nothing left to ask. */
+export function nextAsk(c: Course, share: number, random: Chance = Math.random): { course: Course; lines: Line[] } | null {
+  if (c.left.length) return { course: { ...c, left: c.left.slice(1) }, lines: [c.left[0]!] };
   const turn = Math.min(c.areas.length - 1, Math.floor(Math.max(0, share) * c.areas.length));
   const rest = (a: Area | undefined) => (a?.questions ?? []).filter(q => !c.asked.includes(q.id));
   const pool = [c.areas[turn], ...c.areas.filter((_, i) => i > turn), ...c.areas.filter((_, i) => i < turn)].map(rest).find(qs => qs.length);
   const q = pool && shuffled(pool, random)[0];
-  return q ? { course: { ...c, asked: [...c.asked, q.id], now: q, left: q.followUps, back: q.back }, line: q.ask } : null;
+  if (!q) return null;
+  const { intro } = subjectOf(c.areas, q)!, same = subjectOf(c.areas, c.now) === subjectOf(c.areas, q);
+  return { course: { ...c, asked: [...c.asked, q.id], now: q, left: q.followUps, back: q.back }, lines: intro && !same ? [intro, q.ask] : [q.ask] };
 }
+/** The subject that a question belongs to. */
+export const subjectOf = (areas: readonly Area[], q: Question | null): Area | undefined => areas.find(a => a.questions.some(x => x.id === q?.id));
 /** The learner asked the question back. The examiner answers once for each question. */
 export const askBack = (c: Course): { course: Course; line: Line } | null => (c.back ? { course: { ...c, back: null }, line: c.back } : null);
 /** What a practice of a conversation was about: its areas, then its questions. */

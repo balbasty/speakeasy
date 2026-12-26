@@ -2,11 +2,12 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
+import { NO_QUESTION, YOURS as ASKED, ledNotes } from '../lib/lead.ts';
 import { nextFor, spokenIn, type Mock } from '../lib/mock.ts';
 import { PHASE } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import { helpOf, type Exam, type Phase } from '../lib/types.ts';
+import { helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
 import { Icon, Out, Title, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -23,6 +24,8 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   const [at, setAt] = useState(0), [looks, setLooks] = useState<Record<number, Look>>({}), { parts } = m.plan;
   const look = (i: number): Look => looks[i] ?? { ticks: [], done: null }, reached = (i: number) => m.runs[i]!.finished || m.runs[i]!.turns.length > 0, spoke = (i: number) => spokenIn(m.runs[i]!) > 0;
   const time = (i: number) => { const r = m.runs[i]!, secs = spokenIn(r); return `${secs ? `You spoke for ${inWords(secs)}` : 'You did not speak'}. The part took ${inWords(r.used / 1000)}${secs && r.used ? `, so you had ${Math.min(100, Math.round(secs * 1e5 / r.used))}% of the time` : ''}.`; };
+  /** What the rules of this exam ask for in a part, beside what was done. */
+  const rules = (i: number): string[] => (!isLed(exam) || !m.runs[i]!.finished ? [] : parts[i - 1]!.phase === 'topic' ? (m.lead ? ledNotes(exam.topic, m.lead) : []) : m.runs[i]!.turns.some(t => t.who === 'examiner' && t.about === ASKED) ? [] : [NO_QUESTION]);
   const counted = (i: number) => (!m.runs[i]!.finished ? 'You ended here, so this part is not counted.' : saved[i] ? '' : 'This was too short to count.');
   const waiting = parts.findIndex((_, i) => reached(i + 1) && spoke(i + 1) && !look(i + 1).done) + 1, first = (i: number) => PHASE[parts[i - 1]!.phase].name;
 
@@ -30,7 +33,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   if (at) {
     const { phase } = parts[at - 1]!, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
     const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
-    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<Turns turns={m.runs[at]!.turns} />} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
+    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<><Turns turns={m.runs[at]!.turns} />{rules(at).length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{rules(at).map(n => <li key={n}>{n}</li>)}</ul></>}</>} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
       next={nextFor(exam.mock.parts[at - 1]!, helpOf(exam, phase).checklist, look(at).ticks).map(n => n.name)}
       onTicks={ticks => { set({ ticks, done: null }); keep(exam, saved[at], phase, ticks, []); }}
       onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(exam, saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}

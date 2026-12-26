@@ -25,6 +25,7 @@ export const fixture = (): Required<Exam> => ({
     phrases: phrases('interactive'), checklist: checklist('interactive'),
   },
   conversation: {
+    subjects: 2,
     areas: SYLLABUS['gese-7']!.areas.map(id => ({
       id, title: `Fake area ${id}`, words: times(10, i => ({ word: `fakeword${i}`, meaning: `fake meaning ${i}` })),
       questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: ['agree'], model: model(`${id} ${i}`) })),
@@ -37,4 +38,14 @@ export function short(): Exam {
   const { interactive: _, ...e } = fixture();
   return { ...e, id: 'fake-a2', level: 'A2', source: 'https://exams.example/guide', closing: e.closing.filter(l => l.id !== 'to-talk'), mock: { ...e.mock, minutes: 10, parts: e.mock.parts.filter(p => p.phase !== 'interactive') } };
 }
-export default fixture();
+/** One where the examiner leads the topic, with other areas and functions and without the interactive part, like GESE Grade 5. */
+export function led(): Exam {
+  const e = short(), { areas, functions } = SYLLABUS['gese-5']!;
+  return {
+    ...e, id: 'gese-5', name: 'Fake exam with a form', level: 'B1', source: 'https://www.trinitycollege.com/resource?id=5755',
+    topic: { ...e.topic, ideas: times(2, i => ({ title: `Fake form ${i}`, points: times(5, j => `fake point ${i}.${j}`) })), least: 4, openers: times(5, i => line(`point-${i}`)), interruptions: [...times(6, i => line(`more-${i}`)), line('ask-me')], invite: 'ask-me', answers: times(5, i => ({ about: `fake subject ${i}`, line: line(`answer-${i}`) })) },
+    conversation: { ...e.conversation, areas: e.conversation.areas.map((a, n) => { const id = areas[n]!; return { ...a, id, title: `Fake area ${id}`, intro: line(`${id}-intro`), questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: [functions[0]!], model: model(`${id} ${i}`) })) }; }) },
+  };
+}
+/** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led };

@@ -33,12 +33,17 @@ export interface Exam {
   id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan;
   topic: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
-    openers?: Line[]; // only where the examiner leads the topic: each picks one of the learner's points, as many as there are lines
-    answers?: { about: string; line: Line }[]; // and these reply to the question that the learner must ask
+    /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
+    openers?: Line[]; least?: number;
+    answers?: { about: string; line: Line }[]; invite?: string; // the replies to the question that the learner must ask, and the interruption that asks for one
   };
   interactive?: { tasks: Task[]; phrases: Phrase[]; checklist: string[] }; // only in an exam with this part
-  conversation: { areas: Area[]; phrases: Phrase[]; checklist: string[] };
+  conversation: { areas: Area[]; subjects: number; phrases: Phrase[]; checklist: string[] }; // `subjects`: how many of the areas one exam is about
 }
+/** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */
+export const isLed = (e: Exam): boolean => !!e.topic.openers;
+/** How many points a topic must have for this exam. 0: as many as the learner likes. */
+export const pointsOf = (e: Exam | null): number => e?.topic.openers?.length ?? 0;
 /** The parts of an exam, in its own order. */
 export const phasesOf = (e: Exam): Phase[] => e.mock.parts.map(p => p.phase);
 export const minutesOf = (e: Exam, phase: Phase): number => e.mock.parts.find(p => p.phase === phase)?.minutes ?? 0;

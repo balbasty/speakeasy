@@ -1,5 +1,5 @@
-import { keyOf, hasTopic, prepOf, type Practice, type State } from './state.ts';
-import { PHASES, helpOf, phasesOf, type Exam, type ExamId, type Phase } from './types.ts';
+import { keyOf, hasTopic, prepOf, type Practice, type State, type Topic } from './state.ts';
+import { PHASES, helpOf, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
 
 /** A practice of a part that the screens can show. */
 export type Shown = Practice & { phase: Phase };
@@ -8,10 +8,12 @@ export function doneIn(s: State, id: ExamId, exam: Exam | null): Shown[] {
   const parts = new Set<string>(exam ? phasesOf(exam) : PHASES);
   return prepOf(s, id).practices.filter((p): p is Shown => parts.has(p.phase));
 }
+/** Whether a topic is ready to be practised: for some exams it needs a certain number of points. */
+export const isPrepared = (t: Topic, exam: Exam) => hasTopic(t) && t.points.filter(p => p.trim()).length >= pointsOf(exam);
 /** The one thing to do next: a topic first, then a part not yet practised, then the one practised longest ago. */
 export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
   const done = doneIn(s, exam.id, exam);
-  if (!hasTopic(prepOf(s, exam.id).topic) && !done.length) return 'prepare';
+  if (!done.length && !isPrepared(prepOf(s, exam.id).topic, exam)) return 'prepare';
   const last = (p: Phase) => Math.max(0, ...done.filter(x => x.phase === p).map(x => x.at));
   return phasesOf(exam).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
 }

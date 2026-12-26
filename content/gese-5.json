@@ -230,6 +230,7 @@
         ]
       }
     ],
+    "least": 4,
     "openers": [
       {
         "id": "topic-point-1",
@@ -318,6 +319,7 @@
         "text": "Is there anything you'd like to ask me?"
       }
     ],
+    "invite": "topic-question",
     "answers": [
       {
         "about": "if the examiner has ever tried it",
@@ -433,6 +435,7 @@
     ]
   },
   "conversation": {
+    "subjects": 2,
     "areas": [
       {
         "id": "festivals",

@@ -10,10 +10,10 @@ import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
-import { DEFAULT, EXAMS } from './src/app/lib/exams.ts';
+import { EXAMS } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
-import { fixture } from './test/fixture/content.ts';
+import { FAKE } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the trial page only
@@ -110,7 +110,7 @@ function firstOf(bundle: Record<string, { type: string; fileName: string; module
 function offline(fake: boolean): Plugin {
   return {
     name: 'offline', apply: 'build',
-    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />\n    <link rel="modulepreload" href="./${fileOf(ctx.bundle ?? {}, fake ? '/test/fixture/content.ts' : `/content/${DEFAULT.id}.json`)}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
+    transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
@@ -119,7 +119,7 @@ function offline(fake: boolean): Plugin {
         for (const { id } of EXAMS) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
           if (fake) { // tests get a short tone for every line but these, to see what happens without
-            for (const l of linesOf(fixture())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+            for (const l of linesOf(FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
             for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
           } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
         }
@@ -143,7 +143,7 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: [credits(), site(), offline(fake)],
-    resolve: { alias: fake ? [{ find: /^#content\/.+$/, replacement: path('./test/fixture/content.ts') }] : [] /* the real ones: `imports` in package.json */ },
+    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
     define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     // The worker of the check gets a folder of its own, because it has a policy of its own.
     worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },

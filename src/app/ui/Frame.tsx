@@ -9,7 +9,7 @@ import { Icon, type IconName } from './bits.tsx';
 import { HEAD } from './Scenes.tsx';
 
 export const NAV: { path: string; name: string; icon: IconName; also?: string[] }[] = [
-  { path: 'home', name: 'Home', icon: 'home', also: ['exam'] }, { path: 'practise', name: 'Practise', icon: 'practise' }, { path: 'my-topic', name: 'My topic', icon: 'topic' },
+  { path: 'home', name: 'Home', icon: 'home', also: ['exam', 'choose'] }, { path: 'practise', name: 'Practise', icon: 'practise' }, { path: 'my-topic', name: 'My topic', icon: 'topic' },
   { path: 'progress', name: 'Progress', icon: 'progress' }, { path: 'settings', name: 'Settings', icon: 'settings', also: ['privacy', 'credits'] },
 ];
 const Mark = () => <svg class="mark" viewBox="-17 -72 34 38" aria-hidden="true"><path class="s-ink" d={HEAD} /><path class="gap" d="M-9.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0ZM2.500 -50a3.500 4 0 1 1 7 0 3.500 4 0 0 1 -7 0Z" /></svg>;

@@ -4,6 +4,7 @@ import type { Area, Exam, Model, Task } from '../lib/types.ts';
 /** In words, the functions that the guides list: see SYLLABUS. */
 export const DOES: Record<string, string> = {
   advice: 'giving advice', suggest: 'making suggestions', past: 'describing past habits', possible: 'saying what is possible or uncertain', elicit: 'asking for information and opinions', agree: 'agreeing and disagreeing',
+  future: 'talking about the future', prefer: 'saying what you prefer', recent: 'saying what you have done', reason: 'giving reasons', duration: 'saying how long things last', quantity: 'saying how much and how many',
 };
 /** The examples that a review shows after the checklist, one kind for each part. */
 const Answer = ({ m, children }: { m: Model; children?: ComponentChildren }) => <div class="model">{children}{m.text.split('\n\n').map((p, i) => <p key={i}>{p}</p>)}<h4>What makes it work</h4><ul class="bullets">{m.notes.map(n => <li key={n}>{n}</li>)}</ul></div>;

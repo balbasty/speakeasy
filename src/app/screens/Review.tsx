@@ -28,7 +28,7 @@ export const Checks = ({ list, ticks, disabled, onChange }: { list: string[]; ti
 export const Phrases = ({ of }: { of: Phrase[] }) => <section class="card"><h2>Useful phrases</h2><dl class="phrases">{of.map(p => <div key={p.text}><dt>{p.text}</dt><dd>{p.use}</dd></div>)}</dl></section>;
 
 /** After a practice: listen back, tick the checklist, and only then compare with a model answer. */
-export function Review({ exam, phase, title, turns, practice, model, onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; onAgain: () => void; onExit: () => void }) {
+export function Review({ exam, phase, title, turns, practice, model, notes = [], onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; notes?: string[]; onAgain: () => void; onExit: () => void }) {
   const { checklist, phrases } = helpOf(exam, phase), [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);
   const mine = turns.filter(t => t.who === 'you'), secs = mine.reduce((t, x) => t + x.secs, 0), recorded = mine.some(t => t.take);
   useEffect(() => { if (open) { next.current?.scrollIntoView({ block: 'start' }); next.current?.focus({ preventScroll: true }); } }, [open]);
@@ -42,6 +42,7 @@ export function Review({ exam, phase, title, turns, practice, model, onAgain, on
       <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>
         {recorded && <p class="soft">Your recordings are only on this page. They are deleted when you close it.</p>}
         <Turns turns={turns} />
+        {notes.length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{notes.map(n => <li key={n}>{n}</li>)}</ul></>}
       </section>
       <section class="card"><h2>2. Check yourself</h2><p>Tick what you did. Be honest: only you see this.</p>
         <Checks list={checklist} ticks={ticks} disabled={open} onChange={setTicks} />

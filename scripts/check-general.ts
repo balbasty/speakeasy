@@ -82,6 +82,8 @@ export function checkGeneral(data: unknown): string[] {
     list(o.items, `${p}.items`, 3, 20, (y, q) => {
       const c = obj(y, q, ['id', 'cue', 'task', 'ways']); cueId(c.id, q); text(c.cue, `${q}.cue`); text(c.task, `${q}.task`);
       const ways = list(c.ways, `${q}.ways`, 2, 3, (z, r) => { const w = obj(z, r, ['level', 'text']); if (w.level !== 'B1' && w.level !== 'B2') bad(r, 'level must be B1 or B2'); return text(w.text, r); });
+      const levels = (Array.isArray(c.ways) ? c.ways : []).map(w => String((w as Obj | null)?.level));
+      if (levels.join() !== levels.toSorted().join()) bad(`${q}.ways`, 'the easiest must come first');
       if (new Set(ways).size !== ways.length) bad(q, 'has the same phrase twice');
     });
   });

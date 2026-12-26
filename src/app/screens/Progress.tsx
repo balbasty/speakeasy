@@ -18,7 +18,7 @@ function Shares({ ps, phases }: { ps: Practice[]; phases: readonly Phase[] }) {
 const FEW = 10;
 export function Progress({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
   const s = useStore(), ps = id ? doneIn(s, id, exam) : [], phases = exam ? phasesOf(exam) : PHASES, [all, setAll] = useState(false), missed = exam ? oftenMissed(s, exam) : [];
-  if (!id) return <><Title>Progress</Title><NoExam exam={null} /><GeneralProgress /></>;
+  if (!id) return <><Title>Progress</Title><NoExam /><GeneralProgress /></>;
   if (!ps.length && s.general.some(m => known.has(m.id))) return <><Title sub="What you practised, and what still comes back. This is not a mark.">Progress</Title><GeneralProgress /><section class="card"><h2>Parts of the exam</h2><p>Not practised yet.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
   if (!ps.length) return <><Title>Progress</Title><section class="card"><p>Nothing here yet. After a practice, you will see what you did and how long you spoke.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
   return (

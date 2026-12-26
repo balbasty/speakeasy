@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { saveCopy } from '../lib/backup.ts';
+import { EXAMS } from '../lib/exams.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
 import { Dialog, Icon, Message, Out, date, plural } from '../ui/bits.tsx';
@@ -111,10 +112,12 @@ export function SyncNotice({ page }: { page: string }) {
 }
 
 /** On “My topic”: what a sync replaced with a newer topic from another device. Only for the exam of that page. */
+/** The exams that some topics are for, in words. One that this version of the app does not have has no name here. */
+const names = (ids: readonly string[]) => [...new Set(ids.map(id => EXAMS.find(e => e.id === id)?.name ?? 'an exam that needs a newer version of the app'))].join(' and ');
 export function OlderTopics({ exam }: { exam: string }) {
   const older = useOlderTopics(), all = older.filter(t => t.exam === exam), more = older.length - all.length, [bad, setBad] = useState(false);
   if (!older.length) return null;
-  const others = more > 0 && <p class="soft">{`This device also keeps ${plural(more, 'older topic', 'older topics')} for other exams.`}</p>;
+  const others = more > 0 && <p class="soft">{`This device also keeps ${plural(more, 'older topic', 'older topics')} for ${names(older.map(t => t.exam).filter(id => id !== exam))}.`} To see {more === 1 ? 'it' : 'them'}, <a href="#/choose">change the exam</a> for a moment.</p>;
   if (!all.length) return <section class="card older"><h2>Topics you replaced</h2>{others}</section>;
   return <section class="card older"><h2>Topics you replaced</h2><p>You changed your topic on two devices. The newer one is above. The older one stays on this device until you delete it.</p><Message m={bad ? { bad, text: 'That did not work. This device may be full. Your topics were not changed.' } : null} />
     {all.map(t => <div key={t.topic.at + t.topic.title}><h3>{t.topic.title || 'Without a title'}</h3><ul class="bullets">{t.topic.points.filter(p => p.trim()).map((p, i) => <li key={i}>{p}</li>)}</ul><div class="row"><button type="button" class="btn" onClick={() => setBad(!takeBack(t))}>Use this one</button><button type="button" class="btn quiet" onClick={() => dropTopic(t)}>Delete it</button></div></div>)}{others}</section>;

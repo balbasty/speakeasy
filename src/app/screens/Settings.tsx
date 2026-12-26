@@ -6,15 +6,17 @@ import { spoken } from '../lib/next.ts';
 import { CheckSounds } from '../check/Sounds.tsx';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
-import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, replaceWith, type Settings, type State } from '../lib/state.ts';
+import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, preparing, replaceWith, type Settings, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { built, useUpdates } from '../lib/update.ts';
 import { eraseEverywhere, eraseHere, loaded, useSync } from '../sync/index.ts';
 import { Sync } from '../sync/Sync.tsx';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
+import { offered } from '../lib/exams.ts';
 import type { ExamId } from '../lib/types.ts';
 import { InstallSection } from '../ui/Install.tsx';
 import { Sample } from '../ui/Scenes.tsx';
+import { WHICH, listed } from './Choose.tsx';
 import { ExamDate } from './Home.tsx';
 
 function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
@@ -36,7 +38,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
         <Pick label="Text size" value={text} options={[['normal', 'Normal'], ['large', 'Large'], ['larger', 'Larger']]} onChange={v => store.update(s => changeSettings(s, { text: v }))} />
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
-      {id && <section class="card"><h2>Exam date</h2><ExamDate exam={id} /></section>}
+      <YourExam id={id} />
       <CheckSounds synced={connected} />
       <Data />
       <Sync holds={holds} />
@@ -50,6 +52,12 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
   );
 }
 
+function YourExam({ id }: { id: ExamId | null }) {
+  const s = useStore(), of = id && offered(id);
+  return <section class="card"><h2>Your exam</h2>
+    {of ? <><p><b>{of.provider} {of.name}</b>, level {of.level}. {of.skills}, {of.minutes} minutes.</p><p class="soft">{listed(of)}. What you did for each exam is kept when you change.</p></> : <p>{preparing(s) === null ? WHICH : 'You chose an exam that this version of the app does not have.'}</p>}
+    <p class="row"><a class={of ? 'btn' : 'btn main'} href="#/choose">{of ? 'Change exam' : 'Choose your exam'}</a></p>{id && <ExamDate exam={id} />}</section>;
+}
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
 function OfflineSection({ exam }: { exam: ExamId | null }) {
   const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined;
