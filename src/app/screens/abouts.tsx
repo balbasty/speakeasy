@@ -33,14 +33,14 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
     },
     functions: ['Talk about the future, and say what you think will happen', 'Say what you prefer', 'Talk about things you have done, and what happened recently', 'Give reasons', 'Say how long things last', 'Say how much and how many'],
     grammar: ['Present perfect, with “for”, “since”, “ever”, “never” and “just”: “I’ve lived here for two years”', 'Reasons with “because”: “I like it because…”', '“Will” for the future: “I think it will rain”', 'Words for how much and how many: “a lot of”, “not very much”, “many”', '“I prefer…” and “I’d rather…”'],
-    marks: 'The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. Both parts count the same. You fail the exam only with D in both.', pages: '19 to 22',
+    marks: 'The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. Both parts count the same. You fail the exam with D in both parts, or if you come without a prepared topic.', pages: '19 to 22',
     settlement: 'trinity',
   },
 };
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
 const SETTLEMENT: Record<About['settlement'], ComponentChildren> = {
   trinity: <><p>Trinity says: <b>Grade 5</b>, level B1, is for applications to settle before 26 March 2027. <b>Grade 7</b>, level B2, is for applications from that day on.</p>
-    <p>The rules on GOV.UK ask for level B2 on most routes from 26 March 2027. Some routes are different.</p></>,
+    <p>The rules on GOV.UK ask for level B2 on most routes from 26 March 2027. Some routes are different. For citizenship, they ask for level B1 or higher.</p></>,
 };
 export const Settlement = ({ of }: { of: ExamId }) => { const about = ABOUT[of], e = offered(of); return about && (
   <section class="card"><h2>If you want to settle in the UK</h2>{SETTLEMENT[about.settlement]}

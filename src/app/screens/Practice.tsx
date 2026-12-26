@@ -79,6 +79,8 @@ export const Form = ({ of, now = null }: { of: { title: string; points: readonly
 /** The examiner's finger on the form. The examiner cannot say the learner's words, so the screen does. */
 export const Point = ({ lead }: { lead: Lead | null }) => { const now = lead && pointNow(lead); return lead && now !== null && <p class="point">The examiner points to number {now + 1}: <b>{lead.points[now]}</b></p>; };
 
+/** What to know before the topic, where the exam has that. */
+export const Advice = ({ exam }: { exam: Exam }) => (exam.topic.advice?.length ? <section class="card"><h2>Good to know</h2><ul class="bullets">{exam.topic.advice.map(x => <li key={x}>{x}</li>)}</ul></section> : null);
 export const TopicPractice = ({ exam }: { exam: Exam }) => (isLed(exam) ? <LedTopic exam={exam} /> : <OwnTopic exam={exam} />);
 /** The learner talks, and stops now and then for a question. */
 function OwnTopic({ exam }: { exam: Exam }) {
@@ -122,6 +124,7 @@ function LedTopic({ exam }: { exam: Exam }) {
         {pick.few}
         <p><a class="onward" href="#/my-topic">{pick.own ? 'Change my topic' : 'Write my own topic'}</a></p></section>
       {pick.chosen.points.length > 0 && <Form of={pick.chosen} />}
+      <Advice exam={exam} />
     </Setup>
   );
 }
@@ -148,16 +151,16 @@ export function InteractivePractice({ exam }: { exam: Exam }) {
 }
 
 export function ConversationPractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { areas } = exam.conversation, draw = () => leastUsed(areas, a => uses(s, exam, a.id), exam.conversation.subjects), some = inLetters(exam.conversation.subjects);
+  const s = useStore(), { areas, clarify = [] } = exam.conversation, draw = () => leastUsed(areas, a => uses(s, exam, a.id), exam.conversation.subjects), some = inLetters(exam.conversation.subjects);
   const [pick, setPick] = useState('any'), [any, setAny] = useState(draw), one = areas.find(a => a.id === pick), chosen: Area[] = one ? [one] : any;
   // The first question is drawn before the start, so that its sound is ready when the learner taps.
-  const [opening, setOpening] = useState(() => nextAsk(newCourse(any), 0)), course = useRef<Course>(newCourse(any));
+  const [opening, setOpening] = useState(() => nextAsk(newCourse(any, clarify), 0)), course = useRef<Course>(newCourse(any));
   const st = useStages(exam, 'conversation', () => aboutOf(chosen, course.current.asked));
-  const redraw = (from: Area[]) => setOpening(nextAsk(newCourse(from), 0));
-  const ready = (c: Course | undefined) => { if (c?.now) st.player.prepare([...(subjectOf(c.areas, c.now)?.intro ? [subjectOf(c.areas, c.now)!.intro!] : []), c.now.ask, ...c.now.followUps, c.now.back].map(l => l.id)); };
+  const redraw = (from: Area[]) => setOpening(nextAsk(newCourse(from, clarify), 0));
+  const ready = (c: Course | undefined) => { if (c?.now) st.player.prepare([...(subjectOf(c.areas, c.now)?.intro ? [subjectOf(c.areas, c.now)!.intro!] : []), c.now.ask, ...c.now.followUps, c.now.back, ...(c.unclear ? [c.unclear.line] : [])].map(l => l.id)); };
   useEffect(() => ready(opening?.course), [opening]);
   if (st.stage.is === 'talk') {
-    const ask = (h: Hand) => { const n = nextAsk(course.current, h.share()); if (!n) return h.finish(); course.current = n.course; ready(n.course); h.say(...n.lines.map(line => ({ line }))); };
+    const ask = (h: Hand) => { const n = nextAsk(course.current, h.share(), Math.random, h.secs()); if (!n) return h.finish(); course.current = n.course; ready(n.course); h.say(...n.lines.map(line => ({ line }))); };
     return <Talk title="Conversation" limit={minutesOf(exam, 'conversation') * 60_000} player={st.player} sound={st.sound} first={opening?.lines ?? []} record={st.stage.record} ready="Your turn: answer" onDone={st.done} onExit={st.exit}
       choose={{ title: 'What next?', body: () => (course.current.back ? <p>Did you ask the examiner a question too? Tap “I asked a question back” to hear an answer.</p> : null),
         actions: h => <><button type="button" class="btn main" onClick={() => ask(h)}>Next question</button>{course.current.back && <button type="button" class="btn" onClick={() => { const b = askBack(course.current); if (b) { course.current = b.course; h.say({ line: b.line, about: YOURS }); } }}>I asked a question back</button>}<Finish onClick={h.finish} /></> }} />;

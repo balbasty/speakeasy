@@ -7,6 +7,7 @@ import { pointsOf, type Exam, type ExamId } from '../lib/types.ts';
 import { OlderTopics } from '../sync/Sync.tsx';
 import { Icon, Title } from '../ui/bits.tsx';
 import { NoExam } from './NoExam.tsx';
+import { Advice } from './Practice.tsx';
 
 export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam /><OlderTopics exam={null} /></>);
 function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
@@ -30,6 +31,7 @@ function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
         <p class="soft">Saved as you type. {form ? 'In the real exam you bring a form with these points, and the examiner sees it.' : 'The examiner sees your notes in the real exam.'}</p>
         {hasTopic(topic) && exam && filled >= Math.min(form, 1) && <p class="row"><a class="btn main" href="#/practise/topic">Practise my topic</a></p>}
       </section>
+      {exam && <Advice exam={exam} />}
       <OlderTopics exam={id} />
       {exam && <section class="card"><h2>Ideas</h2><p>These show how short your {form ? 'points' : 'notes'} can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
     </>

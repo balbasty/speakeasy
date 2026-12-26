@@ -1,19 +1,19 @@
 # Every word that the examiner and the model answers of GESE Grade 5 use, each judged to be B1 or easier, or a name.
 # npm run validate stops at a word that is not here. Before you add one, ask whether a B1 learner knows it. If not, change the sentence.
-a about across actor adult adults afraid after afternoon afterwards again ago agree all almost alone already also always am amazing an and angry
+a about across actor adult adults afraid after afternoon afterwards again ago agree all alley almost alone already also always am amazing an and angry
 animals another any anyone anything app april are area aren't arms around arrive arrived artists as asia ask asked asleep at ate audience august aunt
 away back bad bags bake baking band basketball be beach beautiful because become bed bedroom been before begin beginning being best better big bike
 bikes birds birthday birthday's biscuits bit black body book books bored boring both bought bowling box boxes bread breakfast bright broke brother
 build building buildings built bus buses busy but butter buy by cafés cake call calls came can can't candles car card cards carnival carried cars
 cassette cassettes cds celebrate centre change changed changing cheap cheese chess child children choice choose chose chosen cinema cinemas cities
-city city's class clean cleaning climbing close closed clothes club coat coffee cold colleague colour coloured colours come comedies comedy comes
-comfortable competitions complained completely concerts conversation conversations cook cooking costume costumes couldn't country countryside course
-cousin cousin's cousins cried crowd cycle cycled dance danced dancers dances dark dates day days december decided depends did didn't different
+city city's class clean cleaning climbing close closed clothes club clubs coach coat coffee cold colleague colour coloured colours come comedies comedy comes
+comfortable competitions complained completely concerts conversation conversations cook cooking costume costumes could couldn't country countryside course
+cousin cousin's cousins cried crowd cycle cycled dance danced dancers dances dancing dark dates day days december decided depends did didn't difference different
 difficult dinner disappear disappears discovered do does doesn't dog dog's doing don't done down drank drink drive driving dry dumplings during each
 early easier easy eat eaten eighties eighty electric eleven else emails end ending english enjoy enjoyed enough entertainment especially even evening
-evenings ever every everybody everyone everything everywhere exam example expensive explained face fair families family far farm farms fast faster
+evenings ever every everybody everyone everything everywhere exactly exam example expensive explain explained face fair families family far farm farms fast faster
 father favourite february feel feet fell felt festival festivals few fewer fifteen fifty film films find fine fingers finish finished fireworks first
-five flat flat's flatmate flower flying food for forget forgot forgotten forty forward found four france free friday fridays fridge friend friend's
+five flat flat's flatmate flower flying food for forget forgot forgotten form forty forward found four france free friday fridays fridge friend friend's
 friends from front full fun funniest funny future games garden gave get getting give given gives giving glad go goes going good goodbye got
 grandmother green grew group guests guitar habit habits had hair half hall hands happened happens happy hardest has hasn't hate hats have haven't
 having he he's headphones hear heard hello help helped helping her here his holds home hope horrible hour hours house houses how huge hundred hundreds
@@ -21,17 +21,17 @@ hurt husband's i i'd i'll i'm i've iceland in instrument interested interesting 
 joins jokes journey journeys june just keep keeping kept kilometres kind kitchen kite knew know lake laptop last lasted lasts late lately laugh
 laughed laughs learn learning learnt leave left less lesson lessons let's lie life light lights like liked line lines listen listened listening little
 live lived local london long longer longest look looked looking looks lost lot lots loud louder love loved lovely loves lucky lyon made make makes
-mali man many march market married match matches may maybe me meal meet message met metres middle million millions mind mine minutes mirror miss
+mali man many march market married match matches may maybe me meal mean meet message met metres middle million millions mind mine minutes mirror miss
 missed modern moment month months more morning most mother mountains move moved much mum music music's musicians my names near nearly need neighbour
 neighbour's neighbours nervous never new next nice nicer niece night nights nine nineteen no nobody noise noisy normal north not november now o'clock
-occasion occasions of office often ok old older on once one ones only opened or order organise organised organising other our out outside own paint
+occasion occasions of off office often ok old older on once one ones only opened or order organise organised organising other our out outside own paint
 painting parents paris park parking part parties party paths patient people person phone photography photos pictures pity place places plant play
 played player playing plays please podcasts point pool popular portugal practise practised prefer preferred prefers prepare preparing present presents
-probably problem problems programmes public put pyjamas question queues quicker quiet quieter quite radio rain rains ran rather read real really
-recently record records red remember repaired restaurant restaurants river room round row sad safe said salsa same sand sandwiches sat saturday
+probably problem problems programmes proper public put pyjamas question queues quicker quiet quieter quite radio rain rains ran rather read real really
+recently record records red remember repaired restaurant restaurants right river room round row sad safe said salsa same sand sandwiches sat saturday
 saturdays saves saw say says school scotland screen screens sea seats second secret see seen sell send sent sentence september seventy sew shaking
-share shared she she'd she'll shop shops short show shown shows simple since sing singer single sings sister sister's sit sitting six sixties sixty
-sleep slow slower small snow so sofa sofas soft sold some somebody someone something sometimes son's song songs soon sorry sound sounded sounds soup
+share shared she she'd she'll shop shops short should show shown shows simple since sing singer single sings sister sister's sit sitting six sixties sixty
+sleep slow slower small snow so sofa sofas soft sold some somebody someone something sometimes son son's song songs soon sorry sound sounded sounds soup
 space speak special speech spend sports spring stage stars start started starts station stay stayed stays steps still stone stop stopped stops stories
 street student students study subject subjects such summer sunday sundays sure surprise swam swim swimming table take taken takes talk talked talking
 taught taxi tea teacher team technology teenager teenagers television tell tells ten terrible than thank that that's the theatre their them themselves
@@ -41,4 +41,4 @@ tried try tuesday turned twelve twenty twice two type uncle understand universit
 visited visitors voice wait waited waiting wales walk walked walking walks walls want wanted warm was wasn't watch watched watches watching water
 waves way we we'll we're we've wear wears weather wedding weddings week weekend weekends weeks welcome well went were weren't what what's when where
 which white who whole why will win windows winter with without woman won won't wonderful word words wore work worked working works worried worse would
-write wrong wrote year years yellow yes yet you you'd you'll you're you've young your zealand
+write wrong wrote year years yellow yes yet you you'd you'll you're you've young younger your zealand

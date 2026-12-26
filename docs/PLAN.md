@@ -47,30 +47,34 @@ Content: `content/gese-5.json`. Checked on 26 December 2026. Sources, by letter:
 - **A** [Exam guide, "Specifications from January 2026"](https://www.trinitycollege.com/resource?id=5755), the same file as for Grade 7: pages 19 to 22 and
   25 to 26, with the general pages 5 to 9.
 - **B** [Guide for Teachers, Elementary stage](https://www.trinitycollege.com/resource?id=5649) (2019), pages 2 to 6 and 17 to 26.
-- **C** [Guide for candidates, Grade 5](https://www.trinitycollege.com/resource?id=6476) (2020), pages 4 to 7.
+- **C** [Guide for candidates, Grade 5](https://www.trinitycollege.com/resource?id=6476) (2020), pages 3 to 8.
 - **D** [Conversion tables](https://www.trinitycollege.com/resource?id=3744) and [performance descriptors](https://www.trinitycollege.com/resource?id=9721).
 - **E** Trinity's pages for visas: [B1 test](https://www.trinitycollege.com/qualifications/SELT/B1-GESE-grade-5),
   [preparing](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1),
-  [on the day](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/what-happens-on-the-day-B1). The form:
+  [on the day](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/what-happens-on-the-day-B1),
+  [results](https://www.trinitycollege.com/qualifications/SELT/prepare-test-GESE-B1/results-certificates-B1). The form:
   [empty](https://www.trinitycollege.com/resource/?id=3609), [example](https://www.trinitycollege.com/resource/?id=7249).
 
-Total 10 minutes, one examiner (A). Two parts only: there is **no interactive part** (A, B, E). The greeting and the goodbye are not marked (B).
+Total 10 minutes, one examiner. That includes coming in, leaving and the examiner's report (A, page 6). The level is B1.1, the lower half of B1 (A).
+Two parts only: there is **no interactive part** (A, B, E). The greeting and the goodbye are not marked (B).
 
 | Phase | Time | What happens |
 |---|---|---|
 | Topic | up to 5 min | The examiner leads. The candidate brings a **topic form with five points**, each a short sentence or phrase. The examiner picks points **in any order**, asks questions, and goes on until **at least four** are done. The candidate must ask **at least one question** about the topic. (A) |
-| Conversation | up to 5 min | The examiner picks **two of the six subject areas**, about 2 to 2½ minutes each (B), and names each one. The candidate must ask **at least one question** about them. (A) |
+| Conversation | up to 5 min | The examiner picks **two of the six subject areas** (A), names each one, and gives it about 2 to 2½ minutes (B). The candidate must ask **at least one question** about them. (A) |
 
-**The form (A):** Trinity's own or a home-made one. Someone else may write it, because writing is not marked, but the ideas must be the candidate's. No points such
-as "Introduction". No script: reciting lowers the mark. Without a form, the topic part does not take place, and without a prepared topic the whole exam is failed (also C).
+**The form (A):** Trinity's own or a home-made one, handed to the examiner when the exam is face to face. Someone else may write it, because writing is not marked,
+but the ideas must be the candidate's. No points such as "Introduction". No script: reciting lowers the mark. Without a form, the topic part does not take place, and without a prepared topic the whole exam is failed (also C).
 The topic must not come from the subject areas below. Another Trinity lesson advises against "my family", "my best friend" and "my pet"
-([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A).
+([source](https://www.trinitycollege.com/resource?id=9607)). Pictures and other suitable objects may be brought (A), but
+see below for the test for visas.
 
 **Subject areas (A):** festivals; means of transport; special occasions, such as birthday celebrations; entertainment, such as cinema, television and clubs; music;
 recent personal experiences.
 
 **Functions (A):** talking about the future (informing and predicting); expressing preferences; talking about events in the indefinite and recent past; giving
 reasons; stating how long events last; quantifying. Those of the grades below count too, such as past events, plans, comparisons, likes and dislikes.
+Language above the grade earns nothing extra (B, page 4), so someone whose English is better must still show these functions (C, page 3).
 
 **Grammar (A):** present perfect, also with for, since, ever, never and just; clauses with because; will for informing and predicting; adjectives and adverbials of
 quantity (a lot of, not very much, many); I prefer, I'd rather.
@@ -78,15 +82,17 @@ quantity (a lot of, not very much, many); I prefer, I'd rather.
 **Vocabulary (A):** words for the topic and for the subject areas; expressions of past and future time (two days ago, in the future); phrases for the functions.
 **Pronunciation (A):** the words of the topic and the subjects; weak forms together with contractions (I've been to...); no sound of reciting.
 
-**Marking (A, D):** each phase gets A, B, C (pass) or D (fail), and counts equally, on the same four things as in Grade 7. **Only two Ds fail**, so one D
-with an A, B or C is still a pass. AA and AB are a distinction; AC, BB and BC a merit; AD, BD, CC and CD a pass.
+**Marking (A, D):** each phase gets A, B, C (pass) or D (fail), and counts equally, on the same four things as in Grade 7. **Two Ds fail**, so one D
+with an A, B or C is still a pass. The other way to fail is to come without a prepared topic. AA and AB are a distinction; AC, BB and BC a merit; AD, BD, CC and CD a pass.
+Trinity may change how the marks are added up (E, results), so the app must not promise it.
 
 **In the test for visas:** the same exam and the same rules. What differs (E, and page 4, 52 and 53 of A):
 
 - It must be taken at an approved centre in the UK. The examiner is on a screen, by video call. The ordinary exam can also be face to face, or online at home.
-- The completed form is brought to the centre, with an ID. Bags, phones and other personal items stay outside the exam room.
-- Results come by email by 9 a.m. the next day. The ordinary exam says within two days.
-- The one month of waiting before a new attempt is a rule of the ordinary exam only. The guide says that the rules for visas are different.
+- The completed form is brought to the centre, with the original ID. Someone who registered with an eVisa has it checked online. Bags, phones and other personal items stay outside the exam room.
+- A **provisional** result comes by email by 9 a.m. the next day. The final one takes four to seven days, and only then can it be used for an application (E, results).
+  The ordinary exam says within two days, also provisional.
+- The guide gives one month of waiting before a new attempt, and then says that the rules for visas are different. It does not say what they are.
 
 **What it is accepted for:**
 
@@ -97,15 +103,25 @@ with an A, B or C is still a pass. AA and AB are a distinction; AC, BB and BC a 
   [Hong Kong BN(O)](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hong-kong-british-national-overseas) (HK 60.1) and
   [HM Armed Forces](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-hm-armed-forces) (AF 29.1). Trinity adds domestic workers in a private household.
 - **Citizenship:** [B1 or higher](https://www.gov.uk/government/publications/form-an-guidance/form-an-guidance-accessible) (guide to form AN, updated 14 December 2026). It names no change in 2027.
+  Someone who used a B1 test for settlement needs no new one.
+- **Two years:** a test counts for an application for two years (KoLL, and the guide to form AN).
 - **The list:** "GESE Grade 5, B1, pass" is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt).
   GESE Grade 7 is **not** on it, and no other B2 test of speaking and listening only. That is the file linked there on 26 December 2026, last changed in September 2025.
   Trinity offers Grade 7 for B2 all the same. Look again before the app says that it is accepted.
 - These rules change. The app should send people to GOV.UK for their own case, and not decide which test they need.
 
-**Not verified:** how the examiner sees the form in a video call; whether pictures or objects may be taken into the exam room of a visa centre; whether a retake there has a
+**Not verified:** how the examiner sees the form in a video call; whether pictures or objects may be taken into the exam room of a visa centre (personal items may not, so nobody should count on it); whether a retake there has a
 waiting time; whether examiners remind a candidate who has not asked a question; how strictly that question counts in the mark (it is a requirement, but no
 document gives a penalty); what happens with a form of fewer than five points. Trinity's help desk site could not be opened from here. No sample video was watched.
+The examiner's questions are about what is in a point: for a favourite city, how many times the candidate has been there ([source](https://www.trinitycollege.com/resource?id=9613)).
 One conflict: the page on preparing says that a candidate without a form cannot take the test, while the page "on the day" names only the ID.
+
+**So the app must:**
+
+- show `advice` before the topic.
+- keep “Is there anything you'd like to ask me?” (`topic-question`) for a learner who has asked nothing near the end of the topic, and even then not every time. Without it, the
+  part ends and the review says that the question was missing. The conversation has no such line, and the review says the same there.
+- use a line of `clarify` at most once in a conversation, not in every one, and only after an answer of some length. The learner explains, and then the normal follow-ups go on.
 
 **What differs from Grade 7:**
 
@@ -335,6 +351,7 @@ interface Exam {
     ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each (always 5 if the examiner leads), never a subject area
     interruptions: Line[];                                // suit any topic
     openers?: Line[]; least?: number; invite?: string;    // the examiner leads: one line for each point, in this order; how many to talk about; the id of the interruption that makes room for a question
+    advice?: string[];                                    // read before the topic: what the examiner asks, the learner's question, no pictures
     answers?: { about: string; line: Line }[];            // replies to the question that the learner must ask; `about` as in a task
     model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
   };
@@ -351,6 +368,7 @@ interface Exam {
   };
   conversation: {
     subjects: number;                                     // how many areas the examiner picks
+    clarify?: Line[];                                     // the examiner did not understand; suits any answer of a sentence or more
     areas: {
       intro?: Line;                                       // names the subject: "Let's talk about music."
       id: string; title: string; words: { word: string; meaning: string }[];  // 10-12, plain meanings

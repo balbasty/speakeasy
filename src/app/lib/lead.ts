@@ -13,19 +13,20 @@ export interface Lead {
   at: number; // the place in `order` of the point that is talked about, -1 before the first
   more: number; // how many questions came after that point was picked
   asked: boolean; // the learner has asked something
-  invited: boolean; // or was invited to
+  hint: boolean; // whether this examiner will ask for a question. Not every one does, and then nobody says that it is missing until afterwards
+  invited: boolean; // that has been done
   unsure?: boolean; // the time was up before the app could ask whether there was a question in the last turn
 }
 /** How many questions there are about a point before the next one, if there is time. */
 const MORE = 2;
-/** From this share of the time on, the examiner no longer waits for the learner's question. */
-const LATE = 0.75;
+/** From this share of the time on, the examiner asks for the learner's question, in this share of all topics. */
+const LATE = 0.75, HINTS = 0.5;
 export const YOURS = 'your question';
 
 /** Null where the learner leads, or without any point to ask about. */
 export function newLead(topic: Topic, points: readonly string[], random: Chance = Math.random): Lead | null {
   const own = points.map(p => p.trim()).filter(Boolean).slice(0, topic.openers?.length ?? 0);
-  return own.length ? { points: own, order: shuffled(own.map((_, i) => i), random), at: -1, more: 0, asked: false, invited: false } : null;
+  return own.length ? { points: own, order: shuffled(own.map((_, i) => i), random), at: -1, more: 0, asked: false, hint: random() < HINTS, invited: false } : null;
 }
 /** Which point is talked about, by its place on the form. */
 export const pointNow = (l: Lead): number | null => l.order[l.at] ?? null;
@@ -36,7 +37,7 @@ export const covered = (l: Lead): number => l.at + 1;
 export function nextLead(topic: Topic, l: Lead, share: number, said: readonly string[], random: Chance = Math.random): { lead: Lead; line: Line; about?: string } {
   const { openers = [], interruptions, invite, least = 1 } = topic, last = l.order.length - 1, due = Math.min(last, Math.floor(Math.max(0, share) * l.order.length));
   const ask = interruptions.find(x => x.id === invite), enough = covered(l) >= Math.min(least, l.order.length);
-  if (ask && !l.asked && !l.invited && enough && (share >= LATE || (l.at === last && l.more >= MORE))) return { lead: { ...l, invited: true }, line: ask };
+  if (ask && l.hint && !l.asked && !l.invited && enough && share >= LATE) return { lead: { ...l, invited: true }, line: ask };
   if (l.at < last && (l.at < 0 || due > l.at || l.more >= MORE)) { const at = l.at + 1; return { lead: { ...l, at, more: 0 }, line: openers[at]!, about: `“${l.points[l.order[at]!]}”` }; }
   return { lead: { ...l, more: l.more + 1 }, line: freshLine(interruptions.filter(x => x !== ask), said, random)! };
 }

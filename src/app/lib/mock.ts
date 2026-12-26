@@ -2,7 +2,7 @@ import type { Turn } from '../screens/Talk.tsx';
 import { GRACE, elapsed, newClock, pause, run, type Clock } from './clock.ts';
 import { YOURS, answerTo, invites, newLead, nextLead, type Lead } from './lead.ts';
 import { PHASE } from './phases.ts';
-import { askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Chance, type Course } from './talk.ts';
+import { answerSecs, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Chance, type Course } from './talk.ts';
 import type { Area, Exam, Line, MockPlan, Phase, Task } from './types.ts';
 
 /**
@@ -10,7 +10,7 @@ import type { Area, Exam, Line, MockPlan, Phase, Task } from './types.ts';
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
 export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic']; lead: Lead | null; task: Task | null; areas: Area[] } // `lead`: only where the examiner leads the topic
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic']; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[] } // `lead`: only where the examiner leads the topic
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
 export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[] } // what each of them is about
 export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'stopped' | 'over';
@@ -47,12 +47,12 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
   return {
     start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic, lead: newLead(exam.topic, points, random),
     parts: mock.parts.map(p => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null })),
-    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation.areas, a => uses(a.id), exam.conversation.subjects, random),
+    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation.areas, a => uses(a.id), exam.conversation.subjects, random), clarify: exam.conversation.clarify ?? [],
   };
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.phase === 'topic' ? [...(p.lead ? p.topic.openers ?? [] : []), ...p.topic.interruptions, ...(p.lead ? p.topic.answers ?? [] : []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]))]), ...p.end,
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.phase === 'topic' ? [...(p.lead ? p.topic.openers ?? [] : []), ...p.topic.interruptions, ...(p.lead ? p.topic.answers ?? [] : []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
 ].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
@@ -67,8 +67,8 @@ function say(m: Mock, says: Speech, now: number): Mock {
   return { ...m, step: 'examiner', says, since: now, blocked: false, words: false, asking: false, from: pause(m.clock, now), runs: change(m, r => ({ ...r, turns: [...r.turns, ...turns] })) };
 }
 /** From a tap, so that the browser lets the examiner speak. */
-export function begin(plan: Plan, now: number): Mock {
-  const m: Mock = { plan, at: 0, runs: [newRun(), ...plan.parts.map(newRun)], step: 'examiner', clock: newClock(), from: newClock(), says: { lines: [], opening: 0 }, since: now, blocked: false, words: false, course: newCourse(plan.areas), lead: plan.lead, asking: false, seen: now, before: 'ready', held: null, stops: [], early: false };
+export function begin(plan: Plan, now: number, random: Chance = Math.random): Mock {
+  const m: Mock = { plan, at: 0, runs: [newRun(), ...plan.parts.map(newRun)], step: 'examiner', clock: newClock(), from: newClock(), says: { lines: [], opening: 0 }, since: now, blocked: false, words: false, course: newCourse(plan.areas, plan.clarify, random), lead: plan.lead, asking: false, seen: now, before: 'ready', held: null, stops: [], early: false };
   return say(m, { lines: plan.start, opening: plan.start.length }, now);
 }
 /** The next part begins by itself, with the examiner's words. After the last one come the goodbyes. */
@@ -134,7 +134,7 @@ export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
   if (back) return say({ ...m, course: back.course }, { lines: [back.line], opening: 0, about: [YOURS] }, now);
   // Every subject gets its share of the time, so the rest of a question is dropped when the next subject is due.
   const { areas } = m.course, share = 1 - left(m, now) / p.limit, where = (c: Course) => areas.indexOf(subjectOf(areas, c.now)!);
-  const due = Math.min(areas.length - 1, Math.floor(share * areas.length)), n = nextAsk(due > where(m.course) ? { ...m.course, left: [] } : m.course, share, random);
+  const due = Math.min(areas.length - 1, Math.floor(share * areas.length)), n = due > where(m.course) ? nextAsk({ ...m.course, left: [] }, share, random) : nextAsk(m.course, share, random, answerSecs(m.runs[m.at]!.turns));
   if (!n) return next(m, now, random);
   const lines = p.between && where(n.course) !== where(m.course) ? [p.between, ...n.lines] : n.lines;
   return say({ ...m, course: n.course }, { lines, opening: 0 }, now);

@@ -4,6 +4,7 @@ import { MicError, type MicProblem } from '../../recorder.ts';
 import { GRACE, elapsed, inWords, minutes, newClock, notice, pause, run } from '../lib/clock.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
+import { answerSecs } from '../lib/talk.ts';
 import type { Line } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon } from '../ui/bits.tsx';
@@ -15,7 +16,7 @@ export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you
 type Step = 'ready' | 'opening' | 'speaking' | 'choose' | 'over';
 /** What the part of the exam can do from outside: make the examiner speak, or end the practice. */
 export interface Said { line: Line; about?: string }
-export interface Hand { say: (...what: Said[]) => void; share: () => number; said: () => string[]; finish: () => void; carryOn: () => void }
+export interface Hand { say: (...what: Said[]) => void; share: () => number; said: () => string[]; secs: () => number; finish: () => void; carryOn: () => void }
 
 export const MIC: Record<MicProblem, string> = {
   denied: 'The microphone is blocked. You can allow it for this page in your browser settings.',
@@ -100,7 +101,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
   function finish() { player.stop(); stop.current?.abort(); onDone(all.current); }
   const hand: Hand = {
     say: (...what) => { setShown(false); for (const { line, about } of what) add({ who: 'examiner', line, ...(about && { about }) }); setLines(what.map(w => w.line)); setStep('ready'); void player.play(...what.map(w => w.line.id)); },
-    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), finish, carryOn: () => void start(),
+    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), secs: () => answerSecs(all.current), finish, carryOn: () => void start(),
   };
   const spoke = turns.some(t => t.who === 'you'), words = shown || sound === 'missing', late = left <= 0;
 

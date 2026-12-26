@@ -7,8 +7,8 @@ import { fixture, led } from './fixture/content.ts';
 const { topic } = JSON.parse(readFileSync(new URL('../content/gese-5.json', import.meta.url), 'utf8')) as Exam, FIVE = ['one', 'two', 'three', 'four', 'five'];
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 /** Plays a topic with answers of a certain length, for as long as the exam lasts. `asks`: after which turn the learner asks something. */
-function play(secs: (turn: number) => number, { points = FIVE, seed = 1, asks = -1, limit = 300 } = {}) {
-  const r = chance(seed), said: string[] = [], about: (string | undefined)[] = []; let lead = newLead(topic, points, r)!, t = secs(0), turn = 0;
+function play(secs: (turn: number) => number, { points = FIVE, seed = 1, asks = -1, limit = 300, hint = true } = {}) {
+  const r = chance(seed), said: string[] = [], about: (string | undefined)[] = []; let lead = { ...newLead(topic, points, r)!, hint }, t = secs(0), turn = 0;
   while (t < limit && turn < 60) {
     if (turn === asks || invites(topic, { id: said.at(-1) ?? '', text: '' })) { const a = answerTo(topic, topic.answers![0]!.about, said, r)!; said.push(a.id); lead = { ...lead, asked: true }; }
     const n = nextLead(topic, lead, t / limit, said, r); lead = n.lead; said.push(n.line.id); about.push(n.about); t += 4 + secs(++turn);
@@ -35,7 +35,11 @@ describe('a topic that the examiner leads', () => {
       expect(play(() => secs, { seed, asks: 2 }).said).not.toContain(topic.invite);
     }
   });
-  it('says nothing twice before everything has been said', () => { const { said } = play(() => 5), more = said.filter(id => topic.interruptions.some(l => l.id === id)); expect(more.length).toBeGreaterThan(topic.interruptions.length); expect(new Set(more.slice(0, topic.interruptions.length)).size).toBe(topic.interruptions.length); });
+  it('leaves the invitation out in about half of all topics, and then says afterwards that the question was missing', () => {
+    const hints = Array.from({ length: 200 }, (_, i) => { const r = chance(i * 7919); for (let k = 0; k < 5; k++) r(); return newLead(topic, FIVE, r)!.hint; }).filter(Boolean).length; expect(hints).toBeGreaterThan(60); expect(hints).toBeLessThan(140);
+    for (let seed = 0; seed < 20; seed++) { const { said, lead } = play(() => 15, { seed, hint: false }); expect(said).not.toContain(topic.invite); expect(ledNotes(topic, lead)[1]).toMatch(/did not ask/); expect(play(() => 3, { seed }).said.slice(0, 30)).not.toContain(topic.invite); } // and never early, however short the answers are
+  });
+  it('says nothing twice before everything has been said', () => { const { said } = play(() => 5), all = topic.interruptions.filter(l => l.id !== topic.invite), more = said.filter(id => all.some(l => l.id === id)); expect(more.length).toBeGreaterThan(all.length); expect(new Set(more.slice(0, all.length)).size).toBe(all.length); });
   it('works with fewer points, and never says that there were more', () => {
     for (const n of [1, 2, 3, 4]) { const { lead, about } = play(() => 20, { points: [...FIVE.slice(0, n), ' ', ''] }); expect(covered(lead)).toBe(n); expect(about.filter(Boolean)).toHaveLength(n); expect(ledNotes(topic, lead)[0]).toContain(`${n} of your ${n} points`); }
     expect(newLead(topic, ['', ' '])).toBe(null); expect(newLead(fixture().topic, FIVE)).toBe(null); expect(newLead(topic, [...FIVE, 'six'])!.points).toEqual(FIVE);
@@ -47,7 +51,7 @@ describe('a topic that the examiner leads', () => {
     const a = topic.answers![1]!; expect(answerTo(topic, a.about, [])).toEqual(a.line); const again = answerTo(topic, a.about, [a.line.id])!; expect(again.id).not.toBe(a.line.id); expect(topic.answers!.map(x => x.line.id)).toContain(again.id); expect(answerTo(topic, 'nonsense', [])).not.toBe(null); expect(answerTo(fixture().topic, 'x', [])).toBe(null);
   });
   it('is looked back at with the rules of the exam', () => {
-    const l: Lead = { points: FIVE, order: [0, 1, 2, 3, 4], at: 2, more: 0, asked: false, invited: false }; expect(ledNotes(topic, l)).toEqual(['The examiner asked about 3 of your 5 points. In the real exam it is at least 4. Shorter answers leave time for more points.', 'You did not ask the examiner a question. In this exam, you must ask at least one in each part.']);
+    const l: Lead = { points: FIVE, order: [0, 1, 2, 3, 4], at: 2, more: 0, asked: false, hint: true, invited: false }; expect(ledNotes(topic, l)).toEqual(['The examiner asked about 3 of your 5 points. In the real exam it is at least 4. Shorter answers leave time for more points.', 'You did not ask the examiner a question. In this exam, you must ask at least one in each part.']);
     expect(ledNotes(topic, { ...l, at: 3, asked: true })).toEqual(['The examiner asked about 4 of your 5 points.', 'You asked the examiner a question.']); expect(ledNotes(topic, { ...l, at: 3, unsure: true })).toHaveLength(1); expect(led().topic.least).toBe(4);
   });
 });

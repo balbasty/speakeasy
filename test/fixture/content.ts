@@ -43,8 +43,8 @@ export function led(): Exam {
   const e = short(), { areas, functions } = SYLLABUS['gese-5']!;
   return {
     ...e, id: 'gese-5', name: 'Fake exam with a form', level: 'B1', source: 'https://www.trinitycollege.com/resource?id=5755',
-    topic: { ...e.topic, ideas: times(2, i => ({ title: `Fake form ${i}`, points: times(5, j => `fake point ${i}.${j}`) })), least: 4, openers: times(5, i => line(`point-${i}`)), interruptions: [...times(6, i => line(`more-${i}`)), line('ask-me')], invite: 'ask-me', answers: times(5, i => ({ about: `fake subject ${i}`, line: line(`answer-${i}`) })) },
-    conversation: { ...e.conversation, areas: e.conversation.areas.map((a, n) => { const id = areas[n]!; return { ...a, id, title: `Fake area ${id}`, intro: line(`${id}-intro`), questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: [functions[0]!], model: model(`${id} ${i}`) })) }; }) },
+    topic: { ...e.topic, ideas: times(2, i => ({ title: `Fake form ${i}`, points: times(5, j => `fake point ${i}.${j}`) })), least: 4, advice: ['Fake advice'], openers: times(5, i => line(`point-${i}`)), interruptions: [...times(6, i => line(`more-${i}`)), line('ask-me')], invite: 'ask-me', answers: times(5, i => ({ about: `fake subject ${i}`, line: line(`answer-${i}`) })) },
+    conversation: { ...e.conversation, clarify: [line('unclear-1'), line('unclear-2')], areas: e.conversation.areas.map((a, n) => { const id = areas[n]!; return { ...a, id, title: `Fake area ${id}`, intro: line(`${id}-intro`), questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: [functions[0]!], model: model(`${id} ${i}`) })) }; }) },
   };
 }
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */

@@ -56,12 +56,13 @@ export function checkExam(data: unknown): string[] {
   list(e.greeting, 'greeting', 1, MANY, line);
   list(e.closing, 'closing', 1, MANY, line);
 
-  const t = obj(e.topic, 'topic', ['ideas', ...led('least', 'openers'), 'interruptions', ...led('invite', 'answers'), 'model', 'phrases', 'checklist']);
+  const t = obj(e.topic, 'topic', ['ideas', ...led('least', 'advice', 'openers'), 'interruptions', ...led('invite', 'answers'), 'model', 'phrases', 'checklist']);
   unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, ...rules.points); return text(o.title, `${p}.title`); }), 'topic.ideas');
   const asked = list(t.interruptions, 'topic.interruptions', 2, MANY, (x, p) => { line(x, p); return (x as Obj | null)?.id; });
   if (rules.led) {
     if (!(Number.isInteger(t.least) && (t.least as number) > 0 && (t.least as number) <= rules.points[1])) bad('topic.least', 'must be a number of points');
     if (!asked.includes(t.invite)) bad('topic.invite', 'is not a line of topic.interruptions');
+    texts(t.advice, 'topic.advice', 1, 10);
     list(t.openers, 'topic.openers', rules.points[1], rules.points[1], line);
     unique(list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }), 'topic.answers');
   }
@@ -86,7 +87,7 @@ export function checkExam(data: unknown): string[] {
     texts(i.checklist, 'interactive.checklist', 1, 30);
   }
 
-  const c = obj(e.conversation, 'conversation', ['subjects', 'areas', 'phrases', 'checklist']);
+  const c = obj(e.conversation, 'conversation', ['subjects', 'areas', ...led('clarify'), 'phrases', 'checklist']);
   if (!(Number.isInteger(c.subjects) && (c.subjects as number) > 0 && (c.subjects as number) <= rules.areas.length)) bad('conversation.subjects', 'must be a number of subject areas');
   const areas = list(c.areas, 'conversation.areas', rules.areas.length, rules.areas.length, (x, p) => {
     const o = obj(x, p, ['id', 'title', ...led('intro'), 'words', 'questions']);
@@ -102,6 +103,7 @@ export function checkExam(data: unknown): string[] {
   });
   unique(areas, 'conversation.areas');
   for (const a of areas) if (exercises.has(a)) bad('conversation.areas', `“${a}” is also the id of an exercise`);
+  if (rules.led) list(c.clarify, 'conversation.clarify', 2, MANY, line);
   phrases(c.phrases, 'conversation.phrases');
   texts(c.checklist, 'conversation.checklist', 1, 30);
 

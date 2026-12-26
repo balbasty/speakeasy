@@ -180,7 +180,15 @@ describe('an exam where the examiner leads the topic', () => {
     expect(x.m.runs[1]!.turns.slice(-2).map(t => t.who === 'examiner' && t.about)).toEqual(['your question', undefined]); x.listen().talk().done(9000); expect(x.m.step).toBe('examiner'); // no question, so nothing to tap
   });
   it('waits for a tap after giving time for a question, and goes on when there was none', () => {
-    const x = start(4); x.to(1); while (!ids(x.m).includes(topic.invite!)) { if (x.m.step === 'examiner') x.listen(); x.talk().done(12_000); } x.listen().talk().done(6000); expect([x.m.at, x.m.step]).toEqual([1, 'choose']); x.tell('next'); expect(x.m.step).toBe('examiner'); expect(x.m.lead!.asked).toBe(false); speak(x, 1, 10); expect(x.m.runs[1]!.turns.filter(t => t.who === 'examiner' && t.line.id === topic.invite)).toHaveLength(1);
+    const x = start(4); x.m = { ...x.m, lead: { ...x.m.lead!, hint: true } }; x.to(1); while (!ids(x.m).includes(topic.invite!)) { if (x.m.step === 'examiner') x.listen(); x.talk().done(12_000); } x.listen().talk().done(6000); expect([x.m.at, x.m.step]).toEqual([1, 'choose']); x.tell('next'); expect(x.m.step).toBe('examiner'); expect(x.m.lead!.asked).toBe(false); speak(x, 1, 10); expect(x.m.runs[1]!.turns.filter(t => t.who === 'examiner' && t.line.id === topic.invite)).toHaveLength(1);
+  });
+  it('does not understand one long answer in some conversations, and then goes on where it was', () => {
+    const clear = new Set(five.conversation.clarify!.map(l => l.id)), first = new Set<number>(); let n = 0;
+    for (let i = 0; i < 60; i++) {
+      const x = speak(start(i).to(2), 2, 15), turns = x.m.runs[2]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), at = turns.findIndex(id => clear.has(id)); expect(turns.filter(id => clear.has(id)).length).toBeLessThan(2); if (at >= 0) { n++; first.add(at); expect(turns[at + 1]).not.toMatch(/-intro$/); }
+      expect(speak(start(i).to(2), 2, 5).m.runs[2]!.turns.some(t => t.who === 'examiner' && clear.has(t.line.id)), 'not after a short one').toBe(false);
+    }
+    expect(n).toBeGreaterThan(15); expect(n).toBeLessThan(45); expect(first.size).toBeGreaterThan(2);
   });
   it('gets no more than the learner has', () => { const x = start(5, ['a', 'b']); speak(x.to(1), 1, 15); expect(covered(x.m.lead!)).toBe(2); expect(x.m.runs[1]!.turns.filter(t => t.who === 'examiner' && isOpener(t.line.id))).toHaveLength(2); expect(planOf(five, () => 0).lead).toBe(null); });
   it('does not change an exam where the learner leads', () => { const x = new Play(planOf(exam, () => 0, chance(1), POINTS)); expect(x.m.lead).toBe(null); x.to(1).talk(); expect(asking(x.m)).toBe(x.m); expect(linesIn(x.m.plan).some(id => /-intro$|^point-|^answer-/.test(id))).toBe(false); });
