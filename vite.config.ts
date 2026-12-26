@@ -4,7 +4,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
-import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
+import './scripts/switch.ts'; // before src/config.ts
+import { MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
+import { withCheck } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
@@ -77,6 +79,7 @@ function site(): Plugin {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
+      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
@@ -140,7 +143,7 @@ function offline(fake: boolean): Plugin {
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
-        const own = filesOf(bundle, '/index.html'), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
+        const own = filesOf(bundle, '/index.html').filter(f => SOUND_CHECK || !f.startsWith('check/')), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
         const page = bundle['index.html'];
         for (const f of own) { const o = bundle[f]!; hash.update(f).update(o.type === 'chunk' ? o.code : o.source); }
         for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
@@ -158,7 +161,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [credits(), site(), offline(fake)],
     resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     // The worker of the check gets a folder of its own, because it has a policy of its own.
     worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), check: path('./trial-check.html') } } },

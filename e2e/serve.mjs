@@ -49,8 +49,14 @@ export function serve() {
       res.writeHead(200, { 'cache-control': 'public, max-age=0, must-revalidate', ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);
-  return { server, site, asked, out, base: `http://localhost:${server.address().port}/` };
+  /** Whether this build has the check of sounds. */
+  const checks = readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds');
+  return { server, site, asked, out, checks, base: `http://localhost:${server.address().port}/` };
 }
+
+/** How a learner says how it went, with the check of sounds in the app and without. */
+export const saying = checks => (checks ? { good: 'Next', hard: 'Bring it back tomorrow', ask: 'You can go on, or see it again tomorrow.', none: 'Nothing from this round comes back tomorrow.' }
+  : { good: /^(Close enough|Yes)$/, hard: 'Not yet', ask: 'You decide. “Not yet” brings it back tomorrow.', none: 'Nothing from this round needs to come back.' });
 
 /** Nothing scrolls sideways, and everything to tap is big enough. Links inside text are left out. */
 export const layoutFaults = page => page.evaluate(() => [

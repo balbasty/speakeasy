@@ -5,7 +5,7 @@ import { layoutFaults } from './serve.mjs';
 
 const content = JSON.parse(readFileSync(new URL('../content/general.json', import.meta.url), 'utf8')), KEY = 'speakeasy:state', KINDS = ['sounds', 'sentences', 'phrases'], names = KINDS.flatMap(k => content[k].map(t => t.name));
 
-export async function mixAt({ step, open, fits, size, viewport, phone }) {
+export async function mixAt({ step, open, fits, size, viewport, phone, W }) {
   await step(`${size}: mixed rounds`, async () => {
     const p = await open({ viewport, hasTouch: phone, isMobile: phone }), { page, tap } = p, one = n => page.getByRole('button', { name: n, exact: true }), timer = page.locator('.timer');
     const saved = async () => ((await p.state())?.general ?? []).map(m => m.id);
@@ -15,7 +15,7 @@ export async function mixAt({ step, open, fits, size, viewport, phone }) {
       for (let n = 1; n <= total; n++) {
         await page.getByText(`${n} of ${total}`).waitFor(); assert.equal(await page.locator('.session-name').textContent(), title); assert.deepEqual(await layoutFaults(page), [], `${title} ${n}`);
         const text = await page.locator('.session').innerText(); for (const t of names) if (t !== title) assert.ok(!text.split('\n').includes(t), `${t} is shown too early`);
-        if (await one('Without recording').count()) { kinds.push(await page.locator('h1.word').count() ? 'say' : await page.locator('h1.sentence').count() ? 'sentence' : 'phrase'); await tap('Without recording'); await tap('I have said it'); await tap('Bring it back tomorrow'); continue; }
+        if (await one('Without recording').count()) { kinds.push(await page.locator('h1.word').count() ? 'say' : await page.locator('h1.sentence').count() ? 'sentence' : 'phrase'); await tap('Without recording'); await tap('I have said it'); await tap(W.hard); continue; }
         kinds.push(await page.locator('.pair').count() ? 'hear' : await page.locator('.fill').count() ? 'gap' : 'point');
         while (await timer.count() && await timer.textContent() === `${n} of ${total}`) {
           if (await one('Show choices').count()) await tap('Show choices');

@@ -6,9 +6,9 @@ import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
-import { g7, launch, layoutFaults, option, prepare, serve } from './serve.mjs';
+import { g7, launch, layoutFaults, option, prepare, saying, serve } from './serve.mjs';
 
-const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
+const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
 const problems = [], outside = [], done = [];
 const only = option('--only');
@@ -242,12 +242,12 @@ for (const [size, width, height] of SIZES) {
   });
   await examsAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
-  await generalAt({ step, open, fits, size, viewport, phone, asked });
-  await mixAt({ step, open, fits, size, viewport, phone });
+  await generalAt({ step, open, fits, size, viewport, phone, asked, W });
+  await mixAt({ step, open, fits, size, viewport, phone, W });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
-await generalOnce({ step, open, small, site, asked });
+await generalOnce({ step, open, small, site, asked, W, checks, base });
 await mockOnce({ step, open, small, shots });
 await step('time runs out, with and without a recording', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; await page.clock.install();

@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { SOUND_CHECK } from '../../config.ts';
 import { After } from '../check/After.tsx';
 import { isOn } from '../check/choice.ts';
 import { Offer } from '../check/Offer.tsx';
@@ -71,7 +72,7 @@ function Summary({ page, title, results, held: all, playing: { player }, more, c
       {again.length > 0 ? <section class="card"><h2>These come back tomorrow</h2><ul class="again">{again.map(x => <li key={x.id}><span>{labelOf(x)}</span>
         {(x.kind === 'hear' ? x.pair : x.kind === 'text' ? [] : [null]).map(w => <Listen key={w} player={player} id={w && x.kind === 'hear' ? clip.word(x.voice, w) : opening(x)!} name={w ?? 'Listen'} disabled={checking} label={`Listen to ${w ?? labelOf(x)}`} />)}</li>)}</ul>
         <p class="row"><button type="button" class="btn" onClick={() => onAgain(repeat(general, again, Math.random))}>Practise these again now</button></p></section>
-        : did.length > 0 && !waiting.length && !checked && <p class="msg"><Icon name="tick" size={20} /> <span>Nothing from this round comes back tomorrow.</span></p>}
+        : did.length > 0 && !waiting.length && !checked && <p class="msg"><Icon name="tick" size={20} /> <span>{SOUND_CHECK ? 'Nothing from this round comes back tomorrow.' : 'Nothing from this round needs to come back.'}</span></p>}
       {did.some(r => !r.waits && can(r.item)) && <Offer words={did.flatMap(r => (r.item.kind === 'say' ? [r.item.word] : []))} />}
       {!checking && <HardTopics did={results.map(r => r.item)} hard={again} marked={results.map(r => r.item).filter(x => marked.includes(x.id))} />}
     </Session>

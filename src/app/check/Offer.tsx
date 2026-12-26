@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SOUND_CHECK } from '../../config.ts';
 import { Icon, Message } from '../ui/bits.tsx';
 import { trustedIn } from '../../check/sounds.ts';
 import { Rough, RoughNote, roughOf } from './Rough.tsx';
@@ -13,7 +14,7 @@ export function useFiles(): void { useEffect(() => { if (possible() && choice().
 /** Says once that the app has switched the check off by itself, on the first page of the general practice that is opened after that. */
 export function SwitchedOff() {
   const { on, stops, told } = useChoice();
-  if (on || told || stops < MOST_STOPS) return null;
+  if (!SOUND_CHECK || on || told || stops < MOST_STOPS) return null;
   return <section class="card"><p class="msg" role="status"><Icon name="info" size={20} /> <span>Your browser closed the app twice while it was checking your words, so we have switched the check off. This device may not have enough memory for it. You can switch it on again in <a href="#/settings">Settings</a>.</span></p>
     <p class="row"><button type="button" class="btn" onClick={() => choose({ told: true })}>OK</button></p></section>;
 }

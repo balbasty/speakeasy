@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SOUND_CHECK } from '../../config.ts';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -106,7 +107,7 @@ export function GeneralReview() {
         {quiet > 0 && quiet < due && <button type="button" class="btn" onClick={() => begin(reviewOf(isQuiet))}>Without speaking: {quiet}</button>}
         {read > 0 && read < quiet && <button type="button" class="btn" onClick={() => begin(reviewOf(isTextOnly))}>Without sound: {read}</button>}</p>}
       <p>{later ? `${plural(later, 'thing')} will come back later.` : due ? 'Nothing else is waiting.' : 'When something is hard in an exercise, it comes back here.'}</p></section>
-    <section class="card"><h2>When things come back</h2><p>What was wrong, and what you bring back yourself, comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
+    <section class="card"><h2>When things come back</h2><p>{SOUND_CHECK ? 'What was wrong, and what you bring back yourself,' : 'What was wrong, or “Not yet”,'} comes back the next day. When it goes well, it comes back after 3 days, then 7, then 21. After that, it is done.</p><p>You can miss a day. It waits for you.</p></section>
   </Frame>}</Rounds>;
 }
 

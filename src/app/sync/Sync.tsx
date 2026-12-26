@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
+import { SOUND_CHECK } from '../../config.ts';
 import { saveCopy } from '../lib/backup.ts';
 import { EXAMS } from '../lib/exams.ts';
 import type { State } from '../lib/state.ts';
@@ -62,7 +63,7 @@ function Earlier({ s, holds }: { s: Status; holds: Holds }) {
 }
 
 export function Sync({ holds }: { holds: Holds }) {
-  const s = useSync(), [open, setOpen] = useState<'out' | 'again' | null>(null), close = () => setOpen(null), { ask, problem } = s;
+  const s = useSync(), noted = useStore().tries.lists.length > 0, [open, setOpen] = useState<'out' | 'again' | null>(null), close = () => setOpen(null), { ask, problem } = s;
   if (!available) return null;
   const outcome = <>
     <Message m={problem ? { bad: true, text: problem.text } : s.note ? { text: s.note } : s.came && !s.came.nothing ? { text: 'Your progress is now on this device.' } : null} />
@@ -72,7 +73,7 @@ export function Sync({ holds }: { holds: Holds }) {
   if (!s.connected) return (
     <section class="card sync"><h2>Sync between devices</h2>
       <p>You do not need this to practise. It keeps a copy of your progress in your own Google Drive, so that your phone, tablet and computer have the same progress.</p>
-      <ul class="bullets"><li>The copy holds what you practised and how it went, your topic and notes, and your exam date. If you use “Check my sounds”, it also holds the numbers of the check: words, dates and how near each one was. “Forget my sounds” removes them there and on your other devices, without a question. The copy never holds recordings.</li><li>The app can open only its own hidden folder in your Google Drive. It cannot see your other files.</li><li>The app sees the name and email address of the account, and shows them to you. They stay in this browser.</li><li>The copy goes straight from this browser to Google. We never see it. Google can read it, like your other files in Google Drive.</li></ul>
+      <ul class="bullets"><li>The copy holds what you practised and how it went, your topic and notes, and your exam date. {SOUND_CHECK ? 'If you use “Check my sounds”, it also holds the numbers of the check: words, dates and how near each one was. “Forget my sounds” removes them there and on your other devices, without a question. ' : noted && 'It also holds what an earlier check of your sounds noted: words, dates and how near each one was. '}The copy never holds recordings.</li><li>The app can open only its own hidden folder in your Google Drive. It cannot see your other files.</li><li>The app sees the name and email address of the account, and shows them to you. They stay in this browser.</li><li>The copy goes straight from this browser to Google. We never see it. Google can read it, like your other files in Google Drive.</li></ul>
       {outcome}
       <p class="row"><button type="button" class="btn" disabled={s.busy} onClick={syncNow}><GoogleMark /> Sign in with Google</button></p>
       <p class="soft">This opens Google’s own page, then brings you back here. On an iPhone or iPad, the app on the Home Screen and the browser have separate progress until you sync both.</p>

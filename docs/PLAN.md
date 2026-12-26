@@ -222,6 +222,11 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
   exercises from all three, or only what is heard. No topic comes twice until each has had a turn, and none follows itself. Up to
   about half is due for review; then comes what was practised least. The end names the topics that were hard, not the way there.
 
+**The switch.** `SOUND_CHECK` in `src/config.ts` says whether the app has the check of sounds at all. **It is off for now**, until the check has been repaired for later
+rounds in Safari. Then nothing offers it, nothing of it is downloaded or started, also where a device had switched it on, and the privacy notice does not speak of it
+(`data-check` in `public/privacy.html`). What it noted before is still read, joined and synced. After saying something, the learner decides: "Not yet", or "Close enough"
+("Yes" for a phrase). `SOUND_CHECK=on npm run build` makes one build with it, and `SOUND_CHECK=on npm test` tests that way. What follows here is for when it is on.
+
 **Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
 With the check below switched on, a recording of a word that it knows well has only "Next", and the check decides after the round. Without a recording, the second button is there.
 

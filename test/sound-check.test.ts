@@ -1,9 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CHECKED, EXPERIMENTAL, TRUSTED, checkedWords, experimentalIn, limitedIn, soundIn, soundsFor, trustedIn } from '../src/check/sounds.ts';
 import { MARGIN, MOST_SAMPLES } from '../src/check/protocol.ts';
 import { chooseBySound } from '../src/ctc.ts';
-import { MOST_STOPS, readChoice } from '../src/app/check/choice.ts';
+import { MOST_STOPS, choice, isOn, possible, readChoice } from '../src/app/check/choice.ts';
+import { SOUND_CHECK } from '../src/config.ts';
+import { withCheck } from '../scripts/check-parts.ts';
 import { nearerTo, remarkOn, verdictOf } from '../src/app/check/say.ts';
 import { SOUNDS } from '../src/sounds/words.ts';
 import { NO_HISS, hiss, samples } from '../src/app/check/sound.ts';
@@ -130,4 +132,22 @@ describe('the recording', () => {
   const wave = (parts: [hz: number, loud: number][]) => Float32Array.from({ length: 16000 }, (_, i) => parts.reduce((n, [hz, loud]) => n + loud * Math.sin((2 * Math.PI * hz * i) / 16000), 0));
   it('needs sound above 4 kHz for th and s', () => { expect(hiss(wave([[200, 0.5]]))).toBeLessThan(NO_HISS); expect(hiss(wave([[200, 0.5], [6000, 0.05]]))).toBeGreaterThan(NO_HISS); expect(hiss(new Float32Array(16000))).toBe(-Infinity); expect(hiss(new Float32Array(3))).toBe(-Infinity); });
   it('is read from our own WAV files', async () => { const pcm = Int16Array.of(0, 16384, -32768), x = await samples(new Blob([new Uint8Array(44), pcm])); expect([...x]).toEqual([0, 0.5, -1]); expect(MOST_SAMPLES).toBeGreaterThan(16000); });
+});
+
+describe('the switch', () => {
+  const notice = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  it('is what the build was told, and what src/config.ts says otherwise', () => {
+    const way = process.env.SOUND_CHECK, said = /\?\? (true|false);\n$/.exec(readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8'))![1];
+    expect(SOUND_CHECK).toBe(way ? way === 'on' : said === 'true');
+  });
+  it('counts more than what a device has chosen, so nothing starts when it is off', () => {
+    vi.stubGlobal('localStorage', { getItem: (k: string) => (k.endsWith('check') ? '{"on":true,"got":true,"no":false,"stops":0,"told":false}' : null) }); vi.stubGlobal('caches', {}); vi.stubGlobal('navigator', { locks: { request() { /* never */ } } });
+    expect([choice().on, possible(), isOn()]).toEqual([true, SOUND_CHECK, SOUND_CHECK]); vi.unstubAllGlobals();
+  });
+  it('takes everything about the check out of the privacy notice, and nothing else', () => {
+    const on = withCheck(notice, true), off = withCheck(notice, false); expect(on).toBe(notice.replace(/<span data-check>([\s\S]*?)<\/span>/g, '$1').replaceAll(' data-check', ''));
+    expect(on.match(/Check my sounds/g)!.length).toBeGreaterThan(4); expect(off).not.toMatch(/my sounds|the check|a model on your device/i); const lines = off.split('\n'); expect(lines.length).toBe(on.split('\n').length - 4); expect(lines.filter(l => !on.includes(l)).length).toBe(2);
+    expect(off).toContain('and your exam date. It never holds recordings.'); expect(off).toContain('your name and email address there. The app keeps'); for (const x of ['p', 'li', 'ul', 'span']) expect(off.match(new RegExp(`<${x}[ >]`, 'g'))?.length, x).toBe(off.match(new RegExp(`</${x}>`, 'g'))?.length);
+  });
+  it('stops the build when something about the check is left', () => { expect(() => withCheck('<p>Check my sounds</p>', false)).toThrow(/speaks of/); expect(() => withCheck('<b data-check>x</b>', true)).toThrow(/could not be read/); });
 });

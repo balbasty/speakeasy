@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { canLock } from '../../check/alone.ts';
 import { isObject, quietly } from '../../untrusted.ts';
+import { SOUND_CHECK } from '../../config.ts';
 import { PREFIX } from '../lib/store.ts';
 
 /**
@@ -16,8 +17,8 @@ export function readChoice(json: string | null | undefined): Choice {
   const o = quietly(() => JSON.parse(json ?? 'null') as unknown), { on, got, no, stops, told } = isObject(o) ? o : {} as Record<string, unknown>;
   return { on: on === true, got: got === true, no: no === true, told: told === true, stops: Number.isInteger(stops) && (stops as number) > 0 ? Math.min(stops as number, MOST_STOPS) : 0 };
 }
-/** Whether this browser can run the check at all. */
-export const possible = () => canLock() && 'caches' in globalThis && typeof WebAssembly === 'object';
+/** Whether the app has the check, and this browser can run it. */
+export const possible = () => SOUND_CHECK && canLock() && 'caches' in globalThis && typeof WebAssembly === 'object';
 export const choice = (): Choice => readChoice(quietly(() => localStorage.getItem(KEY)));
 export function choose(change: Partial<Choice>): void {
   quietly(() => localStorage.setItem(KEY, JSON.stringify({ ...choice(), ...change })));
