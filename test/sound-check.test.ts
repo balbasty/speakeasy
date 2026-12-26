@@ -11,6 +11,7 @@ import { StateError, addChecked, addTried, combineWith, erase, forgetTries, isBl
 import { MOST_TRIES, noTries, tried, triesOf, type Tried, type Tries } from '../src/app/lib/tries.ts';
 import { general } from '../src/app/general/content.ts';
 import { canCheck, checksIn, everything, reviewRound, sayRound } from '../src/app/general/choose.ts';
+import { hardTopics } from '../src/app/general/mix.ts';
 import { RULE } from '../src/sounds/difficulty.ts';
 
 const NOW = Date.UTC(2027, 2, 10, 12), DAY = 86400e3;
@@ -65,6 +66,9 @@ describe('what is said about a sound', () => {
 describe('a round with the check on', () => {
   it('is made of phrases that can be checked, and nothing else', () => {
     for (const t of general.sounds) for (let i = 0; i < 20; i++) { const all = sayRound(general, t, [], 0, Math.random, true), can = (t.again ?? []).some(w => trustedIn(w)); expect(all.every(checksIn(t)), t.id).toBe(can); if (can) expect(all.every(canCheck)).toBe(true); expect(all.length, t.id).toBeGreaterThanOrEqual(can ? 9 : 8); }
+  });
+  it('leads from a marked word in a mix to the topic whose sound was checked', () => {
+    const say = (word: string) => ({ id: `say/${word}`, kind: 'say' as const, word, again: true }), did = ['uncle', 'foot'].map(say); expect(hardTopics(general, did, [], [did[0]!]).map(t => t.id)).toEqual(['h']); expect(hardTopics(general, did, [], did).map(t => t.id).sort()).toEqual(['h', 'u-oo']); expect(hardTopics(general, did, [])).toEqual([]);
   });
   it('knows what cannot be checked', () => { const say = (word: string, again: boolean) => ({ id: `say/${word}`, kind: 'say' as const, word, again }); expect([say('foot', true), say('foot', false), say('month', true), say('thirsty', true), say('nonsense', true)].map(canCheck)).toEqual([true, false, false, false, false]); });
   it('brings back what is worth another go, moves on what is not, and leaves the rest', () => {

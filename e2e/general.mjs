@@ -31,14 +31,14 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
 
   await step(`${size}: the way back`, async () => {
     const p = await enter(NO_SOUND), { page } = p, way = page.locator('.up a'), hash = () => page.evaluate(() => location.hash.slice(2)), name = { sounds: 'Sounds and words', sentences: 'Short sentences', phrases: 'Useful phrases' };
-    const parents = [['exam', 'home', 'Home'], ['privacy', 'settings', 'Settings'], ['credits', 'settings', 'Settings'], ['credits/e5', 'settings', 'Settings'], ...['topic', 'interactive', 'conversation', 'quiet', 'review', ...Object.keys(name)].map(r => [`practise/${r}`, 'practise', 'Practise']), ...topics.map(r => { const kind = r.split('/')[1]; return [r, `practise/${kind}`, name[kind]]; })];
+    const parents = [['exam', 'home', 'Home'], ['privacy', 'settings', 'Settings'], ['credits', 'settings', 'Settings'], ['credits/e5', 'settings', 'Settings'], ...['topic', 'interactive', 'conversation', 'quiet', 'mix', 'review', ...Object.keys(name)].map(r => [`practise/${r}`, 'practise', 'Practise']), ...topics.map(r => { const kind = r.split('/')[1]; return [r, `practise/${kind}`, name[kind]]; })];
     for (const r of ['home', 'practise', 'my-topic', 'progress', 'settings', 'nothing', 'practise/nothing']) { await p.at(r); assert.equal(await page.locator('.up').count(), 0, `${r} has no way back`); }
     // In sight also at the end of the page, tall enough, and leading to the right place for somebody who opened the page directly.
     for (const [r, to, called] of parents) {
       await p.at(r); await way.waitFor(); if (to === 'settings' && r !== 'privacy') await page.getByRole('tablist').waitFor(); await page.evaluate(() => scrollTo(0, 1e6)); assert.equal(await way.textContent(), called, r); assert.equal(await page.getByRole('link', { name: `Back to ${called}`, exact: true }).count(), 1); assert.equal(await way.getAttribute('href'), `#/${to}`);
       assert.deepEqual(await way.evaluate(e => { const b = e.getBoundingClientRect(), top = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return [e.contains(top), b.height >= 44, b.top < 2 || scrollY < document.querySelector('.nav').offsetHeight]; }), [true, true, true], `${r} at the end of the page`);
     }
-    for (const [r, to] of parents.slice(0, 13)) { const q = await p.context.newPage(); await q.goto(`${new URL(page.url()).origin}/#/${r}`); await q.locator('.up a').click(); await q.waitForFunction(t => location.hash === `#/${t}`, to); await q.waitForFunction(() => document.activeElement?.tagName === 'H1'); assert.equal(await q.evaluate(() => scrollY), 0); await q.close(); }
+    for (const [r, to] of parents.slice(0, 14)) { const q = await p.context.newPage(); await q.goto(`${new URL(page.url()).origin}/#/${r}`); await q.locator('.up a').click(); await q.waitForFunction(t => location.hash === `#/${t}`, to); await q.waitForFunction(() => document.activeElement?.tagName === 'H1'); assert.equal(await q.evaluate(() => scrollY), 0); await q.close(); }
     // Back in the browser never leads down again, wherever the learner came from.
     const goes = async to => { await page.waitForFunction(t => location.hash === `#/${t}`, to); await page.locator('h1').waitFor(); };
     await p.at('home'); await page.getByRole('link', { name: 'Practise', exact: true }).click(); await goes('practise'); await page.getByRole('link', { name: /Sounds and words/ }).click(); await goes('practise/sounds'); await page.getByRole('link', { name: /Short i and long ee/ }).click(); await goes('practise/sounds/i-ee');
@@ -76,8 +76,8 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
     const topic = kind => content[kind].reduce((x, t) => (t.name.length > x.name.length ? t : x)), sounds = topic('sounds'), sentences = topic('sentences'), phrases = topic('phrases');
     await round(`practise/sounds/${sounds.id}`, () => tap('Listen and choose'), sounds.name, async () => { await page.locator('.pair button').first().click(); await tap('Next'); }, 'hear');
     await round(`practise/sounds/${sounds.id}`, () => tap('Say the words'), sounds.name, say, 'say');
-    await round(`practise/sentences/${sentences.id}`, () => tap('Start'), sentences.name, say, 'sentences'); await round('practise/sentences', () => tap('Start with a mix'), 'Short sentences', say, 'sentences-mix');
-    await round(`practise/phrases/${phrases.id}`, () => tap('Start'), phrases.name, say, 'phrases'); await round('practise/phrases', () => tap('Start with a mix'), 'Useful phrases', say, 'phrases-mix');
+    await round(`practise/sentences/${sentences.id}`, () => tap('Start'), sentences.name, say, 'sentences'); await round('practise/sentences', () => tap('Start'), 'Short sentences', say, 'sentences-mix');
+    await round(`practise/phrases/${phrases.id}`, () => tap('Start'), phrases.name, say, 'phrases'); await round('practise/phrases', () => tap('Start'), 'Useful phrases', say, 'phrases-mix');
     // Everything without speaking, answered by whatever comes first.
     const quiet = async () => {
       const count = await page.locator('.timer').textContent();
@@ -88,6 +88,7 @@ export async function generalAt({ step, open, fits, size, viewport, phone, asked
       }
     };
     await round('practise/quiet', () => tap('Start'), 'Without speaking', quiet, 'mix'); for (const [name, look] of [[/^Understand the examiner/, 'points'], [/^Missing words/, 'gaps'], [/^Close words/, 'pairs'], [/^Because of/, 'text']]) await round('practise/quiet', () => page.getByRole('button', { name }).click(), 'Without speaking', quiet, look);
+    await round('practise/mix', () => tap('Start'), 'Mix of everything', async () => (await one('Without recording').count() ? say() : quiet()), 'everything');
     // Review, with nothing left for another round.
     await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.general = [{ id: 'say/think', at: 1, times: 1, missed: 1, step: 1, due: 1 }]; localStorage.setItem(k, JSON.stringify(s)); }, KEY); await page.reload();
     await p.at('practise/review'); await tap('Start'); await say(); await p.says('End of the round'); await ends('Review', ['Back to Review'], 'review'); await top(); await p.says('Nothing to review now');

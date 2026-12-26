@@ -5,8 +5,10 @@ import { Frame } from '../ui/Frame.tsx';
 import { isOn, useChoice } from '../check/choice.ts';
 import { Offer, useFiles } from '../check/Offer.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, mixRound, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
+import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
+import { MixCard } from './Mix.tsx';
+import { mixRound } from './mix.ts';
 import { GENERAL, isGeneral, type GeneralKind } from './names.ts';
 import { Key, Marked, Sounds } from './Marked.tsx';
 import { Rounds, type Begin } from './Round.tsx';
@@ -39,12 +41,12 @@ export const generalNote = (kind: GeneralKind, all: readonly Memory[]) => noteOf
 
 /** All the topics of one kind of exercise. */
 export function GeneralPage({ kind }: { kind: GeneralKind }) {
+  useFiles();
   const all = useStore().general, { name, short } = GENERAL[kind];
-  const mixed: Begin | null = kind === 'sentences' ? { title: name, make: () => sentenceRound(general.sentences, memories(), now(), chance) } : kind === 'phrases' ? { title: name, make: () => phraseRound(general.phrases, memories(), now(), chance) } : null;
   return <Rounds page={name}>{begin => <Frame page="practise">
     <Title sub={short} art={<Spot part={kind} />}>{name}</Title>
-    {mixed && <p class="row"><button type="button" class="btn main" onClick={() => begin(mixed)}>Start with a mix</button></p>}
-    <section class="card"><h2>{kind === 'sounds' ? 'Choose a sound' : 'Or choose a subject'}</h2>
+    <MixCard kind={kind} begin={begin} />
+    <section class="card"><h2>{kind === 'sounds' ? 'Or choose a sound' : 'Or choose a subject'}</h2>
       <ul class="topics">{TOPICS[kind].map(t => <li key={t.id}><a href={`#/practise/${kind}/${t.id}`}><span><b>{t.name}</b><span>{t.hint}</span><small>{noteOf(t.items, all)}</small></span><Icon name="next" /></a></li>)}</ul></section>
   </Frame>}</Rounds>;
 }

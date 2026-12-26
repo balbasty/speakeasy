@@ -1,6 +1,8 @@
 import { Fragment, type ComponentChildren } from 'preact';
 import { useLayoutEffect } from 'preact/hooks';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
+import { MixPage } from './general/Mix.tsx';
+import { MIXED } from './general/names.ts';
 import { exam } from './lib/exam.ts';
 import { PHASE } from './lib/phases.ts';
 import { noteHistory, useRoute } from './lib/router.ts';
@@ -32,6 +34,7 @@ const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conve
 /** The general practice, whose addresses are looked up in the lists of the content. */
 function generalPage(a: string, b: string): { title: string; view: () => ComponentChildren } | null {
   if (a === 'quiet' && !b) return { title: QUIET.name, view: () => <QuietPage /> };
+  if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
   if (!isGeneral(a)) return null;
   if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };

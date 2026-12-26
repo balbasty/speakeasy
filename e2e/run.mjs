@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
+import { mixAt } from './mix.mjs';
 import { launch, layoutFaults, option, serve } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
@@ -236,6 +237,7 @@ for (const [size, width, height] of SIZES) {
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
   await generalAt({ step, open, fits, size, viewport, phone, asked });
+  await mixAt({ step, open, fits, size, viewport, phone });
 }
 
 const small = { viewport: { width: 375, height: 812 } };

@@ -17,7 +17,7 @@ const OVER = {
 } as const;
 
 /** After a round, for whoever has switched the check on. It runs once, with the microphone and the player off. Then it shows what is worth another go. */
-export function After({ held, player, onOver, onAgain }: { held: readonly Held[]; player: Player; /** The check has ended, so sounds may play again. */ onOver: () => void; onAgain: (ids: string[]) => void }) {
+export function After({ held, player, onOver, onMarked, onAgain }: { held: readonly Held[]; player: Player; /** The check has ended, so sounds may play again. */ onOver: () => void; /** The words that are worth another go, by their ids. */ onMarked: (ids: string[]) => void; onAgain: (ids: string[]) => void }) {
   const [now, setNow] = useState<Now>({ is: 'busy', done: 0 }), [skip] = useState(() => new AbortController()), [mine, setMine] = useState(true);
   useEffect(() => {
     const awake = stayAwake(), left = () => {
@@ -33,6 +33,7 @@ export function After({ held, player, onOver, onAgain }: { held: readonly Held[]
       if (o.is !== 'done') return setNow({ is: 'over', text: OVER[o.is] ?? OVER.failed });
       const words = o.checked.map(c => ({ ...c, verdict: verdictOf(c.tried) }));
       store.update(s => addChecked(s, words.map(w => ({ tried: w.tried, id: w.held.id, again: w.verdict === 'again' }))));
+      onMarked(words.flatMap(w => (w.verdict === 'again' ? [w.held.id] : [])));
       setNow({ is: 'done', remark: remarkOn(store.state.tries, words.map(w => w.tried)), words: words.map(({ held: h, verdict, way }) => (verdict === 'again' ? { held: h, verdict, near: nearerTo(h.word, way) } : { held: { ...h, blob: new Blob() }, verdict, near: '' })) });
     })().catch(() => { if (!skip.signal.aborted) setNow({ is: 'over', text: OVER.failed }); }).finally(() => { awake(); onOver(); });
     return () => { document.removeEventListener('visibilitychange', left); skip.abort(); awake(); };

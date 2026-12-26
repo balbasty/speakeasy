@@ -103,6 +103,9 @@ Useful for any exam, and kept apart from the exam exercises. Three exercises and
   sentence also has a slower recording.
 - **Useful phrases:** a cue is heard, the learner answers from memory, and only then sees two or three good ways, marked B1 or B2.
 - **Review:** see below. It can leave out what must be spoken.
+- **Mixes** (`src/app/general/mix.ts`): each of the three pages starts with a mix of all its topics. "Mix of everything" takes ten
+  exercises from all three, or only what is heard. No topic comes twice until each has had a turn, and none follows itself. Up to
+  about half is due for review; then comes what was practised least. The end names the topics that were hard, not the way there.
 
 **Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
 With the check below switched on, words that it can judge have only "Next", and the check decides after the round.

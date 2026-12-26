@@ -27,7 +27,7 @@ const { step, hostile, renderers, finish } = both(place, {
     async ready() { await p.start(); await p.download(); await p.pretend(); },
     /** One round of “Say the words”. `say`: how many of “Say … again.” are recorded. */
     async round(topic = 'i-ee', say = 7) {
-      await p.at('#/practise'); await p.at(`${SOUNDS}${topic}`); await p.tap('Say the words'); let said = 0;
+      await p.at('#/practise'); await p.at(`#/practise/sounds${topic && `/${topic}`}`); await p.tap('Say the words'); let said = 0;
       for (let n = 1; n <= 10; n++) {
         await p.says(`${n} of 10`);
         if (said < say && await p.js("!!document.querySelector('h1.word b')")) { said++; await p.js('window.spoken = false'); await p.tap('Record'); await p.until('the end of the clip', 'window.spoken === true', 20e3); await wait(250); await p.tap('Stop'); } else { await p.tap('Without recording'); await p.tap('I have said it'); }
@@ -93,6 +93,10 @@ try {
     hostile(answers(0).replace('heard: 0', 'heard: null')); await p.ready(); await p.round('ch-sh', 3); assert.match(await p.over(), /We could not hear these well/); assert.equal((await p.js("JSON.parse(localStorage.getItem('speakeasy:state')).general")).length, 0); await p.shot('after-unclear');
   });
   await step('a topic that cannot be checked says so', async p => { await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}th-s`); await p.says('The app cannot check this sound.'); await p.shot('cannot'); await p.round('th-s', 2); await p.gone('Your words'); assert.deepEqual(await p.tries(), []); });
+  await step('a mix of all the sounds', async p => {
+    hostile(answers(-9)); await p.ready(); for (let n = 0; n < 4 && !(await p.tries()).length; n++) { await p.round('', 10); if (await p.js("!!document.querySelector('.after')")) await p.over(); } // which words come is up to chance
+    const says = await p.text(); console.log(`   ${JSON.stringify(says.slice(0, 600))}`); assert.match(says, /Worth another go/); assert.match(says, /What was hard/); assert.equal((await p.tries()).length, await p.js("document.querySelectorAll('.after .again li').length")); assert.ok((await p.js("JSON.parse(localStorage.getItem('speakeasy:state')).general")).length >= 9); await p.shot('after-mix'); assert.ok(await p.out());
+  });
   await step('one offer, where it helps, and never again after no', async p => {
     const ask = 'Let the app check your words'; await p.start(); await p.pretend(); await p.at(`${SOUNDS}a-u`); await wait(1500); await p.gone(ask); await p.at(`${SOUNDS}i-ee`); await p.says(ask); await p.says('Turn on the check (332 MB)'); await p.shot('offer', '.offer'); assert.deepEqual([parts(), engines()], [[], []]);
     await p.round('h', 0); await p.says(ask); await p.shot('offer-end'); assert.ok(await p.out()); assert.deepEqual([parts(), engines()], [[], []]);
@@ -122,7 +126,7 @@ try {
   });
   await step('files that are gone or damaged', async p => {
     await p.ready(); asked.length = 0; const drop = n => p.js(`(async () => { const c = await caches.open('${CACHE}'), k = (await c.keys()).filter(r => r.url.endsWith('.bin')); await c.delete(k[${n}]); })()`);
-    await drop(3); await p.round('i-ee', 1); await p.gone('Your words'); assert.deepEqual(parts(), [], 'nothing comes back by itself'); await p.at('#/settings'); await p.says('Some files are missing.'); await p.shot('settings-missing', '.sounds'); assert.deepEqual(parts(), []);
+    await drop(3); await p.at('#/practise'); await p.at(`${SOUNDS}i-ee`); await p.until('the check to go off', `!JSON.parse(localStorage.getItem('${CHOICE}')).on`, 10e3); await p.round('i-ee', 1); await p.gone('Your words'); assert.deepEqual(parts(), [], 'nothing comes back by itself'); await p.at('#/settings'); await p.says('Some files are missing.'); await p.shot('settings-missing', '.sounds'); assert.deepEqual(parts(), []);
     await p.tap('Download the rest'); await p.says('Check after a round', 60e3); assert.equal(parts().length, 1);
     await p.js(`(async () => { const c = await caches.open('${CACHE}'), k = (await c.keys()).filter(r => r.url.endsWith('.bin'))[3], b = new Uint8Array(await (await c.match(k)).arrayBuffer()); b[5] ^= 1; await c.put(k, new Response(b)); })()`);
     await p.round('i-ee', 1); await p.says(FAILED, 90e3); await p.at('#/'); await p.at('#/settings'); await p.says('Some files are missing.'); await p.tap('Do without'); await p.says('The files have been removed.'); assert.ok(!(await p.js('caches.keys()')).includes(CACHE));
