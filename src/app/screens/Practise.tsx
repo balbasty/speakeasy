@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { dueOf } from '../general/choose.ts';
 import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
+import { MIXED } from '../general/names.ts';
 import { exam } from '../lib/exam.ts';
 import { PHASE } from '../lib/phases.ts';
 import type { State } from '../lib/state.ts';
@@ -21,6 +22,7 @@ const groups = (s: State): Group[] => [
   ...(exam ? [{ id: 'mock', name: 'The whole exam', about: 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: MOCK, text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `About ${exam.mock.minutes} minutes.`, art: <Spot part="mock" /> }] }] : []),
   { id: 'quiet', name: 'When you cannot speak', about: 'Short exercises on your own. The microphone is never used.', doors: [{ path: 'quiet', name: QUIET.name, text: QUIET.short, note: quietNote(s.general), art: <Spot part="quiet" /> }] },
   { id: 'general', name: 'General practice', about: 'Useful for any exam, and for every day. No time limit.', doors: [
+    { path: 'mix', name: MIXED.name, text: MIXED.short, note: 'Ten exercises, different each time.', art: <Spot part="mix" /> },
     ...Object.keys(GENERAL).filter(isGeneral).map(k => ({ path: k, name: GENERAL[k].name, text: GENERAL[k].short, note: generalNote(k, s.general), art: <Spot part={k} /> })),
     { path: 'review', name: 'Review', text: 'What was hard comes back here, in a short mix.', note: ((n: number) => (n ? `${plural(n, 'thing')} to review.` : 'Nothing to review now.'))(dueOf(known, s.general, Date.now()).length), art: <Spot part="review" /> },
   ] },

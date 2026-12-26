@@ -5,3 +5,5 @@ export const GENERAL: Record<GeneralKind, { name: string; short: string }> = {
   phrases: { name: 'Useful phrases', short: 'React to what you hear with a good phrase, from memory.' },
 };
 export const isGeneral = (x: string): x is GeneralKind => Object.hasOwn(GENERAL, x);
+/** All kinds together, on a page of its own. */
+export const MIXED = { name: 'Mix of everything', short: 'Words, sentences and phrases from all the topics, in one short round.' };

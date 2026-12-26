@@ -289,7 +289,7 @@ export function Doorstep() {
 }
 
 /* ---------- One small picture for each kind of exercise. Its colour stands for that part everywhere. ---------- */
-type Pictured = Phase | 'mock' | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review';
+type Pictured = Phase | 'mock' | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review' | 'mix';
 const SPOT: Record<Pictured, ComponentChildren> = {
   topic: <><path class="a-hot" d="M70 26l38 6 -9 60 -38 -6Z" /><path class="a-cream" d="M22 18H74V92H22Z" /><path class="a-deep" d="M30 30H60V35H30Z" />{[46, 58, 70].map(y => <path key={y} class="a-deep" d={`M30 ${y}h6v5h-6ZM41 ${y + 1}h${y === 58 ? 19 : 25}v3h-${y === 58 ? 19 : 25}Z`} />)}<path class="a-cool" d="M84 88L104 42l7 3 -20 46 -8 6Z" /><path class="a-deep" d="M84 88l7 3 -8 6Z" /></>,
   interactive: <><path class="a-cream" d="M16 20H72Q78 20 78 26V54Q78 60 72 60H40L28 72V60H16Q10 60 10 54V26Q10 20 16 20Z" />{[[22, 12], [32, 24], [42, 16], [52, 26], [62, 12]].map(([x, h]) => <path key={x} class="a-deep" d={`M${x} ${40 - h! / 2}h5v${h}h-5Z`} />)}<path class="a-deep" d="M62 52H104Q110 52 110 58V84Q110 90 104 90H98V101L87 90H62Q56 90 56 84V58Q56 52 62 52Z" /><path class="s-ask" d="M77 66q0 -6 6.500 -6t6.500 6q0 4 -6.500 6v4" /><path class="a-light" d="M81 80h5v5h-5Z" /></>,
@@ -304,6 +304,8 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   phrases: <><path class="a-deep" d="M8 80H112L104 91H16Z" /><path class="a-cream" d="M18 26H62Q67 26 67 31V56Q67 61 62 61H40L30 72V61H18Q13 61 13 56V31Q13 26 18 26Z" /><path class="a-deep" d="M22 36H58V40H22ZM22 47H48V51H22Z" /><path class="a-light" d="M76 38H102Q107 38 107 43V61Q107 66 102 66H96V75L87 66H76Q71 66 71 61V43Q71 38 76 38Z" /><path class="a-deep" d="M79 50h5v5h-5ZM87 50h5v5h-5ZM95 50h5v5h-5Z" /></>,
   // Headphones over an open book
   quiet: <><path class="a-deep" d="M12 84Q36 76 60 86Q84 76 108 84V96Q84 88 60 98Q36 88 12 96Z" /><path class="a-cream" d="M18 78Q38 70 59 80V92Q38 82 18 90ZM102 78Q82 70 61 80V92Q82 82 102 90Z" /><path class="a-deep" d="M26 56V46a34 34 0 0 1 68 0v10h-8V46a26 26 0 0 0 -52 0v10Z" /><path class="a-hot" d="M22 46h16v24H28Q22 70 22 64ZM98 46H82v24h10q6 0 6 -6Z" /></>,
+  // A shaker and a glass: everything goes in together
+  mix: <><path class="a-deep" d="M38 14h16v10H38Z" /><path class="a-cream" d="M30 24h32l6 18H24Z" /><path class="a-metal" d="M24 42h44v6H24Z" /><path class="a-cream" d="M26 48h40l-5 44H31Z" /><path class="a-cool" d="M28 62h36l-2 14H30Z" /><path class="a-deep" d="M72 46h32L91 66v22h8v5H77v-5h8V66Z" /><path class="a-light" d="M78 50h20l-10 14Z" /></>,
   // A clock whose hand goes round again
   review: <><circle class="a-deep" cx="60" cy="54" r="40" /><circle class="a-cream" cx="60" cy="54" r="32" /><path class="a-deep" d="M57 30h6v22l15 9 -3 5 -18 -10Z" /><path class="a-hot" d="M57 22h6v7h-6ZM57 79h6v7h-6ZM28 51h7v6h-7ZM85 51h7v6h-7Z" /></>,
 };

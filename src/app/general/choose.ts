@@ -67,17 +67,13 @@ export function sayRound(g: General, topic: SoundTopic, memories: Memories, now:
 export const sentenceRound = (topics: readonly SentenceTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(sentence)), memories, now, chance).slice(0, SPEAKING_ROUND);
 export const phraseRound = (topics: readonly PhraseTopic[], memories: Memories, now: number, chance: Chance): Item[] => inTurn(topics.flatMap(t => t.items.map(phrase)), memories, now, chance).slice(0, SPEAKING_ROUND);
 
-/** Exercises without speaking. Those of one kind, those of one subject, and a mix that takes about four minutes. */
+/** Exercises without speaking. Those of one kind and those of one subject. The mix is in mix.ts. */
 export const inPairs = (g: General): Bare[] => g.sounds.flatMap(t => t.pairs.map(hear));
 export const inPoints = (g: General): Bare[] => g.points.map(point);
 export const inGaps = (g: General): Bare[] => g.gaps.map(gap);
 export const inTexts = (t: TextTopic): Bare[] => t.items.map(text);
 export const allTexts = (g: General): Bare[] => g.texts.flatMap(inTexts);
 export const quietRound = (g: General, from: readonly Bare[], size: number, memories: Memories, now: number, chance: Chance): Item[] => finish(g, shuffle(inTurn(from, memories, now, chance).slice(0, size), chance), chance);
-export const mixRound = (g: General, sound: boolean, memories: Memories, now: number, chance: Chance): Item[] => {
-  const some = (from: Bare[], size: number) => inTurn(from, memories, now, chance).slice(0, size);
-  return finish(g, sound ? shuffle([...some(inPoints(g), 2), ...some(inGaps(g), 3), ...some(inPairs(g), 3), ...some(allTexts(g), 3)], chance) : some(allTexts(g), 12), chance);
-};
 
 export const inSounds = (g: General) => (t: SoundTopic): Bare[] => [...t.pairs.map(hear), ...wordsOf(t).map(say(g))];
 export const inSentences = (t: SentenceTopic): Bare[] => t.items.map(sentence);

@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
+import { mixAt } from './mix.mjs';
 import { launch, layoutFaults, option, serve } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
@@ -238,6 +239,7 @@ for (const [size, width, height] of SIZES) {
   });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked });
+  await mixAt({ step, open, fits, size, viewport, phone });
 }
 
 const small = { viewport: { width: 375, height: 812 } };
