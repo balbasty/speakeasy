@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { MicError } from '../../recorder.ts';
 import { practiceOf } from '../lib/count.ts';
 import { SOUNDS } from '../lib/exam.ts';
@@ -40,7 +40,7 @@ export function MockExam({ exam }: { exam: Exam }) {
   on.current = run;
   // The recordings are nowhere else. So Back asks first, and a computer asks before it closes the page.
   const risk = stage === 'exam' || (stage === 'review' && !!run.mock?.runs.some(r => r.turns.some(t => t.who === 'you' && t.take))), way = useGuard(risk, 'practise');
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!risk) return;
     const ask = (e: BeforeUnloadEvent) => e.preventDefault();
     addEventListener('beforeunload', ask);
