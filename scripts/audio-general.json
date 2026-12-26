@@ -38,17 +38,8 @@
     "words/isabella/hole": {
       "speed": 1.05
     },
-    "words/fable/thick": {
-      "speed": 1.05
-    },
     "words/emma/thing": {
-      "speed": 1.2
-    },
-    "words/fable/thing": {
-      "speed": 1.2
-    },
-    "words/emma/path": {
-      "speed": 1.05
+      "speed": 1.35
     },
     "words/isabella/fourth": {
       "speed": 1.2
@@ -60,7 +51,8 @@
       "speed": 1.2
     },
     "words/fable/though": {
-      "speed": 1.2
+      "speed": 1.2,
+      "phonemes": "ðˈQ!"
     },
     "words/isabella/those": {
       "speed": 1.2
@@ -176,9 +168,6 @@
     "words/emma/author": {
       "speed": 1.2
     },
-    "words/fable/they": {
-      "speed": 1.05
-    },
     "words/isabella/day": {
       "speed": 1.05
     },
@@ -259,6 +248,23 @@
     },
     "words/emma/eyes": {
       "speed": 1.05
+    },
+    "words/isabella/thank": {
+      "speed": 1.1,
+      "phonemes": "θˈaŋk!"
+    },
+    "words/lewis/path": {
+      "speed": 1.1
+    },
+    "words/lewis/deaf": {
+      "speed": 1
+    },
+    "words/isabella/thing": {
+      "speed": 1.2,
+      "phonemes": "θˈɪŋ!"
+    },
+    "words/emma/worth": {
+      "speed": 1
     }
   },
   "lines": {
@@ -326,7 +332,7 @@
     "gaps/taller-than": "2c2ee59a044688d3",
     "gaps/taught-himself": "ae94dac2983d2305",
     "gaps/tea-and-biscuit": "7a723f7992ac9c30",
-    "gaps/think-about": "e8f157ca9afc7c33",
+    "gaps/think-about": "196274835764c21e",
     "gaps/turn-off": "a5718297cb0adf8e",
     "gaps/used-to-live": "e4683c0d8f1c163d",
     "gaps/walked-along": "51c51ce3b79e8615",
@@ -335,7 +341,7 @@
     "gaps/works-in": "5fa491187cdc26a5",
     "gaps/would-you-mind": "6118ca05e875c794",
     "points/allotment": "679ca14cbf8c1aff",
-    "points/concert": "d43cd3890310e64a",
+    "points/concert": "9ab13dfae0b0eb07",
     "points/dinner-guests": "ca2d9e17b617a801",
     "points/driving-test": "ef9ef5457a5c5ebf",
     "points/festival": "70e8cb6143b04717",
@@ -761,7 +767,6 @@
     "words/emma/pan": "fbadfec3ee635352",
     "words/emma/parents": "c1c819e1e6caaecb",
     "words/emma/pass": "b1a65efce3ba3e88",
-    "words/emma/path": "68eacb8c65e28d99",
     "words/emma/pen": "508cac5661d7c7a5",
     "words/emma/people": "4f6f68c08ab950fe",
     "words/emma/person": "0fe0ca6cd1abfa01",
@@ -850,9 +855,8 @@
     "words/emma/then": "5a11436fd60a0079",
     "words/emma/there": "ae10f9cadcae513e",
     "words/emma/they": "6a387b6ff8865428",
-    "words/emma/thick": "dd03156fb5775813",
     "words/emma/thin": "25813ae459c65ea3",
-    "words/emma/thing": "c1a4b52383e1cf7f",
+    "words/emma/thing": "e34c5ce80cf69d88",
     "words/emma/think": "eb244d4a38f8a3cc",
     "words/emma/thirst": "b4f07a4311a20b02",
     "words/emma/thirsty": "3509ccd74c30b992",
@@ -910,7 +914,7 @@
     "words/emma/world": "57e9f9716019018a",
     "words/emma/worm": "30b58dc28b439846",
     "words/emma/worse": "97c7a8fabd0532b1",
-    "words/emma/worth": "d9908a80fd68bde5",
+    "words/emma/worth": "264e12c9390f2421",
     "words/emma/wrong": "d13027bd3eb6bf8d",
     "words/emma/wrote": "436059ab6db42bab",
     "words/emma/young": "bbb71d6754734a10",
@@ -1048,7 +1052,6 @@
     "words/fable/old": "cbdc08600ea8f8bd",
     "words/fable/pan": "2c8881be314b8204",
     "words/fable/pass": "cddf92cc96a1a1f9",
-    "words/fable/path": "0faa832b10f26006",
     "words/fable/pen": "e1b45fd7ba8bb54c",
     "words/fable/place": "3ba4f663af082dbd",
     "words/fable/play": "21d78150ad0d4884",
@@ -1109,14 +1112,11 @@
     "words/fable/tenth": "b4fda1d2a0cd54d5",
     "words/fable/then": "64baaeedced33a6d",
     "words/fable/there": "2c08134f82ef36d6",
-    "words/fable/they": "30d6d0ddcb96ec38",
-    "words/fable/thick": "533d73f83b1d60c7",
     "words/fable/thin": "fba5dd0f7e0e1f66",
-    "words/fable/thing": "96e06d0a76efa98c",
     "words/fable/think": "cadf17230ec337c1",
     "words/fable/thirst": "9fe7c27ed0869683",
     "words/fable/those": "466bb341a1cd84e2",
-    "words/fable/though": "b8f3c9d3c8c09482",
+    "words/fable/though": "fcbf15492d5c0586",
     "words/fable/thought": "f99d452c646c0b83",
     "words/fable/three": "e4f4420e3e7d92b7",
     "words/fable/ticket": "82fea5a665203e1f",
@@ -1348,13 +1348,13 @@
     "words/isabella/taught": "caa69419e215c2fc",
     "words/isabella/tense": "dfb1a9d0ae3f64d1",
     "words/isabella/tenth": "8440e8087812b51b",
-    "words/isabella/thank": "6abb866b101ef597",
+    "words/isabella/thank": "2c6dac89e0c0938d",
     "words/isabella/then": "a0833f2fffec441d",
     "words/isabella/there": "f8a3f026cfdbe98e",
     "words/isabella/they": "fd0686abf154e8c8",
     "words/isabella/thick": "0b7eef6db9a34c1c",
     "words/isabella/thin": "18bca4176e6644ab",
-    "words/isabella/thing": "11169c4659b09192",
+    "words/isabella/thing": "a62d288def3b32b5",
     "words/isabella/think": "900089a9afeb8669",
     "words/isabella/thirst": "a6dd3bdbb32df29d",
     "words/isabella/those": "8560d55e88484ce6",
@@ -1488,7 +1488,7 @@
     "words/lewis/dare": "9f4af0064d637c76",
     "words/lewis/daughter": "923e5b6e6d508aa1",
     "words/lewis/day": "c6f1436e1e30a4c4",
-    "words/lewis/deaf": "8b21ccc1497b6ee4",
+    "words/lewis/deaf": "9c834ef2e743eea8",
     "words/lewis/death": "d680e2b81e0da3ff",
     "words/lewis/decided": "9428ee6c5d3aac52",
     "words/lewis/den": "26f0ac12a0601f06",
@@ -1633,7 +1633,7 @@
     "words/lewis/pan": "933a0037c35d3218",
     "words/lewis/parents": "fdb05630303735b3",
     "words/lewis/pass": "4afef4bff68d339e",
-    "words/lewis/path": "d438e19f79d86d89",
+    "words/lewis/path": "40f75c4f90cc26d4",
     "words/lewis/pen": "bb282ec84b13a9a2",
     "words/lewis/people": "7c40c796665147f9",
     "words/lewis/person": "30f818fa39b198ed",
@@ -1781,7 +1781,6 @@
     "words/lewis/world": "96a393c2ed4bf3e3",
     "words/lewis/worm": "7c6955fa01403fcc",
     "words/lewis/worse": "d3ca70bfbcb5e593",
-    "words/lewis/worth": "c562063da850db14",
     "words/lewis/wrong": "7ad49450f434c811",
     "words/lewis/wrote": "57ee5dd56085e4a9",
     "words/lewis/young": "95b7e8b43a382630"
