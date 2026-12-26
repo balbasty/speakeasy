@@ -64,7 +64,16 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
 
-After any change, listen to the new files and run `npm run validate`. AUDIOCHECK
+After any change, listen to the new files and run `npm run validate`. Then let a speech model write down what it hears:
+
+```sh
+node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
+```
+
+For Grade 5 two models listened to all 231 files (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
+short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
+full stop or question mark in `spoken` cures that and does not change the melody, because this voice falls in questions too. Six questions got other words. What
+is still not heard as written is only spelling, numbers, words that sound the same (one, won) and small endings (love, loved). No person has listened yet.
 
 ## General practice
 

@@ -637,7 +637,7 @@
             "followUps": [
               {
                 "id": "festivals-5-follow-1",
-                "text": "Will there be more of them, or fewer?"
+                "text": "Will there be more festivals, or fewer?"
               },
               {
                 "id": "festivals-5-follow-2",
@@ -1064,7 +1064,7 @@
             "id": "transport-8",
             "ask": {
               "id": "transport-8-ask",
-              "text": "Is there enough public transport in your area?"
+              "text": "Does your area have enough public transport?"
             },
             "followUps": [
               {
@@ -1163,7 +1163,7 @@
             "followUps": [
               {
                 "id": "occasions-1-follow-1",
-                "text": "Did you do anything different last year?"
+                "text": "Was it different last year?"
               },
               {
                 "id": "occasions-1-follow-2",
@@ -1197,7 +1197,7 @@
             "followUps": [
               {
                 "id": "occasions-2-follow-1",
-                "text": "How many people were there?"
+                "text": "How many guests were there?"
               },
               {
                 "id": "occasions-2-follow-2",
@@ -2065,7 +2065,7 @@
             "followUps": [
               {
                 "id": "songs-8-follow-1",
-                "text": "Do a lot of people dance?"
+                "text": "Do many people dance?"
               },
               {
                 "id": "songs-8-follow-2",
@@ -2295,7 +2295,7 @@
             "followUps": [
               {
                 "id": "experiences-5-follow-1",
-                "text": "What do you like talking about with new people?"
+                "text": "What do you usually ask new people?"
               },
               {
                 "id": "experiences-5-follow-2",
