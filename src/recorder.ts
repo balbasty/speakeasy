@@ -16,7 +16,7 @@ export const MIC: Record<MicProblem, string> = {
 export interface Recording { stop(): void; cancel(): void; done: Promise<Float32Array | null> }
 
 /** Starts recording. Must be called from a tap: iPhones only allow sound to start that way. */
-export async function record(onLevel: (level: number) => void): Promise<Recording> {
+export async function record(onLevel: (level: number) => void, most = MAX_SECONDS): Promise<Recording> {
   if (typeof AudioContext === 'undefined' || !navigator.mediaDevices?.getUserMedia) throw new MicError('unsupported');
   const audio = new AudioContext();
   const awake = audio.resume(); // before any await, while the tap still counts
@@ -52,7 +52,7 @@ export async function record(onLevel: (level: number) => void): Promise<Recordin
       parts.push(part);
       length += part.length;
       onLevel(Math.max(...part.map(Math.abs)));
-      if (length >= MAX_SECONDS * audio.sampleRate) end(true);
+      if (length >= most * audio.sampleRate) end(true);
     };
     if (audio.audioWorklet) {
       await audio.audioWorklet.addModule(new URL('./recorder-worklet.js', document.baseURI).href);
@@ -64,7 +64,7 @@ export async function record(onLevel: (level: number) => void): Promise<Recordin
       old.onaudioprocess = e => take(e.inputBuffer.getChannelData(0).slice());
       node = old;
     }
-    const timer = setTimeout(end, (MAX_SECONDS + 1) * 1000, true); // in case no sound arrives at all
+    const timer = setTimeout(end, (most + 1) * 1000, true); // in case no sound arrives at all
     source.connect(node);
     node.connect(audio.destination); // silent, but some browsers only run connected nodes
     return { stop: () => setTimeout(end, 150, true), cancel: () => end(false), done };
