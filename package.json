@@ -14,6 +14,7 @@
     "test:examiner": "node e2e/examiner.mjs",
     "test:chat": "node e2e/chat.mjs",
     "test:check": "node e2e/check.mjs",
+    "test:sounds": "node e2e/sounds.mjs",
     "test:webkit": "node e2e/webkit.mjs",
     "models": "node scripts/model-files.mjs",
     "validate": "node scripts/validate.ts"

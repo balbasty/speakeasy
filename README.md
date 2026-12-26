@@ -32,6 +32,7 @@ npm run test:examiner   # tries dist/ with the real models and synthetic speech;
 npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
 npm run test:check -- --dist dist --models <folder>   # the check trial with the real model, in Chromium. Add --browser webkit under xvfb-run for WebKit
+npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with the real model. WebKit as above
 ```
 
 `npm run dev` works without content. `npm run build` does not: it stops if `content/gese-7.json` or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
