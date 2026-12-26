@@ -14,7 +14,7 @@
     },
     {
       "id": "greeting-start",
-      "text": "Good. Let's start with your topic. What have you chosen to talk about?"
+      "text": "Right. Let's start with your topic. What have you chosen to talk about?"
     }
   ],
   "closing": [
@@ -337,7 +337,7 @@
         "about": "what the examiner prefers",
         "line": {
           "id": "topic-answer-prefer",
-          "text": "That's a difficult choice! I think I prefer the same as you, because you've explained it so well."
+          "text": "That's a difficult choice! I think I'd choose the same as you, because you've explained it so well."
         }
       },
       {
@@ -535,7 +535,7 @@
             "followUps": [
               {
                 "id": "festivals-2-follow-1",
-                "text": "When did you last go to one?"
+                "text": "How long did you stay at the last one you went to?"
               },
               {
                 "id": "festivals-2-follow-2",
@@ -705,7 +705,7 @@
             "followUps": [
               {
                 "id": "festivals-7-follow-1",
-                "text": "Do you think that's enough?"
+                "text": "Would you like to have more festivals there?"
               },
               {
                 "id": "festivals-7-follow-2",
@@ -1308,7 +1308,7 @@
             ],
             "back": {
               "id": "occasions-5-back",
-              "text": "Yes, my best friend's wedding in June. I'll give a short speech, so I'm a little nervous."
+              "text": "Yes, my best friend's wedding in June. I'll have to give a short speech, so I'm a little nervous."
             },
             "functions": [
               "future",
@@ -2231,7 +2231,7 @@
               },
               {
                 "id": "experiences-3-follow-2",
-                "text": "Do you think you'll go back?"
+                "text": "How long did you stay there?"
               }
             ],
             "back": {
@@ -2241,7 +2241,7 @@
             "functions": [
               "recent",
               "reason",
-              "future"
+              "duration"
             ],
             "model": {
               "text": "I've just been to Wales for the first time. I went for a long weekend with two friends, because we were all tired of the city. We stayed in a little house near a lake. We walked a lot, about fifteen kilometres a day, and it didn't rain once! There weren't many people, because it was the beginning of March. My friends want to go back in summer, but I'd rather go in spring again, because it's quieter.",
@@ -2261,7 +2261,7 @@
             "followUps": [
               {
                 "id": "experiences-4-follow-1",
-                "text": "How do you like to learn new things?"
+                "text": "Do you prefer learning alone or with a teacher?"
               },
               {
                 "id": "experiences-4-follow-2",
@@ -2295,7 +2295,7 @@
             "followUps": [
               {
                 "id": "experiences-5-follow-1",
-                "text": "What do you usually ask new people?"
+                "text": "Do you meet a lot of new people in a normal week?"
               },
               {
                 "id": "experiences-5-follow-2",
