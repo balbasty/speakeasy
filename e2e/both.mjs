@@ -1,6 +1,7 @@
 // One browser test for two browsers: Chromium, or with `--browser webkit` WebKit, the engine of Safari. e2e/check.mjs and e2e/sounds.mjs use it.
-import { spawn } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launch, option } from './serve.mjs';
 
@@ -9,20 +10,28 @@ export const webkit = option('--browser') === 'webkit';
 /** An honest answer to the safety test, for a worker that stands in for ours. */
 export const TESTED = "{ type: 'tested', network: true, text: true, left: [] }";
 const only = option('--only'), shots = option('--shots');
+/** So long may one request to the driver take. No step needs more: whatever takes longer on the page is asked about again and again. */
+const LIMIT = Number(option('--limit') ?? 90) * 1000;
+class Stalled extends Error {}
 
 /** `clip`: where the page says which word the made-up microphone has to say. `more`: what the pages under test can do besides. `reset`: before each test. */
 export function both({ server, site, base, asked }, { clip, more, reset }) {
-  let failures = 0, driver, browser;
+  let failures = 0, driver, port = 7000 + process.pid % 2000, browser; const stalls = [];
+  const end = () => { if (driver) for (const [pid] of family(driver.pid)) try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ } driver = null; };
+  for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { end(); process.exit(1); });
   /** What both browsers can do, so that every test runs in both. */
   async function open(size = [375, 812], scheme = 'light') {
     let js, click, close, shot = async () => {}, page = null;
     if (webkit) {
-      const port = 7000 + process.pid % 2000; driver ??= spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }); await wait(1500);
-      const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
+      driver ??= spawn('WebKitWebDriver', [`--port=${++port}`], { stdio: 'ignore' }); await wait(1500);
+      const ask = async (method, path, body) => {
+        const late = AbortSignal.timeout(LIMIT);
+        try { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body), signal: late }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; } catch (e) { throw late.aborted ? new Stalled(`No answer to ${method} ${path.replace(/^\/[^/]+/, '')} in ${LIMIT / 1000} s`) : e; }
+      };
       const { sessionId } = await ask('POST', '', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary: process.env.MINIBROWSER ?? '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser', args: ['--automation'] } } } });
       js = async script => ask('POST', `/${sessionId}/execute/async`, { script: `const done = arguments[arguments.length - 1]; (async () => (${script}))().then(x => done(x ?? null), e => done('ERROR ' + e));`, args: [] });
       click = async xpath => { const e = Object.values(await ask('POST', `/${sessionId}/element`, { using: 'xpath', value: xpath }))[0]; await ask('POST', `/${sessionId}/element/${e}/click`, {}); };
-      close = () => ask('DELETE', `/${sessionId}`).catch(() => {});
+      close = () => ask('DELETE', `/${sessionId}`).catch(e => { if (e instanceof Stalled) throw e; });
       var go = path => ask('POST', `/${sessionId}/url`, { url: base + path });
     } else {
       browser ??= await launch();
@@ -48,18 +57,35 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
   }
   async function step(name, run, ...how) {
     if (only && !name.includes(only)) return;
-    const t = Date.now(); let p;
-    site.edit = null; site.headers = null; asked.length = 0; reset();
-    try { p = await open(...how); await run(p); console.log(`ok ${name} (${Date.now() - t} ms)`); } catch (e) { failures++; console.error(`FAILED ${name}\n${e.stack}`); } finally { await p?.close(); }
+    for (const again of [false, true]) {
+      const t = Date.now(); let p, error;
+      site.edit = null; site.headers = null; asked.length = 0; reset();
+      try { p = await open(...how); await run(p); } catch (e) { error = e; }
+      if (!(error instanceof Stalled)) await p?.close().catch(e => { if (error) end(); else error = e; });
+      if (!error) return console.log(`ok ${name} (${Date.now() - t} ms${again ? ', at the second try' : ''})`);
+      if (!(error instanceof Stalled)) { failures++; return console.error(`FAILED ${name}\n${error.stack}`); }
+      const known = inGStreamer(); end(); // the next step gets a fresh browser
+      stalls.push(name); console.error(`STALLED ${name}: ${error.message}. ${known ? 'The page hangs in GStreamer, the media layer of WebKitGTK, which Safari does not have.' : 'The cause is not known.'}`);
+      if (!known || again) { failures++; return console.error(`FAILED ${name}`); }
+    }
+  }
+  /** Saves what the main thread of each page is doing. True only if one of them hangs in GStreamer. */
+  function inGStreamer() {
+    const pages = driver ? family(driver.pid).filter(([, { command }]) => command.includes('WebKitWebProcess')) : [], folder = mkdtempSync(join(tmpdir(), 'stalled-'));
+    return pages.map(([pid]) => {
+      const { stdout } = spawnSync('gdb', ['-batch', '-iex', 'set debuginfod enabled off', '-p', String(pid), '-ex', 'thread 1', '-ex', 'bt'], { encoding: 'utf8', timeout: 180e3 }), stack = stdout?.slice(stdout.lastIndexOf('[Switching to thread 1')) ?? '', file = join(folder, `${pid}.txt`);
+      writeFileSync(file, stdout || 'gdb gave nothing. Is it installed?'); console.error(`   the stack: ${file}`); return /^#\d+ .*\bgst_/m.test(stack);
+    }).includes(true);
   }
   /** A worker that says whatever a test wants, in place of ours. */
   const hostile = code => { site.edit = (file, body) => (file.startsWith('/check/') ? code : body); };
-  return { step, hostile, renderers, finish() { driver?.kill(); void browser?.close(); server.close(); process.exit(failures ? 1 : 0); } };
+  return { step, hostile, renderers, finish() { if (stalls.length) console.error(`${stalls.length} stalled: ${stalls.join('; ')}`); else if (webkit) console.log('0 stalled'); end(); void browser?.close(); server.close(); process.exit(failures ? 1 : 0); } };
 }
 
-/** Only those that this test started: other browsers on this computer are none of its business. */
-function renderers() {
+/** A process and all that it started, parents first. Only those: other browsers on this computer are none of our business. */
+function family(root) {
   const all = new Map(readdirSync('/proc').filter(x => /^\d+$/.test(x)).flatMap(pid => { try { return [[Number(pid), { parent: Number(/PPid:\s+(\d+)/.exec(readFileSync(`/proc/${pid}/status`, 'utf8'))[1]), command: readFileSync(`/proc/${pid}/cmdline`, 'utf8') }]]; } catch { return []; } }));
-  const mine = pid => { for (let p = pid; p > 1; p = all.get(p)?.parent ?? 0) if (p === process.pid) return true; return false; };
-  return [...all].filter(([pid, { command }]) => /type=renderer/.test(command) && mine(pid)).map(([pid]) => pid);
+  const found = [root]; for (const pid of found) for (const [x, { parent }] of all) if (parent === pid) found.push(x);
+  return found.filter(pid => all.has(pid)).map(pid => [pid, all.get(pid)]);
 }
+const renderers = () => family(process.pid).filter(([, { command }]) => /type=renderer/.test(command)).map(([pid]) => pid);
