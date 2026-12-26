@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { experimentalIn } from '../../check/sounds.ts';
+import { Rough } from '../check/Rough.tsx';
 import { isOn, useChoice } from '../check/choice.ts';
 import { Offer, useFiles } from '../check/Offer.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -54,7 +56,7 @@ export function GeneralPage({ kind }: { kind: GeneralKind }) {
 /** One topic: a short tip, the exercises, and everything in it to listen to. */
 export function GeneralTopic({ topic: t }: { topic: Topic }) {
   useFiles();
-  const all = useStore().general, checks = useChoice().on && isOn(), judged = t.kind === 'sounds' && t.items.some(checksIn(t.of)), example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
+  const all = useStore().general, checks = useChoice().on && isOn(), judged = t.kind === 'sounds' && t.items.some(checksIn(t.of)), wrong = t.kind === 'sounds' ? Math.max(0, ...(t.of.again ?? []).map(w => experimentalIn(w)?.experimental.wrong ?? 0)) : 0, example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
   return <Rounds page={t.name}>{(begin, playing) => <Frame page="practise">
     <Title sub={t.kind === 'phrases' ? t.of.about : t.hint} art={<Spot part={t.kind} />}>{t.name}</Title>
     {t.kind !== 'phrases' && <section class="card"><h2>How to say it</h2><p>{t.of.tip}</p></section>}
@@ -62,10 +64,10 @@ export function GeneralTopic({ topic: t }: { topic: Topic }) {
       <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance, isOn()), checks: checksIn(t.of) })}>Say the words</button></>
         : <button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => (t.kind === 'sentences' ? sentenceRound([t.of], memories(), now(), chance) : phraseRound([t.of], memories(), now(), chance)) })}>Start</button>}</div>
       <p class="soft">{noteOf(t.items, all)}</p>
-      {checks && t.kind === 'sounds' && <p>{judged ? 'After “Say the words”, the app shows which words are worth another go.' : 'The app cannot check this sound. You can still practise it.'}</p>}
+      {checks && t.kind === 'sounds' && <p>{wrong ? <><Rough /> The app can listen to this sound, but the model often gets it wrong, about {wrong} times in 10. Trust your ear more than this.</> : judged ? 'After “Say the words”, the app shows which words are worth another go.' : 'The app cannot check this sound. You can still practise it.'}</p>}
       {example && !(checks && judged) && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
       <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you {checks && judged ? 'finish the round' : 'go on'} or leave the page.</p></section>
-    {t.kind === 'sounds' && judged && <Offer />}
+    {t.kind === 'sounds' && judged && <Offer rough={wrong > 0} />}
     <Unheard sound={playing.sound} />
     {t.kind === 'sounds' ? <Words of={t.of} playing={playing} /> : t.kind === 'sentences' ? <Sentences of={t.of} playing={playing} /> : <Phrases of={t.of} playing={playing} />}
   </Frame>}</Rounds>;

@@ -6,6 +6,7 @@ import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { CUT, MIC } from '../screens/Talk.tsx';
 import { Icon } from '../ui/bits.tsx';
+import { Rough } from '../check/Rough.tsx';
 import type { PhraseItem, SayItem, SentenceItem } from './choose.ts';
 import { Marked, Sounds } from './Marked.tsx';
 import { general } from './content.ts';
@@ -21,8 +22,8 @@ export const Unheard = ({ sound }: { sound: Sound }) => (sound === 'missing' ? <
 export const Listen = ({ player, id, name = 'Listen', label, disabled }: { player: Player; id: string; name?: string; label?: string; disabled?: boolean }) => <button type="button" class="btn" aria-label={label} disabled={disabled} onClick={() => void player.play(id)}><Icon name="play" size={20} />{name}</button>;
 
 /** A word, a sentence or an answer to a cue: listen, say it aloud, and hear both. Nobody has to judge: whoever wants a thing back tomorrow can say so.
- *  `check`: the model listens to it after the round (yes), cannot (no), or is off. The recording goes with this component, unless the round keeps it for the check. */
-export function Speak({ item, check = 'off', playing: { player, sound, at }, frame, onDone }: { item: SayItem | SentenceItem | PhraseItem; check?: 'yes' | 'no' | 'off'; playing: Playing; frame: Frame; onDone: (good: boolean, take: Take | null) => void }) {
+ *  `check`: the model listens to it after the round (yes), often gets it wrong (try), cannot (no), or is off. The recording goes with this component, unless the round keeps it for the check. */
+export function Speak({ item, check = 'off', playing: { player, sound, at }, frame, onDone }: { item: SayItem | SentenceItem | PhraseItem; check?: 'yes' | 'try' | 'no' | 'off'; playing: Playing; frame: Frame; onDone: (good: boolean, take: Take | null) => void }) {
   const [step, setStep] = useState<Step>('ready'), [take, setTake] = useState<Take | null>(null), [mic, setMic] = useState(true), [problem, setProblem] = useState(''), [gone, setGone] = useState(false);
   const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const free = item.kind === 'phrase', id = item.kind === 'say' ? (item.again ? clip.again : clip.word)(item.voice, item.word) : item.kind === 'sentence' ? clip.sentence(item.sentence.id) : clip.cue(item.cue.id), again = item.kind === 'say' && item.again;
@@ -88,6 +89,7 @@ export function Speak({ item, check = 'off', playing: { player, sound, at }, fra
         <button type="button" class="btn quiet" onClick={() => void start(mic)}>{take ? 'Record again' : 'Say it again'}</button>
       </div>
       {gone && <p class="soft" role="status">You left the page, so your recording was deleted.</p>}
+      {check === 'try' && take && <p class="soft"><Rough /> The app listens to this word after the round, but it is often wrong.</p>}
       <p class="soft">{check === 'yes' ? (take ? 'The app checks this word after the round.' : 'Without a recording, the app cannot check this word.') : `${check === 'no' ? 'The app cannot check this one. ' : ''}You can go on, or see it again tomorrow.`}</p>
     </>}
     <p class="sr" role="status">{now === 'example' ? 'The example' : now === 'you' ? 'You' : ''}</p>

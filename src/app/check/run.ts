@@ -1,7 +1,7 @@
 /** The check after a round: one worker for all recordings, then it ends and gives its memory back. Loaded only when it is needed. */
 import { alone, Busy, canLock } from '../../check/alone.ts';
 import { MOST_SAMPLES } from '../../check/protocol.ts';
-import { soundsFor, trustedIn } from '../../check/sounds.ts';
+import { experimentalIn, soundsFor, trustedIn } from '../../check/sounds.ts';
 import { Checker, Refused } from '../../check/start.ts';
 import { quietly } from '../../results.ts';
 import { trim } from '../../audio.ts';
@@ -49,7 +49,7 @@ export async function checkRound(items: readonly Held[], signal: AbortSignal, on
           const { word, blob, at } = held; let one: Checked = { held, tried: tried(word, at, 0, false) };
           signal.throwIfAborted();
           const whole = trim(await samples(blob)), audio = whole?.slice(0, MOST_SAMPLES);
-          if (audio && (hasHiss(audio) || !NEEDS_HISS.includes(trustedIn(word)!.id))) {
+          if (audio && (hasHiss(audio) || !NEEDS_HISS.includes((trustedIn(word) ?? experimentalIn(word))!.id))) {
             const sounds = soundsFor(word);
             try { const a = await checker.run(audio, sounds, WORD); one = { held, tried: tried(word, at, a.margin, a.heard !== null), way: a.margin < 0 ? sounds[1][a.way] : undefined }; } catch (e) { if (!(e instanceof Refused)) throw e; }
           }

@@ -18,6 +18,8 @@ export interface Sound {
   phrase: Ear | null;
   /** At this margin or below, the evidence for the mistake is so strong that the word may be named: of 100 good ones, fewer than 5 land there. Null: no such limit was found. */
   strong: number | null;
+  /** Only for sounds that the model often gets wrong, so that whatever it says must be called experimental. `limit`: as `strong`, but far less sure. `wrong`: how often it is wrong, in ten. */
+  experimental?: { limit: number; wrong: number };
   /** Word → its sounds, with “_” before the one that is checked. */
   words: Record<string, string>;
   /** Words that the model often mishears: for listening only. */
