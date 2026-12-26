@@ -43,7 +43,7 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
     const until = async (what, script, ms = 60e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(200)) { const x = await js(script); if (x) return x; } throw new Error(`${what} never came. The page says: ${String(await js('document.querySelector("main")?.innerText')).slice(0, 3000)}`); };
     const p = {
       get page() { return page; }, /** Goes on in another tab. */ use: n => { page = n; }, js, until, go, shot, close,
-      tap: async name => { const x = `//button[not(@disabled) and starts-with(normalize-space(), '${name}')]`; await until(`the button ${name}`, `!!document.evaluate(${JSON.stringify(x)}, document, null, 9).singleNodeValue`); await click(x); },
+      tap: async name => { const x = `//button[not(@disabled) and starts-with(normalize-space(), '${name}')]`; await until(`the button ${name}`, `!!document.evaluate(${JSON.stringify(x)}, document, null, 9).singleNodeValue`); if (webkit) await wait(500); await click(x); }, // no faster than a person: WebKitGTK often hangs if a sound is changed in the moment when it starts
       says: (text, ms) => until(text, `document.body.innerText.includes(${JSON.stringify(text)})`, ms),
       text: () => js('document.querySelector("main").innerText'),
       hide: () => js(`(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); })()`),
