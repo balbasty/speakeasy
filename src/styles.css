@@ -60,3 +60,9 @@ pre { max-height: 18rem; overflow: auto; background: var(--back); border: 1px so
 #privacy ~ ul li { margin: .4rem 0; }
 footer { padding-top: .5rem; padding-bottom: 2.5rem; text-align: center; }
 a { color: var(--brass); display: inline-block; padding: .75rem; }
+.phrase { font-size: clamp(1.75rem, 9vw, 2.75rem); line-height: 1.2; margin: .25rem 0 1rem; }
+.phrase:focus { outline: none; }
+.tests { padding-left: 1.2rem; }
+.tests li { margin: .4rem 0; }
+.rounds .more td { text-align: left; color: var(--soft); font-size: .9rem; padding-top: 0; }
+.rounds tr:not(.more) > * { border-bottom: 0; }

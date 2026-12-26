@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import type { Plugin } from 'vite';
 import { MODEL_FILE_HOSTS, MODEL_HOST } from './src/config.ts';
-import { APP_CSP, chatCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
+import { APP_CSP, chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, worker } from './scripts/worker.ts';
+import { ENGINE_VERSION } from './src/trial-check/lazy.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
 import { fixture } from './test/fixture/content.ts';
@@ -20,6 +21,8 @@ const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the tria
 const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
 const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
+const installed = (JSON.parse(String(fromPackage('onnxruntime-web/package.json'))) as { version: string }).version;
+if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/trial-check/lazy.ts`);
 /** Cuts one engine file into parts, and says what the whole must be. */
 function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];
@@ -68,7 +71,7 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS), '/trial-check.html': checkPageCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? APP_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
@@ -129,9 +132,10 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [credits(), site(), offline(fake)],
     resolve: { alias: { '#content': path(fake ? './test/fixture/content.ts' : './src/app/content.ts') } },
-    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine) },
-    worker: { format: 'es', plugins: () => [credits()] },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
+    define: { __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    // The worker of the check gets a folder of its own, because it has a policy of its own.
+    worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), check: path('./trial-check.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });

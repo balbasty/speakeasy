@@ -1,0 +1,73 @@
+import workerUrl from './checker.ts?worker&url';
+import { describe } from '../errors.ts';
+import { readMessage } from './protocol.ts';
+import type { Answer, FromWorker, Load, Tested, ToWorker } from './protocol.ts';
+
+/** Changes with the worker's policy. A browser may keep the old policy of a stored file whose content is the same. */
+declare const __CHECK_POLICY__: string;
+
+export interface Test extends Tested { /** The page itself cannot run the engine. */ page: boolean }
+export const passed = (t: Test) => t.page && t.network && t.text && !t.left.length;
+
+/** A tiny program that gives 42. The page's own policy must refuse to run it. Safari lets a page prepare it, so it has to be run. */
+const TINY = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 127, 3, 2, 1, 0, 7, 5, 1, 1, 102, 0, 0, 10, 6, 1, 4, 0, 65, 42, 11]);
+const pageRefuses = () => WebAssembly.instantiate(TINY).then(() => false, () => true);
+
+/** The page's side of one worker. Everything that goes wrong ends the worker, and then nothing more is sent to it. */
+export class Checker {
+  private readonly worker: Worker;
+  private waiting: { resolve(m: FromWorker): void; reject(e: Error): void; clock: ReturnType<typeof setTimeout> } | null = null;
+  private dead: Error | null = null;
+  private vocab: Record<string, number> = {};
+  private onStage: (stage: 'files' | 'start') => void = () => {};
+
+  private constructor() {
+    this.worker = new Worker(`${new URL(workerUrl, document.baseURI).href}?${__CHECK_POLICY__}`, { type: 'module' });
+    this.worker.onerror = e => { e.preventDefault(); this.end(new Error(describe(e))); };
+    this.worker.onmessageerror = () => this.end(new Error('The worker sent something that cannot be read.'));
+    this.worker.onmessage = ({ data }: MessageEvent<unknown>) => {
+      const m = readMessage(data, this.vocab);
+      if (m?.type === 'stage') return this.onStage(m.stage);
+      if (m?.type === 'error') return this.end(new Error(m.message));
+      const w = this.waiting;
+      if (!w) return this.end(new Error('The worker spoke without being asked.'));
+      this.waiting = null; clearTimeout(w.clock);
+      if (m) w.resolve(m); else w.reject(new Refused());
+    };
+  }
+
+  /** Starts a worker and tests it. It comes back only if it is as closed as it should be. Otherwise it is ended and the test says why. */
+  static async open(): Promise<{ checker: Checker | null; test: Test }> {
+    const c = new Checker(), [page, m] = await Promise.all([pageRefuses(), c.wait('tested', 30_000)]).catch(e => { c.end(e as Error); throw e; }), test = { page, network: m.network, text: m.text, left: m.left };
+    if (!passed(test)) c.end(new Error('The safety test failed.'));
+    return { checker: passed(test) ? c : null, test };
+  }
+  private wait<T extends FromWorker['type']>(type: T, limit: number) {
+    return new Promise<Extract<FromWorker, { type: T }>>((resolve, reject) => {
+      if (this.dead) return reject(this.dead);
+      this.waiting = { reject, clock: setTimeout(() => this.end(new Error('It did not answer in time.')), limit), resolve: m => { if (m.type === type) resolve(m as Extract<FromWorker, { type: T }>); else { const e = new Refused(); this.end(e); reject(e); } } };
+    });
+  }
+  private send(m: ToWorker, transfer: Transferable[]) { if (!this.dead) this.worker.postMessage(m, transfer); }
+
+  load(files: Omit<Load, 'type'>, onStage: (stage: 'files' | 'start') => void) {
+    this.vocab = files.vocab; this.onStage = onStage;
+    const ready = this.wait('ready', 180_000);
+    this.send({ type: 'load', ...files }, [files.wasm.buffer as ArrayBuffer]);
+    return ready;
+  }
+  /** Gives a Refused if the answer makes no sense. The worker goes on. */
+  async run(audio: Float32Array, sounds: [string[], string[]]): Promise<Answer> {
+    const answer = this.wait('answer', 90_000);
+    this.send({ type: 'run', audio, sounds }, []);
+    const { heard, margin, fit, symbols, heapMB } = await answer;
+    return { heard, margin, fit, symbols, heapMB };
+  }
+  end(why = new Error('stopped')) {
+    if (this.dead) return;
+    this.dead = why; this.worker.terminate();
+    if (this.waiting) { clearTimeout(this.waiting.clock); this.waiting.reject(why); this.waiting = null; }
+  }
+}
+/** The worker said something that is not allowed. */
+export class Refused extends Error { constructor() { super('The worker gave an answer that makes no sense, so it was not used.'); } }

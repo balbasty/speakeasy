@@ -4,7 +4,7 @@
  */
 export const PLACES = {
   everywhere: 'In the app and on the trial pages.', app: 'In the app.', trials: 'Only on the trial pages, not in the app.',
-  words: 'Only on the speech model trial page, not in the app.', examiner: 'Only on the two examiner trial pages, not in the app.',
+  words: 'Only on trial pages, not in the app.', examiner: 'Only on the two examiner trial pages, not in the app.',
   chat: 'Only on the chat trial page, not in the app.',
 } as const;
 /** `file`: in node_modules, or in licences/ if the package holds no copy. `until`: where the part that concerns us ends. `from`: the page a file in licences/ was copied from. */

@@ -81,6 +81,14 @@ everybody starts. `match` is the one above. One or two chat models may follow, f
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
 
+**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before an optional check of “Say … again.” is built. No page links to it.
+
+- The model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
+  and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before every round.
+- The engine reads the weights one by one from the Blob (`src/trial-check/lazy.ts`), which nearly halves the highest memory. This depends on the
+  engine's version, so another version stops the build until it has been tried.
+- A mark in `localStorage` says which stage a round was in. If it is still there when the page opens, and no other tab holds the lock, the page had closed.
+
 ## General practice
 
 Useful for any exam, and kept apart from the exam exercises. Three exercises and a review, without time limits.

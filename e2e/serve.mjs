@@ -30,15 +30,17 @@ export function serve() {
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(rules, path), headers = site.headers?.(path, sent) ?? sent;
     asked.push(path);
-    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat' }[path];
+    if (site.answer?.(path, req, res, headers)) return; // addresses that only a test has
+    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/trial-check.html': '/trial-check' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
-    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
+    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat', '/trial-check'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
       if (path === '/_headers') throw new Error('not served');
       let body = readFileSync(join(out, file));
       if (file === '/index.html' || file.endsWith('.js')) body = renamed(String(body));
+      body = site.swap?.(file, body) ?? body;
       body = site.edit?.(file, body) ?? body; // for tests of what happens when a file is broken
-      res.writeHead(200, { ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream', 'cache-control': 'public, max-age=0, must-revalidate' }).end(body);
+      res.writeHead(200, { 'cache-control': 'public, max-age=0, must-revalidate', ...headers, 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
     } catch { res.writeHead(404, { ...headers, 'content-type': 'text/html; charset=utf-8' }).end(readFileSync(join(out, '404.html'))); }
   }).listen(0);
   return { server, site, asked, out, base: `http://localhost:${server.address().port}/` };
