@@ -83,7 +83,7 @@ other. A speech model writes down each sentence. This finds bad clips but does n
 
 Both listen to “Say … again.”: the sound model compares the word with the mistake that its topic is about (“sink” for “think”), and the speech
 model writes down the phrase. 26 of 256 were not heard right at first. 24 were remade at another speed, and 2 were left out (“arm” and “wood”
-by `bm_lewis`). Of the 254 that stay, both models hear every one as written, or as a word that sounds the same, such as “whether”. No person
+by `bm_lewis`). “nurse” by the same voice went later: a phone and Safari's engine heard it as “norse”. Of the 253 that stay, both models hear every one as written, or as a word that sounds the same, such as “whether”. No person
 has listened to them.
 
 Choices need one more check, because the author knows the answer. Give an independent reader every question of `points`, `gaps` and `texts`

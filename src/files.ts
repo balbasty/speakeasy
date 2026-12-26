@@ -1,19 +1,11 @@
 import { MODEL_CACHE, MODEL_HOST, MODEL_PATH } from './config.ts';
 import { PART } from './models.ts';
 import type { FileCheck, Model } from './models.ts';
-import { PARTS } from './parts.ts';
+import { hashIs, partHashes } from './pieces.ts';
+import type { Bytes } from './pieces.ts';
 
-type Bytes = Uint8Array<ArrayBuffer>;
+export { matches, partHashes } from './pieces.ts';
 export const folder = (m: Pick<Model, 'repo' | 'revision'>) => MODEL_HOST + MODEL_PATH.replace('{model}', m.repo).replace('{revision}', m.revision);
-
-async function hashIs(bytes: Bytes, sha256: string): Promise<boolean> {
-  const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-  return [...hash].map(b => b.toString(16).padStart(2, '0')).join('') === sha256;
-}
-export const matches = async (bytes: Bytes, [size, sha256]: FileCheck) => bytes.length === size && hashIs(bytes, sha256);
-
-/** The hash of each part. Hashing and saving copy their input, so they only ever get one part at a time. */
-export const partHashes = ([size, sha256]: FileCheck): string[] => (size <= PART ? [sha256] : PARTS[sha256]!);
 
 const WRONG = 'A downloaded file is not the expected one, so it was not used.';
 

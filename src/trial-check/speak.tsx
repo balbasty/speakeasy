@@ -4,7 +4,7 @@ import { MIC, MicError, record } from '../recorder.ts';
 import type { Recording } from '../recorder.ts';
 import { phraseOf, TEN } from './phrases.ts';
 import type { Phrase } from './phrases.ts';
-import { LONGEST } from './protocol.ts';
+import { LONGEST } from '../check/protocol.ts';
 import type { Item } from './run.ts';
 
 type Step = { is: 'phrase'; problem?: string } | { is: 'opening' } | { is: 'recording' } | { is: 'judge'; audio: Float32Array };

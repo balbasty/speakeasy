@@ -2,66 +2,27 @@
 //   node e2e/check.mjs --dist <build> --models <folder with the files as on Hugging Face> [--browser webkit] [--only <part of a name>] [--shots <folder>]
 // WebKit needs a screen, WebKitGTK and its driver: xvfb-run -a node e2e/check.mjs … --browser webkit
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP_CSP, CHECK_CSP, checkPageCsp, headersFor } from '../scripts/headers.ts';
+import { both, TESTED, wait, webkit } from './both.mjs';
 import { modelHost } from './model.mjs';
-import { launch, layoutFaults, option, serve } from './serve.mjs';
+import { layoutFaults, serve } from './serve.mjs';
 
-const { server, site, base, asked, out } = serve(), host = modelHost(site, base), only = option('--only'), shots = option('--shots'), webkit = option('--browser') === 'webkit';
-const wait = ms => new Promise(r => setTimeout(r, ms)), RESULTS = 'speakeasy:trial-check:results', MARK = 'speakeasy:trial-check:busy';
+const place = serve(), { site, base, asked, out } = place, host = modelHost(site, base), RESULTS = 'speakeasy:trial-check:results', MARK = 'speakeasy:trial-check:busy';
 const checker = `/check/${readdirSync(join(out, 'check')).find(f => f.startsWith('checker-'))}`;
-let failures = 0, driver, browser;
-
-/** What both browsers can do, so that every test runs in both. */
-async function open(size = [375, 812], scheme = 'light') {
-  let js, click, close, shot = async () => {}, page = null;
-  if (webkit) {
-    const port = 7000 + process.pid % 2000; driver ??= spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }); await wait(1500);
-    const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
-    const { sessionId } = await ask('POST', '', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary: process.env.MINIBROWSER ?? '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser', args: ['--automation'] } } } });
-    js = async script => ask('POST', `/${sessionId}/execute/async`, { script: `const done = arguments[arguments.length - 1]; (async () => (${script}))().then(x => done(x ?? null), e => done('ERROR ' + e));`, args: [] });
-    click = async xpath => { const e = Object.values(await ask('POST', `/${sessionId}/element`, { using: 'xpath', value: xpath }))[0]; await ask('POST', `/${sessionId}/element/${e}/click`, {}); };
-    close = () => ask('DELETE', `/${sessionId}`).catch(() => {});
-    var go = path => ask('POST', `/${sessionId}/url`, { url: base + path });
-  } else {
-    browser ??= await launch();
-    const context = await browser.newContext({ viewport: { width: size[0], height: size[1] }, colorScheme: scheme }); page = await context.newPage();
-    page.on('pageerror', e => { console.error(`   page error: ${e}`); failures++; }); page.on('dialog', d => d.accept());
-    js = script => page.evaluate(`(async () => (${script}))()`); click = xpath => page.click(`xpath=${xpath}`); close = () => context.close();
-    go = path => page.goto(base + path); shot = async (name, from) => { if (!shots) return; if (from) await js(`document.querySelector('${from}').scrollIntoView()`); await page.screenshot({ path: join(shots, `${name}.png`), fullPage: !from }); };
-  }
-  const until = async (what, script, ms = 60e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(200)) { const x = await js(script); if (x) return x; } throw new Error(`${what} never came. The page says: ${String(await js('document.querySelector("main")?.innerText')).slice(0, 3000)}`); };
-  const p = {
-    get page() { return page; }, /** Goes on in another tab. */ use: n => { page = n; }, js, until, go, shot, close,
-    tap: async name => { const x = `//button[not(@disabled) and starts-with(normalize-space(), '${name}')]`; await until(`the button ${name}`, `!!document.evaluate(${JSON.stringify(x)}, document, null, 9).singleNodeValue`); await click(x); },
-    says: (text, ms) => until(text, `document.body.innerText.includes(${JSON.stringify(text)})`, ms),
-    text: () => js('document.querySelector("main").innerText'),
-    rounds: () => js(`JSON.parse(localStorage.getItem('${RESULTS}') ?? '{"rounds":[]}').rounds`),
-    mark: () => js(`JSON.parse(localStorage.getItem('${MARK}'))`),
-    ended: (n, ms = 180e3) => until(`round ${n}`, `JSON.parse(localStorage.getItem('${RESULTS}') ?? '{"rounds":[]}').rounds.length >= ${n}`, ms),
-    choose: n => js(`(() => { const s = document.querySelector('#rounds'); s.value = '${n}'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`),
-    hide: () => js(`(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); })()`),
-    show: () => js(`(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); })()`),
-    async ready() { await go('trial-check'); await p.says('Passed.'); if (!await js('document.body.innerText.includes("The model is on this device.")')) { await wait(500); if (await js('document.body.innerText.includes("Nothing is downloaded until you tap")')) await p.tap('Download ('); await p.says('The model is on this device.', 120e3); } },
-    /** The microphone gives our own clip of the phrase on the screen. */
-    pretend: () => js(`(() => { const Real = window.AudioContext; window.mics = []; MediaDevices.prototype.getUserMedia = async () => {
-      const word = document.querySelector('[data-word]').dataset.word, a = new Real(), to = a.createMediaStreamDestination(), s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await (await fetch('./audio/general/again/emma/' + word + '.mp3')).arrayBuffer());
-      s.connect(to); s.start(a.currentTime + .3); window.spoken = false; s.onended = () => { window.spoken = true; }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
-    async speak() { await js('window.spoken = false'); await p.tap('Record'); await until('the end of the clip', 'window.spoken === true', 20e3); await wait(300); await js(`[...document.querySelectorAll('button')].find(b => b.textContent === 'Stop')?.click()`); await p.says('Listen to yourself'); },
-  };
-  return p;
-}
-async function step(name, run, ...how) {
-  if (only && !name.includes(only)) return;
-  const t = Date.now(); let p;
-  site.edit = null; site.headers = null; host.stopAt = Infinity; host.ranges = true; host.asked.length = 0; asked.length = 0;
-  try { p = await open(...how); await run(p); console.log(`ok ${name} (${Date.now() - t} ms)`); } catch (e) { failures++; console.error(`FAILED ${name}\n${e.stack}`); } finally { await p?.close(); }
-}
-/** A worker that says whatever a test wants, in place of ours. */
-const hostile = code => { site.edit = (file, body) => (file.startsWith('/check/') ? code : body); };
-const TESTED = "{ type: 'tested', network: true, text: true, left: [] }";
+const { step, hostile, renderers, finish } = both(place, {
+  clip: "document.querySelector('[data-word]').dataset.word", reset() { host.stopAt = Infinity; host.ranges = true; host.asked.length = 0; },
+  more: p => ({
+    text: () => p.js('document.querySelector("main").innerText'),
+    rounds: () => p.js(`JSON.parse(localStorage.getItem('${RESULTS}') ?? '{"rounds":[]}').rounds`),
+    mark: () => p.js(`JSON.parse(localStorage.getItem('${MARK}'))`),
+    ended: (n, ms = 180e3) => p.until(`round ${n}`, `JSON.parse(localStorage.getItem('${RESULTS}') ?? '{"rounds":[]}').rounds.length >= ${n}`, ms),
+    choose: n => p.js(`(() => { const s = document.querySelector('#rounds'); s.value = '${n}'; s.dispatchEvent(new Event('change', { bubbles: true })); })()`),
+    async ready() { await p.go('trial-check'); await p.says('Passed.'); if (!await p.js('document.body.innerText.includes("The model is on this device.")')) { await wait(500); if (await p.js('document.body.innerText.includes("Nothing is downloaded until you tap")')) await p.tap('Download ('); await p.says('The model is on this device.', 120e3); } },
+    async speak() { await p.js('window.spoken = false'); await p.tap('Record'); await p.until('the end of the clip', 'window.spoken === true', 20e3); await wait(300); await p.js(`[...document.querySelectorAll('button')].find(b => b.textContent === 'Stop')?.click()`); await p.says('Listen to yourself'); },
+  }),
+});
 
 try {
   await step('the app and the other pages keep their policies', async p => {
@@ -69,7 +30,7 @@ try {
     assert.equal(headersFor(rules, checker)['content-security-policy'], `${CHECK_CSP}; frame-ancestors 'none'`); assert.equal(headersFor(rules, '/')['content-security-policy'], `${APP_CSP}; frame-ancestors 'none'`);
     for (const f of ['index', 'trial', 'trial-examiner', 'trial-chat']) assert.ok(!readFileSync(join(out, `${f}.html`), 'utf8').includes('trial-check'), `${f} does not name it`);
     for (const f of readdirSync(join(out, 'assets')).filter(f => /^(index|trial|examiner|chat|main)-.*\.js$/.test(f))) assert.ok(!readFileSync(join(out, 'assets', f), 'utf8').includes('trial-check'), `${f} does not name it`);
-    assert.ok(!readFileSync(join(out, 'sw.js'), 'utf8').includes('check/'), 'the app does not store it');
+    assert.ok(!readFileSync(join(out, 'sw.js'), 'utf8').includes('trial-check'), 'the app does not store the page');
     assert.match(readFileSync(join(out, 'trial-check.html'), 'utf8'), new RegExp(`content="${checkPageCsp(['https://huggingface.co', 'https://*.hf.co']).replace(/[*.]/g, '\\$&')}"`));
     await p.go('');
     assert.equal(await p.js(`WebAssembly.instantiate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,7,5,1,1,102,0,0,10,6,1,4,0,65,42,11])).then(() => 'ran', () => 'refused')`), 'refused', 'the app cannot run WebAssembly');
@@ -170,12 +131,4 @@ try {
       await p.go('trial-check'); await p.says('Passed.'); assert.deepEqual(outside, []); await p.tap('Download ('); await p.says('not the expected one'); assert.equal(outside.length, 1); assert.match(outside[0], /^https:\/\/huggingface\.co\/onnx-community\/.*\/resolve\/c69750f5043e5e1f8a71ab95dd3b98338c280c92\/vocab\.json$/);
     } finally { site.swap = swap; }
   });
-} finally { driver?.kill(); await browser?.close(); server.close(); }
-process.exit(failures ? 1 : 0);
-
-/** Only those that this test started: other browsers on this computer are none of its business. */
-function renderers() {
-  const all = new Map(readdirSync('/proc').filter(x => /^\d+$/.test(x)).flatMap(pid => { try { return [[Number(pid), { parent: Number(/PPid:\s+(\d+)/.exec(readFileSync(`/proc/${pid}/status`, 'utf8'))[1]), command: readFileSync(`/proc/${pid}/cmdline`, 'utf8') }]]; } catch { return []; } }));
-  const mine = pid => { for (let p = pid; p > 1; p = all.get(p)?.parent ?? 0) if (p === process.pid) return true; return false; };
-  return [...all].filter(([pid, { command }]) => /type=renderer/.test(command) && mine(pid)).map(([pid]) => pid);
-}
+} finally { finish(); }

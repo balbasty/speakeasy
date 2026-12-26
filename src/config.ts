@@ -8,3 +8,5 @@ export const MODEL_CACHE = `${PREFIX}models`;
 export const EXAMINER_CACHE = 'speakeasy:models';
 /** The two large models that make their own replies, in parts. */
 export const CHAT_CACHE = 'speakeasy:chat-models';
+/** The model that hears sounds, for the check after a round of the general practice. */
+export const SOUND_MODEL_CACHE = 'speakeasy:sound-model';

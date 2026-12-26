@@ -53,11 +53,12 @@ export interface SoundResult { heard: Heard; text: string; /** Score of the firs
 /** Below this fit the sound is neither word. Set by scoring synthetic speech against words that were not said: about 5% of those pass. */
 export const MIN_FIT = -4;
 
-export function chooseBySound(frames: Frames, words: [Word, Word], vocab: Record<string, number>, blank = 0): SoundResult {
+/** `elsewhere`: other ways to say it that count for neither word, although they may sound like one of them. If one of these fits best, nothing was heard. */
+export function chooseBySound(frames: Frames, words: [Word, Word], vocab: Record<string, number>, blank = 0, elsewhere: string[] = []): SoundResult {
   const names = new Map(Object.entries(vocab).map(([s, i]) => [i, s]));
   const free = ctcDecode(frames, blank);
   const freeScore = ctcScore(frames, free, blank);
-  const best = (word: Word) => word.sounds.map(s => {
+  const best = (sounds: string[]) => sounds.map(s => {
     const symbols = s.split(' ').map(x => {
       const id = vocab[x];
       if (id === undefined) throw new Error(`Unknown sound symbol: ${x}`);
@@ -65,9 +66,9 @@ export function chooseBySound(frames: Frames, words: [Word, Word], vocab: Record
     });
     return { score: ctcScore(frames, symbols, blank), length: symbols.length };
   }).reduce((a, b) => (b.score > a.score ? b : a));
-  const [a, b] = [best(words[0]), best(words[1])];
+  const [a, b] = [best(words[0].sounds), best(words[1].sounds)];
   const winner = a.score >= b.score ? a : b;
   const fit = Math.min(0, (winner.score - freeScore) / winner.length);
-  const heard: Heard = !free.length || !(fit >= MIN_FIT) ? null : winner === a ? 0 : 1;
+  const heard: Heard = !free.length || !(fit >= MIN_FIT) || (elsewhere.length && best(elsewhere).score > winner.score) ? null : winner === a ? 0 : 1;
   return { heard, text: free.map(i => names.get(i) ?? '?').join(' '), margin: a.score - b.score, fit };
 }

@@ -288,9 +288,6 @@
     "again/emma/nurse": {
       "speed": 1
     },
-    "again/lewis/nurse": {
-      "speed": 1.1
-    },
     "again/emma/month": {
       "speed": 1
     },
@@ -551,7 +548,6 @@
     "again/lewis/month": "4fd8a02267d0795d",
     "again/lewis/mother": "5643a5532ff38988",
     "again/lewis/moved": "11e7bfec83ab9526",
-    "again/lewis/nurse": "5d1ebe35052e2fb7",
     "again/lewis/office": "cedef96e110bd0f7",
     "again/lewis/opened": "56dd937d26efb257",
     "again/lewis/orange": "d75cba54d6230ac8",

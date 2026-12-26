@@ -1,11 +1,14 @@
-/** The words and sentences for sound practice, and which of them the sound model can check. Measured: see docs/PRONUNCIATION.md. */
+/** The words and sentences for sound practice, and which of them the sound model can check. Measured: see docs/PLAN.md. */
 import type { Word } from '../pairs.ts';
 import type { Ear } from './difficulty.ts';
-import { waysOf } from './notation.ts';
+import { inPhrase, waysOf } from './notation.ts';
+import type { Apart } from './notation.ts';
 import data from './words.json';
 
 export interface Sound {
   id: string;
+  /** Names these limits. Whoever changes the limits, the words or what a word is compared with must add 1: saved margins then no longer count. */
+  set: number;
   name: string;
   /** What is confused with what, in British symbols. Empty means no sound at all. */
   right: string;
@@ -35,11 +38,19 @@ const around = (word: string) => ['ɐ', 'ə'].flatMap(a => ['ɛ', 'eɪ'].map(e =
 export const checkOf = (sound: Sound, word: string): Check => (sound.phrase && !sound.listen.includes(word) ? 'phrase' : 'listen');
 
 /** The two things to compare with chooseBySound: the word said right, and with the other sound. A margin above 0 leans to right. */
-export function choices(sound: Sound, word: string, inPhrase: boolean): [Word, Word] {
+export function choices(sound: Sound, word: string, phrase: boolean): [Word, Word] {
   const spelling = sound.words[word];
   if (!spelling) throw new Error(`“${word}” is not a word of ${sound.id}`);
-  const [right, wrong] = waysOf(spelling, sound.right, sound.wrong).map(ways => ({ text: word, sounds: inPhrase ? ways.flatMap(around) : ways }));
+  const [right, wrong] = waysOf(spelling, sound.right, sound.wrong).map(ways => ({ text: word, sounds: phrase ? ways.flatMap(around) : ways }));
   return [right!, wrong!];
+}
+
+/** What the check compares in “Say … again.”: said right, with any of the likely mistakes, or in a way that says nothing about it. */
+export function phraseWays(sound: Sound, word: string): Apart {
+  const spelling = sound.words[word];
+  if (!spelling) throw new Error(`“${word}” is not a word of ${sound.id}`);
+  const { right, wrong, neither } = inPhrase(spelling, sound.right, sound.wrong);
+  return { right: right.flatMap(around), wrong: wrong.flatMap(around), neither: neither.flatMap(around) };
 }
 
 /** The same for a word inside one of the sentences. */

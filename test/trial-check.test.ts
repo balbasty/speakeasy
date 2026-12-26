@@ -3,10 +3,10 @@ import { fileURLToPath } from 'node:url';
 import * as ort from 'onnxruntime-web/wasm';
 import { describe, expect, it } from 'vitest';
 import { APP_CSP, CHECK_CSP, checkPageCsp, headersFile, headersFor } from '../scripts/headers.ts';
-import { apart } from '../src/trial-check/apart.ts';
-import { ENGINE_VERSION, lazyFile } from '../src/trial-check/lazy.ts';
+import { apart } from '../src/check/apart.ts';
+import { ENGINE_VERSION, lazyFile } from '../src/check/lazy.ts';
 import { clipOf, isPhrase, MOST_ROUNDS, phraseOf, PHRASES, phrasesFor, sides, soundsFor, TEN } from '../src/trial-check/phrases.ts';
-import { readMessage } from '../src/trial-check/protocol.ts';
+import { readMessage } from '../src/check/protocol.ts';
 import { readMark, readRounds, report } from '../src/trial-check/results.ts';
 import type { Round } from '../src/trial-check/results.ts';
 

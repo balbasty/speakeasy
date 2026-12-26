@@ -7,8 +7,10 @@ import { is, isNumber, isObject } from '../results.ts';
 export const LONGEST = 4;
 export const MOST_SAMPLES = LONGEST * RATE;
 
+/** The phrase said right, with a mistake, and in ways that say nothing about it, each in all the ways the model may write them. */
+export type Spoken = [right: string[], wrong: string[], neither: string[]];
 export interface Load { type: 'load'; /** The engine. */ wasm: Uint8Array; parts: Blob[]; hashes: string[]; vocab: Record<string, number>; /** Read the weights one by one. */ pieces: boolean }
-export type ToWorker = Load | { type: 'run'; audio: Float32Array; /** The phrase said right, and with the mistake, in all the ways the model may write them. */ sounds: [string[], string[]] };
+export type ToWorker = Load | { type: 'run'; audio: Float32Array; sounds: Spoken };
 
 export interface Tested { /** The policy refused the network. */ network: boolean; /** It refused to run text as code. */ text: boolean; /** What could not be taken away. */ left: string[] }
 /** `heard`: 0 is the word said right, 1 the mistake, null neither. */

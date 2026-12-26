@@ -1,12 +1,13 @@
 /** One round: open a worker, give it the model, let it hear up to ten phrases, end it. */
+import { alone } from '../check/alone.ts';
 import { describe } from '../errors.ts';
 import { engineFile, keptFiles } from './files.ts';
 import { soundsFor } from './phrases.ts';
-import { MOST_SAMPLES } from './protocol.ts';
+import { MOST_SAMPLES } from '../check/protocol.ts';
 import { getMark, setMark } from './results.ts';
 import type { Mark, Part, Round, Said, Settings, Stage } from './results.ts';
-import { Checker, Refused } from './start.ts';
-import type { Test } from './start.ts';
+import { Checker, Refused } from '../check/start.ts';
+import type { Test } from '../check/start.ts';
 
 /** Why a round was ended from outside. */
 export type Why = 'stopped' | 'hidden';
@@ -52,13 +53,6 @@ export async function runRound(part: Part, round: number, settings: Settings, it
   return out;
 }
 
-const LOCK = 'speakeasy:trial-check';
-export class Busy extends Error { constructor() { super('Another tab is running this test. Finish it there, or close that tab.'); } }
-/** Only one tab at a time may hold the model. A browser without locks cannot promise that, so it cannot run the test. */
-export async function alone<T>(work: () => Promise<T>): Promise<T> {
-  if (!navigator.locks) throw new Error('This browser is too old for this test: it has no Web Locks.');
-  return navigator.locks.request(LOCK, { ifAvailable: true }, lock => { if (!lock) throw new Busy(); return work(); }) as Promise<T>;
-}
 /** The mark of a round that never ended. It is read only by a page that holds the lock: otherwise a round that is going on in another tab would look like a crash. */
 export async function leftover(): Promise<Mark | undefined> {
   for (let i = 0; i < 4 && getMark(); i++) {
