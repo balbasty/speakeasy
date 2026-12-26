@@ -62,6 +62,8 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
 - **Taps:** the learner still taps what a turn was about. An examiner that listens takes the place of that tap in one spot, `spoken` in `mock.ts`.
 - **An interruption** (hidden page, call, lost microphone, sleeping device) turns the microphone off and stops the clock. The learner begins the same
   turn again or ends there. The review names each interruption.
+- **Back:** during the exam, and in the review while there are recordings, Back or another address inside the app leads straight back and asks first.
+  A second Back leaves. `useGuard` in `router.ts` does it. The single parts do not ask.
 - **After:** a page for all of it and one for each part: time, share of speaking, recordings, checklist, model answer, and one or two exercises for
   what was not ticked. No grade.
 - **Saved:** each finished part, at once, as an ordinary practice of that part. Nothing says that it was a mock exam.

@@ -9,7 +9,7 @@ import type { Exam, Phase } from '../lib/types.ts';
 import { Icon, Out, Title, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
-import { WHY } from './MockTalk.tsx';
+import { LeaveQuestion, WHY, type Way } from './MockTalk.tsx';
 import { TalkModel, TaskModel, TopicModel } from './Models.tsx';
 import { Checks, Phrases, Turns } from './Review.tsx';
 
@@ -17,21 +17,22 @@ const YOURS = 'Your exam';
 interface Look { ticks: string[]; done: 'saved' | 'skipped' | null }
 
 /** After the exam: one page about all of it, and one for each part. No grade, no score. `saved` holds the practices that were counted, by part. */
-export function MockReview({ exam, mock: m, saved, words, recorded, onExit }: { exam: Exam; mock: Mock; saved: Record<number, string>; words: boolean; recorded: boolean; onExit: () => void }) {
+export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exam: Exam; mock: Mock; saved: Record<number, string>; words: boolean; recorded: boolean; way: Way }) {
   const [at, setAt] = useState(0), [looks, setLooks] = useState<Record<number, Look>>({}), { parts } = m.plan;
   const look = (i: number): Look => looks[i] ?? { ticks: [], done: null }, reached = (i: number) => m.runs[i]!.finished || m.runs[i]!.turns.length > 0, spoke = (i: number) => spokenIn(m.runs[i]!) > 0;
   const time = (i: number) => { const r = m.runs[i]!, secs = spokenIn(r); return `${secs ? `You spoke for ${inWords(secs)}` : 'You did not speak'}. The part took ${inWords(r.used / 1000)}${secs && r.used ? `, so you had ${Math.min(100, Math.round(secs * 1e5 / r.used))}% of the time` : ''}.`; };
   const counted = (i: number) => (!m.runs[i]!.finished ? 'You ended here, so this part is not counted.' : saved[i] ? '' : 'This was too short to count.');
   const waiting = parts.findIndex((_, i) => reached(i + 1) && spoke(i + 1) && !look(i + 1).done) + 1, first = (i: number) => PHASE[parts[i - 1]!.phase].name;
 
+  const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your recordings are only on this page. If you leave it, they are deleted.</LeaveQuestion>;
   if (at) {
     const { phase } = parts[at - 1]!, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
     const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
-    return <PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<Turns turns={m.runs[at]!.turns} />} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
+    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<Turns turns={m.runs[at]!.turns} />} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
       next={nextFor(exam.mock.parts[at - 1]!, exam[phase].checklist, look(at).ticks).map(n => n.name)}
       onTicks={ticks => { set({ ticks, done: null }); keep(saved[at], phase, ticks, []); }}
       onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(saved[at], phase, look(at).ticks, exam[phase].checklist.filter(c => !look(at).ticks.includes(c))); }}
-      onBack={() => setAt(0)} onNext={waiting && waiting !== at ? { name: first(waiting), go: () => setAt(waiting) } : null} />;
+      onBack={() => setAt(0)} onNext={waiting && waiting !== at ? { name: first(waiting), go: () => setAt(waiting) } : null} />{question}</>;
   }
   const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? PHASE[parts[i - 1]!.phase].name : 'the greeting');
   const notes = [
@@ -41,7 +42,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, onExit }: { 
   ];
   const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, exam[p.phase].checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
   return (
-    <Session title={YOURS} back="Practise" onLeave={onExit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={onExit} /></>}>
+    <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
       <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : 'You did the whole exam. Take your time to look back.'} art={<Spot part="mock" />}>{YOURS}</Title>
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
         <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{i + 1}. {PHASE[p.phase].name}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
@@ -52,6 +53,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, onExit }: { 
         : <p>{any ? 'You ticked everything so far. Try another mock exam in a few days.' : 'When you have ticked the list of a part, exercises that fit show here.'}</p>}</section>
       <section class="card"><h2>How the real exam is marked</h2><p>The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. All parts count the same, and two Ds fail the exam.</p>
         <p>This app cannot mark you. It does not understand what you say, so it gives no grade and cannot tell you if you would pass.</p><p><Out href={exam.source}>Trinity’s exam guide</Out></p></section>
+      {question}
     </Session>
   );
 }

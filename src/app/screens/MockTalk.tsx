@@ -6,6 +6,7 @@ import { again, aloud, answer, begin, blocked, end, goOn, heard, left, noMic, op
 import { PHASE } from '../lib/phases.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording } from '../lib/recorder.ts';
+import type { useGuard } from '../lib/router.ts';
 import type { Phase } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog } from '../ui/bits.tsx';
@@ -16,6 +17,7 @@ import { MIC, Problem, SILENT, Seats } from './Talk.tsx';
 
 const chance = Math.random, now = () => Date.now();
 type Run = ReturnType<typeof useExam>;
+export type Way = ReturnType<typeof useGuard>;
 
 /** Joins the course of the exam to the player, the microphone and the clock. `onPart` hears of each part that is finished. */
 export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
@@ -96,10 +98,12 @@ export const WHY: Record<Why, string> = {
 const READY: Record<Phase, string> = { topic: 'Talk about your topic', interactive: 'Your turn: ask or comment', conversation: 'Your turn: answer' };
 
 /** The exam itself, one screen for all of it. */
-export function MockTalk({ run, mock: m, sound, words, notes, onDone }: { run: Run; mock: Mock; sound: Sound; words: boolean; notes: ComponentChildren; onDone: (m: Mock) => void }) {
+export function MockTalk({ run, mock: m, sound, words, way, notes, onDone }: { run: Run; way: Way; mock: Mock; sound: Sound; words: boolean; notes: ComponentChildren; onDone: (m: Mock) => void }) {
   const [leaving, setLeaving] = useState(false), heading = useRef<HTMLHeadingElement>(null), { step, plan: { parts } } = m, part = partOf(m), time = left(m, now()), over = m.at > parts.length;
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [step]);
-  useEffect(() => { if (step === 'over') { setLeaving(false); if (m.early) onDone(m); } }, [step]);
+  const stay = () => { setLeaving(false); way.stay(); };
+  useEffect(() => { if (over) stay(); }, [over]); // the question was about an exam that went on
+  useEffect(() => { if (step === 'over' && m.early) onDone(m); }, [step]);
   const late = !!part && time <= 0, topic = part?.phase === 'topic', done = parts.filter((_, i) => m.runs[i + 1]!.finished).map(p => PHASE[p.phase].name);
   const show = (words || m.words) && (step === 'examiner' || step === 'ready' || step === 'over');
   const says = step === 'examiner' ? (m.blocked ? 'The examiner is waiting' : 'Listen') : step === 'ready' ? (part ? READY[part.phase] : 'Your turn: answer') : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
@@ -140,8 +144,13 @@ export function MockTalk({ run, mock: m, sound, words, notes, onDone }: { run: R
         {topic && step !== 'stopped' && notes}
         <p class={part && time <= 60_000 && step !== 'stopped' ? 'late' : 'sr'} role="status">{!part || step === 'stopped' || (late && step !== 'speaking') ? '' : notice(time)}</p>
       </div>
-      {leaving && <Dialog title="End the exam?" onClose={() => setLeaving(false)}><p>{done.length ? `Finished, and counted in your progress: ${done.join(', ')}. The part you are in is not counted. ` : 'No part is finished yet, so nothing is counted. '}You can still look back at what you did. The clock goes on while you decide.</p>
-        <p class="row"><button type="button" class="btn main" onClick={() => setLeaving(false)}>Go on</button><button type="button" class="btn" onClick={() => { setLeaving(false); run.end(); }}>End the exam</button></p></Dialog>}
+      {over && way.asked && <LeaveQuestion title="Leave without looking back?" way={way}>The exam is over. If you leave now, you cannot look back at it, and any recordings are deleted.</LeaveQuestion>}
+      {!over && (leaving || way.asked) && <Dialog title="End the exam?" onClose={stay}>{way.asked ? <p>{part && 'The part you are in is not counted. '}If you end the exam, you can look back at it. If you leave the page, any recordings are deleted. The clock goes on.</p>
+        : <p>{done.length ? `Finished, and counted in your progress: ${done.join(', ')}. The part you are in is not counted. ` : 'No part is finished yet, so nothing is counted. '}You can still look back at what you did. The clock goes on while you decide.</p>}
+        <p class="row"><button type="button" class="btn main" onClick={stay}>Go on</button><button type="button" class="btn" onClick={() => { stay(); run.end(); }}>End the exam</button>{way.asked && <button type="button" class="btn" onClick={way.leave}>Leave the page</button>}</p></Dialog>}
     </Session>
   );
 }
+/** When the exam is over, but its recordings are still here. */
+export const LeaveQuestion = ({ title, way, children }: { title: string; way: Way; children: ComponentChildren }) => <Dialog title={title} onClose={way.stay}><p>{children}</p>
+  <p class="row"><button type="button" class="btn main" onClick={way.stay}>Stay</button><button type="button" class="btn" onClick={way.leave}>Leave</button></p></Dialog>;

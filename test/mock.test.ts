@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GRACE, elapsed } from '../src/app/lib/clock.ts';
 import { GAP, GREETING, LAST, LINE_MOST, again, aloud, answer, begin, blocked, end, goOn, heard, left, linesIn, nextFor, noMic, opening, partOf, planOf, sounds, speaking, spoken, spokenIn, stop, tick, tooLate, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
@@ -36,6 +36,11 @@ describe('the plan of the exam', () => {
   });
   it('takes what was practised least', () => {
     for (let i = 0; i < 20; i++) { const p = planOf(real, id => (['dog', 'education'].includes(id) ? 1 : id === real.interactive.tasks[4]!.id || ['places', 'memories'].includes(id) ? 0 : 2), chance(i)); expect(p.task.id).toBe(real.interactive.tasks[4]!.id); expect(p.areas.map(a => a.id).sort()).toEqual(['memories', 'places']); }
+  });
+  it('has a sound for every line of every possible exam', () => {
+    const files = new Set(readdirSync(new URL('../public/audio/gese-7/', import.meta.url))), p = planOf(real, () => 0, chance(1)), { tasks } = real.interactive, { areas } = real.conversation, used = new Set<string>(); let plans = 0;
+    for (const task of tasks) for (const a of areas) for (const b of areas) if (a !== b) { plans++; for (const id of linesIn({ ...p, task, areas: [a, b] })) used.add(id); }
+    expect(plans).toBe(tasks.length * areas.length * (areas.length - 1)); expect(used.size).toBeGreaterThan(200); expect([...used].filter(id => !files.has(`${id}.mp3`))).toEqual([]);
   });
   it('knows every line that may be needed', () => {
     const all = new Set(linesOf(real).map(l => l.id));

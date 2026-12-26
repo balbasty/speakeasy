@@ -79,8 +79,12 @@ try {
     await p.go('#/practise/mock'); await heading('Full mock exam'); await p.tap('Check sound and microphone'); await enabled('Start without recording');
     await p.js("const now = Date.now.bind(Date); window.add = 0; window.fast = 0; Date.now = () => now() + window.add; setInterval(() => { window.add += window.fast; }, 300); window.heard = []; const play = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { return play.call(this).then(() => { window.heard.push('played'); }, e => { window.heard.push(e.name); throw e; }); };");
     await p.click('Start without recording'); await heading('Your turn: answer'); await p.tap('Start speaking'); await heading('Speak aloud now'); await p.tap('I have finished speaking'); await part(1);
+    // Back leads straight back and asks. The exam is as it was.
+    await enabled('Start speaking'); await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.tap('Go on'); await part(1); await p.until('no question', "!document.querySelector('dialog')", 10e3);
     for (const n of [2, 3]) { await enabled('Start speaking'); await p.js('window.fast = 3000'); await part(n); await p.js('window.fast = 0'); }
     await enabled('Start speaking'); await p.js('window.fast = 3000'); await heading('That was the whole exam'); const heard = await p.js('return window.heard'); console.log(`   ${heard.join(' ')}`); assert.ok(heard.length >= 8 && heard.every(x => x === 'played'));
+    // A second Back leaves.
+    await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/mock'", 10e3); await p.js('history.back()'); await heading('Practise'); assert.equal(await p.js('return location.hash'), '#/practise');
   });
 } finally { driver.kill(); server.close(); }
 process.exit(failures ? 1 : 0);

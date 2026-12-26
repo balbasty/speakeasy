@@ -7,7 +7,7 @@ import { uses } from '../lib/next.ts';
 import { PHASE } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
-import { go } from '../lib/router.ts';
+import { useGuard } from '../lib/router.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
@@ -38,18 +38,19 @@ export function MockExam({ exam }: { exam: Exam }) {
   };
   const run = useExam(player, keep);
   on.current = run;
-  // A computer asks before it closes the page, because the recordings are nowhere else.
+  // The recordings are nowhere else. So Back asks first, and a computer asks before it closes the page.
+  const risk = stage === 'exam' || (stage === 'review' && !!run.mock?.runs.some(r => r.turns.some(t => t.who === 'you' && t.take))), way = useGuard(risk, 'practise');
   useEffect(() => {
-    if (stage !== 'exam' && stage !== 'review') return;
+    if (!risk) return;
     const ask = (e: BeforeUnloadEvent) => e.preventDefault();
     addEventListener('beforeunload', ask);
     return () => removeEventListener('beforeunload', ask);
-  }, [stage]);
-  const to = (s: Stage) => { setStage(s); scrollTo(0, 0); }, exit = () => go('practise');
+  }, [risk]);
+  const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
   if (stage === 'check' && plan) return <Check player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} notes={<Notes of={topic.chosen} />} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : exit())} />;
-  if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} onExit={exit} />;
+  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} notes={<Notes of={topic.chosen} />} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
+  if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam;
   return (
