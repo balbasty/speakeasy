@@ -77,7 +77,7 @@ export const CREDITS: readonly Credit[] = [
   },
   {
     id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: SOUND_CHECK ? 'everywhere' : 'trials', models: ['ipa'],
-    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: `It checks how you said a sound. ${SOUND_CHECK ? 'In the app it runs only if you switch on “Check my sounds”.' : 'For now, only a trial page uses it.'}`,
+    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: `It finds out which word was understood. ${SOUND_CHECK ? 'In the app it runs only if you switch on “Check my sounds” and tap “Check it”.' : 'For now, only a trial page uses it.'}`,
     texts: [APACHE],
   },
   {

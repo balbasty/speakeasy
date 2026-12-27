@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { marks, plainly } from '../src/app/general/answers.ts';
 import { AGAIN_VOICES, VOICES, around, clipsOf, gapsOf, groupsOf, pairId, plain, voicesOf, type General } from '../src/app/general/types.ts';
 
 type Obj = Record<string, unknown>;
+/** The sounds that the app checks, each with its words. */
+const CHECKED = new Map((JSON.parse(readFileSync(new URL('../src/sounds/words.json', import.meta.url), 'utf8')) as { sounds: { id: string; strong: number | null; words: object; listen: string[] }[] }).sounds.filter(s => s.strong !== null).map(s => [s.id, Object.keys(s.words).filter(w => !s.listen.includes(w))]));
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, WORD = /^[A-Za-z]+$/;
 const VOWELS = ['ɪ', 'iː', 'i', 'e', 'æ', 'ʌ', 'ɒ', 'ʊ', 'uː', 'ɔː', 'ɜː', 'ɑː', 'ə', 'əʊ', 'eɪ', 'aɪ', 'aʊ', 'ɔɪ', 'ɪə', 'eə', 'ʊə'];
 const CONSONANTS = ['p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v', 'θ', 'ð', 's', 'z', 'ʃ', 'ʒ', 'h', 'tʃ', 'dʒ', 'm', 'n', 'ŋ', 'l', 'r', 'j', 'w'];
@@ -36,7 +39,7 @@ export function checkGeneral(data: unknown): string[] {
   };
   const ids = () => { const seen = new Set<string>(); return (x: unknown, p: string) => { if (typeof x !== 'string' || !ID.test(x) || x.length > 50) return bad(p, 'needs an id of lower-case letters, digits and single hyphens'); if (seen.has(x)) bad(p, `id “${x}” is already used`); seen.add(x); }; };
 
-  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'sentences', 'phrases', 'points', 'gaps', 'texts']);
+  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'slips', 'sentences', 'phrases', 'points', 'gaps', 'texts']);
   if (g.id !== 'general') bad('id', 'must be “general”');
   if (JSON.stringify(g.voices) !== JSON.stringify(VOICES)) bad('voices', `must be ${VOICES.join(', ')}`);
   const words = obj(g.words, 'words', [], typeof g.words === 'object' && g.words ? Object.keys(g.words) : []), used = new Set<string>(), files = new Set<string>();
@@ -66,6 +69,22 @@ export function checkGeneral(data: unknown): string[] {
   });
   for (const [w, x] of Object.entries(words)) if ((x as Obj | null)?.withoutAgain !== undefined && !phrased.has(w)) bad(`words.${w}`, 'is not said in “Say … again.”');
   for (const w of Object.keys(words)) if (!used.has(w)) bad(`words.${w}`, 'is used nowhere');
+  const slips = new Set<string>();
+  list(g.slips, 'slips', 1, 40, (x, p) => {
+    const o = obj(x, p, ['sound', 'right', 'heard']), id = String(o.sound), here = CHECKED.get(id);
+    if (!here) bad(p, `“${id}” is not a sound that the app checks`);
+    if (slips.has(id)) bad(p, `“${id}” is there twice`); slips.add(id);
+    if (!text(o.right, `${p}.right`, 80).includes('{word}')) bad(`${p}.right`, 'must name the {word}');
+    list(o.heard, `${p}.heard`, 1, 4, y => y).forEach((y, i, all) => {
+      const q = `${p}.heard[${i}]`, h = obj(y, q, ['with', 'what', 'tip'], ['as', 'like', 'words']), what = text(h.what, `${q}.what`, 90), last = i === all.length - 1; text(h.with, `${q}.with`, 50); text(h.tip, `${q}.tip`, 160);
+      if (last === (h.as !== undefined)) bad(q, last ? 'is the last one, so it takes the rest and needs no “as”' : 'needs “as”: how the model writes it');
+      if (h.as !== undefined) list(h.as, `${q}.as`, 1, 12, (z, r) => text(z, r, 10));
+      if (what.includes('{like}') !== (h.like !== undefined)) bad(q, '“like” and {like} go together');
+      if (h.like !== undefined && !WORD.test(String(h.like))) bad(`${q}.like`, 'must be one word of letters');
+      for (const [w, other] of h.words === undefined ? [] : Object.entries(obj(h.words, `${q}.words`, [], Object.keys(Object(h.words))))) if (!here?.includes(w) || !WORD.test(String(other)) || w === other) bad(`${q}.words`, `“${w}” is not checked for this sound, or “${String(other)}” is no other word`);
+    });
+  });
+  for (const id of CHECKED.keys()) if (!slips.has(id)) bad('slips', `“${id}” is missing, but the app checks it`);
   const topicId = ids(), sentenceId = ids(), purposeId = ids(), cueId = ids();
   list(g.sentences, 'sentences', 1, 20, (x, p) => {
     const o = obj(x, p, ['id', 'name', 'tip', 'items']); topicId(o.id, p); text(o.name, p, 40); text(o.tip, `${p}.tip`, 260);
