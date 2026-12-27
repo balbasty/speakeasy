@@ -31,8 +31,8 @@ export class Hands {
   constructor(more: boolean) { this.extra = more ? MORE : 0; this.wake(); }
   /** From a tap: gets the sound ready again after a break. */
   wake(): void {
-    if (!this.on || (this.audio && this.audio.state !== 'closed')) return;
-    this.audio = new AudioContext();
+    if (!this.on || this.audio?.state === 'running') return;
+    if (!this.audio || this.audio.state === 'closed') this.audio = new AudioContext();
     this.audio.resume().catch(() => { /* the next turn sees that */ });
   }
   /** Lets go of the sound context: the part is over, or something has stopped it. The microphone is off by then, and the processor of the last turn gets a moment to end (see recorder.ts). */

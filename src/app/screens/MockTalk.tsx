@@ -142,7 +142,7 @@ export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
     asked() { act(asking); back.current = true; finish(); },
     tell(cue: Cue) { act(m => answer(m, cue, now(), chance)); },
     enough() { act(m => enough(m, now(), chance)); },
-    again() { if (unspoken()) unsay(); act(m => again(m, now())); },
+    again() { if (unspoken()) unsay(); own.current?.wake(); act(m => again(m, now())); },
     replay() { if (ref.current?.blocked) void player.play(...ref.current.says.lines.map(l => l.id)); },
     goOn() { setProblem(''); own.current?.wake(); act(m => goOn(m, now())); },
     end() {
@@ -188,7 +188,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
     : hands && (step === 'examiner' || opens) ? <>{wrong || <button type="button" class="btn main" disabled>{FINISHED}</button>}<TapInstead onClick={run.tapInstead} /></>
     : hearing ? <>{(isWaiting(ear) && wrong) || <button type="button" class="btn main" onClick={run.finish}>{FINISHED}</button>}{(asks || back) && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}<TapInstead onClick={run.tapInstead} /></>
     : step === 'examiner' ? <button type="button" class="btn main" disabled>Start speaking</button>
-    : step === 'ready' ? <><button type="button" class="btn main" onClick={() => void run.start()}>Start speaking</button>{spoke && finish}</>
+    : step === 'ready' ? <><button type="button" class="btn main" onClick={() => void run.start()}>Start speaking</button>{hands && <TapInstead onClick={run.tapInstead} />}{spoke && finish}</>
     : step === 'wait' ? (solo ? <button type="button" class="btn main" onClick={run.enough}>I am ready</button> : <button type="button" class="btn main" disabled>Start speaking</button>)
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <><button type="button" class="btn main" onClick={run.finish}>{topic && !led && !late ? 'Stop for a question' : 'I have finished speaking'}</button>{asks && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}</>
@@ -217,7 +217,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
           {step === 'stopped' && stopped && <><p role="alert">It stopped because {WHY[stopped.why]}. The microphone is off, and the clock stands still.</p>
             <p>{m.before === 'speaking' || m.before === 'opening' ? 'If you go on, you begin this turn again. What you said in it is not kept.' : 'If you go on, you begin again at the start of this turn.'}</p>
             <p class="soft">Your recordings are only on this page. If you close it, they are deleted.</p></>}
-          {step === 'over' && <p>Now you can listen to yourself and look back, one part at a time.</p>}
+          {step === 'over' && <p>Now you can listen to yourself and look back{!solo && ', one part at a time'}.</p>}
         </section>
         {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
         {(show || step === 'ready' || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label="Examiner">

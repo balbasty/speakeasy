@@ -161,6 +161,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
   const listening = saying || sound === 'loading' || sound === 'playing', opens = !!own && !rests && ((step === 'ready' && !listening && sound !== 'blocked') || step === 'opening'), hearing = !!own && step === 'speaking', waiting = hearing && isWaiting(ways.ear);
   // The microphone opens by itself, a moment after the examiner's last sound.
   useEffect(() => { if (!opens || step !== 'ready') return; const t = setTimeout(() => void start(), OPENS); return () => clearTimeout(t); }, [opens, step]);
+  useEffect(() => { if (step === 'over' && !ways.can) hands?.sleep(); }, [step, ways.can]);
   const spoke = turns.some(t => t.who === 'you'), words = shown || sound === 'missing', late = left <= 0;
 
   const wrong = own && ways.can && <NotFinished main={step !== 'choose' && step !== 'over'} onClick={notFinished} />, other = ending?.other;
@@ -195,7 +196,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
             {words && lines.map(l => <p key={l.id} class="says">{l.text}</p>)}
             {sound === 'missing' && <p class="soft">The sound is not available, so here are the words.</p>}
             {sound === 'blocked' && <p class="soft">Your browser did not start the sound. Tap Listen.</p>}
-            {((step !== 'speaking' && step !== 'opening') || hearing) && <p class="row">{(!hearing || waiting) && <button type="button" class="btn quiet" disabled={sound === 'loading' || opens} onClick={() => { if (waiting) unsay(); setRests(false); void player.play(...lines.map(l => l.id)); }}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>}
+            {((step !== 'speaking' && step !== 'opening') || hearing) && <p class="row">{(!hearing || waiting) && <button type="button" class="btn quiet" disabled={sound === 'loading' || opens} onClick={() => { if (waiting) unsay(); hands?.wake(); setRests(false); void player.play(...lines.map(l => l.id)); }}>{sound === 'blocked' ? 'Listen' : 'Listen again'}</button>}
               {sound !== 'missing' && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}{hearing && spoke && <button type="button" class="btn quiet" onClick={() => (waiting ? finish() : endTurn('finish'))}>Finish the practice</button>}</p>}
           </section>
         )}

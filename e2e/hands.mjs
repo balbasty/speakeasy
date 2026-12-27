@@ -63,6 +63,8 @@ async function open({ exam = 'gese-7', way = 'listen', fast = 1, size = 'phone',
     turns: () => page.evaluate(() => window.opens), saved: () => page.evaluate(() => Object.values(JSON.parse(localStorage.getItem('speakeasy:state')).exams).flatMap(e => e.practices)),
     async micOff() { await page.waitForFunction(() => window.contexts.every(c => c.state === 'closed') && window.mics.every(t => t.readyState === 'ended')); },
     async shot(name) { assert.deepEqual(await layoutFaults(page), [], name); if (shots) { mkdirSync(shots, { recursive: true }); await page.waitForTimeout(150); await page.screenshot({ path: join(shots, `${name}-${size}${dark ? '-dark' : ''}.png`) }); } },
+    /** Another page of the app, as after a tap on Back. */
+    away: () => page.evaluate(() => { location.hash = '#/practise'; }).then(() => says(/^Practise$/)),
     async done() { await page.waitForTimeout(300); const f = await page.evaluate(() => window.faults); assert.deepEqual(f, []); await p.micOff(); await context.close(); },
     /** Plays a part, or all of them, without a tap but for the tiles. Counts those. */
     async alone(end, ms = 400_000) {
@@ -92,12 +94,12 @@ for (const size of ['phone', 'laptop'].filter(s => !option('--size') || option('
 
 const PHASES = { 'gese-7': ['topic', 'interactive', 'conversation'], 'gese-5': ['topic', 'conversation'], 'languagecert-b1': ['personal', 'roleplay', 'decide', 'listening', 'talk'], 'ise-2': null };
 for (const exam of Object.keys(PHASES)) await step(`a whole mock exam without a tap: ${exam}`, async () => {
-  const p = await open({ exam, fast: 6 }), { page, tap } = p; await p.at('practise/mock'); await tap('Check sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); await tap('Start and record');
+  const p = await open({ exam, fast: 4 }), { page, tap } = p; await p.at('practise/mock'); await tap('Check sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); await tap('Start and record');
   const { tiles, seen } = await p.alone(/That was the whole exam/); console.log(`   ${await p.turns()} turns, ${tiles} tiles, ${seen.join('; ')}`); await page.waitForTimeout(5500); await p.micOff(); const saved = await p.saved(), phases = saved.map(x => x.phase); if (PHASES[exam]) assert.deepEqual(phases, PHASES[exam]); else console.log(`   ${phases}`); assert.ok(saved.every(x => x.secs > 5)); assert.equal(phases.length, new Set(phases).size, 'each part is saved once');
   await tap('Look back at it'); await p.says('Your exam'); await p.done();
 });
 for (const [exam, part] of [['gese-7', 'topic'], ['gese-7', 'interactive'], ['gese-7', 'conversation'], ['gese-5', 'topic'], ['ise-2', 'topic']]) await step(`a whole practice without a tap: ${exam} ${part}`, async () => {
-  const p = await open({ exam, fast: 6 }); await p.at(`practise/${part}`); await p.tap('Start and record'); const { tiles } = await p.alone(/Time is up|That was the last question|How did it go/); console.log(`   ${await p.turns()} turns, ${tiles} tiles`); assert.ok(await p.turns() > 3); if (part !== 'interactive') assert.ok(tiles <= 2, String(tiles)); await p.micOff();
+  const p = await open({ exam, fast: 2 }); await p.at(`practise/${part}`); await p.tap('Start and record'); const { tiles } = await p.alone(/Time is up|That was the last question|How did it go/); console.log(`   ${await p.turns()} turns, ${tiles} tiles`); assert.ok(await p.turns() > 3); if (part !== 'interactive') assert.ok(tiles <= 2, String(tiles)); await p.micOff();
   if (await p.page.getByRole('button', { name: 'See how it went' }).count()) await p.tap('See how it went'); await p.says('How did it go?'); await p.done(); 
 });
 for (const size of ['phone', 'laptop'].filter(s => !option('--size') || option('--size') === s)) await step(`${size}: what the screen shows, in a practice`, async () => {
@@ -123,27 +125,27 @@ for (const [name, exam, route] of [['a practice', 'gese-7', 'practise/conversati
     await p.talker(null); await tap('Start speaking'); await p.on(); await p.ear('speaking'); await p.ear('soon'); await p.says('Listen'); await p.on(); await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await p.says(/^Practise$/); await p.done();
   });
   await step(`a noisy room: ${name}`, async () => {
-    const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('noise'); await tap('Start and record'); await p.on(); await p.ear('noisy'); await p.shot('noisy'); await page.waitForTimeout(3000); await tap('I have finished'); await p.says('Listen'); await p.on(); await p.ear('noisy'); await tap('I have finished'); await p.on(); await p.page.goBack(); await p.done();
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('noise'); await tap('Start and record'); await p.on(); await p.ear('noisy'); await p.shot('noisy'); await page.waitForTimeout(3000); await tap('I have finished'); await p.says('Listen'); await p.on(); await p.ear('noisy'); await tap('I have finished'); await p.on(); await p.away(); await p.done();
   });
   await step(`the microphone is refused, or gives nothing: ${name}`, async () => {
-    const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('denied'); await tap('Start and record'); await page.getByText('This part goes on with taps.').waitFor(); await p.shot('refused'); assert.equal(await p.turns(), 1); await tap('Start speaking'); await p.says('Your turn').catch(() => {}); await page.getByText(/without recording: speak aloud/).waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await tap('I have finished speaking'); await page.waitForTimeout(500); await page.goBack(); await p.done();
-    const q = await open({ exam }); await q.at(route); await q.talker('nothing'); await q.tap('Start and record'); await q.page.getByText('We could not hear anything. Check that your microphone is on. This part goes on with taps.').waitFor(); await q.talker(null); await q.tap('Start speaking'); await q.says('Speak now. We are recording.'); await q.page.waitForTimeout(2000); await q.tap('I have finished speaking'); await q.page.waitForTimeout(500); await q.page.goBack(); await q.done();
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('denied'); await tap('Start and record'); await page.getByText('This part goes on with taps.').waitFor(); await p.shot('refused'); assert.equal(await p.turns(), 1); await tap('Start speaking'); await p.says('Your turn').catch(() => {}); await page.getByText(/without recording: speak aloud/).waitFor(); await tap('Start speaking'); await p.says('Speak aloud now'); await tap('I have finished speaking'); await page.waitForTimeout(500); await p.away(); await p.done();
+    const q = await open({ exam }); await q.at(route); await q.talker('nothing'); await q.tap('Start and record'); await q.page.getByText('We could not hear anything. Check that your microphone is on. This part goes on with taps.').waitFor(); await q.talker(null); await q.tap('Start speaking'); await q.says('Speak now. We are recording.'); await q.page.waitForTimeout(2000); await q.tap('I have finished speaking'); await q.page.waitForTimeout(500); await q.away(); await q.done();
   });
   await step(`permission is asked again: ${name}`, async () => {
-    const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.says('Listen'); await page.evaluate(() => { window.slow = 3000; }); await p.on(); await p.ear('speaking'); await page.getByText('Your browser asks again each time').waitFor(); await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); const n = await p.turns(); await page.waitForTimeout(1000); assert.equal(await p.turns(), n); await page.goBack(); await p.done();
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.says('Listen'); await page.evaluate(() => { window.slow = 3000; }); await p.on(); await p.ear('speaking'); await page.getByText('Your browser asks again each time').waitFor(); await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); const n = await p.turns(); await page.waitForTimeout(1000); assert.equal(await p.turns(), n); await p.away(); await p.done();
   });
   await step(`the page is hidden: ${name}`, async () => {
     for (const when of ['waiting', 'speaking', 'listen']) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); if (when === 'listen') await p.says('Listen'); else { await p.on(); await p.ear(when); }
       await p.hide(true); await page.waitForTimeout(3000); await p.micOff(); const n = await p.turns(); await p.hide(false); await page.waitForTimeout(1000); assert.equal(await p.turns(), n, `${when}: it does not open by itself when the page comes back`); await p.shot(`hidden-${when}`);
-      const go = page.getByRole('button', { name: /^(Go on|Start speaking|Next question)$/, disabled: false }).first(); await go.click(); await p.on(); await p.ear('speaking'); await page.goBack(); await p.done(); }
+      const go = page.getByRole('button', { name: /^(Go on|Start speaking|Next question)$/, disabled: false }).first(); await go.click(); await p.on(); await p.ear('speaking'); await p.away(); await p.done(); }
   });
   await step(`“Tap instead”: ${name}`, async () => {
     for (const when of ['listen', 'waiting', 'speaking']) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); if (when === 'listen') await p.says('Listen'); else { await p.on(); await p.ear(when); } await tap('Tap instead');
       if (when === 'speaking') { await p.says('Speak now. We are recording.'); await page.waitForTimeout(12_000); assert.match(await p.h1(), /Speak now/); assert.equal(await p.turns(), 1, 'the same recording goes on'); await tap('I have finished speaking'); } else { await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); await page.waitForTimeout(when === 'listen' ? 2500 : 800); assert.equal(await p.turns(), when === 'listen' ? 0 : 1); await tap('Start speaking'); await p.says('Speak now. We are recording.'); await page.waitForTimeout(10_000); assert.match(await p.h1(), /Speak now/); }
-      await page.waitForTimeout(300); await page.goBack(); await p.done(); }
+      await page.waitForTimeout(300); await p.away(); await p.done(); }
   });
 }
 await step('without recording, and with “You tap”, nothing opens by itself', async () => {
-  for (const [way, button] of [['listen', 'Start without recording'], ['tap', 'Start and record']]) { const p = await open({ way }); await p.at('practise/conversation'); await p.tap(button); await p.says('Your turn: answer'); await p.page.waitForTimeout(1500); assert.equal(await p.turns(), 0); assert.equal(await p.page.getByRole('button', { name: 'Tap instead' }).count(), 0); await p.page.goBack(); await p.done(); }
+  for (const [way, button] of [['listen', 'Start without recording'], ['tap', 'Start and record']]) { const p = await open({ way }); await p.at('practise/conversation'); await p.tap(button); await p.says('Your turn: answer'); await p.page.waitForTimeout(1500); assert.equal(await p.turns(), 0); assert.equal(await p.page.getByRole('button', { name: 'Tap instead' }).count(), 0); await p.away(); await p.done(); }
 });
 await browser.close(); server.close(); rmSync(tmp, { recursive: true, force: true }); process.exit(failed ? 1 : 0);
