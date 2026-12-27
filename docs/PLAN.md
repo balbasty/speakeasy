@@ -205,14 +205,29 @@ holds it. So far only the trial page `/trial-examiner` uses it.
 - **Measure:** `scripts/try-understanding.mjs` gives the numbers for the labelled turns in `test/understand/`. Settings
   come from the development turns only.
 
-**Which examiner.** The learner picks the examiner's model from a list in Settings. `tap` uses no model and is where
-everybody starts. `match` is the one above. One or two chat models may follow, for computers.
+**Which examiner.** The learner picks the examiner from a list in Settings. `tap` is where everybody starts. `listen` is
+the first step without a model (below). `match`, the one above, and one or two chat models for computers may follow.
 
 - The choice is saved on the device under its own key, `speakeasy:examiner`. It is not part of the learner's progress, so it
   is never exported or synced: what suits a computer may be too much for a phone.
 - Each way is an `Examiner` (`src/understand/examiner.ts`). It gives a prepared line, words of its own, or nothing.
 - The app always calls it through `SafeExaminer`. If a model fails, takes too long or gives something unusable, the learner
   taps and the prepared lines go on in their usual order. Tapping is always there.
+
+**The examiner hears when you stop** (`listen`). No model and no download. After the tap that starts a part, the microphone
+opens by itself when it is the learner's turn, and the app finds the end of the turn from the sound.
+
+- `src/app/lib/ends.ts` decides, from how loud each 20 ms is: 2.5 s of silence after an answer (3.5 s if it was short), 3 s after
+  20 s of talk in a topic that the learner leads (6 s before that), and 5 s in a talk with a limit. It is plain logic, and its
+  tests use traces of the app's own clips (`scripts/voice-traces.mjs`).
+- `src/app/lib/hands.ts` holds the microphone of a part: one sound context, made at a tap, and a new stream for each turn. The
+  microphone is closed whenever the examiner speaks. It opens 0.2 s after the examiner's last sound, and the examiner speaks
+  0.25 s after it has closed.
+- `src/app/examiner/` has the choice, its card in Settings, and what the two screens (`Talk.tsx`, `MockTalk.tsx`) share.
+- A guess can be wrong. For 5 seconds, "I had not finished" puts back the turn, the course and the clock, and keeps what was
+  said (`takeBack` in `mock.ts`). A part that ended on a guess is saved only after that.
+- Where the sound is no help (noise, a refused or silent microphone, a browser that asks each time), the learner taps, as before.
+- `npm run test:hands` tries all of it in a browser with a pretend microphone.
 
 **Chat trial.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows
 [SAFETY.md](SAFETY.md), and so must an examiner in the app.

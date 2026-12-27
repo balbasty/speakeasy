@@ -23,7 +23,7 @@ function playwright() {
   throw new Error('Playwright was not found. Install it outside this project.');
 }
 /** A browser with a made-up microphone. It cannot look up any outside name, so nothing can reach a real site. */
-export const launch = () => playwright().chromium.launch({ args: ['--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
+export const launch = (...more) => playwright().chromium.launch({ args: [...more, '--no-proxy-server', '--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE localhost', '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.wasm': 'application/wasm', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.mp3': 'audio/mpeg', '.txt': 'text/plain; charset=utf-8' };
 /** `--dist` uses a finished build. Otherwise one is made with the invented content of test/fixture. */
