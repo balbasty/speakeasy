@@ -562,21 +562,21 @@
       { "as": ["d", "t"], "with": "with a d", "what": "Your th sounded like the d in “{like}”.", "like": "day", "tip": "Do not stop the air. Put the tip of your tongue lightly against your top teeth, and let your voice go on.", "words": {"those": "doze", "though": "dough"} },
       { "with": "with a z", "what": "Your th sounded like the z in “{like}”.", "like": "zoo", "tip": "Bring the tip of your tongue forward until it touches your top teeth. Keep your voice on." }
     ] },
-    { "sound": "h-start", "right": "“{word}” has an h.", "heard": [
+    { "sound": "h-start", "right": "The word “{word}” has an h.", "heard": [
       { "with": "without its h", "what": "We did not hear the h.", "tip": "Breathe out before the vowel, as if you clean a window with your breath." }
     ] },
-    { "sound": "no-h", "right": "“{word}” has no h.", "heard": [
+    { "sound": "no-h", "right": "The word “{word}” has no h.", "heard": [
       { "with": "with an h", "what": "We heard an h before the first vowel, as in “{like}”.", "like": "house", "tip": "Do not breathe out first. Start with your voice, and join the word to the one before it.", "words": {"arm": "harm", "eight": "hate", "always": "hallways", "island": "Highland"} }
     ] },
-    { "sound": "ed-t", "right": "“{word}” ends with a t, and the e is silent.", "heard": [
+    { "sound": "ed-t", "right": "The word “{word}” ends with a t, and the e is silent.", "heard": [
       { "as": ["ᵻ d", "ɪ d", "ə d", "ɛ d", "ɪ t", "ə t", "ɛ t", "ᵻ t"], "with": "with an extra syllable at the end", "what": "You said the e of -ed.", "tip": "Go straight to the t, with no vowel before it." },
       { "with": "without its ending", "what": "We did not hear the t at the end.", "tip": "Finish with a small, clear t before you say “again”.", "words": {"washed": "wash", "stopped": "stop", "watched": "watch", "finished": "finish", "missed": "miss", "cooked": "cook", "danced": "dance", "dressed": "dress"} }
     ] },
-    { "sound": "ed-d", "right": "“{word}” ends with a d, and the e is silent.", "heard": [
+    { "sound": "ed-d", "right": "The word “{word}” ends with a d, and the e is silent.", "heard": [
       { "as": ["ᵻ d", "ɪ d", "ə d", "ɛ d", "ɪ t", "ə t", "ɛ t", "ᵻ t"], "with": "with an extra syllable at the end", "what": "You said the e of -ed.", "tip": "Go straight to the d, with no vowel before it." },
       { "with": "without its ending", "what": "We did not hear the d at the end.", "tip": "Join the d to the next word: it should sound like “d-again”.", "words": {"called": "call", "opened": "open", "moved": "move", "loved": "love", "changed": "change", "enjoyed": "enjoy", "cleaned": "clean", "closed": "close", "tried": "try"} }
     ] },
-    { "sound": "s-end", "right": "“{word}” ends with an s, and it is never silent.", "heard": [
+    { "sound": "s-end", "right": "The word “{word}” ends with an s, and it is never silent.", "heard": [
       { "with": "without its s", "what": "We did not hear the s at the end.", "tip": "Let the air hiss for a moment before you say “again”.", "words": {"shops": "shop", "cats": "cat", "maps": "map", "likes": "like", "streets": "street", "tickets": "ticket", "cakes": "cake", "parents": "parent", "sports": "sport", "lights": "light"} }
     ] },
     { "sound": "ch-chair", "right": "In “{word}”, it is ch, which starts with a t.", "heard": [
