@@ -6,13 +6,14 @@ import { chooseBySound } from '../src/ctc.ts';
 import { MOST_STOPS, choice, isOn, possible, readChoice } from '../src/app/check/choice.ts';
 import { SOUND_CHECK } from '../src/config.ts';
 import { withCheck } from '../scripts/check-parts.ts';
-import { nearerTo, remarkOn, verdictOf } from '../src/app/check/say.ts';
+import { mistakeIn, remarkOn, verdictOf } from '../src/app/check/say.ts';
 import { SOUNDS } from '../src/sounds/words.ts';
 import { NO_HISS, hiss, samples } from '../src/app/check/sound.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
 import { StateError, addChecked, addPractised, addTried, combineWith, erase, forgetTries, isBlank, mergeStates, newState, parseState, replaceWith, type State } from '../src/app/lib/state.ts';
 import { MOST_TRIES, noTries, tried, triesOf, type Tried, type Tries } from '../src/app/lib/tries.ts';
 import { general } from '../src/app/general/content.ts';
+import { clipsOf } from '../src/app/general/types.ts';
 import { canCheck, canTry, checksIn, everything, reviewRound, sayRound } from '../src/app/general/choose.ts';
 import { hardTopics } from '../src/app/general/mix.ts';
 import { RULE } from '../src/sounds/difficulty.ts';
@@ -45,13 +46,17 @@ describe('what is said about one word', () => {
     expect(TRUSTED.map(s => s.id)).toEqual(['long-ee', 'h-start', 'no-h', 's-end', 'ch-chair']); expect(EXPERIMENTAL.map(s => s.id)).toEqual(['short-i', 'short-u', 'a-hat', 'u-cup', 'er-work', 'o-boat', 'th-think', 'th-this', 'ed-t', 'ed-d']);
     for (const w of ['fish', 'foot', 'early', 'washed', 'called', 'bank', 'country', 'soap', 'thirsty', 'mother']) { expect(experimentalIn(w), w).toBeDefined(); expect(trustedIn(w), w).toBeUndefined(); } expect(trustedIn('green')).toBeDefined(); expect(experimentalIn('green')).toBeUndefined(); for (const w of ['girl', 'helped', 'month', 'clothes', 'job', 'constructor']) expect(limitedIn(w), w).toBeUndefined();
   });
-  it('needs strong evidence before a word is named', () => { for (const s of [...TRUSTED, ...EXPERIMENTAL]) { const w = Object.keys(s.words).find(w => limitedIn(w) === s)!; expect(of(w, s.strong), s.id).toBe('again'); expect(of(w, s.strong + 0.01), s.id).toBe('fine'); expect(of(w, -40, false), s.id).toBe('unclear'); expect(s.strong).toBeLessThanOrEqual(s.experimental ? -0.5 : -2.5); } });
-  it('never happens for sounds without such a limit', () => { const others = SOUNDS.filter(s => s.strong === null); expect(others.map(s => s.id)).toEqual(['j-job']); for (const w of others.flatMap(s => Object.keys(s.words))) { expect(limitedIn(w)).toBeUndefined(); expect(trustedIn(w)).toBeUndefined(); expect(of(w, -40)).toBe('fine'); } });
-  it('says what it sounded nearer to', () => {
-    const wrong = (w: string, has: string) => soundsFor(w)[1].find(x => x.includes(has))!;
-    expect(nearerTo('foot', undefined)).toBe('long oo, as in food'); expect(nearerTo('washed', wrong('washed', 'ʃ ɪ d'))).toBe('the word with one syllable more'); expect(nearerTo('washed', wrong('washed', 'ʃ ɐ'))).toBe('the word without its ending');
-    for (const [w, x, says] of [['bank', 'b ɛ', 'e, as in bed'], ['bank', 'b ɑː', 'ar, as in car'], ['bank', 'b ʌ', 'u, as in cup'], ['bus', 'b uː', 'oo, as in food'], ['bus', 'b æ', 'a, as in hat'], ['soap', 's ɔː p', 'or, as in door'], ['bath', 'ɑː t ', 't, as in ten'], ['bath', 'ɑː s', 's, as in sun'], ['that', 'eɪ d', 'd, as in day'], ['that', 'eɪ z', 'z, as in zoo']] as const) expect(nearerTo(w, wrong(w, x)), `${w} ${x}`).toBe(says);
-    expect(nearerTo('chair', wrong('chair', 'ʃ'))).toBe('sh, as in shop'); expect(nearerTo('chair', wrong('chair', 'eɪ s'))).toBe('s, as in sun'); for (const w of [...TRUSTED, ...EXPERIMENTAL].flatMap(s => Object.keys(s.words)).filter(limitedIn)) for (const way of soundsFor(w)[1]) expect(nearerTo(w, way), w).toBeTruthy();
+  it('needs strong evidence before another word is named, and some before the word itself', () => { for (const s of [...TRUSTED, ...EXPERIMENTAL]) { const w = Object.keys(s.words).find(w => limitedIn(w) === s)!; expect(of(w, s.strong), s.id).toBe('again'); expect(of(w, s.strong + 0.01), s.id).toBe('unclear'); expect(of(w, 1.01), s.id).toBe('fine'); expect(of(w, 0.01), s.id).toBe(s.id === 'short-u' ? 'fine' : 'unclear'); expect(of(w, -40, false), s.id).toBe('unclear'); expect(s.strong).toBeLessThanOrEqual(s.experimental ? -0.5 : -2.5); } });
+  it('never happens for sounds without such a limit', () => { const others = SOUNDS.filter(s => s.strong === null); expect(others.map(s => s.id)).toEqual(['j-job']); for (const w of others.flatMap(s => Object.keys(s.words))) { expect(limitedIn(w)).toBeUndefined(); expect(trustedIn(w)).toBeUndefined(); expect(of(w, -40)).toBe('unclear'); } });
+  const wrong = (w: string, has: string) => soundsFor(w)[1].find(x => x.includes(has))!, said = (w: string, has: string) => { const m = mistakeIn(w, wrong(w, has)); return `${m.name ?? `${w} ${m.as}`} | ${m.what}`; };
+  it('names the other word, or what was different where there is no such word', () => {
+    expect(said('green', 'ɪ')).toBe('grin | Your vowel sounded like the short i in “grin”.'); expect(said('milk', 'iː')).toBe('milk with a long ee | Your vowel sounded like the long ee in “sheep”.'); expect(said('foot', 'uː')).toMatch(/^foot with a long oo/);
+    expect(said('washed', 'ʃ ɪ d')).toBe('washed with an extra syllable at the end | You said the e of -ed.'); expect(said('washed', 'ʃ ɐ')).toBe('wash | We did not hear the t at the end.'); expect(said('arm', 'h')).toMatch(/^harm \| .*as in “harm”/); expect(said('chair', 'ʃ')).toMatch(/^share/); expect(said('chips', 's ɪ')).toMatch(/^sips/);
+    for (const [w, x, says] of [['bank', 'b ɛ', 'bed'], ['bank', 'b ɑː', 'heart'], ['bank', 'b ʌ', 'bunk'], ['bus', 'b uː', 'food'], ['bus', 'b æ', 'hat'], ['soap', 's ɔː p', 'walk'], ['bath', 'ɑː t ', 'tree'], ['bath', 'ɑː s', 'sick'], ['that', 'eɪ d', 'day'], ['that', 'eɪ z', 'zoo']] as const) expect(said(w, x), `${w} ${x}`).toContain(`“${says}”`);
+  });
+  it('has something to say about every mistake it can hear, with a tip and no loose ends', () => {
+    const clips = new Set(clipsOf(general).map(c => c.id));
+    for (const w of [...TRUSTED, ...EXPERIMENTAL].flatMap(s => Object.keys(s.words)).filter(limitedIn)) for (const way of [...soundsFor(w)[1].filter((_, i) => i % 7 === 0), undefined]) { const m = mistakeIn(w, way); expect(m.name, w).not.toBe(w); expect(m.tip && m.right.includes(w), w).toBeTruthy(); expect(`${m.what}${m.right}${m.tip}`, w).not.toMatch(/[{}]|correct|wrong|score|French/i); if (m.hear) expect(clips.has(m.hear.clip), m.hear.clip).toBe(true); }
   });
 });
 
@@ -63,9 +68,9 @@ describe('what is said about a sound', () => {
     for (const words of [1, 2]) { const t = say(sure, -9, 12, words); expect(remarkOn(saved(...t), t)).toBeNull(); }
   });
   it('is nothing from tries that were not clear', () => { const t = say(sure, -9, 12, 4, false); expect(remarkOn(saved(...t), t)).toBeNull(); const mixed = [...say(sure, -9, 2), ...t.map(x => ({ ...x, at: x.at + 50 }))]; expect(remarkOn(saved(...mixed), mixed)).toBeNull(); });
-  it('names a sound that often goes wrong, without a number', () => { const t = say(sure, -6, 8), r = remarkOn(saved(...t), t)!; expect(r).toBe('H at the start, as in house: this sound may need practice.'); expect(r).not.toMatch(/\d|%/); });
+  it('names a sound that often goes wrong, without a number', () => { const t = say(sure, -6, 8), r = remarkOn(saved(...t), t)!; expect(r).toBe('In your last rounds, we often misunderstood this sound: the h at the start, as in house.'); expect(r).not.toMatch(/\d|%/); });
   it('looks at earlier rounds, but only at sounds that were just practised', () => {
-    const before = say(sure, -6, 8), t = [tried(wordsOf(sure)[4]!, NOW + 50, -6, true)], other = say('ch-chair', 6, 1); expect(remarkOn(saved(...before, ...t), t)).toMatch(/^H at the start/); expect(remarkOn(saved(...before, ...other), other)).toBeNull();
+    const before = say(sure, -6, 8), t = [tried(wordsOf(sure)[4]!, NOW + 50, -6, true)], other = say('ch-chair', 6, 1); expect(remarkOn(saved(...before, ...t), t)).toMatch(/the h at the start/); expect(remarkOn(saved(...before, ...other), other)).toBeNull();
   });
   it('is never said about experimental sounds, and nothing about them is saved', () => { for (const { id, words } of EXPERIMENTAL) { const t = Array.from({ length: 20 }, (_, i) => tried(Object.keys(words)[i % 5]!, NOW + i, -20, true)); expect(remarkOn(saved(...t), t), id).toBeNull(); expect(saved(...t).lists, id).toEqual([]); } });
   it('is one sentence at most', () => { const t = [...say('long-ee', -20, 9, 6), ...say(sure, -6, 8), ...say('ch-chair', -6, 8)]; expect(remarkOn(saved(...t), t)!.match(/\./g)).toHaveLength(1); });
@@ -124,7 +129,7 @@ describe('what the check saves', () => {
 });
 
 describe('the choice of this device', () => {
-  it('is off for everything it cannot read', () => { for (const x of [null, undefined, '', 'x', '[]', 'null', '5', '{"on":"true","got":1,"stops":"2"}', '{"stops":-1}', '{"stops":1.5}']) expect(readChoice(x)).toEqual({ on: false, got: false, no: false, told: false, stops: 0 }); expect(readChoice('{"on":true,"got":true,"stops":99,"x":1}')).toEqual({ on: true, got: true, no: false, told: false, stops: MOST_STOPS }); });
+  it('is off for everything it cannot read', () => { for (const x of [null, undefined, '', 'x', '[]', 'null', '5', '{"on":"true","got":1,"stops":"2"}', '{"stops":-1}', '{"stops":1.5}']) expect(readChoice(x)).toEqual({ on: false, got: false, no: false, told: false, each: false, stops: 0 }); expect(readChoice('{"on":true,"got":true,"stops":99,"x":1}')).toEqual({ on: true, got: true, no: false, told: false, each: false, stops: MOST_STOPS }); });
   it('is not part of a saved copy', () => { expect(exportState(newState(1))).not.toMatch(/"on"|"got"|"stops"/); });
 });
 
