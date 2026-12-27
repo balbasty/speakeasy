@@ -124,7 +124,12 @@ for (const [size, width, height] of SIZES) {
   const a = await device('a1');
   await a.see('Sync between devices'); await a.look('off', ['light', 'dark']); await a.open('home'); assert.equal(await a.page.locator('.syncline').count(), 0); assert.equal(google.asked.length + google.calls.length, 0);
   await a.open('settings');
-  google.reply = 'denied'; await a.connect(); await a.see(/You did not give the app access/); await a.look('denied'); assert.equal(new URL(a.page.url()).hash, '#/settings');
+  // Two quick taps are one sign-in.
+  google.reply = 'denied'; for (const gap of [0, 20, 40]) {
+    const n = google.asked.length; await a.page.evaluate(ms => new Promise(done => { const tap = () => [...document.querySelectorAll('.sync button')].find(b => b.textContent.includes('Sign in with Google')).click(); tap(); setTimeout(() => { tap(); done(); }, ms); }), gap).catch(() => { /* the page has already left: there was no second tap */ });
+    await a.see(/You did not give the app access/); assert.equal(google.asked.length, n + 1, `two taps, ${gap} ms apart`); await a.page.reload(); await a.see('Sync between devices');
+  }
+  await a.connect(); await a.see(/You did not give the app access/); await a.look('denied'); assert.equal(new URL(a.page.url()).hash, '#/settings');
   google.reply = 'forged'; await a.connect(); await a.see(/could not match that sign-in/);
   google.reply = 'noscope'; await a.connect(); await a.see(/did not give the app access to its own folder/);
   assert.equal(google.calls.length, 0, 'no call without a good reply'); assert.equal(await a.config(), null); await a.clean();

@@ -97,3 +97,11 @@ it('an earlier version is not half brought back when its topic cannot be kept', 
   const d = await device(put(newState(), { topic: { title: 'Now', points: [], at: Date.now() } })), { MOST, keepTopics } = await import('../src/app/sync/topics.ts'); keepTopics(Array.from({ length: MOST }, (_, i) => ({ exam: G7, topic: { title: `t${i}`, points: [], at: 1 } })));
   expect(await d.sync.bringBack({ at: 1, state: put(addPractice(newState(), practice('old')), { topic: { title: 'Then', points: [], at: 5 } }) })).toBe(false); expect(ids(d.store.state)).toEqual([]);
 });
+
+describe('going to Google', () => {
+  it('happens once for two quick taps, and again for a later one', async () => {
+    const d = await device(addPractice(newState(), practice('x'))), went: string[] = [], at = Date.now(); vi.stubGlobal('location', { origin: 'https://app.example', pathname: '/', hash: '#/settings', assign: (url: string) => { went.push(new URL(url).searchParams.get('state')!); } }); vi.stubGlobal('navigator', { onLine: true });
+    const pending = () => JSON.parse(sessionStorage.getItem('speakeasy:sign-in')!).state; d.sync.otherAccount(); d.sync.syncNow(); expect(went).toHaveLength(1); expect(pending()).toBe(went[0]);
+    vi.spyOn(Date, 'now').mockReturnValue(at + 60e3); d.sync.syncNow(); expect(went).toHaveLength(2); expect(pending()).toBe(went[1]); vi.restoreAllMocks();
+  });
+});

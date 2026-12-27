@@ -183,13 +183,19 @@ function syncJob(repair = false) {
 }
 
 const UNSAVED = 'This browser does not save your progress. To sign in, you leave this page, and your progress would be lost. Save a copy first, under “Your data”.';
+/** When this page last set off for Google. A second sign-in on the way would put its number in place of the first one's, and then the answer to the first fits nothing. */
+let left = -Infinity;
+const ON_THE_WAY = 5000; // after that, a tap tries again: perhaps the first one did not get through
+if (typeof window !== 'undefined') addEventListener('pageshow', e => { if (e.persisted) left = -Infinity; }); // back from Google, on the page as it was
 function leaveForGoogle(then: Then, choose = false) {
+  if (Date.now() - left < ON_THE_WAY) return;
   if (store.status === 'full' || store.status === 'unavailable') store.update(x => x); // it may work by now
   if (store.status !== 'ok' && store.status !== 'newer' && !isBlank(store.state)) return set({ problem: { text: UNSAVED } });
   if (navigator.onLine === false) return set({ problem: { text: TROUBLE.offline } }); // the browser would show a page of its own
   try {
+    left = Date.now();
     location.assign(beginSignIn({ clientId: GOOGLE_CLIENT_ID, redirectUri: location.origin + location.pathname.replace(/index\.html$/, ''), box: sessionStorage, route: location.hash, then, choose, hint: config?.account?.email, now: Date.now() }));
-  } catch { set({ problem: { text: 'This browser does not let the app start a sign-in, perhaps because of private browsing.' } }); }
+  } catch { left = -Infinity; set({ problem: { text: 'This browser does not let the app start a sign-in, perhaps because of private browsing.' } }); }
 }
 
 /** From a tap: straight away while signed in, otherwise by way of Google. The first time, this is also what turns sync on. */

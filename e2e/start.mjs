@@ -12,14 +12,14 @@ const step = async (name, run) => {
 };
 const phone = { viewport: { width: 375, height: 629 }, isMobile: true, hasTouch: true };
 /** Somebody who has been here before, unless `been` is false. */
-async function visitor({ opening = 'short', been = true, ...options } = {}) {
+async function visitor({ opening = 'short', been = true, exam = 'gese-7', ...options } = {}) {
   const context = await browser.newContext({ ...phone, ...options }), loads = [];
   await context.addInitScript(([s, b]) => {
     if (localStorage.getItem('speakeasy:state') === null) localStorage.setItem('speakeasy:state', s);
     if (b) localStorage.setItem('speakeasy:been', '1');
     document.addEventListener('securitypolicyviolation', e => console.error(`POLICY ${e.violatedDirective}`));
     window.moves = []; new PerformanceObserver(l => window.moves.push(...l.getEntries().map(e => e.value))).observe({ type: 'layout-shift', buffered: true });
-  }, [JSON.stringify({ ...blank('gese-7'), settings: { theme: 'system', text: 'normal', opening } }), been]);
+  }, [JSON.stringify({ ...blank(exam), settings: { theme: 'system', text: 'normal', opening } }), been]);
   const bad = []; context.on('page', p => { p.on('console', m => { if (m.text().startsWith('POLICY')) bad.push(m.text()); }); p.on('load', () => loads.push(p.url())); });
   /** Opens the app as from the home screen: a page of its own. */
   const open = async (route = '') => { const page = await context.newPage(); await page.goto(`${base}${route}`, { waitUntil: 'commit' }); return page; };
@@ -81,6 +81,12 @@ await step('coming back: the stored version at once, with a hanging network and 
   site.answer = () => true; page = await v.open(); await ready(page); assert.ok(await page.evaluate(() => performance.now()) < 3000, 'it does not wait for the network'); await page.goto(`${base}#/practise`); await ready(page); await page.close(); site.answer = undefined;
   await v.context.setOffline(true); page = await v.open(); await ready(page); for (const r of ['practise', 'progress', 'settings', 'credits', 'privacy']) { await page.goto(`${base}#/${r}`); await ready(page); assert.equal(await page.getByText('did not load').count(), 0, r); } await page.close();
   await v.close();
+});
+await step('an exam with reading and writing: its pages load when they are opened, and without a connection too', async () => {
+  const v = await visitor({ opening: 'off', exam: 'ise-2' }); let page = await v.open(); await ready(page); await page.waitForTimeout(1500); // what the page itself has fetched, and not the worker
+  const got = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname.split('/').pop())), has = p => got.some(f => f.startsWith(p)); assert.ok(has('ise-2-') && has('rest-')); assert.ok(!has('gese-7-') && !has('Paper-'), 'only the chosen exam, and not yet the pages on paper'); await settled(page); await page.close(); asked.length = 0;
+  await v.context.setOffline(true); page = await v.open(); await ready(page); for (const [r, name] of [['reading', 'Long reading'], ['texts', 'Fake name for texts'], ['sources', 'Writing from texts'], ['writing', 'Writing'], ['report', 'Listening report'], ['paper', 'Full mock exam: reading and writing'], ['mock', 'Full mock exam: speaking and listening']]) { await page.goto(`${base}#/practise/${r}`); await page.getByRole('heading', { name, exact: true }).first().waitFor(); }
+  await page.close(); page = await v.open('#/practise/paper'); await page.getByRole('heading', { name: 'Full mock exam: reading and writing', exact: true }).waitFor(); assert.deepEqual(asked, []); await v.close();
 });
 await step('a release: this opening shows the stored version, the next one the new one, and only what has changed is fetched', async () => {
   const v = await visitor(); let page = await v.open(); await ready(page); await settled(page); await page.close(); site.edition = 2; asked.length = 0;
