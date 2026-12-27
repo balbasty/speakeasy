@@ -229,7 +229,7 @@ await step('the policies are as intended', async () => {
   // Even a page that has been taken over may not send anything to another place, or load a picture from there.
   const reached = await page.evaluate(async () => [await fetch('https://example.com/?secret').then(() => 'reached', () => 'blocked'), await new Promise(r => { const i = new Image(); i.onload = () => r('reached'); i.onerror = () => r('blocked'); i.src = 'https://example.com/x.png?secret'; }), await new Promise(r => { try { const w = new WebSocket('wss://example.com'); w.onopen = () => r('reached'); w.onerror = () => r('blocked'); } catch { r('blocked'); } }), navigator.sendBeacon('https://example.com/', 'secret')]);
   assert.deepEqual(reached.slice(0, 3), ['blocked', 'blocked', 'blocked']); await page.waitForTimeout(300); assert.ok(problems.filter(t => /POLICY (connect|img)-src/.test(t)).length >= 4, problems.join('\n')); problems.length = 0; outside.length = 0;
-  await page.goto(`${base}trial-examiner`); await page.getByRole('link', { name: /try a large model/ }).click(); await page.waitForURL(`${base}trial-chat`); await page.goto(`${base}trial-chat.html?x=<b>#/y`); assert.match(page.url(), /trial-chat(\?|#|$)/); problems.length = 0;
+  await page.goto(`${base}trial-examiner`); await page.getByRole('link', { name: 'Free conversation' }).click(); await page.waitForURL(`${base}trial-chat`); await page.goto(`${base}trial-chat.html?x=<b>#/y`); assert.match(page.url(), /trial-chat(\?|#|$)/); problems.length = 0;
   assert.match(await (await page.request.get(`${base}third-party.txt`)).text(), /@litert-lm\/core[^]*gemma-4-E4B/);
   await p.context.close();
 });

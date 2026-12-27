@@ -1,4 +1,4 @@
-import { median } from '../results.ts';
+import { median } from '../median.ts';
 import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { WHY } from './check.ts';
 import { clean } from './clean.ts';
@@ -66,7 +66,7 @@ export function readSaved(json: string | null): Saved {
 }
 export const loadSaved = () => readSaved(quietly(() => localStorage.getItem(KEY)) ?? null);
 export const saveAll = (s: Saved) => quietly(() => localStorage.setItem(KEY, JSON.stringify(s)));
-/** As on the other trial pages: if it is still there at the next start, the page died in between. */
+/** If it is still there at the next start, the page died in between. */
 export const setMarker = (m: Marker | null) => quietly(() => (m ? localStorage.setItem(MARKER, JSON.stringify(m)) : localStorage.removeItem(MARKER)));
 export const getMarker = () => quietly(() => readMarker(JSON.parse(localStorage.getItem(MARKER) ?? 'null')));
 export const getVoice = () => quietly(() => localStorage.getItem(VOICE)) ?? '';

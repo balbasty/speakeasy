@@ -1,6 +1,6 @@
 // Runs the built site in a browser. Usage: npm run test:e2e [-- --shots <folder>] [--size phone|tablet|laptop] [--only <part of a name>] [--dist <build made with --mode fixture>]
 import assert from 'node:assert/strict';
-import { mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
@@ -277,7 +277,7 @@ await step('the microphone goes off when the page is hidden, left or fails', asy
 });
 await step('offline after one visit', async () => {
   const p = await open(small, /ERR_INTERNET_DISCONNECTED|404/), { page, tap } = p; await p.at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 20000 }); await page.locator('.offline').scrollIntoViewIfNeeded(); if (shots) await page.screenshot({ path: `${shots}/offline.png` });
-  const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|\/engine\/|ort|transformers/.test(u)), 'nothing of the trial page');
+  const names = await page.evaluate(() => caches.keys()); assert.deepEqual(names.map(n => n.replace(/-\w+$/, '')).sort(), ['speakeasy:app', 'speakeasy:sounds']); const kept = await page.evaluate(async () => (await Promise.all((await caches.keys()).map(async n => (await (await caches.open(n)).keys()).map(r => r.url)))).flat()); assert.ok(!kept.some(u => /trial|worker|\/engine\/|ort|transformers/.test(u)), 'nothing of the experimental pages');
   await p.context.setOffline(true); await page.goto(base); await p.says('Speakeasy'); await page.reload(); await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await page.waitForTimeout(300); await tap('Start and record'); await page.getByText('Examiner is speaking').waitFor(); await tap('Start speaking'); await p.says('Speak now'); await page.waitForTimeout(1000); await tap('I have finished speaking'); await tap('fake thing 1'); await page.getByText('Examiner is speaking').waitFor(); assert.ok(await page.evaluate(() => document.fonts.check('20px Young Serif')));
   await p.context.close();
 });
@@ -304,19 +304,50 @@ await step('a new version waits for a practice to end', async () => {
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await until(page, async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
   await tap('Finish'); await tap('Back to Practise'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[type=module]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
 });
-await step('the policies hold: the app is cut off from other sites, the trial page is not', async () => {
+for (const [size, width, height] of SIZES) await step(`${size}: the experimental pages, and the way back`, async () => {
+  const p = await open({ viewport: { width, height }, colorScheme: 'dark', ...(size === 'phone' && { isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1' }) }, /No available adapters/), { page } = p, back = page.getByRole('link', { name: 'Back to Settings' });
+  const shown = () => page.evaluate(() => ({ ...document.documentElement.dataset, ground: getComputedStyle(document.body).backgroundColor, bar: document.querySelector('meta[name=theme-color]').content, button: getComputedStyle(document.querySelector('button, .back')).fontFamily.split(',')[0] }));
+  const DARK = 'rgb(32, 20, 44)', LIGHT = 'rgb(248, 239, 240)', picture = async name => { if (shots) { mkdirSync(shots, { recursive: true }); await page.screenshot({ path: `${shots}/${name}-${size}.png` }); } };
+  for (const [name, address, first] of [['The listening examiner', 'trial-examiner', '1. Load the models'], ['Free conversation', 'trial-chat', null]]) {
+    await p.at('settings'); const card = page.locator('.card', { has: page.getByRole('heading', { name: 'Try something new' }) }); await card.scrollIntoViewIfNeeded(); assert.equal(await card.locator('.level').count(), 2); assert.deepEqual(await layoutFaults(page), []); await picture('try-card');
+    await card.getByRole('link', { name }).click(); await page.waitForURL(`${base}${address}`); await p.says(name); assert.equal(await page.title(), `${name} · Speakeasy`); if (first) await p.says(first);
+    assert.doesNotMatch(await page.locator('body').innerText(), /\btrial\b/i); if (!first) await page.locator(`[data-no=${size === 'phone' ? 'phone' : 'graphics'}]`).waitFor(); // no graphics chip here either
+    for (const [theme, device, look] of [['system', 'dark', 'dark'], ['system', 'light', 'light'], ['dark', 'light', 'dark'], ['light', 'dark', 'light']]) {
+      await page.emulateMedia({ colorScheme: device }); await page.evaluate(([k, t]) => { const s = JSON.parse(localStorage.getItem(k)); s.settings.theme = t; localStorage.setItem(k, JSON.stringify(s)); }, [KEY, theme]); await page.reload(); await p.says(name);
+      const s = await shown(); assert.deepEqual([s.theme, s.ground, s.bar, s.button], [look, look === 'dark' ? DARK : LIGHT, look === 'dark' ? '#20142c' : '#f8eff0', '"Cabin Variable"'], `${theme} on a ${device} device`); assert.deepEqual(await layoutFaults(page), [], `${name} ${size}`); await picture(`${address}-${look}`);
+    }
+    // While it is open it follows the device, and the settings in another tab.
+    await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.settings.theme = 'system'; s.settings.text = 'larger'; localStorage.setItem(k, JSON.stringify(s)); }, KEY); for (const device of ['light', 'dark']) { await page.emulateMedia({ colorScheme: device }); await page.waitForFunction(d => document.documentElement.dataset.theme === d && document.documentElement.dataset.text === 'larger', device); } assert.deepEqual(await layoutFaults(page), [], `${name} ${size}, larger text`);
+    const tab = await p.context.newPage(); await tab.goto(`${base}terms`); await tab.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.settings.theme = 'light'; localStorage.setItem(k, JSON.stringify(s)); }, KEY); await page.waitForFunction(() => document.documentElement.dataset.theme === 'light'); await tab.close();
+    // Always in reach, also at the end of the page, and large enough for a finger.
+    await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(200); const box = await back.boundingBox(); assert.ok(box.y >= 0 && box.y < 10 && box.height >= 44, JSON.stringify(box));
+    await back.click(); await page.waitForURL(`${base}#/settings`); await p.says('Settings'); assert.equal(await page.locator(DOOR).count(), 0, 'no entrance on the way back');
+    await page.evaluate(k => { const s = JSON.parse(localStorage.getItem(k)); s.settings.text = 'normal'; localStorage.setItem(k, JSON.stringify(s)); }, KEY); await page.reload();
+  }
+  await p.context.close();
+});
+await step('the addresses of the trials that are gone lead to the app, with and without the service worker', async () => {
+  for (const worker of [false, true]) {
+    const p = await open(small, NO_SOUND), { page } = p; if (worker) { await p.at('home'); await page.waitForFunction(() => navigator.serviceWorker.controller); }
+    for (const old of ['trial', 'trial.html', 'trial/', 'trial-check', 'trial-check.html', 'trial-check/']) { await page.goto(base + old); assert.equal(page.url(), base, old); await p.says('Speakeasy'); }
+    await p.context.close();
+  }
+  for (const f of ['trial.html', 'trial-check.html', 'recorder-worklet.js']) assert.ok(!existsSync(join(out, f)), f);
+});
+await step('the policies hold: only Free conversation may reach another site, and only one', async () => {
   const p = await open(small, /POLICY|Content Security Policy|violates|ERR_NAME_NOT_RESOLVED|Failed to load|Fetch API|No available adapters/), { page } = p, seen = []; page.on('console', m => { if (m.text().startsWith('POLICY')) seen.push(m.text()); });
   const reach = url => page.evaluate(u => fetch(u, { mode: 'no-cors' }).then(() => 'reached', () => 'failed'), url), HF = 'https://huggingface.co/x';
   await p.at('home'); await reach(HF); await reach('https://example.com/'); await page.waitForTimeout(100); assert.equal(seen.filter(s => s.includes('connect-src')).length, 4, 'both the header and the page itself block both'); assert.deepEqual(outside, []);
   await page.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.bad = 1'; document.head.append(s); }); assert.equal(await page.evaluate(() => window.bad), undefined, 'no inline script');
-  seen.length = 0; await page.goto(`${base}#/settings`); await page.getByRole('link', { name: 'Speech model trial' }).click(); await page.waitForURL(`${base}trial`); await page.getByRole('heading', { name: '1. Choose models' }).waitFor(); assert.equal(await page.evaluate(() => crossOriginIsolated), true);
-  await reach(HF); await page.waitForTimeout(100); assert.deepEqual(seen, [], 'the trial page may try'); assert.ok(outside.splice(0).every(u => u === HF)); await reach('https://example.com/'); await page.waitForTimeout(100); assert.equal(seen.length, 2, 'but nowhere else'); outside.length = 0;
-  await page.goto(`${base}trial.html`); assert.equal(page.url(), `${base}trial`); await page.reload(); await page.getByRole('heading', { name: '1. Choose models' }).waitFor(); // also with the service worker in charge
+  seen.length = 0; await page.goto(`${base}trial-examiner`); await p.says('The listening examiner'); assert.equal(await page.evaluate(() => crossOriginIsolated), true); await reach(HF); await page.waitForTimeout(100); assert.equal(seen.length, 2, 'The listening examiner reaches no other site'); assert.deepEqual(outside, []);
+  seen.length = 0; await page.goto(`${base}trial-chat`); await p.says('Free conversation'); assert.equal(await page.evaluate(() => crossOriginIsolated), true);
+  await reach(HF); await page.waitForTimeout(100); assert.deepEqual(seen, [], 'Free conversation may try'); assert.ok(outside.splice(0).every(u => u === HF)); await reach('https://example.com/'); await page.waitForTimeout(100); assert.equal(seen.length, 2, 'but nowhere else'); outside.length = 0;
+  await page.goto(`${base}trial-chat.html`); assert.equal(page.url(), `${base}trial-chat`); await page.reload(); await p.says('Free conversation'); // also with the service worker in charge
   assert.equal((await page.goto(`${base}nothing/here`)).status(), 404); await page.getByRole('link', { name: 'Open Speakeasy' }).click(); await p.says('Speakeasy'); await p.context.close();
 });
 await step('every file is small enough for Cloudflare, and none holds inline code', async () => {
   for (const f of readdirSync(out, { recursive: true })) { const s = statSync(join(out, f)); assert.ok(s.size <= 25 * 1024 * 1024, f); }
-  for (const f of ['index.html', 'trial.html', '404.html']) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i, f);
+  for (const f of ['index.html', 'trial-examiner.html', 'trial-chat.html', '404.html']) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i, f);
   const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; assert.doesNotMatch(app, /engine\/|models\/|\.wasm|chat|trial/, 'the app keeps no engine and no model'); for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), f.startsWith('assets/CreditTabs-') ? /innerHTML|eval\(|fetch\(|XMLHttpRequest|import\(/ : /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f); // the credits name Hugging Face, and only show text
 });
 await browser.close(); server.close();

@@ -1,4 +1,4 @@
-// Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, /trial for trial.html (and so on), and 404.html.
+// Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, the old addresses from dist/_redirects, /trial-chat for trial-chat.html (and so on), and 404.html.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, rmSync } from 'node:fs';
@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { headersFor } from '../scripts/headers.ts';
+import { headersFor, redirectFor } from '../scripts/headers.ts';
 
 export const root = fileURLToPath(new URL('..', import.meta.url));
 /** What a saved state holds for Grade 7. */
@@ -45,11 +45,12 @@ export function serve() {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(readFileSync(join(site.dir, '_headers'), 'utf8'), path), headers = site.headers?.(path, sent) ?? sent;
     asked.push(path);
     if (site.answer?.(path, req, res, headers)) return; // addresses that only a test has
-    const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/trial-check.html': '/trial-check', '/privacy.html': '/privacy', '/terms.html': '/terms' }[path];
+    const moved = redirectFor(readFileSync(join(out, '_redirects'), 'utf8'), path); if (moved) return res.writeHead(moved.status, { location: moved.to }).end();
+    const to = { '/index.html': '/', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/privacy.html': '/privacy', '/terms.html': '/terms' }[path];
     if (to) return res.writeHead(308, { ...headers, location: to }).end();
-    const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat', '/trial-check', '/privacy', '/terms'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
+    const file = path === '/' ? '/index.html' : ['/trial-examiner', '/trial-chat', '/privacy', '/terms'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
-      if (path === '/_headers') throw new Error('not served');
+      if (path === '/_headers' || path === '/_redirects') throw new Error('not served');
       let body = readFileSync(join(site.dir, file));
       if (file === '/index.html' || file.endsWith('.js')) body = renamed(String(body));
       body = site.swap?.(file, body) ?? body;

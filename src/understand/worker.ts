@@ -15,7 +15,7 @@ type Run = (work: Work) => Promise<Answer>;
 
 async function hear(source: Source, site: string, files: Files, threads: number): Promise<Run> {
   const { repo, revision } = source, options = { revision };
-  const { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer } = await library(source, 'wasm', site, files, threads, EXAMINER_CACHE);
+  const { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer } = await library(source, site, files, threads, EXAMINER_CACHE);
   const processor = await AutoProcessor.from_pretrained(repo, options), tokenizer = await AutoTokenizer.from_pretrained(repo, options);
   const network = await AutoModelForSpeechSeq2Seq.from_pretrained(repo, { ...options, device: 'wasm', dtype: 'q8' });
   return async work => {
@@ -32,7 +32,7 @@ async function hear(source: Source, site: string, files: Files, threads: number)
 
 async function match(source: Source, site: string, files: Files, threads: number): Promise<Run> {
   const { repo, revision } = source;
-  const { pipeline } = await library(source, 'wasm', site, files, threads, EXAMINER_CACHE);
+  const { pipeline } = await library(source, site, files, threads, EXAMINER_CACHE);
   const read = await pipeline('feature-extraction', repo, { revision, device: 'wasm', dtype: 'q8' });
   return async work => {
     if (!('texts' in work)) throw new Error('This model needs sentences.');

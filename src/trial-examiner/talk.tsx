@@ -137,20 +137,20 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
             : areas.map(a => <optgroup key={a.id} label={a.title}>{a.questions.map(q => <option key={q.id} value={q.id}>{q.ask.text}</option>)}</optgroup>)}
         </select></p>
       </fieldset>
-      <button type="button" class={stage === 'choose' || stage === 'over' ? 'main' : 'quiet'} disabled={busy} onClick={start}>{stage === 'choose' ? 'Start' : 'Start this one'}</button>
+      <button type="button" class={stage === 'choose' || stage === 'over' ? 'btn main' : 'btn quiet'} disabled={busy} onClick={start}>{stage === 'choose' ? 'Start' : 'Start this one'}</button>
       {stage !== 'choose' && (
         <>
           <ul class="talk" aria-live="polite">{log.map((l, i) => <li key={i} data-who={l.you ? 'you' : 'examiner'}><strong>{l.you ? 'You, as it heard you' : 'Examiner'}:</strong> {l.text}</li>)}</ul>
-          {!busy && lines.current.length > 0 && <p>{sound === 'blocked' && 'Your browser stopped the sound. '}{sound === 'missing' && 'The sound could not be played. '}<button type="button" class="quiet" onClick={() => play(lines.current)}>{sound === 'blocked' ? 'Play' : 'Play again'}</button></p>}
+          {!busy && lines.current.length > 0 && <p>{sound === 'blocked' && 'Your browser stopped the sound. '}{sound === 'missing' && 'The sound could not be played. '}<button type="button" class="btn quiet" onClick={() => play(lines.current)}>{sound === 'blocked' ? 'Play' : 'Play again'}</button></p>}
           {attempt && stage !== 'working' && <Details attempt={attempt} label={id => question?.followUps.find(l => l.id === id)?.text ?? id} />}
           {problem && <p class="problem" role="alert">{problem}</p>}
-          {stage === 'ready' && <><button type="button" class="main" onClick={() => void record()}>Record</button><p class="small">Recording stops after {MOST} seconds. Your browser may ask to use the microphone.</p></>}
+          {stage === 'ready' && <><button type="button" class="btn main" onClick={() => void record()}>Record</button><p class="small">Recording stops after {MOST} seconds. Your browser may ask to use the microphone.</p></>}
           {stage === 'opening' && <p role="status">Starting the microphone. Please wait…</p>}
           {stage === 'recording' && (
             <>
               <p role="status"><strong>Speak now.</strong> Then press Stop.</p>
               <meter min={0} max={0.5} value={level} aria-label="Sound level" />
-              <button type="button" class="main stop" onClick={() => recording.current?.stop()}>Stop</button>
+              <button type="button" class="btn main stop" onClick={() => recording.current?.stop()}>Stop</button>
             </>
           )}
           {stage === 'working' && <p role="status">{doing.recovering ? AGAIN : `${doing.step ? capital(DOING[doing.step]) : 'Working'}…`}</p>}
@@ -158,7 +158,7 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
           {stage === 'judge' && (
             <>
               <p id="good"><strong>Was that a good answer?</strong></p>
-              <div class="row" role="group" aria-labelledby="good"><button type="button" class="main" onClick={() => judge(true)}>Yes</button><button type="button" onClick={() => judge(false)}>No</button></div>
+              <div class="row" role="group" aria-labelledby="good"><button type="button" class="btn main" onClick={() => judge(true)}>Yes</button><button type="button" class="btn" onClick={() => judge(false)}>No</button></div>
             </>
           )}
           {stage === 'fix' && <Options title="Which one was right?" options={others} other="None of these" onPick={fix} />}
@@ -174,8 +174,8 @@ function Options({ title, options, other, onPick }: { title: string; options: [i
     <>
       <p id="options"><strong>{title}</strong></p>
       <div class="options" role="group" aria-labelledby="options">
-        {options.map(([id, label]) => <button key={id} type="button" onClick={() => onPick(id)}>{capital(label)}</button>)}
-        <button type="button" class="quiet" onClick={() => onPick(null)}>{other}</button>
+        {options.map(([id, label]) => <button key={id} type="button" class="btn" onClick={() => onPick(id)}>{capital(label)}</button>)}
+        <button type="button" class="btn quiet" onClick={() => onPick(null)}>{other}</button>
       </div>
     </>
   );

@@ -3,7 +3,7 @@ import { CHAT_CACHE, EXAMINER_CACHE, SOUND_MODEL_CACHE } from '../../config.ts';
 import { NewerVersionError, combineWith, erase, mergeStates, newState, parseState, type State } from './state.ts';
 
 export const PREFIX = 'speakeasy:';
-export const TRIAL_PREFIX = 'speakeasy-trial:'; // the speech model trial, a page of its own
+export const TRIAL_PREFIX = 'speakeasy-trial:'; // a trial of speech models that is gone, but devices may still hold what it saved
 export const KEY = `${PREFIX}state`, RESCUE_KEY = `${PREFIX}unreadable`;
 export type SaveStatus = 'ok' | 'unavailable' | 'full' | 'newer';
 const quota = (e: unknown) => e instanceof DOMException && /quota/i.test(e.name);
@@ -59,7 +59,7 @@ export class Store {
   private write(raw: string) {
     try { this.disk().setItem(KEY, raw); this.raw = raw; this.status = 'ok'; } catch (e) { this.status = quota(e) ? 'full' : 'unavailable'; }
   }
-  /** Deletes what this app and the trial page have in this kind of storage, but for `keep`. Other apps on the same address keep theirs. */
+  /** Deletes what this app and that trial have in this kind of storage, but for `keep`. Other apps on the same address keep theirs. */
   wipe(keep: readonly string[] = []): void {
     this.pull();
     try { const d = this.disk(); for (const k of Object.keys(d)) if ((k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) && !keep.includes(k)) d.removeItem(k); } catch { /* nothing there to reach */ }
@@ -90,7 +90,7 @@ export function useStore(): State {
 
 /** Tells a download that is still running to stop. */
 export const DELETED = 'speakeasy-deleted';
-/** Deletes everything the app and the trial pages have saved, except the app's own files. */
+/** Deletes everything the app and the trial pages have saved, also the one that is gone, except the app's own files. */
 export async function deleteEverything(keep?: readonly string[]): Promise<void> {
   store.wipe(keep);
   dispatchEvent(new Event(DELETED));

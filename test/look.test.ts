@@ -64,7 +64,7 @@ describe('the colours', () => {
     for (const s of [mergeStates(mine, other), replaceWith(mine, other)]) expect([s.settings.theme, s.settings.opening]).toEqual(['dark', 'full']);
   });
   it('are the right ones before the app has loaded', () => {
-    const css = file('../src/app/styles.css'), code = file('../public/look.js');
+    const css = file('../src/app/base.css'), code = file('../public/look.js');
     const run = (saved: string | null, light: boolean) => {
       const dataset: Record<string, string> = {}, meta = { content: '' };
       runInNewContext(code, { document: { documentElement: { dataset }, querySelector: () => meta }, localStorage: { getItem: () => saved }, matchMedia: () => ({ matches: light }) });

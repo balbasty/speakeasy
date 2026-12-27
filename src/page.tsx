@@ -1,15 +1,31 @@
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 
-/** What the trial pages have in common. */
+/** What the two experimental pages have in common. */
 export const seconds = (ms: number) => `${(ms / 1000).toFixed(ms < 10000 ? 2 : 0)} s`;
-export function Header({ sub }: { sub: string }) {
+
+/** public/look.js sets light or dark and the text size before the page shows, by the settings of the app. It runs again when those may have changed. */
+const look = () => { const s = Object.assign(document.createElement('script'), { src: './look.js' }); s.onload = () => s.remove(); document.head.append(s); };
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', look);
+addEventListener('storage', e => { if (e.key === null || e.key === 'speakeasy:state') look(); });
+addEventListener('pageshow', e => { if (e.persisted) look(); }); // back from the settings, in a page that the browser had kept
+
+/** The way back looks and works as in the app (src/app/ui/Frame.tsx). It leaves the page as any link does, so models and recordings end with it. The drawing is that of `back` in src/app/ui/bits.tsx, which would add all of that file. */
+export function Page({ name, about, children }: { name: string; about: string; children: ComponentChildren }) {
   return (
-    <header>
-      <svg class="fan" viewBox="0 0 120 62" aria-hidden="true"><path d="M60 60V4M60 60 32 11M60 60 88 11M60 60 12 32M60 60l48-28M4 60a56 56 0 0 1 112 0M24 60a36 36 0 0 1 72 0M44 60a16 16 0 0 1 32 0" /></svg>
-      <h1>Speakeasy</h1>
-      <p>{sub}</p>
-    </header>
+    <div class="frame">
+      <nav class="up" aria-label="Back"><a class="back" href="./#/settings" aria-label="Back to Settings"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 5.500 4.500 12l6.500 6.500" /></svg><span>Settings</span></a></nav>
+      <main id="main">
+        <header class="title">
+          <p class="brand"><img src="./icon.svg" alt="" width="32" height="32" /> Speakeasy</p>
+          <h1>{name}</h1>
+          <p class="level">Experimental</p>
+          <p>{about}</p>
+        </header>
+        {children}
+        <footer><a class="onward" href="./third-party.txt">Software, model and font licences</a></footer>
+      </main>
+    </div>
   );
 }
 
@@ -32,12 +48,12 @@ export function Share({ text, file, children }: { text(): string; file: string; 
   }
   return (
     <>
-      <button type="button" aria-expanded={showing} onClick={() => setShowing(!showing)}>{showing ? 'Hide results to share' : 'Share results'}</button>
+      <button type="button" class="btn" aria-expanded={showing} onClick={() => setShowing(!showing)}>{showing ? 'Hide results to share' : 'Share results'}</button>
       {showing && (
         <>
           {children}
           <pre tabIndex={0} aria-label="Results to share">{now}</pre>
-          <div class="row"><button type="button" class="main" onClick={copy}>Copy results</button><button type="button" onClick={download}>Download as JSON</button></div>
+          <div class="row"><button type="button" class="btn main" onClick={copy}>Copy results</button><button type="button" class="btn" onClick={download}>Download as JSON</button></div>
           <p role="status">{copied.text === now ? copied.note : ''}</p>
         </>
       )}

@@ -3,12 +3,12 @@
 // Files that are already in src/parts.ts need not be given again.
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { filesFor, MODELS, PART } from '../src/models.ts';
+import { MODELS, PART } from '../src/models.ts';
 import { PARTS } from '../src/parts.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
 const hash = b => createHash('sha256').update(b).digest('hex');
-const all = [...MODELS.flatMap(m => ['wasm', 'webgpu'].map(e => filesFor(m, e))), ...SOURCES.map(m => m.files)].flatMap(f => Object.values(f));
+const all = [...MODELS, ...SOURCES].map(m => m.files).flatMap(f => Object.values(f));
 const large = new Map(all.filter(([size]) => size > PART).map(([, sha256]) => [sha256, PARTS[sha256]]));
 for (const f of process.argv.slice(2)) {
   const bytes = readFileSync(f), whole = hash(bytes);

@@ -7,12 +7,12 @@ It is a static site. There is no server code, no cookies and no tracking. Record
 | Page | Address | Source |
 |---|---|---|
 | The app | `/` | `index.html`, `src/app/` |
-| Speech model trial | `/trial` | `trial.html`, the files directly in `src/` |
-| Examiner trial | `/trial-examiner` | `trial-examiner.html`, `src/trial-examiner/`, `src/understand/` |
-| Chat trial, computers only | `/trial-chat` | `trial-chat.html`, `src/trial-chat/` |
-| Check trial, linked from nowhere | `/trial-check` | `trial-check.html`, `src/trial-check/`, `src/sounds/` |
+| The listening examiner, experimental | `/trial-examiner` | `trial-examiner.html`, `src/trial-examiner/`, `src/understand/` |
+| Free conversation, experimental, computers only | `/trial-chat` | `trial-chat.html`, `src/trial-chat/` |
 
-The app contacts no other site, except Google if the learner turns on [sync](docs/GOOGLE_SYNC.md). The examiner trial contacts none. Only the speech model trial, the chat trial and the check trial may, to get their models from Hugging Face.
+The app's Settings lead to both experimental pages. They share the app's colours, letters and basic parts (`src/app/base.css`) and its choice of light or dark. The code calls them the examiner trial and the chat trial. Their addresses and the names of what they save stay as they are, so that links and saved models go on working. Two older trials, `/trial` and `/trial-check`, are gone: `public/_redirects` leads their addresses to the app, and “Delete everything” still removes what they left on a device.
+
+The app contacts no other site, except Google if the learner turns on [sync](docs/GOOGLE_SYNC.md). The listening examiner contacts none. Only Free conversation may, to get its large models from Hugging Face.
 
 ## Run
 
@@ -20,7 +20,7 @@ Needs Node 22.18 or later.
 
 ```sh
 npm ci
-npm run dev        # work on the app. The trial is at /trial.html
+npm run dev        # work on the app. The experimental pages are at /trial-examiner.html and /trial-chat.html
 npm run validate   # checks the content and its sound files
 npm run typecheck
 npm test
@@ -29,11 +29,10 @@ npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
 npm run test:sync  # Google Drive sync, against a made-up Google
-npm run test:examiner   # tries dist/ with the real models and synthetic speech; takes several minutes
-npm run test:chat  # tries the chat trial with a stand-in model that obeys every attack
+npm run test:examiner   # tries The listening examiner in dist/ with the real models and synthetic speech; takes several minutes
+npm run test:chat  # tries Free conversation with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
-npm run test:check -- --dist dist --models <folder>   # the check trial with the real model, in Chromium. Add --browser webkit under xvfb-run for WebKit
-npm run test:sounds -- --dist dist   # “Check my sounds” and “Check it” in the app, with the real model. WebKit as above. Not for a build without it (SOUND_CHECK=off npm run build)
+npm run test:sounds -- --dist dist   # “Check my sounds” and “Check it” in the app, with the real model. Add --browser webkit under xvfb-run for WebKit. Not for a build without it (SOUND_CHECK=off npm run build)
 ```
 
 `npm run dev` works without content. `npm run build` does not: it stops if the content of an exam or a sound file is missing or wrong. The browser tests build with the invented content in `test/fixture`. They need Playwright, which is not part of this project: install it globally.
@@ -57,7 +56,7 @@ The build writes `dist/_headers`, which Cloudflare reads. `scripts/headers.ts` h
 
 After a release, the next opening still shows the stored version at once and fetches the new one in the background (only the files that changed). The opening after that shows the new one. `src/app/sw.js` explains how, and what happens when that fails. The panel that shows while the app loads is `src/app/early.js`. The build joins it with `public/look.js` and the closed drawing of each entrance. `node e2e/start.mjs` tests all of this. With `--before <dist of an earlier version>` it also tests the way from that version and back.
 
-The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (examiner trial, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
+The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (The listening examiner, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
 
 If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.
 
@@ -67,19 +66,17 @@ GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothin
 
 `src/credits.ts` lists everything in the site that other people made. The page `#/credits` and `dist/third-party.txt` are both made from it. To add something, add one object there. Licence texts come from the packages, or from `licences/` when a package or model holds none. The build stops if it bundles a package that the list does not name. After an update of `@litert-lm/core`, run `node scripts/litert-notices.mjs`: its package names none of the many projects inside it.
 
-## Speech models of the trial
+## Speech models
 
-`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/hosts.ts` holds the address they come from. If it changes, the security policy follows.
+`src/models.ts` fixes the revision, size and SHA-256 of every model file. Each file is checked before use, including saved copies. `src/hosts.ts` holds the address on Hugging Face: the build falls back on it, and Free conversation gets its large models there. If it changes, the security policy follows.
 
 Large files are checked and saved in 16 MiB parts, so a phone never holds a second copy of a whole file. After changing a large file, run `node scripts/part-hashes.mjs` with the path of every large model file. It writes `src/parts.ts`.
 
-`src/pool.ts` decides which models are in memory. By default there is one at a time, and the old one has ended before the next one loads. Phones and tablets use the processor only.
-
-The word pairs and their sounds are in `src/pairs.ts`.
+`src/pool.ts` decides which models are in memory. The old one has ended before the next one loads. They all use the processor only.
 
 ## Models that understand the learner
 
-`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet: only the examiner trial does, to try it on real devices.
+`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet: only the page “The listening examiner” does, to try it on real devices.
 
 `npm run models` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git. `npm run build` does this first and keeps what is already there. The learner's browser then contacts no other site. Node uses a proxy only with `NODE_USE_ENV_PROXY=1`.
 
@@ -87,7 +84,7 @@ New models need a new release, because a release never changes. Give them a new 
 
 Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.
 
-## Large models of the chat trial
+## Large models of Free conversation
 
 `src/trial-chat/models.ts` fixes Gemma 4 E2B and E4B (2.0 and 3.0 GB) by revision, size and SHA-256. They come from Hugging Face, in 16 MiB parts that are checked before use and saved in the browser. After changing one, run `node scripts/chat-part-hashes.mjs` with the paths of both files.
 

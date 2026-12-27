@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { resample, trim, wav } from '../src/audio.ts';
+import { resample, trim } from '../src/audio.ts';
 import { chooseBySound, ctcDecode, ctcScore, logSoftmax } from '../src/ctc.ts';
-import type { Frames } from '../src/ctc.ts';
+import type { Frames, Word } from '../src/ctc.ts';
 import { matches } from '../src/files.ts';
-import { chooseByText, normalise } from '../src/match.ts';
+import { median } from '../src/median.ts';
 import { MODELS } from '../src/models.ts';
-import { PAIRS, TARGETS } from '../src/pairs.ts';
-import { median, nextTarget, readMarker, readSaved, report, summarise } from '../src/results.ts';
-import type { Saved } from '../src/results.ts';
+import { normalise } from '../scripts/normalise.ts';
 
 /** Frames in which each listed symbol has the given probability and the rest share what is left. */
 const frames = (path: number[], size: number, p = 0.9): Frames => {
@@ -15,7 +13,7 @@ const frames = (path: number[], size: number, p = 0.9): Frames => {
   path.forEach((s, t) => { data[t * size + s] = Math.log(p); });
   return { data, count: path.length, size };
 };
-const words = (id: string) => PAIRS.find(p => p.id === id)!.words;
+const SHIP_SHEEP: [Word, Word] = [{ text: 'ship', sounds: ['ʃ ɪ p'] }, { text: 'sheep', sounds: ['ʃ iː p', 'ʃ i p'] }];
 
 describe('sound scoring', () => {
   it('turns scores into log-probabilities that add up to one', () => {
@@ -40,22 +38,18 @@ describe('sound scoring', () => {
   const vocab = Object.fromEntries(['<pad>', 'ʃ', 'ɪ', 'iː', 'i', 'p', 'm', 'aʊ', 'ɡ'].map((s, i) => [s, i]));
   const spoken = (...s: string[]) => frames(s.flatMap(x => [0, vocab[x]!, vocab[x]!]).concat(0), 9);
   it('chooses between the two words, including close alternatives', () => {
-    expect(chooseBySound(spoken('ʃ', 'ɪ', 'p'), words('ship-sheep'), vocab)).toMatchObject({ heard: 0, text: 'ʃ ɪ p' });
-    expect(chooseBySound(spoken('ʃ', 'iː', 'p'), words('ship-sheep'), vocab).heard).toBe(1);
-    expect(chooseBySound(spoken('ʃ', 'i', 'p'), words('ship-sheep'), vocab).heard).toBe(1);
+    expect(chooseBySound(spoken('ʃ', 'ɪ', 'p'), SHIP_SHEEP, vocab)).toMatchObject({ heard: 0, text: 'ʃ ɪ p' });
+    expect(chooseBySound(spoken('ʃ', 'iː', 'p'), SHIP_SHEEP, vocab).heard).toBe(1);
+    expect(chooseBySound(spoken('ʃ', 'i', 'p'), SHIP_SHEEP, vocab).heard).toBe(1);
   });
   it('says neither for another word or for silence', () => {
-    expect(chooseBySound(spoken('m', 'aʊ', 'ɡ', 'm', 'aʊ', 'ɡ'), words('ship-sheep'), vocab).heard).toBeNull();
-    expect(chooseBySound(frames([0, 0, 0, 0, 0], 9), words('ship-sheep'), vocab).heard).toBeNull();
+    expect(chooseBySound(spoken('m', 'aʊ', 'ɡ', 'm', 'aʊ', 'ɡ'), SHIP_SHEEP, vocab).heard).toBeNull();
+    expect(chooseBySound(frames([0, 0, 0, 0, 0], 9), SHIP_SHEEP, vocab).heard).toBeNull();
   });
 });
 
 describe('text matching', () => {
   it('ignores case and punctuation', () => expect(normalise(' The SHIP’s, ship. ')).toEqual(['the', 'ships', 'ship']));
-  it.each([
-    ['Ship.', 'ship-sheep', 0], ['a sheep', 'ship-sheep', 1], ['ship or sheep', 'ship-sheep', null], ['', 'ship-sheep', null], ['shipping', 'ship-sheep', null],
-    ['Here!', 'hear-ear', 0], ['3.', 'three-tree', 0], ['Sync', 'think-sink', 1], ['Worked.', 'work-worked', 1], ['Asks', 'ask-asks', 1],
-  ] as const)('%s in %s', (text, id, heard) => expect(chooseByText(text, words(id))).toBe(heard));
 });
 
 describe('sound files', () => {
@@ -75,45 +69,9 @@ describe('sound files', () => {
     expect(trim(new Float32Array(16000))).toBeNull();
     expect(trim(new Float32Array(0))).toBeNull();
   });
-  it('writes a WAV header', () => {
-    const v = new DataView(wav(new Float32Array(10)));
-    expect([v.byteLength, v.getUint32(24, true), v.getUint32(40, true)]).toEqual([64, 16000, 20]);
-  });
 });
 
-describe('results', () => {
-  const result = (outcome: 'right' | 'other' | 'neither', ms: number) => ({ model: 'ipa' as const, engine: 'wasm' as const, outcome, text: 'x', ms });
-  const saved: Saved = {
-    attempts: [
-      { pair: 'ship-sheep', index: 0, sure: true, results: [result('right', 100)] },
-      { pair: 'hat-hut', index: 1, sure: true, results: [result('other', 300)] },
-      { pair: 'hat-hut', index: 1, sure: false, results: [result('neither', 900)] },
-    ],
-    loads: [{ model: 'ipa', engine: 'wasm', loadMs: 5000, startMs: 1000, downloaded: true }], crashes: [],
-  };
-  it('counts by model and sound, with or without unsure recordings', () => {
-    expect(summarise(saved, true)).toMatchObject([{ model: 'ipa', right: 1, other: 1, neither: 0, medianMs: 200, groups: { vowels: { right: 0, other: 1, neither: 0 } } }]);
-    expect(summarise(saved, false)[0]).toMatchObject({ neither: 1, medianMs: 300 });
-    expect(median([])).toBe(0);
-  });
-  it('drops stored data that is not what this page writes', () => {
-    expect(readSaved(JSON.stringify(saved))).toEqual(saved);
-    for (const bad of [null, 'nonsense', '[]', '7', '{"attempts":{"length":3}}']) expect(readSaved(bad)).toEqual({ attempts: [], loads: [], crashes: [] });
-    const mixed = { attempts: [{ ...saved.attempts[0], extra: '<img>', results: [result('right', 1), { model: 'evil' }, null] }, { pair: '__proto__', index: 0, sure: true }], loads: [{ model: 'ipa' }], crashes: [{ model: 'x' }] };
-    expect(readSaved(JSON.stringify(mixed))).toEqual({ attempts: [{ pair: 'ship-sheep', index: 0, sure: true, results: [result('right', 1)] }], loads: [], crashes: [] });
-    expect(readMarker({ model: 'ipa', engine: 'wasm', step: 'other' })).toBeUndefined();
-  });
-  it('shares only the device details we promise', () => {
-    const shared = JSON.parse(report(saved, { userAgent: 'test', webgpu: false, threads: 1 }));
-    expect(shared.device).toEqual({ userAgent: 'test', webgpu: false, threads: 1 });
-    expect(shared.attempts[1]).toMatchObject({ pair: 'hat-hut', word: 'hut', said: 'right' });
-  });
-  it('asks for the least tried words first and does not repeat a word at once', () => {
-    const attempts = TARGETS.slice(1).map(t => ({ pair: t.pair.id, index: t.index, sure: true, results: [] }));
-    expect(nextTarget(TARGETS, attempts)).toBe(TARGETS[0]);
-    expect(nextTarget(TARGETS, attempts, TARGETS[0])).not.toBe(TARGETS[0]);
-  });
-});
+it('the middle of a list of times', () => expect([[], [3, 1, 2], [4, 1]].map(median)).toEqual([0, 2, 2.5]));
 
 describe('model files', () => {
   it('accepts only the exact file', async () => {
@@ -125,7 +83,7 @@ describe('model files', () => {
   it('pins every revision and hash', () => {
     for (const m of MODELS) {
       expect(m.revision).toMatch(/^[0-9a-f]{40}$/);
-      for (const [size, hash] of [...Object.values(m.files), ...Object.values(m.varies ?? {})]) { expect(size).toBeGreaterThan(0); expect(hash).toMatch(/^[0-9a-f]{64}$/); }
+      for (const [size, hash] of [...Object.values(m.files)]) { expect(size).toBeGreaterThan(0); expect(hash).toMatch(/^[0-9a-f]{64}$/); }
     }
   });
 });
