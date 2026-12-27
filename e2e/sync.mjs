@@ -28,8 +28,9 @@ class Google {
         const token = `ya29.fake-${++this.n}-token`, good = { state: q.state, access_token: token, token_type: 'Bearer', expires_in: '3599', scope: SCOPE };
         const back = { ok: good, denied: { error: 'access_denied', state: q.state }, forged: { ...good, state: 'f'.repeat(64) }, noscope: { ...good, scope: '' } }[this.reply];
         this.tokens.add(token); this.issued.push(token);
-        // As the real page: it closes itself off from the page that opened it.
-        return route.fulfill({ contentType: 'text/html', headers: { 'cross-origin-opener-policy': 'same-origin' }, body: `<script>location.replace(${JSON.stringify(`${q.redirect_uri}#${new URLSearchParams(back)}`)})</script>` });
+        // As the real page: it closes itself off from the page that opened it, and nobody is through in no time. Chromium can give a page that comes back
+        // within a few milliseconds the session storage of the visit before (2 of 80 times in the version before this one, 0 of 120 after 300 ms).
+        return route.fulfill({ contentType: 'text/html', headers: { 'cross-origin-opener-policy': 'same-origin' }, body: `<script>setTimeout(() => location.replace(${JSON.stringify(`${q.redirect_uri}#${new URLSearchParams(back)}`)}), 300)</script>` });
       }
       if (u.href === 'https://oauth2.googleapis.com/revoke') { this.revoked++; this.tokens.delete(new URLSearchParams(r.postData()).get('token')); return json(200, {}); }
       if (u.origin !== SYNC_HOSTS[0]) { this.surprises.push(u.href); return route.abort(); }
@@ -85,7 +86,7 @@ for (const [size, width, height] of SIZES) {
       connect: () => d.press('Sign in with Google'),
       out: () => page.getByRole('button', { name: 'Sign in with Google' }).waitFor(),
       has: (...x) => page.waitForFunction(([k, w]) => JSON.stringify((JSON.parse(localStorage.getItem(k)).exams['gese-7']?.practices ?? []).map(p => p.id).sort()) === w, [KEY, JSON.stringify(x.sort())]),
-      synced: async () => { await page.waitForFunction(() => !document.querySelector('.sync[aria-busy=true]') && document.body.innerText.includes('Last synced just now')); },
+      synced: async () => { await page.waitForFunction(() => !document.querySelector('.sync[aria-busy=true]') && document.body?.innerText.includes('Last synced just now')); },
       sync: async () => { const n = google.calls.length; await d.press('Sync now'); await page.waitForFunction(() => !document.querySelector('.sync[aria-busy=true]')); for (let i = 0; google.calls.length === n && i < 50; i++) await page.waitForTimeout(20); await d.synced(); },
       look: async (name, themes = ['light']) => {
         assert.deepEqual(await layoutFaults(page), [], `${size} ${name}`); checks++;
