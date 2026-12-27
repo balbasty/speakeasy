@@ -8,7 +8,7 @@ The app's own rules, drawn from this, are in `docs/PRONUNCIATION.md` and `src/so
 | Question | Answer, in short | Where |
 |---|---|---|
 | Can the sound model tell the right word from a likely mistake? | Yes for some sounds, better in "Say … again." than for a word alone | `pronunciation/REPORT.md` (first round), `pronunciation/LIMITS.md` (limits now in the app) |
-| Which word of a close pair was said? | ship/sheep: 6% and 0% taken for the other, once the symbols were improved. 21 pairs in a table | `pronunciation/REPORT.md`, "Word pairs" |
+| Which word of a close pair was said? | ship/sheep: 6% and 0% taken for the other, once the symbols were improved. 22 pairs in a table | `pronunciation/REPORT.md`, "Word pairs" |
 | Which sounds does the model get wrong too often? | Marked experimental, or left out (j, some words) | `pronunciation/LIMITS.md` |
 | How are good British speakers judged? | At most 1 in 100 told that a sound may need practice, for single words after several tries | `pronunciation/REPORT.md` |
 | And French speakers? | Only three, in free conversation. h, short i and -ed were named most. **Nobody has been measured saying the app's own words** | `pronunciation/REPORT.md` |
@@ -42,5 +42,5 @@ Not here: recordings, and the model's raw output for each (about 650 MB). The re
 The results hold short transcripts from these sets, and no recordings. Names of Wiktionary's speakers were replaced by numbers.
 
 - **EdAcc**, The Edinburgh International Accents of English Corpus, University of Edinburgh, CC BY-SA 4.0
-- **speechocean762**, Speechocean, CC BY 4.0
+- **speechocean762**, read sentences by Mandarin speakers with sounds marked by experts, Apache-2.0 as given on Hugging Face
 - **Wiktionary** and Wikimedia Commons, the recordings' own free licences
