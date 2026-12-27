@@ -19,7 +19,7 @@ const { step, finish } = both(place, {
   more: p => ({
     async start() { await p.go('test/fixture/listener.html'); await p.until('the page', '!!window.x'); await p.js(`(() => { window.task = ${JSON.stringify(task)}; window.question = ${JSON.stringify(question)}; window.examples = ${JSON.stringify(examples)}; const Real = Worker; window.live = 0; window.most = 0; window.made = 0; window.Worker = class extends Real { constructor(...a) { super(...a); window.made++; window.most = Math.max(window.most, ++window.live); } terminate() { window.live--; super.terminate(); } }; })()`); },
     /** An examiner whose worker is a stand-in, so it needs no files. */
-    async pretend(patience = 3000) { await p.start(); await p.js(`(() => { window.e = new x.Listening(x.closedModels(async () => ({ wasm: new Uint8Array(1), parts: {} })), window.examples, { speech: 'moonshine-tiny', patience: ${patience} }); e.begin(task); })()`); },
+    async pretend(patience = 3000) { await p.start(); await p.js(`(() => { window.e = new x.Listening(x.closedModels(async () => ({ wasm: new Uint8Array(1), parts: {} })), window.examples, { patience: ${patience} }); e.begin(task); })()`); },
     ready: ms => p.until('the models', "(() => e.state === 'ready' && [e.state])()", ms),
     turn: () => p.js("e.turn(task, [new Int16Array(16000)], [task.prompt.id])"),
   }),
@@ -29,15 +29,15 @@ await step('the policy: no network, no code from text, nothing left', async p =>
   const sent = headersFor(readFileSync(join(out, '_headers'), 'utf8'), file); assert.equal(sent['content-security-policy'], `${CHECK_CSP}; frame-ancestors 'none'`);
   await p.start(); assert.deepEqual(await p.js("(async () => { const l = new x.Listener(), t = await l.test(); l.end(); return t; })()"), { page: true, network: true, text: true, left: [] });
 });
-for (const lost of [true, false]) await step(`a policy that is ${lost ? 'lost' : 'too wide'}: no model starts, and no file is fetched`, async p => {
-  site.headers = (path, h) => { if (!path.startsWith('/examiner/')) return h; const { 'content-security-policy': _, ...rest } = h; return lost ? rest : { ...rest, 'content-security-policy': "default-src 'none'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'" }; };
-  await p.start(); await p.js("(() => { window.e = new x.Listening(x.closedModels(() => x.load('moonshine-tiny')), window.examples, { speech: 'moonshine-tiny' }); e.begin(task); })()");
+for (const [wide, csp] of [['is lost', null], ['lets it use the network', "default-src 'none'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'"], ['lets it load another script of the site', "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'"], ['lets it load a script made of text', "default-src 'none'; script-src data: 'wasm-unsafe-eval'"]]) await step(`a policy that ${wide}: no model starts, and no file is fetched`, async p => {
+  site.headers = (path, h) => { if (!path.startsWith('/examiner/')) return h; const { 'content-security-policy': _, ...rest } = h; return { ...rest, 'cache-control': 'no-store', ...(csp && { 'content-security-policy': csp }) }; };
+  await p.start(); await p.js("(() => { window.e = new x.Listening(x.closedModels(() => x.load('moonshine-tiny')), window.examples); e.begin(task); })()");
   await p.until('the end', "e.state === 'off' && window.live === 0", 30e3); assert.equal((await p.turn()).say, null); assert.ok(!asked.some(a => a.startsWith('/models/')));
 });
 
-for (const speech of ['moonshine-tiny', 'moonshine-base']) await step(`real turns with ${speech}`, async p => {
+await step('real turns with the real models', async p => {
   await p.start();
-  const begun = Date.now(); await p.js(`(() => { window.e = new x.Listening(x.closedModels(() => x.load('${speech}')), window.examples, { speech: '${speech}', patience: 30000 }); e.begin(task); })()`);
+  const begun = Date.now(); await p.js(`(() => { window.e = new x.Listening(x.closedModels(() => x.load('moonshine-tiny')), window.examples, { patience: 30000 }); e.begin(task); })()`);
   assert.equal((await p.turn()).without, 'wait', 'nobody waits for a model'); await p.ready(120e3); const ready = Date.now() - begun; asked.length = 0;
   const timed = work => p.js(`(async () => { const t = performance.now(), a = await (${work}); return { ...a, ms: Math.round(performance.now() - t) }; })()`), clip = n => `await x.samples('speech/${n}.mp3')`;
   await p.js(`(async () => { window.clips = { question: ${clip('question')}, unsure: ${clip('unsure')}, answer: ${clip('answer')} }; })()`);
@@ -69,6 +69,6 @@ await step('a hidden page stops the worker, and the next turn starts it again', 
   await p.js("e.end()"); assert.equal((await p.turn()).say, null); await wait(1300); assert.equal(await p.js('window.live'), 0);
 });
 await step('while another tab or “Check it” has a model, none is started', async p => {
-  hostile(answers(READY)); await p.start(); await p.js("(async () => { await new Promise(r => navigator.locks.request('speakeasy:sound-check', () => { r(); return new Promise(() => {}); })); window.e = new x.Listening(x.closedModels(async () => ({ wasm: new Uint8Array(1), parts: {} })), window.examples, { speech: 'moonshine-tiny' }); e.begin(task); })()"); await wait(300); assert.equal((await p.turn()).without, 'busy'); assert.equal(await p.js('window.made'), 0);
+  hostile(answers(READY)); await p.start(); await p.js("(async () => { await new Promise(r => navigator.locks.request('speakeasy:sound-check', () => { r(); return new Promise(() => {}); })); window.e = new x.Listening(x.closedModels(async () => ({ wasm: new Uint8Array(1), parts: {} })), window.examples); e.begin(task); })()"); await wait(300); assert.equal((await p.turn()).without, 'busy'); assert.equal(await p.js('window.made'), 0);
 });
 finish();

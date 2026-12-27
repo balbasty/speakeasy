@@ -45,10 +45,10 @@ export abstract class Closed<M extends { type: string }> {
     this.worker.onmessageerror = () => this.end(new Error('The worker sent something that cannot be read.'));
     this.worker.onmessage = ({ data }: MessageEvent<unknown>) => {
       if (this.dead) return;
-      const w = this.waiting, m = w && (this.read(data) ?? readCommon(data));
-      if (!w) return this.end(new Error('The worker spoke without being asked.'));
-      if (m?.type === 'stage') { if (++this.signs > MOST_SIGNS) return this.end(new Refused()); w.alive(); return this.onStage((m as { stage: Stage }).stage); }
+      const w = this.waiting, m = this.read(data) ?? readCommon(data);
+      if (m?.type === 'stage') { if (++this.signs > MOST_SIGNS) return this.end(new Refused()); w?.alive(); return this.onStage((m as { stage: Stage }).stage); }
       if (m?.type === 'error') return this.end(new Error((m as { message: string }).message));
+      if (!w) return this.end(new Error('The worker spoke without being asked.'));
       this.waiting = null; clearTimeout(w.clock);
       if (m) w.resolve(m as M); else w.reject(new Refused());
     };

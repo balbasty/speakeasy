@@ -19,8 +19,6 @@ export type Outcome = Checked | { is: 'gone' | 'off' | 'failed' | 'busy' | 'stop
  * phone, but several times that while the device is busy. The worker gives signs while it starts, so one that hangs is found sooner than one that is only slow.
  */
 const START = 25_000, START_MOST = 120_000, WORD = 20_000;
-/** Before another worker starts, in ms: the browser needs a moment to take back the memory of the one before. */
-const PAUSE = 1_000;
 class Stop extends Error { constructor(readonly is: 'gone' | 'off') { super(is); } }
 
 export class Session {
@@ -30,7 +28,6 @@ export class Session {
   private freed: Promise<unknown> = Promise.resolve();
   private last: Promise<unknown> = Promise.resolve();
   private life = new AbortController();
-  private endedAt = -Infinity;
   /** The model was being read, so what went wrong may be a damaged file. */
   private reading = false;
 
@@ -45,7 +42,6 @@ export class Session {
 
   private hidden = () => { if (document.hidden) this.end(); };
   private drop(): void {
-    if (this.worker) this.endedAt = performance.now();
     this.worker?.end(); this.worker = null;
     if (!this.free) return;
     setBusy(false); // at once: a page that is left did not die, even if the browser closes it now
@@ -91,11 +87,9 @@ export class Session {
 
   private async start(signal: AbortSignal): Promise<void> {
     await this.freed;
-    const wait = this.endedAt + PAUSE - performance.now();
-    if (wait > 0) await new Promise(r => setTimeout(r, wait));
     signal.throwIfAborted();
     // The lock is ours until `free` is called.
-    await new Promise<void>((got, no) => { this.freed = alone(() => new Promise<void>(done => { this.free = done; got(); })).catch(no); });
+    await new Promise<void>((got, no) => { this.freed = alone(() => new Promise<void>(done => { this.free = done; got(); }), () => !this.free).catch(no); });
     addEventListener('pagehide', this.end); document.addEventListener('visibilitychange', this.hidden);
     if (signal.aborted) { this.drop(); signal.throwIfAborted(); }
     if (countStop()) { choose({ told: true }); throw new Stop('off'); }

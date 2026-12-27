@@ -20,11 +20,14 @@ const memories: WebAssembly.Memory[] = [], Memory = WebAssembly.Memory;
 WebAssembly.Memory = class extends Memory { constructor(d: WebAssembly.MemoryDescriptor) { super(d); memories.push(this); } };
 export const heapMB = () => Math.round(memories.reduce((n, m) => n + m.buffer.byteLength, 0) / 1e6);
 
+/** Code from outside this one file: from text, and the site's own service worker, which does nothing here. The builder must leave these addresses alone. */
+const loaded = [`data:text/javascript,1`, new URL('../sw.js', location.href).href];
+const shut = async (address: string) => { try { await import(/* @vite-ignore */ address); return false; } catch { return true; } };
 const refused = async (address: string) => { try { await ask(address); return false; } catch { return true; } };
 /** True for each thing that did not work, as it should be. The first address needs no connection, so being offline cannot pass for being safe. */
 export async function test() {
   let text = false;
   try { run('1'); } catch { text = true; }
-  const [data, site] = await Promise.all([refused('data:,x'), refused(location.href)]);
-  return { network: data && site, text, left };
+  const [data, site, ...code] = await Promise.all([refused('data:,x'), refused(location.href), ...loaded.map(shut)]);
+  return { network: data! && site!, text: text && code.every(Boolean), left };
 }

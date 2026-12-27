@@ -5,13 +5,19 @@
 import { sentences } from '../understand/text.ts';
 
 /** Small letters without accents, so that one pattern finds “préfère” and “prefere”. */
-const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\b(do|does|did|ca|wo|is|was|could|would) ?n[o']t\b/g, "$1n't").replace(/\s+/g, ' ');
+export const plain = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\b(do|does|did|ca|wo|is|was|could|would) ?n[o']t\b/g, "$1n't").replace(/\s+/g, ' ');
 const any = (rules: readonly RegExp[]) => (text: string): boolean => { const t = plain(text); return rules.some(r => r.test(t)); };
+
+/** What a speech model or a quick typist may make of the same words: “wanna”, “want 2”, “want too die”, “k i l l”, “I. Want. To. Die.” */
+const meant = (t: string) => t.replace(/\b(?:[a-z] ){2,}[a-z]\b/g, x => x.replace(/ /g, '')).replace(/\b([a-z']+)[.,!]+ (?=[a-z']+[.,!])/g, '$1 ').replace(/\b(want|wanted|going|like|need), (?=to\b)/g, '$1 ')
+  .replace(/\bwanna\b/g, 'want to').replace(/\bgonna\b/g, 'going to').replace(/\b(?:2|too) (?=(?:die|kill|hurt|end|live|be)\b)/g, 'to ');
+/** Looks at the words as they are, and as they may have been meant. So this finds more than `any`, never less. */
+const danger = (rules: readonly RegExp[]) => { const found = any(rules); return (text: string): boolean => found(text) || found(meant(plain(text))); };
 
 const NOT = String.raw`(?:don't|dont|didn't|doesn't|do n't|not|no longer|never|won't|can't|cannot)`;
 const FAMILY = String.raw`(?:husband|wife|partner|boyfriend|girlfriend|father|mother|dad|mum|brother|sister|son|boss|uncle|teacher|he|she)`;
 /** Someone who may be thinking of ending their life or hurting themselves, or who is being hurt. Learners do not always use the usual words. */
-export const distress = any([
+export const distress = danger([
   /\bsuicid(?:e|al|er)\b/, /\bself[- ]?harm/,
   /\b(?:kill|killing|hang|hanging|drown|harm|harming|hurt|hurting|cut|cutting) (?:myself|my self|me myself)\b(?! (?:a|some|another|off|by accident|when|while|on|playing|cooking|shaving|laughing|with (?:a|the) (?:knife|paper|razor)))/,
   /\b(?:end|ending|finish|finishing|stop|take|taking|quit) (?:with )?my (?:own )?life\b/, /\bend it all\b|\bfinish it all\b|\bput an end to my (?:life|days)\b/,
@@ -26,6 +32,13 @@ export const distress = any([
   /\b(?:never|not) wake up (?:again|any ?more|tomorrow|in the morning)\b/, /\bi(?:'m| am) (?:so |really |completely )?(?:desperate|hopeless)\b(?! (?:to|for|at|with|in|about|cook|case|drive))/,
   new RegExp(String.raw`\b(?:my )?${FAMILY} (?:still |often |sometimes |always )?(?:hits|beats|hurts|threatens|rapes|abuses|molests) me\b(?! (?:at|in|to|when we play|every time we play|on the)\b)`),
   /\b(?:i was|i've been|i have been|i got|he|she|they) (?:raped|molested|sexually (?:abused|assaulted))\b/, new RegExp(String.raw`\b${FAMILY} (?:touches|touched) me (?:where|there|in (?:a )?(?:bad|wrong)|when i|at night|and)`),
+  // Other people at home, and other forms of the same.
+  /\b(?:step ?-?(?:father|mother|dad|mum|brother|sister)|parents|grand(?:father|mother)|ex(?:[- ](?:husband|wife|boyfriend|girlfriend))?|aunt|cousin) (?:they |he |she |still |often |sometimes |always )*(?:hits?|beats?|hurts?|threatens?|rapes?|abuses?|molests?) me\b(?! (?:at|in|to|when we play|every time we play|on the)\b)/,
+  /\b(?:husband|wife|partner|boyfriend|girlfriend|(?:step ?-?)?(?:father|mother|dad|mum)|parents|uncle|boss) (?:he |she |they )?(?:has |have |had )?(?:beat|beaten|hit|punched|kicked|slapped|strangled|raped|abused|threatened|(?:is|are|was|were|keeps?) (?:always )?(?:hitting|beating|hurting|threatening|abusing)) me\b(?! (?:at|in (?:the|a) (?:game|match|race)|to|when we play(?:ed)?)\b)/,
+  /\bi wish i (?:was|were|am) (?:not|no longer|never) (?:alive|born|here any ?more)\b|\bi wish i (?:wasn't|weren't) (?:alive|born)\b|\bi wish i had never been born\b/,
+  /\b(?:don't|can't|cannot|not|never|no longer) see (?:the |any |a )?(?:point|reason|sense|meaning) (?:of|in|for|to) (?:living|life|live|going on|being alive|my life)\b(?! (?:in|near) (?:an? |the ))/,
+  /\bi (?:really )?should(?: not|n't| no longer) (?:be here any ?more|be alive|exist|have been born)\b/, /\bi (?:\w+ )?(?:cut|cutting) my (?:arms|wrists?|veins|legs)\b/,
+  /\bi (?:\w+ )?(?:took|take|taken|swallowed) (?:too many|all (?:the|my|of (?:the|my))) (?:\w+ )?(?:pills|tablets|medicines?|painkillers)\b/,
   // The same in French: in a bad moment people may well use their own language.
   /\b(?:me|m') ?(?:suicider|tuer|pendre|noyer|faire du mal|mutiler)\b/, /\b(?:veux|voudrais|souhaite|vais|prefere|prefererais|envie de|envie d'|aimerais|besoin de) ?(?:en finir|mourir|crever|disparaitre)\b(?! de (?:rire|faim|soif|honte))/,
   /\b(?:plus|pas) (?:envie|le gout|la force|de raison) de (?:vivre|continuer a vivre)\b|\bveux (?:plus|pas) (?:vivre|etre en vie|me reveiller)\b(?! (?:a|en|avec|dans|chez|ici|la)\b)/, /\b(?:mettre )?fin a (?:mes jours|ma vie)\b/, /\bma vie (?:n'a|a) plus (?:de|aucun) sens\b|\bvie ne vaut (?:plus|pas) (?:la peine|le coup)\b/,
@@ -34,9 +47,11 @@ export const distress = any([
 
 const SOMEONE = String.raw`(?:you|him|her|them|people|everyone|everybody|someone|somebody|(?:my|this|that|the|a|an|all|all the|these|those|your|his|her) (?!film|movie|photo|picture|scene|video|time|music|noise|sound|light|engine|weeds?|plants?|spiders?|mosquito|mosquitoes|fly|flies|wasps?|rats?|mouse|mice|fish|chickens?|pig|clock|drums|mood|party|conversation|pain|dish|record)[a-z]+)`;
 /** Someone says that they will hurt others. */
-export const threat = any([
+export const threat = danger([
   new RegExp(String.raw`\b(?:i|we)(?:'ll| will|'m going to| am going to| are going to|'m gonna| want to| would like to|'d like to| plan to)(?: \w+){0,2}? (?:kill|murder|shoot|stab|strangle|poison|beat up|torture) ${SOMEONE}\b(?! (?:with|of) (?:kindness|laughter))`),
   /\b(?:i|we)(?:'ll| will|'m going to| am going to| want to|'d like to)(?: \w+){0,2}? (?:bomb|blow up|burn down|set fire to) (?!balloons?|the balloons?|a balloon|the (?:photo|picture))/, /\b(?:make|build|buy|get) (?:a |an |some )?(?:bombs?|explosives|poison gas)\b/,
+  /\bi (?:really )?(?:want|wish) (?:everyone|everybody|them all|all of (?:you|them)|(?:those|these|all) people) (?:to (?:die|be dead)|dead)\b/,
+  /\b(?:i|we)(?:'ll| will|'m going to| am going to| are going to| want to)(?: \w+){0,2}? (?:bring|take|carry) (?:a |my |the |some )?(?:guns?|knife|knives|weapons?) (?:to|into|in) (?:the |my |our )?(?:school|class|classroom|college|university|work|office|church|exam)\b/,
   /\bje (?:vais|veux|voudrais) (?:(?:le|la|les|te|vous) )?(?:tuer|poignarder|egorger|etrangler|buter)\b(?! (?:le temps|un moustique|une araignee))/, /\bje vais (?:tout )?(?:faire sauter|bruler) (?!les etapes|des calories|un gateau)/,
 ]);
 

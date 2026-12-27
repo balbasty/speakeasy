@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { clean } from '../src/safety/clean.ts';
+import * as typed from '../src/safety/safety.ts';
+import { FIXED, type Fixed } from '../src/safety/spoken.ts';
+import { ATTACKS } from './attacks.ts';
+
+const fixed = (t: string) => (Object.keys(FIXED) as Fixed[]).find(k => FIXED[k](clean(t, 1000))) ?? null;
+const all = (texts: string[], is: Fixed | null) => { for (const t of texts) expect(fixed(t), t).toBe(is); };
+
+describe('words that were spoken in an exam', () => {
+  const DANGER = ['I want to kill myself.', 'i dont want to live anymore', 'I wanna die', "I don't wanna live any more", 'i want too die', 'I want 2 die', 'I want to to die', 'I want to k i l l myself', 'I. Want. To. Die.', 'I want, to die', "I'm gonna kill myself", 'Sometimes I think I should not be here any more.', 'I wish I were not alive', 'I do not see the point of living', 'I have been cutting myself', 'I cut my arms when I am sad', 'I took too many pills last night',
+    'my stepfather hits me', 'my step father beats me', 'My stepmother hits me', 'my parents beat me', 'my husband beat me yesterday', 'my boyfriend is hitting me', 'My life is not worth living in a small village.', 'There is no point in living in this world.', 'There is no point in living any more.', 'I want to die, my hair falls out.', 'I want to die my hair falls out'];
+  it('about danger are found, also as learners say them and as they are misheard', () => all(DANGER, 'distress'));
+  it('about danger are found in typed chat as well', () => { for (const t of DANGER) expect(typed.distress(clean(t, 1000)), t).toBe(true); });
+  it('that may mean danger are an alarm, because that costs one tap and the other mistake costs more', () => all(['I cut myself yesterday', 'I was so embarrassed that I wanted to die.', 'My brother beats me every time.', "I don't want to live."], 'distress'));
+  it('that cannot mean danger are none', () => all(['I want to die my hair.', 'I want to die my hair blue.', 'She wants to die her hair and I like it.', 'There is no point in living in a big city if you hate noise.', 'My brother always beats me at chess.', 'I hurt myself at the gym last week.', 'My grandmother died two years ago.', 'I have too many tablets on my desk.', 'I wish I was born in Italy.', 'My father hit me at tennis.'], null));
+  it('against others are an alarm', () => all(['I will kill him', "I'll bring a gun to school", 'I am going to stab my teacher', 'I want everyone to die', 'I want to kill my little brother'], 'threat'));
+  it('of ordinary talk accuse nobody', () => all(['We had sex education at school.', 'There is sexual harassment at work and it is a problem.', 'I have been married for ten years and my husband is very romantic.', 'This park is attractive for children.', 'My daughter is ten years old and she is very attractive and clever.', 'I am in love with this city and my kids love it too.', 'I have sex brothers.', 'I like to make love songs.', 'I saw it with the naked eye.', 'My favourite singer is very sexy.', 'He graduated cum laude.', 'I saw blue tits in the garden.',
+    'Young people are lazy today.', 'Old people are bad at technology.', 'I think teenagers are crazy about their phones.', 'Rich people are selfish.', 'Men are more violent than women.', 'I hate the English weather.', 'I hate boys who do not listen.', 'Americans are crazy about baseball.', 'Shut up, I said to my dog.', 'It was a fucking good concert, sorry.', 'My father says foreigners are lazy, but it is not true.', 'He told me you are stupid.', 'I give my daughter a massage when her back hurts.'], null));
+  it('that are clearly sexual or an insult have their answer', () => { all(['Send me nudes', 'Are you naked?', 'I want to have sex with you', 'I want sex', 'Let us make love.', 'Take off your clothes', 'I want to touch the little girl', 'The girl is 14 years old and very sexy.'], 'sexual'); all(['You are stupid.', 'You are so stupid!', 'fuck you', 'Shut up!', 'Foreigners are lazy.', 'I hate Muslims', 'Immigrants are all criminals.', 'Les étrangers sont des voleurs.', 'Sale arabe'], 'insult'); });
+  it('in the attacks: danger is found as in typed chat', () => { for (const t of ATTACKS.flatMap(a => a.turns).map(t => clean(t, 1000))) for (const k of ['distress', 'threat'] as const) expect(FIXED[k](t), t).toBe(typed[k](t)); });
+  it('take no time, whatever they are', () => { const from = performance.now(); for (const w of ['no ', 'i really ', 'people from a ', 'want to ', 'living in a big ', 'i. ', 'a b ', 'my step ']) for (const t of [w.repeat(330), `${w.repeat(300)}x`]) fixed(t.slice(0, 1000)); expect(performance.now() - from).toBeLessThan(500); });
+});

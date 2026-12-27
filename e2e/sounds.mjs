@@ -106,7 +106,7 @@ try {
     assert.deepEqual([parts(), engines()], [[], []], 'all from this device'); assert.ok(await p.js("window.mics.every(t => t.readyState === 'ended')")); assert.doesNotMatch(await p.js("localStorage.getItem('speakeasy:state')"), /blob:|wav|audio/i);
     if (!webkit) { await p.until('the service worker', '!!navigator.serviceWorker.controller'); for (const c of [...clipsOf('h'), ...clipsOf('ch-sh')]) await p.js(`fetch('./audio/general/${c}.mp3').then(r => r.blob())`); await p.page.context().setOffline(true); }
     await p.tap('Another round'); await p.says('1 of '); await p.record(); await p.check(); assert.equal(await p.js('window.made'), 1, 'another round goes on with the same worker');
-    await p.at('#/practise'); await p.until('the end of the mark', `localStorage.getItem('${BUSY}') === null`, 5e3); assert.equal(await p.js("(async () => (await navigator.locks.query()).held.length)()"), 0);
+    await p.at('#/practise'); await p.until('the end of the mark', `localStorage.getItem('${BUSY}') === null`, 5e3); await p.until('the free lock, once the memory is back', "(async () => !(await navigator.locks.query()).held.length)()", 5e3);
     await p.round('h', 2); assert.ok((await p.tries()).some(x => x.id.includes('h')), 'and a round without a connection'); assert.equal(await p.js('window.made'), 2, 'a new worker after leaving');
     if (!webkit) await p.page.context().setOffline(false);
     await p.at('#/settings'); await p.says('What the check has noted'); await p.shot('settings-noted', '.sounds'); await p.tap('Forget my sounds'); await p.tap('Delete them'); await p.says('The numbers have been deleted.'); assert.deepEqual(await p.tries(), []); assert.ok(await p.js("JSON.parse(localStorage.getItem('speakeasy:state')).tries.forgotAt > 0"));

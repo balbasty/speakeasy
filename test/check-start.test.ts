@@ -22,7 +22,7 @@ beforeEach(() => {
   vi.spyOn(WebAssembly, 'instantiate').mockRejectedValue(new Error('refused') as never);
   vi.stubGlobal('Worker', class { ended = false; onmessage: ((e: { data: unknown }) => void) | null = null; n = made.push(this); say = (data: unknown) => { setTimeout(() => { if (!this.ended) this.onmessage?.({ data }); }, 1); }; constructor() { this.say(TESTED); } postMessage(m: { type: string }) { act(this.n, m, this.say); } terminate() { this.ended = true; } });
 });
-afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(async () => { await vi.advanceTimersByTimeAsync(5000); vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 /** Lets the clock run until the promise is settled. Gives the result and how long it took. */
 async function settled<T>(p: Promise<T>): Promise<[T, number]> { const from = Date.now(); let over = false; const q = p.finally(() => { over = true; }); q.catch(() => {}); while (!over) await vi.advanceTimersByTimeAsync(100); return [await q, Date.now() - from]; }
 

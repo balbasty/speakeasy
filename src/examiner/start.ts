@@ -6,7 +6,7 @@ import { Stopped } from '../pool.ts';
 import { clean } from '../safety/clean.ts';
 import type { Model, Models } from '../understand/engine.ts';
 import type { Role, Speech } from '../understand/models.ts';
-import { MOST_LETTERS, MOST_SAMPLES, MOST_TEXTS, NUMBERS, REST, START, START_MOST, WORK } from './limits.ts';
+import { MOST_LETTERS, MOST_SAMPLES, MOST_TEXTS, NUMBERS, START, START_MOST, WORK } from './limits.ts';
 import { readMessage } from './protocol.ts';
 import type { Files, FromWorker, ToWorker } from './protocol.ts';
 
@@ -52,17 +52,17 @@ class OnlyModel implements Model {
   private over: () => void = () => {};
   private readonly stopped = new Promise<void>(r => { this.over = r; });
   private readonly gone: Promise<void>;
+  private left = false;
   constructor(roles: Role[], speech: Speech, files: () => Promise<Files>) {
-    let done!: () => void, fail!: (e: unknown) => void, left = false;
+    let done!: () => void, fail!: (e: unknown) => void;
     this.ready = new Promise((yes, no) => { done = yes; fail = no; });
-    void this.stopped.then(() => { left = true; fail(new Stopped()); });
+    void this.stopped.then(() => { fail(new Stopped()); });
     this.gone = alone(async () => {
-      if (left) return;
+      if (this.left) return;
       this.listener = new Listener();
       this.start(roles, speech, files).then(done, fail);
       await this.stopped;
-      await new Promise(r => setTimeout(r, REST)); // the lock is free only when the memory is
-    }).catch(fail);
+    }, () => this.left).catch(fail);
   }
   private async start(roles: Role[], speech: Speech, files: () => Promise<Files>) {
     if (!passed(await this.listener!.test())) throw new Refused();
@@ -71,7 +71,7 @@ class OnlyModel implements Model {
   hear(audio: Int16Array<ArrayBuffer>) { return this.listener!.hear(audio); }
   vectors(texts: string[]) { return this.listener!.vectors(texts); }
   /** Ends the worker at once. The promise is settled when another one may start. */
-  stop(): Promise<void> { this.listener?.end(new Stopped()); this.over(); return this.gone; }
+  stop(): Promise<void> { this.left = true; this.listener?.end(new Stopped()); this.over(); return this.gone; }
 }
 /** For `Understanding`. `files`: gets them from this device, only after the worker has passed its test. */
 export const closedModels = (files: () => Promise<Files>): Models => (roles, speech) => new OnlyModel(roles, speech, files);
