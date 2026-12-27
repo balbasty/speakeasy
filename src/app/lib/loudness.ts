@@ -7,23 +7,34 @@ import { RATE } from '../../audio.ts';
 export const TARGET = -16.5;
 /** The most a recording is made louder or quieter. More would mostly bring up the noise of the microphone. */
 export const MOST = 30, LEAST = -10;
-const FRAME = RATE / 50; // 20 ms
-const RUN = 5; // a syllable goes on for 0.1 s or more, a click does not
-const ABOVE = 6; // speech is 8 dB louder than the room
-const FAINT = 3e-7; // -65 dB: what is below this is never speech
+export const FRAME = RATE / 50; // 20 ms
+export const RUN = 5; // a syllable goes on for 0.1 s or more, a click does not
+export const ABOVE = 6; // speech is 8 dB louder than the room
+export const FAINT = 3e-7; // -65 dB: what is below this is never speech
 const KEEP = 1 - (2 * Math.PI * 60) / RATE; // takes away what lies below about 60 Hz: handling, wind and a constant offset
 const KNEE = 0.85, TOP = 0.98;
 const db = (power: number) => 10 * Math.log10(power);
 
+/** The power of each 20 ms of a recording, while it comes in. */
+export class Powers {
+  private in_ = 0; private sum = 0; private before = 0; private y = 0;
+  private readonly tell: (power: number) => void;
+  constructor(tell: (power: number) => void) { this.tell = tell; }
+  push(p: Int16Array): void {
+    for (let i = 0; i < p.length; i++) {
+      const x = p[i]! / 32768;
+      this.y = KEEP * (this.y + x - this.before); this.before = x; this.sum += this.y * this.y;
+      if (++this.in_ === FRAME) { const power = this.sum / FRAME; this.in_ = this.sum = 0; this.tell(power); }
+    }
+  }
+}
+
 /** The level of the speech in dB, without its pauses. Null if there is only silence, an even noise or clicks. */
 export function speechLevel(parts: readonly Int16Array[]): number | null {
   const powers = new Float32Array(Math.floor(parts.reduce((n, p) => n + p.length, 0) / FRAME));
-  let at = 0, in_ = 0, sum = 0, before = 0, y = 0;
-  for (const p of parts) for (let i = 0; i < p.length; i++) {
-    const x = p[i]! / 32768;
-    y = KEEP * (y + x - before); before = x; sum += y * y;
-    if (++in_ === FRAME) { powers[at++] = sum / FRAME; in_ = sum = 0; }
-  }
+  let at = 0;
+  const each = new Powers(p => { powers[at++] = p; });
+  for (const p of parts) each.push(p);
   const room = powers.slice().sort()[Math.floor(at / 10)] ?? 0, limit = Math.max(room * ABOVE, FAINT), voice: number[] = [];
   for (let i = 0, from = 0; i <= at; i++) if (i === at || !(powers[i]! > limit)) { if (i - from >= RUN) for (let j = from; j < i; j++) voice.push(powers[j]!); from = i + 1; }
   // Its louder syllables, as weak ones count for little in how loud a voice seems. The very loudest may be a knock.
