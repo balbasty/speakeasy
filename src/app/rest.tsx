@@ -19,10 +19,13 @@ import { ScriptPractice } from './screens/Scripted.tsx';
 import { SettingsPage } from './screens/Settings.tsx';
 import { Title } from './ui/bits.tsx';
 import { Coming } from './ui/Coming.tsx';
+import { listen } from './ui/Encore.tsx';
 import { Frame } from './ui/Frame.tsx';
 import { Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
 
 /** Every page but the home page. They lie in a file of their own, so that the home page is there sooner: see app.tsx. */
+
+listen(); // for a tap on the cat, on the home page too
 
 /** The exam that is chosen, and its content. `id` is null for none, and for one that this version of the app does not have: see NoExam. */
 export interface Chosen { id: ExamId | null; exam: Exam | null }

@@ -83,9 +83,9 @@ await step('coming back: the stored version at once, with a hanging network and 
   await v.close();
 });
 await step('a tap on the cat without a connection: one more entrance if it is stored, and otherwise nothing', async () => {
-  const meow = page => page.evaluate(() => { const c = document.querySelector('.scene .a-cat'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 })); });
-  const v = await visitor({ opening: 'off' }); let page = await v.open(); await ready(page); await settled(page); await page.close(); await v.context.setOffline(true); page = await v.open(); await ready(page); await meow(page); await page.locator('.encore.go').waitFor(); await gone(page); await v.close();
-  const w = await visitor({ opening: 'off', serviceWorkers: 'block' }), errors = []; page = await w.open(); page.on('pageerror', e => errors.push(String(e))); await ready(page); await w.context.setOffline(true); await meow(page); await page.waitForTimeout(600); assert.equal(await page.locator('.entrance').count(), 0); assert.deepEqual(errors, []); await w.close();
+  const meow = page => page.evaluate(() => { const c = document.querySelector('.scene .a-cat'), r = c.getBoundingClientRect(); at = { bubbles: true, isPrimary: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 }; for (const t of ['pointerdown', 'pointerup']) c.dispatchEvent(new PointerEvent(t, at)); });
+  const v = await visitor({ opening: 'off' }); let page = await v.open(); await ready(page); await settled(page); await page.close(); await v.context.setOffline(true); page = await v.open(); await ready(page); await page.waitForTimeout(500); await meow(page); await page.locator('.encore.go').waitFor(); await gone(page); await v.close();
+  const w = await visitor({ opening: 'off', serviceWorkers: 'block' }), errors = []; page = await w.open(); page.on('pageerror', e => errors.push(String(e))); await ready(page); await page.waitForTimeout(1000); await w.context.setOffline(true); await meow(page); await page.waitForTimeout(600); assert.equal(await page.locator('.entrance').count(), 0); assert.deepEqual(errors, []); await w.close();
 });
 await step('an exam with reading and writing: its pages load when they are opened, and without a connection too', async () => {
   const v = await visitor({ opening: 'off', exam: 'ise-2' }); let page = await v.open(); await ready(page); await page.waitForTimeout(1500); // what the page itself has fetched, and not the worker
