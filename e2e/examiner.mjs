@@ -150,6 +150,13 @@ await step('a crash is noted, and nothing loads by itself', async () => {
   await p.context.close();
 });
 
+await step('the way back ends the models and the microphone cleanly', async () => {
+  const p = await open(), { page } = p, back = () => page.getByRole('link', { name: 'Back to Settings' }).click(), clean = async () => { await page.waitForURL(`${base}#/settings`); await page.getByRole('heading', { name: 'Settings', exact: true }).waitFor(); assert.equal(await p.marker(), null); { const from = Date.now(); await until(page, async () => !(await navigator.locks.query()).held.some(l => /model-/.test(l.name)), null, 10000); console.log(`   the model was gone after ${Date.now() - from} ms`); } await page.goto(`${base}trial-examiner`); await page.getByRole('heading', { name: '1. Load the models' }).waitFor(); assert.equal(await page.getByText('crashed last time').count(), 0); };
+  await page.getByRole('radio', { name: /tiny/ }).check(); await page.getByRole('button', { name: /^Load \(/ }).click(); await page.getByRole('button', { name: 'Stop', exact: true }).waitFor(); await back(); await clean(); // while it loads
+  await p.load('tiny', true); await p.tap('Start'); await page.evaluate(c => { window.clip = c; }, speech.answer); await p.tap('Record'); await page.getByText('Speak now.').waitFor(); await back(); await clean(); // while it records
+  assert.equal((await p.results()).attempts.length, 0); assert.equal((await p.results()).crashes.length, 0); await p.context.close();
+});
+
 await step('everything can be deleted, here and in the app', async () => {
   const p = await open(), { page, tap } = p, left = () => page.evaluate(async () => [Object.keys(localStorage).filter(k => k.includes('examiner')), (await caches.keys()).filter(k => k === 'speakeasy:models')]);
   await p.load('Moonshine tiny', true); assert.deepEqual((await left()).map(x => x.length), [3, 1], 'choice, results, marker and models');
@@ -163,11 +170,11 @@ await step('everything can be deleted, here and in the app', async () => {
 
 await step('the policies are as intended', async () => {
   const p = await open(), { page } = p, policy = async path => (await page.request.get(base + path)).headers()['content-security-policy'];
-  assert.equal(await policy(''), `${PAGE_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-examiner'), `${EXAMINER_CSP}; frame-ancestors 'none'`); assert.match(await policy('trial'), /connect-src 'self' https:\/\/huggingface\.co/);
+  assert.equal(await policy(''), `${PAGE_CSP}; frame-ancestors 'none'`); assert.equal(await policy('trial-examiner'), `${EXAMINER_CSP}; frame-ancestors 'none'`);
   for (const [f, csp] of [['index.html', PAGE_CSP], ['trial-examiner.html', EXAMINER_CSP]]) assert.ok(readFileSync(join(out, f), 'utf8').includes(`content="${csp}"`), f);
   assert.doesNotMatch(readFileSync(join(out, 'sw.js'), 'utf8'), /assets\/examiner|models\//, 'the app does not store this page'); assert.doesNotMatch(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i);
   assert.match(readFileSync(join(out, 'trial-examiner.html'), 'utf8'), /name="robots" content="noindex"/); assert.equal(headersFor(readFileSync(join(out, '_headers'), 'utf8'), '/trial-examiner')['cross-origin-embedder-policy'], 'require-corp');
-  await page.goto(`${base}trial`); await page.getByRole('link', { name: 'Try the examiner that listens' }).click(); await page.waitForURL(`${base}trial-examiner`);
+  await page.goto(`${base}trial-chat`); await page.getByRole('link', { name: 'The listening examiner' }).click(); await page.waitForURL(`${base}trial-examiner`);
   const blocked = await page.evaluate(() => fetch('https://huggingface.co/').then(() => 'reached', () => 'blocked')); assert.equal(blocked, 'blocked');
   await page.waitForTimeout(300); assert.match(problems.join(), /violates.*Content Security Policy/); assert.ok(problems.splice(0).every(t => /huggingface\.co\/|connect-src|No available adapters/.test(t))); assert.ok(outside.splice(0).every(u => u === 'https://huggingface.co/')); // the browser and the page both note it
   await page.goto(`${base}trial-examiner.html`); assert.equal(page.url(), `${base}trial-examiner`);

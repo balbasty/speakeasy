@@ -1,0 +1,7 @@
+# Two trials that are gone. Their addresses lead to the app. Not for good (301), because browsers would never ask again.
+/trial / 302
+/trial/ / 302
+/trial.html / 302
+/trial-check / 302
+/trial-check/ / 302
+/trial-check.html / 302

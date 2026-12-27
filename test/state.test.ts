@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { PREFIX as REAL_TRIAL_PREFIX, MODEL_CACHE } from '../src/config.ts';
+import { PREFIX as REAL_TRIAL_PREFIX } from '../src/config.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
 import { nextStep, oftenMissed, spoken } from '../src/app/lib/next.ts';
 import {
@@ -218,7 +218,7 @@ describe('the store', () => {
     const none = new Store(() => { throw new Error('blocked'); }); none.update(x => addPractice(x, practice('one', 1))); expect([none.status, of(none.state).practices.length]).toEqual(['unavailable', 1]);
   });
   it('deletes everything of this app and the trial, and nothing else', () => {
-    expect(TRIAL_PREFIX).toBe(REAL_TRIAL_PREFIX); expect(MODEL_CACHE.startsWith(TRIAL_PREFIX)).toBe(true);
+    expect(TRIAL_PREFIX).toBe(REAL_TRIAL_PREFIX);
     const d = disk(); for (const k of ['speakeasy-trial:results', 'speakeasy:install', RESCUE_KEY, 'life-in-the-uk:state', 'speakeasyother']) d.setItem(k, 'x');
     const s = new Store(() => d), other = new Store(() => d); s.update(x => changeTopic(x, 'Bees', ['private']));
     other.external(); s.wipe();

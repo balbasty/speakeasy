@@ -1,6 +1,6 @@
 import type { Read } from './apart.ts';
 
-/** The version of the engine whose way of asking for weights was tried. The build stops with any other: run test/trial-check.test.ts and measure the memory again first. */
+/** The version of the engine whose way of asking for weights was tried. The build stops with any other: run test/check.test.ts and measure the memory again first. */
 export const ENGINE_VERSION = '1.31.0-dev.20260914-8d85527a0';
 
 /**

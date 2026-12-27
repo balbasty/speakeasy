@@ -1,7 +1,7 @@
 /** The content of the general exercises, which suit any exam. The format is described in docs/PLAN.md. */
 export const VOICES = ['emma', 'isabella', 'lewis', 'fable'] as const;
 export type Voice = (typeof VOICES)[number];
-const CLEAREST: Voice[] = ['lewis', 'emma', 'fable', 'isabella']; // by how often the sound model of the trial heard their words right
+const CLEAREST: Voice[] = ['lewis', 'emma', 'fable', 'isabella']; // by how often the sound model heard their words right
 export const AGAIN_VOICES: Voice[] = ['emma', 'lewis'];
 /** What the check says about a mistake that it can hear. `sound`: its id in src/sounds/words.json. `right`: what the word needs. In the texts, {word} is the word itself and {like} an example. */
 export interface Slip { sound: string; right: string; heard: Misheard[] }

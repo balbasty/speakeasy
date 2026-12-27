@@ -8,7 +8,7 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer, env } from '@huggingface/transformers';
 import { linesOf } from '../src/app/lib/types.ts';
-import { normalise } from '../src/match.ts';
+import { normalise } from './normalise.ts';
 
 const { values: args } = parseArgs({ options: { exam: { type: 'string' }, models: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'onnx-community/moonshine-base-ONNX' }, only: { type: 'string' } } });
 const root = resolve(import.meta.dirname, '..'), manifest = JSON.parse(readFileSync(join(root, `scripts/audio-${args.exam}.json`), 'utf8')), only = args.only?.split(',');

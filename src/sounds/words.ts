@@ -1,5 +1,5 @@
 /** The words and sentences for sound practice, and which of them the sound model can check. Measured: see docs/PRONUNCIATION.md. */
-import type { Word } from '../pairs.ts';
+import type { Word } from '../ctc.ts';
 import type { Ear } from './difficulty.ts';
 import { inPhrase, placed, waysOf } from './notation.ts';
 import type { Apart } from './notation.ts';
@@ -34,8 +34,7 @@ export const SENTENCES = data.sentences as Sentence[];
 export const PAIR_CHECKS = data.pairs as Record<string, Check>;
 
 export const soundById = (id: string) => SOUNDS.find(s => s.id === id);
-/** The phrase that makes a single word much easier for the model. */
-export const PHRASE = (word: string) => `Say “${word}” again.`;
+/** The phrase that makes a single word much easier for the model: “Say … again.” */
 const around = (word: string) => ['ɐ', 'ə'].flatMap(a => ['ɛ', 'eɪ'].map(e => `s eɪ ${word} ${a} ɡ ${e} n`));
 
 /** The words of the lists were measured inside the phrase only, so they are checked there or not at all. */

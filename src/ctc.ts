@@ -1,4 +1,9 @@
-import type { Word } from './pairs.ts';
+/** A word as the sound model may write it. */
+export interface Word {
+  text: string;
+  /** Symbols separated by spaces, in the espeak symbols of the model's vocab.json. British first, then close alternatives. */
+  sounds: string[];
+}
 
 /** Log-probabilities, one row of `size` symbols per moment of sound. */
 export interface Frames { data: Float32Array; count: number; size: number }

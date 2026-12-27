@@ -1,5 +1,5 @@
 // Listens to the audio of the general practice with speech models, because isolated words from synthetic speech are often wrong.
-// It measures each clip, then: the sound model of the trial says which word of a pair it hears, and Moonshine writes down the sentences.
+// It measures each clip, then: the sound model says which word of a pair it hears, and Moonshine writes down the sentences.
 // For “Say … again.” both listen: the sound model compares the word with the mistake that its topic is about, such as “sink” for “think”.
 //   node scripts/listen-general.mjs --models <folder> --out <file.jsonl> [--kind word|again|sentence|slow|cue|way] [--only part,part]
 // The folder holds onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX and onnx-community/moonshine-base-ONNX, as on Hugging Face.
@@ -13,7 +13,7 @@ import { parseArgs } from 'node:util';
 import { trim } from '../src/audio.ts';
 import { clipsOf } from '../src/app/general/types.ts';
 import { chooseBySound, logSoftmax } from '../src/ctc.ts';
-import { normalise } from '../src/match.ts';
+import { normalise } from './normalise.ts';
 
 const { values: args } = parseArgs({ options: { models: { type: 'string' }, out: { type: 'string' }, kind: { type: 'string' }, only: { type: 'string' } } });
 const root = resolve(import.meta.dirname, '..'), content = JSON.parse(readFileSync(join(root, 'content/general.json'), 'utf8'));

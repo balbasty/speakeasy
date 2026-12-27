@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import content from '#content/gese-7';
 import type { Exam } from '../app/lib/types.ts';
 import { megabytes } from '../models.ts';
-import { Header, seconds, Share } from '../page.tsx';
+import { Page, seconds, Share } from '../page.tsx';
 import { threads } from '../threads.ts';
 import { deleteModels, readStatus, sizeOf, speechIn, STATUS_PATH } from '../understand/models.ts';
 import { describe } from '../errors.ts';
@@ -30,15 +30,10 @@ export function App() {
   const [looked, setLooked] = useState<Looked | null>(null);
   useEffect(() => { void look(navigator as unknown as Parameters<typeof look>[0]).then(setLooked); }, []);
   return (
-    <>
-      <Header sub="Chat trial" />
-      <main>
-        <p class="lead">Can a large language model play the examiner, in your browser and without sending your words anywhere? Try two of them, and compare them with our prepared lines.</p>
-        <p><a href="./trial-examiner">Back to the examiner trial</a></p>
+    <Page name="Free conversation" about="Choose a situation or a question, and a large language model talks with you about it in its own words. You are talking to a computer program, not to a person. The model runs in your browser, so your words are not sent anywhere. This page tests two models and compares them with our prepared lines. You do not need it to practise.">
+        <p>You can also try <a href="./trial-examiner">The listening examiner</a>.</p>
         {!looked ? <p role="status">Checking this computer…</p> : looked.ok ? <Trial graphics={looked.graphics} warnings={looked.warnings} /> : <p class="note" role="status" data-no={looked.why === COMPUTERS_ONLY ? 'phone' : 'graphics'}>{looked.why}{looked.why !== COMPUTERS_ONLY && ' Nothing has been loaded.'}</p>}
-      </main>
-      <footer><a href="./third-party.txt">Software, model and font licences</a></footer>
-    </>
+    </Page>
   );
 }
 
@@ -111,7 +106,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
       {warnings.map(w => <p class="note warn" key={w}>{w}</p>)}
       {crashed && <p class="note warn" role="status">The page probably {crashed.hidden ? 'closed in the background' : 'crashed'} last time, while it was {WHILE[crashed.step]}{crashed.chat && <> with <strong>{SOURCES[crashed.chat].name}</strong></>}. Nothing has been loaded again.{crashed.chat === 'e4b' && ' Gemma 4 E2B needs less memory.'}</p>}
 
-      <section aria-labelledby="models">
+      <section class="card" aria-labelledby="models">
         <h2 id="models">1. Get a model</h2>
         <p>Nothing is downloaded until you press a button. The models come from Hugging Face and are large: use Wi-Fi. Close other heavy programs, plug in the charger, and keep this tab open and in front while a model gets ready.</p>
         <p data-room>{free === null ? 'Your browser does not say how much it may still save.' : `Your browser may save about ${gigabytes(free)} more for this site.`} Both models together take {gigabytes(CHATS.reduce((n, c) => n + SOURCES[c].check[0], 0))}.</p>
@@ -128,13 +123,13 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
                   <>
                     <progress {...(!('starting' in mine) && { value: mine.share })} max={1} aria-label={mine.is === 'download' ? `Downloading ${name}` : `Loading ${name}`} />
                     <p role="status">{mine.starting ? 'Starting. This can take a minute or two, and the page may not react…' : `${mine.is === 'download' ? 'Downloading and checking' : 'Reading and checking'}: ${gigabytes(mine.share * size)} of ${gigabytes(size)}`}</p>
-                    <button type="button" class="quiet" onClick={() => void end()}>Stop</button>
+                    <button type="button" class="btn quiet" onClick={() => void end()}>Stop</button>
                   </>
-                ) : work.is === 'on' && work.chat === c ? <><p class="ready" role="status"><strong>Ready</strong></p><button type="button" class="quiet" onClick={() => void end()}>Stop this model</button></> : (
+                ) : work.is === 'on' && work.chat === c ? <><p class="ready" role="status"><strong>Ready</strong></p><button type="button" class="btn quiet" onClick={() => void end()}>Stop this model</button></> : (
                   <div class="row">
-                    {!whole && !tight && <button type="button" disabled={work.is !== 'off'} onClick={() => void get(c)}>Download {name} ({gigabytes(missing)})</button>}
-                    <button type="button" class={whole ? 'main' : 'quiet'} disabled={work.is !== 'off'} onClick={() => void begin(c, !tight)}>Load {name}{whole ? '' : tight ? ' without saving' : ' while it downloads'}</button>
-                    {held[c] > 0 && <button type="button" class="quiet" disabled={work.is !== 'off'} onClick={() => { if (confirm(`Delete ${name} from this device?`)) void remove(c); }}>Delete {name}</button>}
+                    {!whole && !tight && <button type="button" class="btn" disabled={work.is !== 'off'} onClick={() => void get(c)}>Download {name} ({gigabytes(missing)})</button>}
+                    <button type="button" class={whole ? 'btn main' : 'btn quiet'} disabled={work.is !== 'off'} onClick={() => void begin(c, !tight)}>Load {name}{whole ? '' : tight ? ' without saving' : ' while it downloads'}</button>
+                    {held[c] > 0 && <button type="button" class="btn quiet" disabled={work.is !== 'off'} onClick={() => { if (confirm(`Delete ${name} from this device?`)) void remove(c); }}>Delete {name}</button>}
                   </div>
                 )}
               </li>
@@ -144,7 +139,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
         <p class="small">The engine that runs them is {megabytes(ENGINE)} more, up to {megabytes(39e6)} in some browsers, from this site. Only one of the two models is in memory at a time.</p>
         <h3>Speech and prepared lines</h3>
         {small.is === 'none' && <p>The small models are not available at the moment, so you can type but not speak, and you cannot compare.</p>}
-        {small.is === 'off' && <><p>Two small models from this site write down what you say, and choose among the prepared lines. You need them to speak and to compare. Without them, you can type.</p>{small.error && <p class="problem" role="alert">They could not be loaded. {small.error}</p>}<button type="button" onClick={() => void getSmall()}>Load the small models ({megabytes(smallSize)})</button></>}
+        {small.is === 'off' && <><p>Two small models from this site write down what you say, and choose among the prepared lines. You need them to speak and to compare. Without them, you can type.</p>{small.error && <p class="problem" role="alert">They could not be loaded. {small.error}</p>}<button type="button" class="btn" onClick={() => void getSmall()}>Load the small models ({megabytes(smallSize)})</button></>}
         {small.is === 'loading' && <><progress max={1} value={small.share} aria-label="Loading the small models" /><p role="status">{small.share >= 0.99 ? 'Starting…' : 'Getting the small models…'}</p></>}
         {small.is === 'on' && <p class="ready" role="status"><strong>You can speak now</strong></p>}
         <h3>Voice</h3>
@@ -153,7 +148,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
         ) : <p>Replies are shown only. This browser offers no English (UK) voice that works on the device, and we do not use voices that send the words away.</p>}
       </section>
 
-      <section aria-labelledby="talk">
+      <section class="card" aria-labelledby="talk">
         <h2 id="talk">2. Talk to it</h2>
         {!all.length ? <p>There is no exam content.</p> : work.is === 'comparing' ? <p>A comparison is going on below.</p> : work.is !== 'on' ? <p>Load a model first.</p> : (
           <Talk key={work.chat} all={all} work={work} small={small.is === 'on' ? small.small : null} voice={voice} onTurn={t => update(s => ({ ...s, turns: [...s.turns, t] }))}
@@ -161,7 +156,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
         )}
       </section>
 
-      <section aria-labelledby="compare">
+      <section class="card" aria-labelledby="compare">
         <h2 id="compare">3. Compare without knowing</h2>
         {!all.length ? <p>There is no exam content.</p> : small.is !== 'on' || (!both && work.is !== 'comparing') ? <p>This needs both large models saved on this device, and the small models loaded.</p>
           : work.is === 'download' || work.is === 'load' ? <p>Please wait until the model is ready.</p>
@@ -171,7 +166,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
 
       <Results saved={saved} some={some} graphics={graphics} />
 
-      <section aria-labelledby="privacy">
+      <section class="card" aria-labelledby="privacy">
         <h2 id="privacy">Privacy and safety</h2>
         <ul>
           <li>What you type and say, and what the examiner replies, stays on this device. The models run in your browser.</li>
@@ -185,8 +180,8 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
           <li>“Delete everything” in the app’s settings deletes all this too, the large models included.</li>
         </ul>
         <div class="row">
-          <button type="button" disabled={!some} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearResults(); setSaved(EMPTY); } }}>Clear results only</button>
-          <button type="button" onClick={() => { if (confirm('Delete your results and all downloaded models?')) void clearAll(); }}>Clear everything</button>
+          <button type="button" class="btn" disabled={!some} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearResults(); setSaved(EMPTY); } }}>Clear results only</button>
+          <button type="button" class="btn" onClick={() => { if (confirm('Delete your results and all downloaded models?')) void clearAll(); }}>Clear everything</button>
         </div>
         {cleared && <p role="status">{cleared}</p>}
       </section>
@@ -202,7 +197,7 @@ function Talk({ all, work, small, voice, onTurn, onBroken }: { all: ReturnType<t
   return (
     <>
       <Choose all={all} value={subject} disabled={busy} onPick={setSubject} />
-      <button type="button" class={talk ? 'quiet' : 'main'} disabled={busy} onClick={start}>{talk ? 'Start again' : 'Start'}</button>
+      <button type="button" class={talk ? 'btn quiet' : 'btn main'} disabled={busy} onClick={start}>{talk ? 'Start again' : 'Start'}</button>
       {talk && <Session key={`${talk.n}.${idOf(talk.course.subject)}`} course={talk.course} arm={work.chat} hear={small?.hear ?? null} voice={voice} {...(onTurn && { onTurn })} onBusy={setBusy} onBroken={onBroken} />}
     </>
   );
@@ -212,7 +207,7 @@ function Results({ saved, some, graphics }: { saved: Saved; some: boolean; graph
   const [words, setWords] = useState(false), memory = (navigator as { deviceMemory?: number }).deviceMemory;
   const device = { userAgent: navigator.userAgent, threads: threads(), ...(typeof memory === 'number' && { deviceMemoryGB: memory }), graphics };
   return (
-    <section aria-labelledby="results">
+    <section class="card" aria-labelledby="results">
       <h2 id="results">4. Results</h2>
       {!some && <p>Your results will appear here.</p>}
       {summarise(saved).map(s => (
