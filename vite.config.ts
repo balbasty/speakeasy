@@ -188,7 +188,9 @@ function offline(fake: boolean): Plugin {
         if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
         hash.update(headersFile(HOSTS)); // the stored page keeps the headers that it came with
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], voices, more, prints) });
+        const version = hash.update(sw).digest('hex').slice(0, 12);
+        if (page?.type === 'asset') page.source = String(page.source).replace(builtMeta, m => `${m}\n    <meta name="version" content="${version}" />`); // the worker tells by it whether a page is of its version
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, version, ['', ...own, ...extra], voices, more, prints) });
       },
     },
   };

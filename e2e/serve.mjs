@@ -39,7 +39,7 @@ export function serve() {
   const js = new Map(readdirSync(join(out, 'assets')).filter(f => f.endsWith('.js')).map(f => [f, readFileSync(join(out, 'assets', f), 'utf8')])), moved = new Set([/src="\.\/assets\/(index-[\w-]+\.js)"/.exec(readFileSync(join(out, 'index.html'), 'utf8'))[1]]);
   for (let n = 0; n !== moved.size;) { n = moved.size; for (const [f, text] of js) if ([...moved].some(m => text.includes(m))) moved.add(f); }
   const names = new RegExp([...moved].map(f => f.replace('.js', '\\.js')).join('|'), 'g'), print = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
-  const renamed = text => (site.edition === 1 ? text : text.replace(names, f => f.replace('.js', `.e${site.edition}.js`)).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`)
+  const renamed = text => (site.edition === 1 ? text : text.replace(names, f => f.replace('.js', `.e${site.edition}.js`)).replace(/VERSION = '(\w+)'|(?<=name="version" content=")(\w+)/, (_, sw, page) => (sw ? `VERSION = '${sw}e${site.edition}'` : `${page}e${site.edition}`))
     .replace(/PRINTS = (\{.*?\})/, (_, had) => `PRINTS = ${JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(had)).map(([f, p]) => { const was = f.replace(/^assets\/(.+)\.e\d+\.js$/, '$1.js'); return [f, moved.has(was) ? print(renamed(js.get(was))) : p]; })))}`));
   const server = createServer((req, res) => {
     const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(readFileSync(join(site.dir, '_headers'), 'utf8'), path), headers = site.headers?.(path, sent) ?? sent;

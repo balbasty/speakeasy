@@ -114,7 +114,7 @@ await step('a release while a practice is open: it goes on, and its own files st
 });
 await step('a new version that cannot be stored: the next opening gets it from the site, and a hanging site holds nobody up', async () => {
   const v = await visitor({ opening: 'off' }); let page = await v.open(); await ready(page); await settled(page); await page.close(); site.edition = 2; site.edit = (f, body) => (f === '/sw.js' ? String(body).replace(/("icon\.svg":")\w+/, '$10000') : body);
-  page = await v.open(); await ready(page); assert.equal(await edition(page), 1); await until(page, async () => (await caches.match(new URL('behind', location.href).href)) !== undefined); await page.waitForTimeout(1500); await page.close();
+  page = await v.open(); await ready(page); assert.equal(await edition(page), 1); await until(page, async () => (await caches.match(new URL('newest', location.href).href)) === undefined); await page.waitForTimeout(1500); await page.close();
   page = await v.open(); await ready(page); assert.equal(await edition(page), 2, 'never two openings on the old version'); await page.close();
   site.answer = () => true; page = await v.open(); await ready(page); assert.equal(await edition(page), 1); assert.ok(await page.evaluate(() => performance.now()) < 6000); site.answer = undefined; await v.close();
 });
@@ -126,6 +126,16 @@ await step('a stored version that does not work any more: trying again brings th
   await v.context.setOffline(true); await page.getByRole('link', { name: 'Try again' }).click(); await page.waitForEvent('load'); await page.getByText('Speakeasy could not be loaded.').waitFor(); assert.equal((await stored(page)).length, 1);
   await v.context.setOffline(false); await page.getByRole('link', { name: 'Try again' }).click(); await ready(page); assert.equal(await page.evaluate(() => localStorage.getItem('speakeasy:state')), before); assert.ok(await page.evaluate(() => caches.match('/kept').then(r => !!r))); await settled(page); await v.close();
 });
+// The browser's storage is broken for the worker, but the site answers: everything opens as if there were no worker.
+await step('storage that fails: the app still opens from the site, and once it works again, without a connection too', async () => {
+  const v = await visitor({ opening: 'off' }), FAULT = "{ const no = async () => { throw new DOMException('broken', 'UnknownError'); }; for (const k of ['match', 'open', 'keys', 'has', 'delete']) { const was = caches[k].bind(caches); caches[k] = (...a) => (self.faulty ? no() : was(...a)); } self.addEventListener('message', e => { if ('faulty' in (e.data ?? {})) { self.faulty = e.data.faulty; e.ports[0]?.postMessage(1); } }); }\n";
+  site.edit = (f, body) => (f === '/sw.js' ? FAULT + body : body); const faulty = (page, on) => page.evaluate(on => new Promise(done => { const c = new MessageChannel(); c.port1.onmessage = done; navigator.serviceWorker.controller.postMessage({ faulty: on }, [c.port2]); }), on);
+  let page = await v.open(); await ready(page); await settled(page); await faulty(page, true); asked.length = 0;
+  for (const to of ['', '#/practise/topic', '#/settings']) { await page.goto('about:blank'); await page.goto(`${base}${to}`); await ready(page); } assert.ok(asked.some(main), 'it came from the site'); assert.equal((await page.evaluate(() => navigator.serviceWorker.controller !== null)), true);
+  // Storage works again, but this version's page is lost from it. It is stored again meanwhile.
+  await faulty(page, false); await page.evaluate(async () => { for (const k of (await caches.keys()).filter(k => k.startsWith('speakeasy:app-'))) await (await caches.open(k)).delete(new URL('./', location.href).href); });
+  await page.close(); page = await v.open(); await ready(page); await until(page, async () => !!(await caches.match(new URL('./', location.href).href))); await v.context.setOffline(true); await page.close(); page = await v.open(); await ready(page); await v.close();
+});
 for (const dir of option('--before')?.split(',') ?? []) await step(`from an earlier version and back again: ${dir.split('/').at(-1)}`, async () => {
   const v = await visitor({ opening: 'off' }), here = page => page.evaluate(() => !!document.querySelector('meta[name=parts]')); site.dir = dir; let page = await v.open('#/practise/topic'); await page.locator('h1').first().waitFor(); await settled(page); assert.equal(await here(page), false);
   await page.getByRole('button', { name: 'Start without recording', exact: true }).click(); await page.getByRole('button', { name: 'Start speaking', exact: true }).click(); const old = await stored(page), n = v.loads.length; site.dir = out;
@@ -133,6 +143,6 @@ for (const dir of option('--before')?.split(',') ?? []) await step(`from an earl
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await until(page, async ([k]) => (await caches.keys()).filter(x => x.startsWith('speakeasy:app-')).some(x => x !== k), old); await settled(page); await page.waitForTimeout(3000); assert.equal(v.loads.length, n); await page.getByRole('heading', { name: 'Speak aloud now' }).waitFor();
   await page.close(); page = await v.open(); await ready(page); assert.equal(await here(page), true); await v.context.setOffline(true); await page.reload(); await ready(page); assert.equal(await here(page), true); await v.context.setOffline(false); await page.close();
   // The other way: whoever comes with only the earlier worker gets this version at the first opening. And should this version be taken back, that works too.
-  site.dir = dir; page = await v.open(); await ready(page); await until(page, async () => (await caches.match(new URL('behind', location.href).href)) !== undefined || !(await navigator.serviceWorker.getRegistration()).installing); await page.waitForTimeout(4000); await page.close(); page = await v.open(); await ready(page); assert.equal(await here(page), false); await v.close();
+  site.dir = dir; page = await v.open(); await ready(page); await until(page, async () => (await caches.match(new URL('newest', location.href).href)) === undefined || !(await navigator.serviceWorker.getRegistration()).installing); await page.waitForTimeout(4000); await page.close(); page = await v.open(); await ready(page); assert.equal(await here(page), false); await v.close();
 });
 await browser.close(); server.close(); console.log(`${done.length} steps passed.`);
