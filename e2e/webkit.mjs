@@ -68,6 +68,18 @@ await step('the app opens with its panel, from the device, and takes on a releas
   await wait(9000); assert.deepEqual(sent().filter(a => a.startsWith('/assets/') && !/\.e2\.js$/.test(a)), [], 'only what has changed is fetched'); assert.equal(await p.js(`return ${n}`), '1', 'the open page stays as it is');
   site.answer = () => true; await p.js("document.body.dataset.old = ''"); await p.go(''); await has('the app', open); assert.equal(await p.js(`return ${n}`), '2', 'the next opening shows the release, though the network hangs'); site.answer = null; site.edition = 1;
 }, 'none');
+await step('the app opens, and a tap on the cat ends on the same page', async p => {
+  await p.go('terms'); await p.js("localStorage.setItem('speakeasy:state', arguments[0]); sessionStorage.setItem('speakeasy:in', '1')", JSON.stringify(blank('gese-7')));
+  for (const route of ['home', 'my-topic', 'progress', 'exam', 'privacy']) {
+    await p.go('terms'); await p.go(`#/${route}`); await p.until('the cat', "!!document.querySelector('.frame .scene .a-cat')"); await wait(500);
+    await p.js(`const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? 4000 : t, ...a); window.frame = document.querySelector('.frame');
+      const c = document.querySelector('.scene .a-cat'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 }));`);
+    await p.until('the entrance', "!!document.querySelector('.encore.go')"); await wait(1900);
+    const off = await p.js(`const at = s => [...document.querySelectorAll(s + ' .art')].slice(0, 1).flatMap(a => [...a.querySelectorAll('.a-cat, .a-lamp, .a-light')]).map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), own = at('.frame .scene'); return ['.close', '.inside'].map(s => Math.max(...at(s).flatMap((r, i) => r.map((v, k) => Math.abs(v - own[i][k])))));`);
+    assert.ok(off.every(d => d < 1), `${route} ${off}`);
+    await p.until('the page', "!document.querySelector('.entrance')"); assert.deepEqual(await p.js("return [location.hash, document.querySelector('.frame') === window.frame]"), [`#/${route}`, true]);
+  }
+});
 const seen = starts => starts.map(s => [s.threads, s.together, s.works ?? false]);
 /** What was published at first: the helper threads were not allowed to use WebAssembly. */
 const strict = (path, headers) => (path.startsWith('/engine/') ? { ...headers, 'content-security-policy': headers['content-security-policy'].replace(EXAMINER_CSP, APP_CSP) } : headers);
