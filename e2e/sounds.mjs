@@ -31,6 +31,14 @@ const { step, hostile, renderers, worklets, finish } = both(place, {
     async download() { await p.at('#/settings'); await p.says('Check my sounds'); await p.tap('Download ('); await p.says('Show “Check it”', 180e3); },
     /** Everything that is needed, and a microphone that says what is on the screen. */
     async ready() { await p.start(); await p.download(); await p.pretend(); },
+    /** Makes sure that these words come in the next round of their topics, whatever chance says: every other word there was practised just now, and what is new comes first. Before `pretend`, because it loads the page again. */
+    async first(words, ...topics) {
+      const now = Date.now(), general = [...new Set(topics.flatMap(id => { const { pairs, say, again = [] } = topicOf(id); return [...pairs.flat(), ...say, ...again]; }))].filter(w => !words.includes(w)).map(w => ({ id: `say/${w}`, at: now, times: 1, missed: 0, step: 0, due: 0 }));
+      const fresh = { v: 5, createdAt: now, updatedAt: now, backupAt: null, resetAt: 0, exam: null, examAt: 0, exams: {}, settings: { theme: 'system', text: 'normal', opening: 'off' }, tries: { forgotAt: 0, lists: [] } };
+      await p.js(`localStorage.setItem('speakeasy:state', JSON.stringify({ ...(JSON.parse(localStorage.getItem('speakeasy:state')) ?? ${JSON.stringify(fresh)}), general: ${JSON.stringify(general)} }))`); await p.go(`?first=${words[0]}#/practise`); await p.says('Practise'); assert.equal((await p.known()).length, general.length);
+    },
+    /** Goes past the other words, up to one of these. Gives the place in the round. */
+    async to(words, all) { for (let n = 1; ; n++) { await p.says(`${n} of ${all}`); if (words.includes(await p.word())) return n; assert.ok(n < all, `${words} did not come`); await p.tap('Without recording'); await p.tap('I have said it'); await p.tap('Next'); } },
     /** Records what is on the screen. `window.instead` is another word to say. */
     async record(name = 'Record') { await p.js('window.spoken = false'); await p.tap(name); await p.until('the end of the clip', 'window.spoken === true', 20e3); await wait(250); await p.tap('Stop'); },
     /** Taps “Check it” and gives what it says. */
@@ -85,15 +93,15 @@ try {
     await p.start(); await p.says('Check my sounds'); await p.tap('Download ('); await p.says('The connection was lost', 120e3); await p.shot('settings-lost', '.sounds'); const before = parts().length; assert.equal(await p.choice(), null);
     await p.at('#/'); await p.at('#/settings'); await p.says('still missing'); assert.equal(parts().length, before, 'nothing goes on by itself'); asked.length = 0;
     await p.tap('Download the rest'); await p.says('Show “Check it”', 180e3); assert.ok(parts().length < 20 && !engines().length, 'the first parts are not asked for again'); await p.shot('settings-on', '.sounds'); assert.deepEqual(await p.choice(), { on: true, got: true, no: false, told: false, each: false, stops: 0 });
-    await p.pretend(); asked.length = 0; await p.js("(() => { window.made = 0; const make = window.Worker; window.Worker = class extends make { constructor(...a) { super(...a); window.made++; } }; })()");
+    await p.first(['shoes', 'chew', 'wash'], 'ch-sh'); await p.pretend(); asked.length = 0; await p.js("(() => { window.made = 0; const make = window.Worker; window.Worker = class extends make { constructor(...a) { super(...a); window.made++; } }; })()");
     // One worker for ten words in a row, some of them more than once.
-    const all = await p.begin(), took = []; let good = 0, said = 0, phrases = 0; const missed = [];
+    const all = await p.begin(), took = []; let good = 0, said = 0, phrases = 0;
     for (let n = 1; n <= all; n++) {
       await p.says(`${n} of ${all}`); await p.record(); if (await p.js("!!document.querySelector('h1.word b')")) phrases++;
-      for (const again of n < 4 ? [false, true] : [false]) { if (again) await p.record('Record again'); if (!said) { await p.says('Check it'); await p.shot('check-button'); } const t = Date.now(); await p.tap('Check it'); if (!said) { await p.says('Getting ready', 5e3); await p.shot('getting-ready'); } const says = await p.answer(90e3); took.push(Date.now() - t); said++; if (/^We understood: (\w+)\n/.exec(says)?.[1] === await p.word()) good++; else { missed.push([await p.js("!!document.querySelector('h1.word b')"), says]); console.log(`   ${JSON.stringify(says)}`); } assert.doesNotMatch(says, /\d|%|correct|right\b/i); if (said === 1) { assert.equal(await p.busy(), '1'); await p.shot('understood'); } }
+      for (const again of n < 4 ? [false, true] : [false]) { if (again) await p.record('Record again'); if (!said) { await p.says('Check it'); await p.shot('check-button'); } const t = Date.now(); await p.tap('Check it'); if (!said) { await p.says('Getting ready', 5e3); await p.shot('getting-ready'); } const says = await p.answer(90e3); took.push(Date.now() - t); said++; if (/^We understood: (\w+)\n/.exec(says)?.[1] === await p.word()) good++; else console.log(`   ${JSON.stringify(says)}`); assert.doesNotMatch(says, /\d|%|correct|right\b/i); if (said === 1) { assert.equal(await p.busy(), '1'); await p.shot('understood'); } }
       await p.tap('Next');
     }
-    console.log(`   each check in ms: ${took.join(' ')}`); assert.ok(missed.filter(([phrase]) => phrase).length <= 1 && missed.filter(([, says]) => /Try this:/.test(says)).length <= 1 && good >= said - 4, `our own clips are understood: ${good} of ${said}`); /* alone, one good word in ten is “not sure” */ assert.equal(await p.js('window.made'), 1, 'one worker for the round');
+    console.log(`   each check in ms: ${took.join(' ')}`); assert.ok(good >= said - 1, `our own clips are understood: ${good} of ${said}`); assert.equal(await p.js('window.made'), 1, 'one worker for the round');
     let list = await p.over(); console.log(`   ${JSON.stringify(list)}`); await p.shot('after'); assert.match(list, /What we understood/); assert.doesNotMatch(list, /often misunderstood|\d|%/); const tries = await p.tries(); assert.ok(phrases && phrases < all); assert.equal(tries.length, phrases, 'the last try of each word in the phrase');
     assert.deepEqual([parts(), engines()], [[], []], 'all from this device'); assert.ok(await p.js("window.mics.every(t => t.readyState === 'ended')")); assert.doesNotMatch(await p.js("localStorage.getItem('speakeasy:state')"), /blob:|wav|audio/i);
     if (!webkit) { await p.until('the service worker', '!!navigator.serviceWorker.controller'); for (const c of [...clipsOf('h'), ...clipsOf('ch-sh')]) await p.js(`fetch('./audio/general/${c}.mp3').then(r => r.blob())`); await p.page.context().setOffline(true); }
@@ -148,33 +156,35 @@ try {
     // Weak: the app says that it is often wrong, and decides nothing.
     await p.at('#/practise'); await p.at(`${SOUNDS}j`); await p.says('The app is often wrong about these words.'); await p.shot('weak-topic'); let says = await p.round('j', 10, 10, true); assert.equal(says.length, 10); assert.ok(says.every(x => /Experimental The app (is often wrong about this word|sometimes gets this sound wrong)\. Trust your ear( more)?\.$/.test(x)) && says.some(x => /often wrong/.test(x)), JSON.stringify(says)); assert.ok((await p.known()).every(m => !m.missed && !m.step)); assert.deepEqual(await p.tries(), []);
     // Reliable: it comes back tomorrow, and still no number is saved.
-    await p.begin('h'); assert.equal(await p.js("!!document.querySelector('h1.word b')"), false); const word = await p.word(); await p.record(); assert.match(await p.check(), /Trust your ear too\. This word comes back tomorrow\.$/); await p.shot('alone-reliable'); await p.tap('Next'); const kept = (await p.known()).find(m => m.id === `say/${word}`); assert.deepEqual([kept.step, kept.missed], [1, 1]); assert.deepEqual(await p.tries(), []);
+    const word = 'harm'; await p.first([word], 'h'); await p.pretend(); await p.to([word], await p.begin('h')); assert.equal(await p.js("!!document.querySelector('h1.word b')"), false); await p.record(); assert.match(await p.check(), /Trust your ear too\. This word comes back tomorrow\.$/); await p.shot('alone-reliable'); await p.tap('Next'); const kept = (await p.known()).find(m => m.id === `say/${word}`); assert.deepEqual([kept.step, kept.missed], [1, 1]); assert.deepEqual(await p.tries(), []);
     // Review has the button too, for the same word.
     await p.js("(() => { const s = JSON.parse(localStorage.getItem('speakeasy:state')); for (const m of s.general) Object.assign(m, m.step ? { due: Date.now() - 1e3 } : {}); localStorage.setItem('speakeasy:state', JSON.stringify(s)); })()"); await p.go('?due#/practise/review'); await p.pretend(); await p.tap('Start'); await p.says('1 of 1'); assert.equal(await p.word(), word); await p.record(); assert.match(await p.check(), /Try this:/);
   });
+  // Always the same words, among those that the model tells apart. How often it does so in general is in docs/PRONUNCIATION.md.
   await step('the real model with words alone: our own clip, then the other word of the pair', async p => {
-    await p.ready(); let all = 0, right = 0, other = 0, passed = 0; const pair = (id, w) => { const x = topicOf(id).pairs.find(x => x.includes(w)); return x && x.find(y => y !== w); };
-    for (const topic of ['i-ee', 'h', 'ch-sh', 'j']) {
+    const SAID = { 'i-ee': ['fit', 'seat', 'beat'], h: ['heart', 'all', 'hate'], 'ch-sh': ['shoes', 'cash', 'wish'], j: ['choke', 'chunk', 'jeep'] };
+    await p.start(); await p.download(); await p.first(Object.values(SAID).flat(), ...Object.keys(SAID)); await p.pretend(); let all = 0, right = 0, other = 0, passed = 0; const pair = (id, w) => { return topicOf(id).pairs.find(x => x.includes(w)).find(y => y !== w); };
+    for (const topic of Object.keys(SAID)) {
       const n = await p.begin(topic), notes = [];
       for (let i = 1; i <= n; i++) {
-        await p.says(`${i} of ${n}`); const word = await p.word(), say = await p.js("!!document.querySelector('h1.word b')") ? null : pair(topic, word); if (!say) { await p.tap('Without recording'); await p.tap('I have said it'); await p.tap('Next'); continue; }
+        await p.says(`${i} of ${n}`); const word = await p.word(), say = SAID[topic].includes(word) && pair(topic, word); if (!say) { await p.tap('Without recording'); await p.tap('I have said it'); await p.tap('Next'); continue; }
         await p.record(); const good = await p.check(); await p.js(`window.instead = '${say}'`); await p.record('Record again'); const bad = await p.check(); all++; if (good.startsWith(`We understood: ${word}\n`)) right++; if (bad.startsWith(`We understood: ${say}\n`)) other++; if (bad.startsWith(`We understood: ${word}\n`)) passed++;
         notes.push(`${word}: ${good.split('\n')[0]} / ${say}: ${bad.split('\n')[0]}`); if (bad.includes('Your word')) await p.shot(`pair-${topic}`); if (topic === 'j') assert.match(bad, /Experimental/); await p.tap('Next');
       }
       console.log(`   ${topic}: ${notes.join('; ')}`);
     }
-    console.log(`   of ${all}: ${right} understood, the other word named ${other} times and missed ${passed} times`); assert.ok(all >= 8 && right >= all * .7 && other >= all * .6 && passed <= all * .25);
+    console.log(`   of ${all}: ${right} understood, the other word named ${other} times and missed ${passed} times`); assert.ok(all === 12 && right >= 11 && other >= 11 && !passed);
   });
   await step('the real model with our own clips of the experimental sounds', async p => {
-    await p.ready(); let odd = 0, unsure = 0, all = 0;
+    await p.start(); await p.download(); await p.first(['uncle', 'always'], 'a-u', 'oh-aw'); await p.pretend(); let odd = 0, unsure = 0, all = 0;
     for (const topic of ['a-u', 'a-e', 'oh-aw', 'th-s', 'th-voiced']) { await p.at('#/practise'); await p.at(`${SOUNDS}${topic}`); await p.says('Experimental'); await p.says('Trust your ear more.'); const says = await p.round(topic, 10); all += says.length; odd += says.filter(x => /Try this:/.test(x)).length; unsure += says.filter(x => /not sure/.test(x)).length; assert.ok(says.every(x => /Experimental/.test(x)), JSON.stringify(says.filter(x => !/Experimental/.test(x)))); assert.match(await p.over(), /We understood/); console.log(`   ${topic}: ${says.filter(x => /Try this:|not sure/.test(x)).map(x => JSON.stringify(x.slice(0, 70))).join(' ')}`); }
-    console.log(`   of ${all}: ${odd} taken for another word, ${unsure} not sure`); assert.ok(odd <= all / 10, `${odd} of our own clips were named`); assert.deepEqual(await p.tries(), []); assert.ok((await p.known()).every(m => !m.missed && !m.step)); await p.shot('rough-real');
+    console.log(`   of ${all}: ${odd} taken for another word, ${unsure} not sure`); assert.ok(odd <= all / 10, `${odd} of our own clips were named`); assert.deepEqual((await p.tries()).map(t => `${t.word} ${t.id}`).sort(), ['always no-h', 'uncle no-h'], 'only the numbers about their start without an h, which is reliable'); assert.ok((await p.known()).every(m => !m.missed && !m.step)); await p.shot('rough-real');
     if (webkit) { console.log(`   ${worklets()} worklets of 46 recordings are left`); assert.ok(worklets() < 25, 'recordings that are over leave their threads behind'); }
   });
   await step('experimental sounds are marked, and change nothing by themselves', async p => {
     hostile(answers(-9)); await p.ready(); await p.at('#/practise'); await p.at(`${SOUNDS}u-oo`); await p.says('Experimental'); await p.says('Trust your ear more.'); await p.shot('rough-topic');
     await p.begin('u-oo'); const at = await p.phrase(); await p.record(); const says = await p.check(); console.log(`   ${JSON.stringify(says)}`); assert.match(says, /but with a long oo[^]*the long oo in “food”[^]*Experimental The app sometimes gets this sound wrong/); assert.doesNotMatch(says, /tomorrow|\d|%/); await p.shot('rough'); assert.ok(await p.out()); await p.tap('Next'); assert.ok((await p.known()).every(m => !m.step)); await p.says(`${at + 1} of`); await p.record(); await p.check(); await p.tap('Bring it back tomorrow'); assert.equal((await p.known()).filter(m => m.step === 1).length, 1); assert.deepEqual(await p.tries(), []);
-    await p.at('#/practise'); await p.at(`${SOUNDS}i-ee`); await p.says('The app is sometimes wrong about some of these words. Trust your ear more.'); await p.shot('mixed-topic'); await p.round('i-ee', 9); assert.match(await p.over(), /Experimental/); assert.ok((await p.tries()).every(t => t.id === 'long-ee')); await p.shot('rough-mixed');
+    await p.first(['fish', 'green'], 'i-ee'); await p.pretend(); await p.at(`${SOUNDS}i-ee`); await p.says('The app is sometimes wrong about some of these words. Trust your ear more.'); await p.shot('mixed-topic'); await p.round('i-ee', 9); assert.match(await p.over(), /Experimental/); const kept = await p.tries(); assert.ok(kept.some(t => t.word === 'green') && kept.every(t => t.id === 'long-ee')); await p.shot('rough-mixed');
   });
   await step('without a recording, the learner can bring a word back', async p => {
     await p.ready(); await p.js("MediaDevices.prototype.getUserMedia = async () => { throw new DOMException('no', 'NotAllowedError'); }"); await p.at('#/practise'); await p.at(`${SOUNDS}h`); await p.tap('Say the words'); await p.says('1 of 10'); await p.tap('Record'); await p.until('the reason', "!!document.querySelector('.session [role=alert], main [role=alert]')", 10e3); await p.shot('refused');
