@@ -1,0 +1,51 @@
+dʒ>ʒ     weak          -0.5    2 | good real n  34 named   9 ok  68 syn n  67 named   1 ok  96 | other real n   0 found   - passed   - syn n   0 found   - passed   - | halves wea-1.0 wea-0.5 held 3/101
+dʒ>tʃ    experimental  -2.5    0 | good real n  34 named   3 ok  76 syn n  67 named   3 ok  94 | other real n  69 found  43 passed   0 syn n 148 found  69 passed   3 | halves wea-2.5 wea-1.5 held 8/101
+ʊ>uː     experimental  -3.0    0 | good real n  49 named   6 ok  61 syn n  45 named   0 ok  60 | other real n  63 found  57 passed  13 syn n  81 found  48 passed   5 | halves exp-3.5 exp-2.5 held 4/94
+uː>ʊ     weak          -0.5    2 | good real n  63 named  11 ok  68 syn n  81 named   4 ok  68 | other real n  49 found  57 passed  16 syn n  45 found  51 passed   7 | halves wea-0.5 wea-1.0 held 10/144
+tʃ>dʒ    experimental  -0.5  1.5 | good real n  69 named   0 ok  84 syn n 148 named   3 ok  84 | other real n  34 found  74 passed  15 syn n  67 found  94 passed   4 | halves exp-0.5 exp-0.5 held 5/217
+>d       experimental  -3.0    0 | good real n 460 named   0 ok  96 syn n 845 named   3 ok  86 | other real n   0 found   - passed   - syn n  19 found  95 passed   0 | halves wea-0.5 rel-3.5 held 74/1305
+d>       reliable        -1  1.5 | good real n  66 named   2 ok  91 syn n 199 named   2 ok  97 | other real n 460 found  98 passed   0 syn n 845 found  88 passed   4 | halves rel-2.0 rel-0.5 held 1/265
+>z       experimental  -0.5    0 | good real n 420 named   0 ok  96 syn n 932 named   4 ok  91 | other real n   0 found   - passed   - syn n  19 found  95 passed   5 | halves wea-0.5 exp-0.5 held 40/1352
+z>       reliable      -1.5  0.5 | good real n  86 named   2 ok  92 syn n  93 named   1 ok  96 | other real n 420 found  99 passed   0 syn n 932 found  93 passed   5 | halves rel-2.0 rel-1.0 held 3/179
+n>ŋ      weak          -0.5    2 | good real n  89 named   1 ok  97 syn n 159 named   0 ok  99 | other real n  36 found  50 passed  33 syn n  69 found  80 passed  14 | halves wea-0.5 wea-0.5 held 1/248
+ŋ>n      weak          -5.0    2 | good real n  36 named   8 ok  25 syn n  69 named   6 ok  68 | other real n  89 found  82 passed   1 syn n 159 found  97 passed   0 | halves wea-5 wea-4.0 held 13/105
+k>ɡ      reliable        -1    2 | good real n  46 named   0 ok  74 syn n 127 named   1 ok  88 | other real n  16 found  81 passed   0 syn n  23 found  83 passed   4 | halves exp-0.5 rel-0.5 held 1/173
+ɡ>k      experimental  -2.0    0 | good real n  16 named   0 ok  88 syn n  23 named   4 ok  83 | other real n  46 found  74 passed   4 syn n 127 found  88 passed   2 | halves exp-3.0 rel-1.5 held 2/39
+>t       reliable      -1.5    0 | good real n 276 named   0 ok  96 syn n 470 named   2 ok  95 | other real n   0 found   - passed   - syn n  31 found  94 passed   3 | halves rel-0.5 rel-2.5 held 16/746
+t>       reliable        -1    0 | good real n 106 named   1 ok  98 syn n 283 named   1 ok  98 | other real n 276 found  98 passed   0 syn n 470 found  96 passed   1 | halves rel-0.5 rel-0.5 held 3/389
+>s       reliable        -1    2 | good real n 230 named   0 ok  95 syn n 546 named   1 ok  97 | other real n   0 found   - passed   - syn n  32 found  75 passed   3 | halves rel-0.5 rel-0.5 held 9/776
+s>       experimental  -0.5    0 | good real n  82 named   2 ok  94 syn n 132 named   5 ok  95 | other real n 230 found  99 passed   0 syn n 546 found  98 passed   2 | halves rel-1.0 exp-0.5 held 9/214
+θ>s      experimental  -5.0    0 | good real n  55 named   2 ok  64 syn n 126 named   2 ok  70 | other real n 259 found  95 passed   0 syn n 372 found  90 passed   0 | halves wea-2.5 exp-3.5 held 17/181
+θ>t      experimental  -3.0    0 | good real n  55 named   7 ok  69 syn n 126 named   2 ok  80 | other real n 217 found  97 passed   0 syn n 438 found  97 passed   1 | halves wea-3.0 exp-3.0 held 7/181
+ɜː>ɔː    reliable        -1    0 | good real n  56 named   2 ok  88 syn n 106 named   0 ok  95 | other real n  58 found  98 passed   2 syn n 176 found  98 passed   1 | halves rel-0.5 rel-2.0 held 2/162
+θ>f      experimental  -3.0    0 | good real n  55 named   7 ok  80 syn n 126 named   3 ok  87 | other real n  82 found  60 passed  12 syn n 161 found  78 passed   7 | halves exp-4.0 wea-1.5 held 18/181
+d>ð      experimental  -0.5    3 | good real n 114 named   0 ok  97 syn n 297 named   0 ok  97 | other real n  44 found  75 passed   9 syn n  61 found  67 passed  11 | halves wea-0.5 rel-0.5 held 1/411
+z>ð      reliable        -1  0.5 | good real n  97 named   1 ok  99 syn n 112 named   2 ok  96 | other real n  44 found  86 passed   2 syn n  61 found  85 passed   3 | halves rel-0.5 rel-0.5 held 3/209
+ɔː>ɜː    reliable        -1  0.5 | good real n  58 named   2 ok  98 syn n 176 named   0 ok  98 | other real n  56 found  79 passed   2 syn n 106 found  85 passed   1 | halves exp-0.5 rel-0.5 held 2/234
+s>θ      experimental  -0.5    2 | good real n 259 named   0 ok 100 syn n 372 named   0 ok  99 | other real n  55 found  67 passed  11 syn n 126 found  75 passed  14 | halves exp-0.5 exp-0.5 held 0/631
+t>θ      experimental  -0.5    3 | good real n 217 named   0 ok  97 syn n 438 named   1 ok  97 | other real n  55 found  69 passed   9 syn n 126 found  89 passed   2 | halves exp-0.5 exp-0.5 held 3/655
+f>θ      experimental  -1.5    1 | good real n  82 named   6 ok  78 syn n 161 named   3 ok  83 | other real n  55 found  67 passed  15 syn n 126 found  80 passed  10 | halves exp-1.5 exp-2.0 held 10/243
+ð>d      experimental  -5.0    0 | good real n  44 named   2 ok  70 syn n  61 named   2 ok  69 | other real n 116 found  84 passed   0 syn n 309 found  88 passed   0 | halves wea-4.0 rel-4.0 held 3/105
+ð>z      reliable      -2.0    0 | good real n  44 named   0 ok  82 syn n  61 named   0 ok  87 | other real n  99 found  97 passed   1 syn n 129 found  95 passed   2 | halves rel-2.0 rel-0.5 held 2/105
+s>z      experimental  -0.5    1 | good real n  82 named   0 ok  95 syn n 132 named   2 ok  95 | other real n  88 found  72 passed  12 syn n 112 found  84 passed   7 | halves exp-0.5 rel-0.5 held 2/214
+z>s      experimental  -1.5    0 | good real n  86 named   6 ok  78 syn n  93 named   8 ok  84 | other real n  82 found  95 passed   1 syn n 132 found  92 passed   2 | halves exp-3.0 rel-2.0 held 9/179
+>h       reliable        -1    0 | good real n  72 named   0 ok  88 syn n 170 named   0 ok  88 | other real n   5 found  80 passed   0 syn n  63 found  75 passed   5 | halves rel-0.5 rel-0.5 held 0/242
+>ɪ z     experimental  -0.5    0 | good real n 260 named   0 ok  99 syn n 339 named   2 ok  97 | other real n   0 found   - passed   - syn n  13 found 100 passed   0 | halves wea-0.5 rel-0.5 held 6/599
+ɪ z>     experimental  -0.5    0 | good real n   2 named   0 ok 100 syn n  19 named   0 ok 100 | other real n 260 found 100 passed   0 syn n 339 found  98 passed   2 | halves rel-0.5 rel-0.5 held 0/21
+h>       reliable      -1.0    0 | good real n  55 named   2 ok  93 syn n 133 named   1 ok  93 | other real n   2 found 100 passed   0 syn n  68 found  85 passed   0 | halves rel-1.5 rel-1.0 held 1/188
+ɔː>əʊ    weak          -0.5    2 | good real n  58 named   5 ok  52 syn n 176 named   3 ok  61 | other real n  74 found  47 passed  19 syn n 173 found  65 passed   9 | halves wea-0.5 wea-0.5 held 8/234
+əʊ>ɔː    experimental  -0.5  0.5 | good real n  74 named   7 ok  82 syn n 173 named   3 ok  87 | other real n  58 found  69 passed  10 syn n 176 found  77 passed   7 | halves exp-0.5 exp-0.5 held 11/247
+æ>ʌ      weak          -0.5    2 | good real n  84 named   6 ok  68 syn n 197 named   1 ok  73 | other real n  82 found  20 passed  33 syn n 134 found  47 passed  19 | halves wea-0.5 wea-0.5 held 6/281
+ʌ>æ      weak          -0.5    1 | good real n  82 named   1 ok  98 syn n 134 named   0 ok  99 | other real n  84 found  18 passed  71 syn n 197 found  39 passed  51 | halves wea-0.5 wea-0.5 held 1/216
+æ>e      experimental  -1.0    0 | good real n  84 named   6 ok  89 syn n 197 named   2 ok  93 | other real n 101 found  72 passed  15 syn n 179 found  92 passed   4 | halves exp-1.0 exp-1.0 held 8/281
+e>æ      experimental  -3.0    0 | good real n 101 named   8 ok  85 syn n 179 named   1 ok  96 | other real n  84 found  52 passed  11 syn n 197 found  45 passed   7 | halves exp-0.5 wea-2.5 held 16/280
+d>t      experimental  -1.0    0 | good real n  66 named   6 ok  91 syn n 199 named   2 ok  98 | other real n 106 found  91 passed   1 syn n 283 found  84 passed   8 | halves wea-2.0 rel-1.0 held 7/265
+t>d      experimental  -2.0    2 | good real n 106 named   1 ok  86 syn n 283 named   2 ok  73 | other real n  68 found  79 passed   4 syn n 219 found  98 passed   0 | halves exp-0.5 rel-2.5 held 17/389
+>ɪ d     experimental  -0.5    0 | good real n 174 named   0 ok  99 syn n 502 named   1 ok  98 | other real n   0 found   - passed   - syn n  18 found 100 passed   0 | halves wea-0.5 rel-0.5 held 6/676
+ɪ d>     experimental  -0.5    0 | good real n   2 named   0 ok 100 syn n  20 named   0 ok 100 | other real n 174 found  99 passed   0 syn n 502 found  99 passed   1 | halves rel-0.5 rel-0.5 held 0/22
+iː>ɪ     experimental  -1.0    1 | good real n  78 named   6 ok  85 syn n 158 named   2 ok  91 | other real n 116 found  66 passed  15 syn n 278 found  86 passed   2 | halves exp-1.0 exp-0.5 held 10/236
+ɪ>iː     experimental  -2.0    0 | good real n 116 named   8 ok  78 syn n 278 named   1 ok  92 | other real n  78 found  71 passed  10 syn n 158 found  78 passed   3 | halves exp-2.0 exp-2.0 held 11/394
+v>f      weak          -0.5    2 | good real n  13 named   8 ok  62 syn n   8 named   0 ok 100 | other real n   0 found   - passed   - syn n   0 found   - passed   - | halves wea-5 wea-0.5 held 0/21
+ʃ>tʃ     experimental  -0.5    0 | good real n  60 named   0 ok  97 syn n  85 named   0 ok  95 | other real n  69 found  72 passed  13 syn n 148 found  86 passed  11 | halves exp-0.5 rel-0.5 held 0/145
+tʃ>ʃ     experimental  -3.0    0 | good real n  69 named   3 ok  59 syn n 148 named   6 ok  76 | other real n  60 found  97 passed   0 syn n  85 found  79 passed   1 | halves exp-4.5 rel-3.0 held 10/217
+b>p      weak          -0.5    2 | good real n  13 named   0 ok 100 syn n   2 named   0 ok 100 | other real n   0 found   - passed   - syn n   0 found   - passed   - | halves wea-0.5 wea-0.5 held 0/15

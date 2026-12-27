@@ -1,0 +1,2 @@
+const R='/home/user/speakeasy-single/'; const { askedOf }=await import(R+'src/app/check/asked.ts') as any, { general }=await import(R+'src/app/general/content.ts') as any;
+for(const id of ['a-u','a-e','oh-aw','th-s','th-voiced','u-oo']) { const t=general.sounds.find((t:any)=>t.id===id); console.log(id, t.again.map((w:string)=>w+':'+askedOf(w).level+(askedOf(w).slips.length>1?'*':'')+':'+(askedOf(w).slips[0].sound?.id)).filter((x:string)=>/reliable/.test(x)).join(' ')); }

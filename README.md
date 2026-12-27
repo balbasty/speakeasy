@@ -17,6 +17,8 @@ The app's own rules, drawn from this, are in `docs/PRONUNCIATION.md` and `src/so
 | Are the app's own clips clear? | Raw results of listening to each clip with the models | `clips/` |
 | Can a spoken reply be matched to the expected one? | Raw results, clean and noisy, tiny and base | `reply-matching/` |
 | Can the app name the word it understood ("Check it")? | Yes for one known mistake: reliable sounds said right 94 in 100 (0 wrong, 6 not sure), mistakes named 81 in 100. Synthetic voices only | `word-heard/SUMMARY.md` |
+| And for a word said alone? | Reliable for 54 of 283 words, experimental for 144, weak for 85. Right words understood: 89, 88 and 70 in 100; mistakes named: 84, 83 and 63. Limits set on the same data, mostly 7 synthetic voices | `word-heard/single/SUMMARY.md` |
+| Could words inside whole sentences be checked? | For chosen words in prepared sentences, perhaps: 11 of 104 mistakes missed. Not measured on the app's own sentences | `pronunciation/`, summary in `word-heard/single/` |
 | And out of a longer list of about 1,500 words? | No: another word came first for 13 in 100 clear good words | `word-heard/SUMMARY.md` |
 | How long does one word take, and how much memory? | About 5 s for the first and 2.4 s later in Chromium on 4 shared cores. No phone measured | `word-heard/probe-*.txt` |
 | Which small language model answers best as an examiner? | Raw answers, blind sheets, keys and marks | `chat-models/` |

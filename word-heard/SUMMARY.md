@@ -19,7 +19,7 @@ By sound and by mistake: `table.txt`. Other numbers than 1: `halves.txt`.
 
 On a quarter of the readings, some other word fitted better than both the word and its mistake for 13 in 100 clear good words, and for 22 in 100 with echo or noise. The comparison with one known mistake named another word for about 2 in 100 of these. So the list would mostly add wrong names.
 
-## Words alone: not used
+## Words alone: used later, see `single/SUMMARY.md`
 
 `words-alone.txt` (from the older `syn2.jsonl`, 20 voices). Some pairs are good (ship and sheep, sit and seat, three and tree), many are weak (cup and cap, hat and hut, think and sink). Real British recordings of single words are often misread. "Check it" stays with "Say … again."
 

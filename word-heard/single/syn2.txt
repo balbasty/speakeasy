@@ -1,0 +1,116 @@
+bad       vs bed       expe good n20 named 0 ok 16 | mistakes n20 found 16 passed 2
+bed       vs bad       expe good n20 named 2 ok 17 | mistakes n20 found 12 passed 3
+bag       vs back      expe good n20 named 2 ok 12 | mistakes n20 found 14 passed 2
+back      vs bag       reli good n20 named 0 ok 14 | mistakes n20 found 11 passed 2
+bit       vs beat      expe good n20 named 0 ok 18 | mistakes n20 found 11 passed 1
+beat      vs bit       expe good n20 named 1 ok 15 | mistakes n20 found 18 passed 0
+boat      vs bought    expe good n20 named 4 ok 12 | mistakes n20 found 20 passed 0 <<<
+bought    vs boat      weak good n20 named 0 ok 14 | mistakes n20 found 12 passed 1
+book      vs books     reli good n20 named 0 ok 15 | mistakes n20 found 19 passed 0
+books     vs book      expe good n20 named 0 ok 19 | mistakes n20 found 17 passed 0
+breathe   vs breeze    reli good n20 named 1 ok 18 | mistakes n20 found 19 passed 1
+breeze    vs breathe   reli good n20 named 1 ok 19 | mistakes n20 found 18 passed 1
+cat       vs cut       weak good n20 named 0 ok 15 | mistakes n20 found 13 passed 0
+cut       vs cat       weak good n20 named 3 ok 10 | mistakes n20 found 17 passed 0 <<<
+catch     vs cash      expe good n20 named 1 ok 18 | mistakes n20 found 17 passed 0
+cash      vs catch     expe good n20 named 0 ok 18 | mistakes n20 found 15 passed 2
+cheap     vs sheep     expe good n20 named 1 ok 12 | mistakes n20 found 18 passed 0
+sheep     vs cheap     expe good n20 named 0 ok 19 | mistakes n20 found 12 passed 5
+chip      vs cheap     expe good n20 named 1 ok 16 | mistakes n20 found 13 passed 2
+cheap     vs chip      expe good n20 named 0 ok 14 | mistakes n20 found 16 passed 1
+chip      vs ship      expe good n20 named 2 ok 12 | mistakes n20 found 12 passed 0
+ship      vs chip      expe good n20 named 0 ok 15 | mistakes n20 found 10 passed 5
+coat      vs caught    expe good n20 named 6 ok 10 | mistakes n20 found 18 passed 0 <<<
+caught    vs coat      weak good n20 named 0 ok 15 | mistakes n20 found 10 passed 3
+cup       vs cap       weak good n20 named 5 ok 8 | mistakes n20 found 13 passed 1 <<<
+cap       vs cup       weak good n20 named 1 ok 13 | mistakes n20 found 8 passed 1
+eyes      vs ice       expe good n20 named 3 ok 13 | mistakes n20 found 17 passed 1 <<<
+ice       vs eyes      expe good n20 named 1 ok 17 | mistakes n20 found 12 passed 3
+fill      vs feel      expe good n20 named 0 ok 16 | mistakes n20 found 10 passed 3
+feel      vs fill      expe good n20 named 2 ok 16 | mistakes n20 found 15 passed 0
+fit       vs feet      expe good n20 named 0 ok 18 | mistakes n20 found 15 passed 0
+feet      vs fit       expe good n20 named 0 ok 15 | mistakes n20 found 16 passed 0
+full      vs fool      expe good n20 named 0 ok 9 | mistakes n20 found 5 passed 2 <<<
+fool      vs full      weak good n20 named 0 ok 7 | mistakes n20 found 7 passed 3 <<<
+fun       vs fan       weak good n20 named 2 ok 15 | mistakes n20 found 11 passed 3
+fan       vs fun       weak good n20 named 5 ok 5 | mistakes n20 found 15 passed 0 <<<
+had       vs head      expe good n20 named 1 ok 19 | mistakes n20 found 14 passed 3
+head      vs had       expe good n20 named 1 ok 15 | mistakes n20 found 14 passed 1
+hair      vs air       reli good n20 named 0 ok 14 | mistakes n20 found 8 passed 1
+air       vs hair      reli good n20 named 1 ok 8 | mistakes n20 found 14 passed 0
+hat       vs hut       weak good n20 named 3 ok 6 | mistakes n20 found 13 passed 0 <<<
+hut       vs hat       weak good n20 named 5 ok 10 | mistakes n20 found 11 passed 1 <<<
+hear      vs ear       reli good n20 named 1 ok 14 | mistakes n20 found 13 passed 0
+ear       vs hear      reli good n20 named 0 ok 13 | mistakes n20 found 13 passed 1
+heart     vs art       reli good n20 named 0 ok 20 | mistakes n20 found 19 passed 0
+art       vs heart     reli good n20 named 0 ok 20 | mistakes n20 found 20 passed 0
+heat      vs eat       reli good n20 named 0 ok 18 | mistakes n20 found 15 passed 3
+eat       vs heat      reli good n20 named 1 ok 16 | mistakes n20 found 16 passed 1
+high      vs eye       reli good n20 named 0 ok 18 | mistakes n20 found 9 passed 0
+eye       vs high      reli good n20 named 0 ok 9 | mistakes n20 found 17 passed 0
+hill      vs ill       reli good n20 named 0 ok 15 | mistakes n20 found 15 passed 1
+ill       vs hill      reli good n20 named 0 ok 15 | mistakes n20 found 13 passed 2
+hold      vs old       reli good n20 named 0 ok 19 | mistakes n20 found 19 passed 1
+old       vs hold      reli good n20 named 0 ok 19 | mistakes n20 found 19 passed 0
+look      vs Luke      expe good n20 named 0 ok 16 | mistakes n20 found 7 passed 3 <<<
+Luke      vs look      weak good n20 named 0 ok 14 | mistakes n20 found 14 passed 1
+man       vs men       expe good n20 named 0 ok 19 | mistakes n20 found 12 passed 7 <<<
+men       vs man       expe good n20 named 3 ok 13 | mistakes n20 found 11 passed 1 <<<
+mouth     vs mouse     expe good n20 named 0 ok 14 | mistakes n20 found 13 passed 0
+mouse     vs mouth     expe good n20 named 0 ok 18 | mistakes n20 found 14 passed 3
+much      vs match     weak good n20 named 5 ok 12 | mistakes n20 found 12 passed 2 <<<
+match     vs much      weak good n20 named 4 ok 6 | mistakes n20 found 13 passed 0 <<<
+need      vs needed    expe good n20 named 0 ok 20 | mistakes n20 found 19 passed 1
+needed    vs need      expe good n20 named 1 ok 19 | mistakes n20 found 20 passed 0
+path      vs pass      expe good n20 named 3 ok 12 | mistakes n20 found 18 passed 0 <<<
+pass      vs path      expe good n20 named 0 ok 18 | mistakes n20 found 11 passed 3
+play      vs played    expe good n20 named 0 ok 17 | mistakes n20 found 19 passed 0
+played    vs play      reli good n20 named 0 ok 19 | mistakes n20 found 17 passed 0
+plays     vs place     expe good n20 named 5 ok 15 | mistakes n20 found 19 passed 1 <<<
+place     vs plays     expe good n20 named 1 ok 19 | mistakes n20 found 15 passed 5
+pull      vs pool      expe good n20 named 1 ok 10 | mistakes n20 found 5 passed 0 <<<
+pool      vs pull      weak good n20 named 0 ok 8 | mistakes n20 found 8 passed 1
+rich      vs reach     expe good n20 named 1 ok 17 | mistakes n20 found 9 passed 0
+reach     vs rich      expe good n20 named 0 ok 17 | mistakes n20 found 17 passed 1
+ship      vs sheep     expe good n20 named 0 ok 16 | mistakes n20 found 16 passed 0
+sheep     vs ship      expe good n20 named 0 ok 19 | mistakes n20 found 12 passed 0
+sing      vs sin       weak good n20 named 5 ok 10 | mistakes n20 found 16 passed 0 <<<
+sin       vs sing      weak good n20 named 0 ok 18 | mistakes n20 found 13 passed 6 <<<
+sit       vs seat      expe good n20 named 0 ok 18 | mistakes n20 found 15 passed 0
+seat      vs sit       expe good n20 named 0 ok 19 | mistakes n20 found 16 passed 0
+slip      vs sleep     expe good n20 named 0 ok 18 | mistakes n20 found 19 passed 0
+sleep     vs slip      expe good n20 named 0 ok 19 | mistakes n20 found 17 passed 0
+start     vs started   expe good n20 named 0 ok 20 | mistakes n20 found 19 passed 0
+started   vs start     expe good n20 named 0 ok 20 | mistakes n20 found 20 passed 0
+stay      vs stayed    expe good n20 named 0 ok 19 | mistakes n20 found 19 passed 1
+stayed    vs stay      reli good n20 named 1 ok 19 | mistakes n20 found 19 passed 0
+thank     vs sank      expe good n20 named 5 ok 12 | mistakes n20 found 19 passed 0 <<<
+sank      vs thank     expe good n20 named 0 ok 19 | mistakes n20 found 12 passed 5
+there     vs dare      expe good n20 named 1 ok 7 | mistakes n20 found 8 passed 2
+dare      vs there     expe good n20 named 1 ok 14 | mistakes n20 found 7 passed 5 <<<
+they      vs day       expe good n20 named 0 ok 12 | mistakes n20 found 9 passed 1
+day       vs they      expe good n20 named 1 ok 14 | mistakes n20 found 12 passed 1
+thick     vs sick      expe good n20 named 4 ok 11 | mistakes n20 found 17 passed 0 <<<
+sick      vs thick     expe good n20 named 0 ok 19 | mistakes n20 found 10 passed 8 <<<
+thin      vs thing     weak good n20 named 0 ok 18 | mistakes n20 found 10 passed 4
+thing     vs thin      weak good n20 named 1 ok 4 | mistakes n20 found 16 passed 0
+think     vs sink      expe good n20 named 3 ok 13 | mistakes n20 found 18 passed 1 <<<
+sink      vs think     expe good n20 named 1 ok 18 | mistakes n20 found 13 passed 4
+three     vs free      expe good n20 named 9 ok 11 | mistakes n20 found 20 passed 0 <<<
+free      vs three     expe good n20 named 0 ok 20 | mistakes n20 found 11 passed 9 <<<
+three     vs tree      expe good n20 named 0 ok 19 | mistakes n20 found 19 passed 0
+tree      vs three     expe good n20 named 0 ok 19 | mistakes n20 found 19 passed 0
+walk      vs work      reli good n20 named 0 ok 19 | mistakes n20 found 18 passed 1
+work      vs walk      reli good n20 named 0 ok 19 | mistakes n20 found 19 passed 1
+want      vs wanted    expe good n20 named 0 ok 19 | mistakes n20 found 20 passed 0
+wanted    vs want      expe good n20 named 0 ok 20 | mistakes n20 found 19 passed 1
+watch     vs wash      expe good n20 named 0 ok 18 | mistakes n20 found 18 passed 0
+wash      vs watch     expe good n20 named 0 ok 19 | mistakes n20 found 18 passed 0
+will      vs wheel     expe good n20 named 0 ok 20 | mistakes n20 found 7 passed 3 <<<
+wheel     vs will      expe good n20 named 1 ok 14 | mistakes n20 found 17 passed 0
+wing      vs win       weak good n20 named 4 ok 4 | mistakes n20 found 19 passed 0 <<<
+win       vs wing      weak good n20 named 0 ok 20 | mistakes n20 found 10 passed 6 <<<
+work      vs worked    reli good n20 named 0 ok 19 | mistakes n20 found 18 passed 1
+worked    vs work      reli good n20 named 1 ok 19 | mistakes n20 found 18 passed 1
+worth     vs worse     expe good n20 named 2 ok 13 | mistakes n20 found 14 passed 0
+worse     vs worth     expe good n20 named 0 ok 19 | mistakes n20 found 13 passed 5
