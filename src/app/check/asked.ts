@@ -10,7 +10,7 @@ import { isAgain } from '../general/types.ts';
 
 /** One thing that may go wrong. `strong`: at this margin or below, it is named. `sound`: as measured in the phrase; `swap`: one sound for another. `topic`: where to practise it. */
 export interface Slip { ways: ReadonlySet<string>; strong: number; level: Level; sound?: Sound; swap?: Swap; topic: string }
-/** `sure`: above this margin, the word itself was understood. `level`: how far that can be trusted. `slips`: the first one is what the word is practised for. */
+/** `sure`: above this margin, the word itself was understood. `level`: how far that can be trusted, never more than any topic with the word allows. `slips`: the first one is what the word is practised for. */
 export interface Asked { sounds: Spoken; sure: number; level: Level; slips: Slip[] }
 
 /** So much better must the right word fit in the phrase than a mistake. Of the mistakes made on purpose, about 1 in 100 still gets past this for the reliable sounds, and 1 in 5 for the experimental ones. See docs/PRONUNCIATION.md. */
@@ -35,10 +35,11 @@ function together(parts: { right: string[]; wrong: string[]; neither: string[]; 
 function make(word: string): Asked {
   const { sounds } = general.words[word]!, swaps = swapsOf(general, word), known = isAgain(general, word) ? knownIn(word) : undefined;
   if (known) {
-    const main = phraseWays(known, word), poor = known.strong === null || known.listen.includes(word), more = swaps.filter(s => !ALONE_ONLY.includes(s.swap) && !coversIn(known, word, s));
-    const all = together([{ ...main, slip: { strong: poor ? FARTHEST : known.strong!, level: poor ? 'weak' : known.experimental ? 'experimental' : 'reliable', sound: known, topic: general.sounds.find(t => t.again?.includes(word))!.id } },
+    const main = phraseWays(known, word), poor = known.strong === null || known.listen.includes(word), home = general.sounds.find(t => t.again?.includes(word))!.id, others = swaps.filter(s => !coversIn(known, word, s)), more = others.filter(s => !ALONE_ONLY.includes(s.swap));
+    const all = together([{ ...main, slip: { strong: poor ? FARTHEST : known.strong!, level: poor ? 'weak' : known.experimental ? 'experimental' : 'reliable', sound: known, topic: home } },
       ...more.map(s => { const { right, wrong, neither } = apartIn(sounds, s); return { right: inPhraseToo(right), wrong: inPhraseToo(wrong), neither: inPhraseToo(neither), slip: { strong: Math.min(FAR, LIMITS[s.swap]!.strong), level: 'weak' as const, swap: s, topic: s.topic } }; })]);
-    return { ...all, sure: LOWER[known.id] ?? SURE, level: all.slips[0]!.level };
+    // “Uncle” is practised for its start without an h, and in another topic for its vowel. There the check is weak, or does not look at all: so nothing better is said of the whole word.
+    return { ...all, sure: LOWER[known.id] ?? SURE, level: others.some(s => s.topic !== home) ? 'weak' : all.slips[0]!.level };
   }
   const all = together(swaps.map(s => ({ ...apartIn(sounds, s), slip: { strong: LIMITS[s.swap]!.strong, level: worst([LIMITS[s.swap]!.level, WORSE[word] ?? 'reliable']), swap: s, topic: s.topic } })));
   return { ...all, sure: Math.max(...swaps.map(s => LIMITS[s.swap]!.sure)), level: worst(all.slips.map(s => s.level)) };

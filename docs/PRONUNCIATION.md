@@ -83,6 +83,8 @@ With 20 synthetic voices (58 pairs, one comparison each), good words were named 
   mistake with words alone, and for v and b at the end none at all.
 - **A second comparison in the phrase**, for words such as "uncle" that belong to two topics, is always weak and needs −3. It was left out where it made good words "not sure": "called", "always", "birthday" and "evening" are
   checked for one sound only.
+- **A word of the phrase that is in two topics** is weak as a whole if its second sound is: always, birthday, called, evening, help, ice, joke, love, road, street, this, uncle and weather. A mistake with its
+  main sound keeps the level of that sound, and so do the numbers saved about it.
 - **Not known:** learners, sounds halfway between two words, noise and real microphones, for words said alone.
 
 ## Louder recordings

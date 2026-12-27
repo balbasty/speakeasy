@@ -262,7 +262,7 @@ only until the learner says no. Switching it on downloads the model (332 MB) fro
 - **Every word can be checked**, alone or in "Say … again.", in topics, mixes and Review. A round has the same words as without the check. Nothing is left out because the model is weak: the app says so instead.
 - **What a word is compared with** (`src/app/check/asked.ts`): its close words in every topic, and the usual mistakes of its topic, all at once. "Cheap" is compared with "chip", "sheep" and "jeep". The best one is named.
 - **Three levels:** reliable; experimental ("The app sometimes gets this sound wrong."); and weak, also with the label "Experimental" ("The app is often wrong about this word."). A mistake has the level of its own
-  comparison, everything else that of the word, which is its weakest. Only what is reliable changes what comes back by itself.
+  comparison, everything else that of the word, which is its weakest over all the topics that have it: "uncle" is reliable for h, but weak because of its vowel. Only what is reliable changes what comes back by itself.
 - **"Check it"** comes after a recording, right under the word, as often as the learner likes. If the model is not on the device, the same button offers the download.
 - **The worker** (`src/app/check/session.ts`) starts at the first "Check it". It stays for the next words and for another round, and ends at once when the learner leaves the round or hides the page. Starting it
   for every word took several times as long, and some browsers give the memory of an ended worker back late. One check runs at a time, over all tabs, because of the memory.
