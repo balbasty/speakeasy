@@ -4,6 +4,7 @@ import type { Area, Exam, Model, Task } from '../lib/types.ts';
 /** In words, the functions that the guides list: see SYLLABUS. */
 export const DOES: Record<string, string> = {
   advice: 'giving advice', suggest: 'making suggestions', past: 'describing past habits', possible: 'saying what is possible or uncertain', elicit: 'asking for information and opinions', agree: 'agreeing and disagreeing',
+  keep: 'keeping the talk going', expand: 'explaining your ideas', pros: 'talking about advantages and disadvantages', speculate: 'imagining what could happen', common: 'finding what you have in common',
   future: 'talking about the future', prefer: 'saying what you prefer', recent: 'saying what you have done', reason: 'giving reasons', duration: 'saying how long things last', quantity: 'saying how much and how many',
 };
 /** The examples that a review shows after the checklist, one kind for each part. */

@@ -4,7 +4,7 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { NO_QUESTION, YOURS as ASKED, ledNotes } from '../lib/lead.ts';
 import { nextFor, spokenIn, type Mock } from '../lib/mock.ts';
-import { PHASE } from '../lib/phases.ts';
+import { nameOf } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
@@ -28,7 +28,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   /** What the rules of this exam ask for in a part, beside what was done. */
   const rules = (i: number): string[] => (!isLed(exam) || !m.runs[i]!.finished ? [] : parts[i - 1]!.phase === 'topic' ? (m.lead ? ledNotes(exam.topic!, m.lead) : []) : m.runs[i]!.turns.some(t => t.who === 'examiner' && t.about === ASKED) ? [] : [NO_QUESTION]);
   const counted = (i: number) => (!m.runs[i]!.finished ? 'You ended here, so this part is not counted.' : saved[i] ? '' : 'This was too short to count.');
-  const waiting = parts.findIndex((_, i) => reached(i + 1) && spoke(i + 1) && !look(i + 1).done) + 1, first = (i: number) => PHASE[parts[i - 1]!.phase].name;
+  const waiting = parts.findIndex((_, i) => reached(i + 1) && spoke(i + 1) && !look(i + 1).done) + 1, first = (i: number) => nameOf(exam, parts[i - 1]!.phase);
 
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your recordings are only on this page. If you leave it, they are deleted.</LeaveQuestion>;
   if (at) {
@@ -40,7 +40,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
       onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(exam, saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
       onBack={() => setAt(0)} onNext={waiting && waiting !== at ? { name: first(waiting), go: () => setAt(waiting) } : null} />{question}</>;
   }
-  const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? PHASE[parts[i - 1]!.phase].name : 'the greeting');
+  const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? nameOf(exam, parts[i - 1]!.phase) : 'the greeting');
   const notes = [
     ...m.stops.map(s => `The exam was interrupted during ${where(s.at)}, because ${WHY[s.why]}.`),
     ...(words ? ['You chose to see the examiner’s words. In the real exam you only listen.'] : []), ...(lost ? ['A sound was missing, so you read some of the examiner’s words.'] : []),
@@ -51,7 +51,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
     <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
       <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : 'You did the whole exam. Take your time to look back.'} art={<Spot part="mock" />}>{YOURS}</Title>
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
-        <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {PHASE[p.phase].name}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
+        <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {nameOf(exam, p.phase)}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
           <small>{reached(i + 1) && <>{counted(i + 1)} {look(i + 1).done && <><Icon name="tick" size={18} /> Looked at</>}</>}</small></span>{reached(i + 1) && <Icon name="next" />}</button></li>)}</ul>
         {spoke(0) && <details><summary>The greeting</summary><Turns turns={m.runs[0]!.turns} /></details>}</section>
       {notes.length > 0 && <section class="card"><h2>About this exam</h2><ul class="bullets">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
@@ -72,9 +72,9 @@ function PartReview({ exam, phase, sub, turns, recorded, model, look, next, onTi
   const { checklist, phrases } = helpOf(exam, phase), open = !!look.done, before = useRef(open), compare = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (open && !before.current) { compare.current?.scrollIntoView({ block: 'start' }); compare.current?.focus({ preventScroll: true }); } before.current = open; }, [open]);
   return (
-    <Session title={PHASE[phase].name} back={YOURS} onLeave={onBack} scrollKey={phase} actions={open ? <>{onNext && <button type="button" class="btn main" onClick={onNext.go}><span class="short">Look at {onNext.name}</span></button>}<BackButton to="your exam" main={!onNext} onClick={onBack} /></>
+    <Session title={nameOf(exam, phase)} back={YOURS} onLeave={onBack} scrollKey={phase} actions={open ? <>{onNext && <button type="button" class="btn main" onClick={onNext.go}><span class="short">Look at {onNext.name}</span></button>}<BackButton to="your exam" main={!onNext} onClick={onBack} /></>
       : <><button type="button" class="btn main" onClick={() => onDone(true)}>Save and see a model answer</button><button type="button" class="btn quiet" onClick={() => onDone(false)}>Skip the checklist</button></>}>
-      <Title sub={sub} art={<Spot part={phase} />}>{PHASE[phase].name}</Title>
+      <Title sub={sub} art={<Spot part={phase} />}>{nameOf(exam, phase)}</Title>
       <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>{turns}</section>
       <section class="card"><h2>2. Check yourself</h2><p>Tick what you did. Be honest: only you see this.</p><Checks list={checklist} ticks={look.ticks} disabled={open} onChange={onTicks} /></section>
       {open && <><section class="card"><h2 ref={compare} tabIndex={-1}>3. Compare</h2><p>There are many other good answers.</p>{model}</section>

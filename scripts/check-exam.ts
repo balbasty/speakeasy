@@ -1,18 +1,19 @@
 import { PICTURES } from '../src/app/ui/pictures.ts';
-import { SYLLABUS, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
+import { SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
- * `led`: the examiner leads the topic and names the subjects, so there are lines for that.
+ * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
  */
 export const RULES: Record<ExamId, Rules> = {
-  'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, from: 'www.trinitycollege.com' },
-  'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, from: 'www.trinitycollege.com' },
-  'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, from: 'selt.languagecert.org' },
+  'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
+  'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, asked: false, from: 'www.trinitycollege.com' },
+  'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
+  'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
 
 /** Checks the content of one exam against the format in docs/PLAN.md. Returns every problem found, or none. */
@@ -27,9 +28,10 @@ export function checkExam(data: unknown): string[] {
     for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
     return x as Obj;
   };
+  const paragraphs = /^(?:topic\.model\.text|report\.recordings\[\d+\]\.text\.text|(?:reading|texts)\.papers\[\d+\]\.texts\[\d+\]\.text|(?:sources|writing)\.tasks\[\d+\]\.model)$/; // the only long texts
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
-    const line = p === 'topic.model.text' ? x.replace(/\n\n(?=\S)/g, ' ') : x; // only the long example has paragraphs
+    const line = paragraphs.test(p) ? x.replace(/\n\n?(?=\S)/g, ' ') : x;
     if (line !== line.trim() || /[\u0000-\u001f\u007f<>]| {2}/.test(line)) bad(p, 'has stray spaces, line breaks or symbols');
     return x;
   };
@@ -50,7 +52,7 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...rules.phases]);
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.phases.some(isPaper) ? ['paper'] : []), ...rules.phases]);
   if (e.id !== exam) bad('id', `must be one of ${Object.keys(RULES).map(x => `“${x}”`).join(', ')}`);
   if (e.level !== rules.level) bad('level', `must be “${rules.level}”`);
   text(e.name, 'name');
@@ -59,15 +61,19 @@ export function checkExam(data: unknown): string[] {
   list(e.closing, 'closing', 1, MANY, line);
 
   if (rules.phases.includes('topic')) {
-    const t = obj(e.topic, 'topic', ['ideas', ...led('least', 'advice', 'openers'), 'interruptions', ...led('invite', 'answers'), 'model', 'phrases', 'checklist']);
+    const t = obj(e.topic, 'topic', ['ideas', ...led('least', 'advice', 'openers'), 'interruptions', ...led('invite'), ...(rules.led || rules.asked ? ['answers'] : []), ...(rules.asked ? ['advice', 'steps', 'example', 'ask'] : []), 'model', 'phrases', 'checklist']);
     unique(list(t.ideas, 'topic.ideas', 1, MANY, (x, p) => { const o = obj(x, p, ['title', 'points']); texts(o.points, `${p}.points`, ...rules.points); return text(o.title, `${p}.title`); }), 'topic.ideas');
     const asked = list(t.interruptions, 'topic.interruptions', 2, MANY, (x, p) => { line(x, p); return (x as Obj | null)?.id; });
     if (rules.led) {
       if (!(Number.isInteger(t.least) && (t.least as number) > 0 && (t.least as number) <= rules.points[1])) bad('topic.least', 'must be a number of points');
       if (!asked.includes(t.invite)) bad('topic.invite', 'is not a line of topic.interruptions');
-      texts(t.advice, 'topic.advice', 1, 10);
       list(t.openers, 'topic.openers', rules.points[1], rules.points[1], line);
-      unique(list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }), 'topic.answers');
+    }
+    if (rules.led || rules.asked) { texts(t.advice, 'topic.advice', 1, 10); list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }); }
+    if (rules.asked) {
+      list(t.steps, 'topic.steps', 2, 10, (x, p) => { const o = obj(x, p, ['title', 'text']); text(o.title, `${p}.title`); text(o.text, `${p}.text`); });
+      if (t.example !== undefined) { const o = obj(t.example, 'topic.example', ['title', 'good', 'bad', 'why']); for (const f of ['title', 'bad', 'why']) text(o[f], `topic.example.${f}`); texts(o.good, 'topic.example.good', 3, 8); }
+      texts(t.ask, 'topic.ask', 3, 10);
     }
     if (t.model !== undefined) { const m = obj(t.model, 'topic.model', ['title', 'text', 'notes']); text(m.title, 'topic.model.title'); model(m, 'topic.model'); }
     phrases(t.phrases, 'topic.phrases');
@@ -82,7 +88,7 @@ export function checkExam(data: unknown): string[] {
       const prompt = line(o.prompt, `${p}.prompt`), sentences = prompt.split(/[.!?…]+["”’)]*(?:\s+|$)/).filter(Boolean).length;
       if (prompt && (sentences < 2 || sentences > 3)) bad(`${p}.prompt`, `has ${sentences} sentences, but needs 2 or 3`);
       if (prompt.includes('?')) bad(`${p}.prompt`, 'must describe a situation, not ask a question');
-      unique(list(o.replies, `${p}.replies`, 5, 6, (y, q) => { const r = obj(y, q, ['about', 'line']); line(r.line, `${q}.line`); return text(r.about, `${q}.about`); }), `${p}.replies`);
+      unique(list(o.replies, `${p}.replies`, 5, rules.asked ? 8 : 6, (y, q) => { const r = obj(y, q, ['about', 'line']); line(r.line, `${q}.line`); return text(r.about, `${q}.about`); }), `${p}.replies`);
       list(o.other, `${p}.other`, 2, 3, line);
       texts(o.questions, `${p}.questions`, 6, 8);
       list(o.model, `${p}.model`, 8, 12, (y, q) => { const m = obj(y, q, ['who', 'text']); if (m.who !== 'you' && m.who !== 'examiner') bad(`${q}.who`, 'must be “you” or “examiner”'); text(m.text, `${q}.text`); });
@@ -170,17 +176,80 @@ export function checkExam(data: unknown): string[] {
     for (const h of hearings) if (!after.has(h)) bad('talk.topics', `none comes after “${String(h)}”`); // the exam would have no subject for it
   });
 
+  part('report', ['first', 'ask', 'tell', 'recordings'], o => {
+    some(o, 'report', ['first', 'ask', 'tell']);
+    list(o.recordings, 'report.recordings', 1, MANY, (x, p) => {
+      const k = obj(x, p, ['id', 'title', 'subject', 'speaker', 'text', 'gist', 'again', 'points', 'model']);
+      id(k.id, `${p}.id`, exercises); for (const f of ['title', 'subject', 'speaker', 'gist', 'model']) text(k[f], `${p}.${f}`); line(k.again, `${p}.again`); const whole = line(k.text, `${p}.text`);
+      list(k.points, `${p}.points`, 1, 5, (y, q) => { const g = obj(y, q, ['heading', 'items']); text(g.heading, `${q}.heading`); list(g.items, `${q}.items`, 1, 10, (z, r) => { const n = obj(z, r, ['point', 'proof']); text(n.point, `${r}.point`); if (!whole.includes(text(n.proof, `${r}.proof`))) bad(`${r}.proof`, 'is not in the text'); }); });
+    });
+  });
+
+  // Reading: each question has only one right answer, and the words of the text that show it.
+  const several = new Map<unknown, Map<string, string>>(); // the texts of each paper with several, by letter
+  for (const [name, count, first] of [['reading', 1, 1], ['texts', 4, 16]] as const) if (rules.phases.includes(name)) list(obj(e[name], name, ['papers']).papers, `${name}.papers`, 1, MANY, (x, p) => {
+    const k = obj(x, p, ['id', 'title', 'subject', 'texts', 'questions']), many = count > 1, whole = new Map<string, string>(), numbers: unknown[] = [];
+    id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); text(k.subject, `${p}.subject`);
+    list(k.texts, `${p}.texts`, count, count, (y, q) => {
+      const facts = typeof y === 'object' && y !== null && 'facts' in y, t = obj(y, q, [...(many ? ['letter'] : []), 'kind', 'title', facts ? 'facts' : 'text']), said = [text(t.kind, `${q}.kind`), text(t.title, `${q}.title`)];
+      if (!facts) said.push(text(t.text, `${q}.text`)); else { const f = obj(t.facts, `${q}.facts`, ['source', 'sections']); said.push(text(f.source, `${q}.facts.source`)); list(f.sections, `${q}.facts.sections`, 1, 6, (z, r) => { const c = obj(z, r, ['heading', 'rows']); said.push(text(c.heading, `${r}.heading`)); list(c.rows, `${r}.rows`, 1, 10, (w, v) => { const o = obj(w, v, ['label', 'value']); said.push(`${text(o.label, `${v}.label`)}: ${text(o.value, `${v}.value`)}`); }); }); }
+      whole.set(many ? String(t.letter) : '', said.join('\n'));
+    });
+    if (many) { several.set(k.id, whole); if ([...whole.keys()].join('') !== 'ABCD') bad(`${p}.texts`, 'must be A, B, C and D'); }
+    const because = (o: Obj, q: string, from = o.from) => { text(o.why, `${q}.why`); if (!(whole.get(many ? String(from) : '') ?? '').includes(text(o.proof, `${q}.proof`))) bad(`${q}.proof`, 'is not in its text'); };
+    const from = many ? ['from'] : [];
+    const kinds = list(k.questions, `${p}.questions`, 3, 3, (y, q) => {
+      const type = (y as Obj | null)?.type;
+      if (type === 'titles') {
+        const o = obj(y, q, ['type', 'options', 'items', 'unused']), letters = list(o.options, `${q}.options`, 6, 6, (z, r) => { const c = obj(z, r, ['letter', 'text']); text(c.text, `${r}.text`); return String(c.letter); }), parts = [...whole.values()].join('').split('\n').slice(2).join('\n').split('\n\n');
+        const right = list(o.items, `${q}.items`, 5, 5, (z, r) => { const c = obj(z, r, ['id', 'n', 'paragraph', 'answer', 'why', 'proof']); id(c.id, `${r}.id`, exercises); numbers.push(c.n); because(c, r); if (!parts[Number(c.paragraph) - 1]?.includes(String(c.proof))) bad(`${r}.proof`, 'is not in its paragraph'); return String(c.answer); });
+        if (parts.length !== 5) bad(`${p}.texts`, 'must have five paragraphs');
+        const rest = obj(o.unused, `${q}.unused`, ['letter', 'why']); text(rest.why, `${q}.unused.why`);
+        if ([...right, String(rest.letter)].sort().join('') !== 'ABCDEF' || letters.join('') !== 'ABCDEF') bad(q, 'must use five of the titles A to F once, and leave one');
+      } else if (type === 'which') list(obj(y, q, ['type', 'items']).items, `${q}.items`, 5, 5, (z, r) => { const c = obj(z, r, ['id', 'n', 'text', 'answer', 'why', 'proof']); id(c.id, `${r}.id`, exercises); numbers.push(c.n); text(c.text, `${r}.text`); because(c, r, c.answer); });
+      else if (type === 'truths') {
+        const o = obj(y, q, ['type', 'id', 'numbers', 'options']); id(o.id, `${q}.id`, exercises); numbers.push(...list(o.numbers, `${q}.numbers`, 5, 5, z => z));
+        const all = list(o.options, `${q}.options`, 8, 8, (z, r) => { const c = obj(z, r, ['letter', 'text', 'correct', 'why', 'proof', ...from]); text(c.text, `${r}.text`); because(c, r); if (typeof c.correct !== 'boolean') bad(`${r}.correct`, 'must be true or false'); return c; });
+        if (all.map(c => c.letter).join('') !== 'ABCDEFGH' || all.filter(c => c.correct).length !== 5) bad(q, 'must have eight statements, A to H, and five true ones');
+      } else if (type === 'gaps') {
+        const all = list(obj(y, q, ['type', 'groups']).groups, `${q}.groups`, 1, 5, (z, r) => { const g = obj({ heading: undefined, ...(z as Obj) }, r, ['heading', 'items']); if (g.heading !== undefined) text(g.heading, `${r}.heading`); return list(g.items, `${r}.items`, 1, 5, (w, v) => {
+          const c = obj(w, v, ['id', 'n', 'sentence', 'answer', 'accept', 'why', 'proof', ...from]); id(c.id, `${v}.id`, exercises); numbers.push(c.n); because(c, v);
+          const said = text(c.sentence, `${v}.sentence`).toLowerCase(), answer = text(c.answer, `${v}.answer`), accept = texts(c.accept, `${v}.accept`, 1, 20);
+          if (said.split('___').length !== 2) bad(`${v}.sentence`, 'must have one gap, written ___');
+          if (!accept.includes(answer)) bad(`${v}.accept`, 'does not hold the answer');
+          if (accept.some(a => a.split(' ').length > 3)) bad(`${v}.accept`, 'has more than three words');
+          if (!String(c.proof).toLowerCase().includes(answer.toLowerCase())) bad(`${v}.proof`, 'does not hold the answer');
+          if (` ${said.replace(/[^\p{L}\p{N}_]+/gu, ' ')} `.includes(` ${answer.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ')} `)) bad(`${v}.sentence`, 'gives the answer');
+        }); });
+        if (all.flat().length !== 5) bad(q, 'must have five gaps');
+      } else bad(`${q}.type`, `unknown kind “${String(type)}”`);
+      return type;
+    });
+    if (kinds.join() !== (many ? 'which' : 'titles') + ',truths,gaps') bad(`${p}.questions`, 'are not in the order of the exam');
+    if (numbers.join() !== Array.from({ length: 15 }, (_, i) => first + i).join()) bad(`${p}.questions`, `must be numbered ${first} to ${first + 14}`);
+  });
+  for (const name of ['sources', 'writing'] as const) if (rules.phases.includes(name)) list(obj(e[name], name, ['tasks']).tasks, `${name}.tasks`, 1, MANY, (x, p) => {
+    const k = obj(x, p, ['id', 'title', 'subject', 'genre', 'prompt', 'words', 'checklist', 'model', ...(name === 'sources' ? ['set', 'points'] : [])]);
+    id(k.id, `${p}.id`, exercises); for (const f of ['title', 'subject', 'genre', 'prompt', 'model']) text(k[f], `${p}.${f}`); texts(k.checklist, `${p}.checklist`, 5, 12);
+    const [least, most] = list(k.words, `${p}.words`, 2, 2, Number); if (!(least! > 0 && most! > least!)) bad(`${p}.words`, 'must be the least and the most');
+    if (name !== 'sources') return;
+    const from = several.get(k.set); if (!from) bad(`${p}.set`, `there is no paper “${String(k.set)}”`);
+    list(k.points, `${p}.points`, 4, 12, (y, q) => { const o = obj(y, q, ['point', 'proof', 'from']); text(o.point, `${q}.point`); if (from && !(from.get(String(o.from)) ?? '').includes(text(o.proof, `${q}.proof`))) bad(`${q}.proof`, 'is not in its text'); });
+  });
+
+  const spoken: readonly Phase[] = rules.phases.filter(x => !isPaper(x)), written = rules.phases.filter(isPaper);
   const m = obj(e.mock, 'mock', ['minutes', 'start', 'parts', 'end']), leads = new Set([e.greeting, e.closing].flatMap(x => (Array.isArray(x) ? x.map(l => (l as Obj | null)?.id) : [])));
   const known = (x: unknown, p: string) => { if (!leads.has(x)) bad(p, `“${String(x)}” is not a line of the greeting or the closing`); return String(x); };
   const long = (x: unknown, p: string) => (typeof x === 'number' && Number.isInteger(x * 2) && x > 0 && x <= 60 ? x : (bad(p, 'must be whole or half minutes'), 0));
   list(m.start, 'mock.start', 0, 5, known); // without any, the first part begins at once
    list(m.end, 'mock.end', 1, 5, known);
-  const parts = list(m.parts, 'mock.parts', rules.phases.length, rules.phases.length, (x, p) => {
-    const o = obj({ between: undefined, number: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'opening', 'between', 'number', 'next']), phase = o.phase as Phase;
-    if (!rules.phases.includes(phase)) bad(`${p}.phase`, `unknown part “${String(phase)}”`);
+  const parts = list(m.parts, 'mock.parts', spoken.length, spoken.length, (x, p) => {
+    const o = obj({ between: undefined, number: undefined, name: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'opening', 'between', 'number', 'name', 'next']), phase = o.phase as Phase;
+    if (!spoken.includes(phase)) bad(`${p}.phase`, `unknown part “${String(phase)}”`);
     list(o.opening, `${p}.opening`, 1, 5, known);
     if (o.between !== undefined) known(o.between, `${p}.between`);
     if (o.number !== undefined && !/^\d{1,2}[A-Z]?$/.test(String(o.number))) bad(`${p}.number`, 'must be like “4” or “4A”');
+    if (o.name !== undefined) text(o.name, `${p}.name`);
     const items = ((e[phase] as Obj | undefined)?.checklist ?? []) as unknown[];
     unique(list(o.next, `${p}.next`, 0, 30, (y, q) => {
       const n = obj(y, q, ['item', 'go', 'name']);
@@ -193,6 +262,14 @@ export function checkExam(data: unknown): string[] {
   });
   unique(parts.map(x => String(x.phase)), 'mock.parts');
   if (parts.reduce((t, x) => t + x.minutes, 0) > long(m.minutes, 'mock.minutes')) bad('mock.minutes', 'is less than the parts together');
+  if (written.length) {
+    const w = obj(e.paper, 'paper', ['minutes', 'parts']), all = list(w.parts, 'paper.parts', written.length, written.length, (x, p) => {
+      const o = obj({ name: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'name']); if (!written.includes(o.phase as never)) bad(`${p}.phase`, `unknown part “${String(o.phase)}”`); if (o.name !== undefined) text(o.name, `${p}.name`);
+      return { phase: String(o.phase), minutes: long(o.minutes, `${p}.minutes`) };
+    });
+    unique(all.map(x => x.phase), 'paper.parts');
+    if (all.reduce((t, x) => t + x.minutes, 0) !== (typeof w.minutes === 'number' && w.minutes <= 180 ? w.minutes : 0)) bad('paper.minutes', 'must be the parts together');
+  }
   return errors;
 }
 

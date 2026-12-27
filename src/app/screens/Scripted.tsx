@@ -31,7 +31,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
     if (practice) store.update(x => addPractice(x, exam.id, practice));
     setStage({ turns, practice: practice?.id ?? null });
   };
-  if (stage === 'talk') return run.mock && <MockTalk run={run} mock={run.mock} sound={sound} words={false} way={{ asked: false, stay: () => {}, leave: exit, exit }} form={null} solo onDone={done} />;
+  if (stage === 'talk') return run.mock && <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={false} way={{ asked: false, stay: () => {}, leave: exit, exit }} form={null} solo onDone={done} />;
   if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} />} />;
   return (
     <Setup exam={exam} phase={phase} onStart={start} steps={kind.steps}>

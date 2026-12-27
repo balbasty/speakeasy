@@ -1,5 +1,5 @@
 import { keyOf, hasTopic, prepOf, type Practice, type State, type Topic } from './state.ts';
-import { PHASES, helpOf, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
+import { PHASES, helpOf, isPaper, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
 
 /** A practice of a part that the screens can show. */
 export type Shown = Practice & { phase: Phase };
@@ -17,7 +17,9 @@ export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
   const last = (p: Phase) => Math.max(0, ...done.filter(x => x.phase === p).map(x => x.at));
   return phasesOf(exam).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
 }
-export const spoken = (ps: readonly Practice[]) => ps.reduce((t, p) => t + p.secs, 0);
+/** Seconds of speaking. The time of a practice on paper is something else: see `onPaper`. */
+export const spoken = (ps: readonly Practice[]) => ps.reduce((t, p) => t + (isPaper(p.phase as Phase) ? 0 : p.secs), 0);
+export const onPaper = (ps: readonly Practice[]) => ps.filter(p => isPaper(p.phase as Phase));
 export const uses = (s: State, exam: Exam, id: string) => doneIn(s, exam.id, exam).filter(p => p.about.includes(id)).length;
 
 export interface Miss { phase: Phase; item: string; missed: number; of: number }

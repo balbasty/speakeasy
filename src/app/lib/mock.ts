@@ -60,7 +60,7 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.lead ? p.topic?.answers ?? [] : []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.topic?.answers ?? []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
 ].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
@@ -131,18 +131,19 @@ export const opening = (m: Mock, now: number): Mock => { const c = pause(m.clock
 export const speaking = (m: Mock, now: number): Mock => (m.step === 'opening' ? { ...m, step: 'speaking', clock: run(m.clock, now), seen: now } : m);
 /** The microphone did not start. */
 export const noMic = (m: Mock, now: number): Mock => (m.step === 'opening' ? { ...m, step: 'ready', clock: run(m.clock, now), seen: now } : m);
-/** The learner says that the turn that is ending had a question for the examiner. Only where the examiner leads the topic: elsewhere the app asks after each turn. */
-export const asking = (m: Mock): Mock => (m.step === 'speaking' && isLeading(m) ? { ...m, asking: true } : m);
+/** The learner says that the turn that is ending had a question for the examiner. Only in the topic, and only where the exam has answers for that: elsewhere the app asks after each turn. */
+export const asking = (m: Mock): Mock => (m.step === 'speaking' && mayAsk(m) ? { ...m, asking: true } : m);
 export const isLeading = (m: Mock): boolean => !!m.lead && partOf(m)?.phase === 'topic';
+export const mayAsk = (m: Mock): boolean => partOf(m)?.phase === 'topic' && !!m.plan.topic?.answers?.length;
 /** A turn is over, whoever ended it. If the exam has stopped meanwhile, the turn is set aside: it is said again, or kept if the exam ends here. */
 export function spoken(m: Mock, turn: Turn | null, now: number, random: Chance): Mock {
   if (m.step === 'stopped') return { ...m, held: turn };
   if (m.step !== 'speaking') return m;
   const said: Mock = turn ? { ...m, runs: change(m, r => ({ ...r, turns: [...r.turns, turn] })) } : m;
-  const question = isLeading(m) && (m.asking || invites(m.plan.topic!, m.says.lines.at(-1)));
+  const question = mayAsk(m) && (m.asking || (isLeading(m) && invites(m.plan.topic!, m.says.lines.at(-1))));
   const { script } = partOf(m) ?? {};
   if (script && !script.plan) return follow(said, now, random);
-  if (!partOf(m) || left(said, now) < LAST) return next(question ? { ...said, lead: { ...m.lead!, unsure: true } } : said, now, random);
+  if (!partOf(m) || left(said, now) < LAST) return next(question && m.lead ? { ...said, lead: { ...m.lead, unsure: true } } : said, now, random);
   // An examiner who listens belongs here, and only here. From the recording in `turn` it would work out the cue that the learner
   // now taps in the step “choose”, and pass it to `answer` when it is ready.
   return partOf(m)!.phase === 'topic' && !question ? answer({ ...said, step: 'choose' }, 'next', now, random) : { ...said, step: 'choose' };
@@ -160,6 +161,7 @@ export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
     const own = typeof cue === 'object' ? answerTo(m.plan.topic!, cue.about, said(m), random) : null, n = nextLead(m.plan.topic!, { ...m.lead!, asked: m.lead!.asked || !!own }, 1 - left(m, now) / p.limit, said(m), random);
     return say({ ...m, lead: n.lead }, { lines: [...(own ? [own] : []), n.line], opening: 0, about: [...(own ? [YOURS] : []), n.about] }, now);
   }
+  if (p.phase === 'topic' && typeof cue === 'object') return one(answerTo(m.plan.topic!, cue.about, said(m), random), YOURS); // then the learner goes on
   if (p.phase === 'topic') return one(freshLine(m.plan.topic!.interruptions, said(m), random));
   if (p.phase === 'interactive') { const about = typeof cue === 'object' ? cue.about : null; return one(m.plan.task && reply(m.plan.task, about, said(m), random), about); }
   const back = cue === 'back' && askBack(m.course);
@@ -211,6 +213,6 @@ export const aloud = (m: Mock, now: number): Turn => ({ who: 'you', secs: inTurn
 /** One or two exercises for what was not ticked. Without one that fits, the part itself. */
 export function nextFor(part: MockPlan['parts'][number], list: readonly string[], ticks: readonly string[]): { go: string; name: string }[] {
   const not = list.filter(x => !ticks.includes(x)), fit = new Map(not.flatMap(x => part.next.filter(n => n.item === x)).map(({ go, name }) => [name, { go, name }]));
-  return fit.size ? [...fit.values()].slice(0, 2) : not.length ? [{ go: `practise/${part.phase}`, name: `${PHASE[part.phase].name}, on its own` }] : [];
+  return fit.size ? [...fit.values()].slice(0, 2) : not.length ? [{ go: `practise/${part.phase}`, name: `${part.name ?? PHASE[part.phase].name}, on its own` }] : [];
 }
 export const spokenIn = (r: Run) => r.turns.reduce((n, t) => n + (t.who === 'you' ? t.secs : 0), 0);
