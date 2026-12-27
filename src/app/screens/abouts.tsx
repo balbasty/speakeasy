@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { ExamId, Phase } from '../lib/types.ts';
 import { offered } from '../lib/exams.ts';
 import { Out } from '../ui/bits.tsx';
-import { ListLink, listed } from './Choose.tsx';
+import { CHECKED, ListLink, listed } from './Choose.tsx';
 
 /** What the app says about each exam in its own words, beside what comes from its content. All of it is from the official guide, in short. */
 export interface About {
@@ -40,10 +40,10 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
 const SETTLEMENT: Record<About['settlement'], ComponentChildren> = {
   trinity: <><p>Trinity says: <b>Grade 5</b>, level B1, is for applications to settle before 26 March 2027. <b>Grade 7</b>, level B2, is for applications from that day on.</p>
-    <p>The rules on GOV.UK ask for level B2 on most routes from 26 March 2027. Some routes are different. For citizenship, they ask for level B1 or higher.</p></>,
+    <p>The rules on GOV.UK ask for level B2 on most routes from 26 March 2027. Some routes are different: Trinity says that people on the BN(O), HM Armed Forces and Domestic Worker (private household) routes still need level B1. For citizenship, they ask for level B1 or higher.</p></>,
 };
 export const Settlement = ({ of }: { of: ExamId }) => { const about = ABOUT[of], e = offered(of); return about && (
   <section class="card"><h2>If you want to settle in the UK</h2>{SETTLEMENT[about.settlement]}
-    <p>GOV.UK has a list of approved tests. {e.name}: {listed(e).replace(/^O/, 'o').replace(/^N/, 'n')}. Rules and lists change.</p>
+    <p>GOV.UK has a list of approved tests. {e.name}: {listed(e).replace(/^O/, 'o').replace(/^N/, 'n')} on {CHECKED}. Rules and lists change.</p>
     <p><b>Before you book, check on GOV.UK</b> which level you need and which tests are accepted. This app cannot tell you.</p>
     <p><Out href="https://www.gov.uk/english-language">English language rules on GOV.UK</Out></p><p><ListLink /></p></section>); };

@@ -394,3 +394,6 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .point { margin: .75rem auto; padding: .6rem .8rem; max-width: 30rem; border: 1.5px solid var(--edge); border-radius: 6px; background: var(--paper); }
 /* On a short phone, the picture leaves room for the point that the examiner is asking about. */
 @media (max-height: 44rem) and (max-width: 33.9rem) { .session:has(.point) .scene { flex: 1 0 min(8rem, 24dvh); } .session:has(.point) .turn { margin-top: .6rem; } }
+/* Whether an exam is on the list on GOV.UK. The sign and the words say it, and the frame only helps to find them. */
+.listed { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; margin: .4rem 0; } .listed .tag { display: inline-flex; align-items: center; gap: .35rem; padding: .2rem .6rem .2rem .45rem; border: 2px solid var(--ink); border-radius: 6px; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--ink); } .listed.no .tag { border-style: dashed; }
+.topics button > span > .listed { display: flex; } .topics .listed .icon { color: inherit; } .topics .listed small { margin: 0; }

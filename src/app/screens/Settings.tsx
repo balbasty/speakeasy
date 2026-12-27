@@ -16,7 +16,7 @@ import { offered } from '../lib/exams.ts';
 import type { ExamId } from '../lib/types.ts';
 import { InstallSection } from '../ui/Install.tsx';
 import { Sample } from '../ui/Scenes.tsx';
-import { WHICH, listed } from './Choose.tsx';
+import { Label, WHICH, unlisted } from './Choose.tsx';
 import { ExamDate } from './Home.tsx';
 
 function Pick<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
@@ -53,7 +53,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
 function YourExam({ id }: { id: ExamId | null }) {
   const s = useStore(), of = id && offered(id);
   return <section class="card"><h2>Your exam</h2>
-    {of ? <><p><b>{of.provider} {of.name}</b>, level {of.level}. {of.skills}, {of.minutes} minutes.</p><p class="soft">{listed(of)}. What you did for each exam is kept when you change.</p></> : <p>{preparing(s) === null ? WHICH : 'You chose an exam that this version of the app does not have.'}</p>}
+    {of ? <><p><b>{of.provider} {of.name}</b>, level {of.level}. {of.skills}, {of.minutes} minutes.</p><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<p class="soft">What you did for each exam is kept when you change.</p></> : <p>{preparing(s) === null ? WHICH : 'You chose an exam that this version of the app does not have.'}</p>}
     <p class="row"><a class={of ? 'btn' : 'btn main'} href="#/choose">{of ? 'Change exam' : 'Choose your exam'}</a></p>{id && <ExamDate exam={id} />}</section>;
 }
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */

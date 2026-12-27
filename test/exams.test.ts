@@ -9,7 +9,7 @@ import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeSt
 import { SIGNS } from '../src/app/lib/topic.ts';
 import { LEVELS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
-import { listed } from '../src/app/screens/Choose.tsx';
+import { listed, unlisted } from '../src/app/screens/Choose.tsx';
 import { DOES } from '../src/app/screens/Models.tsx';
 import { fixture, led, short } from './fixture/content.ts';
 
@@ -54,7 +54,9 @@ describe('choosing an exam', () => {
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-26'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list on 26 December 2026'); expect(listed(offered('gese-7'))).toBe('Not on the GOV.UK list on 26 December 2026');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-27'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 27 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
+    const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });
 });
 

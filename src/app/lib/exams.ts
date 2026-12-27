@@ -5,13 +5,16 @@ import { LEVELS, type Exam, type ExamId, type Level } from './types.ts';
 export interface Offered {
   id: ExamId; provider: string; name: string; level: Level; skills: string; minutes: number;
   listed: boolean; // whether it is on the list of tests that GOV.UK approves for visas: see LIST. The app only says what the list says
+  /** For one that is not on the list, but that its provider offers for visas or settlement: what the provider says, and where. The label then says “not yet”. That rests on the provider's words, and is no promise by GOV.UK. */
+  awaited?: { says: string; url: string };
   load: () => Promise<Exam>;
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
-export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-26' };
+export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-27' };
 export const EXAMS: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
-  { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false, load: () => import('#content/gese-7').then(m => m.default as Exam) },
+  { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
+    awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
 /** One of the list. Only for an id that comes from `inUse` or from the content of an exam. */
 export const offered = (id: ExamId): Offered => EXAMS.find(e => e.id === id)!;
