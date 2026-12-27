@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import content from '#content/gese-7';
 import type { Exam } from '../app/lib/types.ts';
-import { Header, seconds, Share } from '../page.tsx';
+import { Page, seconds, Share } from '../page.tsx';
 import { megabytes, MODELS } from '../models.ts';
 import { explain } from '../errors.ts';
 import { threads } from '../threads.ts';
@@ -59,11 +59,8 @@ export function App() {
   const size = total(choice.speech), done = status.is === 'loading' ? status.share : 0;
   const some = saved.attempts.length > 0 || saved.loads.length > 0 || saved.crashes.length > 0 || saved.starts.length > 0;
   return (
-    <>
-      <Header sub="Examiner trial" />
-      <main>
-        <p class="lead">You speak, and small models in your browser choose what the examiner says next. This shows us how often they choose well, and how fast they run on your device.</p>
-        <p><a href="./trial">Back to the speech model trial</a> <a href="./trial-chat">On a computer: try a large model that makes its own replies</a></p>
+    <Page name="The listening examiner" about="You speak. Small models in your browser write down your answer and choose one of the examiner’s prepared replies. This page tests how often they choose well, and how fast they run on your device. You do not need it to practise.">
+        <p>On a computer, you can also try <a href="./trial-chat">Free conversation</a>.</p>
         {crashed && (
           <p class="note warn" role="status">
             The page probably {crashed.hidden ? 'closed in the background' : 'crashed'} last time, while it was {WHILE[crashed.step]}. It used <strong>{nameOf(crashed.speech)}</strong>, {kept(crashed)}. Nothing has been loaded again.
@@ -71,7 +68,7 @@ export function App() {
           </p>
         )}
 
-        <section aria-labelledby="models">
+        <section class="card" aria-labelledby="models">
           <h2 id="models">1. Load the models</h2>
           {!offered && <p role="status">Checking which models are available…</p>}
           {none && <p class="note" role="status">The models are not available at the moment, so you cannot try the examiner now. Please come back later.</p>}
@@ -88,7 +85,7 @@ export function App() {
           {status.is === 'off' && (
             <>
               {status.error && <p class="problem" role="alert">The models could not be loaded. {status.error}</p>}
-              <button type="button" class="main" onClick={() => void begin()}>Load ({megabytes(size)})</button>
+              <button type="button" class="btn main" onClick={() => void begin()}>Load ({megabytes(size)})</button>
               <p class="small">The engine that runs them is {megabytes(ENGINE)} more. The next time, the models come from this device.</p>
             </>
           )}
@@ -96,14 +93,14 @@ export function App() {
             <>
               <progress max={1} value={done} aria-label="Loading the models" />
               <p role="status">{again ? 'Starting again in a simpler mode. This takes a moment.' : done >= 0.99 ? 'Starting…' : done ? `Getting files: ${megabytes(done * size)} of ${megabytes(size)}` : 'Waiting…'}</p>
-              <button type="button" class="quiet" onClick={() => void end()}>Stop</button>
+              <button type="button" class="btn quiet" onClick={() => void end()}>Stop</button>
             </>
           )}
-          {status.is === 'on' && <><p class="ready" role="status"><strong>Ready</strong></p><p>To change the models, stop these first.</p><button type="button" class="quiet" onClick={() => void end()}>Stop the models</button></>}
+          {status.is === 'on' && <><p class="ready" role="status"><strong>Ready</strong></p><p>To change the models, stop these first.</p><button type="button" class="btn quiet" onClick={() => void end()}>Stop the models</button></>}
           </>}
         </section>
 
-        <section aria-labelledby="talk">
+        <section class="card" aria-labelledby="talk">
           <h2 id="talk">2. Talk to the examiner</h2>
           {!exam ? <p>There is no exam content.</p> : status.is !== 'on' ? <p>{none ? 'This needs the models, which are not available at the moment.' : 'Load the models first.'}</p> : (
             <Talk exam={exam} examiner={status.examiner} choice={choice} onAttempt={a => update(s => ({ ...s, attempts: [...s.attempts, a] }))}
@@ -113,7 +110,7 @@ export function App() {
 
         <Results saved={saved} some={some} />
 
-        <section aria-labelledby="privacy">
+        <section class="card" aria-labelledby="privacy">
           <h2 id="privacy">Privacy</h2>
           <ul>
             <li>Your recordings never leave this device. Each one is kept in memory until its words are written down, and is never saved.</li>
@@ -125,14 +122,12 @@ export function App() {
             <li>“Delete everything” in the app’s settings deletes all this too.</li>
           </ul>
           <div class="row">
-            <button type="button" disabled={!some} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearResults(); setSaved(EMPTY); } }}>Clear results only</button>
-            <button type="button" onClick={() => { if (confirm('Delete your results and the downloaded models?')) void clearAll(); }}>Clear everything</button>
+            <button type="button" class="btn" disabled={!some} onClick={() => { if (confirm('Delete your results? The models stay.')) { clearResults(); setSaved(EMPTY); } }}>Clear results only</button>
+            <button type="button" class="btn" onClick={() => { if (confirm('Delete your results and the downloaded models?')) void clearAll(); }}>Clear everything</button>
           </div>
           {cleared && <p role="status">Everything this page had saved has been deleted.</p>}
         </section>
-      </main>
-      <footer><a href="./third-party.txt">Software, model and font licences</a></footer>
-    </>
+    </Page>
   );
 }
 
@@ -141,7 +136,7 @@ function Results({ saved, some }: { saved: Saved; some: boolean }) {
   const memory = (navigator as { deviceMemory?: number }).deviceMemory;
   const device = { userAgent: navigator.userAgent, threads: getOneThread() ? 1 : threads(), crossOriginIsolated, serviceWorker: !!navigator.serviceWorker?.controller, ...(typeof memory === 'number' && { deviceMemoryGB: memory }) };
   return (
-    <section aria-labelledby="results">
+    <section class="card" aria-labelledby="results">
       <h2 id="results">3. Results</h2>
       {!some && <p>Your results will appear here.</p>}
       {summarise(saved).map(s => (

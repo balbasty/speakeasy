@@ -1,4 +1,4 @@
-import { median } from '../results.ts';
+import { median } from '../median.ts';
 import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { clean, STAGES } from '../errors.ts';
 import { isPhone } from '../threads.ts';
@@ -7,7 +7,7 @@ import type { News, Step } from '../understand/engine.ts';
 import { SPEECH } from '../understand/models.ts';
 import type { Speech } from '../understand/models.ts';
 
-/** Starts with the app's own prefix, so that the app's “Delete everything” takes these too. The speech model trial leaves them alone. */
+/** Starts with the app's own prefix, so that the app's “Delete everything” takes these too. */
 export const PREFIX = 'speakeasy:trial-examiner:';
 const KEY = `${PREFIX}results`, MARKER = `${PREFIX}busy`, CHOICE = `${PREFIX}choice`, ONE = `${PREFIX}one-thread`;
 
@@ -95,7 +95,7 @@ export function readSaved(json: string | null): Saved {
 
 export const loadSaved = () => readSaved(quietly(() => localStorage.getItem(KEY)) ?? null);
 export const save = (s: Saved) => quietly(() => localStorage.setItem(KEY, JSON.stringify(s)));
-/** As in the speech model trial: if it is still there at the next start, the page died in between. */
+/** If it is still there at the next start, the page died in between. */
 export const setMarker = (m: Marker | null) => quietly(() => (m ? localStorage.setItem(MARKER, JSON.stringify(m)) : localStorage.removeItem(MARKER)));
 export const getMarker = () => quietly(() => readMarker(JSON.parse(localStorage.getItem(MARKER) ?? 'null')));
 export const getChoice = (): Choice => quietly(() => { const o: unknown = JSON.parse(localStorage.getItem(CHOICE) ?? 'null'); return isObject(o) ? choice(o) : undefined; }) ?? { speech: isPhone(navigator.userAgent) ? 'moonshine-tiny' : 'moonshine-base', together: true };

@@ -193,7 +193,7 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
 ## The examiner without tapping
 
 An optional download, on the device only. The learner speaks, and the examiner answers without a tap. `src/understand/`
-holds it. So far only the trial page `/trial-examiner` uses it.
+holds it. So far only the page “The listening examiner” (`/trial-examiner`) uses it.
 
 - **Hear:** Moonshine base, or tiny, writes down the turn. A long turn is cut at its pauses first.
 - **Choose:** e5-small compares the turn with example questions for each prepared reply. When it is sure, the reply plays.
@@ -229,21 +229,13 @@ opens by itself when it is the learner's turn, and the app finds the end of the 
 - Where the sound is no help (noise, a refused or silent microphone, a browser that asks each time), the learner taps, as before.
 - `npm run test:hands` tries all of it in a browser with a pretend microphone.
 
-**Chat trial.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows
+**Free conversation.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows
 [SAFETY.md](SAFETY.md), and so must an examiner in the app.
 
 - The model has no powers: words in, words out. It has no tools, and the page does nothing because of what it says. The
   instructions hold no secret. The rules for safety are in code, not in the instructions.
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
-
-**Check trial.** `/trial-check` finds out whether a phone can run the large sound model, before anybody relies on the check of “Say … again.” below. No page links to it.
-
-- The model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
-  and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before every round.
-- The engine reads the weights one by one from the Blob (`src/check/lazy.ts`), which nearly halves the highest memory. This depends on the
-  engine's version, so another version stops the build until it has been tried.
-- A mark in `localStorage` says which stage a round was in. If it is still there when the page opens, and no other tab holds the lock, the page had closed.
 
 ## General practice
 
@@ -272,8 +264,12 @@ If it is ever turned off, nothing offers it, nothing of it is downloaded or star
 With the check below switched on, "Check it" is there too. Nothing asks for it: a word that is not checked counts as practised.
 
 **The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound, under a recording, or at the end of a round. The last three offer it
-only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
+only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The model and its worker are in `src/check/`, and the rest in `src/app/check/`.
 
+- **A worker without powers:** the model runs in one worker, a single file under `/check/`, with a policy that allows WebAssembly and nothing else. The page fetches
+  and checks the files, hands them over as Blobs and believes only finite numbers and known symbols. The worker first gives up storage and network, and is tested before it hears anything.
+- **Less memory:** the engine reads the weights one by one from the Blob (`src/check/lazy.ts`), which nearly halves the highest memory. This depends on the
+  engine's version, so another version stops the build until it has been tried.
 - **Every word can be checked**, alone or in "Say … again.", in topics, mixes and Review. A round has the same words as without the check. Nothing is left out because the model is weak: the app says so instead.
 - **What a word is compared with** (`src/app/check/asked.ts`): its close words in every topic, and the usual mistakes of its topic, all at once. "Cheap" is compared with "chip", "sheep" and "jeep". The best one is named.
 - **Three levels:** reliable; experimental ("The app sometimes gets this sound wrong."); and weak, also with the label "Experimental" ("The app is often wrong about this word."). A mistake has the level of its own

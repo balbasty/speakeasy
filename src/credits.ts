@@ -5,9 +5,8 @@ import { SOUND_CHECK } from './config.ts';
  * To add something, add one object. The build stops if it bundles a package that no entry names.
  */
 export const PLACES = {
-  everywhere: 'In the app and on the trial pages.', app: 'In the app.', trials: 'Only on the trial pages, not in the app.',
-  examiner: 'Only on the two examiner trial pages, not in the app.',
-  chat: 'Only on the chat trial page, not in the app.',
+  everywhere: 'In the app, and on the pages “The listening examiner” and “Free conversation”.', app: 'In the app.',
+  trials: 'Only on the pages “The listening examiner” and “Free conversation”, not in the app.', chat: 'Only on the page “Free conversation”, not in the app.',
 } as const;
 /** `file`: in node_modules, or in licences/ if the package holds no copy. `until`: where the part that concerns us ends. `from`: the page a file in licences/ was copied from. */
 export interface Text { file: string; title?: string; from?: string; until?: string }
@@ -76,12 +75,12 @@ export const CREDITS: readonly Credit[] = [
     texts: [{ file: 'licences/moonshine.txt', from: `${COPIED}/moonshine-ai/moonshine/main/LICENSE (section 1, which covers the English models)` }],
   },
   {
-    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: SOUND_CHECK ? 'everywhere' : 'trials', models: ['ipa'],
-    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: `It finds out which word was understood. ${SOUND_CHECK ? 'In the app it runs only if you switch on “Check my sounds” and tap “Check it”.' : 'For now, only a trial page uses it.'}`,
+    id: 'wav2vec2', name: 'Wav2Vec2', licence: 'Apache 2.0', home: 'https://huggingface.co/facebook/wav2vec2-lv-60-espeak-cv-ft', where: 'app', models: ['ipa'],
+    what: 'A speech model from Facebook, now Meta. It hears sounds, not words.', use: `It finds out which word was understood. ${SOUND_CHECK ? 'In the app it runs only if you switch on “Check my sounds” and tap “Check it”.' : 'For now, nothing uses it.'}`,
     texts: [APACHE],
   },
   {
-    id: 'e5', name: 'E5 small', licence: 'MIT', home: 'https://huggingface.co/intfloat/e5-small-v2', where: 'examiner', models: ['e5-small'],
+    id: 'e5', name: 'E5 small', licence: 'MIT', home: 'https://huggingface.co/intfloat/e5-small-v2', where: 'trials', models: ['e5-small'],
     what: 'A model by researchers at Microsoft that compares the meaning of sentences.', use: 'It finds the prepared reply that suits what you said.',
     texts: [{ file: 'licences/e5.txt', from: `${COPIED}/microsoft/unilm/master/LICENSE` }],
   },

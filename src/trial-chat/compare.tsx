@@ -64,7 +64,7 @@ export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Prop
           <p class="small">Each is loaded in turn, which takes a while. Replies wait at least {HOLD / 1000} seconds, so that the speed does not tell you who it is. The time to get ready can still be a hint: try to forget it. Only a finished comparison is saved.</p>
           <Choose all={all} value={subject} disabled={false} onPick={setSubject} />
           {state.is === 'off' && state.problem && <p class="problem" role="alert">{state.problem}</p>}
-          <button type="button" class="main" onClick={start}>{state.is === 'over' ? 'Compare again' : 'Start comparing'}</button>
+          <button type="button" class="btn main" onClick={start}>{state.is === 'over' ? 'Compare again' : 'Start comparing'}</button>
         </>
       )}
       {running && <h3>Examiner {LETTERS[block]} <span class="size">{block + 1} of {ARMS.length}</span></h3>}
@@ -73,7 +73,7 @@ export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Prop
         <Session key={`${run.current.id}.${block}`} course={run.current.course} arm={run.current.order[block]!} hear={small.hear} voice={voice}
           blind={{ hold: run.current.hold, most: REPLIES, before: run.current.turns.slice(0, REPLIES).map(t => t.you), onEnd: turns => blockEnd(block, turns) }} />
       )}
-      {running && <button type="button" class="quiet" onClick={end}>Stop comparing</button>}
+      {running && <button type="button" class="btn quiet" onClick={end}>Stop comparing</button>}
       {state.is === 'over' && <Reveal result={state.result} />}
     </>
   );

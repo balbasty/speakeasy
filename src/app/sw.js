@@ -1,6 +1,6 @@
 // Filled in at build time by vite.config.ts.
 const VERSION = '__VERSION__';
-const FILES = __FILES__; // the app itself. The trial page is not among them: it needs a connection
+const FILES = __FILES__; // the app itself. The trial pages are not among them: they need a connection
 const PRINTS = __PRINTS__; // the fingerprint of each, but of the page itself, which carries the number of its version: see `ours`
 // The sounds, as path to fingerprint (the start of its SHA-256), and the bytes they take up: the examiner's voice of each exam under its id, and
 // under `more` the general practice. The page stores the voice of the chosen exam by itself. The general practice has many more sounds: each is kept
@@ -204,7 +204,7 @@ async function own(at) {
   for (const k of await appCaches().catch(() => [])) { const old = await look(at, k); if (old) return old; }
 }
 
-// Only the app's own files are answered here. The trial page, its engine and other sites go straight to the network.
+// Only the app's own files are answered here. The trial pages, their engines and other sites go straight to the network.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url), at = url.origin + url.pathname;
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;

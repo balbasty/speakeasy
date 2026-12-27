@@ -1,9 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { fill, partHashes } from '../src/files.ts';
-import { filesFor, MODELS, PART } from '../src/models.ts';
-import { canHoldSeveral, isPhoneOrTablet, ModelPool, Stopped } from '../src/pool.ts';
+import { MODELS, PART } from '../src/models.ts';
+import { isPhoneOrTablet, ModelPool, Stopped } from '../src/pool.ts';
 import type { Loadable } from '../src/pool.ts';
-import { readMarker } from '../src/results.ts';
 
 const later = (ms = 5) => new Promise<void>(r => setTimeout(r, ms));
 
@@ -80,15 +79,8 @@ describe('model pool', () => {
   });
 });
 
-it('allows several models only on a computer that reports plenty of memory', () => {
+it('knows phones and tablets from computers', () => {
   const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', phone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148', android = 'Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile';
-  expect(canHoldSeveral({ userAgent: mac, deviceMemory: 8, maxTouchPoints: 0 })).toBe(true);
-  expect(canHoldSeveral({ userAgent: 'Mozilla/5.0 (Windows NT 10.0)', deviceMemory: 16, maxTouchPoints: 10 })).toBe(true);
-  expect(canHoldSeveral({ userAgent: mac, maxTouchPoints: 0 })).toBe(false); // Safari
-  expect(canHoldSeveral({ userAgent: mac, deviceMemory: 8, maxTouchPoints: 5 })).toBe(false); // iPad
-  expect(canHoldSeveral({ userAgent: phone })).toBe(false);
-  expect(canHoldSeveral({ userAgent: android, deviceMemory: 12 })).toBe(false);
-  expect(canHoldSeveral({ userAgent: mac, deviceMemory: 4 })).toBe(false);
   expect([{ userAgent: mac }, { userAgent: mac, maxTouchPoints: 5 }, { userAgent: phone }, { userAgent: android }].map(isPhoneOrTablet)).toEqual([false, true, true, true]);
 });
 
@@ -107,14 +99,6 @@ describe('files in parts', () => {
     await expect(fill(out, body(new Uint8Array(source.length + 1)), hashes, () => {})).rejects.toThrow('not the expected one');
   });
   it('has a hash for every part of every file', () => {
-    for (const m of MODELS) for (const e of ['wasm', 'webgpu'] as const) for (const f of Object.values(filesFor(m, e))) expect(partHashes(f)).toHaveLength(Math.ceil(f[0] / PART));
+    for (const m of MODELS) for (const f of Object.values(m.files)) expect(partHashes(f)).toHaveLength(Math.ceil(f[0] / PART));
   });
-});
-
-it('reads crash records with and without the number of models', () => {
-  const old = { model: 'ipa', engine: 'wasm', step: 'loading', hidden: false };
-  expect(readMarker(old)).toEqual(old);
-  expect(readMarker({ ...old, step: 'idle' })?.step).toBe('idle');
-  expect(readMarker({ ...old, loaded: 3 })).toEqual({ ...old, loaded: 3 });
-  expect(readMarker({ ...old, loaded: '<b>' })).toEqual(old);
 });

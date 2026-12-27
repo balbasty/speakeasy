@@ -12,17 +12,15 @@ export const SYNC_HOSTS = ['https://www.googleapis.com', 'https://oauth2.googlea
 export const PAGE_CSP = app(SYNC_HOSTS);
 /** The privacy notice and the terms: text and one style sheet. */
 export const TEXT_CSP = "default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'";
-/** Only the trial page may also reach the site with the speech models. Its engine needs WebAssembly, and its worker starts from a blob. */
-export const trialCsp = (hosts: string[]) => join({ ...COMMON, 'script-src': "'self' 'wasm-unsafe-eval'", 'media-src': 'blob:', 'connect-src': ["'self'", ...hosts].join(' '), 'worker-src': "'self' blob:" });
+/** For a page that runs an engine: that needs WebAssembly, and its worker starts from a blob. */
+const engineCsp = (hosts: string[]) => join({ ...COMMON, 'script-src': "'self' 'wasm-unsafe-eval'", 'media-src': 'blob:', 'connect-src': ["'self'", ...hosts].join(' '), 'worker-src': "'self' blob:" });
 
 /** The examiner trial runs an engine too, but its models come from this site, so it contacts no other. */
-export const EXAMINER_CSP = trialCsp([]);
+export const EXAMINER_CSP = engineCsp([]);
 
-/** The chat trial gets its two large models from Hugging Face, and everything else from this site. */
-export const chatCsp = trialCsp;
+/** The chat trial alone may also reach Hugging Face, for its two large models. Everything else comes from this site. */
+export const chatCsp = engineCsp;
 
-/** The check trial fetches a model from Hugging Face, but cannot run it: only its worker can. */
-export const checkPageCsp = (hosts: string[]) => join({ ...COMMON, 'media-src': 'blob:', 'connect-src': ["'self'", ...hosts].join(' '), 'worker-src': "'self'" });
 /**
  * The worker of the check may use WebAssembly and nothing else: no network, no other script, not even its own again.
  * With `'self'` for scripts it could start a second worker with a wider policy, or send a question mark part to this site with `import()`.
@@ -35,11 +33,9 @@ export const TEXT_PATHS = ['/privacy', '/privacy.html', '/terms', '/terms.html']
 /** Sent after every policy. It means something in a header only, not in the page itself. */
 export const ONLY = "; frame-ancestors 'none'";
 
-/** Cloudflare serves trial.html at /trial, and sends /trial.html there. */
-export const TRIAL_PATHS = ['/trial', '/trial.html'];
+/** Cloudflare serves trial-examiner.html at /trial-examiner, and sends /trial-examiner.html there. */
 export const EXAMINER_PATHS = ['/trial-examiner', '/trial-examiner.html'];
 export const CHAT_PATHS = ['/trial-chat', '/trial-chat.html'];
-export const CHECK_PAGE_PATHS = ['/trial-check', '/trial-check.html'];
 export const CHECK_PATHS = ['/check/*'];
 /** The engine's helper threads are workers started from its own file, so they follow the policy of that file. Safari then refuses WebAssembly unless it is allowed here too. */
 export const ENGINE_PATHS = ['/engine/*'];
@@ -57,7 +53,7 @@ export function headersFile(hosts: string[]): string {
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-${[...PAGE_PATHS.map(p => [p, PAGE_CSP]), ...TEXT_PATHS.map(p => [p, TEXT_CSP]), ...TRIAL_PATHS.map(p => [p, trialCsp(hosts)]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CHECK_PAGE_PATHS.map(p => [p, checkPageCsp(hosts)]), ...CHECK_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${ONLY}\n${CHECK_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
+${[...PAGE_PATHS.map(p => [p, PAGE_CSP]), ...TEXT_PATHS.map(p => [p, TEXT_CSP]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CHECK_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${ONLY}\n${CHECK_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
 }
 
 /** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */
@@ -74,4 +70,10 @@ export function headersFor(file: string, path: string): Record<string, string> {
     }
   }
   return out;
+}
+
+/** What Cloudflare makes of public/_redirects, for the tests: the first rule for this address, which comes before any file. */
+export function redirectFor(file: string, path: string): { to: string; status: number } | null {
+  for (const l of file.split('\n')) { const [from, to, status] = l.trim().split(/\s+/); if (from === path && to) return { to, status: Number(status ?? 302) }; }
+  return null;
 }

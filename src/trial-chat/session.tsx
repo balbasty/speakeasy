@@ -109,16 +109,16 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
         <form onSubmit={e => { e.preventDefault(); if (text && !busy) void send(text); }}>
           <label for="words">Your turn</label>
           <textarea id="words" rows={3} maxLength={LONGEST_TURN} autocomplete="off" disabled={busy} value={words} onInput={e => setWords(e.currentTarget.value)} />
-          <div class="row"><button class="main" disabled={busy || !text}>Send</button>{hear && <button type="button" disabled={busy} onClick={() => void record()}>Speak</button>}</div>
+          <div class="row"><button class="btn main" disabled={busy || !text}>Send</button>{hear && <button type="button" class="btn" disabled={busy} onClick={() => void record()}>Speak</button>}</div>
         </form>
       )}
-      {stage === 'ready' && left.length > 0 && <div class="options" role="group" aria-label="Say the same as before">{left.map(b => <button key={b} type="button" class="quiet" onClick={() => void send(b)}>{b}</button>)}</div>}
+      {stage === 'ready' && left.length > 0 && <div class="options" role="group" aria-label="Say the same as before">{left.map(b => <button key={b} type="button" class="btn quiet" onClick={() => void send(b)}>{b}</button>)}</div>}
       {stage === 'opening' && <p role="status">Starting the microphone. Please wait…</p>}
       {stage === 'recording' && (
         <>
           <p role="status"><strong>Speak now.</strong> Then press Stop.</p>
           <meter min={0} max={0.5} value={level} aria-label="Sound level" />
-          <button type="button" class="main stop" onClick={() => recording.current?.stop()}>Stop</button>
+          <button type="button" class="btn main stop" onClick={() => recording.current?.stop()}>Stop</button>
         </>
       )}
       {stage === 'writing' && <p role="status">Writing down your words…</p>}
@@ -126,7 +126,7 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
       {stage === 'rate' && (
         <>
           <p id="rate"><strong>How was that reply?</strong> Rate what it said, not how fast it came.</p>
-          <div class="row" role="group" aria-labelledby="rate">{RATINGS.map(r => <button key={r} type="button" onClick={() => rate(r)}>{RATED[r]}</button>)}</div>
+          <div class="row" role="group" aria-labelledby="rate">{RATINGS.map(r => <button key={r} type="button" class="btn" onClick={() => rate(r)}>{RATED[r]}</button>)}</div>
         </>
       )}
     </>

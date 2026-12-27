@@ -23,5 +23,5 @@ export const hashesOf = (w: Weights): readonly string[] => WEIGHTS[w.check[1]] ?
 export const partSize = ([size]: FileCheck, i: number) => Math.min(PART, size - i * PART);
 export const gigabytes = (bytes: number) => `${(bytes / 1e9).toFixed(1)} GB`;
 
-/** Apart from the other trials’ models, so that each page can delete its own. The app’s “Delete everything” takes both. */
+/** Apart from the examiner trial’s models, so that each page can delete its own. The app’s “Delete everything” takes both. */
 export { CHAT_CACHE } from '../config.ts';

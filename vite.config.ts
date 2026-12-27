@@ -7,7 +7,7 @@ import { runnerImport, type Plugin } from 'vite';
 import './scripts/switch.ts'; // before src/config.ts
 import { MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withCheck } from './scripts/check-parts.ts';
-import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, trialCsp } from './scripts/headers.ts';
+import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, print, worker } from './scripts/worker.ts';
@@ -18,14 +18,14 @@ import { clipsOf, type General } from './src/app/general/types.ts';
 import { FAKE } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
-const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the trial page only
+const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the chat trial only
 
-/** Cloudflare refuses files over 25 MiB, and one engine file is larger. So the engine is served in parts, which the worker joins and checks. */
+/** Cloudflare refuses files over 25 MiB, and some engine files are larger. So the engine is served in parts, which the worker joins and checks. */
 const LIMIT = 25 * 1024 * 1024, PART = 16 * 1024 * 1024;
 const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
 const installed = (JSON.parse(String(fromPackage('onnxruntime-web/package.json'))) as { version: string }).version;
-if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check trial reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/check/lazy.ts`);
+if (installed !== ENGINE_VERSION) throw new Error(`onnxruntime-web is now ${installed}. The check of sounds reads the weights in a way that was tried with ${ENGINE_VERSION} only: see src/check/lazy.ts`);
 /** Cuts one engine file into parts, and says what the whole must be. */
 function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, string] } {
   const names: string[] = [];
@@ -35,12 +35,10 @@ function cut(wasm: Buffer, name: string): { wasm: string[]; check: [number, stri
   }
   return { wasm: names, check: [wasm.length, createHash('sha256').update(wasm).digest('hex')] };
 }
-const engine = Object.fromEntries((['wasm', 'webgpu'] as const).map(kind => {
-  const name = `ort-wasm-simd-threaded${kind === 'webgpu' ? '.asyncify' : ''}`; // the plain one is half the size
-  parts[`${name}.mjs`] = fromPackage(`onnxruntime-web/dist/${name}.mjs`);
-  // Browsers may keep the policy of a stored file when its content is the same, so a new policy means a new address.
-  return [kind, { mjs: `${name}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, ...cut(fromPackage(`onnxruntime-web/dist/${name}.wasm`), name) }];
-}));
+const ORT = 'ort-wasm-simd-threaded';
+parts[`${ORT}.mjs`] = fromPackage(`onnxruntime-web/dist/${ORT}.mjs`);
+// Browsers may keep the policy of a stored file when its content is the same, so a new policy means a new address.
+const engine = { mjs: `${ORT}.mjs?${createHash('sha256').update(EXAMINER_CSP).digest('hex').slice(0, 8)}`, ...cut(fromPackage(`onnxruntime-web/dist/${ORT}.wasm`), ORT) };
 /** The engine of the large models, for the chat trial. `older` is for browsers that cannot pause WebAssembly, such as Safari 26. */
 const chatEngine = Object.fromEntries(Object.entries({ fast: 'litertlm_wasm_internal', plain: 'litertlm_wasm_compat_internal', older: 'litertlm_wasm_compat_asyncify_internal' }).map(([kind, name]) => {
   parts[`${name}.js`] = fromPackage(`@litert-lm/core/wasm/${name}.js`);
@@ -74,7 +72,7 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial.html': trialCsp(HOSTS), '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS), '/trial-check.html': checkPageCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
@@ -205,7 +203,7 @@ export default defineConfig(({ mode }) => {
     define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     // The worker of the check gets a folder of its own, because it has a policy of its own.
     worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), trial: path('./trial.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), check: path('./trial-check.html') } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });

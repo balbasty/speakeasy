@@ -1,6 +1,6 @@
 # What we do not trust
 
-These rules bind every part of Speakeasy where a person or a model puts in words. Today that is the chat trial. An examiner
+These rules bind every part of Speakeasy where a person or a model puts in words. Today that is Free conversation (`/trial-chat`). An examiner
 in the app that uses such a model must keep all of them.
 
 **Not trusted:** typed text, what the speech model heard (a recording can hold another person's voice), everything a model

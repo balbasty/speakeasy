@@ -74,8 +74,5 @@ export class ModelPool<Id, M extends Loadable> {
   }
 }
 
-type Browser = { userAgent: string; maxTouchPoints?: number; deviceMemory?: number };
+type Browser = { userAgent: string; maxTouchPoints?: number };
 export const isPhoneOrTablet = (n: Browser) => /Android|iPhone|iPad|iPod|Mobile/.test(n.userAgent) || (/Macintosh/.test(n.userAgent) && (n.maxTouchPoints ?? 0) > 1); // an iPad says it is a Mac
-
-/** Only true when the browser says there is plenty of memory and this is not a phone or tablet. Safari says nothing, so it gets one model at a time. */
-export const canHoldSeveral = (n: Browser) => !isPhoneOrTablet(n) && (n.deviceMemory ?? 0) >= 8;
