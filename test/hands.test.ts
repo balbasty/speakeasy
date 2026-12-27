@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 /** What the recorder does, by hand: `sound` is what the microphone gives. */
 let turns: { sound: (power: number) => void; stop: () => void; audio: unknown }[] = [], slow = 0;
 vi.mock('../src/app/lib/recorder.ts', () => ({
-  recordTurn: async (_most: number, _signal: AbortSignal, _level: unknown, shared: { audio: unknown; onSound: (p: number) => void }) => {
-    if (slow) await new Promise(r => setTimeout(r, slow));
-    let end!: (x: unknown) => void; const done = new Promise(r => { end = r; }), stop = vi.fn(() => end({ secs: 5 })); turns.push({ sound: shared.onSound, stop, audio: shared.audio }); return { stop, done };
+  recordTurn: async (_most: number, _signal: AbortSignal, _level: unknown, shared: { audio: () => unknown; onSound: (p: number) => void; onMic: (ms: number) => void }) => {
+    shared.audio(); if (slow) await new Promise(r => setTimeout(r, slow)); shared.onMic(slow);
+    let end!: (x: unknown) => void; const done = new Promise(r => { end = r; }), stop = vi.fn(() => end({ secs: 5 })); turns.push({ sound: shared.onSound, stop, audio: shared.audio() }); return { stop, done };
   },
 }));
 const { Hands } = await import('../src/app/lib/hands.ts');
@@ -28,10 +28,14 @@ describe('the microphone of a part', () => {
   });
   it('leaves the end to the learner after “Tap instead”', async () => { const h = new Hands(false), r = (await turn(h, []))!; hush(0, 1000); play(0, voice, 3000); h.on = false; hush(0, 20_000); expect(turns[0]!.stop).not.toHaveBeenCalled(); expect(r.guessed()).toBe(false); });
   it('says it when the microphone gives nothing at all', async () => { const heard: string[] = []; await turn(new Hands(false), heard); vi.advanceTimersByTime(4100); expect(heard).toEqual(['dead']); });
-  it('notices that the browser asks again, but not at the first turn', async () => {
-    slow = 5000; const h = new Hands(false), a = turn(h, []); await vi.advanceTimersByTimeAsync(5000); await a; expect(h.asks).toBe(false); const b = turn(h, []); await vi.advanceTimersByTimeAsync(5000); await b; expect(h.asks).toBe(true);
-    h.fail(); h.renew(); expect(h.on, 'a new part does not bring it back').toBe(false);
+  it('goes over to taps when the browser is slow twice in a row, and not for the whole exam', async () => {
+    const h = new Hands(false), open = async (ms: number) => { slow = ms; const t = turn(h, []); await vi.advanceTimersByTimeAsync(ms); await t; return h.asks; };
+    expect(await open(5000), 'the first question').toBe(false); expect(await open(3000), 'a headset').toBe(false); expect(await open(100)).toBe(false); expect(await open(3000)).toBe(false); expect(await open(3000)).toBe(true);
+    h.on = false; h.renew(); expect([h.on, h.asks]).toEqual([true, false]); expect(await open(3000)).toBe(true);
+    h.fail(); h.renew(); expect(h.on, 'a microphone that did not open').toBe(false);
   });
+  it('keeps the patience of a part for a turn that is taken back from the next part', () => { const h = new Hands(false); h.wait(); h.wait(); const before = h.slower; h.renew(); expect(h.slower).toBe(0); h.wait(before); expect(h.slower).toBe(3000); });
+  it('gives a new sound context when the page was hidden while the browser asked', async () => { slow = 3000; const h = new Hands(false), t = turn(h, []); await vi.advanceTimersByTimeAsync(1000); h.sleep(); await vi.advanceTimersByTimeAsync(2000); await t; expect(turns[0]!.audio).toBe(Sound.all[1]); expect(Sound.all.map(a => a.state)).toEqual(['closed', 'running']); });
   it('keeps one sound context, and gets it back at a tap', async () => {
     const h = new Hands(false); await turn(h, []); await turn(h, []); expect(Sound.all).toHaveLength(1); expect(turns[1]!.audio).toBe(turns[0]!.audio);
     Sound.all[0]!.state = 'interrupted'; h.wake(); expect([Sound.all.length, Sound.all[0]!.state]).toEqual([1, 'running']);

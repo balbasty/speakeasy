@@ -3,7 +3,7 @@ import type { Ear } from '../lib/ends.ts';
 import { Icon, upper } from '../ui/bits.tsx';
 
 export const TAPS = 'This part goes on with taps.';
-export const ASKS = 'Your browser asks again each time the microphone opens. So the examiner now waits for your taps.';
+export const ASKS = 'The microphone opens slowly. Your browser may ask you each time. So this part goes on with taps.';
 export const NOBODY = 'We did not hear you, so the microphone is off. Tap when you are ready to speak.';
 export const FINISHED = 'I have finished';
 
@@ -17,7 +17,7 @@ export const Listening = ({ ear, task, meter }: { ear: Ear | null; task: string;
   <p class="task">{upper(task.replace(/^Your turn: /, ''))}</p>
   <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />
   <p class="ear" data-ear={ear}>{ear === 'soon' ? <><svg class="ring" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="9" pathLength={1} /></svg><span>Your turn ends in a moment. Keep talking to go on.</span></>
-    : ear === 'noisy' ? <><Icon name="info" size={20} /><span>It is noisy here. Tap when you have finished.</span></>
+    : ear === 'noisy' ? <><Icon name="info" size={20} /><span>We cannot hear when you stop. Tap when you have finished.</span></>
     : ear === 'still' ? <span>It is your turn. We cannot hear you yet.</span>
     : ear === 'waiting' ? <span>Speak when you are ready.</span> : <span>When you stop, your turn ends by itself.</span>}</p></>;
 /** For a few seconds after the app has ended a turn. */

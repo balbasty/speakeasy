@@ -217,7 +217,7 @@ the first step without a model (below). `match`, the one above, and one or two c
 **The examiner hears when you stop** (`listen`). No model and no download. After the tap that starts a part, the microphone
 opens by itself when it is the learner's turn, and the app finds the end of the turn from the sound.
 
-- `src/app/lib/ends.ts` decides, from how loud each 20 ms is: 2.5 s of silence after an answer (3.5 s if it was short), 3 s after
+- `src/app/lib/ends.ts` decides, from how loud each 20 ms is: 2.5 s of silence after an answer (3.5 s if it was short, 7 s after a mere "um"), 3 s after
   20 s of talk in a topic that the learner leads (6 s before that), and 5 s in a talk with a limit. It is plain logic, and its
   tests use traces of the app's own clips (`scripts/voice-traces.mjs`).
 - `src/app/lib/hands.ts` holds the microphone of a part: one sound context, made at a tap, and a new stream for each turn. The
@@ -226,7 +226,8 @@ opens by itself when it is the learner's turn, and the app finds the end of the 
 - `src/app/examiner/` has the choice, its card in Settings, and what the two screens (`Talk.tsx`, `MockTalk.tsx`) share.
 - A guess can be wrong. For 5 seconds, "I had not finished" puts back the turn, the course and the clock, and keeps what was
   said (`takeBack` in `mock.ts`). A part that ended on a guess is saved only after that.
-- Where the sound is no help (noise, a refused or silent microphone, a browser that asks each time), the learner taps, as before.
+- Where the sound is no help (noise, another voice, a refused or silent microphone, a browser that is slow to open it twice in a
+  row), the learner taps, as before. A sound context that an iPhone takes away for a moment gets 1.5 s to come back.
 - `npm run test:hands` tries all of it in a browser with a pretend microphone.
 
 **Free conversation.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows

@@ -23,7 +23,9 @@ const watch = ({ fast, way }) => {
   Object.assign(window, { mics: [], contexts: [], players: new Set(), faults: [], opens: 0, shut: 0 });
   document.addEventListener('securitypolicyviolation', e => console.error(`POLICY ${e.violatedDirective}`));
   const Real = window.AudioContext, media = navigator.mediaDevices, ask = media.getUserMedia.bind(media), play = HTMLMediaElement.prototype.play;
-  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } };
+  window.AudioContext = class extends Real { constructor(...a) { super(...a); window.contexts.push(this); } resume() { return performance.now() < (window.gone ?? 0) ? Promise.reject(new DOMException('no', 'InvalidStateError')) : super.resume(); } };
+  /** Takes the sound away for a moment, as an iPhone may when the microphone opens or closes. */
+  const take = () => { if (!window.breaks) return; window.gone = performance.now() + window.breaks; for (const c of window.contexts) if (c.state === 'running') void c.suspend(); };
   /** What `window.talker` says takes the place of the file. */
   media.getUserMedia = async c => {
     window.opens++;
@@ -35,7 +37,7 @@ const watch = ({ fast, way }) => {
       for (let i = 0; i < d.length; i++) d[i] = t === 'nothing' ? 0 : (Math.random() * 2 - 1) * (t === 'noise' ? 0.3 : 0.002);
       const n = a.createBufferSource(); n.buffer = b; n.loop = true; n.connect(to); n.start(); s = to.stream;
     } else s = await ask(c);
-    window.mics.push(...s.getTracks()); return s;
+    window.mics.push(...s.getTracks()); for (const x of s.getTracks()) { const stop = x.stop.bind(x); x.stop = () => { stop(); take(); }; } setTimeout(take, 30); return s;
   };
   HTMLMediaElement.prototype.play = function () { window.players.add(this); return play.call(this); };
   const live = () => window.mics.some(t => t.readyState === 'live'), sounds = () => [...window.players].some(p => !p.paused && !p.ended && p.currentTime > 0);
@@ -132,11 +134,21 @@ for (const [name, exam, route] of [['a practice', 'gese-7', 'practise/conversati
     const q = await open({ exam }); await q.at(route); await q.talker('nothing'); await q.tap('Start and record'); await q.page.getByText('We could not hear anything. Check that your microphone is on. This part goes on with taps.').waitFor(); await q.talker(null); await q.tap('Start speaking'); await q.says('Speak now. We are recording.'); await q.page.waitForTimeout(2000); await q.tap('I have finished speaking'); await q.page.waitForTimeout(500); await q.away(); await q.done();
   });
   await step(`permission is asked again: ${name}`, async () => {
-    const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.says('Listen'); await page.evaluate(() => { window.slow = 3000; }); await p.on(); await p.ear('speaking'); await page.getByText('Your browser asks again each time').waitFor(); await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); const n = await p.turns(); await page.waitForTimeout(1000); assert.equal(await p.turns(), n); await p.away(); await p.done();
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.says('Listen'); await page.evaluate(() => { window.slow = 3000; }); await p.on(); await p.ear('speaking'); await p.says('Listen'); assert.equal(await page.getByText('Your browser may ask you each time').count(), 0, 'once can be a headset'); await p.on(); await p.ear('speaking'); await page.getByText('Your browser may ask you each time').waitFor(); await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); const n = await p.turns(); await page.waitForTimeout(1000); assert.equal(await p.turns(), n); await p.away(); await p.done();
   });
   await step(`the browser never answers: ${name}`, async () => {
     const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('never'); await tap('Start and record'); await p.says('Your turn'); await page.waitForFunction(() => window.opens === 1); await p.talker(null); await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Tap instead'); b.click(); b.click(); });
     await tap('Start speaking'); await p.says('Speak now. We are recording.'); await page.waitForTimeout(1500); await tap('I have finished speaking'); assert.equal(await p.turns(), 2); await page.waitForTimeout(300); await p.away(); await p.done();
+  });
+  await step(`“I had not finished” while the next turn's microphone opens: ${name}`, async () => {
+    for (const slow of [1000, 3000]) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.ear('speaking'); await page.evaluate(x => { window.slow = x; }, slow); await page.waitForFunction(() => window.opens === 2, null, { polling: 20 }); await tap('I had not finished'); await page.waitForFunction(() => window.opens === 3); await p.on(); await p.ear('speaking'); await p.says('Listen'); await p.away(); await p.done(); }
+  });
+  await step(`the page is hidden while the browser asks: ${name}`, async () => {
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await page.evaluate(() => { window.slow = 4000; }); await tap('Start and record'); await page.waitForFunction(() => window.opens === 1); await p.hide(true); await page.waitForTimeout(1000); await p.hide(false); await page.evaluate(() => { window.slow = 0; }); await page.waitForTimeout(4000); assert.equal(await page.getByText('This part goes on with taps.').count(), 0);
+    const go = page.getByRole('button', { name: /^(Go on|Start speaking)$/, disabled: false }); if (await go.count()) await go.first().click(); await p.on(); await p.ear('speaking'); await p.away(); await p.done();
+  });
+  await step(`the sound goes away for a moment each time the microphone opens or closes: ${name}`, async () => {
+    for (const ms of [100, 500]) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await page.evaluate(x => { window.breaks = x; }, ms); await tap('Start and record'); for (let i = 0; i < 2; i++) { await p.on(); await p.ear('speaking'); await p.says('Listen'); assert.equal(await page.getByText(/switched off|goes on with taps/).count(), 0); } await p.away(); await p.done(); }
   });
   await step(`the page is hidden: ${name}`, async () => {
     for (const when of ['waiting', 'speaking', 'listen']) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); if (when === 'listen') await p.says('Listen'); else { await p.on(); await p.ear(when); }

@@ -16,9 +16,11 @@ export type Ear =
 export type Kind = 'answer' | 'topic' | 'talk';
 
 /** In ms. How long a pause is that ends a turn. */
-export const PAUSE = { answer: 2500, begun: 3500, topic: 3000, early: 6000, talk: 5000 } as const;
+export const PAUSE = { answer: 2500, begun: 3500, hardly: 7000, topic: 3000, early: 6000, talk: 5000 } as const;
 /** Less than this was said: perhaps only “Um…”, or a name. The pause is then `begun`. */
 export const SHORT = 3000;
+/** Less than this was said in all: a cough, or “Um…” before the learner has thought of anything. The pause is then `hardly`. */
+export const HARDLY = 1000;
 /** In a topic the examiner asks at a pause after this much talk. Before that, only a long silence (`early`) counts. */
 export const TALKED = 20_000;
 /** The screen shows the last part of the pause. */
@@ -30,7 +32,9 @@ export const MORE = 1500, SLOWER = 1000, SLOWEST = 3000;
 const MS = 20, WARM = 300, DEAD = 3000;
 const ROOM = 3000 / MS, LEAST = 200 / MS; // the room is judged by the last 3 s, and by no less than 0.2 s
 const LOUD = 3.2e-4, LONG = 4000; // a room above -35 dB for so long: pauses cannot be heard in it. In fluent speech there is always something quieter within 1.1 s
-const ENDLESS = 45_000, BREATH = 1000; // nobody answers for so long without a second of silence: that is music or a television
+const ENDLESS = 90_000, UNBROKEN = 45_000, BREATH = 1000, WORDS = 400; // hardly anybody answers for so long without a second of silence, and nobody without 0.4 s: that is music, or a television
+const WEAK = 0.063, OTHERS = 6000; // only sounds 12 dB below the voice for so long: the learner has stopped, and somebody else goes on
+const APART = 900, BIT = 600, BITS = 5; // so many short sounds in a row, each on its own: that is not an answer
 const GAP = 500; // between words
 const FAR = 0.003; // 25 dB below the voice: a breath, or somebody in another room
 
@@ -46,7 +50,11 @@ export class Ends {
   private said = 0; // ms of speech, with its short gaps
   private first = 0; private latest = 0; // when the first and the latest syllable ended
   private loudFor = 0; // ms
-  private breath = 0; // when the latest pause for breath ended
+  private breath = 0; private word = 0; // when the latest pause of 1 s and of 0.4 s ended
+  private strong = 0; // when the latest syllable ended that was about as loud as the voice
+  private bit = 0; private bits = 0; // when the latest stretch of sound began, and how many short ones there were in a row
+  /** Why it is noisy: a steady noise, which stays. Otherwise it was only this turn. */
+  steady = false;
 
   /** `begun`: the turn goes on after “I had not finished”, so silence ends it too. `extra`: ms more for each pause. */
   constructor(kind: Kind, extra = 0, begun = false) { this.kind = kind; this.extra = extra; this.begun = begun; }
@@ -56,7 +64,7 @@ export class Ends {
   /** The pause that would end the turn now, in ms. */
   get pause(): number {
     const p = this.kind === 'talk' ? PAUSE.talk : this.kind === 'topic' ? (this.latest - this.first >= TALKED ? PAUSE.topic : PAUSE.early) : this.said < SHORT ? PAUSE.begun : PAUSE.answer;
-    return p + this.extra;
+    return (this.spoke && this.said < HARDLY && !this.begun ? PAUSE.hardly : p) + this.extra;
   }
   /** One more 20 ms of sound. */
   hear(power: number): Ear {
@@ -71,7 +79,8 @@ export class Ends {
     const sorted = this.last.toSorted((a, b) => a - b), room = sorted[Math.floor(sorted.length / 10)]!;
     this.syllable(power, Math.max(room * ABOVE, FAINT));
     this.loudFor = this.last.length === ROOM && room > LOUD ? this.loudFor + MS : 0;
-    if (this.loudFor >= LONG || (this.kind === 'answer' && this.spoke && this.latest - this.breath > ENDLESS)) return this.now = 'noisy';
+    if (this.loudFor >= LONG) { this.steady = true; return this.now = 'noisy'; }
+    if (this.spoke && (this.latest - this.strong > OTHERS || this.bits >= BITS || (this.kind === 'answer' && (this.latest - this.breath > ENDLESS || this.latest - this.word > UNBROKEN)))) return this.now = 'noisy';
     const quiet = this.at - (this.spoke ? this.latest : 0);
     if (this.spoke || this.begun) return this.now = quiet >= this.pause ? 'ended' : quiet >= this.pause - SOON ? 'soon' : this.spoke ? 'speaking' : 'waiting';
     return this.now = this.at >= NOBODY ? 'nobody' : this.at >= STILL ? 'still' : 'waiting';
@@ -86,9 +95,12 @@ export class Ends {
     for (const p of fresh) this.voice.push(p);
     if (this.voice.length > 500) this.voice.splice(0, this.voice.length - 500);
     const gap = this.at - this.latest;
-    if (this.latest === 0 || (!this.spoke && gap > GAP)) { this.first = this.breath = this.at; this.said = RUN * MS; } else this.said += gap > GAP ? RUN * MS : gap;
+    if (this.latest === 0 || (!this.spoke && gap > GAP)) { this.first = this.breath = this.word = this.at; this.said = RUN * MS; } else this.said += gap > GAP ? RUN * MS : gap;
     if (gap > BREATH) this.breath = this.at;
+    if (gap > WORDS) this.word = this.at;
+    if (gap > APART) { this.bits = this.bit && this.latest - this.bit < BIT ? this.bits + 1 : 0; this.bit = this.at; } else if (this.at - this.bit >= BIT) this.bits = 0;
     this.latest = this.at;
+    if (this.voice.length < 50 || middle(this.run.slice(-RUN)) >= this.loud() * WEAK) this.strong = this.at;
   }
   private loud(): number { return this.voice.toSorted((a, b) => a - b)[Math.floor(this.voice.length * 0.75)]!; }
 }

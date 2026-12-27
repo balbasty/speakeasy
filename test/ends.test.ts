@@ -28,7 +28,8 @@ describe('the end of a turn, with made-up sound', () => {
   it('comes 2.5 s after the last word, and shows it for the last 1.5 s', () => {
     const p = play([...flat(1000), ...talk(6000), ...flat(4000)]); expect(p.ears).toEqual(['waiting', 'speaking', 'soon', 'ended']); near(p.seen[1]![1], 1100); near(p.seen[2]![1], 7000 + PAUSE.answer - SOON); near(p.at, 7000 + PAUSE.answer);
   });
-  it('waits longer for somebody who has said little', () => near(play([...flat(1000), ...talk(900), ...flat(6000)]).at, 1900 + PAUSE.begun));
+  it('waits longer for somebody who has said little', () => near(play([...flat(1000), ...talk(2000), ...flat(6000)]).at, 3000 + PAUSE.begun));
+  it('waits much longer after “Um…” or a cough', () => { for (const ms of [200, 400, 700]) { const t = [...flat(1000), ...talk(ms), ...flat(4500)]; expect(play(t).over).toBe('speaking'); near(play([...t, ...talk(4000), ...flat(4000)]).at, 1000 + ms + 8500 + PAUSE.answer); near(play([...t, ...flat(5000)]).at, 1000 + ms + PAUSE.hardly); } });
   it('goes on through pauses of 2.2 s, and the notice goes away', () => {
     const t = [...flat(800), ...talk(3500)]; for (let i = 0; i < 5; i++) t.push(...flat(2200), ...talk(1500)); const p = play([...t, ...flat(4000)]);
     expect(p.over).toBe('ended'); near(p.at, t.length * 20 + PAUSE.answer); expect(p.ears.filter(x => x === 'soon')).toHaveLength(6);
@@ -42,7 +43,7 @@ describe('the end of a turn, with made-up sound', () => {
     const c = [...flat(500), ...talk(4000), ...flat(6000)]; for (let i = 0; i < 4; i++) c[n(5500) + i] = -12; near(play(c).at, 4500 + PAUSE.answer);
   });
   it('begins at once with somebody who speaks as soon as the microphone is on', () => { const p = play([...talk(5000), ...flat(4000)]); expect(p.seen[1]![0]).toBe('speaking'); expect(p.seen[1]![1]).toBeLessThan(1200); near(p.at, 5000 + PAUSE.answer); });
-  it('hears a short “Yes.”', () => { const p = play([...flat(2000), ...flat(340, -25), ...flat(6000)]); expect(p.over).toBe('ended'); near(p.at, 2340 + PAUSE.begun); });
+  it('hears a short “Yes.”', () => { const p = play([...flat(2000), ...flat(340, -25), ...flat(9000)]); expect(p.over).toBe('ended'); near(p.at, 2340 + PAUSE.hardly); });
   it('follows a room that gets louder or quieter', () => {
     for (const [a, b] of [[-70, -45], [-45, -70]] as const) { const t = [...inRoom([...flat(1000, -99), ...talk(5000)], a), ...inRoom([...talk(5000), ...flat(8000, -99)], b)]; const p = play(t); expect(p.over).toBe('ended'); near(p.at, 11_000 + PAUSE.answer); }
     const fan = play([...flat(1000), ...talk(4000), ...inRoom(flat(9000, -99), -42)]); expect(fan.over).toBe('ended'); expect(fan.at).toBeLessThan(5000 + 3000 + PAUSE.answer + 300); // the noise began in the pause: it is known as the room within 3 s
@@ -54,6 +55,15 @@ describe('the end of a turn, with made-up sound', () => {
     const music = play(talk(70_000, -30)); expect(music.over).toBe('noisy');
     const topic = play([...flat(500), ...talk(70_000), ...flat(4000)], 'topic'); expect(topic.over).toBe('ended');
   });
+  it('takes a fluent speaker for one, not for a noise', () => {
+    for (const gap of [450, 600, 900]) for (const kind of ['answer', 'topic', 'talk'] as const) { const t = flat(1000); while (t.length < n(80_000)) t.push(...talk(3000), ...flat(gap)); const p = play([...t, ...flat(6000)], kind); expect(p.over, `${gap} ${kind}`).toBe('ended'); expect(p.at).toBeGreaterThan(80_000); }
+  });
+  it('leaves the end to a tap where short sounds keep coming: another voice, or a television', () => {
+    for (const far of [-37, -30, -20]) for (const every of [1200, 1500, 2000]) for (const kind of ['answer', 'topic', 'talk'] as const) { const t = [...flat(1000), ...talk(6000)]; for (let i = 0; i < 30; i++) t.push(...flat(every - 300), ...talk(300, far)); const p = play(t, kind); expect(p.over, `${far} ${every} ${kind}`).toBe('noisy'); expect(p.at).toBeLessThan(7000 + 12_500); expect(p.e.steady).toBe(false); }
+    const alone = flat(1000); for (let i = 0; i < 30; i++) alone.push(...flat(1200), ...talk(300, -37)); expect(play(alone).over).toBe('noisy');
+    const words = play([...flat(1000), ...talk(6000), ...talk(20_000, -37)]); expect(words.over, 'somebody else talks on').toBe('noisy'); expect(words.at).toBeLessThan(14_000);
+  });
+  it('knows a steady noise, which is there in the next turn too', () => expect(play(inRoom([...flat(2000, -99), ...talk(9000, -20)], -30)).e.steady).toBe(true));
   it('is still sure in a room with an even noise that is not so loud', () => { const p = play(inRoom([...flat(1500, -99), ...talk(6000), ...flat(4000, -99)], -38)); expect(p.over).toBe('ended'); near(p.at, 7500 + PAUSE.answer); });
   it('goes by the kind of turn', () => {
     const t = [...flat(500), ...talk(8000), ...flat(9000)]; near(play(t, 'topic').at, 8500 + PAUSE.early); near(play(t, 'talk').at, 8500 + PAUSE.talk);

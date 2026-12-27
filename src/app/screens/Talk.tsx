@@ -115,7 +115,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
         if (tick() > 0) { ways.offer({ turns: all.current, lines: l, used: elapsed(clock.current, Date.now()), restore: k?.() }); if (e) ways.lapseIn(); }
       } else ways.lapse();
       const asks = h?.asks && h.on;
-      if (asks) h.fail();
+      if (asks) h.on = false;
       ended(asks ? ASKS : (take.cut && CUT[take.cut]) || (take.silent && !guessed ? SILENT : ''));
     } catch (e) {
       if (mine.signal.aborted) return;
@@ -138,7 +138,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
   function notFinished() {
     const b = ways.take();
     if (!b) return;
-    stop.current?.abort(); recording.current = null; ways.setEar(null); setProblem(''); setSaying(false);
+    stop.current?.abort(); busy.current = null; recording.current = null; ways.setEar(null); setProblem(''); setSaying(false);
     all.current = b.turns; setTurns(b.turns); setLines(b.lines); b.restore?.(); clock.current = { used: b.used, since: null };
     setStep('opening'); player.stop(); hands?.wake(); hands?.wait(); ways.later(() => void start(true), OPENS);
   }

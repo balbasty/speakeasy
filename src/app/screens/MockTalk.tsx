@@ -27,7 +27,7 @@ const chance = Math.random, now = () => Date.now();
 type Run = ReturnType<typeof useExam>;
 export type Way = ReturnType<typeof useGuard>;
 
-interface Undo { was: Mock; turn: Turn | null; at: number }
+interface Undo { was: Mock; turn: Turn | null; at: number; slower: number }
 /** Joins the course of the exam to the player, the microphone and the clock. `onPart` hears of each part that is finished. */
 export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
   const [mock, setMock] = useState<Mock | null>(null), [mic, showMic] = useState(true), [recorded, setRecorded] = useState(true), [problem, setProblem] = useState('');
@@ -95,13 +95,13 @@ export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
       if (recording.current === r) recording.current = null;
       if (mine.signal.aborted) return;
       turns.setEar(null);
-      if (h?.asks && h.on) { h.fail(); setProblem(ASKS); }
+      if (h?.asks && h.on) { h.on = false; setProblem(ASKS); }
       if (!take) return;
       const guessed = 'guessed' in r && (r as Turned).guessed(), turn = take.secs > 0 && !(guessed && !(r as Turned).spoke()) ? { who: 'you' as const, secs: take.secs, take } : null, { cut } = take;
       if (ending.current) return act(m => end(m, now(), turn));
       if (cut === 'hidden' || cut === 'mic') act(m => stop(m, cut, now()));
       if (take.silent && !cut && !guessed) setProblem(SILENT);
-      if (guessed && stepNow() === 'speaking') turns.offer({ was: ref.current, turn, at: now() }); else turns.lapse();
+      if (guessed && stepNow() === 'speaking') turns.offer({ was: ref.current, turn, at: now(), slower: h?.slower ?? 0 }); else turns.lapse();
       act(m => goesOnAlone(spoken(m, turn, now(), chance)));
       if (guessed && stepNow() !== 'choose') turns.lapseIn();
     } catch (e) {
@@ -134,7 +134,7 @@ export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
       const b = turns.take();
       if (!b) return;
       due.current = []; hold.current?.abort(); recording.current = null; turns.setEar(null);
-      to(takeBack(b.was, b.turn, b.at, now())); own.current?.wake(); own.current?.wait(); turns.later(() => void start(true), OPENS);
+      to(takeBack(b.was, b.turn, b.at, now())); own.current?.wake(); own.current?.wait(b.slower); turns.later(() => void start(true), OPENS);
     },
     /** The rest of this part goes on with taps. What is being recorded goes on too. A browser that never answers when the microphone is to open does not keep the learner waiting. */
     tapInstead() { if (!own.current) return; own.current.on = false; if (stepNow() === 'opening') { turns.quiet(); hold.current?.abort(); act(m => noMic(m, now())); } else if (unspoken()) unsay(); else turns.setEar(null); setProblem(''); redraw({}); },

@@ -7,13 +7,18 @@ import { Downsampler, wavBlob } from './pcm.ts';
 export interface Take { blob: Blob; secs: number; silent: boolean; cut?: 'hidden' | 'limit' | 'mic' }
 export interface Recording { stop(): void; done: Promise<Take | null> }
 
-/** For a part in which the microphone opens by itself (hands.ts): its own sound context, which stays open for the next turn, and who hears how loud each 20 ms is. */
-export interface Shared { audio: AudioContext; onSound: (power: number) => void }
+/** For a part in which the microphone opens by itself (hands.ts): its own sound context, which stays open for the next turn, who hears how loud each 20 ms is, and how long the browser took to give the microphone, in ms. `audio` makes a new context if the last one was closed while the browser asked for permission. */
+export interface Shared { audio(): AudioContext; onSound(power: number): void; onMic(ms: number): void }
 
 /** So long may the processor take to end, in ms. It never needs that, unless the context has stopped already. */
 const LAST = 300;
 /** A shared context that does not run again within this time, in ms, has been taken away. It was started by a tap long ago, so the browser may keep the page waiting for ever. */
 const WAKE = 1500;
+/** Gets a shared context to run, for up to `WAKE`. It asks more than once: an iPhone refuses while something else has the sound. False when it stays away. */
+export async function runs(audio: AudioContext): Promise<boolean> {
+  for (let t = 0; t < WAKE && audio.state !== 'closed'; t += 100) { if (audio.state === 'running') return true; audio.resume().catch(() => {}); await new Promise(r => setTimeout(r, 100)); }
+  return audio.state === 'running';
+}
 /** The contexts that have the processor already. A name can be registered only once in each. */
 const known = new WeakSet<AudioContext>();
 const QUIET = 0.008; // a peak below this is an empty room, a microphone that is off, or a quiet phone: then it is silent only if nothing in it is like speech
@@ -27,11 +32,13 @@ const QUIET = 0.008; // a peak below this is an empty room, a microphone that is
  */
 export async function recordTurn(most: number, signal: AbortSignal, onLevel: (level: number) => void, shared?: Shared): Promise<Recording | null> {
   if (typeof AudioContext === 'undefined' || !navigator.mediaDevices?.getUserMedia) throw new MicError('unsupported');
-  const audio = shared?.audio ?? new AudioContext(), shut = () => { if (!shared && audio.state !== 'closed') void audio.close(); };
-  const wake = () => (shared ? Promise.race([audio.resume(), new Promise<void>((_, no) => { setTimeout(() => no(new MicError('busy', 'The sound context did not run')), WAKE); })]) : audio.resume());
-  const awake = wake(); // before any await, while the tap still counts
+  let audio = shared?.audio() ?? new AudioContext();
+  const shut = () => { if (!shared && audio.state !== 'closed') void audio.close(); };
+  const wake = async () => { if (!shared) return audio.resume(); if (!await runs(audio)) throw new MicError('busy', 'The sound context did not run'); };
+  let awake = wake(); // before any await, while the tap still counts
   awake.catch(() => {}); // checked again below
   let mic: MediaStream;
+  const from = performance.now();
   try {
     mic = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: true } });
   } catch (e) {
@@ -39,6 +46,7 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
     const name = (e as Error).name;
     throw new MicError(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : name === 'NotFoundError' || name === 'OverconstrainedError' ? 'missing' : 'busy', String(e));
   }
+  shared?.onMic(performance.now() - from);
   let quit = async () => {};
   const release = () => { mic.getTracks().forEach(t => t.stop()); void quit().finally(shut); };
   const gone = () => signal.aborted || document.hidden;
@@ -48,6 +56,7 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
   document.addEventListener('visibilitychange', early); signal.addEventListener('abort', early);
   const settled = () => { document.removeEventListener('visibilitychange', early); signal.removeEventListener('abort', early); };
   try {
+    if (shared && !gone()) { const a = shared.audio(); if (a !== audio) { audio = a; awake = wake(); } }
     if (shared) await awake.catch(() => {}); else await awake;
     if (audio.state !== 'running' && !gone()) await wake();
     let node: AudioNode, listen: (take: (part: Float32Array) => void) => void;
@@ -90,7 +99,10 @@ export async function recordTurn(most: number, signal: AbortSignal, onLevel: (le
     const ears = new AbortController(), on = { signal: ears.signal }; // nothing may hold on to the context afterwards
     signal.addEventListener('abort', drop, on); document.addEventListener('visibilitychange', hide, on); addEventListener('pagehide', drop, on);
     mic.getTracks().forEach(t => t.addEventListener('ended', () => end(true, 'mic'), on)); // unplugged, or permission taken back
-    audio.addEventListener('statechange', () => { if (audio.state !== 'running') end(true, 'mic'); }, on); // a phone call, for example
+    // A phone call, for example. An iPhone may also stop a shared context for a moment when the microphone opens, so that one gets time to come back.
+    let waits = false;
+    const lost = async () => { if (waits || audio.state === 'running') return; waits = true; const back = !!shared && await runs(audio); waits = false; if (!back) end(true, 'mic'); };
+    audio.addEventListener('statechange', () => void lost(), on); if (shared) void lost();
     const timer = setTimeout(end, (most + 1) * 1000, true, 'limit'); // in case no sound arrives at all
     listen(part => {
       if (finished) return;
