@@ -9,6 +9,7 @@ import { acceptErase, combine, lost, markAhead, setRight, sharedText, topicText 
 import { Drive, DriveError, revoke, type Trouble } from './drive.ts';
 import { findEarlier, type Search, type Version } from './earlier.ts';
 import { CannotKeep, DatesAhead, EraseAhead, OtherCopy, Unseen, deleteCopies, dropAside, holdsCopy, setCopiesAside, syncOnce, type Consent, type Plan } from './engine.ts';
+import { CONFIG_KEY, NEXT_KEY } from './start.ts';
 import { keepTopics, olderTopics } from './topics.ts';
 
 /**
@@ -18,7 +19,7 @@ import { keepTopics, olderTopics } from './topics.ts';
 export const available = validClientId(GOOGLE_CLIENT_ID) && typeof AbortSignal.any === 'function';
 export const PERMISSIONS = 'https://myaccount.google.com/permissions';
 /** `sync`: see Config. `last-copies`: labels from before signing out. `kept-here`: see keptHere. */
-export const CONFIG_KEY = `${PREFIX}sync`, LAST_KEY = `${PREFIX}last-copies`, REJOIN_KEY = `${PREFIX}kept-here`;
+export const LAST_KEY = `${PREFIX}last-copies`, REJOIN_KEY = `${PREFIX}kept-here`;
 
 interface Config {
   lastAt: number | null;
@@ -311,9 +312,6 @@ const REPLY: Record<Extract<Reply, { kind: 'failed' }>['reason'], string> = {
   mismatch: 'The app could not match that sign-in to this window, so it was not used. Try again.',
   other: 'Google could not complete the sign-in. Try again.',
 };
-const NEXT_KEY = `${PREFIX}sync-next`;
-/** The page is about to reload at the learner's request, and should then go on to sync. */
-export function syncAfterReload() { try { sessionStorage.setItem(NEXT_KEY, '1'); } catch { /* then they tap Sync again */ } }
 function takeNext(): boolean { try { const on = sessionStorage.getItem(NEXT_KEY) === '1'; sessionStorage.removeItem(NEXT_KEY); return on; } catch { return false; } }
 
 /** Picks up where the learner left off before going to Google. Call once, after the first render. */

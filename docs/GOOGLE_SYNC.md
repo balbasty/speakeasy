@@ -39,7 +39,7 @@ A new part of the state syncs by itself, but a test fails until it is added to t
 
 - **Signing in** is a full-page redirect to Google and back (`response_type=token`), without any Google script. The reply counts only in the
   tab that asked, once, within ten minutes, with the same random `state`. `src/app/boot.ts` takes it out of the address before the rest
-  of the app runs. Only `public/look.js` comes earlier: it compares the address with that of the home page and keeps nothing. The token
+  of the app runs. Only `public/look.js` and `src/app/early.js` come earlier: they compare the address with that of the home page and keep nothing. The token
   lives in memory for about an hour. There is no refresh token.
 - **When.** After a tap. Then, while signed in, 3 seconds after a page is left, if something changed. Never during an exercise.
 - **A sync** reads every copy, checks each as strictly as a loaded file, merges, compares the list again, and writes. Then it looks once

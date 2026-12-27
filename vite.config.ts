@@ -3,14 +3,14 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
-import type { Plugin } from 'vite';
+import { runnerImport, type Plugin } from 'vite';
 import './scripts/switch.ts'; // before src/config.ts
 import { MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withCheck } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, checkPageCsp, EXAMINER_CSP, headersFile, PAGE_CSP, trialCsp } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
-import { filesOf, worker } from './scripts/worker.ts';
+import { filesOf, print, worker } from './scripts/worker.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { EXAMS } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
@@ -102,6 +102,32 @@ function fileOf(bundle: Record<string, { type: string; fileName: string; moduleI
   return found.fileName;
 }
 
+type Bundle = Record<string, { type: string; fileName: string; moduleIds?: string[]; imports?: string[]; viteMetadata?: { importedCss: Set<string> }; code?: string; source?: string | Uint8Array }>;
+/** A file with everything that it imports at once. */
+function withImports(bundle: Bundle, file: string, out = new Set<string>()): Set<string> {
+  if (out.has(file)) return out;
+  out.add(file);
+  for (const f of bundle[file]?.imports ?? []) if (bundle[f]) withImports(bundle, f, out);
+  return out;
+}
+/**
+ * What early.js can ask for side by side with the app's own file, as name:file:bytes: what every page needs (`start`), each exam, sync, the content of
+ * the general practice, all the other pages (`rest`), and the fonts of the first page. The bytes are for the bar that shows how much has come.
+ */
+function partsOf(bundle: Bundle, page: string): string {
+  const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
+  const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
+  for (const { id } of EXAMS) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}\\.(json|ts)$`));
+  add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
+  for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
+  return out.join(' ');
+}
+/** public/look.js and the panel behind it, in one file with a name of its own, so that a page never meets that of another version. */
+async function early(): Promise<string> {
+  const { module } = await runnerImport<typeof import('./scripts/drawings.ts')>(path('./scripts/drawings.ts'), { configFile: false, logLevel: 'error' }), read = (f: string) => readFileSync(path(f), 'utf8');
+  return `${read('./public/look.js')}\n${read('./src/app/early.js').replace('__DRAWINGS__', () => JSON.stringify(module.packed(module.drawings())))}`;
+}
+
 /** Words that say that a module may read the address or the storage. */
 const PRIVATE = /\b(localStorage|sessionStorage|indexedDB|cookie|location|history|navigation|referrer|documentURI|baseURI|document\.URL|performance\.getEntries\w*|PerformanceObserver)\b/;
 /** The address of one of our own files. What follows the # is not part of it. */
@@ -125,13 +151,24 @@ function firstOf(bundle: Record<string, { type: string; fileName: string; module
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
 function offline(fake: boolean): Plugin {
+  let first = '';
   return {
     name: 'offline', apply: 'build',
+    async buildStart() { first = await early(); },
     transformIndexHtml: (html, ctx) => (ctx.path === '/index.html' ? html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta name="built" content="${made()}" />`).replace(/(<meta name="entrances" content=")([^"]+)/, (_, a: string, ways: string) => a + ways.split(' ').map(w => `${w}:${fileOf(ctx.bundle ?? {}, `/ui/entrances/${w}.tsx`)}`).join(' ')) : html),
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
         firstOf(bundle);
+        const start = bundle['index.html'], look = `assets/look-${createHash('sha256').update(first).digest('base64url').slice(0, 8)}.js`;
+        if (start?.type === 'asset') {
+          const html = String(start.source), app = /<script type="module" crossorigin src="(\.\/assets\/[^"]+)"/.exec(html)?.[1], tag = /<script\s+src="\.\/look\.js"><\/script>/;
+          if (!app || !tag.test(html)) throw new Error('index.html does not have the scripts that were expected');
+          this.emitFile({ type: 'asset', fileName: look, source: first });
+          // A file that the browser is told to fetch says when it has come, and the app's own script only when it has run.
+          const full = html.replace(tag, `<script src="./${look}"></script>`).replace('<script type="module"', `<link rel="modulepreload" crossorigin href="${app}">\n    <script type="module"`);
+          start.source = full.replace(/(\n\s*)(<meta name="entrances")/, (_, gap: string, meta: string) => `${gap}<meta name="parts" content="${partsOf(bundle as Bundle, full.replace(`./${look}`, ''))}" />${gap}${meta}`);
+        }
         const voices: Record<string, Record<string, Uint8Array>> = {};
         for (const { id } of EXAMS) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
@@ -143,13 +180,15 @@ function offline(fake: boolean): Plugin {
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
-        const own = filesOf(bundle, '/index.html').filter(f => SOUND_CHECK || !f.startsWith('check/')), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'look.js', 'turn-recorder.js'], hash = createHash('sha256');
+        const own = filesOf(bundle, '/index.html').filter(f => SOUND_CHECK || !f.startsWith('check/')).concat(look), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'turn-recorder.js'], prints: Record<string, string> = {}, hash = createHash('sha256');
         const page = bundle['index.html'];
-        for (const f of own) { const o = bundle[f]!; hash.update(f).update(o.type === 'chunk' ? o.code : o.source); }
-        for (const f of extra) hash.update(f).update(readFileSync(path(`./public/${f}`)));
+        const note = (f: string, bytes: string | Uint8Array) => { prints[f] = print(bytes); hash.update(f).update(bytes); };
+        for (const f of own) { const o = bundle[f]; note(f, f === look ? first : o!.type === 'chunk' ? o!.code : (o as { source: string | Uint8Array }).source); }
+        for (const f of extra) note(f, readFileSync(path(`./public/${f}`)));
         if (page?.type === 'asset') hash.update(String(page.source).replace(builtMeta, '')); // a new date alone is not a new version
+        hash.update(headersFile(HOSTS)); // the stored page keeps the headers that it came with
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], voices, more) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, hash.update(sw).digest('hex').slice(0, 12), ['', ...own, ...extra], voices, more, prints) });
       },
     },
   };

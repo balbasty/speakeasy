@@ -106,6 +106,7 @@ export function Sync({ holds }: { holds: Holds }) {
 }
 
 /** Above other pages: one quiet line on Home and Progress for those who sync, and on any page what came of a tap. */
+export { resume } from './index.ts';
 export function SyncNotice({ page }: { page: string }) {
   const s = useSync(), own = page === 'home' || page === 'progress', stuck = !s.busy && (s.ask || s.problem || s.erasing);
   if (page === 'settings' || !available) return null;

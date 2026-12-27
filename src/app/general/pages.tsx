@@ -8,8 +8,9 @@ import { Rough, RoughNote, roughOf } from '../check/Rough.tsx';
 import { isOn, useChoice } from '../check/choice.ts';
 import { Offer, SwitchedOff, useFiles } from '../check/Offer.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, everything, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
+import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
+import { known } from './known.ts';
 import { MixCard } from './Mix.tsx';
 import { mixRound } from './mix.ts';
 import { GENERAL, isGeneral, type GeneralKind } from './names.ts';
@@ -21,8 +22,7 @@ import { isDue, isQuiet, isTextOnly, type Memory } from './schedule.ts';
 import { Listen, Unheard, type Playing } from './Speak.tsx';
 import { againText, clip, isAgain, plain, wordsOf, type PhraseTopic, type SentenceTopic, type SoundTopic, type Voice } from './types.ts';
 
-export { GENERAL, isGeneral, type GeneralKind };
-export const known = everything(general);
+export { GENERAL, known, isGeneral, type GeneralKind };
 type Topic = { id: string; name: string; hint: string; items: Bare[] } & ({ kind: 'sounds'; of: SoundTopic } | { kind: 'sentences'; of: SentenceTopic } | { kind: 'phrases'; of: PhraseTopic });
 const TOPICS: Record<GeneralKind, Topic[]> = {
   sounds: general.sounds.map(of => ({ kind: 'sounds', of, id: of.id, name: of.name, hint: of.example, items: inSounds(general)(of) })),

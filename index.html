@@ -16,7 +16,14 @@
   </head>
   <body>
     <div id="app"></div>
-    <noscript>This app needs JavaScript.</noscript>
+    <!-- Shows until the app is there: src/app/early.js. Without that script it still says something after a while. -->
+    <div id="early" class="early">
+      <div class="walk"></div>
+      <p class="name" aria-hidden="true">Speakeasy</p>
+      <div class="load"><progress aria-label="Loading"></progress></div>
+      <div class="trouble"><p>This is taking longer than usual. Check your connection, then try again.</p><a class="btn main" href="./">Try again</a></div>
+    </div>
+    <noscript><p class="noscript">This app needs JavaScript.</p></noscript>
     <script type="module" src="./src/app/main.tsx"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { Art, Bar, CONE, CatFront, Lamp, Wall, Window } from '../Scenes.tsx';
+import { Art, Bays, CONE, CatFront, Lamp, Wall, Window } from '../Bar.tsx';
 
 /**
  * What all entrances share: one street at night with one lamp, and behind each disguise the same bar. Each disguise is a file of
@@ -47,7 +47,7 @@ export const Opening = ({ shape, bar: [x, y, w], children }: { shape: string; ba
   <clipPath id="opening"><path d={shape} /></clipPath>
   <g clip-path="url(#opening)">
     <path class="a-floor" d="M0 200H400V900H0Z" />
-    <svg class="inside" x={x} y={y} width={w} height={w * 0.95} viewBox="0 0 400 380"><Bar id="peek" only={1} /></svg>
+    <svg class="inside" x={x} y={y} width={w} height={w * 0.95} viewBox="0 0 400 380"><Bays id="peek" bays={1} /></svg>
     {children}
   </g>
 </>;

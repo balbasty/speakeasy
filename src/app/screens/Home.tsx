@@ -1,10 +1,10 @@
-import { dueOf } from '../general/choose.ts';
-import { known } from '../general/pages.tsx';
+import { isDue } from '../general/schedule.ts';
 import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
+import { Part, usePart } from '../lib/part.ts';
 import { doneIn, nextStep, spoken } from '../lib/next.ts';
 import { PHASE, inLetters, shortOf } from '../lib/phases.ts';
-import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing } from '../lib/state.ts';
+import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { asMinutes, minutesOf, pointsOf, type Exam, type ExamId } from '../lib/types.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
@@ -19,8 +19,12 @@ export function ExamDate({ exam }: { exam: ExamId }) {
     {days !== null && <p role="status"><b>{days > 1 ? `${days} days to go.` : days === 1 ? 'Your exam is tomorrow.' : days === 0 ? 'Your exam is today. Good luck!' : 'This date has passed.'}</b></p>}</>;
 }
 
+/** The content of the general practice is large. The home page needs it only to count what has come back, so only for somebody who has something waiting. */
+export const review = new Part(async () => { const [{ known }, { dueOf }] = await Promise.all([import('../general/known.ts'), import('../general/choose.ts')]); return { count: (s: State) => dueOf(known, s.general, Date.now()).length }; });
+export const waiting = (s: State) => s.general.some(m => isDue(m, Date.now()));
+
 export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
-  const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, due = dueOf(known, s.general, Date.now()).length, general = s.general.length;
+  const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, due = usePart(review, waiting(s))?.count(s) ?? 0, general = s.general.length;
   return (
     <>
       <Title sub={of ? <Now id={of.id} /> : 'Practise for your English exam, and for every day.'}>Speakeasy</Title>

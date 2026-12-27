@@ -2,18 +2,16 @@ import { useEffect, useState } from 'preact/hooks';
 import { PREFIX, store } from './store.ts';
 
 /**
- * Keeps an open or installed app current. The service worker fetches and activates a new version by itself; the page that is
- * open still runs the old one until it reloads. That happens unasked only when nobody would notice, and otherwise on request.
+ * Keeps an open or installed app current. The service worker stores a new version by itself (../sw.js says how), and the next opening shows it. A page
+ * that is open goes on with the old one until it reloads. That happens unasked only on coming back to an ordinary page, and otherwise on request.
  */
 export interface Moment {
   session: boolean; // a practice fills the screen, perhaps with recordings that exist nowhere else
   plain: boolean; // an ordinary page with nothing opened on it and nothing half done
   typing: boolean; saved: boolean;
-  still: number; // ms since the last touch, click, scroll or key
-  untouched: boolean; // nothing of the kind since the app was opened or came back
+  back: boolean; // the app has just come back into view, and nobody has touched it yet. At any other time somebody may be reading
 }
-const IDLE = 2 * 60e3;
-export const safe = (m: Moment) => !m.session && m.plain && !m.typing && m.saved && (m.untouched || m.still >= IDLE);
+export const safe = (m: Moment) => !m.session && m.plain && !m.typing && m.saved && m.back;
 
 /** What the worker in charge holds. Its files name the page's own scripts when both are the same version. */
 export interface Held { version: string; files: string[] }
@@ -69,6 +67,9 @@ export class Updates {
   /** The new version could not be stored. The old one goes on working. */
   dropped() { if (this.is('loading')) this.set({ check: 'failed' }); }
 
+  /** Whether this page is the newest that is stored. Then the worker can let the earlier ones go. */
+  get current(): boolean { return this.is('current') && !this.status.ready && !!this.known; }
+
   /** Reloads if this is the moment. By itself only once for each version: if that did not bring it, trying again would not either. */
   tick() {
     const { ready, wanted } = this.status;
@@ -87,13 +88,14 @@ export class Updates {
 
 const TRIED = `${PREFIX}updated`;
 const TYPED = 'input:not([type=checkbox], [type=radio], [type=date], [type=button]), textarea';
-let touched = false, lastTouch = Date.now();
+const BACK = 2000; // long enough for the worker to say what it holds
+let shown = -Infinity;
 function moment(): Moment {
   const at = document.activeElement, on = (css: string) => !!document.querySelector(css);
   return {
     session: !on('.frame'), plain: !on('dialog[open], .preview, main details[open], [aria-busy=true]'),
     typing: !!at?.matches('input:not([type=checkbox], [type=radio]), textarea, select') || [...document.querySelectorAll<HTMLInputElement>(TYPED)].some(i => i.value !== ''),
-    saved: store.status === 'ok', still: Date.now() - lastTouch, untouched: !touched,
+    saved: store.status === 'ok', back: document.visibilityState === 'visible' && Date.now() - shown < BACK,
   };
 }
 interface Mark { version: string; at: number; y: number }
@@ -124,12 +126,14 @@ export function startUpdates() {
   });
   sw.addEventListener('controllerchange', () => u.changed());
   sw.addEventListener('message', e => { const h = (e.data as { app?: Held } | null)?.app; if (h) u.heard({ ...h, files: h.files.map(f => new URL(f, location.href).href) }); });
-  for (const type of ['pointerdown', 'touchmove', 'wheel', 'keydown', 'input']) addEventListener(type, () => { touched = true; lastTouch = Date.now(); }, { passive: true, capture: true });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { touched = false; u.changed(); void u.look(); u.tick(); } });
+  for (const type of ['pointerdown', 'touchmove', 'wheel', 'keydown', 'input']) addEventListener(type, () => { shown = -Infinity; }, { passive: true, capture: true });
+  const back = () => { if (document.visibilityState === 'visible') { shown = Date.now(); u.changed(); void u.look(); u.tick(); } };
+  document.addEventListener('visibilitychange', back); addEventListener('pageshow', e => { if (e.persisted) back(); });
   addEventListener('online', () => void u.look());
   setInterval(() => void u.look(), EVERY);
   setInterval(() => u.tick(), 1000);
   void sw.ready.then(() => setTimeout(() => void u.look(), 3000));
+  setTimeout(() => { if (u.current) sw.controller?.postMessage({ tidy: here() }); }, 15e3);
 }
 
 /** Null where the browser will not run a service worker: there, every opening of the page brings the newest version. */

@@ -1,4 +1,4 @@
-import { CatFront } from '../Scenes.tsx';
+import { CatFront } from '../Bar.tsx';
 import { Both, Guest, Nap, Opening, Street, type Way } from './kit.tsx';
 
 export const bar: Way['bar'] = [157, 534, 86], cat: Way['cat'] = [200, 476];

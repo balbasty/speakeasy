@@ -56,7 +56,7 @@ export function soundsFor(id: ExamId | null) {
   set({ state: 'starting' });
   if (registration) { send('look'); settled(auto); }
 }
-/** Installs the service worker, then has it store every sound file of the exam once the page has settled. */
+/** Installs the service worker, then has it store every sound file of the exam once the page has settled. Called once the app is open. */
 export function startOffline(id: ExamId | null) {
   soundsFor(id);
   const sw = import.meta.env.PROD ? navigator.serviceWorker as ServiceWorkerContainer | undefined : undefined;
@@ -64,7 +64,8 @@ export function startOffline(id: ExamId | null) {
   sw.addEventListener('message', e => { const said = e.data as Heard, s = (exam ? said?.[exam] : undefined) ?? (exam === OLD ? said?.sounds : undefined); if (s) heard(s); if (said?.more) heardMore(said.more); });
   sw.addEventListener('controllerchange', () => { if (registration) { again = 0; topUps = 3; settled(auto); settled(lookMore); } }); // a new version may bring new files
   addEventListener('online', () => { if (status.state === 'part') auto(); if (more?.wanted && more.state === 'part') { more = { ...more, why: undefined }; topUps = 3; lookMore(); } });
-  addEventListener('load', () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); });
+  const start = () => { sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => { if (!sw.controller) set({ state: 'none' }); /* the app works without it */ }); };
+  if (document.readyState === 'complete') start(); else addEventListener('load', start);
   void sw.ready.then(r => { registration = r; send('look'); settled(auto); settled(lookMore); });
 }
 const lookMore = () => registration?.active?.postMessage({ more: 'look' });

@@ -1,0 +1,58 @@
+import { Fragment, type ComponentChildren } from 'preact';
+import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
+import { MixPage } from './general/Mix.tsx';
+import { MIXED } from './general/names.ts';
+import { offered } from './lib/exams.ts';
+import { PHASE } from './lib/phases.ts';
+import { PHASES, phasesOf, type Exam, type ExamId, type Phase } from './lib/types.ts';
+import { ChoosePage } from './screens/Choose.tsx';
+import { Credits } from './screens/Credits.tsx';
+import { ExamPage } from './screens/Exam.tsx';
+import { MOCK, MockExam } from './screens/Mock.tsx';
+import { MyTopic } from './screens/MyTopic.tsx';
+import { ConversationPractice, InteractivePractice, TopicPractice } from './screens/Practice.tsx';
+import { Practise } from './screens/Practise.tsx';
+import { Privacy } from './screens/Privacy.tsx';
+import { Progress } from './screens/Progress.tsx';
+import { ScriptPractice } from './screens/Scripted.tsx';
+import { SettingsPage } from './screens/Settings.tsx';
+import { Title } from './ui/bits.tsx';
+import { Frame } from './ui/Frame.tsx';
+import { Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
+
+/** Every page but the home page. They lie in a file of their own, so that the home page is there sooner: see app.tsx. */
+
+/** The exam that is chosen, and its content. `id` is null for none, and for one that this version of the app does not have: see NoExam. */
+export interface Chosen { id: ExamId | null; exam: Exam | null }
+const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
+  exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
+  progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
+};
+const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
+const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
+  personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" /> };
+
+/** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
+function generalPage(a: string, b: string, exam: Exam | null): { title: string; view: () => ComponentChildren } | null {
+  if (a === 'quiet' && !b) return { title: QUIET.name, view: () => <QuietPage /> };
+  if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
+  if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
+  if (a === 'mock' && !b && exam) return { title: MOCK, view: () => <MockExam exam={exam} /> };
+  if (!isGeneral(a)) return null;
+  if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };
+  const topic = topicOf(a, b);
+  return topic && { title: topic.name, view: () => <GeneralTopic topic={topic} /> };
+}
+
+/** An old link, or one for another exam: this exam does not have the part. */
+const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{PHASE[phase].name}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {phasesOf(exam).map(p => PHASE[p].name).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
+
+/** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
+export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
+  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && a === 'mock' && !b) || tabs) ? PAGES[page]! : null;
+  const own = page === 'practise' ? generalPage(a, b, exam) : null, has = phase && exam ? phasesOf(exam).includes(phase) : null, P = found && phase && has ? PRACTICE[phase] : null;
+  return {
+    title: own ? own.title : found && phase ? PHASE[phase].name : found?.title ?? 'Page not found',
+    view: own ? <Fragment key={key}>{own.view()}</Fragment> : P ? <P key={key} exam={exam!} /> : <Frame key={key} page={found ? page : 'nothing'} scene={!found ? <Doorstep /> : SCENE[page]?.()}>{found ? (exam && phase && !has ? <NoPart exam={exam} phase={phase} /> : now === undefined ? <p role="status">Loading the exercises…</p> : found.view({ id, exam: now })) : <><Title>Page not found</Title><p class="row"><a class="btn main" href="#/home">Go to the home page</a></p></>}</Frame>,
+  };
+}

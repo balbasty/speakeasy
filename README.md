@@ -55,6 +55,8 @@ Cloudflare Pages builds and publishes each push to `main`. These settings are en
 
 The build writes `dist/_headers`, which Cloudflare reads. `scripts/headers.ts` holds the security policies and explains how the rules for the pages work together. It also writes `dist/sw.js`, which stores the app at the first visit and the sounds afterwards.
 
+After a release, the next opening still shows the stored version at once and fetches the new one in the background (only the files that changed). The opening after that shows the new one. `src/app/sw.js` explains how, and what happens when that fails. The panel that shows while the app loads is `src/app/early.js`. The build joins it with `public/look.js` and the closed drawing of each entrance. `node e2e/start.mjs` tests all of this. With `--before <dist of an earlier version>` it also tests the way from that version and back.
+
 The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (examiner trial, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
 
 If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.

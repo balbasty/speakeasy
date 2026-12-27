@@ -1,6 +1,7 @@
 // Filled in at build time by vite.config.ts.
 const VERSION = '__VERSION__';
 const FILES = __FILES__; // the app itself. The trial page is not among them: it needs a connection
+const PRINTS = __PRINTS__; // the fingerprint of each, but of the page itself: see `ours`
 // The sounds, as path to fingerprint (the start of its SHA-256), and the bytes they take up: the examiner's voice of each exam under its id, and
 // under `more` the general practice. The page stores the voice of the chosen exam by itself. The general practice has many more sounds: each is kept
 // once it has been played, and all of them are stored only when asked for. An update keeps what belongs to any of the sets, so that nobody who
@@ -13,15 +14,55 @@ const urlOf = path => new URL(`./${path}`, location.href).href;
 // The worker of the sound check follows the policy that comes with its file. A copy that this script builds has none, so it is only ever passed on
 // as it came, and never without exactly this policy.
 const CHECK = urlOf('check/'), POLICY = __CHECK_POLICY__, closed = r => r?.headers.get('content-security-policy') === POLICY;
-const HOME = urlOf(''), PATHS = new Map(Object.keys(SOUNDS).map(p => [urlOf(p), p])), OWN = new Set(FILES.map(urlOf));
+const HOME = urlOf(''), ASSETS = urlOf('assets/'), OWN = new Set(FILES.map(urlOf));
+/** The sound that an address names, if there is one. */
+const soundAt = at => { const path = at.slice(HOME.length); return at.startsWith(HOME) && Object.hasOwn(SOUNDS, path) ? path : null; };
 
-// Every version is stored whole or not at all, so the stored page always matches its scripts.
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(urlOf(f), { cache: 'reload' })))).then(() => self.skipWaiting()));
-});
-self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith(APP) && k !== CACHE).map(k => caches.delete(k)))).then(sweep).then(() => self.clients.claim()));
-});
+/**
+ * How a new version reaches people:
+ * - An opening shows the stored page at once. Its scripts have names of their own, so a page never meets those of another version.
+ * - Meanwhile the browser finds the new worker, which stores its version whole and takes charge. The open page goes on as it was. It changes at the next
+ *   opening, on coming back to it, or on request: see lib/update.ts. What it still needs of its own version stays stored until no page needs it (`tidy`).
+ * - Should that not have worked by the next opening, the page comes from the network then, as long as it answers (`behind`). So nobody stays on an old version.
+ */
+const print = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
+const appCaches = async () => (await caches.keys()).filter(k => k.startsWith(APP) && k !== CACHE).reverse(); // the newest first
+/** The scripts and styles that a page asks for, or none if it is not a page of ours. */
+const namedIn = html => [...html.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => urlOf(m[1]));
+/** Whether a page belongs to this version. Its bytes are not compared, because a host may add something to a page. */
+const ours = html => { const named = namedIn(html); return named.length > 0 && named.every(u => OWN.has(u)); };
+
+/** One file, from an earlier version if it is the same there, and otherwise from the site. Only what belongs to this version is ever stored. */
+async function bring(f, store, earlier) {
+  const url = urlOf(f);
+  if (await store.match(url)) return; // from an attempt that was cut short
+  if (f) for (const c of earlier) {
+    const r = await c.match(url);
+    if (r && (!url.startsWith(CHECK) || closed(r)) && (await print(await r.clone().arrayBuffer())).startsWith(PRINTS[f])) return store.put(url, r);
+  }
+  const r = await fetch(url, { cache: 'reload', priority: 'low' });
+  if (!r.ok || r.redirected || !(f ? (await print(await r.clone().arrayBuffer())).startsWith(PRINTS[f]) : ours(await r.clone().text()))) throw new Error(`${f || 'the page'} is not the one of this version`);
+  await store.put(url, r);
+}
+/** Until the page that is just opening has opened: it holds a lock meanwhile (early.js). But not for ever. */
+const calm = () => (self.navigator.locks ? Promise.race([self.navigator.locks.request('speakeasy:opening', () => {}).catch(() => {}), new Promise(r => setTimeout(r, 15000))]) : null);
+async function install() {
+  await calm();
+  const earlier = await Promise.all((await appCaches()).map(k => caches.open(k)));
+  // Every version is stored whole or not at all. The second time finds everything there, unless the version before was just tidying up.
+  for (let i = 0; i < 2; i++) { const store = await caches.open(CACHE); for (let n = 0; n < FILES.length; n += 6) await Promise.all(FILES.slice(n, n + 6).map(f => bring(f, store, earlier))); }
+  await self.skipWaiting();
+}
+self.addEventListener('install', e => e.waitUntil(install()));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim())); // no more than this, because pages wait for it
+
+/** Lets earlier versions go, once a page of this one is open and no other page is. If others are, the last three stay for them. */
+async function tidy(files) {
+  if (self.registration.installing || self.registration.waiting || !files.every(f => OWN.has(f))) return;
+  const alone = (await self.clients.matchAll({ includeUncontrolled: true, type: 'window' })).length <= 1;
+  await Promise.all((await appCaches()).slice(alone ? 0 : 3).map(k => caches.delete(k)));
+  if (alone) await sweep();
+}
 
 // Sounds are kept under a name that includes their fingerprint, so that an update keeps the unchanged ones.
 const keyFor = path => `${urlOf(path)}?${SOUNDS[path]}`;
@@ -33,8 +74,7 @@ async function sweep() {
 }
 /** Keeps a sound only if it is the one this version expects: while a new version is being published, the site can still send the old one. */
 async function store(path, bytes) {
-  const hash = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].map(b => b.toString(16).padStart(2, '0')).join('');
-  if (!hash.startsWith(SOUNDS[path])) return false;
+  if (!(await print(bytes)).startsWith(SOUNDS[path])) return false;
   await (await caches.open(SOUND_CACHE)).put(keyFor(path), new Response(bytes, { headers: { 'content-type': 'audio/mpeg' } }));
   return true;
 }
@@ -105,6 +145,7 @@ async function drop() {
 }
 self.addEventListener('message', e => {
   if (e.data?.app === 'which') e.source?.postMessage({ app: { version: VERSION, files: FILES } }); // an open page finds out whether it is still the current one
+  if (Array.isArray(e.data?.tidy)) e.waitUntil(tidy(e.data.tidy).catch(() => { /* next time */ }));
   for (const set of Object.keys(SETS)) {
     const ask = e.data?.[set] ?? e.data?.[ALIAS[set]];
     if (ask === 'drop' && set === 'more') e.waitUntil(dropping ??= drop());
@@ -116,18 +157,42 @@ self.addEventListener('message', e => {
   }
 });
 
+const stored = () => caches.match(HOME, { cacheName: CACHE });
+/** Noted when the site has a newer version than this one. It is gone together with this version. */
+const BEHIND = urlOf('behind');
+/** The page as the site has it now. Notes whether this version is still the newest. */
+async function newest(ms) {
+  const r = await fetch(HOME, { cache: 'no-cache', signal: AbortSignal.timeout?.(ms) });
+  if (!r.ok || r.redirected) throw new Error(String(r.status));
+  const html = await r.clone().text(), own = await caches.open(CACHE);
+  if (!namedIn(html).length) throw new Error('not our page');
+  if (ours(html)) await own.delete(BEHIND);
+  else { await own.put(BEHIND, new Response('')); void self.registration.update().catch(() => { /* the browser looks by itself too */ }); }
+  return r;
+}
+/** The stored page, at once. It comes from the site only if there is none, or if the last opening found a newer version and that is still not in charge. */
+async function page(later) {
+  const [mine, behind] = await Promise.all([stored(), caches.match(BEHIND, { cacheName: CACHE })]);
+  if (mine && !behind) { later(newest(10000).catch(() => { /* offline */ })); return mine; }
+  const net = newest(30000);
+  later(net.catch(() => {}));
+  return mine ? Promise.race([net, new Promise(r => setTimeout(r, 3000, mine))]).catch(() => mine) : net;
+}
+/** A file of this version, or of an earlier one whose page is still open. */
+async function own(at) {
+  const r = await caches.match(at, { cacheName: CACHE });
+  if (r) return r;
+  for (const k of await appCaches()) { const old = await caches.match(at, { cacheName: k }); if (old) return old; }
+}
+
 // Only the app's own files are answered here. The trial page, its engine and other sites go straight to the network.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url), at = url.origin + url.pathname;
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (e.request.mode === 'navigate') {
     if (at !== HOME && at !== `${HOME}index.html`) return;
-    // Network first: anyone online gets the current page. Offline, or after 4 slow seconds, the stored one.
-    const stored = () => caches.match(HOME, { cacheName: CACHE });
-    const net = fetch(HOME, { cache: 'no-cache' }).then(r => (r.ok ? r : Promise.reject(new Error(String(r.status)))));
-    const slow = new Promise((resolve, reject) => setTimeout(() => stored().then(r => (r ? resolve(r) : reject(new Error('not stored')))), 4000));
-    e.respondWith(Promise.any([net, slow]).catch(() => stored().then(r => r ?? Response.error())));
-  } else if (PATHS.has(at) && !e.request.headers.has('range')) e.respondWith(sound(PATHS.get(at), p => e.waitUntil(p)).catch(() => Response.error()));
-  else if (at.startsWith(CHECK)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())));
-  else if (OWN.has(at)) e.respondWith(caches.match(at, { cacheName: CACHE }).then(r => r ?? fetch(e.request)));
+    e.respondWith(page(p => e.waitUntil(p)).catch(() => Response.error()));
+  } else if (soundAt(at) && !e.request.headers.has('range')) e.respondWith(sound(soundAt(at), p => e.waitUntil(p)).catch(() => Response.error()));
+  else if (at.startsWith(CHECK)) e.respondWith(own(at).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())));
+  else if (OWN.has(at) || at.startsWith(ASSETS)) e.respondWith(own(at).catch(() => null).then(r => r ?? fetch(e.request)));
 });

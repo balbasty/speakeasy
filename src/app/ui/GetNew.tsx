@@ -1,5 +1,5 @@
 import { useEffect } from 'preact/hooks';
-import { syncAfterReload } from '../sync/index.ts';
+import { syncAfterReload } from '../sync/start.ts';
 import { useUpdates } from '../lib/update.ts';
 
 /**

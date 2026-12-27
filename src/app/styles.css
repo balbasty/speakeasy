@@ -233,9 +233,27 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .a-cord { fill: none; stroke: var(--deep2); stroke-width: 2; } .a-arm { fill: none; stroke: var(--lamp); stroke-width: 5; } .a-tail { fill: none; stroke: var(--cat); stroke-width: 6; stroke-linecap: round; } .shut { fill: none; stroke: var(--light); stroke-width: 1.6; stroke-linecap: round; }
 .mark .gap { fill: var(--paper); }
 
+/* The panel while the app loads (early.js): the closed entrance, or a plain page that shows only if loading takes a moment. */
+.early { position: fixed; z-index: 40; inset: 0; background: var(--ground); }
+.early:not(.entrance) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem; animation: show .15s .4s both; } .early:not(.entrance) .walk { display: none; }
+.early:not(.entrance) .name { margin: 0; font: 400 2.1rem/1.15 var(--serif); }
+.early progress { display: block; width: 11rem; height: .5rem; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--sunk); color: var(--main); box-shadow: 0 0 0 1.5px var(--edge); }
+.early progress::-webkit-progress-bar { background: transparent; } .early progress::-webkit-progress-value { background: var(--main); border-radius: 99px; } .early progress::-moz-progress-bar { background: var(--main); border-radius: 99px; }
+.early progress:indeterminate { background: var(--sunk) linear-gradient(var(--main), var(--main)) no-repeat -4rem 0 / 4rem 100%; animation: wander 1.4s linear infinite; }
+@keyframes wander { to { background-position: calc(100% + 4rem) 0; } }
+.early .trouble { visibility: hidden; max-width: 22rem; padding: 1rem 1.1rem; border-radius: 6px; background: var(--paper); color: var(--ink); text-align: center; animation: appear 0s 10s forwards; } .early .trouble p { margin: 0 0 .9rem; } .early[data-trouble] .trouble { visibility: visible; }
+@keyframes appear { to { visibility: visible; } }
+.early.entrance { background: var(--deep); } .early.again .name { display: none; } .early.entrance .load { position: absolute; bottom: calc(var(--b) + 3.65rem); left: calc(50% - 5.5rem); } .early.entrance .trouble { position: absolute; bottom: calc(var(--b) + 1.2rem); left: max(1rem, calc(50% - 11rem)); right: max(1rem, calc(50% - 11rem)); margin: 0 auto; }
+.early[data-trouble] .load { display: none; } .early .trouble progress { margin: .2rem auto 1rem; }
+.early.entrance .btn { position: static; width: auto; min-height: 3rem; font-size: inherit; }
+.early:not(.entrance)[data-step='fade'] { animation: leave .2s both; }
+@media (max-height: 30rem) and (min-width: 34rem) { .early.entrance .load { left: auto; right: calc(50% + 7.5rem); bottom: calc(var(--b) + 2.9rem); } }
+.noscript { position: fixed; z-index: 50; inset: 0; margin: 0; padding: 2rem; background: var(--ground); }
+.coming { opacity: 0; animation: show .15s .3s forwards; }
+@media (prefers-reduced-motion: reduce) { .early progress:indeterminate { animation: none; background-position: 50% 0; } }
 /* The entrance. What is hidden where: ui/entrances. First a small joke (cue), then it opens, then we walk in (walk). */
 .entrance { position: fixed; z-index: 30; inset: 0; overflow: hidden; background: var(--deep); --cue: .5s; --open: .5s; --walk: .94s; --pace: .54s; }
-.entrance.again { --cue: .01s; --open: 0s; --walk: .22s; --pace: .5s; }
+.entrance.again { margin: 0; --cue: .01s; --open: 0s; --walk: .22s; --pace: .5s; }
 .outside { overflow: hidden; }
 .walk { position: absolute; inset: 0; transform-origin: 0 0; }
 /* Close by, the bar is drawn sharply (ui/Entrance.tsx). */
