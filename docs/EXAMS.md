@@ -1,0 +1,60 @@
+# More exams: the plan
+
+What the app offers now, and what comes next. Facts about an exam are checked on the provider's own site and on GOV.UK before any content is written.
+Until then they are marked "to check".
+
+## Order
+
+1. Trinity GESE Grade 7 (B2) and Grade 5 (B1): in the app.
+2. LanguageCert International ESOL SELT B1 (Speaking & Listening): in the app. Its kinds of task are for later exams too.
+3. Trinity ISE II (B2), all four skills: next. It is the first exam with reading and writing.
+4. IELTS Life Skills B1.
+5. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
+6. PTE Home B1, then A1 and A2.
+7. IELTS for UKVI, speaking first, then reading and writing. C1 and C2 after that.
+
+## Catalogue
+
+- One small list of exams, `src/app/lib/exams.ts`: id, provider, name, level, skills, minutes, whether it was on the GOV.UK list and on which date.
+- Choosing: levels at the top, exams by provider below. The app says what the list says, never what a person needs.
+- Exam ids are plain names (`gese-5`, `languagecert-b1`). A test with many levels has one id.
+- Each exam has its own content file and sound folder; only the chosen exam's sounds are fetched. At most 300 sound files an exam and 17,000 files in all (Cloudflare allows 20,000).
+- Not shared: examiner lines, tasks, checklists, mock exam. Shared: general practice and phrases, by level.
+
+## Kinds of task
+
+A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under it. The name says what the learner does, never which exam or which part it is, so that the next exam can use it.
+
+| Kind | In the code | Used by | In the app |
+|---|---|---|---|
+| Prepared topic | `topic` | GESE 4 and up, ISE (to check) | yes |
+| Learner leads with questions | `interactive` | GESE 7 and up, ISE II (to check) | yes |
+| Conversation on a subject | `conversation` | GESE, ISE (to check), IELTS Life Skills | yes |
+| Short questions about yourself | `personal` | LanguageCert, IELTS (to check) | yes |
+| Role play | `roleplay` | LanguageCert | yes |
+| Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner (to check) | yes; the app's examiner has fixed lines, said openly |
+| Listen twice, answer aloud | `listening` | LanguageCert, ISE listening (to check) | yes; the learner compares the answers |
+| Short talk on a surprise subject | `talk` | LanguageCert, IELTS (to check) | yes |
+| Talk from a picture | | GESE 2 and 3 (to check), PTE Home | no |
+| Repeat a sentence, retell a story | | PTE Home | in part, in general practice |
+| Reading: choose, match, fill in | | every four-skills test | no; the app marks it, because every question has a right answer |
+| Writing: letter, essay, report | | every four-skills test | no; time, word count, checklist and model answers, but no grade |
+
+The first three have their own course in `practice.ts` and `mock.ts`. The next five follow a **script** (`src/app/lib/script.ts`): a list of moves, each with the lines of the
+examiner and what comes after them (the learner answers, a silence, or the next move at once). One exercise and the same part of the mock exam run the same
+script. A new spoken kind needs a script, its checks in `scripts/check-exam.ts` and what lies on the table while it runs (`src/app/screens/Kinds.tsx`).
+
+**Reading and writing are not spoken, so they are not scripts.** They get their own screens and their own place in `PHASES`, in `PRACTICE` (`src/app/app.tsx`) and in the content. What is
+ready for them: a part has its own `number`, minutes may be halves, a part belongs to one exam's content only if it is there, and a saved practice can hold `score` (how many right, of how many)
+and `words` (how many written). Both fields are left out until an exercise sets them. What is not decided: how a mock exam with reading and writing is split, because `mock.ts` is one spoken meeting.
+
+Reading texts and questions are our own, never copied from a test. Every question is checked: one right answer only, found in the text. The app shows how many were right and why, never a level or a pass.
+Writing is judged by the learner against a checklist and model answers. The app counts words and time, which is certain, and says openly that it does not grade. The text itself is never saved.
+
+## Not promised
+
+Scores, pass or fail, machine scoring like Pearson's, how a real partner behaves, a grade for writing.
+
+## Before an exam is published
+
+Format checked against the provider's current documents, with link and date. The page says what is not covered. Sound for every line and a full mock exam at the official times. A checklist for each part. The list status with its date. Tried offline. Whether a teacher has read it is said openly.
