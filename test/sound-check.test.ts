@@ -87,6 +87,20 @@ describe('every word of the general practice', () => {
     for (const w of ['walk', 'heart', 'worked', 'trees']) expect(levelIn(w), w).toBe('reliable'); for (const w of ['ship', 'big', 'think', 'watch']) expect(levelIn(w), w).toBe('experimental'); for (const w of ['job', 'hat', 'cup', 'thing', 'three', 'believe', 'girl', 'month', 'helped', 'nonsense']) expect(levelIn(w), w).toBe('weak');
     for (const [k, { strong, sure }] of Object.entries(LIMITS)) { expect(strong, k).toBeLessThanOrEqual(-0.5); expect(sure, k).toBeGreaterThanOrEqual(0); }
   });
+  it('never trusts a word more than any topic with it allows, whichever topic it is practised in', () => {
+    const order = ['reliable', 'experimental', 'weak'], lower: string[] = [];
+    for (const w of words) {
+      const { level, slips } = askedOf(w)!, home = slips[0]!.topic;
+      for (const t of general.sounds.filter(t => allIn(t).includes(w))) for (const s of slips.filter(s => s.topic === t.id)) expect(order.indexOf(level), `${w} in ${t.id}`).toBeGreaterThanOrEqual(order.indexOf(s.level));
+      expect(levelOf(tried(w, 1, 20, true)), w).toBe(level); expect(levelOf(tried(w, 1, 0, false)), w).toBe(level); // understood, and not sure
+      if (isAgain(general, w) && level !== slips[0]!.level) { lower.push(w); expect(general.sounds.some(t => t.id !== home && allIn(t).includes(w)), w).toBe(true); expect(levelOf(tried(w, 1, -20, true), [...slips[0]!.ways][0]), w).toBe(slips[0]!.level); }
+    }
+    expect(lower.sort()).toEqual(['always', 'birthday', 'called', 'evening', 'help', 'ice', 'joke', 'love', 'road', 'street', 'this', 'uncle', 'weather']);
+    // The number about the h is kept all the same, and only that.
+    const now = (way?: string, margin = 5) => nowOf('uncle', { is: 'done', tried: tried('uncle', NOW, margin, true), way }) as Understood, [h, vowel] = askedOf('uncle')!.slips;
+    expect(now()).toMatchObject({ verdict: 'fine', level: 'weak', counts: true }); expect(now([...h!.ways][0], -9)).toMatchObject({ verdict: 'again', level: 'reliable', counts: true }); expect(now([...vowel!.ways][0], -9)).toMatchObject({ verdict: 'again', level: 'weak', counts: false });
+    expect(nowOf('road', { is: 'done', tried: tried('road', NOW, 5, true) })).toMatchObject({ counts: false });
+  });
   it('trusts what it says about a mistake as far as that comparison, not the others of the word', () => {
     const { slips } = askedOf('hall')!, way = (swap: string) => [...slips.find(s => s.swap?.swap === swap)!.ways][0]!, t = tried('hall', 1, -9, true); expect(levelOf(t, way('h>'))).toBe('reliable'); expect(levelOf(t, way('ɔː>əʊ'))).toBe('weak'); expect(levelOf({ ...t, margin: 9 })).toBe('weak');
     expect(verdictOf(tried('ship', 1, -2, true), [...askedOf('ship')!.slips[0]!.ways][0])).toBe('again'); expect(verdictOf(tried('ship', 1, -1.9, true), [...askedOf('ship')!.slips[0]!.ways][0])).toBe('unclear'); expect(verdictOf(tried('ship', 1, -9, false))).toBe('unclear');

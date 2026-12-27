@@ -21,6 +21,9 @@ export function verdictOf(t: Tried, way?: string): Verdict {
 /** How far what is said about one recording can be trusted: a mistake as far as its own comparison, everything else as far as the word. Only what is reliable changes what comes back. */
 export const levelOf = (t: Tried, way?: string): Level => (verdictOf(t, way) === 'again' ? slipOf(t.word, way).level : levelIn(t.word));
 
+/** Whether a try says something about a reliable sound, so that its number is kept: also where the word as a whole is less sure, because of another sound in it. */
+export const countsFor = (t: Tried, way?: string): boolean => (verdictOf(t, way) === 'again' ? slipOf(t.word, way) : slipOf(t.word, undefined)).level === 'reliable';
+
 /** What to say about a mistake. `name`: the other word, or null if there is no such word: then `as` says what was different. `hear`: a word to compare with, if there is a clip. */
 export interface Mistake { name: string | null; as: string; what: string; right: string; tip: string; hear: { word: string; clip: string } | null }
 export function mistakeIn(word: string, way: string | undefined): Mistake {

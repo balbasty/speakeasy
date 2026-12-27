@@ -10,7 +10,7 @@ import { mistakeIn, remarkOn } from '../check/say.ts';
 import type { Outcome, Session as Checks } from '../check/session.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import type { Take } from '../lib/recorder.ts';
-import { addChecked, addPractised, addResult } from '../lib/state.ts';
+import { addChecked, addTried, addPractised, addResult } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { Icon, Title, plural } from '../ui/bits.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -55,12 +55,14 @@ function Round({ page, title, items, playing, more, session, onAgain, onClose }:
     e.run = session().then(s => s.check(word, take.blob, Date.now(), ready => show({ is: 'busy', ready }))).catch((): Outcome => ({ is: 'failed' })).then(o => { const now = nowOf(word, o); if (now?.is === 'done') e.last = now; show(now); });
   };
   const done = (good: boolean | null) => {
-    const x = item!, e = book.current[n], busy = e?.now?.is === 'busy', judged = !!e && good === true && (busy || e.last?.level === 'reliable');
+    const x = item!, was = good === true, e = book.current[n], busy = e?.now?.is === 'busy', judged = !!e && good === true && (busy || e.last?.level === 'reliable');
     if (judged) {
       good = null;
       store.update(s => addPractised(s, x.id)); // at once, because the check may still be at work, or never end
       void e.run.then(() => { const u = e.last; if (u?.level === 'reliable') store.update(s => addChecked(s, [{ tried: u.tried, id: x.id, again: u.verdict === 'unclear' ? null : u.verdict === 'again' }])); draw({}); });
     } else if (good !== null) store.update(s => addResult(s, x.id, good!));
+    // The number about a reliable sound is kept also where the word as a whole is not sure enough to change anything.
+    if (e && was) void e.run.then(() => { const u = e.last; if (u?.counts && u.level !== 'reliable') store.update(s => addTried(s, [u.tried])); draw({}); });
     setResults(r => [...r, { item: x, good, said: judged || good !== null }]);
     const next = items[n + 1];
     if (next) start(player, next); else player.stop();
@@ -76,7 +78,7 @@ function Round({ page, title, items, playing, more, session, onAgain, onClose }:
 const ORDER = { again: 0, unclear: 1, fine: 2 } as const;
 /** What was understood in the round, those worth another go first. */
 function Words({ words, busy, playing: { player }, onAgain }: { words: { item: Item; of: Understood }[]; busy: boolean; playing: Playing; onAgain: (items: Item[]) => void }) {
-  const all = [...words].sort((a, b) => ORDER[a.of.verdict] - ORDER[b.of.verdict]), more = all.filter(w => w.of.verdict !== 'fine'), good = all.filter(w => w.of.verdict === 'fine'), sure = all.filter(w => w.of.level === 'reliable'), remark = remarkOn(store.state.tries, sure.map(w => w.of.tried));
+  const all = [...words].sort((a, b) => ORDER[a.of.verdict] - ORDER[b.of.verdict]), more = all.filter(w => w.of.verdict !== 'fine'), good = all.filter(w => w.of.verdict === 'fine'), sure = all.filter(w => w.of.counts), remark = remarkOn(store.state.tries, sure.map(w => w.of.tried));
   return <section class="card after"><h2>What we understood</h2>
     {more.length > 0 && <ul class="again">{more.map(({ item, of }) => { const m = of.verdict === 'again' ? mistakeIn(of.word, of.way) : null; return <li key={item.id}><span><b>{of.word}</b>{of.level !== 'reliable' && <> <Rough /></>}<br /><Heard of={of} />{m && of.level === 'reliable' && <><br /><small>Comes back tomorrow</small></>}</span>
       <Listen player={player} id={opening(item)!} name="Example" label={`Example of ${of.word}`} />{m?.hear && <Listen player={player} id={m.hear.clip} name={`“${m.hear.word}”`} label={`Listen to ${m.hear.word}`} />}</li>; })}</ul>}

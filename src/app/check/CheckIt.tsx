@@ -3,11 +3,11 @@ import { Icon } from '../ui/bits.tsx';
 import { askedOf, slipOf } from './asked.ts';
 import type { Checked, Outcome } from './session.ts';
 import type { Level } from '../../sounds/single.ts';
-import { levelOf, mistakeIn, verdictOf, type Verdict } from './say.ts';
+import { countsFor, levelOf, mistakeIn, verdictOf, type Verdict } from './say.ts';
 import { Rough } from './Rough.tsx';
 
 /** What was understood of one recording. */
-export interface Understood { is: 'done'; word: string; verdict: Verdict; level: Level; way?: string; dull?: boolean; tried: Tried }
+export interface Understood { is: 'done'; word: string; verdict: Verdict; level: Level; /** Its number is kept. */ counts: boolean; way?: string; dull?: boolean; tried: Tried }
 /** What the exercise shows about the check: at work (`ready`: the model listens already), what was understood, or why there is nothing. */
 export type Now = { is: 'busy'; ready: boolean } | Understood | { is: 'over'; text: string };
 const OVER = {
@@ -16,7 +16,7 @@ const OVER = {
 } as const;
 export const nowOf = (word: string, o: Outcome): Now | null => (o.is === 'done' ? understood(word, o) : o.is === 'stopped' ? null : { is: 'over', text: OVER[o.is] });
 // A saved margin is about the main sound of a word in “Say … again.” Where another one fitted better, the try says nothing about it.
-const understood = (word: string, { tried, way, dull }: Checked): Understood => ({ is: 'done', word, verdict: verdictOf(tried, way), level: levelOf(tried, way), way, dull, tried: way !== undefined && slipOf(word, way) !== askedOf(word)?.slips[0] ? { ...tried, clear: false } : tried });
+const understood = (word: string, { tried, way, dull }: Checked): Understood => ({ is: 'done', word, verdict: verdictOf(tried, way), level: levelOf(tried, way), counts: countsFor(tried, way), way, dull, tried: way !== undefined && slipOf(word, way) !== askedOf(word)?.slips[0] ? { ...tried, clear: false } : tried });
 
 const upper = (s: string) => s[0]!.toUpperCase() + s.slice(1);
 /** The word that was understood: another one, or the word itself with what was different. */
