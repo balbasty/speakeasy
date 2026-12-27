@@ -1,6 +1,6 @@
 # Trinity ISE II (B2): the format, for our practice app
 
-All sources read on 27 December 2026. Marks: [C] confirmed in a primary source, [S] secondary (a search summary of an official page we did not open, or our inference), [N] not found.
+All sources read on 27 December 2026. Marks: [C] confirmed in a primary source, [S] secondary (a search summary of an official page that was not opened, or our inference), [N] not found.
 The app must say that it is unofficial. The kind of ISE meant here is the **paper edition**, which is the one Trinity describes for its visa test. ISE Digital is another exam.
 
 ## Sources
@@ -167,17 +167,17 @@ Same provider, both B2 (Trinity places Grade 7 at B2.1, the lower half). GESE is
 - A dictionary rule. A plain statement that ISE Digital is not accepted for visas.
 - A rule on topics taken from the subject list.
 
-## Mapping to the kinds of task in the app
+## In the app
 
-| ISE II task | Kind | State |
+| ISE II task | Kind | What was decided |
 |---|---|---|
-| Topic, 4 min | prepared topic | exists; 4 min, no form, more questions both ways |
-| Collaborative, 4 min | learner leads with questions | exists unchanged; our own new prompts |
-| Conversation, 2 min | examiner's questions | exists; one subject, five new subjects |
-| Independent listening, 8 min | listen and answer | **new here**: one recording twice, gist, notes, one minute of speech. Answer to be checked against a list of points, not right or wrong |
-| Task 1, Long reading | reading (right answers known) | **new**: titles (5 of 6), true statements (5 of 8), gaps of up to 3 words |
-| Task 2, Multi-text reading | reading (right answers known) | **new**: the same, plus "which text?" and an infographic (needs a text version for screen readers) |
-| Task 3, Reading into writing | writing (not graded) | **new**: shows the texts of task 2 beside the answer; word count 150 to 180; own checklist |
-| Task 4, Extended writing | writing (not graded) | **new**: eight kinds of text; word count; own checklist |
+| Topic, 4 min | `topic` | no form; the learner may ask the examiner too |
+| Collaborative task, 4 min | `interactive` | as in GESE 7, with prompts of our own |
+| Conversation, 2 min | `conversation` | one of the five subjects |
+| Independent listening, 8 min | `report` | a recording twice, the gist, notes, one minute of speech. The learner compares it with a list of points: a good answer needs most, not all |
+| Task 1, Long reading | `reading` | marked by the app |
+| Task 2, Multi-text reading | `texts` | marked by the app; the infographic is a table, so that a screen reader can read it |
+| Task 3, Reading into writing | `sources` | not marked; in the mock exam it uses the texts of task 2 |
+| Task 4, Extended writing | `writing` | not marked |
 
-New machinery: a player that allows two hearings, a place for notes, a one-minute answer; four question types with known answers; texts beside questions on a phone; a writing box with word count and a self-check; a 2 hour mock with advised times. The real exam is on paper, so advise writing by hand at least once. Do not show "pass" for reading: the weights are not public.
+The real exam is on paper, so the app lets the learner write by hand and says that it is a good idea.

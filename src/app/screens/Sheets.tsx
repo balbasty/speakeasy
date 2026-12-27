@@ -55,9 +55,9 @@ function Marked({ q, answers }: { q: Questions; answers: Answers }) {
   if (q.type === 'which') return <ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={i.text} mine={answers[i.id] ? `text ${answers[i.id]}` : ''} right={answers[i.id] === i.answer} answer={`text ${i.answer}`} why={i.why} proof={i.proof} from={i.answer} />)}</ol>;
   if (q.type === 'truths') { const now = answers[q.id] ?? ''; return <ol class="results">{q.options.map(o => { const chosen = now.includes(o.letter); return <li key={o.letter} class={chosen === o.correct ? 'right' : 'wrong'}><p><b>{o.letter}</b> {o.text}</p>
     <p class="msg"><Icon name={chosen === o.correct ? 'tick' : 'close'} size={20} /> <span><b>{o.correct ? 'True' : 'Not true'}.</b> {chosen ? 'You chose it.' : 'You did not choose it.'}</span></p><details><summary>Why</summary><p>{o.why}</p><p>{o.from && `Text ${o.from}: `}“<span class="lines">{o.proof}</span>”</p></details></li>; })}</ol>; }
-  return <ol class="results">{itemsOf(q).map(i => { if (!('sentence' in i)) return null; const mine = (answers[i.id] ?? '').trim(); return <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace('___', '…')} mine={mine && `“${mine}”`} right={fits(mine, i.accept)} answer={i.answer} why={i.why} proof={i.proof} from={i.from} />; })}</ol>;
+  return <ol class="results">{itemsOf(q).map(i => { if (!('sentence' in i)) return null; const mine = (answers[i.id] ?? '').trim(); return <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace(/___\.?/, '…')} mine={mine && `“${mine}”`} right={fits(mine, i.accept)} answer={i.answer} why={i.why} proof={i.proof} from={i.from} />; })}</ol>;
 }
-export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answers }) => <>{paper.questions.map(q => { const [a, b] = numbers(q), { right, of } = marksOf(q, answers); return <section key={q.type} class="card"><h2>Questions {a} to {b}: {right} of {of} right</h2><p>{HEAD[q.type](q)}</p><Marked q={q} answers={answers} /></section>; })}
+export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answers }) => <>{paper.questions.map(q => { const [a, b] = numbers(q), { right, of } = marksOf(q, answers); return <section key={q.type} class="card"><h2>Questions {a} to {b}</h2><p><b>{right} of {of} right</b></p><p>{HEAD[q.type](q)}</p><Marked q={q} answers={answers} /></section>; })}
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} numbered={paper.texts.length < 2} /></details></section></>;
 
 /** What to write. */
@@ -67,8 +67,8 @@ export function Pad({ task, text, hand, onText, onHand }: { task: WritingTask; t
   return <section class="card pad"><h2>Your text</h2>
     <ul class="checks"><li><label><input type="checkbox" checked={hand} onChange={e => onHand(e.currentTarget.checked)} /> <span>I write by hand, on paper, as in the real exam</span></label></li></ul>
     {hand ? <p>Write on paper, and count the words there. The clock goes on here. Afterwards you see the checklist and a model answer.</p>
-      : <><label class="field"><span class="sr">Your text</span><textarea rows={14} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" autocorrect="off" spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
-        <Length text={text} task={task} /><p class="soft">Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.</p></>}
+      : <><Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" autocorrect="off" spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
+        <p class="soft">Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.</p></>}
     <p class="soft">Your text is only on this page. It is not saved and not sent. It is lost when you leave.</p></section>;
 }
 

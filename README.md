@@ -1,6 +1,6 @@
 # Speakeasy
 
-A free, unofficial web app for practising the tasks of official English speaking exams: Trinity GESE Grade 5 (B1) and Grade 7 (B2), and LanguageCert International ESOL SELT B1 (Speaking & Listening) for now. The learner chooses one. [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
+A free, unofficial web app for practising the tasks of official English speaking exams: Trinity GESE Grade 5 (B1), Grade 7 (B2) and ISE II (B2, also reading and writing), and LanguageCert International ESOL SELT B1 (Speaking & Listening) for now. The learner chooses one. [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
 
 It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved, also when the optional check of sounds is on. Progress stays in the browser.
 
@@ -41,7 +41,7 @@ npm run test:sounds -- --dist dist   # “Check my sounds” in the app, with th
 ## Content
 
 - `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
-- `content/<exam>.json` is the content of an exam: `gese-7` and `gese-5`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
+- `content/<exam>.json` is the content of an exam, such as `gese-7` or `ise-2`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
 - `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
