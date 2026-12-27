@@ -3,12 +3,12 @@
 /** Sounds beside the checked one: any usual way of writing them will do. */
 const WAYS: Record<string, string[]> = {
   'iː': ['iː', 'i'], e: ['ɛ', 'e'], æ: ['æ', 'a'], ʌ: ['ʌ', 'ɐ'], ɒ: ['ɑː', 'ɔ', 'ɑ', 'ɔː'], 'uː': ['uː', 'u'], 'ɔː': ['ɔː', 'ɔ', 'oː', 'ɑː'], 'ɔːr': ['ɔːɹ', 'ɔː', 'oːɹ', 'ɔ'], 'ɜː': ['ɜː', 'ɜ', 'ɚ', 'əː1'],
-  'ɑː': ['ɑː', 'æ', 'a', 'ɑ'], 'ɑːr': ['ɑːɹ', 'ɑː', 'ɑ'], əʊ: ['oʊ', 'əʊ', 'o'], ɪə: ['ɪɹ', 'iə', 'ɪ ə', 'iː ə'], eə: ['ɛɹ', 'ɛ ə', 'eə', 'ɛː'], ə: ['ə', 'ɐ', 'ᵻ'], r: ['ɹ'], eɪ: ['eɪ', 'e'],
+  'ɑː': ['ɑː', 'æ', 'a', 'ɑ'], 'ɑːr': ['ɑːɹ', 'ɑː', 'ɑ'], əʊ: ['oʊ', 'əʊ', 'o'], ɪə: ['ɪɹ', 'iə', 'ɪ ə', 'iː ə'], eə: ['ɛɹ', 'ɛ ə', 'eə', 'ɛː'], ə: ['ə', 'ɐ', 'ᵻ'], r: ['ɹ'], eɪ: ['eɪ', 'e'], ʊə: ['ʊɹ', 'ʊ ə', 'ɔː', 'ɔːɹ', 'uː'],
 };
 
 /** The checked sound against the one it is confused with. What the model really writes for British speech is not always the dictionary symbol,
  *  so these lists were chosen by measuring which symbols keep the two sounds furthest apart: see docs/PLAN.md. */
-const AW = ['ɔː', 'ɔ', 'oː', 'ɔːɹ', 'oːɹ'], ED = ['ᵻ d', 'ɪ d', 'ə d', 'ɛ d'];
+export const AW = ['ɔː', 'ɔ', 'oː', 'ɔːɹ', 'oːɹ'], ED = ['ᵻ d', 'ɪ d', 'ə d', 'ɛ d'];
 const APART: [right: string, wrong: string, writesRight: string[], writesWrong: string[]][] = [
   ['ɪ', 'iː', ['ɪ', 'e', 'ɛ'], ['iː', 'i']],
   ['ʊ', 'uː', ['ʊ', 'ə', 'ɔ', 'o', 'ʌ'], ['uː', 'u', 'ʉ', 'y', 'yː']],
@@ -28,7 +28,7 @@ const APART: [right: string, wrong: string, writesRight: string[], writesWrong: 
 /** For the check in the phrase, where the learner may put more than one sound in place of the right one: every likely mistake together, so the nearest counts.
  *  `neither`: what the model also writes when British people say the sound well. It cannot be told from a mistake, so it says nothing. */
 export interface Apart { right: string[]; wrong: string[]; neither: string[] }
-const EXTRA = [...ED, 'ɪ t', 'ə t', 'ɛ t', 'ᵻ t']; // “work-ed” in two syllables
+export const EXTRA = [...ED, 'ɪ t', 'ə t', 'ɛ t', 'ᵻ t']; // “work-ed” in two syllables
 const IN_PHRASE: Record<string, Apart> = {
   'θ s': { right: ['θ'], wrong: ['s', 'z', 't', 'tʃ', 'd'], neither: ['f', 'v'] },
   'tʃ ʃ': { right: ['tʃ', 't ʃ', 'tɕ', 'tʃʰ'], wrong: ['ʃ', 's'], neither: ['t', 'ts', 't s'] },
@@ -42,8 +42,8 @@ const IN_PHRASE: Record<string, Apart> = {
 };
 
 const strip = (part: string) => part.replace(/['_]/g, '');
-const join = (parts: string[][]) => parts.reduce<string[]>((made, ways) => made.flatMap(m => ways.map(w => (m && w ? `${m} ${w}` : m || w))), ['']);
-const usual = (sounds: string) => join(sounds.split(' ').map(s => WAYS[s] ?? [s]));
+export const join = (parts: string[][]) => parts.reduce<string[]>((made, ways) => made.flatMap(m => ways.map(w => (m && w ? `${m} ${w}` : m || w))), ['']);
+export const usual = (sounds: string) => join(sounds.split(' ').map(s => WAYS[s] ?? [s]));
 
 export function apart(right: string, wrong: string): [right: string[], wrong: string[]] {
   const known = APART.find(([a, b]) => a === right && b === wrong), turned = APART.find(([a, b]) => a === wrong && b === right);
