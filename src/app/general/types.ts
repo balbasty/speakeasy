@@ -8,6 +8,8 @@ export interface Slip { sound: string; right: string; heard: Misheard[] }
 /** One thing that is said in place of the right sound. `as`: how the model writes it; the last one has none and takes the rest. `with`: how to name what was understood when it is no word, as in “milk” with a long ee.
  *  `like`: a word that has this sound. `words`: words that become another real word by this mistake; that one is then named, and stands for {like}. */
 export interface Misheard { as?: string[]; with: string; what: string; like?: string; tip: string; words?: Record<string, string> }
+/** The same for words said alone, one sound for another: by what is in place of what, as in src/sounds/single.ts. */
+export type SwapText = Omit<Misheard, 'as'> & { right: string };
 /** Its sounds in British symbols, with a space between two sounds and ˈ before the stressed syllable. `without`: voices whose clip was not good enough; `withoutAgain`: the same for “Say … again.” */
 export interface Word { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }
 /** The words of `say` are said alone, those of `again` in “Say … again.” */
@@ -30,7 +32,7 @@ export type Text = { id: string; situation?: string } & (
   | { type: 'order'; situation: string; start: string; parts: string[]; about: string }
   | { type: 'write'; hint: string } & Gap);
 export interface TextTopic { id: string; name: string; about: string; items: Text[] }
-export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; slips: Slip[]; sentences: SentenceTopic[]; phrases: PhraseTopic[]; points: Point[]; gaps: Gap[]; texts: TextTopic[] }
+export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; slips: Slip[]; swaps: Record<string, SwapText>; sentences: SentenceTopic[]; phrases: PhraseTopic[]; points: Point[]; gaps: Gap[]; texts: TextTopic[] }
 
 export const pairId = ([a, b]: readonly [string, string]) => `${a}-${b}`;
 /** Every word of one topic, each once. */

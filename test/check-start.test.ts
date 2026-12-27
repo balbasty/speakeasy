@@ -11,7 +11,7 @@ vi.mock('../src/app/check/model.ts', () => ({
   missing: async () => (work.damaged && work.mended ? 5 : 0), mend: async () => { work.mended++; },
   load: async () => { if (work.damaged) throw new Error('A part of the model is damaged.'); return { parts: [], hashes: [], vocab: { s: 1 }, wasm: new Uint8Array(1) }; },
 }));
-vi.mock('../src/app/check/sound.ts', () => ({ samples: async () => new Float32Array(16000).map((_, i) => Math.sin(i / 8) / 2), hasHiss: () => true, NEEDS_HISS: [] }));
+vi.mock('../src/app/check/sound.ts', () => ({ samples: async () => new Float32Array(16000).map((_, i) => Math.sin(i / 8) / 2), hasHiss: () => true, needsHiss: () => false }));
 const WORDS = ['house', 'hotel', 'horse'], CHOICE = 'speakeasy:check', BUSY = 'speakeasy:check:busy', blob = new Blob();
 
 beforeEach(() => {
