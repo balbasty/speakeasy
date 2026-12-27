@@ -27,7 +27,7 @@ const watch = ({ fast, way }) => {
   /** What `window.talker` says takes the place of the file. */
   media.getUserMedia = async c => {
     window.opens++;
-    const t = window.talker; if (t === 'denied') throw new DOMException('no', 'NotAllowedError');
+    const t = window.talker; if (t === 'never') return new Promise(() => {}); if (t === 'denied') throw new DOMException('no', 'NotAllowedError');
     if (window.slow) await new Promise(r => setTimeout(r, window.slow));
     let s;
     if (t) {
@@ -133,6 +133,10 @@ for (const [name, exam, route] of [['a practice', 'gese-7', 'practise/conversati
   });
   await step(`permission is asked again: ${name}`, async () => {
     const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); await p.on(); await p.says('Listen'); await page.evaluate(() => { window.slow = 3000; }); await p.on(); await p.ear('speaking'); await page.getByText('Your browser asks again each time').waitFor(); await page.getByRole('button', { name: 'Start speaking', disabled: false }).waitFor(); const n = await p.turns(); await page.waitForTimeout(1000); assert.equal(await p.turns(), n); await p.away(); await p.done();
+  });
+  await step(`the browser never answers: ${name}`, async () => {
+    const p = await open({ exam }), { page, tap } = p; await p.at(route); await p.talker('never'); await tap('Start and record'); await p.says('Your turn'); await page.waitForFunction(() => window.opens === 1); await p.talker(null); await page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.textContent === 'Tap instead'); b.click(); b.click(); });
+    await tap('Start speaking'); await p.says('Speak now. We are recording.'); await page.waitForTimeout(1500); await tap('I have finished speaking'); assert.equal(await p.turns(), 2); await page.waitForTimeout(300); await p.away(); await p.done();
   });
   await step(`the page is hidden: ${name}`, async () => {
     for (const when of ['waiting', 'speaking', 'listen']) { const p = await open({ exam }), { page, tap } = p; await p.at(route); await tap('Start and record'); if (when === 'listen') await p.says('Listen'); else { await p.on(); await p.ear(when); }

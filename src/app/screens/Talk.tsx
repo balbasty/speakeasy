@@ -57,7 +57,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
   const meter = useRef<HTMLMeterElement>(null), heading = useRef<HTMLHeadingElement>(null), now = useRef(step);
   now.current = step;
   const ways = useTurns<Undo>(() => {}), [rests, setRests] = useState(false), [saying, setSaying] = useState(false), [, redraw] = useState({}); // `rests`: this turn waits for a tap. `saying`: the examiner speaks in a moment
-  const own = mic && hands?.on ? hands : null, ending = own && hear ? hear : speaking, busy = useRef(false), alone = useRef(false), latest = useRef({ ending, keep, lines }); // `alone`: the next step comes without a tap
+  const own = mic && hands?.on ? hands : null, ending = own && hear ? hear : speaking, busy = useRef<object | null>(null), alone = useRef(false), latest = useRef({ ending, keep, lines }); // `alone`: the next step comes without a tap
   latest.current = { ending, keep, lines };
   const add = (t: Turn) => { all.current = [...all.current, t]; setTurns(all.current); };
   const tick = () => { const l = limit - elapsed(clock.current, Date.now()); setLeft(l); return l; };
@@ -83,8 +83,8 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
   async function start(goesOn = false) {
     if (busy.current) return;
     if (hands && document.hidden) { setRests(true); setStep('ready'); return; }
-    busy.current = true;
-    try { await speak(goesOn); } finally { busy.current = false; }
+    const mine = busy.current = {};
+    try { await speak(goesOn); } finally { if (busy.current === mine) busy.current = null; }
   }
   async function speak(goesOn: boolean) {
     ways.quiet(); setSaying(false); setRests(false);
@@ -142,8 +142,8 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
     all.current = b.turns; setTurns(b.turns); setLines(b.lines); b.restore?.(); clock.current = { used: b.used, since: null };
     setStep('opening'); player.stop(); hands?.wake(); hands?.wait(); ways.later(() => void start(true), OPENS);
   }
-  /** The rest of this part goes on with taps. What is being recorded goes on too. */
-  function tapInstead() { if (hands) hands.on = false; if (isWaiting(ways.hears())) unsay(); else ways.setEar(null); setProblem(''); redraw({}); }
+  /** The rest of this part goes on with taps. What is being recorded goes on too. A browser that never answers when the microphone is to open does not keep the learner waiting. */
+  function tapInstead() { if (hands) hands.on = false; if (now.current === 'opening') { ways.quiet(); busy.current = null; clock.current = run(clock.current, Date.now()); unsay(); } else if (isWaiting(ways.hears())) unsay(); else ways.setEar(null); setProblem(''); redraw({}); }
   function endAloud() { add({ who: 'you', secs: Math.min(3600, Math.max(0, (Date.now() - begun.current) / 1000)), take: null }); ended(''); }
   /** A turn is over, whoever ended it. */
   function ended(what: string) {

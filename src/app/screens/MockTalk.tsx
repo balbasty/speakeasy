@@ -136,8 +136,8 @@ export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
       due.current = []; hold.current?.abort(); recording.current = null; turns.setEar(null);
       to(takeBack(b.was, b.turn, b.at, now())); own.current?.wake(); own.current?.wait(); turns.later(() => void start(true), OPENS);
     },
-    /** The rest of this part goes on with taps. What is being recorded goes on too. */
-    tapInstead() { if (!own.current) return; own.current.on = false; if (unspoken()) unsay(); else turns.setEar(null); setProblem(''); redraw({}); },
+    /** The rest of this part goes on with taps. What is being recorded goes on too. A browser that never answers when the microphone is to open does not keep the learner waiting. */
+    tapInstead() { if (!own.current) return; own.current.on = false; if (stepNow() === 'opening') { turns.quiet(); hold.current?.abort(); act(m => noMic(m, now())); } else if (unspoken()) unsay(); else turns.setEar(null); setProblem(''); redraw({}); },
     /** The turn ends here, and it had a question for the examiner. */
     asked() { act(asking); back.current = true; finish(); },
     tell(cue: Cue) { act(m => answer(m, cue, now(), chance)); },
