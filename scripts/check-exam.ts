@@ -71,7 +71,7 @@ export function checkExam(data: unknown): string[] {
     }
     if (rules.led || rules.asked) { texts(t.advice, 'topic.advice', 1, 10); list(t.answers, 'topic.answers', 2, MANY, (x, p) => { const o = obj(x, p, ['about', 'line']); line(o.line, `${p}.line`); return text(o.about, `${p}.about`); }); }
     if (rules.asked) {
-      list(t.steps, 'topic.steps', 2, 10, (x, p) => { const o = obj(x, p, ['title', 'text']); text(o.title, `${p}.title`); text(o.text, `${p}.text`); });
+      list(t.steps, 'topic.steps', 2, 10, (x, p) => { const o = obj(x, p, ['title', 'text']); if (text(o.title, `${p}.title`) && !/\.$/.test(o.title as string)) bad(`${p}.title`, 'needs a full stop, because the text follows on the same line'); text(o.text, `${p}.text`); });
       if (t.example !== undefined) { const o = obj(t.example, 'topic.example', ['title', 'good', 'bad', 'why']); for (const f of ['title', 'bad', 'why']) text(o[f], `topic.example.${f}`); texts(o.good, 'topic.example.good', 3, 8); }
       texts(t.ask, 'topic.ask', 3, 10);
     }

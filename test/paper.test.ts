@@ -45,6 +45,7 @@ describe('an exam with reading and writing', () => {
     ['times that do not add up', e => { e.paper.minutes = 100; }, /parts together/],
     ['a paper part among the spoken ones', e => { e.mock.parts[0].phase = 'reading'; }, /unknown part “reading”/],
     ['a point that nobody says', e => { e.report.recordings[0].points[0].items[0].proof = 'not said'; }, /is not in the text/],
+    ['a step without a full stop', e => { e.topic.steps[0].title = 'Fake step'; }, /needs a full stop/],
     ['markup', e => { e.writing.tasks[0].prompt = 'Write <b>this</b>.'; }, /symbols/],
     ['an unknown field', e => { e.reading.papers[0].level = 'x'; }, /unknown field “level”/],
   ];
