@@ -1,0 +1,3125 @@
+{
+ "exam": "ise-2",
+ "level": "B2",
+ "note": "Original practice content. Unofficial: not made or approved by Trinity College London. The people, places, surveys and figures in it are invented unless the text says otherwise.",
+ "topic": {
+  "minutes": 4,
+  "what": [
+   "You choose the topic. You talk about it with the examiner for four minutes. There is no form to fill in.",
+   "It is a discussion, not a speech. The examiner may interrupt you, ask about any of your notes and choose the order.",
+   "Bring short notes or a mind map. The examiner may look at them. You may also bring one small object, but not your phone.",
+   "Ask the examiner something too. That is part of the discussion."
+  ],
+  "steps": [
+   {
+    "title": "Choose something you really know",
+    "text": "Pick something that you have done, made, seen or thought about a lot. If you can answer “why?” five times, it is a good topic."
+   },
+   {
+    "title": "Find four to six points",
+    "text": "Write one word or a short phrase for each. Each point should be enough for about 40 seconds."
+   },
+   {
+    "title": "Add one detail to each point",
+    "text": "A name, a number, a place or a short story. Details are easier to talk about than general ideas."
+   },
+   {
+    "title": "Find an opinion and a “what if?”",
+    "text": "Prepare one point that people could disagree about, and one about the future or about what might have happened."
+   },
+   {
+    "title": "Mix the order",
+    "text": "Practise starting from any point. Number nothing, because the examiner can choose any of them."
+   },
+   {
+    "title": "Prepare two questions for the examiner",
+    "text": "They should follow from what you have said, for example “Have you ever tried anything like that?”"
+   }
+  ],
+  "notesExample": {
+   "title": "Learning to swim at thirty-four",
+   "good": [
+    "why so late: school trip, 1999",
+    "first lesson: orange hat, fear",
+    "teacher Olga: “breathe out!”",
+    "what helped / what didn't",
+    "sea in Wales: cold, proud",
+    "adults and learning: harder? or only shy?"
+   ],
+   "bad": "I would like to talk about how I learned to swim when I was thirty-four years old. When I was a child I had a bad experience on a school trip in 1999, so I had always been afraid of water.",
+   "why": "Short notes remind you of ideas, so you have to make the sentences yourself. Full sentences make you read aloud, and the examiner will interrupt you."
+  },
+  "ideas": [
+   {
+    "title": "Something I learned late",
+    "points": [
+     "why I hadn't learned it before",
+     "what was harder than I had expected",
+     "who helped me",
+     "whether adults learn in a different way"
+    ]
+   },
+   {
+    "title": "An object that I would never sell",
+    "points": [
+     "where it comes from",
+     "what has happened to it",
+     "what other people think of it",
+     "whether we own too many things"
+    ]
+   },
+   {
+    "title": "A place that has changed",
+    "points": [
+     "what it used to be like",
+     "what changed, and why",
+     "what was lost and what was gained",
+     "what it might look like in twenty years"
+    ]
+   },
+   {
+    "title": "A dish and its story",
+    "points": [
+     "who taught me to make it",
+     "what always goes wrong",
+     "when we eat it",
+     "whether people still cook at home"
+    ]
+   },
+   {
+    "title": "A decision that I nearly didn't make",
+    "points": [
+     "the situation at the time",
+     "the reasons for and against",
+     "what I would have missed",
+     "how I make decisions now"
+    ]
+   },
+   {
+    "title": "A sport from the inside",
+    "points": [
+     "how I started",
+     "what people who watch don't notice",
+     "the worst day and the best day",
+     "whether children should compete"
+    ]
+   },
+   {
+    "title": "Someone who makes things by hand",
+    "points": [
+     "what the person makes",
+     "how long it takes to learn",
+     "why machines can't do it, or can they?",
+     "whether the skill will survive"
+    ]
+   },
+   {
+    "title": "A series, book or game that divided my friends",
+    "points": [
+     "what it is about",
+     "why some loved it and some hated it",
+     "my own opinion",
+     "what makes a good story"
+    ]
+   }
+  ],
+  "followUps": [
+   {
+    "id": "topic-follow-1",
+    "text": "What made you choose this topic?"
+   },
+   {
+    "id": "topic-follow-2",
+    "text": "You've got a point here that looks interesting. Could you tell me about that one?"
+   },
+   {
+    "id": "topic-follow-3",
+    "text": "How did you first become interested in this?"
+   },
+   {
+    "id": "topic-follow-4",
+    "text": "What was the most difficult part for you?"
+   },
+   {
+    "id": "topic-follow-5",
+    "text": "Could you give me an example?"
+   },
+   {
+    "id": "topic-follow-6",
+    "text": "What do your family or friends think about it?"
+   },
+   {
+    "id": "topic-follow-7",
+    "text": "Has your opinion of it changed over time?"
+   },
+   {
+    "id": "topic-follow-8",
+    "text": "What surprised you most?"
+   },
+   {
+    "id": "topic-follow-9",
+    "text": "What do people usually get wrong about it?"
+   },
+   {
+    "id": "topic-follow-10",
+    "text": "I'm not sure I agree. What would you say to somebody who isn't interested in this at all?"
+   },
+   {
+    "id": "topic-follow-11",
+    "text": "What would you have done if things hadn't worked out?"
+   },
+   {
+    "id": "topic-follow-12",
+    "text": "What advice would you give to somebody who wanted to start?"
+   },
+   {
+    "id": "topic-follow-13",
+    "text": "Are there any disadvantages?"
+   },
+   {
+    "id": "topic-follow-14",
+    "text": "How long have you been doing it, or thinking about it?"
+   },
+   {
+    "id": "topic-follow-15",
+    "text": "What did you learn from it?"
+   },
+   {
+    "id": "topic-follow-16",
+    "text": "How might this change in the next ten years?"
+   },
+   {
+    "id": "topic-follow-17",
+    "text": "If you had more time or money, what would you do differently?"
+   },
+   {
+    "id": "topic-follow-18",
+    "text": "Do you think it's the same in other countries?"
+   },
+   {
+    "id": "topic-follow-19",
+    "text": "Can we go back to something you said earlier? Why was that so important to you?"
+   },
+   {
+    "id": "topic-follow-20",
+    "text": "What are you going to do next?"
+   }
+  ],
+  "examinerAnswers": {
+   "note": "Short replies for when the learner asks the examiner something. They fit most questions about the topic.",
+   "experience": [
+    {
+     "id": "topic-answer-experience-1",
+     "text": "I haven't, I'm afraid, but you're making me curious. Where would I start?"
+    },
+    {
+     "id": "topic-answer-experience-2",
+     "text": "Only once, a long time ago. I don't think I was very good at it. What helped you most?"
+    }
+   ],
+   "opinion": [
+    {
+     "id": "topic-answer-opinion-1",
+     "text": "I can see both sides, to be honest. What would change my mind, do you think?"
+    },
+    {
+     "id": "topic-answer-opinion-2",
+     "text": "I'd probably have said no before today. Now I'm not so certain. What convinced you?"
+    }
+   ],
+   "other": [
+    {
+     "id": "topic-answer-other-1",
+     "text": "That's a good question. I'd need to think about it. What's your own answer?"
+    }
+   ]
+  },
+  "askExaminer": [
+   "Have you ever tried anything like that?",
+   "Does that surprise you?",
+   "What would you have done in my place?",
+   "Is it the same where you come from?",
+   "Do you agree, or do you think I'm exaggerating?",
+   "Do you know anybody who does this?"
+  ],
+  "phrases": [
+   {
+    "text": "What I'd really like to tell you about is ...",
+    "use": "to start"
+   },
+   {
+    "text": "It all began when ...",
+    "use": "to tell how it started"
+   },
+   {
+    "text": "By the time I ..., I had already ...",
+    "use": "to show what happened first"
+   },
+   {
+    "text": "I've been ...ing for about ...",
+    "use": "to say how long"
+   },
+   {
+    "text": "What I mean is ...",
+    "use": "to explain again"
+   },
+   {
+    "text": "Let me give you an example.",
+    "use": "to support an idea"
+   },
+   {
+    "text": "If I hadn't ..., I would never have ...",
+    "use": "to imagine a different past"
+   },
+   {
+    "text": "Even though ..., ...",
+    "use": "to show a contrast"
+   },
+   {
+    "text": "I suppose it might have been because ...",
+    "use": "to guess at a reason"
+   },
+   {
+    "text": "That's a fair point, but ...",
+    "use": "to disagree politely"
+   },
+   {
+    "text": "I'm glad you asked me that.",
+    "use": "to take a question and gain a moment"
+   },
+   {
+    "text": "You probably know this feeling too, don't you?",
+    "use": "to find something in common"
+   },
+   {
+    "text": "Shall I tell you about ..., or would you like to hear more about this?",
+    "use": "to let the examiner choose"
+   }
+  ],
+  "checklist": [
+   "I spoke from short notes. I didn't recite sentences.",
+   "I answered the question that was asked, not the one I had prepared.",
+   "I gave a reason, a detail or an example each time.",
+   "I gave an opinion and explained it.",
+   "I imagined a different situation (“If I had ...”).",
+   "I asked the examiner at least one question.",
+   "I kept going when I couldn't find a word.",
+   "I stayed on my topic for about four minutes."
+  ]
+ },
+ "collaborative": {
+  "minutes": 4,
+  "tasks": [
+   {
+    "id": "speech",
+    "title": "The wedding speech",
+    "kind": "situation",
+    "functions": [
+     "eliciting",
+     "advice",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "speech-prompt",
+     "text": "My best friend is getting married, and she's asked me to give a speech. I said yes straight away, and I've regretted it ever since."
+    },
+    "replies": [
+     {
+      "about": "why it worries you",
+      "asks": [
+       "Why do you regret it?",
+       "What are you afraid of?"
+      ],
+      "line": {
+       "id": "speech-reply-1",
+       "text": "The last time I spoke in front of a crowd, I dropped all my notes and read them out in the wrong order."
+      }
+     },
+     {
+      "about": "the number of guests",
+      "asks": [
+       "How many people will be there?",
+       "Is it a big wedding?"
+      ],
+      "line": {
+       "id": "speech-reply-2",
+       "text": "There'll be about a hundred and twenty, and I know perhaps fifteen of them."
+      }
+     },
+     {
+      "about": "when it is",
+      "asks": [
+       "When is the wedding?",
+       "How much time do you have to prepare?"
+      ],
+      "line": {
+       "id": "speech-reply-3",
+       "text": "It's in five weeks. I haven't written a single word yet."
+      }
+     },
+     {
+      "about": "the length",
+      "asks": [
+       "How long should the speech be?",
+       "Did she say how long you have to talk?"
+      ],
+      "line": {
+       "id": "speech-reply-4",
+       "text": "She said five minutes. Her brother spoke for twenty-five at his own wedding, so she was very firm about it."
+      }
+     },
+     {
+      "about": "how you met",
+      "asks": [
+       "How long have you known her?",
+       "How did you two become friends?"
+      ],
+      "line": {
+       "id": "speech-reply-5",
+       "text": "We met at a bus stop when we were eleven. We'd both missed the bus, and we've been friends ever since."
+      }
+     },
+     {
+      "about": "funny stories",
+      "asks": [
+       "Do you have any funny stories about her?",
+       "Would you like to make people laugh?"
+      ],
+      "line": {
+       "id": "speech-reply-6",
+       "text": "I've got one about a tent and a cow. It's wonderful, but her new parents-in-law will be sitting in the front row."
+      }
+     },
+     {
+      "about": "saying no",
+      "asks": [
+       "Could you tell her that you don't want to do it?",
+       "Couldn't somebody else do it?"
+      ],
+      "line": {
+       "id": "speech-reply-7",
+       "text": "I thought about it, but she cried when I said yes. I couldn't disappoint her now."
+      }
+     },
+     {
+      "about": "help or practice",
+      "asks": [
+       "Could somebody help you?",
+       "Have you thought about practising with someone?"
+      ],
+      "line": {
+       "id": "speech-reply-8",
+       "text": "My husband's offered to listen, but he laughs at everything I say, so he isn't much use."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "speech-other-1",
+      "text": "I'm not sure. I've been trying not to think about it."
+     },
+     {
+      "after": "suggestion",
+      "id": "speech-other-2",
+      "text": "That might help. I hadn't looked at it that way."
+     },
+     {
+      "after": "comment",
+      "id": "speech-other-3",
+      "text": "I know, everybody tells me it'll be fine."
+     }
+    ]
+   },
+   {
+    "id": "promotion",
+    "title": "Friends at work",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "advantages",
+     "advice"
+    ],
+    "prompt": {
+     "id": "promotion-prompt",
+     "text": "I've been offered a better job in my department. The problem is that I'd be in charge of people who are my friends."
+    },
+    "replies": [
+     {
+      "about": "the new job",
+      "asks": [
+       "What would you have to do?",
+       "What is the new job exactly?"
+      ],
+      "line": {
+       "id": "promotion-reply-1",
+       "text": "I'd plan everybody's hours, and once a year I'd have to write a report about each person's work."
+      }
+     },
+     {
+      "about": "the money",
+      "asks": [
+       "Is the pay better?",
+       "Would you earn more?"
+      ],
+      "line": {
+       "id": "promotion-reply-2",
+       "text": "It's about fifteen per cent more. That would be useful, because our kitchen's falling to pieces."
+      }
+     },
+     {
+      "about": "your friends",
+      "asks": [
+       "What do your friends say about it?",
+       "Do they know about the offer?"
+      ],
+      "line": {
+       "id": "promotion-reply-3",
+       "text": "I've told only one of them. She said congratulations, and then she went very quiet."
+      }
+     },
+     {
+      "about": "the size of the group",
+      "asks": [
+       "How many people would you be in charge of?",
+       "How many of them are close friends?"
+      ],
+      "line": {
+       "id": "promotion-reply-4",
+       "text": "Nine altogether. Three of them come to my house for dinner every month."
+      }
+     },
+     {
+      "about": "problems you expect",
+      "asks": [
+       "What are you most worried about?",
+       "Is there anybody who might be difficult?"
+      ],
+      "line": {
+       "id": "promotion-reply-5",
+       "text": "One of my friends is late nearly every day. At the moment we laugh about it, but I'd have to say something."
+      }
+     },
+     {
+      "about": "other candidates",
+      "asks": [
+       "What will happen if you say no?",
+       "Does anybody else want the job?"
+      ],
+      "line": {
+       "id": "promotion-reply-6",
+       "text": "They'd bring in somebody from another office. He's known for sending emails at midnight."
+      }
+     },
+     {
+      "about": "time to decide",
+      "asks": [
+       "When do you have to decide?",
+       "Have you given them an answer?"
+      ],
+      "line": {
+       "id": "promotion-reply-7",
+       "text": "My manager would like to know by Friday. She thinks it's an easy decision."
+      }
+     },
+     {
+      "about": "experience",
+      "asks": [
+       "Have you ever managed people before?",
+       "Would you get any training?"
+      ],
+      "line": {
+       "id": "promotion-reply-8",
+       "text": "I looked after two students last summer, and I enjoyed that. They'd send me on a course, too."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "promotion-other-1",
+      "text": "I don't know yet. There's a lot I haven't asked them."
+     },
+     {
+      "after": "suggestion",
+      "id": "promotion-other-2",
+      "text": "That's an idea. It would be an awkward conversation, though."
+     },
+     {
+      "after": "comment",
+      "id": "promotion-other-3",
+      "text": "I suppose so. I just don't want to eat lunch alone."
+     }
+    ]
+   },
+   {
+    "id": "jacket",
+    "title": "Money in a pocket",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "speculating",
+     "agreeing"
+    ],
+    "prompt": {
+     "id": "jacket-prompt",
+     "text": "I bought a second-hand jacket on Saturday, and when I got home I found an envelope with money in the inside pocket. I don't know what to do about it."
+    },
+    "replies": [
+     {
+      "about": "how much money",
+      "asks": [
+       "How much money was there?",
+       "Is it a lot?"
+      ],
+      "line": {
+       "id": "jacket-reply-1",
+       "text": "Three hundred and forty pounds. I've counted it four times."
+      }
+     },
+     {
+      "about": "where you bought it",
+      "asks": [
+       "Where did you buy the jacket?",
+       "Was it from a shop or a person?"
+      ],
+      "line": {
+       "id": "jacket-reply-2",
+       "text": "It was from a charity shop near the station. I paid nine pounds for it."
+      }
+     },
+     {
+      "about": "the envelope",
+      "asks": [
+       "Was there anything written on the envelope?",
+       "Was there a name inside?"
+      ],
+      "line": {
+       "id": "jacket-reply-3",
+       "text": "There's one word on it, in old-fashioned handwriting: “Boiler”."
+      }
+     },
+     {
+      "about": "the previous owner",
+      "asks": [
+       "Do you know who the jacket belonged to?",
+       "Could the shop find the owner?"
+      ],
+      "line": {
+       "id": "jacket-reply-4",
+       "text": "The shop doesn't write down names. But the lady remembered that somebody had brought in a whole wardrobe, after a death in the family."
+      }
+     },
+     {
+      "about": "what others think",
+      "asks": [
+       "What does your family think?",
+       "Have you told anybody?"
+      ],
+      "line": {
+       "id": "jacket-reply-5",
+       "text": "My son says that I've bought the jacket, so I've bought the money too. My sister's not speaking to him now."
+      }
+     },
+     {
+      "about": "your own needs",
+      "asks": [
+       "Do you need the money?",
+       "What would you do with it if you kept it?"
+      ],
+      "line": {
+       "id": "jacket-reply-6",
+       "text": "I'm not poor, but I could certainly use it. My washing machine died last week, which seems like a sign."
+      }
+     },
+     {
+      "about": "the shop",
+      "asks": [
+       "Have you told the shop?",
+       "Why don't you give the money to the charity?"
+      ],
+      "line": {
+       "id": "jacket-reply-7",
+       "text": "I told them that I'd found something, but I didn't say what. I felt my face going red."
+      }
+     },
+     {
+      "about": "your feelings",
+      "asks": [
+       "How do you feel about keeping it?",
+       "Would you feel guilty?"
+      ],
+      "line": {
+       "id": "jacket-reply-8",
+       "text": "I've put it in a drawer, and I walk past that drawer very quickly."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "jacket-other-1",
+      "text": "I haven't found that out. I've only had it since Saturday."
+     },
+     {
+      "after": "suggestion",
+      "id": "jacket-other-2",
+      "text": "Maybe I should. I keep finding reasons to wait."
+     },
+     {
+      "after": "comment",
+      "id": "jacket-other-3",
+      "text": "That's more or less what I thought at three o'clock this morning."
+     }
+    ]
+   },
+   {
+    "id": "allotment",
+    "title": "A piece of land",
+    "kind": "situation",
+    "functions": [
+     "eliciting",
+     "advantages",
+     "advice"
+    ],
+    "prompt": {
+     "id": "allotment-prompt",
+     "text": "After six years on a waiting list, I've finally been offered an allotment, you know, a small piece of land where you can grow vegetables. Now I'm not sure that I want it."
+    },
+    "replies": [
+     {
+      "about": "why you doubt",
+      "asks": [
+       "Why aren't you sure?",
+       "What has changed?"
+      ],
+      "line": {
+       "id": "allotment-reply-1",
+       "text": "When I put my name down, I worked part-time. Now I'm out of the house from seven until six."
+      }
+     },
+     {
+      "about": "the state of the land",
+      "asks": [
+       "What does it look like?",
+       "Is it ready to use?"
+      ],
+      "line": {
+       "id": "allotment-reply-2",
+       "text": "It's covered with weeds up to my shoulders, and there's an old bath in the middle."
+      }
+     },
+     {
+      "about": "the distance",
+      "asks": [
+       "Is it far from your home?",
+       "How would you get there?"
+      ],
+      "line": {
+       "id": "allotment-reply-3",
+       "text": "It's fifteen minutes by bike, but it's uphill all the way back, with the potatoes."
+      }
+     },
+     {
+      "about": "the cost",
+      "asks": [
+       "How much would it cost?",
+       "Is it expensive?"
+      ],
+      "line": {
+       "id": "allotment-reply-4",
+       "text": "It's only sixty pounds a year, plus the water. The tools would cost more than that."
+      }
+     },
+     {
+      "about": "experience",
+      "asks": [
+       "Have you ever grown vegetables?",
+       "Do you know much about gardening?"
+      ],
+      "line": {
+       "id": "allotment-reply-5",
+       "text": "I grew tomatoes on my balcony once. There were four of them. Tomatoes, I mean, not plants."
+      }
+     },
+     {
+      "about": "sharing it",
+      "asks": [
+       "Could you share it with someone?",
+       "Do you know anybody who'd like to do it with you?"
+      ],
+      "line": {
+       "id": "allotment-reply-6",
+       "text": "A colleague would love to. She knows a lot about plants, but she's rather bossy."
+      }
+     },
+     {
+      "about": "the rules",
+      "asks": [
+       "Are there any rules?",
+       "What happens if you don't look after it?"
+      ],
+      "line": {
+       "id": "allotment-reply-7",
+       "text": "You have to plant three quarters of it within a year, or they take it back."
+      }
+     },
+     {
+      "about": "why you wanted it",
+      "asks": [
+       "Why did you want it in the first place?",
+       "What would you like to grow?"
+      ],
+      "line": {
+       "id": "allotment-reply-8",
+       "text": "My grandfather had one. I can still remember the taste of peas straight from the plant."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "allotment-other-1",
+      "text": "I'd have to ask the lady who runs the place."
+     },
+     {
+      "after": "suggestion",
+      "id": "allotment-other-2",
+      "text": "You're probably right. I'd need to be sure that I could keep it up."
+     },
+     {
+      "after": "comment",
+      "id": "allotment-other-3",
+      "text": "Hmm, it does look lovely in the photographs."
+     }
+    ]
+   },
+   {
+    "id": "housework",
+    "title": "Paid to tidy up",
+    "kind": "opinion",
+    "functions": [
+     "agreeing",
+     "advantages",
+     "eliciting"
+    ],
+    "prompt": {
+     "id": "housework-prompt",
+     "text": "I've come to the conclusion that children should be paid for helping in the house. My friends think that I'm completely wrong."
+    },
+    "replies": [
+     {
+      "about": "your reasons",
+      "asks": [
+       "Why do you think so?",
+       "What made you come to that conclusion?"
+      ],
+      "line": {
+       "id": "housework-reply-1",
+       "text": "Adults are paid for their work. I think it teaches children that effort is worth something."
+      }
+     },
+     {
+      "about": "your own children",
+      "asks": [
+       "Do you pay your own children?",
+       "Have you tried it?"
+      ],
+      "line": {
+       "id": "housework-reply-2",
+       "text": "We started in the spring. My son's eleven, and our bins have never been emptied so quickly."
+      }
+     },
+     {
+      "about": "the amount",
+      "asks": [
+       "How much do you pay them?",
+       "Isn't it expensive?"
+      ],
+      "line": {
+       "id": "housework-reply-3",
+       "text": "Fifty pence for small jobs and two pounds for the bathroom. Nobody else wants to do the bathroom."
+      }
+     },
+     {
+      "about": "your friends' arguments",
+      "asks": [
+       "What do your friends say?",
+       "Why do your friends disagree?"
+      ],
+      "line": {
+       "id": "housework-reply-4",
+       "text": "They say that a family isn't a company, and that nobody pays a parent for cooking dinner."
+      }
+     },
+     {
+      "about": "jobs without pay",
+      "asks": [
+       "Do they have to do anything for free?",
+       "Would you pay them for tidying their own room?"
+      ],
+      "line": {
+       "id": "housework-reply-5",
+       "text": "Their own rooms are their own problem. I only pay for things that help everybody."
+      }
+     },
+     {
+      "about": "problems so far",
+      "asks": [
+       "Has anything gone wrong?",
+       "Are there any disadvantages?"
+      ],
+      "line": {
+       "id": "housework-reply-6",
+       "text": "Well, last week I asked him to carry one bag from the car, and he asked me how much."
+      }
+     },
+     {
+      "about": "your own childhood",
+      "asks": [
+       "Did your parents pay you when you were little?",
+       "What did you have to do when you were a child?"
+      ],
+      "line": {
+       "id": "housework-reply-7",
+       "text": "Never. I washed up every evening for ten years, and I still hate it."
+      }
+     },
+     {
+      "about": "what they do with the money",
+      "asks": [
+       "What does he spend the money on?",
+       "Do they save it?"
+      ],
+      "line": {
+       "id": "housework-reply-8",
+       "text": "He's saving for a skateboard. His sister lends him money and wants it back with a bit extra."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "housework-other-1",
+      "text": "I haven't really thought about that part."
+     },
+     {
+      "after": "suggestion",
+      "id": "housework-other-2",
+      "text": "Perhaps, but I'd still say it's better than shouting at them."
+     },
+     {
+      "after": "comment",
+      "id": "housework-other-3",
+      "text": "You sound like my friends!"
+     }
+    ]
+   },
+   {
+    "id": "phones-restaurant",
+    "title": "No phones at the table",
+    "kind": "opinion",
+    "functions": [
+     "agreeing",
+     "advantages",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "phones-restaurant-prompt",
+     "text": "I believe restaurants should ask people to leave their phones at the door. I had dinner out last week, and it really upset me."
+    },
+    "replies": [
+     {
+      "about": "what happened",
+      "asks": [
+       "What happened last week?",
+       "Why did it upset you?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-1",
+       "text": "There was a couple at the next table, celebrating something with a cake. They didn't say a word to each other for forty minutes."
+      }
+     },
+     {
+      "about": "how it would work",
+      "asks": [
+       "How would it work in practice?",
+       "Where would people put their phones?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-2",
+       "text": "You'd get a little box with a key, like at a swimming pool. You could always go and check."
+      }
+     },
+     {
+      "about": "emergencies",
+      "asks": [
+       "What about emergencies?",
+       "What if parents need to be reached?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-3",
+       "text": "People could leave the number of the restaurant. That's what we did before, and we survived."
+      }
+     },
+     {
+      "about": "your own habits",
+      "asks": [
+       "Do you use your phone in restaurants?",
+       "Did you have your phone with you that evening?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-4",
+       "text": "I did look at mine twice, I admit. Once to show my friend a photo of the couple's cake."
+      }
+     },
+     {
+      "about": "the restaurant owners",
+      "asks": [
+       "Would restaurants agree to that?",
+       "Have you talked to any owners?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-5",
+       "text": "I asked the waiter. He said that they'd lose half their customers, because people love to photograph their food."
+      }
+     },
+     {
+      "about": "people who eat alone",
+      "asks": [
+       "What about people who eat alone?",
+       "Isn't a phone useful if you're on your own?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-6",
+       "text": "That's harder. I'd give them a newspaper, or let them sit with somebody else."
+      }
+     },
+     {
+      "about": "a softer solution",
+      "asks": [
+       "Couldn't you just have some tables without phones?",
+       "Why not make it a choice?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-7",
+       "text": "One place near me gives you a free dessert if nobody touches a phone. I thought that was rather clever."
+      }
+     },
+     {
+      "about": "your family",
+      "asks": [
+       "What about at home?",
+       "Do you have this rule in your family?"
+      ],
+      "line": {
+       "id": "phones-restaurant-reply-8",
+       "text": "We've got a basket in the kitchen. My mother, who's seventy-six, is the one who breaks the rule."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "phones-restaurant-other-1",
+      "text": "I can't answer that one. I'd have to ask somebody who runs a restaurant."
+     },
+     {
+      "after": "suggestion",
+      "id": "phones-restaurant-other-2",
+      "text": "That would be a good start, I suppose."
+     },
+     {
+      "after": "comment",
+      "id": "phones-restaurant-other-3",
+      "text": "I may be getting old, but I still think it's sad."
+     }
+    ]
+   },
+   {
+    "id": "food-van",
+    "title": "The food van",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "speculating",
+     "advice"
+    ],
+    "prompt": {
+     "id": "food-van-prompt",
+     "text": "My daughter's in her second year at university, and she's just told us that she wants to leave and sell noodles from a van. My husband and I can't agree on what to say."
+    },
+    "replies": [
+     {
+      "about": "her studies",
+      "asks": [
+       "What is she studying?",
+       "Is she doing well at university?"
+      ],
+      "line": {
+       "id": "food-van-reply-1",
+       "text": "She's studying law. Her marks are good, but she says that she counts the minutes in every class."
+      }
+     },
+     {
+      "about": "the disagreement",
+      "asks": [
+       "What does your husband think?",
+       "What do you think yourself?"
+      ],
+      "line": {
+       "id": "food-van-reply-2",
+       "text": "He'd let her go tomorrow. I'd like her to finish first, because it's only another year and a half."
+      }
+     },
+     {
+      "about": "the money",
+      "asks": [
+       "Who would pay for the van?",
+       "Does she have any money?"
+      ],
+      "line": {
+       "id": "food-van-reply-3",
+       "text": "She's saved four thousand pounds, and the van costs nine. I think that's why she told us."
+      }
+     },
+     {
+      "about": "her experience",
+      "asks": [
+       "Has she ever sold food before?",
+       "Can she cook?"
+      ],
+      "line": {
+       "id": "food-van-reply-4",
+       "text": "She worked at a festival two summers running, and her noodles sold out every day. They're extremely good, I must say."
+      }
+     },
+     {
+      "about": "going back later",
+      "asks": [
+       "Could she go back to university later?",
+       "Could she take a year off?"
+      ],
+      "line": {
+       "id": "food-van-reply-5",
+       "text": "The university would keep her place for twelve months. She only mentioned that at the end, very quietly."
+      }
+     },
+     {
+      "about": "doing both",
+      "asks": [
+       "Couldn't she do both?",
+       "Could she sell noodles at weekends?"
+      ],
+      "line": {
+       "id": "food-van-reply-6",
+       "text": "She says that people who do two things at once do both of them badly. She got that from me."
+      }
+     },
+     {
+      "about": "a partner",
+      "asks": [
+       "Would she do it alone?",
+       "Is anybody else involved?"
+      ],
+      "line": {
+       "id": "food-van-reply-7",
+       "text": "With a friend from school, Priti. Priti's very sensible and has already made a spreadsheet."
+      }
+     },
+     {
+      "about": "your biggest fear",
+      "asks": [
+       "What worries you most?",
+       "What is the worst thing that could happen?"
+      ],
+      "line": {
+       "id": "food-van-reply-8",
+       "text": "That she'll be thirty, tired and in debt. My husband says that she could be all of those as a lawyer."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "food-van-other-1",
+      "text": "She hasn't told us that yet. She's coming home on Sunday."
+     },
+     {
+      "after": "suggestion",
+      "id": "food-van-other-2",
+      "text": "I could suggest that, if she's still listening to me."
+     },
+     {
+      "after": "comment",
+      "id": "food-van-other-3",
+      "text": "That's true. We just want her to be happy, really."
+     }
+    ]
+   },
+   {
+    "id": "big-holiday",
+    "title": "Fourteen people, one house",
+    "kind": "situation",
+    "functions": [
+     "eliciting",
+     "advice",
+     "advantages"
+    ],
+    "prompt": {
+     "id": "big-holiday-prompt",
+     "text": "My sister wants the whole family to go on holiday together this summer, fourteen of us in one house. I love my family, but I'm not sure that I love them that much."
+    },
+    "replies": [
+     {
+      "about": "the place",
+      "asks": [
+       "Where do you want to go?",
+       "Where is the house?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-1",
+       "text": "It's a farmhouse in the west of Ireland. It looks beautiful, and it's eleven miles from the nearest shop."
+      }
+     },
+     {
+      "about": "who is coming",
+      "asks": [
+       "Who would be there?",
+       "How old is everybody?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-2",
+       "text": "The youngest is two and the oldest is eighty-two. There are also three teenagers who'll want to sleep until noon."
+      }
+     },
+     {
+      "about": "past holidays",
+      "asks": [
+       "Have you ever done this before?",
+       "How did it go last time?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-3",
+       "text": "Once, nine years ago. My brother and my uncle fell out over a barbecue, and they still don't mention it."
+      }
+     },
+     {
+      "about": "the length",
+      "asks": [
+       "How long would you stay?",
+       "Is it for a whole week?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-4",
+       "text": "Ten days. I suggested a weekend, and my sister pretended not to hear."
+      }
+     },
+     {
+      "about": "the cost",
+      "asks": [
+       "Is it expensive?",
+       "How would you share the costs?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-5",
+       "text": "It's cheap if we all go. That's the trouble, because if one family drops out, everybody pays more."
+      }
+     },
+     {
+      "about": "cooking and housework",
+      "asks": [
+       "Who would do the cooking?",
+       "Have you talked about the housework?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-6",
+       "text": "Nobody's mentioned it. I've got a feeling that everyone's looking at me."
+      }
+     },
+     {
+      "about": "your alternative",
+      "asks": [
+       "What would you prefer to do?",
+       "Do you have other plans?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-7",
+       "text": "I'd been dreaming of a week by a lake with a pile of books, and nobody asking where the salt is."
+      }
+     },
+     {
+      "about": "the reason",
+      "asks": [
+       "Why does your sister want this?",
+       "Is there a special reason?"
+      ],
+      "line": {
+       "id": "big-holiday-reply-8",
+       "text": "Our mother's going to be eighty-three in August, and she said that all she wanted was to have us in one place."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "big-holiday-other-1",
+      "text": "My sister would know. She's the one with the list."
+     },
+     {
+      "after": "suggestion",
+      "id": "big-holiday-other-2",
+      "text": "That could work, if I can get everyone to agree."
+     },
+     {
+      "after": "comment",
+      "id": "big-holiday-other-3",
+      "text": "You're right, of course. That's what makes it so hard."
+     }
+    ]
+   },
+   {
+    "id": "credit",
+    "title": "Whose idea was it?",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "advice",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "credit-prompt",
+     "text": "A colleague of mine presented an idea at a meeting last week, and everybody loved it. The trouble is, it was my idea."
+    },
+    "replies": [
+     {
+      "about": "the idea",
+      "asks": [
+       "What was the idea?",
+       "What was it about?"
+      ],
+      "line": {
+       "id": "credit-reply-1",
+       "text": "It was a simple way for new staff to spend their first day with somebody who'd started only recently."
+      }
+     },
+     {
+      "about": "how he knew",
+      "asks": [
+       "How did he know about your idea?",
+       "Had you told him about it?"
+      ],
+      "line": {
+       "id": "credit-reply-2",
+       "text": "I'd described it to him over lunch, two days before. I'd even drawn it on a napkin."
+      }
+     },
+     {
+      "about": "the colleague",
+      "asks": [
+       "What is he like?",
+       "Do you usually get on well?"
+      ],
+      "line": {
+       "id": "credit-reply-3",
+       "text": "He's normally kind and rather forgetful. He once lent me his car for a week."
+      }
+     },
+     {
+      "about": "the meeting",
+      "asks": [
+       "Did you say anything at the meeting?",
+       "How did you react?"
+      ],
+      "line": {
+       "id": "credit-reply-4",
+       "text": "I was so surprised that I just sat there and nodded. Then somebody asked me to take notes."
+      }
+     },
+     {
+      "about": "a mistake or not",
+      "asks": [
+       "Do you think he did it on purpose?",
+       "Could he have forgotten where he heard it?"
+      ],
+      "line": {
+       "id": "credit-reply-5",
+       "text": "That's what keeps me awake. He did say “we've been thinking”, but nobody knew who “we” was."
+      }
+     },
+     {
+      "about": "your manager",
+      "asks": [
+       "Does your boss know?",
+       "Could you speak to your manager?"
+      ],
+      "line": {
+       "id": "credit-reply-6",
+       "text": "She's asked him to write a plan. He's also up for a prize for the best idea of the year."
+      }
+     },
+     {
+      "about": "talking to him",
+      "asks": [
+       "Have you spoken to him about it?",
+       "Why don't you talk to him?"
+      ],
+      "line": {
+       "id": "credit-reply-7",
+       "text": "Not yet. Every time I start, he offers me a biscuit."
+      }
+     },
+     {
+      "about": "witnesses or proof",
+      "asks": [
+       "Can you prove that it was yours?",
+       "Did anybody else hear your conversation?"
+      ],
+      "line": {
+       "id": "credit-reply-8",
+       "text": "I've still got the napkin. It's got soup on it, but you can read it."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "credit-other-1",
+      "text": "I don't know. I've been avoiding him since then."
+     },
+     {
+      "after": "suggestion",
+      "id": "credit-other-2",
+      "text": "I might try that. I'd have to choose the right moment."
+     },
+     {
+      "after": "comment",
+      "id": "credit-other-3",
+      "text": "It's not about the prize. I'd just like somebody to know."
+     }
+    ]
+   },
+   {
+    "id": "driving-lessons",
+    "title": "Learning to drive at fifty-two",
+    "kind": "situation",
+    "functions": [
+     "eliciting",
+     "common-ground",
+     "advice"
+    ],
+    "prompt": {
+     "id": "driving-lessons-prompt",
+     "text": "I'm fifty-two, and I've decided to learn to drive. I had my first lesson on Tuesday, and I'm wondering if I've made a mistake."
+    },
+    "replies": [
+     {
+      "about": "the first lesson",
+      "asks": [
+       "How did the first lesson go?",
+       "What happened on Tuesday?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-1",
+       "text": "I drove for half a mile, and a woman with a pushchair overtook me."
+      }
+     },
+     {
+      "about": "why now",
+      "asks": [
+       "Why do you want to learn now?",
+       "What made you decide to do it?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-2",
+       "text": "We've moved to a place with one bus an hour, and my wife's tired of being a taxi."
+      }
+     },
+     {
+      "about": "why not earlier",
+      "asks": [
+       "Why didn't you learn when you were younger?",
+       "Have you tried before?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-3",
+       "text": "I failed the test twice when I was nineteen. The second time, I hit the test centre."
+      }
+     },
+     {
+      "about": "the instructor",
+      "asks": [
+       "What's your instructor like?",
+       "Do you like your teacher?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-4",
+       "text": "He's twenty-four and very patient, but he sings quietly when he's frightened."
+      }
+     },
+     {
+      "about": "the cost",
+      "asks": [
+       "How much do the lessons cost?",
+       "How many lessons will you need?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-5",
+       "text": "He thinks I'll need about fifty hours. When I'd worked out the price, I had to sit down."
+      }
+     },
+     {
+      "about": "an automatic car",
+      "asks": [
+       "Have you thought about an automatic car?",
+       "What do you find most difficult?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-6",
+       "text": "It's changing gear that I can't do. My feet and my hands seem to belong to different people."
+      }
+     },
+     {
+      "about": "practising",
+      "asks": [
+       "Could you practise with your wife?",
+       "Can anybody practise with you?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-7",
+       "text": "We tried it once, in an empty car park. We've agreed not to do it again, for the sake of the marriage."
+      }
+     },
+     {
+      "about": "the alternatives",
+      "asks": [
+       "Is there another way to get around?",
+       "Couldn't you ride an electric bike?"
+      ],
+      "line": {
+       "id": "driving-lessons-reply-8",
+       "text": "An electric bike would be fine in summer. In January, in the dark, with the shopping, I'm not so sure."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "driving-lessons-other-1",
+      "text": "I'll have to ask him. My next lesson's on Thursday."
+     },
+     {
+      "after": "suggestion",
+      "id": "driving-lessons-other-2",
+      "text": "That's not a bad idea. Anything that makes it less frightening."
+     },
+     {
+      "after": "comment",
+      "id": "driving-lessons-other-3",
+      "text": "Thank you. My children just laughed."
+     }
+    ]
+   },
+   {
+    "id": "bad-review",
+    "title": "One star",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "advice",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "bad-review-prompt",
+     "text": "I wrote a bad review of a small restaurant on the internet, and now the owner has written to me personally. I feel terrible."
+    },
+    "replies": [
+     {
+      "about": "what you wrote",
+      "asks": [
+       "What did you say in the review?",
+       "Was it very negative?"
+      ],
+      "line": {
+       "id": "bad-review-reply-1",
+       "text": "I gave it one star and said that the soup had tasted of washing-up water. I was rather pleased with that sentence."
+      }
+     },
+     {
+      "about": "what was wrong",
+      "asks": [
+       "What was so bad about the meal?",
+       "Was only the soup bad?"
+      ],
+      "line": {
+       "id": "bad-review-reply-2",
+       "text": "We waited over an hour, the soup was cold, and they'd forgotten my wife's order completely."
+      }
+     },
+     {
+      "about": "the owner's message",
+      "asks": [
+       "What did the owner write?",
+       "Was the owner angry?"
+      ],
+      "line": {
+       "id": "bad-review-reply-3",
+       "text": "She wasn't angry at all. She said that the cook had walked out that evening and that she'd been alone in the kitchen."
+      }
+     },
+     {
+      "about": "what she wants",
+      "asks": [
+       "What does she want you to do?",
+       "Did she ask you to delete it?"
+      ],
+      "line": {
+       "id": "bad-review-reply-4",
+       "text": "She didn't ask for anything. She just invited us to come back and try again, for free."
+      }
+     },
+     {
+      "about": "the effect of the review",
+      "asks": [
+       "Has the review done any harm?",
+       "Did many people read it?"
+      ],
+      "line": {
+       "id": "bad-review-reply-5",
+       "text": "Over nine hundred people have read it, and two have cancelled their tables. It's only been open since March."
+      }
+     },
+     {
+      "about": "your wife",
+      "asks": [
+       "What does your wife say?",
+       "Does your wife agree with you?"
+      ],
+      "line": {
+       "id": "bad-review-reply-6",
+       "text": "She says that it was true, so it should stay. She was the one without any dinner."
+      }
+     },
+     {
+      "about": "changing the review",
+      "asks": [
+       "Could you change what you wrote?",
+       "Can you remove it?"
+      ],
+      "line": {
+       "id": "bad-review-reply-7",
+       "text": "I can edit it or delete it. But if everybody did that, you couldn't trust any reviews, could you?"
+      }
+     },
+     {
+      "about": "other reviews",
+      "asks": [
+       "What do other customers say?",
+       "Are there any good reviews?"
+      ],
+      "line": {
+       "id": "bad-review-reply-8",
+       "text": "There are four others, and they're all very good. One might be from her mother, though."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "bad-review-other-1",
+      "text": "I didn't ask her that. I haven't dared to answer yet."
+     },
+     {
+      "after": "suggestion",
+      "id": "bad-review-other-2",
+      "text": "I could do that. It would be fairer, in a way."
+     },
+     {
+      "after": "comment",
+      "id": "bad-review-other-3",
+      "text": "Quite. It's easy to forget that there's a person on the other side."
+     }
+    ]
+   },
+   {
+    "id": "letters",
+    "title": "Letters under the floor",
+    "kind": "situation",
+    "functions": [
+     "eliciting",
+     "speculating",
+     "advice"
+    ],
+    "prompt": {
+     "id": "letters-prompt",
+     "text": "We've been repairing the floor in our new house, and we've found a tin box full of old letters. I'm longing to read them, but I don't know if I should."
+    },
+    "replies": [
+     {
+      "about": "how old they are",
+      "asks": [
+       "How old are the letters?",
+       "Is there a date on them?"
+      ],
+      "line": {
+       "id": "letters-reply-1",
+       "text": "The top one's from 1961. I only looked at the envelope, I promise."
+      }
+     },
+     {
+      "about": "how many",
+      "asks": [
+       "How many letters are there?",
+       "Is the box full?"
+      ],
+      "line": {
+       "id": "letters-reply-2",
+       "text": "About forty, tied together with a blue ribbon. They all seem to be in the same handwriting."
+      }
+     },
+     {
+      "about": "who they are for",
+      "asks": [
+       "Who were they written to?",
+       "Is there a name on the envelopes?"
+      ],
+      "line": {
+       "id": "letters-reply-3",
+       "text": "They're all addressed to a Miss E. Lark, but not at our house. It's a post office in another town."
+      }
+     },
+     {
+      "about": "who lived there",
+      "asks": [
+       "Who lived in the house before you?",
+       "Do you know anything about the previous owners?"
+      ],
+      "line": {
+       "id": "letters-reply-4",
+       "text": "We bought it from a Mr Dunn, who'd lived there since he was born. He's in a care home now, not far away."
+      }
+     },
+     {
+      "about": "other things in the box",
+      "asks": [
+       "Was there anything else in the box?",
+       "Did you find any photos?"
+      ],
+      "line": {
+       "id": "letters-reply-5",
+       "text": "There were two cinema tickets and a button. The button's quite pretty."
+      }
+     },
+     {
+      "about": "asking the owner",
+      "asks": [
+       "Have you spoken to Mr Dunn?",
+       "Could you take the letters to him?"
+      ],
+      "line": {
+       "id": "letters-reply-6",
+       "text": "I've thought about it. But what if he doesn't know about them? They might upset him."
+      }
+     },
+     {
+      "about": "your family",
+      "asks": [
+       "What do the others in your house think?",
+       "Does your family want to read them?"
+      ],
+      "line": {
+       "id": "letters-reply-7",
+       "text": "My partner says that we should put them back and close the floor. The builder's offered to read them aloud."
+      }
+     },
+     {
+      "about": "a museum",
+      "asks": [
+       "Could you give them to a museum?",
+       "Would a local history group be interested?"
+      ],
+      "line": {
+       "id": "letters-reply-8",
+       "text": "There's a local history group on Mondays. They'd be delighted, but then the whole town would know."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "letters-other-1",
+      "text": "There's no way of telling without opening them."
+     },
+     {
+      "after": "suggestion",
+      "id": "letters-other-2",
+      "text": "That might be the kindest thing to do."
+     },
+     {
+      "after": "comment",
+      "id": "letters-other-3",
+      "text": "I know. I'd hate it if somebody read mine."
+     }
+    ]
+   },
+   {
+    "id": "year-in-shop",
+    "title": "A year behind the counter",
+    "kind": "opinion",
+    "functions": [
+     "agreeing",
+     "advantages",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "year-in-shop-prompt",
+     "text": "I think everybody should have to work in a shop or a café for a year before they do anything else. It would make the world a nicer place."
+    },
+    "replies": [
+     {
+      "about": "your reasons",
+      "asks": [
+       "Why do you think that?",
+       "What would people learn from it?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-1",
+       "text": "You learn to be polite to someone who isn't polite to you. I can't think of a more useful skill."
+      }
+     },
+     {
+      "about": "your own experience",
+      "asks": [
+       "Have you ever worked in a shop?",
+       "Did you do that yourself?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-2",
+       "text": "I sold shoes for fourteen months when I left school. I can still guess anybody's size from across the room."
+      }
+     },
+     {
+      "about": "a bad customer",
+      "asks": [
+       "Did you have any difficult customers?",
+       "What was the worst thing that happened?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-3",
+       "text": "A man once threw a boot at me because it didn't fit. It was on the wrong foot."
+      }
+     },
+     {
+      "about": "forcing people",
+      "asks": [
+       "Is it fair to force people?",
+       "What if somebody doesn't want to?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-4",
+       "text": "We make everybody go to school, so it wouldn't be so strange. I'd let them choose the shop."
+      }
+     },
+     {
+      "about": "pay",
+      "asks": [
+       "Would they be paid?",
+       "Who would pay them?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-5",
+       "text": "Properly paid, of course, or it would just be cheap labour."
+      }
+     },
+     {
+      "about": "people who couldn't",
+      "asks": [
+       "What about people who are ill or very shy?",
+       "Couldn't some people do another job?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-6",
+       "text": "I'd accept hospitals, buses or kitchens as well. Anywhere with the public and sore feet."
+      }
+     },
+     {
+      "about": "effects on workers",
+      "asks": [
+       "Wouldn't that take jobs away from others?",
+       "What would happen to the people who work there now?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-7",
+       "text": "My cousin manages a supermarket, and she asked me the same thing. She'd have to train new people all the time."
+      }
+     },
+     {
+      "about": "what others say",
+      "asks": [
+       "Do other people agree with you?",
+       "What do your children think?"
+      ],
+      "line": {
+       "id": "year-in-shop-reply-8",
+       "text": "My daughter's just spent her first Saturday in a bakery. She came home and thanked me for every meal I'd ever cooked."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "year-in-shop-other-1",
+      "text": "I haven't worked out every detail, I must admit."
+     },
+     {
+      "after": "suggestion",
+      "id": "year-in-shop-other-2",
+      "text": "I could live with that, as long as they met real customers."
+     },
+     {
+      "after": "comment",
+      "id": "year-in-shop-other-3",
+      "text": "You may have a point there."
+     }
+    ]
+   },
+   {
+    "id": "no-presents",
+    "title": "No more presents",
+    "kind": "opinion",
+    "functions": [
+     "agreeing",
+     "eliciting",
+     "common-ground"
+    ],
+    "prompt": {
+     "id": "no-presents-prompt",
+     "text": "I've told my family that I don't want to give or receive presents any more. I thought they'd be relieved, but they're quite upset."
+    },
+    "replies": [
+     {
+      "about": "your reasons",
+      "asks": [
+       "Why did you decide that?",
+       "What do you have against presents?"
+      ],
+      "line": {
+       "id": "no-presents-reply-1",
+       "text": "I found three things in a cupboard that I'd been given and never opened. One was a machine for boiling a single egg."
+      }
+     },
+     {
+      "about": "their reaction",
+      "asks": [
+       "What did they say?",
+       "Who is the most upset?"
+      ],
+      "line": {
+       "id": "no-presents-reply-2",
+       "text": "My aunt said that I'd cancelled Christmas. She starts knitting in July, so I do understand."
+      }
+     },
+     {
+      "about": "children",
+      "asks": [
+       "What about the children in your family?",
+       "Does that include children?"
+      ],
+      "line": {
+       "id": "no-presents-reply-3",
+       "text": "No, the children still get something. I'm not a monster."
+      }
+     },
+     {
+      "about": "what you do instead",
+      "asks": [
+       "What will you do instead?",
+       "Is there something else you could give?"
+      ],
+      "line": {
+       "id": "no-presents-reply-4",
+       "text": "I'd like to spend time together. A walk, a meal, or an afternoon at the theatre."
+      }
+     },
+     {
+      "about": "the money",
+      "asks": [
+       "Is it because of the money?",
+       "Do you want to save money?"
+      ],
+      "line": {
+       "id": "no-presents-reply-5",
+       "text": "It isn't the money. It's the shopping centre on the twentieth of December."
+      }
+     },
+     {
+      "about": "your partner",
+      "asks": [
+       "Does your partner agree?",
+       "What does your partner think of it?"
+      ],
+      "line": {
+       "id": "no-presents-reply-6",
+       "text": "He agreed at once. Then he asked if it included his birthday, which is in two weeks."
+      }
+     },
+     {
+      "about": "a good present",
+      "asks": [
+       "Haven't you ever had a present that you loved?",
+       "What's the best present you've ever had?"
+      ],
+      "line": {
+       "id": "no-presents-reply-7",
+       "text": "When I was thirty, my sister gave me a book of our grandmother's recipes, written out by hand. I'd save it from a fire."
+      }
+     },
+     {
+      "about": "a compromise",
+      "asks": [
+       "Could you find a compromise?",
+       "What about small or handmade presents?"
+      ],
+      "line": {
+       "id": "no-presents-reply-8",
+       "text": "My aunt suggested that we each draw one name and buy one present. I said no, but I've been thinking about it since."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "no-presents-other-1",
+      "text": "I'm not sure. We only talked about it last weekend."
+     },
+     {
+      "after": "suggestion",
+      "id": "no-presents-other-2",
+      "text": "That sounds quite reasonable, actually."
+     },
+     {
+      "after": "comment",
+      "id": "no-presents-other-3",
+      "text": "I see what you mean. I didn't want to hurt anybody."
+     }
+    ]
+   },
+   {
+    "id": "norway",
+    "title": "A year in Norway",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "advantages",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "norway-prompt",
+     "text": "My company would like me to work in Norway for a year. I've always wanted to live abroad, but it couldn't have come at a worse moment."
+    },
+    "replies": [
+     {
+      "about": "why it's a bad moment",
+      "asks": [
+       "Why is it a bad moment?",
+       "What is the problem?"
+      ],
+      "line": {
+       "id": "norway-reply-1",
+       "text": "I've just started seeing somebody. It's been four months, and it's going really well."
+      }
+     },
+     {
+      "about": "your partner",
+      "asks": [
+       "What does your partner say?",
+       "Could your partner come with you?"
+      ],
+      "line": {
+       "id": "norway-reply-2",
+       "text": "He said, “You must go,” but he said it while he was looking out of the window. He's a teacher, so he can't leave in the middle of the year."
+      }
+     },
+     {
+      "about": "the place",
+      "asks": [
+       "Where in Norway would you live?",
+       "What's the town like?"
+      ],
+      "line": {
+       "id": "norway-reply-3",
+       "text": "It's a small town in the north. In December the sun doesn't come up at all."
+      }
+     },
+     {
+      "about": "the work",
+      "asks": [
+       "What would you do there?",
+       "Is it the same job?"
+      ],
+      "line": {
+       "id": "norway-reply-4",
+       "text": "It'd be more interesting than what I do now. I'd be setting up a new office with five people."
+      }
+     },
+     {
+      "about": "the language",
+      "asks": [
+       "Do you speak Norwegian?",
+       "Is language a problem?"
+      ],
+      "line": {
+       "id": "norway-reply-5",
+       "text": "I can say “thank you” and “fish”. They work in English, but I'd want to learn."
+      }
+     },
+     {
+      "about": "your flat",
+      "asks": [
+       "What would you do with your flat?",
+       "Who would look after your home?"
+      ],
+      "line": {
+       "id": "norway-reply-6",
+       "text": "A friend would rent it. She's offered to look after my plants as well, although hers are all dead."
+      }
+     },
+     {
+      "about": "coming back",
+      "asks": [
+       "Would you get your old job back?",
+       "Could you come home for visits?"
+      ],
+      "line": {
+       "id": "norway-reply-7",
+       "text": "They'd keep my job open, and they'd pay for four flights home."
+      }
+     },
+     {
+      "about": "delaying it",
+      "asks": [
+       "Could you go later?",
+       "Could you ask for a shorter time?"
+      ],
+      "line": {
+       "id": "norway-reply-8",
+       "text": "I asked if I could start in the summer instead of January. They're going to tell me next week."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "norway-other-1",
+      "text": "That's one of the things I still have to find out."
+     },
+     {
+      "after": "suggestion",
+      "id": "norway-other-2",
+      "text": "I like that. It would make it feel less final."
+     },
+     {
+      "after": "comment",
+      "id": "norway-other-3",
+      "text": "Yes, part of me has already packed."
+     }
+    ]
+   },
+   {
+    "id": "choir-concert",
+    "title": "The choir's best singer",
+    "kind": "dilemma",
+    "functions": [
+     "eliciting",
+     "advice",
+     "speculating"
+    ],
+    "prompt": {
+     "id": "choir-concert-prompt",
+     "text": "I run a small choir in my free time. We've got our big concert in three weeks, and our best singer has stopped coming to practice."
+    },
+    "replies": [
+     {
+      "about": "why he stopped",
+      "asks": [
+       "Why has he stopped coming?",
+       "Did something happen?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-1",
+       "text": "I heard that he was hurt by something I'd said. I'd asked him to sing a little more quietly."
+      }
+     },
+     {
+      "about": "contact with him",
+      "asks": [
+       "Have you called him?",
+       "Have you talked to him since then?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-2",
+       "text": "I've sent two friendly messages. He answered with a thumb."
+      }
+     },
+     {
+      "about": "his part",
+      "asks": [
+       "Is he important for the concert?",
+       "Does he have to sing alone?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-3",
+       "text": "He's got a song on his own in the second half. It's the one that makes people cry."
+      }
+     },
+     {
+      "about": "a replacement",
+      "asks": [
+       "Could somebody else sing his part?",
+       "Is there another good singer?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-4",
+       "text": "There's a young woman, Ines. She's got a lovely voice, but she's never sung alone in public."
+      }
+     },
+     {
+      "about": "the others",
+      "asks": [
+       "What do the other singers think?",
+       "How do the others feel about it?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-5",
+       "text": "Half of them miss him. The other half say that they can finally hear themselves."
+      }
+     },
+     {
+      "about": "the concert",
+      "asks": [
+       "Where is the concert?",
+       "How many tickets have you sold?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-6",
+       "text": "It's in the town hall, and we've sold two hundred tickets. The money's for the children's hospital."
+      }
+     },
+     {
+      "about": "changing the programme",
+      "asks": [
+       "Could you change the programme?",
+       "Could you leave that song out?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-7",
+       "text": "It's already printed, with his name on it in rather large letters."
+      }
+     },
+     {
+      "about": "apologising",
+      "asks": [
+       "Have you said sorry?",
+       "Do you think you should apologise?"
+      ],
+      "line": {
+       "id": "choir-concert-reply-8",
+       "text": "I haven't, because I still think that he was too loud. But I could have said it when we were alone."
+      }
+     }
+    ],
+    "fallback": [
+     {
+      "after": "question",
+      "id": "choir-concert-other-1",
+      "text": "I couldn't say. Our next practice is on Wednesday."
+     },
+     {
+      "after": "suggestion",
+      "id": "choir-concert-other-2",
+      "text": "I'd thought of something like that, but I was afraid of making it worse."
+     },
+     {
+      "after": "comment",
+      "id": "choir-concert-other-3",
+      "text": "It's only a choir, I know, but it means a lot to people."
+     }
+    ]
+   }
+  ],
+  "phrases": [
+   {
+    "text": "I'm not sure I've understood. Do you mean that ...?",
+    "use": "to check the situation"
+   },
+   {
+    "text": "What made you ...?",
+    "use": "to ask for the reason"
+   },
+   {
+    "text": "Have you thought about ...ing?",
+    "use": "to suggest something"
+   },
+   {
+    "text": "If I were in your position, I'd ...",
+    "use": "to give advice"
+   },
+   {
+    "text": "What would happen if you ...?",
+    "use": "to look at a possible result"
+   },
+   {
+    "text": "On the one hand ..., but on the other hand ...",
+    "use": "to compare two sides"
+   },
+   {
+    "text": "I can see why you feel like that, although ...",
+    "use": "to agree in part"
+   },
+   {
+    "text": "Something similar happened to a friend of mine.",
+    "use": "to find something in common"
+   },
+   {
+    "text": "So it sounds as if ...",
+    "use": "to sum up what you have heard"
+   },
+   {
+    "text": "Can I ask you something else about ...?",
+    "use": "to keep the conversation going"
+   }
+  ],
+  "checklist": [
+   "I spoke first after the examiner's prompt.",
+   "I asked at least five questions, and not only about facts.",
+   "I reacted to each answer before I asked the next question.",
+   "I talked about the examiner's situation, not mostly about my own.",
+   "I made a suggestion or said what I thought, with a reason.",
+   "I said what might happen (“If you ..., you might ...”).",
+   "I kept the conversation going for four minutes without long speeches."
+  ]
+ },
+ "conversation": {
+  "minutes": 2,
+  "subjectsAsked": 1,
+  "subjects": [
+   {
+    "id": "society",
+    "title": "Society and living standards",
+    "questions": [
+     {
+      "id": "society-1",
+      "ask": {
+       "id": "society-1-ask",
+       "text": "Do you think that people of your age have an easier life than their parents had?"
+      },
+      "followUp": {
+       "id": "society-1-follow",
+       "text": "In what way is it harder?"
+      },
+      "back": {
+       "id": "society-1-back",
+       "text": "I'd say my life's easier than my mother's was, but she had more time for her friends."
+      }
+     },
+     {
+      "id": "society-2",
+      "ask": {
+       "id": "society-2-ask",
+       "text": "What does a person really need in order to live well?"
+      },
+      "followUp": {
+       "id": "society-2-follow",
+       "text": "What could you do without?"
+      },
+      "back": {
+       "id": "society-2-back",
+       "text": "For me it's a warm home and somebody to phone at midnight."
+      }
+     },
+     {
+      "id": "society-3",
+      "ask": {
+       "id": "society-3-ask",
+       "text": "Why do you think it's so difficult for many young people to find a home of their own?"
+      },
+      "followUp": {
+       "id": "society-3-follow",
+       "text": "What could be done about it?"
+      },
+      "back": {
+       "id": "society-3-back",
+       "text": "My nephew's thirty and shares a flat with four others. He's stopped looking for now."
+      }
+     },
+     {
+      "id": "society-4",
+      "ask": {
+       "id": "society-4-ask",
+       "text": "Some people say that machines have given us more free time. Has that been your experience?"
+      },
+      "followUp": {
+       "id": "society-4-follow",
+       "text": "What do you do with the time you save?"
+      },
+      "back": {
+       "id": "society-4-back",
+       "text": "My dishwasher saves me half an hour, and I spend it looking at my phone."
+      }
+     },
+     {
+      "id": "society-5",
+      "ask": {
+       "id": "society-5-ask",
+       "text": "How have shops and services in your area changed over the last few years?"
+      },
+      "followUp": {
+       "id": "society-5-follow",
+       "text": "Who has suffered most from that?"
+      },
+      "back": {
+       "id": "society-5-back",
+       "text": "Our bank's become a coffee shop. It's nice, but I can't pay in a cheque there."
+      }
+     },
+     {
+      "id": "society-6",
+      "ask": {
+       "id": "society-6-ask",
+       "text": "Is it possible to be happy with very little money?"
+      },
+      "followUp": {
+       "id": "society-6-follow",
+       "text": "When does money start to matter?"
+      },
+      "back": {
+       "id": "society-6-back",
+       "text": "I was quite happy as a student, but I was also quite cold."
+      }
+     },
+     {
+      "id": "society-7",
+      "ask": {
+       "id": "society-7-ask",
+       "text": "Should people who earn more pay more for public services?"
+      },
+      "followUp": {
+       "id": "society-7-follow",
+       "text": "How would you explain your view to somebody who disagrees?"
+      },
+      "back": {
+       "id": "society-7-back",
+       "text": "People will never agree on that one. My own family certainly doesn't."
+      }
+     },
+     {
+      "id": "society-8",
+      "ask": {
+       "id": "society-8-ask",
+       "text": "What's the biggest difference between the lives of rich and poor people where you live?"
+      },
+      "followUp": {
+       "id": "society-8-follow",
+       "text": "Has that gap been getting bigger?"
+      },
+      "back": {
+       "id": "society-8-back",
+       "text": "Where I live, I notice it most in the summer holidays."
+      }
+     },
+     {
+      "id": "society-9",
+      "ask": {
+       "id": "society-9-ask",
+       "text": "If you could improve one thing for everybody in your town, what would it be?"
+      },
+      "followUp": {
+       "id": "society-9-follow",
+       "text": "Why do you think nobody has done it yet?"
+      },
+      "back": {
+       "id": "society-9-back",
+       "text": "I'd put benches everywhere. It sounds small, but older people would go out more."
+      }
+     },
+     {
+      "id": "society-10",
+      "ask": {
+       "id": "society-10-ask",
+       "text": "Do you think that we'll be living better or worse in thirty years?"
+      },
+      "followUp": {
+       "id": "society-10-follow",
+       "text": "What makes you say that?"
+      },
+      "back": {
+       "id": "society-10-back",
+       "text": "I change my mind about that every time I read the news."
+      }
+     }
+    ]
+   },
+   {
+    "id": "values",
+    "title": "Personal values and ideals",
+    "questions": [
+     {
+      "id": "values-1",
+      "ask": {
+       "id": "values-1-ask",
+       "text": "What's the most important thing that your family taught you?"
+      },
+      "followUp": {
+       "id": "values-1-follow",
+       "text": "Have you always followed it?"
+      },
+      "back": {
+       "id": "values-1-back",
+       "text": "Mine taught me never to arrive anywhere with empty hands."
+      }
+     },
+     {
+      "id": "values-2",
+      "ask": {
+       "id": "values-2-ask",
+       "text": "Is it ever right to tell a lie?"
+      },
+      "followUp": {
+       "id": "values-2-follow",
+       "text": "Where would you draw the line?"
+      },
+      "back": {
+       "id": "values-2-back",
+       "text": "I once told a friend that I loved her haircut. I'd do it again."
+      }
+     },
+     {
+      "id": "values-3",
+      "ask": {
+       "id": "values-3-ask",
+       "text": "What makes somebody a good friend, in your opinion?"
+      },
+      "followUp": {
+       "id": "values-3-follow",
+       "text": "Have you ever lost a friend over something like that?"
+      },
+      "back": {
+       "id": "values-3-back",
+       "text": "I think it's somebody who tells you the truth, but waits until you've eaten."
+      }
+     },
+     {
+      "id": "values-4",
+      "ask": {
+       "id": "values-4-ask",
+       "text": "Have your values changed since you were a teenager?"
+      },
+      "followUp": {
+       "id": "values-4-follow",
+       "text": "What made them change?"
+      },
+      "back": {
+       "id": "values-4-back",
+       "text": "At sixteen I wanted to be admired. Now I'd rather be useful."
+      }
+     },
+     {
+      "id": "values-5",
+      "ask": {
+       "id": "values-5-ask",
+       "text": "Would you take a job that paid well if you didn't agree with what the company did?"
+      },
+      "followUp": {
+       "id": "values-5-follow",
+       "text": "What if your family needed the money?"
+      },
+      "back": {
+       "id": "values-5-back",
+       "text": "I turned one down once. It was easier because I had another offer."
+      }
+     },
+     {
+      "id": "values-6",
+      "ask": {
+       "id": "values-6-ask",
+       "text": "Some people believe that we should always put our family first. Do you agree?"
+      },
+      "followUp": {
+       "id": "values-6-follow",
+       "text": "Can you think of a situation where that would be wrong?"
+      },
+      "back": {
+       "id": "values-6-back",
+       "text": "I usually do, but my family doesn't always deserve it!"
+      }
+     },
+     {
+      "id": "values-7",
+      "ask": {
+       "id": "values-7-ask",
+       "text": "Tell me about somebody whose honesty or courage you've admired."
+      },
+      "followUp": {
+       "id": "values-7-follow",
+       "text": "Would you have done the same?"
+      },
+      "back": {
+       "id": "values-7-back",
+       "text": "I had a colleague who admitted a mistake that nobody would ever have discovered."
+      }
+     },
+     {
+      "id": "values-8",
+      "ask": {
+       "id": "values-8-ask",
+       "text": "Is it more important to be kind or to be fair?"
+      },
+      "followUp": {
+       "id": "values-8-follow",
+       "text": "Which one do you find harder?"
+      },
+      "back": {
+       "id": "values-8-back",
+       "text": "As a teacher I had to be fair. At home I try to be kind."
+      }
+     },
+     {
+      "id": "values-9",
+      "ask": {
+       "id": "values-9-ask",
+       "text": "How can parents teach values without giving speeches?"
+      },
+      "followUp": {
+       "id": "values-9-follow",
+       "text": "What did your own parents do?"
+      },
+      "back": {
+       "id": "values-9-back",
+       "text": "Children seem to copy everything that we do and nothing that we say."
+      }
+     },
+     {
+      "id": "values-10",
+      "ask": {
+       "id": "values-10-ask",
+       "text": "If you had a year free and enough money, how would you use it to help others?"
+      },
+      "followUp": {
+       "id": "values-10-follow",
+       "text": "What's stopping you from doing a small part of that now?"
+      },
+      "back": {
+       "id": "values-10-back",
+       "text": "I'd probably teach people to swim. It's one of the few things I'm good at."
+      }
+     }
+    ]
+   },
+   {
+    "id": "work",
+    "title": "The world of work",
+    "questions": [
+     {
+      "id": "work-1",
+      "ask": {
+       "id": "work-1-ask",
+       "text": "What would be more important to you in a job: good pay or good colleagues?"
+      },
+      "followUp": {
+       "id": "work-1-follow",
+       "text": "Have you ever had to choose?"
+      },
+      "back": {
+       "id": "work-1-back",
+       "text": "I stayed in a badly paid job for five years because we laughed so much."
+      }
+     },
+     {
+      "id": "work-2",
+      "ask": {
+       "id": "work-2-ask",
+       "text": "How has work changed since your parents' time?"
+      },
+      "followUp": {
+       "id": "work-2-follow",
+       "text": "Would they recognise your job?"
+      },
+      "back": {
+       "id": "work-2-back",
+       "text": "My father had one job all his life. I've had seven so far."
+      }
+     },
+     {
+      "id": "work-3",
+      "ask": {
+       "id": "work-3-ask",
+       "text": "Do you think that people should be able to work four days a week for the same pay?"
+      },
+      "followUp": {
+       "id": "work-3-follow",
+       "text": "How would that work in a hospital, for example?"
+      },
+      "back": {
+       "id": "work-3-back",
+       "text": "I'd love it, but I suspect that I'd just answer emails on the fifth day."
+      }
+     },
+     {
+      "id": "work-4",
+      "ask": {
+       "id": "work-4-ask",
+       "text": "Which job do you think is not respected enough?"
+      },
+      "followUp": {
+       "id": "work-4-follow",
+       "text": "Why is that, do you think?"
+      },
+      "back": {
+       "id": "work-4-back",
+       "text": "I'd say cleaners. You only notice their work when nobody's done it."
+      }
+     },
+     {
+      "id": "work-5",
+      "ask": {
+       "id": "work-5-ask",
+       "text": "What advice would you give to somebody before a job interview?"
+      },
+      "followUp": {
+       "id": "work-5-follow",
+       "text": "Did you learn that from your own experience?"
+      },
+      "back": {
+       "id": "work-5-back",
+       "text": "I once wore two different shoes to an interview. So I'd say, check your feet."
+      }
+     },
+     {
+      "id": "work-6",
+      "ask": {
+       "id": "work-6-ask",
+       "text": "Would you rather work for yourself or for a company?"
+      },
+      "followUp": {
+       "id": "work-6-follow",
+       "text": "What would you miss?"
+      },
+      "back": {
+       "id": "work-6-back",
+       "text": "I tried working for myself, and my boss was terrible."
+      }
+     },
+     {
+      "id": "work-7",
+      "ask": {
+       "id": "work-7-ask",
+       "text": "Some jobs will probably be done by computers in the future. Which ones shouldn't be?"
+      },
+      "followUp": {
+       "id": "work-7-follow",
+       "text": "What can a person do that a machine can't?"
+      },
+      "back": {
+       "id": "work-7-back",
+       "text": "I wouldn't mind a robot at the post office, but I'd like a human dentist."
+      }
+     },
+     {
+      "id": "work-8",
+      "ask": {
+       "id": "work-8-ask",
+       "text": "Should students work while they're studying?"
+      },
+      "followUp": {
+       "id": "work-8-follow",
+       "text": "Did you, or would you?"
+      },
+      "back": {
+       "id": "work-8-back",
+       "text": "I worked in a kitchen at weekends. I learned more about people there than at university."
+      }
+     },
+     {
+      "id": "work-9",
+      "ask": {
+       "id": "work-9-ask",
+       "text": "How can people keep their work and their private life apart?"
+      },
+      "followUp": {
+       "id": "work-9-follow",
+       "text": "Do you manage it yourself?"
+      },
+      "back": {
+       "id": "work-9-back",
+       "text": "I put my laptop in a cupboard on Friday evening. I sometimes visit it on Sunday."
+      }
+     },
+     {
+      "id": "work-10",
+      "ask": {
+       "id": "work-10-ask",
+       "text": "If you hadn't chosen your present path, what might you have become?"
+      },
+      "followUp": {
+       "id": "work-10-follow",
+       "text": "Is it too late to try?"
+      },
+      "back": {
+       "id": "work-10-back",
+       "text": "I'd have been a gardener. I still look at other people's hedges."
+      }
+     }
+    ]
+   },
+   {
+    "id": "environment",
+    "title": "National environmental concerns",
+    "questions": [
+     {
+      "id": "environment-1",
+      "ask": {
+       "id": "environment-1-ask",
+       "text": "Which environmental problem are people in your country most worried about?"
+      },
+      "followUp": {
+       "id": "environment-1-follow",
+       "text": "Do you think that they're right to worry about that one first?"
+      },
+      "back": {
+       "id": "environment-1-back",
+       "text": "Around here, people talk mostly about flooding and dirty rivers."
+      }
+     },
+     {
+      "id": "environment-2",
+      "ask": {
+       "id": "environment-2-ask",
+       "text": "Have you noticed any changes in the weather or in nature since you were a child?"
+      },
+      "followUp": {
+       "id": "environment-2-follow",
+       "text": "How do people explain them?"
+      },
+      "back": {
+       "id": "environment-2-back",
+       "text": "We used to have insects all over the car windscreen in summer. I hardly see any now."
+      }
+     },
+     {
+      "id": "environment-3",
+      "ask": {
+       "id": "environment-3-ask",
+       "text": "What do you do yourself to protect the environment?"
+      },
+      "followUp": {
+       "id": "environment-3-follow",
+       "text": "Do you think that it makes a difference?"
+      },
+      "back": {
+       "id": "environment-3-back",
+       "text": "I take the train whenever I can, but I must confess that I love a hot bath."
+      }
+     },
+     {
+      "id": "environment-4",
+      "ask": {
+       "id": "environment-4-ask",
+       "text": "Should it be more expensive to fly?"
+      },
+      "followUp": {
+       "id": "environment-4-follow",
+       "text": "Wouldn't that be unfair to people with less money?"
+      },
+      "back": {
+       "id": "environment-4-back",
+       "text": "I fly once a year to see my brother, so I'm not sure that I'd be happy about it."
+      }
+     },
+     {
+      "id": "environment-5",
+      "ask": {
+       "id": "environment-5-ask",
+       "text": "How well does your country protect its forests, rivers and wild animals?"
+      },
+      "followUp": {
+       "id": "environment-5-follow",
+       "text": "What should be done differently?"
+      },
+      "back": {
+       "id": "environment-5-back",
+       "text": "I live near a river, and people have started swimming in it again, which is a good sign."
+      }
+     },
+     {
+      "id": "environment-6",
+      "ask": {
+       "id": "environment-6-ask",
+       "text": "Who should pay for cleaning up a polluted river or beach?"
+      },
+      "followUp": {
+       "id": "environment-6-follow",
+       "text": "And if nobody knows who's responsible?"
+      },
+      "back": {
+       "id": "environment-6-back",
+       "text": "Volunteers clean the beach near my home. They're wonderful, but I don't think that it should be their job."
+      }
+     },
+     {
+      "id": "environment-7",
+      "ask": {
+       "id": "environment-7-ask",
+       "text": "Would you accept a wind farm close to your home?"
+      },
+      "followUp": {
+       "id": "environment-7-follow",
+       "text": "What would you say to neighbours who were against it?"
+      },
+      "back": {
+       "id": "environment-7-back",
+       "text": "I quite like the look of them. My neighbour can't stand them."
+      }
+     },
+     {
+      "id": "environment-8",
+      "ask": {
+       "id": "environment-8-ask",
+       "text": "Do schools teach children enough about nature?"
+      },
+      "followUp": {
+       "id": "environment-8-follow",
+       "text": "How did you learn about it?"
+      },
+      "back": {
+       "id": "environment-8-back",
+       "text": "My niece can name twenty dinosaurs and only two trees."
+      }
+     },
+     {
+      "id": "environment-9",
+      "ask": {
+       "id": "environment-9-ask",
+       "text": "Some people are tired of hearing bad news about the environment. How could the subject be presented better?"
+      },
+      "followUp": {
+       "id": "environment-9-follow",
+       "text": "Has any good news reached you recently?"
+      },
+      "back": {
+       "id": "environment-9-back",
+       "text": "I pay more attention to stories about somebody who's fixed something."
+      }
+     },
+     {
+      "id": "environment-10",
+      "ask": {
+       "id": "environment-10-ask",
+       "text": "If you were in charge of the environment in your country, what would you change first?"
+      },
+      "followUp": {
+       "id": "environment-10-follow",
+       "text": "How would you persuade people to accept it?"
+      },
+      "back": {
+       "id": "environment-10-back",
+       "text": "I'd start with the buses. If they were good, half the job would be done."
+      }
+     }
+    ]
+   },
+   {
+    "id": "public-figures",
+    "title": "Public figures past and present",
+    "questions": [
+     {
+      "id": "public-figures-1",
+      "ask": {
+       "id": "public-figures-1-ask",
+       "text": "Which person from your country's history do you think everyone should know about?"
+      },
+      "followUp": {
+       "id": "public-figures-1-follow",
+       "text": "Why isn't that person better known abroad?"
+      },
+      "back": {
+       "id": "public-figures-1-back",
+       "text": "I've always admired Ada Lovelace, who wrote about computers a hundred years before we had any."
+      }
+     },
+     {
+      "id": "public-figures-2",
+      "ask": {
+       "id": "public-figures-2-ask",
+       "text": "What makes a person worth remembering after a hundred years?"
+      },
+      "followUp": {
+       "id": "public-figures-2-follow",
+       "text": "Who from our own time might be remembered?"
+      },
+      "back": {
+       "id": "public-figures-2-back",
+       "text": "I sometimes think that we remember the loudest people and not the best ones."
+      }
+     },
+     {
+      "id": "public-figures-3",
+      "ask": {
+       "id": "public-figures-3-ask",
+       "text": "Should famous people talk about politics?"
+      },
+      "followUp": {
+       "id": "public-figures-3-follow",
+       "text": "Does it influence you when they do?"
+      },
+      "back": {
+       "id": "public-figures-3-back",
+       "text": "I don't mind if they know something about it. A good voice isn't enough."
+      }
+     },
+     {
+      "id": "public-figures-4",
+      "ask": {
+       "id": "public-figures-4-ask",
+       "text": "Is it fair that journalists report on the private lives of public figures?"
+      },
+      "followUp": {
+       "id": "public-figures-4-follow",
+       "text": "Where should they stop?"
+      },
+      "back": {
+       "id": "public-figures-4-back",
+       "text": "I must admit that I read those stories at the hairdresser's."
+      }
+     },
+     {
+      "id": "public-figures-5",
+      "ask": {
+       "id": "public-figures-5-ask",
+       "text": "If you could have dinner with someone from the past, who would you choose?"
+      },
+      "followUp": {
+       "id": "public-figures-5-follow",
+       "text": "What would you ask them?"
+      },
+      "back": {
+       "id": "public-figures-5-back",
+       "text": "I'd invite Charles Dickens. He'd talk all evening, and I could just eat."
+      }
+     },
+     {
+      "id": "public-figures-6",
+      "ask": {
+       "id": "public-figures-6-ask",
+       "text": "Do you think that it's harder to be famous now than it was fifty years ago?"
+      },
+      "followUp": {
+       "id": "public-figures-6-follow",
+       "text": "What has made the difference?"
+      },
+      "back": {
+       "id": "public-figures-6-back",
+       "text": "I wouldn't like it at all. I can't even stand being photographed at weddings."
+      }
+     },
+     {
+      "id": "public-figures-7",
+      "ask": {
+       "id": "public-figures-7-ask",
+       "text": "Many towns have statues of people who are now criticised. What should happen to them?"
+      },
+      "followUp": {
+       "id": "public-figures-7-follow",
+       "text": "Who should decide?"
+      },
+      "back": {
+       "id": "public-figures-7-back",
+       "text": "There's one in my town that nobody could name until somebody wanted to move it."
+      }
+     },
+     {
+      "id": "public-figures-8",
+      "ask": {
+       "id": "public-figures-8-ask",
+       "text": "Have you ever changed your opinion about a public figure?"
+      },
+      "followUp": {
+       "id": "public-figures-8-follow",
+       "text": "What made you change it?"
+      },
+      "back": {
+       "id": "public-figures-8-back",
+       "text": "I had a hero when I was fifteen. Then I read his letters."
+      }
+     },
+     {
+      "id": "public-figures-9",
+      "ask": {
+       "id": "public-figures-9-ask",
+       "text": "Do children today look up to the right people?"
+      },
+      "followUp": {
+       "id": "public-figures-9-follow",
+       "text": "Who did you look up to at that age?"
+      },
+      "back": {
+       "id": "public-figures-9-back",
+       "text": "At ten, I wanted to be an astronaut, a nurse and a footballer, all on the same day."
+      }
+     },
+     {
+      "id": "public-figures-10",
+      "ask": {
+       "id": "public-figures-10-ask",
+       "text": "Why do so many people want to be famous?"
+      },
+      "followUp": {
+       "id": "public-figures-10-follow",
+       "text": "Would you accept it if somebody offered it to you?"
+      },
+      "back": {
+       "id": "public-figures-10-back",
+       "text": "I was once recognised in a supermarket, but they thought that I was somebody else."
+      }
+     }
+    ]
+   }
+  ],
+  "phrases": [
+   {
+    "text": "It depends. If ..., then ...",
+    "use": "to avoid a simple yes or no"
+   },
+   {
+    "text": "I've never really thought about it, but I'd say ...",
+    "use": "to gain time"
+   },
+   {
+    "text": "Compared with ten years ago, ...",
+    "use": "to talk about change"
+   },
+   {
+    "text": "That might be because ...",
+    "use": "to guess at a reason"
+   },
+   {
+    "text": "I see your point. Still, ...",
+    "use": "to disagree politely"
+   },
+   {
+    "text": "How about you?",
+    "use": "to give the question back"
+   },
+   {
+    "text": "What was it like when you ...?",
+    "use": "to ask about experience"
+   }
+  ],
+  "checklist": [
+   "I gave a reason or an example with each answer.",
+   "I said more than one sentence each time.",
+   "I asked the examiner a question too.",
+   "I reacted to what the examiner said.",
+   "I used at least one “if” sentence or a guess (“might”, “perhaps”)."
+  ]
+ }
+}
