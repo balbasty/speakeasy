@@ -12,7 +12,8 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
   const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor(), left = page => page.waitForFunction(() => location.hash !== '#/choose');
   await step(`${size}: the first visit asks which exam`, async () => {
     const p = await open({ ...device, exam: null }, NO_SOUND), { page } = p; await p.at('home'); await page.getByRole('heading', { name: WHICH }).waitFor(); await fits(page, 'first-visit', true);
-    const text = await page.locator('main').innerText(); assert.match(text, /Level B1[\s\S]*GESE Grade 5[\s\S]*Speaking and listening, 10 minutes[\s\S]*\nOn the GOV\.UK list on 26 December 2026[\s\S]*Level B2[\s\S]*GESE Grade 7[\s\S]*Speaking and listening, 15 minutes[\s\S]*\nNot on the GOV\.UK list on 26 December 2026/);
+    const text = await page.locator('main').innerText(); assert.match(text, /Level B1[\s\S]*International ESOL SELT B1[\s\S]*Speaking and listening, 13 minutes[\s\S]*\n\s*On the GOV\.UK list\s+Checked on 27 December 2026[\s\S]*GESE Grade 5[\s\S]*Speaking and listening, 10 minutes[\s\S]*\n\s*On the GOV\.UK list\s+Checked on 27 December 2026[\s\S]*Level B2[\s\S]*GESE Grade 7[\s\S]*Speaking and listening, 15 minutes[\s\S]*\n\s*Not yet on the GOV\.UK list\s+Checked on 27 December 2026\s+Trinity offers it for settlement applications from 26 March 2027, but/);
+    assert.equal(await page.getByRole('button', { name: /GESE Grade 5.*[^t] On the GOV\.UK list/ }).count(), 1); assert.equal(await page.getByRole('button', { name: /GESE Grade 7.*Not yet on the GOV\.UK list/ }).count(), 1); assert.equal(await page.locator('.choose .listed .icon').count(), 3);
     assert.equal(await page.locator('.choose [aria-pressed=true], .choose input, .mine').count(), 0, 'nothing is preselected'); assert.equal(await page.getByRole('link', { name: /list of approved tests on GOV.UK/ }).getAttribute('href'), 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt');
     // The general practice needs no exam, and doing some of it answers nothing. Every page of an exam leads to the question.
     await page.getByRole('link', { name: 'Sounds and words' }).click(); await page.getByRole('heading', { name: 'Sounds and words' }).first().waitFor();
@@ -20,6 +21,15 @@ export async function examsAt({ step, open, fits, size, viewport, phone }) {
     await p.at('practise/quiet'); await page.locator('.topics a, .topics button').first().waitFor(); assert.equal((await p.state())?.exam ?? null, null);
     await p.at('home'); await row(page, 'GESE Grade 5').click(); await chosen(page, 'GESE Grade 5'); assert.equal(await page.getByRole('heading', { name: WHICH }).count(), 0); assert.equal((await p.state()).exam, 'gese-5'); await page.getByRole('heading', { name: 'Choose your topic' }).waitFor(); await page.reload(); await chosen(page, 'GESE Grade 5'); await fits(page, 'home-5', true);
     await p.context.close();
+  });
+  await step(`${size}: whether an exam is on the approved list, in the settings and on its page`, async () => {
+    for (const [exam, name, is] of [['gese-5', 'GESE Grade 5', true], ['languagecert-b1', 'International ESOL SELT B1 (Speaking & Listening)', true], ['gese-7', 'GESE Grade 7', false]]) {
+      const p = await open({ ...device, exam }, NO_SOUND), { page } = p, label = page.locator('main .listed');
+      for (const r of ['settings', 'exam']) { await p.at(r); await page.locator('main').getByText(name).first().waitFor(); assert.match(await label.innerText(), is ? /^\s*On the GOV\.UK list\s+Checked on 27 December 2026$/ : /^\s*Not yet on the GOV\.UK list\s+Checked on 27 December 2026$/); assert.equal(await label.locator('.icon').count(), 1); assert.equal(await page.getByText('Trinity offers it for settlement applications').count(), is ? 0 : 1); await fits(page, `listed-${r}-${exam}`, true); }
+      const { bottom } = await label.evaluate(e => e.getBoundingClientRect().toJSON()); assert.ok(bottom < viewport.height * 1.2, `${exam}: ${bottom}`); // near the top, not in the small print
+      if (phone) { await p.at('settings'); await p.tap('Larger'); await page.setViewportSize({ width: 320, height: 568 }); for (const r of ['settings', 'exam', 'choose']) { await p.at(r); await fits(page, `listed-larger-${r}-${exam}`); } }
+      await p.context.close();
+    }
   });
   await step(`${size}: another exam and back, with nothing lost`, async () => {
     const p = await open(device, NO_SOUND), { page } = p, practice = { id: 'a', at: Date.now(), phase: 'interactive', about: [], secs: 90, turns: 2, ticked: [], missed: [], markedAt: 0 };

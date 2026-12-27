@@ -8,10 +8,11 @@ import { PHASE, inLetters, shortOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { useGuard } from '../lib/router.ts';
+import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
-import { isLed, pointsOf, type Exam } from '../lib/types.ts';
+import { asMinutes, isLed, numberOf, pointsOf, type Exam } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -32,7 +33,7 @@ export function MockExam({ exam }: { exam: Exam }) {
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   /** A part that is finished is saved at once, as a practice of that part. */
   const keep = (m: Mock, at: number) => {
-    const { phase } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? (m.plan.task ? [m.plan.task.id] : []) : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : [];
+    const { phase, script } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? (m.plan.task ? [m.plan.task.id] : []) : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : script ? reached(script, m.runs[at]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : []))) : [];
     const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
     if (practice) { store.update(s => addPractice(s, exam.id, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
   };
@@ -49,7 +50,7 @@ export function MockExam({ exam }: { exam: Exam }) {
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
   if (stage === 'check' && plan) return <Check player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} form={topic.chosen} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
+  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam, led = isLed(exam);
@@ -57,19 +58,20 @@ export function MockExam({ exam }: { exam: Exam }) {
     <Frame page="practise">
       <Title sub={<>The whole exam in one go. It takes about {mock.minutes} minutes.</>} art={<Spot part="mock" />}>{MOCK}</Title>
       <section class="card"><h2>What will happen</h2>
-        <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {p.minutes} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
-        <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints and no written questions.</p>
-        <p>The app picks {exam.interactive ? 'the situation and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : 'that you asked something'}. {led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
-      <section class="card"><h2>Your topic</h2>
+        {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
+          : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {PHASE[p.phase].name}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
+        <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints{exam.listening ? '. Only the questions of the listening part are written' : ' and no written questions'}.</p>
+        <p>The app picks {exam.interactive ? 'the situation and the subjects' : exam.roleplay ? 'the questions, the situations and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
+        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : 'that you asked something'}. {led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
+      {exam.topic && <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
         {topic.few}
         <p><a class="onward" href="#/my-topic">{topic.own ? 'Change my topic' : 'Write my own topic'}</a></p>
-        <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>
+        <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>}
       <section class="card"><h2>What you need</h2><ul class="bullets">
         <li>A quiet place, and {mock.minutes} minutes without a break. A phone call stops the exam.</li>
-        <li>{led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
+        <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too. In the real exam you get paper.' : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
@@ -118,7 +120,7 @@ function Check({ player, sound, plan, minutes, onBack, onStart }: { player: Play
           {lost === null && <progress max={lines.length} value={tried} aria-label="The examiner’s voice" />}
           {!!lost && <div role="alert"><p class="msg bad"><Icon name="info" size={20} /> <span>{lost === lines.length ? 'The examiner’s voice is not here.' : `Some of the examiner’s voice is not here: ${lost} of ${lines.length} sounds.`} {navigator.onLine ? 'Check your connection, then try again.' : 'There is no connection. Connect, then try again.'}</span></p>
             <p>If you start now, you read the words where a sound is missing. The review will say so.</p><p class="row"><button type="button" class="btn" onClick={load}>Try again</button></p></div>}
-          {lost !== null && lost < lines.length && <><p class="row"><button type="button" class="btn" disabled={step !== 'idle'} onClick={() => { setPlayed(true); void player.play(plan.start[0]!.id); }}><Icon name="play" size={20} />Play the examiner</button></p>
+          {lost !== null && lost < lines.length && <><p class="row"><button type="button" class="btn" disabled={step !== 'idle'} onClick={() => { setPlayed(true); void player.play((plan.start[0] ?? plan.parts[0]!.opening[0]!).id); }}><Icon name="play" size={20} />Play the examiner</button></p>
             {played && sound === 'idle' && <p class="soft">Too quiet? Turn up the sound of your device, or use headphones.</p>}
             {sound === 'blocked' && <p role="alert">Your browser did not start the sound. Tap again.</p>}</>}
         </section>

@@ -25,12 +25,12 @@ const exams = EXAMS.map(name => {
   for (const [f, b] of files) if (b.length < 5000) missing.push(`${name} audio ${f} is too short to be a sentence`);
   if (size > LIMIT) missing.push(`${name} audio is ${size.toFixed(1)} MB, and the limit is ${LIMIT}`);
   if (missing.length) fail(missing);
-  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.conversation.areas.reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
+  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
 });
 // Progress is stored by these ids, so two exams must not share one.
 const owners = new Map<string, string>(), shared: string[] = [];
-for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...e.conversation.areas.flatMap(a => [a.id, ...a.questions.map(q => q.id)])]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
+for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
 if (shared.length) fail(shared);
 
 const more = read(GENERAL), wrong = checkGeneral(more);

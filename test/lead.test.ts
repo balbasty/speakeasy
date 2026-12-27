@@ -4,7 +4,7 @@ import { answerTo, covered, invites, ledNotes, newLead, nextLead, pointNow, type
 import type { Exam } from '../src/app/lib/types.ts';
 import { fixture, led } from './fixture/content.ts';
 
-const { topic } = JSON.parse(readFileSync(new URL('../content/gese-5.json', import.meta.url), 'utf8')) as Exam, FIVE = ['one', 'two', 'three', 'four', 'five'];
+const { topic } = JSON.parse(readFileSync(new URL('../content/gese-5.json', import.meta.url), 'utf8')) as Exam & Required<Pick<Exam, 'topic'>>, FIVE = ['one', 'two', 'three', 'four', 'five'];
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 /** Plays a topic with answers of a certain length, for as long as the exam lasts. `asks`: after which turn the learner asks something. */
 function play(secs: (turn: number) => number, { points = FIVE, seed = 1, asks = -1, limit = 300, hint = true } = {}) {

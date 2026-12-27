@@ -8,7 +8,9 @@ const phrases = (p: string) => times(3, i => ({ text: `Fake ${p} phrase ${i}`, u
 const checklist = (p: string) => times(4, i => `Fake ${p} check ${i}`);
 const model = (p: string): Model => ({ text: `Fake model answer for ${p}.`, notes: [`Fake note about ${p}`] });
 
-export const fixture = (): Required<Exam> => ({
+/** An exam with a topic and a conversation, which its content must have but the type does not promise. */
+export type Talked = Exam & Required<Pick<Exam, 'topic' | 'conversation'>>;
+export const fixture = (): Talked & Required<Pick<Exam, 'interactive'>> => ({
   id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello'), line('begin')], closing: [line('to-talk'), line('to-chat'), line('change'), line('bye')],
   mock: { minutes: 15, start: ['hello'], end: ['bye'], parts: [
     { phase: 'topic', minutes: 5, opening: ['begin'], next: [{ item: 'Fake topic check 1', go: 'my-topic', name: 'Fake exercise: notes' }, { item: 'Fake topic check 2', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }, { item: 'Fake topic check 3', go: 'practise/quiet', name: 'Fake exercise: reading' }] },
@@ -34,12 +36,12 @@ export const fixture = (): Required<Exam> => ({
   },
 });
 /** Another invented exam, of another provider, with two parts: without the one where the learner leads. */
-export function short(): Exam {
+export function short(): Talked {
   const { interactive: _, ...e } = fixture();
   return { ...e, id: 'fake-a2', level: 'A2', source: 'https://exams.example/guide', closing: e.closing.filter(l => l.id !== 'to-talk'), mock: { ...e.mock, minutes: 10, parts: e.mock.parts.filter(p => p.phase !== 'interactive') } };
 }
 /** One where the examiner leads the topic, with other areas and functions and without the interactive part, like GESE Grade 5. */
-export function led(): Exam {
+export function led(): Talked {
   const e = short(), { areas, functions } = SYLLABUS['gese-5']!;
   return {
     ...e, id: 'gese-5', name: 'Fake exam with a form', level: 'B1', source: 'https://www.trinitycollege.com/resource?id=5755',
@@ -47,5 +49,21 @@ export function led(): Exam {
     conversation: { ...e.conversation, clarify: [line('unclear-1'), line('unclear-2')], areas: e.conversation.areas.map((a, n) => { const id = areas[n]!; return { ...a, id, title: `Fake area ${id}`, intro: line(`${id}-intro`), questions: times(2, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: times(2, j => line(`${id}-${i}-more-${j}`)), back: line(`${id}-${i}-back`), functions: [functions[0]!], model: model(`${id} ${i}`) })) }; }) },
   };
 }
+/** One whose parts follow a script, like the LanguageCert exam: no greeting of its own, numbers such as “4A”, and half minutes. */
+export const scripted = (): Exam => ({
+  id: 'languagecert-b1', name: 'Fake exam with scripts', level: 'B1', source: 'https://selt.languagecert.org/b1-speaking-and-listening-test', greeting: [line('hello')], closing: [line('to-plays'), line('to-plan'), line('to-hear'), line('to-speech'), line('bye')],
+  mock: { minutes: 13, start: [], end: ['bye'], parts: [
+    { phase: 'personal', number: '1', minutes: 2.5, opening: ['hello'], next: [{ item: 'Fake personal check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] }, { phase: 'roleplay', number: '2', minutes: 2, opening: ['to-plays'], next: [] }, { phase: 'decide', number: '3', minutes: 2.5, opening: ['to-plan'], next: [] },
+    { phase: 'listening', number: '4A', minutes: 3, opening: ['to-hear'], next: [] }, { phase: 'talk', number: '4B', minutes: 3, opening: ['to-speech'], next: [] },
+  ] },
+  personal: { opening: [line('your-name'), line('your-home')], subjects: 4, areas: times(5, i => ({ id: `me-${i}`, title: `Fake subject ${i}`, questions: times(4, j => ({ id: `me-${i}-${j}`, ask: line(`me-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) })), phrases: phrases('personal'), checklist: checklist('personal') },
+  roleplay: { plays: times(6, i => ({ id: `play-${i}`, title: `Fake scene ${i}`, with: 'a fake neighbour', starts: i % 2 ? 'examiner' : 'you', task: `Fake thing to do ${i}.`, scene: line(`play-${i}-scene`), reply: line(`play-${i}-reply`), model: [`Fake first words ${i}.`, `Fake last words ${i}.`] })), second: line('play-second'), phrases: phrases('roleplay'), checklist: checklist('roleplay') },
+  decide: {
+    tasks: times(2, i => ({ id: `plan-${i}`, title: `Fake choice ${i}`, prompt: line(`plan-${i}-prompt`), options: ['plant', 'book', 'cup', 'photo', 'plate', 'bag'].map((picture, j) => ({ name: `Fake idea ${j + 1}`, picture, line: line(`plan-${i}-${j + 1}`) })), model: times(4, j => ({ who: j % 2 ? 'you' : 'examiner', text: `Fake turn ${j}.` })) })),
+    other: times(2, i => line(`plan-other-${i}`)), agreed: line('plan-agreed'), sooner: line('plan-sooner'), phrases: phrases('decide'), checklist: checklist('decide'),
+  },
+  listening: { read: line('hear-read'), first: line('hear-first'), again: line('hear-again'), questions: line('hear-questions'), texts: times(3, i => ({ id: `hear-${i}`, title: `Fake text ${i}`, intro: line(`hear-${i}-intro`), text: line(`hear-${i}-text`), questions: times(3, j => ({ ask: line(`hear-${i}-ask-${j}`), answer: `Fake fact ${j}.`, quote: `hear-${i}-text` })) })), phrases: phrases('listening'), checklist: checklist('listening') },
+  talk: { notes: line('talk-notes'), begin: line('talk-begin'), thanks: line('talk-thanks'), topics: times(6, i => ({ id: `talk-${i}`, title: `Fake surprise ${i}`, after: `hear-${1 + i % 3}`, prompt: line(`talk-${i}-prompt`), followUp: line(`talk-${i}-more`), model: model(`surprise ${i}`) })), more: times(3, i => line(`talk-more-${i}`)), phrases: phrases('talk'), checklist: checklist('talk') },
+});
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted };

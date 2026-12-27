@@ -6,6 +6,7 @@ import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
+import { scriptedAt } from './scripted.mjs';
 import { g7, launch, layoutFaults, option, prepare, saying, serve } from './serve.mjs';
 
 const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
@@ -241,6 +242,7 @@ for (const [size, width, height] of SIZES) {
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
   await examsAt({ step, open, fits, size, viewport, phone });
+  await scriptedAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked, W });
   await mixAt({ step, open, fits, size, viewport, phone, W });
