@@ -93,6 +93,11 @@ is still not heard as written is only spelling, numbers, words that sound the sa
 For LanguageCert one model listened to every file (Whisper small, 27 December 2026), to the long texts in pieces. A stray sound or a wrong word was heard in 11 lines. They were made again with another
 speed for that line (`speeds`), another spelling in `spoken`, or other words, and then heard as written. Names such as Elena and Tomasz are heard as names that sound alike. No person has listened yet, and no teacher has read the content.
 
+For ISE II two models listened to every file (Moonshine base and Whisper small, 27 December 2026). A speech model hears half a minute at most, so `listen-exam.mjs` cuts longer files at a pause and joins what was heard.
+About 30 short lines had a stray sound before the first word or after the last one, or a word that was heard as another. They were made again: without the last mark in `spoken`, at another speed, or, in seven places, with
+other words in the content. What is still not heard as written is spelling, numbers, short forms (they're, they are) and names. The eight recordings last between 2:35 and 2:42, and the exam says 2:30 to 2:45.
+No person has listened yet, and no teacher has read the content.
+
 ## General practice
 
 `content/general.json` is original too. A pair of words must differ in one sound only, in standard southern British English, and both words

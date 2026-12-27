@@ -1420,7 +1420,7 @@
             "about": "her studies",
             "line": {
               "id": "food-van-reply-1",
-              "text": "She's studying law. Her marks are good, but she says that she counts the minutes in every class."
+              "text": "At the moment she's studying law. Her marks are good, but she says that she counts the minutes in every class."
             }
           },
           {
@@ -1508,7 +1508,7 @@
           },
           {
             "who": "examiner",
-            "text": "She's studying law. Her marks are good, but she says that she counts the minutes in every class."
+            "text": "At the moment she's studying law. Her marks are good, but she says that she counts the minutes in every class."
           },
           {
             "who": "you",
@@ -2986,7 +2986,7 @@
             "followUps": [
               {
                 "id": "society-1-follow",
-                "text": "In what way is it harder?"
+                "text": "In what way is it more difficult?"
               }
             ],
             "back": {
@@ -3343,7 +3343,7 @@
             "followUps": [
               {
                 "id": "values-2-follow",
-                "text": "Where would you draw the line?"
+                "text": "What is the limit for you?"
               }
             ],
             "back": {
@@ -3511,7 +3511,7 @@
             "followUps": [
               {
                 "id": "values-8-follow",
-                "text": "Which one do you find harder?"
+                "text": "Which one do you find more difficult?"
               }
             ],
             "back": {
@@ -3784,7 +3784,7 @@
             "followUps": [
               {
                 "id": "work-6-follow",
-                "text": "What would you miss?"
+                "text": "What would you miss most?"
               }
             ],
             "back": {
@@ -5051,7 +5051,7 @@
         "speaker": "a man giving a short talk in a podcast",
         "text": {
           "id": "subtitles-text",
-          "text": "The other evening my daughter was watching a comedy in English, her first language, with English subtitles on the screen. You know, the words along the bottom. I asked her if there was something wrong with the sound. She looked at me as if I'd asked whether she needed a candle. \"Everyone does it, Dad,\" she said. So I asked around, and she's right. A lot of people in their teens and twenties do. I wanted to know why.\n\nThe first explanation is about the way that programmes are made. Actors used to come from the theatre, so they spoke so that the back row could hear them. Modern actors are encouraged to sound natural, which means that quite often they mumble. On top of that, the sound is mixed for a cinema with huge speakers, not for a thin television, where the speakers are at the back and point at the wall. So it isn't only that I'm getting old.\n\nThe second reason is where we watch. My daughter watches on a phone, on the bus, or in the kitchen while her brother is practising the trumpet. If you can read the words, you don't miss anything, and you don't disturb anybody either. And thirdly, we watch things from everywhere now. Even in one language there are dozens of accents, and people have got used to reading while they watch foreign series, so they simply never switch it off.\n\nIs it a good thing? I've been trying it myself for a month. I must say that I follow the story better, and I've finally learned the names of the characters. A friend of mine who's a teacher says that it helps children with their reading, and of course, for people who are deaf, it's not a fashion at all. They've been asking for better subtitles for years, and now they're getting them.\n\nBut something is lost as well. When I read, my eyes are at the bottom of the screen, so I miss an actor's face, and the face is often where the story is. And it ruins jokes. You've read the funny line before anyone's said it, so you laugh too early, or you don't laugh at all.\n\nSo we've made a deal at home. For comedies, the words are off, and we all sit nearer and keep quiet. For detective stories, they're on, because I need all the help I can get. And I've bought a small speaker, which cost less than two cinema tickets. My daughter says that it's made a big difference. At least, I think that's what she said. She was mumbling."
+          "text": "The other evening my daughter was watching a comedy in English, her first language, with English subtitles on the screen. You know, the words along the bottom. I asked her if there was something wrong with the sound. She looked at me as if I'd asked whether she needed a candle. \"Everyone does it, Dad,\" she said. So I asked around, and she's right. A lot of people in their teens and twenties do. I wanted to know why.\n\nThe first explanation is about the way that programmes are made. Actors used to come from the theatre, so they spoke so that the back row could hear them. Modern actors are encouraged to sound natural, which means that quite often they mumble. On top of that, the sound is mixed for a cinema with huge speakers, not for a thin television, where the speakers are at the back and point at the wall. So it isn't only that I'm getting old.\n\nThe second reason is where we watch. My daughter watches on a phone, on the bus, or in the kitchen while her brother is practising the trumpet. If you can read the words, you don't miss anything, and you don't disturb anybody either. And thirdly, we watch things from everywhere now. Even in one language there are dozens of accents, and people have got used to reading while they watch foreign series, so they simply never switch it off.\n\nIs it a good thing? I've been trying it myself for a month. I must say that I follow the story better, and I've finally learned the names of the characters. A friend of mine who's a teacher says that it helps children with their reading, and of course, for people who are deaf, it's not a fashion at all. They've been asking for better subtitles for years, and now they're getting them.\n\nBut something is lost as well. When I'm reading, my eyes are at the bottom of the screen, so I miss an actor's face, and the face is often where the story is. And it ruins jokes. You've read the funny line before anyone's said it, so you laugh too early, or you don't laugh at all.\n\nSo we've made a deal at home. For comedies, the words are off, and we all sit nearer and keep quiet. For detective stories, they're on, because I need all the help I can get. And I've bought a small speaker, which cost less than two cinema tickets. My daughter says that it's made a big difference. At least, I think that's what she said. She was mumbling."
         },
         "gist": "A man explains why so many young people watch television with subtitles in their own language, and what he sees as the good and bad sides of it.",
         "again": {
@@ -5098,7 +5098,7 @@
             "items": [
               {
                 "point": "You miss the actors' faces.",
-                "proof": "When I read, my eyes are at the bottom of the screen, so I miss an actor's face, and the face is often where the story is."
+                "proof": "When I'm reading, my eyes are at the bottom of the screen, so I miss an actor's face, and the face is often where the story is."
               },
               {
                 "point": "It ruins jokes, because you read them too early.",
