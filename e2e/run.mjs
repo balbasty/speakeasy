@@ -188,6 +188,38 @@ for (const [size, width, height] of SIZES) {
     const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.page.route(u => early.some(f => u.pathname === f), r => r.abort()); await lost.page.goto(base); await lost.page.waitForFunction(() => !document.querySelector('.entrance')); await lost.page.getByRole('link', { name: 'Choose my topic' }).click(); await lost.says('My topic'); await lost.context.close();
   });
 
+  await step(`${size}: a tap on the cat`, async () => {
+    const boxes = () => { const r = [...document.querySelectorAll('.scene .a-cat')].map(e => e.getBoundingClientRect()), side = (f, k) => f(...r.map(b => b[k])); return { x: (side(Math.min, 'left') + side(Math.max, 'right')) / 2, y: (side(Math.min, 'top') + side(Math.max, 'bottom')) / 2, w: side(Math.max, 'right') - side(Math.min, 'left') }; };
+    const kept = () => [location.hash, scrollY, history.length, document.querySelector('.frame') === window.frame, JSON.stringify({ ...localStorage }), JSON.stringify({ ...sessionStorage }), document.documentElement.className];
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, door = page.locator('.entrance'), gone = () => door.waitFor({ state: 'detached' }), cat = () => page.evaluate(boxes), press = async (dx = 0) => { const c = await cat(); await (phone ? page.touchscreen.tap(c.x + dx, c.y) : page.mouse.click(c.x + dx, c.y)); }, note = () => page.evaluate(() => { window.frame = document.querySelector('.frame'); });
+    await context.addInitScript(() => { const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? window.long ?? t : t, ...a); });
+    let before = '';
+    for (const [route, scroll] of [['home', 30], ['my-topic', 20], ['exam', 25], ['progress', 0], ['privacy', 15], ['nothing-here', 0]]) {
+      await p.at(route); await page.locator('.scene .a-cat').first().waitFor({ state: 'attached' }); if (route === 'my-topic') { await page.getByLabel('Topic', { exact: true }).fill('Fake topic'); await page.waitForTimeout(700); }
+      await page.evaluate(y => { scrollTo(0, y); window.long = 60000; }, scroll); await note(); const was = await page.evaluate(kept), page_ = await page.locator('.scene').ariaSnapshot(); assert.equal(page_.trim(), '', 'nothing to hear about it');
+      // It ends with the whole drawing exactly where the page has it, both behind the disguise and close by.
+      await press(); await page.locator('.encore.go').waitFor(); await page.waitForFunction(() => { const a = ['.walk', '.close'].flatMap(s => document.querySelector(`.encore ${s}`).getAnimations()); return a.length > 1 && a.every(x => x.playState === 'finished'); });
+      const off = await page.evaluate(() => { const at = s => [...document.querySelectorAll(`${s} :is(path, circle, ellipse, use)`)].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), own = at('.frame .scene'); return ['.close', '.inside .art'].map(s => { const c = at(s); return c.length < own.length ? 999 : Math.max(...own.flatMap((r, i) => r.map((v, k) => Math.abs(v - c[i][k])))); }); });
+      assert.ok(off.every(d => d < 1), `${route} ${off}`); assert.equal(await door.getAttribute('aria-hidden'), 'true'); assert.equal(await door.locator('button, a, [tabindex]').count(), 0);
+      const name = (await door.getAttribute('class')).split(' ')[3]; assert.notEqual(name, before); before = name;
+      await page.keyboard.press('Escape'); await gone(); assert.deepEqual(await page.evaluate(kept), was, route); if (route === 'my-topic') assert.equal(await page.getByLabel('Topic', { exact: true }).inputValue(), 'Fake topic');
+    }
+    // By itself it is over soon. A double tap plays it once, and a later tap skips it. The page stays where it is meanwhile.
+    await p.at('home'); await page.evaluate(() => { window.long = undefined; window.plays = 0; new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) if (n.querySelector?.('.encore')) window.plays++; }).observe(document.body, { childList: true }); }); await note(); const was = await page.evaluate(kept);
+    await press(); await press(); await page.locator('.encore.go').waitFor(); if (!phone) await page.mouse.wheel(0, 300); await gone(); assert.equal(await page.evaluate(() => window.plays), 1); assert.deepEqual(await page.evaluate(kept), was);
+    await page.evaluate(() => { window.long = 60000; }); await press(); await page.locator('.encore.go').waitFor(); await page.waitForTimeout(450); await page.mouse.click(5, 5); await gone();
+    // The cat only, and a finger's width around a small one.
+    const { w } = await cat(); await press(Math.max(w, 44) / 2 + 4); await page.waitForTimeout(500); assert.equal(await door.count(), 0); await press(Math.max(w, 44) / 2 - 2); await page.locator('.encore').waitFor(); await page.evaluate(() => { location.hash = '#/progress'; }); await gone(); await p.says('Progress');
+    // Nothing in a practice.
+    await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await p.tap('Start without recording'); await page.locator('.session .scene .a-cat').first().waitFor({ state: 'attached' }); await press(); await page.waitForTimeout(500); assert.equal(await door.count(), 0); await context.close();
+    // Less movement: a still picture for a moment. The setting for the opening has no say.
+    const still = await open({ viewport, hasTouch: phone, isMobile: phone, reducedMotion: 'reduce' }, NO_SOUND); await still.at('progress'); const c = await still.page.evaluate(boxes); await still.page.mouse.click(c.x, c.y); await still.page.locator('.encore.opened[data-step=open]').waitFor();
+    assert.deepEqual(await still.page.evaluate(() => document.querySelector('.encore').getAnimations({ subtree: true }).map(a => a.animationName).filter(n => n !== 'leave' && n !== 'show')), []); await still.page.locator('.entrance').waitFor({ state: 'detached' }); await still.context.close();
+    // A drawing that does not come: nothing happens, now and at the next tap.
+    const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.at('progress'); const files = readFileSync(join(out, 'index.html'), 'utf8').match(/name="entrances" content="([^"]+)"/)[1].split(' ').map(x => `/${x.split(':')[1]}`); await lost.context.route(u => files.includes(u.pathname), r => r.abort()); const at = await lost.page.evaluate(boxes);
+    for (let i = 0; i < 2; i++) { await lost.page.mouse.click(at.x, at.y); await lost.page.waitForTimeout(400); assert.equal(await lost.page.locator('.entrance').count(), 0); } await lost.page.getByRole('link', { name: 'Settings' }).first().click(); await lost.says('Settings'); await lost.context.close();
+  });
+
   await step(`${size}: the lamp turns to whoever speaks`, async () => {
     for (const reducedMotion of ['no-preference', 'reduce']) {
       const p = await open({ viewport, hasTouch: phone, isMobile: phone, reducedMotion }, NO_SOUND), { page, tap } = p, lean = () => page.evaluate(() => Number(document.querySelector('.table g[transform^=rotate]').getAttribute('transform').match(/-?[\d.]+/)[0]));

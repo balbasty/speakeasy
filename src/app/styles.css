@@ -312,6 +312,11 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .go .clear { animation: leave .15s var(--walk) both; }
 /* Less movement: it is already open */
 .opened :is(.leaf, .guest, .off, .nap) { display: none; } .opened :is(.spill, .glow, .works) { opacity: 1; }
+/* Once more, for whoever taps the cat (ui/Encore.tsx): it comes up over the page, and ends with all that the page shows of its own drawing */
+.encore { animation: show .2s both; touch-action: none; } .frame .scene { touch-action: manipulation; }
+.encore.go .close { animation: nearer var(--pace) var(--walk) cubic-bezier(.6, 0, .25, 1) both, show .14s calc(var(--walk) + .16s) both, widen calc(var(--pace) - .2s) calc(var(--walk) + .2s) ease-in-out both; }
+@keyframes widen { from { clip-path: inset(0 var(--aside)); } to { clip-path: inset(0); } }
+.seen :is(.eyes, .shut) { opacity: 1; } .seen.table .shut { opacity: 0; }
 /* On a phone held sideways the button stands beside the scene */
 @media (max-height: 30rem) and (min-width: 34rem) { .entrance .btn { left: auto; right: calc(50% + 6.5rem); bottom: calc(var(--b) + 1.5rem); width: min(13rem, calc(50vw - 8rem)); } }
 @media (min-aspect-ratio: 3/4) { .near.left { transform: translateX(-340px); } .near.right { transform: translateX(340px); } }

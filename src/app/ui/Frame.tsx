@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useState } from 'preact/hooks';
+import { onCat } from '../lib/cat.ts';
 import { parentOf } from '../lib/parent.ts';
 import { cameFrom, up, useRoute } from '../lib/router.ts';
 import { store } from '../lib/store.ts';
@@ -26,7 +27,7 @@ export function Frame({ page, scene, children }: { page: string; scene?: Compone
         <ul>{NAV.map(n => <li key={n.path}><a href={`#/${n.path}`} aria-current={under === n.path || n.also?.includes(under) ? 'page' : undefined}><Icon name={n.icon} /><span>{n.name}</span></a></li>)}</ul>
       </div></nav>
       {parent && <nav class="up" aria-label="Back"><a class="back" href={`#/${parent.path}`} aria-label={`Back to ${parent.name}`} onClick={e => { if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); up(parent.path); }}><Icon name="back" /><span>{parent.name}</span></a></nav>}
-      {scene && <div class="scene">{scene}</div>}
+      {scene && <div class="scene" aria-hidden="true" onClick={onCat}>{scene}</div>}
       <main id="main"><SaveNotice /><UpdateNotice page={page} />{Sync && <Sync.SyncNotice page={page} />}{children}</main>
     </div>
   );

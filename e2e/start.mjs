@@ -82,6 +82,11 @@ await step('coming back: the stored version at once, with a hanging network and 
   await v.context.setOffline(true); page = await v.open(); await ready(page); for (const r of ['practise', 'progress', 'settings', 'credits', 'privacy']) { await page.goto(`${base}#/${r}`); await ready(page); assert.equal(await page.getByText('did not load').count(), 0, r); } await page.close();
   await v.close();
 });
+await step('a tap on the cat without a connection: one more entrance if it is stored, and otherwise nothing', async () => {
+  const meow = page => page.evaluate(() => { const c = document.querySelector('.scene .a-cat'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 })); });
+  const v = await visitor({ opening: 'off' }); let page = await v.open(); await ready(page); await settled(page); await page.close(); await v.context.setOffline(true); page = await v.open(); await ready(page); await meow(page); await page.locator('.encore.go').waitFor(); await gone(page); await v.close();
+  const w = await visitor({ opening: 'off', serviceWorkers: 'block' }), errors = []; page = await w.open(); page.on('pageerror', e => errors.push(String(e))); await ready(page); await w.context.setOffline(true); await meow(page); await page.waitForTimeout(600); assert.equal(await page.locator('.entrance').count(), 0); assert.deepEqual(errors, []); await w.close();
+});
 await step('an exam with reading and writing: its pages load when they are opened, and without a connection too', async () => {
   const v = await visitor({ opening: 'off', exam: 'ise-2' }); let page = await v.open(); await ready(page); await page.waitForTimeout(1500); // what the page itself has fetched, and not the worker
   const got = await page.evaluate(() => performance.getEntriesByType('resource').map(r => new URL(r.name).pathname.split('/').pop())), has = p => got.some(f => f.startsWith(p)); assert.ok(has('ise-2-') && has('rest-')); assert.ok(!has('gese-7-') && !has('Paper-'), 'only the chosen exam, and not yet the pages on paper'); await settled(page); await page.close(); asked.length = 0;
