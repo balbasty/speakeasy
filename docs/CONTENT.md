@@ -11,6 +11,10 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - GESE Grade 5 has no `interactive` part. It has more lines for the topic, because the examiner leads it: `openers` pick one of the five
   points on the form (the app shows which, because the line cannot say it), in the order of the list. `advice` is for the learner to read before the topic. `answers` reply to the question
   that the learner must ask. In the conversation, `intro` names the subject and comes after the linking line, and `clarify` asks what an answer meant. It fits any answer of a sentence or more, but not “no” or “I don't know”.
+- LanguageCert B1 has none of the three parts of GESE, but five that follow a script: `personal`, `roleplay`, `decide`, `listening` and `talk` ([PLAN.md](PLAN.md) has their fields).
+  The app cannot understand an answer, so every line must suit any sensible one. In a role play, `reply` is the examiner's second turn and has to fit whatever the learner said first.
+  In `decide`, the learner taps the idea that was talked about and hears its `line`, and `other` when it is anything else. In `listening`, each question has one answer, and `quote` is copied from the text,
+  which `npm run validate` checks. A talk names in `after` the listening text whose subject it goes on with.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
   or a comment.
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.
@@ -46,7 +50,9 @@ examples, so real learners will do somewhat worse.
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with
 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`.
 
-Use `--exam gese-5` for Grade 5. Without it, the script works on Grade 7.
+Use `--exam gese-5` or `--exam languagecert-b1` for the others. Without it, the script works on Grade 7.
+
+Kokoro cuts off a long text, so a line of 330 letters or more is made sentence group by sentence group, with a short rest between them.
 
 Kokoro and ffmpeg are not dependencies of the project. Install ffmpeg, then put Kokoro in a folder of its own:
 
@@ -74,6 +80,9 @@ For Grade 5 two models listened to every file (Moonshine base and Whisper small,
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
 full stop or question mark in `spoken` cures that and does not change the melody, because this voice falls in questions too. Six questions got other words. What
 is still not heard as written is only spelling, numbers, words that sound the same (one, won) and small endings (love, loved). No person has listened yet.
+
+For LanguageCert one model listened to every file (Whisper small, 27 December 2026), to the long texts in pieces. A stray sound or a wrong word was heard in 11 lines. They were made again with another
+speed for that line (`speeds`), another spelling in `spoken`, or other words, and then heard as written. Names such as Elena and Tomasz are heard as names that sound alike. No person has listened yet, and no teacher has read the content.
 
 ## General practice
 

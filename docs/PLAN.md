@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-two, both by Trinity: GESE Grade 5 (B1) and GESE Grade 7 (B2). First audience: French speakers. It prepares for an exam; it is not
+three: GESE Grade 5 (B1) and GESE Grade 7 (B2) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -15,7 +15,7 @@ a language course.
   models it guesses which reply suits a turn, and it can guess wrong. Feedback is playback, a checklist, a model answer and
   time spoken.
 - **Works on a phone.** An iPhone 13 mini is the smallest target. No exercise needs a speech model.
-- **Original content.** Never copy Trinity's prompts, sample answers or descriptors. Say that the app is unofficial.
+- **Original content.** Never copy a provider's prompts, sample answers or descriptors. Say that the app is unofficial.
 
 ## The exam: GESE Grade 7
 
@@ -134,6 +134,21 @@ One conflict: the page on preparing says that a candidate without a form cannot 
 | Functions, grammar, subjects | those above | all others |
 | To fail | two Ds of three | both parts D |
 
+## The exam: LanguageCert International ESOL SELT B1 (Speaking & Listening)
+
+Checked on 27 December 2026 on LanguageCert's own pages and files and on GOV.UK. Source: [the test's page](https://selt.languagecert.org/b1-speaking-and-listening-test).
+
+- 13 minutes with one examiner, by video call from a test centre. Parts: 1 questions about you (2½ min), 2 role plays (2), 3 deciding together (2½), 4A listening (3), 4B short talk (3).
+- 4A: ten seconds to read three questions, the text twice, then spoken answers. 4B: a subject that belongs to that text, 30 seconds for notes, up to a minute and a half to talk, then questions.
+- It is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt). Most settlement rules ask for B1 from people who apply before 26 March 2027 and
+  B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `abouts.tsx` says so with the date of the check.
+- Not found, so not claimed: whether a role play's situation is also on the screen, how many turns part 3 has, what each band of marks means, and how many marks 4A has by itself.
+
+## The state and the third exam
+
+Version 5 stayed as it was. It already keeps, merges and rewrites exams and parts that it does not know, as long as their names have the usual form, and `languagecert-b1` and its five parts do.
+`test/state-5.test.ts` proves it with the state code of commit e8e1a0c (`test/fixture/state-5.ts`), the last version before this exam.
+
 ## Practice, phase by phase
 
 - **Topic:** choose a topic, write short notes (points, not sentences), then talk. When the speaker pauses and taps, the
@@ -142,6 +157,7 @@ One conflict: the page on preparing says that a candidate without a form cannot 
   they asked about, and the examiner gives the matching short reply. "Something else" gets a general reply.
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
+- **Parts that follow a script** (LanguageCert): one exercise for each part, with the official times. See below.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
@@ -320,7 +336,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json` and `gese-5.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json` and `languagecert-b1.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -343,8 +359,8 @@ of the form in any order, asks at most two more things about each, and moves on 
 about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
 the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
-Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are three
-kinds of parts, and `interactive` is left out where the exam has no such part. `test/exams.test.ts` checks that nothing is missing.
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are eight
+kinds of parts, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
 // The ids of functions and areas are those of the exam in SYLLABUS. For Grade 7: advice, suggest, past, possible, elicit, agree;
@@ -357,10 +373,11 @@ interface Exam {
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
   mock: {                                                 // the full mock exam; lines by their id in greeting or closing
     minutes: number; start: string[]; end: string[];      // minutes: all of it
-    parts: { phase: Phase; minutes: number; opening: string[]; between?: string;  // between: when the subject changes
+    parts: { phase: Phase; number?: string; minutes: number; // number: when it is not just the place, such as '4A'; minutes: whole or half
+      opening: string[]; between?: string;  // between: when the subject changes
       next: { item: string; go: string; name: string }[] }[];                     // an exercise for a checklist item that was not ticked
   };
-  topic: {
+  topic?: {                                               // each part is there only in an exam that has it
     ideas: { title: string; points: string[] }[];         // inspiration only, 4-5 points each (always 5 if the examiner leads), never a subject area
     interruptions: Line[];                                // suit any topic
     openers?: Line[]; least?: number; invite?: string;    // the examiner leads: one line for each point, in this order; how many to talk about; the id of the interruption that makes room for a question
@@ -368,7 +385,7 @@ interface Exam {
     answers?: { about: string; line: Line }[];            // replies to the question that the learner must ask; `about` as in a task
     model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
   };
-  interactive?: {                                         // only in an exam with this part
+  interactive?: {
     tasks: {
       id: string; title: string; functions: string[];
       prompt: Line;                                       // 2-3 sentences: a situation, never a direct question
@@ -379,7 +396,7 @@ interface Exam {
     }[];
     phrases: Phrase[]; checklist: string[];
   };
-  conversation: {
+  conversation?: {
     subjects: number;                                     // how many areas the examiner picks
     clarify?: Line[];                                     // the examiner did not understand; suits any answer of a sentence or more
     areas: {
@@ -389,6 +406,12 @@ interface Exam {
     }[];
     phrases: Phrase[]; checklist: string[];
   };
+  // The parts that follow a script. Each also has `phrases` and `checklist`.
+  personal?: { opening: Line[]; subjects: number; areas: { id; title; questions: { id; ask: Line; model: string }[] }[] };   // opening: the name and the spelling, then where from; subjects: how many questions, each from another area
+  roleplay?: { plays: { id; title; with: string; starts: 'examiner' | 'you'; task: string; scene: Line; reply: Line; model: [string, string] }[]; second: Line };
+  decide?: { tasks: { id; title; prompt: Line; options: { name; picture; line: Line }[]; model: { who; text }[] }[]; other: Line[]; agreed: Line; sooner: Line };   // picture: a name in src/app/ui/pictures.ts
+  listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
+  talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
 }
 ```
 
@@ -425,7 +448,7 @@ The id of a word is the word itself.
 
 ## Order of work
 
-1. Base and exam practice for Grade 7, then Grade 5, and a choice between them (now).
+1. Base and exam practice for Grade 7, then Grade 5, then LanguageCert B1, and a choice between them (now). [EXAMS.md](EXAMS.md) has the next ones.
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full mock exam (now).

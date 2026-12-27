@@ -12,6 +12,7 @@ import { Icon, Out, Title, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { ABOUT } from './abouts.tsx';
+import { Answers, ScriptModel } from './Kinds.tsx';
 import { LeaveQuestion, WHY, type Way } from './MockTalk.tsx';
 import { TalkModel, TaskModel, TopicModel } from './Models.tsx';
 import { Checks, Phrases, Turns } from './Review.tsx';
@@ -25,15 +26,15 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   const look = (i: number): Look => looks[i] ?? { ticks: [], done: null }, reached = (i: number) => m.runs[i]!.finished || m.runs[i]!.turns.length > 0, spoke = (i: number) => spokenIn(m.runs[i]!) > 0;
   const time = (i: number) => { const r = m.runs[i]!, secs = spokenIn(r); return `${secs ? `You spoke for ${inWords(secs)}` : 'You did not speak'}. The part took ${inWords(r.used / 1000)}${secs && r.used ? `, so you had ${Math.min(100, Math.round(secs * 1e5 / r.used))}% of the time` : ''}.`; };
   /** What the rules of this exam ask for in a part, beside what was done. */
-  const rules = (i: number): string[] => (!isLed(exam) || !m.runs[i]!.finished ? [] : parts[i - 1]!.phase === 'topic' ? (m.lead ? ledNotes(exam.topic, m.lead) : []) : m.runs[i]!.turns.some(t => t.who === 'examiner' && t.about === ASKED) ? [] : [NO_QUESTION]);
+  const rules = (i: number): string[] => (!isLed(exam) || !m.runs[i]!.finished ? [] : parts[i - 1]!.phase === 'topic' ? (m.lead ? ledNotes(exam.topic!, m.lead) : []) : m.runs[i]!.turns.some(t => t.who === 'examiner' && t.about === ASKED) ? [] : [NO_QUESTION]);
   const counted = (i: number) => (!m.runs[i]!.finished ? 'You ended here, so this part is not counted.' : saved[i] ? '' : 'This was too short to count.');
   const waiting = parts.findIndex((_, i) => reached(i + 1) && spoke(i + 1) && !look(i + 1).done) + 1, first = (i: number) => PHASE[parts[i - 1]!.phase].name;
 
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your recordings are only on this page. If you leave it, they are deleted.</LeaveQuestion>;
   if (at) {
-    const { phase } = parts[at - 1]!, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
-    const model: Record<Phase, () => ComponentChildren> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
-    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<><Turns turns={m.runs[at]!.turns} />{rules(at).length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{rules(at).map(n => <li key={n}>{n}</li>)}</ul></>}</>} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={model[phase]()} look={look(at)}
+    const { phase, script } = parts[at - 1]!, said = m.runs[at]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
+    const model: Partial<Record<Phase, () => ComponentChildren>> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
+    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<><Turns turns={m.runs[at]!.turns} />{rules(at).length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{rules(at).map(n => <li key={n}>{n}</li>)}</ul></>}{script && <Answers s={script} />}</>} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={script ? <ScriptModel s={script} said={said} /> : model[phase]?.()} look={look(at)}
       next={nextFor(exam.mock.parts[at - 1]!, helpOf(exam, phase).checklist, look(at).ticks).map(n => n.name)}
       onTicks={ticks => { set({ ticks, done: null }); keep(exam, saved[at], phase, ticks, []); }}
       onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(exam, saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
@@ -50,7 +51,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
     <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
       <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : 'You did the whole exam. Take your time to look back.'} art={<Spot part="mock" />}>{YOURS}</Title>
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
-        <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{i + 1}. {PHASE[p.phase].name}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
+        <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {PHASE[p.phase].name}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
           <small>{reached(i + 1) && <>{counted(i + 1)} {look(i + 1).done && <><Icon name="tick" size={18} /> Looked at</>}</>}</small></span>{reached(i + 1) && <Icon name="next" />}</button></li>)}</ul>
         {spoke(0) && <details><summary>The greeting</summary><Turns turns={m.runs[0]!.turns} /></details>}</section>
       {notes.length > 0 && <section class="card"><h2>About this exam</h2><ul class="bullets">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}

@@ -1,0 +1,3245 @@
+{
+  "id": "languagecert-b1",
+  "name": "LanguageCert International ESOL SELT B1 (Speaking & Listening)",
+  "level": "B1",
+  "source": "https://selt.languagecert.org/b1-speaking-and-listening-test",
+  "greeting": [
+    {
+      "id": "hello",
+      "text": "Hello, and welcome. This is a speaking and listening exam, and I'm your examiner today."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-roleplay",
+      "text": "Thank you. Next, we'll do two role plays. I'll tell you about the situation, and then we'll talk as if it were real."
+    },
+    {
+      "id": "to-decide",
+      "text": "Thank you. Now we'll decide something together. Please look at the six ideas."
+    },
+    {
+      "id": "to-listening",
+      "text": "Thank you. Now you're going to listen to me, and then you'll answer three questions."
+    },
+    {
+      "id": "to-talk",
+      "text": "Thank you. In the last part, you're going to give a short talk."
+    },
+    {
+      "id": "end",
+      "text": "Thank you very much. That's the end of the exam."
+    },
+    {
+      "id": "goodbye",
+      "text": "It was nice to talk to you. Goodbye, and have a good day."
+    }
+  ],
+  "mock": {
+    "minutes": 13,
+    "start": [],
+    "end": [
+      "end",
+      "goodbye"
+    ],
+    "parts": [
+      {
+        "phase": "personal",
+        "number": "1",
+        "minutes": 2.5,
+        "opening": [
+          "hello"
+        ],
+        "next": [
+          {
+            "item": "I spelled my name slowly and clearly, letter by letter.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          },
+          {
+            "item": "I gave a reason with \"because\", or an example.",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I said the end of past verbs: \"visited\", \"worked\", \"played\".",
+            "go": "practise/sounds/ed",
+            "name": "Sounds and words: The past with -ed"
+          },
+          {
+            "item": "When I didn't understand, I asked in English: \"Sorry, could you say that again, please?\"",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          }
+        ]
+      },
+      {
+        "phase": "roleplay",
+        "number": "2",
+        "minutes": 2,
+        "opening": [
+          "to-roleplay"
+        ],
+        "next": [
+          {
+            "item": "I was polite: \"Could you...?\", \"I'm sorry, but...\", \"I'm afraid...\".",
+            "go": "practise/sentences/requests",
+            "name": "Short sentences: Asking politely"
+          },
+          {
+            "item": "I gave a reason or a detail, not only \"yes\" or \"no\".",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I answered the second question too, and kept the talk going.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          }
+        ]
+      },
+      {
+        "phase": "decide",
+        "number": "3",
+        "minutes": 2.5,
+        "opening": [
+          "to-decide"
+        ],
+        "next": [
+          {
+            "item": "I asked the examiner questions: \"What do you think?\", \"Do you agree?\"",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I gave reasons for what I liked and what I didn't like.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I said politely when I didn't agree: \"I see what you mean, but...\"",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          },
+          {
+            "item": "I tried to agree at the end: \"So shall we choose...?\"",
+            "go": "practise/phrases/suggesting",
+            "name": "Useful phrases: Making suggestions"
+          }
+        ]
+      },
+      {
+        "phase": "listening",
+        "number": "4A",
+        "minutes": 3,
+        "opening": [
+          "to-listening"
+        ],
+        "next": [
+          {
+            "item": "My answers were the same as the right ones, or close to them.",
+            "go": "practise/quiet",
+            "name": "Without speaking"
+          }
+        ]
+      },
+      {
+        "phase": "talk",
+        "number": "4B",
+        "minutes": 3,
+        "opening": [
+          "to-talk"
+        ],
+        "next": [
+          {
+            "item": "I talked for at least one minute without a long pause.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "I joined my sentences with \"because\", \"so\", \"but\", \"then\" or \"for example\".",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I gave full answers to the questions after the talk.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          }
+        ]
+      }
+    ]
+  },
+  "personal": {
+    "opening": [
+      {
+        "id": "me-name",
+        "text": "First, please tell me your full name. Then spell your family name for me."
+      },
+      {
+        "id": "me-from",
+        "text": "Thank you. Where do you come from, and how long have you been here?"
+      }
+    ],
+    "subjects": 4,
+    "areas": [
+      {
+        "id": "me-home",
+        "title": "Your home",
+        "questions": [
+          {
+            "id": "me-home-1",
+            "ask": {
+              "id": "me-home-1-ask",
+              "text": "Let's talk about your home. Which room do you like best, and why?"
+            },
+            "model": "I like the kitchen best, because it's warm and it gets the sun in the morning. It isn't very big, but everybody comes there to talk. I usually drink my coffee at the little table by the window."
+          },
+          {
+            "id": "me-home-2",
+            "ask": {
+              "id": "me-home-2-ask",
+              "text": "Let's talk about where you live. How long have you lived in your home?"
+            },
+            "model": "I've lived there for three years. Before that, I had a small room near the station, and it was very noisy. Now I live in a quiet street, so I sleep much better."
+          },
+          {
+            "id": "me-home-3",
+            "ask": {
+              "id": "me-home-3-ask",
+              "text": "Now, homes. Would you rather live in a house or in a flat? Why?"
+            },
+            "model": "I'd rather live in a house, because I'd like to have a garden. I grew up in a flat, and we could never play outside. On the other hand, a flat is easier to clean."
+          },
+          {
+            "id": "me-home-4",
+            "ask": {
+              "id": "me-home-4-ask",
+              "text": "Let's talk about work in the house. Which jobs do you like, and which do you hate?"
+            },
+            "model": "I quite like cooking, because I can listen to the radio at the same time. But I hate ironing. It takes too long, and it's boring, so I only do it when I need a nice shirt."
+          }
+        ]
+      },
+      {
+        "id": "me-routine",
+        "title": "Your day",
+        "questions": [
+          {
+            "id": "me-routine-1",
+            "ask": {
+              "id": "me-routine-1-ask",
+              "text": "Let's talk about your day. What do you usually do before nine in the morning?"
+            },
+            "model": "I get up at half past six and have a quick shower. Then I make breakfast for my children and walk to school with them. After that I take the bus, so I'm usually at work just before nine."
+          },
+          {
+            "id": "me-routine-2",
+            "ask": {
+              "id": "me-routine-2-ask",
+              "text": "Now, your week. Which day do you like best, and why?"
+            },
+            "model": "I like Friday best, because I finish work early. In the evening we often have dinner with friends. Saturday is nice too, but I have to do the shopping and the cleaning then."
+          },
+          {
+            "id": "me-routine-3",
+            "ask": {
+              "id": "me-routine-3-ask",
+              "text": "Let's talk about evenings. What did you do yesterday evening?"
+            },
+            "model": "Yesterday evening I was quite tired, so I stayed at home. I made some soup, and then I called my sister. We talked for almost an hour. After that I read a little and went to bed early."
+          },
+          {
+            "id": "me-routine-4",
+            "ask": {
+              "id": "me-routine-4-ask",
+              "text": "Now, busy days. What helps you when you have too much to do?"
+            },
+            "model": "When I have too much to do, I write a list. I start with the most difficult thing, because I have more energy in the morning. If I still can't finish, I ask somebody for help."
+          }
+        ]
+      },
+      {
+        "id": "me-free",
+        "title": "Free time",
+        "questions": [
+          {
+            "id": "me-free-1",
+            "ask": {
+              "id": "me-free-1-ask",
+              "text": "Let's talk about free time. What do you enjoy doing at the weekend?"
+            },
+            "model": "At the weekend I enjoy being outside. If the weather is good, I go to the park with my family and we play football. If it rains, we stay in and play cards or watch something together."
+          },
+          {
+            "id": "me-free-2",
+            "ask": {
+              "id": "me-free-2-ask",
+              "text": "Now, something new. Is there a hobby that you'd like to try?"
+            },
+            "model": "Yes, I'd like to try painting. I've never had a lesson, but my neighbour paints, and her pictures are beautiful. I think it would help me to relax after a long day at work."
+          },
+          {
+            "id": "me-free-3",
+            "ask": {
+              "id": "me-free-3-ask",
+              "text": "Let's talk about television. What kind of programmes do you like, and why?"
+            },
+            "model": "I like programmes about nature, because I learn something and the pictures are amazing. I don't watch much television during the week. I also like watching the news in English, but sometimes they speak too fast."
+          },
+          {
+            "id": "me-free-4",
+            "ask": {
+              "id": "me-free-4-ask",
+              "text": "Now, sport. Do you prefer doing sport or watching it? Why?"
+            },
+            "model": "I prefer doing sport, because I feel better afterwards. I go running twice a week with a friend. I sometimes watch football on television, but only when it's an important match."
+          }
+        ]
+      },
+      {
+        "id": "me-food",
+        "title": "Food and drink",
+        "questions": [
+          {
+            "id": "me-food-1",
+            "ask": {
+              "id": "me-food-1-ask",
+              "text": "Let's talk about food. What do you like to cook for other people?"
+            },
+            "model": "I like to cook a big rice dish with vegetables and chicken. It's easy to make for a lot of people, and everybody likes it. My mother taught me, and I still use the same pan as she did."
+          },
+          {
+            "id": "me-food-2",
+            "ask": {
+              "id": "me-food-2-ask",
+              "text": "Now, eating out. What kind of restaurant do you like, and why?"
+            },
+            "model": "I like small restaurants where the menu isn't too long. The food is usually fresh, and the people are friendly. There's a little Turkish place near my work, and I go there about once a month."
+          },
+          {
+            "id": "me-food-3",
+            "ask": {
+              "id": "me-food-3-ask",
+              "text": "Let's talk about breakfast. What do you usually have, and is it the same every day?"
+            },
+            "model": "During the week I just have toast and coffee, because I'm always in a hurry. On Sundays it's different. We make eggs, and we sit at the table for an hour. I look forward to it all week."
+          },
+          {
+            "id": "me-food-4",
+            "ask": {
+              "id": "me-food-4-ask",
+              "text": "Now, British food. What have you tried, and what did you think of it?"
+            },
+            "model": "I've tried fish and chips, and I liked it, but it was a bit too heavy for me. I've also had apple pie, and that was delicious. I haven't tried a full English breakfast yet."
+          }
+        ]
+      },
+      {
+        "id": "me-shopping",
+        "title": "Shopping",
+        "questions": [
+          {
+            "id": "me-shopping-1",
+            "ask": {
+              "id": "me-shopping-1-ask",
+              "text": "Let's talk about shopping. Do you prefer going to the shops or buying things on the internet? Why?"
+            },
+            "model": "It depends. I buy books on the internet, because it's quick. But for clothes, I prefer going to a shop, because I want to try them on. I've sent back too many shoes that were the wrong size."
+          },
+          {
+            "id": "me-shopping-2",
+            "ask": {
+              "id": "me-shopping-2-ask",
+              "text": "Now, markets. How often do you go to a market, and what do you buy there?"
+            },
+            "model": "I go to the market almost every Saturday. I buy fruit and vegetables there, because they're fresher than in the supermarket. I also like talking to the people who work there. One of them always gives me an extra apple."
+          },
+          {
+            "id": "me-shopping-3",
+            "ask": {
+              "id": "me-shopping-3-ask",
+              "text": "Let's talk about clothes. What was the last thing you bought to wear?"
+            },
+            "model": "The last thing I bought was a warm coat. I got it in November, because it was getting cold and my old one was broken. It's dark green, and it has big pockets, so I'm very happy with it."
+          },
+          {
+            "id": "me-shopping-4",
+            "ask": {
+              "id": "me-shopping-4-ask",
+              "text": "Now, presents. Is it easy for you to choose a present for somebody? Why, or why not?"
+            },
+            "model": "No, it isn't easy, because I always worry that they won't like it. So I listen when people talk about things they need. Last year my brother said that he had no umbrella, and that was his present."
+          }
+        ]
+      },
+      {
+        "id": "me-travel",
+        "title": "Travel",
+        "questions": [
+          {
+            "id": "me-travel-1",
+            "ask": {
+              "id": "me-travel-1-ask",
+              "text": "Let's talk about travel. What's the best trip you've ever been on?"
+            },
+            "model": "The best trip I've been on was to the mountains with two friends. We walked every day and slept in a small wooden house. It rained a lot, but we laughed all the time, and the views were wonderful."
+          },
+          {
+            "id": "me-travel-2",
+            "ask": {
+              "id": "me-travel-2-ask",
+              "text": "Now, getting around. How do you usually travel to work, school or the shops?"
+            },
+            "model": "I usually go by bus, because it stops right in front of my building. It takes about twenty minutes. In summer I sometimes cycle, but I don't like cycling when the roads are wet."
+          },
+          {
+            "id": "me-travel-3",
+            "ask": {
+              "id": "me-travel-3-ask",
+              "text": "Let's talk about holidays. Do you prefer the sea, the mountains or a big city? Why?"
+            },
+            "model": "I prefer the sea, because I love swimming and I find the sound of the water relaxing. Big cities are interesting too, but after two days I'm tired. For me, a holiday should be quiet."
+          },
+          {
+            "id": "me-travel-4",
+            "ask": {
+              "id": "me-travel-4-ask",
+              "text": "Now, places in Britain. Which place would you like to visit, and what would you do there?"
+            },
+            "model": "I'd like to visit Scotland, because I've seen beautiful pictures of the lakes. I'd go for long walks, and I'd take a lot of photos. I've also heard that the people are very friendly."
+          }
+        ]
+      },
+      {
+        "id": "me-weather",
+        "title": "The weather",
+        "questions": [
+          {
+            "id": "me-weather-1",
+            "ask": {
+              "id": "me-weather-1-ask",
+              "text": "Let's talk about the weather. What's your favourite season, and why?"
+            },
+            "model": "My favourite season is spring, because the days get longer and there are flowers everywhere. In my country spring is short and very warm. Here it's cooler, but I like the light in the evening."
+          },
+          {
+            "id": "me-weather-2",
+            "ask": {
+              "id": "me-weather-2-ask",
+              "text": "Now, rain. What do you like to do when it rains all day?"
+            },
+            "model": "When it rains all day, I like to bake something. The kitchen gets warm, and the whole flat smells good. I also put on some music. But if it rains for a week, I get a bit bored."
+          },
+          {
+            "id": "me-weather-3",
+            "ask": {
+              "id": "me-weather-3-ask",
+              "text": "Let's talk about winter. How is it different from winter in the place where you grew up?"
+            },
+            "model": "In the place where I grew up, we never had snow. Winter was warm and dry. Here it gets dark very early, and I didn't like that at first. Now I'm used to it, because I have a good coat."
+          },
+          {
+            "id": "me-weather-4",
+            "ask": {
+              "id": "me-weather-4-ask",
+              "text": "Now, hot days. What do you do when it's too hot?"
+            },
+            "model": "When it's too hot, I close the curtains in the morning and drink a lot of water. In the evening I go to the park, because it's cooler under the trees. I can't sleep well when it's hot."
+          }
+        ]
+      },
+      {
+        "id": "me-friends",
+        "title": "Friends and neighbours",
+        "questions": [
+          {
+            "id": "me-friends-1",
+            "ask": {
+              "id": "me-friends-1-ask",
+              "text": "Let's talk about friends. How did you meet one of your best friends?"
+            },
+            "model": "I met my friend Sara at work five years ago. We started on the same day, and we were both very nervous. We had lunch together, and we've been friends since then. Now she lives in another town, but we often talk."
+          },
+          {
+            "id": "me-friends-2",
+            "ask": {
+              "id": "me-friends-2-ask",
+              "text": "Now, neighbours. How well do you know the people who live near you?"
+            },
+            "model": "I know some of them quite well. The man next door is very kind, and he looks after my plants when I'm away. But I've never spoken to the family upstairs, because they moved in last month."
+          },
+          {
+            "id": "me-friends-3",
+            "ask": {
+              "id": "me-friends-3-ask",
+              "text": "Let's talk about keeping in touch. How do you talk to friends who live far away?"
+            },
+            "model": "I usually send them short messages during the week. On Sundays I call one or two of them, because I like to hear their voices. We've tried writing letters too, but we always forget to answer."
+          },
+          {
+            "id": "me-friends-4",
+            "ask": {
+              "id": "me-friends-4-ask",
+              "text": "Now, going out with friends. What do you like to do together?"
+            },
+            "model": "We like to do simple things. We often go for a walk and then have a coffee somewhere. Sometimes we cook together at my place. We don't go to expensive restaurants, because we'd rather save for a trip."
+          }
+        ]
+      },
+      {
+        "id": "me-learning",
+        "title": "Learning",
+        "questions": [
+          {
+            "id": "me-learning-1",
+            "ask": {
+              "id": "me-learning-1-ask",
+              "text": "Let's talk about learning English. What's the most difficult thing for you?"
+            },
+            "model": "The most difficult thing is understanding people when they speak fast. I can read quite well, because I had English at school. To get better, I listen to the radio every day, even if I don't understand everything."
+          },
+          {
+            "id": "me-learning-2",
+            "ask": {
+              "id": "me-learning-2-ask",
+              "text": "Now, school. Which subject did you like when you were young, and why?"
+            },
+            "model": "I liked geography, because we learned about other countries. Our teacher had travelled a lot, and she told us wonderful stories. I wasn't very good at maths, but I had to work hard at it."
+          },
+          {
+            "id": "me-learning-3",
+            "ask": {
+              "id": "me-learning-3-ask",
+              "text": "Let's talk about learning new things. What's the last thing that somebody taught you?"
+            },
+            "model": "The last thing was how to change the tyre on my bike. My neighbour showed me two weeks ago. It was difficult the first time, and my hands got very dirty, but now I can do it alone."
+          },
+          {
+            "id": "me-learning-4",
+            "ask": {
+              "id": "me-learning-4-ask",
+              "text": "Now, languages. Which other language would you like to learn, and why?"
+            },
+            "model": "I'd like to learn Spanish, because I'd love to travel in South America. I also like the sound of it. My cousin speaks it well, so she could help me. Perhaps I'll start next year."
+          }
+        ]
+      },
+      {
+        "id": "me-town",
+        "title": "Your town",
+        "questions": [
+          {
+            "id": "me-town-1",
+            "ask": {
+              "id": "me-town-1-ask",
+              "text": "Let's talk about your town. What do you like about the area where you live?"
+            },
+            "model": "I like it because everything is close. There's a park, a library and a good baker's, and I can walk to all of them. It's also quite quiet at night. The only problem is that there aren't many buses."
+          },
+          {
+            "id": "me-town-2",
+            "ask": {
+              "id": "me-town-2-ask",
+              "text": "Now, changes in your town. What would you like to be different?"
+            },
+            "model": "I'd like to have more places for young people, because they've got nowhere to go in the evening. We used to have a small cinema, but it closed two years ago. I'd also like cleaner streets."
+          },
+          {
+            "id": "me-town-3",
+            "ask": {
+              "id": "me-town-3-ask",
+              "text": "Let's talk about visitors. Where would you take somebody who came to see you?"
+            },
+            "model": "First I'd take them to the river, because there's a nice path and an old bridge. Then we'd have lunch at the market. If it rained, we'd go to the museum. It's small, but it's free."
+          },
+          {
+            "id": "me-town-4",
+            "ask": {
+              "id": "me-town-4-ask",
+              "text": "Now, city and country. Would you rather live in a big city or in a village? Why?"
+            },
+            "model": "I'd rather live in a small town, not too far from a city. In a village there isn't enough to do, and you need a car. A big city is exciting, but it's too expensive and too noisy for me."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "My family name is Moreau. That's M, O, R, E, A, U.",
+        "use": "to spell your name"
+      },
+      {
+        "text": "It's double L.",
+        "use": "when a letter comes twice"
+      },
+      {
+        "text": "I come from..., in the south of...",
+        "use": "to say where you are from"
+      },
+      {
+        "text": "I've lived here since 2022.",
+        "use": "to say when something started"
+      },
+      {
+        "text": "I usually..., but sometimes I...",
+        "use": "to talk about what you do often"
+      },
+      {
+        "text": "The main reason is that...",
+        "use": "to say why"
+      },
+      {
+        "text": "I'd rather... than...",
+        "use": "to say what you prefer"
+      },
+      {
+        "text": "For example, last week I...",
+        "use": "to give an example"
+      },
+      {
+        "text": "Sorry, could you say that again, please?",
+        "use": "when you didn't hear or understand"
+      },
+      {
+        "text": "That's a good question. Let me think.",
+        "use": "to win some time"
+      }
+    ],
+    "checklist": [
+      "I spelled my name slowly and clearly, letter by letter.",
+      "I gave full answers of two or three sentences, not one word.",
+      "I gave a reason with \"because\", or an example.",
+      "I used the right time: \"I went\" for yesterday, \"I've lived\" for something that is still true.",
+      "I said the end of past verbs: \"visited\", \"worked\", \"played\".",
+      "When I didn't understand, I asked in English: \"Sorry, could you say that again, please?\""
+    ]
+  },
+  "roleplay": {
+    "plays": [
+      {
+        "id": "play-barbecue",
+        "title": "A barbecue",
+        "with": "a neighbour",
+        "starts": "examiner",
+        "task": "Say yes or no to an invitation, and say why.",
+        "scene": {
+          "id": "play-barbecue-scene",
+          "text": "I'm your neighbour, and we meet outside your building. I'll speak first. Hi! We're having a barbecue in the garden on Sunday. Would you like to come?"
+        },
+        "reply": {
+          "id": "play-barbecue-reply",
+          "text": "Well, we start at two, and people can come and go all afternoon. Is there anything you don't eat?"
+        },
+        "model": [
+          "Oh, thank you, that's very kind. I'd love to come, but I work until three on Sundays. Is it all right if I come a bit later?",
+          "I eat almost everything, but I don't eat fish. Can I bring something? I could make a salad, if you like."
+        ]
+      },
+      {
+        "id": "play-late",
+        "title": "Late for work",
+        "with": "your boss",
+        "starts": "examiner",
+        "task": "Say sorry, and explain what happened.",
+        "scene": {
+          "id": "play-late-scene",
+          "text": "I'm your boss, and you arrive at work half an hour late. I'll speak first. Good morning. We started at nine. What happened?"
+        },
+        "reply": {
+          "id": "play-late-reply",
+          "text": "All right. But we have an important visitor at nine tomorrow. How will you make sure that you're on time?"
+        },
+        "model": [
+          "I'm really sorry that I'm late. My bus didn't come, so I had to walk to the station. I tried to call you, but nobody answered.",
+          "I'll take an earlier bus tomorrow, and I'll be here at half past eight. I can also stay longer this evening, if that helps."
+        ]
+      },
+      {
+        "id": "play-tourist",
+        "title": "Two free hours",
+        "with": "a tourist",
+        "starts": "examiner",
+        "task": "Give advice, and tell somebody the way.",
+        "scene": {
+          "id": "play-tourist-scene",
+          "text": "I'm a tourist, and I stop you in the street in your town. I'll speak first. Excuse me, I've got two free hours here. What should I see?"
+        },
+        "reply": {
+          "id": "play-tourist-reply",
+          "text": "That sounds nice. How do I get there from here?"
+        },
+        "model": [
+          "You should go to the old market. It's only open today, and it's very pretty. After that, you could have a coffee by the river.",
+          "It isn't far. Go straight on, then turn left at the bank. You'll see it on your right after about five minutes."
+        ]
+      },
+      {
+        "id": "play-meal",
+        "title": "The meal in a café",
+        "with": "a waiter",
+        "starts": "examiner",
+        "task": "Say politely what you think of a meal, and ask for something.",
+        "scene": {
+          "id": "play-meal-scene",
+          "text": "I'm a waiter, and you're having lunch in my café. I'll speak first. Hello. Is everything all right with your meal?"
+        },
+        "reply": {
+          "id": "play-meal-reply",
+          "text": "Thank you for telling me. Would you like something else, or shall I bring you the dessert menu?"
+        },
+        "model": [
+          "The salad is very good, thank you. But I'm afraid my soup is cold. Could you make it hot again, please?",
+          "Could I see the dessert menu, please? And I'd also like a glass of water. Then I think that's all."
+        ]
+      },
+      {
+        "id": "play-parcel",
+        "title": "A big parcel",
+        "with": "a neighbour",
+        "starts": "examiner",
+        "task": "Offer help, or say no in a kind way.",
+        "scene": {
+          "id": "play-parcel-scene",
+          "text": "I'm your neighbour, and I knock on your door. I'll speak first. Hello, sorry to trouble you. A big parcel is coming for me tomorrow, but I'll be at work. Can you help?"
+        },
+        "reply": {
+          "id": "play-parcel-reply",
+          "text": "I understand. They're coming between ten and twelve. What time are you usually at home?"
+        },
+        "model": [
+          "Yes, of course, no problem. I don't have to go out tomorrow morning. They can leave it with me, and you can come and get it in the evening.",
+          "I'm usually at home until one o'clock. After that I have to go to the shops. If they come late, I'll ask them to leave it next door."
+        ]
+      },
+      {
+        "id": "play-bag",
+        "title": "Lost on the train",
+        "with": "somebody in the lost property office",
+        "starts": "examiner",
+        "task": "Explain a problem, and describe something.",
+        "scene": {
+          "id": "play-bag-scene",
+          "text": "I work in the lost property office at a station, and you left your bag on a train. I'll speak first. Good afternoon. How can I help you?"
+        },
+        "reply": {
+          "id": "play-bag-reply",
+          "text": "I'm sorry to hear that. What does the bag look like, and what was in it?"
+        },
+        "model": [
+          "Good afternoon. I think I left my bag on the train from Bristol this morning. I got off at ten o'clock, and it was under my seat.",
+          "It's a small blue bag with a long strap. My keys were in it, and a book and my glasses. My name is on the inside."
+        ]
+      },
+      {
+        "id": "play-swap",
+        "title": "A free Saturday",
+        "with": "a colleague",
+        "starts": "examiner",
+        "task": "Agree to do something, or say no and give a reason.",
+        "scene": {
+          "id": "play-swap-scene",
+          "text": "I'm your colleague, and we're at work. I'll speak first. Listen, I'd really like to have Saturday off. Could you possibly work for me?"
+        },
+        "reply": {
+          "id": "play-swap-reply",
+          "text": "OK. If somebody helps me, I'd like to do something for them too. What would be fair, do you think?"
+        },
+        "model": [
+          "This Saturday is a bit difficult, because it's my son's birthday. But I could work in the morning. Would that be enough?",
+          "Maybe you could work for me one evening next week. I have a class on Thursday, and I don't want to miss it."
+        ]
+      },
+      {
+        "id": "play-cinema",
+        "title": "Which film?",
+        "with": "a friend",
+        "starts": "examiner",
+        "task": "Choose something together, and give a reason.",
+        "scene": {
+          "id": "play-cinema-scene",
+          "text": "I'm your friend, and we want to go to the cinema tonight. I'll speak first. There's a funny film at six, and an exciting one at nine. Which one shall we see?"
+        },
+        "reply": {
+          "id": "play-cinema-reply",
+          "text": "Good, let's do that. Shall we eat something before the film, or after it?"
+        },
+        "model": [
+          "I'd rather see the funny one, because I've had a long week. Nine is also too late for me. I have to get up early tomorrow.",
+          "Let's eat after the film, because then we'll have more time. There's a nice pizza place next to the cinema. What do you think?"
+        ]
+      },
+      {
+        "id": "play-centre",
+        "title": "The sports centre",
+        "with": "a receptionist",
+        "starts": "examiner",
+        "task": "Say what you want, and ask for information.",
+        "scene": {
+          "id": "play-centre-scene",
+          "text": "I'm the receptionist at a sports centre, and you're here for the first time. I'll speak first. Hello, and welcome. What would you like to do here?"
+        },
+        "reply": {
+          "id": "play-centre-reply",
+          "text": "That's a good choice. We're open from seven in the morning until ten at night. When do you have time?"
+        },
+        "model": [
+          "Hello. I'd like to start swimming again, because I sit at a desk all day. Do you have lessons for adults, and how much are they?",
+          "I could come on Tuesday or Thursday evening, after seven. Do I have to bring anything? And can I try it once before I pay?"
+        ]
+      },
+      {
+        "id": "play-music",
+        "title": "The music last night",
+        "with": "a neighbour",
+        "starts": "examiner",
+        "task": "Say sorry, and find an answer to a problem.",
+        "scene": {
+          "id": "play-music-scene",
+          "text": "I live in the flat below yours, and I come to your door. I'll speak first. Hi. I'm sorry to say this, but your music was really loud last night."
+        },
+        "reply": {
+          "id": "play-music-reply",
+          "text": "I see. The problem is that I get up at five for work. What can we do about it?"
+        },
+        "model": [
+          "Oh, I'm so sorry. We had some friends here, and I didn't notice how loud it was. I should have told you before.",
+          "I'll turn the music down at ten in future. And please call me if it's still too loud. I'll give you my number."
+        ]
+      },
+      {
+        "id": "play-phone",
+        "title": "A new phone",
+        "with": "a friend",
+        "starts": "examiner",
+        "task": "Explain something, and give advice.",
+        "scene": {
+          "id": "play-phone-scene",
+          "text": "I'm your friend. I'll speak first. Look, I've just bought a new phone, but I don't really know how to use it. What do you use yours for most?"
+        },
+        "reply": {
+          "id": "play-phone-reply",
+          "text": "That's interesting. I'm always worried that I'll lose my photos. What should I do?"
+        },
+        "model": [
+          "I use mine for messages and for maps. I never get lost now! I also use it to learn English on the bus. It's easy when somebody shows you.",
+          "You should save them on your computer once a month. That's what I do. If you like, we can do it together this weekend."
+        ]
+      },
+      {
+        "id": "play-course",
+        "title": "An evening course",
+        "with": "a teacher",
+        "starts": "examiner",
+        "task": "Say what you want to do, and why.",
+        "scene": {
+          "id": "play-course-scene",
+          "text": "I'm a teacher, and you'd like to join my evening course. I'll speak first. Good evening. Why would you like to do this course?"
+        },
+        "reply": {
+          "id": "play-course-reply",
+          "text": "I see. There are two lessons a week, and there's some homework too. Will that be a problem for you?"
+        },
+        "model": [
+          "Good evening. I'd like to do it because I want to speak better at work. I also enjoy learning with other people.",
+          "Two lessons are fine, because I finish work at five. I'm a bit worried about the homework, but I could do it at the weekend."
+        ]
+      },
+      {
+        "id": "play-kettle",
+        "title": "The new kettle",
+        "with": "somebody in a shop",
+        "starts": "you",
+        "task": "Complain politely, and say what you want.",
+        "scene": {
+          "id": "play-kettle-scene",
+          "text": "I work in a shop. Last week you bought a kettle from me, but it doesn't work. You start."
+        },
+        "reply": {
+          "id": "play-kettle-reply",
+          "text": "Oh dear, I'm sorry about that. When did you notice it, and what would you like me to do?"
+        },
+        "model": [
+          "Good morning. I bought this kettle here last week, but it doesn't work. I've tried it three times, and the water stays cold.",
+          "I noticed it on the first day, but I couldn't come before. I'd like a new one, please. If you don't have one, could I have my money back?"
+        ]
+      },
+      {
+        "id": "play-ladder",
+        "title": "Something to borrow",
+        "with": "a neighbour",
+        "starts": "you",
+        "task": "Ask politely if you can borrow something.",
+        "scene": {
+          "id": "play-ladder-scene",
+          "text": "I'm your neighbour. You want to paint your kitchen, but you have no ladder, and you know that I have one. You start."
+        },
+        "reply": {
+          "id": "play-ladder-reply",
+          "text": "Yes, I've got one in the garage. How long will you need it for?"
+        },
+        "model": [
+          "Hello, how are you? I'm going to paint my kitchen this weekend, but I haven't got a ladder. Could I possibly borrow yours?",
+          "Only for two days. I'll bring it back on Sunday evening, and I'll clean it first. When can I come and get it?"
+        ]
+      },
+      {
+        "id": "play-hair",
+        "title": "An appointment",
+        "with": "a receptionist",
+        "starts": "you",
+        "task": "Make an appointment on the phone.",
+        "scene": {
+          "id": "play-hair-scene",
+          "text": "I'm the receptionist at a hairdresser's. You call me because you want an appointment. You start."
+        },
+        "reply": {
+          "id": "play-hair-reply",
+          "text": "Certainly. I'm afraid we have nothing free on Friday. Which other day and time would you like?"
+        },
+        "model": [
+          "Hello, I'd like to make an appointment, please. I need a haircut before the weekend. Do you have any time this week?",
+          "Thursday afternoon would be fine, any time after four. How long will it take? I have to be at the station at six."
+        ]
+      },
+      {
+        "id": "play-dayoff",
+        "title": "A day off",
+        "with": "your boss",
+        "starts": "you",
+        "task": "Ask for something, and explain why you need it.",
+        "scene": {
+          "id": "play-dayoff-scene",
+          "text": "I'm your boss. You'd like to have a day off next week for something important. You start."
+        },
+        "reply": {
+          "id": "play-dayoff-reply",
+          "text": "Next week is very busy. Which day is it, and who could do your work?"
+        },
+        "model": [
+          "Excuse me, do you have a minute? I'd like to have a day off next week, because my parents are arriving from abroad. I haven't seen them for a year.",
+          "It's Wednesday. I've already asked Tom, and he can do my work. I could also start earlier on Thursday, if that helps."
+        ]
+      },
+      {
+        "id": "play-party",
+        "title": "The party you missed",
+        "with": "a friend",
+        "starts": "you",
+        "task": "Say sorry, and suggest something.",
+        "scene": {
+          "id": "play-party-scene",
+          "text": "I'm your friend. Yesterday was my birthday party, but you didn't come. You start."
+        },
+        "reply": {
+          "id": "play-party-reply",
+          "text": "We missed you, and I was a bit worried. What shall we do now?"
+        },
+        "model": [
+          "Hi, I'm so sorry about yesterday. I really wanted to come, but my car stopped on the way. And then my phone was dead too!",
+          "I'd like to take you out for dinner this week. Then I can give you your present. Are you free on Thursday?"
+        ]
+      },
+      {
+        "id": "play-room",
+        "title": "The hotel room",
+        "with": "a receptionist",
+        "starts": "you",
+        "task": "Complain politely, and accept or refuse an offer.",
+        "scene": {
+          "id": "play-room-scene",
+          "text": "I'm the receptionist at a hotel. You've just seen your room, and you're not happy with it. You start."
+        },
+        "reply": {
+          "id": "play-room-reply",
+          "text": "I'm so sorry. We have one other room, but it's on the top floor, and there's no lift. What do you think?"
+        },
+        "model": [
+          "Excuse me, I've just been to my room, and I'm afraid there's a problem. It's right above the kitchen, so it's very noisy. Could I have another one?",
+          "I don't mind the stairs, but my bags are heavy. Could somebody help me with them? Then I'll take the other room, thank you."
+        ]
+      },
+      {
+        "id": "play-seat",
+        "title": "Somebody in your seat",
+        "with": "a passenger",
+        "starts": "you",
+        "task": "Explain a problem politely to somebody you don't know.",
+        "scene": {
+          "id": "play-seat-scene",
+          "text": "We're on a busy train, and we don't know each other. I'm sitting in the seat that you booked. You start."
+        },
+        "reply": {
+          "id": "play-seat-reply",
+          "text": "Really? My ticket says number twenty-two too. What should we do now?"
+        },
+        "model": [
+          "Excuse me, I'm sorry, but I think you're in my seat. I booked number twenty-two, by the window. Could you check your ticket, please?",
+          "That's strange. Maybe one of us is in the wrong part of the train. Let's ask somebody who works here. I can stand for a minute."
+        ]
+      },
+      {
+        "id": "play-moving",
+        "title": "Moving house",
+        "with": "a colleague",
+        "starts": "you",
+        "task": "Ask for help, and give the details.",
+        "scene": {
+          "id": "play-moving-scene",
+          "text": "I'm your colleague, and I have a big car. You're moving to a new flat on Saturday, and you need help. You start."
+        },
+        "reply": {
+          "id": "play-moving-reply",
+          "text": "I might have a few hours. How many things have you got, and is it far?"
+        },
+        "model": [
+          "Hi, can I ask you something? I'm moving to a new flat on Saturday, and I haven't got a car. Would you be able to help me?",
+          "I haven't got much: about ten boxes, a bed and a small table. It's only two miles away. I'll buy you lunch afterwards!"
+        ]
+      },
+      {
+        "id": "play-table",
+        "title": "A family meal",
+        "with": "somebody in a restaurant",
+        "starts": "you",
+        "task": "Book something on the phone.",
+        "scene": {
+          "id": "play-table-scene",
+          "text": "I work in a restaurant. You call me because you want to book a table for a family meal. You start."
+        },
+        "reply": {
+          "id": "play-table-reply",
+          "text": "Of course, I'll write that down. Is it for a special day, and is there anything else we should know?"
+        },
+        "model": [
+          "Good evening. I'd like to book a table for Saturday evening, please. There will be eight of us, and we'd like to come at seven.",
+          "Yes, it's my father's birthday. Could we have a quiet table? And one of us doesn't eat meat, so I hope there's something for her."
+        ]
+      },
+      {
+        "id": "play-advice",
+        "title": "Better English",
+        "with": "a friend",
+        "starts": "you",
+        "task": "Ask for advice, and say what you think of it.",
+        "scene": {
+          "id": "play-advice-scene",
+          "text": "I'm your friend, and I speak very good English. You want some advice about how to speak it better. You start."
+        },
+        "reply": {
+          "id": "play-advice-reply",
+          "text": "Good question. I think it helps to speak a little every day. When could you do that?"
+        },
+        "model": [
+          "You speak English so well! I understand quite a lot, but I'm shy when I have to speak. What did you do to get better?",
+          "That's a good idea. I could speak English with my colleague at lunch. But I'm afraid of making mistakes. Is that normal?"
+        ]
+      },
+      {
+        "id": "play-weekend",
+        "title": "A weekend away",
+        "with": "a friend",
+        "starts": "you",
+        "task": "Invite somebody, and make a plan.",
+        "scene": {
+          "id": "play-weekend-scene",
+          "text": "I'm your friend. You'd like to go away for a weekend, and you want to invite me. You start."
+        },
+        "reply": {
+          "id": "play-weekend-reply",
+          "text": "That sounds like fun. How will we get there, and where can we stay?"
+        },
+        "model": [
+          "Hi! Are you free on the first weekend in May? I'm going to the seaside with my sister, and we'd love you to come with us.",
+          "We can take the train, because it only takes two hours. My aunt has a small flat there, so we don't need a hotel. What do you think?"
+        ]
+      },
+      {
+        "id": "play-delivery",
+        "title": "The table that never came",
+        "with": "somebody in a furniture company",
+        "starts": "you",
+        "task": "Complain on the phone, and explain the way.",
+        "scene": {
+          "id": "play-delivery-scene",
+          "text": "I work for a furniture company. We promised to bring your new table last Tuesday, but we didn't. You call me. You start."
+        },
+        "reply": {
+          "id": "play-delivery-reply",
+          "text": "I'm very sorry. The driver says that he couldn't find your house. How can he find it next time?"
+        },
+        "model": [
+          "Hello, I'm calling about a table that I ordered. You promised to bring it last Tuesday. I stayed at home all day, but nobody came.",
+          "It's easy to find. It's the white house opposite the school, with a red door. Please ask him to call me when he's near. Could he come on Friday?"
+        ]
+      }
+    ],
+    "second": {
+      "id": "play-second",
+      "text": "Good, thank you. Here's the second situation."
+    },
+    "phrases": [
+      {
+        "text": "Excuse me, could you help me, please?",
+        "use": "to start with somebody you don't know"
+      },
+      {
+        "text": "Could I possibly borrow...?",
+        "use": "to ask for something politely"
+      },
+      {
+        "text": "I'm afraid there's a problem with...",
+        "use": "to complain politely"
+      },
+      {
+        "text": "I'm really sorry that I'm late.",
+        "use": "to say sorry"
+      },
+      {
+        "text": "That's very kind of you, but...",
+        "use": "to say no in a friendly way"
+      },
+      {
+        "text": "I'd love to, but I have to...",
+        "use": "to say no and give a reason"
+      },
+      {
+        "text": "Would you like to come with us?",
+        "use": "to invite somebody"
+      },
+      {
+        "text": "Would Thursday be all right?",
+        "use": "to suggest a time"
+      },
+      {
+        "text": "Don't worry, it doesn't matter.",
+        "use": "to answer when somebody says sorry"
+      },
+      {
+        "text": "How about meeting on Friday?",
+        "use": "to suggest something"
+      }
+    ],
+    "checklist": [
+      "I spoke to the person in the situation, not to an examiner.",
+      "I was polite: \"Could you...?\", \"I'm sorry, but...\", \"I'm afraid...\".",
+      "I did what the situation asked for, such as saying sorry, asking or inviting.",
+      "I gave a reason or a detail, not only \"yes\" or \"no\".",
+      "I answered the second question too, and kept the talk going.",
+      "When I had to start, I began by myself, with \"Hello\" or \"Excuse me\"."
+    ]
+  },
+  "decide": {
+    "tasks": [
+      {
+        "id": "plan-present",
+        "title": "A present for a colleague",
+        "prompt": {
+          "id": "plan-present-prompt",
+          "text": "Our colleague Priya is leaving after ten years, and we want to give her a present. We can choose only one of these six things. Let's decide together. What do you think about the first idea, the plant?"
+        },
+        "options": [
+          {
+            "name": "A plant",
+            "picture": "plant",
+            "line": {
+              "id": "plan-present-1",
+              "text": "A plant is a nice idea, but she's moving, and it's not easy to carry. Do you think she'd have a place for it?"
+            }
+          },
+          {
+            "name": "A book about the town",
+            "picture": "book",
+            "line": {
+              "id": "plan-present-2",
+              "text": "I like the book, because she'll remember us when she reads it. But she may have it already. How could we find out?"
+            }
+          },
+          {
+            "name": "A cup with our names",
+            "picture": "cup",
+            "line": {
+              "id": "plan-present-3",
+              "text": "The cup is funny, and she'd use it every day. But is it enough after ten years? What do you think?"
+            }
+          },
+          {
+            "name": "A photo of all of us",
+            "picture": "photo",
+            "line": {
+              "id": "plan-present-4",
+              "text": "I like the photo very much. Everybody could write something on the back. Where should we take it?"
+            }
+          },
+          {
+            "name": "A meal in a restaurant",
+            "picture": "plate",
+            "line": {
+              "id": "plan-present-5",
+              "text": "A meal would be fun, but some people have small children at home. Which evening would be best?"
+            }
+          },
+          {
+            "name": "A bag for her new job",
+            "picture": "bag",
+            "line": {
+              "id": "plan-present-6",
+              "text": "A bag is useful, but it's difficult to know what she likes. Would you choose a bag for somebody else?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think the plant is pretty, but it isn't very special. What do you think about the photo?"
+          },
+          {
+            "who": "examiner",
+            "text": "I like the photo very much. Everybody could write something on the back. Where should we take it?"
+          },
+          {
+            "who": "you",
+            "text": "We could take it in front of the building, because she's worked there for ten years. I'd like to add the cup too, but we can only choose one thing."
+          },
+          {
+            "who": "examiner",
+            "text": "The cup is funny, and she'd use it every day. But is it enough after ten years? What do you think?"
+          },
+          {
+            "who": "you",
+            "text": "You're right, it isn't enough. The photo is better, because it's from all of us. Shall we choose that?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-visit",
+        "title": "A day out with visitors",
+        "prompt": {
+          "id": "plan-visit-prompt",
+          "text": "Some friends from abroad are staying with us, and we have one day to show them something. Let's look at these six ideas and choose one together. What do you think about the castle?"
+        },
+        "options": [
+          {
+            "name": "A castle",
+            "picture": "castle",
+            "line": {
+              "id": "plan-visit-1",
+              "text": "The castle is beautiful, but there's a lot of walking and there are many stairs. Would everybody enjoy that?"
+            }
+          },
+          {
+            "name": "The beach",
+            "picture": "beach",
+            "line": {
+              "id": "plan-visit-2",
+              "text": "I love the beach, but the weather isn't always good. What could we do there if it rains?"
+            }
+          },
+          {
+            "name": "A museum",
+            "picture": "museum",
+            "line": {
+              "id": "plan-visit-3",
+              "text": "The museum is free, and it's warm and dry. But is it too quiet for a day with friends?"
+            }
+          },
+          {
+            "name": "A boat trip",
+            "picture": "boat",
+            "line": {
+              "id": "plan-visit-4",
+              "text": "A boat trip is exciting, and you see a lot. But some people feel sick on a boat. Should we ask our friends first?"
+            }
+          },
+          {
+            "name": "A street market",
+            "picture": "stall",
+            "line": {
+              "id": "plan-visit-5",
+              "text": "They'd like the market, because they can try the food. But it's only open in the morning. What would we do after that?"
+            }
+          },
+          {
+            "name": "A cycle ride",
+            "picture": "bike",
+            "line": {
+              "id": "plan-visit-6",
+              "text": "A cycle ride is healthy, and it isn't expensive. But where would we get enough bikes?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "The castle is interesting, but it's far away. I'd rather go to the market, because visitors like to try new food. Do you agree?"
+          },
+          {
+            "who": "examiner",
+            "text": "They'd like the market, because they can try the food. But it's only open in the morning. What would we do after that?"
+          },
+          {
+            "who": "you",
+            "text": "After the market, we could go on a boat trip. It leaves from the same place, I think. How long does it take?"
+          },
+          {
+            "who": "examiner",
+            "text": "A boat trip is exciting, and you see a lot. But some people feel sick on a boat. Should we ask our friends first?"
+          },
+          {
+            "who": "you",
+            "text": "Good point. If they don't like boats, we can walk by the river. So shall we choose the market?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-party",
+        "title": "The end of the course",
+        "prompt": {
+          "id": "plan-party-prompt",
+          "text": "Our English course finishes next week, and the class wants to celebrate. Here are six ideas, and we have to choose one. What do you think about a picnic?"
+        },
+        "options": [
+          {
+            "name": "A picnic in the park",
+            "picture": "picnic",
+            "line": {
+              "id": "plan-party-1",
+              "text": "A picnic is easy, and everybody can bring something. But what will we do if it's cold?"
+            }
+          },
+          {
+            "name": "A dinner where everybody cooks",
+            "picture": "plate",
+            "line": {
+              "id": "plan-party-2",
+              "text": "I'd love to try food from so many countries. But where could we cook for twenty people?"
+            }
+          },
+          {
+            "name": "An evening of bowling",
+            "picture": "bowling",
+            "line": {
+              "id": "plan-party-3",
+              "text": "Bowling is fun, and you can talk while you play. But it's quite expensive. How much would people pay?"
+            }
+          },
+          {
+            "name": "Singing together",
+            "picture": "music",
+            "line": {
+              "id": "plan-party-4",
+              "text": "Singing sounds fun, but some people are shy. Would you sing in front of the class?"
+            }
+          },
+          {
+            "name": "A film in English",
+            "picture": "film",
+            "line": {
+              "id": "plan-party-5",
+              "text": "A film would be good practice. The problem is that we can't talk during a film. Do you think that matters?"
+            }
+          },
+          {
+            "name": "A walk in the country",
+            "picture": "sign",
+            "line": {
+              "id": "plan-party-6",
+              "text": "A walk is free, and we'd get some fresh air. But how would we get there without a car?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I like the picnic, because it's cheap and everybody can come. But the weather might be bad. What about the dinner?"
+          },
+          {
+            "who": "examiner",
+            "text": "I'd love to try food from so many countries. But where could we cook for twenty people?"
+          },
+          {
+            "who": "you",
+            "text": "We could ask the school. They've got a big kitchen on the ground floor. Everybody could cook one thing at home and bring it."
+          },
+          {
+            "who": "examiner",
+            "text": "That's interesting. Why do you think that would be the best one for us?"
+          },
+          {
+            "who": "you",
+            "text": "Because food is a good way to start a conversation, and nobody has to be good at it. Shall we do that?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-rain",
+        "title": "Children on a rainy day",
+        "prompt": {
+          "id": "plan-rain-prompt",
+          "text": "We're looking after our neighbour's children on Saturday. They're six and nine, and it's going to rain all day. Let's choose one thing to do with them. What do you think about baking a cake?"
+        },
+        "options": [
+          {
+            "name": "Baking a cake",
+            "picture": "cake",
+            "line": {
+              "id": "plan-rain-1",
+              "text": "All children like cake. But the little one is only six, and the oven is hot. Who would help her?"
+            }
+          },
+          {
+            "name": "Painting pictures",
+            "picture": "paint",
+            "line": {
+              "id": "plan-rain-2",
+              "text": "Painting is quiet, and we have everything at home. But I've just cleaned the kitchen! What about the mess?"
+            }
+          },
+          {
+            "name": "A trip to the cinema",
+            "picture": "film",
+            "line": {
+              "id": "plan-rain-3",
+              "text": "They'd love the cinema. But can we find a film that's right for both of them?"
+            }
+          },
+          {
+            "name": "Board games",
+            "picture": "dice",
+            "line": {
+              "id": "plan-rain-4",
+              "text": "Games are good if everybody plays nicely. But the older one always wins. How can we make it fair?"
+            }
+          },
+          {
+            "name": "The swimming pool",
+            "picture": "swim",
+            "line": {
+              "id": "plan-rain-5",
+              "text": "The pool is a good place when they have too much energy. Can you swim well enough to look after them?"
+            }
+          },
+          {
+            "name": "The library",
+            "picture": "book",
+            "line": {
+              "id": "plan-rain-6",
+              "text": "The library is free, and there's a story hour at eleven. But what would we do in the afternoon?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I like baking, because children learn something, and then they can eat it. But maybe it's too short for a whole day. What do you think of the pool?"
+          },
+          {
+            "who": "examiner",
+            "text": "The pool is a good place when they have too much energy. Can you swim well enough to look after them?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I can swim quite well, but two children are a lot of work. I'd rather stay at home and play games."
+          },
+          {
+            "who": "examiner",
+            "text": "Games are good if everybody plays nicely. But the older one always wins. How can we make it fair?"
+          },
+          {
+            "who": "you",
+            "text": "We could play in two teams, one adult and one child. So let's play games first, and bake a cake after that."
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-land",
+        "title": "The empty garden",
+        "prompt": {
+          "id": "plan-land-prompt",
+          "text": "There's a small piece of land in our street, and nobody uses it. The neighbours can do something with it. Let's choose the best idea together. What do you think about growing vegetables?"
+        },
+        "options": [
+          {
+            "name": "Vegetables",
+            "picture": "carrot",
+            "line": {
+              "id": "plan-land-1",
+              "text": "Fresh vegetables would be lovely, but somebody has to water them every day. Who would do that in the holidays?"
+            }
+          },
+          {
+            "name": "A bench to sit on",
+            "picture": "bench",
+            "line": {
+              "id": "plan-land-2",
+              "text": "Older people would like a bench, because they can rest there. But would people sit there late and be noisy?"
+            }
+          },
+          {
+            "name": "A place for children to play",
+            "picture": "swing",
+            "line": {
+              "id": "plan-land-3",
+              "text": "There are a lot of children in our street, so they'd be happy. But is it safe so near the road?"
+            }
+          },
+          {
+            "name": "Flowers for the bees",
+            "picture": "flower",
+            "line": {
+              "id": "plan-land-4",
+              "text": "Flowers are pretty, and they're good for bees. But people can't really use them. Is that a problem for you?"
+            }
+          },
+          {
+            "name": "Fruit trees",
+            "picture": "tree",
+            "line": {
+              "id": "plan-land-5",
+              "text": "I like the trees, but we'd wait years for the first apples. Do you think people would wait so long?"
+            }
+          },
+          {
+            "name": "A place for bikes",
+            "picture": "rack",
+            "line": {
+              "id": "plan-land-6",
+              "text": "Many people keep their bikes in the hall, so this would help. But it isn't very pretty, is it?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Vegetables are a good idea, because neighbours would work together. But it's a lot of work. I think flowers are easier. Do you like flowers?"
+          },
+          {
+            "who": "examiner",
+            "text": "Flowers are pretty, and they're good for bees. But people can't really use them. Is that a problem for you?"
+          },
+          {
+            "who": "you",
+            "text": "A little, yes. I'd like people to use the place. We could put a bench between the flowers."
+          },
+          {
+            "who": "examiner",
+            "text": "Older people would like a bench, because they can rest there. But would people sit there late and be noisy?"
+          },
+          {
+            "who": "you",
+            "text": "I don't think so, because it's a quiet street. If there's a problem, we can talk about it. Shall we choose the bench?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-sport",
+        "title": "Sport after work",
+        "prompt": {
+          "id": "plan-sport-prompt",
+          "text": "Some of us at work want to do sport together, one evening a week. We have to agree on one sport. Let's look at the pictures. What do you think about running?"
+        },
+        "options": [
+          {
+            "name": "Running",
+            "picture": "shoe",
+            "line": {
+              "id": "plan-sport-1",
+              "text": "Running costs nothing, and you can start today. But some of us are much faster. How could we stay together?"
+            }
+          },
+          {
+            "name": "Swimming",
+            "picture": "swim",
+            "line": {
+              "id": "plan-sport-2",
+              "text": "Swimming is good for everybody, but you can't talk while you swim. Is that important to you?"
+            }
+          },
+          {
+            "name": "Football",
+            "picture": "ball",
+            "line": {
+              "id": "plan-sport-3",
+              "text": "Football is a real team game. But we need at least ten people. Do you think enough people would come?"
+            }
+          },
+          {
+            "name": "Dancing",
+            "picture": "dance",
+            "line": {
+              "id": "plan-sport-4",
+              "text": "Dancing makes people happy, and there's a class near the office. But would everybody be brave enough?"
+            }
+          },
+          {
+            "name": "Cycling",
+            "picture": "bike",
+            "line": {
+              "id": "plan-sport-5",
+              "text": "Cycling is great in summer. But in winter it's dark after work. What would we do then?"
+            }
+          },
+          {
+            "name": "Going to a gym",
+            "picture": "weights",
+            "line": {
+              "id": "plan-sport-6",
+              "text": "A gym is warm, and it's open all year. But it costs about thirty pounds a month. Isn't that too much?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I don't like running very much, because I get tired quickly. I'd prefer swimming. What about you?"
+          },
+          {
+            "who": "examiner",
+            "text": "Swimming is good for everybody, but you can't talk while you swim. Is that important to you?"
+          },
+          {
+            "who": "you",
+            "text": "It isn't very important, because we could have a drink together afterwards. But not everybody can swim. So maybe dancing is better."
+          },
+          {
+            "who": "examiner",
+            "text": "Dancing makes people happy, and there's a class near the office. But would everybody be brave enough?"
+          },
+          {
+            "who": "you",
+            "text": "At first people may be shy, but nobody will laugh if we're all beginners. We could try it once. Do you agree?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-flat",
+        "title": "Something for the flat",
+        "prompt": {
+          "id": "plan-flat-prompt",
+          "text": "You and I have just moved into a flat, and it's almost empty. We've got two hundred pounds, and we can buy one thing now. Look at the pictures. What do you think about the sofa?"
+        },
+        "options": [
+          {
+            "name": "A sofa",
+            "picture": "sofa",
+            "line": {
+              "id": "plan-flat-1",
+              "text": "I'd love a sofa after a long day at work. But will it go up our stairs?"
+            }
+          },
+          {
+            "name": "A table and chairs",
+            "picture": "table",
+            "line": {
+              "id": "plan-flat-2",
+              "text": "With a table, we could eat and work. At the moment I eat on the floor! How many chairs do we need?"
+            }
+          },
+          {
+            "name": "A washing machine",
+            "picture": "washer",
+            "line": {
+              "id": "plan-flat-3",
+              "text": "The washing machine would save a lot of time. But there's a cheap place to wash clothes in our street. Do we really need one?"
+            }
+          },
+          {
+            "name": "A television",
+            "picture": "tv",
+            "line": {
+              "id": "plan-flat-4",
+              "text": "A television is nice, but we both have a computer. How often do you watch television?"
+            }
+          },
+          {
+            "name": "A microwave",
+            "picture": "microwave",
+            "line": {
+              "id": "plan-flat-5",
+              "text": "A microwave is quick, and it's the cheapest thing here. But do we need it if we have a cooker?"
+            }
+          },
+          {
+            "name": "Two lamps",
+            "picture": "lamp",
+            "line": {
+              "id": "plan-flat-6",
+              "text": "It's really dark in the evening, so lamps are a good idea. But can't we wait until winter?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "The sofa is comfortable, but I think a table is more important. We can't eat on the floor every day! What do you think?"
+          },
+          {
+            "who": "examiner",
+            "text": "With a table, we could eat and work. At the moment I eat on the floor! How many chairs do we need?"
+          },
+          {
+            "who": "you",
+            "text": "Four, because we'll have visitors. But we also need clean clothes. How much time do you need when you wash them in the street?"
+          },
+          {
+            "who": "examiner",
+            "text": "The washing machine would save a lot of time. But there's a cheap place to wash clothes in our street. Do we really need one?"
+          },
+          {
+            "who": "you",
+            "text": "No, you're right. We can wait for that. So let's buy the table first, and the sofa next month."
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-camping",
+        "title": "One more thing in the car",
+        "prompt": {
+          "id": "plan-camping-prompt",
+          "text": "We're going camping in Wales for a weekend, and the car is almost full. There's room for one more thing. Let's choose it together. What do you think about the big umbrella?"
+        },
+        "options": [
+          {
+            "name": "A big umbrella",
+            "picture": "umbrella",
+            "line": {
+              "id": "plan-camping-1",
+              "text": "It often rains in Wales, so an umbrella is useful. But we've already got good coats. Do we need both?"
+            }
+          },
+          {
+            "name": "A strong torch",
+            "picture": "torch",
+            "line": {
+              "id": "plan-camping-2",
+              "text": "It's very dark at night in the country, so I'd like a torch. But couldn't we use our phones?"
+            }
+          },
+          {
+            "name": "A map",
+            "picture": "map",
+            "line": {
+              "id": "plan-camping-3",
+              "text": "A map is good if the phones don't work there. But can you read a map well?"
+            }
+          },
+          {
+            "name": "A football",
+            "picture": "ball",
+            "line": {
+              "id": "plan-camping-4",
+              "text": "We could play football with the other campers. But what if it's wet the whole time?"
+            }
+          },
+          {
+            "name": "A guitar",
+            "picture": "guitar",
+            "line": {
+              "id": "plan-camping-5",
+              "text": "Music in the evening is lovely. But I can't play the guitar. Can you?"
+            }
+          },
+          {
+            "name": "A good camera",
+            "picture": "camera",
+            "line": {
+              "id": "plan-camping-6",
+              "text": "The mountains are beautiful, so I'd like to take good photos. But isn't a phone enough?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I don't think we need the umbrella, because we've got coats. I'd rather take the torch. Is that OK for you?"
+          },
+          {
+            "who": "examiner",
+            "text": "It's very dark at night in the country, so I'd like a torch. But couldn't we use our phones?"
+          },
+          {
+            "who": "you",
+            "text": "We could, but then the phones will be dead in the morning. And we need them if something happens. What do you think of the map?"
+          },
+          {
+            "who": "examiner",
+            "text": "A map is good if the phones don't work there. But can you read a map well?"
+          },
+          {
+            "who": "you",
+            "text": "Not very well, to be honest. So the torch is more useful for us. Shall we take that?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-money",
+        "title": "Money for the library",
+        "prompt": {
+          "id": "plan-money-prompt",
+          "text": "Our library needs money for new children's books, and we want to help. We can organise one event. Let's look at the ideas and choose one. What do you think about selling cakes?"
+        },
+        "options": [
+          {
+            "name": "Selling cakes",
+            "picture": "cake",
+            "line": {
+              "id": "plan-money-1",
+              "text": "Everybody likes cakes, and they're cheap to make. But how much money would we really get?"
+            }
+          },
+          {
+            "name": "A concert",
+            "picture": "music",
+            "line": {
+              "id": "plan-money-2",
+              "text": "A concert brings a lot of people together. But we need musicians, and they must play for free. Do you know any?"
+            }
+          },
+          {
+            "name": "A quiz evening",
+            "picture": "quiz",
+            "line": {
+              "id": "plan-money-3",
+              "text": "A quiz is right for a library! But somebody has to write all the questions. Would you do that?"
+            }
+          },
+          {
+            "name": "A fun run",
+            "picture": "shoe",
+            "line": {
+              "id": "plan-money-4",
+              "text": "People pay to run, so we'd get some money before the day. But is it too much work for us?"
+            }
+          },
+          {
+            "name": "Washing cars",
+            "picture": "car",
+            "line": {
+              "id": "plan-money-5",
+              "text": "Washing cars is easy, and we only need water. But who will come if it rains?"
+            }
+          },
+          {
+            "name": "Selling old clothes",
+            "picture": "shirt",
+            "line": {
+              "id": "plan-money-6",
+              "text": "Many people have clothes that they don't wear. But where can we keep everything before the day?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Selling cakes is easy, but I don't think we'd get enough money. I like the quiz evening better, because people pay to come in. What about you?"
+          },
+          {
+            "who": "examiner",
+            "text": "A quiz is right for a library! But somebody has to write all the questions. Would you do that?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I'd enjoy that, but I'd need some help. We could also sell cakes at the quiz. Is that possible?"
+          },
+          {
+            "who": "examiner",
+            "text": "Everybody likes cakes, and they're cheap to make. But how much money would we really get?"
+          },
+          {
+            "who": "you",
+            "text": "Maybe fifty pounds, and it all helps. So we'll have a quiz with cakes. Do you agree?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-neighbour",
+        "title": "A new neighbour",
+        "prompt": {
+          "id": "plan-neighbour-prompt",
+          "text": "An older man has just moved into our street, and he doesn't know anybody. We'd like to do something nice for him. Let's choose the best idea. What do you think about a cake?"
+        },
+        "options": [
+          {
+            "name": "A cake",
+            "picture": "cake",
+            "line": {
+              "id": "plan-neighbour-1",
+              "text": "A cake is friendly, and it's a good way to say hello. But what if he can't eat sugar?"
+            }
+          },
+          {
+            "name": "Flowers",
+            "picture": "flower",
+            "line": {
+              "id": "plan-neighbour-2",
+              "text": "Flowers make a new home look nicer. But what if he doesn't like them?"
+            }
+          },
+          {
+            "name": "Dinner at our place",
+            "picture": "plate",
+            "line": {
+              "id": "plan-neighbour-3",
+              "text": "If he comes for dinner, we can really get to know him. But he hasn't met us yet. Isn't it too early?"
+            }
+          },
+          {
+            "name": "A walk around the area",
+            "picture": "sign",
+            "line": {
+              "id": "plan-neighbour-4",
+              "text": "We could show him the shops and the park. But can he walk that far, do you think?"
+            }
+          },
+          {
+            "name": "Help with his boxes",
+            "picture": "box",
+            "line": {
+              "id": "plan-neighbour-5",
+              "text": "He must have a lot of boxes, so help would be useful. But some people don't like others to touch their things. How could we ask him?"
+            }
+          },
+          {
+            "name": "A card with our numbers",
+            "picture": "card",
+            "line": {
+              "id": "plan-neighbour-6",
+              "text": "With a card, he can call us when he needs something. But is a card enough on its own?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "A cake is nice, but we don't know what he eats. I think help with his boxes would be better. Do you agree?"
+          },
+          {
+            "who": "examiner",
+            "text": "He must have a lot of boxes, so help would be useful. But some people don't like others to touch their things. How could we ask him?"
+          },
+          {
+            "who": "you",
+            "text": "We could just knock and say hello. Then he can say yes or no. We could also give him a card."
+          },
+          {
+            "who": "examiner",
+            "text": "With a card, he can call us when he needs something. But is a card enough on its own?"
+          },
+          {
+            "who": "you",
+            "text": "Not on its own, no. But we can do both: help him first, and leave the card. What do you think?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-evening",
+        "title": "A course for two",
+        "prompt": {
+          "id": "plan-evening-prompt",
+          "text": "You and I want to do an evening course together this winter. There are six courses, and we want to choose the same one. Let's talk about them. What do you think about cooking?"
+        },
+        "options": [
+          {
+            "name": "Cooking",
+            "picture": "pan",
+            "line": {
+              "id": "plan-evening-1",
+              "text": "I'd like to cook better, and we'd eat well every week. But don't you cook every day already?"
+            }
+          },
+          {
+            "name": "Painting",
+            "picture": "paint",
+            "line": {
+              "id": "plan-evening-2",
+              "text": "Painting is relaxing after work. But I can't even paint a cat! Would that matter?"
+            }
+          },
+          {
+            "name": "Taking photos",
+            "picture": "camera",
+            "line": {
+              "id": "plan-evening-3",
+              "text": "I'd love to take better photos. But do we need an expensive camera for that?"
+            }
+          },
+          {
+            "name": "The guitar",
+            "picture": "guitar",
+            "line": {
+              "id": "plan-evening-4",
+              "text": "I've always wanted to play the guitar. But you have to practise every day. Would you have time for that?"
+            }
+          },
+          {
+            "name": "Dancing",
+            "picture": "dance",
+            "line": {
+              "id": "plan-evening-5",
+              "text": "Dancing is good for us, because we sit all day. Have you ever danced before?"
+            }
+          },
+          {
+            "name": "Computers",
+            "picture": "computer",
+            "line": {
+              "id": "plan-evening-6",
+              "text": "A computer course could help us at work. But don't we see enough computers during the day?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I already cook every day, so I'd like to do something different. What about taking photos? I take a lot of pictures with my phone."
+          },
+          {
+            "who": "examiner",
+            "text": "I'd love to take better photos. But do we need an expensive camera for that?"
+          },
+          {
+            "who": "you",
+            "text": "I don't think so. We can start with our phones. But dancing would be healthier. What do you think?"
+          },
+          {
+            "who": "examiner",
+            "text": "Dancing is good for us, because we sit all day. Have you ever danced before?"
+          },
+          {
+            "who": "you",
+            "text": "No, never, so I'd be terrible! But we'd laugh a lot. Shall we try dancing?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      },
+      {
+        "id": "plan-shop",
+        "title": "The empty shop",
+        "prompt": {
+          "id": "plan-shop-prompt",
+          "text": "There's an empty shop in the middle of our town, and people can say what they want there. Let's choose one idea and send it in together. What do you think about a café?"
+        },
+        "options": [
+          {
+            "name": "A café",
+            "picture": "cup",
+            "line": {
+              "id": "plan-shop-1",
+              "text": "I'd like a café, but we already have three in the town. Do we need another one?"
+            }
+          },
+          {
+            "name": "A place to repair bikes",
+            "picture": "bike",
+            "line": {
+              "id": "plan-shop-2",
+              "text": "Many people cycle here, so a repair shop makes sense. But would it be busy in winter?"
+            }
+          },
+          {
+            "name": "A bookshop",
+            "picture": "book",
+            "line": {
+              "id": "plan-shop-3",
+              "text": "I love bookshops, but a lot of people buy their books on the internet now. Would enough people come?"
+            }
+          },
+          {
+            "name": "A gym",
+            "picture": "weights",
+            "line": {
+              "id": "plan-shop-4",
+              "text": "A gym would be good for young people. But the shop is quite small, isn't it?"
+            }
+          },
+          {
+            "name": "Children's clothes",
+            "picture": "shirt",
+            "line": {
+              "id": "plan-shop-5",
+              "text": "Parents have to go to the next town for children's clothes. Do you know many families here?"
+            }
+          },
+          {
+            "name": "A room for art",
+            "picture": "picture",
+            "line": {
+              "id": "plan-shop-6",
+              "text": "A room with local pictures would be interesting. But who would pay for it?"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I don't think we need another café. I'd prefer a bookshop, because people can meet there and look around. What do you think?"
+          },
+          {
+            "who": "examiner",
+            "text": "I love bookshops, but a lot of people buy their books on the internet now. Would enough people come?"
+          },
+          {
+            "who": "you",
+            "text": "Maybe not only for books. But they could also sell coffee and have a story hour for children."
+          },
+          {
+            "who": "examiner",
+            "text": "I see. And which idea would you not choose, and why?"
+          },
+          {
+            "who": "you",
+            "text": "I'd say the gym, because it needs a lot of space. So can we agree on a bookshop with coffee?"
+          },
+          {
+            "who": "examiner",
+            "text": "Great, then we agree. Thank you, that was a good discussion."
+          }
+        ]
+      }
+    ],
+    "other": [
+      {
+        "id": "decide-why",
+        "text": "That's interesting. Why do you think that would be the best one for us?"
+      },
+      {
+        "id": "decide-worst",
+        "text": "I see. And which idea would you not choose, and why?"
+      },
+      {
+        "id": "decide-both",
+        "text": "Maybe. If you had to choose between two of them, which two would they be?"
+      }
+    ],
+    "agreed": {
+      "id": "decide-agreed",
+      "text": "Great, then we agree. Thank you, that was a good discussion."
+    },
+    "sooner": {
+      "id": "decide-sooner",
+      "text": "That could be the one. But before we decide, is there another idea that you like?"
+    },
+    "phrases": [
+      {
+        "text": "What do you think about...?",
+        "use": "to ask for an opinion"
+      },
+      {
+        "text": "I like this one, because...",
+        "use": "to say why you like something"
+      },
+      {
+        "text": "I see what you mean, but...",
+        "use": "to disagree politely"
+      },
+      {
+        "text": "You're right. I didn't think of that.",
+        "use": "to agree"
+      },
+      {
+        "text": "That's a good idea, but it might be too expensive.",
+        "use": "to say what the problem is"
+      },
+      {
+        "text": "It would be better to...",
+        "use": "to suggest something else"
+      },
+      {
+        "text": "Let's look at the next one.",
+        "use": "to go on"
+      },
+      {
+        "text": "I'm not sure about this one.",
+        "use": "when you don't really like it"
+      },
+      {
+        "text": "What if it rains?",
+        "use": "to talk about a problem that may come"
+      },
+      {
+        "text": "So shall we choose the...?",
+        "use": "to agree at the end"
+      }
+    ],
+    "checklist": [
+      "I talked about two or more of the ideas, not only one.",
+      "I asked the examiner questions: \"What do you think?\", \"Do you agree?\"",
+      "I gave reasons for what I liked and what I didn't like.",
+      "I answered what the examiner said, before I went on to the next idea.",
+      "I said politely when I didn't agree: \"I see what you mean, but...\"",
+      "I tried to agree at the end: \"So shall we choose...?\""
+    ]
+  },
+  "listening": {
+    "read": {
+      "id": "hear-read",
+      "text": "You have ten seconds to read the three questions."
+    },
+    "first": {
+      "id": "hear-first",
+      "text": "Now listen. You can make notes."
+    },
+    "again": {
+      "id": "hear-again",
+      "text": "Now listen again."
+    },
+    "questions": {
+      "id": "hear-questions",
+      "text": "Now please answer the questions."
+    },
+    "texts": [
+      {
+        "id": "hear-stall",
+        "title": "A stall at the market",
+        "intro": {
+          "id": "hear-stall-intro",
+          "text": "You're going to hear Rosa. She's talking about her work at a street market."
+        },
+        "text": {
+          "id": "hear-stall-text",
+          "text": "I sell bread at a market in Leeds. I used to work in an office, but I baked at home every weekend, and my friends always asked for more. So four years ago, I took a small stall for one day, just to try it. By eleven o'clock I had no bread left! Now I'm there every Wednesday and Saturday. I get up at three in the morning, and that's the hard part. My brother helps me, because he has a van and I can't drive. What people like best is my bread with nuts. I thought it would be the white bread, but I was wrong. In winter my hands get very cold, and some days there are few customers. But I know most of them by name now. One woman comes only to talk, and that's fine with me. Next spring I'm going to open a little shop, right opposite the market."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-stall-1",
+              "text": "On which days does Rosa work at the market?"
+            },
+            "answer": "On Wednesday and Saturday.",
+            "quote": "Now I'm there every Wednesday and Saturday."
+          },
+          {
+            "ask": {
+              "id": "hear-stall-2",
+              "text": "Why does her brother help her?"
+            },
+            "answer": "He has a van, and she can't drive.",
+            "quote": "My brother helps me, because he has a van and I can't drive."
+          },
+          {
+            "ask": {
+              "id": "hear-stall-3",
+              "text": "What is Rosa going to do next spring?"
+            },
+            "answer": "Open a little shop, opposite the market.",
+            "quote": "Next spring I'm going to open a little shop, right opposite the market."
+          }
+        ]
+      },
+      {
+        "id": "hear-walkers",
+        "title": "A walking group",
+        "intro": {
+          "id": "hear-walkers-intro",
+          "text": "You're going to hear Martin. He's talking about a walking group."
+        },
+        "text": {
+          "id": "hear-walkers-text",
+          "text": "When I stopped working, I had a lot of free time, and I didn't know what to do with it. Then I saw a small notice in the library about a walking group. I thought they would all be very fast, so I almost didn't go. But they were really friendly, and we stopped for tea after an hour. We meet every Thursday at ten in front of the station. There are about fifteen of us, and the oldest is eighty-two. She's quicker than I am! We walk about six miles, whatever the weather is like. Last month we got lost in the fog, because I was reading the map. Everybody laughed about it, but they haven't given me the map again. I sleep much better now, and I've made some good friends. In June we're all going to the Lake District for five days. I've already bought new boots."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-walkers-1",
+              "text": "Where did Martin find out about the group?"
+            },
+            "answer": "In the library. He saw a notice there.",
+            "quote": "Then I saw a small notice in the library about a walking group."
+          },
+          {
+            "ask": {
+              "id": "hear-walkers-2",
+              "text": "How far do they walk?"
+            },
+            "answer": "About six miles.",
+            "quote": "We walk about six miles, whatever the weather is like."
+          },
+          {
+            "ask": {
+              "id": "hear-walkers-3",
+              "text": "Why did they get lost last month?"
+            },
+            "answer": "There was fog, and Martin was reading the map.",
+            "quote": "Last month we got lost in the fog, because I was reading the map."
+          }
+        ]
+      },
+      {
+        "id": "hear-repair",
+        "title": "A place where things are repaired",
+        "intro": {
+          "id": "hear-repair-intro",
+          "text": "You're going to hear Kofi. He's talking about a place where people repair things."
+        },
+        "text": {
+          "id": "hear-repair-text",
+          "text": "On the first Sunday of every month, I go to a repair café in our school. People bring things that are broken, and we try to repair them for free. I look after the lamps and radios, because I used to work with electricity. My wife repairs clothes. She's always busier than me! Last time, a boy came with an old music box. It was his grandmother's, and it hadn't played for twenty years. I worked on it for two hours. In the end the problem was only some dust. When the music started, everybody in the room stopped talking. Of course, we can't repair everything. About one thing in three is really too old. But people still learn something, because they sit next to us and help. We have enough tools now. What we need is more space, so in September we're moving to the sports hall."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-repair-1",
+              "text": "When does Kofi go to the repair café?"
+            },
+            "answer": "On the first Sunday of every month.",
+            "quote": "On the first Sunday of every month, I go to a repair café in our school."
+          },
+          {
+            "ask": {
+              "id": "hear-repair-2",
+              "text": "What was the problem with the music box?"
+            },
+            "answer": "There was dust in it.",
+            "quote": "In the end the problem was only some dust."
+          },
+          {
+            "ask": {
+              "id": "hear-repair-3",
+              "text": "Why are they moving to the sports hall?"
+            },
+            "answer": "They need more space.",
+            "quote": "What we need is more space, so in September we're moving to the sports hall."
+          }
+        ]
+      },
+      {
+        "id": "hear-kitchen",
+        "title": "The first job",
+        "intro": {
+          "id": "hear-kitchen-intro",
+          "text": "You're going to hear Elena. She's talking about her first job."
+        },
+        "text": {
+          "id": "hear-kitchen-text",
+          "text": "My first job was in the kitchen of a small hotel by the sea. I was seventeen, and I wanted to earn some money for a bike. I thought I would learn to cook, but I washed plates for six weeks! The kitchen was hot, and I went home with wet shoes every night. The cook was a big man called Frank. He shouted a lot, but he was kind, and he always kept some dessert for me. One evening, one of the waiters was ill, so I had to carry the food to the tables. I was so nervous that I dropped a whole fish. The guests just laughed. They even left me five pounds. At the end of the summer, I bought my bike, and it was red. I still have it. Today I'm a teacher, and when my students are nervous, I tell them about the fish."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-kitchen-1",
+              "text": "What did Elena want to buy with the money?"
+            },
+            "answer": "A bike.",
+            "quote": "I was seventeen, and I wanted to earn some money for a bike."
+          },
+          {
+            "ask": {
+              "id": "hear-kitchen-2",
+              "text": "What did she do in the kitchen?"
+            },
+            "answer": "She washed plates.",
+            "quote": "I thought I would learn to cook, but I washed plates for six weeks!"
+          },
+          {
+            "ask": {
+              "id": "hear-kitchen-3",
+              "text": "What is Elena's job today?"
+            },
+            "answer": "She's a teacher.",
+            "quote": "Today I'm a teacher, and when my students are nervous, I tell them about the fish."
+          }
+        ]
+      },
+      {
+        "id": "hear-journey",
+        "title": "A long train journey",
+        "intro": {
+          "id": "hear-journey-intro",
+          "text": "You're going to hear Tomasz. He's talking about a train journey."
+        },
+        "text": {
+          "id": "hear-journey-text",
+          "text": "Last winter I took the night train from London to Scotland. Flying was cheaper, but I don't like airports. The train left just before midnight. I had a tiny room with a bed, and I shared it with a man from Glasgow. He was a musician, and he had a very big instrument, so there was no space for our feet! I didn't sleep much, because I was too excited. At about seven I opened the curtain, and everything was white. We were in the mountains, and there was snow everywhere. I saw some deer near the train too. Then we had to stop for two hours, because a tree was lying across the line. Nobody was angry. People came out of their rooms and shared their breakfast. When we arrived, I was late for my meeting, but I didn't really mind. Next time, I'll take my daughter with me."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-journey-1",
+              "text": "Why didn't Tomasz fly?"
+            },
+            "answer": "He doesn't like airports.",
+            "quote": "Flying was cheaper, but I don't like airports."
+          },
+          {
+            "ask": {
+              "id": "hear-journey-2",
+              "text": "What did he see when he opened the curtain?"
+            },
+            "answer": "Snow, in the mountains, and some deer.",
+            "quote": "We were in the mountains, and there was snow everywhere."
+          },
+          {
+            "ask": {
+              "id": "hear-journey-3",
+              "text": "Why did the train stop for two hours?"
+            },
+            "answer": "A tree was lying across the line.",
+            "quote": "Then we had to stop for two hours, because a tree was lying across the line."
+          }
+        ]
+      },
+      {
+        "id": "hear-soup",
+        "title": "Learning to cook",
+        "intro": {
+          "id": "hear-soup-intro",
+          "text": "You're going to hear Grace. She's talking about how she learned to cook."
+        },
+        "text": {
+          "id": "hear-soup-text",
+          "text": "Until I was thirty, I couldn't cook at all. I ate sandwiches or I went out. Then I moved into a flat next to Mrs Okoro. She's from Nigeria, and she cooks for the whole building. One day I smelled something wonderful, so I knocked on her door. She gave me some soup, and she said, next time you'll make it with me. Since then, I've gone to her kitchen every Monday evening. She never uses a book, and she never tells me how much of anything I need. She just says, enough! In the beginning I burned a lot of things. My first rice was as hard as stones. Now I can make about ten dishes, and I've started to cook for my friends. In return, I help Mrs Okoro with her computer, because her children live in Canada and she likes to see them when they talk. I think I got the better part."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-soup-1",
+              "text": "How did Grace meet her teacher?"
+            },
+            "answer": "She smelled her cooking and knocked on her door. They're neighbours.",
+            "quote": "One day I smelled something wonderful, so I knocked on her door."
+          },
+          {
+            "ask": {
+              "id": "hear-soup-2",
+              "text": "When do they cook together?"
+            },
+            "answer": "Every Monday evening.",
+            "quote": "Since then, I've gone to her kitchen every Monday evening."
+          },
+          {
+            "ask": {
+              "id": "hear-soup-3",
+              "text": "How does Grace help Mrs Okoro?"
+            },
+            "answer": "She helps her with her computer.",
+            "quote": "In return, I help Mrs Okoro with her computer, because her children live in Canada and she likes to see them when they talk."
+          }
+        ]
+      },
+      {
+        "id": "hear-balcony",
+        "title": "A garden on a balcony",
+        "intro": {
+          "id": "hear-balcony-intro",
+          "text": "You're going to hear Ben. He's talking about his balcony."
+        },
+        "text": {
+          "id": "hear-balcony-text",
+          "text": "I live on the fifth floor, so I haven't got a garden. But I've got a balcony, and now it's full of plants. It started two years ago, when my daughter brought home one small tomato plant from school. We put it outside and forgot about it. In August we had more than forty tomatoes! So the next year, we planted beans, strawberries and some herbs. The strawberries were a disaster, because the birds ate them all. The biggest problem is the wind. Up here it's really strong, and one night it broke three of my pots. So now I use heavy ones. I water everything before breakfast, and it takes ten minutes. For me, it's the best part of the day, because it's quiet and I can see the whole city. My neighbour has started too. We give each other plants, and sometimes we talk from one balcony to the other."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-balcony-1",
+              "text": "Where did the first plant come from?"
+            },
+            "answer": "From his daughter's school.",
+            "quote": "It started two years ago, when my daughter brought home one small tomato plant from school."
+          },
+          {
+            "ask": {
+              "id": "hear-balcony-2",
+              "text": "What happened to the strawberries?"
+            },
+            "answer": "The birds ate them.",
+            "quote": "The strawberries were a disaster, because the birds ate them all."
+          },
+          {
+            "ask": {
+              "id": "hear-balcony-3",
+              "text": "Why does Ben use heavy pots now?"
+            },
+            "answer": "Because of the strong wind. It broke three pots.",
+            "quote": "Up here it's really strong, and one night it broke three of my pots."
+          }
+        ]
+      },
+      {
+        "id": "hear-choir",
+        "title": "Singing with others",
+        "intro": {
+          "id": "hear-choir-intro",
+          "text": "You're going to hear Aisha. She's talking about singing in a group."
+        },
+        "text": {
+          "id": "hear-choir-text",
+          "text": "I always thought that I couldn't sing. At school, a teacher told me to open my mouth and make no sound! So I didn't sing for twenty years, not even in the shower. Then a colleague invited me to her choir. She said that nobody there can read music, and that it doesn't matter. We learn by listening. I went once, and I've been a member for three years now. There are about sixty of us, and we meet on Tuesday evenings in an old cinema. I like it because I forget everything else. When I have a bad day at work, I'm happy again after two songs. We sing pop songs mostly, and one or two very old ones. Last December we sang at the railway station, and a lot of people stopped and joined in. My mum came, and she cried a little. In summer, we're going to sing at a festival in Bristol."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-choir-1",
+              "text": "Who invited Aisha to the choir?"
+            },
+            "answer": "A colleague.",
+            "quote": "Then a colleague invited me to her choir."
+          },
+          {
+            "ask": {
+              "id": "hear-choir-2",
+              "text": "Where does the choir meet?"
+            },
+            "answer": "In an old cinema.",
+            "quote": "There are about sixty of us, and we meet on Tuesday evenings in an old cinema."
+          },
+          {
+            "ask": {
+              "id": "hear-choir-3",
+              "text": "Where did they sing last December?"
+            },
+            "answer": "At the railway station.",
+            "quote": "Last December we sang at the railway station, and a lot of people stopped and joined in."
+          }
+        ]
+      },
+      {
+        "id": "hear-cardiff",
+        "title": "A new city",
+        "intro": {
+          "id": "hear-cardiff-intro",
+          "text": "You're going to hear Diego. He's talking about moving to a new city."
+        },
+        "text": {
+          "id": "hear-cardiff-text",
+          "text": "I moved to Cardiff eighteen months ago, because my wife got a job here. I didn't know anything about Wales, and I'd never even seen a picture of the city. We arrived in January, and it rained for three weeks. To be honest, I wanted to go home! The first months were lonely, because I worked from our kitchen and didn't meet anybody. Then I got a dog, and that changed everything. When you have a dog, people talk to you in the park. Now I know the names of thirty dogs, and maybe ten of their owners! I like the city because it isn't too big. I can walk everywhere, and in half an hour I'm at the sea. What I miss is the food from home, so on Sundays I cook for our new friends. We're staying at least two more years. And I'm learning a few words of Welsh."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-cardiff-1",
+              "text": "Why did Diego move to Cardiff?"
+            },
+            "answer": "His wife got a job there.",
+            "quote": "I moved to Cardiff eighteen months ago, because my wife got a job here."
+          },
+          {
+            "ask": {
+              "id": "hear-cardiff-2",
+              "text": "What helped him to meet people?"
+            },
+            "answer": "His dog.",
+            "quote": "Then I got a dog, and that changed everything."
+          },
+          {
+            "ask": {
+              "id": "hear-cardiff-3",
+              "text": "What does Diego miss now?"
+            },
+            "answer": "The food from home.",
+            "quote": "What I miss is the food from home, so on Sundays I cook for our new friends."
+          }
+        ]
+      },
+      {
+        "id": "hear-library",
+        "title": "Helping at the library",
+        "intro": {
+          "id": "hear-library-intro",
+          "text": "You're going to hear Lin. She's talking about helping at a library."
+        },
+        "text": {
+          "id": "hear-library-text",
+          "text": "I help at our town library on Friday afternoons. I don't get any money for it, but I get a lot of cake! It started when my children were small, and we went there every week. One day the librarian told me that they were looking for people, because they wanted to open on Fridays too. At first I only put books back on the shelves. Now I read stories to children too. But what I enjoy most is helping people who aren't good with computers. Last week I helped a man of ninety to write his first message to his grandson. The answer came after one minute, and he was so surprised! The library is a warm place, and some people come just to sit and read the newspaper. They're building a small garden behind it now. When it's ready, I'll read the stories outside."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-library-1",
+              "text": "When does Lin help at the library?"
+            },
+            "answer": "On Friday afternoons.",
+            "quote": "I help at our town library on Friday afternoons."
+          },
+          {
+            "ask": {
+              "id": "hear-library-2",
+              "text": "What does she enjoy most?"
+            },
+            "answer": "Helping people with computers.",
+            "quote": "Now I read stories to children too. But what I enjoy most is helping people who aren't good with computers."
+          },
+          {
+            "ask": {
+              "id": "hear-library-3",
+              "text": "What are they building behind the library?"
+            },
+            "answer": "A small garden.",
+            "quote": "They're building a small garden behind it now."
+          }
+        ]
+      },
+      {
+        "id": "hear-lake",
+        "title": "Cold water",
+        "intro": {
+          "id": "hear-lake-intro",
+          "text": "You're going to hear Hannah. She's talking about swimming outside."
+        },
+        "text": {
+          "id": "hear-lake-text",
+          "text": "Every Sunday morning I swim in a lake near my town, even in winter. People think I'm crazy! I started last September, after I hurt my knee. I couldn't run any more, and I hate swimming pools, because they're too warm and too loud. A friend told me about the lake. The first time, the water was fifteen degrees, and I stayed in for two minutes. I was so cold that I couldn't close my jacket. But afterwards I felt wonderful all day. In January the water was only four degrees. You must never go alone, that's the most important rule. There are eight of us, and somebody always waits on the side with a watch. Afterwards we drink hot chocolate in my friend's old bus. I haven't had a cold this year, but maybe that's just luck. Next month there's a race across the lake. I'm not going to swim in it, I'm going to make the chocolate!"
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-lake-1",
+              "text": "Why did Hannah stop running?"
+            },
+            "answer": "She hurt her knee.",
+            "quote": "I started last September, after I hurt my knee."
+          },
+          {
+            "ask": {
+              "id": "hear-lake-2",
+              "text": "What is the most important rule?"
+            },
+            "answer": "Never go alone.",
+            "quote": "You must never go alone, that's the most important rule."
+          },
+          {
+            "ask": {
+              "id": "hear-lake-3",
+              "text": "What is she going to do at the race?"
+            },
+            "answer": "Make the hot chocolate.",
+            "quote": "I'm not going to swim in it, I'm going to make the chocolate!"
+          }
+        ]
+      },
+      {
+        "id": "hear-lost",
+        "title": "The lost phone",
+        "intro": {
+          "id": "hear-lost-intro",
+          "text": "You're going to hear Sam. He's talking about the day when he lost his phone."
+        },
+        "text": {
+          "id": "hear-lost-text",
+          "text": "Two weeks ago I left my phone on a bus. I noticed it when I wanted to pay for my lunch, because I pay for everything with it. I didn't know my wife's number, and I didn't know the time! My colleague lent me ten pounds, and I called the bus company from work. They told me to wait until the evening. So I had one afternoon without a phone, and it was strange. I read a real newspaper, and I talked to an old man at the bus stop. He told me about his time as a sailor. At six o'clock I went to the bus station, and the phone was there. A schoolgirl had found it under a seat. I wanted to thank her, but she hadn't left her name. Since that day, I've changed two things. I always have some money in my pocket, and on Sundays my phone stays in a drawer."
+        },
+        "questions": [
+          {
+            "ask": {
+              "id": "hear-lost-1",
+              "text": "When did Sam notice that his phone was gone?"
+            },
+            "answer": "When he wanted to pay for his lunch.",
+            "quote": "I noticed it when I wanted to pay for my lunch, because I pay for everything with it."
+          },
+          {
+            "ask": {
+              "id": "hear-lost-2",
+              "text": "Who found the phone?"
+            },
+            "answer": "A schoolgirl.",
+            "quote": "A schoolgirl had found it under a seat."
+          },
+          {
+            "ask": {
+              "id": "hear-lost-3",
+              "text": "Where is his phone on Sundays now?"
+            },
+            "answer": "In a drawer.",
+            "quote": "I always have some money in my pocket, and on Sundays my phone stays in a drawer."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "She said that...",
+        "use": "to say what you heard"
+      },
+      {
+        "text": "It was on Thursday.",
+        "use": "to answer about a day"
+      },
+      {
+        "text": "Because he doesn't like airports.",
+        "use": "to answer a question with \"why\""
+      },
+      {
+        "text": "I think it was..., but I'm not sure.",
+        "use": "when you are not certain"
+      },
+      {
+        "text": "I'm sorry, I didn't hear that part.",
+        "use": "when you missed something"
+      }
+    ],
+    "checklist": [
+      "I read the three questions before I listened.",
+      "I wrote down a word or two, not whole sentences.",
+      "I used the second time to check my answers.",
+      "I answered aloud, in a few clear words.",
+      "My answers were the same as the right ones, or close to them."
+    ]
+  },
+  "talk": {
+    "notes": {
+      "id": "talk-notes",
+      "text": "You have thirty seconds to make some notes."
+    },
+    "begin": {
+      "id": "talk-begin",
+      "text": "Please start now. You have one and a half minutes."
+    },
+    "thanks": {
+      "id": "talk-thanks",
+      "text": "Thank you."
+    },
+    "topics": [
+      {
+        "id": "talk-market",
+        "title": "A shop or market you like",
+        "after": "hear-stall",
+        "prompt": {
+          "id": "talk-market-prompt",
+          "text": "Rosa talked about her market stall. Now I'd like you to talk about a shop or a market that you like. Say what you can buy there, and why you like it."
+        },
+        "followUp": {
+          "id": "talk-market-more",
+          "text": "What would make this place even better?"
+        },
+        "model": {
+          "text": "I'd like to talk about a small Turkish shop at the end of my street. I've been going there since I moved here, so about three years now. They sell fruit and vegetables, fresh bread and at least ten kinds of cheese. The first reason why I like it is the quality. The tomatoes really taste of something! The second reason is the owner. His name is Emre, and he always asks about my family. Last week, for example, I bought some onions, and he gave me a melon for free. The only problem is that the shop is very small, so on Saturdays you have to wait. But I don't mind, because people talk to each other while they wait. I hope the shop will stay there for a long time.",
+          "notes": [
+            "Turkish shop, end of my street",
+            "fruit, bread, cheese",
+            "the owner knows me",
+            "last week: free melon"
+          ]
+        }
+      },
+      {
+        "id": "talk-made",
+        "title": "Something you made yourself",
+        "after": "hear-stall",
+        "prompt": {
+          "id": "talk-made-prompt",
+          "text": "Rosa makes her own bread. Now I'd like you to talk about something that you made yourself. Say what it was, and how you made it."
+        },
+        "followUp": {
+          "id": "talk-made-more",
+          "text": "Would you like to make another one? Why, or why not?"
+        },
+        "model": {
+          "text": "I'm going to talk about a shelf that I made last year. My kitchen is small, and I had no place for my cups. I looked in the shops, but everything was too big or too expensive. So I asked my brother, and he gave me some old wood. First I cleaned the wood and cut it. That took me a whole weekend. Then I painted it blue, because it's my favourite colour. I made one mistake: the first time, one side was longer than the other! I had to start again. In the end it wasn't perfect, but it was strong enough. Now it's on the wall above the table, and my friends always ask me where I bought it. I feel proud when I tell them.",
+          "notes": [
+            "a small shelf for the kitchen",
+            "old wood from my brother",
+            "two weekends, one mistake",
+            "proud of it"
+          ]
+        }
+      },
+      {
+        "id": "talk-walk",
+        "title": "A walk you enjoy",
+        "after": "hear-walkers",
+        "prompt": {
+          "id": "talk-walk-prompt",
+          "text": "Martin talked about his walking group. Now I'd like you to talk about a walk that you enjoy. Say where you go, and what you see on the way."
+        },
+        "followUp": {
+          "id": "talk-walk-more",
+          "text": "Do you prefer walking alone or with other people? Why?"
+        },
+        "model": {
+          "text": "I'd like to tell you about the walk that I do almost every Sunday morning. It starts behind my house and goes along the river. It takes about an hour. At the beginning you can see some boats where people live, and I often wonder what it's like inside. Then you come to an old factory with broken windows. It sounds ugly, but there are a lot of birds there. After that there's a little bridge, and I usually stop to look at the water. I like this walk because it helps me to think. During the week I'm always in a hurry. At the end there's a café, and I have a big coffee. In winter it's different, because there's nobody there, but I like it even more then.",
+          "notes": [
+            "along the river, Sunday morning",
+            "boats, old factory, birds",
+            "one hour, coffee at the end",
+            "different in winter"
+          ]
+        }
+      },
+      {
+        "id": "talk-old",
+        "title": "Something you have had for a long time",
+        "after": "hear-repair",
+        "prompt": {
+          "id": "talk-old-prompt",
+          "text": "Kofi repairs old things. Now I'd like you to talk about something that you've had for a long time. Say where it came from, and why you've kept it."
+        },
+        "followUp": {
+          "id": "talk-old-more",
+          "text": "What will you do with it in the future?"
+        },
+        "model": {
+          "text": "I want to talk about a watch that I've had for fifteen years. It belonged to my grandfather, and he gave it to me when I left school. He was a bus driver, so he needed to know the time, and he wore this watch every day. It isn't expensive, and the glass is a bit broken on one side. A few years ago it stopped, and I was really sad. Then I found an old man who repairs watches, and he needed only ten minutes. I don't wear it every day, because I'm afraid of losing it. But I always wear it when something important happens. For example, I wore it when I started my new job. When I look at it, I think of my grandfather.",
+          "notes": [
+            "my grandfather's watch",
+            "he wore it every day at work",
+            "it stopped, I had it repaired",
+            "I wear it on special days"
+          ]
+        }
+      },
+      {
+        "id": "talk-job",
+        "title": "A job you would like to do",
+        "after": "hear-kitchen",
+        "prompt": {
+          "id": "talk-job-prompt",
+          "text": "Elena talked about her first job. Now I'd like you to talk about a job that you'd like to do. Say what you'd do every day, and why you'd be good at it."
+        },
+        "followUp": {
+          "id": "talk-job-more",
+          "text": "What would be the most difficult part of that job?"
+        },
+        "model": {
+          "text": "The job that I'd like to do is gardener in a big park. At the moment I work in a shop, and I'm inside all day. I'd love to work outside. In the morning I'd look at the plants and take away the old leaves. In spring there would be a lot to do, because everything grows so fast. I think I'd be good at it for two reasons. First, I'm patient. Plants need time, and you can't hurry them. Second, I'm used to hard work, and I don't mind getting up early. I also like talking to people, so I could answer visitors' questions. The problem is that I haven't got any experience. So I'm going to do a course next year, and I hope I'll find a job after that.",
+          "notes": [
+            "gardener in a big park",
+            "outside, plants, talking to visitors",
+            "patient, strong, get up early",
+            "I need a course first"
+          ]
+        }
+      },
+      {
+        "id": "talk-morning",
+        "title": "A perfect morning",
+        "after": "hear-kitchen",
+        "prompt": {
+          "id": "talk-morning-prompt",
+          "text": "Elena worked hard all summer. Now, something more relaxing. I'd like you to talk about your perfect morning. Say when it would start, and what you'd do."
+        },
+        "followUp": {
+          "id": "talk-morning-more",
+          "text": "And how is that different from a normal morning?"
+        },
+        "model": {
+          "text": "My perfect morning is easy to describe. First of all, there would be no alarm! I'd wake up at about nine, and the sun would already be warm. I'd make some coffee and have breakfast outside with my family. We'd have fresh bread, eggs and fruit, and nobody would look at a phone. On normal days we never sit down together, so that would be the best part for me. After breakfast we'd go to the beach for a swim. The water would be a bit cold, but that's good when you want to wake up. Then we'd walk to the market and buy something nice for lunch. I had a morning like that last summer, and I still think about it. I don't need much, just some time and good company.",
+          "notes": [
+            "no alarm, wake up at nine",
+            "breakfast outside with my family",
+            "swim, then market",
+            "phone switched off"
+          ]
+        }
+      },
+      {
+        "id": "talk-trip",
+        "title": "A journey you remember well",
+        "after": "hear-journey",
+        "prompt": {
+          "id": "talk-trip-prompt",
+          "text": "Tomasz talked about a train journey. Now I'd like you to talk about a journey that you remember well. Say where you went, and what happened on the way."
+        },
+        "followUp": {
+          "id": "talk-trip-more",
+          "text": "Would you like to make the same journey again? Why, or why not?"
+        },
+        "model": {
+          "text": "I'd like to talk about a journey that I made four years ago. My cousin was getting married in another town, and my whole family went there by bus. It was a long way, about ten hours. For the first five hours everything was fine. Then we heard a strange noise, and the bus stopped in the middle of nowhere. The driver said that we had to wait for another bus. At first people were angry, because it was very hot. But then my aunt took out her food and shared it with everybody. Somebody started to sing, and soon we were all singing. After three hours the new bus came. We arrived just before the wedding, and we were tired and dirty. But everybody laughed about it, and it's the part that I remember best.",
+          "notes": [
+            "bus to my cousin's wedding",
+            "ten hours, the bus broke down",
+            "singing, sharing food",
+            "arrived just in time"
+          ]
+        }
+      },
+      {
+        "id": "talk-dish",
+        "title": "A dish you can make",
+        "after": "hear-soup",
+        "prompt": {
+          "id": "talk-dish-prompt",
+          "text": "Grace talked about learning to cook. Now I'd like you to talk about a dish that you can make. Say what's in it, how you make it, and when you eat it."
+        },
+        "followUp": {
+          "id": "talk-dish-more",
+          "text": "Who would you like to cook this dish for?"
+        },
+        "model": {
+          "text": "I'm going to talk about lentil soup, because it's the first thing that I learned to cook. You need lentils, two onions, a carrot, some oil and a lemon. First you cut the onions and cook them slowly until they're brown. Then you add the carrot, the lentils and a lot of water. You cook everything for about half an hour. At the end you put in some salt and the lemon. The lemon is important, because it makes the soup fresh. I usually make a big pot on Sunday, and then I have lunch for three days. It's cheap and healthy too. In my family, we eat it in winter, or when somebody is tired. It reminds me of my mother's kitchen, although hers is still better than mine.",
+          "notes": [
+            "lentil soup from home",
+            "onions, carrots, lemon",
+            "cheap, quick, healthy",
+            "winter, or when somebody is tired"
+          ]
+        }
+      },
+      {
+        "id": "talk-teacher",
+        "title": "A person who taught you something",
+        "after": "hear-soup",
+        "prompt": {
+          "id": "talk-teacher-prompt",
+          "text": "Grace learned to cook from her neighbour. Now I'd like you to talk about a person who taught you something. Say who it was, and what you learned."
+        },
+        "followUp": {
+          "id": "talk-teacher-more",
+          "text": "What makes somebody a good teacher, in your opinion?"
+        },
+        "model": {
+          "text": "The person that I'd like to talk about is my uncle Karim. He taught me to drive when I was twenty. I'd had two lessons at a driving school, but the teacher shouted at me, and I was so nervous that I stopped. My uncle was different. He was always calm, even when I drove into a gate! We practised every Sunday on an empty car park. He told me to look far ahead, and not at the front of the car. After three months I passed my test. I learned more than driving from him. I learned that people learn faster when they aren't afraid. Now I'm teaching my little sister to ride a bike, and I try to do it the same way. It isn't always easy to stay calm!",
+          "notes": [
+            "my uncle: driving",
+            "calm, never shouted",
+            "snow, first drive alone",
+            "now I teach my sister"
+          ]
+        }
+      },
+      {
+        "id": "talk-outside",
+        "title": "A place outside where you feel good",
+        "after": "hear-balcony",
+        "prompt": {
+          "id": "talk-outside-prompt",
+          "text": "Ben talked about his balcony. Now I'd like you to talk about a place outside where you feel good. Describe it, and say what you do there."
+        },
+        "followUp": {
+          "id": "talk-outside-more",
+          "text": "How often do you go there, and is that enough for you?"
+        },
+        "model": {
+          "text": "I'd like to describe a place that isn't famous at all. It's a bench under a big tree, behind the library in my town. I found it by chance last year, when I was waiting for a friend. There's a road quite near, but you can hardly hear the cars. In spring the tree is full of white flowers, and in autumn the ground is yellow. I go there for my lunch when the weather is dry. I eat my sandwich, and I read a few pages of my book. Sometimes I just watch people. There's an old man who comes every day to feed the birds, and now we always say hello. I feel good there because nobody wants anything from me for half an hour. Then I can go back to work.",
+          "notes": [
+            "bench under a big tree",
+            "behind the library, quiet",
+            "lunch, book, watching people",
+            "better than the canteen"
+          ]
+        }
+      },
+      {
+        "id": "talk-music",
+        "title": "Music in your life",
+        "after": "hear-choir",
+        "prompt": {
+          "id": "talk-music-prompt",
+          "text": "Aisha talked about singing. Now I'd like you to talk about music in your life. Say what you listen to, and when, and why you like it."
+        },
+        "followUp": {
+          "id": "talk-music-more",
+          "text": "Has your taste in music changed since you were younger?"
+        },
+        "model": {
+          "text": "Music is very important for me, and I listen to it every day. In the morning, on the bus, I usually listen to English pop songs. I like them because I learn new words, and I remember them better when there's music. At home, when I'm cooking, I prefer songs from my country. They make me happy, but sometimes also a little sad. I can't play an instrument. When I was a child I wanted to play the piano, but we had no space for one. Last year I went to a big concert for the first time. It was very loud, and I couldn't see much, but it was wonderful to sing together with thousands of people. If I had to choose between television and music, I'd choose music.",
+          "notes": [
+            "every morning on the bus",
+            "songs from home and pop in English",
+            "learning words",
+            "a concert last year"
+          ]
+        }
+      },
+      {
+        "id": "talk-group",
+        "title": "A group or a club",
+        "after": "hear-choir",
+        "prompt": {
+          "id": "talk-group-prompt",
+          "text": "Aisha joined a choir. Now I'd like you to talk about a group or a club that you belong to, or that you'd like to join. Say what people do there."
+        },
+        "followUp": {
+          "id": "talk-group-more",
+          "text": "What's difficult when you're new in a group?"
+        },
+        "model": {
+          "text": "I'd like to talk about the chess club in my town. I joined it six months ago. My father taught me to play when I was small, but I hadn't played for years. The club meets on Wednesday evenings in a room above a café. There are about twenty members. The youngest is ten, and I lose against her almost every week! We play for two hours, and there's always tea with biscuits. I went there because I'd just moved to the area, and I didn't know anybody. When you play chess, you don't have to talk much, so it was easy for me at the start. But after the games people tell you about their lives. Now I've got two good friends there. I think that everybody should join a club when they move to a new place.",
+          "notes": [
+            "chess club, Wednesday evenings",
+            "all ages, tea and biscuits",
+            "lose most games",
+            "ways to meet people"
+          ]
+        }
+      },
+      {
+        "id": "talk-lived",
+        "title": "A place where you used to live",
+        "after": "hear-cardiff",
+        "prompt": {
+          "id": "talk-lived-prompt",
+          "text": "Diego talked about moving to a new city. Now I'd like you to talk about a place where you used to live. Say what it was like, and what you remember best."
+        },
+        "followUp": {
+          "id": "talk-lived-more",
+          "text": "What was better there than where you live now?"
+        },
+        "model": {
+          "text": "I'm going to talk about the village where I used to live when I was a child. It was near a lake, and there were only about three hundred people. There was one shop, and it sold everything, from bread to shoes. Everybody knew everybody, so you couldn't do anything secret! In the morning we took a bus to school, and it took an hour. In summer we were outside all day. We used to swim, and we built small boats out of wood. What I remember best is the evening, when it was completely quiet. When I was sixteen I found it too quiet, and I wanted to live in a city. Now I live in one, and I sometimes miss the lake. I went back two years ago. The shop had closed, but the lake was still beautiful.",
+          "notes": [
+            "village near a lake",
+            "everybody knew everybody",
+            "school bus, one shop",
+            "quiet, but too quiet"
+          ]
+        }
+      },
+      {
+        "id": "talk-town",
+        "title": "The town where you live now",
+        "after": "hear-cardiff",
+        "prompt": {
+          "id": "talk-town-prompt",
+          "text": "Diego talked about his new city. Now I'd like you to talk about the town where you live now. Say what you like there, and what you don't like."
+        },
+        "followUp": {
+          "id": "talk-town-more",
+          "text": "What will your town be like in ten years, do you think?"
+        },
+        "model": {
+          "text": "I'd like to tell you about the town where I live now. It has about a hundred thousand people, so it isn't too big and it isn't too small. What I like most is that the sea is near. I can be on the beach in fifteen minutes. There are also several parks, and people are friendly. When I arrived, a neighbour brought me a cake, and I was really surprised. But of course there are some things that I don't like. In the morning there's a lot of traffic, and the buses are often late. Living there is also more expensive than it was a few years ago. If you come to visit, you should go to the old harbour in the evening. You can eat fish there and watch the boats. For me it's the best place in town.",
+          "notes": [
+            "not big, not small",
+            "parks, friendly, near the sea",
+            "bad: traffic, expensive",
+            "tip: old harbour"
+          ]
+        }
+      },
+      {
+        "id": "talk-book",
+        "title": "A book or a story you like",
+        "after": "hear-library",
+        "prompt": {
+          "id": "talk-book-prompt",
+          "text": "Lin reads stories to children. Now I'd like you to talk about a book or a story that you like. Say what it's about, and why you like it."
+        },
+        "followUp": {
+          "id": "talk-book-more",
+          "text": "Do you prefer reading a story or watching it as a film? Why?"
+        },
+        "model": {
+          "text": "I want to talk about a story that my grandmother used to tell me. I've never seen it in a book. It's about a poor farmer who has only one cow. One day a rich man wants to take the cow away. He says that the farmer can keep it if he can answer three questions. The questions are very hard, but the farmer is clever, and he gives funny answers. In the end the rich man laughs and goes home. I like this story because the farmer has no money and no power, but he wins with words. My grandmother changed the questions every time, so I never got bored. Now I tell it to my son before he goes to sleep. He always asks for more questions, and that isn't easy after a long day!",
+          "notes": [
+            "story of the clever farmer",
+            "my grandmother told it",
+            "he wins with words",
+            "still tell it to my son"
+          ]
+        }
+      },
+      {
+        "id": "talk-help",
+        "title": "A time when you helped somebody",
+        "after": "hear-library",
+        "prompt": {
+          "id": "talk-help-prompt",
+          "text": "Lin helps other people at the library. Now I'd like you to talk about a time when you helped somebody. Say who it was, and what you did."
+        },
+        "followUp": {
+          "id": "talk-help-more",
+          "text": "And who helps you when you have a problem?"
+        },
+        "model": {
+          "text": "I'd like to talk about something that happened at an airport last year. I was waiting for my plane when I saw an older woman with two big bags. She looked very worried. She didn't speak much English, but she spoke my language, so I could understand her. She was in the wrong building, and her plane was leaving in forty minutes! I still had a lot of time, so I took one of her bags and we ran together. There was a little train between the buildings, and we just caught it. When we arrived, they were already closing the gate, but they let her through. She gave me her phone number, and the next day she sent me a photo of her grandchildren. It was only half an hour of my time, but I still feel good about it.",
+          "notes": [
+            "woman at the airport",
+            "wrong building, little English",
+            "ran with her bags",
+            "message from her later"
+          ]
+        }
+      },
+      {
+        "id": "talk-active",
+        "title": "A sport or an activity you enjoy",
+        "after": "hear-lake",
+        "prompt": {
+          "id": "talk-active-prompt",
+          "text": "Hannah talked about swimming in a lake. Now I'd like you to talk about a sport or an activity that you enjoy. Say how you started, and what you like about it."
+        },
+        "followUp": {
+          "id": "talk-active-more",
+          "text": "Is there a sport that you'd never try? Why?"
+        },
+        "model": {
+          "text": "The sport that I enjoy most is badminton. I started two years ago, when a colleague needed somebody to play with. I'd never played before, and I thought it was an easy game for the garden. I was wrong! After ten minutes I couldn't speak any more. I lost my first ten games, but I wanted to get better, so I went on. Now we play twice a week, on Mondays and Thursdays after work. I like it because it's fast, and I can't think about anything else when I play. It also isn't expensive, because you only need some good shoes and something to hit with. I still don't win very often. But I feel healthier, I sleep better, and I've met a lot of nice people at the sports centre.",
+          "notes": [
+            "badminton, twice a week",
+            "started with a colleague",
+            "fast, fun, not expensive",
+            "lost my first ten games"
+          ]
+        }
+      },
+      {
+        "id": "talk-season",
+        "title": "Your favourite time of the year",
+        "after": "hear-lake",
+        "prompt": {
+          "id": "talk-season-prompt",
+          "text": "Hannah likes the lake in winter. Now I'd like you to talk about your favourite time of the year. Say what you do then, and why you like it."
+        },
+        "followUp": {
+          "id": "talk-season-more",
+          "text": "Which time of the year do you like least, and why?"
+        },
+        "model": {
+          "text": "My favourite time of the year is autumn. A lot of people find it sad, because the summer is over, but I don't agree. First of all, I love the colours. The trees are red and yellow, and the light is beautiful in the afternoon. Then I like the temperature. It isn't too hot, so you can walk for hours. When I was a child, I used to look for mushrooms with my father in autumn. We got up very early, and we never told anybody where our secret place was! Autumn also feels like a new start for me. The children go back to school, and I always begin a new course. This year it's English. And in the evening it's nice to be inside, with a hot soup and a good film.",
+          "notes": [
+            "autumn: colours, cool air",
+            "mushrooms with my father",
+            "new start: school, courses",
+            "evenings inside, soup"
+          ]
+        }
+      },
+      {
+        "id": "talk-phone",
+        "title": "You and your phone",
+        "after": "hear-lost",
+        "prompt": {
+          "id": "talk-phone-prompt",
+          "text": "Sam had an afternoon without his phone. Now I'd like you to talk about you and your phone. Say what you use it for, and what you don't like about it."
+        },
+        "followUp": {
+          "id": "talk-phone-more",
+          "text": "Could you live without a phone for a week?"
+        },
+        "model": {
+          "text": "I think I use my phone for almost everything. In the morning it wakes me up, and then I look at the weather. On the bus I use it to learn English words, about ten every day. I also need it for maps, because I get lost easily. But the most important thing is talking to my family. They live far away, and I can see their faces, so that's wonderful. On the other hand, there are some things that I don't like. In the evening I only want to answer one message, and suddenly an hour has gone. I also find it sad when people sit together and look at their phones. So at home we have a rule: no phones at the table. My son didn't like it at first, but now we talk much more.",
+          "notes": [
+            "messages, maps, photos",
+            "learning English on the bus",
+            "bad: too much time in the evening",
+            "rule: not at the table"
+          ]
+        }
+      },
+      {
+        "id": "talk-found",
+        "title": "Something you lost or found",
+        "after": "hear-lost",
+        "prompt": {
+          "id": "talk-found-prompt",
+          "text": "Sam lost his phone. Now I'd like you to talk about something that you lost or found. Say where it happened, and how the story ended."
+        },
+        "followUp": {
+          "id": "talk-found-more",
+          "text": "What do you do so that you don't lose things?"
+        },
+        "model": {
+          "text": "I'm going to tell you about the day when I lost my keys. It was two winters ago, and it was snowing. I came home from work, I was tired, and I couldn't find my keys in my bag. I thought that I'd dropped them somewhere on the way from the station. So I walked back slowly and looked everywhere, but everything was white. After almost two hours I wanted to give up. My hands were frozen! Then I met a boy with a dog. The dog was playing with something, and it was my keys. I was so happy that I bought the boy a hot chocolate, and I gave the dog half of my sandwich. Since that day, my keys have been on a long red string, and I always put them in the same pocket.",
+          "notes": [
+            "lost my keys in the snow",
+            "looked for two hours",
+            "boy with a dog",
+            "new place for my keys"
+          ]
+        }
+      }
+    ],
+    "more": [
+      {
+        "id": "talk-more-1",
+        "text": "Do your friends or your family feel the same about it?"
+      },
+      {
+        "id": "talk-more-2",
+        "text": "What else would you like to say about it?"
+      },
+      {
+        "id": "talk-more-3",
+        "text": "How important is this for you, and why?"
+      },
+      {
+        "id": "talk-more-4",
+        "text": "Would you have said the same five years ago?"
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I'd like to talk about...",
+        "use": "to begin"
+      },
+      {
+        "text": "I'm going to tell you about...",
+        "use": "to begin"
+      },
+      {
+        "text": "First of all, ...",
+        "use": "for the first point"
+      },
+      {
+        "text": "Another thing that I like is...",
+        "use": "to add something"
+      },
+      {
+        "text": "Let me give you an example.",
+        "use": "before an example"
+      },
+      {
+        "text": "What I remember best is...",
+        "use": "to tell a story"
+      },
+      {
+        "text": "On the other hand, ...",
+        "use": "to show the other side"
+      },
+      {
+        "text": "Now I'd like to say why.",
+        "use": "to go on to your reasons"
+      },
+      {
+        "text": "How can I say this?",
+        "use": "when you look for a word"
+      },
+      {
+        "text": "So that's why it's so special for me.",
+        "use": "to finish"
+      }
+    ],
+    "checklist": [
+      "I wrote a few words as notes, not sentences.",
+      "I said at the start what I was going to talk about.",
+      "I talked for at least one minute without a long pause.",
+      "I gave an example, or told a short story.",
+      "I joined my sentences with \"because\", \"so\", \"but\", \"then\" or \"for example\".",
+      "I gave full answers to the questions after the talk."
+    ]
+  }
+}

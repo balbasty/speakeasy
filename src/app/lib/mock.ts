@@ -2,18 +2,19 @@ import type { Turn } from '../screens/Talk.tsx';
 import { GRACE, elapsed, newClock, pause, run, type Clock } from './clock.ts';
 import { YOURS, answerTo, invites, newLead, nextLead, type Lead } from './lead.ts';
 import { PHASE } from './phases.ts';
+import { decideNext, isScripted, linesInScript, scriptOf, type Move, type Script } from './script.ts';
 import { answerSecs, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Chance, type Course } from './talk.ts';
-import type { Area, Exam, Line, MockPlan, Phase, Task } from './types.ts';
+import { minutesOf, numberOf, type Area, type Exam, type Line, type MockPlan, type Phase, type Task } from './types.ts';
 
 /**
  * The course of a full mock exam. Everything here is plain logic, with the time and the chance passed in, so that it can be
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
-export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic']; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[] } // `lead`: only where the examiner leads the topic
+export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null; number: string; script: Script | null }
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[] } // `lead`: only where the examiner leads the topic
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
-export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[] } // what each of them is about
-export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'stopped' | 'over';
+export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[]; move?: Move } // `about`: what each of them is about. `move`: in a part that follows a script
+export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'wait' | 'stopped' | 'over';
 export type Why = 'hidden' | 'mic' | 'sound' | 'gap';
 /** One part, or the greeting. `used` is set when it ends. `lost`: a sound was missing, so the words were shown. */
 export interface Run { turns: Turn[]; used: number; finished: boolean; again: number; lost: boolean }
@@ -30,6 +31,7 @@ export interface Mock {
   seen: number; // the last time that the page was known to be awake
   before: Step; held: Turn | null; stops: { at: number; why: Why }[]; // about interruptions
   early: boolean;
+  moves: readonly Move[]; extra: number; // in a part that follows a script: what is still to come, and the time that was added so that all of it fits
 }
 
 /** The learner's answer to the greeting has a limit too, but it is not shown. */
@@ -40,24 +42,37 @@ export const LAST = 10_000;
 export const GAP = 10_000;
 /** Longer than any line takes to load and play. After that, it is the learner's turn, whatever became of the sound. */
 export const LINE_MOST = 25_000;
+/** The same for a long text: far more than its words need. */
+const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 
+/** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
+export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
 /** `points`: those of the learner's topic. */
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
+  // The subject of a talk belongs to the text that is heard before it.
+  const heard = scriptOf(exam, 'listening', uses, random), script = (p: Phase) => (p === 'listening' ? heard : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, heard?.ids[0]) : null);
   return {
-    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic, lead: newLead(exam.topic, points, random),
-    parts: mock.parts.map(p => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null })),
-    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation.areas, a => uses(a.id), exam.conversation.subjects, random), clarify: exam.conversation.clarify ?? [],
+    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead: exam.topic ? newLead(exam.topic, points, random) : null,
+    parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: script(p.phase) })),
+    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation?.areas ?? [], a => uses(a.id), exam.conversation?.subjects ?? 0, random), clarify: exam.conversation?.clarify ?? [],
   };
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.phase === 'topic' ? [...(p.lead ? p.topic.openers ?? [] : []), ...p.topic.interruptions, ...(p.lead ? p.topic.answers ?? [] : []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.lead ? p.topic?.answers ?? [] : []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
 ].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
-const limitOf = (m: Mock) => partOf(m)?.limit ?? GREETING;
+const limitOf = (m: Mock) => (partOf(m)?.limit ?? GREETING) + m.extra;
 export const left = (m: Mock, now: number) => limitOf(m) - elapsed(m.clock, now);
+/** Time since the learner's turn, or the silence, began. */
+const inTurn = (m: Mock, now: number) => elapsed(m.clock, now) - elapsed(m.from, now);
+/** What is left of a silence, or of a turn with a limit of its own. Null when there is none now. */
+export function turnLeft(m: Mock, now: number): number | null {
+  const { move } = m.says, secs = m.step === 'wait' ? move?.secs : m.step === 'speaking' ? move?.most : undefined;
+  return secs === undefined ? null : secs * 1000 - inTurn(m, now);
+}
 const isLast = (m: Mock) => m.at > m.plan.parts.length;
 const change = (m: Mock, f: (r: Run) => Run): Run[] => m.runs.map((r, i) => (i === m.at ? f(r) : r));
 const newRun = (): Run => ({ turns: [], used: 0, finished: false, again: 0, lost: false });
@@ -68,17 +83,26 @@ function say(m: Mock, says: Speech, now: number): Mock {
 }
 /** From a tap, so that the browser lets the examiner speak. */
 export function begin(plan: Plan, now: number, random: Chance = Math.random): Mock {
-  const m: Mock = { plan, at: 0, runs: [newRun(), ...plan.parts.map(newRun)], step: 'examiner', clock: newClock(), from: newClock(), says: { lines: [], opening: 0 }, since: now, blocked: false, words: false, course: newCourse(plan.areas, plan.clarify, random), lead: plan.lead, asking: false, seen: now, before: 'ready', held: null, stops: [], early: false };
+  const m: Mock = { plan, at: 0, runs: [newRun(), ...plan.parts.map(newRun)], step: 'examiner', clock: newClock(), from: newClock(), says: { lines: [], opening: 0 }, since: now, blocked: false, words: false, course: newCourse(plan.areas, plan.clarify, random), lead: plan.lead, asking: false, seen: now, before: 'ready', held: null, stops: [], early: false, moves: [], extra: 0 };
+  if (!plan.start.length) return next(m, now, random); // no greeting of its own: the first part begins at once
   return say(m, { lines: plan.start, opening: plan.start.length }, now);
 }
 /** The next part begins by itself, with the examiner's words. After the last one come the goodbyes. */
 function next(m: Mock, now: number, random: Chance): Mock {
-  const at = m.at + 1, runs = change(m, r => ({ ...r, used: elapsed(m.clock, now), finished: true })), p = m.plan.parts[at - 1], to: Mock = { ...m, at, runs, clock: newClock() };
-  if (!p) return say(to, { lines: m.plan.end, opening: m.plan.end.length }, now);
+  const at = m.at + 1, runs = change(m, r => ({ ...r, used: elapsed(m.clock, now), finished: true })), p = m.plan.parts[at - 1], to: Mock = { ...m, at, runs, clock: newClock(), moves: [], extra: 0 };
+  if (!p) return !m.plan.end.length ? { ...to, step: 'over' } : say(to, { lines: m.plan.end, opening: m.plan.end.length }, now);
+  if (p.script) return follow({ ...to, moves: p.script.moves }, now, random, p.opening);
   const ask = p.phase === 'conversation' ? nextAsk(m.course, 0, random) : null, first = p.phase === 'interactive' ? (m.plan.task ? [m.plan.task.prompt] : []) : ask?.lines ?? [];
   return say({ ...to, course: ask?.course ?? m.course }, { lines: [...p.opening, ...first], opening: p.opening.length }, now);
 }
 
+/** The next move of a script, or the next part when there is none, or no time for it. */
+function follow(m: Mock, now: number, random: Chance, way: Line[] = []): Mock {
+  const [move, ...moves] = m.moves;
+  if (!move || (!way.length && !move.must && move.then === 'answer' && left(m, now) < LAST)) return next(m, now, random);
+  const extra = m.extra + Math.max(0, (move.must ?? 0) * 1000 - left(m, now));
+  return say({ ...m, moves, extra }, { lines: [...way, ...move.lines], opening: way.length, about: [...way.map(() => undefined), ...(move.about ?? [])], move }, now);
+}
 /** One line has begun to sound. */
 export const sounds = (m: Mock, line: number, now: number): Mock => (m.step !== 'examiner' ? m : { ...m, blocked: false, clock: line >= m.says.opening ? run(m.clock, now) : m.clock });
 /** The browser wants a tap before it plays. The examiner waits. */
@@ -87,9 +111,14 @@ export const blocked = (m: Mock): Mock => (m.step === 'examiner' ? { ...m, block
 export function heard(m: Mock, now: number, random: Chance, missing = false): Mock {
   if (m.step !== 'examiner') return m;
   if (isLast(m)) return { ...m, step: 'over', words: missing };
+  const then = m.says.move?.then;
   const ready: Mock = { ...m, step: 'ready', blocked: false, words: missing, clock: run(m.clock, now), runs: missing ? change(m, r => ({ ...r, lost: true })) : m.runs };
+  if (then === 'go') return follow(ready, now, random);
+  if (then === 'wait') return { ...ready, step: 'wait', from: pause(ready.clock, now) };
   return left(ready, now) <= 0 ? next(ready, now, random) : ready;
 }
+/** The learner needs no more time to read or to write notes. Only in an exercise: in the exam the time is fixed. */
+export const enough = (m: Mock, now: number, random: Chance): Mock => (m.step === 'wait' ? follow(m, now, random) : m);
 /** “Could you repeat that?” The way into a part is not said again, only what was asked. */
 export function again(m: Mock, now: number): Mock {
   if (m.step !== 'ready') return m;
@@ -110,7 +139,9 @@ export function spoken(m: Mock, turn: Turn | null, now: number, random: Chance):
   if (m.step === 'stopped') return { ...m, held: turn };
   if (m.step !== 'speaking') return m;
   const said: Mock = turn ? { ...m, runs: change(m, r => ({ ...r, turns: [...r.turns, turn] })) } : m;
-  const question = isLeading(m) && (m.asking || invites(m.plan.topic, m.says.lines.at(-1)));
+  const question = isLeading(m) && (m.asking || invites(m.plan.topic!, m.says.lines.at(-1)));
+  const { script } = partOf(m) ?? {};
+  if (script && !script.plan) return follow(said, now, random);
   if (!partOf(m) || left(said, now) < LAST) return next(question ? { ...said, lead: { ...m.lead!, unsure: true } } : said, now, random);
   // An examiner who listens belongs here, and only here. From the recording in `turn` it would work out the cue that the learner
   // now taps in the step “choose”, and pass it to `answer` when it is ready.
@@ -123,12 +154,13 @@ const said = (m: Mock) => m.runs.flatMap(r => r.turns.flatMap(t => (t.who === 'e
 export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
   const p = partOf(m);
   if (m.step !== 'choose' || !p) return m;
+  if (p.script?.plan) return follow({ ...m, moves: [decideNext(p.script.plan, typeof cue === 'object' ? cue.about : null, said(m), 1 - left(m, now) / limitOf(m), random)] }, now, random);
   const one = (l: Line | null, about?: string | null) => (l ? say(m, { lines: [l], opening: 0, ...(about && { about: [about] }) }, now) : next(m, now, random));
   if (isLeading(m)) { // the examiner answers, and goes on in the same breath
-    const own = typeof cue === 'object' ? answerTo(m.plan.topic, cue.about, said(m), random) : null, n = nextLead(m.plan.topic, { ...m.lead!, asked: m.lead!.asked || !!own }, 1 - left(m, now) / p.limit, said(m), random);
+    const own = typeof cue === 'object' ? answerTo(m.plan.topic!, cue.about, said(m), random) : null, n = nextLead(m.plan.topic!, { ...m.lead!, asked: m.lead!.asked || !!own }, 1 - left(m, now) / p.limit, said(m), random);
     return say({ ...m, lead: n.lead }, { lines: [...(own ? [own] : []), n.line], opening: 0, about: [...(own ? [YOURS] : []), n.about] }, now);
   }
-  if (p.phase === 'topic') return one(freshLine(m.plan.topic.interruptions, said(m), random));
+  if (p.phase === 'topic') return one(freshLine(m.plan.topic!.interruptions, said(m), random));
   if (p.phase === 'interactive') { const about = typeof cue === 'object' ? cue.about : null; return one(m.plan.task && reply(m.plan.task, about, said(m), random), about); }
   const back = cue === 'back' && askBack(m.course);
   if (back) return say({ ...m, course: back.course }, { lines: [back.line], opening: 0, about: [YOURS] }, now);
@@ -145,11 +177,14 @@ export function tick(m: Mock, now: number, random: Chance): Mock {
   if (m.step === 'stopped' || m.step === 'over' || m.step === 'opening') return m;
   if (now - m.seen > GAP) return stop(m, 'gap', m.seen);
   const t = { ...m, seen: now };
-  if (m.step === 'examiner') return !m.blocked && now - m.since > LINE_MOST * m.says.lines.length ? heard(t, now, random) : t;
+  if (m.step === 'examiner') return !m.blocked && now - m.since > m.says.lines.reduce((n, l) => n + lineMost(l), 0) ? heard(t, now, random) : t;
+  if (m.step === 'wait') return turnLeft(m, now)! <= 0 ? follow(t, now, random) : t;
   return m.step !== 'speaking' && left(m, now) <= 0 ? next(t, now, random) : t; // whoever is speaking may finish the sentence
 }
 /** Whether somebody who speaks without a recording has used up the time to finish. A recording ends by itself. */
-export const tooLate = (m: Mock, now: number) => m.step === 'speaking' && left(m, now) < -GRACE * 1000;
+export const tooLate = (m: Mock, now: number) => m.step === 'speaking' && (left(m, now) < -GRACE * 1000 || (turnLeft(m, now) ?? 1) <= 0);
+/** How long the recording of this turn may be, in seconds: a talk is stopped, and anything else may be finished. */
+export const mostSecs = (m: Mock, now: number) => Math.min(Math.max(1, left(m, now) / 1000) + GRACE, m.says.move?.most ?? Infinity);
 
 /** The page is hidden, or the sound or the microphone was taken away. The clock stands still until `goOn`. */
 export function stop(m: Mock, why: Why, now: number): Mock {
@@ -172,7 +207,7 @@ export function end(m: Mock, now: number, turn: Turn | null = m.held): Mock {
   return { ...m, step: 'over', early: true, held: null, runs: change(m, r => ({ ...r, used: elapsed(m.clock, now), turns: turn ? [...r.turns, turn] : r.turns })) };
 }
 /** What was said without a recording has taken all the time since the turn began. */
-export const aloud = (m: Mock, now: number): Turn => ({ who: 'you', secs: (elapsed(m.clock, now) - elapsed(m.from, now)) / 1000, take: null });
+export const aloud = (m: Mock, now: number): Turn => ({ who: 'you', secs: inTurn(m, now) / 1000, take: null });
 /** One or two exercises for what was not ticked. Without one that fits, the part itself. */
 export function nextFor(part: MockPlan['parts'][number], list: readonly string[], ticks: readonly string[]): { go: string; name: string }[] {
   const not = list.filter(x => !ticks.includes(x)), fit = new Map(not.flatMap(x => part.next.filter(n => n.item === x)).map(({ go, name }) => [name, { go, name }]));

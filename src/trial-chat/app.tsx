@@ -165,7 +165,7 @@ function Trial({ graphics, warnings }: { graphics: Graphics; warnings: string[] 
         <h2 id="compare">3. Compare without knowing</h2>
         {!all.length ? <p>There is no exam content.</p> : small.is !== 'on' || (!both && work.is !== 'comparing') ? <p>This needs both large models saved on this device, and the small models loaded.</p>
           : work.is === 'download' || work.is === 'load' ? <p>Please wait until the model is ready.</p>
-          : <Compare all={all} areas={exam!.conversation.areas} small={small.small} voice={voice} usual={usual} onOpen={on => { abort.current.abort(); setWork({ is: on ? 'comparing' : 'off' }); setProblem(null); }}
+          : <Compare all={all} areas={exam!.conversation!.areas} small={small.small} voice={voice} usual={usual} onOpen={on => { abort.current.abort(); setWork({ is: on ? 'comparing' : 'off' }); setProblem(null); }}
               onEnd={(c, loads) => update(s => ({ ...s, comparisons: [...s.comparisons, c], loads: [...s.loads, ...loads] }))} />}
       </section>
 
@@ -198,7 +198,7 @@ function Talk({ all, work, small, voice, onTurn, onBroken }: { all: ReturnType<t
   const [subject, setSubject] = useState(all[0]!);
   const [talk, setTalk] = useState<{ n: number; course: Course } | null>(null);
   const [busy, setBusy] = useState(false);
-  const start = () => { setBusy(false); setTalk(t => ({ n: (t?.n ?? 0) + 1, course: new Course(subject, exam.conversation.areas, { engine: work.engine, chooser: small?.chooser ?? null }) })); };
+  const start = () => { setBusy(false); setTalk(t => ({ n: (t?.n ?? 0) + 1, course: new Course(subject, exam.conversation!.areas, { engine: work.engine, chooser: small?.chooser ?? null }) })); };
   return (
     <>
       <Choose all={all} value={subject} disabled={busy} onPick={setSubject} />

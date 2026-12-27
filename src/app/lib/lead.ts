@@ -1,7 +1,7 @@
 import { freshLine, shuffled, type Chance } from './talk.ts';
 import type { Exam, Line } from './types.ts';
 
-type Topic = Exam['topic'];
+type Topic = NonNullable<Exam['topic']>;
 
 /**
  * A topic that the examiner leads. The learner has a form with some points, and the examiner picks them in any order, asks more about each, and gives

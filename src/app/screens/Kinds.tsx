@@ -1,0 +1,71 @@
+import type { ComponentChildren } from 'preact';
+import type { Move, Script } from '../lib/script.ts';
+import type { Exam, Line, Phase } from '../lib/types.ts';
+import { Icon } from '../ui/bits.tsx';
+import { Picture } from '../ui/Picture.tsx';
+
+/** What the screen shows and says in the parts that follow a script (lib/script.ts), during an exam or an exercise and in the review after it. */
+const last = (m: Move | undefined): Line | undefined => m?.lines.at(-1);
+/** What to do when it is the learner's turn. */
+export function turnOf(s: Script, move: Move | undefined): string {
+  if (s.phase === 'roleplay') return s.plays!.some(p => p.starts === 'you' && p.scene.id === last(move)?.id) ? 'Your turn: you start' : 'Your turn: answer';
+  if (s.phase === 'decide') return 'Your turn: say what you think';
+  if (s.phase === 'talk' && move?.most) return 'Your turn: give your talk';
+  return 'Your turn: answer';
+}
+export const waitOf = (s: Script) => (s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : { says: 'Make your notes', left: 'left for notes' });
+
+/** The six ideas. They are buttons only when the examiner needs to know which one the turn was about. */
+const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell: ((about: string | null) => void) | null }) => <ul class="ideas" aria-label="The six ideas">{s.plan!.options.map(x => <li key={x.name}>{onTell
+  ? <button type="button" onClick={() => onTell(x.name)}><Picture name={x.picture} /><span>{x.name}{said.includes(x.line.id) && <><Icon name="tick" size={18} /><span class="sr"> (already discussed)</span></>}</span></button>
+  : <div><Picture name={x.picture} /><span>{x.name}</span></div>}</li>)}</ul>;
+/** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. */
+export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
+  if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
+  if (!s.hearing && !s.surprise) return null;
+  const now = last(move)?.id;
+  return <>{s.hearing && <section class="card notes form"><h2>The questions</h2><ol>{s.hearing.questions.map((q, i) => <li key={i} aria-current={q.ask.id === now ? 'true' : undefined}><b>{i + 1}</b><span>{q.ask.text}</span></li>)}</ol></section>}
+    <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label></>;
+}
+
+/** The three answers, to compare with before the checklist. */
+export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : null);
+const Said = ({ who, children }: { who: 'you' | 'examiner'; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{who === 'you' ? 'You' : 'Examiner'}:</b> {children}</p>;
+/** What good answers can look like, for what was reached. */
+export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
+  if (s.questions) return <>{s.questions.filter((q, i, all) => said.includes(q.ask.id) || (i === 0 && !all.some(o => said.includes(o.ask.id)))).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;
+  if (s.plays) return <>{s.plays.filter(p => said.includes(p.scene.id)).map(p => <div key={p.id} class="model"><h3>{p.title}</h3><p class="soft">You talk to {p.with}. {p.task}</p><Said who="examiner">{p.scene.text}</Said><Said who="you">{p.model[0]}</Said><Said who="examiner">{p.reply.text}</Said><Said who="you">{p.model[1]}</Said></div>)}</>;
+  if (s.plan) return <div class="model"><h3>{s.plan.title}</h3><Said who="examiner">{s.plan.prompt.text}</Said>{s.plan.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
+  if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;
+  if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3><h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
+  return null;
+}
+
+type Kind = 'personal' | 'roleplay' | 'decide' | 'listening' | 'talk';
+export const isKind = (p: Phase): p is Kind => Object.hasOwn(KINDS, p);
+/** For the page before an exercise: how it works, and what there is to choose from. */
+export const KINDS: Record<Kind, { steps: string[]; any: string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
+  personal: {
+    steps: ['Say your full name, and spell your family name letter by letter.', 'Then the examiner asks where you are from, and four questions about your life.', 'Give full answers of two or three sentences.'],
+    any: 'Four subjects, chosen for me', choose: 'Choose one subject', of: e => (e.personal?.areas ?? []).map(a => ({ id: a.id, title: a.title, uses: a.questions.map(q => q.id) })),
+  },
+  roleplay: {
+    steps: ['The examiner describes a situation, and plays a person in it. You are always yourself.', 'In the first one the examiner speaks first. In the second one, you start.', 'You speak about two times in each.'],
+    any: 'Two situations, chosen for me', choose: 'Choose one situation', of: e => (e.roleplay?.plays ?? []).map(p => ({ id: p.id, title: p.title, more: `${p.starts === 'you' ? 'You start' : 'The examiner starts'}. ${p.task}`, uses: [p.id] })),
+  },
+  decide: {
+    steps: ['You see six ideas. The examiner says what you have to choose, and begins.', 'Say what you think, give reasons, and ask the examiner too.', 'After each turn, tap the idea that you talked about. The examiner answers.', 'Try to agree at the end. It does not matter if there is no time for that.'],
+    any: 'Surprise me', choose: 'Choose what to decide', of: e => (e.decide?.tasks ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+  },
+  listening: {
+    steps: ['You have ten seconds to read three questions.', 'You hear the text twice. You can make notes.', 'The examiner asks the three questions. Answer aloud, in a few words.'],
+    any: 'Surprise me', choose: 'Choose a text', of: e => (e.listening?.texts ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+  },
+  talk: {
+    steps: ['The examiner gives you a subject. In the exam, it belongs to the text that you have just heard.', 'You have 30 seconds for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', 'Answer one or more questions about it.'],
+    any: 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+  },
+};
+/** How to say the letters in Britain. The ones that learners mix up most come first. */
+export const Letters = () => <section class="card"><h2>How to spell your name</h2><p>Say one letter at a time, with a short pause after each. These are easy to mix up:</p>
+  <dl class="phrases">{[['A, E, I', 'ay, ee, eye'], ['G, J', 'jee, jay'], ['V, W', 'vee, double-you'], ['R, Y', 'ar, why'], ['H', 'aitch'], ['Z', 'zed'], ['LL', 'double L']].map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>;

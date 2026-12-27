@@ -4,10 +4,10 @@ import { GRACE, elapsed } from '../src/app/lib/clock.ts';
 import { covered, pointNow } from '../src/app/lib/lead.ts';
 import { GAP, GREETING, LAST, LINE_MOST, again, aloud, answer, asking, begin, blocked, end, goOn, heard, left, linesIn, nextFor, noMic, opening, partOf, planOf, sounds, speaking, spoken, spokenIn, stop, tick, tooLate, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { PHASE } from '../src/app/lib/phases.ts';
-import { linesOf, minutesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
-import { fixture, short } from './fixture/content.ts';
+import { helpOf, linesOf, minutesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
+import { fixture, short, type Talked } from './fixture/content.ts';
 
-const exam = fixture(), real = JSON.parse(readFileSync(new URL('../content/gese-7.json', import.meta.url), 'utf8')) as Required<Exam>;
+const exam = fixture(), real = JSON.parse(readFileSync(new URL('../content/gese-7.json', import.meta.url), 'utf8')) as ReturnType<typeof fixture>;
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 const MIN = 60_000;
 
@@ -155,13 +155,13 @@ it('counts the time from the start of the turn, not of the part', () => { const 
 
 it('suggests one or two exercises for what was not ticked', () => {
   for (const part of real.mock.parts) {
-    const { checklist } = real[part.phase]; expect(nextFor(part, checklist, checklist)).toEqual([]); expect(nextFor(part, checklist, [])).toHaveLength(2);
+    const { checklist } = helpOf(real, part.phase); expect(nextFor(part, checklist, checklist)).toEqual([]); expect(nextFor(part, checklist, [])).toHaveLength(2);
     for (const item of checklist) { const n = nextFor(part, checklist, checklist.filter(c => c !== item)); expect(n).toHaveLength(1); expect(n[0]).toEqual((({ go, name }) => ({ go, name }))(part.next.find(x => x.item === item) ?? { go: `practise/${part.phase}`, name: `${PHASE[part.phase].name}, on its own` })); }
   }
 });
 
 describe('an exam where the examiner leads the topic', () => {
-  const five = JSON.parse(readFileSync(new URL('../content/gese-5.json', import.meta.url), 'utf8')) as Exam, POINTS = ['a', 'b', 'c', 'd', 'e'], start = (seed: number, points = POINTS) => new Play(planOf(five, () => 0, chance(seed), points), seed), { topic } = five;
+  const five = JSON.parse(readFileSync(new URL('../content/gese-5.json', import.meta.url), 'utf8')) as Talked, POINTS = ['a', 'b', 'c', 'd', 'e'], start = (seed: number, points = POINTS) => new Play(planOf(five, () => 0, chance(seed), points), seed), { topic } = five;
   const isOpener = (id: string) => topic.openers!.some(l => l.id === id), about = topic.answers![0]!;
   /** Speaks until the part is over, and asks one thing in the `asks`th turn. */
   const speak = (x: Play, at: number, secs: number, asks = -1) => { for (let n = 0; x.m.at === at; n++) { if (x.m.step === 'examiner') x.listen(); if (x.m.at !== at) break; if (x.m.step === 'ready') { x.talk(); if (n === asks) x.m = asking(x.m); x.done(secs * 1000); } if (x.m.at === at && x.m.step === 'choose') x.tell(at === 1 ? { about: about.about } : 'back'); } return x; };

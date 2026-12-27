@@ -21,6 +21,7 @@ import { ConversationPractice, InteractivePractice, TopicPractice } from './scre
 import { Practise } from './screens/Practise.tsx';
 import { Privacy } from './screens/Privacy.tsx';
 import { Progress } from './screens/Progress.tsx';
+import { ScriptPractice } from './screens/Scripted.tsx';
 import { SettingsPage } from './screens/Settings.tsx';
 import { Title } from './ui/bits.tsx';
 import { Entrance } from './ui/Entrance.tsx';
@@ -34,7 +35,8 @@ const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChil
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
 };
 const SCENE: Record<string, () => ComponentChildren> = { home: () => <Bar />, 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
-const PRACTICE = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice };
+const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
+  personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
 function generalPage(a: string, b: string, exam: Exam | null): { title: string; view: () => ComponentChildren } | null {

@@ -1,0 +1,73 @@
+import { freshLine, leastUsed, shuffled, type Chance } from './talk.ts';
+import type { Exam, Hearing, Line, Personal, Phase, Joint, Play, Surprise } from './types.ts';
+
+/**
+ * The parts whose course is known before they begin are a list of moves: what the examiner says, and what comes after it.
+ * The mock exam (lib/mock.ts) plays them one after another. A new kind of part needs only its moves here, and what its screen shows.
+ */
+export interface Move {
+  lines: Line[]; about?: string[];
+  /** `answer`: the learner speaks. `wait`: silence for `secs`, to read or to write notes. `go`: the examiner goes on. */
+  then: 'answer' | 'wait' | 'go'; secs?: number;
+  /** The most that the learner may speak in this turn, in seconds. The examiner then stops the talk. */
+  most?: number;
+  /** This many seconds must be left when the move begins. The part gets a little longer if they are not, so that nothing essential is dropped. */
+  must?: number;
+}
+/** What the screen and the review need to know about a part besides its moves. `ids` go into the saved practice. */
+export interface Script {
+  phase: Phase; ids: string[]; moves: Move[];
+  questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line }; hearing?: Hearing; surprise?: Surprise;
+}
+export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk';
+
+/** Seconds, all from the official format. */
+export const READ = 10, NOTES = 30, TALK = 90;
+const ANSWER = 20, PLAY = 45;
+type Uses = (id: string) => number;
+
+/** `pick`: the id of what the learner chose to practise. Without it, what was used least. `after`: the text that was heard before the talk. */
+export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, after?: string): Script | null {
+  const one = <T extends { id: string }>(xs: readonly T[]): T => xs.find(x => x.id === pick) ?? leastUsed(xs, x => uses(x.id), 1, random)[0]!;
+  const say = (...lines: Line[]): Move => ({ lines, then: 'answer' });
+  if (phase === 'personal' && exam.personal) {
+    const { opening, areas, subjects } = exam.personal, area = areas.find(a => a.id === pick);
+    const questions = area ? shuffled(area.questions, random) : leastUsed(areas, a => a.questions.reduce((n, q) => n + uses(q.id), 0), subjects, random).map(a => leastUsed(a.questions, q => uses(q.id), 1, random)[0]!);
+    return { phase, ids: questions.map(q => q.id), questions, moves: [...opening.map(l => say(l)), ...questions.map(q => say(q.ask))] };
+  }
+  if (phase === 'roleplay' && exam.roleplay) {
+    const { plays, second } = exam.roleplay, chosen = plays.find(p => p.id === pick), both = (['examiner', 'you'] as const).map(who => leastUsed(plays.filter(p => p.starts === who), p => uses(p.id), 1, random)[0]!), all = chosen ? [chosen] : both;
+    return { phase, ids: all.map(p => p.id), plays: all, moves: all.flatMap((p, i) => [{ ...say(...(i ? [second] : []), p.scene), ...(i && { must: PLAY }) }, say(p.reply)]) };
+  }
+  if (phase === 'decide' && exam.decide) {
+    const { tasks, other, agreed, sooner } = exam.decide, task = one(tasks);
+    return { phase, ids: [task.id], plan: { ...task, other, agreed, sooner }, moves: [say(task.prompt)] };
+  }
+  if (phase === 'listening' && exam.listening) {
+    const { texts, read, first, again, questions } = exam.listening, h = one(texts), [q, ...rest] = h.questions;
+    return { phase, ids: [h.id], hearing: h, moves: [{ lines: [h.intro, read], then: 'wait', secs: READ }, { lines: [first, h.text], then: 'go' }, { lines: [again, h.text], then: 'go' }, { ...say(questions, q!.ask), must: ANSWER }, ...rest.map(x => ({ ...say(x.ask), must: ANSWER }))] };
+  }
+  if (phase === 'talk' && exam.talk) {
+    const { topics, notes, begin, thanks, more } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics);
+    return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, notes], then: 'wait', secs: NOTES }, { ...say(begin), most: TALK }, say(thanks, t.followUp), ...shuffled(more, random).map(l => say(l))] };
+  }
+  return null;
+}
+/** Every line that a script may need. */
+export const linesInScript = (s: Script): Line[] => [...s.moves.flatMap(m => m.lines), ...(s.plan ? [...s.plan.options.map(o => o.line), ...s.plan.other, s.plan.agreed, s.plan.sooner] : [])];
+
+/** The learner says that both have agreed. */
+export const AGREED = 'agreed';
+/**
+ * What the examiner says while both decide. `about`: the option that the learner talked about, or null for something else. `share`: how much of the time has gone.
+ * An option talked about twice gets a general reply the second time.
+ */
+export function decideNext(plan: NonNullable<Script['plan']>, about: string | null, said: readonly string[], share: number, random: Chance = Math.random): Move {
+  if (about === AGREED) return share < 0.5 && !said.includes(plan.sooner.id) ? { lines: [plan.sooner], then: 'answer' } : { lines: [plan.agreed], then: 'go' };
+  const own = plan.options.find(o => o.name === about);
+  if (own && !said.includes(own.line.id)) return { lines: [own.line], about: [own.name], then: 'answer' };
+  return { lines: [freshLine(plan.other, said, random)!], then: 'answer', ...(own && { about: [own.name] }) };
+}
+/** What was reached of a script: only that is saved with the practice. */
+export const reached = (s: Script, said: readonly string[]): string[] =>
+  s.questions ? s.questions.filter(q => said.includes(q.ask.id)).map(q => q.id) : s.plays ? s.plays.filter(p => said.includes(p.scene.id)).map(p => p.id) : s.ids;
