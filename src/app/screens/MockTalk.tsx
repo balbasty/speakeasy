@@ -2,11 +2,16 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { MicError } from '../../recorder.ts';
 import { inWords, minutes, notice } from '../lib/clock.ts';
-import { again, aloud, answer, asking, begin, blocked, end, enough, goOn, heard, isLeading, left, mayAsk, mostSecs, noMic, opening, partOf, sounds, speaking, spoken, stop, tick, tooLate, turnLeft, type Cue, type Mock, type Plan, type Why } from '../lib/mock.ts';
+import { again, aloud, answer, asking, begin, blocked, end, enough, goOn, heard, isLeading, kindOf, left, mayAsk, mostSecs, noMic, opening, partOf, sounds, speaking, spoken, stop, takeBack, tick, tooLate, turnLeft, unsaid, type Cue, type Mock, type Plan, type Step, type Why } from '../lib/mock.ts';
 import { invites, pointNow } from '../lib/lead.ts';
 import { nameOf } from '../lib/phases.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording } from '../lib/recorder.ts';
+import type { Ear } from '../lib/ends.ts';
+import { Hands, OPENS, SPEAKS, type Turned } from '../lib/hands.ts';
+import { device, wayNow } from '../examiner/choice.ts';
+import { ASKS, FINISHED, Listening, NOBODY, NotFinished, ON, OPENING, TAPS, TapInstead, isWaiting } from '../examiner/Listening.tsx';
+import { useTurns } from '../examiner/turns.ts';
 import type { useGuard } from '../lib/router.ts';
 import { AGREED } from '../lib/script.ts';
 import type { Exam, Phase } from '../lib/types.ts';
@@ -16,75 +21,132 @@ import { Table } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 import { OnTable, turnOf, waitOf } from './Kinds.tsx';
 import { ASKED, Abouts, Form, NOTHING, Notes, Point, Questions } from './Practice.tsx';
-import { MIC, Problem, SILENT, Seats } from './Talk.tsx';
+import { MIC, Problem, SILENT, Seats, type Turn } from './Talk.tsx';
 
 const chance = Math.random, now = () => Date.now();
 type Run = ReturnType<typeof useExam>;
 export type Way = ReturnType<typeof useGuard>;
 
+interface Undo { was: Mock; turn: Turn | null; at: number }
 /** Joins the course of the exam to the player, the microphone and the clock. `onPart` hears of each part that is finished. */
 export function useExam(player: Player, onPart: (m: Mock, at: number) => void) {
   const [mock, setMock] = useState<Mock | null>(null), [mic, showMic] = useState(true), [recorded, setRecorded] = useState(true), [problem, setProblem] = useState('');
   const ref = useRef<Mock | null>(null), recording = useRef<Recording | null>(null), hold = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), ending = useRef(false);
   const live = useRef(true), setMic = (on: boolean) => { live.current = on; showMic(on); }; // the timer needs the latest
+  // Only where the examiner hears the end of a turn. `due`: finished parts that are saved once the learner can no longer say “I had not finished”.
+  const own = useRef<Hands | null>(null), due = useRef<[Mock, number][]>([]), back = useRef(false), [rests, setRests] = useState(false), [, redraw] = useState({}); // `rests`: this turn waits for a tap, because nobody spoke
+  const turns = useTurns<Undo>(() => { save(); if (ref.current?.step === 'over') own.current?.sleep(); });
+  const save = () => { for (const [m, at] of due.current.splice(0)) onPart(m, at); };
+  const listens = () => live.current && !!own.current?.on;
   const going = !!mock && mock.step !== 'over';
 
   /** The one way from one moment of the exam to the next. The state comes first, so that what it starts or stops finds it up to date. */
   function to(next: Mock) {
     const was = ref.current;
     if (next === was) return;
+    // The way back goes with the next thing that the learner does. After the tiles, the examiner answers something else.
+    if (turns.holds() && (next.step === 'stopped' || (was?.step === 'choose' && next.step !== 'choose') || (next.step === 'over' && next.early))) turns.lapse();
     ref.current = next; setMock(next);
     if (next.step === 'stopped' && was?.step === 'opening') hold.current?.abort();
-    next.runs.forEach((r, i) => { if (i && r.finished && was && !was.runs[i]!.finished) onPart(next, i); });
-    if (next.step === 'examiner') { if (next.says !== was?.says) void player.play(...next.says.lines.map(l => l.id)); } else if (was?.step === 'examiner') player.stop();
+    next.runs.forEach((r, i) => { if (i && r.finished && was && !was.runs[i]!.finished) due.current.push([next, i]); });
+    if (!turns.holds()) save();
+    if (next.step === 'examiner') {
+      if (next.says !== was?.says) {
+        const play = () => void player.play(...next.says.lines.map(l => l.id));
+        if (was?.step === 'speaking' && listens()) turns.later(() => { if (ref.current?.step === 'examiner' && ref.current.says === next.says) play(); }, SPEAKS); else play();
+      }
+    } else if (was?.step === 'examiner') player.stop();
+    if (own.current && was && next.at !== was.at && next.at > 1) own.current.renew();
+    if (next.step === 'stopped' || (next.step === 'over' && !turns.holds())) { turns.quiet(); own.current?.sleep(); }
+    else if (next.step === 'ready' && (was?.step === 'examiner' || was?.step === 'stopped') && listens()) { setRests(false); turns.later(() => { if (listens()) void start(); }, OPENS); }
     if (next.step === 'stopped' && was?.step === 'speaking') { if (recording.current) recording.current.stop(); else to(spoken(next, aloud(next, now()), now(), chance)); }
   }
+  const stepNow = (): Step | undefined => ref.current?.step;
   const act = (f: (m: Mock) => Mock) => { if (ref.current) to(f(ref.current)); };
 
   useEffect(() => {
     if (!going) return;
-    const awake = stayAwake(), timer = setInterval(() => { if (ref.current && tooLate(ref.current, now()) && !recording.current) finish(); else act(m => tick(m, now(), chance)); }, 250);
+    const awake = stayAwake(), timer = setInterval(() => {
+      if (ref.current && tooLate(ref.current, now()) && !recording.current) finish(); else act(m => tick(m, now(), chance));
+      if (ref.current?.step === 'speaking' && left(ref.current, now()) <= 0 && unspoken()) { unsay(); act(m => tick(m, now(), chance)); } // nobody has begun to speak, so nobody is interrupted
+    }, 250);
     const hide = () => { if (document.hidden) act(m => stop(m, 'hidden', now())); };
     document.addEventListener('visibilitychange', hide);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', hide); awake(); hold.current?.abort(); };
   }, [going]);
+  useEffect(() => () => { turns.lapse(); own.current?.sleep(); }, []);
 
-  async function start() {
-    if (ref.current?.step !== 'ready') return;
-    setProblem(''); act(m => opening(m, now()));
+  /** Whether the microphone has opened by itself and has heard nobody yet. */
+  const unspoken = () => isWaiting(turns.hears());
+  /** Closes the microphone and keeps nothing: nobody has said anything in this turn. */
+  function unsay() { hold.current?.abort(); recording.current = null; turns.setEar(null); act(m => unsaid(m, now())); }
+  async function start(goesOn = false) {
+    if (ref.current?.step !== (goesOn ? 'opening' : 'ready') || document.hidden) return;
+    turns.quiet(); setProblem(''); setRests(false); act(m => opening(m, now()));
     if (!live.current) return act(m => speaking(m, now()));
-    const mine = hold.current = new AbortController();
+    const mine = hold.current = new AbortController(), h = own.current?.on ? own.current : null, level = (l: number) => { if (meter.current) meter.current.value = l; };
     try {
-      const r = await recordTurn(mostSecs(ref.current, now()), mine.signal, l => { if (meter.current) meter.current.value = l; });
+      const most = mostSecs(ref.current, now()), r = h ? await h.turn({ kind: kindOf(ref.current), begun: goesOn, most }, mine.signal, level, hear) : await recordTurn(most, mine.signal, level);
       if (mine.signal.aborted) return;
       if (!r) return act(m => stop(m, 'hidden', now()));
-      recording.current = r; act(m => speaking(m, now()));
+      recording.current = r; back.current = false; if (h) turns.setEar(h.noisy ? 'noisy' : goesOn ? 'speaking' : 'waiting');
+      act(m => speaking(m, now()));
       const take = await r.done;
-      recording.current = null;
-      if (mine.signal.aborted || !take) return;
-      const turn = take.secs > 0 ? { who: 'you' as const, secs: take.secs, take } : null, { cut } = take;
+      if (recording.current === r) recording.current = null;
+      if (mine.signal.aborted) return;
+      turns.setEar(null);
+      if (h?.asks && h.on) { h.fail(); setProblem(ASKS); }
+      if (!take) return;
+      const guessed = 'guessed' in r && (r as Turned).guessed(), turn = take.secs > 0 && !(guessed && !(r as Turned).spoke()) ? { who: 'you' as const, secs: take.secs, take } : null, { cut } = take;
       if (ending.current) return act(m => end(m, now(), turn));
       if (cut === 'hidden' || cut === 'mic') act(m => stop(m, cut, now()));
-      if (take.silent && !cut) setProblem(SILENT);
-      act(m => spoken(m, turn, now(), chance));
+      if (take.silent && !cut && !guessed) setProblem(SILENT);
+      if (guessed && stepNow() === 'speaking') turns.offer({ was: ref.current, turn, at: now() }); else turns.lapse();
+      act(m => goesOnAlone(spoken(m, turn, now(), chance)));
+      if (guessed && stepNow() !== 'choose') turns.lapseIn();
     } catch (e) {
       if (mine.signal.aborted) return;
+      turns.setEar(null);
+      if (h) { h.fail(); setProblem(`${MIC[e instanceof MicError ? e.problem : 'busy']} ${TAPS}`); return act(m => noMic(m, now())); } // a tap may still open it
       setMic(false); setRecorded(false); setProblem(`${MIC[e instanceof MicError ? e.problem : 'busy']} The exam goes on without recording: speak aloud, and tap when you finish.`); act(m => noMic(m, now()));
     }
   }
+  /** The microphone hears something else than before. */
+  function hear(ear: Ear) {
+    turns.setEar(ear);
+    if (ear === 'speaking' && ref.current?.step === 'speaking') turns.lapse(); // the next answer has begun
+    if (ear !== 'nobody' && ear !== 'dead') return;
+    if (ear === 'dead') own.current?.fail();
+    unsay(); setRests(true); setProblem(ear === 'dead' ? `${SILENT} ${TAPS}` : NOBODY);
+  }
+  /** In a conversation the next question needs no tap. */
+  const goesOnAlone = (m: Mock) => (listens() && m.step === 'choose' && partOf(m)?.phase === 'conversation' ? answer(m, back.current ? 'back' : 'next', now(), chance) : m);
   function finish() { if (recording.current) recording.current.stop(); else if (!live.current) act(m => (m.step === 'speaking' ? spoken(m, aloud(m, now()), now(), chance) : m)); }
+  const hands = mic && !!own.current?.on;
   return {
-    mock, mic, recorded, problem, meter, start, finish,
+    mock, mic, recorded, problem, meter, start: () => start(), finish,
+    /** Whether the microphone opens by itself in this part, what it hears, and whether “I had not finished” is offered. */
+    hands, opens: hands && !rests, ear: turns.ear, can: turns.can, lapse: turns.lapse,
     /** From a tap, so that the browser lets the examiner speak. */
-    begin(plan: Plan, record: boolean) { ending.current = false; ref.current = null; setMic(record); setRecorded(record); setProblem(''); to(begin(plan, now())); },
+    begin(plan: Plan, record: boolean) { ending.current = false; ref.current = null; own.current?.sleep(); own.current = record && wayNow() === 'listen' ? new Hands(device().more) : null; setMic(record); setRecorded(record); setProblem(''); to(begin(plan, now())); },
+    /** The app thought that the turn was over. What was said is kept, and the learner goes on. */
+    notFinished() {
+      const b = turns.take();
+      if (!b) return;
+      due.current = []; hold.current?.abort(); recording.current = null; turns.setEar(null);
+      to(takeBack(b.was, b.turn, b.at, now())); own.current?.wake(); own.current?.wait(); turns.later(() => void start(true), OPENS);
+    },
+    /** The rest of this part goes on with taps. What is being recorded goes on too. */
+    tapInstead() { if (!own.current) return; own.current.on = false; if (unspoken()) unsay(); else turns.setEar(null); setProblem(''); redraw({}); },
     /** The turn ends here, and it had a question for the examiner. */
-    asked() { act(asking); finish(); },
+    asked() { act(asking); back.current = true; finish(); },
     tell(cue: Cue) { act(m => answer(m, cue, now(), chance)); },
     enough() { act(m => enough(m, now(), chance)); },
-    again() { act(m => again(m, now())); },
+    again() { if (unspoken()) unsay(); act(m => again(m, now())); },
     replay() { if (ref.current?.blocked) void player.play(...ref.current.says.lines.map(l => l.id)); },
-    goOn() { setProblem(''); act(m => goOn(m, now())); },
+    goOn() { setProblem(''); own.current?.wake(); act(m => goOn(m, now())); },
     end() {
+      turns.lapse(); if (unspoken()) unsay();
       if (recording.current) { ending.current = true; recording.current.stop(); return; }
       hold.current?.abort();
       act(m => (m.step === 'speaking' ? end(m, now(), aloud(m, now())) : end(m, now())));
@@ -111,36 +173,43 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   useLayoutEffect(() => { if (typing()) setQuiet(says); else { setQuiet(''); heading.current?.focus({ preventScroll: true }); } }, [step, m.says]);
   const stay = () => { setLeaving(false); way.stay(); };
   useEffect(() => { if (over) stay(); }, [over]); // the question was about an exam that went on
-  useEffect(() => { if (step === 'over' && (m.early || solo)) onDone(m); }, [step]);
+  useEffect(() => { if (step === 'over' && (m.early || solo) && !run.can) onDone(m); }, [step, run.can]);
+  const close = () => { run.lapse(); onDone(m); };
+  const { hands, ear } = run, opens = run.opens && (step === 'ready' || step === 'opening'), hearing = hands && step === 'speaking', yours = step === 'speaking' && !(hands && (isWaiting(ear) || ear === 'soon')); // `opens`: the microphone is about to open by itself
   const late = !!part && time <= 0, topic = part?.phase === 'topic', led = isLeading(m), asks = mayAsk(m), invited = led && invites(m.plan.topic!, m.says.lines.at(-1)), done = parts.filter((_, i) => m.runs[i + 1]!.finished).map(p => nameOf(exam, p.phase));
   const turned = turnLeft(m, now()), own = turned ?? time, spoke = m.runs[m.at]?.turns.some(t => t.who === 'you');
-  const show = (words || m.words || shown) && (step === 'examiner' || step === 'ready' || step === 'wait' || step === 'over');
-  const says = step === 'examiner' ? (m.blocked ? 'The examiner is waiting' : 'Listen') : step === 'ready' ? (led && m.lead!.at < 0 ? 'Your turn: say what your topic is' : invited ? 'Your turn: ask the examiner something' : script ? turnOf(script, move) : (part && !led && READY[part.phase]) || 'Your turn: answer') : step === 'wait' ? waitOf(script!).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
-    : step === 'choose' ? (script ? 'What did you talk about?' : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : 'That was the whole exam';
+  const show = (words || m.words || shown) && (step === 'examiner' || step === 'ready' || step === 'wait' || step === 'over' || hearing);
+  const task = led && m.lead!.at < 0 ? 'Your turn: say what your topic is' : invited ? 'Your turn: ask the examiner something' : script ? turnOf(script, move) : (part && !led && READY[part.phase]) || 'Your turn: answer';
+  const says = step === 'examiner' ? (m.blocked ? 'The examiner is waiting' : 'Listen') : opens ? 'Your turn' : step === 'ready' ? task : step === 'wait' ? waitOf(script!).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (hands ? ON : run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
+    : step === 'choose' ? (script ? 'What did you talk about?' : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : 'That was the whole exam';
   const finish = solo && <button type="button" class="btn quiet" onClick={run.end}>Finish</button>;
-  const actions = step === 'examiner' ? (m.blocked ? <button type="button" class="btn main" onClick={run.replay}>Listen</button> : <button type="button" class="btn main" disabled>Start speaking</button>)
+  const wrong = run.can && hands && <NotFinished main={step === 'examiner' || hearing} onClick={run.notFinished} />, back = part?.phase === 'conversation' && !!m.course.back;
+  const actions = step === 'examiner' && m.blocked ? <button type="button" class="btn main" onClick={run.replay}>Listen</button>
+    : hands && (step === 'examiner' || opens) ? <>{wrong || <button type="button" class="btn main" disabled>{FINISHED}</button>}<TapInstead onClick={run.tapInstead} /></>
+    : hearing ? <>{(isWaiting(ear) && wrong) || <button type="button" class="btn main" onClick={run.finish}>{FINISHED}</button>}{(asks || back) && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}<TapInstead onClick={run.tapInstead} /></>
+    : step === 'examiner' ? <button type="button" class="btn main" disabled>Start speaking</button>
     : step === 'ready' ? <><button type="button" class="btn main" onClick={() => void run.start()}>Start speaking</button>{spoke && finish}</>
     : step === 'wait' ? (solo ? <button type="button" class="btn main" onClick={run.enough}>I am ready</button> : <button type="button" class="btn main" disabled>Start speaking</button>)
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <><button type="button" class="btn main" onClick={run.finish}>{topic && !led && !late ? 'Stop for a question' : 'I have finished speaking'}</button>{asks && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}</>
-    : step === 'choose' ? (script ? <><button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button>{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>)
+    : step === 'choose' ? <>{script ? <><button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button>{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
     : step === 'stopped' ? <><button type="button" class="btn main" onClick={run.goOn}>{solo ? 'Go on' : 'Go on with the exam'}</button><button type="button" class="btn" onClick={run.end}>{solo ? 'Finish here' : 'End the exam here'}</button></>
-    : <button type="button" class="btn main" onClick={() => onDone(m)}>Look back at it</button>;
+    : <><button type="button" class="btn main" onClick={close}>{solo ? 'See how it went' : 'Look back at it'}</button>{wrong}</>;
   const turn = step === 'examiner' ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing';
   const said = m.runs[m.at]?.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])) ?? [], stopped = m.stops.at(-1);
   return (
-    <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? onDone(m) : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
+    <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
       aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!).left : turned !== null ? 'left to talk' : 'left'}</p>}>
-      <div class="scene"><Table turn={turn} talking={playing || step === 'speaking'} /></div>
+      <div class="scene"><Table turn={turn} talking={playing || yours} /></div>
       <div class="side">
-        <Seats turn={turn} examiner={playing} you={step === 'speaking'} />
+        <Seats turn={turn} examiner={playing} you={yours} />
         <section class="turn" data-step={step}>
           <p class="who part" role="status">{part && !solo ? `Part ${part.number}${parts.every((p, i) => p.number === String(i + 1)) ? ` of ${parts.length}` : ''}: ${nameOf(exam, part.phase)}` : ''}</p>
           <h1 ref={heading} tabIndex={-1}>{says}</h1>
           {step !== 'stopped' && step !== 'over' && <Problem text={run.problem} />}
           {led && (step === 'examiner' || step === 'ready' || step === 'opening' || step === 'speaking') && <Point lead={m.lead} />}
-          {step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
-          {step === 'speaking' && run.mic && <meter ref={run.meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
+          {opens ? <p>{OPENING}</p> : step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
+          {hearing ? <Listening ear={ear} task={task} meter={run.meter} /> : step === 'speaking' && run.mic && <meter ref={run.meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
           {step === 'choose' && script && <p>The app cannot understand you, so tap what fits best. The examiner then answers.</p>}
           {step === 'choose' && part?.phase === 'interactive' && m.plan.task && <Abouts task={m.plan.task} said={said} onTell={about => run.tell({ about })} />}
           {step === 'choose' && topic && <Questions exam={m.plan} onTell={about => run.tell({ about })} />}
@@ -151,10 +220,10 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
           {step === 'over' && <p>Now you can listen to yourself and look back, one part at a time.</p>}
         </section>
         {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
-        {(show || step === 'ready' || (solo && (step === 'examiner' || step === 'wait'))) && <section class="examiner" aria-label="Examiner">
+        {(show || step === 'ready' || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label="Examiner">
           {show && m.says.lines.map(l => <p key={l.id} class="says">{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}
-          {(step === 'ready' || solo) && <p class="row">{step === 'ready' && <button type="button" class="btn quiet" onClick={run.again}>{solo ? 'Listen again' : 'Ask to hear it again'}</button>}{solo && !m.words && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}</p>}
+          {(step === 'ready' || solo || (hearing && isWaiting(ear))) && <p class="row">{((step === 'ready' && !opens) || (hearing && isWaiting(ear))) && <button type="button" class="btn quiet" onClick={run.again}>{solo ? 'Listen again' : 'Ask to hear it again'}</button>}{solo && !m.words && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}{hearing && spoke && solo && <button type="button" class="btn quiet" onClick={run.end}>Finish the practice</button>}</p>}
         </section>}
         {topic && form && step !== 'stopped' && (m.lead ? <Form of={{ title: form.title, points: m.lead.points }} now={pointNow(m.lead)} /> : <Notes of={form} />)}
         <p class={part && own <= 60_000 && step !== 'stopped' && step !== 'wait' ? 'late' : 'sr'} role="status">{!part || step === 'stopped' || step === 'wait' || (late && step !== 'speaking') ? '' : notice(own)}</p>

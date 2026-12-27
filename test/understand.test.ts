@@ -10,7 +10,8 @@ import type { Examples, Understood } from '../src/understand/choose.ts';
 import { ModelFailed } from '../src/errors.ts';
 import { Understanding } from '../src/understand/engine.ts';
 import type { ExampleFile, Model } from '../src/understand/engine.ts';
-import { SafeExaminer, savedWay, saveWay, WAY_KEY } from '../src/understand/examiner.ts';
+import { SafeExaminer } from '../src/understand/examiner.ts';
+import { readDevice, savedWay, saveWay, WAY_KEY } from '../src/app/examiner/choice.ts';
 import type { Examiner, Say } from '../src/understand/examiner.ts';
 import type { Role, Speech } from '../src/understand/models.ts';
 import { LONGEST, pieces } from '../src/understand/pieces.ts';
@@ -202,14 +203,15 @@ describe('any examiner', () => {
   it('is chosen on this device only', () => {
     const kept = new Map<string, string>(), disk = () => ({ get length() { return kept.size; }, key: () => null, clear: () => kept.clear(), getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => { kept.set(k, v); }, removeItem: (k: string) => { kept.delete(k); } }) as Storage;
     expect(savedWay(disk)).toBe('tap');
-    expect(saveWay(disk, 'match')).toBe(true);
-    expect(savedWay(disk)).toBe('match');
+    expect(saveWay('listen', disk)).toBe(true);
+    expect(savedWay(disk)).toBe('listen');
     const s = new Store(disk); s.update(x => x);
     expect(WAY_KEY.startsWith(PREFIX)).toBe(true); // so “delete everything” takes it too
-    expect(exportState(s.state)).not.toContain('match');
-    kept.set(WAY_KEY, 'constructor'); expect(savedWay(disk)).toBe('tap');
+    expect(exportState(s.state)).not.toContain('listen');
+    for (const x of ['constructor', 'match', 'chat', '']) { kept.set(WAY_KEY, x); expect(savedWay(disk)).toBe('tap'); }
+    for (const x of [null, '', '[]', '7', 'null', '{"more":1,"asked":"yes"}', '{']) expect(readDevice(x)).toEqual({ more: false, asked: false }); expect(readDevice('{"more":true,"asked":true}')).toEqual({ more: true, asked: true });
     const broken = () => { throw new Error('refused'); };
-    expect([savedWay(broken), saveWay(broken, 'match')]).toEqual(['tap', false]);
+    expect([savedWay(broken), saveWay('listen', broken)]).toEqual(['tap', false]);
   });
 });
 

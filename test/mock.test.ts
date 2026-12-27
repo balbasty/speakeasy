@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { GRACE, elapsed } from '../src/app/lib/clock.ts';
+import { Ends } from '../src/app/lib/ends.ts';
 import { covered, pointNow } from '../src/app/lib/lead.ts';
-import { GAP, GREETING, LAST, LINE_MOST, again, aloud, answer, asking, begin, blocked, end, goOn, heard, left, linesIn, nextFor, noMic, opening, partOf, planOf, sounds, speaking, spoken, spokenIn, stop, tick, tooLate, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
+import { GAP, GREETING, LAST, LINE_MOST, again, aloud, answer, asking, begin, blocked, end, goOn, heard, kindOf, left, linesIn, mostSecs, nextFor, noMic, opening, partOf, planOf, sounds, speaking, spoken, spokenIn, stop, takeBack, tick, tooLate, unsaid, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { PHASE } from '../src/app/lib/phases.ts';
+import type { Turn } from '../src/app/screens/Talk.tsx';
 import { helpOf, linesOf, minutesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 import { fixture, short, type Talked } from './fixture/content.ts';
 
@@ -193,4 +195,56 @@ describe('an exam where the examiner leads the topic', () => {
   it('gets no more than the learner has', () => { const x = start(5, ['a', 'b']); speak(x.to(1), 1, 15); expect(covered(x.m.lead!)).toBe(2); expect(x.m.runs[1]!.turns.filter(t => t.who === 'examiner' && isOpener(t.line.id))).toHaveLength(2); expect(planOf(five, () => 0).lead).toBe(null); });
   it('does not change an exam where the learner leads', () => { const x = new Play(planOf(exam, () => 0, chance(1), POINTS)); expect(x.m.lead).toBe(null); x.to(1).talk(); expect(asking(x.m)).toBe(x.m); expect(linesIn(x.m.plan).some(id => /-intro$|^point-|^answer-/.test(id))).toBe(false); });
   it('draws as many subjects as the exam has', () => { for (const n of [1, 2, 3]) { const e = { ...five, conversation: { ...five.conversation, subjects: n } }, x = new Play(planOf(e, () => 0, chance(n), POINTS), n); expect(x.m.plan.areas).toHaveLength(n); x.to(2); speak(x, 2, 12); expect(x.m.runs[2]!.turns.filter(t => t.who === 'examiner' && t.line.id.endsWith('-intro'))).toHaveLength(n); } });
+});
+
+describe('an exam in which the examiner hears the end of a turn', () => {
+  /** What useExam does with the sound, without a page: the ear decides when a turn is over, and nobody taps but for the tiles. */
+  class Ears extends Play {
+    taps = 0; steps: string[] = [];
+    /** One turn: so long nothing, then speech, then nothing until the app ends it. */
+    turn(talk: number, wait = 700, cue: Cue = 'next', kind = kindOf(this.m)) {
+      expect(this.m.step).toBe('ready'); this.m = speaking(opening(this.m, this.t), this.t); const ear = new Ends(kind), power = (ms: number) => (ms < wait || ms >= wait + talk || (ms - wait) % 300 >= 200 ? 1e-7 : 1e-2), most = mostSecs(this.m, this.t) * 1000; let at = 0;
+      while (ear.hear(power(at)) !== 'ended' && ear.now !== 'nobody' && at < most) { at += 20; this.t += 20; if (at % 260 === 0) this.m = tick(this.m, this.t, this.r); }
+      this.was = this.m; this.steps.push(`${partOf(this.m)?.phase ?? 'greeting'} ${ear.now}`); if (ear.now === 'nobody') { this.m = unsaid(this.m, this.t); return ear.now; }
+      this.said = { who: 'you', secs: at / 1000, take: null }; this.ended = this.t; this.m = spoken(this.m, this.said, this.t, this.r);
+      if (this.m.step === 'choose') { const p = partOf(this.m)!; if (p.phase !== 'conversation') this.taps++; this.tell(p.phase === 'conversation' ? 'next' : cue); } return ear.now;
+    }
+    was!: Mock; said!: Turn; ended = 0;
+    /** The examiner speaks, or it is quiet. */
+    until() { while (this.m.step === 'examiner' || this.m.step === 'wait') { if (this.m.step === 'examiner') this.listen(2500); else this.wait(500); } return this; }
+  }
+  const exams = ['gese-7', 'gese-5', 'languagecert-b1', 'ise-2'].map(id => [id, JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam] as const);
+  it.each(exams)('needs no tap but for the tiles, keeps the order and says nothing twice: %s', (_, e) => {
+    for (let seed = 1; seed <= 3; seed++) {
+      const x = new Ears(planOf(e, () => 0, chance(seed), ['One', 'Two', 'Three', 'Four', 'Five']), seed); let n = 0;
+      while (x.until().m.step !== 'over') { const p = partOf(x.m)?.phase, about = p === 'interactive' ? { about: x.m.plan.task!.replies[n % 6]!.about } : p === 'decide' ? { about: partOf(x.m)!.script!.plan!.options[n % 6]!.name } : 'next'; expect(x.turn(p === 'topic' ? 24_000 : 5000 + (n % 4) * 3000, 700, about)).toBe('ended'); expect(++n).toBeLessThan(120); }
+      expect(x.m.runs.every(r => r.finished)).toBe(true); const tiles = x.m.plan.parts.filter(p => p.phase === 'interactive' || p.phase === 'decide' || (p.phase === 'topic' && x.m.plan.lead)); if (!x.m.plan.lead) expect(x.taps > 0).toBe(tiles.length > 0); if (!tiles.length) expect(x.taps).toBe(0);
+      for (const r of x.m.runs) { const ids = r.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), asked = ids.filter(id => /-(ask|scene|reply|back)$|-reply-\d$/.test(id)); expect(new Set(asked).size).toBe(asked.length); }
+    }
+  }, 60_000);
+  it('listens for what the part needs', () => {
+    const kinds = (e: Exam, points: string[] = []) => { const x = new Ears(planOf(e, () => 0, chance(2), points), 2), seen = new Map<string, Set<string>>(); while (x.until().m.step !== 'over') { const p = partOf(x.m)?.phase ?? 'greeting'; seen.set(p, (seen.get(p) ?? new Set()).add(kindOf(x.m))); x.turn(20_000, 500, { about: null }); } return Object.fromEntries([...seen].map(([k, v]) => [k, [...v].sort().join(' ')])); };
+    expect(kinds(exams[0]![1])).toEqual({ greeting: 'answer', topic: 'topic', interactive: 'answer', conversation: 'answer' });
+    expect(kinds(exams[1]![1], ['One', 'Two']).topic).toBe('answer'); // the examiner leads
+    expect(kinds(exams[2]![1])).toEqual({ personal: 'answer', roleplay: 'answer', decide: 'answer', listening: 'answer', talk: 'answer talk' });
+    expect(kinds(exams[3]![1]).report).toBe('answer talk');
+  });
+  it('keeps the clock running when nobody speaks, and goes on when the time is up', () => {
+    const x = new Ears(planOf(real, () => 0, chance(1)), 1); x.until(); x.turn(4000); x.until(); expect(x.m.at).toBe(1); const before = x.left; expect(x.turn(0)).toBe('nobody'); expect(x.m.step).toBe('ready'); expect(Math.abs(before - x.left - 20_000)).toBeLessThan(50); expect(x.m.runs[1]!.turns.filter(t => t.who === 'you')).toHaveLength(0);
+    x.wait(5 * MIN); expect(x.m.at).toBe(2);
+  });
+  it('takes back a wrong end: the words, the course, the points and the clock', () => {
+    for (const [name, e] of exams) for (let seed = 1; seed <= 2; seed++) {
+      const x = new Ears(planOf(e, () => 0, chance(seed), ['One', 'Two', 'Three', 'Four', 'Five']), seed); let n = 0;
+      while (x.until().m.step !== 'over') {
+        const cue: Cue = n % 3 ? 'next' : { about: null }, start = x.m; x.turn(6000 + (n % 3) * 9000, 600, cue); const { was, said, ended } = x, spent = left(was, ended); x.wait(n % 5000);
+        // Whatever came after it, even another part or the end of the exam, has never been.
+        const back = takeBack(was, said, ended, x.t + 4000); expect([back.at, back.step, back.lead, back.course, back.moves, back.extra], name).toEqual([start.at, 'opening', start.lead, start.course, start.moves, start.extra]);
+        expect(back.runs[back.at]!.turns.slice(0, -1)).toEqual(start.runs[start.at]!.turns); expect(back.runs[back.at]!.turns.at(-1)).toBe(said); expect(back.runs[back.at]!.finished).toBe(false); expect(left(back, x.t + 60_000)).toBe(spent); expect(kindOf(back)).toBe(kindOf(start));
+        if (n++ % 4 === 0) { x.m = speaking(back, x.t + 4000); x.t += 4000; const most = x.m.says.move?.most; if (most) expect(most).toBeCloseTo(Math.max(1, start.says.move!.most! - (said.who === 'you' ? said.secs : 0)), 0); x.m = spoken(x.m, { who: 'you', secs: 2, take: null }, x.t, x.r); if (x.m.step === 'choose') x.tell(cue); }
+        expect(n).toBeLessThan(150);
+      }
+      expect(x.m.runs.every(r => r.finished)).toBe(true);
+    }
+  }, 60_000);
 });

@@ -4,6 +4,7 @@ import { inWords } from '../lib/clock.ts';
 import { spoken } from '../lib/next.ts';
 import { SOUND_CHECK } from '../../config.ts';
 import { CheckSounds } from '../check/Sounds.tsx';
+import { ExaminerCard } from '../examiner/Card.tsx';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
 import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, preparing, replaceWith, type Settings, type State } from '../lib/state.ts';
@@ -37,6 +38,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
       <YourExam id={id} />
+      <ExaminerCard />
       {SOUND_CHECK && <CheckSounds synced={connected} />}
       <Data />
       <Sync holds={holds} />

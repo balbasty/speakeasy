@@ -444,3 +444,15 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .desk.both .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; } .desk.both .pane { position: sticky; top: 0; max-height: calc(100dvh - 9.5rem); overflow-y: auto; overscroll-behavior: contain; padding-right: .5rem; } .passages article { scroll-margin-top: 0; }
   .desk:not(.both) { max-width: 42rem; margin: 0 auto; }
 }
+
+/* The microphone opens by itself, and the app hears when a turn is over. */
+.task { margin: 0 auto .25rem; font-size: 1.15rem; }
+.ear { display: flex; gap: .5rem; align-items: center; justify-content: center; min-height: 3.2rem; margin: .5rem auto 0; max-width: 24rem; }
+.ear span { flex: 0 1 auto; } .ear .icon, .ear .ring { flex: none; color: var(--main); }
+.ring { width: 2rem; height: 2rem; fill: none; stroke: var(--line); stroke-width: 3; transform: rotate(-90deg); }
+.ring circle + circle { stroke: var(--main); stroke-dasharray: 1; animation: empty 1.5s linear forwards; }
+@keyframes empty { to { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) { .ring circle + circle { animation: none; } }
+.new { display: inline-block; margin-left: .25rem; padding: 0 .45rem; border: 1.5px solid var(--edge); border-radius: 6px; font-size: .85rem; line-height: 1.5; }
+.which { display: flex; gap: .5rem; align-items: flex-start; } .which .icon { flex: none; margin-top: .2rem; color: var(--main); }
+.examiners input:disabled + span { color: var(--soft); }

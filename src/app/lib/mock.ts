@@ -1,5 +1,6 @@
 import type { Turn } from '../screens/Talk.tsx';
 import { GRACE, elapsed, newClock, pause, run, type Clock } from './clock.ts';
+import type { Kind } from './ends.ts';
 import { YOURS, answerTo, invites, newLead, nextLead, type Lead } from './lead.ts';
 import { PHASE } from './phases.ts';
 import { decideNext, isScripted, linesInScript, scriptOf, type Move, type Script } from './script.ts';
@@ -131,6 +132,18 @@ export const opening = (m: Mock, now: number): Mock => { const c = pause(m.clock
 export const speaking = (m: Mock, now: number): Mock => (m.step === 'opening' ? { ...m, step: 'speaking', clock: run(m.clock, now), seen: now } : m);
 /** The microphone did not start. */
 export const noMic = (m: Mock, now: number): Mock => (m.step === 'opening' ? { ...m, step: 'ready', clock: run(m.clock, now), seen: now } : m);
+/** The microphone was on, but nobody spoke, or the learner wants to hear the examiner again first. Nothing of the turn is kept. */
+export const unsaid = (m: Mock, now: number): Mock => (m.step === 'speaking' ? { ...m, step: 'ready', seen: now } : m);
+/** What to listen for, where the app finds the end of a turn. */
+export const kindOf = (m: Mock): Kind => (m.says.move?.most ? 'talk' : partOf(m)?.phase === 'topic' && !isLeading(m) ? 'topic' : 'answer');
+/**
+ * “I had not finished”: the app thought that a turn was over, and it was not. `was` is the exam while the learner spoke, `at` when that ended, and `turn` what
+ * was said until then, which is kept. The learner goes on in the same turn, as if the examiner had said nothing meanwhile. The microphone has to open again.
+ */
+export function takeBack(was: Mock, turn: Turn | null, at: number, now: number): Mock {
+  const clock = pause(was.clock, at), { move } = was.says, most = move?.most && Math.max(1, move.most - inTurn(was, at) / 1000);
+  return { ...was, step: 'opening', says: most ? { ...was.says, move: { ...move!, most } } : was.says, clock, from: clock, seen: now, asking: false, runs: change(was, r => (turn ? { ...r, turns: [...r.turns, turn] } : r)) };
+}
 /** The learner says that the turn that is ending had a question for the examiner. Only in the topic, and only where the exam has answers for that: elsewhere the app asks after each turn. */
 export const asking = (m: Mock): Mock => (m.step === 'speaking' && mayAsk(m) ? { ...m, asking: true } : m);
 export const isLeading = (m: Mock): boolean => !!m.lead && partOf(m)?.phase === 'topic';
