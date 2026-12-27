@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-three: GESE Grade 5 (B1) and GESE Grade 7 (B2) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
+four: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -144,10 +144,19 @@ Checked on 27 December 2026 on LanguageCert's own pages and files and on GOV.UK.
   B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `abouts.tsx` says so with the date of the check.
 - Not found, so not claimed: whether a role play's situation is also on the screen, how many turns part 3 has, what each band of marks means, and how many marks 4A has by itself.
 
-## The state and the third exam
+## The exam: Trinity ISE II
+
+[ISE-2.md](ISE-2.md) has every fact with its source and the date of the check, and what was not found. In short, for the paper edition, which is the one for visas:
+
+- **Speaking & Listening**, 20 minutes with an examiner: topic (4), collaborative task (4), conversation on one subject (2), independent listening (8). The last two minutes are the examiner's own time.
+- **Reading & Writing**, 2 hours on paper: long reading and multi-text reading (15 questions each), reading into writing and extended writing (150 to 180 words each). The times for the tasks are advice: 20, 20, 40, 40.
+- Choices of ours: the recording is hidden at first, notes are offered only from the second hearing, the learner has one minute for the report, and says by a tap what the examiner cannot hear ("I asked a question").
+- The app shows how many reading questions were right, and no result: Trinity does not publish how it weights the marks. It never marks writing or speaking.
+
+## The state and later exams
 
 Version 5 stayed as it was. It already keeps, merges and rewrites exams and parts that it does not know, as long as their names have the usual form, and `languagecert-b1` and its five parts do.
-`test/state-5.test.ts` proves it with the state code of commit e8e1a0c (`test/fixture/state-5.ts`), the last version before this exam.
+`test/state-5.test.ts` proves it with the state code of commit e8e1a0c (`test/fixture/state-5.ts`), the last version before that exam. ISE II needed no change either: `score` and `words` were in version 5 already, unused until now.
 
 ## Practice, phase by phase
 
@@ -157,7 +166,8 @@ Version 5 stayed as it was. It already keeps, merges and rewrites exams and part
   they asked about, and the examiner gives the matching short reply. "Something else" gets a general reply.
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
-- **Parts that follow a script** (LanguageCert): one exercise for each part, with the official times. See below.
+- **Parts that follow a script** (LanguageCert, and the listening of ISE II): one exercise for each part, with the official times. See below.
+- **Reading and writing** (ISE II): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
@@ -244,30 +254,34 @@ If it is ever turned off, nothing offers it, nothing of it is downloaded or star
 ("Yes" for a phrase). `SOUND_CHECK=off npm run build` makes one build without it, and `SOUND_CHECK=off npm test` tests that way. What follows here is for when it is on.
 
 **Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
-With the check below switched on, a recording of a word that it knows well has only "Next", and the check decides after the round. Without a recording, the second button is there.
+With the check below switched on, "Check it" is there too. Nothing asks for it: a word that is not checked counts as practised.
 
-**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, or at the end of a round. The last two offer it
+**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, under a recording, or at the end of a round. The last three offer it
 only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
 
 - **The round:** in a topic that can be checked, "Say the words" then has only phrases ("Say … again.") that can be checked. Other topics say that they cannot be checked.
-- **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
-  One check runs at a time, over all tabs, because of the memory.
+- **"Check it"** comes after a recording, right under the word, as often as the learner likes. If the model is not on the device, the same button offers the download.
+- **The worker** (`src/app/check/session.ts`) starts at the first "Check it". It stays for the next words and for another round, and ends at once when the learner leaves the round or hides the page. Starting it
+  for every word took several times as long, and some browsers give the memory of an ended worker back late. One check runs at a time, over all tabs, because of the memory.
 - **When it does not start:** the worker gives signs while it starts. After 25 s of silence it is ended, and one quiet second try follows, with a new worker. Not after a crash, with damaged
-  files, after a failed safety test, or once a word has been checked. The model never stays between two rounds: on a phone, recordings and other models need that memory.
+  files, after a failed safety test, or once a word has been checked.
 - **After a recording:** the sound worklet ends before its audio context is closed (`src/app/lib/recorder.ts`). Otherwise WebKit keeps a thread with a JavaScript engine for each recording until
   the page is closed. After 40 recordings the check took about twice as long to start, and on a busy computer it did not start at all.
-- **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
-  The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
-- **What comes back:** a word counts as practised at "Next", so nothing is lost if the check is skipped, fails or never ends. After a check, words worth another go come back the
-  next day. Where nothing stood out, a word that is due comes later, but it never leaves Review by the check alone, because the check misses many mistakes: every 21 days at most.
-- **When a word is named:** only below a strict limit, `strong` in `src/sounds/words.json`. A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **What it says about a word:** "We understood: grin", next to "Your word: green", then what made the difference, one tip, and buttons to hear the example, the other word and oneself. Where the mistake
+  makes no other word: "We understood: milk, but with a long ee". "We understood: green" when it fits, and nothing more. "We are not sure what you said" when neither fits well enough, with what to try.
+  The texts are in `slips` in `content/general.json`, one for each mistake. It never says that a word was right, and gives no number.
+- **The limits:** a mistake is named only at `strong` in `src/sounds/words.json` or below. The word itself counts as understood only above `SURE` in `src/app/check/say.ts`. Between them it is "not sure".
+  A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **The end of the round** lists what was understood, those worth another go first, with "Practise these again".
+- **What comes back:** a word that was misunderstood the last time it was checked comes back the next day. A later good try in the same exercise clears that. A word that was understood and is due comes later, but it never
+  leaves Review by the check alone, because the check misses mistakes: every 21 days at most. "Not sure" changes nothing. If the learner goes on while the check is at work, its answer still counts.
 - **Experimental sounds** (`experimental` in the same file) are short i, short oo, a (hat), u (cup), o (boat), er, both th, and -ed said t or d: few British samples, many mistakes missed, or good words named too often. They have the label
-  "Experimental" and their own group after the round. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, and its words in a topic, with a line in `NEARER` (`src/app/check/say.ts`). j is not checked.
-- **What it says about a sound:** at most one sentence in a round, "Long ee, as in green: this sound may need practice." It needs at least five clear tries with three words.
+  "Experimental" wherever the app speaks of them. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, its words in a topic, and its texts in `slips`. j is not checked.
+- **What it says about a sound:** at most one sentence at the end of a round, "In your last rounds, we often misunderstood this sound: long ee, as in green." It needs at least five clear tries with three words.
   `src/sounds/difficulty.ts` weighs the last tries with how often the model is wrong (`phrase` in `src/sounds/words.json`).
 - **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
 - **When it goes wrong:** missing or damaged files are never downloaded again by themselves, and the check is then off. A mark (`speakeasy:check:busy`) shows that the page died during
-  a check. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
+  a check. It is there as long as the model is in memory. After the first time, the model goes after every word (`each`), also in later rounds. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
 - **How far it can be trusted:** see `docs/PRONUNCIATION.md`.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
@@ -332,7 +346,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json`, `gese-5.json` and `languagecert-b1.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `languagecert-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -355,7 +369,7 @@ of the form in any order, asks at most two more things about each, and moves on 
 about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
 the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
-Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are eight
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are thirteen
 kinds of parts, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
@@ -408,8 +422,14 @@ interface Exam {
   decide?: { tasks: { id; title; prompt: Line; options: { name; picture; line: Line }[]; model: { who; text }[] }[]; other: Line[]; agreed: Line; sooner: Line };   // picture: a name in src/app/ui/pictures.ts
   listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
   talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
+  report?: { first: Line; ask: Line; tell: Line; recordings: { id; title; subject; speaker; text: Line; gist: string; again: Line; points: { heading; items: { point; proof }[] }[]; model: string }[] };   // a recording heard twice. ask: what was it about; tell: now report; again: what to listen for; proof: exact words of the text
+  // On paper: no lines and no sounds. `paper` is their mock exam.
+  paper?: { minutes: number; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
+  reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] };   // one text with paragraphs, or four texts A to D; fifteen questions each: titles or which, truths, gaps. Each answer has `why` and `proof`
+  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] };     // prompt, words: [least, most], checklist, model; in sources also `set` (the id in texts) and `points`
 }
 ```
+A part can have a `name`, when the exam's own is not the plain one of the kind ("Collaborative task" for `interactive`). `types.ts` has the full types.
 
 The example questions are in a second file, `content/understand/gese-7.json`, because only the optional models need them.
 Grade 5 needs none, because it has no tasks.
@@ -431,6 +451,7 @@ interface General {
   id: 'general'; voices: Voice[];
   sounds: { id; name; example; tip; pairs: [string, string][]; say: string[]; again?: string[] }[];   // a pair differs in one sound only; `again`: words said in “Say … again.”
   words: Record<string, { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
+  slips: { sound; right: string; heard: { as?: string[]; with; what; like?; tip; words?: Record<string, string> }[] }[];   // what “Check it” says about each mistake; `words`: green → grin
   sentences: { id; name; tip; items: { id; marked: string }[] }[];                   // [strong], {main stress}, | pause, _ joined words
   phrases: { id; name; about; items: { id; cue; task; ways: { level: 'B1' | 'B2'; text }[] }[] }[];
   points: { id; name; kind: 'situation' | 'opinion'; text; point: Ask; next: Ask }[];   // Ask = { right; wrong: [text, why][] }
@@ -443,9 +464,9 @@ The id of a word is the word itself.
 
 ## Order of work
 
-1. Base and exam practice for Grade 7, then Grade 5, then LanguageCert B1, and a choice between them (now). [EXAMS.md](EXAMS.md) has the next ones.
+1. Base and exam practice for Grade 7, then Grade 5, then LanguageCert B1 and ISE II, and a choice between them (now). [EXAMS.md](EXAMS.md) has the next ones.
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full mock exam (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
-6. Other exams, levels and providers. Later: parts for reading, which the app can mark, and for writing, which it cannot.
+6. Other exams, levels and providers.

@@ -1,5 +1,5 @@
 import { freshLine, leastUsed, shuffled, type Chance } from './talk.ts';
-import type { Exam, Hearing, Line, Personal, Phase, Joint, Play, Surprise } from './types.ts';
+import type { Exam, Heard, Hearing, Line, Personal, Phase, Joint, Play, Surprise } from './types.ts';
 
 /**
  * The parts whose course is known before they begin are a list of moves: what the examiner says, and what comes after it.
@@ -17,12 +17,12 @@ export interface Move {
 /** What the screen and the review need to know about a part besides its moves. `ids` go into the saved practice. */
 export interface Script {
   phase: Phase; ids: string[]; moves: Move[];
-  questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line }; hearing?: Hearing; surprise?: Surprise;
+  questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line }; hearing?: Hearing; surprise?: Surprise; recording?: Heard;
 }
-export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk';
+export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report';
 
 /** Seconds, all from the official format. */
-export const READ = 10, NOTES = 30, TALK = 90;
+export const READ = 10, NOTES = 30, TALK = 90, REPORT = 60;
 const ANSWER = 20, PLAY = 45;
 type Uses = (id: string) => number;
 
@@ -50,6 +50,10 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
   if (phase === 'talk' && exam.talk) {
     const { topics, notes, begin, thanks, more } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics);
     return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, notes], then: 'wait', secs: NOTES }, { ...say(begin), most: TALK }, say(thanks, t.followUp), ...shuffled(more, random).map(l => say(l))] };
+  }
+  if (phase === 'report' && exam.report) {
+    const { first, ask, tell, recordings } = exam.report, r = one(recordings);
+    return { phase, ids: [r.id], recording: r, moves: [{ lines: [first, r.text], then: 'go' }, say(ask), { lines: [r.again, r.text], then: 'go' }, { ...say(tell), most: REPORT, must: REPORT }] };
   }
   return null;
 }

@@ -10,7 +10,7 @@ import { firstPlace } from './lib/update.ts';
 import type { Chosen } from './rest.tsx';
 import { Home } from './screens/Home.tsx';
 import { Bar } from './ui/Bar.tsx';
-import { Title } from './ui/bits.tsx';
+import { Coming } from './ui/Coming.tsx';
 import { Entrance } from './ui/Entrance.tsx';
 import { Frame } from './ui/Frame.tsx';
 
@@ -27,9 +27,6 @@ function useContent(id: ExamId | null, first: Chosen): Exam | null | undefined {
   return id ? got.get(id) : null;
 }
 
-/** Until the other pages are there, which is mostly at once. */
-const Coming = () => rest.failed ? <><Title>This page did not load</Title><p>Check your connection, then try again.</p><p class="row"><button type="button" class="btn main" onClick={() => location.reload()}>Try again</button></p></> : <p class="coming" role="status">Loading…</p>;
-
 /** `first` is the content of the exam that was chosen when the page was opened. */
 export function App({ first }: { first: Chosen }) {
   const state = useStore(), { theme, text } = state.settings, id = inUse(state), now = useContent(id, first), route = useRoute(), [page = 'home', a = '', b = ''] = route, key = page === 'credits' ? page : `${page}/${a}/${b}`; // a change of tab is not a new page
@@ -38,7 +35,7 @@ export function App({ first }: { first: Chosen }) {
   const opened = useRef<{ key: string; exam: Exam | null }>({ key: '', exam: null });
   if (opened.current.key !== key || !opened.current.exam) opened.current = { key, exam: now ?? null };
   const at = home ? { title: 'Home', view: <Frame key={key} page="home" scene={<Bar />}>{now === undefined ? <p role="status">Loading the exercises…</p> : <Home id={id} exam={now} />}</Frame> }
-    : others ? others.place(route, key, id, now, opened.current.exam) : { title: '', view: <Frame key={key} page={page}><Coming /></Frame> };
+    : others ? others.place(route, key, id, now, opened.current.exam) : { title: '', view: <Frame key={key} page={page}><Coming part={rest} /></Frame> };
   useLayoutEffect(applyLook, [theme, text]);
   useLayoutEffect(() => { scrollTo(0, firstPlace()); }, [key]);
   useLayoutEffect(() => { document.title = `${at.title && `${at.title} · `}Speakeasy`; }, [at.title]);

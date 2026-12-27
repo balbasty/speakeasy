@@ -528,6 +528,62 @@
     "March": { "sounds": "m ɑː tʃ" },
     "cheaper": { "sounds": "ˈtʃ iː p ə" }
   },
+  "slips": [
+    { "sound": "short-i", "right": "In “{word}”, it is the short i.", "heard": [
+      { "with": "with a long ee", "what": "Your vowel sounded like the long ee in “{like}”.", "like": "sheep", "tip": "Do not smile. Relax your lips, let your tongue drop a little, and make the sound short.", "words": {"six": "seeks"} }
+    ] },
+    { "sound": "long-ee", "right": "In “{word}”, it is the long ee.", "heard": [
+      { "with": "with a short i", "what": "Your vowel sounded like the short i in “{like}”.", "like": "ship", "tip": "Smile a little, push your tongue up and forward, and hold the sound longer.", "words": {"green": "grin", "read": "rid", "meet": "mitt"} }
+    ] },
+    { "sound": "short-u", "right": "In “{word}”, it is the short oo.", "heard": [
+      { "with": "with a long oo", "what": "Your vowel sounded like the long oo in “{like}”.", "like": "food", "tip": "Do not push your lips forward. Relax them, and make the sound short." }
+    ] },
+    { "sound": "a-hat", "right": "In “{word}”, it is the short a.", "heard": [
+      { "as": ["ɛ", "e"], "with": "with a short e", "what": "Your vowel sounded like the short e in “{like}”.", "like": "bed", "tip": "Drop your jaw and open your mouth wider." },
+      { "as": ["ɑː", "ɑ"], "with": "with a long ar", "what": "Your vowel sounded like the long ar in “{like}”.", "like": "heart", "tip": "Keep your tongue forward, behind your bottom teeth, and make the sound shorter." },
+      { "with": "with a short u", "what": "Your vowel sounded like the short u in “{like}”.", "like": "cup", "tip": "Open your mouth wider and keep your tongue forward, behind your bottom teeth.", "words": {"bank": "bunk"} }
+    ] },
+    { "sound": "u-cup", "right": "In “{word}”, it is the short u.", "heard": [
+      { "as": ["uː", "u", "ʉ", "y", "yː"], "with": "with a long oo", "what": "Your vowel sounded like the long oo in “{like}”.", "like": "food", "tip": "Do not round your lips. Open your mouth a little, and make the sound short." },
+      { "as": ["ɛ"], "with": "with a short e", "what": "Your vowel sounded like the short e in “{like}”.", "like": "bed", "tip": "Do not spread your lips. Relax them, and let your tongue rest in the middle of your mouth.", "words": {"money": "many", "butter": "better"} },
+      { "with": "with a short a", "what": "Your vowel sounded like the short a in “{like}”.", "like": "hat", "tip": "Open your mouth less, relax your tongue, and keep the sound short.", "words": {"run": "ran", "butter": "batter"} }
+    ] },
+    { "sound": "er-work", "right": "In “{word}”, it is the long er.", "heard": [
+      { "with": "with a long aw", "what": "Your vowel sounded like the long aw in “{like}”.", "like": "walk", "tip": "Do not round your lips. Keep them flat and your tongue still in the middle of your mouth. Do not say the r.", "words": {"word": "ward", "world": "walled"} }
+    ] },
+    { "sound": "o-boat", "right": "In “{word}”, the vowel moves: it starts relaxed and ends round.", "heard": [
+      { "with": "with a long aw", "what": "Your vowel sounded like the long aw in “{like}”.", "like": "walk", "tip": "Start with relaxed lips, then slowly make them round. You should feel your lips move.", "words": {"phone": "fawn", "snow": "snore", "road": "roared", "cold": "called"} }
+    ] },
+    { "sound": "th-think", "right": "In “{word}”, it is th, without your voice.", "heard": [
+      { "as": ["t", "tʃ", "d"], "with": "with a t", "what": "Your th sounded like the t in “{like}”.", "like": "tree", "tip": "Do not stop the air. Put the tip of your tongue lightly between your teeth, and let the air go on.", "words": {"fourth": "fort"} },
+      { "with": "with an s", "what": "Your th sounded like the s in “{like}”.", "like": "sick", "tip": "Bring the tip of your tongue forward until it is just between your teeth. Then blow gently.", "words": {"fourth": "force"} }
+    ] },
+    { "sound": "th-this", "right": "In “{word}”, it is th, with your voice.", "heard": [
+      { "as": ["d", "t"], "with": "with a d", "what": "Your th sounded like the d in “{like}”.", "like": "day", "tip": "Do not stop the air. Put the tip of your tongue lightly against your top teeth, and let your voice go on.", "words": {"those": "doze", "though": "dough"} },
+      { "with": "with a z", "what": "Your th sounded like the z in “{like}”.", "like": "zoo", "tip": "Bring the tip of your tongue forward until it touches your top teeth. Keep your voice on." }
+    ] },
+    { "sound": "h-start", "right": "The word “{word}” has an h.", "heard": [
+      { "with": "without its h", "what": "We did not hear the h.", "tip": "Breathe out before the vowel, as if you clean a window with your breath." }
+    ] },
+    { "sound": "no-h", "right": "The word “{word}” has no h.", "heard": [
+      { "with": "with an h", "what": "We heard an h before the first vowel, as in “{like}”.", "like": "house", "tip": "Do not breathe out first. Start with your voice, and join the word to the one before it.", "words": {"arm": "harm", "eight": "hate", "always": "hallways", "island": "Highland"} }
+    ] },
+    { "sound": "ed-t", "right": "The word “{word}” ends with a t, and the e is silent.", "heard": [
+      { "as": ["ᵻ d", "ɪ d", "ə d", "ɛ d", "ɪ t", "ə t", "ɛ t", "ᵻ t"], "with": "with an extra syllable at the end", "what": "You said the e of -ed.", "tip": "Go straight to the t, with no vowel before it." },
+      { "with": "without its ending", "what": "We did not hear the t at the end.", "tip": "Finish with a small, clear t before you say “again”.", "words": {"washed": "wash", "stopped": "stop", "watched": "watch", "finished": "finish", "missed": "miss", "cooked": "cook", "danced": "dance", "dressed": "dress"} }
+    ] },
+    { "sound": "ed-d", "right": "The word “{word}” ends with a d, and the e is silent.", "heard": [
+      { "as": ["ᵻ d", "ɪ d", "ə d", "ɛ d", "ɪ t", "ə t", "ɛ t", "ᵻ t"], "with": "with an extra syllable at the end", "what": "You said the e of -ed.", "tip": "Go straight to the d, with no vowel before it." },
+      { "with": "without its ending", "what": "We did not hear the d at the end.", "tip": "Join the d to the next word: it should sound like “d-again”.", "words": {"called": "call", "opened": "open", "moved": "move", "loved": "love", "changed": "change", "enjoyed": "enjoy", "cleaned": "clean", "closed": "close", "tried": "try"} }
+    ] },
+    { "sound": "s-end", "right": "The word “{word}” ends with an s, and it is never silent.", "heard": [
+      { "with": "without its s", "what": "We did not hear the s at the end.", "tip": "Let the air hiss for a moment before you say “again”.", "words": {"shops": "shop", "cats": "cat", "maps": "map", "likes": "like", "streets": "street", "tickets": "ticket", "cakes": "cake", "parents": "parent", "sports": "sport", "lights": "light"} }
+    ] },
+    { "sound": "ch-chair", "right": "In “{word}”, it is ch, which starts with a t.", "heard": [
+      { "as": ["s"], "with": "with an s", "what": "Your ch sounded like the s in “{like}”.", "like": "sick", "tip": "Start with a t. Then move your tongue back a little and push your lips forward.", "words": {"chips": "sips"} },
+      { "with": "with an sh", "what": "Your ch sounded like the sh in “{like}”.", "like": "ship", "tip": "Stop the air first with the tip of your tongue, as for a t. Then let it go.", "words": {"chair": "share", "chips": "ships", "which": "wish", "March": "marsh"} }
+    ] }
+  ],
   "sentences": [
     { "id": "questions", "name": "Questions", "tip": "Questions with what, where or how often go down at the end. Questions with yes or no as an answer often go up.", "items": [
       { "id": "nearest-station", "marked": "[Where's] the [near]est {sta}tion?" },

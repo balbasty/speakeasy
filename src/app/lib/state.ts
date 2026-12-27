@@ -299,9 +299,9 @@ export const addTried = (s: State, more: readonly Tried[], now = Date.now()): St
 const changeMemory = (s: State, id: string, to: (m: Memory | undefined) => Memory): State => ({ ...s, general: joinGeneral(s.general.filter(m => m.id !== id), [to(s.general.find(m => m.id === id))]) });
 /** Counts one try whose result only the check can give, or nobody. */
 export const addPractised = (s: State, id: string, now = Date.now()): State => changeMemory(s, id, m => practised(m, id, now));
-/** Notes down one round of the check: the numbers, and what comes back. The tries were counted before. A word that was not heard well stays as it was. */
-export const addChecked = (s: State, more: readonly { tried: Tried; id: string; again: boolean }[], now = Date.now()): State =>
-  more.reduce((to, { tried, id, again }) => (tried.clear ? changeMemory(to, id, m => judged(m ?? practised(m, id, now), again, now)) : to), addTried(s, more.map(m => m.tried), now));
+/** Notes down what the check says: the numbers, and what comes back. The tries were counted before. `again` null, or a word that was not heard well: the word stays as it was. */
+export const addChecked = (s: State, more: readonly { tried: Tried; id: string; again: boolean | null }[], now = Date.now()): State =>
+  more.reduce((to, { tried, id, again }) => (tried.clear && again !== null ? changeMemory(to, id, m => judged(m ?? practised(m, id, now), again, now)) : to), addTried(s, more.map(m => m.tried), now));
 /** Forgets what the check heard, and keeps the date, so that an old copy cannot bring it back. A day ahead at most: with a date years away, by a wrong clock, nothing new would ever be kept. */
 export const forgetTries = (s: State, now = Date.now()): State => ({ ...s, tries: { forgotAt: Math.min(now + 86400e3, Math.max(later(s.tries.forgotAt), ...s.tries.lists.flatMap(l => l.tries.map(t => t.at)))), lists: [] } });
 /** Notes down the checklist of one practice. */

@@ -3,6 +3,11 @@ export const VOICES = ['emma', 'isabella', 'lewis', 'fable'] as const;
 export type Voice = (typeof VOICES)[number];
 const CLEAREST: Voice[] = ['lewis', 'emma', 'fable', 'isabella']; // by how often the sound model of the trial heard their words right
 export const AGAIN_VOICES: Voice[] = ['emma', 'lewis'];
+/** What the check says about a mistake that it can hear. `sound`: its id in src/sounds/words.json. `right`: what the word needs. In the texts, {word} is the word itself and {like} an example. */
+export interface Slip { sound: string; right: string; heard: Misheard[] }
+/** One thing that is said in place of the right sound. `as`: how the model writes it; the last one has none and takes the rest. `with`: how to name what was understood when it is no word, as in “milk” with a long ee.
+ *  `like`: a word that has this sound. `words`: words that become another real word by this mistake; that one is then named, and stands for {like}. */
+export interface Misheard { as?: string[]; with: string; what: string; like?: string; tip: string; words?: Record<string, string> }
 /** Its sounds in British symbols, with a space between two sounds and ˈ before the stressed syllable. `without`: voices whose clip was not good enough; `withoutAgain`: the same for “Say … again.” */
 export interface Word { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }
 /** The words of `say` are said alone, those of `again` in “Say … again.” */
@@ -25,7 +30,7 @@ export type Text = { id: string; situation?: string } & (
   | { type: 'order'; situation: string; start: string; parts: string[]; about: string }
   | { type: 'write'; hint: string } & Gap);
 export interface TextTopic { id: string; name: string; about: string; items: Text[] }
-export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; sentences: SentenceTopic[]; phrases: PhraseTopic[]; points: Point[]; gaps: Gap[]; texts: TextTopic[] }
+export interface General { id: 'general'; voices: Voice[]; sounds: SoundTopic[]; words: Record<string, Word>; slips: Slip[]; sentences: SentenceTopic[]; phrases: PhraseTopic[]; points: Point[]; gaps: Gap[]; texts: TextTopic[] }
 
 export const pairId = ([a, b]: readonly [string, string]) => `${a}-${b}`;
 /** Every word of one topic, each once. */
@@ -44,6 +49,11 @@ export function isAgain(g: General, word: string): boolean {
   return phrased.get(g)!.has(word);
 }
 export const againVoicesOf = (g: General, word: string): Voice[] => AGAIN_VOICES.filter(v => !g.words[word]?.withoutAgain?.includes(v));
+/** One clip of a word, if there is one: alone, or else in “Say … again.” */
+export const soundOf = (g: General, word: string): string | null => {
+  const alone = g.sounds.some(t => t.say.includes(word) || t.pairs.some(p => p.includes(word)));
+  return alone ? clip.word(voicesOf(g, word).at(-1)!, word) : isAgain(g, word) ? clip.again(againVoicesOf(g, word)[0]!, word) : null;
+};
 export const againText = (word: string) => `Say ${word} again.`;
 
 export interface Part { text: string; stress: '' | 'strong' | 'main' }

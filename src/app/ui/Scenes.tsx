@@ -160,6 +160,16 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   listening: <><path class="a-deep" d="M18 66V56a42 40 0 0 1 84 0V66H92V56a32 30 0 0 0 -64 0V66Z" /><path class="a-hot" d="M14 58h20v34H22q-8 0 -8 -8ZM86 58h20v26q0 8 -8 8H86Z" />{[[44, 14], [52, 30], [60, 20], [68, 34], [76, 12]].map(([x, h]) => <path key={x} class="a-cream" d={`M${x! - 2} ${74 - h! / 2}h5v${h}h-5Z`} />)}</>,
   // A few notes, and a clock
   talk: <><path class="a-cream" d="M14 16H72V94H14Z" /><path class="a-hot" d="M14 16H72V27H14Z" />{[[40, 34], [54, 24], [68, 38]].map(([y, w]) => <path key={y} class="a-deep" d={`M22 ${y}h${w}v5h-${w}Z`} />)}<circle class="a-deep" cx="84" cy="68" r="25" /><circle class="a-light" cx="84" cy="68" r="19" /><path class="a-deep" d="M82 54h4v13l9 6 -2.500 3.500 -10.500 -7Z" /></>,
+  // Headphones on a page of notes
+  report: <><path class="a-cream" d="M30 44H90V100H30Z" />{[[66, 44], [77, 36], [88, 40]].map(([y, w]) => <path key={y} class="a-deep" d={`M38 ${y}h${w}v4h-${w}Z`} />)}<path class="a-deep" d="M24 48V42a36 34 0 0 1 72 0V48H87V42a27 25 0 0 0 -54 0V48Z" /><path class="a-hot" d="M20 42h17v26H27q-7 0 -7 -7ZM83 42h17v19q0 7 -7 7H83Z" /></>,
+  // One long page
+  reading: <><path class="a-cream" d="M28 8H92V100H28Z" /><path class="a-hot" d="M36 17H70V24H36Z" />{[32, 40, 48, 60, 68, 76, 88].map((y, i) => <path key={y} class="a-deep" d={`M36 ${y}h${i === 2 || i === 5 ? 30 : 48}v4h-${i === 2 || i === 5 ? 30 : 48}Z`} />)}</>,
+  // Four short texts, one of them with bars
+  texts: <><path class="a-cream" d="M12 10H56V50H12ZM64 10H108V50H64ZM12 58H56V98H12Z" /><path class="a-light" d="M64 58H108V98H64Z" />{[[18, 18, 24], [18, 28, 32], [18, 37, 28], [70, 18, 30], [70, 28, 24], [70, 37, 32], [18, 66, 32], [18, 76, 22], [18, 85, 30]].map(([x, y, w]) => <path key={`${x} ${y}`} class="a-deep" d={`M${x} ${y}h${w}v4h-${w}Z`} />)}<path class="a-hot" d="M71 80h8v12h-8ZM82 66h8v26h-8ZM93 74h8v18h-8Z" /></>,
+  // From several pages into one
+  sources: <><path class="a-light" d="M10 14H44V46H10Z" /><path class="a-hot" d="M10 60H44V92H10Z" /><path class="a-deep" d="M16 22h20v4H16ZM16 32h14v4H16ZM16 68h20v4H16ZM16 78h14v4H16ZM48 28l12 14 -5 1 0 0 3 6 -5 2 -3 -6 -4 3ZM48 80l12 -14 -5 -1 3 -6 -5 -2 -3 6 -4 -3Z" /><path class="a-cream" d="M66 12H110V96H66Z" />{[[24, 30], [34, 32], [44, 24], [58, 32], [68, 28]].map(([y, w]) => <path key={y} class="a-deep" d={`M72 ${y}h${w}v4h-${w}Z`} />)}</>,
+  // A page and a pen
+  writing: <><path class="a-cream" d="M16 12H80V98H16Z" />{[[24, 34], [36, 46], [48, 40], [60, 26]].map(([y, w]) => <path key={y} class="a-deep" d={`M25 ${y}h${w}v4h-${w}Z`} />)}<path class="a-cool" d="M56 72L96 18l10 7 -40 54 -12 6Z" /><path class="a-deep" d="M56 72l10 7 -12 6Z" /></>,
   // A clock with a slice for each part
   mock: <><circle class="a-deep" cx="60" cy="54" r="42" /><path class="a-light" d="M60 54V20A34 34 0 0 1 86.600 75.200Z" /><path class="a-hot" d="M60 54L86.600 75.200A34 34 0 0 1 33.400 75.200Z" /><path class="a-cool" d="M60 54L33.400 75.200A34 34 0 0 1 60 20Z" /><circle class="a-cream" cx="60" cy="54" r="15" /><path class="a-deep" d="M58 34h4v18l9 6 -2.500 3.500 -10.500 -6.500Z" /></>,
   // Two bottles that are almost the same

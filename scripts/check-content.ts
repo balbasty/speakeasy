@@ -1,8 +1,9 @@
-import { linesOf, type Exam, type ExamId } from '../src/app/lib/types.ts';
+import { helpOf, linesOf, type Exam, type ExamId } from '../src/app/lib/types.ts';
 import { RULES } from './check-exam.ts';
+import { checkPaper } from './check-paper.ts';
 
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
-interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; scripted?: Scripted }
+interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; followUps?: number; paper?: true; scripted?: Scripted }
 /** For the parts that follow a script. `subjects` and `questions` of the personal part; `plays` of each kind. Lengths of the longer texts are in words. */
 interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number }
 export const PLANS: Record<ExamId, Plan> = {
@@ -10,6 +11,7 @@ export const PLANS: Record<ExamId, Plan> = {
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 300 } },
+  'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
 const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?)\b/i;
@@ -31,7 +33,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const asks = (p: string, text: string) => { if (!text.endsWith('?')) bad(p, 'is not a question'); };
   const { topic, conversation } = exam, functions = RULES[exam.id]!.functions, tasks = exam.interactive?.tasks ?? [], lines = linesOf(exam);
 
-  const most = (id: string) => (exam.listening?.texts.some(t => t.text.id === id) ? 25 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
+  const most = (id: string) => (exam.listening?.texts.some(t => t.text.id === id) ? 25 : exam.report?.recordings.some(r => r.text.id === id) ? 45 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
 
   // The examiner
   const said = new Map<string, string>();
@@ -47,7 +49,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   // Amounts
   if (topic) { amount('topic.ideas', topic.ideas.length, plan.ideas); amount('topic.interruptions', topic.interruptions.length, plan.interruptions); amount('topic.model.notes', topic.model.notes.length, 2, 8); }
   amount('interactive.tasks', tasks.length, plan.tasks);
-  for (const [name, part] of Object.entries({ topic, conversation, interactive: exam.interactive })) if (part) { amount(`${name}.phrases`, part.phrases.length, 12, 14); amount(`${name}.checklist`, part.checklist.length, 8); }
+  for (const [name, part] of Object.entries({ topic, conversation, interactive: exam.interactive, ...(plan.paper ? { report: exam.report } : {}) })) if (part) { amount(`${name}.phrases`, part.phrases.length, name === 'report' ? 5 : 12, 14); amount(`${name}.checklist`, part.checklist.length, name === 'report' ? 5 : 8, 8); }
 
   // The parts
   if (topic) short('topic.model', topic.model.text.replaceAll('\n\n', ' '), plan.answer);
@@ -70,11 +72,12 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
     for (const q of a.questions) {
       if (!q.id.startsWith(`${a.id}-`)) bad(q.id, `belongs to ${a.id}, but its id does not say so`);
       if (!/^(?:Tell|Describe)\b|\?$/.test(q.ask.text)) bad(q.ask.id, 'is not a question');
-      amount(`${q.id} follow-ups`, q.followUps.length, 2); for (const f of q.followUps) asks(f.id, f.text);
+      amount(`${q.id} follow-ups`, q.followUps.length, plan.followUps ?? 2); for (const f of q.followUps) asks(f.id, f.text);
       if (/\?$/.test(q.back.text) && exam.id === 'gese-5') bad(q.back.id, 'answers with a question');
       amount(`${q.id} model, in words`, count(q.model.text), ...plan.model); amount(`${q.id} notes`, q.model.notes.length, 2, 4); short(`${q.id} model`, q.model.text, plan.answer);
     }
   }
+  if (plan.paper) checkPaper(exam, bad, amount);
   if (plan.scripted) checkScripted(exam, plan, plan.scripted, bad, amount, short);
   for (const f of functions) if (!used.has(f)) bad('functions', `nothing practises “${f}”`);
 
@@ -96,7 +99,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
 function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void) {
   const words = (p: string, text: string, [least, most]: [number, number]) => { amount(`${p}, in words`, count(text), least, most); short(p, text, plan.answer); };
   amount('lines', linesOf(exam).length, 1, s.lines);
-  for (const p of exam.mock.parts) { amount(`${p.phase}.phrases`, exam[p.phase]?.phrases.length ?? 0, 5, 14); amount(`${p.phase}.checklist`, exam[p.phase]?.checklist.length ?? 0, 5, 8); }
+  for (const { phase: p } of exam.mock.parts) { const { phrases, checklist } = helpOf(exam, p); amount(`${p}.phrases`, phrases.length, 5, 14); amount(`${p}.checklist`, checklist.length, 5, 8); }
   amount('personal.areas', exam.personal?.areas.length ?? 0, s.subjects);
   for (const a of exam.personal?.areas ?? []) { amount(a.id, a.questions.length, s.questions); for (const q of a.questions) { if (!q.ask.text.includes('?')) bad(q.ask.id, 'is not a question'); words(`${q.id} model`, q.model, plan.model); } }
   const plays = exam.roleplay?.plays ?? [];

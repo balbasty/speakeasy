@@ -1,13 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { MicError } from '../../recorder.ts';
 import { practiceOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
-import { PHASE, inLetters, shortOf } from '../lib/phases.ts';
+import { inLetters, mockName, nameOf, shortOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
-import { useGuard } from '../lib/router.ts';
+import { useGuard, useUnload } from '../lib/router.ts';
 import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
@@ -22,7 +22,6 @@ import { MockTalk, useExam } from './MockTalk.tsx';
 import { ASKED, useTopicPick } from './Practice.tsx';
 import { CUT, MIC, Problem, SILENT } from './Talk.tsx';
 
-export const MOCK = 'Full mock exam';
 type Stage = 'before' | 'check' | 'exam' | 'review';
 
 /** The whole exam in one go: what will happen, a check of the sound, the exam itself, and a look back. Its logic is in lib/mock.ts. */
@@ -41,28 +40,23 @@ export function MockExam({ exam }: { exam: Exam }) {
   on.current = run;
   // The recordings are nowhere else. So Back asks first, and a computer asks before it closes the page.
   const risk = stage === 'exam' || (stage === 'review' && !!run.mock?.runs.some(r => r.turns.some(t => t.who === 'you' && t.take))), way = useGuard(risk, 'practise');
-  useLayoutEffect(() => {
-    if (!risk) return;
-    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
-    addEventListener('beforeunload', ask);
-    return () => removeEventListener('beforeunload', ask);
-  }, [risk]);
+  useUnload(risk);
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
-  if (stage === 'check' && plan) return <Check player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
+  if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
+  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam, led = isLed(exam);
   return (
     <Frame page="practise">
-      <Title sub={<>The whole exam in one go. It takes about {mock.minutes} minutes.</>} art={<Spot part="mock" />}>{MOCK}</Title>
+      <Title sub={<>{exam.paper ? 'All of the speaking and listening' : 'The whole exam'} in one go. It takes about {mock.minutes} minutes.</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
       <section class="card"><h2>What will happen</h2>
-        {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{PHASE[p.phase].name}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
-          : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {PHASE[p.phase].name}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
+        {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
+          : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
         <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints{exam.listening ? '. Only the questions of the listening part are written' : ' and no written questions'}.</p>
-        <p>The app picks {exam.interactive ? 'the situation and the subjects' : exam.roleplay ? 'the questions, the situations and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : 'that you asked something'}. {led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
+        <p>The app picks {exam.interactive ? `the situation${exam.report ? ', the recording' : ''} and the subjects` : exam.roleplay ? 'the questions, the situations and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
+        <p class="soft">The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say {exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : 'that you asked something'}. {!led && !!exam.topic?.answers && <>When you have asked the examiner a question about your topic, tap “{ASKED}”. </>}{led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
       {exam.topic && <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
@@ -72,6 +66,7 @@ export function MockExam({ exam }: { exam: Exam }) {
       <section class="card"><h2>What you need</h2><ul class="bullets">
         <li>A quiet place, and {mock.minutes} minutes without a break. A phone call stops the exam.</li>
         <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too. In the real exam you get paper.' : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
+        {exam.report && <li>Pen and paper for the listening, if you like. The screen has a place for notes too, from the second time on. In the real exam you get paper.</li>}
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
@@ -83,7 +78,7 @@ export function MockExam({ exam }: { exam: Exam }) {
 
 const TRY = 5; // seconds
 /** Before the start: is the examiner's voice here, can it be heard, and does the microphone work? The recording is only for this check. */
-function Check({ player, sound, plan, minutes, onBack, onStart }: { player: Player; sound: Sound; plan: Plan; minutes: number; onBack: () => void; onStart: (record: boolean) => void }) {
+function Check({ name, player, sound, plan, minutes, onBack, onStart }: { name: string; player: Player; sound: Sound; plan: Plan; minutes: number; onBack: () => void; onStart: (record: boolean) => void }) {
   const lines = [...new Set(linesIn(plan))], [tried, setTried] = useState(0), [lost, setLost] = useState<number | null>(null), [played, setPlayed] = useState(false);
   const [step, setStep] = useState<'idle' | 'opening' | 'speaking'>('idle'), [take, setTake] = useState<Take | null>(null), [problem, setProblem] = useState(''), [noMic, setNoMic] = useState(false);
   const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null);
@@ -112,7 +107,7 @@ function Check({ player, sound, plan, minutes, onBack, onStart }: { player: Play
   }
   const start = (rec: boolean) => { stop.current?.abort(); setTake(null); onStart(rec); }, busy = lost === null || step !== 'idle';
   return (
-    <Session title={MOCK} back={MOCK} onLeave={onBack} scrollKey="check" actions={<>{!noMic && <button type="button" class="btn main" disabled={busy} onClick={() => start(true)}>Start and record</button>}<button type="button" class={noMic ? 'btn main' : 'btn'} disabled={busy} onClick={() => start(false)}>Start without recording</button></>}>
+    <Session title={name} back={name} onLeave={onBack} scrollKey="check" actions={<>{!noMic && <button type="button" class="btn main" disabled={busy} onClick={() => start(true)}>Start and record</button>}<button type="button" class={noMic ? 'btn main' : 'btn'} disabled={busy} onClick={() => start(false)}>Start without recording</button></>}>
       <Title sub="Do this in the place where you will sit.">Sound and microphone</Title>
       <div class="ready-list">
         <section class="card"><h2>1. The examiner{lost === 0 && <Icon name="tick" />}</h2>

@@ -61,6 +61,15 @@ export function useGuard(on: boolean, parent: string) {
     exit() { guard = null; up(parent); },
   };
 }
+/** While `on`, a computer asks before it closes the page: what is on it is nowhere else. */
+export function useUnload(on: boolean) {
+  useLayoutEffect(() => {
+    if (!on) return;
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    addEventListener('beforeunload', ask);
+    return () => removeEventListener('beforeunload', ask);
+  }, [on]);
+}
 let leaving = false;
 /** Goes to the page above. If the learner came from there, this is one step back; otherwise it takes the place of this page. So the browser's Back never leads down again. */
 export function up(path: string) {

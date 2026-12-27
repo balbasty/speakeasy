@@ -13,7 +13,8 @@ export interface About {
   looks?: string[]; // what the examiner looks at. Without it, the page says it in general words
   not?: string[]; // what the real exam has and the app has not
   pages?: string; // where to find it in the guide
-  settlement: 'trinity' | 'languagecert'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  guide?: { url: string; name: string }; // a second guide, where there is one for each sitting
+  settlement: 'trinity' | 'languagecert' | 'skills'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
 }
 export const ABOUT: Partial<Record<ExamId, About>> = {
   'gese-7': {
@@ -54,6 +55,25 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
     not: ['It is not connected with LanguageCert or PeopleCert, and they have not checked it. All questions, situations and texts here are our own. We use the name only to say which exam this practice is for.', 'It cannot understand you, so the examiner’s answers are made to fit whatever you say. A real examiner answers what you really said.', 'It cannot mark you, and it does not know if you would pass.', 'It does not cover booking, prices, what to bring, or taking the exam again. Ask LanguageCert about these.', 'The real screen can look different.'],
     settlement: 'languagecert',
   },
+  'ise-2': {
+    how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.',
+    parts: {
+      topic: { text: 'You talk with the examiner about a topic that you chose and prepared. It is a conversation: the examiner asks, and you can ask too.', points: ['There is no form. You may use notes, and the examiner may see them.', 'The examiner picks from your notes in any order.', 'Do not learn a text by heart. The examiner may interrupt to stop that.'] },
+      interactive: { text: 'The examiner describes a situation or gives an opinion, and then stops. Now it is your job to keep the talk going.', points: ['Ask questions, comment, and give advice.', 'Talk about the examiner’s situation, not about your own.', 'If you say nothing, the examiner says nothing.'] },
+      conversation: { text: 'The examiner picks one of the five subject areas below. You both keep the conversation going.', points: ['Give reasons and examples, and ask something too.'] },
+      report: { text: 'You hear one person speaking for almost three minutes, two times.', points: ['The first time you only listen. Then you say in one or two sentences what it was about.', 'The examiner says what to listen for. The second time you make notes. Nobody marks them.', 'Then you have up to one minute to report what you heard.'] },
+      reading: { text: 'One text of about 500 words, in five paragraphs. Fifteen questions.', points: ['Choose a title for each paragraph. One title is too many.', 'Choose the five true statements out of eight.', 'Complete five sentences with up to three words from the text.'] },
+      texts: { text: 'Four short texts about one subject, about 500 words together. One of them is a picture with figures. Fifteen questions.', points: ['Say which text each statement is about.', 'Choose the five true statements out of eight.', 'Complete a summary with up to three words from the texts.'] },
+      sources: { text: 'You write 150 to 180 words with the ideas of the same four texts.', points: ['Use only information from the texts.', 'Use your own words. Do not copy sentences.', 'Answer all parts of the task.'] },
+      writing: { text: 'You write 150 to 180 words about a subject that is given.', points: ['It can be an essay, an article, an email, a letter, a review or a report.', 'Headings and addresses do not count as words.', 'There is room for a plan. Nobody marks the plan.'] },
+    },
+    functions: ['Start a conversation and keep it going', 'Explain your ideas and opinions', 'Talk about advantages and disadvantages', 'Imagine what could happen, or could have happened', 'Give advice', 'Agree and disagree', 'Ask for more information', 'Find out what you have in common'],
+    grammar: ['Second and third conditional: “If I had known, I would have…”', 'Past perfect: “By the time I arrived, they had left”', 'Present perfect continuous: “I’ve been learning for two years”', 'Reported speech: “She said that she would…”', 'Simple passive, “used to” and relative clauses', 'Words for advice and for possibility: “You should…”, “It might…”', 'Connectors of contrast: “although”, “even though”, “in spite of”', 'These are suggestions of the guide, not rules.'],
+    marks: 'Speaking, listening, reading and writing each get a result: fail, pass, merit or distinction. For visas you need at least a pass in all four. A strong skill does not make up for a weak one. Results come within 21 days.',
+    looks: ['In the topic, the task and the conversation together: how well you communicate, how well you listen and answer, your language, and how clearly and smoothly you speak', 'In the listening: how many of the important points you give, and how soon', 'In the reading: 30 questions, one mark each', 'In the writing: whether you do what the task asks, how you organise the text, and your language. In the third task, also how well you use the texts'],
+    not: ['It is not connected with Trinity College London, and Trinity has not checked it. All texts, questions, situations and recordings here are invented by us. The people, places and figures in them are not real.', 'No teacher has checked this practice material.', 'It cannot understand you, so the examiner’s answers are made to fit whatever you say.', 'It does not mark your speaking or your writing. For the reading it counts the right answers, but it does not know if you would pass: Trinity does not publish how it weights the marks.', 'In the real exam you read and write on paper. Write by hand now and then.', 'It does not cover booking, prices, what to bring, or taking the exam again. Ask Trinity about these.', 'It is not for ISE Digital, which is a different exam on a computer.'],
+    pages: '43 to 51 for speaking and listening, and 68 to 86 for reading and writing', guide: { url: 'https://www.trinitycollege.com/resource?id=6299', name: 'Trinity’s guide to the reading and writing' }, settlement: 'skills',
+  },
 };
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
 const SETTLEMENT: Record<About['settlement'], ComponentChildren> = {
@@ -64,6 +84,9 @@ const SETTLEMENT: Record<About['settlement'], ComponentChildren> = {
     <p>For citizenship, the guide on GOV.UK still says B1 or higher.</p>
     <p>A test counts for two years before you apply. There are special rules for older tests on GOV.UK. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,
+  skills: <><p>On the list, this exam is <b>“Integrated Skills in English II”</b>, level B2, with a pass in reading, listening, speaking and writing. It counts only as the version “Secure English Language Test for UKVI”, at an approved centre in the UK, and for two years before you apply.</p>
+    <p>The rules on GOV.UK ask for level B2 in speaking and listening on most routes to settle from 26 March 2027. Many people therefore need only an exam in speaking and listening, which is shorter. This one tests reading and writing too, which some visas ask for.</p>
+    <p>The Home Office plans to replace all these tests with one new test. When it starts was not yet known on {CHECKED}.</p></>,
 };
 export const Settlement = ({ of }: { of: ExamId }) => { const about = ABOUT[of], e = offered(of); return about && (
   <section class="card"><h2>If you want to settle in the UK</h2>{SETTLEMENT[about.settlement]}

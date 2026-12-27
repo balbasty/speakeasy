@@ -2,8 +2,8 @@ import { useState } from 'preact/hooks';
 import { GeneralProgress, known } from '../general/pages.tsx';
 import { inWords } from '../lib/clock.ts';
 import { aboutNames } from '../lib/exams.ts';
-import { doneIn, oftenMissed, spoken, uses } from '../lib/next.ts';
-import { PHASE } from '../lib/phases.ts';
+import { doneIn, oftenMissed, onPaper, spoken, uses } from '../lib/next.ts';
+import { nameOf } from '../lib/phases.ts';
 import type { Practice } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
 import { PHASES, phasesOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
@@ -17,19 +17,19 @@ function Shares({ ps, phases }: { ps: Practice[]; phases: readonly Phase[] }) {
 }
 const FEW = 10;
 export function Progress({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
-  const s = useStore(), ps = id ? doneIn(s, id, exam) : [], phases = exam ? phasesOf(exam) : PHASES, [all, setAll] = useState(false), missed = exam ? oftenMissed(s, exam) : [];
+  const s = useStore(), ps = id ? doneIn(s, id, exam) : [], phases = exam ? phasesOf(exam) : PHASES, [all, setAll] = useState(false), missed = exam ? oftenMissed(s, exam) : [], paper = onPaper(ps), aloud = ps.length - paper.length, total = (xs: Practice[]) => xs.reduce((n, p) => n + p.secs, 0);
   if (!id) return <><Title>Progress</Title><NoExam /><GeneralProgress /></>;
   if (!ps.length && s.general.some(m => known.has(m.id))) return <><Title sub="What you practised, and what still comes back. This is not a mark.">Progress</Title><GeneralProgress /><section class="card"><h2>Parts of the exam</h2><p>Not practised yet.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
   if (!ps.length) return <><Title>Progress</Title><section class="card"><p>Nothing here yet. After a practice, you will see what you did and how long you spoke.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
   return (
     <>
       <Title sub="What you practised, and for how long. This is not a mark, and it does not say if you will pass.">Progress</Title>
-      <section class="card"><h2>So far</h2><p class="big">{inWords(spoken(ps))}</p><p>of speaking in {plural(ps.length, 'practice', 'practices')}</p><Shares ps={ps} phases={phases} />
-        <table><thead><tr><th scope="col">Part</th><th scope="col">Practices</th><th scope="col">Speaking</th></tr></thead><tbody>{phases.map(p => { const own = ps.filter(x => x.phase === p); return <tr key={p}><th scope="row" class={`part-${p}`}><i />{PHASE[p].name}</th><td>{own.length}</td><td>{own.length ? inWords(spoken(own)) : '–'}</td></tr>; })}</tbody></table></section>
+      <section class="card"><h2>So far</h2>{(aloud > 0 || !paper.length) && <><p class="big">{inWords(spoken(ps))}</p><p>of speaking in {plural(aloud, 'practice', 'practices')}</p><Shares ps={ps} phases={phases} /></>}{paper.length > 0 && <p><b>{inWords(total(paper))}</b> of reading and writing in {plural(paper.length, 'practice', 'practices')}</p>}
+        <table><thead><tr><th scope="col">Part</th><th scope="col">Practices</th><th scope="col">{exam?.paper ? 'Time' : 'Speaking'}</th></tr></thead><tbody>{phases.map(p => { const own = ps.filter(x => x.phase === p); return <tr key={p}><th scope="row" class={`part-${p}`}><i />{nameOf(exam, p)}</th><td>{own.length}</td><td>{own.length ? inWords(total(own)) : '–'}</td></tr>; })}</tbody></table></section>
       <GeneralProgress />
-      <section class="card"><h2>Often left out</h2>{missed.length ? <><p>You often left these unticked. Try them next time.</p><ul class="missed">{missed.map(m => <li key={m.phase + m.item}><span>{m.item}</span><small>{PHASE[m.phase].name}: left out {m.missed} of {m.of} times</small></li>)}</ul></> : <p>When you leave the same point unticked more than once, it shows here.</p>}</section>
+      <section class="card"><h2>Often left out</h2>{missed.length ? <><p>You often left these unticked. Try them next time.</p><ul class="missed">{missed.map(m => <li key={m.phase + m.item}><span>{m.item}</span><small>{nameOf(exam, m.phase)}: left out {m.missed} of {m.of} times</small></li>)}</ul></> : <p>When you leave the same point unticked more than once, it shows here.</p>}</section>
       {exam?.conversation && <section class="card"><h2>Subject areas</h2><ul class="areas">{exam.conversation.areas.map(a => <li key={a.id}><span>{a.title}</span><small>{uses(s, exam, a.id) ? plural(uses(s, exam, a.id), 'practice', 'practices') : 'Not practised yet'}</small></li>)}</ul></section>}
-      <section class="card"><h2>Your practices</h2><ul class="log">{ps.toReversed().slice(0, all ? undefined : FEW).map(p => { const about = aboutNames(exam, p.about); return <li key={p.id} class={`part-${p.phase}`}><b><i />{PHASE[p.phase].name}</b><span>{inWords(p.secs)}</span><small>{date(p.at)}{about.length > 0 && `. ${about.join(', ')}`}</small></li>; })}</ul>
+      <section class="card"><h2>Your practices</h2><ul class="log">{ps.toReversed().slice(0, all ? undefined : FEW).map(p => { const about = aboutNames(exam, p.about); return <li key={p.id} class={`part-${p.phase}`}><b><i />{nameOf(exam, p.phase)}</b><span>{inWords(p.secs)}</span><small>{date(p.at)}{p.score && `. ${p.score[0]} of ${p.score[1]} right`}{!!p.words && `. ${plural(p.words, 'word')}`}{about.length > 0 && `. ${about.join(', ')}`}</small></li>; })}</ul>
         {ps.length > FEW && <p><button type="button" class="btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${ps.length}`}</button></p>}</section>
     </>
   );

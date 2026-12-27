@@ -7,7 +7,10 @@ import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { CUT, MIC } from '../screens/Talk.tsx';
 import { Icon } from '../ui/bits.tsx';
-import { Rough } from '../check/Rough.tsx';
+import { Answer, type Now } from '../check/CheckIt.tsx';
+import { Offer } from '../check/Offer.tsx';
+import { mistakeIn } from '../check/say.ts';
+import { trustedIn } from '../../check/sounds.ts';
 import type { PhraseItem, SayItem, SentenceItem } from './choose.ts';
 import { Marked, Sounds } from './Marked.tsx';
 import { general } from './content.ts';
@@ -23,9 +26,9 @@ export const Unheard = ({ sound }: { sound: Sound }) => (sound === 'missing' ? <
 export const Listen = ({ player, id, name = 'Listen', label, disabled }: { player: Player; id: string; name?: string; label?: string; disabled?: boolean }) => <button type="button" class="btn" aria-label={label} disabled={disabled} onClick={() => void player.play(id)}><Icon name="play" size={20} />{name}</button>;
 
 /** A word, a sentence or an answer to a cue: listen, say it aloud, and hear both. Without the check in the app, the learner says how it went. With it, nobody has to judge: whoever wants a thing back tomorrow can say so.
- *  `check`: the model listens to it after the round (yes), often gets it wrong (try), cannot (no), or is off. The recording goes with this component, unless the round keeps it for the check. */
-export function Speak({ item, check = 'off', playing: { player, sound, at }, frame, onDone }: { item: SayItem | SentenceItem | PhraseItem; check?: 'yes' | 'try' | 'no' | 'off'; playing: Playing; frame: Frame; onDone: (good: boolean, take: Take | null) => void }) {
-  const [step, setStep] = useState<Step>('ready'), [take, setTake] = useState<Take | null>(null), [mic, setMic] = useState(true), [problem, setProblem] = useState(''), [gone, setGone] = useState(false);
+ *  `check`: whether “Check it” is there (yes), would be after a download (offer), cannot help with this word (no), or is off. `now`: what it says. The recording goes with this component. */
+export function Speak({ item, check = 'off', now: says = null, playing: { player, sound, at }, frame, onCheck, onDone }: { item: SayItem | SentenceItem | PhraseItem; check?: 'yes' | 'offer' | 'no' | 'off'; now?: Now | null; playing: Playing; frame: Frame; /** Null: there will be a new recording, so what was said about the last one goes. */ onCheck?: (take: Take | null) => void; onDone: (good: boolean) => void }) {
+  const [step, setStep] = useState<Step>('ready'), [take, setTake] = useState<Take | null>(null), [mic, setMic] = useState(true), [problem, setProblem] = useState(''), [gone, setGone] = useState(false), [offer, setOffer] = useState(false);
   const recording = useRef<Recording | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), heading = useRef<HTMLHeadingElement>(null);
   const free = item.kind === 'phrase', id = item.kind === 'say' ? (item.again ? clip.again : clip.word)(item.voice, item.word) : item.kind === 'sentence' ? clip.sentence(item.sentence.id) : clip.cue(item.cue.id), again = item.kind === 'say' && item.again;
   useLayoutEffect(() => { heading.current?.focus({ preventScroll: true }); }, [step === 'compare']);
@@ -44,7 +47,7 @@ export function Speak({ item, check = 'off', playing: { player, sound, at }, fra
   const both = (mine: Take | null) => { if (!free) void player.play(id, ...(mine ? [mine.blob] : [])); else if (mine) void player.play(mine.blob); };
   function compare(mine: Take | null) { setTake(mine); setStep('compare'); both(mine); }
   async function start(record: boolean) {
-    player.stop(); setProblem(''); setTake(null); setGone(false); setMic(record);
+    player.stop(); setProblem(''); setTake(null); setGone(false); setMic(record); onCheck?.(null);
     if (!record) return setStep('speaking');
     setStep('opening');
     const mine = stop.current = new AbortController();
@@ -65,6 +68,7 @@ export function Speak({ item, check = 'off', playing: { player, sound, at }, fra
   }
   const finish = () => { if (recording.current) recording.current.stop(); else compare(null); };
 
+  const word = item.kind === 'say' ? item.word : '', slip = says?.is === 'done' && says.verdict === 'again' ? mistakeIn(word, says.way) : null, back = !!slip && !!trustedIn(word);
   const now = step === 'compare' && (sound === 'playing' || sound === 'loading') ? (free ? null : at === 0 ? 'example' : 'you') : null;
   const what = again ? <h1 class="word again" ref={heading} tabIndex={-1}><span>“Say <b>{item.word}</b> again.”</span><Sounds of={general.words[item.word]!.sounds} /></h1>
     : item.kind === 'say' ? <h1 class="word" ref={heading} tabIndex={-1}>{item.word}<Sounds of={general.words[item.word]!.sounds} /></h1>
@@ -82,22 +86,25 @@ export function Speak({ item, check = 'off', playing: { player, sound, at }, fra
     {step === 'speaking' && <><p class="now" role="status">{mic ? 'Speak now. We are recording.' : 'Say it aloud now.'}</p>{mic && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}</>}
     {step === 'compare' && <>
       {free ? <ul class="ways">{item.cue.ways.map((w, i) => <li key={w.text}><p>{w.text} <span class="level">{w.level}</span></p><Listen player={player} id={clip.way(item.cue.id, i)} label={`Listen to: ${w.text}`} /></li>)}</ul> : null}
+      {says && <Answer now={says} tomorrow={back} />}
       <div class="row">
         {!free && <button type="button" class="btn" data-now={now === 'example'} onClick={() => void player.play(id)}><Icon name="play" size={20} />Example</button>}
         {item.kind === 'sentence' && <Listen player={player} id={clip.sentence(item.sentence.id, true)} name="Slower" />}
+        {slip?.hear && <Listen player={player} id={slip.hear.clip} name={`“${slip.hear.word}”`} label={`Listen to ${slip.hear.word}`} />}
         {take && <button type="button" class="btn" data-now={now === 'you'} onClick={() => void player.play(take.blob)}><Icon name="play" size={20} />{free ? 'Your answer' : 'You'}</button>}
         {take && !free && <button type="button" class="btn" onClick={() => both(take)}><Icon name="play" size={20} />Both</button>}
         <button type="button" class="btn quiet" onClick={() => void start(mic)}>{take ? 'Record again' : 'Say it again'}</button>
       </div>
       {gone && <p class="soft" role="status">You left the page, so your recording was deleted.</p>}
-      {check === 'try' && take && <p class="soft"><Rough /> The app listens to this word after the round, but it is often wrong.</p>}
+      {take && !says && (check === 'yes' || check === 'offer') && !offer && <><p class="row"><button type="button" class="btn check" onClick={() => (check === 'yes' ? onCheck?.(take) : setOffer(true))}><Icon name="tick" size={20} />Check it</button></p><p class="soft">See which word the app understands.</p></>}
+      {take && !says && offer && <><Offer words={[word]} />{check === 'yes' && <p class="row"><button type="button" class="btn check" onClick={() => onCheck?.(take)}><Icon name="tick" size={20} />Check it</button></p>}</>}
       {!SOUND_CHECK ? <><p class="ask">{free ? 'Did you have a good phrase ready?' : again ? `Did “${item.word}” sound like the example?` : item.kind === 'say' ? 'Did your word sound like the example?' : 'Did your sentence sound like the example?'}</p><p class="soft">You decide. “Not yet” brings it back tomorrow.</p></>
-        : <p class="soft">{check === 'yes' && take ? 'The app checks this word after the round.' : `${check === 'no' ? 'The app cannot check this one. ' : check === 'yes' ? 'Without a recording, the app cannot check this word. ' : ''}You can go on, or see it again tomorrow.`}</p>}
+        : !says && !(take && (check === 'yes' || check === 'offer')) && <p class="soft">{check === 'no' ? 'The app cannot check this one. ' : check === 'yes' ? 'Without a recording, the app cannot check this word. ' : ''}You can go on, or see it again tomorrow.</p>}
     </>}
     <p class="sr" role="status">{now === 'example' ? 'The example' : now === 'you' ? 'You' : ''}</p>
   </section>;
-  const actions = step === 'compare' && !SOUND_CHECK ? <><button type="button" class="btn even" onClick={() => onDone(false, null)}>Not yet</button><button type="button" class="btn even" onClick={() => onDone(true, null)}>{free ? 'Yes' : 'Close enough'}</button></>
-    : step === 'compare' ? <><button type="button" class="btn main" onClick={() => onDone(true, take)}>Next</button>{!(check === 'yes' && take) && <button type="button" class="btn" onClick={() => onDone(false, take)}>Bring it back tomorrow</button>}</>
+  const actions = step === 'compare' && !SOUND_CHECK ? <><button type="button" class="btn even" onClick={() => onDone(false)}>Not yet</button><button type="button" class="btn even" onClick={() => onDone(true)}>{free ? 'Yes' : 'Close enough'}</button></>
+    : step === 'compare' ? <><button type="button" class="btn main" onClick={() => onDone(true)}>Next</button>{!back && <button type="button" class="btn" onClick={() => onDone(false)}>Bring it back tomorrow</button>}</>
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <button type="button" class="btn main" onClick={finish}>{mic ? 'Stop' : 'I have said it'}</button>
     : <><button type="button" class="btn main" onClick={() => void start(true)}>Record</button><button type="button" class="btn quiet" onClick={() => void start(false)}>Without recording</button></>;

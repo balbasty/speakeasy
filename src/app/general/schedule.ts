@@ -1,11 +1,11 @@
 /**
  * When something comes back. The rule is short enough to tell the learner:
  *
- * - What was wrong, worth another go, or brought back by the learner, comes back the next day.
+ * - What was wrong, misunderstood by the check at the last try, or brought back by the learner, comes back the next day.
  * - Each time it then goes well, it comes back later: after 3 days, 7 days and 21 days. After that it is done.
  * - Whenever it is wrong again, it starts from the next day.
  *
- * A word that the check has heard moves on more slowly: if nothing stood out, its next day is later too, but it never leaves, because the check misses many mistakes.
+ * A word that the check has heard moves on more slowly: if it was understood, its next day is later too, but it never leaves, because the check misses many mistakes.
  *
  * Practising something before its day changes nothing when it goes well. Something that went well from the start never comes back.
  * Days are those of the calendar, so what was hard in the evening is there again in the morning.

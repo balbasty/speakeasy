@@ -96,7 +96,7 @@ export async function get(): Promise<void> {
     tell(null);
   } catch (e) { tell(signal.aborted ? null : { error: (e as Error).message }); } finally { sleep(); stop = null; tell(getting); }
 }
-export async function remove(): Promise<void> { stopGetting(); await caches.delete(SOUND_MODEL_CACHE); choose({ on: false, got: false, no: true, stops: 0 }); }
+export async function remove(): Promise<void> { stopGetting(); await caches.delete(SOUND_MODEL_CACHE); choose({ on: false, got: false, no: true, stops: 0, each: false }); }
 /** Before a round: switches the check off if it closed the page too often, or if the browser has removed files, so that no round starts that nobody can check. Settings offers it again. */
 export async function look(): Promise<void> {
   if (choice().on) await alone(async () => { countStop(); }).catch(() => { /* another tab is checking */ });

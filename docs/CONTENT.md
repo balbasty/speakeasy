@@ -15,6 +15,8 @@ All of it is original. Ids are permanent: change the text of a line, never its i
   The app cannot understand an answer, so every line must suit any sensible one. In a role play, `reply` is the examiner's second turn and has to fit whatever the learner said first.
   In `decide`, the learner taps the idea that was talked about and hears its `line`, and `other` when it is anything else. In `listening`, each question has one answer, and `quote` is copied from the text,
   which `npm run validate` checks. A talk names in `after` the listening text whose subject it goes on with.
+- ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
+  Its `closing` ids are `closing-to-task`, `closing-to-conversation` and `closing-to-listening`. The people, places and figures in its texts are invented, and the app says so.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
   or a comment.
 - The examiner's lines in a model talk are the same as in the task, so they agree with the practice.
@@ -28,6 +30,12 @@ All of it is original. Ids are permanent: change the text of a line, never its i
   model answers. Add a word only if a B1 learner knows it.
 - a subject that does not need all six functions of the grade, because the exam asks about two subjects only.
 - a line of the examiner about health, money, papers, beliefs or politics.
+
+For ISE II it stops at more than that (`scripts/check-paper.ts`):
+
+- a question whose `proof` is not word for word in its text, a typed answer that is not in `accept` or has more than three words, and a sentence that gives its own answer away.
+- letters that are not spread evenly, shares that do not make a whole, and texts, transcripts and model answers of the wrong length.
+- a short form such as “don't” in a formal text, and a model answer that copies seven words in a row from the texts.
 
 It cannot tell whether a line is natural or an answer is really B1. Read everything again after a change, and read the follow-ups after a
 “yes”, a “no” and “I don't know”: each must still make sense.
@@ -50,7 +58,7 @@ examples, so real learners will do somewhat worse.
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with
 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`.
 
-Use `--exam gese-5` or `--exam languagecert-b1` for the others. Without it, the script works on Grade 7.
+Use `--exam gese-5`, `--exam languagecert-b1` or `--exam ise-2` for the others. Without it, the script works on Grade 7.
 
 Kokoro cuts off a long text, so a line of 330 letters or more is made sentence group by sentence group, with a short rest between them.
 
@@ -67,6 +75,7 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 `scripts/audio-<exam>.json` holds the settings and a hash for each line:
 
 - `voice`, `speed` and `loudness` (LUFS) apply to every line. Changing one remakes everything.
+- `voices` and `speeds` map a line id to another voice or speed. In ISE II they give the eight recordings three other speakers, and the length that the exam has.
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
 
@@ -83,6 +92,11 @@ is still not heard as written is only spelling, numbers, words that sound the sa
 
 For LanguageCert one model listened to every file (Whisper small, 27 December 2026), to the long texts in pieces. A stray sound or a wrong word was heard in 11 lines. They were made again with another
 speed for that line (`speeds`), another spelling in `spoken`, or other words, and then heard as written. Names such as Elena and Tomasz are heard as names that sound alike. No person has listened yet, and no teacher has read the content.
+
+For ISE II two models listened to every file (Moonshine base and Whisper small, 27 December 2026). A speech model hears half a minute at most, so `listen-exam.mjs` cuts longer files at a pause and joins what was heard.
+About 30 short lines had a stray sound before the first word or after the last one, or a word that was heard as another. They were made again: without the last mark in `spoken`, at another speed, or, in seven places, with
+other words in the content. What is still not heard as written is spelling, numbers, short forms (they're, they are) and names. The eight recordings last between 2:35 and 2:42, and the exam says 2:30 to 2:45.
+No person has listened yet, and no teacher has read the content.
 
 ## General practice
 

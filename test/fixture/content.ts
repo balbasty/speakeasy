@@ -1,4 +1,4 @@
-import type { Exam, Line, Model } from '../../src/app/lib/types.ts';
+import type { Exam, Line, Model, ReadingPaper, WritingTask } from '../../src/app/lib/types.ts';
 import { SYLLABUS } from '../../src/app/lib/types.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
@@ -65,5 +65,34 @@ export const scripted = (): Exam => ({
   listening: { read: line('hear-read'), first: line('hear-first'), again: line('hear-again'), questions: line('hear-questions'), texts: times(3, i => ({ id: `hear-${i}`, title: `Fake text ${i}`, intro: line(`hear-${i}-intro`), text: line(`hear-${i}-text`), questions: times(3, j => ({ ask: line(`hear-${i}-ask-${j}`), answer: `Fake fact ${j}.`, quote: `hear-${i}-text` })) })), phrases: phrases('listening'), checklist: checklist('listening') },
   talk: { notes: line('talk-notes'), begin: line('talk-begin'), thanks: line('talk-thanks'), topics: times(6, i => ({ id: `talk-${i}`, title: `Fake surprise ${i}`, after: `hear-${1 + i % 3}`, prompt: line(`talk-${i}-prompt`), followUp: line(`talk-${i}-more`), model: model(`surprise ${i}`) })), more: times(3, i => line(`talk-more-${i}`)), phrases: phrases('talk'), checklist: checklist('talk') },
 });
+const because = (text: string, from?: string) => ({ why: `Fake reason about ${text}.`, proof: text, ...(from && { from }) });
+/** Fifteen questions. The right answers: titles and texts in the order of the letters, statements A to E, and the word “fact” with its number. */
+const reading = (id: string, many: boolean): ReadingPaper => {
+  const n = many ? 16 : 1, of = (i: number) => (many ? 'ABCD'[(i - 1) % 4]! : ''), said = (i: number) => (many ? `Fake sentence with fact${of(i)}.` : `Fake paragraph ${i} with fact${i}.`), word = (i: number) => (many ? `fact${of(i)}` : `fact${i}`);
+  return {
+    id, title: `Fake reading ${id}`, subject: 'fake subject',
+    texts: !many ? [{ kind: 'article', title: `Fake long text ${id}`, text: times(5, said).join('\n\n') }] : times(4, i => ({ letter: of(i), kind: i === 2 ? 'infographic' : 'email', title: `Fake text ${of(i)} of ${id}`, ...(i === 2 ? { facts: { source: said(2), sections: [{ heading: 'Fake shares', rows: [{ label: 'Fake most', value: '70%' }, { label: 'Fake rest', value: '30%' }] }, { heading: 'Fake counts', rows: [{ label: 'Fake things', value: '12 a day' }] }] } } : { text: said(i) }) })),
+    questions: [
+      many ? { type: 'which', items: times(5, i => ({ id: `${id}-q${i}`, n: n + i - 1, text: `Fake statement ${i}.`, answer: of(i), ...because(said(i)) })) } : { type: 'titles', options: times(6, i => ({ letter: 'ABCDEF'[i - 1]!, text: `Fake title ${i}` })), items: times(5, i => ({ id: `${id}-q${i}`, n: i, paragraph: i, answer: 'ABCDE'[i - 1]!, ...because(said(i)) })), unused: { letter: 'F', why: 'Fake reason for no paragraph.' } },
+      { type: 'truths', id: `${id}-true`, numbers: times(5, i => n + 4 + i), options: times(8, i => ({ letter: 'ABCDEFGH'[i - 1]!, text: `Fake claim ${i}.`, correct: i < 6, ...because(said(1 + i % 4), of(1 + i % 4)) })) },
+      { type: 'gaps', groups: [{ ...(many && { heading: 'Fake notes' }), items: times(5, i => ({ id: `${id}-q${10 + i}`, n: n + 9 + i, sentence: `Fake words before ___ and after ${i}.`, answer: word(i), accept: [word(i), `the ${word(i)}`], ...because(said(i), of(i)) })) }] },
+    ],
+  };
+};
+const toWrite = (id: string, set?: string): WritingTask => ({ id, title: `Fake writing ${id}`, subject: 'fake subject', genre: 'informal email', prompt: `Fake thing to write about for ${id}.`, words: [150, 180], checklist: times(5, i => `Fake writing check ${i}`), model: `Fake greeting ${id},\n\nFake text.\n\nFake name`, ...(set && { set, points: times(4, i => ({ point: `Fake point ${i}`, proof: `Fake sentence with fact${'ACDA'[i - 1]}.`, from: 'ACDA'[i - 1]! })) }) });
+/** One with all four skills, like ISE II: a topic where both ask, one subject to talk about, a recording to report on, and a second sitting on paper. */
+export function skilled(): Exam {
+  const e = fixture(), { areas, functions } = SYLLABUS['ise-2']!;
+  return {
+    ...e, id: 'ise-2', name: 'Fake exam with four skills', source: 'https://www.trinitycollege.com/resource?id=6298', closing: [line('to-talk'), line('to-chat'), line('to-hear'), line('bye')],
+    mock: { minutes: 20, start: ['hello'], end: ['bye'], parts: [{ ...e.mock.parts[0]!, minutes: 4 }, { ...e.mock.parts[1]!, name: 'Fake task name' }, { phase: 'conversation', minutes: 2, opening: ['to-chat'], next: [] }, { phase: 'report', minutes: 8, opening: ['to-hear'], next: [{ item: 'Fake report check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] }] },
+    paper: { minutes: 120, parts: [{ phase: 'reading', minutes: 20 }, { phase: 'texts', minutes: 20, name: 'Fake name for texts' }, { phase: 'sources', minutes: 40 }, { phase: 'writing', minutes: 40 }] },
+    topic: { ...e.topic, advice: ['Fake advice'], steps: times(2, i => ({ title: `Fake step ${i}.`, text: 'Do it.' })), example: { title: 'Fake notes', good: times(3, i => `fake note ${i}`), bad: 'Fake sentence learned by heart.', why: 'Fake reason.' }, ask: times(3, i => `Fake question for the examiner ${i}?`), answers: times(3, i => ({ about: `fake subject ${i}`, line: line(`answer-${i}`) })) },
+    interactive: { ...e.interactive, tasks: e.interactive.tasks.map(t => ({ ...t, functions: ['keep', 'elicit'] })) },
+    conversation: { ...e.conversation, subjects: 1, areas: areas.map(id => ({ id, title: `Fake area ${id}`, words: e.conversation.areas[0]!.words, questions: times(3, i => ({ id: `${id}-${i}`, ask: line(`${id}-${i}-ask`), followUps: [line(`${id}-${i}-more-1`)], back: line(`${id}-${i}-back`), functions: [functions[1]!], model: model(`${id} ${i}`) })) })) },
+    report: { first: line('hear-first'), ask: line('hear-ask'), tell: line('hear-tell'), recordings: times(2, i => ({ id: `told-${i}`, title: `Fake recording ${i}`, subject: 'fake subject', speaker: 'a fake speaker', text: line(`told-${i}-text`), gist: `Fake gist ${i}.`, again: line(`told-${i}-again`), points: [{ heading: 'Fake heading', items: times(3, j => ({ point: `Fake heard ${j}`, proof: `told-${i}-text` })) }], model: `Fake report ${i}.` })), phrases: phrases('report'), checklist: checklist('report') },
+    reading: { papers: times(2, i => reading(`long-${i}`, false)) }, texts: { papers: times(2, i => reading(`set-${i}`, true)) }, sources: { tasks: times(2, i => toWrite(`from-${i}`, `set-${i}`)) }, writing: { tasks: times(2, i => toWrite(`own-${i}`)) },
+  };
+}
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled };

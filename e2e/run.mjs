@@ -7,6 +7,7 @@ import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { scriptedAt } from './scripted.mjs';
+import { skillsAt } from './skills.mjs';
 import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, until } from './serve.mjs';
 
 const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
@@ -243,6 +244,7 @@ for (const [size, width, height] of SIZES) {
   });
   await examsAt({ step, open, fits, size, viewport, phone });
   await scriptedAt({ step, open, fits, size, viewport, phone });
+  await skillsAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked, W });
   await mixAt({ step, open, fits, size, viewport, phone, W });

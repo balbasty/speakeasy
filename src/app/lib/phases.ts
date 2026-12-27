@@ -1,4 +1,4 @@
-import { isLed, pointsOf, type Exam, type Phase } from './types.ts';
+import { isLed, asMinutes, isPaper, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -10,7 +10,21 @@ export const PHASE: Record<Phase, { name: string }> = {
   decide: { name: 'Deciding together' },
   listening: { name: 'Listening' },
   talk: { name: 'Short talk' },
+  report: { name: 'Listening report' },
+  reading: { name: 'Long reading' },
+  texts: { name: 'Several texts' },
+  sources: { name: 'Writing from texts' },
+  writing: { name: 'Writing' },
 };
+/** What the exam itself calls the part, where its content says so. */
+export const nameOf = (e: Exam | null, phase: Phase): string => (e && partsOf(e).find(p => p.phase === phase)?.name) || PHASE[phase].name;
+const MOCK = 'Full mock exam';
+/** An exam with reading and writing has two mock exams: they are two sittings in the real one too. */
+export const mockName = (exam: Exam, paper = false) => (exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
+/** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time. */
+export const timeOf = (e: Exam, phase: Phase): string => `${isPaper(phase) ? 'about' : 'up to'} ${asMinutes(minutesOf(e, phase))}`;
+/** How long an exam takes, in a sentence. */
+export const lengthOf = (e: Exam): string => (e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** A small number in words. */
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);
@@ -25,4 +39,9 @@ const SHORT: Record<Phase, (e: Exam) => string> = {
   decide: () => 'You look at six ideas with the examiner, and choose one together.',
   listening: () => 'You hear a text twice, then answer three questions aloud.',
   talk: () => 'You get a subject, make notes for 30 seconds, and talk for up to one and a half minutes.',
+  report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
+  reading: () => 'You read one long text and answer fifteen questions about it.',
+  texts: () => 'You read four short texts about the same subject and answer fifteen questions.',
+  sources: () => 'You write a text of your own with the ideas of the four short texts.',
+  writing: () => 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };
