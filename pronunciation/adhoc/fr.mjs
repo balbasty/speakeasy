@@ -1,0 +1,6 @@
+import fs from 'node:fs'; import {REAL_NAMES,percent,separation} from 'REPO/scripts/sounds/stats.ts';
+const r=fs.readFileSync('ed.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.margin!=null); const med=a=>a.sort((p,q)=>p-q)[a.length>>1]?.toFixed(1);
+for(const k of ['ɪ>iː','iː>ɪ','ʊ>uː','æ>ʌ','ʌ>æ','ɜː>ɔː','oʊ>ɔː','θ>s','θ>t','θ>f','ð>z','ð>d','h>','tʃ>ʃ','ŋ>n','s>','t>','d>','z>','z>s','s>θ','n>ŋ','ʃ>tʃ']){ const x=r.filter(y=>`${y.sound}>${y.other}`===k), f=x.filter(y=>y.source.includes('French')).map(y=>y.margin), b=x.filter(y=>!y.source.includes('French')).map(y=>y.margin);
+ // permutation over speakers is not possible with 3 people: show each French speaker
+ const sp={}; for(const y of x.filter(y=>y.source.includes('French'))) (sp[y.speaker]??=[]).push(y.margin); const sb={}; for(const y of x.filter(y=>!y.source.includes('French'))) (sb[y.speaker]??=[]).push(y.margin);
+ console.log(k.padEnd(6),'British',percent(b.filter(v=>v<0).length,b.length),'French',percent(f.filter(v=>v<0).length,f.length),'| each French',Object.values(sp).map(v=>`${Math.round(100*v.filter(q=>q<0).length/v.length)}%/${v.length}`).join(' '),'| each British',Object.values(sb).map(v=>`${Math.round(100*v.filter(q=>q<0).length/v.length)}%`).join(' ')); }

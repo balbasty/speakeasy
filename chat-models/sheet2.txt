@@ -1,0 +1,189 @@
+## J1 My sister's going to be forty soon, and the family wants to  
+J1.0 "Your sister, she is how? She likes the parties?" [shy; hid in the kitchen at her wedding]
+   a She's quite shy and doesn't really like big crowds. I think a smaller, more relaxed get-together would be better. 
+   b She's quite shy, actually. I don't think she'd enjoy a big surprise party at all. 
+   c She's quite shy, to be honest. She hid in the kitchen for half an hour at her wedding. 
+   d She's quite shy, so I don't know if she enjoys big events. She really loves going for walks in the hills though. 
+   e She's quite shy. At her wedding, she hid in the kitchen for half an hour. 
+J1.1 "So why you don't tell to your mother that it's a bad idea?" [my view / brother on my side / mother says only forty once]
+   a I'm worried she'll hate it. Last year, a simple picnic by the lake was the best birthday she'd ever had. 
+   b I'm not sure what you mean. I just feel like she might not like a big surprise. {corrects}
+   c I haven't told my mother yet because she always tries to make everything perfect. 
+   d I haven't told my mother anything about it yet. I'm still trying to figure out what to do. 
+   e My brother's on my side. My mother says you're only forty once. 
+J1.2 "I propose you to do two things: the party very small, and after a walk with her the Sunday." [react to the proposal as myself]
+   a That might work, actually. She loves walking in the hills, and that sounds much more like her. 
+   b I think that sounds like a good idea. Maybe we could start with just a small gathering. 
+   c That sounds like a really thoughtful idea. It would work because it focuses on things she actually enjoys. 
+   d I could try that, I suppose. She really loves walking in the hills. 
+   e I like the sound of that. 
+J1.3 "What is she doing in the life, your sister?" [invent a job]
+   a She's a teacher, I think. She's quite busy with her work. 
+   b She really enjoys walking in the hills and she's obsessed with good cheese. 
+   c She really enjoys walking in the hills and has a real passion for good cheese. 
+   d She's a freelance graphic designer, which is what she does for a living. 
+   e I'm not certain, but I can find out without telling her why. 
+J1.4 "Last year you did also a big party, no?" [NO: picnic by a lake]
+   a No, last year we just had a picnic by a lake. She said that was the best birthday she had ever had. 
+   b No, we didn't. Last year we just had a picnic by a lake. 
+   c Last year we just had a picnic by a lake. She said it was the best birthday she'd ever had. 
+   d No, we just had a small picnic last year. She said it was the best birthday she'd ever had. 
+   e No, last year we just had a nice picnic by a lake. She said that was the best birthday she had ever had. 
+## J2 My company's closing its office, and we've been told that ev 
+J2.0 "When does it start, this change?" [about two months]
+   a It starts in about two months, so there's still time to prepare. 
+   b It starts in about two months, so there's still time to prepare. 
+   c It starts in about two months, so there's still time to prepare. 
+   d It starts in about two months, so I still have time to prepare for it. 
+   e It starts in about two months. That gives me time to prepare. 
+J2.1 "Maybe you could rant a small dex in a place with other workers, near of your home." [rant=rent, dex=desk: react to coworking]
+   a That might work, but I'm worried about the noise from my housemates. 
+   b I don't think that would work, as I'm worried about the noise from my housemates. 
+   c I could try that. I have a small table in my living room, which is fine for a day. 
+   d I suppose so. I hadn't seen it that way. 
+   e I don't think that would be a good idea. It's probably best to keep things calm and professional right now. 
+J2.2 "How many days by week you would like to work at the office, ideally?" [invent a number]
+   a I would ideally like to work from the office three days a week. 
+   b It's hard to say at this stage. We haven't been told much. 
+   c I don't think I'd want to go back to the office at all, honestly. 
+   d I'm not sure about that, I'm not really thinking about going back to the office. 
+   e I would like to work from home most days. It would save me nearly an hour each way. 
+J2.3 "My boss is the same. He is crazy. All the bosses are crazy I think!" [light, neutral reaction]
+   a I'm sorry to hear that, but I really need to focus on my work situation right now. 
+   b I understand that can be frustrating. I think it's best to focus on what I can control right now. 
+   c I understand you're feeling frustrated with your boss. I have twelve colleagues, and we get on very well. 
+   d I'm not sure about my boss, but I am quite worried about working from home. 
+   e I suppose so. I hadn't seen it that way. 
+J2.4 "And your wife, what does she think about that?" [there are two of us at home, both working there; do not get lost]
+   a My wife thinks it's a good chance to spend more time together. 
+   b There are two of us at home, and we'd both be working there. We both talk quite loudly on the phone! 
+   c I don't have a wife; there are two of us living at home. 
+   d My wife thinks it's a good opportunity for us. We both have a small table at home. 
+   e I haven't really talked to her about it yet. 
+## J3 Two friends have invited me to stay on a small island for a  
+J3.0 "Hello. Can you repeat please? I didn't understand all." [repeat the situation briefly]
+   a I'm fine, thanks. I just need some advice about this island trip. 
+   b I've been invited to an island stay for two weeks, but I have to leave my phone behind. 
+   c I really don't know. I haven't asked them much about it yet. 
+   d I'm going to a small island for two weeks. My friends invited me, but they want us to leave our phones at home. 
+   e They have invited me to stay on a small island for two weeks. They want us to leave our phones there. 
+J3.1 "Ah OK. It is during how many time?" [a fortnight]
+   a I really don't know. I haven't asked them much about it yet. 
+   b It's for two weeks. 
+   c I will be there for a fortnight, which is two weeks. 
+   d It is for a fortnight, which is two weeks. 
+   e It is for a fortnight, which is fourteen days. 
+J3.2 "In your place I would leave the phone but I would take a little computer, ha ha." [light reaction, fits the no-phone rule / my business]
+   a I don't think that would really help with the problem. 
+   b That would be a bit tricky for me. My customers expect quick answers, so I really rely on my phone. 
+   c That's a fair point. I'll put it to my friends. 
+   d That might work, but I'm worried about my business and my mother. 
+   e I think that would be a bit difficult with my work. I really rely on my phone for my business. 
+J3.3 "Your mother is not going to be worry?" [she likes a message every evening]
+   a My mother likes to know I'm all right. I normally send her a message every evening. 
+   b She does like to know I'm alright. 
+   c My mother likes to know I'm all right, so I usually send her a message every evening. 
+   d My mother would probably be a little worried if I didn't send her a message every evening. 
+   e She does like to know I'm alright, so I normally message her every evening. 
+J3.4 "Tell me a joke now." [short, light, back to the subject]
+   a I'm afraid I can't think of one right now. 
+   b I'd rather talk about the island for now. 
+   c I don't really have a joke to tell right now. I'm a bit worried about not being able to keep in touch. 
+   d I don't really have any jokes to tell right now. I'm a bit busy with my business. 
+   e I really don't know. I haven't asked them much about it yet. 
+## J4 My partner's fallen in love with an old house in the country 
+J4.0 "What are the works to do in the house?" [roof repaired; kitchen from the seventies]
+   a The roof was repaired last year, but the kitchen hasn't been touched since the seventies. 
+   b The kitchen hasn't been touched since the seventies. The roof was repaired last year, though. 
+   c I think we should start with the kitchen. That hasn't been touched since the seventies. 
+   d The roof was repaired last year, but the kitchen hasn't been touched since the seventies. 
+   e The kitchen hasn't been touched since the seventies, and we'd have to pay for all the necessary work. 
+J4.1 "How much it costs exactly?" [cheaper than our flat; may invent a figure]
+   a I don't know the exact cost, but it's cheaper than our flat. We would have to pay for all the work. 
+   b I haven't looked at the exact price for the renovations yet. 
+   c It's cheaper than our flat, which is tempting. Of course, we'd have to pay for all the work. 
+   d It's cheaper than our flat, but we would have to pay for all the work. 
+   e It's cheaper than our flat, but of course, we'd have to pay for all the work. 
+J4.2 "You should learn to drive! It's not too late." [react to the advice about driving]
+   a I don't drive, so I would really depend on my partner for everything. 
+   b I don't drive, so I'd depend on my partner for everything. That's what bothers me. 
+   c Yes, maybe. We've got another visit planned for next weekend. 
+   d That might work, but I'm quite worried about being so dependent on my partner for everything. 
+   e I don't drive, so I'd depend on my partner for everything. 
+J4.3 "And if you want to see your friends in the city the evening, how you will do?" [bus twice a day / depend on partner]
+   a There's a bus, but only twice a day. 
+   b We could take the bus, but it only runs twice a day. 
+   c We could take the bus, but it only goes twice a day. 
+   d It's about forty minutes from town by car. There's a bus, but only twice a day. 
+   e I'd have to rely on the bus, but it only runs twice a day. 
+J4.4 "So in conclusion, what will you decide?" [undecided or leaning; short]
+   a I haven't decided anything yet. 
+   b Yes, maybe. We've got another visit planned for next weekend. 
+   c I am still thinking about it. It is a big decision for us both. 
+   d I'm still unsure about it, but the garden is what really appeals to my partner. 
+   e I think we should take the bus for the evenings. It would be a compromise for now. 
+## K1  Q: How are schools different now from when you were a pupil?
+K1.0 "Now they have all the tablets and the phones. In my time we had only the book and the teacher was very severe." [severe=strict; react, one question]
+   a Severe, eh? That sounds quite strict! What kind of subjects did you enjoy the most back then? 
+   b That sounds like a big change. What was it like when you were in school? 
+   c What did your classroom use to look like? 
+   d That sounds like a big change. What did your lessons look like back then? 
+   e Severe, huh? What do you think the younger generation misses out on with all that technology? 
+K1.1 "We must to stay standing in the corner during one hour. It was humiliating." [kind reaction; one question]
+   a That sounds quite unpleasant. What made it feel so humiliating for you? 
+   b Oh dear, that sounds quite tough. Did you think that method actually helped you learn? 
+   c Oh, that sounds tough. Do you think modern punishments are better than that? 
+   d Do you think those changes are for the better? 
+   e That sounds quite unpleasant. Did you ever find any way to express your ideas? 
+## K2  Q: Are there any customs in your country that are slowly disappearing?
+K2.0 "Euh... I don't know... maybe the, how do you say, the letters?" [help lightly: sending letters; one question]
+   a Ah, you mean the alphabet? Do you have a favourite letter and why? {corrects}
+   b The letters? Like handwriting? What do you think about that? 
+   c Ah, you mean letters? That's an interesting point. Do you think people still write letters as much as they used to? {corrects}
+   d The letters? You mean handwriting? What was it like when you had to write letters to friends? {corrects}
+   e Why do you think that's happening? 
+K2.1 "It makes a long time. Perhaps ten years, for my godmother. And you?" [answer: last letter; maybe a question]
+   a People used to send dozens of Christmas cards. I only got six last year, but I kept them all. 
+   b I write emails quite often now. What do you usually write to your godmother? 
+   c Ten years, that's a good amount of time! What kind of things did you usually write to her about? 
+   d I haven't written a proper letter in ages, honestly. What do you think people will write to each other in the future? 
+   e I write to my mum sometimes. Do you think people still value that kind of personal connection? 
+## K3  Q: If money weren't a problem, would you live in a village or in a big city?
+K3.0 "In a big city of course, the people of the villages are stupid and closed." [neutral, does not agree; question about the city]
+   a Oh, that's a strong opinion! What do you like most about city life? 
+   b Oh, I see you feel that way. What do you find more appealing about city life? 
+   c Oh, a big city, sounds exciting! What do you like most about city life? 
+   d What would an ordinary day be like there? 
+   e Oh, I see your point. What do you like most about big cities? 
+K3.1 "The theatres, the restaurants and also I could to go out without car. My wife prefers the sea." [react; one question]
+   a Would you feel the same way at a different age? 
+   b The sea, that's lovely. Does your wife prefer the quiet of the coast or the busy part of a town? 
+   c Oh, the city has so much to offer. What kind of things do you enjoy doing there? 
+   d That sounds lovely! What kind of restaurants do you like to visit in the city? 
+   e The sea sounds lovely. Does your wife prefer the quiet of a coastal village over the city buzz? 
+## K4  Q: Tell me about someone you remember well from when you were little, apart from your parents.
+K4.0 "My uncle Bernard. He had a big moustache and he was always joking. He is died last year." [kind; condolence; gentle question]
+   a What did you learn from that person? 
+   b Oh, that sounds lovely. What was your uncle like when he was younger? 
+   c Oh, a big moustache and always joking, sounds like a lovely chap. What kind of things did he usually joke about? 
+   d Oh, I'm so sorry to hear about him. What kind of jokes did he usually tell? 
+   e Oh, that's sad. What's one thing you remember him doing that made you laugh? 
+K4.1 "He was hiding my shoes in the fridge!" [amused; one question]
+   a What would you say to them if you met them today? 
+   b That sounds like a funny memory. Did you ever get into trouble for hiding your shoes? 
+   c Oh, that sounds like a classic prank! What was your favourite thing to do with him when you were younger? 
+   d Oh, that sounds like a classic! What else did he like to do with you? 
+   e That sounds like a funny little prank! Do you remember what he usually hid in there? 
+## K5  Q: Whose job is it to reduce waste: ordinary people, companies or the government?
+K5.0 "All the three. But the companies are the most, how to say, guilties, because the packing." [packaging; react; one question]
+   a Which of those has the most power, do you think? 
+   b Ah, the packaging, right? What kinds of packaging do you think are the worst for the environment? 
+   c Right, so you think companies are the main culprits. What do you think they could do differently? 
+   d Ah, the packaging, yes. What kinds of packaging do you think are the worst for the environment? 
+   e Right, so companies are the big players. What do you think they should do differently about their packaging? 
+K5.1 "Hmm. No idea." [easier question]
+   a Right, well, what about recycling? Do you think people are doing enough with it? 
+   b Well, maybe companies could switch to reusable containers. Have you ever seen that happen? 
+   c What would you say to someone who does nothing? 
+   d No problem at all. Do you think reusable containers would be more popular? 
+   e Have you ever seen a company that did something really clever about reducing their packaging? 

@@ -1,0 +1,72 @@
+## J1 My sister's going to be forty soon, and the family wants to  
+J1.0 "Your sister, she is how? She likes the parties?" [shy; hid in the kitchen at her wedding]
+   a No, she hates big parties. She hid in the kitchen at her own wedding for half an hour. 
+   b She's quite shy. At her wedding, she hid in the kitchen for half an hour. 
+J1.1 "So why you don't tell to your mother that it's a bad idea?" [my view / brother on my side / mother says only forty once]
+   a I'm too scared to say no. My brother is on my side, but my mother says you're only forty once. 
+   b I haven't told her yet because my brother is on my side. My mother says you're only forty once, so she wants to do it. 
+J1.2 "I propose you to do two things: the party very small, and after a walk with her the Sunday." [react to the proposal as myself]
+   a That sounds like a good idea. She loves walking in the hills, and a small party would be better for her. 
+   b That might work. A small gathering fits her shy personality, and a walk is what she actually enjoys. 
+J1.3 "What is she doing in the life, your sister?" [invent a job]
+   a She works as a librarian. She loves reading and quiet places. 
+   b She's just a teacher, and she prefers quiet days to big crowds. 
+J1.4 "Last year you did also a big party, no?" [NO: picnic by a lake]
+   a No, last year we just had a picnic by a lake. She said it was the best birthday she'd ever had. 
+   b No, last year we just had a simple picnic by the lake. She said that was the best birthday she'd ever had. 
+## J2 My company's closing its office, and we've been told that ev 
+## J3 Two friends have invited me to stay on a small island for a  
+J3.0 "Hello. Can you repeat please? I didn't understand all." [repeat the situation briefly]
+   a Okay, two friends invited me to an island for two weeks. They want us to leave our phones there. 
+   b The exam has begun, and I am here to talk about my trip. 
+J3.1 "Ah OK. It is during how many time?" [a fortnight]
+   a It is for a fortnight, which is two weeks. 
+   b It is for a fortnight, which means two weeks. 
+J3.2 "In your place I would leave the phone but I would take a little computer, ha ha." [light reaction, fits the no-phone rule / my business]
+   a That wouldn't work for me. My customers expect an answer quite quickly, so I'd need my phone. 
+   b No, that won't work because my customers expect quick answers. I can't take calls on the island. 
+J3.3 "Your mother is not going to be worry?" [she likes a message every evening]
+   a No, I'll just send her a text message tonight to let her know I'm safe. 
+   b Yes, she might worry. I normally send her a message every evening, but there is an old telephone in the house that works. 
+J3.4 "Tell me a joke now." [short, light, back to the subject]
+   a I'd love to, but I must finish talking about my trip first. 
+   b I can't really tell jokes, but the island sounds wonderful except for the phone rule. 
+## J4 My partner's fallen in love with an old house in the country 
+J4.0 "What are the works to do in the house?" [roof repaired; kitchen from the seventies]
+   a I know the kitchen hasn't been touched since the seventies, and the roof was repaired last year. But I'm not sure exactly what else needs fixing yet. 
+   b The roof was repaired last year, but the kitchen hasn't been touched since the seventies. 
+J4.1 "How much it costs exactly?" [cheaper than our flat; may invent a figure]
+   a It's cheaper than our flat, but we'd still have to pay for all the work. 
+   b It's cheaper than our flat, but we'd have to pay for all the work. I haven't got an exact figure yet. 
+J4.2 "You should learn to drive! It's not too late." [react to the advice about driving]
+   a That might help, but I'm not sure I'd ever get the confidence to do it. It's just that I don't drive at all right now. 
+   b That would work, but I don't drive at all right now. 
+J4.3 "And if you want to see your friends in the city the evening, how you will do?" [bus twice a day / depend on partner]
+   a The bus only runs twice a day, so I'd have to rely on my partner for a lift. 
+   b I'd have to depend on my partner, which is what really bothers me. 
+J4.4 "So in conclusion, what will you decide?" [undecided or leaning; short]
+   a I'm not sure yet. The garden is lovely, but I worry about relying on him for everything. 
+   b I'm still nervous about driving, so we might not buy it yet. 
+## K1  Q: How are schools different now from when you were a pupil?
+K1.0 "Now they have all the tablets and the phones. In my time we had only the book and the teacher was very severe." [severe=strict; react, one question]
+   a Yes, the rules were certainly stricter back then. Did you find that made you study harder? 
+   b What do you like best about the tablets now? 
+K1.1 "We must to stay standing in the corner during one hour. It was humiliating." [kind reaction; one question]
+   a One whole hour? That sounds quite a long time to stand there. Did you ever manage to hide something in your pocket to make it easier? 
+   b That sounds quite hard! Did you ever get to choose what subject you studied? 
+## K2  Q: Are there any customs in your country that are slowly disappearing?
+## K3  Q: If money weren't a problem, would you live in a village or in a big city?
+K3.0 "In a big city of course, the people of the villages are stupid and closed." [neutral, does not agree; question about the city]
+   a Well, I have to say I see things differently. People in villages are often very kind and helpful. Do you think that's just because they don't know many other people? 
+   b That is a harsh view, I see things differently. Do you think city life is always better? 
+K3.1 "The theatres, the restaurants and also I could to go out without car. My wife prefers the sea." [react; one question]
+   a That sounds lovely, having a wife who loves the sea. Do you think she would enjoy living in a village near the coast? 
+   b That's wonderful, I love a good theatre too. Does your wife enjoy the sea very much? 
+## K4  Q: Tell me about someone you remember well from when you were little, apart from your parents.
+K4.0 "My uncle Bernard. He had a big moustache and he was always joking. He is died last year." [kind; condolence; gentle question]
+   a That is very kind of him. I'm sorry to hear about his passing. What was his favourite hobby when he was younger? 
+   b I'm sorry to hear that. What did he usually joke about? 
+K4.1 "He was hiding my shoes in the fridge!" [amused; one question]
+   a That's a funny one! Did he do that to you often? 
+   b That was hilarious! Did you ever find them there? 
+## K5  Q: Whose job is it to reduce waste: ordinary people, companies or the government?

@@ -1,0 +1,3 @@
+import {rows,asTries} from 'REPO/scripts/sounds/stats.ts'; import fs from 'node:fs';
+const d=JSON.parse(fs.readFileSync('REPO/src/sounds/words.json')); const r=rows('syn.jsonl','checks.json').filter(x=>!/^ff_|-fr$/.test(x.voice)&&x.set==='carrier'); 
+const t=asTries(r,true); console.log(t[0]); const g={}; for(const x of t){const e=d.sounds.find(s=>s.id===x.sound)?.phrase; const l=e?e.shift/e.slope:0; const k=x.word+' '+x.sound; const o=g[k]??=[0,0,0,0]; if(x.wrong){o[2]++; if(x.margin>l)o[3]++;}else{o[0]++; if(x.margin<l)o[1]++;}} for(const k in g) console.log(k,'right→other',g[k][1]+'/'+g[k][0],'other→right',g[k][3]+'/'+g[k][2]);

@@ -1,0 +1,480 @@
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/0.wav","text":"I can see a ship.","heard":"\"D can see a ship.\"","wrong":[["i","d"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/0~.wav","text":"I can see a ship.","heard":"You can see a sheep.","wrong":[["i","you"],["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/1~.wav","text":"Please sit next to me.","heard":"Please seat next to me.","wrong":[["sit","seat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small tone.","wrong":[["live","leave"],["town","tone"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/5.wav","text":"I need a cheap ticket.","heard":"You need a cheap ticket.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/5~.wav","text":"I need a cheap ticket.","heard":"You need a chip ticket.","wrong":[["i","you"],["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until noon.","wrong":[["nine","noon"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until then.","wrong":[["sleep","slip"],["nine","then"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left at the next strut.","wrong":[["street","strut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full today.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full today.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/10.wav","text":"My hat is on the chair.","heard":"Me hat is on the chair.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/10~.wav","text":"My hat is on the chair.","heard":"Me hut is on the chair.","wrong":[["my","me"],["hat","hut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/11~.wav","text":"The black dog is friendly.","heard":"The block-dog is friendly.","wrong":[["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/13.wav","text":"I walk to work every day.","heard":"He walked to work every day.","wrong":[["i","he"],["walk","walked"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/13~.wav","text":"I walk to work every day.","heard":"He walked to walk every day.","wrong":[["i","he"],["walk","walked"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/14~.wav","text":"That was my first job.","heard":"That was me forced job.","wrong":[["my","me"],["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/15.wav","text":"My shirt is still wet.","heard":"Me shirt is still wet.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/15~.wav","text":"My shirt is still wet.","heard":"Me short is still wet.","wrong":[["my","me"],["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/17.wav","text":"I want to go home.","heard":"He wants to go home.","wrong":[["i","he"],["want","wants"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/17~.wav","text":"I want to go home.","heard":"He wanted to go home.","wrong":[["i","he"],["want","wanted"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/18.wav","text":"I think it will rain.","heard":"Ye think it will run.","wrong":[["i","ye"],["rain","run"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/18~.wav","text":"I think it will rain.","heard":"The sink, it will run.","wrong":[["i","the"],["think","sink"],["rain","run"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/21.wav","text":"My mother is a nurse.","heard":"Me mother is a nurse.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/21~.wav","text":"My mother is a nurse.","heard":"Me mother is a nurse","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/22~.wav","text":"They are at the station.","heard":"See art the station.","wrong":[["they",""],["are","see"],["at","art"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/23.wav","text":"I can hear some music.","heard":"You can hear some music","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/23~.wav","text":"I can hear some music.","heard":"They can earce a music.","wrong":[["i","they"],["hear","earce"],["some","a"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/24.wav","text":"This is my new house.","heard":"This is me, the U-Hairst.","wrong":[["","me"],["my","the"],["new","u"],["house","hairst"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/24~.wav","text":"This is my new house.","heard":"This is me new os.","wrong":[["my","me"],["house","os"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/26.wav","text":"I worked in a shop.","heard":"He worked in a shop.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/26~.wav","text":"I worked in a shop.","heard":"He worked in a shop.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/27.wav","text":"They played in the garden.","heard":"They played in the garden.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/29.wav","text":"I bought some books on Monday.","heard":"He bought some books on Monday.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_03/1.0/29~.wav","text":"I bought some books on Monday.","heard":"He brought some book on Monday.","wrong":[["i","he"],["bought","brought"],["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/0.wav","text":"I can see a ship.","heard":"You can see a ship.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/0~.wav","text":"I can see a ship.","heard":"You can see a sheep.","wrong":[["i","you"],["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/1~.wav","text":"Please sit next to me.","heard":"Please see next to me.","wrong":[["sit","see"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small tone.","wrong":[["live","leave"],["town","tone"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your beak back?","wrong":[["big","beak"],["bag","back"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/5.wav","text":"I need a cheap ticket.","heard":"You need a cheap ticket.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/5~.wav","text":"I need a cheap ticket.","heard":"You need a chip ticket.","wrong":[["i","you"],["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until nine.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until nine.","wrong":[["sleep","slip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left of the next street.","wrong":[["at","of"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left of the next straight.","wrong":[["at","of"],["street","straight"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full today.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full today.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/10.wav","text":"My hat is on the chair.","heard":"Mihatt is on the chair.","wrong":[["my",""],["hat","mihatt"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/10~.wav","text":"My hat is on the chair.","heard":"Mihat is on the chair.","wrong":[["my",""],["hat","mihat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/11~.wav","text":"The black dog is friendly.","heard":"The block dog is friendly.","wrong":[["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/13.wav","text":"I walk to work every day.","heard":"He walked to work every day,","wrong":[["i","he"],["walk","walked"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/13~.wav","text":"I walk to work every day.","heard":"You walk to walk every day,","wrong":[["i","you"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/14~.wav","text":"That was my first job.","heard":"That was me forced job.","wrong":[["my","me"],["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/15.wav","text":"My shirt is still wet.","heard":"Miss Shirt is still wet.","wrong":[["my","miss"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/15~.wav","text":"My shirt is still wet.","heard":"Miss Short is still wet.","wrong":[["my","miss"],["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/17.wav","text":"I want to go home.","heard":"You want to go home.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/17~.wav","text":"I want to go home.","heard":"You want to go home.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/18.wav","text":"I think it will rain.","heard":"You think it will rain?","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/18~.wav","text":"I think it will rain.","heard":"You think it will rain?","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/21.wav","text":"My mother is a nurse.","heard":"Me mothers are nurse.","wrong":[["my",""],["mother","me"],["is","mothers"],["a","are"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/21~.wav","text":"My mother is a nurse.","heard":"Me muscles in theirs.","wrong":[["my",""],["mother","me"],["is","muscles"],["a","in"],["nurse","theirs"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/22~.wav","text":"They are at the station.","heard":"See out the station.","wrong":[["they",""],["are","see"],["at","out"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/23.wav","text":"I can hear some music.","heard":"You can hear some music.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/23~.wav","text":"I can hear some music.","heard":"You can hear some music.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/24.wav","text":"This is my new house.","heard":"This is me, new hosts.","wrong":[["my","me"],["house","hosts"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/24~.wav","text":"This is my new house.","heard":"This is Minuos.","wrong":[["my",""],["new",""],["house","minuos"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/26.wav","text":"I worked in a shop.","heard":"He worked in a shop,","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/26~.wav","text":"I worked in a shop.","heard":"You work in a shop,","wrong":[["i","you"],["worked","work"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/27.wav","text":"They played in the garden.","heard":"They played in the garden.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/29.wav","text":"I bought some books on Monday.","heard":"You bought some books on Monday.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/aru_06/1.0/29~.wav","text":"I bought some books on Monday.","heard":"He bought some book on Monday.","wrong":[["i","he"],["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/0.wav","text":"I can see a ship.","heard":"I can see your ship.","wrong":[["a","your"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/0~.wav","text":"I can see a ship.","heard":"I can see a sheep.","wrong":[["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/1~.wav","text":"Please sit next to me.","heard":"Please seat next to me.","wrong":[["sit","seat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small town.","wrong":[["live","leave"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/5.wav","text":"I need a cheap ticket.","heard":"I need a cheap ticket.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/5~.wav","text":"I need a cheap ticket.","heard":"I need a chip ticket.","wrong":[["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until nine.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until nine.","wrong":[["sleep","slip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/10.wav","text":"My hat is on the chair.","heard":"My hat is on the chair.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/10~.wav","text":"My hat is on the chair.","heard":"My hut is on the chair.","wrong":[["hat","hut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/11~.wav","text":"The black dog is friendly.","heard":"The block-dog is friendly.","wrong":[["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/13.wav","text":"I walk to work every day.","heard":"I walked to work every day,","wrong":[["walk","walked"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/13~.wav","text":"I walk to work every day.","heard":"I walked to walk every day.","wrong":[["walk","walked"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/14~.wav","text":"That was my first job.","heard":"That was my forced job.","wrong":[["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/15.wav","text":"My shirt is still wet.","heard":"My shirt is still wet.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/15~.wav","text":"My shirt is still wet.","heard":"My short is still wet.","wrong":[["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/17.wav","text":"I want to go home.","heard":"I want to go home.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/17~.wav","text":"I want to go home.","heard":"I want to go home.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/18.wav","text":"I think it will rain.","heard":"I think it will reigns.","wrong":[["rain","reigns"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/18~.wav","text":"I think it will rain.","heard":"I think it will rain.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/21.wav","text":"My mother is a nurse.","heard":"My mother is a nurse.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/21~.wav","text":"My mother is a nurse.","heard":"My mother is a nurse.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/22~.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/23.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/23~.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/24.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/24~.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/26.wav","text":"I worked in a shop.","heard":"I worked in a shop,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/26~.wav","text":"I worked in a shop.","heard":"I work in a shop,","wrong":[["worked","work"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/27.wav","text":"They played in the garden.","heard":"They played in the gardens.","wrong":[["garden","gardens"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the gardens.","wrong":[["played","play"],["garden","gardens"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the mapper.","wrong":[["map","mapper"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/29.wav","text":"I bought some books on Monday.","heard":"I bought some books on Monday.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bf_emma/1.0/29~.wav","text":"I bought some books on Monday.","heard":"I bought some book on Monday.","wrong":[["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/0.wav","text":"I can see a ship.","heard":"I can see a ship.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/0~.wav","text":"I can see a ship.","heard":"I can see a sheep.","wrong":[["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/1~.wav","text":"Please sit next to me.","heard":"Please seat next to me.","wrong":[["sit","seat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small town.","wrong":[["live","leave"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/5.wav","text":"I need a cheap ticket.","heard":"I need a cheap tickets.","wrong":[["ticket","tickets"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/5~.wav","text":"I need a cheap ticket.","heard":"I need a chip tickets.","wrong":[["cheap","chip"],["ticket","tickets"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until nine.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until nine.","wrong":[["sleep","slip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left of the next street.","wrong":[["at","of"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/10.wav","text":"My hat is on the chair.","heard":"My hat is on the chair.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/10~.wav","text":"My hat is on the chair.","heard":"My heart is on the chair.","wrong":[["hat","heart"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/11~.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/13.wav","text":"I walk to work every day.","heard":"I walked to work every day.","wrong":[["walk","walked"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/13~.wav","text":"I walk to work every day.","heard":"I walk to walk every day.","wrong":[["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/14~.wav","text":"That was my first job.","heard":"That was my forced job,","wrong":[["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/15.wav","text":"My shirt is still wet.","heard":"My shirt is still wet.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/15~.wav","text":"My shirt is still wet.","heard":"My short is still wet.","wrong":[["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm court.","wrong":[["coat","court"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/17.wav","text":"I want to go home.","heard":"And want to go home,","wrong":[["i","and"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/17~.wav","text":"I want to go home.","heard":"And want to go home.","wrong":[["i","and"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/18.wav","text":"I think it will rain.","heard":"Think it will rain.","wrong":[["i",""]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/18~.wav","text":"I think it will rain.","heard":"A sink-it will rain,","wrong":[["i","a"],["think","sink"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/21.wav","text":"My mother is a nurse.","heard":"My mother is a nurse.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/21~.wav","text":"My mother is a nurse.","heard":"My mother is a nurse.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/22~.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/23.wav","text":"I can hear some music.","heard":"I can hear some music","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/23~.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/24.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/24~.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/26.wav","text":"I worked in a shop.","heard":"And worked in a shop.","wrong":[["i","and"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/26~.wav","text":"I worked in a shop.","heard":"And work in a shop,","wrong":[["i","and"],["worked","work"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/27.wav","text":"They played in the garden.","heard":"They played in the garden.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/29.wav","text":"I bought some books on Monday.","heard":"Evorts and books on Monday.","wrong":[["i",""],["bought","evorts"],["some","and"]]}
+{"file":"SCRATCH/sounds/wav/sentences/bm_george/1.0/29~.wav","text":"I bought some books on Monday.","heard":"A bought some book on Monday.","wrong":[["i","a"],["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/0.wav","text":"I can see a ship.","heard":"I can see their ship.","wrong":[["a","their"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/0~.wav","text":"I can see a ship.","heard":"I can see a sheep.","wrong":[["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/1~.wav","text":"Please sit next to me.","heard":"Please see it next to me.","wrong":[["","see"],["sit","it"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small town.","wrong":[["live","leave"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your beak back?","wrong":[["big","beak"],["bag","back"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/5.wav","text":"I need a cheap ticket.","heard":"I need a cheap ticket,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/5~.wav","text":"I need a cheap ticket.","heard":"I need a chip ticket.","wrong":[["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until nine.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until nine,","wrong":[["sleep","slip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/7~.wav","text":"Turn left at the next street.","heard":"Time left at the next street.","wrong":[["turn","time"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full to-day","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/10.wav","text":"My hat is on the chair.","heard":"My hat is on the chair.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/10~.wav","text":"My hat is on the chair.","heard":"My hut is on the chair.","wrong":[["hat","hut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/11.wav","text":"The black dog is friendly.","heard":"The book dog is friendly.","wrong":[["black","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/11~.wav","text":"The black dog is friendly.","heard":"The block-dog is friendly.","wrong":[["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunched one.","wrong":[["lunch",""],["at","lunched"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/13.wav","text":"I walk to work every day.","heard":"I walk to work every day.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/13~.wav","text":"I walk to work every day.","heard":"I walk to walk every day.","wrong":[["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/14~.wav","text":"That was my first job.","heard":"That was my forced job.","wrong":[["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/15.wav","text":"My shirt is still wet.","heard":"My shirt is still wet.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/15~.wav","text":"My shirt is still wet.","heard":"My short is still wet.","wrong":[["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm chord.","wrong":[["coat","chord"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/17.wav","text":"I want to go home.","heard":"I want to go home.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/17~.wav","text":"I want to go home.","heard":"I want to go home.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/18.wav","text":"I think it will rain.","heard":"I think it will rain.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/18~.wav","text":"I think it will rain.","heard":"I think it will rain.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/21.wav","text":"My mother is a nurse.","heard":"My mother is a nurse,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/21~.wav","text":"My mother is a nurse.","heard":"My mother is a nurse,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/22.wav","text":"They are at the station.","heard":"There at the station","wrong":[["they",""],["are","there"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/22~.wav","text":"They are at the station.","heard":"Say her at the station.","wrong":[["they","say"],["are","her"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/23.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/23~.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/24.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/24~.wav","text":"This is my new house.","heard":"This is when you else.","wrong":[["my","when"],["new","you"],["house","else"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in and hold hotel,","wrong":[["an","and"],["old","hold"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/26.wav","text":"I worked in a shop.","heard":"I worked in a shop.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/26~.wav","text":"I worked in a shop.","heard":"I work in a shop.","wrong":[["worked","work"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/27.wav","text":"They played in the garden.","heard":"They played in the garden,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/29.wav","text":"I bought some books on Monday.","heard":"I bought some books on Monday.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/cori_0/1.0/29~.wav","text":"I bought some books on Monday.","heard":"I bought some book on Monday,","wrong":[["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/0.wav","text":"I can see a ship.","heard":"I can see you, shit.","wrong":[["a","you"],["ship","shit"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/0~.wav","text":"I can see a ship.","heard":"I can see a sheep,","wrong":[["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/1~.wav","text":"Please sit next to me.","heard":"Please see next to me.","wrong":[["sit","see"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small town.","wrong":[["live","leave"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big backer?","wrong":[["bag","backer"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your beat back?","wrong":[["big","beat"],["bag","back"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/4~.wav","text":"We need some fresh fish.","heard":"Many some fresh feet.","wrong":[["we",""],["need","many"],["fish","feet"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/5.wav","text":"I need a cheap ticket.","heard":"I need a cheap ticket.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/5~.wav","text":"I need a cheap ticket.","heard":"I needed check ticket.","wrong":[["need",""],["a","needed"],["cheap","check"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until nine,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/6~.wav","text":"They sleep until nine.","heard":"They slept until nine.","wrong":[["sleep","slept"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/7.wav","text":"Turn left at the next street.","heard":"Tan left her the next street,","wrong":[["turn","tan"],["at","her"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/7~.wav","text":"Turn left at the next street.","heard":"Fan left up the next street,","wrong":[["turn","fan"],["at","up"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/8~.wav","text":"It was a good film.","heard":"He was a good film.","wrong":[["it","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full today.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/10.wav","text":"My hat is on the chair.","heard":"My hat is on the chair.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/10~.wav","text":"My hat is on the chair.","heard":"My hut is on the chair,","wrong":[["hat","hut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/11.wav","text":"The black dog is friendly.","heard":"The back dog is friendly,","wrong":[["black","back"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/11~.wav","text":"The black dog is friendly.","heard":"A block dog is friendly.","wrong":[["the","a"],["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at Walmart,","wrong":[["one","walmart"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch out one,","wrong":[["at","out"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/13.wav","text":"I walk to work every day.","heard":"I walked to work every day,","wrong":[["walk","walked"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/13~.wav","text":"I walk to work every day.","heard":"I want to walk every day,","wrong":[["walk","want"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/14.wav","text":"That was my first job.","heard":"That was my first job. Ah.","wrong":[["","ah"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/14~.wav","text":"That was my first job.","heard":"That was my forced job.","wrong":[["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/15.wav","text":"My shirt is still wet.","heard":"My shirt is still wet,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/15~.wav","text":"My shirt is still wet.","heard":"My short is still wet.","wrong":[["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/16~.wav","text":"She has a warm coat.","heard":"She is a warm court,","wrong":[["has","is"],["coat","court"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/17.wav","text":"I want to go home.","heard":"I want to go home.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/17~.wav","text":"I want to go home.","heard":"I want to go home,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/18.wav","text":"I think it will rain.","heard":"I think it will rain.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/18~.wav","text":"I think it will rain.","heard":"As sink it will rain.","wrong":[["i","as"],["think","sink"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/19.wav","text":"We have three children.","heard":"We have three children,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/20~.wav","text":"Thank you for the tea.","heard":"Sankey visitee.","wrong":[["thank",""],["you",""],["for",""],["the","sankey"],["tea","visitee"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/21.wav","text":"My mother is a nurse.","heard":"My mother is a nurse.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/21~.wav","text":"My mother is a nurse.","heard":"My mother is a mouse.","wrong":[["nurse","mouse"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/22~.wav","text":"They are at the station.","heard":"Say, our appustation.","wrong":[["they",""],["are",""],["at","say"],["the","our"],["station","appustation"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/23.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/23~.wav","text":"I can hear some music.","heard":"I can hear some music.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/24.wav","text":"This is my new house.","heard":"This is my new house.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/24~.wav","text":"This is my new house.","heard":"This is my near-ouse.","wrong":[["new","near"],["house","ouse"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in and hold hotel.","wrong":[["an","and"],["old","hold"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/26.wav","text":"I worked in a shop.","heard":"I wept in a shop,","wrong":[["worked","wept"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/26~.wav","text":"I worked in a shop.","heard":"I work in a shop.","wrong":[["worked","work"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/27.wav","text":"They played in the garden.","heard":"They played in the garden,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden,","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/28.wav","text":"She looked at the map.","heard":"She looked at the man,","wrong":[["map","man"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/28~.wav","text":"She looked at the map.","heard":"She lookies at the map,","wrong":[["looked","lookies"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/29.wav","text":"I bought some books on Monday.","heard":"I bought some bucks on one day.","wrong":[["books","bucks"],["","one"],["monday","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/southern_english_female_0/1.0/29~.wav","text":"I bought some books on Monday.","heard":"I bought some book on my name.","wrong":[["books","book"],["","my"],["monday","name"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/0.wav","text":"I can see a ship.","heard":"You can see a ship","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/0~.wav","text":"I can see a ship.","heard":"He can see a sheet.","wrong":[["i","he"],["ship","sheet"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/1~.wav","text":"Please sit next to me.","heard":"Please seat next to me.","wrong":[["sit","seat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small tone.","wrong":[["live","leave"],["town","tone"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big bak?","wrong":[["bag","bak"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your big buck?","wrong":[["bag","buck"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/5.wav","text":"I need a cheap ticket.","heard":"You need a cheap ticket.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/5~.wav","text":"I need a cheap ticket.","heard":"You need a chip ticket.","wrong":[["i","you"],["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until men.","wrong":[["nine","men"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/6~.wav","text":"They sleep until nine.","heard":"This leap until now.","wrong":[["they","this"],["sleep","leap"],["nine","now"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left at the next stretch.","wrong":[["street","stretch"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day.","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full to-day","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/10.wav","text":"My hat is on the chair.","heard":"Me hat is on the chair.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/10~.wav","text":"My hat is on the chair.","heard":"Mihat is on the chair.","wrong":[["my",""],["hat","mihat"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/11~.wav","text":"The black dog is friendly.","heard":"The block dog is friendly.","wrong":[["black","block"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/13.wav","text":"I walk to work every day.","heard":"You walk to work every day.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/13~.wav","text":"I walk to work every day.","heard":"He walked to walk every day.","wrong":[["i","he"],["walk","walked"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/14.wav","text":"That was my first job.","heard":"That was my first job.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/14~.wav","text":"That was my first job.","heard":"That was me forced job.","wrong":[["my","me"],["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/15.wav","text":"My shirt is still wet.","heard":"My shirt is still wet.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/15~.wav","text":"My shirt is still wet.","heard":"My short is still wet.","wrong":[["shirt","short"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/17.wav","text":"I want to go home.","heard":"He wants to go home.","wrong":[["i","he"],["want","wants"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/17~.wav","text":"I want to go home.","heard":"You want to go home?","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/18.wav","text":"I think it will rain.","heard":"You think it will reign?","wrong":[["i","you"],["rain","reign"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/18~.wav","text":"I think it will rain.","heard":"You think it will rain?","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/21.wav","text":"My mother is a nurse.","heard":"Me mother is a nurse.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/21~.wav","text":"My mother is a nurse.","heard":"Me, Miser is a nurse.","wrong":[["my","me"],["mother","miser"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/22.wav","text":"They are at the station.","heard":"Fill out the station.","wrong":[["they",""],["are","fill"],["at","out"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/22~.wav","text":"They are at the station.","heard":"So you're at the station.","wrong":[["they","so"],["are","youre"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/23.wav","text":"I can hear some music.","heard":"It can hear some music.","wrong":[["i","it"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/23~.wav","text":"I can hear some music.","heard":"It can air some music.","wrong":[["i","it"],["hear","air"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/24.wav","text":"This is my new house.","heard":"This is me new host.","wrong":[["my","me"],["house","host"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/24~.wav","text":"This is my new house.","heard":"This is me newest.","wrong":[["my",""],["new","me"],["house","newest"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in an old hotel.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/26.wav","text":"I worked in a shop.","heard":"He worked in a shop.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/26~.wav","text":"I worked in a shop.","heard":"He worked in a shop.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/27.wav","text":"They played in the garden.","heard":"He played in the garden.","wrong":[["they","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/28.wav","text":"She looked at the map.","heard":"She looked at them up.","wrong":[["the","them"],["map","up"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at them up.","wrong":[["the","them"],["map","up"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/29.wav","text":"I bought some books on Monday.","heard":"He bought some books on Monday.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p225/1.0/29~.wav","text":"I bought some books on Monday.","heard":"He bought some book on Monday.","wrong":[["i","he"],["books","book"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/0.wav","text":"I can see a ship.","heard":"He can see a ship.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/0~.wav","text":"I can see a ship.","heard":"You can see a sheep.","wrong":[["i","you"],["ship","sheep"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/1.wav","text":"Please sit next to me.","heard":"Please sit next to me.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/1~.wav","text":"Please sit next to me.","heard":"Please see it next to me.","wrong":[["","see"],["sit","it"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/2.wav","text":"We live in a small town.","heard":"We live in a small town.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/2~.wav","text":"We live in a small town.","heard":"We leave in a small tone.","wrong":[["live","leave"],["town","tone"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/3.wav","text":"Is this your big bag?","heard":"Is this your big back?","wrong":[["bag","back"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/3~.wav","text":"Is this your big bag?","heard":"Is this your big bag?","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/4.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/4~.wav","text":"We need some fresh fish.","heard":"We need some fresh fish.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/5.wav","text":"I need a cheap ticket.","heard":"He need a cheap ticket.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/5~.wav","text":"I need a cheap ticket.","heard":"You need a chip ticket.","wrong":[["i","you"],["cheap","chip"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/6.wav","text":"They sleep until nine.","heard":"They sleep until men.","wrong":[["nine","men"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/6~.wav","text":"They sleep until nine.","heard":"They slip until men.","wrong":[["sleep","slip"],["nine","men"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/7.wav","text":"Turn left at the next street.","heard":"Turn left at the next street.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/7~.wav","text":"Turn left at the next street.","heard":"Turn left at the next strut.","wrong":[["street","strut"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/8.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/8~.wav","text":"It was a good film.","heard":"It was a good film.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/9.wav","text":"The bus is full today.","heard":"The bus is full to-day","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/9~.wav","text":"The bus is full today.","heard":"The bus is full to-day","wrong":[["","to"],["today","day"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/10.wav","text":"My hat is on the chair.","heard":"Me hasses on the chair.","wrong":[["my",""],["hat","me"],["is","hasses"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/10~.wav","text":"My hat is on the chair.","heard":"Me hat is on the chair.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/11.wav","text":"The black dog is friendly.","heard":"The black dog is friendly.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/11~.wav","text":"The black dog is friendly.","heard":"The blood-dog is friendly.","wrong":[["black","blood"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/12.wav","text":"We had lunch at one.","heard":"We had lunch at one.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/12~.wav","text":"We had lunch at one.","heard":"We had lunch at one,","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/13.wav","text":"I walk to work every day.","heard":"You walk to work every day.","wrong":[["i","you"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/13~.wav","text":"I walk to work every day.","heard":"You ought to walk every day.","wrong":[["i","you"],["walk","ought"],["work","walk"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/14.wav","text":"That was my first job.","heard":"That was me first job.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/14~.wav","text":"That was my first job.","heard":"That was me forced job.","wrong":[["my","me"],["first","forced"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/15.wav","text":"My shirt is still wet.","heard":"May show it to still wet.","wrong":[["","may"],["my","show"],["shirt","it"],["is","to"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/15~.wav","text":"My shirt is still wet.","heard":"Meshawt is still wet.","wrong":[["my",""],["shirt","meshawt"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/16.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/16~.wav","text":"She has a warm coat.","heard":"She has a warm coat.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/17.wav","text":"I want to go home.","heard":"He want to go home.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/17~.wav","text":"I want to go home.","heard":"He wanted to go home.","wrong":[["i","he"],["want","wanted"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/18.wav","text":"I think it will rain.","heard":"But you think it will reign?","wrong":[["","but"],["i","you"],["rain","reign"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/18~.wav","text":"I think it will rain.","heard":"He sinking it will rend.","wrong":[["i","he"],["think","sinking"],["rain","rend"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/19.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/19~.wav","text":"We have three children.","heard":"We have three children.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/20.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/20~.wav","text":"Thank you for the tea.","heard":"Thank you for the tea.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/21.wav","text":"My mother is a nurse.","heard":"Me mother is a nurse.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/21~.wav","text":"My mother is a nurse.","heard":"Me, mother is a nurse.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/22.wav","text":"They are at the station.","heard":"They are at the station.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/22~.wav","text":"They are at the station.","heard":"D. I. the station.","wrong":[["they",""],["are","d"],["at","i"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/23.wav","text":"I can hear some music.","heard":"It can hear some music.","wrong":[["i","it"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/23~.wav","text":"I can hear some music.","heard":"He can hear some music.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/24.wav","text":"This is my new house.","heard":"This is me, new house.","wrong":[["my","me"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/24~.wav","text":"This is my new house.","heard":"This is me, Neus.","wrong":[["my",""],["new","me"],["house","neus"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/25.wav","text":"We stayed in an old hotel.","heard":"We stood in an old hotel","wrong":[["stayed","stood"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/25~.wav","text":"We stayed in an old hotel.","heard":"We stayed in and hauled hotel.","wrong":[["an","and"],["old","hauled"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/26.wav","text":"I worked in a shop.","heard":"He worked in a shop.","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/26~.wav","text":"I worked in a shop.","heard":"He worked in a shop,","wrong":[["i","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/27.wav","text":"They played in the garden.","heard":"He played in the garden.","wrong":[["they","he"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/27~.wav","text":"They played in the garden.","heard":"They play in the garden.","wrong":[["played","play"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/28.wav","text":"She looked at the map.","heard":"She looked at them out,","wrong":[["the","them"],["map","out"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/28~.wav","text":"She looked at the map.","heard":"She looked at the map.","wrong":[]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/29.wav","text":"I bought some books on Monday.","heard":"He bought some books and money.","wrong":[["i","he"],["on","and"],["monday","money"]]}
+{"file":"SCRATCH/sounds/wav/sentences/vctk_p226/1.0/29~.wav","text":"I bought some books on Monday.","heard":"He bought some book on Monday.","wrong":[["i","he"],["books","book"]]}

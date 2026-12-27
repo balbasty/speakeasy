@@ -1,0 +1,51 @@
+
+| Sound, alone | Separation | Real British words | Limit | Right taken for other | Other taken for right | Real words | Unreliable words |
+|---|---|---|---|---|---|---|---|
+| short-i | 0.98 | 0.92 | -0.4 | 5% of 200 | 8% of 195 | 15% / 9% |  |
+| long-ee | 0.98 | 0.92 | 0.0 | 5% of 195 | 7% of 200 | 9% / 21% |  |
+| short-u | 0.89 | 0.87 | -0.9 | 18% of 55 | 20% of 50 | 28% / 14% |  |
+| a-hat | 0.91 | 0.86 | -0.1 | 16% of 76 | 30% of 86 | 34% / 10% |  |
+| u-cup | 0.91 | 0.86 | 0.0 | 30% of 86 | 17% of 76 | 10% / 35% |  |
+| er-work | 0.99 | 0.99 | -1.0 | 9% of 74 | 1% of 75 | 5% / 2% |  |
+| o-boat | 0.93 | 0.74 | -1.0 | 16% of 37 | 13% of 40 | 31% / 40% |  |
+| th-think | 0.93 | 1.00 | -3.3 | 18% of 137 | 2% of 134 | 4% / 2% |  |
+| th-this | 0.94 | – | -0.6 | 24% of 76 | 14% of 74 | 2% / – |  |
+| h-start | 0.99 | – | -0.3 | 5% of 128 | 4% of 127 | 8% / – |  |
+| no-h | 0.99 | – | 0.0 | 4% of 127 | 5% of 128 | – / – |  |
+| ed-t | 1.00 | – | 0.0 | 2% of 59 | 5% of 60 | 1% / – |  |
+| ed-d | 1.00 | – | -0.3 | 2% of 59 | 5% of 57 | 2% / – |  |
+| s-end | 1.00 | – | -1.0 | 2% of 59 | 0% of 57 | 2% / – |  |
+| ch-chair | 0.98 | 1.00 | -2.3 | 8% of 72 | 6% of 71 | 3% / 0% |  |
+| long-u | 0.89 | 0.87 | 0.0 | 10% of 50 | 36% of 55 | 11% / 33% |  |
+| voiced-end | 0.92 | – | -1.5 | 17% of 59 | 10% of 58 | – / – |  |
+| a-bad | 0.92 | 0.89 | 0.0 | 8% of 52 | 17% of 46 | 11% / 16% |  |
+| e-bed | 0.92 | 0.89 | -0.6 | 17% of 46 | 10% of 52 | 14% / 16% |  |
+| aw-walk | 0.99 | 0.99 | 0.0 | 1% of 75 | 12% of 74 | 2% / 11% |  |
+| ed-extra | 0.97 | – | 0.0 | 0% of 99 | 22% of 100 | – / – |  |
+| ed-id | 0.99 | – | 0.0 | 2% of 60 | 2% of 60 | – / – |  |
+| ng-thing | 0.94 | 0.94 | -3.9 | 23% of 57 | 7% of 57 | 19% / 14% |  |
+
+| Sound, phrase | Separation | Real British words | Limit | Right taken for other | Other taken for right | Real words | Unreliable words |
+|---|---|---|---|---|---|---|---|
+| short-i | 1.00 |  | -0.2 | 1% of 140 | 1% of 133 |  | big |
+| long-ee | 1.00 |  | 0.0 | 1% of 133 | 1% of 140 |  |  |
+| short-u | 0.99 |  | -0.7 | 3% of 60 | 5% of 60 |  | good, sugar |
+| a-hat | 0.86 |  | -2.4 | 25% of 106 | 19% of 108 |  | black, family, happy, map, jacket, bank, travel, apple, traffic, sandwich, thanks, taxi |
+| u-cup | 0.86 |  | 0.0 | 0% of 108 | 37% of 106 |  | lunch, run, love, summer, young, Monday, sunny, country |
+| er-work | 0.99 |  | -1.6 | 6% of 53 | 2% of 53 |  | learn, thirty, turn |
+| o-boat | 0.95 |  | 0.0 | 8% of 48 | 19% of 48 |  | home, slow, cold, going, photo |
+| th-think | 0.99 |  | 0.0 | 1% of 70 | 16% of 64 |  | health, north, something |
+| th-this | 0.99 |  | 0.0 | 4% of 54 | 6% of 54 |  | clothes |
+| h-start | 1.00 |  | 0.0 | 0% of 109 | 3% of 111 |  |  |
+| no-h | 1.00 |  | -1.7 | 2% of 111 | 0% of 109 |  | aunt |
+| ed-t | 1.00 |  | -0.7 | 2% of 46 | 2% of 46 |  | asked |
+| ed-d | 1.00 |  | -1.1 | 2% of 46 | 0% of 46 |  | arrived |
+| s-end | 1.00 |  | -0.5 | 0% of 46 | 0% of 46 |  |  |
+| ch-chair | 0.98 |  | 0.0 | 0% of 54 | 12% of 60 |  | question, picture |
+| j-job | 0.93 |  | 0.0 | 2% of 48 | 63% of 48 |  | job, juice, June, July, enjoy, engine, bridge, village, language, jam, gym, manager |
+| a-bad | 1.00 |  | -2.7 | 20% of 5 | 0% of 5 |  |  |
+| e-bed | 1.00 |  | 0.0 | 0% of 5 | 20% of 5 |  |  |
+| long-u | 0.99 |  | 0.0 | 0% of 60 | 17% of 60 |  |  |
+| ed-id | 1.00 |  | -0.2 | 0% of 6 | 0% of 6 |  |  |
+| ng-thing | 1.00 |  | -0.5 | 0% of 6 | 0% of 6 |  |  |
+| aw-walk | 0.99 |  | 0.0 | 0% of 53 | 19% of 53 |  |  |

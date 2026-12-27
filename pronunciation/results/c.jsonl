@@ -1,0 +1,529 @@
+{"pair":"London-London~full","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":7.46,"fit":0,"text":"l ʌ n d ə n"}
+{"pair":"London-London~full","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-6.47,"fit":0,"text":"l ʌ n d ə n"}
+{"pair":"look-Luke","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.76,"fit":-0.43,"text":"l i k"}
+{"pair":"about-about~full","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.23,"fit":-3.48,"text":"ɐ b aɪ p s"}
+{"pair":"about-about~full","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-5.37,"fit":-0.56,"text":"ɐ b ɛ t"}
+{"pair":"hair-air","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":2.85,"fit":-4.78,"text":"t aː"}
+{"pair":"hand-and","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.54,"fit":-0.55,"text":"a n t"}
+{"pair":"heart-art","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.28,"fit":0,"text":"ɑː t"}
+{"pair":"ask-asks","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":8.37,"fit":-0.93,"text":"a s t","today":0,"todayMargin":8.37}
+{"pair":"ask-asks","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.26,"fit":0,"text":"a s k s","today":1,"todayMargin":0.26}
+{"pair":"bag-back","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.22,"fit":-1.51,"text":"b a d"}
+{"pair":"bad-bed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.31,"fit":-2.18,"text":"a d","today":0,"todayMargin":3.31}
+{"pair":"bag-back","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-0.14,"fit":0,"text":"b a k"}
+{"pair":"banana-banana~full","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-0.44,"fit":-0.78,"text":"p ʌ n aː n a"}
+{"pair":"banana-banana~full","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.24,"fit":-1.43,"text":"p ʌ n aː n ʌ"}
+{"pair":"bit-beat","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.08,"fit":0,"text":"b ɪ t"}
+{"pair":"bad-bed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.51,"fit":0,"text":"b ɛ d","today":1,"todayMargin":3.51}
+{"pair":"bird-bored","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.58,"fit":0,"text":"b ɛ d"}
+{"pair":"bit-beat","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.26,"fit":0,"text":"b ɛ t"}
+{"pair":"boat-bought","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.88,"fit":-2.24,"text":"b aɪ t"}
+{"pair":"book-books","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":7.83,"fit":-1.72,"text":"b a k"}
+{"pair":"book-books","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.08,"fit":-3.03,"text":"b ɛ s"}
+{"pair":"bird-bored","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.12,"fit":-3.05,"text":"u v o t"}
+{"pair":"boat-bought","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.04,"fit":-0.09,"text":"uː t"}
+{"pair":"breathe-breeze","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.86,"fit":-0.17,"text":"b ɹ i θ"}
+{"pair":"breathe-breeze","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":7.64,"fit":0,"text":"b ɹ i s"}
+{"pair":"cup-cap","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.99,"fit":-1.74,"text":"k a"}
+{"pair":"catch-cash","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.37,"fit":0,"text":"k a ʃ"}
+{"pair":"cat-cut","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.75,"fit":0,"text":"k æ t","today":0,"todayMargin":2.75}
+{"pair":"catch-cash","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-1.28,"fit":0,"text":"k a ʃ"}
+{"pair":"coat-caught","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.74,"fit":0,"text":"k oʊ t"}
+{"pair":"chip-cheap","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":3.21,"fit":-5.96,"text":"ts.h i5"}
+{"pair":"cheap-sheep","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":2.29,"fit":-5.29,"text":"ts.h i5"}
+{"pair":"chip-ship","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.06,"fit":-1.42,"text":"tʃ e","today":0,"todayMargin":2.06}
+{"pair":"chip-cheap","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.33,"fit":-0.76,"text":"tʃ e"}
+{"pair":"coat-caught","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.32,"fit":-0.35,"text":"k ɔɨ t"}
+{"pair":"comfortable-comfortable~full","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":24.48,"fit":-0.45,"text":"k ʌ m f t ə b əl"}
+{"pair":"comfortable-comfortable~full","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-1.05,"fit":-1.44,"text":"k ʌ f ɚ t ɛ b əl"}
+{"pair":"cup-cap","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.95,"fit":-1.56,"text":"k ɑː"}
+{"pair":"cat-cut","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.16,"fit":0,"text":"k ʌ t","today":1,"todayMargin":1.92}
+{"pair":"there-dare","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.83,"fit":-2.26,"text":"dʒ aː"}
+{"pair":"they-day","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.16,"fit":0,"text":"d eɪ"}
+{"pair":"desert-dessert","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":7.31,"fit":-1.89,"text":"dʒ ɛ s ɛ t"}
+{"pair":"desert-dessert","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.28,"fit":-0.72,"text":"d ɪ z ɛ t"}
+{"pair":"hear-ear","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.93,"fit":-3.52,"text":"eː j aː","today":1,"todayMargin":4.89}
+{"pair":"heat-eat","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.14,"fit":-0.37,"text":"ɪ t","today":1,"todayMargin":5.14}
+{"pair":"high-eye","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.77,"fit":-8.35,"text":"ʌ r iː"}
+{"pair":"eyes-ice","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-2.33,"fit":-0.57,"text":"eɪ ʃ"}
+{"pair":"fun-fan","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-1.2,"fit":-1.06,"text":"f a n"}
+{"pair":"fill-feel","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.11,"fit":-0.05,"text":"f iː","today":1,"todayMargin":1.11}
+{"pair":"fit-feet","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.03,"fit":0,"text":"f iː t"}
+{"pair":"fill-feel","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.37,"fit":-0.04,"text":"f e","today":1,"todayMargin":-0.26}
+{"pair":"first-forced","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.09,"fit":0,"text":"f ɜː s t"}
+{"pair":"fit-feet","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.83,"fit":0,"text":"f ɪ t"}
+{"pair":"full-fool","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.46,"fit":-2.12,"text":"s u","today":1,"todayMargin":2.3}
+{"pair":"first-forced","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.96,"fit":-0.02,"text":"f oʊ s t"}
+{"pair":"three-free","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.18,"fit":0,"text":"f ɹ i"}
+{"pair":"full-fool","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.13,"fit":-0.96,"text":"f o","today":1,"todayMargin":-2.04}
+{"pair":"fun-fan","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.57,"fit":-1.2,"text":"f a n"}
+{"pair":"had-head","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.59,"fit":-0.57,"text":"h a t"}
+{"pair":"hair-air","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.44,"fit":-0.97,"text":"h ɛ"}
+{"pair":"hand-and","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.33,"fit":0,"text":"h a n d"}
+{"pair":"hat-hut","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.68,"fit":0,"text":"h æ t","today":0,"todayMargin":2.6}
+{"pair":"had-head","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.47,"fit":0,"text":"h ɛ d"}
+{"pair":"hear-ear","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.45,"fit":-1.43,"text":"h eː","today":0,"todayMargin":3.45}
+{"pair":"heart-art","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.87,"fit":-1.55,"text":"p ɑː t"}
+{"pair":"heat-eat","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.34,"fit":0,"text":"h iː t","today":0,"todayMargin":5.34}
+{"pair":"high-eye","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.69,"fit":-0.15,"text":"h eː"}
+{"pair":"hill-ill","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.44,"fit":-1.79,"text":"x ɛ m"}
+{"pair":"hold-old","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.78,"fit":0,"text":"h oʊ d","today":0,"todayMargin":5.78}
+{"pair":"hat-hut","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.12,"fit":-1.93,"text":"h ɑ t","today":1,"todayMargin":1.88}
+{"pair":"eyes-ice","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.33,"fit":-1.9,"text":"e s"}
+{"pair":"ice~no-h","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":7.22,"fit":-1.9,"text":"e s"}
+{"pair":"hill-ill","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5,"fit":-1.22,"text":"ʉ"}
+{"pair":"list-least","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.02,"fit":0,"text":"l iː s t"}
+{"pair":"live-leave","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.78,"fit":-0.84,"text":"l iː f"}
+{"pair":"like-liked","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.37,"fit":-1.43,"text":"l k"}
+{"pair":"like-liked","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.57,"fit":-0.94,"text":"l ɛ k t"}
+{"pair":"liked-liked~ed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":7.85,"fit":-0.94,"text":"l ɛ k t"}
+{"pair":"liked-liked~ed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.68,"fit":-0.22,"text":"l eɪ k ɪ d"}
+{"pair":"list-least","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.77,"fit":0,"text":"l ɛ s t"}
+{"pair":"live-leave","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.65,"fit":-0.57,"text":"l eː ð"}
+{"pair":"live-lived","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.19,"fit":-1.19,"text":"l eː ð"}
+{"pair":"live-lived","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.55,"fit":-0.63,"text":"l ɪ f t"}
+{"pair":"lived-lived~ed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":9.85,"fit":-1.98,"text":"l ɪ f t"}
+{"pair":"lived-lived~ed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":7.79,"fit":0,"text":"l ɪ v ɪ d"}
+{"pair":"look-Luke","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-0.33,"fit":-2.64,"text":"l a"}
+{"pair":"look-looked","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":6.57,"fit":-4.19,"text":"l a"}
+{"pair":"look-looked","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.04,"fit":-1.44,"text":"l œ p t"}
+{"pair":"looked-looked~ed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":9.93,"fit":-1.44,"text":"l œ p t"}
+{"pair":"looked-looked~ed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.52,"fit":-2.3,"text":"l oʊ k eɪ t"}
+{"pair":"man-men","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.14,"fit":-0.24,"text":"m a m"}
+{"pair":"much-match","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.42,"fit":-0.53,"text":"m a t"}
+{"pair":"man-men","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.69,"fit":0,"text":"m ɛ n"}
+{"pair":"mouth-mouse","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.05,"fit":-1.44,"text":"m aɪ ʃ","today":1,"todayMargin":7.61}
+{"pair":"mouth-mouse","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.66,"fit":-2.5,"text":"m aː","today":0,"todayMargin":0.66}
+{"pair":"much-match","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.82,"fit":-0.59,"text":"m a t"}
+{"pair":"need-needed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":12.59,"fit":0,"text":"n iː d","today":0,"todayMargin":12.59}
+{"pair":"need-needed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":13.02,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":13.02}
+{"pair":"hold-old","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.11,"fit":0,"text":"o l d","today":1,"todayMargin":4.11}
+{"pair":"path-pass","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.69,"fit":0,"text":"p a s"}
+{"pair":"path-pass","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-0.09,"fit":-1.74,"text":"p ɑː"}
+{"pair":"plays-place","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4,"fit":0,"text":"p l eɪ s"}
+{"pair":"play-played","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":8.81,"fit":0,"text":"p l eɪ","today":0,"todayMargin":8.81}
+{"pair":"play-played","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.81,"fit":-0.6,"text":"p l eɪ n z","today":1,"todayMargin":0.81}
+{"pair":"plays-place","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-3.33,"fit":0,"text":"p l eɪ s"}
+{"pair":"pull-pool","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.63,"fit":-2.01,"text":"t u","today":1,"todayMargin":2.81}
+{"pair":"problem-problem~full","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.57,"fit":0,"text":"p ɹ ɔ b l ə m"}
+{"pair":"problem-problem~full","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.41,"fit":0,"text":"p ɹ ɔ b l ɛ m"}
+{"pair":"pull-pool","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.78,"fit":0,"text":"p o l","today":1,"todayMargin":-0.91}
+{"pair":"rich-reach","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.92,"fit":0,"text":"ɹ ɪ tʃ"}
+{"pair":"rich-reach","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.24,"fit":0,"text":"ɹ ɪ tʃ"}
+{"pair":"thank-sank","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":7.58,"fit":-0.48,"text":"s aɪ k"}
+{"pair":"sit-seat","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.38,"fit":0,"text":"s iː t","today":1,"todayMargin":1.38}
+{"pair":"ship-sheep","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.75,"fit":-1.56,"text":"ʃ i5","today":1,"todayMargin":2.75}
+{"pair":"cheap-sheep","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.45,"fit":-1.56,"text":"ʃ i5"}
+{"pair":"ship-sheep","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.01,"fit":-6.57,"text":"ɕ iɛ5","today":null,"todayMargin":-0.09}
+{"pair":"chip-ship","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.56,"fit":-6.93,"text":"ɕ iɛ5","today":null,"todayMargin":2.96}
+{"pair":"shirt-short","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.82,"fit":-0.38,"text":"ʃ ɑ t"}
+{"pair":"shirt-short","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.98,"fit":-0.08,"text":"ʃ oʊ t"}
+{"pair":"thick-sick","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.95,"fit":0,"text":"s ɪ k"}
+{"pair":"sing-sin","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.96,"fit":-2.37,"text":"s e"}
+{"pair":"sing-sin","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.47,"fit":0,"text":"s ɪ ŋ"}
+{"pair":"think-sink","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":7.8,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":7.8}
+{"pair":"sit-seat","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.72,"fit":0,"text":"s ɛ t","today":0,"todayMargin":0.46}
+{"pair":"slip-sleep","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.18,"fit":0,"text":"s l iː p"}
+{"pair":"slip-sleep","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.77,"fit":-0.1,"text":"s l ɛ t"}
+{"pair":"start-started","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":15.71,"fit":0,"text":"s t ɑː t"}
+{"pair":"start-started","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":13.65,"fit":-0.26,"text":"s t ɑːɹ ɾ ᵻ d"}
+{"pair":"stay-stayed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.3,"fit":0,"text":"s t eɪ"}
+{"pair":"stay-stayed","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.29,"fit":0,"text":"s t eɪ d"}
+{"pair":"stayed-stayed~ed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.84,"fit":0,"text":"s t eɪ d"}
+{"pair":"then-zen","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.25,"fit":-0.38,"text":"t ɛ n","today":0,"todayMargin":2.57}
+{"pair":"thin-thing","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":5.13,"fit":-2.1,"text":"s e n","today":0,"todayMargin":5.13}
+{"pair":"thin-thing","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-2.12,"fit":-2.71,"text":"f eː","today":0,"todayMargin":-2.12}
+{"pair":"think-sink","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.03,"fit":0,"text":"θ ɪ ŋ k","today":0,"todayMargin":3.03}
+{"pair":"three-tree","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.5,"fit":0,"text":"θ ɹ i","today":0,"todayMargin":2.5}
+{"pair":"three-free","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.91,"fit":0,"text":"θ ɹ i"}
+{"pair":"three-tree","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.18,"fit":-3.13,"text":"ts.h uei5 l i5 n","today":1,"todayMargin":3.56}
+{"pair":"walk-work","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.28,"fit":-1.22,"text":"m uː k","today":0,"todayMargin":5.74}
+{"pair":"walk-work","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.35,"fit":-2.58,"text":"w ʌ t","today":0,"todayMargin":-2.38}
+{"pair":"work-worked","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.72,"fit":-3.5,"text":"w ʌ t","today":0,"todayMargin":1.72}
+{"pair":"work-worked","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.75,"fit":-1.71,"text":"w ɛ k t","today":1,"todayMargin":5.75}
+{"pair":"worked-worked~ed","said":0,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":10.2,"fit":-1.71,"text":"w ɛ k t"}
+{"pair":"then-zen","said":1,"change":"echo","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":11.17,"fit":0,"text":"s e n","today":1,"todayMargin":5.45}
+{"pair":"ask-asks","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.16,"fit":-1.94,"text":"l ɑ s k","today":0,"todayMargin":6.16}
+{"pair":"ask-asks","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-1.86,"fit":-1.33,"text":"ɑ ɑ s k ʌ","today":0,"todayMargin":-1.86}
+{"pair":"bad-bed","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":-1,"fit":0,"text":"b ɛ d","today":1,"todayMargin":-1}
+{"pair":"bad-bed","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.17,"fit":0,"text":"b ɛ d","today":1,"todayMargin":4.17}
+{"pair":"cat-cut","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.76,"fit":-0.74,"text":"ɪ k a t","today":0,"todayMargin":4.25}
+{"pair":"chip-ship","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.05,"fit":-0.37,"text":"tʃ e","today":0,"todayMargin":4.05}
+{"pair":"chip-cheap","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0.81,"fit":-0.27,"text":"tʃ e"}
+{"pair":"cat-cut","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-0.98,"fit":-1.72,"text":"ɪ k ɑː t","today":0,"todayMargin":-2.52}
+{"pair":"hear-ear","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.36,"fit":-2.43,"text":"l iː","today":1,"todayMargin":1.36}
+{"pair":"heat-eat","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.16,"fit":-3.07,"text":"l eɪ t","today":1,"todayMargin":3.16}
+{"pair":"fill-feel","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.42,"fit":-1.69,"text":"s iː l","today":1,"todayMargin":1.42}
+{"pair":"fill-feel","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.53,"fit":-1.45,"text":"s ɪ l","today":0,"todayMargin":3.53}
+{"pair":"full-fool","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":-0.49,"fit":-4.35,"text":"s ʌ i ɭ ʌ","today":null,"todayMargin":2.2}
+{"pair":"full-fool","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0.4,"fit":0,"text":"f ʌ l","today":0,"todayMargin":1.63}
+{"pair":"hat-hut","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.01,"fit":-1.1,"text":"h ɛ t","today":0,"todayMargin":3.03}
+{"pair":"hear-ear","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.52,"fit":-1.63,"text":"x i5","today":1,"todayMargin":-0.98}
+{"pair":"heat-eat","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":5.63,"fit":0,"text":"h iː t","today":0,"todayMargin":5.63}
+{"pair":"hold-old","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":5.11,"fit":-0.81,"text":"h ɔɨ d","today":0,"todayMargin":5.11}
+{"pair":"hat-hut","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0,"fit":-2.1,"text":"d eː h ɑː t","today":0,"todayMargin":-0.27}
+{"pair":"mouth-mouse","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":6.11,"fit":-1.36,"text":"m ɛ s","today":1,"todayMargin":8.1}
+{"pair":"mouth-mouse","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.32,"fit":-0.68,"text":"ə m aʊ θ","today":0,"todayMargin":1.32}
+{"pair":"need-needed","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":12.44,"fit":-0.76,"text":"n eɪ d","today":0,"todayMargin":12.44}
+{"pair":"need-needed","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":10.43,"fit":0,"text":"n iː d ɪ d","today":1,"todayMargin":10.43}
+{"pair":"hold-old","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.44,"fit":-1.55,"text":"ɔ d","today":1,"todayMargin":4.61}
+{"pair":"play-played","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":7.89,"fit":0,"text":"p l eɪ","today":0,"todayMargin":7.89}
+{"pair":"play-played","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":6.72,"fit":0,"text":"p l eɪ d","today":1,"todayMargin":6.72}
+{"pair":"pull-pool","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.65,"fit":-1.21,"text":"p ʉ v o s","today":1,"todayMargin":2.15}
+{"pair":"pull-pool","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":5.04,"fit":-0.82,"text":"t ɔ r","today":0,"todayMargin":0.06}
+{"pair":"sit-seat","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":2.58,"fit":-4.5,"text":"ð ə s iː d","today":null,"todayMargin":2.58}
+{"pair":"ship-sheep","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.96,"fit":-1.07,"text":"ʃ iː b","today":1,"todayMargin":2.96}
+{"pair":"cheap-sheep","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.66,"fit":-1.07,"text":"ʃ iː b"}
+{"pair":"ship-sheep","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":1.81,"fit":-4.2,"text":"s. iɛ5 t","today":null,"todayMargin":0.26}
+{"pair":"chip-ship","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":5.18,"fit":-4.71,"text":"s. iɛ5 t","today":null,"todayMargin":5.18}
+{"pair":"think-sink","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":7.77,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":7.77}
+{"pair":"sit-seat","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.05,"fit":-0.79,"text":"v ɪ s ɪ t","today":0,"todayMargin":4.05}
+{"pair":"then-zen","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.71,"fit":-1.4,"text":"ð ɛ n s","today":0,"todayMargin":6.71}
+{"pair":"thin-thing","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.04,"fit":-1.86,"text":"s ɪ n","today":0,"todayMargin":4.04}
+{"pair":"thin-thing","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.04,"fit":-1.98,"text":"s ɪ ŋ","today":1,"todayMargin":3.04}
+{"pair":"think-sink","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":-7.96,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":-7.96}
+{"pair":"three-tree","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.24,"fit":-0.15,"text":"θ ɹ eɪ","today":0,"todayMargin":3.24}
+{"pair":"three-free","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.34,"fit":-0.15,"text":"θ ɹ eɪ"}
+{"pair":"three-tree","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":5.34,"fit":-0.05,"text":"t ɹ eɪ","today":1,"todayMargin":5.34}
+{"pair":"walk-work","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.8,"fit":-0.19,"text":"w ɑː k","today":0,"todayMargin":2.38}
+{"pair":"walk-work","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.22,"fit":0,"text":"w ɜː k","today":1,"todayMargin":3.25}
+{"pair":"work-worked","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":5.5,"fit":0,"text":"w ɜː k","today":0,"todayMargin":5.5}
+{"pair":"work-worked","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.95,"fit":0,"text":"w ɜː k t","today":1,"todayMargin":4.95}
+{"pair":"worked-worked~ed","said":0,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":9.22,"fit":0,"text":"w ɜː k t"}
+{"pair":"then-zen","said":1,"change":"echo","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":6.83,"fit":0,"text":"z ɛ n","today":1,"todayMargin":6.83}
+{"pair":"ask-asks","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":8.14,"fit":0,"text":"ɑ s k","today":0,"todayMargin":8.14}
+{"pair":"ask-asks","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-5.09,"fit":-1.55,"text":"ɑ s t","today":0,"todayMargin":-5.09}
+{"pair":"bad-bed","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":0.95,"fit":-29.01,"text":"t ʌ t v ɔ l ə n d ʊ n d ʉ d ʊ s ɛ v ə l ø m ɛ v ɛ ɛ","today":null,"todayMargin":0.95}
+{"pair":"bad-bed","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-3.95,"fit":-5.54,"text":"h aː s aː w ɹ ʔ a","today":null,"todayMargin":-3.95}
+{"pair":"cat-cut","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.95,"fit":-7.55,"text":"kh ɑu5 th uo5","today":null,"todayMargin":-2.72}
+{"pair":"chip-ship","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-0.51,"fit":-3.96,"text":"ɕ iɛ5","today":1,"todayMargin":-0.51}
+{"pair":"chip-cheap","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.43,"fit":-3.12,"text":"ɕ iɛ5"}
+{"pair":"cat-cut","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":0.38,"fit":-4.21,"text":"aː d","today":0,"todayMargin":-4.47}
+{"pair":"hear-ear","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":4.73,"fit":-4.61,"text":"ʔ i aː","today":null,"todayMargin":4.73}
+{"pair":"heat-eat","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.04,"fit":0,"text":"iː t","today":1,"todayMargin":4.04}
+{"pair":"fill-feel","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":6.23,"fit":-2.59,"text":"f i o","today":1,"todayMargin":7.04}
+{"pair":"fill-feel","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.77,"fit":-0.07,"text":"f eː","today":1,"todayMargin":-0.02}
+{"pair":"full-fool","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.02,"fit":-0.82,"text":"f i.5 r u","today":1,"todayMargin":0.61}
+{"pair":"full-fool","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-0.24,"fit":-1.58,"text":"f u5","today":1,"todayMargin":-0.3}
+{"pair":"hat-hut","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.6,"fit":-1.82,"text":"ħ a n d","today":0,"todayMargin":4.09}
+{"pair":"hear-ear","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5,"fit":-1.66,"text":"h iː a","today":0,"todayMargin":5}
+{"pair":"heat-eat","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.02,"fit":0,"text":"h iː t","today":0,"todayMargin":3.02}
+{"pair":"hold-old","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.31,"fit":-0.47,"text":"h ɔ d","today":0,"todayMargin":3.31}
+{"pair":"hat-hut","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.44,"fit":-2.42,"text":"h ɑ d","today":1,"todayMargin":2.35}
+{"pair":"mouth-mouse","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":6.03,"fit":-3.44,"text":"m a h s","today":1,"todayMargin":7.1}
+{"pair":"mouth-mouse","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.27,"fit":0,"text":"m aʊ θ","today":0,"todayMargin":3.27}
+{"pair":"need-needed","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":15.1,"fit":0,"text":"n iː d","today":0,"todayMargin":15.1}
+{"pair":"need-needed","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":10.44,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":10.44}
+{"pair":"hold-old","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.64,"fit":0,"text":"oʊ l d","today":1,"todayMargin":5.64}
+{"pair":"play-played","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.73,"fit":-0.79,"text":"p ʌ l eɪ","today":0,"todayMargin":5.73}
+{"pair":"play-played","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.66,"fit":-0.72,"text":"p l eɪ t u5","today":1,"todayMargin":3.11}
+{"pair":"pull-pool","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.63,"fit":-0.87,"text":"p uː","today":1,"todayMargin":1.61}
+{"pair":"pull-pool","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.03,"fit":-3.54,"text":"th ɑu5","today":null,"todayMargin":4.49}
+{"pair":"sit-seat","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.6,"fit":0,"text":"s iː t","today":1,"todayMargin":2.6}
+{"pair":"ship-sheep","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.39,"fit":0,"text":"ʃ iː p","today":1,"todayMargin":4.39}
+{"pair":"cheap-sheep","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.93,"fit":0,"text":"ʃ iː p"}
+{"pair":"ship-sheep","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.29,"fit":-0.94,"text":"ʃ a b","today":1,"todayMargin":-1.19}
+{"pair":"chip-ship","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.39,"fit":-2.1,"text":"ʃ a b","today":1,"todayMargin":5.82}
+{"pair":"think-sink","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":8.41,"fit":0,"text":"s ɪ k","today":1,"todayMargin":8.41}
+{"pair":"sit-seat","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":1.52,"fit":-4.58,"text":"ɕ iɛ5 n","today":null,"todayMargin":0.27}
+{"pair":"then-zen","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.74,"fit":-1.43,"text":"t aː n","today":0,"todayMargin":2.63}
+{"pair":"thin-thing","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.99,"fit":-1.45,"text":"f eː","today":0,"todayMargin":5.99}
+{"pair":"thin-thing","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-2.4,"fit":-3.29,"text":"s eɪ","today":0,"todayMargin":-2.4}
+{"pair":"think-sink","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-3.08,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":-3.08}
+{"pair":"three-tree","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.86,"fit":-0.02,"text":"ɹ i","today":0,"todayMargin":2.86}
+{"pair":"three-free","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.35,"fit":-0.02,"text":"ɹ i"}
+{"pair":"three-tree","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":3.86,"fit":-0.94,"text":"ts.h ɹ i5","today":1,"todayMargin":4.89}
+{"pair":"walk-work","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.99,"fit":-1.07,"text":"uː k","today":0,"todayMargin":5.44}
+{"pair":"walk-work","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-0.27,"fit":-1.81,"text":"w a d","today":0,"todayMargin":-4.5}
+{"pair":"work-worked","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":4.93,"fit":-2.88,"text":"w a d","today":0,"todayMargin":5.57}
+{"pair":"work-worked","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.03,"fit":-1.48,"text":"w ɑː k t","today":1,"todayMargin":5.03}
+{"pair":"worked-worked~ed","said":0,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.29,"fit":-1.48,"text":"w ɑː k t"}
+{"pair":"then-zen","said":1,"change":"echo","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":10.52,"fit":0,"text":"s e n","today":1,"todayMargin":5.18}
+{"pair":"ask-asks","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.92,"fit":-1.6,"text":"ɑ s","today":0,"todayMargin":6.92}
+{"pair":"ask-asks","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-3.79,"fit":-1.29,"text":"ɑ s","today":0,"todayMargin":-3.79}
+{"pair":"bad-bed","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.73,"fit":-1.37,"text":"a d","today":0,"todayMargin":4.73}
+{"pair":"bad-bed","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.13,"fit":0,"text":"b a d","today":0,"todayMargin":-0.13}
+{"pair":"cat-cut","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.06,"fit":0,"text":"k æ t","today":0,"todayMargin":2.06}
+{"pair":"chip-ship","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-1.71,"fit":-7.62,"text":"s. iɛ5","today":null,"todayMargin":-3.32}
+{"pair":"chip-cheap","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":0.45,"fit":-8.49,"text":"s. iɛ5"}
+{"pair":"cat-cut","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.71,"fit":-2.17,"text":"p ɑː t","today":0,"todayMargin":-1.7}
+{"pair":"hear-ear","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":7.2,"fit":-5.83,"text":"i","today":null,"todayMargin":7.2}
+{"pair":"heat-eat","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.61,"fit":0,"text":"iː t","today":1,"todayMargin":2.61}
+{"pair":"fill-feel","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.12,"fit":-1.48,"text":"p i5","today":1,"todayMargin":2.12}
+{"pair":"fill-feel","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.98,"fit":-4.05,"text":"t iɛ5","today":null,"todayMargin":-0.11}
+{"pair":"full-fool","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":0.91,"fit":-5.11,"text":"t u5","today":null,"todayMargin":-5.23}
+{"pair":"full-fool","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":0.65,"fit":-4.29,"text":"t onɡ5","today":0,"todayMargin":7.07}
+{"pair":"hat-hut","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.01,"fit":-2.11,"text":"p a t","today":0,"todayMargin":3.12}
+{"pair":"hear-ear","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-1.97,"fit":-5.98,"text":"i5","today":null,"todayMargin":-4.13}
+{"pair":"heat-eat","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.85,"fit":0,"text":"h iː t","today":0,"todayMargin":2.85}
+{"pair":"hold-old","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.79,"fit":-0.94,"text":"h oʊ d","today":0,"todayMargin":1.79}
+{"pair":"hat-hut","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.05,"fit":-1.64,"text":"h ɑ t","today":1,"todayMargin":0.82}
+{"pair":"mouth-mouse","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.08,"fit":-2.33,"text":"m a","today":1,"todayMargin":5.6}
+{"pair":"mouth-mouse","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-0.37,"fit":-4.34,"text":"m ʌ r","today":null,"todayMargin":-0.37}
+{"pair":"need-needed","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":9.91,"fit":-2.03,"text":"m iː t","today":0,"todayMargin":9.91}
+{"pair":"need-needed","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":11.44,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":11.44}
+{"pair":"hold-old","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.56,"fit":-1.3,"text":"o t","today":1,"todayMargin":2.56}
+{"pair":"play-played","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":8.85,"fit":0,"text":"p l eɪ","today":0,"todayMargin":9.85}
+{"pair":"play-played","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.89,"fit":-1.43,"text":"l ɛ t","today":1,"todayMargin":1.81}
+{"pair":"pull-pool","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.63,"fit":-4.63,"text":"u5","today":null,"todayMargin":-4.48}
+{"pair":"pull-pool","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.26,"fit":-5.95,"text":"x onɡ5","today":null,"todayMargin":7.41}
+{"pair":"sit-seat","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.8,"fit":0,"text":"s iː t","today":1,"todayMargin":2.8}
+{"pair":"ship-sheep","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":2.8,"fit":-6.11,"text":"s. i5","today":null,"todayMargin":2.8}
+{"pair":"cheap-sheep","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":3.26,"fit":-6.11,"text":"s. i5"}
+{"pair":"ship-sheep","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.07,"fit":-6.59,"text":"s. iɛ5","today":null,"todayMargin":0.07}
+{"pair":"chip-ship","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":3.73,"fit":-6.92,"text":"s. iɛ5","today":null,"todayMargin":4.36}
+{"pair":"think-sink","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":6.4,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":6.4}
+{"pair":"sit-seat","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.33,"fit":0,"text":"s ɛ","today":0,"todayMargin":1.43}
+{"pair":"then-zen","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.63,"fit":-1.65,"text":"b ɛ n","today":0,"todayMargin":2.33}
+{"pair":"thin-thing","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.3,"fit":-2.86,"text":"t iɛ5 n","today":0,"todayMargin":4.3}
+{"pair":"thin-thing","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-0.98,"fit":-4.45,"text":"f ei5","today":null,"todayMargin":-0.98}
+{"pair":"think-sink","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.99,"fit":-2.4,"text":"f ei5","today":1,"todayMargin":-2.18}
+{"pair":"three-tree","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-0.62,"fit":-5.1,"text":"ei5","today":null,"todayMargin":-3.92}
+{"pair":"three-free","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-3.3,"fit":-5.31,"text":"ei5"}
+{"pair":"three-tree","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":0.44,"fit":-5.28,"text":"ts.h i.5","today":null,"todayMargin":1.46}
+{"pair":"walk-work","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.61,"fit":-4.59,"text":"l onɡ5","today":null,"todayMargin":2.82}
+{"pair":"walk-work","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-0.45,"fit":-4.76,"text":"w a5","today":null,"todayMargin":-0.45}
+{"pair":"work-worked","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":6.62,"fit":-4.91,"text":"w a5","today":null,"todayMargin":6.62}
+{"pair":"work-worked","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.33,"fit":-1.94,"text":"w ɛ t","today":1,"todayMargin":3.33}
+{"pair":"worked-worked~ed","said":0,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.75,"fit":-1.94,"text":"w ɛ t"}
+{"pair":"then-zen","said":1,"change":"noise","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":10.66,"fit":0,"text":"s ɛ n","today":1,"todayMargin":5.06}
+{"pair":"ask-asks","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":7.44,"fit":-1.98,"text":"l ɑ s k","today":0,"todayMargin":7.44}
+{"pair":"ask-asks","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-4.29,"fit":-0.97,"text":"r ɑ a s k ʌ","today":0,"todayMargin":-4.29}
+{"pair":"bad-bed","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.12,"fit":0,"text":"b a d","today":0,"todayMargin":2.12}
+{"pair":"bad-bed","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.47,"fit":0,"text":"b ɛ d","today":1,"todayMargin":4.47}
+{"pair":"cat-cut","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.33,"fit":0,"text":"k æ t","today":0,"todayMargin":3.33}
+{"pair":"chip-ship","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":6.5,"fit":-4,"text":"tɕh iɛ5","today":null,"todayMargin":2.78}
+{"pair":"chip-cheap","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":-0.63,"fit":-5.03,"text":"tɕh iɛ5"}
+{"pair":"cat-cut","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.54,"fit":-0.46,"text":"k ɑː t","today":0,"todayMargin":-0.28}
+{"pair":"hear-ear","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":4.07,"fit":-12.09,"text":"l i5","today":null,"todayMargin":4.72}
+{"pair":"heat-eat","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.49,"fit":-3.83,"text":"l eɪ t","today":1,"todayMargin":3.49}
+{"pair":"fill-feel","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.58,"fit":0,"text":"f iː l","today":1,"todayMargin":2.58}
+{"pair":"fill-feel","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.71,"fit":0,"text":"f ɪ l","today":0,"todayMargin":2.71}
+{"pair":"full-fool","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.62,"fit":-2.9,"text":"s e v i","today":0,"todayMargin":-1.3}
+{"pair":"full-fool","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0.99,"fit":0,"text":"f ʌ l","today":0,"todayMargin":2.23}
+{"pair":"hat-hut","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.06,"fit":-1.22,"text":"h a t","today":0,"todayMargin":4.63}
+{"pair":"hear-ear","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.12,"fit":-3.98,"text":"ph i5","today":null,"todayMargin":-2.17}
+{"pair":"heat-eat","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.33,"fit":0,"text":"h iː t","today":0,"todayMargin":2.33}
+{"pair":"hold-old","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.75,"fit":-1.35,"text":"h ɔɨ d","today":0,"todayMargin":4.75}
+{"pair":"hat-hut","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-0.23,"fit":-1.69,"text":"h ɑ t","today":1,"todayMargin":0.17}
+{"pair":"mouth-mouse","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":6.33,"fit":0,"text":"m aʊ s","today":1,"todayMargin":6.33}
+{"pair":"mouth-mouse","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.34,"fit":0,"text":"m aʊ θ","today":0,"todayMargin":2.34}
+{"pair":"need-needed","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":12.74,"fit":-1.02,"text":"n eɪ d","today":0,"todayMargin":12.74}
+{"pair":"need-needed","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":11.32,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":11.32}
+{"pair":"hold-old","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":1.37,"fit":-4.11,"text":"a u t","today":1,"todayMargin":2.63}
+{"pair":"play-played","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":9.86,"fit":0,"text":"p l eɪ","today":0,"todayMargin":9.86}
+{"pair":"play-played","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":6.36,"fit":0,"text":"p l eɪ d","today":1,"todayMargin":6.36}
+{"pair":"pull-pool","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-0.71,"fit":-3.14,"text":"th uei5 l ei5 l əɜ","today":0,"todayMargin":-0.97}
+{"pair":"pull-pool","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0.56,"fit":-2.7,"text":"ph o5","today":null,"todayMargin":2.48}
+{"pair":"sit-seat","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.71,"fit":0,"text":"s iː t","today":1,"todayMargin":1.71}
+{"pair":"ship-sheep","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":1.85,"fit":-4.47,"text":"s. i5","today":null,"todayMargin":1.85}
+{"pair":"cheap-sheep","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":0.62,"fit":-4.47,"text":"s. i5"}
+{"pair":"ship-sheep","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.93,"fit":0,"text":"ʃ ɪ p","today":0,"todayMargin":2.93}
+{"pair":"chip-ship","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":5.29,"fit":0,"text":"ʃ ɪ p","today":1,"todayMargin":5.29}
+{"pair":"think-sink","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":5.85,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":5.85}
+{"pair":"sit-seat","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.72,"fit":0,"text":"s ɪ t","today":0,"todayMargin":4.72}
+{"pair":"then-zen","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.29,"fit":0,"text":"ð ɛ n","today":0,"todayMargin":4.29}
+{"pair":"thin-thing","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.4,"fit":-0.5,"text":"s ɪ n","today":0,"todayMargin":6.4}
+{"pair":"thin-thing","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.78,"fit":-0.85,"text":"s ɪ ŋ","today":1,"todayMargin":2.78}
+{"pair":"think-sink","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":0.51,"fit":0,"text":"θ ɪ ŋ k","today":0,"todayMargin":0.51}
+{"pair":"three-tree","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.53,"fit":0,"text":"θ ɹ iː","today":0,"todayMargin":3.53}
+{"pair":"three-free","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.52,"fit":0,"text":"θ ɹ iː"}
+{"pair":"three-tree","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":5.19,"fit":-0.28,"text":"t ɹ i5","today":1,"todayMargin":5.19}
+{"pair":"walk-work","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.52,"fit":-0.42,"text":"b a k","today":0,"todayMargin":4.75}
+{"pair":"walk-work","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.3,"fit":-0.52,"text":"w ʌ k","today":1,"todayMargin":1.54}
+{"pair":"work-worked","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.36,"fit":-1.11,"text":"w ʌ k","today":0,"todayMargin":6.36}
+{"pair":"work-worked","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.75,"fit":0,"text":"w ɜː k t","today":1,"todayMargin":4.75}
+{"pair":"worked-worked~ed","said":0,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":8.35,"fit":0,"text":"w ɜː k t"}
+{"pair":"then-zen","said":1,"change":"noise","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":7.65,"fit":0,"text":"z ɛ n","today":1,"todayMargin":7.65}
+{"pair":"ask-asks","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":8.04,"fit":-6.57,"text":"ɑu5","today":null,"todayMargin":8.04}
+{"pair":"ask-asks","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-7.53,"fit":-5.38,"text":"ɑ","today":null,"todayMargin":-7.53}
+{"pair":"bad-bed","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":1.19,"fit":-12.78,"text":"t ɔ l n m n b ɹ ʉ n s a ɹ l øː a b a","today":null,"todayMargin":1.19}
+{"pair":"bad-bed","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-2.16,"fit":-7.77,"text":"t ɑu5 l s ɑu5 t n","today":null,"todayMargin":-2.16}
+{"pair":"cat-cut","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.35,"fit":-7.48,"text":"kh ɑu5 th ou5","today":null,"todayMargin":-1.61}
+{"pair":"chip-ship","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-1.32,"fit":-6.98,"text":"s. ei5","today":null,"todayMargin":-2.8}
+{"pair":"chip-cheap","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":0.44,"fit":-7.68,"text":"s. ei5"}
+{"pair":"cat-cut","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":1.59,"fit":-3.05,"text":"aː d","today":0,"todayMargin":-0.39}
+{"pair":"hear-ear","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.7,"fit":-1.77,"text":"i5 ʌ","today":1,"todayMargin":5.7}
+{"pair":"heat-eat","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":5.65,"fit":-4.67,"text":"i5","today":null,"todayMargin":6.19}
+{"pair":"fill-feel","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.94,"fit":-3.14,"text":"p i5","today":1,"todayMargin":2.94}
+{"pair":"fill-feel","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.03,"fit":-3.73,"text":"p əɜ ŋ","today":null,"todayMargin":-0.03}
+{"pair":"full-fool","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.82,"fit":-1.6,"text":"t i.5 l əɜ","today":1,"todayMargin":0.82}
+{"pair":"full-fool","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.35,"fit":-5.21,"text":"x onɡ5","today":null,"todayMargin":6.64}
+{"pair":"hat-hut","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":0.55,"fit":-1.31,"text":"ħ aː d","today":0,"todayMargin":2.63}
+{"pair":"hear-ear","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.08,"fit":-1.71,"text":"h i5","today":0,"todayMargin":2.08}
+{"pair":"heat-eat","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":0.2,"fit":-2.09,"text":"x i5","today":1,"todayMargin":-3.31}
+{"pair":"hold-old","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-1.79,"fit":-7.13,"text":"onɡ5","today":null,"todayMargin":-6.44}
+{"pair":"hat-hut","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":1.56,"fit":-2.98,"text":"x ɑ t","today":1,"todayMargin":2.82}
+{"pair":"mouth-mouse","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.26,"fit":0,"text":"m aʊ s","today":1,"todayMargin":4.26}
+{"pair":"mouth-mouse","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":0.01,"fit":-3.01,"text":"m ʌ","today":1,"todayMargin":-1.61}
+{"pair":"need-needed","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":11.79,"fit":-0.48,"text":"m iː d","today":0,"todayMargin":11.72}
+{"pair":"need-needed","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.42,"fit":-0.86,"text":"m i t i","today":1,"todayMargin":0.42}
+{"pair":"hold-old","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.5,"fit":-0.93,"text":"o d","today":1,"todayMargin":4.5}
+{"pair":"play-played","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.68,"fit":-1.09,"text":"ʌ l aɪ","today":0,"todayMargin":5.68}
+{"pair":"play-played","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":3.67,"fit":-3.37,"text":"th ei5 th u5","today":null,"todayMargin":-2.59}
+{"pair":"pull-pool","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.48,"fit":-3.36,"text":"x onɡ5 əɜ","today":1,"todayMargin":0.09}
+{"pair":"pull-pool","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":1.07,"fit":-4.72,"text":"x a5","today":null,"todayMargin":5.37}
+{"pair":"sit-seat","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.16,"fit":-3.61,"text":"s i5","today":1,"todayMargin":2.16}
+{"pair":"ship-sheep","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":3.01,"fit":-5.07,"text":"ɕ i5","today":null,"todayMargin":3.01}
+{"pair":"cheap-sheep","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":3.23,"fit":-5.07,"text":"ɕ i5"}
+{"pair":"ship-sheep","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.63,"fit":-3.61,"text":"s. iɛ5","today":null,"todayMargin":-0.9}
+{"pair":"chip-ship","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":5.11,"fit":-4.46,"text":"s. iɛ5","today":null,"todayMargin":5.11}
+{"pair":"think-sink","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":3.72,"fit":-3.8,"text":"s i5","today":1,"todayMargin":4.45}
+{"pair":"sit-seat","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":0.97,"fit":-5.12,"text":"ɕ iɛ5","today":null,"todayMargin":-0.21}
+{"pair":"then-zen","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-2.14,"fit":-2.03,"text":"f ai5","today":0,"todayMargin":0.72}
+{"pair":"thin-thing","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":4.34,"fit":-3.69,"text":"f ei5 n","today":0,"todayMargin":4.34}
+{"pair":"thin-thing","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.13,"fit":-3.48,"text":"t ei5","today":1,"todayMargin":0.13}
+{"pair":"think-sink","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-0.15,"fit":-0.89,"text":"s i5 ŋ","today":1,"todayMargin":-1.82}
+{"pair":"three-tree","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-1.91,"fit":-5.41,"text":"ts w ei5","today":null,"todayMargin":-2.44}
+{"pair":"three-free","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.53,"fit":-6.05,"text":"ts w ei5"}
+{"pair":"three-tree","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":0.95,"fit":-5.64,"text":"ts.h ei5","today":null,"todayMargin":3.78}
+{"pair":"walk-work","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":2.95,"fit":-4.75,"text":"l uo5","today":null,"todayMargin":2.93}
+{"pair":"walk-work","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.48,"fit":-5.32,"text":"w a5","today":null,"todayMargin":-0.48}
+{"pair":"work-worked","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":7.86,"fit":-5.48,"text":"w a5","today":null,"todayMargin":7.86}
+{"pair":"work-worked","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-8.03,"fit":-5.45,"text":"w a5","today":null,"todayMargin":-8.03}
+{"pair":"worked-worked~ed","said":0,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":12.68,"fit":-6.1,"text":"w a5"}
+{"pair":"then-zen","said":1,"change":"noise","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":10.97,"fit":-0.58,"text":"s iɛ5 n","today":1,"todayMargin":5.2}
+{"pair":"ask-asks","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.81,"fit":-2.74,"text":"ɑ","today":0,"todayMargin":6.81}
+{"pair":"ask-asks","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-6.75,"fit":-1.23,"text":"n ɑ f","today":0,"todayMargin":-6.75}
+{"pair":"bad-bed","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.21,"fit":-1.93,"text":"a d","today":0,"todayMargin":4.21}
+{"pair":"bad-bed","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-0.32,"fit":0,"text":"b a d","today":0,"todayMargin":-0.32}
+{"pair":"cat-cut","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.59,"fit":-0.92,"text":"k a t","today":0,"todayMargin":2.78}
+{"pair":"chip-ship","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":3.76,"fit":-6.28,"text":"ts.h ə5","today":null,"todayMargin":1.11}
+{"pair":"chip-cheap","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":2.01,"fit":-6.71,"text":"ts.h ə5"}
+{"pair":"cat-cut","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.63,"fit":-2.81,"text":"kh ɑu5","today":1,"todayMargin":0.3}
+{"pair":"hear-ear","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":6.77,"fit":-6.12,"text":"i","today":null,"todayMargin":6.77}
+{"pair":"heat-eat","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.28,"fit":-0.12,"text":"eɪ t","today":1,"todayMargin":5.28}
+{"pair":"fill-feel","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.49,"fit":-0.28,"text":"f i","today":1,"todayMargin":1.49}
+{"pair":"fill-feel","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.51,"fit":-0.97,"text":"f ʉ","today":0,"todayMargin":0.17}
+{"pair":"full-fool","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.97,"fit":-3.69,"text":"s u5","today":0,"todayMargin":-3.7}
+{"pair":"full-fool","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":0.96,"fit":-3.36,"text":"k onɡ5","today":0,"todayMargin":4.87}
+{"pair":"hat-hut","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.84,"fit":-1.85,"text":"p a t","today":0,"todayMargin":3.26}
+{"pair":"hear-ear","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.5,"fit":-0.59,"text":"h ɪ","today":0,"todayMargin":2.5}
+{"pair":"heat-eat","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.5,"fit":-0.11,"text":"h iː","today":0,"todayMargin":4.5}
+{"pair":"hold-old","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":2.4,"fit":-1.24,"text":"h o","today":0,"todayMargin":2.4}
+{"pair":"hat-hut","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.5,"fit":-2.31,"text":"h ɑ d","today":1,"todayMargin":2.11}
+{"pair":"mouth-mouse","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":1.8,"fit":-2.86,"text":"m aː","today":1,"todayMargin":2.77}
+{"pair":"mouth-mouse","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":-0.55,"fit":-4.39,"text":"m ʌ","today":null,"todayMargin":-0.55}
+{"pair":"need-needed","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":11.25,"fit":-1.22,"text":"m iː t","today":0,"todayMargin":11.25}
+{"pair":"need-needed","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":11.08,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":11.08}
+{"pair":"hold-old","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":4.33,"fit":-1.61,"text":"oʊ n d","today":1,"todayMargin":4.33}
+{"pair":"play-played","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":9.43,"fit":0,"text":"p l eɪ","today":0,"todayMargin":9.48}
+{"pair":"play-played","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.69,"fit":0,"text":"p l eɪ d","today":1,"todayMargin":3.69}
+{"pair":"pull-pool","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":1.4,"fit":-4.32,"text":"th u5","today":null,"todayMargin":-3.69}
+{"pair":"pull-pool","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":0.29,"fit":-5.78,"text":"th onɡ5","today":null,"todayMargin":4.29}
+{"pair":"sit-seat","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":0.38,"fit":-0.88,"text":"f iː t","today":1,"todayMargin":0.38}
+{"pair":"ship-sheep","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.95,"fit":0,"text":"ʃ iː p","today":1,"todayMargin":2.95}
+{"pair":"cheap-sheep","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":5.25,"fit":0,"text":"ʃ iː p"}
+{"pair":"ship-sheep","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":2.29,"fit":-4.25,"text":"s. ə5","today":null,"todayMargin":1.28}
+{"pair":"chip-ship","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":null,"margin":4.58,"fit":-4.58,"text":"s. ə5","today":null,"todayMargin":4.58}
+{"pair":"think-sink","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-1.49,"fit":0,"text":"f ɪ ŋ k","today":0,"todayMargin":-0.77}
+{"pair":"sit-seat","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.04,"fit":-0.46,"text":"s iɛ5 t","today":0,"todayMargin":2.34}
+{"pair":"then-zen","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-0.46,"fit":-1.1,"text":"t ɛ n","today":0,"todayMargin":1.21}
+{"pair":"thin-thing","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":4.34,"fit":-2.37,"text":"f e n","today":0,"todayMargin":4.34}
+{"pair":"thin-thing","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":-1.92,"fit":-2.59,"text":"f eɪ m","today":0,"todayMargin":-1.92}
+{"pair":"think-sink","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":3.13,"fit":0,"text":"f ɪ ŋ k","today":0,"todayMargin":1}
+{"pair":"three-tree","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-1.66,"fit":-2.05,"text":"w ei5","today":1,"todayMargin":-5.09}
+{"pair":"three-free","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":-3.43,"fit":-2.61,"text":"w ei5"}
+{"pair":"three-tree","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":2.56,"fit":-3.23,"text":"ts.h i5","today":1,"todayMargin":3.67}
+{"pair":"walk-work","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.42,"fit":-1.81,"text":"ʉ","today":0,"todayMargin":3.03}
+{"pair":"walk-work","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.38,"fit":-1.81,"text":"w ʌ t","today":0,"todayMargin":-2.85}
+{"pair":"work-worked","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":1.45,"fit":-3.1,"text":"w ʌ t","today":0,"todayMargin":1.45}
+{"pair":"work-worked","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":3.73,"fit":-1.65,"text":"w ɛ k t","today":1,"todayMargin":3.73}
+{"pair":"worked-worked~ed","said":0,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":0,"margin":6.3,"fit":-1.65,"text":"w ɛ k t"}
+{"pair":"then-zen","said":1,"change":"phone","set":"alone","voice":"aru_03","speed":1,"heard":1,"margin":7.65,"fit":-0.28,"text":"s a n","today":1,"todayMargin":3.61}
+{"pair":"ask-asks","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":7.3,"fit":-1.2,"text":"l ɑ s k","today":0,"todayMargin":7.3}
+{"pair":"ask-asks","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.16,"fit":-0.86,"text":"ɑ ɑ s k i s","today":1,"todayMargin":0.16}
+{"pair":"bad-bed","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.13,"fit":0,"text":"b a d","today":0,"todayMargin":3.13}
+{"pair":"bad-bed","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.01,"fit":0,"text":"b ɛ d","today":1,"todayMargin":4.01}
+{"pair":"cat-cut","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.16,"fit":-1.34,"text":"ɪ k ɑː d","today":0,"todayMargin":3.87}
+{"pair":"chip-ship","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":5.77,"fit":-3.33,"text":"tɕ iɛ5 p əɜ","today":null,"todayMargin":1.23}
+{"pair":"chip-cheap","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":0.84,"fit":-4.21,"text":"tɕ iɛ5 p əɜ"}
+{"pair":"cat-cut","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.25,"fit":-2.42,"text":"ɪ k ɑː d","today":0,"todayMargin":-0.69}
+{"pair":"hear-ear","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":2.94,"fit":-5.08,"text":"l iɛ5","today":null,"todayMargin":2.94}
+{"pair":"heat-eat","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.19,"fit":-2.49,"text":"l iː k","today":1,"todayMargin":3.19}
+{"pair":"fill-feel","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.29,"fit":0,"text":"f iː l","today":1,"todayMargin":1.29}
+{"pair":"fill-feel","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":3.09,"fit":0,"text":"f ɪ l","today":0,"todayMargin":3.09}
+{"pair":"full-fool","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.9,"fit":-0.2,"text":"f ʉ","today":1,"todayMargin":1.19}
+{"pair":"full-fool","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.06,"fit":-0.54,"text":"f ɪ l","today":0,"todayMargin":1.34}
+{"pair":"hat-hut","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.41,"fit":-1.4,"text":"h a d","today":0,"todayMargin":3.16}
+{"pair":"hear-ear","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.47,"fit":-3.28,"text":"ɕ i5","today":null,"todayMargin":-3.14}
+{"pair":"heat-eat","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.63,"fit":0,"text":"h iː t","today":0,"todayMargin":2.63}
+{"pair":"hold-old","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.33,"fit":-1.73,"text":"h aɪ d","today":0,"todayMargin":4.33}
+{"pair":"hat-hut","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.03,"fit":-2.3,"text":"ɛ h ɑː d","today":1,"todayMargin":0.41}
+{"pair":"mouth-mouse","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-4.3,"fit":0,"text":"m aʊ θ","today":0,"todayMargin":-4.3}
+{"pair":"mouth-mouse","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.38,"fit":0,"text":"m aʊ θ","today":0,"todayMargin":4.38}
+{"pair":"need-needed","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":9.92,"fit":-1.22,"text":"n eɪ d","today":0,"todayMargin":9.92}
+{"pair":"need-needed","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":7.48,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":7.48}
+{"pair":"hold-old","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":1.9,"fit":-2.65,"text":"a oː d","today":1,"todayMargin":2.74}
+{"pair":"play-played","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":9.49,"fit":0,"text":"p l eɪ","today":0,"todayMargin":9.49}
+{"pair":"play-played","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":5.71,"fit":0,"text":"p l eɪ d","today":1,"todayMargin":5.71}
+{"pair":"pull-pool","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.69,"fit":-1.67,"text":"p y v ʌ l ʌ","today":1,"todayMargin":2.54}
+{"pair":"pull-pool","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":3.17,"fit":-4.1,"text":"th o5 l ei5","today":null,"todayMargin":0.5}
+{"pair":"sit-seat","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.33,"fit":-3.11,"text":"ð ə f iː t","today":1,"todayMargin":2.33}
+{"pair":"ship-sheep","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.01,"fit":0,"text":"ʃ iː p","today":1,"todayMargin":3.01}
+{"pair":"cheap-sheep","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.74,"fit":0,"text":"ʃ iː p"}
+{"pair":"ship-sheep","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":0.95,"fit":-6.64,"text":"s. iɛ5 th əɜ","today":null,"todayMargin":-0.23}
+{"pair":"chip-ship","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":null,"margin":5.5,"fit":-7.03,"text":"s. iɛ5 th əɜ","today":null,"todayMargin":5.5}
+{"pair":"think-sink","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":-0.17,"fit":-1.63,"text":"f ɪ ŋ ɡ ɚ","today":1,"todayMargin":1.59}
+{"pair":"sit-seat","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.67,"fit":-0.41,"text":"f ɪ t","today":0,"todayMargin":4.67}
+{"pair":"then-zen","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.4,"fit":-0.08,"text":"v ɛ n","today":0,"todayMargin":4.4}
+{"pair":"thin-thing","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.2,"fit":-1.05,"text":"f ɪ n","today":0,"todayMargin":6.2}
+{"pair":"thin-thing","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":2.32,"fit":-0.42,"text":"f ɪ ŋ","today":1,"todayMargin":2.32}
+{"pair":"think-sink","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":1.83,"fit":0,"text":"θ ɪ ŋ k","today":0,"todayMargin":1.83}
+{"pair":"three-tree","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.59,"fit":0,"text":"θ ɹ iː","today":0,"todayMargin":4.59}
+{"pair":"three-free","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.7,"fit":0,"text":"θ ɹ iː"}
+{"pair":"three-tree","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":4.97,"fit":-3.31,"text":"ts. ei5","today":1,"todayMargin":5.21}
+{"pair":"walk-work","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":2.01,"fit":-0.5,"text":"v ɑː k","today":0,"todayMargin":2.84}
+{"pair":"walk-work","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":3.46,"fit":0,"text":"w ɛ k","today":1,"todayMargin":2.48}
+{"pair":"work-worked","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":6.74,"fit":-0.1,"text":"w ɛ k","today":0,"todayMargin":6.74}
+{"pair":"work-worked","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.05,"fit":-0.2,"text":"w ɛ k","today":1,"todayMargin":0.05}
+{"pair":"worked-worked~ed","said":0,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":0,"margin":4.63,"fit":-0.2,"text":"w ɛ k"}
+{"pair":"then-zen","said":1,"change":"phone","set":"alone","voice":"bf_emma","speed":1,"heard":1,"margin":0.99,"fit":-0.6,"text":"v ɛ n","today":1,"todayMargin":0.99}
+{"pair":"ask-asks","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":9.02,"fit":-5.86,"text":"ɑu5","today":null,"todayMargin":9.02}
+{"pair":"ask-asks","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-9.86,"fit":-5.46,"text":"a5","today":null,"todayMargin":-9.86}
+{"pair":"bad-bed","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.28,"fit":-16.02,"text":"t ɔ l ʉ n m ʉ t t ʉ s ɛ m ʌ l ei5 m aɪ l ʉ a","today":null,"todayMargin":-0.28}
+{"pair":"bad-bed","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-3,"fit":-4.92,"text":"x ɑu5 n ts. ɔ t","today":null,"todayMargin":-3}
+{"pair":"cat-cut","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.43,"fit":-7.85,"text":"kh ɑu5 th uo5","today":null,"todayMargin":-2.26}
+{"pair":"chip-ship","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":0.22,"fit":-2.61,"text":"s. e t","today":0,"todayMargin":0.22}
+{"pair":"chip-cheap","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.58,"fit":-1.38,"text":"s. e t"}
+{"pair":"cat-cut","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":1.24,"fit":-4.38,"text":"aː d","today":1,"todayMargin":0.74}
+{"pair":"hear-ear","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":4.42,"fit":-8.74,"text":"i5 a","today":1,"todayMargin":5.01}
+{"pair":"heat-eat","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.17,"fit":-0.09,"text":"ɪ t","today":1,"todayMargin":4.17}
+{"pair":"fill-feel","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.43,"fit":-2.6,"text":"f i o","today":1,"todayMargin":5.85}
+{"pair":"fill-feel","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":0.08,"fit":-1.08,"text":"f ei5","today":1,"todayMargin":-0.83}
+{"pair":"full-fool","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.54,"fit":-2.9,"text":"s i.5 l u5","today":1,"todayMargin":0.54}
+{"pair":"full-fool","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-0.32,"fit":-4.92,"text":"x onɡ5","today":null,"todayMargin":5.96}
+{"pair":"hat-hut","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.68,"fit":-1.14,"text":"h ɛ d","today":0,"todayMargin":2.62}
+{"pair":"hear-ear","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":null,"margin":-1.1,"fit":-10.33,"text":"t i5","today":null,"todayMargin":-4.43}
+{"pair":"heat-eat","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-1.66,"fit":-1.54,"text":"i","today":1,"todayMargin":-3}
+{"pair":"hold-old","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":2.47,"fit":-1.66,"text":"x oʊ","today":0,"todayMargin":0.68}
+{"pair":"hat-hut","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":1.48,"fit":-2.53,"text":"h ɑ t","today":1,"todayMargin":3.33}
+{"pair":"mouth-mouse","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.58,"fit":-2.26,"text":"m aʊ","today":1,"todayMargin":2.35}
+{"pair":"mouth-mouse","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-0.78,"fit":-2.3,"text":"m aʊ","today":1,"todayMargin":-1.83}
+{"pair":"need-needed","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":12.49,"fit":0,"text":"n iː d","today":0,"todayMargin":12.49}
+{"pair":"need-needed","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":8.13,"fit":0,"text":"n iː d ᵻ d","today":1,"todayMargin":8.13}
+{"pair":"hold-old","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":4.45,"fit":0,"text":"oʊ l d","today":1,"todayMargin":4.45}
+{"pair":"play-played","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":6.38,"fit":-2.38,"text":"ʌ l eɪ","today":0,"todayMargin":6.38}
+{"pair":"play-played","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.05,"fit":-1.62,"text":"ph l ei5 th u5","today":0,"todayMargin":-0.94}
+{"pair":"pull-pool","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":1.72,"fit":-2.19,"text":"p u5","today":0,"todayMargin":-0.31}
+{"pair":"pull-pool","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.33,"fit":-2.08,"text":"p ɑ","today":0,"todayMargin":2.1}
+{"pair":"sit-seat","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.25,"fit":0,"text":"s iː t","today":1,"todayMargin":2.25}
+{"pair":"ship-sheep","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":3.39,"fit":-1.74,"text":"ɕ i5 p","today":1,"todayMargin":3.65}
+{"pair":"cheap-sheep","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":3.62,"fit":-1.74,"text":"ɕ i5 p"}
+{"pair":"ship-sheep","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":3.44,"fit":0,"text":"ʃ ɪ p","today":0,"todayMargin":3.44}
+{"pair":"chip-ship","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":5.16,"fit":0,"text":"ʃ ɪ p","today":1,"todayMargin":5.16}
+{"pair":"think-sink","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-3.12,"fit":0,"text":"θ ɪ ŋ k","today":0,"todayMargin":-3.12}
+{"pair":"sit-seat","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.5,"fit":-3.44,"text":"ts əɜ","today":1,"todayMargin":-0.03}
+{"pair":"then-zen","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-2.16,"fit":-1.83,"text":"t a5 n","today":0,"todayMargin":0.48}
+{"pair":"thin-thing","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.41,"fit":-3.08,"text":"x ei5 n","today":0,"todayMargin":5.41}
+{"pair":"thin-thing","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.91,"fit":-2.33,"text":"t ei5 ŋ","today":1,"todayMargin":0.91}
+{"pair":"think-sink","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":-0.64,"fit":0,"text":"s ɪ ŋ k","today":1,"todayMargin":-0.64}
+{"pair":"three-tree","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.73,"fit":-0.22,"text":"ɹ i","today":0,"todayMargin":1.73}
+{"pair":"three-free","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":1.08,"fit":-0.22,"text":"ɹ i"}
+{"pair":"three-tree","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":2.22,"fit":-3.81,"text":"ts.h ei5","today":1,"todayMargin":3.61}
+{"pair":"walk-work","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":4.46,"fit":-2.23,"text":"m o","today":0,"todayMargin":6.74}
+{"pair":"walk-work","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-0.3,"fit":-1.94,"text":"w a","today":0,"todayMargin":-5.12}
+{"pair":"work-worked","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":4.73,"fit":-2.88,"text":"w a","today":0,"todayMargin":4.73}
+{"pair":"work-worked","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":-1.16,"fit":-2.97,"text":"w a","today":0,"todayMargin":-1.16}
+{"pair":"worked-worked~ed","said":0,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":0,"margin":5.81,"fit":-2.52,"text":"w a"}
+{"pair":"then-zen","said":1,"change":"phone","set":"alone","voice":"cori_0","speed":1,"heard":1,"margin":0.81,"fit":-1.44,"text":"p n","today":0,"todayMargin":-0.86}

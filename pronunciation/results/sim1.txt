@@ -1,0 +1,199 @@
+| Sound | Goes wrong | Said “may need practice” by try 5 | by 10 | by 20 | by 30 | Half of them told by try | “Not sure” shown |
+|---|---|---|---|---|---|---|---|
+| all | 0% | 0% | 1% | 3% | 3% | over 30 | 4% |
+| all | 10% | 0% | 1% | 3% | 4% | over 30 | 5% |
+| all | 30% | 0% | 1% | 4% | 5% | over 30 | 9% |
+| all | 50% | 0% | 2% | 7% | 9% | over 30 | 21% |
+| all | 80% | 0% | 12% | 35% | 45% | over 30 | 41% |
+| all | 100% | 0% | 44% | 69% | 73% | 11 | 29% |
+| short-u | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| short-u | 10% | 0% | 0% | 0% | 0% | over 30 | 3% |
+| short-u | 30% | 0% | 0% | 0% | 0% | over 30 | 9% |
+| short-u | 50% | 0% | 0% | 1% | 3% | over 30 | 17% |
+| short-u | 80% | 0% | 2% | 9% | 18% | over 30 | 36% |
+| short-u | 100% | 0% | 8% | 26% | 26% | over 30 | 43% |
+| long-u | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| long-u | 10% | 0% | 0% | 0% | 0% | over 30 | 2% |
+| long-u | 30% | 0% | 0% | 0% | 0% | over 30 | 6% |
+| long-u | 50% | 0% | 0% | 1% | 1% | over 30 | 16% |
+| long-u | 80% | 0% | 2% | 14% | 20% | over 30 | 26% |
+| long-u | 100% | 0% | 13% | 32% | 32% | over 30 | 28% |
+| h-start | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| h-start | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| h-start | 30% | 0% | 0% | 0% | 0% | over 30 | 2% |
+| h-start | 50% | 0% | 0% | 1% | 1% | over 30 | 16% |
+| h-start | 80% | 0% | 11% | 31% | 45% | over 30 | 51% |
+| h-start | 100% | 0% | 38% | 86% | 89% | 12 | 31% |
+| no-h | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| no-h | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| no-h | 30% | 0% | 0% | 0% | 0% | over 30 | 5% |
+| no-h | 50% | 0% | 1% | 7% | 11% | over 30 | 30% |
+| no-h | 80% | 0% | 22% | 59% | 73% | 16 | 38% |
+| no-h | 100% | 0% | 73% | 89% | 91% | 9 | 21% |
+| s-end | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| s-end | 10% | 0% | 0% | 0% | 0% | over 30 | 1% |
+| s-end | 30% | 0% | 0% | 0% | 0% | over 30 | 3% |
+| s-end | 50% | 0% | 0% | 1% | 2% | over 30 | 14% |
+| s-end | 80% | 0% | 5% | 21% | 30% | over 30 | 52% |
+| s-end | 100% | 0% | 41% | 68% | 70% | 11 | 40% |
+| voiced-end | 0% | 0% | 3% | 15% | 15% | over 30 | 14% |
+| voiced-end | 10% | 0% | 3% | 16% | 17% | over 30 | 14% |
+| voiced-end | 30% | 0% | 4% | 18% | 19% | over 30 | 19% |
+| voiced-end | 50% | 0% | 4% | 19% | 23% | over 30 | 29% |
+| voiced-end | 80% | 0% | 10% | 36% | 46% | over 30 | 44% |
+| voiced-end | 100% | 0% | 24% | 65% | 75% | 14 | 43% |
+| a-bad | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| a-bad | 10% | 0% | 0% | 0% | 0% | over 30 | 1% |
+| a-bad | 30% | 0% | 0% | 0% | 0% | over 30 | 9% |
+| a-bad | 50% | 0% | 0% | 1% | 2% | over 30 | 23% |
+| a-bad | 80% | 0% | 4% | 27% | 38% | over 30 | 38% |
+| a-bad | 100% | 0% | 27% | 62% | 69% | 13 | 28% |
+| e-bed | 0% | 0% | 3% | 8% | 8% | over 30 | 7% |
+| e-bed | 10% | 0% | 5% | 8% | 8% | over 30 | 7% |
+| e-bed | 30% | 0% | 5% | 8% | 10% | over 30 | 11% |
+| e-bed | 50% | 0% | 7% | 12% | 13% | over 30 | 19% |
+| e-bed | 80% | 0% | 9% | 26% | 32% | over 30 | 42% |
+| e-bed | 100% | 0% | 31% | 61% | 63% | 16 | 35% |
+| short-i | 0% | 0% | 0% | 1% | 4% | over 30 | 3% |
+| short-i | 10% | 0% | 0% | 2% | 4% | over 30 | 3% |
+| short-i | 30% | 0% | 1% | 2% | 2% | over 30 | 6% |
+| short-i | 50% | 0% | 1% | 5% | 8% | over 30 | 26% |
+| short-i | 80% | 0% | 32% | 63% | 77% | 15 | 34% |
+| short-i | 100% | 0% | 77% | 83% | 90% | 7 | 24% |
+| long-ee | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| long-ee | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| long-ee | 30% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| long-ee | 50% | 0% | 1% | 2% | 4% | over 30 | 23% |
+| long-ee | 80% | 0% | 27% | 63% | 78% | 16 | 35% |
+| long-ee | 100% | 0% | 75% | 91% | 95% | 8 | 18% |
+| er-work | 0% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| er-work | 10% | 0% | 0% | 0% | 0% | over 30 | 5% |
+| er-work | 30% | 0% | 0% | 0% | 1% | over 30 | 12% |
+| er-work | 50% | 0% | 2% | 6% | 8% | over 30 | 22% |
+| er-work | 80% | 0% | 12% | 39% | 50% | 30 | 49% |
+| er-work | 100% | 0% | 57% | 83% | 87% | 10 | 30% |
+| aw-walk | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| aw-walk | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| aw-walk | 30% | 0% | 0% | 0% | 0% | over 30 | 3% |
+| aw-walk | 50% | 0% | 0% | 1% | 1% | over 30 | 20% |
+| aw-walk | 80% | 0% | 10% | 33% | 47% | over 30 | 45% |
+| aw-walk | 100% | 0% | 59% | 70% | 71% | 10 | 26% |
+| th-this | 0% | 0% | 0% | 0% | 0% | over 30 | 1% |
+| th-this | 10% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| th-this | 30% | 0% | 0% | 1% | 2% | over 30 | 12% |
+| th-this | 50% | 0% | 1% | 7% | 11% | over 30 | 24% |
+| th-this | 80% | 0% | 11% | 36% | 45% | over 30 | 33% |
+| th-this | 100% | 0% | 48% | 60% | 62% | 11 | 24% |
+| u-cup | 0% | 0% | 0% | 11% | 16% | over 30 | 17% |
+| u-cup | 10% | 0% | 0% | 13% | 18% | over 30 | 19% |
+| u-cup | 30% | 0% | 4% | 20% | 25% | over 30 | 24% |
+| u-cup | 50% | 0% | 7% | 28% | 34% | over 30 | 25% |
+| u-cup | 80% | 0% | 18% | 44% | 50% | 30 | 28% |
+| u-cup | 100% | 0% | 34% | 61% | 63% | 14 | 23% |
+| a-hat | 0% | 0% | 0% | 9% | 11% | over 30 | 9% |
+| a-hat | 10% | 0% | 2% | 9% | 11% | over 30 | 12% |
+| a-hat | 30% | 0% | 4% | 11% | 13% | over 30 | 17% |
+| a-hat | 50% | 0% | 7% | 15% | 18% | over 30 | 20% |
+| a-hat | 80% | 0% | 18% | 29% | 32% | over 30 | 22% |
+| a-hat | 100% | 0% | 34% | 39% | 39% | over 30 | 16% |
+| ch-chair | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| ch-chair | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| ch-chair | 30% | 0% | 0% | 0% | 0% | over 30 | 6% |
+| ch-chair | 50% | 0% | 1% | 3% | 5% | over 30 | 25% |
+| ch-chair | 80% | 0% | 9% | 33% | 45% | over 30 | 50% |
+| ch-chair | 100% | 0% | 50% | 84% | 85% | 10 | 29% |
+| th-think | 0% | 0% | 0% | 0% | 0% | over 30 | 5% |
+| th-think | 10% | 0% | 0% | 0% | 0% | over 30 | 6% |
+| th-think | 30% | 0% | 2% | 3% | 4% | over 30 | 9% |
+| th-think | 50% | 0% | 3% | 12% | 16% | over 30 | 23% |
+| th-think | 80% | 0% | 21% | 51% | 64% | 20 | 39% |
+| th-think | 100% | 0% | 56% | 89% | 94% | 10 | 23% |
+| ed-t | 0% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| ed-t | 10% | 0% | 0% | 2% | 3% | over 30 | 3% |
+| ed-t | 30% | 0% | 0% | 4% | 5% | over 30 | 4% |
+| ed-t | 50% | 0% | 0% | 5% | 5% | over 30 | 17% |
+| ed-t | 80% | 0% | 8% | 26% | 39% | over 30 | 49% |
+| ed-t | 100% | 0% | 46% | 80% | 80% | 11 | 31% |
+| ed-extra | 0% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| ed-extra | 10% | 0% | 0% | 0% | 0% | over 30 | 0% |
+| ed-extra | 30% | 0% | 0% | 0% | 0% | over 30 | 2% |
+| ed-extra | 50% | 0% | 0% | 1% | 2% | over 30 | 15% |
+| ed-extra | 80% | 0% | 10% | 32% | 44% | over 30 | 51% |
+| ed-extra | 100% | 0% | 49% | 80% | 99% | 11 | 33% |
+| ed-d | 0% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| ed-d | 10% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| ed-d | 30% | 0% | 0% | 0% | 0% | over 30 | 4% |
+| ed-d | 50% | 0% | 0% | 0% | 0% | over 30 | 19% |
+| ed-d | 80% | 0% | 7% | 25% | 36% | over 30 | 52% |
+| ed-d | 100% | 0% | 46% | 80% | 80% | 11 | 31% |
+| ed-id | 0% | 0% | 0% | 0% | 0% | over 30 | 2% |
+| ed-id | 10% | 0% | 0% | 0% | 0% | over 30 | 2% |
+| ed-id | 30% | 0% | 0% | 1% | 2% | over 30 | 4% |
+| ed-id | 50% | 0% | 0% | 2% | 3% | over 30 | 16% |
+| ed-id | 80% | 0% | 5% | 21% | 31% | over 30 | 50% |
+| ed-id | 100% | 0% | 46% | 72% | 76% | 11 | 34% |
+| ng-thing | 0% | 0% | 10% | 20% | 20% | over 30 | 17% |
+| ng-thing | 10% | 0% | 10% | 20% | 20% | over 30 | 19% |
+| ng-thing | 30% | 0% | 9% | 22% | 25% | over 30 | 22% |
+| ng-thing | 50% | 0% | 11% | 26% | 29% | over 30 | 25% |
+| ng-thing | 80% | 0% | 16% | 41% | 46% | over 30 | 32% |
+| ng-thing | 100% | 0% | 31% | 60% | 65% | 12 | 27% |
+
+| Real speakers, same sound, words in random order | People | Told by try 5 | by 10 | by 20 |
+|---|---|---|---|---|
+| wiktionary: h-start | 3 | 0% | 0% | 0% |
+| wiktionary: short-i | 3 | 0% | 0% | 0% |
+| wiktionary: ed-d | 3 | 0% | 0% | 0% |
+| wiktionary: ed-t | 5 | 0% | 0% | 0% |
+| wiktionary: th-this | 2 | 0% | 0% | 0% |
+| wiktionary: s-end | 3 | 0% | 0% | 0% |
+| wiktionary: th-think | 4 | 0% | 0% | 0% |
+| wiktionary: ng-thing | 1 | 0% | 0% | 0% |
+| wiktionary: ch-chair | 2 | 0% | 0% | 0% |
+| wiktionary: long-ee | 3 | 0% | 0% | 0% |
+| wiktionary: short-u | 1 | 0% | 0% | 0% |
+| wiktionary: long-u | 2 | 0% | 0% | 0% |
+| wiktionary: a-hat | 4 | 0% | 0% | 2% |
+| wiktionary: a-bad | 4 | 0% | 0% | 0% |
+| wiktionary: u-cup | 4 | 0% | 0% | 0% |
+| wiktionary: e-bed | 4 | 0% | 0% | 0% |
+| wiktionary: er-work | 2 | 0% | 0% | 0% |
+| wiktionary: aw-walk | 4 | 0% | 0% | 0% |
+| wiktionary: o-boat | 3 | 0% | 0% | 0% |
+| edacc-Southern British English: ch-chair | 5 | 0% | 0% | 0% |
+| edacc-Southern British English: long-ee | 9 | 0% | 0% | 0% |
+| edacc-Southern British English: s-end | 7 | 0% | 0% | 0% |
+| edacc-Southern British English: th-this | 9 | 0% | 0% | 0% |
+| edacc-Southern British English: ng-thing | 7 | 0% | 0% | 0% |
+| edacc-Southern British English: u-cup | 9 | 0% | 0% | 0% |
+| edacc-Southern British English: ed-t | 9 | 0% | 33% | 79% |
+| edacc-Southern British English: short-i | 9 | 0% | 0% | 0% |
+| edacc-Southern British English: ed-d | 9 | 0% | 9% | 28% |
+| edacc-Southern British English: h-start | 8 | 0% | 0% | 0% |
+| edacc-Southern British English: e-bed | 9 | 0% | 0% | 0% |
+| edacc-Southern British English: aw-walk | 4 | 0% | 0% | 0% |
+| edacc-Southern British English: th-think | 6 | 0% | 0% | 0% |
+| edacc-Southern British English: a-hat | 7 | 0% | 0% | 0% |
+| edacc-Southern British English: a-bad | 7 | 0% | 0% | 0% |
+| edacc-Southern British English: er-work | 3 | 0% | 0% | 0% |
+| edacc-Southern British English: long-u | 6 | 0% | 0% | 0% |
+| edacc-Southern British English: short-u | 6 | 0% | 0% | 0% |
+| edacc-Southern British English: o-boat | 9 | 0% | 11% | 11% |
+| edacc-French: h-start | 3 | 0% | 1% | 1% |
+| edacc-French: ed-d | 3 | 0% | 15% | 39% |
+| edacc-French: short-i | 3 | 0% | 7% | 33% |
+| edacc-French: e-bed | 3 | 0% | 0% | 0% |
+| edacc-French: s-end | 2 | 0% | 0% | 0% |
+| edacc-French: a-hat | 2 | 0% | 0% | 0% |
+| edacc-French: a-bad | 2 | 0% | 0% | 0% |
+| edacc-French: th-this | 3 | 0% | 0% | 0% |
+| edacc-French: ed-t | 3 | 0% | 30% | 67% |
+| edacc-French: u-cup | 3 | 0% | 0% | 0% |
+| edacc-French: long-ee | 3 | 0% | 0% | 1% |
+| edacc-French: aw-walk | 2 | 0% | 50% | 50% |
+| edacc-French: ng-thing | 2 | 0% | 0% | 0% |
+| edacc-French: er-work | 3 | 0% | 0% | 0% |
+| edacc-French: o-boat | 3 | 0% | 38% | 38% |
+| edacc-French: long-u | 3 | 0% | 0% | 0% |
+| edacc-French: ch-chair | 2 | 0% | 0% | 0% |
+| edacc-French: th-think | 3 | 0% | 0% | 0% |

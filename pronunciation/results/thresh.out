@@ -1,0 +1,156 @@
+
+short-i
+  T 0: right clean 2/140 echo 0/0 noise 0/0 native 18/88 | found iː 131/140
+  T -1: right clean 1/140 echo 0/0 noise 0/0 native 12/88 | found iː 122/140
+  T -1.5: right clean 1/140 echo 0/0 noise 0/0 native 10/88 | found iː 108/140
+  T -2: right clean 0/140 echo 0/0 noise 0/0 native 7/88 | found iː 93/140
+  T -2.5: right clean 0/140 echo 0/0 noise 0/0 native 5/88 | found iː 79/140
+  T -3: right clean 0/140 echo 0/0 noise 0/0 native 4/88 | found iː 58/140
+  T -4: right clean 0/140 echo 0/0 noise 0/0 native 1/88 | found iː 15/140
+  T -5: right clean 0/140 echo 0/0 noise 0/0 native 0/88 | found iː 0/140
+  T -6: right clean 0/140 echo 0/0 noise 0/0 native 0/88 | found iː 0/140
+  native lowest ling[l i]-4.7 | sip[s]-3.4 | ping[p i n]-3.3 | cling[p l iː n]-3.2 | thriven[θ ɹ iː ð ə n]-2.7 | lyn[l i n]-2.3 | diss[d i s]-2.3
+  synth <-1 {"busy":["aru_01-1.8"]}
+
+long-ee
+  T 0: right clean 0/140 echo 0/0 noise 0/0 native 6/69 | found ɪ 131/140 e 140/140
+  T -1: right clean 0/140 echo 0/0 noise 0/0 native 3/69 | found ɪ 125/140 e 139/140
+  T -1.5: right clean 0/140 echo 0/0 noise 0/0 native 2/69 | found ɪ 119/140 e 139/140
+  T -2: right clean 0/140 echo 0/0 noise 0/0 native 1/69 | found ɪ 105/140 e 139/140
+  T -2.5: right clean 0/140 echo 0/0 noise 0/0 native 1/69 | found ɪ 94/140 e 137/140
+  T -3: right clean 0/140 echo 0/0 noise 0/0 native 1/69 | found ɪ 68/140 e 135/140
+  T -4: right clean 0/140 echo 0/0 noise 0/0 native 1/69 | found ɪ 20/140 e 131/140
+  T -5: right clean 0/140 echo 0/0 noise 0/0 native 0/69 | found ɪ 5/140 e 121/140
+  T -6: right clean 0/140 echo 0/0 noise 0/0 native 0/69 | found ɪ 0/140 e 101/140
+  native lowest pepo[p ɛ t ʉ]-4.5 | ceebs[s eɪ b s]-1.7 | jeans[dʒ eɪ m z]-1.4 | tweens[t w ɪ n z]-0.6 | sweal[s w eɪ l]-0.6 | sich[s ɪ t]-0.1 | thees[ð iː z]0.9
+  synth <-1 {}
+
+short-u
+  T 0: right clean 12/100 echo 0/0 noise 0/0 native 13/41 | found uː 100/100
+  T -1: right clean 3/100 echo 0/0 noise 0/0 native 11/41 | found uː 94/100
+  T -1.5: right clean 0/100 echo 0/0 noise 0/0 native 9/41 | found uː 87/100
+  T -2: right clean 0/100 echo 0/0 noise 0/0 native 7/41 | found uː 85/100
+  T -2.5: right clean 0/100 echo 0/0 noise 0/0 native 5/41 | found uː 77/100
+  T -3: right clean 0/100 echo 0/0 noise 0/0 native 3/41 | found uː 61/100
+  T -4: right clean 0/100 echo 0/0 noise 0/0 native 1/41 | found uː 25/100
+  T -5: right clean 0/100 echo 0/0 noise 0/0 native 0/41 | found uː 0/100
+  T -6: right clean 0/100 echo 0/0 noise 0/0 native 0/41 | found uː 0/100
+  native lowest twp[t uː]-4.8 | nuff[n a]-3.3 | woof[w a]-3.2 | woofer[b θ a ħ]-2.8 | boong[b uː]-2.5 | spoof[s b uː θ]-2.1 | hoofed[h ø f t]-2.1
+  synth <-1 {"wood":["cori_0-1.4"],"cushion":["cori_0-1.0"],"butcher":["vctk_p226-1.1"]}
+
+er-work
+  T 0: right clean 15/90 echo 0/0 noise 0/0 native 2/21 | found ɔː 90/90
+  T -1: right clean 11/90 echo 0/0 noise 0/0 native 1/21 | found ɔː 89/90
+  T -1.5: right clean 7/90 echo 0/0 noise 0/0 native 1/21 | found ɔː 87/90
+  T -2: right clean 4/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 81/90
+  T -2.5: right clean 3/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 73/90
+  T -3: right clean 1/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 64/90
+  T -4: right clean 0/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 47/90
+  T -5: right clean 0/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 29/90
+  T -6: right clean 0/90 echo 0/0 noise 0/0 native 0/21 | found ɔː 15/90
+  native lowest hern[ħ ɑ n]-1.7 | birl[a h]-0.0 | fir[f o5]0.6 | oeuf[a]0.8 | learnt[l ʌ n t]1.5 | worm[w a m]2.1 | hearse[h a ʃ]2.6
+  synth <-1 {"girl":["aru_06-2.9","vctk_p225-1.8","vctk_p226-1.0","vctk_p232-3.4"],"burger":["bm_daniel-1.8","vctk_p225-2.2","vctk_p232-1.2"],"nurse":["bm_lewis-1.7"],"birthday":["vctk_p225-2.7","vctk_p232-1.2"],"early":["vctk_p232-1.2"]}
+
+th-think
+  T 0: right clean 5/144 echo 0/0 noise 0/0 native 14/51 | found s 128/144 t 144/144
+  T -1: right clean 4/144 echo 0/0 noise 0/0 native 9/51 | found s 122/144 t 144/144
+  T -1.5: right clean 4/144 echo 0/0 noise 0/0 native 8/51 | found s 120/144 t 144/144
+  T -2: right clean 4/144 echo 0/0 noise 0/0 native 8/51 | found s 118/144 t 144/144
+  T -2.5: right clean 4/144 echo 0/0 noise 0/0 native 6/51 | found s 114/144 t 144/144
+  T -3: right clean 2/144 echo 0/0 noise 0/0 native 4/51 | found s 112/144 t 142/144
+  T -4: right clean 2/144 echo 0/0 noise 0/0 native 3/51 | found s 107/144 t 138/144
+  T -5: right clean 2/144 echo 0/0 noise 0/0 native 2/51 | found s 93/144 t 119/144
+  T -6: right clean 1/144 echo 0/0 noise 0/0 native 0/51 | found s 57/144 t 87/144
+  native lowest thallus[t a l a s]-5.6 | helminth[h ɛ l m ə n]-5.5 | thobe[s oʊ b]-4.9 | thou[s aʊ]-3.4 | mammoth[m a l a s]-2.7 | thymus[a m a ʃ]-2.6 | apeth[a p a]-2.3
+  synth <-1 {"bath":["southern_english_female_0-5.2"],"tooth":["southern_english_female_0-2.7"],"fourth":["southern_english_female_0-6.3"],"bathroom":["vctk_p232-2.6"]}
+
+th-this
+  T 0: right clean 5/198 echo 0/0 noise 0/0 native 9/45 | found z 180/198 d 190/198 t 197/198
+  T -1: right clean 5/198 echo 0/0 noise 0/0 native 8/45 | found z 171/198 d 188/198 t 197/198
+  T -1.5: right clean 4/198 echo 0/0 noise 0/0 native 5/45 | found z 165/198 d 185/198 t 196/198
+  T -2: right clean 3/198 echo 0/0 noise 0/0 native 5/45 | found z 160/198 d 184/198 t 196/198
+  T -2.5: right clean 2/198 echo 0/0 noise 0/0 native 5/45 | found z 156/198 d 184/198 t 195/198
+  T -3: right clean 2/198 echo 0/0 noise 0/0 native 4/45 | found z 149/198 d 182/198 t 184/198
+  T -4: right clean 2/198 echo 0/0 noise 0/0 native 1/45 | found z 130/198 d 173/198 t 159/198
+  T -5: right clean 1/198 echo 0/0 noise 0/0 native 1/45 | found z 90/198 d 154/198 t 128/198
+  T -6: right clean 0/198 echo 0/0 noise 0/0 native 1/45 | found z 47/198 d 128/198 t 86/198
+  native lowest madhhab[m a d h a b]-7.5 | further[t a d a]-3.9 | tho[d ʌ]-3.7 | shrithe[ʃ ɹ aɪ n]-3.1 | southerly[s ʌ d ə l i]-2.8 | seether[s iː d a]-1.4 | mither[m ɪ d ʌ]-1.2
+  synth <-1 {"those":["southern_english_female_0-1.5"],"father":["southern_english_female_0-5.2"],"them":["vctk_p232-5.0"],"mother":["vctk_p232-2.2"],"another":["vctk_p232-1.4"]}
+
+h-start
+  T 0: right clean 0/120 echo 0/0 noise 0/0 native 4/52 | found none 117/120
+  T -1: right clean 0/120 echo 0/0 noise 0/0 native 2/52 | found none 114/120
+  T -1.5: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 111/120
+  T -2: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 109/120
+  T -2.5: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 108/120
+  T -3: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 107/120
+  T -4: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 87/120
+  T -5: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 61/120
+  T -6: right clean 0/120 echo 0/0 noise 0/0 native 1/52 | found none 40/120
+  native lowest whinge[w ɪ n tʃ]-8.0 | housed[aʊ s t]-1.1 | haem[f iː m]-0.8 | harl[ɑ]-0.7 | hive[th aɪ]0.9 | heck[ɛ d]0.9 | home[h ɑ r m]1.6
+  synth <-1 {}
+
+no-h
+  T 0: right clean 1/110 echo 0/0 noise 0/0 native 0/57 | found h 110/110
+  T -1: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 110/110
+  T -1.5: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 110/110
+  T -2: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 109/110
+  T -2.5: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 109/110
+  T -3: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 108/110
+  T -4: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 105/110
+  T -5: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 95/110
+  T -6: right clean 0/110 echo 0/0 noise 0/0 native 0/57 | found h 65/110
+  native lowest und[a n d]1.2 | ovum[a v a n]2.1 | unearth[ɔ n ɜː θ]2.7 | ax[æ t s]2.9 | imped[ɪ m p t]3.0 | art[ɑː t]3.1 | awed[oː d]3.1
+  synth <-1 {}
+
+ed-t
+  T 0: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 90/90 ɪd 89/90
+  T -1: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 89/90 ɪd 88/90
+  T -1.5: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 88/90 ɪd 86/90
+  T -2: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 87/90 ɪd 84/90
+  T -2.5: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 86/90 ɪd 83/90
+  T -3: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 86/90 ɪd 77/90
+  T -4: right clean 1/90 echo 0/9 noise 0/0 native 0/14 | found none 81/90 ɪd 68/90
+  T -5: right clean 0/90 echo 0/9 noise 0/0 native 0/14 | found none 70/90 ɪd 56/90
+  T -6: right clean 0/90 echo 0/9 noise 0/0 native 0/14 | found none 51/90 ɪd 31/90
+  native lowest chuffed[tʃ a t]1.0 | circed[s œ b t]3.0 | tapped[t a p t]4.2 | hoofed[h ø f t]4.3 | laced[l eɪ s t]4.8 | sauced[s o s t]4.8 | wicked[w ɪ k t]4.8
+  synth <-1 {"stopped":["cori_0-4.5"]}
+
+ed-d
+  T 0: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 89/90 ɪd 72/90
+  T -1: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 89/90 ɪd 71/90
+  T -1.5: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 89/90 ɪd 68/90
+  T -2: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 89/90 ɪd 64/90
+  T -2.5: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 88/90 ɪd 62/90
+  T -3: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 88/90 ɪd 57/90
+  T -4: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 83/90 ɪd 44/90
+  T -5: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 77/90 ɪd 33/90
+  T -6: right clean 0/90 echo 0/9 noise 0/0 native 0/25 | found none 60/90 ɪd 21/90
+  native lowest whinged[w iː n d]0.8 | palled[p oː d]1.9 | writhled[w ɪ ð ʌ d]2.4 | scared[s k eː d]2.5 | ed[ɛ d]3.2 | named[n eɪ m d]3.2 | nosed[n oʊ z t]3.6
+  synth <-1 {}
+
+s-end
+  T 0: right clean 3/100 echo 0/0 noise 0/0 native 3/58 | found none 100/100
+  T -1: right clean 3/100 echo 0/0 noise 0/0 native 1/58 | found none 100/100
+  T -1.5: right clean 3/100 echo 0/0 noise 0/0 native 1/58 | found none 100/100
+  T -2: right clean 2/100 echo 0/0 noise 0/0 native 0/58 | found none 100/100
+  T -2.5: right clean 0/100 echo 0/0 noise 0/0 native 0/58 | found none 100/100
+  T -3: right clean 0/100 echo 0/0 noise 0/0 native 0/58 | found none 100/100
+  T -4: right clean 0/100 echo 0/0 noise 0/0 native 0/58 | found none 100/100
+  T -5: right clean 0/100 echo 0/0 noise 0/0 native 0/58 | found none 99/100
+  T -6: right clean 0/100 echo 0/0 noise 0/0 native 0/58 | found none 96/100
+  native lowest hoax[h øː k]-2.0 | choss[ʃ ɑ]-0.3 | assonance[a s ə n ə n]-0.3 | thymus[a m a ʃ]0.2 | pus[p a s]1.0 | dance[d ɔ n s]1.1 | dunce[d a n s]1.4
+  synth <-1 {"cats":["cori_0-2.0"],"lights":["vctk_p225-1.8","vctk_p232-2.5"]}
+
+ch-chair
+  T 0: right clean 0/100 echo 0/10 noise 0/0 native 9/66 | found ʃ 96/100 s 100/100
+  T -1: right clean 0/100 echo 0/10 noise 0/0 native 5/66 | found ʃ 92/100 s 100/100
+  T -1.5: right clean 0/100 echo 0/10 noise 0/0 native 5/66 | found ʃ 88/100 s 100/100
+  T -2: right clean 0/100 echo 0/10 noise 0/0 native 3/66 | found ʃ 88/100 s 100/100
+  T -2.5: right clean 0/100 echo 0/10 noise 0/0 native 2/66 | found ʃ 86/100 s 100/100
+  T -3: right clean 0/100 echo 0/10 noise 0/0 native 2/66 | found ʃ 86/100 s 100/100
+  T -4: right clean 0/100 echo 0/10 noise 0/0 native 1/66 | found ʃ 79/100 s 100/100
+  T -5: right clean 0/100 echo 0/10 noise 0/0 native 0/66 | found ʃ 59/100 s 99/100
+  T -6: right clean 0/100 echo 0/10 noise 0/0 native 0/66 | found ʃ 14/100 s 99/100
+  native lowest choss[ʃ ɑ]-4.1 | hotch[h ɑ ʃ]-3.5 | vouch[v aʊ ʃ]-2.3 | chide[ʃ ɑ d]-1.8 | hutch[h a r ʃ]-1.6 | cha[ɕ a]-0.8 | chats[ʃ a s]-0.5
+  synth <-1 {}

@@ -1,0 +1,49 @@
+1134 recordings complete; 0 without speech
+
+trusted good n=136
+   (-20, False) named 0 | not clear 0 | no voice 0 | no hiss 0
+   (-20, True) named 0 | not clear 0 | no voice 0 | no hiss 0
+   (-40, False) named 0 | not clear 0 | no voice 0 | no hiss 0
+   (-40, True) named 0 | not clear 0 | no voice 0 | no hiss 0
+   at -20: only with loudness 0, only without 0, p=1.00; margin change: median -0.021, mean -0.004, 5-95% -0.49..+0.45
+   at -40: only with loudness 0, only without 0, p=1.00; margin change: median +0.009, mean +0.014, 5-95% -0.33..+0.41
+
+trusted british n=114
+   (-20, False) named 0 | not clear 8 | no voice 0 | no hiss 0
+   (-20, True) named 0 | not clear 8 | no voice 0 | no hiss 0
+   (-40, False) named 1 | not clear 8 | no voice 0 | no hiss 0
+   (-40, True) named 0 | not clear 10 | no voice 0 | no hiss 0
+   at -20: only with loudness 0, only without 0, p=1.00; margin change: median -0.033, mean +0.013, 5-95% -1.16..+1.22
+   at -40: only with loudness 0, only without 1, p=1.00; margin change: median +0.129, mean +0.157, 5-95% -0.96..+1.26
+
+trusted mistake n=85
+   (-20, False) named 65 | not clear 6 | no voice 0 | no hiss 0
+   (-20, True) named 65 | not clear 6 | no voice 0 | no hiss 0
+   (-40, False) named 66 | not clear 6 | no voice 0 | no hiss 0
+   (-40, True) named 67 | not clear 6 | no voice 0 | no hiss 0
+   at -20: only with loudness 0, only without 0, p=1.00; margin change: median +0.028, mean +0.033, 5-95% -0.36..+0.62
+   at -40: only with loudness 1, only without 0, p=1.00; margin change: median +0.029, mean +0.027, 5-95% -0.62..+0.48
+
+experimental good n=254
+   (-20, False) named 4 | not clear 1 | no voice 0 | no hiss 1
+   (-20, True) named 4 | not clear 1 | no voice 0 | no hiss 1
+   (-40, False) named 4 | not clear 2 | no voice 0 | no hiss 1
+   (-40, True) named 4 | not clear 2 | no voice 0 | no hiss 1
+   at -20: only with loudness 0, only without 0, p=1.00; margin change: median -0.015, mean -0.034, 5-95% -0.50..+0.47
+   at -40: only with loudness 0, only without 0, p=1.00; margin change: median -0.004, mean -0.033, 5-95% -0.51..+0.38
+
+experimental british n=236
+   (-20, False) named 16 | not clear 15 | no voice 0 | no hiss 0
+   (-20, True) named 13 | not clear 16 | no voice 0 | no hiss 0
+   (-40, False) named 18 | not clear 16 | no voice 0 | no hiss 0
+   (-40, True) named 17 | not clear 17 | no voice 0 | no hiss 0
+   at -20: only with loudness 1, only without 4, p=0.38; margin change: median +0.022, mean +0.024, 5-95% -1.05..+1.01
+   at -40: only with loudness 2, only without 3, p=1.00; margin change: median -0.024, mean -0.089, 5-95% -1.06..+0.78
+
+experimental mistake n=309
+   (-20, False) named 168 | not clear 31 | no voice 0 | no hiss 5
+   (-20, True) named 169 | not clear 30 | no voice 0 | no hiss 5
+   (-40, False) named 165 | not clear 31 | no voice 0 | no hiss 5
+   (-40, True) named 167 | not clear 30 | no voice 0 | no hiss 5
+   at -20: only with loudness 5, only without 4, p=1.00; margin change: median +0.009, mean +0.017, 5-95% -0.62..+0.74
+   at -40: only with loudness 5, only without 3, p=0.73; margin change: median +0.013, mean +0.039, 5-95% -0.48..+0.67

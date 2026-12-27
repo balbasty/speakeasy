@@ -1,0 +1,7 @@
+import fs from 'node:fs'; import {createRequire} from 'node:module';
+const R='REPO/'; const {chooseBySound}=await import(R+'src/ctc.ts'); const {kept}=await import(R+'scripts/sounds/kept.ts'); const N=await import(R+'src/sounds/notation.ts');
+const d=JSON.parse(fs.readFileSync(R+'src/sounds/words.json')); const vocab=JSON.parse(fs.readFileSync('../trial/models/onnx-community/wav2vec2-lv-60-espeak-cv-ft-ONNX/vocab.json')); 
+const src=fs.readFileSync(R+'src/sounds/words.ts','utf8').replace("'./words.json'","'"+R+"src/sounds/words.json' with {type:'json'}").replace("'./notation.ts'","'"+R+"src/sounds/notation.ts'").replace(/import type.*\n/g,''); fs.writeFileSync('w.ts',src); const W=await import('./w.ts');
+const syn=new Map(fs.readFileSync('syn2.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.set==='lists').map(x=>[x.pair+x.voice+x.said,x])); let n=0,diff=0;
+for(const s of W.SOUNDS) for(const w of Object.keys(s.words)) for(const v of ['cori_0','bf_emma']) for(const said of [0,1]){ const f=`lp/lists/${v}/1.0/${w}${said?'~'+s.id:''}.lp`; if(!fs.existsSync(f)) continue; const r=chooseBySound(kept(f,392),W.choices(s,w,true),vocab); const o=syn.get(`${w}~${s.id}`+v+said); const m=said?-o.margin:o.margin; n++; const mine=r.heard===1||r.heard===0?r.margin:r.margin; if(Math.abs(Math.abs(mine)-Math.abs(m))>0.02||Math.sign(mine)!==Math.sign(m)) {diff++; if(diff<4)console.log(w,s.id,said,mine,o);} }
+console.log(n,'compared',diff,'different');

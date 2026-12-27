@@ -1,0 +1,480 @@
+{"file":"aru_03/1.0/0.wav","source":"sentence","speaker":"aru_03","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":5,"fit":-2.08,"said":false}
+{"file":"aru_03/1.0/0~.wav","source":"sentence","speaker":"aru_03","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-3.73,"fit":-2.12,"said":true}
+{"file":"aru_06/1.0/0.wav","source":"sentence","speaker":"aru_06","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":4.48,"fit":-2.16,"said":false}
+{"file":"aru_06/1.0/0~.wav","source":"sentence","speaker":"aru_06","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-3.28,"fit":-2.23,"said":true}
+{"file":"bf_emma/1.0/0.wav","source":"sentence","speaker":"bf_emma","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":5.24,"fit":-0.8,"said":false}
+{"file":"bf_emma/1.0/0~.wav","source":"sentence","speaker":"bf_emma","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-3.33,"fit":-0.83,"said":true}
+{"file":"bm_george/1.0/0.wav","source":"sentence","speaker":"bm_george","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":4.74,"fit":-0.84,"said":false}
+{"file":"bm_george/1.0/0~.wav","source":"sentence","speaker":"bm_george","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-2.75,"fit":-0.8,"said":true}
+{"file":"cori_0/1.0/0.wav","source":"sentence","speaker":"cori_0","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":3.86,"fit":-2.27,"said":false}
+{"file":"cori_0/1.0/0~.wav","source":"sentence","speaker":"cori_0","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-5.16,"fit":-1.19,"said":true}
+{"file":"southern_english_female_0/1.0/0.wav","source":"sentence","speaker":"southern_english_female_0","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":4.81,"fit":-1.19,"said":false}
+{"file":"southern_english_female_0/1.0/0~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-3.57,"fit":-2.19,"said":true}
+{"file":"vctk_p225/1.0/0.wav","source":"sentence","speaker":"vctk_p225","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":5.48,"fit":-1.86,"said":false}
+{"file":"vctk_p225/1.0/0~.wav","source":"sentence","speaker":"vctk_p225","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-1.79,"fit":-1.75,"said":true}
+{"file":"vctk_p226/1.0/0.wav","source":"sentence","speaker":"vctk_p226","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":4.74,"fit":-1.66,"said":false}
+{"file":"vctk_p226/1.0/0~.wav","source":"sentence","speaker":"vctk_p226","text":"I can see a ship. [ship]","sound":"ɪ","other":"iː","at":9,"length":11,"margin":-3.55,"fit":-1.88,"said":true}
+{"file":"aru_03/1.0/1.wav","source":"sentence","speaker":"aru_03","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5,"fit":-0.07,"said":false}
+{"file":"aru_03/1.0/1~.wav","source":"sentence","speaker":"aru_03","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-4.31,"fit":-0.04,"said":true}
+{"file":"aru_06/1.0/1.wav","source":"sentence","speaker":"aru_06","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5.29,"fit":-0.14,"said":false}
+{"file":"aru_06/1.0/1~.wav","source":"sentence","speaker":"aru_06","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-3.41,"fit":-0.28,"said":true}
+{"file":"bf_emma/1.0/1.wav","source":"sentence","speaker":"bf_emma","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5.42,"fit":-0.35,"said":false}
+{"file":"bf_emma/1.0/1~.wav","source":"sentence","speaker":"bf_emma","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-3,"fit":-0.22,"said":true}
+{"file":"bm_george/1.0/1.wav","source":"sentence","speaker":"bm_george","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5.18,"fit":0.01,"said":false}
+{"file":"bm_george/1.0/1~.wav","source":"sentence","speaker":"bm_george","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-2.98,"fit":-0.25,"said":true}
+{"file":"cori_0/1.0/1.wav","source":"sentence","speaker":"cori_0","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":4.02,"fit":-0.23,"said":false}
+{"file":"cori_0/1.0/1~.wav","source":"sentence","speaker":"cori_0","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-4.04,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/1.wav","source":"sentence","speaker":"southern_english_female_0","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":4.47,"fit":-0.95,"said":false}
+{"file":"southern_english_female_0/1.0/1~.wav","source":"sentence","speaker":"southern_english_female_0","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-2.61,"fit":-0.56,"said":true}
+{"file":"vctk_p225/1.0/1.wav","source":"sentence","speaker":"vctk_p225","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5.72,"fit":-0.11,"said":false}
+{"file":"vctk_p225/1.0/1~.wav","source":"sentence","speaker":"vctk_p225","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-3.46,"fit":-0.09,"said":true}
+{"file":"vctk_p226/1.0/1.wav","source":"sentence","speaker":"vctk_p226","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":5.37,"fit":-0.41,"said":false}
+{"file":"vctk_p226/1.0/1~.wav","source":"sentence","speaker":"vctk_p226","text":"Please sit next to me. [sit]","sound":"ɪ","other":"iː","at":5,"length":16,"margin":-2.87,"fit":-0.14,"said":true}
+{"file":"aru_03/1.0/2.wav","source":"sentence","speaker":"aru_03","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":4.19,"fit":-0.04,"said":false}
+{"file":"aru_03/1.0/2~.wav","source":"sentence","speaker":"aru_03","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-4.73,"fit":-0.31,"said":true}
+{"file":"aru_06/1.0/2.wav","source":"sentence","speaker":"aru_06","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":4.24,"fit":-0.08,"said":false}
+{"file":"aru_06/1.0/2~.wav","source":"sentence","speaker":"aru_06","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-3.93,"fit":-0.33,"said":true}
+{"file":"bf_emma/1.0/2.wav","source":"sentence","speaker":"bf_emma","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":4.25,"fit":-0.03,"said":false}
+{"file":"bf_emma/1.0/2~.wav","source":"sentence","speaker":"bf_emma","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-2.79,"fit":-0.04,"said":true}
+{"file":"bm_george/1.0/2.wav","source":"sentence","speaker":"bm_george","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":4.03,"fit":-0.01,"said":false}
+{"file":"bm_george/1.0/2~.wav","source":"sentence","speaker":"bm_george","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":3.85,"fit":0,"said":true}
+{"file":"cori_0/1.0/2.wav","source":"sentence","speaker":"cori_0","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":3.24,"fit":-0.04,"said":false}
+{"file":"cori_0/1.0/2~.wav","source":"sentence","speaker":"cori_0","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-2.85,"fit":-0.4,"said":true}
+{"file":"southern_english_female_0/1.0/2.wav","source":"sentence","speaker":"southern_english_female_0","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":5.2,"fit":-0.08,"said":false}
+{"file":"southern_english_female_0/1.0/2~.wav","source":"sentence","speaker":"southern_english_female_0","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-3.14,"fit":-0.06,"said":true}
+{"file":"vctk_p225/1.0/2.wav","source":"sentence","speaker":"vctk_p225","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":5.44,"fit":-0.1,"said":false}
+{"file":"vctk_p225/1.0/2~.wav","source":"sentence","speaker":"vctk_p225","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":0.41,"fit":-0.26,"said":true}
+{"file":"vctk_p226/1.0/2.wav","source":"sentence","speaker":"vctk_p226","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":5.08,"fit":0,"said":false}
+{"file":"vctk_p226/1.0/2~.wav","source":"sentence","speaker":"vctk_p226","text":"We live in a small town. [live]","sound":"ɪ","other":"iː","at":3,"length":15,"margin":-1.61,"fit":-0.05,"said":true}
+{"file":"aru_03/1.0/3.wav","source":"sentence","speaker":"aru_03","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":3.64,"fit":-0.35,"said":false}
+{"file":"aru_03/1.0/3~.wav","source":"sentence","speaker":"aru_03","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-1.67,"fit":-0.39,"said":true}
+{"file":"aru_06/1.0/3.wav","source":"sentence","speaker":"aru_06","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":4.05,"fit":-0.22,"said":false}
+{"file":"aru_06/1.0/3~.wav","source":"sentence","speaker":"aru_06","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-2.95,"fit":-0.54,"said":true}
+{"file":"bf_emma/1.0/3.wav","source":"sentence","speaker":"bf_emma","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":4.96,"fit":-0.23,"said":false}
+{"file":"bf_emma/1.0/3~.wav","source":"sentence","speaker":"bf_emma","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":2.05,"fit":-0.23,"said":true}
+{"file":"bm_george/1.0/3.wav","source":"sentence","speaker":"bm_george","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":5.15,"fit":-0.19,"said":false}
+{"file":"bm_george/1.0/3~.wav","source":"sentence","speaker":"bm_george","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":4.23,"fit":-0.2,"said":true}
+{"file":"cori_0/1.0/3.wav","source":"sentence","speaker":"cori_0","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-2.06,"fit":-2.89,"said":false}
+{"file":"cori_0/1.0/3~.wav","source":"sentence","speaker":"cori_0","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-5.42,"fit":-0.93,"said":true}
+{"file":"southern_english_female_0/1.0/3.wav","source":"sentence","speaker":"southern_english_female_0","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":2.34,"fit":-1.2,"said":false}
+{"file":"southern_english_female_0/1.0/3~.wav","source":"sentence","speaker":"southern_english_female_0","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-4.17,"fit":-1.47,"said":true}
+{"file":"vctk_p225/1.0/3.wav","source":"sentence","speaker":"vctk_p225","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":5.19,"fit":-0.7,"said":false}
+{"file":"vctk_p225/1.0/3~.wav","source":"sentence","speaker":"vctk_p225","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":0.21,"fit":-0.35,"said":true}
+{"file":"vctk_p226/1.0/3.wav","source":"sentence","speaker":"vctk_p226","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":4.84,"fit":-0.27,"said":false}
+{"file":"vctk_p226/1.0/3~.wav","source":"sentence","speaker":"vctk_p226","text":"Is this your big bag? [big]","sound":"ɪ","other":"iː","at":8,"length":13,"margin":-0.45,"fit":-0.28,"said":true}
+{"file":"aru_03/1.0/4.wav","source":"sentence","speaker":"aru_03","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5.17,"fit":-0.27,"said":false}
+{"file":"aru_03/1.0/4~.wav","source":"sentence","speaker":"aru_03","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":1.52,"fit":0,"said":true}
+{"file":"aru_06/1.0/4.wav","source":"sentence","speaker":"aru_06","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":4.7,"fit":0,"said":false}
+{"file":"aru_06/1.0/4~.wav","source":"sentence","speaker":"aru_06","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":1.23,"fit":-0.01,"said":true}
+{"file":"bf_emma/1.0/4.wav","source":"sentence","speaker":"bf_emma","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5.08,"fit":0,"said":false}
+{"file":"bf_emma/1.0/4~.wav","source":"sentence","speaker":"bf_emma","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":-1.7,"fit":-0.29,"said":true}
+{"file":"bm_george/1.0/4.wav","source":"sentence","speaker":"bm_george","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5.14,"fit":-0.04,"said":false}
+{"file":"bm_george/1.0/4~.wav","source":"sentence","speaker":"bm_george","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":2.4,"fit":0,"said":true}
+{"file":"cori_0/1.0/4.wav","source":"sentence","speaker":"cori_0","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":4.46,"fit":0,"said":false}
+{"file":"cori_0/1.0/4~.wav","source":"sentence","speaker":"cori_0","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":-4.03,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/4.wav","source":"sentence","speaker":"southern_english_female_0","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/4~.wav","source":"sentence","speaker":"southern_english_female_0","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":-3.07,"fit":-0.41,"said":true}
+{"file":"vctk_p225/1.0/4.wav","source":"sentence","speaker":"vctk_p225","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5.62,"fit":-0.08,"said":false}
+{"file":"vctk_p225/1.0/4~.wav","source":"sentence","speaker":"vctk_p225","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":2.28,"fit":0,"said":true}
+{"file":"vctk_p226/1.0/4.wav","source":"sentence","speaker":"vctk_p226","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":5.38,"fit":-0.25,"said":false}
+{"file":"vctk_p226/1.0/4~.wav","source":"sentence","speaker":"vctk_p226","text":"We need some fresh fish. [fish]","sound":"ɪ","other":"iː","at":13,"length":15,"margin":2.42,"fit":0,"said":true}
+{"file":"aru_03/1.0/5.wav","source":"sentence","speaker":"aru_03","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.78,"fit":-0.52,"said":false}
+{"file":"aru_03/1.0/5~.wav","source":"sentence","speaker":"aru_03","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-4.5,"fit":-0.57,"said":true}
+{"file":"aru_06/1.0/5.wav","source":"sentence","speaker":"aru_06","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.35,"fit":-0.75,"said":false}
+{"file":"aru_06/1.0/5~.wav","source":"sentence","speaker":"aru_06","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-3.88,"fit":-0.61,"said":true}
+{"file":"bf_emma/1.0/5.wav","source":"sentence","speaker":"bf_emma","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.82,"fit":0,"said":false}
+{"file":"bf_emma/1.0/5~.wav","source":"sentence","speaker":"bf_emma","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-4.78,"fit":0,"said":true}
+{"file":"bm_george/1.0/5.wav","source":"sentence","speaker":"bm_george","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":3.96,"fit":-0.75,"said":false}
+{"file":"bm_george/1.0/5~.wav","source":"sentence","speaker":"bm_george","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-3.81,"fit":-0.14,"said":true}
+{"file":"cori_0/1.0/5.wav","source":"sentence","speaker":"cori_0","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.93,"fit":0,"said":false}
+{"file":"cori_0/1.0/5~.wav","source":"sentence","speaker":"cori_0","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-4.29,"fit":-0.07,"said":true}
+{"file":"southern_english_female_0/1.0/5.wav","source":"sentence","speaker":"southern_english_female_0","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.37,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/5~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-4.78,"fit":-0.77,"said":true}
+{"file":"vctk_p225/1.0/5.wav","source":"sentence","speaker":"vctk_p225","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":4.33,"fit":-0.75,"said":false}
+{"file":"vctk_p225/1.0/5~.wav","source":"sentence","speaker":"vctk_p225","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-4.84,"fit":-0.51,"said":true}
+{"file":"vctk_p226/1.0/5.wav","source":"sentence","speaker":"vctk_p226","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":3.88,"fit":-0.82,"said":false}
+{"file":"vctk_p226/1.0/5~.wav","source":"sentence","speaker":"vctk_p226","text":"I need a cheap ticket. [cheap]","sound":"iː","other":"ɪ","at":6,"length":13,"margin":-6.33,"fit":-0.87,"said":true}
+{"file":"aru_03/1.0/6.wav","source":"sentence","speaker":"aru_03","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":4.6,"fit":-0.63,"said":false}
+{"file":"aru_03/1.0/6~.wav","source":"sentence","speaker":"aru_03","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-4.9,"fit":-0.58,"said":true}
+{"file":"aru_06/1.0/6.wav","source":"sentence","speaker":"aru_06","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":3.84,"fit":-0.02,"said":false}
+{"file":"aru_06/1.0/6~.wav","source":"sentence","speaker":"aru_06","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-4.88,"fit":-0.07,"said":true}
+{"file":"bf_emma/1.0/6.wav","source":"sentence","speaker":"bf_emma","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":4.45,"fit":0,"said":false}
+{"file":"bf_emma/1.0/6~.wav","source":"sentence","speaker":"bf_emma","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-4.4,"fit":0,"said":true}
+{"file":"bm_george/1.0/6.wav","source":"sentence","speaker":"bm_george","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":3.64,"fit":0,"said":false}
+{"file":"bm_george/1.0/6~.wav","source":"sentence","speaker":"bm_george","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-4.16,"fit":0,"said":true}
+{"file":"cori_0/1.0/6.wav","source":"sentence","speaker":"cori_0","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":4.64,"fit":-0.05,"said":false}
+{"file":"cori_0/1.0/6~.wav","source":"sentence","speaker":"cori_0","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-2.97,"fit":-0.09,"said":true}
+{"file":"southern_english_female_0/1.0/6.wav","source":"sentence","speaker":"southern_english_female_0","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":3.48,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/6~.wav","source":"sentence","speaker":"southern_english_female_0","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-7.6,"fit":0,"said":true}
+{"file":"vctk_p225/1.0/6.wav","source":"sentence","speaker":"vctk_p225","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":3.92,"fit":-0.49,"said":false}
+{"file":"vctk_p225/1.0/6~.wav","source":"sentence","speaker":"vctk_p225","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-6.59,"fit":-1.53,"said":true}
+{"file":"vctk_p226/1.0/6.wav","source":"sentence","speaker":"vctk_p226","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":3.33,"fit":-0.66,"said":false}
+{"file":"vctk_p226/1.0/6~.wav","source":"sentence","speaker":"vctk_p226","text":"They sleep until nine. [sleep]","sound":"iː","other":"ɪ","at":4,"length":14,"margin":-4.23,"fit":-0.65,"said":true}
+{"file":"aru_03/1.0/7.wav","source":"sentence","speaker":"aru_03","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":4.21,"fit":0,"said":false}
+{"file":"aru_03/1.0/7~.wav","source":"sentence","speaker":"aru_03","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":0.91,"fit":0,"said":true}
+{"file":"aru_06/1.0/7.wav","source":"sentence","speaker":"aru_06","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":4.45,"fit":-0.93,"said":false}
+{"file":"aru_06/1.0/7~.wav","source":"sentence","speaker":"aru_06","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":-0.42,"fit":-1.1,"said":true}
+{"file":"bf_emma/1.0/7.wav","source":"sentence","speaker":"bf_emma","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":4.39,"fit":-0.2,"said":false}
+{"file":"bf_emma/1.0/7~.wav","source":"sentence","speaker":"bf_emma","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":-1.98,"fit":-0.18,"said":true}
+{"file":"bm_george/1.0/7.wav","source":"sentence","speaker":"bm_george","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":3.88,"fit":-0.12,"said":false}
+{"file":"bm_george/1.0/7~.wav","source":"sentence","speaker":"bm_george","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":1.78,"fit":-0.12,"said":true}
+{"file":"cori_0/1.0/7.wav","source":"sentence","speaker":"cori_0","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":4.96,"fit":-0.05,"said":false}
+{"file":"cori_0/1.0/7~.wav","source":"sentence","speaker":"cori_0","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":0.76,"fit":0.02,"said":true}
+{"file":"southern_english_female_0/1.0/7.wav","source":"sentence","speaker":"southern_english_female_0","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":3.69,"fit":-1.56,"said":false}
+{"file":"southern_english_female_0/1.0/7~.wav","source":"sentence","speaker":"southern_english_female_0","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":2.16,"fit":-0.88,"said":true}
+{"file":"vctk_p225/1.0/7.wav","source":"sentence","speaker":"vctk_p225","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":4.49,"fit":-0.3,"said":false}
+{"file":"vctk_p225/1.0/7~.wav","source":"sentence","speaker":"vctk_p225","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":-4.48,"fit":-0.44,"said":true}
+{"file":"vctk_p226/1.0/7.wav","source":"sentence","speaker":"vctk_p226","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":3.95,"fit":-0.33,"said":false}
+{"file":"vctk_p226/1.0/7~.wav","source":"sentence","speaker":"vctk_p226","text":"Turn left at the next street. [street]","sound":"iː","other":"ɪ","at":19,"length":21,"margin":-4.73,"fit":-0.19,"said":true}
+{"file":"aru_03/1.0/8.wav","source":"sentence","speaker":"aru_03","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":0.95,"fit":0,"said":false}
+{"file":"aru_03/1.0/8~.wav","source":"sentence","speaker":"aru_03","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-4.73,"fit":0,"said":true}
+{"file":"aru_06/1.0/8.wav","source":"sentence","speaker":"aru_06","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.83,"fit":0,"said":false}
+{"file":"aru_06/1.0/8~.wav","source":"sentence","speaker":"aru_06","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-5.45,"fit":-0.21,"said":true}
+{"file":"bf_emma/1.0/8.wav","source":"sentence","speaker":"bf_emma","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.36,"fit":0,"said":false}
+{"file":"bf_emma/1.0/8~.wav","source":"sentence","speaker":"bf_emma","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-1.7,"fit":0,"said":true}
+{"file":"bm_george/1.0/8.wav","source":"sentence","speaker":"bm_george","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.32,"fit":0,"said":false}
+{"file":"bm_george/1.0/8~.wav","source":"sentence","speaker":"bm_george","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-0.05,"fit":0,"said":true}
+{"file":"cori_0/1.0/8.wav","source":"sentence","speaker":"cori_0","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.2,"fit":0,"said":false}
+{"file":"cori_0/1.0/8~.wav","source":"sentence","speaker":"cori_0","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-1.45,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/8.wav","source":"sentence","speaker":"southern_english_female_0","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.21,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/8~.wav","source":"sentence","speaker":"southern_english_female_0","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-0.23,"fit":-0.04,"said":true}
+{"file":"vctk_p225/1.0/8.wav","source":"sentence","speaker":"vctk_p225","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":1.4,"fit":-0.49,"said":false}
+{"file":"vctk_p225/1.0/8~.wav","source":"sentence","speaker":"vctk_p225","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-2.8,"fit":-0.24,"said":true}
+{"file":"vctk_p226/1.0/8.wav","source":"sentence","speaker":"vctk_p226","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":0.72,"fit":0,"said":false}
+{"file":"vctk_p226/1.0/8~.wav","source":"sentence","speaker":"vctk_p226","text":"It was a good film. [good]","sound":"ʊ","other":"uː","at":7,"length":13,"margin":-2.04,"fit":0,"said":true}
+{"file":"aru_03/1.0/9.wav","source":"sentence","speaker":"aru_03","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":1.48,"fit":0,"said":false}
+{"file":"aru_03/1.0/9~.wav","source":"sentence","speaker":"aru_03","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":0.86,"fit":0,"said":true}
+{"file":"aru_06/1.0/9.wav","source":"sentence","speaker":"aru_06","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":0.06,"fit":-0.05,"said":false}
+{"file":"aru_06/1.0/9~.wav","source":"sentence","speaker":"aru_06","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-2.37,"fit":0,"said":true}
+{"file":"bf_emma/1.0/9.wav","source":"sentence","speaker":"bf_emma","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":2.06,"fit":0,"said":false}
+{"file":"bf_emma/1.0/9~.wav","source":"sentence","speaker":"bf_emma","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-2.56,"fit":0,"said":true}
+{"file":"bm_george/1.0/9.wav","source":"sentence","speaker":"bm_george","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":1.51,"fit":0,"said":false}
+{"file":"bm_george/1.0/9~.wav","source":"sentence","speaker":"bm_george","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-2.19,"fit":0,"said":true}
+{"file":"cori_0/1.0/9.wav","source":"sentence","speaker":"cori_0","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":1.55,"fit":-0.26,"said":false}
+{"file":"cori_0/1.0/9~.wav","source":"sentence","speaker":"cori_0","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":0.93,"fit":-0.2,"said":true}
+{"file":"southern_english_female_0/1.0/9.wav","source":"sentence","speaker":"southern_english_female_0","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":1.08,"fit":-0.24,"said":false}
+{"file":"southern_english_female_0/1.0/9~.wav","source":"sentence","speaker":"southern_english_female_0","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-0.67,"fit":-0.28,"said":true}
+{"file":"vctk_p225/1.0/9.wav","source":"sentence","speaker":"vctk_p225","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":0.08,"fit":-0.03,"said":false}
+{"file":"vctk_p225/1.0/9~.wav","source":"sentence","speaker":"vctk_p225","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-0.86,"fit":-0.12,"said":true}
+{"file":"vctk_p226/1.0/9.wav","source":"sentence","speaker":"vctk_p226","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-0.12,"fit":-0.11,"said":false}
+{"file":"vctk_p226/1.0/9~.wav","source":"sentence","speaker":"vctk_p226","text":"The bus is full today. [full]","sound":"ʊ","other":"uː","at":8,"length":14,"margin":-1.8,"fit":-0.1,"said":true}
+{"file":"aru_03/1.0/10.wav","source":"sentence","speaker":"aru_03","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":5.4,"fit":-0.3,"said":false}
+{"file":"aru_03/1.0/10~.wav","source":"sentence","speaker":"aru_03","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":-4.47,"fit":-0.68,"said":true}
+{"file":"aru_06/1.0/10.wav","source":"sentence","speaker":"aru_06","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":5.92,"fit":-0.59,"said":false}
+{"file":"aru_06/1.0/10~.wav","source":"sentence","speaker":"aru_06","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":-1.14,"fit":-0.71,"said":true}
+{"file":"bf_emma/1.0/10.wav","source":"sentence","speaker":"bf_emma","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":4.98,"fit":-0.11,"said":false}
+{"file":"bf_emma/1.0/10~.wav","source":"sentence","speaker":"bf_emma","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":-5.56,"fit":-0.09,"said":true}
+{"file":"bm_george/1.0/10.wav","source":"sentence","speaker":"bm_george","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":5.13,"fit":-0.06,"said":false}
+{"file":"bm_george/1.0/10~.wav","source":"sentence","speaker":"bm_george","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":1.62,"fit":-0.28,"said":true}
+{"file":"cori_0/1.0/10.wav","source":"sentence","speaker":"cori_0","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":-0.4,"fit":-0.44,"said":false}
+{"file":"cori_0/1.0/10~.wav","source":"sentence","speaker":"cori_0","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":1.11,"fit":-0.37,"said":true}
+{"file":"southern_english_female_0/1.0/10.wav","source":"sentence","speaker":"southern_english_female_0","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":5.39,"fit":-0.02,"said":false}
+{"file":"southern_english_female_0/1.0/10~.wav","source":"sentence","speaker":"southern_english_female_0","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":-4.98,"fit":-0.08,"said":true}
+{"file":"vctk_p225/1.0/10.wav","source":"sentence","speaker":"vctk_p225","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":4.72,"fit":-0.08,"said":false}
+{"file":"vctk_p225/1.0/10~.wav","source":"sentence","speaker":"vctk_p225","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":1.17,"fit":-0.82,"said":true}
+{"file":"vctk_p226/1.0/10.wav","source":"sentence","speaker":"vctk_p226","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":3.75,"fit":-0.93,"said":false}
+{"file":"vctk_p226/1.0/10~.wav","source":"sentence","speaker":"vctk_p226","text":"My hat is on the chair. [hat]","sound":"æ","other":"ʌ","at":3,"length":13,"margin":1.47,"fit":-0.42,"said":true}
+{"file":"aru_03/1.0/11.wav","source":"sentence","speaker":"aru_03","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":5.01,"fit":-0.08,"said":false}
+{"file":"aru_03/1.0/11~.wav","source":"sentence","speaker":"aru_03","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-4.98,"fit":-0.05,"said":true}
+{"file":"aru_06/1.0/11.wav","source":"sentence","speaker":"aru_06","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":5.48,"fit":-0.08,"said":false}
+{"file":"aru_06/1.0/11~.wav","source":"sentence","speaker":"aru_06","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-3.85,"fit":-0.05,"said":true}
+{"file":"bf_emma/1.0/11.wav","source":"sentence","speaker":"bf_emma","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":5.31,"fit":-0.1,"said":false}
+{"file":"bf_emma/1.0/11~.wav","source":"sentence","speaker":"bf_emma","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-2.71,"fit":-0.09,"said":true}
+{"file":"bm_george/1.0/11.wav","source":"sentence","speaker":"bm_george","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":4.93,"fit":-0.07,"said":false}
+{"file":"bm_george/1.0/11~.wav","source":"sentence","speaker":"bm_george","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-0.45,"fit":-0.03,"said":true}
+{"file":"cori_0/1.0/11.wav","source":"sentence","speaker":"cori_0","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-5.21,"fit":0,"said":false}
+{"file":"cori_0/1.0/11~.wav","source":"sentence","speaker":"cori_0","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-3.78,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/11.wav","source":"sentence","speaker":"southern_english_female_0","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":6.81,"fit":-0.1,"said":false}
+{"file":"southern_english_female_0/1.0/11~.wav","source":"sentence","speaker":"southern_english_female_0","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-1.21,"fit":-0.36,"said":true}
+{"file":"vctk_p225/1.0/11.wav","source":"sentence","speaker":"vctk_p225","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":4.45,"fit":-0.1,"said":false}
+{"file":"vctk_p225/1.0/11~.wav","source":"sentence","speaker":"vctk_p225","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-4.08,"fit":-0.26,"said":true}
+{"file":"vctk_p226/1.0/11.wav","source":"sentence","speaker":"vctk_p226","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":5.26,"fit":-0.04,"said":false}
+{"file":"vctk_p226/1.0/11~.wav","source":"sentence","speaker":"vctk_p226","text":"The black dog is friendly. [black]","sound":"æ","other":"ʌ","at":4,"length":18,"margin":-2.2,"fit":0.05,"said":true}
+{"file":"aru_03/1.0/12.wav","source":"sentence","speaker":"aru_03","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":5.01,"fit":0,"said":false}
+{"file":"aru_03/1.0/12~.wav","source":"sentence","speaker":"aru_03","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":3.02,"fit":0,"said":true}
+{"file":"aru_06/1.0/12.wav","source":"sentence","speaker":"aru_06","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":4.69,"fit":0.05,"said":false}
+{"file":"aru_06/1.0/12~.wav","source":"sentence","speaker":"aru_06","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":1.86,"fit":0,"said":true}
+{"file":"bf_emma/1.0/12.wav","source":"sentence","speaker":"bf_emma","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":5.14,"fit":0,"said":false}
+{"file":"bf_emma/1.0/12~.wav","source":"sentence","speaker":"bf_emma","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":1.13,"fit":0,"said":true}
+{"file":"bm_george/1.0/12.wav","source":"sentence","speaker":"bm_george","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":5.15,"fit":0,"said":false}
+{"file":"bm_george/1.0/12~.wav","source":"sentence","speaker":"bm_george","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":0.7,"fit":0,"said":true}
+{"file":"cori_0/1.0/12.wav","source":"sentence","speaker":"cori_0","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":4.65,"fit":0,"said":false}
+{"file":"cori_0/1.0/12~.wav","source":"sentence","speaker":"cori_0","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":4.79,"fit":-0.97,"said":true}
+{"file":"southern_english_female_0/1.0/12.wav","source":"sentence","speaker":"southern_english_female_0","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":4.19,"fit":-1.28,"said":false}
+{"file":"southern_english_female_0/1.0/12~.wav","source":"sentence","speaker":"southern_english_female_0","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":0.85,"fit":-2.94,"said":true}
+{"file":"vctk_p225/1.0/12.wav","source":"sentence","speaker":"vctk_p225","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":5.32,"fit":-0.25,"said":false}
+{"file":"vctk_p225/1.0/12~.wav","source":"sentence","speaker":"vctk_p225","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":-2.24,"fit":0,"said":true}
+{"file":"vctk_p226/1.0/12.wav","source":"sentence","speaker":"vctk_p226","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":4.77,"fit":0,"said":false}
+{"file":"vctk_p226/1.0/12~.wav","source":"sentence","speaker":"vctk_p226","text":"We had lunch at one. [lunch]","sound":"ʌ","other":"æ","at":6,"length":14,"margin":-0.25,"fit":0,"said":true}
+{"file":"aru_03/1.0/13.wav","source":"sentence","speaker":"aru_03","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.28,"fit":-0.74,"said":false}
+{"file":"aru_03/1.0/13~.wav","source":"sentence","speaker":"aru_03","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-3.38,"fit":-0.71,"said":true}
+{"file":"aru_06/1.0/13.wav","source":"sentence","speaker":"aru_06","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.17,"fit":-0.7,"said":false}
+{"file":"aru_06/1.0/13~.wav","source":"sentence","speaker":"aru_06","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-3.49,"fit":-0.69,"said":true}
+{"file":"bf_emma/1.0/13.wav","source":"sentence","speaker":"bf_emma","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.56,"fit":-0.03,"said":false}
+{"file":"bf_emma/1.0/13~.wav","source":"sentence","speaker":"bf_emma","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-0.45,"fit":-0.05,"said":true}
+{"file":"bm_george/1.0/13.wav","source":"sentence","speaker":"bm_george","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.46,"fit":0,"said":false}
+{"file":"bm_george/1.0/13~.wav","source":"sentence","speaker":"bm_george","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-1.09,"fit":0,"said":true}
+{"file":"cori_0/1.0/13.wav","source":"sentence","speaker":"cori_0","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.39,"fit":-0.01,"said":false}
+{"file":"cori_0/1.0/13~.wav","source":"sentence","speaker":"cori_0","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-4.09,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/13.wav","source":"sentence","speaker":"southern_english_female_0","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.19,"fit":-0.06,"said":false}
+{"file":"southern_english_female_0/1.0/13~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-3.8,"fit":0,"said":true}
+{"file":"vctk_p225/1.0/13.wav","source":"sentence","speaker":"vctk_p225","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":2.31,"fit":-0.79,"said":false}
+{"file":"vctk_p225/1.0/13~.wav","source":"sentence","speaker":"vctk_p225","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-3.78,"fit":-0.64,"said":true}
+{"file":"vctk_p226/1.0/13.wav","source":"sentence","speaker":"vctk_p226","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":1.8,"fit":-0.8,"said":false}
+{"file":"vctk_p226/1.0/13~.wav","source":"sentence","speaker":"vctk_p226","text":"I walk to work every day. [work]","sound":"ɜː","other":"ɔː","at":7,"length":15,"margin":-2.95,"fit":-0.72,"said":true}
+{"file":"aru_03/1.0/14.wav","source":"sentence","speaker":"aru_03","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":3.65,"fit":0,"said":false}
+{"file":"aru_03/1.0/14~.wav","source":"sentence","speaker":"aru_03","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-1.05,"fit":-0.11,"said":true}
+{"file":"aru_06/1.0/14.wav","source":"sentence","speaker":"aru_06","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":2.8,"fit":-0.07,"said":false}
+{"file":"aru_06/1.0/14~.wav","source":"sentence","speaker":"aru_06","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-1.81,"fit":-0.14,"said":true}
+{"file":"bf_emma/1.0/14.wav","source":"sentence","speaker":"bf_emma","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":3.35,"fit":0,"said":false}
+{"file":"bf_emma/1.0/14~.wav","source":"sentence","speaker":"bf_emma","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-0.47,"fit":0,"said":true}
+{"file":"bm_george/1.0/14.wav","source":"sentence","speaker":"bm_george","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":3.17,"fit":0,"said":false}
+{"file":"bm_george/1.0/14~.wav","source":"sentence","speaker":"bm_george","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-0.12,"fit":0,"said":true}
+{"file":"cori_0/1.0/14.wav","source":"sentence","speaker":"cori_0","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":3.49,"fit":0,"said":false}
+{"file":"cori_0/1.0/14~.wav","source":"sentence","speaker":"cori_0","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-0.49,"fit":-0.96,"said":true}
+{"file":"southern_english_female_0/1.0/14.wav","source":"sentence","speaker":"southern_english_female_0","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":3.7,"fit":-0.05,"said":false}
+{"file":"southern_english_female_0/1.0/14~.wav","source":"sentence","speaker":"southern_english_female_0","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":0.41,"fit":-0.01,"said":true}
+{"file":"vctk_p225/1.0/14.wav","source":"sentence","speaker":"vctk_p225","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":2.63,"fit":-0.03,"said":false}
+{"file":"vctk_p225/1.0/14~.wav","source":"sentence","speaker":"vctk_p225","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-1.43,"fit":-0.21,"said":true}
+{"file":"vctk_p226/1.0/14.wav","source":"sentence","speaker":"vctk_p226","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":2.68,"fit":-0.03,"said":false}
+{"file":"vctk_p226/1.0/14~.wav","source":"sentence","speaker":"vctk_p226","text":"That was my first job. [first]","sound":"ɜː","other":"ɔː","at":9,"length":15,"margin":-0.31,"fit":-0.14,"said":true}
+{"file":"aru_03/1.0/15.wav","source":"sentence","speaker":"aru_03","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.17,"fit":-0.16,"said":false}
+{"file":"aru_03/1.0/15~.wav","source":"sentence","speaker":"aru_03","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-1.16,"fit":-0.44,"said":true}
+{"file":"aru_06/1.0/15.wav","source":"sentence","speaker":"aru_06","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.01,"fit":-0.24,"said":false}
+{"file":"aru_06/1.0/15~.wav","source":"sentence","speaker":"aru_06","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-1.49,"fit":-0.6,"said":true}
+{"file":"bf_emma/1.0/15.wav","source":"sentence","speaker":"bf_emma","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.12,"fit":0,"said":false}
+{"file":"bf_emma/1.0/15~.wav","source":"sentence","speaker":"bf_emma","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-0.86,"fit":0,"said":true}
+{"file":"bm_george/1.0/15.wav","source":"sentence","speaker":"bm_george","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.01,"fit":0,"said":false}
+{"file":"bm_george/1.0/15~.wav","source":"sentence","speaker":"bm_george","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-0.54,"fit":0,"said":true}
+{"file":"cori_0/1.0/15.wav","source":"sentence","speaker":"cori_0","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.24,"fit":0,"said":false}
+{"file":"cori_0/1.0/15~.wav","source":"sentence","speaker":"cori_0","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-0.57,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/15.wav","source":"sentence","speaker":"southern_english_female_0","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.55,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/15~.wav","source":"sentence","speaker":"southern_english_female_0","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":0.09,"fit":-0.21,"said":true}
+{"file":"vctk_p225/1.0/15.wav","source":"sentence","speaker":"vctk_p225","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.18,"fit":0,"said":false}
+{"file":"vctk_p225/1.0/15~.wav","source":"sentence","speaker":"vctk_p225","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-1.24,"fit":0,"said":true}
+{"file":"vctk_p226/1.0/15.wav","source":"sentence","speaker":"vctk_p226","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":3.14,"fit":-0.15,"said":false}
+{"file":"vctk_p226/1.0/15~.wav","source":"sentence","speaker":"vctk_p226","text":"My shirt is still wet. [shirt]","sound":"ɜː","other":"ɔː","at":3,"length":14,"margin":-0.54,"fit":-0.13,"said":true}
+{"file":"aru_03/1.0/16.wav","source":"sentence","speaker":"aru_03","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.97,"fit":-0.26,"said":false}
+{"file":"aru_03/1.0/16~.wav","source":"sentence","speaker":"aru_03","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.96,"fit":-0.09,"said":true}
+{"file":"aru_06/1.0/16.wav","source":"sentence","speaker":"aru_06","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.85,"fit":-0.07,"said":false}
+{"file":"aru_06/1.0/16~.wav","source":"sentence","speaker":"aru_06","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.91,"fit":-0.09,"said":true}
+{"file":"bf_emma/1.0/16.wav","source":"sentence","speaker":"bf_emma","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.21,"fit":-0.01,"said":false}
+{"file":"bf_emma/1.0/16~.wav","source":"sentence","speaker":"bf_emma","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.9,"fit":-0.17,"said":true}
+{"file":"bm_george/1.0/16.wav","source":"sentence","speaker":"bm_george","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":4,"fit":0,"said":false}
+{"file":"bm_george/1.0/16~.wav","source":"sentence","speaker":"bm_george","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.2,"fit":-0.03,"said":true}
+{"file":"cori_0/1.0/16.wav","source":"sentence","speaker":"cori_0","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.48,"fit":-0.16,"said":false}
+{"file":"cori_0/1.0/16~.wav","source":"sentence","speaker":"cori_0","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-1.4,"fit":-0.16,"said":true}
+{"file":"southern_english_female_0/1.0/16.wav","source":"sentence","speaker":"southern_english_female_0","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.18,"fit":-0.51,"said":false}
+{"file":"southern_english_female_0/1.0/16~.wav","source":"sentence","speaker":"southern_english_female_0","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.08,"fit":-2.7,"said":true}
+{"file":"vctk_p225/1.0/16.wav","source":"sentence","speaker":"vctk_p225","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.9,"fit":-0.01,"said":false}
+{"file":"vctk_p225/1.0/16~.wav","source":"sentence","speaker":"vctk_p225","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.53,"fit":-0.08,"said":true}
+{"file":"vctk_p226/1.0/16.wav","source":"sentence","speaker":"vctk_p226","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.9,"fit":-0.01,"said":false}
+{"file":"vctk_p226/1.0/16~.wav","source":"sentence","speaker":"vctk_p226","text":"She has a warm coat. [coat]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.84,"fit":-0.08,"said":true}
+{"file":"aru_03/1.0/17.wav","source":"sentence","speaker":"aru_03","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.63,"fit":-1.73,"said":false}
+{"file":"aru_03/1.0/17~.wav","source":"sentence","speaker":"aru_03","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.68,"fit":-0.88,"said":true}
+{"file":"aru_06/1.0/17.wav","source":"sentence","speaker":"aru_06","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.63,"fit":-0.83,"said":false}
+{"file":"aru_06/1.0/17~.wav","source":"sentence","speaker":"aru_06","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.31,"fit":-0.79,"said":true}
+{"file":"bf_emma/1.0/17.wav","source":"sentence","speaker":"bf_emma","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":3.39,"fit":-0.63,"said":false}
+{"file":"bf_emma/1.0/17~.wav","source":"sentence","speaker":"bf_emma","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":-0.04,"fit":-0.64,"said":true}
+{"file":"bm_george/1.0/17.wav","source":"sentence","speaker":"bm_george","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":2.77,"fit":-0.69,"said":false}
+{"file":"bm_george/1.0/17~.wav","source":"sentence","speaker":"bm_george","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":2.35,"fit":-0.64,"said":true}
+{"file":"cori_0/1.0/17.wav","source":"sentence","speaker":"cori_0","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":0.65,"fit":-0.33,"said":false}
+{"file":"cori_0/1.0/17~.wav","source":"sentence","speaker":"cori_0","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":0.6,"fit":-0.24,"said":true}
+{"file":"southern_english_female_0/1.0/17.wav","source":"sentence","speaker":"southern_english_female_0","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":2.76,"fit":-0.22,"said":false}
+{"file":"southern_english_female_0/1.0/17~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":2.74,"fit":-0.18,"said":true}
+{"file":"vctk_p225/1.0/17.wav","source":"sentence","speaker":"vctk_p225","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.93,"fit":-0.87,"said":false}
+{"file":"vctk_p225/1.0/17~.wav","source":"sentence","speaker":"vctk_p225","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.35,"fit":-0.98,"said":true}
+{"file":"vctk_p226/1.0/17.wav","source":"sentence","speaker":"vctk_p226","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.97,"fit":-1.22,"said":false}
+{"file":"vctk_p226/1.0/17~.wav","source":"sentence","speaker":"vctk_p226","text":"I want to go home. [home]","sound":"əʊ","other":"ɔː","at":10,"length":12,"margin":1.39,"fit":-1.13,"said":true}
+{"file":"aru_03/1.0/18.wav","source":"sentence","speaker":"aru_03","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.22,"fit":-0.36,"said":false}
+{"file":"aru_03/1.0/18~.wav","source":"sentence","speaker":"aru_03","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":-6.9,"fit":-1.83,"said":true}
+{"file":"aru_06/1.0/18.wav","source":"sentence","speaker":"aru_06","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.5,"fit":-0.44,"said":false}
+{"file":"aru_06/1.0/18~.wav","source":"sentence","speaker":"aru_06","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":0.51,"fit":-0.45,"said":true}
+{"file":"bf_emma/1.0/18.wav","source":"sentence","speaker":"bf_emma","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.65,"fit":-0.16,"said":false}
+{"file":"bf_emma/1.0/18~.wav","source":"sentence","speaker":"bf_emma","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":3.16,"fit":0,"said":true}
+{"file":"bm_george/1.0/18.wav","source":"sentence","speaker":"bm_george","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":3.17,"fit":-0.82,"said":false}
+{"file":"bm_george/1.0/18~.wav","source":"sentence","speaker":"bm_george","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":-5.95,"fit":-0.56,"said":true}
+{"file":"cori_0/1.0/18.wav","source":"sentence","speaker":"cori_0","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.99,"fit":0,"said":false}
+{"file":"cori_0/1.0/18~.wav","source":"sentence","speaker":"cori_0","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":-3.78,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/18.wav","source":"sentence","speaker":"southern_english_female_0","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.98,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/18~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":-6.37,"fit":-0.27,"said":true}
+{"file":"vctk_p225/1.0/18.wav","source":"sentence","speaker":"vctk_p225","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":5.1,"fit":-0.39,"said":false}
+{"file":"vctk_p225/1.0/18~.wav","source":"sentence","speaker":"vctk_p225","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":1.66,"fit":-0.37,"said":true}
+{"file":"vctk_p226/1.0/18.wav","source":"sentence","speaker":"vctk_p226","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":4.4,"fit":-0.39,"said":false}
+{"file":"vctk_p226/1.0/18~.wav","source":"sentence","speaker":"vctk_p226","text":"I think it will rain. [think]","sound":"θ","other":"s","at":1,"length":13,"margin":-0.01,"fit":-0.31,"said":true}
+{"file":"aru_03/1.0/19.wav","source":"sentence","speaker":"aru_03","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":5.29,"fit":0,"said":false}
+{"file":"aru_03/1.0/19~.wav","source":"sentence","speaker":"aru_03","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-3.83,"fit":-0.03,"said":true}
+{"file":"aru_06/1.0/19.wav","source":"sentence","speaker":"aru_06","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":6.24,"fit":0,"said":false}
+{"file":"aru_06/1.0/19~.wav","source":"sentence","speaker":"aru_06","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-1.4,"fit":0,"said":true}
+{"file":"bf_emma/1.0/19.wav","source":"sentence","speaker":"bf_emma","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":4.3,"fit":0,"said":false}
+{"file":"bf_emma/1.0/19~.wav","source":"sentence","speaker":"bf_emma","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-3.78,"fit":0,"said":true}
+{"file":"bm_george/1.0/19.wav","source":"sentence","speaker":"bm_george","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":5.38,"fit":-0.01,"said":false}
+{"file":"bm_george/1.0/19~.wav","source":"sentence","speaker":"bm_george","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-0.96,"fit":0,"said":true}
+{"file":"cori_0/1.0/19.wav","source":"sentence","speaker":"cori_0","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":5.54,"fit":-0.03,"said":false}
+{"file":"cori_0/1.0/19~.wav","source":"sentence","speaker":"cori_0","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-7.47,"fit":-0.11,"said":true}
+{"file":"southern_english_female_0/1.0/19.wav","source":"sentence","speaker":"southern_english_female_0","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":5.48,"fit":-0.08,"said":false}
+{"file":"southern_english_female_0/1.0/19~.wav","source":"sentence","speaker":"southern_english_female_0","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":2.41,"fit":0,"said":true}
+{"file":"vctk_p225/1.0/19.wav","source":"sentence","speaker":"vctk_p225","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":6,"fit":0,"said":false}
+{"file":"vctk_p225/1.0/19~.wav","source":"sentence","speaker":"vctk_p225","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-3.65,"fit":0,"said":true}
+{"file":"vctk_p226/1.0/19.wav","source":"sentence","speaker":"vctk_p226","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":4.28,"fit":0,"said":false}
+{"file":"vctk_p226/1.0/19~.wav","source":"sentence","speaker":"vctk_p226","text":"We have three children. [three]","sound":"θ","other":"t","at":5,"length":15,"margin":-7.54,"fit":-0.12,"said":true}
+{"file":"aru_03/1.0/20.wav","source":"sentence","speaker":"aru_03","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":3.07,"fit":-0.99,"said":false}
+{"file":"aru_03/1.0/20~.wav","source":"sentence","speaker":"aru_03","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-4.21,"fit":-0.8,"said":true}
+{"file":"aru_06/1.0/20.wav","source":"sentence","speaker":"aru_06","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":5,"fit":-0.84,"said":false}
+{"file":"aru_06/1.0/20~.wav","source":"sentence","speaker":"aru_06","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-6.17,"fit":-0.67,"said":true}
+{"file":"bf_emma/1.0/20.wav","source":"sentence","speaker":"bf_emma","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":2.86,"fit":-0.84,"said":false}
+{"file":"bf_emma/1.0/20~.wav","source":"sentence","speaker":"bf_emma","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-2.12,"fit":-0.81,"said":true}
+{"file":"bm_george/1.0/20.wav","source":"sentence","speaker":"bm_george","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":2.93,"fit":-1.03,"said":false}
+{"file":"bm_george/1.0/20~.wav","source":"sentence","speaker":"bm_george","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-6.31,"fit":-1.15,"said":true}
+{"file":"cori_0/1.0/20.wav","source":"sentence","speaker":"cori_0","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":3.24,"fit":-0.7,"said":false}
+{"file":"cori_0/1.0/20~.wav","source":"sentence","speaker":"cori_0","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-3,"fit":-0.76,"said":true}
+{"file":"southern_english_female_0/1.0/20.wav","source":"sentence","speaker":"southern_english_female_0","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":4.45,"fit":-0.92,"said":false}
+{"file":"southern_english_female_0/1.0/20~.wav","source":"sentence","speaker":"southern_english_female_0","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-6.68,"fit":-3.78,"said":true}
+{"file":"vctk_p225/1.0/20.wav","source":"sentence","speaker":"vctk_p225","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":1.81,"fit":-0.77,"said":false}
+{"file":"vctk_p225/1.0/20~.wav","source":"sentence","speaker":"vctk_p225","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-1.63,"fit":-0.71,"said":true}
+{"file":"vctk_p226/1.0/20.wav","source":"sentence","speaker":"vctk_p226","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":3.24,"fit":-0.63,"said":false}
+{"file":"vctk_p226/1.0/20~.wav","source":"sentence","speaker":"vctk_p226","text":"Thank you for the tea. [Thank]","sound":"θ","other":"s","at":0,"length":11,"margin":-6.68,"fit":-1.02,"said":true}
+{"file":"aru_03/1.0/21.wav","source":"sentence","speaker":"aru_03","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":8.35,"fit":-1.52,"said":false}
+{"file":"aru_03/1.0/21~.wav","source":"sentence","speaker":"aru_03","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":-4.71,"fit":-0.83,"said":true}
+{"file":"aru_06/1.0/21.wav","source":"sentence","speaker":"aru_06","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":10.5,"fit":-0.27,"said":false}
+{"file":"aru_06/1.0/21~.wav","source":"sentence","speaker":"aru_06","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":-7.37,"fit":-4.46,"said":true}
+{"file":"bf_emma/1.0/21.wav","source":"sentence","speaker":"bf_emma","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":8.04,"fit":0,"said":false}
+{"file":"bf_emma/1.0/21~.wav","source":"sentence","speaker":"bf_emma","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":5.91,"fit":0,"said":true}
+{"file":"bm_george/1.0/21.wav","source":"sentence","speaker":"bm_george","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":7.82,"fit":0,"said":false}
+{"file":"bm_george/1.0/21~.wav","source":"sentence","speaker":"bm_george","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":4.63,"fit":-0.01,"said":true}
+{"file":"cori_0/1.0/21.wav","source":"sentence","speaker":"cori_0","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":8.38,"fit":-0.02,"said":false}
+{"file":"cori_0/1.0/21~.wav","source":"sentence","speaker":"cori_0","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":3.44,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/21.wav","source":"sentence","speaker":"southern_english_female_0","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":8.31,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/21~.wav","source":"sentence","speaker":"southern_english_female_0","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":4.46,"fit":-0.02,"said":true}
+{"file":"vctk_p225/1.0/21.wav","source":"sentence","speaker":"vctk_p225","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":8.31,"fit":-0.15,"said":false}
+{"file":"vctk_p225/1.0/21~.wav","source":"sentence","speaker":"vctk_p225","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":-5.82,"fit":-0.52,"said":true}
+{"file":"vctk_p226/1.0/21.wav","source":"sentence","speaker":"vctk_p226","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":7.91,"fit":-0.4,"said":false}
+{"file":"vctk_p226/1.0/21~.wav","source":"sentence","speaker":"vctk_p226","text":"My mother is a nurse. [mother]","sound":"ð","other":"z","at":4,"length":13,"margin":-5.45,"fit":-0.52,"said":true}
+{"file":"aru_03/1.0/22.wav","source":"sentence","speaker":"aru_03","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":7.39,"fit":0,"said":false}
+{"file":"aru_03/1.0/22~.wav","source":"sentence","speaker":"aru_03","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-10.33,"fit":-0.27,"said":true}
+{"file":"aru_06/1.0/22.wav","source":"sentence","speaker":"aru_06","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":5.61,"fit":-0.48,"said":false}
+{"file":"aru_06/1.0/22~.wav","source":"sentence","speaker":"aru_06","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-11.4,"fit":-0.72,"said":true}
+{"file":"bf_emma/1.0/22.wav","source":"sentence","speaker":"bf_emma","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":8.07,"fit":-0.44,"said":false}
+{"file":"bf_emma/1.0/22~.wav","source":"sentence","speaker":"bf_emma","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":0.16,"fit":-0.36,"said":true}
+{"file":"bm_george/1.0/22.wav","source":"sentence","speaker":"bm_george","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":7.45,"fit":-0.46,"said":false}
+{"file":"bm_george/1.0/22~.wav","source":"sentence","speaker":"bm_george","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":4.43,"fit":-0.46,"said":true}
+{"file":"cori_0/1.0/22.wav","source":"sentence","speaker":"cori_0","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":8.11,"fit":-0.41,"said":false}
+{"file":"cori_0/1.0/22~.wav","source":"sentence","speaker":"cori_0","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-6.24,"fit":-0.54,"said":true}
+{"file":"southern_english_female_0/1.0/22.wav","source":"sentence","speaker":"southern_english_female_0","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":5.26,"fit":-0.46,"said":false}
+{"file":"southern_english_female_0/1.0/22~.wav","source":"sentence","speaker":"southern_english_female_0","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-3.28,"fit":-0.37,"said":true}
+{"file":"vctk_p225/1.0/22.wav","source":"sentence","speaker":"vctk_p225","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-2.41,"fit":-0.79,"said":false}
+{"file":"vctk_p225/1.0/22~.wav","source":"sentence","speaker":"vctk_p225","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":-4.13,"fit":-0.14,"said":true}
+{"file":"vctk_p226/1.0/22.wav","source":"sentence","speaker":"vctk_p226","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":7.1,"fit":-0.27,"said":false}
+{"file":"vctk_p226/1.0/22~.wav","source":"sentence","speaker":"vctk_p226","text":"They are at the station. [They]","sound":"ð","other":"z","at":0,"length":13,"margin":3.75,"fit":-0.17,"said":true}
+{"file":"aru_03/1.0/23.wav","source":"sentence","speaker":"aru_03","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":7.25,"fit":-0.74,"said":false}
+{"file":"aru_03/1.0/23~.wav","source":"sentence","speaker":"aru_03","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-5.33,"fit":-1.02,"said":true}
+{"file":"aru_06/1.0/23.wav","source":"sentence","speaker":"aru_06","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":6.76,"fit":-1.17,"said":false}
+{"file":"aru_06/1.0/23~.wav","source":"sentence","speaker":"aru_06","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-4.28,"fit":-0.78,"said":true}
+{"file":"bf_emma/1.0/23.wav","source":"sentence","speaker":"bf_emma","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":6.98,"fit":-0.11,"said":false}
+{"file":"bf_emma/1.0/23~.wav","source":"sentence","speaker":"bf_emma","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-5.8,"fit":-0.14,"said":true}
+{"file":"bm_george/1.0/23.wav","source":"sentence","speaker":"bm_george","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":7.88,"fit":-0.22,"said":false}
+{"file":"bm_george/1.0/23~.wav","source":"sentence","speaker":"bm_george","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-5.02,"fit":-0.24,"said":true}
+{"file":"cori_0/1.0/23.wav","source":"sentence","speaker":"cori_0","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":7.89,"fit":-0.1,"said":false}
+{"file":"cori_0/1.0/23~.wav","source":"sentence","speaker":"cori_0","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-6.93,"fit":-0.29,"said":true}
+{"file":"southern_english_female_0/1.0/23.wav","source":"sentence","speaker":"southern_english_female_0","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":5.36,"fit":-0.04,"said":false}
+{"file":"southern_english_female_0/1.0/23~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":1.29,"fit":-0.09,"said":true}
+{"file":"vctk_p225/1.0/23.wav","source":"sentence","speaker":"vctk_p225","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":4.73,"fit":-0.71,"said":false}
+{"file":"vctk_p225/1.0/23~.wav","source":"sentence","speaker":"vctk_p225","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-4.47,"fit":-0.95,"said":true}
+{"file":"vctk_p226/1.0/23.wav","source":"sentence","speaker":"vctk_p226","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":6.26,"fit":-0.49,"said":false}
+{"file":"vctk_p226/1.0/23~.wav","source":"sentence","speaker":"vctk_p226","text":"I can hear some music. [hear]","sound":"h","other":"","at":4,"length":15,"margin":-5.18,"fit":-0.76,"said":true}
+{"file":"aru_03/1.0/24.wav","source":"sentence","speaker":"aru_03","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":4.96,"fit":-1.01,"said":false}
+{"file":"aru_03/1.0/24~.wav","source":"sentence","speaker":"aru_03","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-6.48,"fit":-0.7,"said":true}
+{"file":"aru_06/1.0/24.wav","source":"sentence","speaker":"aru_06","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":4.13,"fit":-0.43,"said":false}
+{"file":"aru_06/1.0/24~.wav","source":"sentence","speaker":"aru_06","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-7.25,"fit":-0.7,"said":true}
+{"file":"bf_emma/1.0/24.wav","source":"sentence","speaker":"bf_emma","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":6.34,"fit":0,"said":false}
+{"file":"bf_emma/1.0/24~.wav","source":"sentence","speaker":"bf_emma","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":0.52,"fit":0,"said":true}
+{"file":"bm_george/1.0/24.wav","source":"sentence","speaker":"bm_george","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":4.79,"fit":0,"said":false}
+{"file":"bm_george/1.0/24~.wav","source":"sentence","speaker":"bm_george","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":0.19,"fit":0.02,"said":true}
+{"file":"cori_0/1.0/24.wav","source":"sentence","speaker":"cori_0","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":7.06,"fit":0,"said":false}
+{"file":"cori_0/1.0/24~.wav","source":"sentence","speaker":"cori_0","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-5.67,"fit":-1.06,"said":true}
+{"file":"southern_english_female_0/1.0/24.wav","source":"sentence","speaker":"southern_english_female_0","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":6.5,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/24~.wav","source":"sentence","speaker":"southern_english_female_0","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-4.86,"fit":-0.91,"said":true}
+{"file":"vctk_p225/1.0/24.wav","source":"sentence","speaker":"vctk_p225","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":6.34,"fit":-0.33,"said":false}
+{"file":"vctk_p225/1.0/24~.wav","source":"sentence","speaker":"vctk_p225","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-5.14,"fit":-0.97,"said":true}
+{"file":"vctk_p226/1.0/24.wav","source":"sentence","speaker":"vctk_p226","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":6.59,"fit":-0.68,"said":false}
+{"file":"vctk_p226/1.0/24~.wav","source":"sentence","speaker":"vctk_p226","text":"This is my new house. [house]","sound":"h","other":"","at":9,"length":12,"margin":-6.69,"fit":-0.94,"said":true}
+{"file":"aru_03/1.0/25.wav","source":"sentence","speaker":"aru_03","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":9.92,"fit":0,"said":false}
+{"file":"aru_03/1.0/25~.wav","source":"sentence","speaker":"aru_03","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-5.81,"fit":0,"said":true}
+{"file":"aru_06/1.0/25.wav","source":"sentence","speaker":"aru_06","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":9.1,"fit":0,"said":false}
+{"file":"aru_06/1.0/25~.wav","source":"sentence","speaker":"aru_06","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-5.78,"fit":-0.24,"said":true}
+{"file":"bf_emma/1.0/25.wav","source":"sentence","speaker":"bf_emma","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":9.71,"fit":0,"said":false}
+{"file":"bf_emma/1.0/25~.wav","source":"sentence","speaker":"bf_emma","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-6.2,"fit":0,"said":true}
+{"file":"bm_george/1.0/25.wav","source":"sentence","speaker":"bm_george","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":10.3,"fit":0,"said":false}
+{"file":"bm_george/1.0/25~.wav","source":"sentence","speaker":"bm_george","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-4.53,"fit":0,"said":true}
+{"file":"cori_0/1.0/25.wav","source":"sentence","speaker":"cori_0","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":8.68,"fit":0,"said":false}
+{"file":"cori_0/1.0/25~.wav","source":"sentence","speaker":"cori_0","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-7.08,"fit":-0.09,"said":true}
+{"file":"southern_english_female_0/1.0/25.wav","source":"sentence","speaker":"southern_english_female_0","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":10.4,"fit":-0.4,"said":false}
+{"file":"southern_english_female_0/1.0/25~.wav","source":"sentence","speaker":"southern_english_female_0","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-5.97,"fit":-0.13,"said":true}
+{"file":"vctk_p225/1.0/25.wav","source":"sentence","speaker":"vctk_p225","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":8.3,"fit":-0.05,"said":false}
+{"file":"vctk_p225/1.0/25~.wav","source":"sentence","speaker":"vctk_p225","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-6.24,"fit":-0.18,"said":true}
+{"file":"vctk_p226/1.0/25.wav","source":"sentence","speaker":"vctk_p226","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":6.82,"fit":-0.05,"said":false}
+{"file":"vctk_p226/1.0/25~.wav","source":"sentence","speaker":"vctk_p226","text":"We stayed in an old hotel. [old]","sound":"","other":"h","at":10,"length":18,"margin":-6.08,"fit":-0.14,"said":true}
+{"file":"aru_03/1.0/26.wav","source":"sentence","speaker":"aru_03","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":4.2,"fit":-1.14,"said":false}
+{"file":"aru_03/1.0/26~.wav","source":"sentence","speaker":"aru_03","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-4.49,"fit":-0.97,"said":true}
+{"file":"aru_06/1.0/26.wav","source":"sentence","speaker":"aru_06","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":5.72,"fit":-1.01,"said":false}
+{"file":"aru_06/1.0/26~.wav","source":"sentence","speaker":"aru_06","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-3.11,"fit":-1.09,"said":true}
+{"file":"bf_emma/1.0/26.wav","source":"sentence","speaker":"bf_emma","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":6.42,"fit":0,"said":false}
+{"file":"bf_emma/1.0/26~.wav","source":"sentence","speaker":"bf_emma","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-6.7,"fit":-0.06,"said":true}
+{"file":"bm_george/1.0/26.wav","source":"sentence","speaker":"bm_george","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":6.17,"fit":0,"said":false}
+{"file":"bm_george/1.0/26~.wav","source":"sentence","speaker":"bm_george","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-5.29,"fit":0,"said":true}
+{"file":"cori_0/1.0/26.wav","source":"sentence","speaker":"cori_0","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":5.75,"fit":0,"said":false}
+{"file":"cori_0/1.0/26~.wav","source":"sentence","speaker":"cori_0","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-5.87,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/26.wav","source":"sentence","speaker":"southern_english_female_0","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":1.37,"fit":-1.41,"said":false}
+{"file":"southern_english_female_0/1.0/26~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-6.25,"fit":-0.19,"said":true}
+{"file":"vctk_p225/1.0/26.wav","source":"sentence","speaker":"vctk_p225","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":5.16,"fit":-0.97,"said":false}
+{"file":"vctk_p225/1.0/26~.wav","source":"sentence","speaker":"vctk_p225","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-6.27,"fit":-1.08,"said":true}
+{"file":"vctk_p226/1.0/26.wav","source":"sentence","speaker":"vctk_p226","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":6.47,"fit":-1.04,"said":false}
+{"file":"vctk_p226/1.0/26~.wav","source":"sentence","speaker":"vctk_p226","text":"I worked in a shop. [worked]","sound":"t","other":"","at":4,"length":11,"margin":-3.94,"fit":-0.84,"said":true}
+{"file":"aru_03/1.0/27.wav","source":"sentence","speaker":"aru_03","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":6.02,"fit":0,"said":false}
+{"file":"aru_03/1.0/27~.wav","source":"sentence","speaker":"aru_03","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-7.95,"fit":0,"said":true}
+{"file":"aru_06/1.0/27.wav","source":"sentence","speaker":"aru_06","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":7.18,"fit":0,"said":false}
+{"file":"aru_06/1.0/27~.wav","source":"sentence","speaker":"aru_06","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-8.69,"fit":0,"said":true}
+{"file":"bf_emma/1.0/27.wav","source":"sentence","speaker":"bf_emma","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":7.57,"fit":-0.43,"said":false}
+{"file":"bf_emma/1.0/27~.wav","source":"sentence","speaker":"bf_emma","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-7.75,"fit":-0.51,"said":true}
+{"file":"bm_george/1.0/27.wav","source":"sentence","speaker":"bm_george","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":7.03,"fit":0,"said":false}
+{"file":"bm_george/1.0/27~.wav","source":"sentence","speaker":"bm_george","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-9.27,"fit":0,"said":true}
+{"file":"cori_0/1.0/27.wav","source":"sentence","speaker":"cori_0","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":7.14,"fit":0,"said":false}
+{"file":"cori_0/1.0/27~.wav","source":"sentence","speaker":"cori_0","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-8.72,"fit":0,"said":true}
+{"file":"southern_english_female_0/1.0/27.wav","source":"sentence","speaker":"southern_english_female_0","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":8.62,"fit":0,"said":false}
+{"file":"southern_english_female_0/1.0/27~.wav","source":"sentence","speaker":"southern_english_female_0","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-7.22,"fit":0,"said":true}
+{"file":"vctk_p225/1.0/27.wav","source":"sentence","speaker":"vctk_p225","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":6.2,"fit":-0.01,"said":false}
+{"file":"vctk_p225/1.0/27~.wav","source":"sentence","speaker":"vctk_p225","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-6.08,"fit":0,"said":true}
+{"file":"vctk_p226/1.0/27.wav","source":"sentence","speaker":"vctk_p226","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":6.21,"fit":-0.01,"said":false}
+{"file":"vctk_p226/1.0/27~.wav","source":"sentence","speaker":"vctk_p226","text":"They played in the garden. [played]","sound":"d","other":"","at":5,"length":15,"margin":-7.95,"fit":0,"said":true}
+{"file":"aru_03/1.0/28.wav","source":"sentence","speaker":"aru_03","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":13.05,"fit":0,"said":false}
+{"file":"aru_03/1.0/28~.wav","source":"sentence","speaker":"aru_03","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-2.27,"fit":-0.66,"said":true}
+{"file":"aru_06/1.0/28.wav","source":"sentence","speaker":"aru_06","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":12.55,"fit":0,"said":false}
+{"file":"aru_06/1.0/28~.wav","source":"sentence","speaker":"aru_06","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-4.47,"fit":0,"said":true}
+{"file":"bf_emma/1.0/28.wav","source":"sentence","speaker":"bf_emma","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":12.34,"fit":0,"said":false}
+{"file":"bf_emma/1.0/28~.wav","source":"sentence","speaker":"bf_emma","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-4.79,"fit":0,"said":true}
+{"file":"bm_george/1.0/28.wav","source":"sentence","speaker":"bm_george","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":12.14,"fit":0,"said":false}
+{"file":"bm_george/1.0/28~.wav","source":"sentence","speaker":"bm_george","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-1.28,"fit":0,"said":true}
+{"file":"cori_0/1.0/28.wav","source":"sentence","speaker":"cori_0","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":13.16,"fit":-0.99,"said":false}
+{"file":"cori_0/1.0/28~.wav","source":"sentence","speaker":"cori_0","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-4.09,"fit":-0.97,"said":true}
+{"file":"southern_english_female_0/1.0/28.wav","source":"sentence","speaker":"southern_english_female_0","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":10.18,"fit":-1.05,"said":false}
+{"file":"southern_english_female_0/1.0/28~.wav","source":"sentence","speaker":"southern_english_female_0","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-4.1,"fit":-0.98,"said":true}
+{"file":"vctk_p225/1.0/28.wav","source":"sentence","speaker":"vctk_p225","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":12.27,"fit":0,"said":false}
+{"file":"vctk_p225/1.0/28~.wav","source":"sentence","speaker":"vctk_p225","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-2.81,"fit":-1.03,"said":true}
+{"file":"vctk_p226/1.0/28.wav","source":"sentence","speaker":"vctk_p226","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":11.59,"fit":0,"said":false}
+{"file":"vctk_p226/1.0/28~.wav","source":"sentence","speaker":"vctk_p226","text":"She looked at the map. [looked]","sound":"t","other":"ɪ d","at":5,"length":13,"margin":-1.74,"fit":-1.73,"said":true}
+{"file":"aru_03/1.0/29.wav","source":"sentence","speaker":"aru_03","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":8.72,"fit":-0.77,"said":false}
+{"file":"aru_03/1.0/29~.wav","source":"sentence","speaker":"aru_03","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-6.99,"fit":-0.84,"said":true}
+{"file":"aru_06/1.0/29.wav","source":"sentence","speaker":"aru_06","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":7.43,"fit":-0.66,"said":false}
+{"file":"aru_06/1.0/29~.wav","source":"sentence","speaker":"aru_06","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-6.78,"fit":-0.77,"said":true}
+{"file":"bf_emma/1.0/29.wav","source":"sentence","speaker":"bf_emma","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":7.59,"fit":-0.06,"said":false}
+{"file":"bf_emma/1.0/29~.wav","source":"sentence","speaker":"bf_emma","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-9.08,"fit":-0.08,"said":true}
+{"file":"bm_george/1.0/29.wav","source":"sentence","speaker":"bm_george","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":6.36,"fit":-0.57,"said":false}
+{"file":"bm_george/1.0/29~.wav","source":"sentence","speaker":"bm_george","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-8.86,"fit":-0.02,"said":true}
+{"file":"cori_0/1.0/29.wav","source":"sentence","speaker":"cori_0","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":9.18,"fit":-0.05,"said":false}
+{"file":"cori_0/1.0/29~.wav","source":"sentence","speaker":"cori_0","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-10.96,"fit":-0.04,"said":true}
+{"file":"southern_english_female_0/1.0/29.wav","source":"sentence","speaker":"southern_english_female_0","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":4.7,"fit":-0.2,"said":false}
+{"file":"southern_english_female_0/1.0/29~.wav","source":"sentence","speaker":"southern_english_female_0","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-9.2,"fit":-1.11,"said":true}
+{"file":"vctk_p225/1.0/29.wav","source":"sentence","speaker":"vctk_p225","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":10.61,"fit":-0.56,"said":false}
+{"file":"vctk_p225/1.0/29~.wav","source":"sentence","speaker":"vctk_p225","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-10.29,"fit":-0.65,"said":true}
+{"file":"vctk_p226/1.0/29.wav","source":"sentence","speaker":"vctk_p226","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":5.77,"fit":-0.73,"said":false}
+{"file":"vctk_p226/1.0/29~.wav","source":"sentence","speaker":"vctk_p226","text":"I bought some books on Monday. [books]","sound":"s","other":"","at":10,"length":18,"margin":-8.55,"fit":-0.85,"said":true}

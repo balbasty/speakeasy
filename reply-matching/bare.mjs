@@ -1,0 +1,3 @@
+import {asksBack,asksAgain} from 'REPO/src/understand/text.ts';import {answers} from './back.mjs';import {readTurns,DEV} from './lib.mjs';
+for(const [n,f] of [['typed',x=>x],['no punctuation',x=>x.toLowerCase().replace(/[.?!,;:]+/g,'')],['full stops only',x=>x.replace(/\?/g,'.')]]){let ok=0,k=0;for(const a of answers('answers-dev.txt')){if(a.b==='r')continue;k++;if((asksBack(f(a.text))?'y':'n')===a.b)ok++;else console.log(n,a.b,f(a.text));}console.log(n,ok,k);}
+let c=0;for(const x of (await import('./lib.mjs')).exam.conversation.areas.flatMap(a=>a.questions)){if(asksBack(x.model.text)){c++;console.log('MODEL ANSWER',x.model.text.slice(-160));}if(asksAgain(x.model.text))console.log('again',x.id);}console.log('model answers flagged',c,'of 36 (none asks back?)');

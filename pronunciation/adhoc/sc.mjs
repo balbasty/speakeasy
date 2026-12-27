@@ -1,0 +1,4 @@
+import fs from 'node:fs'; const d=JSON.parse(fs.readFileSync('REPO/src/sounds/words.json')); const of=Object.fromEntries(d.sounds.map(s=>[s.id,s]));
+const r=fs.readFileSync('sent.jsonl','utf8').trim().split('\n').map(JSON.parse).filter(x=>x.margin!=null); const T={};
+for(const x of r){const s=d.sentences.find(q=>q.text===/^(.*) \[/.exec(x.text)[1]); const e=of[s.sound].phrase; const l=e?e.shift/e.slope:0; const o=T[s.check?'checked':'not']??={}; const k=(o[s.text]??=[0,0,0,0]); if(x.said){k[2]++; if(x.margin>l)k[3]++;} else {k[0]++; if(x.margin<l)k[1]++;}}
+for(const c in T){const v=Object.values(T[c]); const z=i=>v.reduce((a,b)=>a+b[i],0); console.log(c,Object.keys(T[c]).length,'right blamed',z(1)+'/'+z(0),'wrong missed',z(3)+'/'+z(2)); console.log(Object.entries(T[c]).map(([k,b])=>k+' '+b[1]+' '+b[3]).join('; '));}

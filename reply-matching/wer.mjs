@@ -1,0 +1,6 @@
+import {readFileSync} from 'fs';import {readTurns,HELD,DEV} from './lib.mjs';import {answers} from './back.mjs';
+const S={held:readTurns(HELD).map(x=>x.text),dev:readTurns(DEV).map(x=>x.text),ansheld:answers('answers-held-out.txt').map(x=>x.text),ansdev:answers('answers-dev.txt').map(x=>x.text)};
+const N={"twenty":"20"};const n=s=>s.toLowerCase().replace(/[’']/g,'').replace(/\b(um|uh|mm|hmm|er)\b/g,'').replace(/-/g,' ').match(/[a-z0-9]+/g)||[];
+const d=(a,b)=>{let p=b.map((_,i)=>i+1);p.unshift(0);for(let i=1;i<=a.length;i++){let q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q;}return p.at(-1);};
+for(const f of process.argv.slice(2)){const h=JSON.parse(readFileSync(f)),g={};let bad=0,tot=0,lostq=0,q=0;for(const k in h){const [s,i,v]=k.replace('.pcm','').split('-');if(!S[s])continue;const a=n(S[s][i]),b=n(h[k]),e=d(a,b);for(const c of ['all',v]){g[c]??=[0,0];g[c][0]+=e;g[c][1]+=a.length;}tot++;if(e)bad++;if(S[s][i].trim().endsWith('?')){q++;if(!h[k].trim().endsWith('?'))lostq++;}}
+console.log(f,Object.entries(g).map(([k,[e,t]])=>`${k} ${(100*e/t).toFixed(1)}%`).join(', '),`| turns with any wrong word ${bad}/${tot} | question mark lost ${lostq}/${q}`);}
