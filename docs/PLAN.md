@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-three: GESE Grade 5 (B1) and GESE Grade 7 (B2) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
+four: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -144,10 +144,19 @@ Checked on 27 December 2026 on LanguageCert's own pages and files and on GOV.UK.
   B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `abouts.tsx` says so with the date of the check.
 - Not found, so not claimed: whether a role play's situation is also on the screen, how many turns part 3 has, what each band of marks means, and how many marks 4A has by itself.
 
-## The state and the third exam
+## The exam: Trinity ISE II
+
+[ISE-2.md](ISE-2.md) has every fact with its source and the date of the check, and what was not found. In short, for the paper edition, which is the one for visas:
+
+- **Speaking & Listening**, 20 minutes with an examiner: topic (4), collaborative task (4), conversation on one subject (2), independent listening (8). The last two minutes are the examiner's own time.
+- **Reading & Writing**, 2 hours on paper: long reading and multi-text reading (15 questions each), reading into writing and extended writing (150 to 180 words each). The times for the tasks are advice: 20, 20, 40, 40.
+- Choices of ours: the recording is hidden at first, notes are offered only from the second hearing, the learner has one minute for the report, and says by a tap what the examiner cannot hear ("I asked a question").
+- The app shows how many reading questions were right, and no result: Trinity does not publish how it weights the marks. It never marks writing or speaking.
+
+## The state and later exams
 
 Version 5 stayed as it was. It already keeps, merges and rewrites exams and parts that it does not know, as long as their names have the usual form, and `languagecert-b1` and its five parts do.
-`test/state-5.test.ts` proves it with the state code of commit e8e1a0c (`test/fixture/state-5.ts`), the last version before this exam.
+`test/state-5.test.ts` proves it with the state code of commit e8e1a0c (`test/fixture/state-5.ts`), the last version before that exam. ISE II needed no change either: `score` and `words` were in version 5 already, unused until now.
 
 ## Practice, phase by phase
 
@@ -157,7 +166,8 @@ Version 5 stayed as it was. It already keeps, merges and rewrites exams and part
   they asked about, and the examiner gives the matching short reply. "Something else" gets a general reply.
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
-- **Parts that follow a script** (LanguageCert): one exercise for each part, with the official times. See below.
+- **Parts that follow a script** (LanguageCert, and the listening of ISE II): one exercise for each part, with the official times. See below.
+- **Reading and writing** (ISE II): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
@@ -340,7 +350,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json`, `gese-5.json` and `languagecert-b1.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `languagecert-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -363,7 +373,7 @@ of the form in any order, asks at most two more things about each, and moves on 
 about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
 the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
-Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are eight
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are thirteen
 kinds of parts, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
@@ -416,8 +426,14 @@ interface Exam {
   decide?: { tasks: { id; title; prompt: Line; options: { name; picture; line: Line }[]; model: { who; text }[] }[]; other: Line[]; agreed: Line; sooner: Line };   // picture: a name in src/app/ui/pictures.ts
   listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
   talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
+  report?: { first: Line; ask: Line; tell: Line; recordings: { id; title; subject; speaker; text: Line; gist: string; again: Line; points: { heading; items: { point; proof }[] }[]; model: string }[] };   // a recording heard twice. ask: what was it about; tell: now report; again: what to listen for; proof: exact words of the text
+  // On paper: no lines and no sounds. `paper` is their mock exam.
+  paper?: { minutes: number; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
+  reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] };   // one text with paragraphs, or four texts A to D; fifteen questions each: titles or which, truths, gaps. Each answer has `why` and `proof`
+  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] };     // prompt, words: [least, most], checklist, model; in sources also `set` (the id in texts) and `points`
 }
 ```
+A part can have a `name`, when the exam's own is not the plain one of the kind ("Collaborative task" for `interactive`). `types.ts` has the full types.
 
 The example questions are in a second file, `content/understand/gese-7.json`, because only the optional models need them.
 Grade 5 needs none, because it has no tasks.
@@ -453,9 +469,9 @@ The id of a word is the word itself.
 
 ## Order of work
 
-1. Base and exam practice for Grade 7, then Grade 5, then LanguageCert B1, and a choice between them (now). [EXAMS.md](EXAMS.md) has the next ones.
+1. Base and exam practice for Grade 7, then Grade 5, then LanguageCert B1 and ISE II, and a choice between them (now). [EXAMS.md](EXAMS.md) has the next ones.
 2. General practice: sounds and words, short sentences, useful phrases, review, and the exercises without speaking (now). "Say … again." has an optional check of what is said (now).
 3. Feedback on pronunciation, weighted by how often the model itself is wrong: the check of sounds (now). Next: its limits, measured with real learners.
 4. Full mock exam (now).
 5. Google Drive sync, as in *Life in the UK*: built. See [GOOGLE_SYNC.md](GOOGLE_SYNC.md).
-6. Other exams, levels and providers. Later: parts for reading, which the app can mark, and for writing, which it cannot.
+6. Other exams, levels and providers.

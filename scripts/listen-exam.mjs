@@ -22,6 +22,17 @@ const [processor, tokenizer, model] = [await AutoProcessor.from_pretrained(args.
 const FIGURES = { 1: 'one', 2: 'two', 3: 'three', 5: 'five', 10: 'ten', 12: 'twelve', 13: 'thirteen', 20: 'twenty', 40: 'forty', 50: 'fifty', 200: 'two hundred' };
 const plain = (text) => normalise(text.replace(/\b\d+\b/g, (n) => FIGURES[n] ?? n)).join(' ');
 
+/** A model hears half a minute at most. So a longer clip is cut in the middle of the longest pause in the second half of each stretch. In hundredths of a second. */
+function pieces(voiced, most = 2600) {
+  const cuts = [0];
+  while (voiced.length - cuts.at(-1) > most) {
+    const from = cuts.at(-1); let at = from + most, longest = 0, quiet = 0;
+    for (let i = from + most / 2; i < from + most; i++) { quiet = voiced[i] ? 0 : quiet + 1; if (quiet > longest) { longest = quiet; at = i - (quiet >> 1); } }
+    cuts.push(at);
+  }
+  return cuts.map((from, i) => [from, cuts[i + 1] ?? voiced.length]);
+}
+
 let odd = 0;
 for (const c of clips) {
   const raw = execFileSync('ffmpeg', ['-v', 'error', '-i', c.file, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], { maxBuffer: 1e8 }), audio = new Float32Array(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
@@ -30,7 +41,9 @@ for (const c of clips) {
   const top = Math.max(...level), voiced = level.map((l) => l > top * 0.03), first = voiced.indexOf(true), last = voiced.lastIndexOf(true);
   let quiet = 0, longest = 0;
   for (let i = first; i <= last; i++) { quiet = voiced[i] ? 0 : quiet + 1; longest = Math.max(longest, quiet); }
-  const secs = audio.length / 16000, heard = tokenizer.batch_decode(await model.generate({ ...await processor(audio), max_new_tokens: Math.ceil(secs * 6.5) + 12 }), { skip_special_tokens: true })[0].trim();
+  const secs = audio.length / 16000, parts = [];
+  for (const [from, to] of pieces(voiced)) { const cut = audio.slice(from * step, to * step); parts.push(tokenizer.batch_decode(await model.generate({ ...await processor(cut), max_new_tokens: Math.ceil((to - from) / 100 * 6.5) + 12 }), { skip_special_tokens: true })[0].trim()); }
+  const heard = parts.join(' ');
   const same = plain(heard) === plain(manifest.spoken[c.id] ?? c.text);
   if (!same) odd++;
   appendFileSync(args.out, JSON.stringify({ id: c.id, print: c.print, text: c.text, heard, same, secs: +secs.toFixed(2), wordsPerSecond: +(c.text.split(' ').length / secs).toFixed(2), before: first / 100, after: +((level.length - 1 - last) / 100).toFixed(2), pause: longest / 100 }) + '\n');

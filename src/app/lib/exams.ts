@@ -14,6 +14,7 @@ export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-langu
 export const EXAMS: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1 (Speaking & Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
+  { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
@@ -34,6 +35,6 @@ export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.report?.recordings ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }

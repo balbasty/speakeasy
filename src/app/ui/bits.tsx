@@ -16,6 +16,8 @@ const ICONS = {
 export type IconName = keyof typeof ICONS;
 export const Icon = ({ name, size = 24 }: { name: IconName; size?: number }) => <svg class="icon" width={size} height={size} viewBox="0 0 24 24" aria-hidden="true"><path d={ICONS[name]} /></svg>;
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+/** With a capital, to begin a sentence. */
+export const upper = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 export const date = (t: number) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** Page heading. Takes focus when the page opens, so keyboard and screen-reader users start in the right place. */

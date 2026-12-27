@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import type { Move, Script } from '../lib/script.ts';
-import type { Exam, Line, Phase } from '../lib/types.ts';
+import type { Exam, Heard, Line, Phase } from '../lib/types.ts';
 import { Icon } from '../ui/bits.tsx';
 import { Picture } from '../ui/Picture.tsx';
 
@@ -11,6 +11,7 @@ export function turnOf(s: Script, move: Move | undefined): string {
   if (s.phase === 'roleplay') return s.plays!.some(p => p.starts === 'you' && p.scene.id === last(move)?.id) ? 'Your turn: you start' : 'Your turn: answer';
   if (s.phase === 'decide') return 'Your turn: say what you think';
   if (s.phase === 'talk' && move?.most) return 'Your turn: give your talk';
+  if (s.phase === 'report') return move?.most ? 'Your turn: report what you heard' : 'Your turn: say what it was about';
   return 'Your turn: answer';
 }
 export const waitOf = (s: Script) => (s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : { says: 'Make your notes', left: 'left for notes' });
@@ -22,14 +23,17 @@ const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell
 /** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. */
 export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
   if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
-  if (!s.hearing && !s.surprise) return null;
+  if (s.recording && !said.includes(s.recording.again.id)) return null; // the first time is only for listening
+  if (!s.hearing && !s.surprise && !s.recording) return null;
   const now = last(move)?.id;
   return <>{s.hearing && <section class="card notes form"><h2>The questions</h2><ol>{s.hearing.questions.map((q, i) => <li key={i} aria-current={q.ask.id === now ? 'true' : undefined}><b>{i + 1}</b><span>{q.ask.text}</span></li>)}</ol></section>}
     <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label></>;
 }
 
 /** The three answers, to compare with before the checklist. */
-export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : null);
+export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : s.recording ? <Points r={s.recording} /> : null);
+/** What there was to hear. Nobody can say in one minute all of it, so this is not a list of right answers. */
+const Points = ({ r }: { r: Heard }) => <><h3>What it was about</h3><p>{r.gist}</p>{r.points.map(g => <div key={g.heading}><h3>{g.heading}</h3><ul class="bullets">{g.items.map(i => <li key={i.point}>{i.point}</li>)}</ul></div>)}<p class="soft">Compare your report with these points. A good report has most of them, in your own words. It does not need all.</p></>;
 const Said = ({ who, children }: { who: 'you' | 'examiner'; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{who === 'you' ? 'You' : 'Examiner'}:</b> {children}</p>;
 /** What good answers can look like, for what was reached. */
 export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
@@ -37,11 +41,12 @@ export function ScriptModel({ s, said }: { s: Script; said: readonly string[] })
   if (s.plays) return <>{s.plays.filter(p => said.includes(p.scene.id)).map(p => <div key={p.id} class="model"><h3>{p.title}</h3><p class="soft">You talk to {p.with}. {p.task}</p><Said who="examiner">{p.scene.text}</Said><Said who="you">{p.model[0]}</Said><Said who="examiner">{p.reply.text}</Said><Said who="you">{p.model[1]}</Said></div>)}</>;
   if (s.plan) return <div class="model"><h3>{s.plan.title}</h3><Said who="examiner">{s.plan.prompt.text}</Said>{s.plan.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
   if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;
+  if (s.recording) return <div class="model"><h3>{s.recording.title}</h3><p class="sayline examiner"><b>Examiner:</b> {s.recording.again.text}</p><p class="sayline you"><b>You:</b> {s.recording.model}</p><details><summary>Where the recording says it</summary><dl class="phrases">{s.recording.points.flatMap(g => g.items).map(i => <div key={i.point}><dt>{i.point}</dt><dd>“{i.proof}”</dd></div>)}</dl></details></div>;
   if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3><h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
   return null;
 }
 
-type Kind = 'personal' | 'roleplay' | 'decide' | 'listening' | 'talk';
+type Kind = 'personal' | 'roleplay' | 'decide' | 'listening' | 'talk' | 'report';
 export const isKind = (p: Phase): p is Kind => Object.hasOwn(KINDS, p);
 /** For the page before an exercise: how it works, and what there is to choose from. */
 export const KINDS: Record<Kind, { steps: string[]; any: string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
@@ -64,6 +69,10 @@ export const KINDS: Record<Kind, { steps: string[]; any: string; choose: string;
   talk: {
     steps: ['The examiner gives you a subject. In the exam, it belongs to the text that you have just heard.', 'You have 30 seconds for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', 'Answer one or more questions about it.'],
     any: 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+  },
+  report: {
+    steps: ['You hear a recording of almost three minutes. The first time, only listen. Then say in one or two sentences what it was about.', 'The examiner tells you what to listen for, and you hear it again. Now make notes: on paper, or on the screen.', 'Report what you heard, for up to one minute. Use your own words.'],
+    any: 'Surprise me', choose: 'Choose a recording', of: e => (e.report?.recordings ?? []).map(r => ({ id: r.id, title: r.title, more: `${r.speaker[0]!.toUpperCase()}${r.speaker.slice(1)}.`, uses: [r.id] })),
   },
 };
 /** How to say the letters in Britain. The ones that learners mix up most come first. */

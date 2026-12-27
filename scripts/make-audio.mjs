@@ -1,6 +1,6 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
-//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
+//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
 import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -30,7 +30,7 @@ const { loudness, bitrate = 48 } = manifest;
 const content = JSON.parse(readFileSync(join(root, 'content', `${args.exam}.json`), 'utf8'));
 // Each line: id, what to say (`input`, or `phonemes`), voice and speed.
 const lines = args.exam === 'general' ? spokenClips(content, manifest)
-  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.speed }));
+  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voices?.[l.id] ?? manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.speed }));
 
 const hashOf = (line) =>
   createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate]), ...(line.stretch ? [line.stretch] : [])])).digest('hex').slice(0, 16);
@@ -78,28 +78,35 @@ function trim(samples, rate) {
   return samples.slice(start, end);
 }
 
-/** A text is made in pieces of a few sentences, with a short rest between them. */
-const LONG = 330, REST = 0.35; // letters; seconds
+/** A text is made in pieces of a few sentences, with a short rest between them, and a longer one before a new paragraph. */
+const LONG = 330, REST = 0.35, PARAGRAPH = 0.7; // letters; seconds
 function pieces(text) {
   const out = [];
-  for (const s of text.split(/(?<=[.!?]) /)) { if (out.length && out.at(-1).length + s.length < LONG - 60) out[out.length - 1] += ` ${s}`; else out.push(s); }
+  for (const paragraph of text.split('\n\n')) {
+    let rest = PARAGRAPH;
+    for (const s of paragraph.split(/(?<=[.!?]"?) /)) {
+      if (rest !== PARAGRAPH && out.at(-1).input.length + s.length < LONG - 60) out.at(-1).input += ` ${s}`; else out.push({ input: s, rest });
+      rest = REST;
+    }
+  }
   return out;
 }
-function joined(parts, rate) {
-  const rest = Math.round(rate * REST), all = new Float32Array(parts.reduce((n, p) => n + p.length + rest, -rest));
+/** `rests`: the seconds before each part, apart from the first. */
+function joined(parts, rests, rate) {
+  const gaps = rests.map((s, i) => (i ? Math.round(rate * s) : 0)), all = new Float32Array(parts.reduce((n, p, i) => n + gaps[i] + p.length, 0));
   let at = 0;
-  for (const p of parts) { all.set(p, at); at += p.length + rest; }
+  parts.forEach((p, i) => { all.set(p, at + gaps[i]); at += gaps[i] + p.length; });
   return all;
 }
 
 const began = Date.now();
 async function make(line) {
   const { voice, speed } = line;
-  const parts = line.phonemes || line.input.length < LONG ? [line.input] : pieces(line.input);
+  const parts = line.phonemes || line.input.length < LONG ? [line] : pieces(line.input);
   if (parts.length > 1) { // a long text: the voice cannot take it in one go, and would leave out the end without a word
     const said = [];
-    for (const input of parts) said.push(await tts.generate(input, { voice, speed }));
-    return write(line, joined(said.map((a) => trim(a.audio, a.sampling_rate)), said[0].sampling_rate), said[0].sampling_rate);
+    for (const { input } of parts) said.push(await tts.generate(input, { voice, speed }));
+    return write(line, joined(said.map((a) => trim(a.audio, a.sampling_rate)), parts.map((p) => p.rest), said[0].sampling_rate), said[0].sampling_rate);
   }
   const audio = line.phonemes ? await tts.generate_from_ids(tts.tokenizer(line.phonemes, { truncation: true }).input_ids, { voice, speed })
     : await tts.generate(line.input, { voice, speed });
