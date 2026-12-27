@@ -2,11 +2,14 @@ import { linesOf, type Exam, type ExamId } from '../src/app/lib/types.ts';
 import { RULES } from './check-exam.ts';
 
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
-interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number] }
+interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; scripted?: Scripted }
+/** For the parts that follow a script. `subjects` and `questions` of the personal part; `plays` of each kind. Lengths of the longer texts are in words. */
+interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number }
 export const PLANS: Record<ExamId, Plan> = {
   //                                                                            longest sentence: examiner, model answer
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
+  'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 300 } },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
 const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?)\b/i;
@@ -28,6 +31,8 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const asks = (p: string, text: string) => { if (!text.endsWith('?')) bad(p, 'is not a question'); };
   const { topic, conversation } = exam, functions = RULES[exam.id]!.functions, tasks = exam.interactive?.tasks ?? [], lines = linesOf(exam);
 
+  const most = (id: string) => (exam.listening?.texts.some(t => t.text.id === id) ? 25 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
+
   // The examiner
   const said = new Map<string, string>();
   for (const l of lines) {
@@ -35,17 +40,17 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
     if (same) bad(l.id, `says the same as ${same}`);
     said.set(l.text.toLowerCase(), l.id);
     short(l.id, l.text, plan.say);
-    if (sentences(l.text).length > 4) bad(l.id, 'has more than four sentences');
+    if (sentences(l.text).length > most(l.id)) bad(l.id, 'has too many sentences');
     if (!/[.!?]$/.test(l.text)) bad(l.id, 'has no full stop or question mark at the end');
   }
 
   // Amounts
-  amount('topic.ideas', topic.ideas.length, plan.ideas); amount('topic.interruptions', topic.interruptions.length, plan.interruptions); amount('topic.model.notes', topic.model.notes.length, 2, 8);
+  if (topic) { amount('topic.ideas', topic.ideas.length, plan.ideas); amount('topic.interruptions', topic.interruptions.length, plan.interruptions); amount('topic.model.notes', topic.model.notes.length, 2, 8); }
   amount('interactive.tasks', tasks.length, plan.tasks);
-  for (const [name, part] of Object.entries({ topic, conversation, ...(exam.interactive ? { interactive: exam.interactive } : {}) })) { amount(`${name}.phrases`, part.phrases.length, 12, 14); amount(`${name}.checklist`, part.checklist.length, 8); }
+  for (const [name, part] of Object.entries({ topic, conversation, interactive: exam.interactive })) if (part) { amount(`${name}.phrases`, part.phrases.length, 12, 14); amount(`${name}.checklist`, part.checklist.length, 8); }
 
   // The parts
-  short('topic.model', topic.model.text.replaceAll('\n\n', ' '), plan.answer);
+  if (topic) short('topic.model', topic.model.text.replaceAll('\n\n', ' '), plan.answer);
   for (const t of tasks) {
     for (const q of t.questions) asks(`${t.id} “${q}”`, q);
     // The model talk must agree with what the examiner says in practice.
@@ -56,7 +61,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
     });
   }
   const used = new Set(tasks.flatMap(t => t.functions));
-  for (const a of conversation.areas) {
+  for (const a of conversation?.areas ?? []) {
     amount(a.id, a.questions.length, plan.questions);
     const here = new Set(a.questions.flatMap(q => q.functions));
     for (const f of here) used.add(f);
@@ -70,6 +75,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
       amount(`${q.id} model, in words`, count(q.model.text), ...plan.model); amount(`${q.id} notes`, q.model.notes.length, 2, 4); short(`${q.id} model`, q.model.text, plan.answer);
     }
   }
+  if (plan.scripted) checkScripted(exam, plan, plan.scripted, bad, amount, short);
   for (const f of functions) if (!used.has(f)) bad('functions', `nothing practises “${f}”`);
 
   // Straight quotes and apostrophes
@@ -78,10 +84,42 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
 
   if (known) {
     for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
-    const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ['topic.model', topic.model.text, new Set()]];
+    const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ...(topic ? [['topic.model', topic.model.text, new Set<string>()] as [string, string, ReadonlySet<string>]] : [])];
     // A subject explains some harder words itself. Its own answers may use them.
-    for (const a of conversation.areas) { const taught = new Set(a.words.flatMap(w => wordsOf(w.word))); for (const q of a.questions) texts.push([`${q.id} model`, q.model.text, taught]); }
+    for (const a of conversation?.areas ?? []) { const taught = new Set(a.words.flatMap(w => wordsOf(w.word))); for (const q of a.questions) texts.push([`${q.id} model`, q.model.text, taught]); }
     for (const [p, text, taught] of texts) for (const w of new Set(wordsOf(text))) if (!known.has(w) && !taught.has(w)) bad(p, `“${w}” is not in the list of words for this level`);
   }
   return errors;
+}
+
+/** The parts that follow a script. */
+function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void) {
+  const words = (p: string, text: string, [least, most]: [number, number]) => { amount(`${p}, in words`, count(text), least, most); short(p, text, plan.answer); };
+  amount('lines', linesOf(exam).length, 1, s.lines);
+  for (const p of exam.mock.parts) { amount(`${p.phase}.phrases`, exam[p.phase]?.phrases.length ?? 0, 5, 14); amount(`${p.phase}.checklist`, exam[p.phase]?.checklist.length ?? 0, 5, 8); }
+  amount('personal.areas', exam.personal?.areas.length ?? 0, s.subjects);
+  for (const a of exam.personal?.areas ?? []) { amount(a.id, a.questions.length, s.questions); for (const q of a.questions) { if (!q.ask.text.includes('?')) bad(q.ask.id, 'is not a question'); words(`${q.id} model`, q.model, plan.model); } }
+  const plays = exam.roleplay?.plays ?? [];
+  for (const who of ['examiner', 'you'] as const) amount(`plays that ${who} starts`, plays.filter(p => p.starts === who).length, s.plays);
+  for (const p of plays) {
+    if (/You start\.$/.test(p.scene.text) !== (p.starts === 'you')) bad(p.scene.id, 'must end with “You start.” exactly when the learner starts');
+    if (p.starts === 'examiner' && !p.scene.text.includes("I'll speak first.")) bad(p.scene.id, 'does not say who speaks first');
+    if (!p.reply.text.endsWith('?')) bad(p.reply.id, 'does not ask anything, so there is nothing to answer');
+    p.model.forEach((m, i) => words(`${p.id} model ${i + 1}`, m, s.reply));
+  }
+  amount('decide.tasks', exam.decide?.tasks.length ?? 0, s.tasks);
+  for (const t of exam.decide?.tasks ?? []) {
+    const { other, agreed, sooner } = exam.decide!, spoken = new Set([...t.options.map(o => o.line), ...other, agreed, sooner].map(l => l.text));
+    for (const l of [t.prompt, ...t.options.map(o => o.line)]) if (!l.text.endsWith('?')) bad(l.id, 'must end with a question');
+    t.model.forEach((turn, i) => { if (turn.who !== (i % 2 ? 'examiner' : 'you')) bad(`${t.id} turn ${i + 1}`, 'is the wrong speaker’s'); if (turn.who === 'examiner' && !spoken.has(turn.text)) bad(t.id, `the examiner never says “${turn.text}”`); if (turn.who === 'you') short(`${t.id} turn ${i + 1}`, turn.text, plan.answer); });
+  }
+  amount('listening.texts', exam.listening?.texts.length ?? 0, s.texts);
+  for (const t of exam.listening?.texts ?? []) {
+    words(t.id, t.text.text, s.heard);
+    const at = t.questions.map(q => t.text.text.indexOf(q.quote));
+    if (at.some((x, i) => i && x <= at[i - 1]!)) bad(t.id, 'the questions are not in the order of the text');
+    for (const q of t.questions) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); if (count(q.answer) > 14) bad(q.ask.id, 'needs more than a few words'); }
+  }
+  amount('talk.topics', exam.talk?.topics.length ?? 0, s.topics);
+  for (const t of exam.talk?.topics ?? []) { words(`${t.id} model`, t.model.text, s.talk); amount(`${t.id} notes`, t.model.notes.length, 3, 5); if (!t.followUp.text.includes('?')) bad(t.followUp.id, 'is not a question'); }
 }

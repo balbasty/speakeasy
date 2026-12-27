@@ -13,7 +13,7 @@ export const isPrepared = (t: Topic, exam: Exam) => hasTopic(t) && t.points.filt
 /** The one thing to do next: a topic first, then a part not yet practised, then the one practised longest ago. */
 export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
   const done = doneIn(s, exam.id, exam);
-  if (!done.length && !isPrepared(prepOf(s, exam.id).topic, exam)) return 'prepare';
+  if (exam.topic && !done.length && !isPrepared(prepOf(s, exam.id).topic, exam)) return 'prepare';
   const last = (p: Phase) => Math.max(0, ...done.filter(x => x.phase === p).map(x => x.at));
   return phasesOf(exam).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
 }

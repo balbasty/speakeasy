@@ -11,7 +11,7 @@ import { LEVELS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, 
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { listed, unlisted } from '../src/app/screens/Choose.tsx';
 import { DOES } from '../src/app/screens/Models.tsx';
-import { fixture, led, short } from './fixture/content.ts';
+import { fixture, led, scripted, short } from './fixture/content.ts';
 
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
@@ -19,11 +19,11 @@ describe('the exams that the app offers', () => {
   it('are listed once each, and are not a set of the service worker', () => { const ids = EXAMS.map(e => e.id); expect(new Set(ids).size).toBe(ids.length); for (const id of ids) { expect(id).toMatch(/^[a-z][a-z0-9-]*$/); expect(['more', 'sounds', 'app']).not.toContain(id); } });
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
-    expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider);
-    expect(minutes).toBe(e.mock.minutes); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect(e.conversation.areas.length).toBeGreaterThanOrEqual(e.conversation.subjects); for (const p of phasesOf(e)) expect(shortOf(e, p)).not.toMatch(/undefined|\d/);
+    expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(about.settlement).toBeTruthy();
+    expect(minutes).toBe(e.mock.minutes); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
-    expect(Object.keys(about.parts).sort()).toEqual(phasesOf(e).sort()); expect(about.how + about.marks + about.pages).not.toContain('undefined');
-    expect(e.conversation.areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id]!).map(([k, x]) => [k, x.name])).toEqual(syllabus.areas.map(a => [a, e.conversation.areas.find(x => x.id === a)!.title]));
+    expect(Object.keys(about.parts).sort()).toEqual(phasesOf(e).sort()); expect(about.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
+    const areas = e.conversation?.areas ?? []; expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title]));
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });
   it('come from a file of their own, loaded when needed', async () => {
@@ -54,7 +54,7 @@ describe('choosing an exam', () => {
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-27'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-27'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 27 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });
@@ -63,12 +63,12 @@ describe('choosing an exam', () => {
 describe('an exam with other parts', () => {
   const e = short(), done = (phase: 'topic' | 'interactive' | 'conversation', at: number, missed: string[] = [], about: string[] = []) => ({ id: `${phase}-${at}`, at, phase, about, secs: 60, turns: 2, ticked: [], missed: missed.map(m => keyOf(phase, m)), markedAt: 0 });
   it('names only its own', () => {
-    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect(phasesOf(fixture())).toEqual(PHASES); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
+    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect([...phasesOf(fixture()), ...phasesOf(scripted())]).toEqual(PHASES); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
     expect(linesOf(e).some(l => l.id.startsWith('task-'))).toBe(false); expect(aboutNames(e, ['task-1', 'education', 'gone'])).toEqual(['Fake area education']); expect(aboutNames(fixture(), ['task-1'])).toEqual(['Fake situation 1']); expect(aboutNames(null, ['education'])).toEqual([]);
   });
   it('asks for a whole form before the first practice, where the examiner needs one', () => {
     const l = led(), g = fixture(), five = ['a', 'b', 'c', 'd', 'e']; let s = changeTopic(changeTopic(newState(), l.id, 'Bees', ['wax', ' ', 'honey']), g.id, 'Bees', []);
-    expect([isLed(l), isLed(g)]).toEqual([true, false]); expect(nextStep(s, l)).toBe('prepare'); expect(nextStep(s, g)).toBe('topic'); s = changeTopic(s, l.id, 'Bees', five); expect(nextStep(s, l)).toBe('topic'); expect(isPrepared({ title: '', points: five, at: 1 }, l)).toBe(true);
+    expect([isLed(l), isLed(g)]).toEqual([true, false]); expect(nextStep(s, l)).toBe('prepare'); expect(nextStep(s, g)).toBe('topic'); s = changeTopic(s, l.id, 'Bees', five); expect(nextStep(s, l)).toBe('topic'); expect(isPrepared({ title: '', points: five, at: 1 }, l)).toBe(true); expect(nextStep(newState(), scripted())).toBe('personal'); // nobody brings a topic to this one
     expect(nextStep(addPractice(changeTopic(newState(), l.id, 'Bees', []), l.id, done('topic', 5)), l)).toBe('conversation');
   });
   it('is never led to a part that it does not have', () => {

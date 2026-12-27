@@ -9,7 +9,11 @@ import { Icon, Title } from '../ui/bits.tsx';
 import { NoExam } from './NoExam.tsx';
 import { Advice } from './Practice.tsx';
 
-export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam /><OlderTopics exam={null} /></>);
+export const MyTopic = ({ id, exam }: { id: ExamId | null; exam: Exam | null }) => (id && exam && !exam.topic ? <Surprise id={id} exam={exam} /> : id ? <Edit key={id} id={id} exam={exam} /> : <><Title>My topic</Title><NoExam /><OlderTopics exam={null} /></>);
+/** An exam where nobody brings a topic. One that was written all the same, perhaps in a newer version, is kept but not shown. */
+const Surprise = ({ id, exam }: { id: ExamId; exam: Exam }) => <><Title>My topic</Title>
+  <section class="card"><p>You do not bring a topic to this exam. The examiner gives you one, and you do not know it before.</p>{exam.talk && <><p>You can practise that: with a new subject each time, 30 seconds for notes, and a short talk.</p><p class="row"><a class="btn main" href="#/practise/talk">Practise a short talk</a></p></>}</section>
+  <OlderTopics exam={id} /></>;
 function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
   const { topic } = prepOf(useStore(), id), form = pointsOf(exam), rows = Math.max(form, topic.points.length, 1), points = Array.from({ length: rows }, (_, i) => topic.points[i] ?? ''), filled = points.filter(p => p.trim()).length, area = areaOf(topic.title, id), list = useRef<HTMLOListElement>(null);
   /** Empty places at the end are not kept: a form shows them anyway. */
@@ -33,7 +37,7 @@ function Edit({ id, exam }: { id: ExamId; exam: Exam | null }) {
       </section>
       {exam && <Advice exam={exam} />}
       <OlderTopics exam={id} />
-      {exam && <section class="card"><h2>Ideas</h2><p>These show how short your {form ? 'points' : 'notes'} can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
+      {exam?.topic && <section class="card"><h2>Ideas</h2><p>These show how short your {form ? 'points' : 'notes'} can be. Choose your own topic if you can.</p>{exam.topic.ideas.map(x => <details key={x.title}><summary>{x.title}</summary><ul class="bullets">{x.points.map(p => <li key={p}>{p}</li>)}</ul></details>)}</section>}
     </>
   );
 }

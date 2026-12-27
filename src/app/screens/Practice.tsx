@@ -10,7 +10,7 @@ import { go } from '../lib/router.ts';
 import { addPractice, hasTopic, prepOf } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Course } from '../lib/talk.ts';
-import { isLed, minutesOf, pointsOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
+import { asMinutes, isLed, minutesOf, pointsOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -38,11 +38,11 @@ function useStages(exam: Exam, phase: Phase, about: () => string[]) {
   };
 }
 
-function Setup({ exam, phase, onStart, blocked, steps, children }: { exam: Exam; phase: Phase; onStart: (record: boolean) => void; blocked?: boolean; steps: string[]; children: ComponentChildren }) {
+export function Setup({ exam, phase, onStart, blocked, steps, children }: { exam: Exam; phase: Phase; onStart: (record: boolean) => void; blocked?: boolean; steps: string[]; children: ComponentChildren }) {
   const { name } = PHASE[phase];
   return (
     <Frame page="practise">
-      <Title sub={<>{shortOf(exam, phase)} Up to {minutesOf(exam, phase)} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
+      <Title sub={<>{shortOf(exam, phase)} Up to {asMinutes(minutesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{steps.map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
       <section class="card start"><h2>Ready?</h2>
@@ -51,8 +51,10 @@ function Setup({ exam, phase, onStart, blocked, steps, children }: { exam: Exam;
     </Frame>
   );
 }
-function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { value: T; name: string; more?: string }[]; onChange: (v: T) => void }) {
-  return <fieldset class="choice"><legend>{label}</legend>{options.map(o => <label key={o.value}><input type="radio" name={label} checked={o.value === value} onChange={() => onChange(o.value)} /> <span>{o.name}{o.more && <small>{o.more}</small>}</span></label>)}</fieldset>;
+/** `folded`: all but the first are in a list that opens, under this name. */
+export function Choice<T extends string>({ label, value, options, folded, onChange }: { label: string; value: T; options: { value: T; name: string; more?: string }[]; folded?: string; onChange: (v: T) => void }) {
+  const some = (os: typeof options) => os.map(o => <label key={o.value}><input type="radio" name={label} checked={o.value === value} onChange={() => onChange(o.value)} /> <span>{o.name}{o.more && <small>{o.more}</small>}</span></label>);
+  return <fieldset class="choice"><legend>{label}</legend>{folded ? <>{some(options.slice(0, 1))}<details><summary>{folded}</summary>{some(options.slice(1))}</details></> : some(options)}</fieldset>;
 }
 const Finish = ({ onClick }: { onClick: () => void }) => <button type="button" class="btn quiet" onClick={onClick}>Finish</button>;
 
@@ -60,12 +62,12 @@ const Finish = ({ onClick }: { onClick: () => void }) => <button type="button" c
 export const Abouts = ({ task, said, onTell }: { task: Task; said: string[]; onTell: (about: string | null) => void }) => <div class="tiles">{task.replies.map(r => <button key={r.about} type="button" class="btn" onClick={() => onTell(r.about)}>{r.about}{said.includes(r.line.id) && <><Icon name="tick" size={18} /><span class="sr"> (already asked)</span></>}</button>)}<button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></div>;
 
 /** What the learner's question to the examiner was about, where the examiner leads the topic. */
-export const Questions = ({ exam, onTell }: { exam: Pick<Exam, 'topic'>; onTell: (about: string) => void }) => <><p>The app cannot understand you, so tap what fits best. The examiner then answers, and goes on.</p><div class="tiles">{(exam.topic.answers ?? []).map(a => <button key={a.about} type="button" class="btn" onClick={() => onTell(a.about)}>{a.about}</button>)}</div></>;
+export const Questions = ({ exam, onTell }: { exam: { topic?: Exam['topic'] | null }; onTell: (about: string) => void }) => <><p>The app cannot understand you, so tap what fits best. The examiner then answers, and goes on.</p><div class="tiles">{(exam.topic?.answers ?? []).map(a => <button key={a.about} type="button" class="btn" onClick={() => onTell(a.about)}>{a.about}</button>)}</div></>;
 export const NOTHING = 'I did not ask anything', ASKED = 'I asked a question';
 
 /** The learner's own topic, or one of the ideas. Where the exam needs a certain number of points, `few` says so when the topic has fewer, and `none` is set when it has no point at all. */
 export function useTopicPick(exam: Exam) {
-  const { topic } = prepOf(useStore(), exam.id), all = pointsOf(exam), points = topic.points.filter(p => p.trim()), own = hasTopic(topic), { ideas } = exam.topic, [pick, setPick] = useState(own && (!all || points.length > 0) ? 'own' : '0'), idea = ideas[Number(pick)];
+  const { topic } = prepOf(useStore(), exam.id), all = pointsOf(exam), points = topic.points.filter(p => p.trim()), own = hasTopic(topic), ideas = exam.topic?.ideas ?? [], [pick, setPick] = useState(own && (!all || points.length > 0) ? 'own' : '0'), idea = ideas[Number(pick)];
   const mine = pick === 'own', chosen = mine ? { title: topic.title.trim() || 'My topic', points: all ? points.slice(0, all) : points } : { title: idea?.title ?? '', points: idea?.points ?? [] }, few = mine && points.length < all;
   return {
     own, mine, chosen, none: few && !points.length,
@@ -80,11 +82,11 @@ export const Form = ({ of, now = null }: { of: { title: string; points: readonly
 export const Point = ({ lead }: { lead: Lead | null }) => { const now = lead && pointNow(lead); return lead && now !== null && <p class="point">The examiner points to number {now + 1}: <b>{lead.points[now]}</b></p>; };
 
 /** What to know before the topic, where the exam has that. */
-export const Advice = ({ exam }: { exam: Exam }) => (exam.topic.advice?.length ? <section class="card"><h2>Good to know</h2><ul class="bullets">{exam.topic.advice.map(x => <li key={x}>{x}</li>)}</ul></section> : null);
+export const Advice = ({ exam }: { exam: Exam }) => (exam.topic?.advice?.length ? <section class="card"><h2>Good to know</h2><ul class="bullets">{exam.topic.advice.map(x => <li key={x}>{x}</li>)}</ul></section> : null);
 export const TopicPractice = ({ exam }: { exam: Exam }) => (isLed(exam) ? <LedTopic exam={exam} /> : <OwnTopic exam={exam} />);
 /** The learner talks, and stops now and then for a question. */
 function OwnTopic({ exam }: { exam: Exam }) {
-  const { own, chosen, choice } = useTopicPick(exam), { interruptions } = exam.topic, st = useStages(exam, 'topic', () => []);
+  const { own, chosen, choice } = useTopicPick(exam), { interruptions } = exam.topic!, st = useStages(exam, 'topic', () => []);
   useEffect(() => { st.player.prepare(interruptions.map(l => l.id)); }, []);
   const notes = <Notes of={chosen} />;
   if (st.stage.is === 'talk') return <Talk title="Topic" limit={minutesOf(exam, 'topic') * 60_000} player={st.player} sound={st.sound} first={[]} record={st.stage.record} notes={notes} ready="Talk about your topic" onDone={st.done} onExit={st.exit}
@@ -102,7 +104,7 @@ function OwnTopic({ exam }: { exam: Exam }) {
 }
 /** The examiner leads: picks a point of the form, asks more about it, then picks another. See lib/lead.ts. */
 function LedTopic({ exam }: { exam: Exam }) {
-  const pick = useTopicPick(exam), { topic } = exam, st = useStages(exam, 'topic', () => []), [lead, setLead] = useState<Lead | null>(null), [asking, setAsking] = useState(false);
+  const pick = useTopicPick(exam), topic = exam.topic!, st = useStages(exam, 'topic', () => []), [lead, setLead] = useState<Lead | null>(null), [asking, setAsking] = useState(false);
   const first = exam.mock.parts.find(p => p.phase === 'topic')!.opening.slice(-1).flatMap(id => [...exam.greeting, ...exam.closing].filter(l => l.id === id));
   useEffect(() => { st.player.prepare([...first, ...topic.openers!, ...topic.interruptions, ...topic.answers!.map(a => a.line)].map(l => l.id)); }, []);
   if (st.stage.is === 'talk' && lead) {
@@ -151,7 +153,7 @@ export function InteractivePractice({ exam }: { exam: Exam }) {
 }
 
 export function ConversationPractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { areas, clarify = [] } = exam.conversation, draw = () => leastUsed(areas, a => uses(s, exam, a.id), exam.conversation.subjects), some = inLetters(exam.conversation.subjects);
+  const s = useStore(), { areas, clarify = [], subjects } = exam.conversation!, draw = () => leastUsed(areas, a => uses(s, exam, a.id), subjects), some = inLetters(subjects);
   const [pick, setPick] = useState('any'), [any, setAny] = useState(draw), one = areas.find(a => a.id === pick), chosen: Area[] = one ? [one] : any;
   // The first question is drawn before the start, so that its sound is ready when the learner taps.
   const [opening, setOpening] = useState(() => nextAsk(newCourse(any, clarify), 0)), course = useRef<Course>(newCourse(any));
@@ -171,7 +173,7 @@ export function ConversationPractice({ exam }: { exam: Exam }) {
   }
   return (
     <Setup exam={exam} phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.lines); }} steps={[isLed(exam) ? 'The examiner names a subject and asks a question. Listen first, without the words.' : 'The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', isLed(exam) ? 'You must ask the examiner at least one question. When you have asked something back, tap “I asked a question back”.' : 'Ask something back when you can. Both of you keep the conversation going.']}>
-      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : any); }} options={[{ value: 'any', name: `${some[0]!.toUpperCase()}${some.slice(1)} ${exam.conversation.subjects === 1 ? 'area' : 'areas'}, chosen for me`, more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, exam, a.id) ? 'Practised before' : '' }))]} />
+      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : any); }} options={[{ value: 'any', name: `${some[0]!.toUpperCase()}${some.slice(1)} ${subjects === 1 ? 'area' : 'areas'}, chosen for me`, more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, exam, a.id) ? 'Practised before' : '' }))]} />
         {one && <Words a={one} />}</section>
     </Setup>
   );
