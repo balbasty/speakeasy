@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
 import { args, faint, judge, last } from './quiet.mjs';
-import { blank, option, root, serve } from './serve.mjs';
+import { blank, option, root, serve, tapFaults, tapsNoted } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
 const { server, site, base, asked } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
@@ -24,7 +24,10 @@ async function step(name, run, strategy = 'normal') {
   const until = async (what, script, ms = 120e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(300)) { const x = await js(`return ${script}`); if (x) return x; } throw new Error(`${what} never came. The page says: ${await js('return document.querySelector("main").innerText.slice(0, 3000)')}`); };
   const tap = name => until(`the button ${name}`, `(() => { const b = [...document.querySelectorAll('button')].find(b => !b.disabled && (b.textContent.trim() === ${JSON.stringify(name)} || (${JSON.stringify(name)} === 'Load (' && b.textContent.startsWith('Load (')))); b?.click(); return !!b; })()`);
   const p = {
-    js, until, tap, go: path => ask('POST', `/${sessionId}/url`, { url: base + path }), results: () => js("return JSON.parse(localStorage.getItem('speakeasy:trial-examiner:results'))"),
+    js, until, tap,
+    /** A real press and release of the mouse at a place of the page. */
+    press: ([x, y]) => ask('POST', `/${sessionId}/actions`, { actions: [{ type: 'pointer', id: 'mouse', parameters: { pointerType: 'mouse' }, actions: [{ type: 'pointerMove', duration: 0, x, y }, { type: 'pointerDown', button: 0 }, { type: 'pointerUp', button: 0 }] }] }),
+    go: path => ask('POST', `/${sessionId}/url`, { url: base + path }), results: () => js("return JSON.parse(localStorage.getItem('speakeasy:trial-examiner:results'))"),
     async open(together) {
       await ask('POST', `/${sessionId}/url`, { url: `${base}trial-examiner` });
       await until('the choice of models', "document.querySelectorAll('input[name=speech]').length === 2"); assert.deepEqual(await js("return [crossOriginIsolated, typeof SharedArrayBuffer]"), [true, 'function']);
@@ -70,15 +73,31 @@ await step('the app opens with its panel, from the device, and takes on a releas
 }, 'none');
 await step('the app opens, and a tap on the cat ends on the same page', async p => {
   await p.go('terms'); await p.js("localStorage.setItem('speakeasy:state', arguments[0]); sessionStorage.setItem('speakeasy:in', '1')", JSON.stringify(blank('gese-7')));
+  const cat = () => p.js("const r = document.querySelector('.scene .a-cat').getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]");
   for (const route of ['home', 'my-topic', 'progress', 'exam', 'privacy']) {
     await p.go('terms'); await p.go(`#/${route}`); await p.until('the cat', "!!document.querySelector('.frame .scene .a-cat')"); await wait(500);
-    await p.js(`const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? 4000 : t, ...a); window.frame = document.querySelector('.frame');
-      const c = document.querySelector('.scene .a-cat'), r = c.getBoundingClientRect(); c.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: r.x + r.width / 2, clientY: r.y + r.height / 2 }));`);
+    await p.js(`const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? 4000 : t, ...a); window.frame = document.querySelector('.frame');`); await p.press(await cat());
     await p.until('the entrance', "!!document.querySelector('.encore.go')"); await wait(1900);
     const off = await p.js(`const at = s => [...document.querySelectorAll(s + ' .art')].slice(0, 1).flatMap(a => [...a.querySelectorAll('.a-cat, .a-lamp, .a-light')]).map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }), own = at('.frame .scene'); return ['.close', '.inside'].map(s => Math.max(...at(s).flatMap((r, i) => r.map((v, k) => Math.abs(v - own[i][k])))));`);
     assert.ok(off.every(d => d < 1), `${route} ${off}`);
     await p.until('the page', "!document.querySelector('.entrance')"); assert.deepEqual(await p.js("return [location.hash, document.querySelector('.frame') === window.frame]"), [`#/${route}`, true]);
   }
+});
+await step('the app opens, and every tap on the cat counts', async p => {
+  await p.go('terms'); await p.js("localStorage.setItem('speakeasy:state', arguments[0]); sessionStorage.setItem('speakeasy:in', '1')", JSON.stringify(blank('gese-7')));
+  const cat = () => p.js("const r = document.querySelector('.scene .a-cat').getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]"), files = /^\/assets\/(phone|cab|bus|clock|bookshop|chips|boat|ten|pillar|bricks)-[\w-]+\.js$/; let seed = 11; const dice = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (const route of ['home', 'my-topic', 'progress', 'privacy']) {
+    await p.go('terms'); await p.go(`#/${route}`); await p.until('the cat', "!!document.querySelector('.frame .scene .a-cat')"); await wait(1000); await p.js(`(${tapsNoted})()`); const at = await cat();
+    for (let i = 0; i < 16; i++) { await p.press(at); await wait([60, 300, 700, 1300, 1600, 1750, 1900, 2300][Math.floor(dice() * 8)] + dice() * 100); }
+    await p.until('the end', "!document.querySelector('.entrance')"); const taps = await p.js('return window.taps'); assert.equal(taps.length, 16); assert.deepEqual(tapFaults(taps), [], route);
+  }
+  // Safari remembers a file that did not come. Once the network is back, the cat plays again.
+  await p.js("return navigator.serviceWorker.getRegistrations().then(l => Promise.all(l.map(r => r.unregister()))).then(() => true)"); let how = 'fail'; site.answer = (path, _, res) => { if (path === '/sw.js') { res.writeHead(404).end(); return true; } if (!files.test(path) || how === 'come') return false; if (how === 'fail') res.destroy(); return true; };
+  for (const bad of ['fail', 'hang']) {
+    how = bad; await p.go('terms'); await p.go('#/progress'); await p.until('the cat', "!!document.querySelector('.frame .scene .a-cat')"); await wait(4000); const at = await cat(), plays = async () => { await p.press(at); await wait(1700); return p.js("return !!document.querySelector('.encore')"); };
+    for (let i = 0; i < 4; i++) assert.equal(await plays(), false, bad); how = 'come'; await wait(6000); assert.ok(await plays(), `it plays again after ${bad}`); await wait(700); assert.ok(await plays());
+  }
+  site.answer = undefined;
 });
 const seen = starts => starts.map(s => [s.threads, s.together, s.works ?? false]);
 /** What was published at first: the helper threads were not allowed to use WebAssembly. */

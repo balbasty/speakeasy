@@ -68,6 +68,15 @@ export function serve() {
 export const saying = checks => (checks ? { good: 'Next', hard: 'Bring it back tomorrow', ask: 'You can go on, or see it again tomorrow.', none: 'Nothing from this round comes back tomorrow.' }
   : { good: /^(Close enough|Yes)$/, hard: 'Not yet', ask: 'You decide. “Not yet” brings it back tomorrow.', none: 'Nothing from this round needs to come back.' });
 
+/** Notes each tap on the page, what a person would expect of it, and whether an entrance came. Taps close to the moment when a skip becomes a new start count as either. */
+export const tapsNoted = () => {
+  window.taps = []; let shown = 0, open = 0, fading = false;
+  new MutationObserver(l => { for (const m of l) { for (const n of m.addedNodes) if (n.querySelector?.('.encore')) { shown = performance.now(); open = 0; fading = false; const t = window.taps.at(-1); if (t) t.plays++; } if (m.type === 'attributes' && m.target.classList.contains('encore')) { if (m.target.dataset.step === 'open') open ||= performance.now(); if (m.target.dataset.step === 'fade') fading = true; } } }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['data-step'] });
+  addEventListener('pointerdown', () => { const now = performance.now(), there = document.querySelector('.encore'), age = now - shown, at = open ? now - open : 0; window.taps.push({ plays: 0, there: !!there, age: Math.round(age), want: !there || fading ? 'play' : Math.abs(age - 400) < 60 || Math.abs(at - 1230) < 60 || Math.abs(at - 1480) < 60 ? 'either' : age < 400 ? 'none' : at > 1230 ? 'play' : 'skip' }); }, true);
+};
+/** What was expected and did not happen. */
+export const tapFaults = taps => taps.map((t, i) => ({ i, ...t })).filter(t => t.plays > 1 || (t.want === 'play' && !t.plays) || (['none', 'skip'].includes(t.want) && t.plays));
+
 /** Nothing scrolls sideways, and everything to tap is big enough. Links inside text are left out. */
 export const layoutFaults = page => page.evaluate(() => [
   ...[...document.querySelectorAll('html, .session-body, dialog, .card')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `overflow ${e.className || e.tagName} ${e.scrollWidth}>${e.clientWidth}`),

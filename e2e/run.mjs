@@ -8,7 +8,7 @@ import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
-import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, until } from './serve.mjs';
+import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until } from './serve.mjs';
 
 const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
@@ -209,7 +209,7 @@ for (const [size, width, height] of SIZES) {
     await press(); await press(); await page.locator('.encore.go').waitFor(); if (!phone) await page.mouse.wheel(0, 300); await gone(); assert.equal(await page.evaluate(() => window.plays), 1); assert.deepEqual(await page.evaluate(kept), was);
     await page.evaluate(() => { window.long = 60000; }); await press(); await page.locator('.encore.go').waitFor(); await page.waitForTimeout(450); await page.mouse.click(5, 5); await gone();
     // The cat only, and a finger's width around a small one.
-    const { w } = await cat(); await press(Math.max(w, 44) / 2 + 4); await page.waitForTimeout(500); assert.equal(await door.count(), 0); await press(Math.max(w, 44) / 2 - 2); await page.locator('.encore').waitFor(); await page.evaluate(() => { location.hash = '#/progress'; }); await gone(); await p.says('Progress');
+    const { w } = await cat(); await press(Math.max(w, 64) / 2 + 4); await page.waitForTimeout(500); assert.equal(await door.count(), 0); await press(Math.max(w, 64) / 2 - 2); await page.locator('.encore').waitFor(); await page.evaluate(() => { location.hash = '#/progress'; }); await gone(); await p.says('Progress');
     // Nothing in a practice.
     await p.at('practise/interactive'); await page.getByLabel(/Fake situation 1/).check(); await p.tap('Start without recording'); await page.locator('.session .scene .a-cat').first().waitFor({ state: 'attached' }); await press(); await page.waitForTimeout(500); assert.equal(await door.count(), 0); await context.close();
     // Less movement: a still picture for a moment. The setting for the opening has no say.
@@ -218,6 +218,27 @@ for (const [size, width, height] of SIZES) {
     // A drawing that does not come: nothing happens, now and at the next tap.
     const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.at('progress'); const files = readFileSync(join(out, 'index.html'), 'utf8').match(/name="entrances" content="([^"]+)"/)[1].split(' ').map(x => `/${x.split(':')[1]}`); await lost.context.route(u => files.includes(u.pathname), r => r.abort()); const at = await lost.page.evaluate(boxes);
     for (let i = 0; i < 2; i++) { await lost.page.mouse.click(at.x, at.y); await lost.page.waitForTimeout(400); assert.equal(await lost.page.locator('.entrance').count(), 0); } await lost.page.getByRole('link', { name: 'Settings' }).first().click(); await lost.says('Settings'); await lost.context.close();
+  });
+
+  await step(`${size}: many taps on the cat`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, where = () => page.evaluate(() => { const r = document.querySelector('.frame > .scene .a-cat').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; });
+    await context.addInitScript(tapsNoted); let seed = 7; const dice = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    for (const route of ['home', 'my-topic', 'progress', 'exam', 'privacy']) {
+      await p.at(route); await page.waitForTimeout(500); await page.evaluate(() => { scrollTo(0, 10); window.taps.length = 0; }); const at = await where();
+      for (let i = 0; i < 14; i++) { const [x, y] = [at[0] + dice() * 30 - 15, at[1] + dice() * 30 - 15]; await (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y)); await page.waitForTimeout([60, 300, 700, 1300, 1600, 1750, 1900, 2300][Math.floor(dice() * 8)] + dice() * 100); }
+      await page.locator('.entrance').waitFor({ state: 'detached' }); const taps = await page.evaluate(() => window.taps.splice(0)); assert.equal(taps.length, 14); assert.deepEqual(tapFaults(taps), [], route); assert.ok(taps.some(t => t.want === 'play')); assert.equal(await page.evaluate(() => location.hash), `#/${route}`);
+    }
+    // The toolbar of a phone changes the height only, and the drawing stays where it is: it plays on. Another width ends it.
+    await p.at('progress'); await page.setViewportSize({ width, height: height + 60 }); const at = await where(), encore = page.locator('.encore'), click = () => page.mouse.click(...at); await page.waitForTimeout(300); await click(); await page.locator('.encore.go').waitFor(); await page.setViewportSize({ width, height }); await page.waitForTimeout(150); assert.equal(await encore.count(), 1); await encore.waitFor({ state: 'detached' });
+    await click(); await page.locator('.encore.go').waitFor(); await page.setViewportSize({ width: width - 40, height }); await page.waitForTimeout(150); assert.equal(await encore.count(), 0); await page.setViewportSize({ width, height });
+    // A tap that skips it does not reach what lies below it. A tap on the page while it fades does.
+    await p.at('home'); const link = await page.getByRole('link', { name: 'Choose my topic' }).boundingBox(), spot = await where(), [lx, ly] = [link.x + link.width / 2, link.y + link.height / 2], on = (x, y) => (phone ? page.touchscreen.tap(x, y) : page.mouse.click(x, y));
+    await on(...spot); await page.locator('.encore.go').waitFor(); await page.waitForTimeout(450); await on(lx, ly); await encore.waitFor({ state: 'detached' }); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => location.hash), '#/home');
+    await on(...spot); await page.evaluate(() => new Promise(r => { const o = new MutationObserver(() => { if (document.querySelector('.encore.over')) { o.disconnect(); r(); } }); o.observe(document, { subtree: true, childList: true, attributes: true }); })); await on(lx, ly); await p.says('My topic'); await context.close();
+    // The pictures hang, then fail, then come: the cat is not dead for good.
+    const files = readFileSync(join(out, 'index.html'), 'utf8').match(/name="entrances" content="([^"]+)"/)[1].split(' ').map(x => `/${x.split(':')[1]}`), q = await open({ viewport, serviceWorkers: 'block' }, /Failed to load resource|preload|Service Worker registration blocked/i); let how = 'hang'; await q.context.route(u => files.includes(u.pathname), r => (how === 'hang' ? undefined : how === 'fail' ? r.abort() : r.continue()));
+    await q.at('progress'); const cat = await q.page.evaluate(() => { const r = document.querySelector('.scene .a-cat').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }), plays = async () => { await q.page.mouse.click(...cat); return q.page.locator('.encore').waitFor({ timeout: 1800 }).then(() => true, () => false); };
+    for (how of ['hang', 'fail']) for (let i = 0; i < 2; i++) assert.equal(await plays(), false, how); how = 'come'; await q.page.waitForTimeout(5000); for (let i = 0; i < 4; i++) { assert.ok(await plays(), `tap ${i} after it came back`); await q.page.locator('.encore').waitFor({ state: 'detached' }); } await q.context.close();
   });
 
   await step(`${size}: the lamp turns to whoever speaks`, async () => {
