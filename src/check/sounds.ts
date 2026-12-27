@@ -1,4 +1,4 @@
-/** What the check listens for: twelve sounds, each in some words, and only in “Say … again.” How well that works was measured: see src/sounds/words.json. */
+/** What the check listens for in “Say … again.”: some sounds, each in some words. How well that works was measured: see src/sounds/words.json. For words said alone, see src/sounds/single.ts. */
 import { phraseWays, SOUNDS } from '../sounds/words.ts';
 import type { Sound } from '../sounds/words.ts';
 import type { Spoken } from './protocol.ts';
@@ -11,6 +11,9 @@ export const checkedWords = (s: Checked): string[] => Object.keys(s.words).filte
 const BY_WORD = new Map(CHECKED.flatMap(s => checkedWords(s).map(w => [w, s] as const)));
 /** The sound that is checked in a word, if there is one. */
 export const soundIn = (word: string): Checked | undefined => BY_WORD.get(word);
+const WORDS = new Map(SOUNDS.flatMap(s => Object.keys(s.words).map(w => [w, s] as const)));
+/** The sound for which a word is on the lists, also where the model often mishears it. */
+export const knownIn = (word: string): Sound | undefined => WORDS.get(word);
 /** What the app checks: every sound with a limit. For some of them the model is often wrong. The app calls those experimental wherever it speaks of them, and nothing follows from them by itself. */
 export type Limited = Sound & { strong: number };
 const LIMITED = SOUNDS.filter((s): s is Limited => s.strong !== null), KNOWN = new Map(LIMITED.flatMap(s => Object.keys(s.words).filter(w => !s.listen.includes(w)).map(w => [w, s] as const)));

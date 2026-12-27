@@ -1,7 +1,10 @@
 import { general } from '../general/content.ts';
 import { soundOf } from '../general/types.ts';
 import { phraseWith } from '../../sounds/words.ts';
-import { limitedIn, TRUSTED, trustedIn } from '../../check/sounds.ts';
+import { TRUSTED, trustedIn } from '../../check/sounds.ts';
+import type { Level } from '../../sounds/single.ts';
+import { otherWord } from '../general/swaps.ts';
+import { askedOf, levelIn, slipOf } from './asked.ts';
 import { advice, difficulty } from '../../sounds/difficulty.ts';
 import { triesOf, type Tried, type Tries } from '../lib/tries.ts';
 
@@ -10,23 +13,22 @@ const named = (id: string, name: string) => PLACE[id] ?? name;
 
 /** “again”: the mistake was understood. “fine”: the word itself. “unclear”: neither well enough to say. */
 export type Verdict = 'again' | 'fine' | 'unclear';
-/** So much better must the right word fit than the mistake before the app says that it was understood. Of the mistakes made on purpose, about 1 in 100 still gets past this for the reliable sounds, and 1 in 5 for the experimental ones. See docs/PRONUNCIATION.md. */
-const SURE = 1;
-/** For the short oo, the model is so careful that good words would mostly be “not sure”. */
-const LOWER: Record<string, number> = { 'short-u': 0 };
-export function verdictOf(t: Tried): Verdict {
-  const s = limitedIn(t.word);
-  return !t.clear || !s ? 'unclear' : t.margin <= s.strong ? 'again' : t.margin > (LOWER[s.id] ?? SURE) ? 'fine' : 'unclear';
+/** `way`: the spelling with the mistake that fitted best. */
+export function verdictOf(t: Tried, way?: string): Verdict {
+  const asked = askedOf(t.word);
+  return !t.clear || !asked ? 'unclear' : t.margin <= slipOf(t.word, way).strong ? 'again' : t.margin > asked.sure ? 'fine' : 'unclear';
 }
+/** How far what is said about one recording can be trusted: a mistake as far as its own comparison, everything else as far as the word. Only what is reliable changes what comes back. */
+export const levelOf = (t: Tried, way?: string): Level => (verdictOf(t, way) === 'again' ? slipOf(t.word, way).level : levelIn(t.word));
 
 /** What to say about a mistake. `name`: the other word, or null if there is no such word: then `as` says what was different. `hear`: a word to compare with, if there is a clip. */
 export interface Mistake { name: string | null; as: string; what: string; right: string; tip: string; hear: { word: string; clip: string } | null }
-/** `way`: the spelling with the mistake that fitted best. */
 export function mistakeIn(word: string, way: string | undefined): Mistake {
-  const s = limitedIn(word)!, { right, heard } = general.slips.find(x => x.sound === s.id)!;
-  const h = heard.find(({ as }) => !as || (way !== undefined && phraseWith(s, word, as).includes(way)))!, name = h.words?.[word] ?? null, like = name ?? h.like;
+  const slip = slipOf(word, way), { swap, sound } = slip, of = swap ? general.swaps[swap.swap]! : general.slips.find(x => x.sound === sound!.id)!;
+  const h = 'heard' in of ? of.heard.find(({ as }) => !as || (way !== undefined && phraseWith(sound!, word, as).includes(way)))! : of;
+  const name = h.words?.[word] ?? (swap ? otherWord(general, word, swap) : null), like = name ?? h.like;
   const hear = [name, h.like].flatMap(w => { const clip = w && soundOf(general, w); return clip ? [{ word: w!, clip }] : []; })[0] ?? null;
-  return { name, as: h.with, what: h.what.replace('{like}', like ?? ''), right: right.replace('{word}', word), tip: h.tip, hear };
+  return { name, as: h.with, what: h.what.replace('{like}', like ?? ''), right: of.right.replace('{word}', word), tip: h.tip, hear };
 }
 
 /**

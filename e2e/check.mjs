@@ -12,7 +12,7 @@ import { layoutFaults, serve } from './serve.mjs';
 const place = serve(), { site, base, asked, out } = place, host = modelHost(site, base), RESULTS = 'speakeasy:trial-check:results', MARK = 'speakeasy:trial-check:busy';
 const checker = `/check/${readdirSync(join(out, 'check')).find(f => f.startsWith('checker-'))}`;
 const { step, hostile, renderers, finish } = both(place, {
-  clip: "document.querySelector('[data-word]').dataset.word", reset() { host.stopAt = Infinity; host.ranges = true; host.asked.length = 0; },
+  clip: "'again/emma/' + document.querySelector('[data-word]').dataset.word", reset() { host.stopAt = Infinity; host.ranges = true; host.asked.length = 0; },
   more: p => ({
     text: () => p.js('document.querySelector("main").innerText'),
     rounds: () => p.js(`JSON.parse(localStorage.getItem('${RESULTS}') ?? '{"rounds":[]}').rounds`),

@@ -1,14 +1,14 @@
 /** The check of one word at a time. The worker with the model starts at the first word, stays for the next ones, and ends when the learner leaves. Loaded only when it is needed. */
 import { alone, Busy, canLock } from '../../check/alone.ts';
 import { MOST_SAMPLES } from '../../check/protocol.ts';
-import { limitedIn, soundsFor } from '../../check/sounds.ts';
 import { Checker, Refused, Silent, Slow } from '../../check/start.ts';
 import { quietly } from '../../untrusted.ts';
 import { trim } from '../../audio.ts';
 import { tried, type Tried } from '../lib/tries.ts';
+import { askedOf } from './asked.ts';
 import { choice, choose, countStop, setBusy } from './choice.ts';
 import { load, mend, missing } from './model.ts';
-import { hasHiss, NEEDS_HISS, samples } from './sound.ts';
+import { hasHiss, needsHiss, samples } from './sound.ts';
 
 /** What came of one recording. `way`: the spelling with the mistake that fitted best, if one did. `dull`: the microphone cuts off the sounds that matter here. */
 export interface Checked { is: 'done'; tried: Tried; way?: string; dull?: boolean }
@@ -60,8 +60,8 @@ export class Session {
     try {
       const audio = trim(await samples(blob))?.slice(0, MOST_SAMPLES);
       if (!audio) return unsure;
-      if (NEEDS_HISS.includes(limitedIn(word)!.id) && !hasHiss(audio)) return { ...unsure, dull: true };
-      const sounds = soundsFor(word), hear = async (): Promise<Outcome> => {
+      if (needsHiss(askedOf(word)!) && !hasHiss(audio)) return { ...unsure, dull: true };
+      const { sounds } = askedOf(word)!, hear = async (): Promise<Outcome> => {
         if (!this.worker) { onStage(false); await this.start(signal); }
         signal.throwIfAborted();
         onStage(true);

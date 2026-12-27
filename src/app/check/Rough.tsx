@@ -1,10 +1,9 @@
-import { experimentalIn } from '../../check/sounds.ts';
+import { levelIn } from './asked.ts';
 
-/** The label of everything about a sound that the model often gets wrong. */
+/** The label of everything about a word or a sound that the model often gets wrong. */
 export const Rough = () => <span class="level">Experimental</span>;
-/** Which of the sounds in these words those are. Some of a topic may be reliable and others not. */
-export const roughOf = (words: readonly string[]) => [...new Set(words.flatMap(w => experimentalIn(w)?.name ?? []))];
-export function RoughNote({ words, mixed = false }: { words: readonly string[]; /** The topic has other sounds too, so say which. */ mixed?: boolean }) {
-  const names = roughOf(words), which = names.join(', and ');
-  return <>{mixed ? <>{which[0]!.toUpperCase() + which.slice(1)}: the model often gets this sound wrong.</> : `The model often gets ${names.length > 1 ? 'these sounds' : 'this sound'} wrong.`} Trust your ear more than this.</>;
+/** One honest sentence about some words, if the check is not reliable for all of them. */
+export function RoughNote({ words }: { words: readonly string[] }) {
+  const levels = words.map(levelIn), rough = levels.filter(l => l !== 'reliable').length, weak = levels.filter(l => l === 'weak').length;
+  return !rough ? null : <><Rough /> The app is {weak * 2 > levels.length ? 'often' : 'sometimes'} wrong about {rough === levels.length ? 'these words' : 'some of these words'}. Trust your ear more.</>;
 }

@@ -14,7 +14,7 @@ const only = option('--only'), shots = option('--shots');
 const LIMIT = Number(option('--limit') ?? 90) * 1000;
 class Stalled extends Error {}
 
-/** `clip`: where the page says which word the made-up microphone has to say. `more`: what the pages under test can do besides. `reset`: before each test. */
+/** `clip`: the clip that the made-up microphone plays, from the word on the page. `more`: what the pages under test can do besides. `reset`: before each test. */
 export function both({ server, site, base, asked }, { clip, more, reset }) {
   let failures = 0, driver, port = 7000 + process.pid % 2000, browser; const stalls = [];
   const end = () => { if (driver) for (const [pid] of family(driver.pid)) try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ } driver = null; };
@@ -48,9 +48,9 @@ export function both({ server, site, base, asked }, { clip, more, reset }) {
       text: () => js('document.querySelector("main").innerText'),
       hide: () => js(`(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); })()`),
       show: () => js(`(() => { delete document.hidden; document.dispatchEvent(new Event('visibilitychange')); })()`),
-      /** The microphone gives our own clip of the phrase on the screen, as soon as the page says that it records. On a busy computer that takes a while. Then `window.spoken` says when it is over. */
+      /** The microphone gives our own clip of the word on the screen, as soon as the page says that it records. On a busy computer that takes a while. Then `window.spoken` says when it is over. */
       pretend: () => js(`(() => { const Real = window.AudioContext; window.mics = []; MediaDevices.prototype.getUserMedia = async () => {
-        const word = ${clip}, a = new Real(), to = a.createMediaStreamDestination(), s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await (await fetch('./audio/general/again/emma/' + word + '.mp3')).arrayBuffer());
+        const clip = ${clip}, a = new Real(), to = a.createMediaStreamDestination(), s = a.createBufferSource(); s.buffer = await a.decodeAudioData(await (await fetch('./audio/general/' + clip + '.mp3')).arrayBuffer());
         s.connect(to); window.spoken = false; const go = setInterval(() => { if (/We are recording|Speak now/.test(document.body.innerText) || a.currentTime > 10) { clearInterval(go); s.start(a.currentTime + .3); } }, 50); s.onended = () => { window.spoken = true; setTimeout(() => a.close(), 3000); }; window.mics.push(...to.stream.getTracks()); return to.stream; }; })()`),
     };
     return Object.assign(p, more(p));

@@ -3,12 +3,11 @@ import { SOUND_CHECK } from '../../config.ts';
 import { store, useStore } from '../lib/store.ts';
 import { Icon, Title, date, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
-import { trustedIn } from '../../check/sounds.ts';
-import { Rough, RoughNote, roughOf } from '../check/Rough.tsx';
+import { RoughNote } from '../check/Rough.tsx';
 import { isOn, useChoice } from '../check/choice.ts';
 import { Offer, SwitchedOff, useFiles } from '../check/Offer.tsx';
 import { Spot } from '../ui/Scenes.tsx';
-import { GAPS_ROUND, checksIn, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
+import { GAPS_ROUND, POINTS_ROUND, SOUNDS_ROUND, TEXTS_ROUND, allTexts, dueOf, inGaps, inPairs, inPoints, inTexts, quietRound, hearRound, inPhrases, inSentences, inSounds, phraseRound, reviewRound, sayRound, sentenceRound, voicesFor, type Bare } from './choose.ts';
 import { general } from './content.ts';
 import { known } from './known.ts';
 import { MixCard } from './Mix.tsx';
@@ -58,19 +57,19 @@ export function GeneralPage({ kind }: { kind: GeneralKind }) {
 /** One topic: a short tip, the exercises, and everything in it to listen to. */
 export function GeneralTopic({ topic: t }: { topic: Topic }) {
   useFiles();
-  const all = useStore().general, checks = useChoice().on && isOn(), judged = t.kind === 'sounds' && t.items.some(checksIn(t.of)), words = t.kind === 'sounds' ? t.of.again ?? [] : [], rough = roughOf(words).length > 0, sure = words.some(w => trustedIn(w)), example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
+  const all = useStore().general, checks = useChoice().on && isOn(), words = t.kind === 'sounds' ? wordsOf(t.of) : [], example = t.kind === 'sounds' && (t.of.again ?? wordsOf(t.of)).find(w => isAgain(general, w));
   return <Rounds page={t.name}>{(begin, playing) => <Frame page="practise">
     <Title sub={t.kind === 'phrases' ? t.of.about : t.hint} art={<Spot part={t.kind} />}>{t.name}</Title>
     <SwitchedOff />
     {t.kind !== 'phrases' && <section class="card"><h2>How to say it</h2><p>{t.of.tip}</p></section>}
     <section class="card"><h2>Practise</h2>
-      <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance, isOn()), checks: checksIn(t.of) })}>Say the words</button></>
+      <div class="row">{t.kind === 'sounds' ? <><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => hearRound(general, t.of, memories(), now(), chance) })}>Listen and choose</button><button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => sayRound(general, t.of, memories(), now(), chance) })}>Say the words</button></>
         : <button type="button" class="btn main" onClick={() => begin({ title: t.name, make: () => (t.kind === 'sentences' ? sentenceRound([t.of], memories(), now(), chance) : phraseRound([t.of], memories(), now(), chance)) })}>Start</button>}</div>
       <p class="soft">{noteOf(t.items, all)}</p>
-      {checks && t.kind === 'sounds' && <p>{!judged ? 'The app cannot check this sound. You can still practise it.' : <>After you record a word, tap “Check it” to see which word the app understood.{rough && <> <Rough /> <RoughNote words={words} mixed={sure} /></>}</>}</p>}
-      {example && !(checks && judged) && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
+      {checks && t.kind === 'sounds' && <p>After you record a word, tap “Check it” to see which word the app understood. <RoughNote words={words} /></p>}
+      {example && <p>“Say the words” starts with words alone. Then you say {t.kind === 'sounds' && t.of.again ? 'others' : 'one or two'} in a short phrase, such as “{againText(example)}”</p>}
       <p class="soft">{t.kind === 'sounds' && '“Listen and choose” never uses the microphone, so you can do it anywhere. '}When you record, the microphone is on only until you tap Stop. Recordings stay on this page. They are deleted when you go on or leave the page.</p></section>
-    {t.kind === 'sounds' && judged && <Offer words={words} />}
+    {t.kind === 'sounds' && <Offer words={words} />}
     <Unheard sound={playing.sound} />
     {t.kind === 'sounds' ? <Words of={t.of} playing={playing} /> : t.kind === 'sentences' ? <Sentences of={t.of} playing={playing} /> : <Phrases of={t.of} playing={playing} />}
   </Frame>}</Rounds>;

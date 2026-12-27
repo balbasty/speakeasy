@@ -5,6 +5,8 @@ import { AGAIN_VOICES, VOICES, around, clipsOf, gapsOf, groupsOf, pairId, plain,
 type Obj = Record<string, unknown>;
 /** The sounds that the app checks, each with its words. */
 const CHECKED = new Map((JSON.parse(readFileSync(new URL('../src/sounds/words.json', import.meta.url), 'utf8')) as { sounds: { id: string; strong: number | null; words: object; listen: string[] }[] }).sounds.filter(s => s.strong !== null).map(s => [s.id, Object.keys(s.words).filter(w => !s.listen.includes(w))]));
+/** One sound for another, in words said alone. */
+const SWAPS = Object.keys((JSON.parse(readFileSync(new URL('../src/sounds/single.json', import.meta.url), 'utf8')) as { swaps: object }).swaps);
 const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/, WORD = /^[A-Za-z]+$/;
 const VOWELS = ['ɪ', 'iː', 'i', 'e', 'æ', 'ʌ', 'ɒ', 'ʊ', 'uː', 'ɔː', 'ɜː', 'ɑː', 'ə', 'əʊ', 'eɪ', 'aɪ', 'aʊ', 'ɔɪ', 'ɪə', 'eə', 'ʊə'];
 const CONSONANTS = ['p', 'b', 't', 'd', 'k', 'ɡ', 'f', 'v', 'θ', 'ð', 's', 'z', 'ʃ', 'ʒ', 'h', 'tʃ', 'dʒ', 'm', 'n', 'ŋ', 'l', 'r', 'j', 'w'];
@@ -39,7 +41,7 @@ export function checkGeneral(data: unknown): string[] {
   };
   const ids = () => { const seen = new Set<string>(); return (x: unknown, p: string) => { if (typeof x !== 'string' || !ID.test(x) || x.length > 50) return bad(p, 'needs an id of lower-case letters, digits and single hyphens'); if (seen.has(x)) bad(p, `id “${x}” is already used`); seen.add(x); }; };
 
-  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'slips', 'sentences', 'phrases', 'points', 'gaps', 'texts']);
+  const g = obj(data, '', ['id', 'voices', 'sounds', 'words', 'slips', 'swaps', 'sentences', 'phrases', 'points', 'gaps', 'texts']);
   if (g.id !== 'general') bad('id', 'must be “general”');
   if (JSON.stringify(g.voices) !== JSON.stringify(VOICES)) bad('voices', `must be ${VOICES.join(', ')}`);
   const words = obj(g.words, 'words', [], typeof g.words === 'object' && g.words ? Object.keys(g.words) : []), used = new Set<string>(), files = new Set<string>();
@@ -85,6 +87,14 @@ export function checkGeneral(data: unknown): string[] {
     });
   });
   for (const id of CHECKED.keys()) if (!slips.has(id)) bad('slips', `“${id}” is missing, but the app checks it`);
+  const swaps = obj(g.swaps, 'swaps', SWAPS);
+  for (const [k, x] of Object.entries(swaps)) {
+    const p = `swaps.${k}`, o = obj(x, p, ['right', 'with', 'what', 'tip'], ['like', 'words']), what = text(o.what, `${p}.what`, 90); text(o.with, `${p}.with`, 50); text(o.tip, `${p}.tip`, 160);
+    if (!text(o.right, `${p}.right`, 80).includes('{word}')) bad(`${p}.right`, 'must name the {word}');
+    if (what.includes('{like}') !== (o.like !== undefined)) bad(p, '“like” and {like} go together');
+    if (o.like !== undefined && !WORD.test(String(o.like))) bad(`${p}.like`, 'must be one word of letters');
+    for (const [w, other] of o.words === undefined ? [] : Object.entries(obj(o.words, `${p}.words`, [], Object.keys(Object(o.words))))) if (!Object.hasOwn(words, w) || !WORD.test(String(other)) || w === other) bad(`${p}.words`, `“${w}” is not among the words, or “${String(other)}” is no other word`);
+  }
   const topicId = ids(), sentenceId = ids(), purposeId = ids(), cueId = ids();
   list(g.sentences, 'sentences', 1, 20, (x, p) => {
     const o = obj(x, p, ['id', 'name', 'tip', 'items']); topicId(o.id, p); text(o.name, p, 40); text(o.tip, `${p}.tip`, 260);

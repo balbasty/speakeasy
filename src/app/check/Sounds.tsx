@@ -32,7 +32,7 @@ export function CheckSounds({ synced }: { /** Whether the numbers also go to Goo
   if (!m || missing === null || offered === undefined) return noted ? frame(null) : null;
   const here = missing === 0, size = inMB(missing);
   if (!here && !got && offered === false) return noted ? frame(<p>The check is not available at the moment.</p>) : null; // this version of the site came without the model
-  const about = <p>In “Say the words”, tap “Check it” after a recording. A model on this device then tells you which word it understood, and what to change. It misses some mistakes, and it is sometimes wrong. Trust your own ear too. It never gives a score.</p>;
+  const about = <p>In “Say the words”, tap “Check it” after a recording. A model on this device then tells you which word it understood, and what to change. It misses some mistakes, and it is sometimes wrong. Where it is weak, it says “Experimental”. Trust your own ear too. It never gives a score.</p>;
   if (doing && 'bytes' in doing) return frame(<>{about}<p>Downloading: {inMB(doing.bytes)} of {inMB(m.SIZE)}. You can go on using the app, but keep it open.</p><progress value={doing.bytes} max={m.SIZE} aria-label="Downloading the model" /><p class="row"><button type="button" class="btn" onClick={m.stopGetting}>Stop</button></p></>);
   const get = () => { setNote(null); void m.get(); }, remove = () => { ask(null); void m.remove().then(() => setNote({ text: 'The files have been removed.' }), () => setNote({ bad: true, text: 'The files could not be removed. Clear this site’s data in your browser settings.' })); };
   return frame(<>

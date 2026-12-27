@@ -6,15 +6,19 @@ import { chooseBySound } from '../src/ctc.ts';
 import { MOST_STOPS, choice, isOn, possible, readChoice } from '../src/app/check/choice.ts';
 import { SOUND_CHECK } from '../src/config.ts';
 import { withCheck } from '../scripts/check-parts.ts';
-import { mistakeIn, remarkOn, verdictOf } from '../src/app/check/say.ts';
+import { levelOf, mistakeIn, remarkOn, verdictOf } from '../src/app/check/say.ts';
+import { askedOf, levelIn } from '../src/app/check/asked.ts';
+import { nowOf, type Understood } from '../src/app/check/CheckIt.tsx';
+import { swapsOf } from '../src/app/general/swaps.ts';
+import { LIMITS, between } from '../src/sounds/single.ts';
 import { SOUNDS } from '../src/sounds/words.ts';
-import { NO_HISS, hiss, samples } from '../src/app/check/sound.ts';
+import { NO_HISS, hiss, needsHiss, samples } from '../src/app/check/sound.ts';
 import { exportState, openFile } from '../src/app/lib/backup.ts';
 import { StateError, addChecked, addPractised, addTried, combineWith, erase, forgetTries, isBlank, mergeStates, newState, parseState, replaceWith, type State } from '../src/app/lib/state.ts';
 import { MOST_TRIES, noTries, tried, triesOf, type Tried, type Tries } from '../src/app/lib/tries.ts';
 import { general } from '../src/app/general/content.ts';
-import { clipsOf } from '../src/app/general/types.ts';
-import { canCheck, canTry, checksIn, everything, reviewRound, sayRound } from '../src/app/general/choose.ts';
+import { clipsOf, isAgain, wordsOf as allIn } from '../src/app/general/types.ts';
+import { everything, reviewRound, sayRound } from '../src/app/general/choose.ts';
 import { hardTopics } from '../src/app/general/mix.ts';
 import { RULE } from '../src/sounds/difficulty.ts';
 
@@ -47,8 +51,8 @@ describe('what is said about one word', () => {
     for (const w of ['fish', 'foot', 'early', 'washed', 'called', 'bank', 'country', 'soap', 'thirsty', 'mother']) { expect(experimentalIn(w), w).toBeDefined(); expect(trustedIn(w), w).toBeUndefined(); } expect(trustedIn('green')).toBeDefined(); expect(experimentalIn('green')).toBeUndefined(); for (const w of ['girl', 'helped', 'month', 'clothes', 'job', 'constructor']) expect(limitedIn(w), w).toBeUndefined();
   });
   it('needs strong evidence before another word is named, and some before the word itself', () => { for (const s of [...TRUSTED, ...EXPERIMENTAL]) { const w = Object.keys(s.words).find(w => limitedIn(w) === s)!; expect(of(w, s.strong), s.id).toBe('again'); expect(of(w, s.strong + 0.01), s.id).toBe('unclear'); expect(of(w, 1.01), s.id).toBe('fine'); expect(of(w, 0.01), s.id).toBe(s.id === 'short-u' ? 'fine' : 'unclear'); expect(of(w, -40, false), s.id).toBe('unclear'); expect(s.strong).toBeLessThanOrEqual(s.experimental ? -0.5 : -2.5); } });
-  it('never happens for sounds without such a limit', () => { const others = SOUNDS.filter(s => s.strong === null); expect(others.map(s => s.id)).toEqual(['j-job']); for (const w of others.flatMap(s => Object.keys(s.words))) { expect(limitedIn(w)).toBeUndefined(); expect(trustedIn(w)).toBeUndefined(); expect(of(w, -40)).toBe('unclear'); } });
-  const wrong = (w: string, has: string) => soundsFor(w)[1].find(x => x.includes(has))!, said = (w: string, has: string) => { const m = mistakeIn(w, wrong(w, has)); return `${m.name ?? `${w} ${m.as}`} | ${m.what}`; };
+  it('has no limit in the phrase for j', () => { const others = SOUNDS.filter(s => s.strong === null); expect(others.map(s => s.id)).toEqual(['j-job']); for (const w of others.flatMap(s => Object.keys(s.words))) { expect(limitedIn(w)).toBeUndefined(); expect(trustedIn(w)).toBeUndefined(); } });
+  const wrong = (w: string, has: string) => askedOf(w)!.sounds[1].find(x => x.includes(has))!, said = (w: string, has: string) => { const m = mistakeIn(w, wrong(w, has)); return `${m.name ?? `${w} ${m.as}`} | ${m.what}`; };
   it('names the other word, or what was different where there is no such word', () => {
     expect(said('green', 'ɪ')).toBe('grin | Your vowel sounded like the short i in “grin”.'); expect(said('milk', 'iː')).toBe('milk with a long ee | Your vowel sounded like the long ee in “sheep”.'); expect(said('foot', 'uː')).toMatch(/^foot with a long oo/);
     expect(said('washed', 'ʃ ɪ d')).toBe('washed with an extra syllable at the end | You said the e of -ed.'); expect(said('washed', 'ʃ ɐ')).toBe('wash | We did not hear the t at the end.'); expect(said('arm', 'h')).toMatch(/^harm \| .*as in “harm”/); expect(said('chair', 'ʃ')).toMatch(/^share/); expect(said('chips', 's ɪ')).toMatch(/^sips/);
@@ -58,6 +62,41 @@ describe('what is said about one word', () => {
     const clips = new Set(clipsOf(general).map(c => c.id));
     for (const w of [...TRUSTED, ...EXPERIMENTAL].flatMap(s => Object.keys(s.words)).filter(limitedIn)) for (const way of [...soundsFor(w)[1].filter((_, i) => i % 7 === 0), undefined]) { const m = mistakeIn(w, way); expect(m.name, w).not.toBe(w); expect(m.tip && m.right.includes(w), w).toBeTruthy(); expect(`${m.what}${m.right}${m.tip}`, w).not.toMatch(/[{}]|correct|wrong|score|French/i); if (m.hear) expect(clips.has(m.hear.clip), m.hear.clip).toBe(true); }
   });
+});
+
+describe('every word of the general practice', () => {
+  const words = Object.keys(general.words), alone = words.filter(w => !isAgain(general, w)), vocab = JSON.parse(readFileSync(new URL('./fixture/ipa-vocab.json', import.meta.url), 'utf8')) as Record<string, number>;
+  const said = (w: string, swap: string) => { const s = askedOf(w)!.slips.find(s => s.swap?.swap === swap)!, m = mistakeIn(w, [...s.ways][0]); return `${m.name ?? `${w} ${m.as}`} | ${m.what}`; };
+  it('can be checked, with symbols that the model knows and never the same for right and wrong', () => {
+    for (const w of new Set(general.sounds.flatMap(allIn))) { const [right, wrong, neither] = askedOf(w)!.sounds; expect(right.length && wrong.length, w).toBeTruthy(); expect(right.length + wrong.length + neither.length, w).toBeLessThan(600); for (const x of [...right, ...wrong, ...neither]) for (const s of x.split(' ')) expect(Object.hasOwn(vocab, s), `${w}: ${s}`).toBe(true); expect(right.filter(x => wrong.includes(x) || neither.includes(x)), w).toEqual([]); expect(wrong.filter(x => neither.includes(x)), w).toEqual([]); for (const s of askedOf(w)!.slips) expect(s.ways.size, w).toBeGreaterThan(0); }
+    for (const w of ['', '__proto__', 'constructor', 'nonsense']) expect(askedOf(w)).toBeNull();
+  });
+  it('is compared with its close words in every topic', () => {
+    for (const t of general.sounds) for (const [a, b] of t.pairs) for (const [x, y] of [[a, b], [b, a]] as const) { const s = between(general.words[x]!.sounds, general.words[y]!.sounds); expect(LIMITS[s.swap], `${x}-${y}`).toBeDefined(); if (!isAgain(general, x)) expect(said(x, s.swap), x).toMatch(new RegExp(`^${y} \\|`)); }
+    expect(swapsOf(general, 'cheap').map(s => s.swap)).toEqual(['iː>ɪ', 'tʃ>ʃ', 'tʃ>dʒ']); expect(swapsOf(general, 'decided').map(s => s.swap)).toEqual(['ɪ d>']);
+  });
+  it('names the other word, or what was different', () => {
+    expect(said('ship', 'ɪ>iː')).toBe('sheep | Your vowel sounded like the long ee in “sheep”.'); expect(said('three', 'θ>t')).toMatch(/^tree \| Your th sounded like the t in “tree”/); expect(said('job', 'dʒ>ʒ')).toBe('job with a softer j | Your j sounded like the soft sound in “measure”.'); expect(said('ear', '>h')).toMatch(/^hear/); expect(said('worked', 't>')).toBe('work | We did not hear the t at the end.'); expect(said('good', 'ʊ>uː')).toBe('good with a long oo | Your vowel sounded like the long oo in “food”.'); expect(said('believe', 'v>f')).toMatch(/^belief/);
+  });
+  it('has something to say about every mistake, with a tip and no loose ends', () => {
+    const clips = new Set(clipsOf(general).map(c => c.id));
+    for (const w of words) for (const s of askedOf(w)!.slips) { const m = mistakeIn(w, [...s.ways][0]); expect(m.name, w).not.toBe(w); expect(m.tip && m.right.includes(w), w).toBeTruthy(); expect(`${m.what}${m.right}${m.tip}`.replace(`“${w}”`, ''), w).not.toMatch(/[{}]|undefined|correct|wrong|score|French/i); if (!isAgain(general, w)) expect(m.tip, w).not.toMatch(/\bagain\b/); if (m.hear) expect(clips.has(m.hear.clip), m.hear.clip).toBe(true); expect(general.sounds.find(t => t.id === s.topic), w).toBeDefined(); }
+  });
+  it('has one of three levels, and the weakest where the model was hardly measured or often wrong', () => {
+    const count = (l: string) => alone.filter(w => levelIn(w) === l).length; expect(count('reliable') + count('experimental') + count('weak')).toBe(alone.length); for (const l of ['reliable', 'experimental', 'weak']) expect(count(l), l).toBeGreaterThan(30);
+    for (const w of ['walk', 'heart', 'worked', 'trees']) expect(levelIn(w), w).toBe('reliable'); for (const w of ['ship', 'big', 'think', 'watch']) expect(levelIn(w), w).toBe('experimental'); for (const w of ['job', 'hat', 'cup', 'thing', 'three', 'believe', 'girl', 'month', 'helped', 'nonsense']) expect(levelIn(w), w).toBe('weak');
+    for (const [k, { strong, sure }] of Object.entries(LIMITS)) { expect(strong, k).toBeLessThanOrEqual(-0.5); expect(sure, k).toBeGreaterThanOrEqual(0); }
+  });
+  it('trusts what it says about a mistake as far as that comparison, not the others of the word', () => {
+    const { slips } = askedOf('hall')!, way = (swap: string) => [...slips.find(s => s.swap?.swap === swap)!.ways][0]!, t = tried('hall', 1, -9, true); expect(levelOf(t, way('h>'))).toBe('reliable'); expect(levelOf(t, way('ɔː>əʊ'))).toBe('weak'); expect(levelOf({ ...t, margin: 9 })).toBe('weak');
+    expect(verdictOf(tried('ship', 1, -2, true), [...askedOf('ship')!.slips[0]!.ways][0])).toBe('again'); expect(verdictOf(tried('ship', 1, -1.9, true), [...askedOf('ship')!.slips[0]!.ways][0])).toBe('unclear'); expect(verdictOf(tried('ship', 1, -9, false))).toBe('unclear');
+  });
+  it('saves no numbers for words said alone, nor about a second sound in the phrase', () => {
+    const now = (w: string, margin: number, way?: string) => nowOf(w, { is: 'done', tried: tried(w, NOW, margin, true), way }) as Understood;
+    for (const w of alone) expect(saved(now(w, -9).tried).lists, w).toEqual([]);
+    const [main, extra] = askedOf('help')!.slips; expect(now('help', -9, [...main!.ways][0])).toMatchObject({ verdict: 'again', level: 'reliable', tried: { clear: true } }); expect(now('help', -9, [...extra!.ways][0])).toMatchObject({ verdict: 'again', level: 'weak', tried: { clear: false } });
+  });
+  it('needs high sounds in the recording only for th, s and z', () => { for (const [w, yes] of [['think', true], ['sink', true], ['prize', true], ['trees', true], ['mother', true], ['cats', true], ['ship', false], ['job', false], ['tree', true], ['walk', false], ['cat', false]] as const) expect(needsHiss(askedOf(w)!), w).toBe(yes); });
 });
 
 describe('what is said about a sound', () => {
@@ -77,13 +116,10 @@ describe('what is said about a sound', () => {
 });
 
 describe('a round with the check on', () => {
-  it('is made of phrases that can be checked, and nothing else', () => {
-    for (const t of general.sounds) for (let i = 0; i < 20; i++) { const all = sayRound(general, t, [], 0, Math.random, true), can = (t.again ?? []).some(w => limitedIn(w)); expect(all.every(checksIn(t)), t.id).toBe(can); if (can) expect(all.every(x => canCheck(x) || canTry(x))).toBe(true); expect(all.length, t.id).toBeGreaterThanOrEqual(8); }
-  });
+  it('is the same as without it: words alone, then phrases', () => { for (const t of general.sounds) for (let i = 0; i < 20; i++) { const all = sayRound(general, t, [], 0, Math.random); expect(all.every(x => x.kind === 'say' && !!askedOf(x.word)), t.id).toBe(true); expect(all.some(x => x.kind === 'say' && !x.again), t.id).toBe(true); } });
   it('leads from a marked word in a mix to the topic whose sound was checked', () => {
-    const say = (word: string) => ({ id: `say/${word}`, kind: 'say' as const, word, again: true }), did = ['uncle', 'foot'].map(say); expect(hardTopics(general, did, [], [did[0]!]).map(t => t.id)).toEqual(['h']); expect(hardTopics(general, did, [], did).map(t => t.id).sort()).toEqual(['h', 'u-oo']); expect(hardTopics(general, did, [])).toEqual([]);
+    const say = (word: string) => ({ id: `say/${word}`, kind: 'say' as const, word, again: true }), did = ['uncle', 'foot'].map(say), marked = (word: string, topic: string) => ({ item: say(word), topic }); expect(hardTopics(general, did, [], [marked('uncle', 'h')]).map(t => t.id)).toEqual(['h']); expect(hardTopics(general, did, [], [marked('uncle', 'h'), marked('foot', 'u-oo')]).map(t => t.id).sort()).toEqual(['h', 'u-oo']); expect(hardTopics(general, did, [])).toEqual([]);
   });
-  it('knows what cannot be checked', () => { const say = (word: string, again: boolean) => ({ id: `say/${word}`, kind: 'say' as const, word, again }); expect([say('green', true), say('green', false), say('foot', true), say('month', true), say('job', true)].map(x => [canCheck(x), canTry(x)])).toEqual([[true, false], [false, false], [false, true], [false, false], [false, false]]); });
   const id = (w: string) => `say/${w}`, of = (s: State, w: string) => s.general.find(m => m.id === id(w));
   const t = (word: string, margin: number, clear = true) => ({ tried: tried(word, NOW, margin, clear), id: id(word), again: verdictOf(tried(word, NOW, margin, clear)) === 'again' });
   it('counts a word at once, and what is due stays due', () => {

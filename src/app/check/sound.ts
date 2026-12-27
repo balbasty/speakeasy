@@ -1,4 +1,5 @@
 import { RATE } from '../../audio.ts';
+import type { Asked } from './asked.ts';
 
 /** The samples of our own WAV files: 16-bit, one channel, after a header of 44 bytes. See lib/pcm.ts. */
 export async function samples(wav: Blob): Promise<Float32Array> {
@@ -7,13 +8,14 @@ export async function samples(wav: Blob): Promise<Float32Array> {
 }
 
 /** What tells th and s from other sounds lies above 4 kHz. Some wireless headsets and phone lines cut that off, and then “sink” sounds like “think”. */
-export const NEEDS_HISS: readonly string[] = ['th-think', 'th-this', 's-end'];
+const NEEDS_HISS: readonly string[] = ['th-think', 'th-this', 's-end'];
+export const needsHiss = ({ slips }: Asked): boolean => slips.some(({ sound, swap }) => (sound ? NEEDS_HISS.includes(sound.id) : /^.*[θðsz].*>|^[^>]+>[θðsz]/.test(swap!.swap)));
 /** Below this there is no real hiss. Measured on 13 synthetic voices: -37 dB and more when clean, with echo or with noise, -39 dB and less over a phone line. */
 export const NO_HISS = -37;
 export const hasHiss = (audio: Float32Array) => hiss(audio) > NO_HISS;
 const FRAME = 512, LOW = 4300, HIGH = 7300;
 /**
- * How loud the loudest hiss between 4.3 and 7.3 kHz is, against the loudest moment of the voice, in dB. The phrase always has one: the s of “Say”.
+ * How loud the loudest hiss between 4.3 and 7.3 kHz is, against the loudest moment of the voice, in dB. The phrase always has one, the s of “Say”. Of our own clips of words alone, 98 in 100 are above the limit, also those without an s, and none of them over a phone line.
  */
 export function hiss(audio: Float32Array): number {
   const from = Math.ceil((LOW * FRAME) / RATE), to = Math.floor((HIGH * FRAME) / RATE);

@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { SOUND_CHECK } from '../../config.ts';
 import { Icon, Message } from '../ui/bits.tsx';
-import { trustedIn } from '../../check/sounds.ts';
-import { Rough, RoughNote, roughOf } from './Rough.tsx';
+import { RoughNote } from './Rough.tsx';
 import { choice, choose, MOST_STOPS, possible, useChoice } from './choice.ts';
 
 type Model = typeof import('./model.ts');
@@ -32,7 +31,7 @@ export function SwitchedOff() {
 }
 
 /** Offers the check once, where it would help. Whoever says no is not asked again, and nothing is downloaded before a tap. */
-export function Offer({ words }: { /** What was or will be said here, to name the experimental sounds. */ words: readonly string[] }) {
+export function Offer({ words }: { /** What was or will be said here, to say where the check is weak. */ words: readonly string[] }) {
   const { on, no } = useChoice(), [was] = useState(on), [m, setModel] = useState<Model | null>(null), [missing, setMissing] = useState<number | null>(null), [, tick] = useState({});
   const ask = possible() && !on && !no;
   useEffect(() => {
@@ -46,7 +45,7 @@ export function Offer({ words }: { /** What was or will be said here, to name th
   const doing = m.progress(), bytes = doing && 'bytes' in doing ? doing.bytes : null;
   return <section class="card offer"><h2>Let the app check your words</h2>
     <p>After a recording, tap “Check it”. A model on this device then tells you which word it understood, and what to change.</p>
-    {roughOf(words).length > 0 && <p><Rough /> <RoughNote words={words} mixed={words.some(w => trustedIn(w))} /></p>}
+    <p><RoughNote words={words} /></p>
     {bytes !== null ? <><p>Downloading: {inMB(bytes)} of {inMB(m.SIZE)}. You can go on practising, but keep the app open.</p><progress value={bytes} max={m.SIZE} aria-label="Downloading the model" /><p class="row"><button type="button" class="btn" onClick={m.stopGetting}>Stop</button></p></>
       : <>{missing > 0 && <p class="soft">It needs {inMB(m.SIZE)} on this device. Use Wi-Fi.</p>}
         <p class="row"><button type="button" class="btn" onClick={() => (missing ? void m.get() : choose({ on: true, got: true, stops: 0 }))}>Turn on the check{missing > 0 && ` (${inMB(missing)})`}</button><button type="button" class="btn quiet" onClick={() => choose({ no: true })}>No, thanks</button></p>

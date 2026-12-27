@@ -57,6 +57,9 @@ export function phraseWays(sound: Sound, word: string): Apart {
   return { right: right.flatMap(around), wrong: wrong.flatMap(around), neither: neither.flatMap(around) };
 }
 
+/** The same for spellings that are made elsewhere. */
+export const inPhraseToo = (ways: string[]): string[] => ways.flatMap(around);
+
 /** The phrase with one of these sounds, as the model writes them, in the marked place. */
 export const phraseWith = (sound: Sound, word: string, sounds: string[]): string[] => placed(sound.words[word]!, sound.right)(sounds).flatMap(around);
 
