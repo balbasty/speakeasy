@@ -1,5 +1,7 @@
 # How far the check of sounds can be trusted
 
+Measurements are kept in the branch `claude/chore/benchmarks`. Look there before measuring anything.
+
 The check compares how well a recording fits the word said right and the word with a likely mistake (`src/sounds/words.json`, `src/sounds/notation.ts`). It names a word only at the
 limit given here or below. It makes two kinds of errors: it names a good word, or it misses a mistake.
 
@@ -43,6 +45,23 @@ Here the data was split first: some voices, and half of the British words, were 
 - **j is not checked.** The model writes "j" for most sounds of "usual", so it found that mistake in 9 of 60, but it named 6 of 12 good British words and 17 of 60 in noise. That is no better than chance.
 - f and v in place of th are not counted as mistakes on purpose: the model often writes them for a good British th.
 - "Month", "health", "north", "something" and "clothes" are not checked, because the model often mishears them.
+
+## What "Check it" says
+
+"Check it" has three answers: the word itself, the mistake, or "not sure". The mistake needs the limits above. The word itself counts as understood only when it fits better than the mistake by more than 1
+(0 for the short oo). That number was looked at on nine synthetic voices, and this is what the nine others gave. The limits for the mistakes are older and were set on some of these voices.
+
+| | The word was understood | Another was named | Not sure |
+|---|---|---|---|
+| Reliable sounds, good words (clean, echo, noise): 684 | 94 in 100 | 0 | 6 |
+| Reliable sounds, mistakes made on purpose: 364 | 1 | 81 | 18 |
+| Experimental sounds, good words: 1,337 | 85 | 2 | 13 |
+| Experimental sounds, mistakes made on purpose: 1,420 | 18 | 54 | 28 |
+
+- **Which mistake it was** is nearly always right once one is named. Only "a" (hat) and "u" (cup) mix up some of theirs: "ar" for "u", and "e" for "a".
+- **A longer list does not help.** The model's favourite among 1,500 common words was another one for 13 in 100 good words, and for 22 in 100 with echo or noise. That list would name wrong words more often than the
+  comparison with one known mistake does. So "We understood" uses that comparison, and says "not sure" for the rest.
+- **What gets past it:** "e" for short i, "u" for short oo, "o as in hot" for u (cup) and "e" for er are nearly always taken for the word itself.
 
 ## Louder recordings
 

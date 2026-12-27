@@ -228,30 +228,34 @@ If it is ever turned off, nothing offers it, nothing of it is downloaded or star
 ("Yes" for a phrase). `SOUND_CHECK=off npm run build` makes one build without it, and `SOUND_CHECK=off npm test` tests that way. What follows here is for when it is on.
 
 **Nobody has to rate themselves.** After saying something, "Next" is the main button and counts as fine. "Bring it back tomorrow" is there for whoever wants it.
-With the check below switched on, a recording of a word that it knows well has only "Next", and the check decides after the round. Without a recording, the second button is there.
+With the check below switched on, "Check it" is there too. Nothing asks for it: a word that is not checked counts as practised.
 
-**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, or at the end of a round. The last two offer it
+**The check of sounds** is optional and off until it is switched on: in Settings, on the page of a sound that it knows, under a recording, or at the end of a round. The last three offer it
 only until the learner says no. Switching it on downloads the model (332 MB) from our own site. The code that the trial page also uses is in `src/check/`, and the rest in `src/app/check/`.
 
 - **The round:** in a topic that can be checked, "Say the words" then has only phrases ("Say … again.") that can be checked. Other topics say that they cannot be checked.
-- **When:** only after the round, in a new worker that ends after it. "Skip", leaving or hiding the page ends it at once, and the recordings go.
-  One check runs at a time, over all tabs, because of the memory.
+- **"Check it"** comes after a recording, right under the word, as often as the learner likes. If the model is not on the device, the same button offers the download.
+- **The worker** (`src/app/check/session.ts`) starts at the first "Check it". It stays for the next words and for another round, and ends at once when the learner leaves the round or hides the page. Starting it
+  for every word took several times as long, and some browsers give the memory of an ended worker back late. One check runs at a time, over all tabs, because of the memory.
 - **When it does not start:** the worker gives signs while it starts. After 25 s of silence it is ended, and one quiet second try follows, with a new worker. Not after a crash, with damaged
-  files, after a failed safety test, or once a word has been checked. The model never stays between two rounds: on a phone, recordings and other models need that memory.
+  files, after a failed safety test, or once a word has been checked.
 - **After a recording:** the sound worklet ends before its audio context is closed (`src/app/lib/recorder.ts`). Otherwise WebKit keeps a thread with a JavaScript engine for each recording until
   the page is closed. After 40 recordings the check took about twice as long to start, and on a busy computer it did not start at all.
-- **What it says about words:** "Worth another go", with the example, the learner's own recording until the page is left or hidden, and "It sounded nearer to long oo, as in food."
-  The rest is "Nothing stood out" or "We could not hear these well". It never says that a word was right or wrong, and gives no number.
-- **What comes back:** a word counts as practised at "Next", so nothing is lost if the check is skipped, fails or never ends. After a check, words worth another go come back the
-  next day. Where nothing stood out, a word that is due comes later, but it never leaves Review by the check alone, because the check misses many mistakes: every 21 days at most.
-- **When a word is named:** only below a strict limit, `strong` in `src/sounds/words.json`. A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **What it says about a word:** "We understood: grin", next to "Your word: green", then what made the difference, one tip, and buttons to hear the example, the other word and oneself. Where the mistake
+  makes no other word: "We understood: milk, but with a long ee". "We understood: green" when it fits, and nothing more. "We are not sure what you said" when neither fits well enough, with what to try.
+  The texts are in `slips` in `content/general.json`, one for each mistake. It never says that a word was right, and gives no number.
+- **The limits:** a mistake is named only at `strong` in `src/sounds/words.json` or below. The word itself counts as understood only above `SURE` in `src/app/check/say.ts`. Between them it is "not sure".
+  A sound without a limit is not checked in the app, and neither is a word under `listen`.
+- **The end of the round** lists what was understood, those worth another go first, with "Practise these again".
+- **What comes back:** a word that was misunderstood the last time it was checked comes back the next day. A later good try in the same exercise clears that. A word that was understood and is due comes later, but it never
+  leaves Review by the check alone, because the check misses mistakes: every 21 days at most. "Not sure" changes nothing. If the learner goes on while the check is at work, its answer still counts.
 - **Experimental sounds** (`experimental` in the same file) are short i, short oo, a (hat), u (cup), o (boat), er, both th, and -ed said t or d: few British samples, many mistakes missed, or good words named too often. They have the label
-  "Experimental" and their own group after the round. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, and its words in a topic, with a line in `NEARER` (`src/app/check/say.ts`). j is not checked.
-- **What it says about a sound:** at most one sentence in a round, "Long ee, as in green: this sound may need practice." It needs at least five clear tries with three words.
+  "Experimental" wherever the app speaks of them. Nothing follows from them by itself: no change to Review, no number saved, no sentence about the sound. The learner may bring a word back. Another sound joins as data: a limit, the flag, its words in a topic, and its texts in `slips`. j is not checked.
+- **What it says about a sound:** at most one sentence at the end of a round, "In your last rounds, we often misunderstood this sound: long ee, as in green." It needs at least five clear tries with three words.
   `src/sounds/difficulty.ts` weighs the last tries with how often the model is wrong (`phrase` in `src/sounds/words.json`).
 - **What is saved:** `tries`, below, as numbers. Whether it is on belongs to the device: `speakeasy:check` is not part of a saved copy.
 - **When it goes wrong:** missing or damaged files are never downloaded again by themselves, and the check is then off. A mark (`speakeasy:check:busy`) shows that the page died during
-  a check. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
+  a check. It is there as long as the model is in memory. After the first time, the model goes after every word (`each`), also in later rounds. Twice in a row switches the check off. The next page of the general practice says so once, and Settings says why.
 - **How far it can be trusted:** see `docs/PRONUNCIATION.md`.
 
 **What comes back** (`src/app/general/schedule.ts`): something missed comes back the next day. If it goes well then, it comes back
@@ -408,6 +412,7 @@ interface General {
   id: 'general'; voices: Voice[];
   sounds: { id; name; example; tip; pairs: [string, string][]; say: string[]; again?: string[] }[];   // a pair differs in one sound only; `again`: words said in “Say … again.”
   words: Record<string, { sounds: string; without?: Voice[]; withoutAgain?: Voice[] }>;                      // phonemes with a space between them, ˈ before the stressed syllable; voices that say it badly
+  slips: { sound; right: string; heard: { as?: string[]; with; what; like?; tip; words?: Record<string, string> }[] }[];   // what “Check it” says about each mistake; `words`: green → grin
   sentences: { id; name; tip; items: { id; marked: string }[] }[];                   // [strong], {main stress}, | pause, _ joined words
   phrases: { id; name; about; items: { id; cue; task; ways: { level: 'B1' | 'B2'; text }[] }[] }[];
   points: { id; name; kind: 'situation' | 'opinion'; text; point: Ask; next: Ask }[];   // Ask = { right; wrong: [text, why][] }
