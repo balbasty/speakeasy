@@ -1,0 +1,24 @@
+   page before 1780 MB
+   {"said":1,"ms":11183,"run":3070,"before":2419,"peak":3169,"after":853}
+   {"said":2,"ms":2614,"run":2605,"before":860,"peak":861,"after":856}
+   {"said":3,"ms":3113,"run":3104,"before":872,"peak":880,"after":879}
+   {"said":4,"ms":2630,"run":2622,"before":891,"peak":896,"after":895}
+   {"said":5,"ms":2600,"run":2593,"before":911,"peak":915,"after":914}
+   {"said":6,"ms":2148,"run":2143,"before":923,"peak":927,"after":918}
+   {"said":7,"ms":2417,"run":2411,"before":926,"peak":927,"after":926}
+   {"said":8,"ms":2360,"run":2353,"before":935,"peak":937,"after":932}
+   {"said":9,"ms":2328,"run":2321,"before":938,"peak":941,"after":940}
+   {"said":10,"ms":2323,"run":2316,"before":950,"peak":950,"after":950}
+   {"said":11,"ms":2188,"run":2178,"before":962,"peak":972,"after":969}
+   {"said":12,"ms":2668,"run":2651,"before":975,"peak":979,"after":974}
+   {"said":13,"ms":2874,"run":2860,"before":978,"peak":984,"after":983}
+   {"said":14,"ms":3092,"run":3080,"before":990,"peak":994,"after":989}
+   {"said":15,"ms":2994,"run":2979,"before":996,"peak":1004,"after":1003}
+   {"said":16,"ms":3369,"run":3359,"before":1010,"peak":1015,"after":1015}
+   {"said":17,"ms":2751,"run":2740,"before":1022,"peak":1026,"after":1015}
+   {"said":18,"ms":2913,"run":2904,"before":1024,"peak":1031,"after":1031}
+   {"said":19,"ms":3118,"run":3109,"before":1014,"peak":1026,"after":1026}
+   {"said":20,"ms":2911,"run":2903,"before":1031,"peak":1036,"after":1035}
+   SUMMARY webkit keep: first 11183 ms, then 2751 ms (median), model 2740 ms; peak at the first word 3169 MB, highest ever 3169 MB, after the last 1035 MB
+ok probe keep (200595 ms)
+0 stalled

@@ -16,11 +16,13 @@ The app's own rules, drawn from this, are in `docs/PRONUNCIATION.md` and `src/so
 | How well does speech to text (Moonshine) hear the exam sentences, British and French speakers? | Raw results, without a written summary | `speech-to-text/` |
 | Are the app's own clips clear? | Raw results of listening to each clip with the models | `clips/` |
 | Can a spoken reply be matched to the expected one? | Raw results, clean and noisy, tiny and base | `reply-matching/` |
+| Can the app name the word it understood ("Check it")? | Yes for one known mistake: reliable sounds said right 94 in 100 (0 wrong, 6 not sure), mistakes named 81 in 100. Synthetic voices only | `word-heard/SUMMARY.md` |
+| And out of a longer list of about 1,500 words? | No: another word came first for 13 in 100 clear good words | `word-heard/SUMMARY.md` |
+| How long does one word take, and how much memory? | About 5 s for the first and 2.4 s later in Chromium on 4 shared cores. No phone measured | `word-heard/probe-*.txt` |
 | Which small language model answers best as an examiner? | Raw answers, blind sheets, keys and marks | `chat-models/` |
 
 ## Not measured yet
 
-- Naming one word out of a longer list. (Planned with the "Check it" button.)
 - French or other learners saying the app's words, and real phones.
 
 Known from the owner's devices: on an iPhone 13 mini (Safari), three models loaded together crashed the page, and so did the sound model on the graphics chip. It works on the processor, loaded alone.

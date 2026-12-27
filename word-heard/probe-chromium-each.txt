@@ -1,0 +1,13 @@
+   page before 339 MB
+   {"said":1,"ms":5468,"run":2544,"before":353,"peak":841,"after":209}
+   {"said":2,"ms":5127,"run":2444,"before":212,"peak":870,"after":200}
+   {"said":3,"ms":4387,"run":1603,"before":187,"peak":885,"after":216}
+   {"said":4,"ms":4969,"run":2175,"before":219,"peak":884,"after":215}
+   {"said":5,"ms":5781,"run":2608,"before":218,"peak":776,"after":216}
+   {"said":6,"ms":6827,"run":3557,"before":204,"peak":807,"after":212}
+   {"said":7,"ms":5490,"run":2207,"before":200,"peak":802,"after":210}
+   {"said":8,"ms":5420,"run":2326,"before":211,"peak":880,"after":213}
+   {"said":9,"ms":5605,"run":2544,"before":215,"peak":759,"after":214}
+   {"said":10,"ms":5366,"run":2164,"before":217,"peak":773,"after":215}
+   SUMMARY chromium each: first 5468 ms, then 5490 ms (median), model 2444 ms; peak at the first word 841 MB, highest ever 885 MB, after the last 215 MB
+ok probe each (99875 ms)

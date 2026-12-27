@@ -1,0 +1,15 @@
+   waited 18032 ms for the browser to take back what the download left
+   page before 378 MB
+   {"said":1,"ms":11300,"run":3394,"before":1018,"peak":1694,"after":881}
+   {"said":2,"ms":2756,"run":2747,"before":894,"peak":898,"after":898}
+   {"said":3,"ms":1918,"run":1910,"before":913,"peak":922,"after":921}
+   {"said":4,"ms":3134,"run":3125,"before":932,"peak":940,"after":937}
+   {"said":5,"ms":3098,"run":3090,"before":951,"peak":953,"after":941}
+   {"said":6,"ms":3138,"run":3129,"before":953,"peak":958,"after":953}
+   {"said":7,"ms":2830,"run":2820,"before":961,"peak":962,"after":958}
+   {"said":8,"ms":2057,"run":2051,"before":966,"peak":968,"after":968}
+   {"said":9,"ms":2774,"run":2768,"before":978,"peak":979,"after":978}
+   {"said":10,"ms":2603,"run":2592,"before":984,"peak":989,"after":989}
+   SUMMARY webkit keep: first 11300 ms, then 2830 ms (median), model 2820 ms; peak at the first word 1694 MB, highest ever 1694 MB, after the last 989 MB
+ok probe keep (132213 ms)
+0 stalled

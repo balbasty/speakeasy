@@ -1,0 +1,17 @@
+voices 18 choice ['aru_01', 'aru_06', 'bf_emma', 'bf_lily', 'bm_fable', 'bm_lewis', 'southern_english_female_0', 'vctk_p226', 'vctk_p232']
+reliable choice limit 0 | good (clean, echo, noise) 1026 T 97.1 M 0.0 ? 2.9 | mistakes 546 T 2.2 M 78.4 ? 19.4
+reliable choice limit 1 | good (clean, echo, noise) 1026 T 94.8 M 0.0 ? 5.2 | mistakes 546 T 0.9 M 78.4 ? 20.7
+reliable choice limit 2 | good (clean, echo, noise) 1026 T 90.4 M 0.0 ? 9.6 | mistakes 546 T 0.0 M 78.4 ? 21.6
+reliable choice limit 3 | good (clean, echo, noise) 1026 T 76.6 M 0.0 ? 23.4 | mistakes 546 T 0.0 M 78.4 ? 21.6
+reliable report limit 0 | good (clean, echo, noise) 684 T 97.4 M 0.0 ? 2.6 | mistakes 364 T 1.4 M 81.0 ? 17.6
+reliable report limit 1 | good (clean, echo, noise) 684 T 94.4 M 0.0 ? 5.6 | mistakes 364 T 0.8 M 81.0 ? 18.1
+reliable report limit 2 | good (clean, echo, noise) 684 T 90.6 M 0.0 ? 9.4 | mistakes 364 T 0.3 M 81.0 ? 18.7
+reliable report limit 3 | good (clean, echo, noise) 684 T 78.4 M 0.0 ? 21.6 | mistakes 364 T 0.3 M 81.0 ? 18.7
+experimental choice limit 0 | good (clean, echo, noise) 1971 T 87.6 M 2.7 ? 9.6 | mistakes 1824 T 25.1 M 49.7 ? 25.2
+experimental choice limit 1 | good (clean, echo, noise) 1971 T 83.0 M 2.7 ? 14.3 | mistakes 1824 T 21.2 M 49.7 ? 29.1
+experimental choice limit 2 | good (clean, echo, noise) 1971 T 75.0 M 2.7 ? 22.3 | mistakes 1824 T 18.8 M 49.7 ? 31.5
+experimental choice limit 3 | good (clean, echo, noise) 1971 T 59.7 M 2.7 ? 37.6 | mistakes 1824 T 16.4 M 49.7 ? 33.9
+experimental report limit 0 | good (clean, echo, noise) 1337 T 87.3 M 2.2 ? 10.5 | mistakes 1420 T 20.8 M 54.0 ? 25.1
+experimental report limit 1 | good (clean, echo, noise) 1337 T 84.9 M 2.2 ? 12.9 | mistakes 1420 T 17.7 M 54.0 ? 28.2
+experimental report limit 2 | good (clean, echo, noise) 1337 T 78.9 M 2.2 ? 18.9 | mistakes 1420 T 16.1 M 54.0 ? 29.9
+experimental report limit 3 | good (clean, echo, noise) 1337 T 65.5 M 2.2 ? 32.3 | mistakes 1420 T 13.9 M 54.0 ? 32.1

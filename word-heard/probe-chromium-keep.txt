@@ -1,0 +1,23 @@
+   page before 214 MB
+   {"said":1,"ms":5094,"run":2288,"before":231,"peak":896,"after":724}
+   {"said":2,"ms":1970,"run":1951,"before":661,"peak":663,"after":662}
+   {"said":3,"ms":2234,"run":2216,"before":664,"peak":664,"after":664}
+   {"said":4,"ms":1500,"run":1483,"before":666,"peak":667,"after":667}
+   {"said":5,"ms":3218,"run":3198,"before":669,"peak":673,"after":655}
+   {"said":6,"ms":1803,"run":1785,"before":661,"peak":663,"after":663}
+   {"said":7,"ms":2196,"run":2179,"before":574,"peak":577,"after":577}
+   {"said":8,"ms":2456,"run":2440,"before":580,"peak":581,"after":571}
+   {"said":9,"ms":2869,"run":2850,"before":572,"peak":573,"after":573}
+   {"said":10,"ms":2396,"run":2378,"before":575,"peak":576,"after":574}
+   {"said":11,"ms":2476,"run":2455,"before":579,"peak":579,"after":578}
+   {"said":12,"ms":1708,"run":1690,"before":575,"peak":576,"after":574}
+   {"said":13,"ms":1940,"run":1924,"before":577,"peak":578,"after":575}
+   {"said":14,"ms":2846,"run":2828,"before":579,"peak":579,"after":576}
+   {"said":15,"ms":2313,"run":2296,"before":580,"peak":581,"after":574}
+   {"said":16,"ms":2508,"run":2491,"before":575,"peak":576,"after":576}
+   {"said":17,"ms":1941,"run":1923,"before":578,"peak":580,"after":577}
+   {"said":18,"ms":1923,"run":1904,"before":581,"peak":581,"after":580}
+   {"said":19,"ms":3056,"run":3037,"before":576,"peak":577,"after":575}
+   {"said":20,"ms":3358,"run":3339,"before":580,"peak":580,"after":578}
+   SUMMARY chromium keep: first 5094 ms, then 2396 ms (median), model 2378 ms; peak at the first word 896 MB, highest ever 896 MB, after the last 578 MB
+ok probe keep (135382 ms)
