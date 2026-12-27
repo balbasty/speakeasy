@@ -3,7 +3,7 @@ import { RATE } from '../audio.ts';
 import { ModelWorker } from '../running.ts';
 import type { Models } from './engine.ts';
 import type { Role, Speech } from './models.ts';
-import type { Answer, Work } from './worker.ts';
+import type { Answer, Work } from './runs.ts';
 
 /** A worker with one of the two models, or both. Used by the page; tests put a pretend one in its place. */
 class RealModel extends ModelWorker<{ roles: Role[]; speech: Speech }, Work, Answer> {

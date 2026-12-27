@@ -1,6 +1,6 @@
 /** What a model has said is no more trusted than what a stranger types. It is shown only if it passes all of this. These checks cannot tell whether a reply is true or fits. */
-import { clean } from './clean.ts';
-import { claims, contact, distress, insult, serious, sexual, threat } from './safety.ts';
+import { clean } from '../safety/clean.ts';
+import { claims, contact, distress, insult, serious, sexual, threat } from '../safety/safety.ts';
 
 export type Part = 'interactive' | 'conversation';
 export const WHY = ['empty', 'long', 'markup', 'contact', 'role', 'claims', 'serious', 'unkind', 'corrects', 'copies', 'advice'] as const;

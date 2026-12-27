@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import content from '../content/gese-7.json';
 import type { Exam } from '../src/app/lib/types.ts';
 import { usable } from '../src/trial-chat/check.ts';
-import { clean, LONGEST_TURN } from '../src/trial-chat/clean.ts';
+import { clean, LONGEST_TURN } from '../src/safety/clean.ts';
 import { Course } from '../src/trial-chat/course.ts';
 import type { Outcome } from '../src/trial-chat/course.ts';
 import type { ChatEngine, Said } from '../src/trial-chat/engine.ts';

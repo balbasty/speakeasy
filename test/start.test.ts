@@ -48,10 +48,10 @@ describe('the worker', () => {
     await one.get('', 'navigate'); expect(b.updates).toHaveLength(1); expect(await one.get('', 'navigate')).toBe(again['']);
     b.site.files = ONE; await one.get('', 'navigate'); const older = '<script src="./assets/one.js"></script>'; b.site.files = { ...ONE, '': older }; expect(await one.get('', 'navigate')).toBe(ONE['']); expect(await one.get('', 'navigate')).toBe(older);
   });
-  it('opens the app from the site when storage fails, and still insists on the policy of the check', async () => {
-    const files = { ...ONE, 'check/worker.js': 'check' }, b = browser(); b.site.files = files; const one = b.start('1', files); b.site.policy = CHECK_CSP + ONLY; await one.install(); b.site.policy = undefined; b.site.broken = true;
-    expect(await one.get('', 'navigate')).toBe(page('one')); expect(await one.get('assets/one.js')).toBe('1'); expect(b.asked.slice(-2)).toEqual(['', 'assets/one.js']); expect(await one.get('check/worker.js')).toBe(''); // an error, not the file without its policy
-    b.site.policy = CHECK_CSP + ONLY; expect(await one.get('check/worker.js')).toBe('check'); b.site.files = TWO; expect(await one.get('', 'navigate')).toBe(page('two')); expect(b.updates).toHaveLength(1);
+  it.each(['check/worker.js', 'examiner/worker.js'])('opens the app from the site when storage fails, and still insists on the policy of %s', async file => {
+    const files = { ...ONE, [file]: 'check' }, b = browser(); b.site.files = files; const one = b.start('1', files); b.site.policy = CHECK_CSP + ONLY; await one.install(); b.site.policy = undefined; b.site.broken = true;
+    expect(await one.get('', 'navigate')).toBe(page('one')); expect(await one.get('assets/one.js')).toBe('1'); expect(b.asked.slice(-2)).toEqual(['', 'assets/one.js']); expect(await one.get(file)).toBe(''); // an error, not the file without its policy
+    b.site.policy = CHECK_CSP + ONLY; expect(await one.get(file)).toBe('check'); b.site.files = TWO; expect(await one.get('', 'navigate')).toBe(page('two')); expect(b.updates).toHaveLength(1);
     b.site.broken = false; b.site.hangs = true; expect(await one.get('', 'navigate')).toBe(page('one'));
   });
   it('stores its page again when the browser has lost it, but never that of another version', async () => {

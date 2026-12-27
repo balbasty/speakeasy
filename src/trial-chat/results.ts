@@ -1,7 +1,7 @@
 import { median } from '../median.ts';
 import { is, isNumber, isObject, list, quietly } from '../untrusted.ts';
 import { WHY } from './check.ts';
-import { clean } from './clean.ts';
+import { clean } from '../safety/clean.ts';
 import type { By, Outcome } from './course.ts';
 import { CHATS } from './models.ts';
 import type { Chat } from './models.ts';

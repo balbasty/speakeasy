@@ -4,7 +4,7 @@ import type { Recording } from '../app/lib/recorder.ts';
 import type { Exam } from '../app/lib/types.ts';
 import { seconds } from '../page.tsx';
 import { MIC, MicError } from '../recorder.ts';
-import { LONGEST_TURN } from './clean.ts';
+import { LONGEST_TURN } from '../safety/clean.ts';
 import { describe } from '../errors.ts';
 import type { Course, Outcome } from './course.ts';
 import type { Small } from './live.ts';
@@ -12,7 +12,7 @@ import { firstLine, idOf } from './prompts.ts';
 import type { Subject } from './prompts.ts';
 import { RATINGS, turnOf } from './results.ts';
 import type { Arm, Rating, Turn } from './results.ts';
-import { HELP } from './safety.ts';
+import { HELP } from '../safety/safety.ts';
 import { hush, speak } from './voice.ts';
 
 const MOST = 60; // seconds of speech in one turn

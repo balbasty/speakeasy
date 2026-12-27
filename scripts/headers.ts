@@ -22,7 +22,7 @@ export const EXAMINER_CSP = engineCsp([]);
 export const chatCsp = engineCsp;
 
 /**
- * The worker of the check may use WebAssembly and nothing else: no network, no other script, not even its own again.
+ * The worker of the check, and that of the examiner that listens, may use WebAssembly and nothing else: no network, no other script, not even its own again.
  * With `'self'` for scripts it could start a second worker with a wider policy, or send a question mark part to this site with `import()`.
  * Do not add `worker-src 'none'`: WebKit applies it to the worker itself, which then does not start.
  */
@@ -36,7 +36,7 @@ export const ONLY = "; frame-ancestors 'none'";
 /** Cloudflare serves trial-examiner.html at /trial-examiner, and sends /trial-examiner.html there. */
 export const EXAMINER_PATHS = ['/trial-examiner', '/trial-examiner.html'];
 export const CHAT_PATHS = ['/trial-chat', '/trial-chat.html'];
-export const CHECK_PATHS = ['/check/*'];
+export const CLOSED_PATHS = ['/check/*', '/examiner/*'];
 /** The engine's helper threads are workers started from its own file, so they follow the policy of that file. Safari then refuses WebAssembly unless it is allowed here too. */
 export const ENGINE_PATHS = ['/engine/*'];
 /**
@@ -53,7 +53,7 @@ export function headersFile(hosts: string[]): string {
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
   Cross-Origin-Resource-Policy: same-origin
-${[...PAGE_PATHS.map(p => [p, PAGE_CSP]), ...TEXT_PATHS.map(p => [p, TEXT_CSP]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CHECK_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${ONLY}\n${CHECK_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
+${[...PAGE_PATHS.map(p => [p, PAGE_CSP]), ...TEXT_PATHS.map(p => [p, TEXT_CSP]), ...[...EXAMINER_PATHS, ...ENGINE_PATHS].map(p => [p, EXAMINER_CSP]), ...CHAT_PATHS.map(p => [p, chatCsp(hosts)]), ...CLOSED_PATHS.map(p => [p, CHECK_CSP])].map(([p, csp]) => `${p}\n  ! Content-Security-Policy\n  Content-Security-Policy: ${csp}${ONLY}\n${CLOSED_PATHS.includes(p!) ? '  Cache-Control: max-age=3600\n' : ''}`).join('')}`; // the last one lets a round start without a connection. The file's name changes with its content
 }
 
 /** What Cloudflare makes of such a file, for the tests: every matching rule in order, `!` first, then joining what is set twice. */

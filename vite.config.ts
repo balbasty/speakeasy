@@ -59,6 +59,25 @@ function credits(): Plugin {
   };
 }
 
+/** The workers that have a policy of their own get a folder of their own, by the name of their file: see CLOSED_PATHS. */
+const CLOSED: Record<string, string> = { checker: 'check', listener: 'examiner' };
+/**
+ * They may load no other script, so each must be one file. The examiner's holds Transformers.js, which asks for the engine for graphics chips. That one brings a
+ * script of its own, so it gets the one for the processor, which the check has too.
+ */
+function closed(): Plugin {
+  let examiner = false;
+  return {
+    name: 'closed', enforce: 'pre',
+    buildStart({ input }) { examiner = JSON.stringify(input).includes('/src/examiner/listener.ts'); },
+    resolveId(id, from) { return examiner && id === 'onnxruntime-web/webgpu' ? this.resolve('onnxruntime-web/wasm', from) : null; },
+    generateBundle(_, bundle) {
+      const files = Object.values(bundle).filter(o => o.type === 'chunk'), own = files.find(f => Object.values(CLOSED).some(d => f.fileName.startsWith(`${d}/`)));
+      if (own && (files.length > 1 || own.imports.length || own.dynamicImports.length)) this.error(`${own.fileName} must be one file, but it needs ${[...own.imports, ...own.dynamicImports, ...files.filter(f => f !== own).map(f => f.fileName)].join(', ')}`);
+    },
+  };
+}
+
 function site(): Plugin {
   let ending = '';
   return {
@@ -201,9 +220,8 @@ export default defineConfig(({ mode }) => {
     plugins: [credits(), site(), offline(fake)],
     resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
     define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
-    // The worker of the check gets a folder of its own, because it has a policy of its own.
-    worker: { format: 'es', plugins: () => [credits()], rolldownOptions: { output: { entryFileNames: f => (f.name === 'checker' ? 'check/[name]-[hash].js' : 'assets/[name]-[hash].js') } } },
-    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html') } } },
+    worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
+    build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'] },
   };
 });

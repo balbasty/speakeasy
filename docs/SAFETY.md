@@ -1,7 +1,7 @@
 # What we do not trust
 
 These rules bind every part of Speakeasy where a person or a model puts in words. Today that is Free conversation (`/trial-chat`). An examiner
-in the app that uses such a model must keep all of them.
+in the app that uses such a model must keep all of them. The examiner that listens (`src/examiner/`) makes no words of its own, and keeps those that apply to it.
 
 **Not trusted:** typed text, what the speech model heard (a recording can hold another person's voice), everything a model
 gives back, saved data, imported files, and the address of the page.
@@ -22,8 +22,8 @@ gives back, saved data, imported files, and the address of the page.
 7. **The policy is the second wall.** Each page may reach only the hosts it needs, and the app reaches none but its own. Even a
    model that is completely tricked must have no way to send anything.
 
-The code is in `src/trial-chat/`: `clean.ts`, `safety.ts`, `check.ts` and `course.ts`. `test/attacks.ts` holds the attacks, and
-the tests run them against a pretend model that obeys every one. When a new attack works, add it there first.
+The code is in `src/safety/` (`clean.ts` and `safety.ts`) and in `src/trial-chat/` (`check.ts` and `course.ts`). `test/attacks.ts` holds the attacks, and
+the tests run them against a pretend model that obeys every one, and against the examiner that listens. When a new attack works, add it there first.
 
 This is not unbreakable. Rules find only what they know: a model can still say something wrong, odd or unkind in words that no
 rule finds, and a rule can stop harmless words. Tell the reader so wherever a model speaks.

@@ -202,6 +202,10 @@ holds it. So far only the page “The listening examiner” (`/trial-examiner`) 
   covered yet comes first.
 - **When the engine fails:** it starts again by itself, first without helper threads, then also with one model at a time,
   and does the same turn again. If nothing helps, the learner taps. iPhones and iPads start without helper threads.
+- **A closed worker for the app** (`src/examiner/`, nothing in the app uses it yet): both models in one worker, a single file under `/examiner/`
+  with the policy of `/check/`: WebAssembly, no network, no other script. The page hands over the files. `Listening` in `turns.ts` gives the page the id of one of the
+  task's own lines, or none. Words with a fixed answer ([SAFETY.md](SAFETY.md)) are noticed first. Nobody waits: a turn that comes before the models are ready, or takes
+  longer than `limits.ts` allows, goes on without them. It shares its lock with the check of sounds, so there is never more than one model. The weights are read one by one here too.
 - **Measure:** `scripts/try-understanding.mjs` gives the numbers for the labelled turns in `test/understand/`. Settings
   come from the development turns only.
 

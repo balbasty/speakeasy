@@ -11,9 +11,9 @@ const SOUNDS = Object.assign({}, ...Object.values(SETS).map(s => s.of));
 const ALIAS = { 'gese-7': 'sounds' }; // what the set was called when there was one exam. For pages of that version that are still open: to be removed after one release
 const APP = 'speakeasy:app-', CACHE = APP + VERSION, SOUND_CACHE = 'speakeasy:sounds';
 const urlOf = path => new URL(`./${path}`, location.href).href;
-// The worker of the sound check follows the policy that comes with its file. A copy that this script builds has none, so it is only ever passed on
-// as it came, and never without exactly this policy.
-const CHECK = urlOf('check/'), POLICY = __CHECK_POLICY__, closed = r => r?.headers.get('content-security-policy') === POLICY;
+// The workers of the sound check and of the examiner that listens follow the policy that comes with their file. A copy that this script builds has none, so
+// they are only ever passed on as they came, and never without exactly this policy.
+const CLOSED = ['check/', 'examiner/'].map(urlOf), inside = at => CLOSED.some(c => at.startsWith(c)), POLICY = __CHECK_POLICY__, closed = r => r?.headers.get('content-security-policy') === POLICY;
 const HOME = urlOf(''), ASSETS = urlOf('assets/'), OWN = new Set(FILES.map(urlOf));
 /** The sound that an address names, if there is one. */
 const soundAt = at => { const path = at.slice(HOME.length); return at.startsWith(HOME) && Object.hasOwn(SOUNDS, path) ? path : null; };
@@ -46,7 +46,7 @@ async function bring(f, store, earlier) {
   // this must compare the headers too, because such a script follows the policy that comes with it.
   if (f) for (const c of earlier) {
     const r = await c.match(url);
-    if (r && (!url.startsWith(CHECK) || closed(r)) && (await print(await r.clone().arrayBuffer())).startsWith(PRINTS[f])) return store.put(url, r);
+    if (r && (!inside(url) || closed(r)) && (await print(await r.clone().arrayBuffer())).startsWith(PRINTS[f])) return store.put(url, r);
   }
   const r = await fetch(url, { cache: 'reload', priority: 'low' });
   if (!r.ok || r.redirected || !(f ? (await print(await r.clone().arrayBuffer())).startsWith(PRINTS[f]) : ours(await r.clone().text()))) throw new Error(`${f || 'the page'} is not the one of this version`);
@@ -212,6 +212,6 @@ self.addEventListener('fetch', e => {
     if (at !== HOME && at !== `${HOME}index.html`) return;
     e.respondWith(page(p => e.waitUntil(p)).catch(() => fetch(HOME, { cache: 'no-cache' })).catch(() => Response.error()));
   } else if (soundAt(at) && !e.request.headers.has('range')) e.respondWith(sound(soundAt(at), p => e.waitUntil(p)).catch(() => Response.error()));
-  else if (at.startsWith(CHECK)) e.respondWith(own(at).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())).catch(() => Response.error()));
+  else if (inside(at)) e.respondWith(own(at).then(r => (closed(r) ? r : fetch(e.request))).then(r => (closed(r) ? r : Response.error())).catch(() => Response.error()));
   else if (OWN.has(at) || at.startsWith(ASSETS)) e.respondWith(own(at).then(r => r ?? fetch(e.request)));
 });

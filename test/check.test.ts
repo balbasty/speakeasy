@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { APP_CSP, CHECK_CSP, headersFile, headersFor } from '../scripts/headers.ts';
 import { apart, nearby } from '../src/check/apart.ts';
 import { ENGINE_VERSION, lazyFile } from '../src/check/lazy.ts';
+import { readCommon } from '../src/check/closed.ts';
 import { readMessage } from '../src/check/protocol.ts';
 
 /** A small model by hand: y = x + weights, and the plan of protobuf that an ONNX file follows. */
@@ -54,8 +55,8 @@ describe('the policy of the check', () => {
 const VOCAB = { s: 5, 'eɪ': 7 }, ANSWER = { type: 'answer', heard: 0, margin: 1.5, fit: -1, symbols: 's eɪ', heapMB: 375, way: 3 };
 describe('what the worker says', () => {
   it('is copied out, without anything that was not asked for', () => {
-    expect(readMessage({ ...ANSWER, html: '<b>' }, VOCAB)).toEqual(ANSWER); expect(readMessage({ type: 'error', message: '<img src=x>\n\u0000bad' }, VOCAB)).toEqual({ type: 'error', message: 'img src=x bad' });
-    expect(readMessage({ type: 'tested', network: true, text: true, left: ['caches'] }, VOCAB)).toEqual({ type: 'tested', network: true, text: true, left: ['caches'] });
+    expect(readMessage({ ...ANSWER, html: '<b>' }, VOCAB)).toEqual(ANSWER); expect(readCommon({ type: 'error', message: '<img src=x>\n\u0000bad' })).toEqual({ type: 'error', message: 'img src=x bad' });
+    expect(readCommon({ type: 'tested', network: true, text: true, left: ['caches'] })).toEqual({ type: 'tested', network: true, text: true, left: ['caches'] });
   });
-  it.each([null, 5, 'x', [], {}, { type: 'constructor' }, { ...ANSWER, margin: NaN }, { ...ANSWER, margin: Infinity }, { ...ANSWER, margin: 51 }, { ...ANSWER, margin: '1' }, { ...ANSWER, fit: 1 }, { ...ANSWER, heard: 2 }, { ...ANSWER, heard: undefined }, { ...ANSWER, symbols: 's x' }, { ...ANSWER, symbols: 'toString' }, { ...ANSWER, symbols: 's '.repeat(400) }, { ...ANSWER, heapMB: -1 }, { type: 'stage', stage: 'x' }, { type: 'ready' }, { type: 'tested', network: true, text: true, left: ['<b>'] }, { type: 'tested', network: 1, text: true, left: [] }, { type: 'error', message: {} }])('%j is refused', x => expect(readMessage(x, VOCAB)).toBeNull());
+  it.each([null, 5, 'x', [], {}, { type: 'constructor' }, { ...ANSWER, margin: NaN }, { ...ANSWER, margin: Infinity }, { ...ANSWER, margin: 51 }, { ...ANSWER, margin: '1' }, { ...ANSWER, fit: 1 }, { ...ANSWER, heard: 2 }, { ...ANSWER, heard: undefined }, { ...ANSWER, symbols: 's x' }, { ...ANSWER, symbols: 'toString' }, { ...ANSWER, symbols: 's '.repeat(400) }, { ...ANSWER, heapMB: -1 }, { type: 'stage', stage: 'x' }, { type: 'ready' }, { type: 'tested', network: true, text: true, left: ['<b>'] }, { type: 'tested', network: 1, text: true, left: [] }, { type: 'error', message: {} }])('%j is refused', x => { expect(readMessage(x, VOCAB)).toBeNull(); expect(readCommon(x)).toBeNull(); });
 });

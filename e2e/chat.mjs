@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chatCsp, PAGE_CSP } from '../scripts/headers.ts';
-import { clean } from '../src/trial-chat/clean.ts';
+import { clean } from '../src/safety/clean.ts';
 import { SOURCES } from '../src/trial-chat/models.ts';
 import { ATTACKS } from '../test/attacks.ts';
 import { launch, layoutFaults, option, serve, until } from './serve.mjs';

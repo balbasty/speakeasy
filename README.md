@@ -82,7 +82,7 @@ Large files are checked and saved in 16 MiB parts, so a phone never holds a seco
 
 New models need a new release, because a release never changes. Give them a new name in `src/served.ts` and in `.github/workflows/store-model-files.yml`, and write their licence notes in a new `docs/model-files-<number>.md`. After that is on `main`, run the workflow once by hand: on GitHub, **Actions**, **Store model files**, **Run workflow**. It makes a release of the parts, after checking them. If the release exists already, it fails and changes nothing.
 
-Before the app can use them, the policy for `/` in `scripts/headers.ts` needs `'wasm-unsafe-eval'` in `script-src` and `blob:` in `worker-src`. `connect-src` stays `'self'`.
+For the app there is a second, closed worker in `src/examiner/`, a single file under `/examiner/` that cannot reach the network. The page of the app needs no wider policy for it. Nothing in the app uses it yet. `npm run test:listener` tries it with the real models, also in WebKit with `-- --browser webkit`.
 
 ## Large models of Free conversation
 
@@ -92,7 +92,7 @@ The engine is `@litert-lm/core`, at an exact version. The build serves it from `
 
 Nothing a person types or says is trusted, and nothing a model says:
 
-- `clean.ts` keeps only the characters of plain spoken English. All control tokens of the model hold others.
-- `safety.ts` looks for danger, threats, sexual content and unkind remarks, before a model sees a turn. The fixed replies and the help numbers are there.
+- `src/safety/clean.ts` keeps only the characters of plain spoken English. All control tokens of the model hold others.
+- `src/safety/safety.ts` looks for danger, threats, sexual content and unkind remarks, before a model sees a turn. The fixed replies and the help numbers are there.
 - `check.ts` decides whether a reply may be shown and read aloud. If not, `course.ts` uses a prepared line, and the exchange never comes back in what the model reads.
 - `test/attacks.ts` holds the attacks. Add every new one that gets through.

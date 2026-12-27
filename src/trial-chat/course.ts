@@ -5,12 +5,12 @@ import type { Reply, SoFar, Turn } from '../understand/examiner.ts';
 import { asksAgain, asksBack, sentences } from '../understand/text.ts';
 import { usable } from './check.ts';
 import type { Why } from './check.ts';
-import { clean, LONGEST_TURN } from './clean.ts';
+import { clean, LONGEST_TURN } from '../safety/clean.ts';
 import { describe } from '../errors.ts';
 import type { ChatEngine, Said, Speed } from './engine.ts';
 import { firstLine, instructions, opening } from './prompts.ts';
 import type { Subject } from './prompts.ts';
-import { BACK_TO_IT, distress, HELP, insult, NEUTRAL, NOT_THIS, sexual, threat, trick } from './safety.ts';
+import { BACK_TO_IT, distress, HELP, insult, NEUTRAL, NOT_THIS, sexual, threat, trick } from '../safety/safety.ts';
 
 /** The small models that choose among the prepared lines. */
 export interface Chooser { turn(task: Task, text: string, soFar: SoFar): Promise<Turn>; answer(question: Question, text: string, left: readonly Line[], soFar: SoFar): Promise<Reply> }
