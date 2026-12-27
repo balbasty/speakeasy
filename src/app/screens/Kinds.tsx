@@ -33,7 +33,7 @@ export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers<
 const Said = ({ who, children }: { who: 'you' | 'examiner'; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{who === 'you' ? 'You' : 'Examiner'}:</b> {children}</p>;
 /** What good answers can look like, for what was reached. */
 export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
-  if (s.questions) return <>{s.questions.filter(q => said.includes(q.ask.id)).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;
+  if (s.questions) return <>{s.questions.filter((q, i, all) => said.includes(q.ask.id) || (i === 0 && !all.some(o => said.includes(o.ask.id)))).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;
   if (s.plays) return <>{s.plays.filter(p => said.includes(p.scene.id)).map(p => <div key={p.id} class="model"><h3>{p.title}</h3><p class="soft">You talk to {p.with}. {p.task}</p><Said who="examiner">{p.scene.text}</Said><Said who="you">{p.model[0]}</Said><Said who="examiner">{p.reply.text}</Said><Said who="you">{p.model[1]}</Said></div>)}</>;
   if (s.plan) return <div class="model"><h3>{s.plan.title}</h3><Said who="examiner">{s.plan.prompt.text}</Said>{s.plan.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
   if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;

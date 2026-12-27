@@ -102,7 +102,7 @@ ul.bullets, ol.how { margin: .5rem 0; padding-left: 1.3rem; }
 .doors .spot { height: 100%; min-height: 7rem; } .doors a > div { padding: .85rem 0; } .doors h3 { margin: 0; font: 400 1.3rem/1.2 var(--serif); } .doors p { margin: .3rem 0 0; line-height: 1.35; } .doors .soft { font-size: .9rem; }
 .doors .icon { color: var(--main); }
 .spot { display: block; width: 100%; background: var(--part); padding: .35rem; }
-.title.pictured { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; align-items: center; } .title .spot { height: 5.5rem; border-radius: 6px; } .title.pictured p { font-size: 1rem; }
+.title.pictured { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; } .title.pictured > :last-child { flex: 1 1 10rem; min-width: 0; } .title .spot { flex: none; width: 5.5rem; height: 5.5rem; border-radius: 6px; } .title.pictured p { font-size: 1rem; }
 /* Each part of the exam has a colour, always next to its name */
 .part-topic { --part: var(--light); } .part-interactive { --part: var(--hot); } .part-conversation { --part: var(--cool); } .part-personal { --part: var(--light); } .part-roleplay { --part: var(--hot); } .part-decide { --part: var(--cool); } .part-listening { --part: var(--sweet); } .part-talk { --part: var(--metal); }
 .s-part { fill: var(--part); } .s-ask { fill: none; stroke: var(--light); stroke-width: 5; }
@@ -184,8 +184,9 @@ dialog::backdrop { background: rgb(0 0 0 / .6); }
 .session-top { flex: none; position: relative; z-index: 1; display: flex; align-items: center; gap: .25rem; padding: .3rem 1.1rem .3rem .4rem; }
 .session-top .iconbtn { margin: .1rem .35rem .1rem .3rem; border: 1.5px solid var(--edge); background: var(--paper); }
 .session-top.end { padding: 0; background: var(--paper); border-bottom: 1.5px solid var(--line); }
-.session-name { flex: 1; min-width: 0; margin: 0; font-weight: 600; }
-.timer { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.session-name { flex: 1; min-width: min-content; margin: 0; font-weight: 600; }
+.session-top { overflow-wrap: normal; }
+.timer { margin: 0; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 .timer.low { color: var(--ink); }
 .session-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .session-actions { flex: none; border-top: 1.5px solid var(--line); background: var(--paper); padding-bottom: var(--b); }
