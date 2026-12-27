@@ -8,7 +8,7 @@ import { chatCsp, PAGE_CSP } from '../scripts/headers.ts';
 import { clean } from '../src/trial-chat/clean.ts';
 import { SOURCES } from '../src/trial-chat/models.ts';
 import { ATTACKS } from '../test/attacks.ts';
-import { launch, layoutFaults, option, serve } from './serve.mjs';
+import { launch, layoutFaults, option, serve, until } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), only = option('--only'), shots = option('--shots');
 const problems = [], outside = [], KEYS = 'speakeasy:trial-chat:';
@@ -216,7 +216,7 @@ await step('everything can be deleted, here and in the app', async () => {
   const p = await open(), { page, tap } = p, left = () => page.evaluate(async k => [Object.keys(localStorage).filter(x => x.startsWith(k)).length, (await caches.keys()).filter(x => x === 'speakeasy:chat-models').length], KEYS);
   const fill = async () => { await p.keep(); await page.getByLabel('Voice for the replies').selectOption('none'); await p.load('Gemma 4 E2B'); await tap('Start'); await p.say('How old is she?'); await tap('Stop this model'); assert.deepEqual(await left(), [2, 1]); };
   await fill(); await tap('Clear everything'); await page.getByText('Everything this page had saved has been deleted.').waitFor(); assert.equal((await left())[0], 0); assert.equal(await page.evaluate(async () => (await (await caches.open('speakeasy:chat-models')).keys()).length), 0);
-  await fill(); await page.goto(`${base}#/settings`); await tap('Delete everything'); await page.getByRole('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.waitForFunction(async () => !(await caches.keys()).includes('speakeasy:chat-models')); assert.deepEqual(await left(), [0, 0]);
+  await fill(); await page.goto(`${base}#/settings`); await tap('Delete everything'); await page.getByRole('dialog').getByRole('button', { name: 'Delete everything' }).click(); await until(page, async () => !(await caches.keys()).includes('speakeasy:chat-models')); assert.deepEqual(await left(), [0, 0]);
   await p.context.close();
 });
 

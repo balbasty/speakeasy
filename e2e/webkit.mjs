@@ -16,9 +16,10 @@ const ask = async (method, path, body) => { const r = await fetch(`http://127.0.
 const clip = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', join(root, 'test/fixture/speech/question.mp3'), '-f', 's16le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 }).toString('base64');
 let failures = 0;
 
-async function step(name, run) {
+/** `strategy`: `none` for looking at a page that is still loading. */
+async function step(name, run, strategy = 'normal') {
   if (only && !name.includes(only)) return;
-  const t = Date.now(), { sessionId } = await ask('POST', '', { capabilities: { alwaysMatch: { 'webkitgtk:browserOptions': { binary: process.env.MINIBROWSER ?? '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser', args: ['--automation'] } } } });
+  const t = Date.now(), { sessionId } = await ask('POST', '', { capabilities: { alwaysMatch: { pageLoadStrategy: strategy, 'webkitgtk:browserOptions': { binary: process.env.MINIBROWSER ?? '/usr/lib/x86_64-linux-gnu/webkit2gtk-4.1/MiniBrowser', args: ['--automation'] } } } });
   const js = (script, ...args) => ask('POST', `/${sessionId}/execute/sync`, { script, args });
   const until = async (what, script, ms = 120e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(300)) { const x = await js(`return ${script}`); if (x) return x; } throw new Error(`${what} never came. The page says: ${await js('return document.querySelector("main").innerText.slice(0, 3000)')}`); };
   const tap = name => until(`the button ${name}`, `(() => { const b = [...document.querySelectorAll('button')].find(b => !b.disabled && (b.textContent.trim() === ${JSON.stringify(name)} || (${JSON.stringify(name)} === 'Load (' && b.textContent.startsWith('Load (')))); b?.click(); return !!b; })()`);
@@ -54,6 +55,19 @@ await step('the way back from Google', async p => {
   assert.deepEqual(await p.js("return [location.href, sessionStorage.getItem('speakeasy:sign-in')]"), [`${base}#/settings`, null]);
   site.answer = null;
 });
+await step('the app opens with its panel, from the device, and takes on a release', async p => {
+  const has = async (what, script, ms = 15e3) => { for (const end = Date.now() + ms; Date.now() < end; await wait(50)) if (await p.js(`return ${script}`).catch(() => false)) return; throw new Error(`${what} never came: ${await p.js('return document.body.outerHTML.slice(0, 500)').catch(String)}`); }, n = '(document.querySelector("script[type=module]").src.match(/\\.e(\\d+)\\.js$/)?.[1] ?? "1")', state = JSON.stringify({ ...blank('gese-7'), settings: { theme: 'system', text: 'normal', opening: 'short' } });
+  await p.go('terms'); await has('a page', "document.readyState === 'complete' && location.pathname === '/terms'"); await p.js("localStorage.setItem('speakeasy:state', arguments[0]); localStorage.setItem('speakeasy:been', '1')", state);
+  // The main script is held back for a while, so that the panel can be seen.
+  let held = null; site.answer = (path, _, res) => { if (held === false || !/^\/assets\/index-[\w-]+\.js$/.test(path)) return false; held = () => res.writeHead(307, { location: `${path}?again` }).end(); return true; };
+  await p.js('setTimeout(() => location.replace(arguments[0]), 0)'.replace('arguments[0]', JSON.stringify(base))); await has('the panel', "!!document.querySelector('#early.entrance svg.street') && document.querySelector('#early progress').getAttribute('aria-label') === 'Loading'");
+  assert.equal(await p.js("return document.querySelector('#app').childElementCount"), 0); const go = held; held = false; go();
+  const open = "document.body && !('old' in document.body.dataset) && !!document.querySelector('.frame h1') && !document.querySelector('.entrance, #early')"; await has('the app', open); await has('the worker', '!!navigator.serviceWorker?.controller', 60e3); await wait(3000);
+  const sent = () => asked.filter(a => /^\/(assets\/.*)?$/.test(a)); site.edition = 2; asked.length = 0;
+  await p.js("sessionStorage.clear(); document.body.dataset.old = ''"); await p.go(''); await has('the app', open); assert.equal(await p.js(`return ${n}`), '1'); console.log(`   the stored version was open after ${await p.js('return Math.round(performance.now())')} ms at most`);
+  await wait(9000); assert.deepEqual(sent().filter(a => a.startsWith('/assets/') && !/\.e2\.js$/.test(a)), [], 'only what has changed is fetched'); assert.equal(await p.js(`return ${n}`), '1', 'the open page stays as it is');
+  site.answer = () => true; await p.js("document.body.dataset.old = ''"); await p.go(''); await has('the app', open); assert.equal(await p.js(`return ${n}`), '2', 'the next opening shows the release, though the network hangs'); site.answer = null; site.edition = 1;
+}, 'none');
 const seen = starts => starts.map(s => [s.threads, s.together, s.works ?? false]);
 /** What was published at first: the helper threads were not allowed to use WebAssembly. */
 const strict = (path, headers) => (path.startsWith('/engine/') ? { ...headers, 'content-security-policy': headers['content-security-policy'].replace(EXAMINER_CSP, APP_CSP) } : headers);

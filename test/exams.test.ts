@@ -86,13 +86,13 @@ describe('the voices in the service worker', () => {
     const self = { addEventListener: (k: string, f: (e: unknown) => void) => { on[k] = f; }, clients: { matchAll: async () => [page], claim: async () => {} }, registration: {}, navigator: {} };
     runInNewContext(worker(read('../src/app/sw.js'), 'v', [''], voices, more), { self, caches: { open: async () => store, keys: async () => [] }, location: { href: 'https://app.example/sw.js', origin: 'https://app.example' }, URL, Response, Request, crypto, Uint8Array, AbortSignal, fetch: async (url: string) => { asked.push(url.slice('https://app.example/'.length)); return new Response(all[asked.at(-1)!] as BodyInit); } });
     const wait = async (type: string, e: object) => { const jobs: Promise<unknown>[] = []; on[type]!({ ...e, waitUntil: (p: Promise<unknown>) => jobs.push(p) }); await Promise.all(jobs); };
-    return { asked, told, kept, say: (data: object) => wait('message', { data, source: page }), activate: () => wait('activate', {}) };
+    return { asked, told, kept, say: (data: object) => wait('message', { data, source: page }), activate: () => wait('activate', {}), tidy: () => wait('message', { data: { tidy: ['https://app.example/'] }, source: page }) };
   }
   it('are stored one at a time: only the one that the page asks for', async () => {
     const w = run(); await w.say({ other: 'fill' }); expect(w.asked).toEqual(['audio/other/a.mp3']); expect(w.told.at(-1)).toEqual({ other: { have: 1, total: 1, state: 'done', why: undefined } });
     await w.say({ 'gese-7': 'look' }); expect(w.told.at(-1)).toMatchObject({ 'gese-7': { have: 0, total: 2, state: 'part' } }); expect(w.asked).toHaveLength(1);
   });
-  it('stay when another exam is chosen, and through an update', async () => { const w = run(); await w.say({ 'gese-7': 'fill' }); await w.say({ other: 'fill' }); expect(w.kept.size).toBe(3); w.kept.set('https://app.example/audio/gone.mp3?0', 0); await w.activate(); expect(w.kept.size).toBe(3); expect([...w.kept.keys()].every(k => /audio\/(gese-7|other)\//.test(k))).toBe(true); });
+  it('stay when another exam is chosen, and through an update', async () => { const w = run(); await w.say({ 'gese-7': 'fill' }); await w.say({ other: 'fill' }); expect(w.kept.size).toBe(3); w.kept.set('https://app.example/audio/gone.mp3?0', 0); await w.activate(); expect(w.kept.size).toBe(4); await w.tidy(); expect(w.kept.size).toBe(3); expect([...w.kept.keys()].every(k => /audio\/(gese-7|other)\//.test(k))).toBe(true); });
   it('still answer a page of the version before, which knows one voice', async () => {
     const w = run(); await w.say({ sounds: 'fill' }); expect(w.asked.sort()).toEqual(['audio/gese-7/a.mp3', 'audio/gese-7/b.mp3']); expect(w.told.at(-1)!.sounds).toEqual({ have: 2, total: 2, state: 'done', why: undefined });
     const n = w.told.length; await w.say({ 'gese-7': 'look', sounds: 'look' }); expect(w.told).toHaveLength(n + 1); // a new page says both, for a worker of the version before, and hears one answer

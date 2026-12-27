@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { headersFor, EXAMINER_CSP, PAGE_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
-import { launch, layoutFaults, option, root, serve } from './serve.mjs';
+import { launch, layoutFaults, option, root, serve, until } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
 const { server, site, out, base } = serve(), browser = await launch(), only = option('--only'), shots = option('--shots');
@@ -157,7 +157,7 @@ await step('everything can be deleted, here and in the app', async () => {
   await p.load('Moonshine tiny', true); assert.ok((await p.results()).loads[0].downloaded > 60e6); await tap('Stop the models');
   await p.load('Moonshine tiny', true); assert.equal((await p.results()).loads[1].downloaded, 0, 'from the device'); await tap('Stop the models');
   await page.goto(`${base}#/settings`); await tap('Delete everything'); await page.getByRole('dialog').getByRole('button', { name: 'Delete everything' }).click();
-  await page.waitForFunction(async () => !(await caches.keys()).includes('speakeasy:models')); assert.deepEqual(await left(), [[], []]);
+  await until(page, async () => !(await caches.keys()).includes('speakeasy:models')); assert.deepEqual(await left(), [[], []]);
   await p.context.close();
 });
 

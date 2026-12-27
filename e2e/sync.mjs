@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SYNC_HOSTS } from '../scripts/headers.ts';
-import { g7, launch, layoutFaults, option, serve } from './serve.mjs';
+import { DOOR, g7, launch, layoutFaults, option, serve } from './serve.mjs';
 
 const { server, out, checks: checked, base } = serve(), browser = await launch(), shots = option('--shots');
 const KEY = 'speakeasy:state', SCOPE = 'https://www.googleapis.com/auth/drive.appdata', CLIENT = '761091060227-t8c8832urd0ehu8d2h349snff0djnbrs.apps.googleusercontent.com';
@@ -78,7 +78,7 @@ for (const [size, width, height] of SIZES) {
       config: () => page.evaluate(() => JSON.parse(localStorage.getItem('speakeasy:sync'))),
       edit: change => page.evaluate(([k, c]) => { const s = JSON.parse(localStorage.getItem(k)); const e = s.exams['gese-7'] ??= { practices: [], topic: { title: '', points: [], at: 0 }, examDate: null, dateAt: 0 }; e.practices.push(...c.practices ?? []); Object.assign(s.settings, c.settings); if (c.topic) e.topic = c.topic; if (c.date) Object.assign(e, { examDate: c.date, dateAt: 1 }); localStorage.setItem(k, JSON.stringify(s)); }, [KEY, change]),
       practise: async (...x) => { await d.edit({ practices: x.map(i => practice(i)) }); await page.reload(); await page.locator('h1').first().waitFor(); },
-      open: async r => { await page.goto(`${base}#/${r}`); await page.locator('h1').first().waitFor(); const door = page.locator('.entrance'); if (await door.count()) { await d.press('Open'); await door.click({ position: { x: 5, y: 5 } }).catch(() => {}); await door.waitFor({ state: 'detached' }); } },
+      open: async r => { await page.goto(`${base}#/${r}`); await page.locator('h1').first().waitFor(); const door = page.locator(DOOR); if (await door.count()) { await d.press('Open'); await door.click({ position: { x: 5, y: 5 } }).catch(() => {}); await door.waitFor({ state: 'detached' }); } },
       go: r => page.evaluate(x => { location.hash = `#/${x}`; }, r),
       press: name => page.getByRole('button', { name, exact: true }).click(),
       see: text => page.getByText(text).first().waitFor({ timeout: 8000 }),

@@ -1,6 +1,7 @@
 // Builds the site and serves it as Cloudflare Pages does: the headers from dist/_headers, /trial for trial.html (and so on), and 404.html.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, join, normalize } from 'node:path';
@@ -14,6 +15,8 @@ export const g7 = s => s?.exams['gese-7'] ?? { practices: [], topic: { title: ''
 export const blank = exam => ({ v: 5, createdAt: 1, updatedAt: 1, backupAt: null, resetAt: 0, exam, examAt: 1, exams: {}, settings: { theme: 'system', text: 'normal', opening: 'short' }, general: [], tries: { forgotAt: 0, lists: [] } });
 /** Written before a page loads, unless something is saved. */
 export const prepare = (context, exam) => context.addInitScript(([key, s]) => { try { if (localStorage.getItem(key) === null) localStorage.setItem(key, JSON.stringify(s)); } catch { /* a page without storage */ } }, ['speakeasy:state', blank(exam)]);
+/** The entrance that the app draws. The panel that is there before it (#early) looks the same. */
+export const DOOR = '.entrance:not(#early)';
 export const option = name => { const at = process.argv.indexOf(name); return at < 0 ? null : process.argv[at + 1]; };
 function playwright() {
   for (const load of [() => createRequire(join(root, 'x.js'))('playwright'), () => createRequire(join(execFileSync('npm', ['root', '-g'], { encoding: 'utf8' }).trim(), 'x.js'))('playwright')]) try { return load(); } catch { /* try the next place */ }
@@ -30,11 +33,16 @@ export function serve() {
     execFileSync(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--mode', 'fixture', '--outDir', out, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, NODE_ENV: 'production' } });
     process.on('exit', () => rmSync(out, { recursive: true, force: true }));
   }
-  const rules = readFileSync(join(out, '_headers'), 'utf8'), site = { edition: 1, /** Changes a file on its way out, for tests with a stand-in. */ change: (_path, body) => body }, asked = [];
-  // A later edition is the same app with its script under another name, as after a new release.
-  const renamed = text => (site.edition === 1 ? text : text.replace(/assets\/index-([\w-]+)\.js/g, `assets/index-$1.e${site.edition}.js`).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`));
+  const site = { /** Another build to serve in place of this one, such as an earlier version. */ dir: out, edition: 1, /** Changes a file on its way out, for tests with a stand-in. */ change: (_path, body) => body }, asked = [];
+  // A later edition is the same app after a new release: the main script and every file that names it, directly or not, has another name and so other
+  // content. The other files stay as they are. That is what a build does when only the main script changes.
+  const js = new Map(readdirSync(join(out, 'assets')).filter(f => f.endsWith('.js')).map(f => [f, readFileSync(join(out, 'assets', f), 'utf8')])), moved = new Set([/src="\.\/assets\/(index-[\w-]+\.js)"/.exec(readFileSync(join(out, 'index.html'), 'utf8'))[1]]);
+  for (let n = 0; n !== moved.size;) { n = moved.size; for (const [f, text] of js) if ([...moved].some(m => text.includes(m))) moved.add(f); }
+  const names = new RegExp([...moved].map(f => f.replace('.js', '\\.js')).join('|'), 'g'), print = text => createHash('sha256').update(text).digest('hex').slice(0, 16);
+  const renamed = text => (site.edition === 1 ? text : text.replace(names, f => f.replace('.js', `.e${site.edition}.js`)).replace(/VERSION = '(\w+)'/, `VERSION = '$1e${site.edition}'`)
+    .replace(/PRINTS = (\{.*?\})/, (_, had) => `PRINTS = ${JSON.stringify(Object.fromEntries(Object.entries(JSON.parse(had)).map(([f, p]) => { const was = f.replace(/^assets\/(.+)\.e\d+\.js$/, '$1.js'); return [f, moved.has(was) ? print(renamed(js.get(was))) : p]; })))}`));
   const server = createServer((req, res) => {
-    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(rules, path), headers = site.headers?.(path, sent) ?? sent;
+    const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)), sent = headersFor(readFileSync(join(site.dir, '_headers'), 'utf8'), path), headers = site.headers?.(path, sent) ?? sent;
     asked.push(path);
     if (site.answer?.(path, req, res, headers)) return; // addresses that only a test has
     const to = { '/index.html': '/', '/trial.html': '/trial', '/trial/': '/trial', '/trial-examiner.html': '/trial-examiner', '/trial-chat.html': '/trial-chat', '/trial-check.html': '/trial-check', '/privacy.html': '/privacy', '/terms.html': '/terms' }[path];
@@ -42,7 +50,7 @@ export function serve() {
     const file = path === '/' ? '/index.html' : ['/trial', '/trial-examiner', '/trial-chat', '/trial-check', '/privacy', '/terms'].includes(path) ? `${path}.html` : path.replace(/\.e\d+\.js$/, '.js');
     try {
       if (path === '/_headers') throw new Error('not served');
-      let body = readFileSync(join(out, file));
+      let body = readFileSync(join(site.dir, file));
       if (file === '/index.html' || file.endsWith('.js')) body = renamed(String(body));
       body = site.swap?.(file, body) ?? body;
       body = site.edit?.(file, body) ?? body; // for tests of what happens when a file is broken
@@ -65,3 +73,8 @@ export const layoutFaults = page => page.evaluate(() => [
   ...[...document.querySelectorAll('button, a.btn, .nav a, .doors a, select, summary, .choice label, .checks label, input[type=text], input[type=date]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }).map(e => `small ${e.className}:${e.textContent.slice(0, 20)}`),
   ...[...document.querySelectorAll('.btn, .nav li a span, .seg button')].filter(e => e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => `cut ${e.textContent.slice(0, 20)}`),
 ]);
+
+/** Waits until an asynchronous question is answered with yes. Playwright's `waitForFunction` does not wait for one: a promise counts as a yes. */
+export async function until(page, ask, arg, ms = 30000) {
+  for (const end = Date.now() + ms; ;) { if (await page.evaluate(ask, arg)) return; if (Date.now() > end) throw new Error(`Waited in vain for ${ask}`); await page.waitForTimeout(100); }
+}

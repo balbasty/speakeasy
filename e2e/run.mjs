@@ -7,7 +7,7 @@ import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { scriptedAt } from './scripted.mjs';
-import { g7, launch, layoutFaults, option, prepare, saying, serve } from './serve.mjs';
+import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, until } from './serve.mjs';
 
 const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
@@ -37,7 +37,7 @@ async function open({ exam = 'gese-7', ...options } = {}, quiet = /(?!)/) {
   page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !quiet.test(`${m.text()} ${m.location().url}`)) problems.push(`${m.text()} ${m.location().url}`); });
   const tap = name => page.getByRole('button', { name, exact: true }).click();
 /** The first time on the home page, this goes in through the door, as a person would. */
-  const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); const door = page.locator('.entrance'); if (await door.count()) { await tap('Open'); await door.click({ position: { x: 5, y: 5 } }); await door.waitFor({ state: 'detached' }); } };
+  const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); const door = page.locator(DOOR); if (await door.count()) { await tap('Open'); await door.click({ position: { x: 5, y: 5 } }); await door.waitFor({ state: 'detached' }); } };
   /** The clock of a practice starts a moment after the page. Moving the time before that would move nothing. */
   const running = () => page.waitForFunction(() => { const t = document.querySelector('.timer span')?.textContent; return t && !/^[54]:00$/.test(t); });
   const state = () => page.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
@@ -123,7 +123,7 @@ for (const [size, width, height] of SIZES) {
   });
 
   await step(`${size}: the entrance`, async () => {
-    const door = page => page.locator('.entrance'), gone = (page, timeout = 5000) => door(page).waitFor({ state: 'detached', timeout }), skipped = async page => { await gone(page); const ms = await page.evaluate(() => window.faded - window.used); assert.ok(ms >= 0 && ms < 250, `skipped after ${ms} ms`); }, focus = page => page.evaluate(() => document.activeElement?.closest('main') ? document.activeElement.tagName : null);
+    const door = page => page.locator(DOOR), gone = (page, timeout = 5000) => page.waitForFunction(() => !document.querySelector('.entrance'), null, { timeout }), skipped = async page => { await gone(page); const ms = await page.evaluate(() => window.faded - window.used); assert.ok(ms >= 0 && ms < 250, `skipped after ${ms} ms`); }, focus = page => page.evaluate(() => document.activeElement?.closest('main') ? document.activeElement.tagName : null);
     const flags = page => page.evaluate(() => [localStorage.getItem('speakeasy:been'), sessionStorage.getItem('speakeasy:in')]);
     const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, tap } = p;
     // The first visit: it waits for a tap. The page is there already, and a screen reader starts on it.
@@ -151,7 +151,7 @@ for (const [size, width, height] of SIZES) {
 
   await step(`${size}: the opening as chosen`, async () => {
     const kinds = () => { window.kinds = []; new MutationObserver(() => { const c = document.querySelector('.entrance')?.classList; for (const k of ['first', 'again']) if (c?.contains(k) && !window.kinds.includes(k)) window.kinds.push(k); }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); };
-    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, door = q => q.locator('.entrance'), button = q => q.getByRole('button', { name: 'Open', exact: true }), pressed = v => page.locator('.setting', { hasText: 'Opening animation' }).getByRole('button', { name: v, exact: true });
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone }, NO_SOUND), { page, context } = p, door = q => q.locator(DOOR), button = q => q.getByRole('button', { name: 'Open', exact: true }), pressed = v => page.locator('.setting', { hasText: 'Opening animation' }).getByRole('button', { name: v, exact: true });
     await context.addInitScript(kinds); await p.at('settings'); assert.equal(await pressed('Short').getAttribute('aria-pressed'), 'true');
     // In full: like a first visit in each new tab, but neither again nor after a reload in this one.
     await pressed('Full').click(); assert.equal((await p.state()).settings.opening, 'full'); await page.reload(); await p.says('Settings'); assert.equal(await pressed('Full').getAttribute('aria-pressed'), 'true'); await pressed('Full').scrollIntoViewIfNeeded(); await fits(page, 'settings-opening', true);
@@ -178,13 +178,13 @@ for (const [size, width, height] of SIZES) {
       // It ends with the bar in the street exactly over the bar of the page: the same picture, so nothing jumps.
       await page.evaluate(() => { const real = setTimeout; window.setTimeout = (f, t, ...a) => real(f, t === 1480 ? 6000 : t, ...a); }); if (how === 'tap') await p.tap('Open'); else await page.keyboard.press('Enter'); await page.locator('.entrance.go').waitFor(); await page.waitForFunction(() => { const a = document.querySelector('.entrance .walk').getAnimations(); return a.length && a.every(x => x.playState === 'finished'); });
       const [street, home] = await page.evaluate(() => ['.entrance .inside', '.scene'].map(s => [...document.querySelectorAll(`${s} .sitter path`)].map(e => { const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }).flat())); assert.ok(street.length === home.length && street.every((v, i) => Math.abs(v - home[i]) < 1.5), `${name} ${street} ${home}`);
-      await page.keyboard.press('Escape'); await page.locator('.entrance').waitFor({ state: 'detached' }); await page.getByRole('link', { name: 'Choose my topic' }).click(); await p.says('My topic');
+      await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('.entrance')); await page.getByRole('link', { name: 'Choose my topic' }).click(); await p.says('My topic');
       // The next visit hides the bar in something else, whatever chance says.
-      if (how === 'tap') { const again = await context.newPage(); await again.goto(base); await again.locator('.entrance.again').waitFor(); assert.ok(!(await again.locator('.entrance').getAttribute('class')).split(' ').includes(name)); await again.locator('.entrance').waitFor({ state: 'detached' }); }
+      if (how === 'tap') { const again = await context.newPage(); await again.goto(base); await again.locator(`${DOOR}.again`).waitFor(); assert.ok(!(await again.locator(DOOR).getAttribute('class')).split(' ').includes(name)); await again.waitForFunction(() => !document.querySelector('.entrance')); }
       await context.close();
     }
     // A drawing that does not come holds nobody up.
-    const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.page.route(u => early.some(f => u.pathname === f), r => r.abort()); await lost.page.goto(base); await lost.page.locator('.entrance').waitFor({ state: 'detached' }); await lost.page.getByRole('link', { name: 'Choose my topic' }).click(); await lost.says('My topic'); await lost.context.close();
+    const lost = await open({ viewport }, /Failed to load resource|preload/i); await lost.page.route(u => early.some(f => u.pathname === f), r => r.abort()); await lost.page.goto(base); await lost.page.waitForFunction(() => !document.querySelector('.entrance')); await lost.page.getByRole('link', { name: 'Choose my topic' }).click(); await lost.says('My topic'); await lost.context.close();
   });
 
   await step(`${size}: the lamp turns to whoever speaks`, async () => {
@@ -299,7 +299,7 @@ await step('export, import and delete', async () => {
 await step('a new version waits for a practice to end', async () => {
   const p = await open(small, NO_SOUND), { page, tap } = p; let loads = 0; page.on('load', () => loads++);
   await p.at('settings'); await page.waitForFunction(() => navigator.serviceWorker.controller); await page.getByText('Up to date.').waitFor({ timeout: 15000 }); await p.at('practise/topic'); await tap('Start without recording'); await tap('Start speaking'); site.edition = 2;
-  await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await page.waitForFunction(async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
+  await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await until(page, async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(2500); assert.equal(loads, 1, 'no reload during a practice'); await p.says('Speak aloud now');
   await tap('Finish'); await tap('Back to Practise'); await page.locator('.strip.update').waitFor(); assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/update.png` }); await Promise.all([page.waitForEvent('load'), tap('Update')]); await page.waitForFunction(() => document.querySelector('script[type=module]').src.includes('.e2.js')); site.edition = 1; await p.context.close();
 });
 await step('the policies hold: the app is cut off from other sites, the trial page is not', async () => {

@@ -137,9 +137,9 @@ describe('the copy', () => {
   it('is made by code that knows nothing of recordings, models or transcripts', () => {
     const dir = join(root, 'src/app/sync'), seen = new Map<string, string[]>(), files: string[] = [];
     for (const f of readdirSync(dir)) { files.push(join(dir, f)); seen.set(f, [...readFileSync(join(dir, f), 'utf8').matchAll(/(?:from|import\()\s*'([^']+)'/g)].map(m => m[1]!)); }
-    const inner = ['auth.ts', 'account.ts', 'copy.ts', 'drive.ts', 'earlier.ts', 'engine.ts', 'topics.ts', 'index.ts', 'Sync.tsx']; expect([...seen.keys()].sort()).toEqual([...inner].sort());
+    const inner = ['auth.ts', 'account.ts', 'copy.ts', 'drive.ts', 'earlier.ts', 'engine.ts', 'topics.ts', 'index.ts', 'start.ts', 'Sync.tsx']; expect([...seen.keys()].sort()).toEqual([...inner].sort());
     const outside = new Set([...seen.values()].flat().filter(i => i.startsWith('..')).map(i => relative(join(root, 'src'), join(dir, i))));
-    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/exams.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/ui/GetNew.tsx', 'app/ui/bits.tsx', 'config.ts']);
+    expect([...outside].sort()).toEqual(['app/boot.ts', 'app/lib/backup.ts', 'app/lib/exams.ts', 'app/lib/part.ts', 'app/lib/state.ts', 'app/lib/store.ts', 'app/ui/GetNew.tsx', 'app/ui/bits.tsx', 'config.ts']);
     for (const f of files) expect(readFileSync(f, 'utf8'), f).not.toMatch(/AudioBuffer|MediaRecorder|getUserMedia|Float32Array|transcript/i);
     // And no page or exercise hands anything to it: only these files know it at all.
     const users = execFileSync('grep', ['-rlE', "from '\\.\\.?/(\\.\\./)?sync/", 'src'], { cwd: root, encoding: 'utf8' }).trim().split('\n').sort();
