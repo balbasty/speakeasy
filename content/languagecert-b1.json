@@ -275,7 +275,7 @@
             "id": "me-free-2",
             "ask": {
               "id": "me-free-2-ask",
-              "text": "Now, hobbies. Is there something new that you'd like to try?"
+              "text": "Now, something new. Is there a hobby that you'd like to try?"
             },
             "model": "Yes, I'd like to try painting. I've never had a lesson, but my neighbour paints, and her pictures are beautiful. I think it would help me to relax after a long day at work."
           },
@@ -2566,7 +2566,7 @@
           {
             "ask": {
               "id": "hear-cardiff-3",
-              "text": "What does he miss?"
+              "text": "What does Diego miss now?"
             },
             "answer": "The food from home.",
             "quote": "What I miss is the food from home, so on Sundays I cook for our new friends."
