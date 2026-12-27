@@ -30,7 +30,7 @@ const { loudness, bitrate = 48 } = manifest;
 const content = JSON.parse(readFileSync(join(root, 'content', `${args.exam}.json`), 'utf8'));
 // Each line: id, what to say (`input`, or `phonemes`), voice and speed.
 const lines = args.exam === 'general' ? spokenClips(content, manifest)
-  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voice, speed: manifest.speed }));
+  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.speed }));
 
 const hashOf = (line) =>
   createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate]), ...(line.stretch ? [line.stretch] : [])])).digest('hex').slice(0, 16);
@@ -78,17 +78,39 @@ function trim(samples, rate) {
   return samples.slice(start, end);
 }
 
+/** A text is made in pieces of a few sentences, with a short rest between them. */
+const LONG = 330, REST = 0.35; // letters; seconds
+function pieces(text) {
+  const out = [];
+  for (const s of text.split(/(?<=[.!?]) /)) { if (out.length && out.at(-1).length + s.length < LONG - 60) out[out.length - 1] += ` ${s}`; else out.push(s); }
+  return out;
+}
+function joined(parts, rate) {
+  const rest = Math.round(rate * REST), all = new Float32Array(parts.reduce((n, p) => n + p.length + rest, -rest));
+  let at = 0;
+  for (const p of parts) { all.set(p, at); at += p.length + rest; }
+  return all;
+}
+
 const began = Date.now();
 async function make(line) {
   const { voice, speed } = line;
+  const parts = line.phonemes || line.input.length < LONG ? [line.input] : pieces(line.input);
+  if (parts.length > 1) { // a long text: the voice cannot take it in one go, and would leave out the end without a word
+    const said = [];
+    for (const input of parts) said.push(await tts.generate(input, { voice, speed }));
+    return write(line, joined(said.map((a) => trim(a.audio, a.sampling_rate)), said[0].sampling_rate), said[0].sampling_rate);
+  }
   const audio = line.phonemes ? await tts.generate_from_ids(tts.tokenizer(line.phonemes, { truncation: true }).input_ids, { voice, speed })
     : await tts.generate(line.input, { voice, speed });
+  return write(line, trim(audio.audio, audio.sampling_rate), audio.sampling_rate);
+}
+function write(line, cut, rate) {
   const pcm = join(work, `${hashOf(line)}.f32`);
-  const cut = trim(audio.audio, audio.sampling_rate);
   const bytes = Buffer.from(cut.buffer, cut.byteOffset, cut.byteLength);
   writeFileSync(pcm, bytes);
   mkdirSync(dirname(fileOf(line.id)), { recursive: true });
-  const input = ['-f', 'f32le', '-ar', String(audio.sampling_rate), '-ac', '1', '-i', pcm];
+  const input = ['-f', 'f32le', '-ar', String(rate), '-ac', '1', '-i', pcm];
   // Loudness is measured over at least 0.4 seconds, so a single word is repeated for the measurement.
   if (line.phonemes) writeFileSync(pcm, Buffer.concat(Array(8).fill(bytes)));
   const report = spawnSync('ffmpeg', ['-hide_banner', '-nostats', ...input, '-af', 'ebur128', '-f', 'null', '-'], { encoding: 'utf8' }).stderr;
