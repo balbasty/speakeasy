@@ -35,7 +35,7 @@ For ISE II it stops at more than that (`scripts/check-paper.ts`):
 
 - a question whose `proof` is not word for word in its text, a typed answer that is not in `accept` or has more than three words, and a sentence that gives its own answer away.
 - letters that are not spread evenly, shares that do not make a whole, and texts, transcripts and model answers of the wrong length.
-- a short form such as “don't” in a formal text, and a model answer that copies eight words in a row from the texts.
+- a short form such as “don't” in a formal text, and a model answer that copies seven words in a row from the texts.
 
 It cannot tell whether a line is natural or an answer is really B1. Read everything again after a change, and read the follow-ups after a
 “yes”, a “no” and “I don't know”: each must still make sense.
