@@ -4,9 +4,8 @@
   "level": "B2",
   "source": "https://selt.languagecert.org/general-a2-c1-test",
   "partly": {
-    "here": "speaking",
+    "here": "speaking and listening",
     "missing": [
-      "listening",
       "reading",
       "writing"
     ],
@@ -2238,6 +2237,2796 @@
       "I gave an example, or told a short story.",
       "I joined my ideas with words such as \"although\", \"so\", \"on the other hand\" or \"after that\".",
       "I gave full answers to the questions after the talk."
+    ]
+  },
+  "heard": {
+    "minutes": 35,
+    "parts": [
+      {
+        "phase": "finish",
+        "minutes": 5
+      },
+      {
+        "phase": "dialogues",
+        "minutes": 12
+      },
+      {
+        "phase": "notes",
+        "minutes": 8
+      },
+      {
+        "phase": "debate",
+        "minutes": 9
+      }
+    ],
+    "sets": [
+      {
+        "id": "listening-a",
+        "finish": [
+          "next-parcel",
+          "next-frame",
+          "next-sister",
+          "next-call",
+          "next-boat",
+          "next-report",
+          "next-piano"
+        ],
+        "dialogues": [
+          "pair-swimming",
+          "pair-lemon",
+          "pair-fair",
+          "pair-photos",
+          "pair-bus"
+        ],
+        "notes": "notes-costumes",
+        "debate": "views-phones"
+      },
+      {
+        "id": "listening-b",
+        "finish": [
+          "next-town-hall-band",
+          "next-sandwich",
+          "next-slides",
+          "next-battery",
+          "next-wrong-day",
+          "next-manager",
+          "next-tide"
+        ],
+        "dialogues": [
+          "pair-sofa",
+          "pair-jacket",
+          "pair-newsletter",
+          "pair-cake",
+          "pair-tiles"
+        ],
+        "notes": "notes-jigsaw",
+        "debate": "views-lights"
+      }
+    ],
+    "lines": {
+      "titles": [
+        {
+          "id": "listening-1",
+          "text": "Listening, part one."
+        },
+        {
+          "id": "listening-2",
+          "text": "Listening, part two."
+        },
+        {
+          "id": "listening-3",
+          "text": "Listening, part three."
+        },
+        {
+          "id": "listening-4",
+          "text": "Listening, part four."
+        }
+      ],
+      "rules": [
+        [
+          {
+            "id": "listening-1-rules",
+            "text": "In this part there are seven short conversations. Each one stops before the last line. Choose the line that comes next. Everything is played twice."
+          }
+        ],
+        [
+          {
+            "id": "listening-2-rules",
+            "text": "In this part there are five conversations, with two questions for each. You'll have some time to read the questions first. Everything is played twice."
+          }
+        ],
+        [
+          {
+            "id": "listening-3-rules",
+            "text": "In this part one person gives a talk. Complete the notes with one to three words in each gap. The talk is played twice."
+          },
+          {
+            "id": "listening-3-time",
+            "text": "You've got thirty seconds to look at the notes."
+          }
+        ],
+        [
+          {
+            "id": "listening-4-rules",
+            "text": "In this part a man and a woman have a discussion. Choose the best answer to each of the six questions. The discussion is played twice."
+          },
+          {
+            "id": "listening-4-time",
+            "text": "You've got one minute to read the questions."
+          }
+        ]
+      ],
+      "numbers": [
+        {
+          "id": "listening-number-1",
+          "text": "Conversation One."
+        },
+        {
+          "id": "listening-number-2",
+          "text": "Conversation Two."
+        },
+        {
+          "id": "listening-number-3",
+          "text": "Conversation Three."
+        },
+        {
+          "id": "listening-number-4",
+          "text": "Conversation Four."
+        },
+        {
+          "id": "listening-number-5",
+          "text": "Conversation Five."
+        },
+        {
+          "id": "listening-number-6",
+          "text": "Conversation Six."
+        },
+        {
+          "id": "listening-number-7",
+          "text": "Conversation Seven."
+        }
+      ],
+      "ends": [
+        {
+          "id": "listening-1-end",
+          "text": "That was part one."
+        },
+        {
+          "id": "listening-2-end",
+          "text": "That was part two."
+        },
+        {
+          "id": "listening-3-end",
+          "text": "That was part three."
+        },
+        {
+          "id": "listening-4-end",
+          "text": "That was part four, and the end of the listening test."
+        }
+      ],
+      "beep": {
+        "id": "beep",
+        "text": "Beep."
+      }
+    }
+  },
+  "finish": {
+    "items": [
+      {
+        "id": "next-parcel",
+        "title": "A parcel for a neighbour",
+        "subject": "a parcel",
+        "level": "B1",
+        "recording": {
+          "id": "next-parcel-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Sorry to bother you. Did a parcel come for me this morning?"
+            },
+            {
+              "by": 1,
+              "text": "It did, yes. It's in my hall."
+            },
+            {
+              "by": 0,
+              "text": "Could you hang on to it until six? I'm at work till then."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-parcel-q1",
+              "n": 1,
+              "options": [
+                "Sure, I'll bring it to your work.",
+                "Sorry, I've no idea where it is.",
+                "Of course. I'll be at home tonight."
+              ],
+              "answer": "c",
+              "why": "She asks him to keep the parcel until six. He agrees, and he will be there when she comes.",
+              "not": {
+                "a": "She wants him to keep the parcel until she comes home. She does not want it at work.",
+                "b": "He has just said that the parcel is in his hall."
+              },
+              "proof": "Could you hang on to it until six?",
+              "focus": "answer a request"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-frame",
+        "title": "The wrong frame",
+        "subject": "a picture frame",
+        "level": "B2",
+        "recording": {
+          "id": "next-frame-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I'm sorry, but I ordered the dark frame, not this one."
+            },
+            {
+              "by": 1,
+              "text": "Let me check. Oh dear, you're quite right."
+            },
+            {
+              "by": 0,
+              "text": "So what happens now? I need it for Saturday."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-frame-q2",
+              "n": 2,
+              "options": [
+                "We'll change it by Friday, free of charge.",
+                "Yes, this one's dark enough, I think.",
+                "That's all right, we can keep the frame."
+              ],
+              "answer": "a",
+              "why": "He asks what the shop will do, and he needs the frame for Saturday. She promises the right one before then.",
+              "not": {
+                "b": "She has just agreed that this is the wrong frame.",
+                "c": "This answers somebody who does not want the frame any more. He still needs one for Saturday."
+              },
+              "proof": "So what happens now? I need it for Saturday.",
+              "focus": "answer a complaint"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-sister",
+        "title": "A sister abroad",
+        "subject": "a sister who lives abroad",
+        "level": "B1",
+        "recording": {
+          "id": "next-sister-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "You'll never guess what. My sister's moving back here in March."
+            },
+            {
+              "by": 1,
+              "text": "Really? I thought she loved it in Canada."
+            },
+            {
+              "by": 0,
+              "text": "She did, but she's been offered her dream job round the corner."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-sister-q3",
+              "n": 3,
+              "options": [
+                "Oh, I'm sorry. You'll miss your sister.",
+                "How lovely! You must be really pleased.",
+                "Good for her! When does she fly to Canada?"
+              ],
+              "answer": "b",
+              "why": "Her sister is coming to live near her, for a job she has dreamed of. That is good news.",
+              "not": {
+                "a": "This answers somebody whose sister is going away. This sister is coming back.",
+                "c": "The sister lives in Canada now. She is coming from there, not going there."
+              },
+              "proof": "My sister's moving back here in March.",
+              "focus": "react to news"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-call",
+        "title": "A call on Friday",
+        "subject": "a phone meeting",
+        "level": "B2",
+        "recording": {
+          "id": "next-call-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "The call with Leeds is at five on Friday, isn't it?"
+            },
+            {
+              "by": 1,
+              "text": "Yes, and my train's at quarter past."
+            },
+            {
+              "by": 0,
+              "text": "Why don't we ask them to do it in the morning?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-call-q4",
+              "n": 4,
+              "options": [
+                "Fine, five o'clock works for me too.",
+                "Yes, that would really help me out.",
+                "Good idea, the later train's much quieter."
+              ],
+              "answer": "b",
+              "why": "At five she would miss her train at quarter past. A call in the morning solves her problem.",
+              "not": {
+                "a": "He suggests the morning. And five o'clock does not work for her, because of her train.",
+                "c": "He wants to change the time of the call. Nobody has said anything about another train."
+              },
+              "proof": "Why don't we ask them to do it in the morning?",
+              "focus": "answer a suggestion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-boat",
+        "title": "The boat to the island",
+        "subject": "a boat trip",
+        "level": "B2",
+        "recording": {
+          "id": "next-boat-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Excuse me, do the boats to the island go from here?"
+            },
+            {
+              "by": 1,
+              "text": "They used to. It's the next pier now."
+            },
+            {
+              "by": 0,
+              "text": "Oh no, and it leaves in five minutes!"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-boat-q5",
+              "n": 5,
+              "options": [
+                "If you're quick, you should just make it.",
+                "What a pity. You've missed it by minutes.",
+                "No, the island's just five minutes away."
+              ],
+              "answer": "a",
+              "why": "He still has five minutes to get to the next pier. She thinks that this is enough if he hurries.",
+              "not": {
+                "b": "The boat leaves in five minutes. It has not gone yet.",
+                "c": "This answers somebody who asks how far the island is. The five minutes are the time before the boat leaves."
+              },
+              "proof": "it leaves in five minutes!",
+              "focus": "answer a worry"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-report",
+        "title": "A report on the canteen",
+        "subject": "a report at work",
+        "level": "C1",
+        "recording": {
+          "id": "next-report-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Did you read my report on the new canteen?"
+            },
+            {
+              "by": 1,
+              "text": "I did. It's clear, and I can't fault the figures."
+            },
+            {
+              "by": 0,
+              "text": "But? I can hear there's a \"but\" coming."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-report-q6",
+              "n": 6,
+              "options": [
+                "Well, the figures don't look right to me.",
+                "Well, I haven't really read it yet.",
+                "Well, I'm not convinced by your conclusion."
+              ],
+              "answer": "c",
+              "why": "He likes two things, and she feels that he has something against the report. Now he says what it is.",
+              "not": {
+                "a": "\"I can't fault the figures\" means that he found nothing wrong with them.",
+                "b": "He has just said that he read it."
+              },
+              "proof": "I can hear there's a \"but\" coming.",
+              "focus": "give an honest opinion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-piano",
+        "title": "A piano lesson",
+        "subject": "a cancelled lesson",
+        "level": "C1",
+        "recording": {
+          "id": "next-piano-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I'm calling about tomorrow's piano lesson. I'm afraid I'll have to cancel."
+            },
+            {
+              "by": 1,
+              "text": "I see. You do know we need two days' notice?"
+            },
+            {
+              "by": 0,
+              "text": "Yes, so I expect I'll still be charged."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-piano-q7",
+              "n": 7,
+              "options": [
+                "Don't worry, two days is plenty.",
+                "Just this once, we'll let it go.",
+                "Good, then I'll see you tomorrow."
+              ],
+              "answer": "b",
+              "why": "He has cancelled too late and expects to pay. \"We'll let it go\" means that he does not have to, this time.",
+              "not": {
+                "a": "The lesson is tomorrow, so he has not given two days' notice.",
+                "c": "He is phoning to say that he cannot come tomorrow."
+              },
+              "proof": "so I expect I'll still be charged",
+              "focus": "answer an apology"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-town-hall-band",
+        "title": "Music at the town hall",
+        "subject": "an evening out",
+        "level": "B1",
+        "recording": {
+          "id": "next-town-hall-band-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Are you doing anything on Saturday night? There's a band playing at the town hall."
+            },
+            {
+              "by": 1,
+              "text": "Oh, what a pity. I'm babysitting for my cousin."
+            },
+            {
+              "by": 0,
+              "text": "Never mind. They've got another band next week."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-town-hall-band-q1",
+              "n": 1,
+              "options": [
+                "Great, I'll see you on Saturday, then.",
+                "Lovely, you can count me in for that.",
+                "Don't worry, I can babysit that night."
+              ],
+              "answer": "b",
+              "why": "She cannot go this Saturday, but there is another band next week. \"Count me in\" means that she wants to come.",
+              "not": {
+                "a": "She has just said that she cannot go out on Saturday. She is babysitting.",
+                "c": "This answers somebody who needs a babysitter. He is telling her about another evening out."
+              },
+              "proof": "They've got another band next week.",
+              "focus": "answer an invitation"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-sandwich",
+        "title": "Lunch indoors",
+        "subject": "rules in a public place",
+        "level": "B2",
+        "recording": {
+          "id": "next-sandwich-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Excuse me, is it all right to eat in here?"
+            },
+            {
+              "by": 1,
+              "text": "I'm afraid not, but there are tables outside."
+            },
+            {
+              "by": 0,
+              "text": "Even if it's only a sandwich? It's pouring out there."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-sandwich-q2",
+              "n": 2,
+              "options": [
+                "I'm sorry, we've run out of sandwiches.",
+                "Good idea, it's lovely outside today.",
+                "I'm sorry, but rules are rules."
+              ],
+              "answer": "c",
+              "why": "Eating is not allowed, and he asks her to make an exception. She politely says no.",
+              "not": {
+                "a": "He has a sandwich already. He wants to know if he can eat it here.",
+                "b": "\"It's pouring\" means that it is raining hard, and he does not want to go out."
+              },
+              "proof": "Even if it's only a sandwich?",
+              "focus": "refuse a request"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-slides",
+        "title": "A good talk",
+        "subject": "praise at work",
+        "level": "B2",
+        "recording": {
+          "id": "next-slides-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "That was a brilliant talk this morning. The clients loved it."
+            },
+            {
+              "by": 1,
+              "text": "Thanks, but Emma did all the slides."
+            },
+            {
+              "by": 0,
+              "text": "Did she? She never said a word to me about it."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-slides-q3",
+              "n": 3,
+              "options": [
+                "No, she's far too modest for that.",
+                "No, I did the slides on my own.",
+                "I know, she never stops talking."
+              ],
+              "answer": "a",
+              "why": "Emma did a lot of the work and did not tell anybody. He explains why: she does not like to praise herself.",
+              "not": {
+                "b": "He has just said that Emma did all the slides.",
+                "c": "It is the opposite: Emma did not say a word about it."
+              },
+              "proof": "She never said a word to me about it.",
+              "focus": "talk about somebody else"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-battery",
+        "title": "A phone that goes dead",
+        "subject": "a phone with a problem",
+        "level": "B1",
+        "recording": {
+          "id": "next-battery-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "My phone keeps going dead by lunchtime."
+            },
+            {
+              "by": 1,
+              "text": "Mine did that. Have you tried turning the screen down?"
+            },
+            {
+              "by": 0,
+              "text": "Weeks ago. It made no difference at all."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-battery-q4",
+              "n": 4,
+              "options": [
+                "Then I'd keep the screen like that.",
+                "Good, so it lasts past lunchtime now.",
+                "Then it's probably time for a new battery."
+              ],
+              "answer": "c",
+              "why": "Her first idea did not help, so she has another one.",
+              "not": {
+                "a": "This would be good advice if it had helped, but it made no difference.",
+                "b": "Nothing has changed. The phone still goes dead by lunchtime."
+              },
+              "proof": "It made no difference at all.",
+              "focus": "give advice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-wrong-day",
+        "title": "The wrong day",
+        "subject": "an appointment",
+        "level": "B2",
+        "recording": {
+          "id": "next-wrong-day-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good morning. I've got an appointment at half past ten. The name's Baker."
+            },
+            {
+              "by": 1,
+              "text": "Ah. I've got you down for half past ten tomorrow."
+            },
+            {
+              "by": 0,
+              "text": "Tomorrow? Oh, how silly of me. I'm so sorry."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-wrong-day-q5",
+              "n": 5,
+              "options": [
+                "Don't worry, you're just half an hour late.",
+                "Don't worry, I can fit you in now.",
+                "No problem, I'll move it to tomorrow."
+              ],
+              "answer": "b",
+              "why": "She has come a day early and says sorry. He is kind and finds a place for her today.",
+              "not": {
+                "a": "She is not late. She is a whole day early.",
+                "c": "Her appointment is already tomorrow. That is why she says sorry."
+              },
+              "proof": "Oh, how silly of me. I'm so sorry.",
+              "focus": "answer an apology"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-manager",
+        "title": "A new manager",
+        "subject": "a new manager",
+        "level": "C1",
+        "recording": {
+          "id": "next-manager-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "How's the new manager settling in?"
+            },
+            {
+              "by": 1,
+              "text": "Let's just say she has her own way of doing things."
+            },
+            {
+              "by": 0,
+              "text": "Oh dear. That bad?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-manager-q6",
+              "n": 6,
+              "options": [
+                "I'm giving it time, but I'm not hopeful.",
+                "Thanks, I'm settling in quite well myself.",
+                "The manager starts on Monday, so we'll see."
+              ],
+              "answer": "a",
+              "why": "\"Let's just say\" is a polite way to say that she is not happy. He understands that, and she says a little more.",
+              "not": {
+                "b": "This answers somebody who asks about her. He is asking about the new manager.",
+                "c": "The manager is there already. The woman has seen how she does things."
+              },
+              "proof": "Let's just say she has her own way of doing things.",
+              "focus": "say politely that something is bad"
+            }
+          ]
+        }
+      },
+      {
+        "id": "next-tide",
+        "title": "A path by the sea",
+        "subject": "a walk by the sea",
+        "level": "C1",
+        "recording": {
+          "id": "next-tide-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "You do realise this path floods when the tide comes in?"
+            },
+            {
+              "by": 1,
+              "text": "The sign says it's safe until three."
+            },
+            {
+              "by": 0,
+              "text": "That sign's from last week. I'd be back by two."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "next-tide-q7",
+              "n": 7,
+              "options": [
+                "Thanks, we'll come back at three, then.",
+                "Really? I didn't see a sign.",
+                "Good thing we bumped into you."
+              ],
+              "answer": "c",
+              "why": "The sign is old, and without her he would have come back too late. So he is glad that they met her.",
+              "not": {
+                "a": "She has just told him that three is too late: he should be back by two.",
+                "b": "He has just told her what the sign says."
+              },
+              "proof": "That sign's from last week. I'd be back by two.",
+              "focus": "thank somebody for a warning"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "dialogues": {
+    "items": [
+      {
+        "id": "pair-swimming",
+        "title": "Learning to swim",
+        "subject": "swimming lessons",
+        "level": "B1",
+        "context": {
+          "id": "pair-swimming-context",
+          "text": "You hear two friends talking about swimming lessons."
+        },
+        "recording": {
+          "id": "pair-swimming-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "You've got wet hair! Don't tell me you've actually gone for it."
+            },
+            {
+              "by": 1,
+              "text": "I have. Third lesson this morning, seven o'clock. There are six of us, and I'm not even the oldest."
+            },
+            {
+              "by": 0,
+              "text": "Well done, you. I thought you were scared of water, though."
+            },
+            {
+              "by": 1,
+              "text": "Not really. I just never had the chance. We lived miles from a pool, and by the time I'd grown up, it was embarrassing to ask."
+            },
+            {
+              "by": 0,
+              "text": "So what made you change your mind? Your little girl?"
+            },
+            {
+              "by": 1,
+              "text": "No, she's been swimming like a fish since the spring. She doesn't need me in there! No, we've booked a week on a boat in June, and I'd like to be able to jump off it."
+            },
+            {
+              "by": 0,
+              "text": "Sounds wonderful. And how's it going?"
+            },
+            {
+              "by": 1,
+              "text": "Slowly! My legs just go straight to the bottom. The teacher says I should get one of those foam boards and practise on Sundays."
+            },
+            {
+              "by": 0,
+              "text": "Well, I'd come to the pool with you, but I work on Sundays. I've got a board at home, though, so don't buy one. I'll drop it round tonight."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-swimming-q8",
+              "n": 8,
+              "ask": "Why did the man start having lessons?",
+              "options": [
+                "to enjoy a trip in the summer",
+                "to go swimming with his daughter",
+                "to stop being scared of water"
+              ],
+              "answer": "a",
+              "why": "They have booked a week on a boat in June, and he wants to be able to jump into the water.",
+              "not": {
+                "b": "The woman asks if his little girl was the reason, but he says no. She swims well and does not need him.",
+                "c": "The woman thought that he was scared, but he says \"Not really\". He just never had the chance to learn."
+              },
+              "proof": "I'd like to be able to jump off it",
+              "focus": "reason"
+            },
+            {
+              "id": "pair-swimming-q9",
+              "n": 9,
+              "ask": "What does the woman offer to do?",
+              "options": [
+                "go to the pool with him",
+                "teach him to use his legs",
+                "lend him some equipment"
+              ],
+              "answer": "c",
+              "why": "He needs a foam board. She has one at home, and she will bring it to him tonight.",
+              "not": {
+                "a": "She would like to, but she works on Sundays.",
+                "b": "He says that his legs go down, but she does not offer to teach him anything."
+              },
+              "proof": "I'll drop it round tonight.",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-lemon",
+        "title": "A sick lemon tree",
+        "subject": "a plant with a problem",
+        "level": "B2",
+        "context": {
+          "id": "pair-lemon-context",
+          "text": "You hear a woman asking for advice at a garden centre."
+        },
+        "recording": {
+          "id": "pair-lemon-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello. I bought this lemon tree from you in May, and, um, just look at it. The leaves are going yellow and dropping off. I'm sure I'm giving it too much water."
+            },
+            {
+              "by": 1,
+              "text": "Can I just feel the soil? No, that's about right, actually."
+            },
+            {
+              "by": 0,
+              "text": "Is it the pot, then? My neighbour says it needs a bigger one."
+            },
+            {
+              "by": 1,
+              "text": "Not for another year or two. Where do you keep it?"
+            },
+            {
+              "by": 0,
+              "text": "By a sunny window in the kitchen. And there's a radiator just underneath, so it's nice and warm."
+            },
+            {
+              "by": 1,
+              "text": "Ah. Well, that'll be it. All that hot, dry air. They like it cool in the winter. So you could take it home and find it a colder spot. Or I could sell you something tougher, an olive, perhaps."
+            },
+            {
+              "by": 0,
+              "text": "No, no, I'm fond of this one. The thing is, the whole house is warm."
+            },
+            {
+              "by": 1,
+              "text": "Then leave it with us until the spring. We do that for quite a few people. It's twenty pounds."
+            },
+            {
+              "by": 0,
+              "text": "Really? Oh, that's perfect. Yes, let's do that."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-lemon-q10",
+              "n": 10,
+              "ask": "What does the man say about the tree?",
+              "options": [
+                "It needs a bigger pot.",
+                "It needs to be moved.",
+                "It needs less water."
+              ],
+              "answer": "b",
+              "why": "It stands above a radiator, where the air is hot and dry. It should be in a cooler place.",
+              "not": {
+                "a": "That is what her neighbour says. The man says that it does not need one for another year or two.",
+                "c": "She thinks that she gives it too much. He feels the soil and says that it is about right."
+              },
+              "proof": "Well, that'll be it. All that hot, dry air.",
+              "focus": "reason"
+            },
+            {
+              "id": "pair-lemon-q11",
+              "n": 11,
+              "ask": "What does the woman decide to do?",
+              "options": [
+                "pay for some help with the tree",
+                "take the tree home again",
+                "buy a plant that is tougher"
+              ],
+              "answer": "a",
+              "why": "The garden centre can keep the tree until the spring, for twenty pounds. She says yes to that.",
+              "not": {
+                "b": "The man suggests this first, but her whole house is warm.",
+                "c": "He offers to sell her an olive tree, but she is fond of this one."
+              },
+              "proof": "Yes, let's do that.",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-fair",
+        "title": "A stand at a fair",
+        "subject": "a trade fair",
+        "level": "B2",
+        "context": {
+          "id": "pair-fair-context",
+          "text": "You hear two colleagues talking about a trade fair."
+        },
+        "recording": {
+          "id": "pair-fair-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So, the fair's three weeks away. Have they told us where our stand is?"
+            },
+            {
+              "by": 1,
+              "text": "They have. We're at the back again, next to the café."
+            },
+            {
+              "by": 0,
+              "text": "Oh no. That's miles from the door! Nobody ever gets that far."
+            },
+            {
+              "by": 1,
+              "text": "That's what I thought last year. But when they do, they've got a coffee in their hand, and they want to sit down. And what do we make? Chairs! I wouldn't swap it for anything."
+            },
+            {
+              "by": 0,
+              "text": "Ha! Fair enough. And I suppose it's cheaper."
+            },
+            {
+              "by": 1,
+              "text": "I wish it was. No, it's the same as ever. Now, we need the samples there by the tenth."
+            },
+            {
+              "by": 0,
+              "text": "Right. Shall I ring the warehouse?"
+            },
+            {
+              "by": 1,
+              "text": "I've done that. They'll be ready. What I haven't got is anybody to take the van."
+            },
+            {
+              "by": 0,
+              "text": "Ah. Well, I've got the right licence, and I'm free that day. Leave it to me."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-fair-q12",
+              "n": 12,
+              "ask": "What does the woman think about their stand?",
+              "options": [
+                "It is cheaper than last year's.",
+                "It is too far from the door.",
+                "It is in a good position."
+              ],
+              "answer": "c",
+              "why": "People who come to the back want to sit down, and the company makes chairs. She would not change the place.",
+              "not": {
+                "a": "The man supposes that it is cheaper, but she says that the price is the same as ever.",
+                "b": "This is what the man thinks. She thought so too last year, but not any more."
+              },
+              "proof": "I wouldn't swap it for anything.",
+              "focus": "opinion"
+            },
+            {
+              "id": "pair-fair-q13",
+              "n": 13,
+              "ask": "What is the man going to do?",
+              "options": [
+                "ring the warehouse about the samples",
+                "drive the samples to the fair",
+                "find somebody with a licence"
+              ],
+              "answer": "b",
+              "why": "The company makes chairs, and nobody is there to drive the van with the samples. He can do it, and says \"Leave it to me\".",
+              "not": {
+                "a": "He offers to do that, but the woman has already done it.",
+                "c": "He has the right licence himself, so he does not need to look for anybody."
+              },
+              "proof": "Well, I've got the right licence, and I'm free that day. Leave it to me.",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-photos",
+        "title": "A box of photographs",
+        "subject": "old photographs",
+        "level": "B2",
+        "context": {
+          "id": "pair-photos-context",
+          "text": "You hear a man and a woman talking about some old photographs."
+        },
+        "recording": {
+          "id": "pair-photos-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Where on earth did you find these?"
+            },
+            {
+              "by": 1,
+              "text": "In the loft, behind your mum's old sewing machine. There must be four hundred in that box."
+            },
+            {
+              "by": 0,
+              "text": "Look at this one! That's me, with the terrible haircut."
+            },
+            {
+              "by": 1,
+              "text": "So that's the famous haircut! Your sister told me about it. Your dad did it himself, and you wouldn't speak to him for a week."
+            },
+            {
+              "by": 0,
+              "text": "I don't blame me. Our two should see this. They think I've never had any hair."
+            },
+            {
+              "by": 1,
+              "text": "I'd like to make a proper book for your mum's seventieth. She's put all the names and dates on the back, so that part's easy."
+            },
+            {
+              "by": 0,
+              "text": "What, all four hundred?"
+            },
+            {
+              "by": 1,
+              "text": "Oh, that's just an evening's work. No, it's the ones at the bottom that bother me. The roof must have let some water in, and you can hardly see the faces."
+            },
+            {
+              "by": 0,
+              "text": "Aunt Rosa knows somebody who's good with that sort of thing. I'll give her a ring tonight."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-photos-q14",
+              "n": 14,
+              "ask": "Who are the two speakers?",
+              "options": [
+                "a husband and his wife",
+                "a brother and his sister",
+                "an aunt and her nephew"
+              ],
+              "answer": "a",
+              "why": "She says \"your mum\", \"your dad\" and \"your sister\", so they are his family and not hers. \"Our two\" are the children they have together.",
+              "not": {
+                "b": "His sister is another person, who told the woman about the haircut.",
+                "c": "Aunt Rosa is another person. He wants to phone her."
+              },
+              "proof": "Our two should see this.",
+              "focus": "relationship"
+            },
+            {
+              "id": "pair-photos-q15",
+              "n": 15,
+              "ask": "What problem does the woman mention?",
+              "options": [
+                "They have no names on them.",
+                "Some of them are damaged.",
+                "There are too many for one evening."
+              ],
+              "answer": "b",
+              "why": "Water came in through the roof, and the faces in the photographs at the bottom are hard to see.",
+              "not": {
+                "a": "His mother has put all the names and dates on the back.",
+                "c": "The man is surprised that there are so many, but she says that it is just an evening's work."
+              },
+              "proof": "The roof must have let some water in, and you can hardly see the faces.",
+              "focus": "detail"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-bus",
+        "title": "A change to a bus route",
+        "subject": "a bus route",
+        "level": "C1",
+        "context": {
+          "id": "pair-bus-context",
+          "text": "You hear a woman phoning a bus company."
+        },
+        "recording": {
+          "id": "pair-bus-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good morning, customer services. How can I help?"
+            },
+            {
+              "by": 1,
+              "text": "Hello. It's about the forty-two. I've had your letter, and I gather it won't be stopping at Mill Lane from next month."
+            },
+            {
+              "by": 0,
+              "text": "That's right, I'm afraid. The journey takes too long at the moment. This makes it nearly five minutes faster."
+            },
+            {
+              "by": 1,
+              "text": "Yes, so it said. It was a very clear letter, I've no quarrel with that. But the next stop's at the bottom of the hill. That's twenty minutes, on foot, with my shopping."
+            },
+            {
+              "by": 0,
+              "text": "I do see. Have you thought about the nineteen? It goes past the end of Mill Lane."
+            },
+            {
+              "by": 1,
+              "text": "Once an hour, and it goes nowhere near the shops. No, that's no use to me."
+            },
+            {
+              "by": 0,
+              "text": "Right. Well, I can't change it myself. There's a public meeting on the ninth, but, between you and me, they'll have made up their minds by then. If I were you, I'd put it all down on paper, today, and send it to the route planners. That does work."
+            },
+            {
+              "by": 1,
+              "text": "Right. Do you know, I might just do that."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-bus-q16",
+              "n": 16,
+              "ask": "What is the woman unhappy about?",
+              "options": [
+                "how little the letter explained",
+                "how long the bus will take",
+                "how far she will have to walk"
+              ],
+              "answer": "c",
+              "why": "Without the stop at Mill Lane, she needs twenty minutes on foot from the next one.",
+              "not": {
+                "a": "She says that the letter was very clear, and that she has no quarrel with it.",
+                "b": "The bus will be nearly five minutes faster, and she does not complain about that."
+              },
+              "proof": "That's twenty minutes, on foot, with my shopping.",
+              "focus": "gist"
+            },
+            {
+              "id": "pair-bus-q17",
+              "n": 17,
+              "ask": "What does the man advise her to do?",
+              "options": [
+                "write to the people responsible",
+                "speak at the public meeting",
+                "use a different bus route"
+              ],
+              "answer": "a",
+              "why": "She should put her problem on paper and send it to those who plan the routes.",
+              "not": {
+                "b": "He tells her about the meeting, but he thinks that it will be too late by then.",
+                "c": "He asks about the nineteen, but it does not go near the shops. In the end he advises something else."
+              },
+              "proof": "I'd put it all down on paper, today, and send it to the route planners.",
+              "focus": "advice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-sofa",
+        "title": "A free sofa",
+        "subject": "a second-hand sofa",
+        "level": "B1",
+        "context": {
+          "id": "pair-sofa-context",
+          "text": "You hear two friends talking about a sofa."
+        },
+        "recording": {
+          "id": "pair-sofa-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Is that it? I love the colour. How much did you pay?"
+            },
+            {
+              "by": 1,
+              "text": "Nothing! A woman at work was giving it away. She's got a new one coming, and she wanted this out by the weekend."
+            },
+            {
+              "by": 0,
+              "text": "Lucky you. I thought you were going to say she'd moved somewhere tiny."
+            },
+            {
+              "by": 1,
+              "text": "No, her place is huge. Mine isn't, that's the trouble. It won't go through the door. We've tried it on its side, on its end, everything."
+            },
+            {
+              "by": 0,
+              "text": "Have you taken the door off?"
+            },
+            {
+              "by": 1,
+              "text": "First thing we did. My flatmate's given up. He says I should sell it."
+            },
+            {
+              "by": 0,
+              "text": "Oh, don't do that. What about the big window at the back? That's how we got our piano in. And my brother could help. He's only upstairs."
+            },
+            {
+              "by": 1,
+              "text": "It looks awfully narrow to me, and I don't want to drag him down here for nothing."
+            },
+            {
+              "by": 0,
+              "text": "No, you're right. Have you got a tape measure? Let me go and see how wide it is first. Then I'll call him."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-sofa-q8",
+              "n": 8,
+              "ask": "Why did the woman at work give the sofa away?",
+              "options": [
+                "Her place is too small for it.",
+                "She is getting a different one.",
+                "She did not like the colour."
+              ],
+              "answer": "b",
+              "why": "A new sofa is coming, so she wanted the old one out by the weekend.",
+              "not": {
+                "a": "His friend thought so, but he says that her place is huge. It is his own that is small.",
+                "c": "His friend says that she loves the colour. Nobody says what the woman at work thinks of it."
+              },
+              "proof": "She's got a new one coming",
+              "focus": "reason"
+            },
+            {
+              "id": "pair-sofa-q9",
+              "n": 9,
+              "ask": "What is the man's friend going to do next?",
+              "options": [
+                "check the size of the window",
+                "fetch her brother from upstairs",
+                "take the door off"
+              ],
+              "answer": "a",
+              "why": "She asks for a tape, because she wants to see first how wide the window is.",
+              "not": {
+                "b": "She will call him later, but only when she knows that the window is wide enough.",
+                "c": "They have done that already, and it did not help."
+              },
+              "proof": "Let me go and see how wide it is first.",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-jacket",
+        "title": "An old jacket",
+        "subject": "a jacket that needs work",
+        "level": "B2",
+        "context": {
+          "id": "pair-jacket-context",
+          "text": "You hear a man talking to a woman who repairs and alters clothes."
+        },
+        "recording": {
+          "id": "pair-jacket-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello, I wonder if you can help. This jacket was my grandfather's, and I'd like to wear it to my sister's wedding."
+            },
+            {
+              "by": 1,
+              "text": "Oh, that's beautiful cloth. Pop it on for me. Right. Well, the shoulders are perfect."
+            },
+            {
+              "by": 0,
+              "text": "Really? I thought they'd be the problem. What about the sleeves? They look a bit short to me."
+            },
+            {
+              "by": 1,
+              "text": "There's spare cloth there, so I can soon make those longer. What does worry me is the lining. Look, inside, it's coming apart. I'll have to put a new one in, but I've got just the thing for that."
+            },
+            {
+              "by": 0,
+              "text": "OK, you're the expert. How long would you need? The wedding's on the twentieth."
+            },
+            {
+              "by": 1,
+              "text": "Oh, that's tight. But yes, you can have it by the eighteenth."
+            },
+            {
+              "by": 0,
+              "text": "Great. Shall I give you some money now?"
+            },
+            {
+              "by": 1,
+              "text": "No, no, when it's finished. But I'll need you here next Thursday, so I can see it on you. I never sew the sleeves until I've done that."
+            },
+            {
+              "by": 0,
+              "text": "Next Thursday. That's fine."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-jacket-q10",
+              "n": 10,
+              "ask": "What is the woman concerned about?",
+              "options": [
+                "the short sleeves of the jacket",
+                "the fit of the shoulders",
+                "the material on the inside"
+              ],
+              "answer": "c",
+              "why": "The lining is the cloth inside a jacket, and it is coming apart. She has to put a new one in.",
+              "not": {
+                "a": "The man asks about the sleeves. She can soon make them longer, so they do not worry her.",
+                "b": "The man thought that they would be the problem, but she says that they are perfect."
+              },
+              "proof": "What does worry me is the lining.",
+              "focus": "opinion"
+            },
+            {
+              "id": "pair-jacket-q11",
+              "n": 11,
+              "ask": "What does the woman ask the man to do?",
+              "options": [
+                "pay before the work is finished",
+                "visit her again before it is ready",
+                "choose the cloth for the lining"
+              ],
+              "answer": "b",
+              "why": "He has to come next Thursday and put the jacket on, before she sews the sleeves.",
+              "not": {
+                "a": "He offers to give her some money now, but she only wants it when the jacket is finished.",
+                "c": "She has already got the right cloth for that."
+              },
+              "proof": "I'll need you here next Thursday, so I can see it on you.",
+              "focus": "request"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-newsletter",
+        "title": "The staff newsletter",
+        "subject": "a staff newsletter",
+        "level": "B2",
+        "context": {
+          "id": "pair-newsletter-context",
+          "text": "You hear two colleagues talking about the staff newsletter."
+        },
+        "recording": {
+          "id": "pair-newsletter-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Have you got a minute? It's about the newsletter. I counted, and eleven people opened it last month. Eleven, out of ninety!"
+            },
+            {
+              "by": 1,
+              "text": "Ouch. And you spend, what, two days on it?"
+            },
+            {
+              "by": 0,
+              "text": "Oh, I've got that down to a morning. I wouldn't mind, if somebody looked at it! I put lots of photos in this time, and it made no difference."
+            },
+            {
+              "by": 1,
+              "text": "No, the photos were great. I enjoyed it."
+            },
+            {
+              "by": 0,
+              "text": "Fourteen pages, though! I thought I'd get it down to two."
+            },
+            {
+              "by": 1,
+              "text": "And leave out everybody's news? No, please don't."
+            },
+            {
+              "by": 0,
+              "text": "What about the day, then? It goes out on a Friday now. I could try Mondays."
+            },
+            {
+              "by": 1,
+              "text": "Friday's fine. People have got a moment then. No, it's what they see first. A long letter from the boss! Of course they've stopped opening it. Put the quiz there instead."
+            },
+            {
+              "by": 0,
+              "text": "I like it. But you can tell the boss."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-newsletter-q12",
+              "n": 12,
+              "ask": "What does the woman say about the newsletter?",
+              "options": [
+                "It takes less time than before.",
+                "Ninety people opened it last month.",
+                "It has too few photos."
+              ],
+              "answer": "a",
+              "why": "It took two days in the past. Now she can do it in a morning.",
+              "not": {
+                "b": "Ninety people get it. Only eleven of them opened it.",
+                "c": "She put lots of photos in this time, and the man says that they were great."
+              },
+              "proof": "I've got that down to a morning",
+              "focus": "detail"
+            },
+            {
+              "id": "pair-newsletter-q13",
+              "n": 13,
+              "ask": "What does the man suggest?",
+              "options": [
+                "sending it out on Mondays",
+                "cutting it down to two pages",
+                "beginning with something more fun"
+              ],
+              "answer": "c",
+              "why": "The first thing that people see is a long letter from the boss. He would put the quiz there instead.",
+              "not": {
+                "a": "This is the woman's idea. He thinks that Friday is fine.",
+                "b": "The woman would like to do that, but he does not want her to leave out any news."
+              },
+              "proof": "Put the quiz there instead.",
+              "focus": "advice"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-cake",
+        "title": "A baking competition",
+        "subject": "a baking competition",
+        "level": "B2",
+        "context": {
+          "id": "pair-cake-context",
+          "text": "You hear a woman telling a friend about a baking competition."
+        },
+        "recording": {
+          "id": "pair-cake-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So? Did you win?"
+            },
+            {
+              "by": 1,
+              "text": "Ha! I came ninth. Out of nine."
+            },
+            {
+              "by": 0,
+              "text": "Oh no! What went wrong? Don't tell me it got damaged on the bus."
+            },
+            {
+              "by": 1,
+              "text": "No, it survived the bus. My neighbour rang, just when I should have been taking it out of the oven, and, well, you know how she talks. By the time we'd finished, it was black underneath."
+            },
+            {
+              "by": 0,
+              "text": "What a pity. That lemon cake's amazing. You must have been furious."
+            },
+            {
+              "by": 1,
+              "text": "Not really, these things happen. But then I had to put it on the table, next to all those perfect ones, and I could feel my face going red. One or two people laughed. I just wanted to hide."
+            },
+            {
+              "by": 0,
+              "text": "I'd have turned round and gone home."
+            },
+            {
+              "by": 1,
+              "text": "I nearly did. But they sold everything afterwards, to raise money for the animal shelter, and somebody actually paid four pounds for mine."
+            },
+            {
+              "by": 0,
+              "text": "You see? At least one person there had good taste."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-cake-q14",
+              "n": 14,
+              "ask": "What went wrong with the cake?",
+              "options": [
+                "It was damaged on the way.",
+                "It was cooked for too long.",
+                "It had too much lemon in it."
+              ],
+              "answer": "b",
+              "why": "Her neighbour phoned, and she forgot to take the cake out of the oven. So it was black underneath.",
+              "not": {
+                "a": "The man thinks of the bus, but the cake survived that.",
+                "c": "It is a lemon cake, and the man says that it is usually amazing."
+              },
+              "proof": "By the time we'd finished, it was black underneath.",
+              "focus": "reason"
+            },
+            {
+              "id": "pair-cake-q15",
+              "n": 15,
+              "ask": "How did the woman feel when she put her cake on the table?",
+              "options": [
+                "She was furious with herself.",
+                "She laughed about it with the others.",
+                "She was embarrassed about it."
+              ],
+              "answer": "c",
+              "why": "Her face went red, and she wanted to hide.",
+              "not": {
+                "a": "The man thinks so, but she says \"Not really, these things happen\".",
+                "b": "One or two people laughed, but she did not. She wanted to hide."
+              },
+              "proof": "I could feel my face going red",
+              "focus": "feeling"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pair-tiles",
+        "title": "Late tiles",
+        "subject": "a late delivery",
+        "level": "C1",
+        "context": {
+          "id": "pair-tiles-context",
+          "text": "You hear a man who is opening a café phoning a company about some floor tiles."
+        },
+        "recording": {
+          "id": "pair-tiles-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good afternoon, sales department."
+            },
+            {
+              "by": 1,
+              "text": "Hello. It's about the floor tiles I ordered for my café. They were due on Monday, and it's now Thursday. Has the lorry broken down, or what?"
+            },
+            {
+              "by": 0,
+              "text": "I'm so sorry. Let me see. No, they left the factory on time, and the lorry got there on Monday, but, oh dear, it went to a hotel. Somebody's mixed up two labels."
+            },
+            {
+              "by": 1,
+              "text": "I see. Well, mistakes get made. But I'm opening on the first."
+            },
+            {
+              "by": 0,
+              "text": "I quite understand. I could arrange a delivery this evening, if you like. And I could send somebody over to help."
+            },
+            {
+              "by": 1,
+              "text": "That's kind, but tomorrow morning's soon enough, and I've got my own workers. That's just it. I've been paying two men for three days to sit and drink tea. I think the bill should show that, don't you?"
+            },
+            {
+              "by": 0,
+              "text": "That's fair. I can't decide that myself, I'm afraid, but let me speak to my manager. Can you give me half an hour?"
+            },
+            {
+              "by": 1,
+              "text": "Half an hour I can manage."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "pair-tiles-q16",
+              "n": 16,
+              "ask": "Why are the tiles late?",
+              "options": [
+                "They were taken to another place.",
+                "The factory was slow to make them.",
+                "The lorry had trouble on the road."
+              ],
+              "answer": "a",
+              "why": "Somebody mixed up two labels, and the lorry took the tiles to a hotel.",
+              "not": {
+                "b": "They left the factory on time.",
+                "c": "The man asks if the lorry broke down, but it arrived on Monday, at the wrong address."
+              },
+              "proof": "it went to a hotel",
+              "focus": "reason"
+            },
+            {
+              "id": "pair-tiles-q17",
+              "n": 17,
+              "ask": "What would the man like from the company?",
+              "options": [
+                "some extra workers to help",
+                "a reduction in the cost",
+                "a delivery on the same day"
+              ],
+              "answer": "b",
+              "why": "He has paid his men for three days without work, and he thinks that the bill should be lower because of that.",
+              "not": {
+                "a": "The woman offers to send somebody, but he has got his own workers.",
+                "c": "She offers a delivery this evening, but tomorrow morning is soon enough for him."
+              },
+              "proof": "I think the bill should show that, don't you?",
+              "focus": "purpose"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": {
+    "items": [
+      {
+        "id": "notes-costumes",
+        "title": "Looking after the costumes",
+        "subject": "theatre costumes",
+        "level": "B2",
+        "recording": {
+          "id": "notes-costumes-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello, everyone, and welcome to the Bell Lane Theatre. I'm the wardrobe manager here, which means that if a button falls off in the middle of a show, it's my problem. I'm going to tell you a bit about where the costumes live when nobody's wearing them."
+            },
+            {
+              "by": 0,
+              "text": "So, first of all, where are we? People expect the costumes to be in a cellar, or up in a dusty attic. Well, there was never enough room for that. The building you're standing in now is an old bus garage. We got it very cheaply, and on wet days you can still smell the oil."
+            },
+            {
+              "by": 0,
+              "text": "Now, have a look at the rails. We've got about nine thousand pieces here. When I started, everything hung according to the play it was made for, and honestly, nobody could find a thing. We thought about sorting it all by period instead. In the end we went for colour, because that's how designers think. They come in and say, \"I need something green,\" and off they go. It looks like a giant box of pencils."
+            },
+            {
+              "by": 0,
+              "text": "You may have noticed that there are no windows. We do worry about insects, of course, and dust gets everywhere. But the thing that does the most harm is daylight. A red velvet jacket can turn pink in a few summers, and once that's happened, there's nothing you can do about it."
+            },
+            {
+              "by": 0,
+              "text": "People often ask if there's anything we still need. Well, please, no more hats! We've got hundreds. And gloves, we've got boxes of those. What we're always short of is boots, especially in large sizes, because actors really do wear them out. So if you've got an old pair at home, you know where to find me."
+            },
+            {
+              "by": 0,
+              "text": "We also make a lot of things ourselves, in the workroom upstairs. A simple shirt takes somebody about six hours. A long winter coat takes eighteen, and that's if nobody changes their mind about the collar. They usually do."
+            },
+            {
+              "by": 0,
+              "text": "Then there's the lending side, which pays for quite a lot of this. You'd probably guess that our best customers are film companies. They do come, but only now and then. Schools borrow things too, mostly at the end of term. But the biggest borrowers by far are hotels. They put on these evenings where the guests have to solve a crime over dinner, and everybody gets dressed up. I went to one myself last year, and half the room was wearing our clothes."
+            },
+            {
+              "by": 0,
+              "text": "And finally, if you've enjoyed today, come and join us. We have a sewing group on the first Monday of the month, and you don't have to be an expert. We'll give you scissors, thread, even a cup of tea. The only thing we ask you to bring is reading glasses, because some of those stitches are tiny. Right, has anybody got any questions before we go upstairs?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "gaps",
+          "groups": [
+            {
+              "heading": "The costume store at the Bell Lane Theatre",
+              "items": [
+                {
+                  "id": "notes-costumes-q18",
+                  "n": 18,
+                  "sentence": "What the building was before: ___",
+                  "answer": "bus garage",
+                  "accept": [
+                    "bus garage",
+                    "old bus garage",
+                    "garage",
+                    "old garage",
+                    "garage for buses"
+                  ],
+                  "decoys": [
+                    "cellar",
+                    "attic"
+                  ],
+                  "why": "People expect a cellar or an attic, but there was never enough room. The store is in an old bus garage.",
+                  "proof": "is an old bus garage"
+                },
+                {
+                  "id": "notes-costumes-q19",
+                  "n": 19,
+                  "sentence": "The clothes are sorted by: ___",
+                  "answer": "colour",
+                  "accept": [
+                    "colour",
+                    "color",
+                    "colours",
+                    "colors",
+                    "their colour",
+                    "their color",
+                    "by colour",
+                    "by color"
+                  ],
+                  "decoys": [
+                    "play",
+                    "period"
+                  ],
+                  "why": "They used to hang by play, and the staff thought about sorting them by period. In the end they chose colour.",
+                  "proof": "In the end we went for colour"
+                },
+                {
+                  "id": "notes-costumes-q20",
+                  "n": 20,
+                  "sentence": "What does the most damage: ___",
+                  "answer": "daylight",
+                  "accept": [
+                    "daylight",
+                    "day light",
+                    "light",
+                    "sunlight"
+                  ],
+                  "decoys": [
+                    "insects",
+                    "dust"
+                  ],
+                  "why": "She worries about insects and dust too, but daylight does the most harm.",
+                  "proof": "the thing that does the most harm is daylight"
+                },
+                {
+                  "id": "notes-costumes-q21",
+                  "n": 21,
+                  "sentence": "The store never has enough: ___",
+                  "answer": "boots",
+                  "accept": [
+                    "boots",
+                    "boot",
+                    "large boots",
+                    "big boots"
+                  ],
+                  "decoys": [
+                    "hats",
+                    "gloves"
+                  ],
+                  "why": "They have too many hats, and boxes of gloves. \"Short of\" means that you do not have enough: they need boots.",
+                  "proof": "What we're always short of is boots"
+                },
+                {
+                  "id": "notes-costumes-q22",
+                  "n": 22,
+                  "sentence": "Hours needed to make a long coat: ___",
+                  "answer": "eighteen",
+                  "accept": [
+                    "eighteen",
+                    "18",
+                    "eighteen hours",
+                    "18 hours"
+                  ],
+                  "decoys": [
+                    "six"
+                  ],
+                  "why": "Six hours is for a simple shirt. A long winter coat takes eighteen.",
+                  "proof": "A long winter coat takes eighteen"
+                },
+                {
+                  "id": "notes-costumes-q23",
+                  "n": 23,
+                  "sentence": "Who borrows the most: ___",
+                  "answer": "hotels",
+                  "accept": [
+                    "hotels",
+                    "hotel"
+                  ],
+                  "decoys": [
+                    "film companies",
+                    "schools"
+                  ],
+                  "why": "Film companies and schools borrow things too, but the biggest borrowers are hotels.",
+                  "proof": "the biggest borrowers by far are hotels"
+                },
+                {
+                  "id": "notes-costumes-q24",
+                  "n": 24,
+                  "sentence": "What to bring to the sewing group: ___",
+                  "answer": "reading glasses",
+                  "accept": [
+                    "reading glasses",
+                    "your reading glasses",
+                    "glasses",
+                    "pair of glasses"
+                  ],
+                  "decoys": [
+                    "scissors",
+                    "thread"
+                  ],
+                  "why": "They give you scissors and thread. You only have to bring reading glasses.",
+                  "proof": "The only thing we ask you to bring is reading glasses"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "notes-jigsaw",
+        "title": "From a picture to a puzzle",
+        "subject": "making puzzles",
+        "level": "B2",
+        "recording": {
+          "id": "notes-jigsaw-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good evening, and thank you for inviting me. I run a small company that makes jigsaw puzzles, and tonight I'd like to tell you how a picture ends up as five hundred little pieces of wood on your kitchen table."
+            },
+            {
+              "by": 0,
+              "text": "People often assume that I trained as an artist, or that I was a carpenter. I'm afraid not. I was a dentist for twelve years. So I was already used to cutting very small things very carefully, but at least a puzzle doesn't complain."
+            },
+            {
+              "by": 0,
+              "text": "It all began by accident. One winter somebody lent me an old puzzle, and I spent a whole week on it. And when I'd finished, there was one piece missing, right in the middle of the sky. Well, I couldn't leave it like that, so I decided to make one. I looked at a ruler, I even looked at the leg of a chair, but in the end I cut up a wooden spoon. It fitted perfectly, and I was hooked."
+            },
+            {
+              "by": 0,
+              "text": "So, what makes a good picture? People send me their photos all the time, and it's nearly always sunsets. They're lovely on a wall, but a nightmare to put together, because it's all the same orange. Cats do quite well. But what people buy more than anything else is street markets. There's so much going on, all those stalls and faces, and every piece has something on it."
+            },
+            {
+              "by": 0,
+              "text": "Now, if you look closely, you'll find that each of our puzzles has one piece with a special shape. It's a sort of signature. My daughter wanted a star, and somebody else suggested a heart, but you see those everywhere. So we chose a snail, because a puzzle isn't something you should do in a hurry."
+            },
+            {
+              "by": 0,
+              "text": "Before we sell a new one, somebody has to try it out. We can't do it ourselves, because we know the pictures too well. For a while we used students, but they kept losing pieces. These days it goes to the firefighters at the station down the road. They have some long, quiet evenings there, and they're not afraid to tell me the truth."
+            },
+            {
+              "by": 0,
+              "text": "I ask them to time it, too. One of our big puzzles usually takes them about nine hours, working together. If they do it in less than seven, then it's too easy, and I start again. My wife thinks that's cruel, but our customers want a challenge."
+            },
+            {
+              "by": 0,
+              "text": "And the last thing I'm often asked is what to do with a puzzle when you've finished it. Please don't throw it away. You can send it back to us, and we'll find it a new home. We used to offer them to hospitals, but most of those have plenty already. So now they go to cargo ships. The crews are at sea for months, and I'm told there's quite a fight over who puts in the last piece. Thank you very much."
+            }
+          ]
+        },
+        "questions": {
+          "type": "gaps",
+          "groups": [
+            {
+              "heading": "A small company that makes puzzles",
+              "items": [
+                {
+                  "id": "notes-jigsaw-q18",
+                  "n": 18,
+                  "sentence": "Speaker's job in the past: ___",
+                  "answer": "dentist",
+                  "accept": [
+                    "dentist"
+                  ],
+                  "decoys": [
+                    "artist",
+                    "carpenter"
+                  ],
+                  "why": "People think that he was an artist or a carpenter, but he was a dentist for twelve years.",
+                  "proof": "I was a dentist for twelve years"
+                },
+                {
+                  "id": "notes-jigsaw-q19",
+                  "n": 19,
+                  "sentence": "He made his first piece from: ___",
+                  "answer": "wooden spoon",
+                  "accept": [
+                    "wooden spoon",
+                    "spoon"
+                  ],
+                  "decoys": [
+                    "ruler",
+                    "leg of a chair"
+                  ],
+                  "why": "He looked at a ruler and at the leg of a chair. In the end he used a wooden spoon.",
+                  "proof": "in the end I cut up a wooden spoon"
+                },
+                {
+                  "id": "notes-jigsaw-q20",
+                  "n": 20,
+                  "sentence": "Pictures that sell best: ___",
+                  "answer": "street markets",
+                  "accept": [
+                    "street markets",
+                    "markets",
+                    "street market",
+                    "market",
+                    "street market pictures",
+                    "market scenes"
+                  ],
+                  "decoys": [
+                    "sunsets",
+                    "cats"
+                  ],
+                  "why": "People send him sunsets, and cats do quite well. But people buy street markets more than anything else.",
+                  "proof": "what people buy more than anything else is street markets"
+                },
+                {
+                  "id": "notes-jigsaw-q21",
+                  "n": 21,
+                  "sentence": "Shape of the special piece: ___",
+                  "answer": "snail",
+                  "accept": [
+                    "snail",
+                    "snail shape"
+                  ],
+                  "decoys": [
+                    "star",
+                    "heart"
+                  ],
+                  "why": "Others wanted a star or a heart. He chose a snail, because you should not hurry with a puzzle.",
+                  "proof": "So we chose a snail"
+                },
+                {
+                  "id": "notes-jigsaw-q22",
+                  "n": 22,
+                  "sentence": "Who tries out the new puzzles: ___",
+                  "answer": "firefighters",
+                  "accept": [
+                    "firefighters",
+                    "fire fighters",
+                    "firefighter",
+                    "fire fighter",
+                    "firemen",
+                    "local firefighters"
+                  ],
+                  "decoys": [
+                    "students"
+                  ],
+                  "why": "He used to ask students, but they lost pieces. Now the firefighters down the road do it.",
+                  "proof": "it goes to the firefighters at the station down the road"
+                },
+                {
+                  "id": "notes-jigsaw-q23",
+                  "n": 23,
+                  "sentence": "Fewest hours a big puzzle should take: ___",
+                  "answer": "seven",
+                  "accept": [
+                    "seven",
+                    "7",
+                    "seven hours",
+                    "7 hours"
+                  ],
+                  "decoys": [
+                    "nine"
+                  ],
+                  "why": "Nine hours is the usual time. If it takes less than seven, the puzzle is too easy. So seven is the least.",
+                  "proof": "If they do it in less than seven"
+                },
+                {
+                  "id": "notes-jigsaw-q24",
+                  "n": 24,
+                  "sentence": "Where old puzzles go now: ___",
+                  "answer": "cargo ships",
+                  "accept": [
+                    "cargo ships",
+                    "ships",
+                    "cargo ship",
+                    "ship",
+                    "cargo ship crews",
+                    "ship crews",
+                    "ships crews",
+                    "to cargo ships",
+                    "on cargo ships"
+                  ],
+                  "decoys": [
+                    "hospitals"
+                  ],
+                  "why": "He used to offer them to hospitals, but those have enough. Now they go to cargo ships.",
+                  "proof": "So now they go to cargo ships"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "debate": {
+    "items": [
+      {
+        "id": "views-phones",
+        "title": "Phones at concerts",
+        "subject": "filming at concerts",
+        "level": "B2",
+        "recording": {
+          "id": "views-phones-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So, how was the concert on Friday? You said it was going to be the best night of the year."
+            },
+            {
+              "by": 1,
+              "text": "Well, the band were wonderful, every bit as good as last time. But they'd gone by nine o'clock! I thought they'd play for two hours, at least. And I could hardly see them."
+            },
+            {
+              "by": 0,
+              "text": "Oh no. Were you behind somebody tall?"
+            },
+            {
+              "by": 1,
+              "text": "I was behind about two hundred phones. The man in front of me filmed nearly all of it. He was looking at a tiny picture of something that was happening right there in front of him!"
+            },
+            {
+              "by": 0,
+              "text": "Well, yes, I can see that'd be annoying. But hang on, I film things at concerts. One song, maybe two."
+            },
+            {
+              "by": 1,
+              "text": "You? Really? What for? To show people you were there?"
+            },
+            {
+              "by": 0,
+              "text": "No, I'm not like that. My brother keeps asking me to send him something, and I never get round to it. I just like to have it. Then, on a wet Monday in November, I play it on the train, and I'm back there again. Where's the harm in that?"
+            },
+            {
+              "by": 1,
+              "text": "There isn't any. One song's fine. It's when everyone does one song that you've got a wall of screens all evening."
+            },
+            {
+              "by": 0,
+              "text": "Mm. I'd never looked at it like that."
+            },
+            {
+              "by": 1,
+              "text": "Anyway, did you hear what they've started doing at the Lantern Rooms? They put your phone in a little bag when you arrive. You keep it with you, but it only opens out in the entrance."
+            },
+            {
+              "by": 0,
+              "text": "I did hear, and I'm sorry, I think that's going too far. We're adults. What if somebody needs to reach you?"
+            },
+            {
+              "by": 1,
+              "text": "You can go out and check whenever you want. And they did a survey. One simple question: would you do it again? Eight out of ten said yes. And it wasn't just older people, either."
+            },
+            {
+              "by": 0,
+              "text": "I'm not saying it was, and there's nothing wrong with the question. But eight out of ten of how many? I looked it up. They talked to thirty people. Thirty! In a hall that holds a thousand."
+            },
+            {
+              "by": 1,
+              "text": "Ha! All right, I'll give you that one."
+            },
+            {
+              "by": 0,
+              "text": "And my cousin works in the ticket office there. Bookings are down by a third since January. She showed me the figures."
+            },
+            {
+              "by": 1,
+              "text": "Is that because of the bags, though? The prices went up in January, too."
+            },
+            {
+              "by": 0,
+              "text": "Well, I expect the bags are the reason for that as well. And I can't imagine that the staff enjoy handing them out."
+            },
+            {
+              "by": 1,
+              "text": "Now you're just guessing. But listen to this. My uncle plays in a band, just small places, he always has, and with all these phones about, he's stopped trying out new songs."
+            },
+            {
+              "by": 0,
+              "text": "Why ever not?"
+            },
+            {
+              "by": 1,
+              "text": "Because if it goes wrong, the whole world's seen it by breakfast. So it's the same twelve songs, every night."
+            },
+            {
+              "by": 0,
+              "text": "That is sad. I must admit, that bothers me more than the screens do."
+            },
+            {
+              "by": 1,
+              "text": "So what would you do, then? Some halls have a corner at the back, where you can stand if you want to use your phone."
+            },
+            {
+              "by": 0,
+              "text": "And who wants to stand in a corner? No. What I'd do is let everyone have their phones out for the first song, and then that's it. Away they go."
+            },
+            {
+              "by": 1,
+              "text": "Actually, I like that. And you'd put somebody in charge, a member of staff, to go round and have a quiet word."
+            },
+            {
+              "by": 0,
+              "text": "Oh, no, not that. People would just argue. The singer should tell them. They'd listen to her."
+            },
+            {
+              "by": 1,
+              "text": "The singer? She's got enough to think about!"
+            },
+            {
+              "by": 0,
+              "text": "Well, we won't agree on that one. But the first song, yes?"
+            },
+            {
+              "by": 1,
+              "text": "The first song, yes. I could live with that. It'd be a lot better than Friday."
+            },
+            {
+              "by": 0,
+              "text": "There we are, then. Now, are you going to tell me about the music, or not?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "views-phones-q25",
+              "n": 25,
+              "ask": "The man says that the concert …",
+              "options": [
+                "was better than the last one",
+                "finished earlier than he expected",
+                "was the best night of the year"
+              ],
+              "answer": "b",
+              "why": "He thought that the band would play for two hours or more, but they had gone by nine o'clock.",
+              "not": {
+                "a": "He says that the band were as good as last time, not better.",
+                "c": "He said this before the concert. Now he is not so happy with the evening."
+              },
+              "proof": "I thought they'd play for two hours, at least.",
+              "focus": "attitude"
+            },
+            {
+              "id": "views-phones-q26",
+              "n": 26,
+              "ask": "Why does the woman film at concerts?",
+              "options": [
+                "to have something to send her brother",
+                "to show people that she was there",
+                "to help her remember the evening"
+              ],
+              "answer": "c",
+              "why": "She likes to have the film. When she plays it later, she feels that she is at the concert again.",
+              "not": {
+                "a": "Her brother asks for something, but she never gets round to sending it.",
+                "b": "The man asks if this is the reason, and she says no."
+              },
+              "proof": "I play it on the train, and I'm back there again",
+              "focus": "purpose"
+            },
+            {
+              "id": "views-phones-q27",
+              "n": 27,
+              "ask": "What does the woman say against the survey at the Lantern Rooms?",
+              "options": [
+                "Not enough visitors were asked.",
+                "The people were mostly older.",
+                "The question was not a fair one."
+              ],
+              "answer": "a",
+              "why": "They asked thirty people, and the hall holds a thousand.",
+              "not": {
+                "b": "The man says that it wasn't just older people, and she does not disagree.",
+                "c": "She says that there is nothing wrong with the question."
+              },
+              "proof": "They talked to thirty people. Thirty!",
+              "focus": "argument"
+            },
+            {
+              "id": "views-phones-q28",
+              "n": 28,
+              "ask": "What does the woman know for certain about the Lantern Rooms?",
+              "options": [
+                "It raised its prices because of the bags.",
+                "Its staff do not like the bags.",
+                "It has fewer visitors than before."
+              ],
+              "answer": "c",
+              "why": "Her cousin works there and showed her the figures: bookings are down by a third.",
+              "not": {
+                "a": "The prices went up, but the reason is a guess: \"I expect the bags are the reason\".",
+                "b": "This is a guess too. She can't imagine that they enjoy it, but she has not asked them."
+              },
+              "proof": "Bookings are down by a third since January. She showed me the figures.",
+              "focus": "fact and opinion"
+            },
+            {
+              "id": "views-phones-q29",
+              "n": 29,
+              "ask": "What effect have phones had on the man's uncle?",
+              "options": [
+                "He keeps to music that he knows.",
+                "He now plays in small places.",
+                "He plays for a shorter time."
+              ],
+              "answer": "a",
+              "why": "He is afraid that a mistake would be seen by everybody. So he plays the same twelve songs and nothing new.",
+              "not": {
+                "b": "He does play in small places, but he always has. The phones are not the reason.",
+                "c": "It was the band on Friday that stopped early. Nobody says this about the uncle."
+              },
+              "proof": "he's stopped trying out new songs",
+              "focus": "cause and effect"
+            },
+            {
+              "id": "views-phones-q30",
+              "n": 30,
+              "ask": "What do the two speakers agree about?",
+              "options": [
+                "where people should stand to film",
+                "when filming should be allowed",
+                "who should be in charge of the phones"
+              ],
+              "answer": "b",
+              "why": "They both like the idea that people can use their phones for the first song, and then put them away.",
+              "not": {
+                "a": "The man talks about a corner at the back, but the woman does not like it.",
+                "c": "He wants a member of staff, and she wants the singer. \"We won't agree on that one.\""
+              },
+              "proof": "The first song, yes. I could live with that.",
+              "focus": "both speakers"
+            }
+          ]
+        }
+      },
+      {
+        "id": "views-lights",
+        "title": "Street lights at night",
+        "subject": "street lights at night",
+        "level": "C1",
+        "recording": {
+          "id": "views-lights-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Did you get that leaflet from the council? About the street lights? It came on Monday."
+            },
+            {
+              "by": 1,
+              "text": "The one about switching them off between midnight and five? I did. I've been meaning to ask what you think."
+            },
+            {
+              "by": 0,
+              "text": "Well, when I first heard about it, I thought it'd be dreadful. And then I went through the thing, and I thought, why not?"
+            },
+            {
+              "by": 1,
+              "text": "Really? I'd have expected you to be the first to complain."
+            },
+            {
+              "by": 0,
+              "text": "I know! My neighbour's written to them already. But honestly, who's out at that time? I look out of the window at two in the morning, and there's one fox, walking down the middle of the road as if he owns it."
+            },
+            {
+              "by": 1,
+              "text": "I'm out at that time. Twice a week, when I finish at the hotel. And the bit after the bus stop is no fun even now."
+            },
+            {
+              "by": 0,
+              "text": "Ah. Yes. I'd forgotten about your late shifts. Sorry. I suppose there's nobody else about."
+            },
+            {
+              "by": 1,
+              "text": "Oh, there is. There are cleaners, there are bakers, there are people coming off the last train. And it's only five minutes. The trouble is the pavement. It's full of holes. I've fallen over twice, and that's with the lights on."
+            },
+            {
+              "by": 0,
+              "text": "Oh dear. That can't be nice. But what did you make of the trial in Ellerford? It's on the back page."
+            },
+            {
+              "by": 1,
+              "text": "I went over that bit twice. They did it for a whole year, I'll give them that, and they asked people how they felt about it. But Ellerford's a village! It's got one road and a pond. You can't compare that with us."
+            },
+            {
+              "by": 0,
+              "text": "True. Still, there weren't any more accidents."
+            },
+            {
+              "by": 1,
+              "text": "On one road, with a pond! And look at the café there. It used to be open till nine, and now it closes at five. People don't like going out when the streets are dark."
+            },
+            {
+              "by": 0,
+              "text": "Hang on, that's got nothing to do with the lights. It's the new supermarket. They do a coffee for a pound. I know the owner of the café, and he'd stay open till midnight if anybody came."
+            },
+            {
+              "by": 1,
+              "text": "Oh. All right, forget the café."
+            },
+            {
+              "by": 0,
+              "text": "And then there's the money. Forty thousand pounds a year, I reckon. Just think, that'd mend every hole in your pavement."
+            },
+            {
+              "by": 1,
+              "text": "You reckon? Doesn't the leaflet give a figure? Or say what the money's for?"
+            },
+            {
+              "by": 0,
+              "text": "Well, no. I worked that out myself. It just says we'd start saving by next summer."
+            },
+            {
+              "by": 1,
+              "text": "There you are, then."
+            },
+            {
+              "by": 0,
+              "text": "What my son's excited about is the stars. He got a telescope for his birthday, and the only thing he's seen so far is the lamp outside our house."
+            },
+            {
+              "by": 1,
+              "text": "Oh, bless him. I do miss that, you know. Where I grew up, you could see thousands."
+            },
+            {
+              "by": 0,
+              "text": "So you're not completely against it."
+            },
+            {
+              "by": 1,
+              "text": "No, I'm not. I'd just do it street by street. Leave them on along the bus route, where people have to walk, and switch off the rest."
+            },
+            {
+              "by": 0,
+              "text": "Yes. Yes, I'd sign up to that. And I'd get those new lamps that come on when somebody walks past."
+            },
+            {
+              "by": 1,
+              "text": "Oh, I've seen those. They're clever. Yes, I'd be happy with them."
+            },
+            {
+              "by": 0,
+              "text": "Good. But why wait till midnight? I'd say eleven."
+            },
+            {
+              "by": 1,
+              "text": "Eleven? My last bus isn't in till half past. No, no, no."
+            },
+            {
+              "by": 0,
+              "text": "All right, we'll fight about that another day. But come to the meeting and tell them about the bus route. I'll back you up."
+            },
+            {
+              "by": 1,
+              "text": "When is it?"
+            },
+            {
+              "by": 0,
+              "text": "Thursday, at seven."
+            },
+            {
+              "by": 1,
+              "text": "Thursday. I'm working. No, you know what? Somebody else can do my shift for once."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "views-lights-q25",
+              "n": 25,
+              "ask": "How did the man react when he first heard about the plan?",
+              "options": [
+                "He complained to the council.",
+                "He was pleased about the money.",
+                "He was against it."
+              ],
+              "answer": "c",
+              "why": "He thought that it would be dreadful. He only changed his mind when he had read the leaflet.",
+              "not": {
+                "a": "The woman expected this of him. It was his neighbour who wrote to the council.",
+                "b": "He speaks about the money only later, after he has read the leaflet. His first thought was that the plan was dreadful."
+              },
+              "proof": "when I first heard about it, I thought it'd be dreadful",
+              "focus": "attitude"
+            },
+            {
+              "id": "views-lights-q26",
+              "n": 26,
+              "ask": "What does the woman find difficult about walking home at night?",
+              "options": [
+                "the condition of the ground",
+                "the lack of other people",
+                "the distance from the bus stop"
+              ],
+              "answer": "a",
+              "why": "The pavement is full of holes, and she has fallen over twice.",
+              "not": {
+                "b": "The man supposes this, but she says that there are other people about.",
+                "c": "The way from the bus stop is only five minutes."
+              },
+              "proof": "The trouble is the pavement. It's full of holes.",
+              "focus": "detail"
+            },
+            {
+              "id": "views-lights-q27",
+              "n": 27,
+              "ask": "What does the woman think was wrong with the trial?",
+              "options": [
+                "It did not last long enough.",
+                "It was done in an unsuitable place.",
+                "It did not ask people's opinion."
+              ],
+              "answer": "b",
+              "why": "Ellerford is a village with one road. She thinks that you cannot compare it with their town.",
+              "not": {
+                "a": "It lasted a whole year, and she accepts that.",
+                "c": "They asked people how they felt, and she says so."
+              },
+              "proof": "But Ellerford's a village!",
+              "focus": "argument"
+            },
+            {
+              "id": "views-lights-q28",
+              "n": 28,
+              "ask": "Why does the café close early now?",
+              "options": [
+                "Its owner wants more free time.",
+                "It has a cheaper competitor.",
+                "Its street is too dark."
+              ],
+              "answer": "b",
+              "why": "The new supermarket sells coffee for a pound, so nobody comes to the café in the evening.",
+              "not": {
+                "a": "The man knows the owner. He would stay open till midnight if anybody came.",
+                "c": "This is what the woman thinks, but he tells her that it has nothing to do with the lights."
+              },
+              "proof": "It's the new supermarket. They do a coffee for a pound.",
+              "focus": "cause and effect"
+            },
+            {
+              "id": "views-lights-q29",
+              "n": 29,
+              "ask": "What does the leaflet say about the savings?",
+              "options": [
+                "how the money will be used",
+                "what the yearly figure is",
+                "when they will begin"
+              ],
+              "answer": "c",
+              "why": "The leaflet says that the first savings would come by next summer.",
+              "not": {
+                "a": "Mending the pavement is only the man's own idea. The leaflet says nothing about it.",
+                "b": "The forty thousand pounds are not in the leaflet. The man worked that out himself."
+              },
+              "proof": "It just says we'd start saving by next summer.",
+              "focus": "fact and opinion"
+            },
+            {
+              "id": "views-lights-q30",
+              "n": 30,
+              "ask": "What do the speakers disagree about?",
+              "options": [
+                "when the switching off should begin",
+                "which streets should stay bright",
+                "what kind of new lamps to get"
+              ],
+              "answer": "a",
+              "why": "He would like eleven, and she says no, because her last bus comes at half past.",
+              "not": {
+                "b": "They both want light along the bus route, and not in the other streets.",
+                "c": "He would like lamps that come on when somebody walks past, and she would be happy with them too."
+              },
+              "proof": "But why wait till midnight? I'd say eleven.",
+              "focus": "both speakers"
+            }
+          ]
+        }
+      }
     ]
   }
 }
