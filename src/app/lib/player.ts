@@ -13,13 +13,15 @@ export class Player {
   private readonly loading = new Set<AbortController>();
   private closed = false;
   private sounding = false;
-  /** `onCut`: something outside the page has stopped the sound, such as a phone call. */
-  constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void) {
+  private begun = 0; // the turn whose sound has begun and has not ended
+  private place = 0; // where it stood when it was stopped from outside, or held
+  /** `onCut`: something outside the page has stopped the sound, such as a phone call. `patience`: how long one file may take, in milliseconds. */
+  constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience = 10_000) {
     this.audio.addEventListener('ended', () => this.ended?.());
-    this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; onCut?.(); } });
+    this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } });
   }
   private async get(id: string): Promise<string | null> {
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10_000);
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), this.patience);
     this.loading.add(stop);
     try {
       const r = await fetch(`${this.folder}${id}.mp3`, { signal: stop.signal });
@@ -59,13 +61,22 @@ export class Player {
       if (!url) return say('missing');
       const over = new Promise<void>(r => { this.ended = r; });
       this.audio.src = url;
-      try { await this.audio.play(); this.sounding = mine === this.turn; say('playing'); } catch (e) { say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
+      try { await this.audio.play(); this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
       await over;
-      if (mine === this.turn) this.sounding = false;
+      if (mine === this.turn) { this.sounding = false; this.begun = 0; }
       done();
       if (mine !== this.turn) return;
     }
     this.onChange('idle', 0);
+  }
+  /** Stops the sound for a moment, without `onCut`. False: nothing was to be heard yet, so there is nothing to go on with. */
+  hold(): boolean { if (!this.sounding) return false; this.sounding = false; this.place = this.audio.currentTime; this.audio.pause(); return true; }
+  /** On from where the sound was held, or stopped from outside. False: the device no longer has it, so it must be played again from its beginning. */
+  async goOn(): Promise<boolean> {
+    const mine = this.turn, { audio } = this;
+    if (this.sounding) return true;
+    if (!mine || this.begun !== mine || audio.ended || audio.error || audio.currentTime < this.place - 1) return false; // some phones go back to the start of a sound that they have dropped
+    try { await audio.play(); if (mine !== this.turn) return false; this.sounding = true; return true; } catch { return false; }
   }
   stop(): void { this.turn++; this.sounding = false; this.audio.pause(); this.ended?.(); this.onChange('idle', 0); }
   /** Lets go of every file. */
