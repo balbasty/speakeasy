@@ -11,7 +11,7 @@ export const PLANS: Record<ExamId, Plan> = {
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
-  'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 400, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
+  'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 420, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
@@ -129,10 +129,13 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 
+const NUMBERS = new Set('two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred half quarter first second third monday tuesday wednesday thursday friday saturday sunday'.split(' '));
 /** What the learner does with a partner. */
 function checkDuo(exam: Exam, plan: Plan, duo: NonNullable<Scripted['duo']>, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void, words: (p: string, text: string, range: [number, number]) => void, heard: [number, number]) {
   /** The two take turns, the learner first, and the partner says only what the app can play. */
   const turns = (id: string, model: { who: string; text: string }[], lines: Line[]) => { const spoken = new Set(lines.map(l => l.text)); model.forEach((t, i) => { if (t.who !== (i % 2 ? 'partner' : 'you')) bad(`${id} turn ${i + 1}`, 'is the wrong speaker’s'); if (t.who === 'partner' && !spoken.has(t.text)) bad(id, `the partner never says “${t.text}”`); if (t.who === 'you') short(`${id} turn ${i + 1}`, t.text, plan.answer); }); };
+  /** The partner's answer has something of the right one, and no number that nobody said. */
+  const right = (l: Line, answer: string, heard: string) => { const said = wordsOf(l.text.replaceAll("'s", '')), ws = wordsOf(answer.replaceAll("'s", '')), text = wordsOf(heard); if (!ws.some(w => (w.length > 3 || NUMBERS.has(w)) && said.includes(w))) bad(l.id, `has nothing of the answer “${answer}”`); for (const w of said) if (NUMBERS.has(w) && !text.includes(w)) bad(l.id, `says “${w}”, which is not in the recording`); };
   const together = exam.personal?.together ?? [], talks = exam.ask?.talks ?? [];
   amount('personal.together', together.length, duo.together); amount('ask.talks', talks.length, duo.talks);
   for (const c of together) { const lines = [...c.replies.map(r => r.line), ...c.other]; turns(c.id, c.model, lines); for (const l of lines) if (!l.text.endsWith('?')) bad(l.id, 'asks nothing back'); }
@@ -140,7 +143,8 @@ function checkDuo(exam: Exam, plan: Plan, duo: NonNullable<Scripted['duo']>, bad
   amount('recordings.pairs', exam.recordings?.pairs.length ?? 0, duo.pairs); amount('discuss.talks', exam.discuss?.talks.length ?? 0, duo.discussions);
   for (const p of exam.recordings?.pairs ?? []) for (const r of p.recordings) {
     words(r.text.id, r.text.text, duo.recording); const at = r.questions.map(q => r.text.text.indexOf(q.quote)); if (at[1]! <= at[0]!) bad(r.text.id, 'the questions are not in the order of the text');
-    for (const q of r.questions) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); if (count(q.answer) > 14) bad(q.ask.id, 'needs more than a few words'); }
+    for (const q of r.questions) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); if (count(q.answer) > 14) bad(q.ask.id, 'needs more than a few words'); if (count(q.quote) < 3) bad(q.ask.id, `“${q.quote}” is too short to prove anything`); if (q.partner) right(q.partner, q.answer, r.text.text); }
+    if (r.partner && !r.partner.text.toLowerCase().includes(r.answer.toLowerCase())) bad(r.partner.id, `does not say “${r.answer}”`);
   }
   for (const t of talks) { words(t.id, t.text.text, heard); turns(t.id, t.model, [...t.replies.map(r => r.line), ...exam.ask!.other]); if (t.model.filter(m => m.who === 'you').length !== 3) bad(t.id, 'must show three questions'); for (const m of t.model) if (m.who === 'you' && !m.text.endsWith('?')) bad(t.id, `“${m.text}” is not a question`); }
 }

@@ -139,7 +139,7 @@ export function checkExam(data: unknown): string[] {
   const replies = (o: Obj, p: string) => { unique(list(o.replies, `${p}.replies`, 4, 5, (y, q) => { const n = obj(y, q, ['about', 'line']); heard(n.line, `${q}.line`); return text(n.about, `${q}.about`); }), `${p}.replies`); turns(o.model, `${p}.model`); };
   part('personal', ['opening', 'subjects', 'areas', ...(other ? ['together'] : [])], o => {
     list(o.opening, 'personal.opening', 1, 4, line);
-    if (other) { list(o.together, 'personal.together', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'replies', 'other', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); replies(k, p); list(k.other, `${p}.other`, 2, 3, heard); }); if (o.subjects !== 0 || !Array.isArray(o.areas) || o.areas.length) bad('personal.areas', 'must be empty: the two ask each other'); return; }
+    if (other) { list(o.together, 'personal.together', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'replies', 'other', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); replies(k, p); list(k.other, `${p}.other`, 3, 3, heard); }); if (o.subjects !== 0 || !Array.isArray(o.areas) || o.areas.length) bad('personal.areas', 'must be empty: the two ask each other'); return; }
     const areas = list(o.areas, 'personal.areas', 1, MANY, (x, p) => {
       const a = obj(x, p, ['id', 'title', 'questions']);
       id(a.id, `${p}.id`, exercises); text(a.title, `${p}.title`);
@@ -158,11 +158,11 @@ export function checkExam(data: unknown): string[] {
     for (const who of ['examiner', 'you']) if (!starts.includes(who)) bad('roleplay.plays', `none is started by “${who}”`);
   });
   part('decide', ['tasks', 'other', 'agreed', 'sooner'], o => {
-    some(o, 'decide', ['agreed', 'sooner'], other); list(o.other, 'decide.other', 2, MANY, heard); const count = other ? 3 : 6;
+    some(o, 'decide', ['agreed', 'sooner'], other); list(o.other, 'decide.other', other ? 4 : 2, MANY, heard); const count = other ? 3 : 6;
     list(o.tasks, 'decide.tasks', 1, MANY, (x, p) => {
       const k = obj(x, p, ['id', 'title', ...(other ? ['theme', 'points'] : []), 'prompt', 'options', 'model']);
       id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`);
-      if (other) { text(k.theme, `${p}.theme`); unique(list(k.points, `${p}.points`, 3, 3, (y, q) => { const n = obj(y, q, ['name', 'line']); heard(n.line, `${q}.line`); return text(n.name, `${q}.name`); }), `${p}.points`); }
+      if (other) { text(k.theme, `${p}.theme`); const named = (xs: unknown) => (Array.isArray(xs) ? xs.map(y => (y as Obj | null)?.name) : []); for (const n of named(k.points)) if (named(k.options).includes(n)) bad(`${p}.points`, `“${String(n)}” is the name of an idea too, so its line would never be heard`); unique(list(k.points, `${p}.points`, 3, 3, (y, q) => { const n = obj(y, q, ['name', 'line']); heard(n.line, `${q}.line`); return text(n.name, `${q}.name`); }), `${p}.points`); }
       const pictures: string[] = [];
       unique(list(k.options, `${p}.options`, count, count, (y, q) => { const n = obj(y, q, ['name', 'picture', 'line']); heard(n.line, `${q}.line`); if (typeof n.picture !== 'string' || !Object.hasOwn(PICTURES, n.picture)) bad(`${q}.picture`, `there is no picture “${String(n.picture)}”`); pictures.push(String(n.picture)); return text(n.name, `${q}.name`); }), `${p}.options`);
       unique(pictures, `${p}.options`);
@@ -211,12 +211,12 @@ export function checkExam(data: unknown): string[] {
     });
   });
   part('discuss', ['other', 'talks'], o => {
-    list(o.other, 'discuss.other', 2, MANY, heard);
+    list(o.other, 'discuss.other', 4, MANY, heard);
     list(o.talks, 'discuss.talks', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'theme', 'prompt', 'replies', 'prompts', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.prompts, `${p}.prompts`, 1, 3, line); replies(k, p); });
   });
   // In a full exam, the recordings, the plan and the discussion share a theme.
   if (rules.phases.includes('recordings')) for (const [name, all] of [['decide', (e.decide as Obj | undefined)?.tasks], ['discuss', (e.discuss as Obj | undefined)?.talks]] as const) for (const t of themes) if (!Array.isArray(all) || !all.some(x => (x as Obj)?.theme === t)) bad(name, `has nothing for the theme “${t}”`);
-  if (rules.partner) text(obj(e.partner, 'partner', ['name']).name, 'partner.name');
+  if (rules.partner) { const o = obj(e.partner, 'partner', ['name', 'goOn']); text(o.name, 'partner.name'); list(o.goOn, 'partner.goOn', 2, 5, line); }
 
   part('report', ['first', 'ask', 'tell', 'recordings'], o => {
     some(o, 'report', ['first', 'ask', 'tell']);
@@ -304,6 +304,7 @@ export function checkExam(data: unknown): string[] {
   });
   unique(parts.map(x => String(x.phase)), 'mock.parts');
   if (parts.reduce((t, x) => t + x.minutes, 0) > long(m.minutes, 'mock.minutes')) bad('mock.minutes', 'is less than the parts together');
+  if (rules.partner) { if (parts.reduce((t, x) => t + x.minutes, 0) !== m.minutes) bad('mock.minutes', 'must be the parts together'); if (parts.map(x => x.phase).join() !== rules.phases.join()) bad('mock.parts', `must be in this order: ${rules.phases.join(', ')}`); }
   if (written.length) {
     const w = obj(e.paper, 'paper', ['minutes', 'parts']), all = list(w.parts, 'paper.parts', written.length, written.length, (x, p) => {
       const o = obj({ name: undefined, ...(x as Obj) }, p, ['phase', 'minutes', 'name']); if (!written.includes(o.phase as never)) bad(`${p}.phase`, `unknown part “${String(o.phase)}”`); if (o.name !== undefined) text(o.name, `${p}.name`);

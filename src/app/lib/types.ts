@@ -50,7 +50,7 @@ export interface Told extends Omit<Chat, 'other'> { text: Line }
 export interface Recorded { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }
 /** `theme`: in a full exam, what is planned and discussed afterwards has the same one. */
 export interface Pair { id: string; title: string; theme: string; intro: Line; choices: string[]; recordings: Recorded[] }
-/** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both when nothing else fits any more. */
+/** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both, now and then. */
 export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
 /** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. */
 export interface Surprise { id: string; title: string; after?: string; prompt: Line; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
@@ -86,7 +86,7 @@ export interface Said { in: Phase[]; line: Line }
 export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: Line }
 /** Every part is optional: an exam has those that `mock.parts` and `paper.parts` name, and no others. */
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string }; // `partner`: the exam is taken by two, and the app plays the other one
+  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; // `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -140,7 +140,7 @@ const linesOfRecorded = (r: Recorded): Line[] => [r.text, ...(r.partner ? [r.par
 const linesOfChat = (c: Chat): Line[] => [c.prompt, ...c.replies.map(r => r.line), ...c.other];
 /** Everything the examiner can say, and the partner, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Exam): Line[] => [
-  ...e.greeting, ...e.closing, ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),
+  ...e.greeting, ...e.closing, ...(e.partner?.goOn ?? []), ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),
   ...(e.interactive?.tasks ?? []).flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]),
   ...(e.conversation?.areas ?? []).flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]), ...(e.conversation?.clarify ?? []),
   ...fillLines(e.fill), ...(e.personal ? [...e.personal.opening, ...e.personal.areas.flatMap(a => a.questions.map(q => q.ask)), ...(e.personal.together ?? []).flatMap(linesOfChat)] : []),

@@ -40,7 +40,21 @@
     }
   ],
   "partner": {
-    "name": "Marco"
+    "name": "Marco",
+    "goOn": [
+      {
+        "id": "go-on-a",
+        "text": "You still have some time. Is there anything else you'd like to say about this?"
+      },
+      {
+        "id": "go-on-b",
+        "text": "Please go on. You can ask each other another question."
+      },
+      {
+        "id": "go-on-c",
+        "text": "Let's stay with this for a moment. What else can you tell each other?"
+      }
+    ]
   },
   "mock": {
     "minutes": 22,
@@ -272,7 +286,7 @@
             "about": "How often, and when",
             "line": {
               "id": "two-food-2",
-              "text": "I go twice a week, after work, when it's quiet. Do you go on a special day?",
+              "text": "I go twice a week, after work, when it's quiet. Is it always on the same day?",
               "by": "partner"
             }
           },
@@ -303,6 +317,11 @@
             "id": "two-food-b",
             "text": "I see. Do you write a list before you go, or do you just look around?",
             "by": "partner"
+          },
+          {
+            "id": "two-food-c",
+            "text": "Okay. Who does the shopping in your home, you or somebody else?",
+            "by": "partner"
           }
         ],
         "model": [
@@ -320,7 +339,7 @@
           },
           {
             "who": "partner",
-            "text": "I go twice a week, after work, when it's quiet. Do you go on a special day?"
+            "text": "I go twice a week, after work, when it's quiet. Is it always on the same day?"
           },
           {
             "who": "you",
@@ -394,6 +413,11 @@
           {
             "id": "two-morning-b",
             "text": "I understand. What would you change about your mornings, if you could?",
+            "by": "partner"
+          },
+          {
+            "id": "two-morning-c",
+            "text": "Right. Is there anything you never forget to do in the morning?",
             "by": "partner"
           }
         ],
@@ -487,6 +511,11 @@
             "id": "two-english-b",
             "text": "That's true. Would you like to learn another language one day?",
             "by": "partner"
+          },
+          {
+            "id": "two-english-c",
+            "text": "I see. What would you tell somebody who is just starting to learn?",
+            "by": "partner"
           }
         ],
         "model": [
@@ -572,12 +601,17 @@
         "other": [
           {
             "id": "two-home-a",
-            "text": "That sounds nice. How long have you lived there?",
+            "text": "I see what you mean. How long have you lived there?",
             "by": "partner"
           },
           {
             "id": "two-home-b",
             "text": "I see. Would you rather live in the centre of a town, or outside it?",
+            "by": "partner"
+          },
+          {
+            "id": "two-home-c",
+            "text": "Okay. If you could live anywhere, where would you go?",
             "by": "partner"
           }
         ],
@@ -664,12 +698,17 @@
         "other": [
           {
             "id": "two-cooking-a",
-            "text": "That sounds delicious. Is it difficult to make?",
+            "text": "Right. And what do you eat when you don't have much time?",
             "by": "partner"
           },
           {
             "id": "two-cooking-b",
             "text": "I see. Is there any food that you really don't like?",
+            "by": "partner"
+          },
+          {
+            "id": "two-cooking-c",
+            "text": "Okay. Is there a dish from another country that you'd like to try?",
             "by": "partner"
           }
         ],
@@ -756,12 +795,17 @@
         "other": [
           {
             "id": "two-weekend-a",
-            "text": "That sounds good. Do you prefer busy weekends or quiet ones?",
+            "text": "I see. Do you prefer busy weekends or quiet ones?",
             "by": "partner"
           },
           {
             "id": "two-weekend-b",
-            "text": "Nice. Who do you usually spend your weekends with?",
+            "text": "Right. Who do you usually spend your weekends with?",
+            "by": "partner"
+          },
+          {
+            "id": "two-weekend-c",
+            "text": "I understand. Is there something you'd like to do more often at the weekend?",
             "by": "partner"
           }
         ],
@@ -796,7 +840,7 @@
           },
           {
             "who": "partner",
-            "text": "That sounds good. Do you prefer busy weekends or quiet ones?"
+            "text": "I see. Do you prefer busy weekends or quiet ones?"
           },
           {
             "who": "you",
@@ -854,6 +898,11 @@
           {
             "id": "two-family-b",
             "text": "I see. And who does most of the work on that day?",
+            "by": "partner"
+          },
+          {
+            "id": "two-family-c",
+            "text": "Okay. Is there anything you'd like to change about that day?",
             "by": "partner"
           }
         ],
@@ -946,6 +995,11 @@
           {
             "id": "two-phone-b",
             "text": "I know. Have you ever sent somebody a real letter?",
+            "by": "partner"
+          },
+          {
+            "id": "two-phone-c",
+            "text": "Right. What would you miss most in a week without your phone?",
             "by": "partner"
           }
         ],
@@ -1070,7 +1124,7 @@
           },
           {
             "id": "say-meal-2",
-            "text": "Would you go back there, or make it again?",
+            "text": "Who did the cooking that day?",
             "by": "partner"
           },
           {
@@ -1080,7 +1134,7 @@
           }
         ],
         "model": {
-          "text": "I'm going to tell you about a meal on a beach two summers ago. I was on holiday with my cousins and their children, seven of us altogether. My cousin had bought fish in the harbour that morning, and we wanted to cook it over a small fire. Everything was ready when it suddenly started to rain. First we were disappointed, but then the children found an old boat that was lying on the sand. We carried everything under it and sat very close together. The fish was a little burnt, and we only had bread and lemon with it. But I've never eaten anything better. We told stories until the rain stopped. I remember it so well because nothing went as we had planned, and nobody minded. Now we go back to that beach every summer.",
+          "text": "I'm going to tell you about a meal on a beach two summers ago. I was on holiday with my cousins and their children, seven of us altogether. My cousin had bought fish in the harbour that morning, and we wanted to cook it over a small fire. Everything was ready when it suddenly started to rain. At first we were disappointed, but then the children found an old boat that was lying on the sand. We carried everything under it and sat very close together. The fish was a little burnt, and we only had bread and lemon with it. But I've never eaten anything better. We told stories until the rain stopped. I remember it so well because nothing went as we had planned, and nobody minded. Now we go back to that beach every summer.",
           "notes": [
             "on the beach, two summers ago",
             "my cousins and their children",
@@ -1104,12 +1158,12 @@
           },
           {
             "id": "say-mistake-2",
-            "text": "What did you do with it in the end?",
+            "text": "Did you tell the shop about it?",
             "by": "partner"
           },
           {
             "id": "say-mistake-3",
-            "text": "Do you shop in a different way now?",
+            "text": "What's the best thing you've ever bought?",
             "by": "partner"
           }
         ],
@@ -1138,7 +1192,7 @@
           },
           {
             "id": "say-weather-2",
-            "text": "What did the other people say?",
+            "text": "Did you do it on another day in the end?",
             "by": "partner"
           },
           {
@@ -1235,12 +1289,12 @@
         "asks": [
           {
             "id": "say-healthy-1",
-            "text": "Was it difficult at the beginning?",
+            "text": "Who do you do it with?",
             "by": "partner"
           },
           {
             "id": "say-healthy-2",
-            "text": "How do you feel afterwards?",
+            "text": "What do you do when you don't feel like it?",
             "by": "partner"
           },
           {
@@ -1269,7 +1323,7 @@
         "asks": [
           {
             "id": "say-family-1",
-            "text": "How old were you then?",
+            "text": "Was it easy to learn?",
             "by": "partner"
           },
           {
@@ -1308,7 +1362,7 @@
           },
           {
             "id": "say-party-2",
-            "text": "Did anything go wrong on the day?",
+            "text": "Would you like a party like that for yourself?",
             "by": "partner"
           },
           {
@@ -1376,17 +1430,17 @@
           },
           {
             "id": "say-website-2",
-            "text": "Is there anything about it that you don't like?",
+            "text": "Would you tell your friends to use it?",
             "by": "partner"
           },
           {
             "id": "say-website-3",
-            "text": "What did you do before you had it?",
+            "text": "How often do you use it in a normal week?",
             "by": "partner"
           }
         ],
         "model": {
-          "text": "I'd like to tell you about an app for people who like walking. It's a map that shows all the small paths, and it works without the internet, which is very useful in the hills. I started using it three years ago, after I got lost with my cousin. We'd followed a path that wasn't on our paper map, and we walked in a circle for two hours. Now I look at the app before every walk. It tells me how long the way is, and how steep. I can also write my own notes, for example where there's water, or a bench with a good view. Other people can read them, and I read theirs. There's one problem: it needs a lot of battery, so I still carry a paper map in my bag. But I've found places near my home that I'd never have seen without it.",
+          "text": "I'd like to tell you about an app for people who like walking. It's a map that shows all the small paths, and it works without the internet, which is very useful in the hills. I started using it three years ago, after I got lost with my cousin. We'd followed a path that wasn't on our paper map, and we walked in a circle for two hours. Now I look at the app before every walk. It tells me how long the walk is, and how steep. I can also write my own notes, for example where there's water, or a bench with a good view. Other people can read them, and I read theirs. There's one problem: it needs a lot of battery, so I still carry a paper map in my bag. But I've found places near my home that I'd never have seen without it.",
           "notes": [
             "a map for walkers",
             "it works without the internet",
@@ -1405,7 +1459,7 @@
         "asks": [
           {
             "id": "say-journey-1",
-            "text": "What's the best part of the journey?",
+            "text": "Who do you usually travel with?",
             "by": "partner"
           },
           {
@@ -1415,7 +1469,7 @@
           },
           {
             "id": "say-journey-3",
-            "text": "Would you prefer to travel in another way?",
+            "text": "What do you take with you for the journey?",
             "by": "partner"
           }
         ],
@@ -1444,12 +1498,12 @@
           },
           {
             "id": "say-nextyear-2",
-            "text": "What could make it difficult?",
+            "text": "How will you feel when you've done it?",
             "by": "partner"
           },
           {
             "id": "say-nextyear-3",
-            "text": "Is anybody going to help you?",
+            "text": "Have you ever had a plan like this before?",
             "by": "partner"
           }
         ],
@@ -1519,7 +1573,7 @@
   "ask": {
     "listen": {
       "id": "ask-listen",
-      "text": "Listen well, because you need three questions about it afterwards."
+      "text": "Listen carefully, because you'll need to ask three questions afterwards."
     },
     "thanks": {
       "id": "ask-thanks",
@@ -1559,7 +1613,7 @@
             "about": "The other people",
             "line": {
               "id": "told-swim-3",
-              "text": "I'm still in touch with two of them. The man of seventy-one sends me a message every New Year.",
+              "text": "I'm still in touch with two of them. The man who was seventy-one sends me a message every New Year.",
               "by": "partner"
             }
           },
@@ -1603,7 +1657,7 @@
           },
           {
             "who": "partner",
-            "text": "I'm still in touch with two of them. The man of seventy-one sends me a message every New Year."
+            "text": "I'm still in touch with two of them. The man who was seventy-one sends me a message every New Year."
           }
         ]
       },
@@ -1940,7 +1994,7 @@
         },
         "text": {
           "id": "told-dinner-text",
-          "text": "I'd like to tell you about the biggest dinner I've ever made. Last winter my flatmate asked me to cook for his birthday. He said that a few friends were coming, so I bought food for six. On the morning of the party he told me that he'd counted again, and there would be twenty! Our kitchen is tiny, and we've only got two big pans. First I wanted to order pizza, but then I had an idea. I asked our neighbours for help. The family next door let me use their oven, and a student upstairs brought eight chairs. I made my father's pasta with tomatoes, because you can make a lot of it, and everybody likes it. By six o'clock there was food in three different kitchens, and I was running up and down the stairs. We didn't have enough plates, so some people ate out of cups. But there was nothing left at the end, and all the neighbours stayed. It was the loudest evening in the history of our building. The next day I slept until noon, and my flatmate washed up. It took him three hours.",
+          "text": "I'd like to tell you about the biggest dinner I've ever made. Last winter my flatmate asked me to cook for his birthday. He said that a few friends were coming, so I bought food for six. On the morning of the party he told me that he'd counted again, and there would be twenty! Our kitchen is tiny, and we've only got two big pans. At first I wanted to order pizza, but then I had an idea. I asked our neighbours for help. The family next door let me use their oven, and a student upstairs brought eight chairs. I made my father's pasta with tomatoes, because you can make a lot of it, and everybody likes it. By six o'clock there was food in three different kitchens, and I was running up and down the stairs. We didn't have enough plates, so some people ate out of cups. But there was nothing left at the end, and all the neighbours stayed. It was the loudest evening in the history of our building. The next day I slept until noon, and my flatmate washed up. It took him three hours.",
           "by": "partner"
         },
         "replies": [
@@ -2188,7 +2242,7 @@
       },
       {
         "id": "ask-other-c",
-        "text": "I'm not sure, but I can ask my family and tell you next time.",
+        "text": "I'm not sure. I'd need to think about that for a bit longer.",
         "by": "partner"
       }
     ],
@@ -2546,13 +2600,13 @@
               {
                 "ask": {
                   "id": "pair-food-ask-1a",
-                  "text": "In the first message, what information is missing?"
+                  "text": "In the first message, how many eggs has Tom already used?"
                 },
-                "answer": "How many eggs he needs.",
-                "quote": "you didn't write how many eggs",
+                "answer": "Three.",
+                "quote": "I've already used three",
                 "partner": {
                   "id": "pair-food-partner-1a",
-                  "text": "He doesn't know how many eggs he needs.",
+                  "text": "He's already used three eggs.",
                   "by": "partner"
                 }
               },
@@ -2859,11 +2913,11 @@
         "theme": "library",
         "intro": {
           "id": "pair-library-intro",
-          "text": "You'll hear two messages from a library. What is each one about: a book, a job, or an evening with a writer?"
+          "text": "You'll hear two messages from a library. What is each one about: a book, helping at the weekend, or an evening with a writer?"
         },
         "choices": [
           "a book",
-          "a job",
+          "helping at the weekend",
           "an evening with a writer"
         ],
         "recordings": [
@@ -2873,7 +2927,7 @@
               "text": "Hello, Mr Costa. You wrote to us because you'd like to help in the library on Saturdays. That's wonderful! We need somebody who reads stories to the children, from ten to twelve. We can't pay you, but we'll give you lunch. Could you come and see me on Tuesday afternoon? I'm usually in the small office behind the stairs. And please bring your favourite children's story with you.",
               "by": "recording"
             },
-            "answer": "a job",
+            "answer": "helping at the weekend",
             "questions": [
               {
                 "ask": {
@@ -2961,6 +3015,22 @@
       {
         "text": "Sorry, could you say the question again?",
         "use": "when you didn't understand the question"
+      },
+      {
+        "text": "The first one is about...",
+        "use": "to answer about the main idea"
+      },
+      {
+        "text": "At first I thought..., but then she said...",
+        "use": "to say how you found the answer"
+      },
+      {
+        "text": "He doesn't say exactly, but...",
+        "use": "when the message is not clear about it"
+      },
+      {
+        "text": "I didn't catch the second part.",
+        "use": "when you missed something"
       }
     ],
     "checklist": [
@@ -2979,7 +3049,7 @@
         "theme": "flat",
         "prompt": {
           "id": "do-flat-prompt",
-          "text": "A friend of yours is moving into a first flat next month, and you both want to help. Decide on one way to help, and then plan the three things on your card. Which idea do you like?"
+          "text": "A friend of yours is moving into their first flat next month, and you both want to help. Decide on one way to help, and then plan the three things on your card. Which idea do you like?"
         },
         "options": [
           {
@@ -3015,7 +3085,7 @@
             "name": "What to bring",
             "line": {
               "id": "do-flat-4",
-              "text": "I can bring some old clothes and a radio. What do you think we'll need?",
+              "text": "I can bring some big bags and a radio, for music. What do you think we'll need?",
               "by": "partner"
             }
           },
@@ -3051,7 +3121,7 @@
           },
           {
             "who": "partner",
-            "text": "I can bring some old clothes and a radio. What do you think we'll need?"
+            "text": "I can bring some big bags and a radio, for music. What do you think we'll need?"
           },
           {
             "who": "you",
@@ -3208,7 +3278,7 @@
             "picture": "dance",
             "line": {
               "id": "do-sport-2",
-              "text": "Dancing would be fun, but some of the men in my office would be too shy. Would you try it?",
+              "text": "Dancing would be fun, but some people in my office would be too shy. Would you try it?",
               "by": "partner"
             }
           },
@@ -3235,7 +3305,7 @@
             "name": "What people need",
             "line": {
               "id": "do-sport-5",
-              "text": "They'll need sports shoes and a bottle of water. Is there anything else?",
+              "text": "They'll need the right clothes, a towel and a bottle of water. Is there anything else?",
               "by": "partner"
             }
           },
@@ -3263,11 +3333,11 @@
           },
           {
             "who": "partner",
-            "text": "Dancing would be fun, but some of the men in my office would be too shy. Would you try it?"
+            "text": "Dancing would be fun, but some people in my office would be too shy. Would you try it?"
           },
           {
             "who": "you",
-            "text": "Yes, I'd try it, if the teacher is friendly. So shall we take dancing? Which day is best?"
+            "text": "Yes, I'd try it, if the teacher is friendly. So shall we choose dancing? Which day is best?"
           },
           {
             "who": "partner",
@@ -3436,10 +3506,10 @@
         ],
         "points": [
           {
-            "name": "Who should come",
+            "name": "Who else to ask",
             "line": {
               "id": "do-work-4",
-              "text": "I wouldn't ask everybody, because that's too many new faces. How many people would you invite?",
+              "text": "I wouldn't ask the whole office, because that's too many new faces. How many people would you ask?",
               "by": "partner"
             }
           },
@@ -3471,11 +3541,11 @@
           },
           {
             "who": "you",
-            "text": "I'd go out to the little café, because it's quieter there. Who should come with us?"
+            "text": "I'd go out to the little café, because it's quieter there. Who else should we ask?"
           },
           {
             "who": "partner",
-            "text": "I wouldn't ask everybody, because that's too many new faces. How many people would you invite?"
+            "text": "I wouldn't ask the whole office, because that's too many new faces. How many people would you ask?"
           },
           {
             "who": "you",
@@ -3509,7 +3579,7 @@
         "theme": "street",
         "prompt": {
           "id": "do-street-prompt",
-          "text": "There's an empty corner at the end of your street, and the neighbours may use it. Decide what to put there, and then plan the three things on your card. What does your street need?"
+          "text": "There's an empty corner at the end of your street, and the neighbours can use it. Decide what to put there, and then plan the three things on your card. What does your street need?"
         },
         "options": [
           {
@@ -3593,7 +3663,7 @@
           },
           {
             "who": "you",
-            "text": "It takes long, but it's a nice way to meet them. And how can we pay for the benches?"
+            "text": "It takes a long time, but it's a nice way to meet them. And how can we pay for the benches?"
           },
           {
             "who": "partner",
@@ -3837,6 +3907,16 @@
         "id": "do-sure",
         "text": "That's a good point, and I hadn't thought of it. What should we talk about next?",
         "by": "partner"
+      },
+      {
+        "id": "do-easy",
+        "text": "Right. Do you think that's the easiest way to do it?",
+        "by": "partner"
+      },
+      {
+        "id": "do-forgot",
+        "text": "Okay, I can live with that. Is there something we haven't thought about?",
+        "by": "partner"
       }
     ],
     "agreed": {
@@ -3915,7 +3995,7 @@
             "about": "What is hard about moving",
             "line": {
               "id": "both-flat-1",
-              "text": "For me, the worst thing is packing. I always find things that I forgot I had! What do you find hardest?",
+              "text": "For me, the worst thing is packing. I always find things that I forgot I had! Do you keep everything, or do you throw things away?",
               "by": "partner"
             }
           },
@@ -3952,6 +4032,10 @@
           {
             "id": "both-flat-b",
             "text": "Is it better to live in one place all your life, or to move sometimes?"
+          },
+          {
+            "id": "both-flat-c",
+            "text": "What can friends do to help somebody who has just moved?"
           }
         ],
         "model": [
@@ -3961,7 +4045,7 @@
           },
           {
             "who": "partner",
-            "text": "For me, the worst thing is packing. I always find things that I forgot I had! What do you find hardest?"
+            "text": "For me, the worst thing is packing. I always find things that I forgot I had! Do you keep everything, or do you throw things away?"
           },
           {
             "who": "you",
@@ -4039,6 +4123,10 @@
           {
             "id": "both-course-b",
             "text": "What should schools teach that they don't teach now?"
+          },
+          {
+            "id": "both-course-c",
+            "text": "How can you find the time to learn something when you work?"
           }
         ],
         "model": [
@@ -4068,7 +4156,7 @@
           },
           {
             "who": "you",
-            "text": "I had a teacher who sang with us, and I still remember all the words. How about you?"
+            "text": "Yes. In my first class we sang songs together, and I still remember the words. What makes a good teacher, do you think?"
           },
           {
             "who": "partner",
@@ -4089,7 +4177,7 @@
             "about": "Sport",
             "line": {
               "id": "both-sport-1",
-              "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Do you do any sport?",
+              "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Would you like to do more than you do now?",
               "by": "partner"
             }
           },
@@ -4126,6 +4214,10 @@
           {
             "id": "both-sport-b",
             "text": "Should people do sport at work, and should their boss pay for it?"
+          },
+          {
+            "id": "both-sport-c",
+            "text": "What's the best advice you've ever heard about staying healthy?"
           }
         ],
         "model": [
@@ -4135,11 +4227,11 @@
           },
           {
             "who": "partner",
-            "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Do you do any sport?"
+            "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Would you like to do more than you do now?"
           },
           {
             "who": "you",
-            "text": "I'd like to cycle too, but the roads near my home are dangerous. And do you eat healthy food?"
+            "text": "Yes, I'd like to cycle too, but the roads near my home are dangerous. And do you eat healthy food?"
           },
           {
             "who": "partner",
@@ -4176,7 +4268,7 @@
             "about": "Food when you were a child",
             "line": {
               "id": "both-food-1",
-              "text": "We ate pasta almost every day, and I never got tired of it. What did you eat as a child?",
+              "text": "We ate pasta almost every day, and I never got tired of it. Which meal from that time do you miss most?",
               "by": "partner"
             }
           },
@@ -4213,6 +4305,10 @@
           {
             "id": "both-food-b",
             "text": "Which dish from your country should everybody try?"
+          },
+          {
+            "id": "both-food-c",
+            "text": "Is good food too expensive for many people?"
           }
         ],
         "model": [
@@ -4222,11 +4318,11 @@
           },
           {
             "who": "partner",
-            "text": "We ate pasta almost every day, and I never got tired of it. What did you eat as a child?"
+            "text": "We ate pasta almost every day, and I never got tired of it. Which meal from that time do you miss most?"
           },
           {
             "who": "you",
-            "text": "We had soup every evening, and I didn't like it then. Now I miss it! Have you tried any new food here?"
+            "text": "My mother's soup! We had it every evening, and I didn't like it then. Have you tried any new food here?"
           },
           {
             "who": "partner",
@@ -4263,7 +4359,7 @@
             "about": "Colleagues",
             "line": {
               "id": "both-work-1",
-              "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel. What are your colleagues like?",
+              "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel where I work. What are your colleagues like?",
               "by": "partner"
             }
           },
@@ -4300,6 +4396,10 @@
           {
             "id": "both-work-b",
             "text": "How can people help a colleague who has too much to do?"
+          },
+          {
+            "id": "both-work-c",
+            "text": "How has work changed since your parents were young?"
           }
         ],
         "model": [
@@ -4309,7 +4409,7 @@
           },
           {
             "who": "partner",
-            "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel. What are your colleagues like?"
+            "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel where I work. What are your colleagues like?"
           },
           {
             "who": "you",
@@ -4350,7 +4450,7 @@
             "about": "How neighbours help",
             "line": {
               "id": "both-street-1",
-              "text": "I carry Mrs Bell's shopping, and she keeps a key for me. What do your neighbours do for you?",
+              "text": "I carry my neighbour's shopping, and she keeps a key for me. Is it like that where you live?",
               "by": "partner"
             }
           },
@@ -4387,6 +4487,10 @@
           {
             "id": "both-street-b",
             "text": "Are people in small places better neighbours than people in big cities?"
+          },
+          {
+            "id": "both-street-c",
+            "text": "What's the first thing you'd do for a new neighbour?"
           }
         ],
         "model": [
@@ -4396,11 +4500,11 @@
           },
           {
             "who": "partner",
-            "text": "I carry Mrs Bell's shopping, and she keeps a key for me. What do your neighbours do for you?"
+            "text": "I carry my neighbour's shopping, and she keeps a key for me. Is it like that where you live?"
           },
           {
             "who": "you",
-            "text": "That's kind. But when neighbours are noisy, I think it can be very difficult."
+            "text": "Yes, most people are kind there. But when neighbours are noisy, it can be very difficult."
           },
           {
             "who": "partner",
@@ -4437,7 +4541,7 @@
             "about": "Repairing things",
             "line": {
               "id": "both-repair-1",
-              "text": "I repair my bike, but I can't repair a phone. Nobody can open them! What can you repair yourself?",
+              "text": "I repair my bike, but I can't repair a phone. Nobody can open them! Do you try first, or do you ask somebody?",
               "by": "partner"
             }
           },
@@ -4474,6 +4578,10 @@
           {
             "id": "both-repair-b",
             "text": "What could shops do, so that people throw away less?"
+          },
+          {
+            "id": "both-repair-c",
+            "text": "Should schools teach children how to repair things?"
           }
         ],
         "model": [
@@ -4483,7 +4591,7 @@
           },
           {
             "who": "partner",
-            "text": "I repair my bike, but I can't repair a phone. Nobody can open them! What can you repair yourself?"
+            "text": "I repair my bike, but I can't repair a phone. Nobody can open them! Do you try first, or do you ask somebody?"
           },
           {
             "who": "you",
@@ -4524,7 +4632,7 @@
             "about": "Reading",
             "line": {
               "id": "both-library-1",
-              "text": "I only read on the bus, about ten pages a day. Do you have time to read?",
+              "text": "I only read in bed, about ten pages a night. Where do you like to read?",
               "by": "partner"
             }
           },
@@ -4561,6 +4669,10 @@
           {
             "id": "both-library-b",
             "text": "How can parents help children to enjoy reading?"
+          },
+          {
+            "id": "both-library-c",
+            "text": "Will there still be libraries in fifty years?"
           }
         ],
         "model": [
@@ -4570,11 +4682,11 @@
           },
           {
             "who": "partner",
-            "text": "I only read on the bus, about ten pages a day. Do you have time to read?"
+            "text": "I only read in bed, about ten pages a night. Where do you like to read?"
           },
           {
             "who": "you",
-            "text": "I read in bed, but I often fall asleep after two pages! What kind of films do you watch?"
+            "text": "In bed too, but I often fall asleep after two pages! What kind of films do you watch?"
           },
           {
             "who": "partner",
@@ -4613,6 +4725,16 @@
       {
         "id": "talk-other-c",
         "text": "I hadn't thought about it like that. Why is it so important to you?",
+        "by": "partner"
+      },
+      {
+        "id": "talk-other-d",
+        "text": "Okay. And what do other people in your family think about it?",
+        "by": "partner"
+      },
+      {
+        "id": "talk-other-e",
+        "text": "Right. What would you say to somebody who doesn't agree with you?",
         "by": "partner"
       }
     ],
