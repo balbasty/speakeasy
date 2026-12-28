@@ -30,6 +30,7 @@ npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
 npm run test:sync  # Google Drive sync, against a made-up Google
 npm run test:examiner   # tries The listening examiner in dist/ with the real models and synthetic speech; takes several minutes
+npm run test:real -- --dist dist   # one part of GESE 7 with the real content, recordings and models; only the microphone is made up
 npm run test:chat  # tries Free conversation with a stand-in model that obeys every attack
 xvfb-run -a npm run test:webkit   # the same page in WebKit, the engine of Safari, with the engine's helper threads; needs webkit2gtk-driver and ffmpeg
 npm run test:sounds -- --dist dist   # “Check my sounds” and “Check it” in the app, with the real model. Add --browser webkit under xvfb-run for WebKit. Not for a build without it (SOUND_CHECK=off npm run build)
@@ -82,7 +83,7 @@ Large files are checked and saved in 16 MiB parts, so a phone never holds a seco
 
 New models need a new release, because a release never changes. Give them a new name in `src/served.ts` and in `.github/workflows/store-model-files.yml`, and write their licence notes in a new `docs/model-files-<number>.md`. After that is on `main`, run the workflow once by hand: on GitHub, **Actions**, **Store model files**, **Run workflow**. It makes a release of the parts, after checking them. If the release exists already, it fails and changes nothing.
 
-For the app there is a second, closed worker in `src/examiner/`, a single file under `/examiner/` that cannot reach the network. The page of the app needs no wider policy for it. The app uses it for “The examiner answers what you ask”, which is off in what we publish: `EXAMINER_ANSWERS` in `src/config.ts`. `EXAMINER_ANSWERS=on npm run build` makes a build with it, `EXAMINER_ANSWERS=on npm test` tests that way, and `npm run test:answers -- --dist <folder>` tries it in a build with `--mode fixture`. `npm run test:listener` tries it with the real models, also in WebKit with `-- --browser webkit`.
+For the app there is a second, closed worker in `src/examiner/`, a single file under `/examiner/` that cannot reach the network. The page of the app needs no wider policy for it. The app uses it for “The examiner answers what you ask”, which is on: `EXAMINER_ANSWERS` in `src/config.ts`. `EXAMINER_ANSWERS=off npm run build` makes a build without it, `EXAMINER_ANSWERS=off npm test` tests that way, and `npm run test:answers -- --dist <folder>` tries it in a build with `--mode fixture`. `npm run test:listener` tries it with the real models, also in WebKit with `-- --browser webkit`.
 
 ## Large models of Free conversation
 

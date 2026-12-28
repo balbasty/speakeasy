@@ -30,8 +30,9 @@ speech model mishears. So the lists differ:
   page with the help numbers (`help.ts`), the microphone off, the clock stopped, and "Go on", with nothing lost. It never says which word it was.
 - Sexual and unkind words: only what is clear, because a false alarm there accuses the learner. The examiner then says one calm sentence, if it is
   recorded, or the learner taps.
-- The check comes before anything is chosen, also for a turn whose answer came late. A turn that was cut off by the end of the part, or for which no model was
-  ready, is not understood, so it is not checked either.
+- The check comes as soon as the words are known, before anything is chosen. If only the choice then takes too long, the words have been checked all the same.
+- Without words there is no check. That is so for a turn that takes longer to hear than the time that it has (`PATIENCE` in `src/examiner/limits.ts`: 8 s on a phone, 4 s on a
+  computer), for one that was cut off by the end of the part, and for one that came before the model was ready. The exam then goes on as if nobody had listened.
 - Nothing about it is saved. The words of a turn are only in the memory of the page. "What the app understood" shows them as text, after a single practice.
 
 The code is in `src/safety/` (`clean.ts`, `safety.ts`, `spoken.ts` and `help.ts`) and in `src/trial-chat/` (`check.ts` and `course.ts`). `test/attacks.ts` holds the attacks, and

@@ -11,6 +11,7 @@ import type { Ear } from '../lib/ends.ts';
 import { Hands, OPENS, SPEAKS, type Turned } from '../lib/hands.ts';
 import { inMock } from '../examiner/answers.ts';
 import { device, opensAlone } from '../examiner/choice.ts';
+import { mayDoubt } from '../examiner/decide.ts';
 import { Mind, listensIn } from '../examiner/mind.ts';
 import { ASKS, FINISHED, Help, Listening, NOBODY, NotFinished, NotThat, ON, OPENING, TAPS, THINKS, TapInstead, UNSURE, WHY_NOT, isWaiting } from '../examiner/Listening.tsx';
 import { useTurns } from '../examiner/turns.ts';
@@ -53,7 +54,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
     if (turns.holds() && (next.step === 'stopped' || (was?.step === 'choose' && next.step !== 'choose' && !alone.current) || (next.step === 'over' && next.early))) turns.lapse();
     ref.current = next; setMock(next);
     if (thought.current && (next.step !== 'choose' || next.at !== was?.at)) forget();
-    if (doubt.current && next.step !== 'examiner' && next.step !== 'ready' && next.step !== 'opening' && next.step !== 'speaking') sure();
+    if (doubt.current && !mayDoubt(was, next)) sure();
     if (listensNow.current && (next.at !== was?.at || next.step === 'over')) { mind.current?.end(); const p = next.step === 'over' ? undefined : partOf(next)?.phase; mind.current = listensIn(exam, p) ? new Mind(exam, p!, player, p === 'interactive' ? next.plan.task ?? undefined : undefined) : null; }
     if (next.step === 'stopped') mind.current?.rest();
     if (next.step === 'stopped' && was?.step === 'opening') hold.current?.abort();

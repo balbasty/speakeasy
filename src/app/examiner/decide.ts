@@ -1,5 +1,6 @@
 import type { FixedAnswer, QuestionAnswer, TurnAnswer } from '../../examiner/turns.ts';
 import { unfinished } from '../../understand/text.ts';
+import type { Mock } from '../lib/mock.ts';
 import { freshLine, type Chance } from '../lib/talk.ts';
 import { linesFor } from '../lib/fill.ts';
 import type { Fill, Line, Phase, Task } from '../lib/types.ts';
@@ -47,5 +48,7 @@ export function goesOn(a: TurnAnswer | QuestionAnswer | FixedAnswer, phase: Phas
   const lines = linesFor(now.fill?.goOn, phase).filter(l => now.here(l.id)), line = lines[Math.floor((now.random ?? Math.random)() * lines.length)];
   return line ? { is: 'say', line, more: true } : null;
 }
+/** Whether “That is not what I asked” still makes sense: from the examiner's answer until the learner has said the next thing, and never beyond the end of the part. */
+export const mayDoubt = (was: Mock | null, next: Mock): boolean => next.at === was?.at && ['examiner', 'ready', 'opening', 'speaking'].includes(next.step);
 /** The same lines, the named ones first. A name that is not among them is nothing. */
 export const inOrder = (lines: readonly Line[], order: readonly string[]): Line[] => { const at = (l: Line) => { const i = order.indexOf(l.id); return i < 0 ? order.length : i; }; return [...lines].sort((a, b) => at(a) - at(b)); };

@@ -6,7 +6,7 @@ import { EXAMINER_ANSWERS } from '../src/config.ts';
 import type { QuestionAnswer, TurnAnswer } from '../src/examiner/turns.ts';
 import { Mark, MOST_STOPS, answers, countStop, readAnswers, readSofar, setAnswers } from '../src/app/examiner/answers.ts';
 import { savedWay, saveWay } from '../src/app/examiner/choice.ts';
-import { MOST_AGAIN, afterAnswer, afterTurn, goesOn, inOrder, type Now } from '../src/app/examiner/decide.ts';
+import { MOST_AGAIN, afterAnswer, afterTurn, goesOn, inOrder, mayDoubt, type Now } from '../src/app/examiner/decide.ts';
 import { listensIn } from '../src/app/examiner/mind.ts';
 import { answer, begin, goOn, heard, linesIn, opening, planOf, speaking, spoken, stop, type Mock } from '../src/app/lib/mock.ts';
 import { allPractices } from '../src/app/lib/state.ts';
@@ -55,6 +55,11 @@ describe('in a mock exam', () => {
     const m = at('conversation'), [a, b] = question.followUps.map(l => l.id), n = answer(m, { order: [b!, a!], back: false, first: fill.insult! }, 3000, r); expect(last(n)).toEqual([fill.insult!.id, b]); expect(n.course.left.map(l => l.id)).toEqual([a]);
     const q = answer(m, { order: [b!, a!], back: true }, 3000, r); expect(last(q)).toEqual([question.back.id]); expect(q.course.left.map(l => l.id)).toEqual([b, a]);
   });
+  it('“That is not what I asked” ends with the part, so that it cannot open the part again', () => {
+    const { limit } = at('interactive').plan.parts.find(p => p.phase === 'interactive')!, was = at('interactive'), late = { ...was, clock: { used: limit - 15_000, since: 3000 } }, told = answer(late, { line: task.replies[0]!.line, about: 'x' }, 3000, r); expect([told.step, mayDoubt(late, told)]).toEqual(['examiner', true]);
+    const over = heard(told, 3000 + 16_000, r); expect(over.at).toBe(was.at + 1); expect(over.runs[was.at]!.finished).toBe(true); expect(over.step).toBe('examiner'); expect(mayDoubt(told, over)).toBe(false);
+    const more = heard(answer(was, { line: task.replies[0]!.line }, 3000, r), 5000, r); expect([more.at, mayDoubt(was, more)]).toEqual([was.at, true]); expect(mayDoubt(was, stop(was, 'help', 4000))).toBe(false); expect(mayDoubt(null, was)).toBe(false);
+  });
   it('stands still while help is shown, and then goes on in the same place with nothing lost', () => {
     const m = at('conversation'), s = stop(m, 'help', 4000), g = goOn(s, 900_000); expect([s.step, s.clock.since, g.step]).toEqual(['stopped', null, 'choose']); expect(g.runs).toEqual(m.runs); expect(g.clock.used).toBe(s.clock.used); expect(answer(g, 'next', 900_001, r).step).toBe('examiner');
   });
@@ -88,8 +93,8 @@ describe('what the device keeps', () => {
 describe('a build without it', () => {
   const page = (f: string) => readFileSync(new URL(`../public/${f}`, import.meta.url), 'utf8');
   it('says nothing of it', () => { for (const f of ['privacy.html', 'terms.html']) { const on = withAnswers(withCheck(page(f), true), true), off = withAnswers(withCheck(page(f), true), false); expect(on).toContain('answers what you ask'); expect(on).not.toMatch(/data-(check|answers)/); expect(off).not.toMatch(/answers what you ask|data-answers|two models/); expect(off).toContain('Speakeasy'); } });
-  it('is what we publish for now, and the lines are ready', () => {
-    const way = process.env.EXAMINER_ANSWERS; expect(EXAMINER_ANSWERS).toBe(way === 'on');
+  it('is not what we publish, and the lines are ready', () => {
+    expect(EXAMINER_ANSWERS).toBe(process.env.EXAMINER_ANSWERS !== 'off');
     for (const id of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1']) { const e = JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam; const lines = fillLines(e.fill); expect(lines.length, id).toBe(id === 'languagecert-b1' ? 5 : 7); const voice = JSON.parse(readFileSync(new URL(`../scripts/audio-${id}.json`, import.meta.url), 'utf8')).lines; for (const l of lines) { expect(voice[l.id], l.id).toBeTruthy(); expect(readFileSync(new URL(`../public/audio/${id}/${l.id}.mp3`, import.meta.url)).length).toBeGreaterThan(3000); } }
   });
   it('every line may be missing, and each needs a sound once it is there', () => {

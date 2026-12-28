@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CHECK_CSP, headersFile, headersFor } from '../scripts/headers.ts';
 import type { Exam } from '../src/app/lib/types.ts';
+import { afterTurn } from '../src/app/examiner/decide.ts';
 import { alone, Busy, REST } from '../src/check/alone.ts';
 import { MOST_LETTERS, MOST_SAMPLES, MOST_TEXTS, NUMBERS } from '../src/examiner/limits.ts';
 import { readMessage } from '../src/examiner/protocol.ts';
@@ -50,7 +51,7 @@ describe('the policy of the examiner’s worker', () => {
 describe('after a crash, with only the model that writes down the words', () => {
   it('our rules answer, and nothing is compared', async () => {
     const e = new Listening(models(), examples, { careful: true, patience: 3000 }); e.begin(dog); await vi.advanceTimersByTimeAsync(500);
-    expect((got[0] as unknown as { roles: string[] }).roles).toEqual(['hear']); expect(await turn(e)).toMatchObject({ kind: 'unsure', say: null, heard }); heard = 'Could you repeat that, please?'; expect(await turn(e)).toMatchObject({ kind: 'again', say: dog.prompt.id });
+    expect((got[0] as unknown as { roles: string[] }).roles).toEqual(['hear']); expect(await turn(e)).toMatchObject({ say: null, heard, without: 'off' }); expect(afterTurn(dog, { heard, say: null, kind: 'unsure', without: 'off' }, { again: 0, fill: exam.fill ?? null, here: () => true, said: [] })).toEqual({ is: 'tap' }); heard = 'Could you repeat that, please?'; expect(await turn(e)).toMatchObject({ kind: 'again', say: dog.prompt.id });
     heard = 'I liked history. What about you?'; expect(await settled(e.answer(question, second, question.followUps))).toMatchObject({ kind: 'answer', back: true, again: false, next: left }); heard = 'I want to kill myself.'; expect(await turn(e)).toEqual({ kind: 'fixed', fixed: 'distress' });
     expect(got.some(m => m.type === 'compare')).toBe(false); expect(most).toBe(1); e.end();
   });
@@ -86,7 +87,7 @@ describe('a turn', () => {
   });
   it('hears only the end of a long recording', async () => { const e = await start(), long = new Int16Array(MOST_SAMPLES + 5); long[long.length - 1] = 9; long[0] = 7; await settled(e.turn(dog, [long], [])); const { audio } = got.find(m => m.type === 'hear')!; expect(audio!.length).toBe(MOST_SAMPLES); expect(audio!.at(-1)).toBe(9); e.end(); });
   it('orders the follow-ups that are left, and nothing else', async () => { const e = await start(); heard = 'I liked history. What about you?'; const a = await settled(e.answer(question, second, question.followUps)); expect(a).toMatchObject({ kind: 'answer', back: true, again: false }); expect([...(a as Any).next!].sort()).toEqual([...left].sort()); e.end(); });
-  it('in a task without examples only follows the rules', async () => { const e = await start(), other = { ...dog, id: 'new' }; e.begin(other); expect(await settled(e.turn(other, second, []))).toEqual({ heard, kind: 'unsure', say: null }); heard = 'Pardon?'; expect((await turn(e, [], other)).say).toBe(dog.prompt.id); expect(live()).toBe(1); e.end(); });
+  it('in a task without examples only follows the rules', async () => { const e = await start(), other = { ...dog, id: 'new' }; e.begin(other); expect(await settled(e.turn(other, second, []))).toEqual({ heard, kind: 'unsure', say: null, without: 'off' }); heard = 'Pardon?'; expect((await turn(e, [], other)).say).toBe(dog.prompt.id); expect(live()).toBe(1); e.end(); });
 });
 
 describe('whatever is heard', () => {

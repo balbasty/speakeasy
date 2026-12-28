@@ -235,8 +235,8 @@ opens by itself when it is the learner's turn, and the app finds the end of the 
 - `npm run test:hands` tries all of it in a browser with a pretend microphone.
 
 **The examiner answers what you ask** (`match`). Everything that `listen` does, and in conversations and in the Interactive part of GESE 7 the app
-also listens to the words. `EXAMINER_ANSWERS` in `src/config.ts` is the switch, and **it is off** until people
-have tried it. Without it there is no choice in Settings, no word about it in the notices, and the choice of a device counts as `tap`.
+also listens to the words. `EXAMINER_ANSWERS` in `src/config.ts` is the switch, and **it is on**. Each learner still has to
+choose it, on each device. `EXAMINER_ANSWERS=off npm run build` makes a build without it: then there is no choice in Settings, no word about it in the notices, and the choice of a device counts as `tap`.
 
 - The models, tiny for hearing and e5-small, are 81 MB with the engine. The learner downloads and removes them in Settings (`src/app/examiner/model.ts`, on
   the shared `src/app/lib/download.ts`). The page “The listening examiner” keeps its files in the same place, so removing them here removes them there.

@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launch, layoutFaults, option, prepare, root, serve } from './serve.mjs';
 
-const { server, base, out } = serve(), /* a build with EXAMINER_ANSWERS=on */ answers = readFileSync(join(out, 'sw.js'), 'utf8').includes('examiner/listener'), tmp = mkdtempSync(join(tmpdir(), 'hands-')), wav = join(tmp, 'mic.wav'), clip = join(root, 'test/fixture/speech/question.mp3'), only = option('--only'), shots = option('--shots');
+const { server, base, out } = serve(), /* not in a build with EXAMINER_ANSWERS=off */ answers = readFileSync(join(out, 'sw.js'), 'utf8').includes('examiner/listener'), tmp = mkdtempSync(join(tmpdir(), 'hands-')), wav = join(tmp, 'mic.wav'), clip = join(root, 'test/fixture/speech/question.mp3'), only = option('--only'), shots = option('--shots');
 const NOISE = 'anoisesrc=c=pink:a=0.0015:r=48000:seed=3';
 // 1 s of room, the first 1.5 s of the clip, 2 s of room, all of the clip, 40 s of room.
 execFileSync('ffmpeg', ['-loglevel', 'error', '-i', clip, '-f', 'lavfi', '-t', '60', '-i', NOISE, '-filter_complex', '[0:a]aresample=48000,asplit[a][b];[a]atrim=0:1.5,adelay=1000[c];[b]adelay=4500[d];[c][d][1:a]amix=inputs=3:duration=longest:normalize=0,atrim=0:48', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', wav]);

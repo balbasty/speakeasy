@@ -1,5 +1,5 @@
 // Tries “The examiner answers what you ask” in the app, with the real models and with stand-ins, in Chromium or in WebKit, the engine of Safari:
-//   EXAMINER_ANSWERS=on npx vite build --mode fixture --outDir dist-fx, then node e2e/answers.mjs --dist dist-fx [--browser webkit] [--only <part of a name>] [--shots <folder>]
+//   npx vite build --mode fixture --outDir dist-fx, then node e2e/answers.mjs --dist dist-fx [--browser webkit] [--only <part of a name>] [--shots <folder>]
 // WebKit needs a screen, WebKitGTK and its driver: xvfb-run -a node e2e/answers.mjs … --browser webkit
 import assert from 'node:assert/strict';
 import { mkdirSync, readdirSync, readFileSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { both, TESTED, wait, webkit } from './both.mjs';
 import { blank, layoutFaults, option, root, serve } from './serve.mjs';
 
 const place = serve(), { site, asked, out } = place, shots = option('--shots'), worker = readdirSync(join(out, 'examiner'))[0];
-if (!readFileSync(join(out, 'sw.js'), 'utf8').includes(worker)) { console.log('This build does not have it, so there is nothing to try. Build with EXAMINER_ANSWERS=on'); process.exit(0); }
+if (!readFileSync(join(out, 'sw.js'), 'utf8').includes(worker)) { console.log('This build does not have it, so there is nothing to try. Build without EXAMINER_ANSWERS=off'); process.exit(0); }
 if (shots) mkdirSync(shots, { recursive: true });
 /** A worker that hears these words, one after the other, whatever is said. Each new worker of a page gets the next list. */
 const hears = (...lists) => { site.edit = (path, body) => (path.startsWith('/examiner/') ? `const lists = ${JSON.stringify(lists)}; let words; onmessage = ({ data }) => { if (data.type === 'load') { words = lists[Math.min(data.nth, lists.length) - 1]; return postMessage({ type: 'ready', heapMB: 1 }); } if (data.type === 'hear') return postMessage({ type: 'heard', heapMB: 1, text: words.length > 1 ? words.shift() : words[0] });
@@ -96,7 +96,7 @@ await step('the browser closes the page: what was done is counted, then the app 
   const crash = async () => { const left = await p.js(keys); assert.ok(left.every(Boolean), String(left)); await p.go('privacy'); await p.js(`(() => { const [a, b] = ${JSON.stringify(left)}; localStorage.setItem('speakeasy:examiner:busy', a); localStorage.setItem('speakeasy:examiner:part', b); })()`); await p.open('practise/interactive'); await p.until('the notice', "localStorage.getItem('speakeasy:examiner:busy') === null"); };
   await p.at('practise/interactive'); await p.tap('Start and record'); await p.ready(); await p.until('two turns', "(JSON.parse(localStorage.getItem('speakeasy:examiner:part'))?.secs.length ?? 0) > 1", 90e3); await crash();
   const { practices } = (await p.get('state')).exams['gese-7']; assert.equal(practices.length, 1); assert.equal(practices[0].phase, 'interactive'); assert.deepEqual([(await p.get('examiner:answers')).careful, (await p.get('examiner:answers')).stops], [true, 1]); await p.at('settings'); await p.says('closed the app once'); await p.js("document.querySelector('.examiners h3').scrollIntoView()"); await p.pic('settings-careful-phone');
-  await p.at('practise/interactive'); await p.tap('Start and record'); await p.ready(); await crash(); await p.says('closed the app twice'); await p.js("[...document.querySelectorAll('button')].find(b => b.textContent === 'OK').scrollIntoView({ block: 'center' })"); await p.pic('switched-back-phone'); assert.equal(await p.js("localStorage.getItem('speakeasy:examiner')"), 'listen'); await p.tap('OK'); await p.open('practise/interactive'); assert.doesNotMatch(await p.text(), /closed the app twice/); await p.at('settings'); await p.says('closed the app twice');
+  await p.at('practise/interactive'); await p.tap('Start and record'); await p.ready(); await p.step('thinking', 60e3); await p.heading('What did you ask about?'); await p.says('fake thing 1'); await crash(); await p.says('closed the app twice'); await p.js("[...document.querySelectorAll('button')].find(b => b.textContent === 'OK').scrollIntoView({ block: 'center' })"); await p.pic('switched-back-phone'); assert.equal(await p.js("localStorage.getItem('speakeasy:examiner')"), 'listen'); await p.tap('OK'); await p.open('practise/interactive'); assert.doesNotMatch(await p.text(), /closed the app twice/); await p.at('settings'); await p.says('closed the app twice');
 });
 await step('while another tab or “Check it” has a model: tiles, and it says why', async p => {
   hears(['Blue.']); await p.start(); await p.download(); await p.js("new Promise(r => navigator.locks.request('speakeasy:sound-check', () => { r(); return new Promise(() => {}); }))"); await p.at('practise/interactive'); await p.tap('Start and record'); await p.heading('What did you ask about?', 60e3); await p.says('uses a model'); assert.equal(await p.js('window.made'), 0);

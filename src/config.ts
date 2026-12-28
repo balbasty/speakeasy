@@ -14,10 +14,10 @@ export const SOUND_MODEL_CACHE = 'speakeasy:sound-model';
 
 declare const __EXAMINER_ANSWERS__: boolean | undefined;
 /**
- * Whether Settings offers “The examiner answers what you ask”. Off until it has had its last review. What the examiner says for it is `fill` in the content.
- * When it is off, nothing of it is offered, downloaded or started. EXAMINER_ANSWERS=on before the command builds the app with it.
+ * Whether Settings offers “The examiner answers what you ask”. What the examiner says for it is `fill` in the content.
+ * When it is off, nothing of it is offered, downloaded or started. EXAMINER_ANSWERS=off before the command builds the app without it.
  */
-export const EXAMINER_ANSWERS: boolean = (typeof __EXAMINER_ANSWERS__ === 'boolean' ? __EXAMINER_ANSWERS__ : undefined) ?? false;
+export const EXAMINER_ANSWERS: boolean = (typeof __EXAMINER_ANSWERS__ === 'boolean' ? __EXAMINER_ANSWERS__ : undefined) ?? true;
 
 declare const __SOUND_CHECK__: boolean | undefined;
 /**

@@ -12,13 +12,13 @@ import { isPhoneOrTablet } from '../pool.ts';
 import { Understanding } from '../understand/engine.ts';
 import type { ExampleFile, Models } from '../understand/engine.ts';
 import type { Recording } from '../understand/examiner.ts';
-import { asksAgain, asksBack, sentences } from '../understand/text.ts';
+import { asksAgain, asksBack } from '../understand/text.ts';
 import { FAILURES, LEARN, MOST_LETTERS, PATIENCE, SPEECH } from './limits.ts';
 
 export type { Fixed } from '../safety/spoken.ts';
 /** The words have a fixed answer from our code, whatever the exam. They are not looked at any further then, and not kept. A kind of its own, without the fields of the others, so that no page can overlook it. */
 export interface FixedAnswer { kind: 'fixed'; fixed: Fixed }
-/** Why there is no answer from the models. `wait`: they are not ready yet. `busy`: another tab or “Check it” has a model. `off`: they failed too often in this part. */
+/** Why there is no answer from the models. `wait`: they are not ready yet. `busy`: another tab or “Check it” has a model. `off`: they failed too often in this part, or they cannot choose anything in this task. */
 export type Without = 'wait' | 'busy' | 'off' | 'late' | 'failed';
 interface Heard { /** Plain words, for the review of a practice. Never to be saved. Empty if nobody knows them. */ heard: string; without?: Without }
 /** `say`: the id of the task's situation or of one of its lines. Null: the models chose none, and the page goes on without them. */
@@ -81,7 +81,7 @@ export class Listening {
     if (this.state === 'ready') this.begin(task);
     const lines = new Set([task.prompt, ...task.replies.map(r => r.line), ...task.other].map(l => l.id));
     return this.attempt<TurnAnswer>(recording, { heard: '', say: null, kind: 'nothing' }, async heard => {
-      if (!this.knows(task)) return asksAgain(heard) ? { heard, kind: 'again', say: task.prompt.id } : { heard, kind: sentences(heard).length ? 'unsure' : 'nothing', say: null };
+      if (!this.knows(task)) return asksAgain(heard) ? { heard, kind: 'again', say: task.prompt.id } : { heard, kind: 'unsure', say: null, without: 'off' }; // nothing can be chosen here, so the learner taps
       const { understood: { kind }, say } = await this.own.turn(task, heard, { said }), id = say && 'line' in say ? say.line.id : null;
       return { heard, kind, say: id !== null && lines.has(id) ? id : null };
     });
