@@ -259,7 +259,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
             <p class="soft">Your recordings are only on this page. If you close it, they are deleted.</p></>}
           {step === 'over' && <p>Now you can listen to yourself and look back{!solo && ', one part at a time'}.</p>}
         </section>
-        {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
+        {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} subject={solo && step === 'wait' && !show} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
         {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label="Examiner">
           {show && m.says.lines.map(l => <p key={l.id} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}

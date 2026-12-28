@@ -31,8 +31,8 @@ const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell
 const Points = ({ all, said, onTell }: { all: readonly { name: string; line: Line }[]; said: readonly string[]; onTell: ((about: string) => void) | null }) => (onTell
   ? <div class="tiles">{all.map(p => <button key={p.name} type="button" class="btn" onClick={() => onTell(p.name)}>{p.name}{said.includes(p.line.id) && <><Icon name="tick" size={18} /><span class="sr"> (already discussed)</span></>}</button>)}</div>
   : <ul class="bullets">{all.map(p => <li key={p.name}>{p.name}</li>)}</ul>);
-/** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. */
-export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
+/** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. `subject`: whether the subject of a short talk is in writing too. A real examiner only says it, but repeats it when asked. */
+export function OnTable({ s, move, said, notes, onNotes, onTell, subject }: { s: Script; subject: boolean; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
   if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{s.plan.points && <><h2>Then plan</h2><Points all={s.plan.points} said={said} onTell={onTell} /></>}{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
   if (s.chat) return <>{onTell && <><Points all={s.chat.replies.map(r => ({ name: r.about, line: r.line }))} said={said} onTell={onTell} /><p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>{s.chat.asks || s.phase === 'discuss' ? 'Something else' : 'Something else, or I only answered'}</button></p></>}{s.chat.asks && <Jotter notes={notes} onNotes={onNotes} />}</>;
   if (s.pair) return <><section class="card notes"><h2>What is each one about?</h2><ul class="bullets">{s.pair.choices.map(c => <li key={c}>{c}</li>)}</ul></section><Jotter notes={notes} onNotes={onNotes} /></>;
@@ -40,6 +40,7 @@ export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; 
   if (!s.hearing && !s.surprise && !s.recording) return null;
   const now = last(move)?.id;
   return <>{s.hearing && <section class="card notes form"><h2>The questions</h2><ol>{s.hearing.questions.map((q, i) => <li key={i} aria-current={q.ask.id === now ? 'true' : undefined}><b>{i + 1}</b><span>{q.ask.text}</span></li>)}</ol></section>}
+    {s.surprise && subject && <section class="card notes subject"><h2>Your subject</h2><p>{s.surprise.prompt.text}</p></section>}
     <Jotter notes={notes} onNotes={onNotes} /></>;
 }
 const Jotter = ({ notes, onNotes }: { notes: string; onNotes: (text: string) => void }) => <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label>;
