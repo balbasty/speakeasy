@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { examClips, hashOf, outdated, type Manifest } from '../scripts/audio-lines.ts';
+import { beepClips, examClips, hashOf, joinedClip, outdated, type Manifest, type Recording } from '../scripts/audio-lines.ts';
+import { evened, joined, toneOf } from '../scripts/join-sounds.ts';
 import type { Exam } from '../src/app/lib/types.ts';
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as unknown;
@@ -16,4 +17,41 @@ describe('the sounds of an exam', () => {
     expect(after((_, m) => { delete m.lines[first]; })).toEqual([first]); expect(after((_, m) => { m.loudness -= 1; })).toHaveLength(examClips(exam, made).length);
   });
   it('keep the marks that older sounds have', () => { const m = { voice: 'v', speed: 1, loudness: -16, lines: {} }; expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, { ...m, bitrate: 48 })).toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1, stretch: 1.2 }, m)).not.toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); });
+});
+
+describe('a sound with several voices', () => {
+  const recording: Recording = { id: 'bus', turns: [{ by: 0, text: 'Is this the bus to –' }, { by: 1, text: 'No.' }, { by: 0, text: 'Oh.' }] };
+  const manifest: Manifest = { speed: 1, loudness: -18, casts: { bus: ['bf_lily', 'bm_george'] }, lines: {} };
+  const mark = (change: (r: Recording, m: Manifest) => void = () => {}) => { const r = structuredClone(recording), m = structuredClone(manifest); change(r, m); return hashOf(joinedClip(r, m), m); };
+  it('has the voice of each speaker, and a shorter rest after a turn that is cut off', () => {
+    const clip = joinedClip(recording, manifest);
+    expect(clip.parts!.map(p => p.voice)).toEqual(['bf_lily', 'bm_george', 'bf_lily']); expect(clip.rests).toEqual([0, 0, 0.3]); expect(clip.lead).toBe(0.25);
+    expect(() => joinedClip(recording, { ...manifest, casts: { bus: ['bf_lily'] } })).toThrow('bus has no voice for speaker 2');
+  });
+  it('is outdated when anything that it is made from changes', () => {
+    const marks = [mark(), mark(r => { r.turns[1]!.text = 'Yes.'; }), mark(r => { r.turns[2]!.by = 1; }), mark(r => { r.turns.pop(); }), mark((_, m) => { m.casts!.bus![1] = 'bm_lewis'; }), mark((_, m) => { m.speed = 1.1; }), mark((_, m) => { m.speeds = { bus: 0.9 }; }),
+      mark((_, m) => { m.speeds = { 'bus:2': 0.9 }; }), mark((_, m) => { m.spoken = { 'bus:3': 'Oh' }; }), mark((_, m) => { m.turnRest = 0.4; }), mark((_, m) => { m.turnRests = { bus: 0.5 }; }), mark((_, m) => { m.cutRest = 0.1; }), mark((_, m) => { m.lead = 0; }),
+      mark((_, m) => { m.loudness = -16; }), mark((_, m) => { m.bitrates = { bus: 40 }; })];
+    expect(new Set(marks).size).toBe(marks.length);
+    expect(mark((_, m) => { m.casts!.train = ['bf_emma']; m.bitrates = { train: 32 }; m.turnRests = { train: 1 }; })).toBe(mark());
+  });
+  it('is as long as its turns, the rests and the silence at the start', () => {
+    const { all, starts } = joined([new Float32Array(100).fill(1), new Float32Array(50).fill(2), new Float32Array(10).fill(3)], [0, 0.3, 0.15], 1000, 0.25);
+    expect(all).toHaveLength(250 + 100 + 300 + 50 + 150 + 10); expect(starts).toEqual([0.25, 0.65, 0.85]);
+    expect([all[249], all[250], all[349], all[350], all[650], all[849], all[850]]).toEqual([0, 1, 1, 0, 2, 0, 3]);
+  });
+  it('has voices of the same loudness, and one gain for all turns of a voice', () => {
+    const loudnessOf = (s: Float32Array) => 20 * Math.log10(Math.sqrt(s.reduce((n, x) => n + x * x, 0) / s.length)), flat = (x: number) => new Float32Array(100).fill(x);
+    const turns = [{ voice: 'a', sound: flat(0.4) }, { voice: 'b', sound: flat(0.05) }, { voice: 'a', sound: flat(0.2) }], out = evened(turns, -18, 1000, loudnessOf);
+    expect(loudnessOf(out[1]!)).toBeCloseTo(-18, 3); expect(loudnessOf(joined([out[0]!, out[2]!], [], 1000).all)).toBeCloseTo(-18, 3); expect(out[0]![0]! / out[2]![0]!).toBeCloseTo(2, 4);
+  });
+  it('may have its own bitrate, also with one voice', () => {
+    const m: Manifest = { voice: 'v', speed: 1, loudness: -18, lines: {} }, clip = { id: 'a', input: 'Hello.', voice: 'v', speed: 1 };
+    expect(hashOf({ ...clip, bitrate: 40 }, m)).not.toBe(hashOf(clip, m)); expect(hashOf({ ...clip, bitrate: 48 }, m)).toBe(hashOf(clip, m)); expect(hashOf({ ...clip, bitrate: 40 }, m)).toBe(hashOf(clip, { ...m, bitrate: 40 }));
+  });
+  it('may be followed by a beep', () => {
+    const made = (hz: number) => { const m: Manifest = { speed: 1, loudness: -18, beeps: { beep: { hz, secs: 0.5 } }, lines: {} }; return hashOf(beepClips(m)[0]!, m); };
+    expect(made(880)).not.toBe(made(660));
+    const tone = toneOf({ hz: 880, secs: 0.5 }, 24000); expect(tone).toHaveLength(12000); expect([tone[0]!, tone.at(-1)!].map(Math.abs)).toEqual([0, 0]);
+  });
 });
