@@ -1,14 +1,13 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
 //   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
-import { createHash } from 'node:crypto';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
-import { linesOf } from '../src/app/lib/types.ts';
+import { examClips, hashOf as hash } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 
 const { values: args } = parseArgs({
@@ -30,10 +29,9 @@ const { loudness, bitrate = 48 } = manifest;
 const content = JSON.parse(readFileSync(join(root, 'content', `${args.exam}.json`), 'utf8'));
 // Each line: id, what to say (`input`, or `phonemes`), voice and speed.
 const lines = args.exam === 'general' ? spokenClips(content, manifest)
-  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voices?.[l.id] ?? manifest.by?.[l.by]?.voice ?? manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.by?.[l.by]?.speed ?? manifest.speed }));
+  : examClips(content, manifest);
 
-const hashOf = (line) =>
-  createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate]), ...(line.stretch ? [line.stretch] : [])])).digest('hex').slice(0, 16);
+const hashOf = (line) => hash(line, manifest);
 const fileOf = (id) => join(outDir, `${id}.mp3`);
 const save = () => {
   manifest.lines = Object.fromEntries(Object.entries(manifest.lines).sort(([a], [b]) => (a < b ? -1 : 1)));

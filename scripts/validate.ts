@@ -1,6 +1,8 @@
 // Checks the content before every build. Usage: node scripts/validate.ts
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { linesOf, type Exam } from '../src/app/lib/types.ts';
+import { examClips, outdated, type Manifest } from './audio-lines.ts';
+import { spokenClips } from './general-clips.ts';
 import { RULES, checkAudio, checkExam } from './check-exam.ts';
 import { checkContent, wordList } from './check-content.ts';
 import { clipsOf, type General } from '../src/app/general/types.ts';
@@ -25,6 +27,7 @@ const exams = EXAMS.map(name => {
   const files = new Map((existsSync(folder) ? readdirSync(folder) : []).map(f => [f, readFileSync(`${folder}/${f}`)])), missing = checkAudio(exam, files).map(e => `${name} ${e}`), size = [...files.values()].reduce((n, b) => n + b.length, 0) / 1e6;
   for (const [f, b] of files) if (b.length < 5000) missing.push(`${name} audio ${f} is too short to be a sentence`);
   if (size > LIMIT) missing.push(`${name} audio is ${size.toFixed(1)} MB, and the limit is ${LIMIT}`);
+  const made = read(`scripts/audio-${name}.json`) as Manifest; for (const id of outdated(examClips(exam, made), made)) missing.push(`${name} audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`);
   if (missing.length) fail(missing);
   console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
@@ -40,6 +43,6 @@ const general = more as General, sounds = new Map((existsSync(GENERAL_AUDIO) ? r
 const pages = new Set(['my-topic', 'practise/quiet', ...(['sounds', 'sentences', 'phrases'] as const).flatMap(k => general[k].map(t => `practise/${k}/${t.id}`))]);
 const lost = exams.flatMap(e => e.mock.parts.flatMap(p => p.next).filter(n => !pages.has(n.go) && !RULES[e.id]!.phases.some(p => n.go === `practise/${p}`)).map(n => `${e.id} mock: there is no page “${n.go}”`));
 if (lost.length) fail(lost);
-const silent = checkGeneralAudio(general, sounds);
+const made = read('scripts/audio-general.json') as Manifest, silent = [...checkGeneralAudio(general, sounds), ...outdated(spokenClips(general, made as never), made).map(id => `general audio ${id}.mp3 was made from something else. Make it again`)];
 if (silent.length) fail(silent);
 console.log(`General practice: ${general.sounds.flatMap(t => t.pairs).length} word pairs, ${Object.keys(general.words).length} words, ${general.sentences.flatMap(t => t.items).length} sentences, ${general.phrases.flatMap(t => t.items).length} cues, ${general.points.length} people to understand, ${general.gaps.length} sentences with gaps, ${general.texts.flatMap(t => t.items).length} to read, ${clipsOf(general).length} sounds of ${([...sounds.values()].reduce((n, b) => n + b.length, 0) / 1e6).toFixed(1)} MB.`);
