@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-four: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, and International ESOL SELT B1 (Speaking & Listening) by LanguageCert. First audience: French speakers. It prepares for an exam; it is not
+five: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -141,17 +141,20 @@ Checked on 27 December 2026 on LanguageCert's own pages and files and on GOV.UK.
 - 13 minutes with one examiner, by video call from a test centre. Parts: 1 questions about you (2½ min), 2 role plays (2), 3 deciding together (2½), 4A listening (3), 4B short talk (3).
 - 4A: ten seconds to read three questions, the text twice, then spoken answers. 4B: a subject that belongs to that text, 30 seconds for notes, up to a minute and a half to talk, then questions.
 - It is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt). Most settlement rules ask for B1 from people who apply before 26 March 2027 and
-  B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `abouts.tsx` says so with the date of the check.
+  B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `brief.tsx` says so with the date of the check.
 - Not found, so not claimed: whether a role play's situation is also on the screen, how many turns part 3 has, what each band of marks means, and how many marks 4A has by itself.
 
-## The exam: IELTS Life Skills B1 (not shown yet)
+## The exam: IELTS Life Skills B1
 
-Checked on 28 December 2026 in the two sample tests for B1 on ielts.org. They agree with each other.
+Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which agree with each other, on its [page about the format](https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test/life-skills-test-format-in-detail), and on GOV.UK.
 
 - 22 minutes at most, one examiner and two candidates. 1a (3 min): name, home, how long here, then the two find out about one subject from each other for two minutes. 1b (7): both subjects, one minute for notes, then each talks for 1½ minutes
   and answers three questions from the other. 2a (5): two recordings, heard twice. 2b (7): plan together (3), then discuss the same theme (4).
 - Choices of ours: the learner is always the first candidate, 1b is divided into 4 and 3 minutes, and the partner's talk lasts about a minute. The examiner does not ask again when nobody starts to plan, because the app cannot tell silence from thinking.
-- Not found, so not claimed: how the four criteria make a pass, and what happens when the partner does not come.
+- Results: [pass or fail, no points](https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test), [within 9 days](https://ielts.org/take-a-test/your-results/fast-test-results-and-sharing). The format page says "around 20 minutes".
+- It is on both lists of approved tests (in the UK and outside), at A1, A2 and B1, but not at B2. The page about the exam therefore begins with the text about settlement (`first` in `BRIEF`).
+- The examiner only says the subject of the short talk. The exercise writes it down during the notes, because the learner cannot ask the app about it. The mock exam does not.
+- Not found on ielts.org, so not claimed: the marking criteria and how they make a pass, the rules for taking the exam again, and what happens when the partner does not come. The old page with questions and answers now leads to the general one.
 
 ## The exam: Trinity ISE II
 
@@ -405,11 +408,11 @@ file may assume how many there are, who gives them, or which parts they have. A 
 - its content, loaded as a file of its own when it is chosen, and stored with the app for offline use;
 - its sounds in `public/audio/<id>/`. The service worker knows each exam's voice as a set, and the page asks only for the chosen one;
 - `SYLLABUS` in `src/app/lib/types.ts` (the areas and functions of its guide), `ABOUT` in `src/app/screens/abouts.tsx` (our short
-  summary of the guide, and the note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`;
+  summary of the guide), `BRIEF` in `brief.tsx` (what the home page says, and which note about settlement), `SIGNS` in `src/app/lib/topic.ts`, and words for new functions in `DOES`;
 - `RULES` in `scripts/check-exam.ts` (its parts, how many points a topic has, whether the examiner leads) and `PLANS` in
   `scripts/check-content.ts` (how much content there is). Both are tables by exam, and an exam that is missing in one stops the build.
 
-**Before each release,** look again at the list on GOV.UK and at the dates in `SETTLEMENT` (`abouts.tsx`), then change `listed` and `LIST.checked`. The app
+**Before each release,** look again at the list on GOV.UK and at the dates in `SETTLEMENT` (`brief.tsx`), then change `listed` and `LIST.checked`. The app
 says what the list says and never which exam or level somebody needs.
 
 **A topic that the examiner leads** (`src/app/lib/lead.ts`, where an exam has `topic.openers`): the examiner asks what the topic is, picks the points

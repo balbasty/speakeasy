@@ -9,7 +9,7 @@ import { store, useStore } from '../lib/store.ts';
 import { pointsOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
 import { Icon, Title, plural, upper } from '../ui/bits.tsx';
 import { InstallCard } from '../ui/Install.tsx';
-import { ABOUT, Settlement } from './abouts.tsx';
+import { BRIEF, Settlement } from './brief.tsx';
 import { Ask, Now } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
@@ -35,7 +35,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
       {preparing(s) === null ? <Ask /> : !exam || !next ? <NoExam /> : next === 'prepare'
         ? <section class="card next"><p class="who">Start here</p><h2>{hasTopic(prepOf(s, exam.id).topic) ? 'Finish your topic' : 'Choose your topic'}</h2><p>In the first part of the exam you talk about a topic of your own. {pointsOf(exam) ? `Pick one and write ${inLetters(pointsOf(exam))} short points about it.` : 'Pick one and write a few notes.'}</p><p class="row"><a class="btn main" href="#/my-topic">{hasTopic(prepOf(s, exam.id).topic) ? 'Go to my topic' : 'Choose my topic'}</a><a class="btn" href="#/practise">All exercises</a></p></section>
         : <section class="card next"><p class="who">Your next step</p><h2>{nameOf(exam, next)}</h2><p>{shortOf(exam, next)} {upper(timeOf(exam, next))} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
-      {exam && <section class="card"><h2>The exam</h2><p>{ABOUT[exam.id]?.how} {lengthOf(exam)}</p>
+      {exam && <section class="card"><h2>The exam</h2><p>{BRIEF[exam.id]?.how} {lengthOf(exam)}</p>
         {exam.paper ? <><h3>Speaking and listening</h3><Sitting exam={exam} parts={exam.mock.parts} mock="mock" /><h3>Reading and writing</h3><Sitting exam={exam} parts={exam.paper.parts} mock="paper" /></> : <Sitting exam={exam} parts={exam.mock.parts} mock="mock" />}
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>}
       <section class="card"><h2>General practice</h2><p>Sounds and words, short sentences and useful phrases. Good for any exam.</p><p class="row"><a class="btn" href="#/practise/sounds">Sounds and words</a><a class="btn" href="#/practise/sentences">Short sentences</a><a class="btn" href="#/practise/phrases">Useful phrases</a><a class="btn" href="#/practise/quiet">Without speaking</a>{due > 0 && <a class="btn" href="#/practise/review">Review: {due}</a>}</p></section>

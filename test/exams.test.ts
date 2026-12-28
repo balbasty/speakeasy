@@ -9,6 +9,7 @@ import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeSt
 import { SIGNS } from '../src/app/lib/topic.ts';
 import { LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
+import { BRIEF } from '../src/app/screens/brief.tsx';
 import { listed, unlisted } from '../src/app/screens/Choose.tsx';
 import { DOES } from '../src/app/screens/Models.tsx';
 import { fixture, led, scripted, short, skilled } from './fixture/content.ts';
@@ -19,10 +20,10 @@ describe('the exams that the app offers', () => {
   it('are listed once each, and are not a set of the service worker', () => { const ids = EXAMS.map(e => e.id); expect(new Set(ids).size).toBe(ids.length); for (const id of ids) { expect(id).toMatch(/^[a-z][a-z0-9-]*$/); expect(['more', 'sounds', 'app']).not.toContain(id); } });
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
-    expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(about.settlement).toBeTruthy();
+    expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(BRIEF[id]!.settlement).toBeTruthy();
     expect(minutes).toBe(totalOf(e)); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
-    expect(Object.keys(about.parts).sort()).toEqual(phasesOf(e).sort()); expect(about.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
+    expect(Object.keys(about.parts).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
     const areas = e.conversation?.areas ?? []; expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });
@@ -53,10 +54,11 @@ describe('choosing an exam', () => {
     expect(byLevel(all).map(g => [g.level, g.providers.map(p => [p.provider, p.exams.map(e => e.id)])])).toEqual([['A1', [['Trinity', ['b']]]], ['B1', [['Alpha', ['c', 'e']], ['Trinity', ['d']]]], ['C1', [['Zed', ['a']]]]]);
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
-  it('does not show one that is not finished, but knows it', () => { const hidden = ALL.filter(e => e.hidden).map(e => e.id); expect(hidden).toEqual(['ielts-life-b1']); expect(EXAMS.map(e => e.id)).not.toContain(hidden[0]); expect(offered(hidden[0]!).minutes).toBe(22); expect(inUse(S(hidden[0]!))).toBe(hidden[0]); });
+  it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
+  it('warns first where the level will soon not be enough for most people who want to settle', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1']); });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ise-2', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-27'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
-    expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 27 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 28 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });
 });

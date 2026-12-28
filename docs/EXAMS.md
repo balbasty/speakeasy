@@ -8,7 +8,7 @@ Until then they are marked "to check".
 1. Trinity GESE Grade 7 (B2) and Grade 5 (B1): in the app.
 2. LanguageCert International ESOL SELT B1 (Speaking & Listening): in the app. Its kinds of task are for later exams too.
 3. Trinity ISE II (B2), all four skills: in the app. It is the first exam with reading and writing. Facts and sources: [ISE-2.md](ISE-2.md).
-4. IELTS Life Skills B1: being built. Its content and all six exercises are there, but `hidden` in `exams.ts` keeps it from the learner until its page and the last checks are done.
+4. IELTS Life Skills B1: done. No person has listened to its sounds yet, and no teacher has read its content.
 5. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 6. PTE Home B1, then A1 and A2.
 7. IELTS for UKVI, speaking first, then reading and writing. C1 and C2 after that.
