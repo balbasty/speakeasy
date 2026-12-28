@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { checkContent } from '../scripts/check-content.ts';
+import { checkExam } from '../scripts/check-exam.ts';
 import { answer, aloud as said, begin, heard, kindOf, linesIn, mostSecs, opening, planOf, planOne, sounds, speaking, spoken, tick, turnLeft, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { inList, inMinutes, lengthOf, mockName, shortOf, wholeOf } from '../src/app/lib/phases.ts';
 import { linesInScript, reached, scriptOf } from '../src/app/lib/script.ts';
-import { linesOf, phasesOf } from '../src/app/lib/types.ts';
+import { linesOf, phasesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
 import { KINDS, turnOf, waitOf } from '../src/app/screens/Kinds.tsx';
 import { readingIn } from '../src/app/screens/ReadBack.tsx';
@@ -78,4 +81,33 @@ describe('an exam of which the app has only the speaking', () => {
     const last = (x: typeof e) => { const s = scriptOf(x, 'roleplay', none, first)!; return course(planOne(x, s), 55, 10).seen.map(l => l.at(-1)); };
     expect(last(e).filter(x => x!.endsWith('-reply'))).toHaveLength(2); expect(last(scripted()).filter(x => x!.endsWith('-reply'))).toHaveLength(1);
   });
+});
+
+describe('LanguageCert General, speaking', () => {
+  const real = JSON.parse(readFileSync(new URL('../content/languagecert-general.json', import.meta.url), 'utf8')) as Exam;
+  const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  it.each([4, 12, 30, 200])('does the whole exam in its order, asks every question, and says nothing twice but the subject of the talk: turns of %i seconds', secs => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const plan = planOf(real, none, chance(seed)), { seen, m } = course(plan, secs, 6), said = seen.flat(), of = (p: Phase) => plan.parts.find(x => x.phase === p)!.script!, twice = said.filter((x, i) => said.indexOf(x) !== i);
+      expect(plan.parts.flatMap(p => p.phase ?? [])).toEqual(['personal', 'roleplay', 'aloud', 'talk']); expect(m.runs.every(r => r.finished)).toBe(true); expect(twice).toEqual([`${of('talk').ids[0]}-prompt`]);
+      expect(said.filter(x => /^(role|aloud|speech)-/.test(x))).toEqual(['roleplay', 'aloud', 'talk'].flatMap(p => of(p as Phase).moves.flatMap(x => x.lines.map(l => l.id))).filter(x => /^(role|aloud|speech)-/.test(x))); // nothing is left out, at the end of a part either
+      const spoken = said.filter(x => /^ask-\w+-\d-ask$/.test(x)); expect(new Set(spoken.map(x => x.split('-')[1])).size).toBe(spoken.length); expect(spoken.length).toBeLessThanOrEqual(5); if (secs <= 12) expect(spoken).toHaveLength(5);
+      if (secs <= 30) expect(m.runs.reduce((s, r) => s + r.used, 0) / 60_000).toBeLessThan(real.mock.minutes + 1);
+    }
+  });
+  it('comes to every subject, situation, text and topic', () => {
+    const seen = new Set<string>(), used = (id: string) => (seen.has(id) ? 1 : 0); for (let i = 0; i < 30; i++) for (const p of planOf(real, used, chance(i + 1)).parts) for (const id of p.script!.ids) seen.add(id);
+    for (const x of [...real.roleplay!.plays, ...real.aloud!.passages, ...real.talk!.topics]) expect(seen.has(x.id), x.id).toBe(true); for (const a of real.personal!.areas!) expect(a.questions.some(q => seen.has(q.id)), a.id).toBe(true);
+  });
+  const all = (change: (x: Exam) => void) => { const x = structuredClone(real); change(x); return [...checkExam(x), ...checkContent(x)].join('\n'); };
+  it('passes its checks', () => { expect(all(() => {})).toBe(''); });
+  it.each<[string, (x: Exam) => void, string]>([
+    ['says no longer that it is speaking only', x => { delete x.partly; }, 'partly'], ['a whole exam that is no longer than the speaking', x => { x.partly!.minutes = 12; }, 'partly.minutes'],
+    ['role plays that may lose their end', x => { delete x.roleplay!.whole; }, 'roleplay.whole'], ['no time to look at the text', x => { x.aloud!.prepare = 0; }, 'aloud.prepare'], ['a text with two questions', x => { x.aloud!.passages[0]!.asks.pop(); }, 'aloud.passages[0].asks'],
+    ['a text too few', x => { x.aloud!.passages.pop(); }, 'aloud.passages'], ['no texts', x => { x.aloud!.passages = []; }, 'aloud.passages'], ['a text that is too long', x => { x.aloud!.passages[0]!.text.text += ' And so it goes on, day after day, and week after week.'; }, 'in words'], ['a text that is too short', x => { x.aloud!.passages[0]!.text.text = 'It is short.'; }, 'in words'],
+    ['a number that can be read in two ways', x => { x.aloud!.passages[0]!.text.text = x.aloud!.passages[0]!.text.text.replace(/\w+/, '350'); }, 'number in figures'], ['a question about a text that is not one', x => { x.aloud!.passages[1]!.asks[0]!.ask.text = 'Tell me more.'; }, 'is not a question'], ['no example answer', x => { x.aloud!.passages[1]!.asks[0]!.model = 'Yes.'; }, 'model'],
+    ['a talk without its time', x => { delete x.talk!.most; }, 'talk.most'], ['a time that has no name', x => { x.talk!.most = 100; }, 'talk.most'], ['a talk with two questions', x => { x.talk!.topics[2]!.asks!.pop(); }, 'talk.topics[2].asks'], ['a talk too few', x => { x.talk!.topics.pop(); }, 'talk'], ['a short example talk', x => { x.talk!.topics[0]!.model.text = 'It is short.'; }, 'model'],
+    ['the same id twice', x => { x.aloud!.passages[1]!.id = x.aloud!.passages[0]!.id; }, 'aloud.passages[1].id'], ['another order', x => { x.mock.parts.reverse(); }, 'must be in this order'], ['other minutes', x => { x.mock.parts[0]!.minutes = 2; }, 'must be the parts together'], ['no reading at all', x => { delete x.aloud; }, 'aloud'],
+  ])('stops at %s', (_, change, says) => { expect(all(change)).toContain(says); });
+  it('lets no other exam have what is only for this one', () => { const x = scripted(); expect(checkExam(x)).toEqual([]); x.partly = structuredClone(real.partly!); expect(checkExam(x).join()).toContain('partly'); });
 });

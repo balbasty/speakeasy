@@ -1,4 +1,4 @@
-import { EXAMS, LIST, byLevel, offered, type Offered } from '../lib/exams.ts';
+import { EXAMS, LIST, byLevel, levelOf, offered, type Offered } from '../lib/exams.ts';
 import { parentOf } from '../lib/parent.ts';
 import { cameFrom, up } from '../lib/router.ts';
 import { chooseExam, preparing } from '../lib/state.ts';
@@ -24,7 +24,7 @@ export function Chooser({ after, all = EXAMS }: { after: () => void; all?: reado
   return <>
     {byLevel(all).map(({ level, providers }) => <div key={level} class="level-group"><h3>Level {level}</h3>
       {providers.map(({ provider, exams }) => <div key={provider}><p class="who">{provider}</p>
-        <ul class="topics">{exams.map(e => <li key={e.id}><button type="button" onClick={() => { store.update(s => chooseExam(s, e.id)); after(); }}><span><b>{e.name}</b><span><span class="level">{e.level}</span> {e.skills}, {e.minutes} minutes</span>
+        <ul class="topics">{exams.map(e => <li key={e.id}><button type="button" onClick={() => { store.update(s => chooseExam(s, e.id)); after(); }}><span><b>{e.name}</b>{e.notes?.map(n => <span key={n} class="first">{n}</span>)}<span><span class="level">{e.levels ?? e.level}</span> {e.skills}, {e.minutes} minutes</span>
           <Label of={e} />{unlisted(e) && <span>{unlisted(e)}</span>}{e.id === now && <small class="mine"><Icon name="tick" size={18} /> Your exam now</small>}</span><Icon name="next" /></button></li>)}</ul></div>)}</div>)}
     <p class="soft">Levels go from A1, for beginners, to C2. GOV.UK has a list of the tests that it approves for visas, settlement and citizenship. This app cannot say which exam or level you need, so check on GOV.UK before you book.</p>
     <p><ListLink /></p></>;
@@ -32,7 +32,8 @@ export function Chooser({ after, all = EXAMS }: { after: () => void; all?: reado
 export const Change = () => <a class="change" href="#/choose">Change<span class="sr"> the exam</span></a>;
 /** Which exam it is now, on Home and Practise. */
 export function Now({ id }: { id: ExamId }) {
-  const { name, provider, skills, level } = offered(id);
+  const of = offered(id), { name, provider, skills, level } = of;
+  if (of.notes) return <>Practise for <b>{name}</b> by {provider}, {levelOf(of)}. {of.notes[0]} <Change /></>;
   return <>Practise for <b>{name}</b>, {provider}’s {skills.toLowerCase()} exam at level {level}. <Change /></>;
 }
 /** On the first visit, in place of what belongs to an exam. */

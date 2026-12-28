@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-five: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
+six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, the speaking part of its General SELT (A2 to C1), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -155,6 +155,21 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 - It is on both lists of approved tests (in the UK and outside), at A1, A2 and B1, but not at B2. The page about the exam therefore begins with the text about settlement (`first` in `BRIEF`).
 - The examiner only says the subject of the short talk. The exercise writes it down during the notes, because the learner cannot ask the app about it. The mock exam does not.
 - Not found on ielts.org, so not claimed: the marking criteria and how they make a pass, the rules for taking the exam again, and what happens when the partner does not come. The old page with questions and answers now leads to the general one.
+
+## The exam: LanguageCert General SELT, the speaking
+
+Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
+[handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
+
+- One test for A2 to C1, in four skills and 142 minutes. **The app has the 12 minutes of speaking only**, and says so first in the list of exams, on the page about the exam, in Settings and in the name of the mock exam (`partly` in the content, `notes` in `exams.ts`).
+- Four parts, equally important: 1 name, spelling, country, then up to five questions on different subjects; 2 two role plays, the examiner starts one and the learner the other, and a third if there is time; 3 twenty seconds to look at a text, read it aloud, then questions on its
+  subject; 4 a subject that is said twice, thirty seconds for notes, one to two minutes to talk, then questions.
+- The examiner is not in the room. The exam is recorded, and a second examiner listens to the recording. Five criteria from 0 to 8, the first counts twice. The scores go from 0 to 100: 40 is B1, 60 is B2, 75 is C1. Results in three working days.
+- **Settlement:** on both lists of approved tests, with 60 in each of the four skills for B2. The rules ask for B2 in speaking and listening from people who apply on 26 March 2027 or later ([Appendix KoLL](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll),
+  [Appendix Settlement Family Life](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-settlement-family-life), [Appendix Skilled Worker](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-skilled-worker)), and the B2 tests on the list all have four skills.
+  Whether the scores for reading and writing count too was not found, so the app says that it does not know.
+- Choices of ours: everything is written for about B2. There are always five questions and never a third role play. A text to read has 90 to 110 words, and those in LanguageCert's practice tests about 75. The parts are given 3, 2, 3 and 4 minutes, and a question that was not asked yet
+  is still asked when the time of its part is over. The reading has no limit of its own.
 
 ## The exam: Trinity ISE II
 
@@ -397,7 +412,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `languagecert-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `languagecert-b1.json`, `languagecert-general.json`, `ielts-life-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -420,7 +435,7 @@ of the form in any order, asks at most two more things about each, and moves on 
 about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
 the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
-Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are thirteen
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are fourteen
 kinds of parts, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
@@ -474,6 +489,8 @@ interface Exam {
   decide?: { tasks: { id; title; prompt: Line; options: { name; picture; line: Line }[]; model: { who; text }[] }[]; other: Line[]; agreed: Line; sooner: Line };   // picture: a name in src/app/ui/pictures.ts
   listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
   talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
+  aloud?: { prepare: number; look: Line; begin: Line; thanks: Line; passages: { id; title; text: Line; asks: { ask: Line; model: string }[] }[] };   // seconds to look at the text. The sound of `text` is the example, which the examiner never says
+  // `partly: { here: string; missing: string[]; minutes: number }` in the exam: the app has only some of its skills; the minutes are those of the whole. A talk then has `most` seconds (90 without it) and three `asks` by the examiner, and `whole` in role plays keeps the last reply even when the time is over.
   report?: { first: Line; ask: Line; tell: Line; recordings: { id; title; subject; speaker; text: Line; gist: string; again: Line; points: { heading; items: { point; proof }[] }[]; model: string }[] };   // a recording heard twice. ask: what was it about; tell: now report; again: what to listen for; proof: exact words of the text
   // For two (`partner: { name; goOn: Line[] }` in the exam, where `goOn` is what the examiner says once everything else has been said): personal has `together: Chat[]` in place of areas, a talk has three `asks` by the partner and `prepare` in seconds, and what is decided has a `theme` and `points` to plan.
   ask?: { listen: Line; thanks: Line; talks: (Chat & { text: Line })[]; other: Line[] };   // Chat: id; title; prompt: Line; replies: { about; line: Line }[]; model: { who; text }[]

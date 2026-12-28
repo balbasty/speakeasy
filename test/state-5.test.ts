@@ -4,7 +4,7 @@ import * as now from '../src/app/lib/state.ts';
 import { doneIn, nextStep, uses } from '../src/app/lib/next.ts';
 import { inUse } from '../src/app/lib/exams.ts';
 import { phasesOf } from '../src/app/lib/types.ts';
-import { duo, scripted } from './fixture/content.ts';
+import { duo, general, scripted } from './fixture/content.ts';
 
 /** A device with the version of commit e8e1a0c, which has never heard of the exams by LanguageCert and IELTS, and one with this version. */
 const T = Date.UTC(2026, 11, 20);
@@ -18,7 +18,7 @@ function written(): old.State {
   s = old.mark(s, 'gese-7', 'a', [old.keyOf('topic', 'one')], [old.keyOf('topic', 'two')]); s = old.changeTopic(s, 'gese-7', 'Bees', ['wax', 'honey']); s = old.changeDate(s, 'gese-5', '2027-02-03'); s = old.chooseExam(s, 'gese-5');
   s = old.addResult(s, 'hear/th-s-1', true, T + 4); s = old.addPractised(s, 'hear/th-s-2', T + 5); return old.changeSettings(s, { theme: 'dark', text: 'large' });
 }
-describe.each([['languagecert-b1', scripted()], ['ielts-life-b1', duo()]])('with %s', (NEW, exam) => {
+describe.each([['languagecert-b1', scripted()], ['ielts-life-b1', duo()], ['languagecert-general', general()]])('with %s', (NEW, exam) => {
   /** What this version adds for the new exam, with every one of its parts. */
   function added(from: now.State): now.State {
     let s = now.chooseExam(from, NEW);

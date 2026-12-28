@@ -55,7 +55,7 @@ describe('choosing an exam', () => {
     expect(byLevel(all).map(g => [g.level, g.providers.map(p => [p.provider, p.exams.map(e => e.id)])])).toEqual([['A1', [['Trinity', ['b']]]], ['B1', [['Alpha', ['c', 'e']], ['Trinity', ['d']]]], ['C1', [['Zed', ['a']]]]]);
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
-  it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
+  it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden).map(e => e.id)).toEqual(['languagecert-general']); expect(EXAMS).toEqual(ALL.filter(e => !e.hidden)); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
   it('warns first where the level will soon not be enough for most people who want to settle', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1']); });
   it('says what the list on GOV.UK said, and when', () => {
     expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');

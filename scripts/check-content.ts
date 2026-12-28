@@ -5,13 +5,14 @@ import { checkPaper } from './check-paper.ts';
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
 interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; followUps?: number; paper?: true; scripted?: Scripted }
 /** For the parts that follow a script. `subjects` and `questions` of the personal part; `plays` of each kind. Lengths of the longer texts are in words. */
-interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] } } // `duo`: with a partner. `heard` is then the partner's talk
+interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] }; aloud?: { passages: number; text: [number, number]; answer: [number, number] } } // `duo`: with a partner. `heard` is then the partner's talk
 export const PLANS: Record<ExamId, Plan> = {
   //                                                                            longest sentence: examiner, model answer
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
   'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 420, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
+  'languagecert-general': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [35, 65], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 0, texts: 0, topics: 16, heard: [0, 0], reply: [20, 50], talk: [190, 245], lines: 300, aloud: { passages: 12, text: [90, 110], answer: [30, 60] } } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
@@ -34,7 +35,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const asks = (p: string, text: string) => { if (!text.endsWith('?')) bad(p, 'is not a question'); };
   const { topic, conversation } = exam, functions = RULES[exam.id]!.functions, tasks = exam.interactive?.tasks ?? [], lines = linesOf(exam);
 
-  const most = (id: string) => (exam.listening?.texts.some(t => t.text.id === id) || exam.ask?.talks.some(t => t.text.id === id) || exam.recordings?.pairs.some(p => p.recordings.some(r => r.text.id === id)) ? 25 : exam.report?.recordings.some(r => r.text.id === id) ? 45 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
+  const most = (id: string) => (exam.aloud?.passages.some(t => t.text.id === id) ? 10 : exam.listening?.texts.some(t => t.text.id === id) || exam.ask?.talks.some(t => t.text.id === id) || exam.recordings?.pairs.some(p => p.recordings.some(r => r.text.id === id)) ? 25 : exam.report?.recordings.some(r => r.text.id === id) ? 45 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
 
   // The examiner
   const said = new Map<string, string>();
@@ -126,6 +127,12 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
   }
   amount('talk.topics', exam.talk?.topics.length ?? 0, s.topics);
   for (const t of exam.talk?.topics ?? []) { words(`${t.id} model`, t.model.text, s.talk); amount(`${t.id} notes`, t.model.notes.length, 3, 5); for (const q of [t.followUp ?? [], t.asks ?? []].flat()) if (!q.text.includes('?')) bad(q.id, 'is not a question'); }
+  amount('aloud.passages', exam.aloud?.passages.length ?? 0, s.aloud?.passages ?? 0);
+  for (const t of exam.aloud?.passages ?? []) {
+    amount(`${t.id}, in words`, count(t.text.text), ...s.aloud!.text); if (/\d{1,3}(?!\d)/.test(t.text.text.replace(/\b(?:19|20)\d\d\b/g, ''))) bad(t.id, 'has a number in figures, other than a year');
+    for (const q of t.asks) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); words(`${q.ask.id} model`, q.model, s.aloud!.answer); }
+  }
+  if (exam.partly) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 

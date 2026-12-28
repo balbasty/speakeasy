@@ -7,7 +7,7 @@ import { CHECKED, ListLink, listed } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
@@ -17,6 +17,8 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'ielts-life-b1': { how: 'One examiner and two people who take the exam together, in person at a test centre. You talk with the examiner and with the other person.', settlement: 'ielts', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> This exam is level B1. The GOV.UK list has no IELTS Life Skills exam at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
+  'languagecert-general': { how: 'One examiner, who is not in the room with you.', settlement: 'general', first: <><p><b>For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.</b> The real exam tests all four skills.</p>
+    <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
 };
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
@@ -27,6 +29,10 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>Some routes are different. For BN(O) settlement, the rules still say B1. Trinity, which also gives exams for settlement, says that people on the HM Armed Forces and Domestic Worker (private household) routes still need level B1 too.</p>
     <p>For citizenship, the guide on GOV.UK still says B1 or higher.</p>
     <p>A test counts for two years before you apply. There are special rules for older tests on GOV.UK. We read all of this on {CHECKED}.</p>
+    <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,
+  general: <><p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
+    <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your scores for reading and writing count too.</b></p>
+    <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,
   ielts: <><p>Some routes are different. For settlement on the BN(O) and HM Armed Forces routes, the rules still say B1.</p>
     <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
