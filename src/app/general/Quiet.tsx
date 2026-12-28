@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { Icon } from '../ui/bits.tsx';
+import { Icon, plain } from '../ui/bits.tsx';
 import { ANSWER_MAX, inOrder, marks } from './answers.ts';
 import { shuffle, type GapItem, type PointItem, type TextItem } from './choose.ts';
 import { Listen, Unheard, type Frame, type Playing } from './Speak.tsx';
@@ -48,7 +48,7 @@ function Fill({ gap, hint, id, playing: { player, sound }, frame, onDone }: { ga
     {id && <><Unheard sound={sound} /><p class="row"><Listen player={player} id={id} name="Listen again" /></p></>}
     {answer ? <><Whole text={gap.text} />{!good && <p>Your answer: <b>{given.join(' … ')}</b></p>}<p>{gap.about}</p>{!good && <Tomorrow />}</>
       : <><form id={form} class="fill" autocomplete="off" onSubmit={e => { e.preventDefault(); if (typed.every(t => t.trim())) { player.stop(); setAnswer(typed); } }}>
-          {pieces.map((x, i) => <>{x}{i < right.length && (picking ? <span class="blank">{'___'}</span> : <input key={i} type="text" value={typed[i]} maxLength={ANSWER_MAX} size={Math.max(8, right[i]!.length + 2)} autocapitalize="none" autocorrect="off" spellcheck={false} disabled={silent} aria-label={right.length > 1 ? `Gap ${i + 1} of ${right.length}` : 'Missing words'} onInput={e => { const v = e.currentTarget.value; type(t => t.map((y, j) => (j === i ? v : y))); }} />)}</>)}</form>
+          {pieces.map((x, i) => <>{x}{i < right.length && (picking ? <span class="blank">{'___'}</span> : <input key={i} type="text" value={typed[i]} maxLength={ANSWER_MAX} size={Math.max(8, right[i]!.length + 2)} autocapitalize="none" ref={plain} spellcheck={false} disabled={silent} aria-label={right.length > 1 ? `Gap ${i + 1} of ${right.length}` : 'Missing words'} onInput={e => { const v = e.currentTarget.value; type(t => t.map((y, j) => (j === i ? v : y))); }} />)}</>)}</form>
         {hint && <p class="soft">Use: {hint}</p>}
         {picking ? <div class="options">{options.map(o => <button key={o.join()} type="button" class="btn" disabled={silent} onClick={() => { player.stop(); setAnswer(o); }}>{o.join(' … ')}</button>)}</div> : !silent && <p class="row"><button type="button" class="btn quiet" onClick={() => pick(true)}>Show choices</button></p>}</>}
   </section>;

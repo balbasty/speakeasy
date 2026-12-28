@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { linesOf, type Exam, type Line } from '../src/app/lib/types.ts';
+import { linesOf, listensOf, type Exam, type Line } from '../src/app/lib/types.ts';
 
 /** `scripts/audio-<exam>.json`: how the sounds are made, and in `lines` what each of them was made from.
  * For recordings with several voices: `casts` has the voice of each speaker, `turnRest` the seconds between two turns (`turnRests` for one recording), `cutRest` those after a turn that ends with a dash, `lead` the silence at the start.
@@ -15,9 +15,15 @@ export interface Clip { id: string; input?: string; phonemes?: string; voice?: s
 export interface Recording { id: string; turns: { by: number; text: string }[] }
 
 const bitrateOf = (id: string, m: Manifest) => (m.bitrates?.[id] === undefined ? {} : { bitrate: m.bitrates[id] });
-/** Each line of an exam: what to say, in which voice and how fast. */
+/** Each line of an exam: what to say, in which voice and how fast. A recording has its turns, and a beep is no line: see beepClips. */
 export const examClips = (exam: Exam, m: Manifest): Clip[] =>
-  linesOf(exam).map((l: Line) => ({ id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...bitrateOf(l.id, m) }));
+  linesOf(exam).filter(l => !m.beeps?.[l.id]).map((l: Line) => (l.turns ? joinedClip({ id: l.id, turns: l.turns }, m) : { id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...bitrateOf(l.id, m) }));
+/** What the settings lack for the listening: a voice for each speaker, of the right kind, and a tone. The second letter of a voice says if it is a woman or a man. */
+export function unready(exam: Exam, m: Manifest): string[] {
+  const { heard } = exam; if (!heard) return [];
+  return [...(m.beeps?.[heard.lines.beep.id] ? [] : [`${heard.lines.beep.id} is not in \`beeps\`, so it would be spoken`]), ...listensOf(exam).flatMap(({ recording: { id, speakers } }) => { const cast = m.casts?.[id] ?? [];
+    return cast.length !== speakers.length ? [`${id} has ${speakers.length} speakers and ${cast.length} voices in \`casts\``] : [...speakers.flatMap((s, i) => (cast[i]![1] === s.sex ? [] : [`${id} has ${cast[i]} for a ${s.sex === 'f' ? 'woman' : 'man'}`])), ...(new Set(cast).size < cast.length ? [`${id} has the same voice twice`] : [])]; })];
+}
 /** A recording: its turns, one after the other. `spoken` and `speeds` may name one turn: “<id>:2” is the second. */
 export function joinedClip({ id, turns }: Recording, m: Manifest): Clip {
   const speed = m.speeds?.[id] ?? m.speed, rest = m.turnRests?.[id] ?? m.turnRest ?? 0.3;

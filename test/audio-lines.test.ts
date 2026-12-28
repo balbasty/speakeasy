@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { beepClips, examClips, hashOf, joinedClip, outdated, type Manifest, type Recording } from '../scripts/audio-lines.ts';
+import { beepClips, examClips, hashOf, joinedClip, outdated, unready, type Manifest, type Recording } from '../scripts/audio-lines.ts';
 import { evened, joined, toneOf } from '../scripts/join-sounds.ts';
-import type { Exam } from '../src/app/lib/types.ts';
+import { linesOf, listensOf, type Exam } from '../src/app/lib/types.ts';
+import { hearing } from './fixture/content.ts';
 
 const read = (file: string) => JSON.parse(readFileSync(file, 'utf8')) as unknown;
 describe('the sounds of an exam', () => {
@@ -17,6 +18,19 @@ describe('the sounds of an exam', () => {
     expect(after((_, m) => { delete m.lines[first]; })).toEqual([first]); expect(after((_, m) => { m.loudness -= 1; })).toHaveLength(examClips(exam, made).length);
   });
   it('keep the marks that older sounds have', () => { const m = { voice: 'v', speed: 1, loudness: -16, lines: {} }; expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, { ...m, bitrate: 48 })).toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1, stretch: 1.2 }, m)).not.toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); });
+});
+
+describe('the sounds of a listening', () => {
+  const exam = hearing(), recordings = listensOf(exam).map(x => x.recording), casts = Object.fromEntries(recordings.map(r => [r.id, r.speakers.map(s => `b${s.sex}_x`)])), made: Manifest = { voice: 'bf_emma', speed: 1, loudness: -18, casts, beeps: { beep: { hz: 880, secs: 0.5 } }, lines: {} };
+  it('have a voice for each speaker, and the tone is not spoken', () => {
+    const clips = examClips(exam, made); expect(clips.map(c => c.id)).toEqual(linesOf(exam).map(l => l.id).filter(id => id !== 'beep')); expect(unready(exam, made)).toEqual([]);
+    for (const r of recordings) { const c = clips.find(x => x.id === r.id)!; expect(c.input).toBeUndefined(); expect(c.parts!.map(p => [p.input, p.voice])).toEqual(r.turns.map(t => [t.text, casts[r.id]![t.by]])); }
+    expect(clips.find(c => c.id === exam.heard!.lines.ends[0]!.id)).toMatchObject({ voice: 'bf_emma', input: exam.heard!.lines.ends[0]!.text });
+  });
+  it('are not made without their settings', () => {
+    const [a, b, c] = recordings.map(r => r.id) as [string, string, string]; expect(unready(exam, { ...made, beeps: {}, casts: { ...casts, [a]: ['bf_x'], [b]: ['bm_x', 'bf_x'], [c]: ['bf_x', 'bf_x'] } })).toEqual(['beep is not in `beeps`, so it would be spoken', `${a} has 2 speakers and 1 voices in \`casts\``, `${b} has bm_x for a woman`, `${b} has bf_x for a man`, `${c} has bf_x for a man`, `${c} has the same voice twice`]);
+    expect(unready({ ...exam, heard: undefined } as never, { speed: 1, loudness: -18, lines: {} })).toEqual([]);
+  });
 });
 
 describe('a sound with several voices', () => {

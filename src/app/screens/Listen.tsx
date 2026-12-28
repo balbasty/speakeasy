@@ -12,7 +12,7 @@ import { addPractice, type Practice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import type { Exam, HeardPhase, Listen, Recording, Speaker } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
-import { Dialog, Icon, Title, plural, upper, type IconName } from '../ui/bits.tsx';
+import { Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -29,8 +29,6 @@ const THING: Record<HeardPhase, string> = { finish: 'Conversation', dialogues: '
 const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that comes next.', dialogues: 'Choose the best answer for each question.', notes: `Write what you hear. ${FEW}`, debate: 'Choose the best answer for each question.' };
 
 /* ---------- The questions ---------- */
-/** Preact would write “off” to the property, and any word turns that on. */
-const plain = (e: HTMLInputElement | null) => e?.setAttribute('autocorrect', 'off');
 /** A notepad with gaps. Enter goes to the next one. */
 function Notes({ of, answers, onAnswer }: { of: Extract<Listen['questions'], { type: 'gaps' }>; answers: Answers; onAnswer: (id: string, value: string) => void }) {
   const box = useRef<HTMLDivElement>(null), next = (e: KeyboardEvent) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const all = [...box.current!.querySelectorAll('input')], to = all[all.indexOf(e.currentTarget as HTMLInputElement) + 1]; if (to) to.focus(); else (e.currentTarget as HTMLInputElement).blur(); };

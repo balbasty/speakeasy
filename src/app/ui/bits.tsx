@@ -31,6 +31,8 @@ export const Out = ({ href, children }: { href: string; children: ComponentChild
 /** A message that something went right or wrong. The element stays on the page, so that screen readers notice a change. */
 export const Message = ({ m }: { m: { bad?: boolean; text: string } | null }) => <p class={`msg ${m?.bad ? 'bad' : ''}`} role="status">{m && <><Icon name={m.bad ? 'info' : 'tick'} size={20} /> <span>{m.text}</span></>}</p>;
 
+/** For the `ref` of a place to type. Preact would write `autocorrect="off"` to the property, and there any word turns it on. */
+export const plain = (e: HTMLElement | null) => e?.setAttribute('autocorrect', 'off');
 /** The native dialog keeps the focus inside and closes with Escape. */
 export function Dialog({ title, children, onClose }: { title: string; children: ComponentChildren; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);

@@ -3,7 +3,7 @@ import * as old from './fixture/state-5.ts';
 import * as now from '../src/app/lib/state.ts';
 import { checkContent } from '../scripts/check-content.ts';
 import { checkAudio, checkExam } from '../scripts/check-exam.ts';
-import { checkHeard, numberInWords } from '../scripts/check-heard.ts';
+import { checkHeard, heardWords, numberInWords, unheard } from '../scripts/check-heard.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
 import { nextStep, onPaper, spoken, withSound } from '../src/app/lib/next.ts';
 import { answered, fits, heardScore, marksOf, oneOff, practiceHeard, typedAs } from '../src/app/lib/paper.ts';
@@ -12,6 +12,12 @@ import { HEARD, heardLinesOf, helpOf, isSpoken, linesOf, phasesOf, totalOf, type
 import { general, hearing, skilled } from './fixture/content.ts';
 
 const e = hearing(), talk = e.notes!.items[0]!, row = (n: number) => e.finish!.items[n]!;
+
+describe('what a speech model heard', () => {
+  const { recording } = talk, said = recording.turns.map(t => t.text).join(' ');
+  it('holds every answer and its proof, whether numbers are words or figures', () => { expect(unheard(e, recording.id, said)).toEqual([]); expect(unheard(e, recording.id, said.toUpperCase().replaceAll('FIFTEEN', '15'))).toEqual([]); expect(heardWords('At 1,250 – twenty-five!')).toBe(heardWords('at one thousand two hundred and fifty 25')); });
+  it('shows what is lost', () => { expect(unheard(e, recording.id, said.replaceAll('garden', 'pardon'))).toEqual(['garden', expect.stringContaining('garden')]); expect(unheard(e, recording.id, said.replaceAll('garden', 'gardens'))).toHaveLength(2); expect(unheard(e, 'hello', '')).toEqual([]); const c = e.dialogues!.items[0]!; expect(unheard(e, c.recording.id, 'Nothing.')).toHaveLength(2); });
+});
 
 describe('a typed answer in the listening', () => {
   it.each<[string, string[], string]>([

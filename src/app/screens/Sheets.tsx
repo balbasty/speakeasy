@@ -3,7 +3,7 @@ import { useRef, useState } from 'preact/hooks';
 import { GAP_MAX, TEXT_MAX, fits, marksOf, toggled, wordCount, type Answers } from '../lib/paper.ts';
 import { inLetters } from '../lib/phases.ts';
 import type { Choosing, Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
-import { Icon, upper } from '../ui/bits.tsx';
+import { Icon, plain, upper } from '../ui/bits.tsx';
 
 /** What lies on the desk in the reading and writing parts, and how it looks afterwards. All of it is shown as text, also what the learner typed. */
 
@@ -49,7 +49,7 @@ function Asked({ q, answers, onAnswer }: { q: Questions; answers: Answers; onAns
       <p class="soft" role="status">{now.length} of {most} chosen.{now.length >= most && ' To change your mind, take one out first.'}</p></>;
   }
   if (q.type === 'choose') return <>{q.items.map(i => <Choices key={i.id} of={i} ask="Which is right?" now={answers[i.id] ?? ''} onAnswer={onAnswer} />)}</>;
-  return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {before}<input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after}</p>; })}</div>)}</>;
+  return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {before}<input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" ref={plain} spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after}</p>; })}</div>)}</>;
 }
 export const Sheet = ({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: (id: string, value: string) => void }) => <>{paper.questions.map(q => { const [a, b] = numbers(q); return <section key={q.type} class="card"><h2>Questions {a} to {b}</h2><p>{HEAD[q.type](q)}</p><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>; })}</>;
 
@@ -78,7 +78,7 @@ export function Pad({ task, text, hand, onText, onHand }: { task: WritingTask; t
   return <section class="card pad"><h2>Your text</h2>
     <ul class="checks"><li><label><input type="checkbox" checked={hand} onChange={e => onHand(e.currentTarget.checked)} /> <span>I write by hand, on paper, as in the real exam</span></label></li></ul>
     {hand ? <p>Write on paper, and count the words there. The clock goes on here. Afterwards you see the checklist and a model answer.</p>
-      : <><Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" autocorrect="off" spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
+      : <><Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" ref={plain} spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
         <p class="soft">Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.</p></>}
     <p class="soft">Your text is only on this page. It is not saved and not sent. It is lost when you leave.</p></section>;
 }

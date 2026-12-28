@@ -89,6 +89,15 @@ export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, 
   for (const [phase, ids] of known) for (const y of ids) if (!used.has(y)) bad(`${phase}.items`, `“${y}” is in no set`);
 }
 
+/* ---------- What a speech model has heard ---------- */
+/** Figures and words count as the same. */
+export const heardWords = (x: string) => plain(x.replace(/(?<=\d),(?=\d{3}\b)/g, '').replace(/\b\d{1,6}\b/g, n => numberInWords(Number(n))).replace(/-/g, ' '));
+/** What a learner needs from a recording and the model did not hear: the words of an answer, in one of its forms, and the words that prove one. */
+export function unheard(exam: Exam, recording: string, heard: string): string[] {
+  const x = listensOf(exam).find(y => y.recording.id === recording), all = heardWords(heard), said = (w: string) => all.includes(heardWords(w.replace(article, ''))); if (!x) return [];
+  return [...new Set(heardItems(x).flatMap(i => [...('accept' in i && !i.accept.some(said) ? [i.answer] : []), ...(i.proof && !said(i.proof) ? [i.proof] : [])]))];
+}
+
 /* ---------- What the form alone does not show ---------- */
 const LITTLE = new Set('about after again also another because been before being could does doing dont each else every from have having here hers into isnt itself just like many more most much must only other over really same should some something still such than that thats their them then there these they theyre thing things this those through very want wants were what when where which while will with wont would your youre'.split(' '));
 /** The words that carry the meaning, by their beginning: “booked” and “booking” are the same here. */
