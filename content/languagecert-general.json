@@ -3,13 +3,6 @@
   "name": "LanguageCert General SELT",
   "level": "B2",
   "source": "https://selt.languagecert.org/general-a2-c1-test",
-  "partly": {
-    "here": "speaking, listening and reading",
-    "missing": [
-      "writing"
-    ],
-    "minutes": 142
-  },
   "apart": [
     [
       "aloud-benches",
@@ -243,7 +236,7 @@
     ]
   },
   "paper": {
-    "minutes": 50,
+    "minutes": 95,
     "each": true,
     "parts": [
       {
@@ -263,6 +256,16 @@
         "phase": "reading",
         "minutes": 16,
         "name": "Long text"
+      },
+      {
+        "phase": "sources",
+        "minutes": 18,
+        "name": "Write about a short text"
+      },
+      {
+        "phase": "writing",
+        "minutes": 27,
+        "name": "Story, email or article"
       }
     ]
   },
@@ -7325,6 +7328,502 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  "sources": {
+    "tasks": [
+      {
+        "id": "answer-van",
+        "title": "A van on moving day",
+        "subject": "hiring a van",
+        "genre": "formal email",
+        "prompt": "Last Saturday you hired a van from the company below, and you were not satisfied. Write an email to the company.",
+        "given": {
+          "title": "Moving home? Hire one of our vans!",
+          "text": "Our vans are cleaned and checked before every hire. You start with a full tank.\n\nThere is room for everything in a two-room flat.\n\nProblems on the road? Our team answers the phone day and night.\n\nPrices from £55 a day. Late return: £30 extra."
+        },
+        "cover": [
+          {
+            "point": "what was wrong with the van",
+            "proof": "the floor was covered in mud"
+          },
+          {
+            "point": "what happened when you needed help",
+            "proof": "I rang your team four times, but nobody answered."
+          },
+          {
+            "point": "what you would like the company to do",
+            "proof": "I would like you to refund this amount, together with the cost of the fuel."
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said at the beginning why I am writing.",
+          "I asked the company for something clear, such as money back.",
+          "I stayed polite, even though I am unhappy.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing to complain about the van that I hired from you last Saturday.\n\nYour advertisement promises clean vans with a full tank. However, the floor was covered in mud, so I had to clean it before I could begin. In addition, the tank was almost empty.\n\nThe worst problem came in the afternoon, when the back door would not open. I rang your team four times, but nobody answered. In the end, a neighbour managed to open it with a screwdriver, and I returned the van two hours late.\n\nI then had to pay £30 for the delay, although it was not my fault. I would like you to refund this amount, together with the cost of the fuel. I would also like to know why nobody answered the phone.\n\nI look forward to hearing from you.\n\nYours faithfully,\nRobin Carter"
+      },
+      {
+        "id": "answer-pottery",
+        "title": "A place at the wheel",
+        "subject": "a pottery studio",
+        "genre": "formal email",
+        "prompt": "You have seen this advertisement and are interested. Write an email to the studio.",
+        "given": {
+          "title": "Pottery studio by the canal: new members welcome",
+          "text": "Do you like making things with your hands? As a member, you can use our wheels, tools and ovens whenever the studio is open.\n\nMonday to Saturday, 10 am to 9 pm\n£45 a month, with your first bag of clay\n\nWrite to us, and tell us a little about yourself."
+        },
+        "cover": [
+          {
+            "point": "your experience of pottery, or why you would like to begin",
+            "proof": "I took a beginners' course in pottery two years ago and loved it."
+          },
+          {
+            "point": "when you would come and what you would like to make",
+            "proof": "I would probably come on two evenings a week. I would like to start with simple bowls and cups for my family."
+          },
+          {
+            "point": "two things you want to know that the advertisement does not say",
+            "proof": "Secondly, would it be possible to leave unfinished pieces at the studio?"
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I asked two questions that the advertisement does not answer.",
+          "My questions are polite, for example with \"would it be possible\".",
+          "I ended with a phrase such as \"Kind regards\" and my name.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear studio team,\n\nI have just seen your advertisement, and I am very interested in becoming a member.\n\nI took a beginners' course in pottery two years ago and loved it. Unfortunately, I had to stop when my son was born, and I have missed it ever since.\n\nAs I work until five, I would probably come on two evenings a week. I would like to start with simple bowls and cups for my family.\n\nBefore I decide, I have two questions. Firstly, is there somebody who can help if something goes wrong? I can use a wheel, but I have never used an oven on my own. Secondly, would it be possible to leave unfinished pieces at the studio? I travel by bus, and wet clay is not easy to carry.\n\nCould I also come and look round next week?\n\nKind regards,\nAlex Moreau"
+      },
+      {
+        "id": "answer-garden",
+        "title": "Saturdays among the plants",
+        "subject": "a job at a garden centre",
+        "genre": "formal letter",
+        "prompt": "You would like to have the job below. Write a letter to the manager, Ms Lane.",
+        "given": {
+          "title": "Saturday assistant wanted",
+          "text": "Our garden centre is looking for a friendly person to help us every Saturday from 9 am to 5 pm.\n\nYou will water the plants, fill the shelves and talk to customers. You do not have to be an expert, but you should enjoy being outdoors. We will teach you the rest.\n\nPlease write to Ms Lane, the manager."
+        },
+        "cover": [
+          {
+            "point": "what you have done before that would help you in this job",
+            "proof": "I have worked three evenings a week in a station café, so I am used to busy hours and impatient customers."
+          },
+          {
+            "point": "why working on Saturdays suits you",
+            "proof": "I am free on Saturdays, and I would enjoy spending them outdoors."
+          },
+          {
+            "point": "what you would do if you could not answer a customer",
+            "proof": "I would say so honestly and find a colleague who could help"
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said which job I would like to have.",
+          "I gave an example of something I have done.",
+          "I began with \"Dear Ms Lane\" and ended with \"Yours sincerely\".",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear Ms Lane,\n\nI would like to apply for the job of Saturday assistant.\n\nFor the past three years I have worked three evenings a week in a station café, so I am used to busy hours and impatient customers. I have never worked with plants. However, I look after the small garden behind our building, and I have learned a lot from my mistakes there.\n\nFrom Monday to Friday I study accounting, so I sit in front of a screen all day. I am free on Saturdays, and I would enjoy spending them outdoors.\n\nIf a customer asked me something I did not know, I would say so honestly and find a colleague who could help. I would also listen to the answer, so that I could help the next customer myself.\n\nI would be happy to tell you more in an interview.\n\nYours sincerely,\nNadia Benali"
+      },
+      {
+        "id": "answer-table",
+        "title": "A table for twelve",
+        "subject": "a missed restaurant booking",
+        "genre": "formal email",
+        "prompt": "You have received this email from a restaurant. Write an email to the manager.",
+        "given": {
+          "title": "Your booking on Friday",
+          "text": "On Friday evening we kept our large table for you and your eleven guests. We had bought fresh fish for your group, and an extra waiter had come in to look after you.\n\nNobody came, and you did not answer when we rang. We hope that nothing serious has happened, and would be glad to hear from you.\n\nElena Marsh, manager"
+        },
+        "cover": [
+          {
+            "point": "why nobody came",
+            "proof": "her flight home was cancelled, so we had to call everything off"
+          },
+          {
+            "point": "why you did not tell the restaurant",
+            "proof": "I asked somebody in my team to inform you, but he thought that I was going to do it myself."
+          },
+          {
+            "point": "what you would like to do to put things right",
+            "proof": "Please let me know what the fish and the extra waiter cost, and I will pay for them."
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said sorry in the first lines.",
+          "I offered something that would really help the restaurant.",
+          "I did not blame the restaurant for anything.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear Ms Marsh,\n\nI am extremely sorry about Friday evening. Your message was much kinder than I deserved.\n\nThe dinner was meant to be a surprise for a colleague who was leaving us. That afternoon her flight home was cancelled, so we had to call everything off. I asked somebody in my team to inform you, but he thought that I was going to do it myself. I did not hear your calls either, because I had left my phone at the office.\n\nI realise that you lost money because of us. Please let me know what the fish and the extra waiter cost, and I will pay for them. If you are still willing to have us, we would also like to come next month, and I would gladly pay part of the bill in advance.\n\nOnce again, please accept my apologies.\n\nYours sincerely,\nThomas Weber"
+      },
+      {
+        "id": "answer-calendar",
+        "title": "A picture for January",
+        "subject": "a photograph for a calendar",
+        "genre": "formal email",
+        "prompt": "You sent a photograph to the website of your town, and you have received this message. Write an email to the calendar team.",
+        "given": {
+          "title": "Your photograph of the bridge",
+          "text": "Thank you for sending us your picture of the old bridge in the snow. Every year we print a calendar that is sold in local shops, and we would love to use your photograph for January.\n\nWe cannot pay you, but we would print your name under the picture and give you five free calendars. Do you agree? We are also still looking for pictures for the summer months.\n\nThe calendar team"
+        },
+        "cover": [
+          {
+            "point": "when and how you took the photograph",
+            "proof": "I took it last winter, at about seven in the morning."
+          },
+          {
+            "point": "whether you accept the offer, and one condition",
+            "proof": "My only condition is that you do not cut off the left side."
+          },
+          {
+            "point": "another photograph you could send, and why it suits the calendar",
+            "proof": "It would suit July or August, because it is full of movement"
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I thanked the team for their message.",
+          "It is easy to see whether I accept the offer.",
+          "I described the other photograph, so that the reader can imagine it.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear calendar team,\n\nThank you for your message. I was delighted to hear that you like my photograph.\n\nI took it last winter, at about seven in the morning. I had only gone out to clear the snow from my car, but the light on the river was so beautiful that I ran back for my camera. Ten minutes later the colours had gone.\n\nI am happy for you to use the picture without payment. My only condition is that you do not cut off the left side. The small figure there is my father, and I would like to surprise him.\n\nI also have a photograph of some teenagers jumping into the river. It would suit July or August, because it is full of movement, while the bridge looks so quiet. I would, of course, ask them for permission first.\n\nBest wishes,\nMarta Silva"
+      },
+      {
+        "id": "answer-climbing",
+        "title": "Up the wall",
+        "subject": "an indoor climbing centre",
+        "genre": "review",
+        "prompt": "You recently visited the climbing centre below. Write a review for a website about free time in your area.",
+        "given": {
+          "title": "Climb indoors, whatever the weather",
+          "text": "Our walls have 60 routes, from very easy to extremely hard.\n\nNever tried it before? Your first lesson is free.\nShoes and ropes for hire\nCafé with a view of the big wall\n\n£14 a day. Open until 10 pm, seven days a week."
+        },
+        "cover": [
+          {
+            "point": "the help that you received from the staff",
+            "proof": "Our instructor explained everything slowly and stayed calm"
+          },
+          {
+            "point": "the climbing routes and the equipment",
+            "proof": "There are plenty of easy routes, each marked in its own colour"
+          },
+          {
+            "point": "who would enjoy the centre, and who would not",
+            "proof": "I would recommend the centre to families and to anyone who finds gyms boring. Experienced climbers may be disappointed"
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said what I am reviewing and when I was there.",
+          "I wrote about something good and something less good.",
+          "I used adjectives that say more than \"good\" or \"nice\".",
+          "I gave an example of how the staff helped me.",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "I had never climbed anything higher than a ladder, so I was rather nervous when I visited the new climbing centre last Sunday.\n\nI need not have worried. The free lesson was excellent. Our instructor explained everything slowly and stayed calm, even when one of us refused to let go of the wall.\n\nThere are plenty of easy routes, each marked in its own colour, so you can simply change to another one when your arms get tired. The ropes looked new. The shoes, on the other hand, were worn out, and mine were slightly too small.\n\nI would recommend the centre to families and to anyone who finds gyms boring. Experienced climbers may be disappointed, because only a few routes are really difficult. It is also very noisy at weekends, so choose a weekday evening if you prefer some peace."
+      },
+      {
+        "id": "answer-dinner-box",
+        "title": "Dinner in a box",
+        "subject": "meals delivered to your home",
+        "genre": "review",
+        "prompt": "You ordered the boxes below for a month. Write a review for a website where customers give their opinions.",
+        "given": {
+          "title": "Three dinners in one box",
+          "text": "Every Monday we bring you everything you need to cook three dinners.\n\nFresh food from farms in your area\nSimple recipes, ready in 30 minutes\nTwelve dishes to choose from each week\n\n£36 a week for two people. You can stop whenever you like."
+        },
+        "cover": [
+          {
+            "point": "the quality of the food",
+            "proof": "The vegetables were fresh, and they lasted much longer than those from our supermarket."
+          },
+          {
+            "point": "how easy the recipes were",
+            "proof": "The recipes are clearly written, with a photograph of every step."
+          },
+          {
+            "point": "one thing that the company should change",
+            "proof": "What the company should change is the delivery."
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said what I am reviewing and why I ordered it.",
+          "I compared what the advertisement promises with what I found.",
+          "I gave a reason for the change that I suggest.",
+          "I linked my ideas with words such as \"however\" or \"since\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "My partner and I tried these boxes for a month, because we were tired of eating pasta every night.\n\nThe food itself was very good. The vegetables were fresh, and they lasted much longer than those from our supermarket. Only the fish was disappointing, as there was hardly enough for two hungry adults.\n\nThe recipes are clearly written, with a photograph of every step. However, do not believe the promise of thirty minutes. We usually needed nearly an hour, since a lot of washing and cutting comes first. On the positive side, I can now cook a curry without looking at the instructions.\n\nWhat the company should change is the delivery. Our box always came in the morning and then stood in the sun until we got home from work. If customers could choose an evening delivery, I would order again at once."
+      },
+      {
+        "id": "answer-desks",
+        "title": "No desk of my own",
+        "subject": "shared desks at work",
+        "genre": "report",
+        "prompt": "You work in an office, and your manager has sent this note to all staff. Write a report for the manager.",
+        "given": {
+          "title": "Shared desks",
+          "text": "To all staff\n\nSince January, nobody in our office has had a desk of their own. We hoped that this would save space, and that people from different teams would get to know each other.\n\nI would now like to find out how well it is working. Please send me a short report.\n\nPaul Reid, office manager"
+        },
+        "cover": [
+          {
+            "point": "how people use the shared desks",
+            "proof": "Most people arrive before nine in order to get a place near the window."
+          },
+          {
+            "point": "one advantage and one problem",
+            "proof": "they now know people from other teams and find it easier to ask them for help. The main problem is that we lose time every morning"
+          },
+          {
+            "point": "what you recommend",
+            "proof": "I suggest that we book our desks online the day before."
+          }
+        ],
+        "words": [
+          100,
+          150
+        ],
+        "checklist": [
+          "I wrote about all three points.",
+          "I said at the beginning what the report is about.",
+          "What I recommend would help with the problem that I described.",
+          "I used headings, so that the manager finds each point quickly.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Introduction\nThis report describes how our team uses the shared desks. It is based on my own experience and on conversations with nine colleagues.\n\nHow the desks are used\nMost people arrive before nine in order to get a place near the window. After that, the only free desks are usually those beside the printer. On Fridays, by contrast, half of the room is empty.\n\nAdvantage and problem\nSeveral colleagues said that they now know people from other teams and find it easier to ask them for help. The main problem is that we lose time every morning, because we have to adjust the chair and look for the people we need to talk to.\n\nRecommendations\nI suggest that we book our desks online the day before. In addition, each team could have one fixed table, so that its members could find each other quickly."
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "free-spare-room",
+        "title": "A week in the spare room",
+        "subject": "a stay with a friend",
+        "genre": "informal email",
+        "prompt": "Last month you stayed with your friend Kim for a week while your flat was being repaired. Write an email to Kim. Thank Kim, describe what you enjoyed most, say what your flat is like now, and offer to do something in return.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I thanked Kim and said what for.",
+          "I described something I enjoyed, with a detail.",
+          "I offered to do something for Kim.",
+          "I began and ended as people do with a friend.",
+          "I used short forms, such as \"I'm\" and \"you'll\".",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Hi Kim,\n\nI'm back home at last, and the first thing I want to do is thank you properly. You kept saying that a week was nothing, but I know it isn't easy to have somebody else's things all over your bathroom.\n\nWhat I enjoyed most were the evenings. I'd forgotten how nice it is to cook with somebody and complain about work at the same time. I've already tried to make your lentil soup, by the way. It didn't taste like yours at all, so you'll have to tell me what I did wrong.\n\nThe flat looks great. The new kitchen floor is finished, and you'd never guess that there was water everywhere a month ago. There's still a strange smell in the hall, but it should go away if I keep the windows open.\n\nNow it's my turn. You mentioned that you've got an exam in June. Why don't you leave the children with me that weekend, so that you can study in peace? I mean it. Just tell me what they like to eat.\n\nThanks again,\nSasha"
+      },
+      {
+        "id": "free-camping",
+        "title": "Two children and a tent",
+        "subject": "camping with small children",
+        "genre": "informal email",
+        "prompt": "Your friend Dani wants to go camping with two small children for the first time, but is afraid that it will be a disaster. Write an email to Dani. Give some advice, and describe something that went wrong on a camping trip of your own.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I gave Dani at least three pieces of advice.",
+          "I used phrases for advice, such as \"If I were you\".",
+          "I told Dani what went wrong on my own trip.",
+          "I said something that makes Dani less worried.",
+          "I used short forms, such as \"I'm\" and \"you'll\".",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Hi Dani,\n\nSo you're finally going camping! Don't listen to people who say it's too difficult with small children. It's fine as long as you don't try to do too much.\n\nIf I were you, I'd choose a campsite that's less than an hour away. Then you can simply drive home if everybody's miserable. Look for one with a playground, too. As for packing, take twice as many socks as you think you need, a torch for each child and a few games in case it rains. You won't need a cooker, because bread, cheese and fruit are enough for two days.\n\nOf course, something will probably go wrong. On our first trip we arrived late and put up the tent in the dark. When we woke up, we were in the middle of a footpath, and people were walking round us with their dogs! I was so embarrassed, but it's the part that the kids remember best.\n\nWould you like to borrow our tent? Nobody will need it before August. Let me know by Thursday and I'll bring it round.\n\nTake care,\nJo"
+      },
+      {
+        "id": "free-paint",
+        "title": "Bring old clothes",
+        "subject": "a flat that needs painting",
+        "genre": "informal email",
+        "prompt": "You have just moved into a flat that needs a lot of work. Write an email to your friend Lou, who lives in another town. Describe the flat, invite Lou to spend a weekend with you and help you, and explain why the weekend will be fun.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I described the flat, with its good and bad sides.",
+          "I invited Lou and said when.",
+          "I gave reasons why the weekend will be fun.",
+          "I asked Lou at least one question.",
+          "I used short forms, such as \"I'm\" and \"you'll\".",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Dear Lou,\n\nGuess what: I've got the keys! After three months of waiting, I finally moved in last Saturday.\n\nTo be honest, the place needs a lot of work. The kitchen is dark orange, somebody has painted fish on the bathroom door, and the carpet must be older than we are. On the other hand, the rooms are big and sunny, and you can even see the harbour from the balcony if you lean out a little.\n\nThat's why I'm writing. Are you free on the second weekend in May? I'm planning to paint the kitchen and the living room, and I'd love to have your help, because you're much more patient than I am. We'd stop at three every day, I promise. After that I could show you the old town, and on Saturday evening there's a free concert in the square. I'll do all the cooking, and you can have the bed while I sleep on the sofa.\n\nIf you take the train on Friday evening, I'll pick you up at the station. What do you think?\n\nHope to see you soon,\nCharlie"
+      },
+      {
+        "id": "free-suitcase",
+        "title": "The wrong suitcase",
+        "subject": "a mix-up with luggage",
+        "genre": "story",
+        "prompt": "Write a short story for a travel magazine with the title \"The wrong suitcase\". Describe what happens and how the characters feel.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "There is a problem, and later something changes.",
+          "I described how at least two people feel.",
+          "I used words that show the order, such as \"at last\" or \"that evening\".",
+          "My story has a clear ending.",
+          "I began a new paragraph when something new happens.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Lena only noticed it at the hotel. The suitcase on her bed had the right size and the right colour, but when she opened it, she found a black suit, a pair of shiny shoes and a bag of balloons.\n\nHer heart sank. The notes for her talk were in her own suitcase, and the conference began in two hours. She searched everywhere for a name. At last, inside one of the shoes, she discovered a card with a telephone number.\n\nA man answered immediately. \"Please tell me you've got my suit,\" he said. \"I'm getting married at noon!\"\n\nThey agreed to meet at a bus stop near the park. Lena ran all the way. The man was already waiting there in shorts, holding her suitcase as if it were a baby. They were both so relieved that they started to laugh, and for a moment neither of them could speak.\n\nLena's talk went well, although she was still out of breath. That evening, she received a photograph on her phone. It showed a happy couple surrounded by balloons, and under it were the words: \"Thank you for running.\""
+      },
+      {
+        "id": "free-stranger",
+        "title": "She knew my name",
+        "subject": "a meeting with a stranger",
+        "genre": "story",
+        "prompt": "A magazine is holding a story competition. Your story must begin with this sentence: \"The woman already knew my name.\" Write the story. Describe what happens and how you felt.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My story begins with the sentence that was given.",
+          "I explained how the woman knew my name.",
+          "My feelings change during the story.",
+          "My story has a clear ending.",
+          "I began a new paragraph when something new happens.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "The woman already knew my name. \"You're Daniel,\" she said, and sat down opposite me in the café. She was about seventy, with a yellow raincoat and very bright eyes, but I didn't recognise her. I felt uncomfortable. Had I forgotten somebody important? I smiled politely and waited.\n\n\"You still hold your cup with both hands,\" she went on. \"You did that when you were four.\"\n\nI was beginning to feel a little afraid when she took a small wooden horse out of her bag. One of its ears was missing. Suddenly I remembered a low shelf, the smell of paint and a kind voice that read us stories.\n\n\"Mrs Novak?\" I asked.\n\nShe nodded. She had recognised me because I looked just like my father, who had collected me from nursery school every day. She was moving to a smaller flat, she explained, and was looking for new homes for the old toys.\n\nWe talked until the café closed. I walked home through the rain with the horse in my pocket, and I felt surprisingly happy, as if I had found something that I had not even missed."
+      },
+      {
+        "id": "free-window",
+        "title": "The view from my window",
+        "subject": "the view from a window",
+        "genre": "description",
+        "prompt": "A website is collecting texts with the title \"The view from my window\". Write a description for it. Describe what you can see at different times of the day, and say how the view makes you feel.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I described the view at two or more times of the day.",
+          "I described people or movement, and not only things.",
+          "I said how the view makes me feel, and why.",
+          "I used adjectives that say more than \"good\" or \"nice\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "My kitchen window isn't big, and nobody would put the view on a postcard. It looks out on a car park, a row of garages and one enormous chestnut tree. Even so, I've drunk my coffee in front of it every morning for six years.\n\nEarly in the day, everything is grey and quiet. The first person to appear is a young baker, who comes home when the rest of us are getting up. Then the garage doors open noisily, one after another, and children with heavy school bags run between the cars.\n\nIn the afternoon, the tree is the centre of everything. In spring it's covered in white flowers. In October, people stop under it to fill their pockets with shiny brown chestnuts.\n\nI like the evening best. Lights go on in the building opposite, and I can see somebody cooking, somebody practising the violin and an old couple who sometimes dance in their living room.\n\nI don't know any of these people by name. Still, when I've had a difficult day, watching them makes me feel calm and a little less alone."
+      },
+      {
+        "id": "free-kitchen-disaster",
+        "title": "I should have ordered a pizza",
+        "subject": "a meal that went wrong",
+        "genre": "article",
+        "prompt": "A food website wants articles from its readers with the title \"I should have ordered a pizza\". Write an article. Say what you were trying to cook, describe what went wrong, and explain what you learned from it.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My first lines make people want to read on.",
+          "I said what I was trying to cook, and for whom or why.",
+          "I explained what I learned.",
+          "I spoke to the readers, for example with a question.",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Have you ever tried to clean a pan with a hammer? I have, and it doesn't work.\n\nIt was the first time that I'd invited my girlfriend's parents to dinner, and I wanted to impress them. Instead of making something I knew, I chose a fish soup with more than twenty ingredients. The woman in the video made it look so simple!\n\nThe trouble started when I ran out of time. I turned up the heat, went to lay the table and forgot about the soup. Ten minutes later there was smoke in the hall, and my dinner had become a thick black layer at the bottom of the pan.\n\nAt that moment, the doorbell rang. I was close to tears, but my girlfriend's mother took off her coat, looked into the fridge and said, \"Eggs. Perfect!\" So we all made omelettes together, and we had a wonderful evening.\n\nWhat did I learn? Firstly, you should never try a new recipe when you're nervous. Secondly, guests don't come for the food. They'd much rather have a relaxed cook than a perfect meal."
+      },
+      {
+        "id": "free-small-change",
+        "title": "A small change",
+        "subject": "a change in daily life",
+        "genre": "article",
+        "prompt": "A magazine is publishing articles by its readers with the title \"A small change that made my life easier\". Write an article. Describe the change, explain why you made it, and say what has been different since then.",
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My first lines make people want to read on.",
+          "I explained why I made the change.",
+          "I described what is different now, with an example.",
+          "I compared then and now, with words such as \"until\" or \"no longer\".",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Until last autumn, I was the person who always said yes. Could I work on Saturday? Of course. Could I look after a neighbour's rabbit and help somebody move house, all in the same week? No problem.\n\nThen one evening I realised that I'd promised to be in two places at seven o'clock. I had to disappoint a good friend, and I felt terrible. So I made a rule for myself. When people ask me for a favour, I no longer answer straight away. I say, \"Can I tell you tomorrow?\"\n\nIt's only one short question, but it has made a big difference. To begin with, I now look at my calendar before I decide. What's more, I've noticed that many things aren't as urgent as they seem. Quite often, people have found another solution by the next day.\n\nI was afraid that my friends would think I'd become selfish. In fact, nobody has complained. I still say yes a lot, but now I really have time for the things I've promised, and I enjoy them more.\n\nWhy don't you try it this week?"
       }
     ]
   }

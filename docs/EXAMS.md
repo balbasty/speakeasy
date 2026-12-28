@@ -9,7 +9,7 @@ Until then they are marked "to check".
 2. LanguageCert International ESOL SELT B1 (Speaking & Listening): in the app. Its kinds of task are for later exams too.
 3. Trinity ISE II (B2), all four skills: in the app. It is the first exam with reading and writing. Facts and sources: [ISE-2.md](ISE-2.md).
 4. IELTS Life Skills B1: done. No person has listened to its sounds yet, and no teacher has read its content.
-5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **the speaking, the listening and the reading are in the app.** Then comes the writing. The app says first that it is missing. No person has listened to all of its sounds yet, and no teacher has read its content.
+5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **all four skills are in the app.** No person has listened to all of its sounds yet, and no teacher has read its content.
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home B1, then A1 and A2.
 8. IELTS for UKVI, speaking first, then reading and writing. C1 and C2 after that.
@@ -47,8 +47,8 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Read one long text: titles, true statements, gaps, or a, b, c, d | `reading` | ISE II, LanguageCert General, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
 | Read several short texts: which text, true statements, gaps | `texts` | ISE II, LanguageCert General | yes, marked too |
 | Choose a word, or a missing sentence | `words`, `missing` | LanguageCert General | yes; the app marks it, because every question has a right answer |
-| Write from texts | `sources` | ISE II | yes; time, word count, checklist and model answers, but no grade |
-| Write about a subject: letter, essay, report | `writing` | every four-skills test | yes, the same way |
+| Write from texts, or about a short one | `sources` | ISE II, LanguageCert General | yes; time, word count, checklist and model answers, but no grade |
+| Write about a subject: letter, essay, report, story | `writing` | every four-skills test | yes, the same way |
 
 The first three have their own course in `practice.ts` and `mock.ts`. The spoken ones after them follow a **script** (`src/app/lib/script.ts`): a list of moves, each with the lines of the
 examiner and what comes after them (the learner answers, a silence, or the next move at once). One exercise and the same part of the mock exam run the same

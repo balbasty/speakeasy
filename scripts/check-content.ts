@@ -1,5 +1,5 @@
 import { heardLinesOf, helpOf, linesOf, type Exam, type ExamId, type Line } from '../src/app/lib/types.ts';
-import { inMinutes } from '../src/app/lib/phases.ts';
+import { hereOf, inMinutes } from '../src/app/lib/phases.ts';
 import { talkOf } from '../src/app/lib/script.ts';
 import { RULES } from './check-exam.ts';
 import { checkHeard } from './check-heard.ts';
@@ -95,7 +95,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const walk = (x: unknown, p: string) => { if (typeof x === 'string') { if (/[’‘“”]/.test(x)) bad(p, 'has curly quotes'); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); };
   walk({ ...exam, mock: null }, ''); // the names in the mock exam are the app's own
 
-  if (known || exam.partly) for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
+  if (known || hereOf(exam)) for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
   if (known) {
     const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ...(topic ? [['topic.model', topic.model.text, new Set<string>()] as [string, string, ReadonlySet<string>]] : [])];
     // A subject explains some harder words itself. Its own answers may use them.
@@ -142,11 +142,11 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
     for (const q of t.asks) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); words(`${q.ask.id} model`, q.model, s.aloud!.answer); }
   }
   if (exam.aloud && !exam.aloud.look.text.includes(`${SPOKEN[exam.aloud.prepare]} seconds`)) bad(exam.aloud.look.id, `does not say how long the learner can look: ${exam.aloud.prepare} seconds`);
-  if (exam.partly) for (const [i, p] of exam.mock.parts.entries()) { // the line that leads into a part has its name, so no other part can be announced
+  if (hereOf(exam)) for (const [i, p] of exam.mock.parts.entries()) { // the line that leads into a part has its name, so no other part can be announced
     const opening = i ? `to-${p.phase}` : 'hello', said = exam.closing.find(l => l.id === opening)?.text ?? ''; if (p.opening.join() !== opening) bad(`mock.parts[${i}].opening`, `must be “${opening}”`);
     if (p.phase === 'talk' && !said.includes(inMinutes(talkOf(exam)))) bad(opening, `does not say how long the talk is: ${inMinutes(talkOf(exam))}`);
   }
-  if (exam.partly) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
+  if (hereOf(exam)) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 

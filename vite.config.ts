@@ -80,7 +80,7 @@ function closed(): Plugin {
 
 function site(listens: boolean, reads: boolean, writes: boolean): Plugin {
   /** What there is of LanguageCert General, in the description of the site and in the terms. */
-  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return html.replace(writes ? ' (only the speaking for now)' : '(only the speaking for now)', writes ? '' : reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
+  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return html.replace('(only the speaking for now)', writes ? '(all four skills)' : reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
   let ending = '';
   return {
     name: 'site',
