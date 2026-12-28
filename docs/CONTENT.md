@@ -46,6 +46,29 @@ For ISE II it stops at more than that (`scripts/check-paper.ts`):
 It cannot tell whether a line is natural or an answer is really B1. Read everything again after a change, and read the follow-ups after a
 “yes”, a “no” and “I don't know”: each must still make sense.
 
+## The listening with marked answers (LanguageCert General)
+
+Only the fake content of the tests has it so far: `test/fixture/heard.ts` is a complete example of two sets, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+
+- Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
+- `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
+- `questions` with choices: `{ type: 'choose', items: [{ id, n, ask, options, answer, why, not, proof, focus }] }`: three `options` without letters, `answer` is `a`, `b` or `c`, and `not` has a reason for each of the other two. `finish` has no `ask`, and its `proof` may be missing.
+- `questions` of `notes`: `{ type: 'gaps', groups: [{ heading, items: [{ id, n, sentence, answer, accept, decoys, why, proof }] }] }`, one group of seven. `sentence` is a label with `___`. `accept` begins with `answer`. Every number is there in figures and in words. `decoys` are other things of the same kind that the talk names.
+- A `proof` stands word for word in one turn. Those of the notes are in the order of the talk.
+
+| Part | In a set | Turns | Words heard | Numbers |
+| --- | --- | --- | --- | --- |
+| `finish` | 7, each with 1 question | 3 | 18 to 32 | 1 to 7 |
+| `dialogues` | 5, each with 2 | 5 to 9 | 120 to 175 | 8 to 17 |
+| `notes` | 1 with 7 gaps | 1 to 12, one speaker | 470 to 510 | 18 to 24 |
+| `debate` | 1 with 6 | 20 to 30 | 550 to 620 | 25 to 30 |
+
+`heard` is `{ minutes: 35, parts, sets, lines }`, with 5, 12, 8 and 9 minutes for the parts. A set is `{ id, finish: [7 ids], dialogues: [5 ids], notes: id, debate: id }`; every item is in exactly one set, and a set never has one subject twice. `lines` are what the narrator says: `titles` (4), `rules` (1 to 3 lines for each part; the third says “thirty seconds”, the fourth “one minute”), `numbers` (“Conversation One.” to “Seven.”), `ends` (4) and `beep`, which is a tone and not speech. The app adds all pauses itself (`PAUSES` in `src/app/lib/listen.ts`), so no recording has silence at its start or end.
+
+So that nobody can answer without listening, the check also looks at how long the choices are (the longest at most 1.6 times the shortest, or one word more), how often the right one is the longest or the shortest (at most 40% of a set), the letters (each 6 to 9 times in a set, never four in a row, 30% to 37% over all sets), words such as “always”, and whether wrong choices use words that are heard, at least one of them more than the right one.
+
+When the first real sets come, change the app's own words too: “Only speaking for now” in `src/app/lib/exams.ts` and `first` in `src/app/screens/brief.tsx`, and with them `e2e/aloud.mjs` and `e2e/exams.mjs`.
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.

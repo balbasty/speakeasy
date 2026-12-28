@@ -355,6 +355,13 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .desk:not(.both) { max-width: 42rem; margin: 0 auto; }
 }
 
+/* ---------- The listening with marked answers. What happens now stays in view at the top, in one line, or two in large letters. ---------- */
+.soundbar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: .6rem; margin: 0 0 1rem; padding: .2rem .3rem .2rem .8rem; background: var(--sunk); border: 1.5px solid var(--edge); border-radius: 6px; } .soundbar p { flex: 1; min-width: 0; margin: 0; line-height: 1.2; } .soundbar .count { white-space: nowrap; } .soundbar .icon { flex: none; } .soundbar [aria-disabled=true] { color: var(--soft); cursor: default; }
+.one-of legend { padding-bottom: .35rem; } .one-of label b { margin-right: .35rem; }
+.notepad h2 { margin: 0; } .notepad #few { margin: .1rem 0 .5rem; } .notepad div > p:not(#few) { display: grid; gap: .3rem; margin: 0; padding: .6rem 0; border-top: 1.5px solid var(--line); scroll-margin: 4.5rem; } .notepad input { width: 100%; min-width: 0; min-height: 2.9rem; padding: .3rem .7rem; scroll-margin: 6.5rem 0 1rem; }
+.transcript { border-left: 4px solid var(--line); padding-left: .9rem; } .transcript p { margin: .5rem 0; } .transcript mark { background: transparent; color: var(--main); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; } .transcript mark small { font-weight: 400; }
+@media (min-width: 34rem) { .notepad div > p:not(#few) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; column-gap: 1rem; } }
+
 /* The microphone opens by itself, and the app hears when a turn is over. */
 .task { margin: 0 auto .25rem; font-size: 1.15rem; }
 .ear { display: flex; gap: .5rem; align-items: center; justify-content: center; min-height: 3.2rem; margin: .5rem auto 0; max-width: 24rem; }

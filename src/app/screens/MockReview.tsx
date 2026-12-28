@@ -4,7 +4,7 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { NO_QUESTION, YOURS as ASKED, ledNotes } from '../lib/lead.ts';
 import { nextFor, spokenIn, type Mock } from '../lib/mock.ts';
-import { nameOf } from '../lib/phases.ts';
+import { hereOf, nameOf } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
@@ -49,7 +49,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, helpOf(exam, p.phase).checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
   return (
     <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
-      <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : `${exam.partly ? `You did all of the ${exam.partly.here}` : 'You did the whole exam'}. Take your time to look back.`} art={<Spot part="mock" />}>{YOURS}</Title>
+      <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : `${exam.partly ? `You did all of the ${hereOf(exam)}` : 'You did the whole exam'}. Take your time to look back.`} art={<Spot part="mock" />}>{YOURS}</Title>
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
         <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {nameOf(exam, p.phase)}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
           <small>{reached(i + 1) && <>{counted(i + 1)} {look(i + 1).done && <><Icon name="tick" size={18} /> Looked at</>}</>}</small></span>{reached(i + 1) && <Icon name="next" />}</button></li>)}</ul>

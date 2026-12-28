@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { canCheck, check, counts, courseOf, cueOf, cut, ended, exerciseOf, goOn, halt, isOver, isRunning, left, listen, moreTime, noSound, onward, partsHeard, placeOf, soon, soundsIn, startAgain, thingOf, tick, type Course, type Hearing } from '../src/app/lib/listen.ts';
+import { canCheck, check, counts, courseOf, cueOf, cut, ended, exerciseOf, goOn, halt, isOver, isRunning, left, listen, moreTime, noSound, onward, partsHeard, placeOf, soon, soundsIn, startAgain, thingOf, tick, tryAgain, type Course, type Hearing } from '../src/app/lib/listen.ts';
 import { elapsed } from '../src/app/lib/clock.ts';
 import { Player } from '../src/app/lib/player.ts';
 import { HEARD, linesOf } from '../src/app/lib/types.ts';
@@ -48,16 +48,16 @@ describe('an interruption', () => {
   });
   it('begins the recording again only when the device has lost it, and says so', () => { const x = new Run(exam).to('hear').act(cut), { go } = x.m; x.act((m, t) => goOn(m, true, t)); expect([x.m.go, x.m.restarts, x.m.plays['next-1-1-heard']]).toEqual([go + 1, 1, 1]); x.act((m, t) => ended(m, go, t)); expect(cueOf(x.m)!.is).toBe('hear'); x.act(cut).act((m, t) => goOn(m, true, t, false)); expect([x.m.cuts, x.m.restarts]).toEqual([2, 1]); });
   it('keeps what was left of a pause', () => { const x = new Run(exam); while (cueOf(x.m)!.is !== 'wait' || (cueOf(x.m) as { ms: number }).ms !== 10_000) x.step(); x.wait(4000).act(cut).wait(90_000); expect(left(x.m, x.t)).toBe(6000); x.act((m, t) => goOn(m, false, t)).wait(5750); expect(cueOf(x.m)!.is).toBe('wait'); x.wait(250); expect(cueOf(x.m)!.is).toBe('say'); });
-  it('counts once, and not when nothing runs', () => { const x = new Run(exam).act(cut).act(cut); expect(x.m.cuts).toBe(1); const y = new Run(task('finish')).all().act(cut); expect(y.m.cuts).toBe(0); const z = new Run(task('finish')).act(moreTime).act(cut); expect(z.m.cuts).toBe(0); expect(z.m.held).toBe(null); });
+  it('counts once, and not when nothing runs', () => { const x = new Run(exam).act(cut).act(cut); expect(x.m.cuts).toBe(1); const y = new Run(task('finish')).all().act(cut); expect(y.m.cuts).toBe(0); const z = new Run(task('finish')).step().act(moreTime).act(cut); expect(z.m.cuts).toBe(0); expect(z.m.held).toBe(null); });
 });
 
 describe('an exercise', () => {
   it('has time to read, both times with their pause, and waits for the answers', () => {
-    expect(new Run(task('finish')).all().log).toEqual(['10', 'next-1-1-heard', '5', 'next-1-1-heard', '?']); expect(new Run(task('dialogues')).all().log).toEqual(['pair-1-1-context', '15', 'pair-1-1-heard', '10', 'pair-1-1-heard', '?']);
-    expect(new Run(task('notes')).all().log).toEqual(['30', 'beep', 'pad-1-heard', '10', 'pad-1-heard', '?']); expect(new Run(task('debate')).all().log).toEqual(['60', 'beep', 'views-1-heard', '5', 'beep', 'views-1-heard', '?']);
+    expect(new Run(task('finish')).all().log).toEqual(['part-1', '10', 'next-1-1-heard', '5', 'next-1-1-heard', '?']); expect(new Run(task('dialogues')).all().log).toEqual(['part-2', 'pair-1-1-context', '15', 'pair-1-1-heard', '10', 'pair-1-1-heard', '?']);
+    expect(new Run(task('notes')).all().log).toEqual(['part-3', '30', 'beep', 'pad-1-heard', '10', 'pad-1-heard', '?']); expect(new Run(task('debate')).all().log).toEqual(['part-4', '60', 'beep', 'views-1-heard', '5', 'beep', 'views-1-heard', '?']);
   });
-  it('can be stopped, also in a pause', () => { const x = new Run(task('finish')).wait(3000).act(halt); expect(x.m.held).toBe('pause'); x.wait(60_000).act((m, t) => goOn(m, false, t)).wait(6750); expect(cueOf(x.m)!.is).toBe('wait'); x.wait(250); expect(cueOf(x.m)!.is).toBe('hear'); expect(x.m.cuts).toBe(0); });
-  it('gives more time to read, until the learner is ready', () => { const x = new Run(task('notes')).wait(2000).act(moreTime).wait(300_000); expect([left(x.m, x.t), x.m.free, cueOf(x.m)!.is]).toEqual([null, true, 'wait']); x.act(soon); expect(cueOf(x.m)!.is).toBe('say'); x.to('wait').act(moreTime); expect(x.m.free).toBe(false); });
+  it('can be stopped, also in a pause', () => { const x = new Run(task('finish')).step().wait(3000).act(halt); expect(x.m.held).toBe('pause'); x.wait(60_000).act((m, t) => goOn(m, false, t)).wait(6750); expect(cueOf(x.m)!.is).toBe('wait'); x.wait(250); expect(cueOf(x.m)!.is).toBe('hear'); expect(x.m.cuts).toBe(0); });
+  it('gives more time to read, until the learner is ready', () => { const x = new Run(task('notes')).step().wait(2000).act(moreTime).wait(300_000); expect([left(x.m, x.t), x.m.free, cueOf(x.m)!.is]).toEqual([null, true, 'wait']); x.act(soon); expect(cueOf(x.m)!.is).toBe('say'); x.to('wait').act(moreTime); expect(x.m.free).toBe(false); });
   it('can be checked after the first time, and not before', () => {
     const x = new Run(task('debate')); while (cueOf(x.m)!.is !== 'hear') { x.act(check); expect(canCheck(x.m)).toBe(false); x.step(); } expect(canCheck(x.m)).toBe(false); x.step(); expect(canCheck(x.m)).toBe(true); x.step(); expect(canCheck(x.m)).toBe(true); x.act(check); expect(cueOf(x.m)!.is).toBe('answer'); expect(counts(x.m, 'views-1')).toBe(true); expect(x.m.plays['views-1-heard']).toBe(1);
     const used = elapsed(x.m.used, x.t); x.wait(50_000); expect(elapsed(x.m.used, x.t)).toBe(used); x.act(check).act(startAgain); expect(cueOf(x.m)!.is).toBe('answer'); x.act(onward); expect(isOver(x.m)).toBe(true);
@@ -65,8 +65,8 @@ describe('an exercise', () => {
   it('goes on to the next one only after the marks', () => { const x = new Run(task('finish', 2)).all().act(onward); expect(thingOf(x.m)!.item.id).toBe('next-1-1'); x.act(check).act(onward); expect([thingOf(x.m)!.item.id, placeOf(x.m)!.n, cueOf(x.m)!.is]).toEqual(['next-1-2', 2, 'wait']); x.wait(10_000); expect(cueOf(x.m)!.is).toBe('hear'); });
   it('is not counted when it was started again', () => { const x = new Run(task('finish', 2)).act(startAgain); expect(x.m.again).toEqual([]); x.to('hear').act(startAgain); expect(cueOf(x.m)).toMatchObject({ is: 'wait', why: 'read' }); x.all().act(check); expect(counts(x.m, 'next-1-1')).toBe(false); x.act(onward).all().act(check); expect([counts(x.m, 'next-1-1'), counts(x.m, 'next-1-2')]).toEqual([false, true]); });
   it('goes on without a sound that is not there, and does not count it', () => {
-    const x = new Run(task('finish')).to('hear'), { go } = x.m; x.act((m, t) => noSound(m, go - 1, t)); expect(x.m.silent).toEqual([]); x.act((m, t) => noSound(m, go, t)); expect(cueOf(x.m)!.is).toBe('answer'); expect([x.m.silent, x.m.plays]).toEqual([['next-1-1'], {}]); x.act(check); expect(counts(x.m, 'next-1-1')).toBe(false);
-    const y = new Run(task('dialogues')); y.act((m, t) => noSound(m, m.go, t)); expect(cueOf(y.m)).toMatchObject({ is: 'wait', why: 'read' }); expect(y.m.silent).toEqual([]);
+    const x = new Run(task('finish')).to('hear'), { go } = x.m; x.act((m, t) => noSound(m, go - 1, t)); expect(x.m.silent).toEqual([]); x.act((m, t) => noSound(m, go, t)); expect(cueOf(x.m)!.is).toBe('answer'); expect([x.m.silent, x.m.plays]).toEqual([['next-1-1'], {}]); x.act(check); expect(counts(x.m, 'next-1-1')).toBe(false); const z = new Run(task('finish')).to('hear').act((m, t) => noSound(m, m.go, t)).act(tryAgain).all().act(check); expect([z.m.silent, z.m.plays['next-1-1-heard'], counts(z.m, 'next-1-1')]).toEqual([[], 2, true]);
+    const y = new Run(task('dialogues')); y.step().act((m, t) => noSound(m, m.go, t)); expect(cueOf(y.m)).toMatchObject({ is: 'wait', why: 'read' }); expect(y.m.silent).toEqual([]);
   });
 });
 

@@ -53,12 +53,12 @@ export function courseOf(exam: Exam, set: string): Course {
   });
   return { solo: false, things, cues: clean(cues) };
 }
-/** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. */
+/** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. It begins with the title of the part: a phone lets a page make sounds only after one that a tap has started. */
 export function exerciseOf(exam: Exam, part: HeardPhase, items: readonly Listen[]): Course {
   const p = PAUSES[part], { lines } = exam.heard!, things = items.map(item => ({ phase: part, item }));
   return { solo: true, things, cues: things.flatMap((t, of) => {
     const [first, second] = hear(t, part, of, lines.beep.id, undefined);
-    return clean([...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
+    return clean([...(of ? [] : [say(part, of, lines.titles[HEARD.indexOf(part)]!.id)]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
   }) };
 }
 /** Every sound that a course needs, to be there before it begins. */
@@ -115,7 +115,7 @@ export function goOn(m: Hearing, lost: boolean, now: number, heard = true): Hear
 export const moreTime = (m: Hearing, now: number): Hearing => { const c = cueOf(m); return m.course.solo && !m.held && c?.is === 'wait' && c.why === 'read' ? { ...m, free: true, wait: rest(m.wait, now) } : m; };
 /** The pause ends now: the recording begins, or comes for the second time. */
 export const soon = (m: Hearing, now: number): Hearing => (m.course.solo && !m.held && cueOf(m)?.is === 'wait' ? enter(m, m.at + 1, now) : m);
-const isChecked = (m: Hearing) => { const t = thingOf(m); return !!t && m.checked.includes(t.item.id); };
+export const isChecked = (m: Hearing) => { const t = thingOf(m); return !!t && m.checked.includes(t.item.id); };
 /** Whether the answers can be marked: the recording was heard once, or there is none. */
 export const canCheck = (m: Hearing): boolean => { const c = cueOf(m), t = thingOf(m); return m.course.solo && !!c && !!t && !isChecked(m) && (c.is === 'answer' || (c.is === 'wait' && c.why === 'between') || (c.is === 'hear' && c.time === 2) || (c.is === 'say' && m.course.cues.slice(0, m.at).some(x => x.of === c.of && x.is === 'hear'))); };
 /** The answers are marked, and the time stands still until the next one. */
@@ -124,11 +124,15 @@ export function check(m: Hearing, now: number): Hearing {
   const of = cueOf(m)!.of, x = enter(m, m.course.cues.findIndex(c => c.of === of && c.is === 'answer'), now);
   return { ...x, used: rest(x.used, now), checked: has(m.checked, m.course.things[of]!.item.id) };
 }
+/** Where one recording of an exercise begins. The title of the part, at the very start, does not come again. */
+const beginning = (m: Hearing, of: number) => m.course.cues.findIndex((x, i) => i > 0 && x.of === of);
 /** The same thing from its beginning. It is then heard more than twice, so it no longer counts. */
 export function startAgain(m: Hearing, now: number): Hearing {
   const c = cueOf(m), t = thingOf(m); if (!m.course.solo || !c || !t || isChecked(m) || !m.plays[t.item.recording.id]) return m;
-  return enter({ ...m, again: has(m.again, t.item.id) }, m.course.cues.findIndex(x => x.of === c.of), now);
+  return enter({ ...m, again: has(m.again, t.item.id) }, beginning(m, c.of), now);
 }
+/** The recording did not come. Perhaps it does now. */
+export function tryAgain(m: Hearing, now: number): Hearing { const c = cueOf(m), t = thingOf(m); return c && t && !isChecked(m) && m.silent.includes(t.item.id) ? enter({ ...m, silent: m.silent.filter(x => x !== t.item.id) }, beginning(m, c.of), now) : m; }
 /** After the marks: the next thing, or the end. */
 export const onward = (m: Hearing, now: number): Hearing => (isChecked(m) ? enter(m, m.at + 1, now) : m);
 

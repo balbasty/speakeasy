@@ -4,7 +4,7 @@ import { practiceOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
-import { inLetters, inList, mockName, mockTime, nameOf, shortOf, wholeOf } from '../lib/phases.ts';
+import { hereOf, inLetters, inList, mockName, mockTime, nameOf, shortOf, wholeOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { Offer, SwitchedBack } from '../examiner/Offer.tsx';
@@ -55,7 +55,7 @@ export function MockExam({ exam }: { exam: Exam }) {
   const { mock } = exam, led = isLed(exam), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || exam.conversation ? 'that you asked something' : null; // null: every part goes on by itself
   return (
     <Frame page="practise">
-      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{exam.partly && ` This is only the ${exam.partly.here}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
+      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{exam.partly && ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
       <section class="card"><h2>What will happen</h2>
         {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
           : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}

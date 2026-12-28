@@ -6,7 +6,7 @@ import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
 import { mockName, nameOf } from './lib/phases.ts';
 import { Part, usePart } from './lib/part.ts';
-import { PHASES, phasesOf, type Exam, type ExamId, type PaperPhase, type Phase } from './lib/types.ts';
+import { PHASES, phasesOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
@@ -37,6 +37,9 @@ function OnPaper({ exam, phase }: { exam: Exam; phase?: PaperPhase }) {
   const P = usePart(paper);
   return !P ? <Frame page="practise"><Coming part={paper} /></Frame> : phase ? <P.PaperPractice exam={exam} phase={phase} /> : <P.PaperMock exam={exam} />;
 }
+/** The listening with marked answers, in the same way. */
+const heard = new Part(() => import('./screens/Listen.tsx'));
+function OnHeard({ exam, phase }: { exam: Exam; phase: HeardPhase }) { const L = usePart(heard); return L ? <L.ListenPractice exam={exam} phase={phase} /> : <Frame page="practise"><Coming part={heard} /></Frame>; }
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -44,7 +47,7 @@ const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChil
 const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
   personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />, ask: of => <ScriptPractice {...of} phase="ask" />, recordings: of => <ScriptPractice {...of} phase="recordings" />, discuss: of => <ScriptPractice {...of} phase="discuss" />, aloud: of => <ScriptPractice {...of} phase="aloud" />,
-  finish: () => null, dialogues: () => null, notes: () => null, debate: () => null,
+  finish: of => <OnHeard {...of} phase="finish" />, dialogues: of => <OnHeard {...of} phase="dialogues" />, notes: of => <OnHeard {...of} phase="notes" />, debate: of => <OnHeard {...of} phase="debate" />,
   reading: of => <OnPaper {...of} phase="reading" />, texts: of => <OnPaper {...of} phase="texts" />, sources: of => <OnPaper {...of} phase="sources" />, writing: of => <OnPaper {...of} phase="writing" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */

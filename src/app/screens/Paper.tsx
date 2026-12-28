@@ -55,9 +55,9 @@ function Desk({ exam, sheets, solo, way, onDone }: { exam: Exam; sheets: readonl
   const turn = (to: 'texts' | 'sheet') => { hold(); setSide(to); };
   const open = (i: number) => { if (i === at) return; hold(); book(); setAt(i); setSide(sheets[i]!.texts.length ? 'texts' : 'sheet'); };
   const answer = (id: string, value: string) => setWork(w => ({ ...w, answers: { ...w.answers, [id]: value } }));
-  const missing = sheets.flatMap(s => (s.paper ? (n => (n < 15 ? [`${nameOf(exam, s.phase)}: ${plural(15 - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers)) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
+  const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameOf(exam, s.phase)}: ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
   const hand = () => (missing.length || !solo ? setAsks('hand') : finish(false)), stay = () => { setAsks(null); way.stay(); };
-  const both = texts.length > 0, final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
+  const asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0, final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
   return (
     <Session title={solo ? nameOf(exam, phase) : 'Reading and writing'} onLeave={() => setAsks('leave')} scrollKey="desk"
       aside={<p class={`timer ${left <= 300_000 ? 'low' : ''}`} role="timer" aria-label={left > 0 ? `Time left: ${inWords(Math.ceil(left / 60_000) * 60)}` : 'The time is up'}><span>{minutes(Math.abs(left))}</span> {left > 0 ? 'left' : 'over'}</p>}
@@ -65,7 +65,7 @@ function Desk({ exam, sheets, solo, way, onDone }: { exam: Exam; sheets: readonl
       <div ref={root} class={`desk ${both ? 'both' : ''}`}>
         {!solo && <nav class="seg parts-nav" aria-label="Parts">{sheets.map((s, i) => <button key={s.phase} type="button" aria-pressed={i === at} aria-label={`Part ${i + 1}: ${nameOf(exam, s.phase)}${isDone(s, work) ? ', begun' : ''}`} onClick={() => open(i)}>{i + 1}{isDone(s, work) && <Icon name="tick" size={18} />}</button>)}</nav>}
         <Title key={at} sub={solo ? (left > 0 ? null : `The ${asMinutes(sheet.minutes)} minutes are over. Go on if you like: in the exam, this time is only advice.`) : `Part ${at + 1} of ${sheets.length}. Advice: ${asMinutes(sheet.minutes)} minutes. Used here: ${Math.floor((used({ ...work, used: spent.current })(sheet) + Math.max(0, now - last.current)) / 60_000)}.`}>{nameOf(exam, phase)}</Title>
-        {both && <div class="seg sides" role="group" aria-label="What to show"><button type="button" aria-pressed={side === 'texts'} onClick={() => turn('texts')}>{texts.length > 1 ? 'Texts' : 'Text'}</button><button type="button" aria-pressed={side === 'sheet'} onClick={() => turn('sheet')}>{paper ? 'Questions' : 'Write'}{paper && <small> {answered(paper, work.answers)} of 15</small>}</button></div>}
+        {both && <div class="seg sides" role="group" aria-label="What to show"><button type="button" aria-pressed={side === 'texts'} onClick={() => turn('texts')}>{texts.length > 1 ? 'Texts' : 'Text'}</button><button type="button" aria-pressed={side === 'sheet'} onClick={() => turn('sheet')}>{paper ? 'Questions' : 'Write'}{paper && <small> {answered(paper, work.answers)} of {asked}</small>}</button></div>}
         <div class="panes" key={`p${at}`}>
           {both && <div class={`pane ${side === 'texts' ? '' : 'off'}`} role="region" aria-label={texts.length > 1 ? 'Texts' : 'Text'} tabIndex={0}>{task && <div class="narrow"><Prompt task={task} /></div>}<Texts of={texts} numbered={phase === 'reading'} /></div>}
           <div class={`pane ${side === 'sheet' || !both ? '' : 'off'}`} role="region" aria-label={paper ? 'Questions' : 'Write'} tabIndex={both ? 0 : undefined}>

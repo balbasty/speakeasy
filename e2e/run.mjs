@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { CHECK_CSP, headersFor } from '../scripts/headers.ts';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
+import { listenAt } from './listen.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { aloudAt } from './aloud.mjs';
@@ -303,6 +304,7 @@ for (const [size, width, height] of SIZES) {
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone });
   await skillsAt({ step, open, fits, size, viewport, phone });
+  await listenAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked, W });
   await mixAt({ step, open, fits, size, viewport, phone, W });

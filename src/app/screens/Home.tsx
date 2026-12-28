@@ -1,7 +1,7 @@
 import { isDue } from '../general/schedule.ts';
 import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
-import { doneIn, nextStep, onPaper, spoken } from '../lib/next.ts';
+import { doneIn, nextStep, onPaper, spoken, withSound } from '../lib/next.ts';
 import { Part, usePart } from '../lib/part.ts';
 import { inLetters, lengthOf, mockName, nameOf, shortOf, timeOf } from '../lib/phases.ts';
 import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
@@ -28,7 +28,7 @@ const Sitting = ({ exam, parts, mock }: { exam: Exam; parts: readonly { phase: P
   <p class="row"><a class="btn" href={`#/practise/${mock}`}>{mockName(exam, mock === 'paper')}</a></p></>;
 
 export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
-  const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, paper = onPaper(done).length, due = usePart(review, waiting(s))?.count(s) ?? 0, general = s.general.length;
+  const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, paper = onPaper(done).length, heard = withSound(done).length, due = usePart(review, waiting(s))?.count(s) ?? 0, general = s.general.length;
   return (
     <>
       <Title sub={of ? <Now id={of.id} /> : 'Practise for your English exam, and for every day.'}>Speakeasy</Title>
@@ -39,7 +39,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
         {exam.paper ? <><h3>Speaking and listening</h3><Sitting exam={exam} parts={exam.mock.parts} mock="mock" /><h3>Reading and writing</h3><Sitting exam={exam} parts={exam.paper.parts} mock="paper" /></> : <Sitting exam={exam} parts={exam.mock.parts} mock="mock" />}
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>}
       <section class="card"><h2>General practice</h2><p>Sounds and words, short sentences and useful phrases. Good for any exam.</p><p class="row"><a class="btn" href="#/practise/sounds">Sounds and words</a><a class="btn" href="#/practise/sentences">Short sentences</a><a class="btn" href="#/practise/phrases">Useful phrases</a><a class="btn" href="#/practise/quiet">Without speaking</a>{due > 0 && <a class="btn" href="#/practise/review">Review: {due}</a>}</p></section>
-      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. {n > paper && <>You have spoken for <b>{inWords(spoken(done))}</b>.</>}{paper > 0 && ` ${paper} of reading or writing.`}</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}{id && <ExamDate exam={id} />}</section>
+      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. {n > paper + heard && <>You have spoken for <b>{inWords(spoken(done))}</b>.</>}{heard > 0 && ` ${heard} of listening.`}{paper > 0 && ` ${paper} of reading or writing.`}</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}{id && <ExamDate exam={id} />}</section>
       {id && <Settlement of={id} />}
       {n > 0 && <InstallCard />}
     </>

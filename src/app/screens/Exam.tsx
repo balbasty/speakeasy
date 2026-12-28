@@ -1,5 +1,5 @@
 import { levelOf, offered } from '../lib/exams.ts';
-import { inLetters as count, lengthOf, nameOf, timeOf } from '../lib/phases.ts';
+import { hereOf, inLetters as count, lengthOf, nameOf, timeOf } from '../lib/phases.ts';
 import { numberOf, type Exam, type Phase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { ABOUT } from './abouts.tsx';
@@ -20,7 +20,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
       <Title sub={<>{provider} {name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
-      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {exam.partly ? `${lengthOf(exam)} The ${exam.partly.here} has ${count(parts.length)} parts.` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
+      <section class="card"><h2>{exam.partly ? `The format of the ${hereOf(exam)}` : 'The format'}</h2><p>{brief.how} {exam.partly ? `${lengthOf(exam)} The ${hereOf(exam)} has ${count(parts.length)} parts.` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
         {exam.paper && <h3>Speaking and listening</h3>}
         <Lengths exam={exam} parts={parts} />
         {parts.map((p, i) => <Part key={p.phase} number={numberOf(exam, i)} phase={p.phase} />)}
