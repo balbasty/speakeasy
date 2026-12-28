@@ -79,6 +79,8 @@ function closed(): Plugin {
 }
 
 function site(listens: boolean): Plugin {
+  /** What there is of LanguageCert General, in the description of the site and in the terms. */
+  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return listens ? html.replace('(only the speaking for now)', '(only the speaking and the listening for now)') : html; };
   let ending = '';
   return {
     name: 'site',
@@ -91,13 +93,13 @@ function site(listens: boolean): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : (listens ? html.replace('(only the speaking for now)', '(only the speaking and the listening for now)') : html).replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : hereNow(html).replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
       const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withListening(withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS), listens));
-      const terms = `${options.dir}/terms.html`; writeFileSync(terms, withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS));
+      const terms = `${options.dir}/terms.html`; writeFileSync(terms, hereNow(withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS)));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));

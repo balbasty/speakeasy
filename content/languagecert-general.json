@@ -2252,11 +2252,13 @@
       },
       {
         "phase": "notes",
-        "minutes": 8
+        "minutes": 8,
+        "here": 6
       },
       {
         "phase": "debate",
-        "minutes": 9
+        "minutes": 9,
+        "here": 8
       }
     ],
     "sets": [

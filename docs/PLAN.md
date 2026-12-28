@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, the speaking part of its General SELT (A2 to C1), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
+six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, the speaking and the listening of its General SELT (A2 to C1), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -156,13 +156,13 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 - The examiner only says the subject of the short talk. The exercise writes it down during the notes, because the learner cannot ask the app about it. The mock exam does not.
 - Not found on ielts.org, so not claimed: the marking criteria and how they make a pass, the rules for taking the exam again, and what happens when the partner does not come. The old page with questions and answers now leads to the general one.
 
-## The exam: LanguageCert General SELT, the speaking
+## The exam: LanguageCert General SELT, the speaking and the listening
 
 Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for A2 to C1, in four skills and 142 minutes. **The app has the 12 minutes of speaking only**, and says so first in the list of exams, on the page about the exam, in Settings and in the name of the mock exam (`partly` in the content, `notes` in `exams.ts`).
-- **The listening is built, but no learner sees it yet:** it waits for its recordings ([CONTENT.md](CONTENT.md) says what to do then). Four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
+- One test for A2 to C1, in four skills and 142 minutes. **The app has the 12 minutes of speaking and the 35 minutes of listening**, and says first that reading and writing are missing: in the list of exams, on the page about the exam, in Settings and in the name of the mock exam (`partly` in the content, `notes` in `exams.ts`).
+- **The listening:** four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
   `src/app/lib/listen.ts` holds the timeline as plain functions. In the mock exam the recording is the clock: no pause, no third time, and all parts stay open until the end. It starts only when every sound is there. One practice is saved for each part that was heard to its end, with numbers only, never what was chosen or typed.
   Which sets were begun is noted in `sessionStorage` until the tab is closed, so that a reload brings another set. There is no microphone in any of it.
 - Four parts, equally important: 1 name, spelling, country, then up to five questions on different subjects; 2 two role plays, the examiner starts one and the learner the other, and a third if there is time; 3 twenty seconds to look at a text, read it aloud, then questions, in the practice tests first what it is about; 4 a subject that is said twice, thirty seconds for notes, one to two minutes to talk, then questions.

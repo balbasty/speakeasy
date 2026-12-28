@@ -4,12 +4,12 @@ import { offered } from '../lib/exams.ts';
 import { courseOf, cueOf, inSet, isOver, left, partsHeard, pickSet, placeOf, soundsIn, timeIn, type Course, type Hearing } from '../lib/listen.ts';
 import { uses } from '../lib/next.ts';
 import { heardScore, practiceHeard, type Answers } from '../lib/paper.ts';
-import { inLetters, mockName, nameOf, shortOf, timeOf } from '../lib/phases.ts';
+import { inLetters, mockName, nameOf, shortOf, takesOf } from '../lib/phases.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { useGuard, useUnload } from '../lib/router.ts';
 import { addPractice } from '../lib/state.ts';
 import { PREFIX, store } from '../lib/store.ts';
-import { HEARD, type Exam, type HeardPhase, type Listen } from '../lib/types.ts';
+import { heardHere, HEARD, type Exam, type HeardPhase, type Listen } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Title, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -86,7 +86,7 @@ function Notes({ m, before, known }: { m: Hearing; before: number; known: boolea
 
 interface Plan { set: string; course: Course; /** How many of its recordings were heard before. */ before: number; /** It was begun in this tab already. */ known: boolean }
 export function ListenMock({ exam }: { exam: Exam }) {
-  const name = mockName(exam, 'heard'), { minutes: all, parts } = exam.heard!, { player, on, sound } = useListener(exam), often = (id: string) => uses(store.state, exam, id);
+  const name = mockName(exam, 'heard'), { minutes: real, parts } = exam.heard!, all = heardHere(exam), { player, on, sound } = useListener(exam), often = (id: string) => uses(store.state, exam, id);
   const [plan, setPlan] = useState<Plan | null>(null), [stage, setStage] = useState<Heard | 'before' | 'check' | 'exam'>('before'), [saved, setSaved] = useState<HeardPhase[]>([]), [look, setLook] = useState<number | null>(null);
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'exam' || (!!back && Object.values(back.answers).some(x => x.trim())), way = useGuard(risk, 'practise');
   useUnload(risk);
@@ -120,8 +120,8 @@ export function ListenMock({ exam }: { exam: Exam }) {
   }
   return (
     <Frame page="practise">
-      <Title sub={`All of the listening in one go. It takes about ${all} minutes.`} art={<Spot part="mock" />}>{name}</Title>
-      <section class="card"><h2>What will happen</h2><ol class="how">{parts.map(({ phase: p }) => <li key={p}><b>{nameOf(exam, p)}, {timeOf(exam, p)} minutes.</b> {shortOf(exam, p)}</li>)}</ol>
+      <Title sub={`All of the listening in one go. It takes about ${all} minutes.${all === real ? '' : ` The real one takes about ${real}.`}`} art={<Spot part="mock" />}>{name}</Title>
+      <section class="card"><h2>What will happen</h2><ol class="how">{parts.map(({ phase: p }) => <li key={p}><b>{nameOf(exam, p)}, {takesOf(exam, p)} minutes.</b> {shortOf(exam, p)}</li>)}</ol>
         <p>You hear everything two times. The recording leads: it tells you when to read, and it does not wait. So you cannot stop it, take more time, or hear anything a third time.</p>
         <p>All four parts stay open until the end, so you can go back and change an answer. On the computer, the real test may close a part when its sound ends. We could not find out.</p></section>
       <section class="card"><h2>Afterwards</h2><p>The app shows what was right, and why, with the words of every recording. {offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</p></section>
@@ -147,7 +147,7 @@ function Check({ exam, plan, player, sound, onBack, onStart }: { exam: Exam; pla
         <section class="card"><h2>2. Your sound</h2><p>Play a sentence, and set the volume with the buttons on your phone. The exam is as loud as this.</p>
           <p class="row"><button type="button" class="btn" disabled={lost === null} onClick={() => { setPlayed(true); void player.play(exam.heard!.lines.rules[0]![0]!.id); }}><Icon name="play" size={20} /> Play a sentence</button></p>
           {played && sound === 'idle' && <p class="soft">Too quiet? Turn up the sound of your device, or use headphones.</p>}{sound === 'blocked' && <p role="alert">Your browser did not start the sound. Tap again.</p>}</section>
-        <section class="card"><h2>3. Ready?</h2><ul class="bullets">{plan.known && <li><b>{KNOWN}</b></li>}{plan.before > 0 && <li>You have heard {plan.before} of these {plan.course.things.length} recordings before in this app.</li>}<li>You have about {exam.heard!.minutes} minutes, and calls are switched off.</li><li>Keep this page open. If you close it, the exam is gone, and nothing is counted.</li></ul></section>
+        <section class="card"><h2>3. Ready?</h2><ul class="bullets">{plan.known && <li><b>{KNOWN}</b></li>}{plan.before > 0 && <li>You have heard {plan.before} of these {plan.course.things.length} recordings before in this app.</li>}<li>You have about {heardHere(exam)} minutes, and calls are switched off.</li><li>Keep this page open. If you close it, the exam is gone, and nothing is counted.</li></ul></section>
       </div>
     </Session>
   );

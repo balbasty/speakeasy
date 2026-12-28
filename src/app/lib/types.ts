@@ -83,12 +83,12 @@ export type Questions =
   | { type: 'gaps'; groups: { heading?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only
   | { type: 'choose'; items: Choosing[] }; // one of a few choices
 /** `ask` is missing where the choices are what somebody says next. `answer`: “a” is the first of the `options`. `not`: why each of the others is wrong, by its letter. `proof`: words of the recording. It can be missing only where the choices are what somebody says next. `focus`: what the question asks for, such as “reason”, for the checks only. */
-export interface Choosing { id: string; n: number; ask?: string; options: string[]; answer: string; why: string; not: Record<string, string>; proof?: string; focus?: string }
+export interface Choosing { id: string; n: number; ask?: string; options: string[]; answer: string; why: string; not: Record<string, string | undefined>; proof?: string; focus?: string }
 /** Something to hear twice, with its questions. `context`: what the narrator says before it. `level`: how hard it is, for the checks only. */
 export interface Listen { id: string; title: string; subject: string; level?: 'B1' | 'B2' | 'C1'; context?: Line; recording: Recording; questions: Extract<Questions, { type: 'choose' | 'gaps' }> }
 /** The listening sitting. `sets`: the ids that make one exam. `lines`: what the narrator says: for each part a title, its instructions and its last words, and “Conversation One” and so on. `beep`: a tone. */
 export interface HeardPlan {
-  minutes: number; parts: { phase: HeardPhase; minutes: number; name?: string }[]; sets: { id: string; finish: string[]; dialogues: string[]; notes: string; debate: string }[];
+  minutes: number; parts: { phase: HeardPhase; minutes: number; here?: number; name?: string }[]; sets: { id: string; finish: string[]; dialogues: string[]; notes: string; debate: string }[];
   lines: { titles: Line[]; rules: Line[][]; numbers: Line[]; ends: Line[]; beep: Line };
 }
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
@@ -154,6 +154,10 @@ export const pointsOf = (e: Exam | null): number => e?.topic?.openers?.length ??
 /** The parts of an exam, in its own order: those with the examiner, then those with recordings, then those on paper. */
 export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
 export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
+/** How long a part takes in this app, where our recordings are shorter or longer than those of the exam (`here`). */
+export const hereFor = (e: Exam, phase: Phase): number => e.heard?.parts.find(p => p.phase === phase)?.here ?? minutesOf(e, phase);
+/** All of the listening in this app. */
+export const heardHere = (e: Exam): number => (e.heard?.parts.some(p => p.here) ? e.heard.parts.reduce((n, p) => n + (p.here ?? p.minutes), 0) : e.heard?.minutes ?? 0);
 export const minutesOf = (e: Exam, phase: Phase): number => partsOf(e).find(p => p.phase === phase)?.minutes ?? 0;
 /** All of it together. */
 export const totalOf = (e: Exam): number => e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0);

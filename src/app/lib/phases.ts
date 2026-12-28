@@ -1,5 +1,5 @@
 import { talkOf } from './script.ts';
-import { isLed, asMinutes, isSpoken, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
+import { isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -32,6 +32,8 @@ export const wholeOf = (e: Exam): string => (e.partly ? `All of the ${hereOf(e)}
 /** An exam with reading and writing, or with marked listening, has two mock exams: they are two sittings in the real one too. */
 export const mockName = (exam: Exam, paper: boolean | 'heard' = false) => (exam.partly ? `Mock exam: ${paper === 'heard' ? 'listening' : hereOf(exam)}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
 /** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time, and recordings take the time that they take. */
+/** The same for a practice in this app. */
+export const takesOf = (e: Exam, phase: Phase): string => (isSpoken(phase) ? timeOf(e, phase) : `about ${asMinutes(hereFor(e, phase))}`);
 export const timeOf = (e: Exam, phase: Phase): string => `${isSpoken(phase) ? 'up to' : 'about'} ${asMinutes(minutesOf(e, phase))}`;
 /** How long an exam takes, in a sentence. */
 export const lengthOf = (e: Exam): string => (e.partly ? `The ${hereOf(e)} takes ${e.mock.minutes} minutes${e.heard ? `, and the listening about ${e.heard.minutes}` : ''}. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);

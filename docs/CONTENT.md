@@ -18,7 +18,7 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - IELTS Life Skills B1 is taken by two, and the app plays the other candidate, `partner`. A line that is not the examiner's says whose it is: `"by": "partner"` or `"by": "recording"`. The checks ask for it wherever the partner speaks. The general lines (`other`) fit any answer, so they never begin with praise, and what the partner asks after a talk is not what the subject of the talk already asks for.
   In `personal` (`together`), `ask` and `discuss` the learner taps what the turn was about and hears that `reply`, or one of `other`. A reply covers its whole subject, so that it fits any question about it, and where the two talk to each other it ends with a question back.
   In `recordings` the questions about the details are heard before the second time. Alone, the learner answers all six. In the full exam it is three, and the partner's lines answer the rest. The `theme` of the recordings is also that of the plan and of the discussion.
-- LanguageCert General has only its speaking here, and `partly` says so. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
+- LanguageCert General has only its speaking and its listening here, and `partly` says so. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
   After that each text has three questions, and each talk has three too. They ask for an opinion, for other people, or for “what if”, and never for something that the text, its `main` or a good talk has already said. The next line never judges the last answer. In a text, only a year may be in figures. No subject or situation is one of LanguageCert's own.
   `apart` lists what is about the same thing in different parts, with the ids of texts, situations, subjects of talks, questions, or whole areas of questions. Only one of each group comes in a mock exam. Look for such pairs whenever something is added.
 - ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
@@ -48,7 +48,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-The app can do all of it, and waits for its real sets and their recordings. Only the fake content of the tests has it so far: `test/fixture/heard.ts` is a complete example of two sets, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -63,11 +63,9 @@ The app can do all of it, and waits for its real sets and their recordings. Only
 | `notes` | 1 with 7 gaps | 1 to 12, one speaker | 470 to 510 | 18 to 24 |
 | `debate` | 1 with 6 | 20 to 30 | 550 to 620 | 25 to 30 |
 
-`heard` is `{ minutes: 35, parts, sets, lines }`, with 5, 12, 8 and 9 minutes for the parts. A set is `{ id, finish: [7 ids], dialogues: [5 ids], notes: id, debate: id }`; every item is in exactly one set, and a set never has one subject twice. `lines` are what the narrator says: `titles` (4), `rules` (1 to 3 lines for each part; the third says “thirty seconds”, the fourth “one minute”), `numbers` (“Conversation One.” to “Seven.”), `ends` (4) and `beep`, which is a tone and not speech. The app adds all pauses itself (`PAUSES` in `src/app/lib/listen.ts`), so no recording has silence at its start or end.
+`heard` is `{ minutes: 35, parts, sets, lines }`, with 5, 12, 8 and 9 minutes for the parts, as in the exam. `here` is how long our own recordings of a part take, with their pauses, where that is not the same: the practice pages say this time. A set is `{ id, finish: [7 ids], dialogues: [5 ids], notes: id, debate: id }`; every item is in exactly one set, and a set never has one subject twice. `lines` are what the narrator says: `titles` (4), `rules` (1 to 3 lines for each part; the third says “thirty seconds”, the fourth “one minute”), `numbers` (“Conversation One.” to “Seven.”), `ends` (4) and `beep`, which is a tone and not speech. The app adds all pauses itself (`PAUSES` in `src/app/lib/listen.ts`), so no recording has silence at its start or end.
 
 So that nobody can answer without listening, the check also looks at how long the choices are (the longest at most 1.6 times the shortest, or one word more), how often the right one is the longest or the shortest (at most 40% of a set), the letters (each 6 to 9 times in a set, never four in a row, 30% to 37% over all sets), words such as “always”, and whether wrong choices use words that are heard, at least one of them more than the right one.
-
-When the first real sets come, change the app's own words too: “Only speaking for now” in `src/app/lib/exams.ts` and `first` in `src/app/screens/brief.tsx`, and with them `e2e/aloud.mjs` and `e2e/exams.mjs`.
 
 ## Example questions
 
@@ -127,12 +125,7 @@ node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 
 For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
 
-**When the listening of LanguageCert General comes in:**
-
-1. Put `finish`, `dialogues`, `notes`, `debate`, `heard` and the new `partly` in `content/languagecert-general.json`, and in the manifest a voice for each speaker (`casts`) and the tone (`beeps`). Make the sounds, run `npm run validate` and `listen-exam.mjs`.
-2. Nothing has to be switched on. The build sees `heard` in the content (`MARKED_LISTENING` in `src/config.ts`), and then the list of exams, the pages about the exam, both notices about privacy and the description of the site speak of the listening.
-3. By hand: README.md (first lines), PLAN.md (the first lines and the section about this exam) and EXAMS.md still say that only the speaking is in the app.
-4. Run all browser tests with the real sounds. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening, to test the time before.
+The app's own words about the listening come from the content. The build looks for `heard` (`MARKED_LISTENING` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of it. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
@@ -152,6 +145,10 @@ and short forms. No person has listened yet, and no teacher has read the content
 
 For LanguageCert General one model listened to every file (Moonshine base, 28 December 2026), and a second one (Whisper small) to about a third. Seven lines had a stray sound or a word that was heard as another (“Hm”, “a course”). They got other words, and were made and heard again.
 What is still not heard as written is numbers, short forms and words that sound the same. No person has listened yet, and no teacher has read the content.
+
+The 60 sounds of its listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
+At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
+The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 
 ## General practice
 

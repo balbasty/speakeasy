@@ -2,7 +2,10 @@
   "voice": "bf_emma",
   "speed": 0.8,
   "loudness": -18,
-  "spoken": {},
+  "spoken": {
+    "listening-2-end": "That was part two",
+    "listening-number-6": "Conversation Six"
+  },
   "speeds": {
     "aloud-bakery-text": 0.7,
     "aloud-swifts-text": 0.7,
@@ -15,7 +18,191 @@
     "aloud-garden-text": 0.7,
     "aloud-letters-text": 0.7,
     "aloud-trains-text": 0.7,
-    "aloud-quiethour-text": 0.7
+    "aloud-quiethour-text": 0.7,
+    "next-parcel-heard": 1,
+    "next-frame-heard": 1,
+    "next-sister-heard": 1,
+    "next-call-heard": 1,
+    "next-boat-heard": 1,
+    "next-report-heard": 1,
+    "next-piano-heard": 1,
+    "next-town-hall-band-heard": 1,
+    "next-sandwich-heard": 1,
+    "next-slides-heard": 1,
+    "next-battery-heard": 1,
+    "next-wrong-day-heard": 1,
+    "next-manager-heard": 1,
+    "next-tide-heard": 1,
+    "pair-swimming-heard": 1,
+    "pair-lemon-heard": 1,
+    "pair-fair-heard": 1,
+    "pair-photos-heard": 1,
+    "pair-bus-heard": 1,
+    "pair-sofa-heard": 1,
+    "pair-jacket-heard": 1,
+    "pair-newsletter-heard": 1,
+    "pair-cake-heard": 1,
+    "pair-tiles-heard": 1,
+    "notes-costumes-heard": 1,
+    "notes-jigsaw-heard": 1,
+    "views-phones-heard": 1,
+    "views-lights-heard": 1,
+    "listening-number-1": 1,
+    "listening-number-2": 1,
+    "listening-number-3": 1,
+    "listening-number-4": 1,
+    "listening-number-5": 1,
+    "listening-number-6": 1,
+    "listening-number-7": 1
+  },
+  "casts": {
+    "next-parcel-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-frame-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-sister-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-call-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "next-boat-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-report-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-piano-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-town-hall-band-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-sandwich-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-slides-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-battery-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "next-wrong-day-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-manager-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-tide-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-swimming-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-lemon-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "pair-fair-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "pair-photos-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "pair-bus-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "pair-sofa-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-jacket-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "pair-newsletter-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-cake-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "pair-tiles-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "notes-costumes-heard": [
+      "bf_alice"
+    ],
+    "notes-jigsaw-heard": [
+      "bm_george"
+    ],
+    "views-phones-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "views-lights-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ]
+  },
+  "turnRest": 0.3,
+  "bitrates": {
+    "next-parcel-heard": 40,
+    "next-frame-heard": 40,
+    "next-sister-heard": 40,
+    "next-call-heard": 40,
+    "next-boat-heard": 40,
+    "next-report-heard": 40,
+    "next-piano-heard": 40,
+    "next-town-hall-band-heard": 40,
+    "next-sandwich-heard": 40,
+    "next-slides-heard": 40,
+    "next-battery-heard": 40,
+    "next-wrong-day-heard": 40,
+    "next-manager-heard": 40,
+    "next-tide-heard": 40,
+    "pair-swimming-heard": 40,
+    "pair-lemon-heard": 40,
+    "pair-fair-heard": 40,
+    "pair-photos-heard": 40,
+    "pair-bus-heard": 40,
+    "pair-sofa-heard": 40,
+    "pair-jacket-heard": 40,
+    "pair-newsletter-heard": 40,
+    "pair-cake-heard": 40,
+    "pair-tiles-heard": 40,
+    "notes-costumes-heard": 40,
+    "notes-jigsaw-heard": 40,
+    "views-phones-heard": 40,
+    "views-lights-heard": 40
+  },
+  "beeps": {
+    "beep": {
+      "hz": 880,
+      "secs": 0.6
+    }
   },
   "lines": {
     "aloud-bakery-1": "d201370f8437ae0d",
@@ -112,9 +299,67 @@
     "ask-weather-2-ask": "4b41059ce4b7c190",
     "ask-weather-3-ask": "8f01586102af9412",
     "ask-weather-4-ask": "a4b241119342a3a8",
+    "beep": "f2b1de2daa2374d1",
     "end": "6c9c99aa0f0f9602",
     "goodbye": "352fb8668d610b8f",
     "hello": "86e2aa8bdf920a1b",
+    "listening-1": "7d46e5e24d31d56b",
+    "listening-1-end": "2e3edacfab2e8cb3",
+    "listening-1-rules": "6092c3f45cedcc92",
+    "listening-2": "59ad4ba2eeb90c0d",
+    "listening-2-end": "b03de31423676f40",
+    "listening-2-rules": "b04c12ccb7561c3c",
+    "listening-3": "423838942f1eb21a",
+    "listening-3-end": "6e9ce5d866172bd0",
+    "listening-3-rules": "e8d1e13776a14e3c",
+    "listening-3-time": "753d835ac2195a36",
+    "listening-4": "48f7fdb92e09b0a8",
+    "listening-4-end": "2726e218b9293f8f",
+    "listening-4-rules": "00ef7cbd39f603f3",
+    "listening-4-time": "05615f4bdb50369f",
+    "listening-number-1": "e76cbac2de8e15b2",
+    "listening-number-2": "45e6417b5915c784",
+    "listening-number-3": "8f67fbefa52b23fe",
+    "listening-number-4": "8a8fafbea3f7ea0c",
+    "listening-number-5": "035c5948a38a6d68",
+    "listening-number-6": "a751c77077383649",
+    "listening-number-7": "870c87dc27eca1ce",
+    "next-battery-heard": "3cd56a65199afaee",
+    "next-boat-heard": "b26eedfa9861f191",
+    "next-call-heard": "d0f26bff1c0e7dd1",
+    "next-frame-heard": "3825bd0679263c77",
+    "next-manager-heard": "e3bbf630a4c2fc15",
+    "next-parcel-heard": "38d25b735778e67f",
+    "next-piano-heard": "c38b0b9a47d9a653",
+    "next-report-heard": "51ee0ef290852f29",
+    "next-sandwich-heard": "f138a62119aa18a1",
+    "next-sister-heard": "f952febedf7531f4",
+    "next-slides-heard": "4f9f795474ac0b88",
+    "next-tide-heard": "f21c36b5ec2ddc3f",
+    "next-town-hall-band-heard": "36d34c6de9c4f013",
+    "next-wrong-day-heard": "33d44ab1efc3e797",
+    "notes-costumes-heard": "d485e043cabc057c",
+    "notes-jigsaw-heard": "576631aef60fa66e",
+    "pair-bus-context": "c97213064ee3df30",
+    "pair-bus-heard": "b1058337c742624a",
+    "pair-cake-context": "81a30a0ed519abe9",
+    "pair-cake-heard": "47410949209d55d9",
+    "pair-fair-context": "14c97755f7269854",
+    "pair-fair-heard": "c7a8543abc89ab6f",
+    "pair-jacket-context": "85cd72c1b96264d0",
+    "pair-jacket-heard": "03b1318eac8f6ea1",
+    "pair-lemon-context": "4ec08563e528afe2",
+    "pair-lemon-heard": "00ac38b2faa039da",
+    "pair-newsletter-context": "213eb585e8caf3aa",
+    "pair-newsletter-heard": "dbc8ec91aa81343d",
+    "pair-photos-context": "feec66cbd42855de",
+    "pair-photos-heard": "0e6448729406449f",
+    "pair-sofa-context": "3c7e9eab237e7133",
+    "pair-sofa-heard": "dbe56b2709ce69c7",
+    "pair-swimming-context": "5131926a7a2fadf8",
+    "pair-swimming-heard": "b0d416fb66387823",
+    "pair-tiles-context": "3adfe12ef6c4d689",
+    "pair-tiles-heard": "c27855753fc18436",
     "role-bicycle-reply": "5b0e3fc4d7b92350",
     "role-bicycle-scene": "1a6f38e24c2f054e",
     "role-bill-reply": "222cb39dd8c7c144",
@@ -233,6 +478,8 @@
     "talk-thanks": "044d3f5cd7e75332",
     "to-aloud": "5a5d054759458672",
     "to-roleplay": "17989103e30550b9",
-    "to-talk": "887397524184d726"
+    "to-talk": "887397524184d726",
+    "views-lights-heard": "d31354f602d00815",
+    "views-phones-heard": "93b1073ebde7e815"
   }
 }

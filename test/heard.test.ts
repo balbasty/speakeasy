@@ -7,8 +7,8 @@ import { checkHeard, heardWords, numberInWords, unheard } from '../scripts/check
 import { aboutNames } from '../src/app/lib/exams.ts';
 import { nextStep, onPaper, spoken, withSound } from '../src/app/lib/next.ts';
 import { answered, fits, heardScore, marksOf, oneOff, practiceHeard, typedAs } from '../src/app/lib/paper.ts';
-import { lengthOf, mockName, nameOf, shortOf, timeOf, wholeOf } from '../src/app/lib/phases.ts';
-import { HEARD, heardLinesOf, helpOf, isSpoken, linesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
+import { lengthOf, mockName, nameOf, shortOf, takesOf, timeOf, wholeOf } from '../src/app/lib/phases.ts';
+import { HEARD, heardLinesOf, helpOf, isSpoken, linesOf, phasesOf, heardHere, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { general, hearing, skilled } from './fixture/content.ts';
 
 const e = hearing(), talk = e.notes!.items[0]!, row = (n: number) => e.finish!.items[n]!;
@@ -47,7 +47,8 @@ describe('what is marked and saved', () => {
 
 describe('an exam with this listening', () => {
   it('has its parts after those with the examiner, each with a name, a time and a sentence', () => {
-    expect(phasesOf(e)).toEqual(['personal', 'roleplay', 'aloud', 'talk', ...HEARD]); expect(totalOf(e)).toBe(47); expect(nameOf(e, 'finish')).toBe('Choose the next line'); expect(timeOf(e, 'debate')).toBe('about 9'); for (const p of HEARD) { expect(shortOf(e, p)).toMatch(/^You hear .*\.$/); expect(helpOf(e, p)).toEqual({ checklist: [], phrases: [] }); }
+    expect(phasesOf(e)).toEqual(['personal', 'roleplay', 'aloud', 'talk', ...HEARD]); expect(totalOf(e)).toBe(47); expect(nameOf(e, 'finish')).toBe('Choose the next line'); expect(timeOf(e, 'debate')).toBe('about 9'); expect([takesOf(e, 'debate'), takesOf(e, 'talk'), heardHere(e)]).toEqual(['about 9', timeOf(e, 'talk'), 35]);
+    const own = hearing(); own.heard!.parts[3]!.here = 8; expect([takesOf(own, 'debate'), timeOf(own, 'debate'), heardHere(own), totalOf(own)]).toEqual(['about 8', 'about 9', 33, 47]); for (const p of HEARD) { expect(shortOf(e, p)).toMatch(/^You hear .*\.$/); expect(helpOf(e, p)).toEqual({ checklist: [], phrases: [] }); }
     expect([mockName(e), mockName(e, 'heard'), wholeOf(e)]).toEqual(['Mock exam: speaking', 'Mock exam: listening', 'All of the speaking']); expect(lengthOf(e)).toBe('The speaking takes 12 minutes, and the listening about 35. The whole exam, with reading and writing, takes 142 minutes.');
     expect(nextStep({ ...now.newState(1), exams: { [e.id]: { ...now.prepOf(now.newState(1), e.id), practices: ['personal', 'roleplay', 'aloud', 'talk'].map((phase, i) => ({ ...practiceHeard('notes', [talk], {}, 1)!, id: String(i), phase })) } } }, e)).toBe('finish');
   });

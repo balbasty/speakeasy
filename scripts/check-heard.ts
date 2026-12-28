@@ -77,7 +77,7 @@ export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, 
   function number(x: unknown, p: string) { if (!Number.isInteger(x)) bad(p, 'must be a number'); }
 
   const h = obj(e.heard, 'heard', ['minutes', 'parts', 'sets', 'lines']); if (h.minutes !== rule.whole) bad('heard.minutes', `must be ${rule.whole}`);
-  list(h.parts, 'heard.parts', HEARD.length, HEARD.length, (x, p) => { const i = Number(/\d+/.exec(p)), o = obj(x, p, ['phase', 'minutes', ...(has(x, 'name') ? ['name'] : [])]); if (o.phase !== HEARD[i]) bad(`${p}.phase`, `must be “${HEARD[i]}”`); if (o.minutes !== rule.minutes[i]) bad(`${p}.minutes`, `must be ${rule.minutes[i]}`); if (o.name !== undefined) text(o.name, `${p}.name`); });
+  list(h.parts, 'heard.parts', HEARD.length, HEARD.length, (x, p) => { const i = Number(/\d+/.exec(p)), o = obj(x, p, ['phase', 'minutes', ...(has(x, 'here') ? ['here'] : []), ...(has(x, 'name') ? ['name'] : [])]); if (o.here !== undefined && !(Number.isInteger(o.here) && Number(o.here) > 0 && Math.abs(Number(o.here) - Number(o.minutes)) <= 3)) bad(`${p}.here`, 'must be whole minutes, near those of the exam'); if (o.phase !== HEARD[i]) bad(`${p}.phase`, `must be “${HEARD[i]}”`); if (o.minutes !== rule.minutes[i]) bad(`${p}.minutes`, `must be ${rule.minutes[i]}`); if (o.name !== undefined) text(o.name, `${p}.name`); });
   const l = obj(h.lines, 'heard.lines', ['titles', 'rules', 'numbers', 'ends', 'beep']);
   for (const [name, n] of [['titles', 4], ['numbers', 7], ['ends', 4]] as const) list(l[name], `heard.lines.${name}`, n, n, line);
   list(l.rules, 'heard.lines.rules', 4, 4, (x, p) => list(x, p, 1, 3, line)); line(l.beep, 'heard.lines.beep');

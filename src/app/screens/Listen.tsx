@@ -5,12 +5,12 @@ import { offered, soundsOf } from '../lib/exams.ts';
 import { canCheck, check, counts, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isChecked, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing, type Thing } from '../lib/listen.ts';
 import { uses } from '../lib/next.ts';
 import { GAP_MAX, heardItems, heardScore, practiceHeard, typedAs, type Answers } from '../lib/paper.ts';
-import { MIX, nameOf, shortOf, timeOf } from '../lib/phases.ts';
+import { MIX, nameOf, shortOf, takesOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, type Practice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import type { Exam, HeardPhase, Listen, Recording, Speaker } from '../lib/types.ts';
+import { hereFor, type Exam, type HeardPhase, type Listen, type Recording, type Speaker } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -211,14 +211,14 @@ export function ListenPractice({ exam, phase }: { exam: Exam; phase: HeardPhase 
   const label = (id: string, i: number) => { const own = all(id).map(t => t.item), n = own.filter(x => uses(s, exam, x.id)).length; return { value: id, name: many ? `Set ${i + 1}` : own[0]!.title, more: [!many && `${upper(own[0]!.subject)}.`, n > 0 && (n < own.length ? `Heard before: ${n} of ${own.length}.` : 'Heard before.')].filter(Boolean).join(' ') }; };
   return <Rounds exam={exam} title={name} art={phase} first={things} fresh={() => { setAny(draw()); setPick('any'); }}>{begin =>
     <Frame page="practise">
-      <Title sub={<>{shortOf(exam, phase)} {upper(timeOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
+      <Title sub={<>{shortOf(exam, phase)} {upper(takesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{STEPS[phase].map(x => <li key={x}>{x}</li>)}</ol><p>{PAUSE}</p></section>
       {sets.length > 1 && <section class="card"><h2>What to hear</h2><Choice label="Practise with" value={pick} folded="Choose what to hear" onChange={setPick} options={[{ value: 'any', name: 'Choose for me', more: 'What you have heard least' }, ...sets.map((x, i) => label(x.id, i))]} /></section>}
       <section class="card start"><h2>Ready?</h2><p>{SOUND}</p><p class="row"><button type="button" class="btn main" onClick={() => begin(things)}>Start</button></p><p class="soft">{KEPT}</p></section>
     </Frame>}</Rounds>;
 }
 /** About how many minutes these take, by the time that the exam has for them. */
-const about = (exam: Exam, things: readonly Thing[]) => Math.round(things.reduce((n, { phase }) => n + exam.heard!.parts.find(p => p.phase === phase)!.minutes / [exam.heard!.sets[0]![phase]].flat().length, 0));
+const about = (exam: Exam, things: readonly Thing[]) => Math.round(things.reduce((n, { phase }) => n + hereFor(exam, phase) / [exam.heard!.sets[0]![phase]].flat().length, 0));
 /** A few of the shorter ones, for a few minutes. */
 export function ListenMix({ exam }: { exam: Exam }) {
   const draw = () => [false, true].map(long => mixOf(exam, often(exam), Math.random, long)) as [Thing[], Thing[]], [[short, long], setDrawn] = useState(draw), last = long.at(-1)!.phase;
