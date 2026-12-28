@@ -32,7 +32,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
     setStage({ turns, practice: practice?.id ?? null });
   };
   if (stage === 'talk') return run.mock && <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={false} way={{ asked: false, stay: () => {}, leave: exit, exit }} form={null} solo onDone={done} />;
-  if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} />} />;
+  if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} exam={exam} turns={stage.turns} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} />} />;
   return (
     <Setup exam={exam} phase={phase} onStart={start} steps={kind.steps(exam)}>
       <section class="card"><h2>{phase === 'roleplay' ? 'Situations' : 'What it is about'}</h2>

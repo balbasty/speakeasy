@@ -143,7 +143,7 @@ export const noMic = (m: Mock, now: number): Mock => (m.step === 'opening' ? { .
 /** The microphone was on, but nobody spoke, or the learner wants to hear the examiner again first. Nothing of the turn is kept. */
 export const unsaid = (m: Mock, now: number): Mock => (m.step === 'speaking' ? { ...m, step: 'ready', seen: now } : m);
 /** What to listen for, where the app finds the end of a turn. */
-export const kindOf = (m: Mock): Kind => (m.says.move?.most ? 'talk' : partOf(m)?.phase === 'topic' && !isLeading(m) ? 'topic' : 'answer');
+export const kindOf = (m: Mock): Kind => (m.says.move?.most || m.says.move?.reads ? 'talk' : partOf(m)?.phase === 'topic' && !isLeading(m) ? 'topic' : 'answer');
 /**
  * “I had not finished”: the app thought that a turn was over, and it was not. `was` is the exam while the learner spoke, `at` when that ended, and `turn` what
  * was said until then, which is kept. The learner goes on in the same turn, as if the examiner had said nothing meanwhile. The microphone has to open again.

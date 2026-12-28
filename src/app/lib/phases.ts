@@ -1,3 +1,4 @@
+import { talkOf } from './script.ts';
 import { isLed, asMinutes, isPaper, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
@@ -12,6 +13,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   talk: { name: 'Short talk' },
   report: { name: 'Listening report' },
   ask: { name: 'Listen to your partner and ask' }, recordings: { name: 'Two recordings' }, discuss: { name: 'Discuss together' },
+  aloud: { name: 'Read aloud and answer' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
   sources: { name: 'Writing from texts' },
@@ -20,15 +22,21 @@ export const PHASE: Record<Phase, { name: string }> = {
 /** What the exam itself calls the part, where its content says so. */
 export const nameOf = (e: Exam | null, phase: Phase): string => (e && partsOf(e).find(p => p.phase === phase)?.name) || PHASE[phase].name;
 const MOCK = 'Full mock exam';
+/** What the mock exam holds, such as “All of the speaking”. */
+export const wholeOf = (e: Exam): string => (e.partly ? `All of the ${e.partly.here}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
 /** An exam with reading and writing has two mock exams: they are two sittings in the real one too. */
-export const mockName = (exam: Exam, paper = false) => (exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
+export const mockName = (exam: Exam, paper = false) => (exam.partly ? `Mock exam: ${exam.partly.here}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
 /** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time. */
 export const timeOf = (e: Exam, phase: Phase): string => `${isPaper(phase) ? 'about' : 'up to'} ${asMinutes(minutesOf(e, phase))}`;
 /** How long an exam takes, in a sentence. */
-export const lengthOf = (e: Exam): string => (e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
+export const lengthOf = (e: Exam): string => (e.partly ? `The ${e.partly.here} takes ${e.mock.minutes} minutes. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
+/** “a, b and c” */
+export const inList = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** A small number in words. */
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);
+/** Seconds as “one and a half minutes”. */
+export const inMinutes = (secs: number): string => (secs === 60 ? 'one minute' : `${inLetters(Math.floor(secs / 60))}${secs % 60 ? ' and a half' : ''} minutes`);
 /** What happens in a part, in one or two sentences. */
 export const shortOf = (e: Exam, phase: Phase): string => e.mock.parts.find(p => p.phase === phase)?.short ?? SHORT[phase]?.(e) ?? '';
 /** The kinds that need a partner have their words in the content. */
@@ -40,7 +48,8 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   roleplay: () => 'The examiner describes a situation, and you talk as if it were real. In one of them, you start.',
   decide: () => 'You look at six ideas with the examiner, and choose one together.',
   listening: () => 'You hear a text twice, then answer three questions aloud.',
-  talk: () => 'You get a subject, make notes for 30 seconds, and talk for up to one and a half minutes.',
+  talk: e => `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
+  aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} questions about its subject.`,
   report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
   reading: () => 'You read one long text and answer fifteen questions about it.',
   texts: () => 'You read four short texts about the same subject and answer fifteen questions.',

@@ -114,5 +114,20 @@ export const duo = (): Exam => ({
   decide: { tasks: times(3, i => ({ id: `do-${i}`, title: `Fake plan ${i}`, theme: `fake theme ${i}`, prompt: line(`do-${i}-prompt`), options: ['box', 'pan', 'map'].map((picture, j) => ({ name: `Fake idea ${j + 1}`, picture, line: partner(`do-${i}-${j + 1}`) })), points: times(3, j => ({ name: `Fake point ${j}`, line: partner(`do-${i}-${j + 3}`) })), model: times(4, j => ({ who: j % 2 ? 'you' as const : 'partner' as const, text: `Fake turn ${j} of do-${i}.` })) })), other: times(4, i => partner(`do-other-${i}`)), agreed: partner('do-agreed'), sooner: partner('do-sooner'), phrases: phrases('decide'), checklist: checklist('decide') },
   discuss: { talks: times(3, i => ({ id: `both-${i}`, title: `Fake discussion ${i}`, theme: `fake theme ${i}`, prompt: line(`both-${i}-prompt`), ...chat(`both-${i}`, 4), prompts: times(2, j => line(`both-${i}-help-${j}`)) })), other: times(4, i => partner(`both-other-${i}`)), phrases: phrases('discuss'), checklist: checklist('discuss') },
 });
+/** One of which the app has only the speaking, like LanguageCert General: a text to read aloud, and a longer talk with questions of the examiner. */
+export const general = (): Exam => {
+  const { personal, roleplay, talk } = scripted();
+  return {
+    id: 'languagecert-general', name: 'Fake exam to read aloud in', level: 'B2', source: 'https://selt.languagecert.org/general-a2-c1-test', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 142 }, greeting: [line('hello')], closing: [line('to-plays'), line('to-aloud'), line('to-speech'), line('bye')],
+    mock: { minutes: 12, start: [], end: ['bye'], parts: [
+      { phase: 'personal', number: '1', minutes: 3, opening: ['hello'], next: [] }, { phase: 'roleplay', number: '2', minutes: 2, opening: ['to-plays'], next: [] },
+      { phase: 'aloud', number: '3', minutes: 3, opening: ['to-aloud'], next: [{ item: 'Fake aloud check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] }, { phase: 'talk', number: '4', minutes: 4, opening: ['to-speech'], next: [] },
+    ] },
+    personal: { ...personal!, subjects: 5, areas: times(6, i => ({ id: `ask-${i}`, title: `Fake subject ${i}`, questions: times(4, j => ({ id: `ask-${i}-${j}`, ask: line(`ask-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) })) },
+    roleplay: { ...roleplay!, whole: true, plays: roleplay!.plays.map(p => ({ ...p, id: `scene-${p.id}` })) },
+    aloud: { prepare: 20, look: line('aloud-look'), begin: line('aloud-begin'), thanks: line('aloud-thanks'), passages: times(3, i => ({ id: `aloud-${i}`, title: `Fake passage ${i}`, text: { id: `aloud-${i}-text`, text: `Fake sentence to read ${i}. Another fake sentence, a little longer than the first one.` }, asks: times(3, j => ({ ask: line(`aloud-${i}-${j}`), model: `Fake reply ${i}.${j}.` })) })), phrases: phrases('aloud'), checklist: checklist('aloud') },
+    talk: { most: 120, notes: talk!.notes, begin: talk!.begin, thanks: talk!.thanks, phrases: talk!.phrases, checklist: talk!.checklist, topics: times(4, i => ({ id: `about-${i}`, title: `Fake surprise ${i}`, prompt: line(`about-${i}-prompt`), asks: times(3, j => line(`about-${i}-${j}`)), model: model(`surprise ${i}`) })) },
+  };
+};
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': general };

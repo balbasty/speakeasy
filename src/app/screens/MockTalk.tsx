@@ -4,7 +4,7 @@ import { MicError } from '../../recorder.ts';
 import { inWords, minutes, notice } from '../lib/clock.ts';
 import { again, aloud, answer, asking, begin, blocked, end, enough, goOn, heard, isLeading, kindOf, left, mayAsk, mostSecs, noMic, opening, partOf, sounds, speaking, spoken, stop, takeBack, tick, tooLate, turnLeft, unsaid, type Cue, type Mock, type Plan, type Step, type Why } from '../lib/mock.ts';
 import { invites, pointNow } from '../lib/lead.ts';
-import { nameOf } from '../lib/phases.ts';
+import { nameOf, wholeOf } from '../lib/phases.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording } from '../lib/recorder.ts';
 import type { Ear } from '../lib/ends.ts';
@@ -218,7 +218,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   const show = (words || m.words || shown) && (step === 'examiner' || step === 'ready' || step === 'wait' || step === 'over' || hearing);
   const task = led && m.lead!.at < 0 ? 'Your turn: say what your topic is' : invited ? 'Your turn: ask the examiner something' : script ? turnOf(script, move) : (part && !led && READY[part.phase]) || 'Your turn: answer';
   const says = step === 'examiner' ? (m.blocked ? (script && exam.partner ? 'Tap to go on' : 'The examiner is waiting') : 'Listen') : opens ? 'Your turn' : step === 'ready' ? task : step === 'wait' ? waitOf(script!, m.words).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (hands ? ON : run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
-    : thinks ? THINKS : step === 'choose' ? (script ? chooseOf(script) : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : help ? 'The exam is paused' : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : 'That was the whole exam';
+    : thinks ? THINKS : step === 'choose' ? (script ? chooseOf(script) : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : help ? 'The exam is paused' : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : exam.partly ? `That was ${wholeOf(exam).toLowerCase()}` : 'That was the whole exam';
   const finish = solo && <button type="button" class="btn quiet" onClick={run.end}>Finish</button>;
   const wrong = run.can && hands && <NotFinished main={step === 'examiner' || hearing} onClick={run.notFinished} />, back = part?.phase === 'conversation' && !!m.course.back;
   const actions = thinks ? <>{wrong || <button type="button" class="btn main" disabled>{FINISHED}</button>}<TapInstead onClick={run.tapInstead} /></>
@@ -259,7 +259,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
             <p class="soft">Your recordings are only on this page. If you close it, they are deleted.</p></>}
           {step === 'over' && <p>Now you can listen to yourself and look back{!solo && ', one part at a time'}.</p>}
         </section>
-        {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} subject={solo && step === 'wait' && !show} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
+        {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} subject={solo && step === 'wait' && !show} soon={step === 'examiner' && move?.then === 'wait'} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
         {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label={exam.partner ? 'What was said' : 'Examiner'}>
           {show && m.says.lines.map(l => <p key={l.id} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}
