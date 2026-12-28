@@ -108,6 +108,16 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 - `voices` and `speeds` map a line id to another voice or speed. In ISE II they give the eight recordings three other speakers, and the length that the exam has.
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
+- `bitrates` gives one sound another bitrate. `beeps` names plain tones: `{ "beep": { "hz": 880, "secs": 0.6 } }`.
+
+A recording may have several voices in one file. No exam uses this yet. Each turn is made by itself, all turns of one voice are brought to the
+same loudness as those of the other, and then they are joined:
+
+- `casts` maps a recording to the voice of each speaker. `speeds` and `spoken` may also name one turn: `<id>:2` is the second.
+- `turnRest` (0.3) is the silence that is added between two turns, `turnRests` the same for one recording, `cutRest` (0) after a turn that ends with
+  a dash, `lead` (0.25) before the first word. Each turn keeps a margin of its own, so about 0.2 seconds more are heard between two turns.
+- `--trial <file.json>` makes recordings outside the repository, to try voices and speeds: the file has these settings and `recordings`,
+  and the sounds go in the folder `sounds` beside it.
 
 After any change, listen to the new files and run `npm run validate`. It stops when the words, the voice or the speed of a line are no longer those of its sound. Then let a speech model write down what it hears:
 
