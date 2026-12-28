@@ -20,13 +20,15 @@ export interface Move {
 export interface Script {
   phase: Phase; ids: string[]; moves: Move[];
   questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line; goOn?: Line[] }; hearing?: Hearing; surprise?: Surprise; recording?: Heard;
-  pair?: Pair; passage?: ReadOut;
+  pair?: Pair; passage?: ReadOut; main?: Line; // `main`: the first question about the text
   chat?: Chat & { asks?: number; prompts?: Line[]; goOn?: Line[] }; // what the partner answers once all the moves are done. `asks`: how many questions the learner has to ask, if there is a number. `prompts`: what the examiner asks now and then. `goOn`: what the examiner says once everything else has been said
 }
 export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report' || p === 'ask' || p === 'recordings' || p === 'discuss' || p === 'aloud';
 
 /** Seconds, all from the official format. For the notes and the talk, the content of an exam may say another time. */
 export const READ = 10, NOTES = 30, TALK = 90, REPORT = 60;
+/** Reading a text aloud takes less than a minute. After this time the examiner goes on, for a learner who has forgotten to tap. */
+export const ALOUD = 150;
 const ANSWER = 20, PLAY = 45, REPLY = 15, TOGETHER = 120, QUESTIONS = 3;
 type Uses = (id: string) => number;
 /** How long a talk may be, in seconds. */
@@ -61,8 +63,8 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
     return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, ...(also ? [also] : []), notes, ...before], then: 'wait', secs: exam.talk.prepare ?? NOTES }, { ...say(begin, ...then), most: talkOf(exam) }, ...(t.asks ?? []).map((l, i) => ({ ...say(...(i ? [] : [thanks]), l), must: REPLY })), ...(t.followUp ? [say(thanks, t.followUp)] : []), ...shuffled(more, random).map(l => say(l))] };
   }
   if (phase === 'aloud' && exam.aloud) {
-    const { passages, prepare, look, begin, thanks } = exam.aloud, t = one(passages);
-    return { phase, ids: [t.id], passage: t, moves: [{ lines: [look], then: 'wait', secs: prepare }, { ...say(begin), reads: true }, ...t.asks.map((q, i) => ({ ...say(...(i ? [] : [thanks]), q.ask), must: ANSWER }))] };
+    const { passages, look, begin, thanks, main, prepare } = exam.aloud, t = one(passages);
+    return { phase, ids: [t.id], passage: t, main, moves: [{ lines: [look], then: 'wait', secs: prepare }, { ...say(begin), reads: true, most: ALOUD }, { ...say(thanks, main), must: ANSWER }, ...t.asks.map(q => ({ ...say(q.ask), must: ANSWER }))] };
   }
   if (phase === 'report' && exam.report) {
     const { first, ask, tell, recordings } = exam.report, r = one(recordings);

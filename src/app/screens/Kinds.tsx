@@ -61,7 +61,7 @@ const Said = ({ who, children }: { who: Who; children: ComponentChildren }) => <
 export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
   if (s.chat) return <div class="model"><h3>{s.chat.title}</h3><Said who="examiner">{s.chat.prompt.text}</Said>{s.chat.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
   if (s.questions) return <>{s.questions.filter((q, i, all) => said.includes(q.ask.id) || (i === 0 && !all.some(o => said.includes(o.ask.id)))).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;
-  if (s.passage) return <div class="model"><h3>{s.passage.title}</h3>{s.passage.asks.map(q => <div key={q.ask.id}><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</div>;
+  if (s.passage) return <div class="model"><h3>{s.passage.title}</h3><div><Said who="examiner">{s.main?.text}</Said><Said who="you">{s.passage.main}</Said></div>{s.passage.asks.map(q => <div key={q.ask.id}><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</div>;
   if (s.plays) return <>{s.plays.filter(p => said.includes(p.scene.id)).map(p => <div key={p.id} class="model"><h3>{p.title}</h3><p class="soft">You talk to {p.with}. {p.task}</p><Said who="examiner">{p.scene.text}</Said><Said who="you">{p.model[0]}</Said><Said who="examiner">{p.reply.text}</Said><Said who="you">{p.model[1]}</Said></div>)}</>;
   if (s.plan) return <div class="model"><h3>{s.plan.title}</h3><Said who="examiner">{s.plan.prompt.text}</Said>{s.plan.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
   if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;
@@ -76,7 +76,7 @@ export const isKind = (p: Phase): p is Kind => Object.hasOwn(KINDS, p);
 /** For the page before an exercise: how it works, and what there is to choose from. */
 export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) => string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
   personal: {
-    steps: e => e.partner ? ['Say your full name, and spell it. Say where you come from, and how long you have lived here.', `Then you and your partner, ${e.partner.name}, find out about one subject from each other, for about two minutes. The examiner does not help.`, 'Answer, then ask something too. After each turn, tap what you asked about.'] : ['Say your full name, and spell your family name letter by letter.', `Then the examiner asks where you are from, and ${inLetters(e.personal?.subjects ?? 0)} questions about your life.`, 'Give full answers of two or three sentences.'],
+    steps: e => e.partner ? ['Say your full name, and spell it. Say where you come from, and how long you have lived here.', `Then you and your partner, ${e.partner.name}, find out about one subject from each other, for about two minutes. The examiner does not help.`, 'Answer, then ask something too. After each turn, tap what you asked about.'] : ['Say your full name, and spell your family name letter by letter.', `Then the examiner asks where you are from, and up to ${inLetters(e.personal?.subjects ?? 0)} questions about your life.`, 'Give full answers of two or three sentences.'],
     any: e => e.partner ? 'Surprise me' : `${upper(inLetters(e.personal?.subjects ?? 0))} subjects, chosen for me`, choose: 'Choose one subject', of: e => [...(e.personal?.areas ?? []).map(a => ({ id: a.id, title: a.title, uses: a.questions.map(q => q.id) })), ...(e.personal?.together ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] }))],
   },
   roleplay: {
@@ -96,7 +96,7 @@ export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) 
     any: () => 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   aloud: {
-    steps: e => [`You see a short text, and have ${e.aloud?.prepare} seconds to look at it.`, 'Read it aloud, clearly and not too fast. The text stays on the screen.', 'Then the examiner asks three questions about its subject. Give full answers.', 'Afterwards you can hear yourself and an example, one after the other. The app gives no score for it.'],
+    steps: e => [`You see a short text, and have ${e.aloud?.prepare} seconds to look at it.`, 'Read it aloud, clearly and not too fast. The text stays on the screen.', 'Then the examiner asks what the text is mainly about. You can still see it, but use your own words.', `After that, the examiner asks ${inLetters(e.aloud?.passages[0]?.asks.length ?? 0)} more questions about the subject. Give full answers.`, 'Afterwards you can hear yourself and an example, one after the other. The app gives no score for it.'],
     any: () => 'Surprise me', choose: 'Choose a text', of: e => (e.aloud?.passages ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   report: {

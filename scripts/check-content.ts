@@ -1,4 +1,6 @@
 import { helpOf, linesOf, type Exam, type ExamId, type Line } from '../src/app/lib/types.ts';
+import { inMinutes } from '../src/app/lib/phases.ts';
+import { talkOf } from '../src/app/lib/script.ts';
 import { RULES } from './check-exam.ts';
 import { checkPaper } from './check-paper.ts';
 
@@ -16,7 +18,7 @@ export const PLANS: Record<ExamId, Plan> = {
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
-const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?)\b/i;
+const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?|earn\w*)\b/i;
 
 const sentences = (text: string) => text.split(/(?<=[.!?])["”]?\s+/), count = (text: string) => text.split(/\s+/).length;
 /** Its words in small letters. “I've” stays one word, and so does “neighbour's”. */
@@ -87,8 +89,8 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const walk = (x: unknown, p: string) => { if (typeof x === 'string') { if (/[’‘“”]/.test(x)) bad(p, 'has curly quotes'); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); };
   walk({ ...exam, mock: null }, ''); // the names in the mock exam are the app's own
 
+  if (known || exam.partly) for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
   if (known) {
-    for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
     const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ...(topic ? [['topic.model', topic.model.text, new Set<string>()] as [string, string, ReadonlySet<string>]] : [])];
     // A subject explains some harder words itself. Its own answers may use them.
     for (const a of conversation?.areas ?? []) { const taught = new Set(a.words.flatMap(w => wordsOf(w.word))); for (const q of a.questions) texts.push([`${q.id} model`, q.model.text, taught]); }
@@ -130,12 +132,20 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
   amount('aloud.passages', exam.aloud?.passages.length ?? 0, s.aloud?.passages ?? 0);
   for (const t of exam.aloud?.passages ?? []) {
     amount(`${t.id}, in words`, count(t.text.text), ...s.aloud!.text); if (/\d{1,3}(?!\d)/.test(t.text.text.replace(/\b(?:19|20)\d\d\b/g, ''))) bad(t.id, 'has a number in figures, other than a year');
+    words(`${t.id} main`, t.main, s.aloud!.answer);
     for (const q of t.asks) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); words(`${q.ask.id} model`, q.model, s.aloud!.answer); }
+  }
+  if (exam.aloud && !exam.aloud.look.text.includes(`${SPOKEN[exam.aloud.prepare]} seconds`)) bad(exam.aloud.look.id, `does not say how long the learner can look: ${exam.aloud.prepare} seconds`);
+  if (exam.partly) for (const [i, p] of exam.mock.parts.entries()) { // the line that leads into a part has its name, so no other part can be announced
+    const opening = i ? `to-${p.phase}` : 'hello', said = exam.closing.find(l => l.id === opening)?.text ?? ''; if (p.opening.join() !== opening) bad(`mock.parts[${i}].opening`, `must be “${opening}”`);
+    if (p.phase === 'talk' && !said.includes(inMinutes(talkOf(exam)))) bad(opening, `does not say how long the talk is: ${inMinutes(talkOf(exam))}`);
   }
   if (exam.partly) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 
+/** Seconds as the examiner says them. */
+const SPOKEN: Record<number, string> = { 10: 'ten', 15: 'fifteen', 20: 'twenty', 30: 'thirty', 40: 'forty', 60: 'sixty' };
 const NUMBERS = new Set('two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred half quarter first second third monday tuesday wednesday thursday friday saturday sunday'.split(' '));
 /** What the learner does with a partner. */
 function checkDuo(exam: Exam, plan: Plan, duo: NonNullable<Scripted['duo']>, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void, words: (p: string, text: string, range: [number, number]) => void, heard: [number, number]) {

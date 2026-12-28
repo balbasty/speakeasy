@@ -12,6 +12,94 @@
     ],
     "minutes": 142
   },
+  "apart": [
+    [
+      "aloud-benches",
+      "speech-oldage"
+    ],
+    [
+      "aloud-bakery",
+      "speech-night"
+    ],
+    [
+      "aloud-lighthouse",
+      "speech-building",
+      "role-cinema"
+    ],
+    [
+      "aloud-quiethour",
+      "ask-area-2"
+    ],
+    [
+      "aloud-quiethour",
+      "ask-quiet"
+    ],
+    [
+      "aloud-cafe",
+      "ask-repair"
+    ],
+    [
+      "aloud-cafe",
+      "role-volunteer"
+    ],
+    [
+      "ask-area-3",
+      "speech-shops"
+    ],
+    [
+      "ask-area-1",
+      "role-visitors",
+      "speech-newplace"
+    ],
+    [
+      "ask-guests",
+      "role-visitors"
+    ],
+    [
+      "aloud-letters",
+      "speech-skill"
+    ],
+    [
+      "ask-repair-4",
+      "speech-skill"
+    ],
+    [
+      "ask-time-2",
+      "speech-waiting"
+    ],
+    [
+      "aloud-walking",
+      "role-cars"
+    ],
+    [
+      "aloud-trains",
+      "speech-wrongway"
+    ],
+    [
+      "ask-things",
+      "speech-collect"
+    ],
+    [
+      "ask-decide-3",
+      "speech-believed"
+    ],
+    [
+      "role-dishes",
+      "speech-chores"
+    ],
+    [
+      "role-dishes",
+      "speech-alone"
+    ],
+    [
+      "aloud-fourdays",
+      "ask-time-4"
+    ],
+    [
+      "ask-area-4",
+      "speech-newplace"
+    ]
+  ],
   "greeting": [
     {
       "id": "hello",
@@ -50,7 +138,7 @@
     "parts": [
       {
         "phase": "personal",
-        "minutes": 3,
+        "minutes": 2.5,
         "opening": [
           "hello"
         ],
@@ -103,15 +191,15 @@
       },
       {
         "phase": "aloud",
-        "minutes": 3,
+        "minutes": 3.5,
         "opening": [
           "to-aloud"
         ],
         "next": [
           {
             "item": "I read clearly and not too fast.",
-            "go": "practise/quiet",
-            "name": "Without speaking"
+            "go": "practise/sentences/longer",
+            "name": "Short sentences: Longer sentences"
           },
           {
             "item": "I made a short stop at each full stop, and a very short one at a comma.",
@@ -124,7 +212,7 @@
             "name": "Short sentences: Short, quiet words"
           },
           {
-            "item": "I gave full answers to the questions, with my own opinion.",
+            "item": "I gave full answers to the other questions, with my own opinion.",
             "go": "practise/phrases/opinions",
             "name": "Useful phrases: Giving an opinion"
           }
@@ -453,7 +541,7 @@
               "id": "ask-team-2-ask",
               "text": "Let's talk about meetings. Are they useful, or a waste of time?"
             },
-            "model": "Most of them are too long, but I wouldn't want to work without them. In my last job we stood up during the meeting, and it was always over after ten minutes. The worst ones are those where nobody writes anything down, because then you have the same talk again a week later."
+            "model": "Most of them are too long, but I wouldn't want to work without them. In my last job we stood up during the meeting, and it was always over after ten minutes. The worst ones are those where nobody writes anything down, because then you have the same discussion again a week later."
           },
           {
             "id": "ask-team-3",
@@ -529,7 +617,7 @@
               "id": "ask-guests-2-ask",
               "text": "Let's talk about long visits. How many days should a guest stay, in your opinion?"
             },
-            "model": "Three days are perfect. On the first day you talk a lot, on the second you go out, and on the third you're already a bit tired. My cousin once stayed for five weeks because he was looking for a flat. We're still friends, but it was hard work."
+            "model": "Three days is perfect. On the first day you talk a lot, on the second you go out, and on the third you're already a bit tired. My cousin once stayed for five weeks because he was looking for a flat. We're still friends, but it was hard work."
           },
           {
             "id": "ask-guests-3",
@@ -545,7 +633,7 @@
               "id": "ask-guests-4-ask",
               "text": "Now, visiting other people. What do you usually take with you when you go to somebody's home?"
             },
-            "model": "I usually take something small that I've baked, or a plant if I know that they've got a garden. I don't like bringing wine, because I never know if people drink. The nicest thing I ever got myself was a jar of soup, because I'd been working late all week."
+            "model": "I usually take something small that I've baked, or a plant if I know that they've got a garden. I don't like bringing wine, because I never know if people drink. The nicest thing anybody ever brought me was a jar of soup, because I'd been working late all week."
           }
         ]
       }
@@ -585,7 +673,7 @@
       },
       {
         "text": "I've never really thought about that.",
-        "use": "to win some time"
+        "use": "to gain some time"
       },
       {
         "text": "Sorry, could you say that in another way?",
@@ -619,10 +707,10 @@
         },
         "reply": {
           "id": "role-keys-reply",
-          "text": "I understand. And is there anybody else in the building I could ask, in case there's a problem?"
+          "text": "Thanks for telling me. And is there anybody else in the building I could ask, in case there's a problem?"
         },
         "model": [
-          "I'd be happy to, as long as it's only the plants and the post. I leave the house at six, so I could come in the evenings. Is there anything I should be careful with?",
+          "I'd be happy to, as long as it's only the plants and the post. I leave the house at six, so I'd come up in the evening and water everything then.",
           "You could ask Mrs Adler on the second floor. She's at home most of the day, and she looked after my cat last year. Shall I introduce you to her tomorrow?"
         ]
       },
@@ -648,12 +736,12 @@
       {
         "id": "role-cars",
         "title": "Fewer cars",
-        "with": "somebody from the city council",
+        "with": "somebody from the council",
         "starts": "examiner",
         "task": "Give your opinion on a plan for your town.",
         "scene": {
           "id": "role-cars-scene",
-          "text": "I work for the city council, and I stop you in the street. I'll speak first. Excuse me, we'd like to have fewer cars in the town centre. What do you think about that?"
+          "text": "I work for the council, and I stop you in the street. I'll speak first. Excuse me, we'd like to have fewer cars in the town centre. What do you think about that?"
         },
         "reply": {
           "id": "role-cars-reply",
@@ -717,7 +805,7 @@
           "text": "I see. In your opinion, what should he learn on his very first day?"
         },
         "model": [
-          "I'd like to do that, because I remember how lost I felt in my own first week. My only worry is my report, which is due on Thursday. Could somebody else take part of it?",
+          "I'd like to do that, because I remember how lost I felt in my own first week. My only worry is my report, which is due on Thursday, so I'd need a bit of help with that.",
           "Above all, he should learn who everybody is and who to ask. The computer programs can wait. I'd show him around in the morning, and then I'd take him to lunch with the whole team."
         ]
       },
@@ -755,7 +843,7 @@
           "text": "Well, I'll have to think about that. What would worry you most if you were me?"
         },
         "model": [
-          "Congratulations, that's great news! I'd miss you, of course, but you've been unhappy in your job for a long time. Have you seen the place yet, and do you know anybody there?",
+          "Congratulations, that's great news! I'd miss you, of course, but you've been unhappy in your job for a long time. I'd go there for a weekend first, though, and look around.",
           "I'd be worried about being alone in the evenings, at least at the beginning. So I'd ask if I could start with a few months, before I gave up my flat. Then you could still come back."
         ]
       },
@@ -793,7 +881,7 @@
           "text": "I see. There are other people waiting for it. So what do you suggest?"
         },
         "model": [
-          "Oh dear, that's possible. I moved house in the autumn, and half of my books are still in boxes. I thought I'd brought everything back, but I'll have to check. Which book is it?",
+          "Oh dear, that's possible. I moved house in the autumn, and half of my books are still in boxes. I thought I'd brought everything back, but I'll have to check at home.",
           "I'll look for it tonight, and if I find it, I'll bring it in tomorrow. If it's really lost, I'll pay for a new one, of course. Could I still take these two today?"
         ]
       },
@@ -889,7 +977,7 @@
         },
         "model": [
           "Excuse me, are you in charge here? I live in the house next door, and I haven't slept past six for three weeks. I know that you have to work, but the machines really are extremely loud.",
-          "It would help a lot if you did the quiet jobs first and only used the big machines after eight. And could you tell us a few days before when it's going to be really bad?"
+          "It would help a lot if you did the quiet jobs first and only used the big machines after eight. And could you warn us a few days in advance when it's going to be really bad?"
         ]
       },
       {
@@ -1084,7 +1172,7 @@
       },
       {
         "text": "I should have told you earlier.",
-        "use": "to say sorry for something that you did not do"
+        "use": "to say sorry for something that you forgot to do"
       },
       {
         "text": "I see what you mean, but...",
@@ -1138,6 +1226,10 @@
       "id": "aloud-thanks",
       "text": "Thank you. Now I have some questions for you."
     },
+    "main": {
+      "id": "aloud-main",
+      "text": "First, what is this text mainly about?"
+    },
     "passages": [
       {
         "id": "aloud-bakery",
@@ -1146,6 +1238,7 @@
           "id": "aloud-bakery-text",
           "text": "When most people are asleep, the bakery on the corner is wide awake. At two in the morning the lights go on, and three people in white start to work. They don't talk much, because their hands know what to do. By four, the first bread comes out of the oven, and the smell drifts slowly down the empty street. Taxi drivers sometimes stop and knock on the window, although the shop is still closed. At seven, when the first customers arrive, tired but hungry, the bakers have already finished. They take off their aprons, say goodbye and walk home through the morning traffic."
         },
+        "main": "It's about three people who bake bread at night, while everybody else is asleep. They start at two and go home at seven, when the customers come. I think the main point is that most of us never see how much work there is behind our breakfast.",
         "asks": [
           {
             "ask": {
@@ -1177,6 +1270,7 @@
           "id": "aloud-swifts-text",
           "text": "Swifts are small, dark birds with long, narrow wings. In summer you can hear them above many European towns, where they race around the rooftops in the evening. What makes them so unusual is how rarely they land. Scientists in Sweden found out that some swifts stay in the air for ten months without a break. They eat, drink and even sleep while they are flying, and they come down only to lay eggs and feed their young. Because modern buildings have few holes in the walls, it has become harder for them to find a place to nest. In some towns, people now put up special boxes for them."
         },
+        "main": "It's about swifts, which are birds that hardly ever land. Some of them stay in the air for ten months. It also says that they have a problem now, because modern buildings don't have holes where they can nest, so people are putting up boxes.",
         "asks": [
           {
             "ask": {
@@ -1208,6 +1302,7 @@
           "id": "aloud-benches-text",
           "text": "A bench is a simple thing: a few pieces of wood, four legs and perhaps a small sign with a name. Yet a town without benches is a town for people who are young, healthy and in a hurry. Older people often plan their walk from one seat to the next, and if a bench disappears, they may stop going out at all. For others, it's the place where they eat their lunch, wait for a friend or simply watch the world go by. Benches cost very little, and nobody has to buy anything to sit on them. In a busy town centre, that is becoming rare."
         },
+        "main": "The main point is that benches are more important than they look. For older people they can decide whether they go out at all, and for others they're a place to rest without paying for anything. The writer thinks that every town should have them.",
         "asks": [
           {
             "ask": {
@@ -1237,8 +1332,9 @@
         "title": "What was your name again?",
         "text": {
           "id": "aloud-names-text",
-          "text": "You meet somebody at a party, you shake hands, and ten seconds later the name has gone. This happens to almost everybody, and it doesn't mean that your memory is bad. A name tells you nothing about a person. If somebody is a gardener, you can imagine flowers, wet boots and a green van, but the name Baker gives you no picture at all. Besides, at the moment when we hear it, we're usually thinking about what to say next. There is a simple trick: say the name aloud once, and connect it with something you can see. And if it's too late, just ask again. Most people don't mind."
+          "text": "You meet somebody at a party, you shake hands, and ten seconds later the name has gone. This happens to almost everybody, and it doesn't mean that your memory is bad. A name tells you nothing about a person. If somebody is a gardener, you can imagine flowers, wet boots and a green van, but the name Harris gives you no picture at all. Besides, at the moment when we hear it, we're usually thinking about what to say next. There is a simple trick: say the name aloud once, and connect it with something you can see. And if it's too late, just ask again. Most people don't mind."
         },
+        "main": "It's about why we forget people's names so quickly. The reason is that a name doesn't give us a picture, and that we're thinking of something else when we hear it. The text also gives some advice: say the name aloud, or simply ask again.",
         "asks": [
           {
             "ask": {
@@ -1270,6 +1366,7 @@
           "id": "aloud-lighthouse-text",
           "text": "For hundreds of years, lighthouses had to be looked after by people. The keepers lived in small, round rooms, sometimes far out at sea, and climbed the stairs several times a night to check the lamp. In bad weather, no boat could reach them, so they had to wait for weeks until somebody could take them home. In Britain, the last keeper left his lighthouse in 1998. Since then, all the lamps have been controlled by computers. Many sailors now find their way with the help of satellites. Even so, when they see that light on a stormy night, they say it still feels like a voice from the land."
         },
+        "main": "The text is about lighthouses, and how they've changed. In the past, keepers lived there and had a hard and lonely life. Now computers do the work, and ships have satellites, but the light still means a lot to the people at sea.",
         "asks": [
           {
             "ask": {
@@ -1301,6 +1398,7 @@
           "id": "aloud-cafe-text",
           "text": "Once a month, the community centre in our street turns into a workshop. People bring lamps, toasters, trousers and toys, and put them on a long table. Volunteers with screwdrivers and sewing machines have a look at them, and the owners sit beside them and learn how it's done. The idea comes from Amsterdam, where the first repair café opened in 2009. Today there are thousands of them all over the world. Not everything can be saved, of course. But even when a radio stays silent, nobody goes home disappointed, because there's always coffee, somebody has brought a cake, and you've met half of the neighbourhood."
         },
+        "main": "It's about a place where people bring broken things, and volunteers help them to repair them. The idea began in Amsterdam and has spread all over the world. But I think the main point is that people also go there to meet their neighbours.",
         "asks": [
           {
             "ask": {
@@ -1332,6 +1430,7 @@
           "id": "aloud-walking-text",
           "text": "Have you ever looked for an answer all morning, and then found it on the way to the shop? You're not alone. Several famous writers used to walk for hours every day, and they said that their best sentences came to them on the road. An American study seems to agree. People were asked to think of new uses for everyday things, once while sitting and once while walking. Most of them had more ideas on their feet, even when they were walking indoors and looking at an empty wall. Nobody knows exactly why. But the next time you're stuck, it may be worth putting on your shoes."
         },
+        "main": "The main point is that walking helps us to think. Some famous writers did it every day, and a study found that people have more ideas when they walk than when they sit. Nobody can really explain it, but the writer says we should try it.",
         "asks": [
           {
             "ask": {
@@ -1363,6 +1462,7 @@
           "id": "aloud-fourdays-text",
           "text": "What would you do with a free day every week? In 2022, about sixty companies in Britain decided to find out. For six months, their employees worked four days instead of five for the same money. The companies hoped that people would be less tired and would therefore get the same amount of work done. Not everything was easy: some teams had to cut their meetings, and others had to share out the work in a new way. In the end, most of the companies chose to go on with the plan. Critics say that it can't work everywhere. A nurse or a bus driver can't simply work faster."
         },
+        "main": "It's about companies in Britain that tried a week of four days for the same money. For most of them it went well, so they've kept it. But the text also says that it was difficult at times, and that it isn't possible in every job.",
         "asks": [
           {
             "ask": {
@@ -1392,8 +1492,9 @@
         "title": "Tomatoes on the roof",
         "text": {
           "id": "aloud-garden-text",
-          "text": "From the street you'd never guess what is growing up there. But if you take the lift to the eighth floor and climb one more set of stairs, you're suddenly standing in a garden. There are tomatoes, beans, herbs and even two small apple trees, all planted in wooden boxes. The people of the building started it five years ago, after a very hot summer. Since then, the flats under the roof have stayed cooler, and bees have moved in. Neighbours who used to pass each other in silence now argue about the best way to grow potatoes. The only rule is that everybody waters, and everybody eats."
+          "text": "From the street you'd never guess what is growing up there. But if you take the lift to the eighth floor and climb one more set of stairs, you're suddenly standing in a garden. There are tomatoes, beans, herbs and even two small apple trees, all planted in wooden boxes. The people in the building started it five years ago, after a very hot summer. Since then, the flats under the roof have stayed cooler, and bees have moved in. Neighbours who used to pass each other in silence now argue about the best way to grow potatoes. The only rule is that everybody waters, and everybody eats."
         },
+        "main": "It's about a garden on the roof of a tall building, which the neighbours look after together. It keeps the flats cooler, but the main point for me is that people who never used to speak to each other now have something to talk about.",
         "asks": [
           {
             "ask": {
@@ -1423,8 +1524,9 @@
         "title": "Written by hand",
         "text": {
           "id": "aloud-letters-text",
-          "text": "When did you last find a real letter in your letterbox? Not a bill, not an advertisement, but two pages in somebody's own handwriting. For most of us, it's a long time ago. We send messages all day long, and they arrive within a second. A letter is slow. The writer has to sit down, find a pen and think before each sentence, because nothing can be deleted. Perhaps that's exactly why we keep letters in a box for thirty years, while nobody prints out a text message. You can see where the writer was in a hurry, and where the pen stopped for a moment."
+          "text": "When did you last find a real letter in your letterbox? Not a bill, not an advertisement, but two pages in somebody's own handwriting. For most of us, it was a long time ago. We send messages all day long, and they arrive within a second. A letter is slow. The writer has to sit down, find a pen and think before each sentence, because nothing can be deleted. Perhaps that's exactly why we keep letters in a box for thirty years, while nobody prints out a text message. You can see where the writer was in a hurry, and where the pen stopped for a moment."
         },
+        "main": "It's about letters that are written by hand, and why they're special. They take time, and you can't delete anything, so you think more about what you say. That's why people keep them for years, but don't do the same with a message.",
         "asks": [
           {
             "ask": {
@@ -1456,6 +1558,7 @@
           "id": "aloud-trains-text",
           "text": "You get on in the evening, find your narrow bed and read a few pages while the last houses of the city pass by. The next time you look out, there are mountains, and somebody is knocking with a cup of tea. Twenty years ago, many people thought that the night train had no future, because flying was so cheap and so fast. One line after another was closed. In the last few years, however, some of them have come back. Travellers like to save the cost of a hotel, and they arrive in the middle of the city. Whether they sleep well is another question."
         },
+        "main": "It's about night trains. They almost disappeared because flying was so cheap, but now some of them are coming back. People like them because they don't have to pay for a hotel, and they wake up in the centre of another city.",
         "asks": [
           {
             "ask": {
@@ -1485,8 +1588,9 @@
         "title": "The quiet hour",
         "text": {
           "id": "aloud-quiethour-text",
-          "text": "It's nine o'clock on a Saturday morning, and something is different in the supermarket. There's no music. The lights are lower than usual, nobody makes announcements, and even the tills have stopped beeping. Some British supermarkets now offer a quiet hour like this every week. It was planned for people with autism, who can find a noisy, bright shop almost impossible to bear. But the shops soon noticed that many others came at this time too: parents with babies, older people, and customers who simply had a headache. It costs next to nothing, and it makes you wonder why the rest of the week has to be so loud."
+          "text": "It's nine o'clock on a Saturday morning, and something is different in the supermarket. There's no music. The lights are lower than usual, nobody makes announcements, and even the tills have stopped beeping. Some British supermarkets now offer a quiet hour like this every week. It was planned for autistic people, who can find a noisy, bright shop almost impossible to bear. But the shops soon noticed that many others came at this time too: parents with babies, older people, and customers who simply had a headache. It costs next to nothing, and it makes you wonder why the rest of the week has to be so loud."
         },
+        "main": "The text is about supermarkets that are quiet for one hour a week, without music and with less light. It was meant for autistic people, but lots of others like it too. So the main point is that a small change can help many people.",
         "asks": [
           {
             "ask": {
@@ -1514,6 +1618,14 @@
     ],
     "phrases": [
       {
+        "text": "The text is mainly about...",
+        "use": "to say what it is about"
+      },
+      {
+        "text": "The main point is that...",
+        "use": "to say what matters most in it"
+      },
+      {
         "text": "Sorry, let me read that again.",
         "use": "when you read a word wrongly"
       },
@@ -1539,7 +1651,7 @@
       },
       {
         "text": "That's hard to say, but...",
-        "use": "to win some time"
+        "use": "to gain some time"
       },
       {
         "text": "It would be better if...",
@@ -1556,7 +1668,8 @@
       "I made a short stop at each full stop, and a very short one at a comma.",
       "I went on calmly after a mistake.",
       "I said the important words a little stronger than the others.",
-      "I gave full answers to the questions, with my own opinion."
+      "I said in my own words what the text is about.",
+      "I gave full answers to the other questions, with my own opinion."
     ]
   },
   "talk": {
@@ -1689,10 +1802,10 @@
           }
         ],
         "model": {
-          "text": "I'm going to talk about something that my father could do and that hardly anybody of my age can: reading a paper map. When we went on holiday, he used to put a huge map on the kitchen table, and we followed the roads with our fingers. Today I just type in an address, and a voice tells me where to turn. That's wonderful, as long as it works. Two summers ago, I was walking in the mountains with a friend, and both of our phones were empty. At a crossing, there was a big wooden map, and we stood in front of it like two children. We didn't know where north was, and we couldn't work out how far it was to the village. In the end, a woman of about seventy explained it to us in one minute. What I find interesting is that a map shows you more than the way. You see the whole picture: the river, the next town, the forest that you didn't know about. With my phone, I arrive everywhere, but I often don't know where I've been. Since that day, I've had an old map of our area in my rucksack. Once a month, I leave the phone in my pocket and find my own way. I still get lost, but I enjoy it more.",
+          "text": "I'm going to talk about something that my father could do and that hardly anybody my age can: reading a paper map. When we went on holiday, he used to put a huge map on the kitchen table, and we followed the roads with our fingers. Today I just type in an address, and a voice tells me where to turn. That's wonderful, as long as it works. Two summers ago, I was walking in the mountains with a friend, and both our phones were dead. At a crossing, there was a big wooden map, and we stood in front of it like two children. We didn't know where north was, and we couldn't work out how far it was to the village. In the end, a woman of about seventy explained it to us in one minute. What I find interesting is that a map shows you more than the way. You see the whole picture: the river, the next town, the forest that you didn't know about. With my phone, I arrive everywhere, but I often don't know where I've been. Since that day, I've had an old map of our area in my rucksack. Once a month, I leave the phone in my pocket and find my own way. I still get lost, but I enjoy it more.",
           "notes": [
             "reading a paper map",
-            "lost in the mountains, phone empty",
+            "lost in the mountains, phone dead",
             "you see the whole picture",
             "try it once a month"
           ]
@@ -1782,7 +1895,7 @@
           }
         ],
         "model": {
-          "text": "In my opinion, children should definitely have jobs at home, as long as they're small ones. When I was seven, my job was to clean the shoes of the whole family on Saturday. There were six of us, so it took a long time, and I complained every week. But I also remember how proud I was when my father went to work on Monday in shoes that I'd cleaned. That's the first reason for me. A child who has a job learns that other people need them. The second reason is very practical. One day, everybody has to wash their own clothes and cook their own meals. I shared a flat with somebody who'd never done that before. He put his white shirts in the washing machine with a red towel, and after that he wore pink for a year. Of course, some people say that children should just be children. I agree that they need time to play, and even time to be bored. If a girl of ten has to look after three younger brothers every day, that isn't help any more, it's too much. So it has to fit the age of the child, and parents should do it with them at the beginning. Ten minutes a day are enough. And nobody should get a prize for it.",
+          "text": "In my opinion, children should definitely have jobs at home, as long as they're small ones. When I was seven, my job was to clean the shoes of the whole family on Saturday. There were six of us, so it took a long time, and I complained every week. But I also remember how proud I was when my father went to work on Monday in shoes that I'd cleaned. That's the first reason for me. A child who has a job learns that other people need them. The second reason is very practical. One day, everybody has to wash their own clothes and cook their own meals. I shared a flat with somebody who'd never done that before. He put his white shirts in the washing machine with a red towel, and after that he wore pink for a year. Of course, some people say that children should just be children. I agree that they need time to play, and even time to be bored. If a girl of ten has to look after three younger brothers every day, that isn't help any more, it's too much. So it has to fit the age of the child, and parents should do it with them at the beginning. Ten minutes a day is enough. And nobody should get a prize for it.",
           "notes": [
             "yes, but small ones that fit their age",
             "my job at seven: the shoes",
@@ -1813,7 +1926,7 @@
           }
         ],
         "model": {
-          "text": "The building I like best in my town isn't a famous one. It's the old swimming pool behind the station, and it was built around 1930. From the outside, you might walk past it, because it's just grey stone with small windows. But when you go in, you're surprised by the light. The roof is made of glass, and in the morning, the sun falls straight onto the water. The walls are covered with blue and green tiles, and no two of them are exactly the same. There's also a big clock which is always four minutes late. Everybody knows it, and nobody wants to repair it. A few years ago, the council wanted to knock the building down and put a car park there. People were furious. They collected thousands of names, and somebody even stood in front of the town hall in a swimming costume, in February. In the end, it was saved. What I love about it most is that everybody meets there. In the water, you can't see who has money and who hasn't. There are students, grandmothers, and me, with my terrible style. New pools are probably cleaner and warmer, and they've got more to offer for children. But they could be anywhere. This one could only be in my town.",
+          "text": "The building I like best in my town isn't a famous one. It's the old swimming pool behind the station, and it was built around 1930. From the outside, you might walk past it, because it's just grey stone with small windows. But when you go in, you're surprised by the light. The roof is made of glass, and in the morning, the sun falls straight onto the water. The walls are covered with blue and green tiles, and no two of them are exactly the same. There's also a big clock which is always four minutes slow. Everybody knows it, and nobody wants to repair it. A few years ago, the council wanted to knock the building down and put a car park there. People were furious. They collected thousands of names, and somebody even stood in front of the town hall in a swimming costume, in February. In the end, it was saved. What I love about it most is that everybody meets there. In the water, you can't see who has money and who hasn't. There are students, grandmothers, and me, with my terrible style. New pools are probably cleaner and warmer, and they've got more to offer for children. But they could be anywhere. This one could only be in my town.",
           "notes": [
             "the swimming pool from 1930",
             "light, blue tiles, clock that is wrong",

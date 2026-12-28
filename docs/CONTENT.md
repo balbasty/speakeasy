@@ -18,8 +18,9 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - IELTS Life Skills B1 is taken by two, and the app plays the other candidate, `partner`. A line that is not the examiner's says whose it is: `"by": "partner"` or `"by": "recording"`. The checks ask for it wherever the partner speaks. The general lines (`other`) fit any answer, so they never begin with praise, and what the partner asks after a talk is not what the subject of the talk already asks for.
   In `personal` (`together`), `ask` and `discuss` the learner taps what the turn was about and hears that `reply`, or one of `other`. A reply covers its whole subject, so that it fits any question about it, and where the two talk to each other it ends with a question back.
   In `recordings` the questions about the details are heard before the second time. Alone, the learner answers all six. In the full exam it is three, and the partner's lines answer the rest. The `theme` of the recordings is also that of the plan and of the discussion.
-- LanguageCert General has only its speaking here, and `partly` says so. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. Each text has three questions, and each talk too. They ask for an opinion, for other people, or for “what if”, and never for
-  something that the text or a good talk has already said. The next line never judges the last answer. In a text, only a year may be in figures. No subject or situation is one of LanguageCert's own.
+- LanguageCert General has only its speaking here, and `partly` says so. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
+  After that each text has three questions, and each talk has three too. They ask for an opinion, for other people, or for “what if”, and never for something that the text, its `main` or a good talk has already said. The next line never judges the last answer. In a text, only a year may be in figures. No subject or situation is one of LanguageCert's own.
+  `apart` lists what is about the same thing in different parts, with the ids of texts, situations, subjects of talks, questions, or whole areas of questions. Only one of each group comes in a mock exam. Look for such pairs whenever something is added.
 - ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
   Its `closing` ids are `closing-to-task`, `closing-to-conversation` and `closing-to-listening`. The people, places and figures in its texts are invented, and the app says so.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
@@ -85,7 +86,7 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
 
-After any change, listen to the new files and run `npm run validate`. Then let a speech model write down what it hears:
+After any change, listen to the new files and run `npm run validate`. It stops when the words, the voice or the speed of a line are no longer those of its sound. Then let a speech model write down what it hears:
 
 ```sh
 node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl

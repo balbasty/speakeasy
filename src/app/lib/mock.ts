@@ -55,14 +55,18 @@ const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 /** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
 export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
 /** `points`: those of the learner's topic. */
+const NEVER = 1e6; // more often than anything can have been practised
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
   // The subject of a talk belongs to the text that is heard before it.
   const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), pair = scriptOf(exam, 'recordings', uses, random, undefined, { shared: true }), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt, theme: pair?.pair?.theme };
   const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : p === 'recordings' ? pair : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
+  // Two parts of one exam are not about the same thing, where the content says which go together badly. Each part is drawn after the ones before it.
+  const taken = new Set<string>(), areaOf = (id: string) => exam.personal?.areas.find(a => a.questions.some(q => q.id === id))?.id, clashes = (id: string) => exam.apart!.some(g => (g.includes(id) || g.includes(areaOf(id) ?? '')) && g.some(x => taken.has(x)));
+  const kept = (p: Phase) => { const s = isScripted(p) ? scriptOf(exam, p, id => uses(id) + (clashes(id) ? NEVER : 0), random) : null; for (const id of s?.ids ?? []) { taken.add(id); taken.add(areaOf(id) ?? id); } return s; };
   return {
     start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead: exam.topic ? newLead(exam.topic, points, random) : null,
-    parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: script(p.phase) })),
+    parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: exam.apart ? kept(p.phase) : script(p.phase) })),
     task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation?.areas ?? [], a => uses(a.id), exam.conversation?.subjects ?? 0, random), clarify: exam.conversation?.clarify ?? [], ...(EXAMINER_ANSWERS && exam.fill && { fill: exam.fill }),
   };
 }
@@ -143,7 +147,7 @@ export const noMic = (m: Mock, now: number): Mock => (m.step === 'opening' ? { .
 /** The microphone was on, but nobody spoke, or the learner wants to hear the examiner again first. Nothing of the turn is kept. */
 export const unsaid = (m: Mock, now: number): Mock => (m.step === 'speaking' ? { ...m, step: 'ready', seen: now } : m);
 /** What to listen for, where the app finds the end of a turn. */
-export const kindOf = (m: Mock): Kind => (m.says.move?.most || m.says.move?.reads ? 'talk' : partOf(m)?.phase === 'topic' && !isLeading(m) ? 'topic' : 'answer');
+export const kindOf = (m: Mock): Kind => (m.says.move?.most ? 'talk' : partOf(m)?.phase === 'topic' && !isLeading(m) ? 'topic' : 'answer');
 /**
  * “I had not finished”: the app thought that a turn was over, and it was not. `was` is the exam while the learner spoke, `at` when that ended, and `turn` what
  * was said until then, which is kept. The learner goes on in the same turn, as if the examiner had said nothing meanwhile. The microphone has to open again.

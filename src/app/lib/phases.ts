@@ -30,6 +30,8 @@ export const mockName = (exam: Exam, paper = false) => (exam.partly ? `Mock exam
 export const timeOf = (e: Exam, phase: Phase): string => `${isPaper(phase) ? 'about' : 'up to'} ${asMinutes(minutesOf(e, phase))}`;
 /** How long an exam takes, in a sentence. */
 export const lengthOf = (e: Exam): string => (e.partly ? `The ${e.partly.here} takes ${e.mock.minutes} minutes. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
+/** How long the mock exam takes. Where nothing that has begun is dropped, long answers make it a little longer. */
+export const mockTime = (e: Exam): string => (e.partly ? `${e.mock.minutes} to ${e.mock.minutes + 3}` : `about ${e.mock.minutes}`);
 /** “a, b and c” */
 export const inList = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
@@ -49,7 +51,7 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   decide: () => 'You look at six ideas with the examiner, and choose one together.',
   listening: () => 'You hear a text twice, then answer three questions aloud.',
   talk: e => `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
-  aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} questions about its subject.`,
+  aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you say what it is about, and answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} more questions.`,
   report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
   reading: () => 'You read one long text and answer fifteen questions about it.',
   texts: () => 'You read four short texts about the same subject and answer fifteen questions.',

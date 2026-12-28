@@ -237,7 +237,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   const said = m.runs[m.at]?.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])) ?? [], stopped = m.stops.at(-1);
   return (
     <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
-      aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!, m.words).left : turned !== null ? 'left to talk' : 'left'}</p>}>
+      aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!, m.words).left : turned !== null ? (move?.reads ? 'left to read' : 'left to talk') : 'left'}</p>}>
       <div class="scene"><Table turn={by ? 'wait' : turn} talking={!by && (playing || yours)} /></div>
       <div class="side">
         <Seats turn={by === 'recording' ? 'wait' : by ?? turn} examiner={playing && !by} partner={exam.partner && playing && by === 'partner'} you={yours} />
@@ -261,7 +261,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
         </section>
         {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} subject={solo && step === 'wait' && !show} soon={step === 'examiner' && move?.then === 'wait'} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
         {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label={exam.partner ? 'What was said' : 'Examiner'}>
-          {show && m.says.lines.map(l => <p key={l.id} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
+          {show && m.says.lines.map((l, i) => <p key={`${l.id} ${i}`} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}
           {(step === 'ready' || solo || (run.doubts && step === 'examiner') || (hearing && isWaiting(ear))) && <p class="row">{((step === 'ready' && !opens) || (hearing && isWaiting(ear))) && <button type="button" class="btn quiet" onClick={run.again}>{solo ? 'Listen again' : 'Ask to hear it again'}</button>}{run.doubts && <NotThat onClick={run.notThat} />}{solo && !m.words && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}{hearing && spoke && solo && <button type="button" class="btn quiet" onClick={run.end}>Finish the practice</button>}</p>}
         </section>}

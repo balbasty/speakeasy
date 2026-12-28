@@ -55,8 +55,8 @@ export interface Pair { id: string; title: string; theme: string; intro: Line; c
 export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
 /** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. */
 export interface Surprise { id: string; title: string; after?: string; prompt: Line; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
-/** A short text to read aloud, and questions about its subject, each with one good answer. `text`: what the learner reads. In the examiner's voice it is the example, which is heard only afterwards. */
-export interface ReadOut { id: string; title: string; text: Line; asks: { ask: Line; model: string }[] }
+/** A short text to read aloud, and questions about its subject, each with one good answer. `main`: a good answer to what the text is about, which is always asked first. `text`: what the learner reads. In the examiner's voice it is the example, which is heard only afterwards. */
+export interface ReadOut { id: string; title: string; text: Line; main: string; asks: { ask: Line; model: string }[] }
 /** A recording to report on. `again`: what the examiner asks for before the second time. `points`: what a good report has most of, each with the words of the text that say it. */
 export interface Heard { id: string; title: string; subject: string; speaker: string; text: Line; gist: string; again: Line; points: { heading: string; items: { point: string; proof: string }[] }[]; model: string }
 /** A text to read. Its paragraphs are split by an empty line. `letter`: where there are several. `facts` in place of `text`: an infographic, as tables. */
@@ -91,7 +91,7 @@ export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: L
 /** An exam of which the app has only some skills. `here`: what `mock` holds. `missing`: the rest. `minutes`: all of the real exam. */
 export interface Partly { here: string; missing: string[]; minutes: number }
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; partly?: Partly; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; // `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one
+  id: ExamId; name: string; level: Level; source: string; partly?: Partly; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; // `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -112,7 +112,7 @@ export interface Exam {
   /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. `prepare`: the seconds for notes, where they are not 30. `most`: those for the talk, where they are not 90. */
   talk?: Help & { prepare?: number; most?: number; notes: Line; begin: Line; thanks: Line; topics: Surprise[]; more?: Line[] };
   /** `prepare`: the seconds to look at the text before reading it aloud. */
-  aloud?: Help & { prepare: number; look: Line; begin: Line; thanks: Line; passages: ReadOut[] };
+  aloud?: Help & { prepare: number; look: Line; begin: Line; thanks: Line; main: Line; passages: ReadOut[] };
   /** The partner gives a talk, and the learner asks about it. `other`: what the partner says to any other question. */
   ask?: Help & { listen: Line; thanks: Line; talks: Told[]; other: Line[] };
   /** Heard twice, with questions about the details before the second time. In a full exam the partner answers half: `secondPartner`, `forPartner` and `forYou` say whose turn it is. */
@@ -155,7 +155,7 @@ export const linesOf = (e: Exam): Line[] => [
   ...(e.decide ? [...e.decide.tasks.flatMap(t => [t.prompt, ...[...t.options, ...(t.points ?? [])].map(o => o.line)]), ...e.decide.other, e.decide.agreed, e.decide.sooner] : []),
   ...(e.listening ? [e.listening.read, e.listening.first, e.listening.again, e.listening.questions, ...e.listening.texts.flatMap(t => [t.intro, t.text, ...t.questions.map(q => q.ask)])] : []),
   ...(e.talk ? [e.talk.notes, e.talk.begin, e.talk.thanks, ...e.talk.topics.flatMap(t => [t.prompt, ...(t.followUp ? [t.followUp] : []), ...(t.asks ?? [])]), ...(e.talk.more ?? [])] : []),
-  ...(e.aloud ? [e.aloud.look, e.aloud.begin, e.aloud.thanks, ...e.aloud.passages.flatMap(t => [t.text, ...t.asks.map(q => q.ask)])] : []),
+  ...(e.aloud ? [e.aloud.look, e.aloud.begin, e.aloud.thanks, e.aloud.main, ...e.aloud.passages.flatMap(t => [t.text, ...t.asks.map(q => q.ask)])] : []),
   ...(e.report ? [e.report.first, e.report.ask, e.report.tell, ...e.report.recordings.flatMap(r => [r.again, r.text])] : []),
   ...(e.ask ? [e.ask.listen, e.ask.thanks, ...e.ask.talks.flatMap(t => [t.prompt, t.text, ...t.replies.map(r => r.line)]), ...e.ask.other] : []),
   ...(e.recordings ? [e.recordings.first, e.recordings.second, e.recordings.secondPartner, e.recordings.again, e.recordings.forPartner, e.recordings.forYou, e.recordings.now, ...e.recordings.pairs.flatMap(p => [p.intro, ...p.recordings.flatMap(linesOfRecorded)])] : []),

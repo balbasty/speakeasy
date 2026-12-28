@@ -118,14 +118,14 @@ export const duo = (): Exam => ({
 export const general = (): Exam => {
   const { personal, roleplay, talk } = scripted();
   return {
-    id: 'languagecert-general', name: 'Fake exam to read aloud in', level: 'B2', source: 'https://selt.languagecert.org/general-a2-c1-test', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 142 }, greeting: [line('hello')], closing: [line('to-plays'), line('to-aloud'), line('to-speech'), line('bye')],
+    id: 'languagecert-general', name: 'Fake exam to read aloud in', level: 'B2', source: 'https://selt.languagecert.org/general-a2-c1-test', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 142 }, apart: [['aloud-1', 'about-1'], ['ask-1', 'about-2'], ['ask-2-1', 'aloud-2', 'about-3']], greeting: [line('hello')], closing: [line('to-plays'), line('to-aloud'), line('to-speech'), line('bye')],
     mock: { minutes: 12, start: [], end: ['bye'], parts: [
-      { phase: 'personal', number: '1', minutes: 3, opening: ['hello'], next: [] }, { phase: 'roleplay', number: '2', minutes: 2, opening: ['to-plays'], next: [] },
-      { phase: 'aloud', number: '3', minutes: 3, opening: ['to-aloud'], next: [{ item: 'Fake aloud check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] }, { phase: 'talk', number: '4', minutes: 4, opening: ['to-speech'], next: [] },
+      { phase: 'personal', number: '1', minutes: 2.5, opening: ['hello'], next: [] }, { phase: 'roleplay', number: '2', minutes: 2, opening: ['to-plays'], next: [] },
+      { phase: 'aloud', number: '3', minutes: 3.5, opening: ['to-aloud'], next: [{ item: 'Fake aloud check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] }, { phase: 'talk', number: '4', minutes: 4, opening: ['to-speech'], next: [] },
     ] },
     personal: { ...personal!, subjects: 5, areas: times(6, i => ({ id: `ask-${i}`, title: `Fake subject ${i}`, questions: times(4, j => ({ id: `ask-${i}-${j}`, ask: line(`ask-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) })) },
     roleplay: { ...roleplay!, whole: true, plays: roleplay!.plays.map(p => ({ ...p, id: `scene-${p.id}` })) },
-    aloud: { prepare: 20, look: line('aloud-look'), begin: line('aloud-begin'), thanks: line('aloud-thanks'), passages: times(3, i => ({ id: `aloud-${i}`, title: `Fake passage ${i}`, text: { id: `aloud-${i}-text`, text: `Fake sentence to read ${i}. Another fake sentence, a little longer than the first one.` }, asks: times(3, j => ({ ask: line(`aloud-${i}-${j}`), model: `Fake reply ${i}.${j}.` })) })), phrases: phrases('aloud'), checklist: checklist('aloud') },
+    aloud: { prepare: 20, look: line('aloud-look'), begin: line('aloud-begin'), thanks: line('aloud-thanks'), main: line('aloud-main'), passages: times(3, i => ({ id: `aloud-${i}`, title: `Fake passage ${i}`, text: { id: `aloud-${i}-text`, text: `Fake sentence to read ${i}. Another fake sentence, a little longer than the first one.` }, main: `Fake main point ${i}.`, asks: times(3, j => ({ ask: line(`aloud-${i}-${j}`), model: `Fake reply ${i}.${j}.` })) })), phrases: phrases('aloud'), checklist: checklist('aloud') },
     talk: { most: 120, notes: talk!.notes, begin: talk!.begin, thanks: talk!.thanks, phrases: talk!.phrases, checklist: talk!.checklist, topics: times(4, i => ({ id: `about-${i}`, title: `Fake surprise ${i}`, prompt: line(`about-${i}-prompt`), asks: times(3, j => line(`about-${i}-${j}`)), model: model(`surprise ${i}`) })) },
   };
 };
