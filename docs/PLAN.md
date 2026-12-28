@@ -502,7 +502,9 @@ interface Exam {
   recordings?: { first; second; secondPartner; again; forPartner; forYou; now: Line; pairs: { id; title; theme; intro: Line; choices: string[]; recordings: { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }[] }[] };
   discuss?: { talks: (Chat & { theme: string; prompts: Line[] })[]; other: Line[] };   // prompts: the examiner's, in turn with the partner's `other`
   // On paper: no lines and no sounds. `paper` is their mock exam.
-  paper?: { minutes: number; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
+  paper?: { minutes: number; each?: true; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
+  // `each`: the reading and the writing are two sittings, each with a clock of its own (LanguageCert General). Without it, one clock runs for both (ISE II).
+  words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] };   // LanguageCert General: words to replace and gaps to fill; a text without six of its sentences. Its `texts` and `reading` have other questions: see CONTENT.md. Not in the app yet
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] };   // one text with paragraphs, or four texts A to D; fifteen questions each: titles or which, truths, gaps. Each answer has `why` and `proof`
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] };     // prompt, words: [least, most], checklist, model; in sources also `set` (the id in texts) and `points`
 }

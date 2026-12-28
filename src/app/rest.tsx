@@ -53,7 +53,7 @@ const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corn
 const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
   personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />, ask: of => <ScriptPractice {...of} phase="ask" />, recordings: of => <ScriptPractice {...of} phase="recordings" />, discuss: of => <ScriptPractice {...of} phase="discuss" />, aloud: of => <ScriptPractice {...of} phase="aloud" />,
   finish: of => <OnHeard {...of} phase="finish" />, dialogues: of => <OnHeard {...of} phase="dialogues" />, notes: of => <OnHeard {...of} phase="notes" />, debate: of => <OnHeard {...of} phase="debate" />,
-  reading: of => <OnPaper {...of} phase="reading" />, texts: of => <OnPaper {...of} phase="texts" />, sources: of => <OnPaper {...of} phase="sources" />, writing: of => <OnPaper {...of} phase="writing" /> };
+  words: of => <OnPaper {...of} phase="words" />, missing: of => <OnPaper {...of} phase="missing" />, reading: of => <OnPaper {...of} phase="reading" />, texts: of => <OnPaper {...of} phase="texts" />, sources: of => <OnPaper {...of} phase="sources" />, writing: of => <OnPaper {...of} phase="writing" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
 function generalPage(a: string, b: string, exam: Exam | null): { title: string; view: () => ComponentChildren } | null {
@@ -73,9 +73,11 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
 /** An old link, or one for another exam: this exam does not have the part. */
 const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {phasesOf(exam).map(p => nameOf(exam, p)).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
 
+/** Parts that no exam has yet, so their addresses lead nowhere. */
+const LATER: readonly string[] = ['words', 'missing'];
 /** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
 export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
-  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(a) && !b) || tabs) ? PAGES[page]! : null;
+  const phase = page === 'practise' && PHASES.includes(a as Phase) && (!LATER.includes(a) || !!exam && phasesOf(exam).includes(a as Phase)) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(a) && !b) || tabs) ? PAGES[page]! : null;
   const own = page === 'practise' ? generalPage(a, b, exam) : null, has = phase && exam ? phasesOf(exam).includes(phase) : null, P = found && phase && has ? PRACTICE[phase] : null;
   return {
     title: own ? own.title : found && phase ? nameOf(exam, phase) : found?.title ?? 'Page not found',

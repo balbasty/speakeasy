@@ -178,6 +178,9 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   notes: <><path class="a-cream" d="M24 14H96V100H24Z" /><path class="a-deep" d="M24 14H96V28H24Z" />{[36, 52, 68, 84].map(x => <path key={x} class="a-light" d={`M${x - 2} 6h4v16h-4Z`} />)}{[40, 54, 68, 82].map((y, i) => <g key={y}><path class="a-deep" d={`M32 ${y}h${[20, 14, 24, 16][i]}v4h-${[20, 14, 24, 16][i]}Z`} /><path class={i % 2 ? 'a-cool' : 'a-hot'} d={`M62 ${y - 3}h26v9h-26Z`} /></g>)}</>,
   // Two at a table with a microphone
   debate: <><circle class="a-hot" cx="26" cy="40" r="12" /><path class="a-hot" d="M6 80a20 22 0 0 1 40 0Z" /><circle class="a-cool" cx="94" cy="40" r="12" /><path class="a-cool" d="M74 80a20 22 0 0 1 40 0Z" /><path class="a-deep" d="M54 34q0 -7 6 -7t6 7v14q0 7 -6 7t-6 -7ZM58 58h4v22h-4Z" /><path class="a-top" d="M4 80H116V89H4Z" /><path class="a-cream" d="M22 12h16v5h-16ZM84 12h16v5h-16Z" /></>,
+  // A word that takes the place of another, and a sentence that goes into a text
+  words: <><path class="a-cream" d="M10 34H110V74H10Z" /><path class="a-deep" d="M18 52h20v5h-20ZM82 52h20v5h-20Z" /><path class="a-cool" d="M44 44H76V64H44Z" /><path class="a-hot" d="M44 10H76V28H44Z" /><path class="a-light" d="M44 82H76V100H44Z" /></>,
+  missing: <><path class="a-cream" d="M14 8H78V100H14Z" />{[18, 28, 38, 68, 78, 88].map(y => <path key={y} class="a-deep" d={`M22 ${y}h48v4h-48Z`} />)}<path class="a-light" d="M22 48H70V62H22Z" /><path class="a-hot" d="M62 44l46 8 -3 15 -46 -8Z" /></>,
   // One long page
   reading: <><path class="a-cream" d="M28 8H92V100H28Z" /><path class="a-hot" d="M36 17H70V24H36Z" />{[32, 40, 48, 60, 68, 76, 88].map((y, i) => <path key={y} class="a-deep" d={`M36 ${y}h${i === 2 || i === 5 ? 30 : 48}v4h-${i === 2 || i === 5 ? 30 : 48}Z`} />)}</>,
   // Four short texts, one of them with bars

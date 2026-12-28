@@ -19,6 +19,7 @@ const exams = EXAMS.map(name => {
   const file = `content/${name}.json`, data = existsSync(file) ? read(file) : fail([`${file} is missing`]), errors = checkExam(data);
   if (errors.length) fail(errors.map(e => `${name} ${e}`));
   const exam = data as Exam, folder = `public/audio/${name}`, list = `scripts/words-${name}.txt`;
+  if (exam.words) fail([`${file} has a reading, and the app has no pages for it yet. Until then, try it with scripts/try-reading.ts`]);
   if (exam.id !== name) fail([`${file} is ${exam.id}`]);
   const odd = checkContent(exam, existsSync(list) ? wordList(readFileSync(list, 'utf8')) : undefined);
   const examples = `content/understand/${name}.json`; // only for exams whose spoken examples are used to try speech recognition
@@ -35,7 +36,7 @@ const exams = EXAMS.map(name => {
 });
 // Progress is stored by these ids, so two exams must not share one.
 const owners = new Map<string, string>(), shared: string[] = [];
-for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
+for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.words?.papers ?? []), ...(e.missing?.papers ?? []), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
 if (shared.length) fail(shared);
 
 const more = read(GENERAL), wrong = checkGeneral(more);

@@ -74,7 +74,7 @@ describe('choosing an exam', () => {
 describe('an exam with other parts', () => {
   const e = short(), done = (phase: 'topic' | 'interactive' | 'conversation', at: number, missed: string[] = [], about: string[] = []) => ({ id: `${phase}-${at}`, at, phase, about, secs: 60, turns: 2, ticked: [], missed: missed.map(m => keyOf(phase, m)), markedAt: 0 });
   it('names only its own', () => {
-    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect([...phasesOf(fixture()), ...phasesOf(scripted()), 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...PAPERS]).toEqual(PHASES); expect(phasesOf(skilled())).toEqual([...phasesOf(fixture()), 'report', ...PAPERS]); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
+    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect([...phasesOf(fixture()), ...phasesOf(scripted()), 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...PAPERS]).toEqual(PHASES); expect(phasesOf(skilled())).toEqual([...phasesOf(fixture()), 'report', 'reading', 'texts', 'sources', 'writing']); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
     expect(linesOf(e).some(l => l.id.startsWith('task-'))).toBe(false); expect(aboutNames(e, ['task-1', 'education', 'gone'])).toEqual(['Fake area education']); expect(aboutNames(fixture(), ['task-1'])).toEqual(['Fake situation 1']); expect(aboutNames(null, ['education'])).toEqual([]);
   });
   it('asks for a whole form before the first practice, where the examiner needs one', () => {

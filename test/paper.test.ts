@@ -9,7 +9,7 @@ import { TEXT_MAX, answered, chosenFor, fits, isDone, marksOf, noWork, practiceO
 import { lengthOf, nameOf, timeOf } from '../src/app/lib/phases.ts';
 import { REPORT, reached, scriptOf } from '../src/app/lib/script.ts';
 import { addPractice, keyOf, mark, newState, parseState } from '../src/app/lib/state.ts';
-import { PAPERS, helpOf, linesOf, minutesOf, phasesOf, totalOf, type Exam, type ReadingPaper } from '../src/app/lib/types.ts';
+import { helpOf, linesOf, minutesOf, phasesOf, totalOf, type Exam, type ReadingPaper } from '../src/app/lib/types.ts';
 import { skilled } from './fixture/content.ts';
 
 const exam = skilled(), real = JSON.parse(readFileSync(new URL('../content/ise-2.json', import.meta.url), 'utf8')) as Exam, MIN = 60_000, none = () => 0;
@@ -95,13 +95,13 @@ describe('what is saved', () => {
     const text = JSON.stringify(s), kept = s.exams[exam.id]!.practices; expect(text).not.toContain('secret'); expect(kept.map(p => [p.phase, p.score, p.words, p.secs])).toEqual([['reading', [14, 15], undefined, 600], ['writing', undefined, 23, 4 * 3600]]);
     expect(parseState(JSON.parse(text)).exams[exam.id]!.practices).toEqual(kept); expect(spokenSecs(kept)).toBe(0); expect(onPaper(kept)).toHaveLength(2); expect(aboutNames(exam, ['long-1', 'own-1', 'told-1'])).toEqual(['Fake reading long-1', 'Fake writing own-1', 'Fake recording 1']);
   });
-  it('is nothing when nothing was done', () => { for (const p of PAPERS) expect(practiceOn(sheetOf(exam, p, chosenFor(exam, none, chance(1))[p])!, noWork())).toBe(null); });
+  it('is nothing when nothing was done', () => { for (const { phase: p } of exam.paper!.parts) expect(practiceOn(sheetOf(exam, p, chosenFor(exam, none, chance(1))[p])!, noWork())).toBe(null); });
   it('leads to every part, on paper too', () => { let s = newState(1), at = 1; const seen: string[] = []; s = addPractice(s, exam.id, { id: 'x', at: at++, phase: 'topic', about: [], secs: 60, turns: 1, ticked: [], missed: [], markedAt: 0 }); for (let i = 0; i < 7; i++) { const p = nextStep(s, exam); seen.push(p); s = addPractice(s, exam.id, { id: `p${i}`, at: at++, phase: p, about: [], secs: 60, turns: 0, ticked: [], missed: [], markedAt: 0 }); } expect(seen).toEqual(phasesOf(exam).slice(1)); });
 });
 
 describe('the sitting on paper', () => {
   it('writes from the same texts that were read, and takes what was done least', () => {
-    for (let i = 0; i < 20; i++) { const c = chosenFor(real, none, chance(i)); expect(real.sources!.tasks.find(t => t.id === c.sources)!.set).toBe(c.texts); for (const p of PAPERS) expect(sheetOf(real, p, c[p]), p).not.toBe(null); expect(sheetOf(real, 'sources', c.sources)!.texts).toBe(sheetOf(real, 'texts', c.texts)!.texts); expect(sheetOf(real, 'writing', c.writing)!.texts).toEqual([]); }
+    for (let i = 0; i < 20; i++) { const c = chosenFor(real, none, chance(i)); expect(real.sources!.tasks.find(t => t.id === c.sources)!.set).toBe(c.texts); for (const { phase: p } of real.paper!.parts) expect(sheetOf(real, p, c[p]), p).not.toBe(null); expect(sheetOf(real, 'sources', c.sources)!.texts).toBe(sheetOf(real, 'texts', c.texts)!.texts); expect(sheetOf(real, 'writing', c.writing)!.texts).toEqual([]); }
     expect(chosenFor(exam, id => (id.endsWith('1') ? 1 : 0), chance(1))).toEqual({ reading: 'long-2', texts: 'set-2', sources: 'from-2', writing: 'own-2' }); expect(sheetOf(exam, 'reading', 'gone')).toBe(null); expect(sheetOf(exam, 'texts', undefined)).toBe(null);
   });
 });

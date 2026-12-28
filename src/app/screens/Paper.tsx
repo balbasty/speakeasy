@@ -109,6 +109,8 @@ const took = (s: OnDesk, w: Work) => `It took ${inWords(Math.max(1, Math.round(u
 const noPass = (exam: Exam) => `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
 
 const STEPS: Record<PaperPhase, string[]> = {
+  words: ['Read six sentences. In each one, find another word for the marked one.', 'Read a short text, and choose a word for each of its five gaps.', 'Then the app shows which answers are right, and why.'],
+  missing: ['Read the text. Six sentences are missing.', 'Choose from seven sentences. One of them fits nowhere.', 'Then the app shows which answers are right, and why.'],
   reading: ['Read the text. Its five paragraphs have numbers.', 'Give each paragraph a title, find the five true statements, and complete five sentences with words from the text.', 'Then the app shows which answers are right, and why.'],
   texts: ['Read four short texts about one subject. One of them is a picture with figures.', 'Say which text a statement is about, find the five true statements, and complete the notes with words from the texts.', 'Then the app shows which answers are right, and why.'],
   sources: ['Read four short texts and the task.', 'Write your own text with ideas from them. Use your own words, and nothing that is not in the texts.', 'Then check your text with a list, and compare it with a model answer.'],

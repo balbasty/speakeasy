@@ -46,6 +46,7 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Repeat a sentence, retell a story | | PTE Home | in part, in general practice |
 | Read one long text: titles, true statements, gaps | `reading` | ISE II, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
 | Read several short texts: which text, true statements, gaps | `texts` | ISE II | yes, marked too |
+| Choose a word, or a missing sentence | `words`, `missing` | LanguageCert General | not yet: the format of the content is ready |
 | Write from texts | `sources` | ISE II | yes; time, word count, checklist and model answers, but no grade |
 | Write about a subject: letter, essay, report | `writing` | every four-skills test | yes, the same way |
 

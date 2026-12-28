@@ -67,6 +67,56 @@ LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up
 
 So that nobody can answer without listening, the check also looks at how long the choices are (the longest at most 1.6 times the shortest, or one word more), how often the right one is the longest or the shortest (at most 40% of a set), the letters (each 6 to 9 times in a set, never four in a row, 30% to 37% over all sets), words such as “always”, and whether wrong choices use words that are heard, at least one of them more than the right one.
 
+## The reading (LanguageCert General)
+
+The format is ready, and the pages are not. So real papers wait in a file of their own, `{ "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }`, and `npm run validate` stops while they are in `content/languagecert-general.json`. Check such a file with
+
+```sh
+node scripts/try-reading.ts <file.json>
+```
+
+`test/fixture/read.ts` is a complete made-up example, and `scripts/check-reading.ts` has every rule below. Each part has papers, and every part has the same number of them. A mock exam takes one paper of each part, in any combination, so no two papers of any part may be about the same `subject`. A paper is `{ id, title, subject, texts, questions }`. Ids are permanent, and are used nowhere else in any exam. Learners see `title` in a list before they read, so it must give no answer away.
+
+| Part | Texts | Words | Questions |
+| --- | --- | --- | --- |
+| `words` | one | 140 to 160, with its title and the right words | 1 to 6 `swap`, 7 to 11 `fill` |
+| `missing` | one | 350 to 450, with the six right sentences, without the title | 12 to 17 `insert` |
+| `texts` | four, A to D, each with another purpose | 100 to 140 each, 450 to 500 together | 18 to 24 `which` |
+| `reading` | one | 450 to 550, with its title | 25 to 30 `choose` |
+
+- A text is `{ title, text }`, and in `texts` it is `{ letter, text }`: no title and no kind, because a question may ask which text is a review. An empty line (`\n\n`) begins a paragraph. In `reading` the app numbers the paragraphs, so a question can say “In the second paragraph”.
+- A gap is the number of its question in square brackets, with spaces around it: `They set off [7] dawn.` Other square brackets are not allowed. The gaps of `missing` stand between whole sentences, and never two together.
+- Every question has `id`, `n`, `answer`, `why` and `not`. `why` says in short, plain English why the answer is right, and `not` why another one is wrong, by its letter. With choices, `not` has all the wrong ones. In `insert` and `which` it has those that somebody could really think of, at least one. The sentence that is left over must be in at least one `not`.
+- `proof` is copied word for word from one paragraph. In `fill` it has the gap in it. In `insert` it is what the sentence goes on from or leads to, in the paragraph of the gap or in one beside it. In `which` it comes from the right text. `swap` has none.
+- `focus`, only in `choose`, is what the question asks for, such as “reason”, “opinion” or “detail”, at most three times the same. Exactly one is “inferred”: its answer is meant and not said. The others are in the order of the text.
+
+```json
+{ "type": "swap", "items": [{ "id": "words-allotment-q1", "n": 1, "ask": "The council put off the meeting because of the snow.", "mark": "put off",
+  "options": ["cancelled", "delayed", "left", "refused"], "answer": "b", "why": "To put something off is to do it later.",
+  "not": { "a": "A cancelled meeting does not take place at all.", "c": "You leave a meeting when you go away from it.", "d": "To refuse is to say no." } }] }
+{ "type": "fill", "items": [{ "id": "words-allotment-q7", "n": 7, "options": ["at", "in", "on"], "answer": "a", "why": "We say 'at dawn'.",
+  "not": { "b": "'In' goes with 'the morning'.", "c": "'On' goes with a day." }, "proof": "They set off [7] dawn." }] }
+{ "type": "insert", "options": [{ "letter": "A", "text": "Neither of them had brought a key." }], "items": [{ "id": "missing-ferry-q12", "n": 12, "answer": "A",
+  "why": "'Them' is Rosa and her uncle, and without a key they had to wait.", "not": { "E": "Nobody has spoken yet, so there is no 'reply'." }, "proof": "Rosa and her uncle found the gate locked." }],
+  "unused": { "letter": "E", "why": "It speaks of a reply, and nobody in the text asks for one." } }
+{ "type": "which", "items": [{ "id": "texts-repair-q18", "n": 18, "text": "Which text wants its readers to give some of their time?", "answer": "C",
+  "why": "It asks for helpers on two evenings a month.", "not": { "A": "It asks for money, and not for time." }, "proof": "Could you spare two evenings a month?" }] }
+{ "type": "choose", "items": [{ "id": "reading-bakery-q25", "n": 25, "ask": "Why did Dina leave the bank?", "options": ["She had too little to do.", "She was offered more money.", "She disagreed with her manager."],
+  "answer": "a", "why": "She counted the minutes, because there was no work.", "not": { "b": "Her new job paid less.", "c": "She liked her manager." }, "proof": "By eleven I had usually finished", "focus": "reason" }] }
+```
+
+The examples are shortened: 6 `swap`, 5 `fill`, 6 `insert` with 7 sentences, 7 `which` and 6 `choose` make one paper of each part. Use straight quotes in the content, also in `why`: the check stops at curly ones.
+
+So that nobody can answer without reading, the check also looks at
+
+- the letters: in `swap` each at most twice, in `fill` one or two times, in `which` and `choose` one to three times, never the same three times in a row. Over all papers each is right in 30% to 37% of the questions with three choices, and in 20% to 30% of those with four.
+- lengths: the longest choice has at most 1.6 times the words of the shortest, or one more. The right one is the longest at most twice in a kind of question, and the shortest at most twice. The sentence that is left over is neither.
+- words: in `choose`, every wrong choice has a word of the text, and at least one has as many as the right one. In `which`, the right text has the most words of the question in at most three of seven. A missing sentence has no four words in a row that are in the text. “Always” and “only” are not just in wrong choices.
+- “a” and “an” before a marked word or a gap: every choice must fit after it.
+- the missing sentences: they are not in the order of the gaps, and each paper leaves over another letter.
+
+It cannot tell whether two answers are right. In `swap`, each wrong word must make the sentence wrong or change its meaning. In `insert`, try all seven sentences in all six gaps. Then give every question to a reader who does not have the key, as for the choices in the general practice below. All texts are our own: read the official papers for their kind, and take no sentence, person or subject from them.
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.

@@ -1,24 +1,26 @@
 import { PICTURES } from '../src/app/ui/pictures.ts';
 import { heardFormat } from './check-heard.ts';
-import { HEARD, SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
+import { readFormat } from './check-reading.ts';
+import { HEARD, READS, SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number }; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
  * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
  * `partner`: the exam is for two, so the lines of the other candidate say whose they are, and what the two decide has points to plan.
  * `partly`: the app has only some skills of the exam, and the content says which. The talk then has a time of its own, and three questions about each subject. `minutes` of each part, and of the `whole` exam with the other skills.
  * `heard`: it may have a listening with marked answers. `minutes` of each part, and of the `whole` sitting with its beginning and its end.
+ * `read`: with that listening, it may have a reading too, which is a sitting of its own. See check-reading.ts.
  */
 export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
   'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, asked: false, from: 'www.trinitycollege.com' },
   'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
   'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },
-  'languagecert-general': { ...SYLLABUS['languagecert-general']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [2.5, 2, 3.5, 4], whole: 142 }, heard: { minutes: [5, 12, 8, 9], whole: 35 }, from: 'selt.languagecert.org' },
+  'languagecert-general': { ...SYLLABUS['languagecert-general']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [2.5, 2, 3.5, 4], whole: 142 }, heard: { minutes: [5, 12, 8, 9], whole: 35 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, from: 'selt.languagecert.org' },
   'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
 
@@ -34,7 +36,7 @@ export function checkExam(data: unknown): string[] {
     for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
     return x as Obj;
   };
-  const paragraphs = /^(?:topic\.model\.text|report\.recordings\[\d+\]\.text\.text|(?:reading|texts)\.papers\[\d+\]\.texts\[\d+\]\.text|(?:sources|writing)\.tasks\[\d+\]\.model)$/; // the only long texts
+  const paragraphs = /^(?:topic\.model\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts)\.papers\[\d+\]\.texts\[\d+\]\.text|(?:sources|writing)\.tasks\[\d+\]\.model)$/; // the only long texts
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
     const line = paragraphs.test(p) ? x.replace(/\n\n?(?=\S)/g, ' ') : x;
@@ -59,15 +61,15 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const listens = !!rules.heard && !!data && typeof data === 'object' && 'heard' in data; // optional, like `fill`
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(rules.partly ? ['partly', 'apart'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...HEARD] : []), ...rules.phases]);
+  const listens = !!rules.heard && !!data && typeof data === 'object' && 'heard' in data, reads = listens && !!rules.read && 'paper' in data; // optional, like `fill`
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(rules.partly ? ['partly', 'apart'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...HEARD] : []), ...(reads ? ['paper', ...READS] : []), ...rules.phases]);
   if (e.fill !== undefined) { // every line of it is optional
     const has = (o: unknown, names: string[]) => names.filter(n => !!o && typeof o === 'object' && n in o), f = obj(e.fill, 'fill', has(e.fill, ['again', 'goOn', 'sexual', 'insult']));
     for (const k of ['again', 'goOn'] as const) if (f[k] !== undefined) list(f[k], `fill.${k}`, 1, 6, (x, p) => { const o = obj(x, p, ['in', 'line']); list(o.in, `${p}.in`, 1, rules.phases.length, (y, q) => { if (!rules.phases.includes(y as Phase) || isPaper(y as Phase)) bad(q, 'must be a spoken part of this exam'); }); line(o.line, `${p}.line`); });
     line(f.sexual, 'fill.sexual'); line(f.insult, 'fill.insult');
   }
   const seconds = (x: unknown, p: string, least: number, most: number) => { if (!(Number.isInteger(x) && (x as number) >= least && (x as number) <= most)) bad(p, 'must be seconds'); };
-  if (rules.partly) { const o = obj(e.partly, 'partly', ['here', 'missing', 'minutes']); const here = listens ? 'speaking and listening' : 'speaking'; if (o.here !== here) bad('partly.here', listens ? `must be “${here}”` : 'must be “speaking”, because all the parts here are spoken'); texts(o.missing, 'partly.missing', 1, 3).forEach((x, i) => { if (![...(listens ? [] : ['listening']), 'reading', 'writing'].includes(x)) bad(`partly.missing[${i}]`, 'must be a skill that is not here'); }); if (o.minutes !== rules.partly.whole) bad('partly.minutes', `must be ${rules.partly.whole}`); }
+  if (rules.partly) { const o = obj(e.partly, 'partly', ['here', 'missing', 'minutes']); const here = reads ? 'speaking, listening and reading' : listens ? 'speaking and listening' : 'speaking'; if (o.here !== here) bad('partly.here', listens ? `must be “${here}”` : 'must be “speaking”, because all the parts here are spoken'); texts(o.missing, 'partly.missing', 1, 3).forEach((x, i) => { if (![...(listens ? [] : ['listening']), ...(reads ? [] : ['reading']), 'writing'].includes(x)) bad(`partly.missing[${i}]`, 'must be a skill that is not here'); }); if (o.minutes !== rules.partly.whole) bad('partly.minutes', `must be ${rules.partly.whole}`); }
   if (e.id !== exam) bad('id', `must be one of ${Object.keys(RULES).map(x => `“${x}”`).join(', ')}`);
   if (e.level !== rules.level) bad('level', `must be “${rules.level}”`);
   text(e.name, 'name');
@@ -242,7 +244,9 @@ export function checkExam(data: unknown): string[] {
     });
   });
 
-  if (listens) heardFormat(e, { bad, obj, text, line, texts, list, sound: (x, p) => id(x, p, lines), exercise: (x, p) => id(x, p, exercises) }, rules.heard!);
+  const tools = { bad, obj, text, line, texts, list, sound: (x: unknown, p: string) => id(x, p, lines), exercise: (x: unknown, p: string) => id(x, p, exercises) };
+  if (listens) heardFormat(e, tools, rules.heard!);
+  if (reads) readFormat(e, tools, rules.read!);
 
   // Reading: each question has only one right answer, and the words of the text that show it.
   const several = new Map<unknown, Map<string, string>>(); // the texts of each paper with several, by letter

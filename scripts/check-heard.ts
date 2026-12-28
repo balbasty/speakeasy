@@ -13,10 +13,11 @@ const SET: Record<HeardPhase, { items: number; asks: number; speakers: number; t
   finish: { items: 7, asks: 1, speakers: 2, turns: [3, 3], words: [18, 32], first: 1 }, dialogues: { items: 5, asks: 2, speakers: 2, turns: [5, 9], words: [120, 175], first: 8 },
   notes: { items: 1, asks: 7, speakers: 1, turns: [1, 12], words: [470, 510], first: 18 }, debate: { items: 1, asks: 6, speakers: 2, turns: [20, 30], words: [550, 620], first: 25 },
 };
-const LETTERS = ['a', 'b', 'c'], many = 1000, article = /^(?:an?|the) (?=\S)/i;
+export const LETTERS = ['a', 'b', 'c'];
+const many = 1000, article = /^(?:an?|the) (?=\S)/i;
 /** Only words and figures, in small letters, with a space at each end: so that a whole word is found, and no part of one. */
 const plain = (x: string) => ` ${x.toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
-const holds = (text: string, words: string) => plain(text).includes(plain(words));
+export const holds = (text: string, words: string) => plain(text).includes(plain(words));
 export const saidIn = (r: Pick<Recording, 'turns'>): string => r.turns.map(t => t.text).join(' ');
 
 /* ---------- Numbers. A learner may type figures or words, so both must count. ---------- */
@@ -101,8 +102,8 @@ export function unheard(exam: Exam, recording: string, heard: string): string[] 
 /* ---------- What the form alone does not show ---------- */
 const LITTLE = new Set('about after again also another because been before being could does doing dont each else every from have having here hers into isnt itself just like many more most much must only other over really same should some something still such than that thats their them then there these they theyre thing things this those through very want wants were what when where which while will with wont would your youre'.split(' '));
 /** The words that carry the meaning, by their beginning: “booked” and “booking” are the same here. */
-const content = (x: string) => new Set(tokens(x).filter(w => w.length > 3 && !LITTLE.has(w)).map(w => w.slice(0, 5)));
-const ABSOLUTE = /\b(?:always|never|all|only|every|none|nobody|everybody|everyone|completely)\b/i, SPREAD = 0.4;
+export const content = (x: string) => new Set(tokens(x).filter(w => w.length > 3 && !LITTLE.has(w)).map(w => w.slice(0, 5)));
+export const ABSOLUTE = /\b(?:always|never|all|only|every|none|nobody|everybody|everyone|completely)\b/i, SPREAD = 0.4;
 const share = (n: number, of: number) => `${n} of ${of}`;
 /** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. */
 export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {

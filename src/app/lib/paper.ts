@@ -1,13 +1,12 @@
 import { plainly } from '../general/answers.ts';
 import type { Practice } from './state.ts';
 import { leastUsed, type Chance } from './talk.ts';
-import { minutesOf, type Exam, type HeardPhase, type Listen, type PaperPhase, type Passage, type Phase, type Questions, type ReadingPaper, type WritingTask } from './types.ts';
+import { isRead, minutesOf, type Exam, type HeardPhase, type Listen, type PaperPhase, type Passage, type Questions, type ReadingPaper, type WritingTask } from './types.ts';
 
 /** What the learner has answered, by the id of the question. A set of true statements is the letters together: “ACDFG”. Kept in memory only. */
 export type Answers = Readonly<Record<string, string>>;
 /** The most that one gap, and one written text, can hold. The exam wants up to three words, and 180. */
 export const GAP_MAX = 60, TEXT_MAX = 6000;
-export const isReading = (p: Phase): p is 'reading' | 'texts' => p === 'reading' || p === 'texts';
 
 /** The words of a text as a person would count them: a dash alone is not one. */
 export const wordCount = (text: string): number => text.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
@@ -23,10 +22,18 @@ export function toggled(now: string, letter: string, most: number): string {
 /** Points for one kind of question: how many are right, and how many there are. Each true statement counts one, wherever it stands. */
 export function marksOf(q: Questions, answers: Answers): { right: number; of: number } {
   switch (q.type) {
-    case 'titles': case 'which': case 'choose': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
+    case 'titles': case 'which': case 'choose': case 'swap': case 'fill': case 'insert': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
     case 'truths': { const chosen = answers[q.id] ?? ''; return { right: q.options.filter(o => o.correct && chosen.includes(o.letter)).length, of: q.numbers.length }; }
     case 'gaps': { const items = q.groups.flatMap(g => g.items); return { right: items.filter(i => fits(answers[i.id] ?? '', i.accept)).length, of: items.length }; }
   }
+}
+/** A text cut at its gaps: words, the number of a question, words, and so on. */
+export const cutAt = (text: string): (string | number)[] => text.split(/\[(\d{1,2})\]/).map((x, i) => (i % 2 ? Number(x) : x));
+/** The text with something in its gaps. */
+export const inGaps = (text: string, say: (n: number) => string): string => cutAt(text).map(x => (typeof x === 'number' ? say(x) : x)).join('');
+/** Puts a sentence into a gap, and takes it out of the gap where it was. The same sentence again, or none, leaves the gap empty. */
+export function placed(q: Extract<Questions, { type: 'insert' }>, answers: Answers, id: string, letter: string): Answers {
+  const empty = !letter || answers[id] === letter; return { ...answers, ...Object.fromEntries(q.items.filter(i => i.id !== id && letter && answers[i.id] === letter).map(i => [i.id, ''])), [id]: empty ? '' : letter };
 }
 export function scoreOf(p: ReadingPaper, answers: Answers): [right: number, of: number] {
   const all = p.questions.map(q => marksOf(q, answers));
@@ -42,13 +49,13 @@ type Uses = (id: string) => number;
 export function chosenFor(exam: Exam, uses: Uses, random: Chance = Math.random): Chosen {
   const one = <T extends { id: string }>(xs: readonly T[], n: (x: T) => number = x => uses(x.id)): T | undefined => leastUsed(xs, n, 1, random)[0];
   const source = one(exam.sources?.tasks ?? [], t => uses(t.id) + uses(t.set ?? ''));
-  return { reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id };
+  return { words: one(exam.words?.papers ?? [])?.id, missing: one(exam.missing?.papers ?? [])?.id, reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id };
 }
 /** One part as it lies on the desk: questions about texts, or something to write, with or without texts. */
 export interface Sheet { phase: PaperPhase; minutes: number; paper?: ReadingPaper; task?: WritingTask; texts: Passage[] }
 export function sheetOf(exam: Exam, phase: PaperPhase, id: string | undefined): Sheet | null {
   const minutes = minutesOf(exam, phase);
-  if (isReading(phase)) { const paper = exam[phase]?.papers.find(p => p.id === id); return paper ? { phase, minutes, paper, texts: paper.texts } : null; }
+  if (isRead(phase)) { const paper = exam[phase]?.papers.find(p => p.id === id); return paper ? { phase, minutes, paper, texts: paper.texts } : null; }
   const task = exam[phase]?.tasks.find(t => t.id === id);
   return task ? { phase, minutes, task, texts: exam.texts?.papers.find(p => p.id === task.set)?.texts ?? [] } : null;
 }
