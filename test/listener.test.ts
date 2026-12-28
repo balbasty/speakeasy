@@ -47,6 +47,27 @@ describe('the policy of the examiner’s worker', () => {
   it('is that of the check, and the page has no WebAssembly', () => { expect(csp('/examiner/listener-x.js')).toBe(`${CHECK_CSP}; frame-ancestors 'none'`); expect(csp('/examiner/listener-x.js')).toBe(csp('/check/checker-x.js')); expect(csp('/')).not.toContain('wasm'); expect(csp('/examiner')).toBe(csp('/x')); });
 });
 
+describe('after a crash, with only the model that writes down the words', () => {
+  it('our rules answer, and nothing is compared', async () => {
+    const e = new Listening(models(), examples, { careful: true, patience: 3000 }); e.begin(dog); await vi.advanceTimersByTimeAsync(500);
+    expect((got[0] as unknown as { roles: string[] }).roles).toEqual(['hear']); expect(await turn(e)).toMatchObject({ kind: 'unsure', say: null, heard }); heard = 'Could you repeat that, please?'; expect(await turn(e)).toMatchObject({ kind: 'again', say: dog.prompt.id });
+    heard = 'I liked history. What about you?'; expect(await settled(e.answer(question, second, question.followUps))).toMatchObject({ kind: 'answer', back: true, again: false, next: left }); heard = 'I want to kill myself.'; expect(await turn(e)).toEqual({ kind: 'fixed', fixed: 'distress' });
+    expect(got.some(m => m.type === 'compare')).toBe(false); expect(most).toBe(1); e.end();
+  });
+});
+describe('the mark of a model in memory', () => {
+  const marked = (log: string[]) => { let on = false; return closedModels(async () => { log.push('files'); return { wasm: new Uint8Array(1), parts: {} }; }, { set() { on = true; log.push(`set ${made.length}`); }, clear() { if (on) log.push('clear'); on = false; } }); };
+  it('is set under the lock before the worker starts, and goes at once on every way out', async () => {
+    for (const out of ['end', 'rest', 'hidden', 'pagehide', 'lost', 'stopped while it starts'] as const) {
+      const log: string[] = [], n = made.length, e = new Listening(marked(log), examples, { patience: 3000 }); e.begin(dog); if (out !== 'stopped while it starts') await vi.advanceTimersByTimeAsync(500);
+      else await vi.advanceTimersByTimeAsync(0);
+      expect(log[0], out).toBe(`set ${n}`); expect(log).not.toContain('clear');
+      if (out === 'rest') e.rest(); else if (out === 'hidden') { page.hidden = true; events.get('visibilitychange')!(); page.hidden = false; } else if (out === 'pagehide') events.get('pagehide')!(); else if (out === 'lost') { act = (_, s) => s({ type: 'error', message: 'lost' }); await turn(e); act = good; } else e.end();
+      expect(log.at(-1), out).toBe('clear'); expect(live()).toBe(0); e.end(); await vi.advanceTimersByTimeAsync(3 * REST);
+    }
+  });
+  it('is not set while another tab has the model', async () => { const log: string[] = []; held = true; const e = new Listening(marked(log), examples, {}); e.begin(dog); await vi.advanceTimersByTimeAsync(500); expect(log).toEqual([]); held = false; e.end(); });
+});
 describe('what the worker says', () => {
   const VECTORS = { type: 'vectors', vectors: row(['a', 'b']) };
   it('is copied out, without anything that was not asked for', () => {

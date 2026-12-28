@@ -45,6 +45,8 @@ export class Listener extends Closed<FromWorker> {
   }
 }
 
+/** Hears of each worker. `set`: under the lock, before the worker starts. `clear`: at once when it is stopped, whatever the reason. If the browser closes the page meanwhile, there is no `clear`. A `clear` too many does nothing. */
+export interface Mark { set(): void; clear(): void }
 /** One worker with the models, for as long as it lives. It holds the lock that “Check it” takes too, so that never two models are in memory, in one tab or in two. */
 class OnlyModel implements Model {
   readonly ready: Promise<void>;
@@ -53,12 +55,13 @@ class OnlyModel implements Model {
   private readonly stopped = new Promise<void>(r => { this.over = r; });
   private readonly gone: Promise<void>;
   private left = false;
-  constructor(roles: Role[], speech: Speech, files: () => Promise<Files>) {
+  constructor(roles: Role[], speech: Speech, files: () => Promise<Files>, private readonly mark?: Mark) {
     let done!: () => void, fail!: (e: unknown) => void;
     this.ready = new Promise((yes, no) => { done = yes; fail = no; });
     void this.stopped.then(() => { fail(new Stopped()); });
     this.gone = alone(async () => {
       if (this.left) return;
+      mark?.set();
       this.listener = new Listener();
       this.start(roles, speech, files).then(done, fail);
       await this.stopped;
@@ -71,7 +74,7 @@ class OnlyModel implements Model {
   hear(audio: Int16Array<ArrayBuffer>) { return this.listener!.hear(audio); }
   vectors(texts: string[]) { return this.listener!.vectors(texts); }
   /** Ends the worker at once. The promise is settled when another one may start. */
-  stop(): Promise<void> { this.left = true; this.listener?.end(new Stopped()); this.over(); return this.gone; }
+  stop(): Promise<void> { this.left = true; this.listener?.end(new Stopped()); this.mark?.clear(); this.over(); return this.gone; }
 }
 /** For `Understanding`. `files`: gets them from this device, only after the worker has passed its test. */
-export const closedModels = (files: () => Promise<Files>): Models => (roles, speech) => new OnlyModel(roles, speech, files);
+export const closedModels = (files: () => Promise<Files>, mark?: Mark): Models => (roles, speech) => new OnlyModel(roles, speech, files, mark);

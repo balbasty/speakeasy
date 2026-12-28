@@ -50,6 +50,9 @@
     "letters-prompt": "We've been repairing the floor in our new house, and we have found a tin box full of old letters. I'm longing to read them, but I don't know if I should."
   },
   "lines": {
+    "again-1": "c3a56176c552a376",
+    "again-2": "c6ae5ad4813f6ae9",
+    "again-3": "a71af35d612b6da3",
     "allotment-other-1": "278d4723db6b96d6",
     "allotment-other-2": "73e04071b6e88cff",
     "allotment-other-3": "22f267a1b3510abc",
@@ -175,6 +178,8 @@
     "food-van-reply-6": "b1cd6d95eff81874",
     "food-van-reply-7": "a03e2910a35e3c0f",
     "food-van-reply-8": "9245624b08a15deb",
+    "go-on-1": "eed67b8c2a3caef6",
+    "go-on-2": "e657cff9e2e46860",
     "greeting-hello": "6165df3853889dd5",
     "greeting-settle": "1cb6703f3096afc9",
     "greeting-start": "22ea7891fc9b2dea",
@@ -205,6 +210,8 @@
     "jacket-reply-6": "960e15bba750237b",
     "jacket-reply-7": "63f1f75e36e2801a",
     "jacket-reply-8": "c359c9c8ed423598",
+    "kind-words": "640b72653d09a219",
+    "leave-subject": "d175464fe1177725",
     "letters-other-1": "88a4bef00c6a1bc3",
     "letters-other-2": "e0cf65d3feed0c19",
     "letters-other-3": "6e7b6fd6ff2f49f3",

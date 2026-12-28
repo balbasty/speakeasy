@@ -7,8 +7,10 @@ import { uses } from '../lib/next.ts';
 import { inLetters, mockName, nameOf, shortOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
-import { Offer } from '../examiner/Offer.tsx';
+import { Offer, SwitchedBack } from '../examiner/Offer.tsx';
+import { useAnswers } from '../examiner/answers.ts';
 import { canListen, useWay } from '../examiner/choice.ts';
+import { listensIn } from '../examiner/mind.ts';
 import { useGuard, useUnload } from '../lib/router.ts';
 import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
@@ -38,14 +40,14 @@ export function MockExam({ exam }: { exam: Exam }) {
     const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
     if (practice) { store.update(s => addPractice(s, exam.id, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
   };
-  const run = useExam(player, keep);
+  const run = useExam(exam, player, keep);
   on.current = run;
   // The recordings are nowhere else. So Back asks first, and a computer asks before it closes the page.
   const risk = stage === 'exam' || (stage === 'review' && !!run.mock?.runs.some(r => r.turns.some(t => t.who === 'you' && t.take))), way = useGuard(risk, 'practise');
   useUnload(risk);
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
-  const listens = useWay().way === 'listen' && canListen();
+  const { way: chosen } = useWay(), listens = chosen !== 'tap' && canListen(), { tried } = useAnswers(), match = listens && chosen === 'match' && !!exam.conversation, hears = match && tried;
   if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={exam.mock.minutes} listens={listens} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
   if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
@@ -59,7 +61,7 @@ export function MockExam({ exam }: { exam: Exam }) {
           : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
         <p>Each part starts by itself when the one before is over. There is no pause button, and there are no hints{exam.listening ? '. Only the questions of the listening part are written' : ' and no written questions'}.</p>
         <p>The app picks {exam.interactive ? `the situation${exam.report ? ', the recording' : ''} and the subjects` : exam.roleplay ? 'the questions, the situations and the subjects' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">{listens ? `The app hears when you stop, but it cannot understand you. So you sometimes tap to say ${sometimes}. ` : `The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say ${sometimes}. `}{!led && !!exam.topic?.answers && <>When you have asked the examiner a question about your topic, tap “{ASKED}”. </>}{led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p></section>
+        <p class="soft">{hears ? `The app hears when you stop. In ${exam.interactive && listensIn(exam, 'interactive') ? `the parts “${nameOf(exam, 'interactive')}” and “${nameOf(exam, 'conversation')}”` : `the part “${nameOf(exam, 'conversation')}”`} it also listens to your words, on your device, and is sometimes wrong. If it is not sure, you tap to say ${sometimes}. ` : listens ? `The app hears when you stop, but it cannot understand you. So you sometimes tap to say ${sometimes}. ` : `The app cannot understand you. So you tap when you start and stop speaking, and sometimes to say ${sometimes}. `}{!led && !!exam.topic?.answers && <>When you have asked the examiner a question about your topic, tap “{ASKED}”. </>}{led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}The real examiner needs no taps.</p>{match && !tried && <p class="msg"><Icon name="info" size={20} /> <span>You have chosen “The examiner answers what you ask”. First finish one practice of {listensIn(exam, 'interactive') ? `“${nameOf(exam, 'interactive')}” or ` : ''}“{nameOf(exam, 'conversation')}” with it on this device, to see that it works here. Until then, the mock exam only hears when you stop.</span></p>}</section>
       {exam.topic && <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
@@ -73,6 +75,7 @@ export function MockExam({ exam }: { exam: Exam }) {
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
+      <SwitchedBack />
       <Offer />
       <section class="card start"><h2>Next</h2><p>First we check the sound and the microphone.</p>
         <p class="row"><button type="button" class="btn main" disabled={topic.none} onClick={() => { setPlan(planOf(exam, id => uses(store.state, exam, id), Math.random, topic.chosen.points)); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>

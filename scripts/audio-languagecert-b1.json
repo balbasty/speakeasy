@@ -7,15 +7,19 @@
     "hear-choir-1": "Who invited Eye-eesha to the choir?",
     "talk-music-prompt": "Eye-eesha talked about singing. Now I'd like you to talk about music in your life. Say what you listen to, and when, and why you like it.",
     "talk-group-prompt": "Eye-eesha joined a choir. Now I'd like you to talk about a group or a club that you belong to, or that you'd like to join. Say what people do there.",
-    "talk-begin": "Please, start now. You have one and a half minutes."
+    "talk-begin": "Please, start now. You have one and a half minutes.",
+    "go-on-2": "Okay, go on."
   },
   "lines": {
+    "again-1": "e86126e9322744be",
     "decide-agreed": "559fff4c9bdf067d",
     "decide-both": "79bcd938e37685b3",
     "decide-sooner": "d87629ef54c995d2",
     "decide-why": "f6ae975e523cf709",
     "decide-worst": "ae094350c477d8fc",
     "end": "db5650c21b30add5",
+    "go-on-1": "eed67b8c2a3caef6",
+    "go-on-2": "90b0ae6c56e038c4",
     "goodbye": "92c31a6f222025f8",
     "hear-again": "4e637d3238479459",
     "hear-balcony-1": "03c659792c207518",
@@ -82,6 +86,8 @@
     "hear-walkers-intro": "31515a7fcfe363fe",
     "hear-walkers-text": "eb96711ec6f275d9",
     "hello": "d28d9fab131a34af",
+    "kind-words": "5affef6b3c1e7b83",
+    "leave-subject": "3db3d3a42026a222",
     "me-food-1-ask": "7fb01bd6f06b03d3",
     "me-food-2-ask": "03c9b0ef273c31df",
     "me-food-3-ask": "509d3be28bb08b7a",
@@ -313,6 +319,8 @@
     "plan-party-4": 0.86,
     "plan-party-6": 0.86,
     "plan-camping-3": 0.86,
-    "me-weather-2-ask": 0.86
+    "me-weather-2-ask": 0.86,
+    "go-on-2": 0.95,
+    "kind-words": 0.85
   }
 }

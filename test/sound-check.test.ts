@@ -5,7 +5,7 @@ import { MARGIN, MOST_SAMPLES } from '../src/check/protocol.ts';
 import { chooseBySound } from '../src/ctc.ts';
 import { MOST_STOPS, choice, isOn, possible, readChoice } from '../src/app/check/choice.ts';
 import { SOUND_CHECK } from '../src/config.ts';
-import { withCheck } from '../scripts/check-parts.ts';
+import { withAnswers, withCheck } from '../scripts/check-parts.ts';
 import { levelOf, mistakeIn, remarkOn, verdictOf } from '../src/app/check/say.ts';
 import { askedOf, levelIn } from '../src/app/check/asked.ts';
 import { nowOf, type Understood } from '../src/app/check/CheckIt.tsx';
@@ -190,7 +190,7 @@ describe('the recording', () => {
 });
 
 describe('the switch', () => {
-  const notice = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
+  const notice = withAnswers(readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8'), false);
   it('is what the build was told, and what src/config.ts says otherwise', () => {
     const way = process.env.SOUND_CHECK, said = /\?\? (true|false);\n$/.exec(readFileSync(new URL('../src/config.ts', import.meta.url), 'utf8'))![1];
     expect(SOUND_CHECK).toBe(way ? way === 'on' : said === 'true');

@@ -76,13 +76,13 @@ Large files are checked and saved in 16 MiB parts, so a phone never holds a seco
 
 ## Models that understand the learner
 
-`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The app does not use it yet: only the page “The listening examiner” does, to try it on real devices.
+`src/understand/` is described in [docs/PLAN.md](docs/PLAN.md). The page “The listening examiner” uses it, to try it on real devices, and so does the worker below.
 
 `npm run models` downloads the pinned models, checks them, and writes them to `public/models` in parts, so that the site can serve them itself. The folder is not in Git. `npm run build` does this first and keeps what is already there. The learner's browser then contacts no other site. Node uses a proxy only with `NODE_USE_ENV_PROXY=1`.
 
 New models need a new release, because a release never changes. Give them a new name in `src/served.ts` and in `.github/workflows/store-model-files.yml`, and write their licence notes in a new `docs/model-files-<number>.md`. After that is on `main`, run the workflow once by hand: on GitHub, **Actions**, **Store model files**, **Run workflow**. It makes a release of the parts, after checking them. If the release exists already, it fails and changes nothing.
 
-For the app there is a second, closed worker in `src/examiner/`, a single file under `/examiner/` that cannot reach the network. The page of the app needs no wider policy for it. Nothing in the app uses it yet. `npm run test:listener` tries it with the real models, also in WebKit with `-- --browser webkit`.
+For the app there is a second, closed worker in `src/examiner/`, a single file under `/examiner/` that cannot reach the network. The page of the app needs no wider policy for it. The app uses it for “The examiner answers what you ask”, which is off in what we publish: `EXAMINER_ANSWERS` in `src/config.ts`. `EXAMINER_ANSWERS=on npm run build` makes a build with it, `EXAMINER_ANSWERS=on npm test` tests that way, and `npm run test:answers -- --dist <folder>` tries it in a build with `--mode fixture`. `npm run test:listener` tries it with the real models, also in WebKit with `-- --browser webkit`.
 
 ## Large models of Free conversation
 

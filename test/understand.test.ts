@@ -208,7 +208,7 @@ describe('any examiner', () => {
     const s = new Store(disk); s.update(x => x);
     expect(WAY_KEY.startsWith(PREFIX)).toBe(true); // so “delete everything” takes it too
     expect(exportState(s.state)).not.toContain('listen');
-    for (const x of ['constructor', 'match', 'chat', '']) { kept.set(WAY_KEY, x); expect(savedWay(disk)).toBe('tap'); }
+    for (const x of ['constructor', 'match', 'chat', '']) { kept.set(WAY_KEY, x); expect(savedWay(disk, false)).toBe('tap'); }
     for (const x of [null, '', '[]', '7', 'null', '{"more":1,"asked":"yes"}', '{']) expect(readDevice(x)).toEqual({ more: false, asked: false }); expect(readDevice('{"more":true,"asked":true}')).toEqual({ more: true, asked: true });
     const broken = () => { throw new Error('refused'); };
     expect([savedWay(broken), saveWay('listen', broken)]).toEqual(['tap', false]);

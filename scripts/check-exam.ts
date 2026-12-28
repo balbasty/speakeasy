@@ -52,7 +52,12 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.phases.some(isPaper) ? ['paper'] : []), ...rules.phases]);
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...rules.phases]);
+  if (e.fill !== undefined) { // every line of it is optional
+    const has = (o: unknown, names: string[]) => names.filter(n => !!o && typeof o === 'object' && n in o), f = obj(e.fill, 'fill', has(e.fill, ['again', 'goOn', 'sexual', 'insult']));
+    for (const k of ['again', 'goOn'] as const) if (f[k] !== undefined) list(f[k], `fill.${k}`, 1, 6, (x, p) => { const o = obj(x, p, ['in', 'line']); list(o.in, `${p}.in`, 1, rules.phases.length, (y, q) => { if (!rules.phases.includes(y as Phase) || isPaper(y as Phase)) bad(q, 'must be a spoken part of this exam'); }); line(o.line, `${p}.line`); });
+    line(f.sexual, 'fill.sexual'); line(f.insult, 'fill.insult');
+  }
   if (e.id !== exam) bad('id', `must be one of ${Object.keys(RULES).map(x => `“${x}”`).join(', ')}`);
   if (e.level !== rules.level) bad('level', `must be “${rules.level}”`);
   text(e.name, 'name');

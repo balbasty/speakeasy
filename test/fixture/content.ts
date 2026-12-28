@@ -12,6 +12,7 @@ const model = (p: string): Model => ({ text: `Fake model answer for ${p}.`, note
 export type Talked = Exam & Required<Pick<Exam, 'topic' | 'conversation'>>;
 export const fixture = (): Talked & Required<Pick<Exam, 'interactive'>> => ({
   id: 'gese-7', name: 'Fake exam for tests', level: 'B2', source: 'https://www.trinitycollege.com/resource?id=5755', greeting: [line('hello'), line('begin')], closing: [line('to-talk'), line('to-chat'), line('change'), line('bye')],
+  fill: { again: [{ in: ['interactive'], line: line('fill-ask-1') }, { in: ['interactive'], line: line('fill-ask-2') }, { in: ['conversation'], line: line('fill-once-more') }], goOn: [{ in: ['interactive', 'conversation'], line: line('fill-go-on') }], sexual: line('fill-not-this'), insult: line('fill-kindly') },
   mock: { minutes: 15, start: ['hello'], end: ['bye'], parts: [
     { phase: 'topic', minutes: 5, opening: ['begin'], next: [{ item: 'Fake topic check 1', go: 'my-topic', name: 'Fake exercise: notes' }, { item: 'Fake topic check 2', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }, { item: 'Fake topic check 3', go: 'practise/quiet', name: 'Fake exercise: reading' }] },
     { phase: 'interactive', minutes: 4, opening: ['to-talk'], next: [{ item: 'Fake interactive check 1', go: 'practise/phrases/asking-back', name: 'Fake exercise: asking' }] },
@@ -37,7 +38,7 @@ export const fixture = (): Talked & Required<Pick<Exam, 'interactive'>> => ({
 });
 /** Another invented exam, of another provider, with two parts: without the one where the learner leads. */
 export function short(): Talked {
-  const { interactive: _, ...e } = fixture();
+  const { interactive: _, fill: __, ...e } = fixture();
   return { ...e, id: 'fake-a2', level: 'A2', source: 'https://exams.example/guide', closing: e.closing.filter(l => l.id !== 'to-talk'), mock: { ...e.mock, minutes: 10, parts: e.mock.parts.filter(p => p.phase !== 'interactive') } };
 }
 /** One where the examiner leads the topic, with other areas and functions and without the interactive part, like GESE Grade 5. */

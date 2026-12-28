@@ -1,7 +1,12 @@
-/** A page of public/ as it should be with or without the check of sounds. What belongs to the check is in an element with data-check: a paragraph, a point of a list, or a span for less. */
-export function withCheck(html: string, on: boolean): string {
-  const out = html.replace(/(\s*)<(p|li|span) data-check>([\s\S]*?)<\/\2>/g, (_, gap: string, tag: string, body: string) => (tag === 'span' ? gap + (on ? body : '') : on ? `${gap}<${tag}>${body}</${tag}>` : ''));
-  if (out.includes('data-check')) throw new Error('A part for the check of sounds could not be read');
-  if (!on && /check my sounds|forget my sounds/i.test(out)) throw new Error('The privacy notice speaks of the check of sounds, which is off');
+/**
+ * A page of public/ as it should be with or without a part of the app that a build can leave out. What belongs to the part is in an element with its mark: a paragraph, a
+ * point of a list, or a span for less. `words`: what no page may say without it.
+ */
+function withPart(html: string, mark: string, on: boolean, name: string, words: RegExp): string {
+  const out = html.replace(new RegExp(String.raw`(\s*)<(p|li|span) ${mark}>([\s\S]*?)</\2>`, 'g'), (_, gap: string, tag: string, body: string) => (tag === 'span' ? gap + (on ? body : '') : on ? `${gap}<${tag}>${body}</${tag}>` : ''));
+  if (out.includes(mark)) throw new Error(`A part for ${name} could not be read`);
+  if (!on && words.test(out)) throw new Error(`A notice speaks of ${name}, which is off`);
   return out;
 }
+export const withCheck = (html: string, on: boolean) => withPart(html, 'data-check', on, 'the check of sounds', /check my sounds|forget my sounds/i);
+export const withAnswers = (html: string, on: boolean) => withPart(html, 'data-answers', on, 'the examiner that answers', /answers what you ask/i);

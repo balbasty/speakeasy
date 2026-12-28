@@ -1,4 +1,5 @@
 /** The content format, as agreed in docs/PLAN.md. */
+import { fillLines } from './fill.ts';
 /** An exam's id, such as “gese-7”. The exams that the app offers are listed in exams.ts, and nowhere else. */
 export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
@@ -64,9 +65,13 @@ export interface MockPlan {
 export interface PaperPlan { minutes: number; parts: { phase: PaperPhase; minutes: number; name?: string }[] }
 /** An exercise for whoever did not tick `item`. `go` is its address in the app, and `name` how it is called. */
 export interface Next { item: string; go: string; name: string }
+/** A line for the parts that are named. Lines for the same part are said in their order. */
+export interface Said { in: Phase[]; line: Line }
+/** What the examiner says when the app listens to the words. `again`: they were not understood. `goOn`: the learner stopped in the middle of a sentence. `sexual`, `insult`: one calm sentence after such words. Every one is optional: without it, or without its sound, the part goes on as if nobody had listened. */
+export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: Line }
 /** Every part is optional: an exam has those that `mock.parts` and `paper.parts` name, and no others. */
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan;
+  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill;
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -115,7 +120,7 @@ export const linesOf = (e: Exam): Line[] => [
   ...e.greeting, ...e.closing, ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),
   ...(e.interactive?.tasks ?? []).flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]),
   ...(e.conversation?.areas ?? []).flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]), ...(e.conversation?.clarify ?? []),
-  ...(e.personal ? [...e.personal.opening, ...e.personal.areas.flatMap(a => a.questions.map(q => q.ask))] : []),
+  ...fillLines(e.fill), ...(e.personal ? [...e.personal.opening, ...e.personal.areas.flatMap(a => a.questions.map(q => q.ask))] : []),
   ...(e.roleplay ? [e.roleplay.second, ...e.roleplay.plays.flatMap(p => [p.scene, p.reply])] : []),
   ...(e.decide ? [...e.decide.tasks.flatMap(t => [t.prompt, ...t.options.map(o => o.line)]), ...e.decide.other, e.decide.agreed, e.decide.sooner] : []),
   ...(e.listening ? [e.listening.read, e.listening.first, e.listening.again, e.listening.questions, ...e.listening.texts.flatMap(t => [t.intro, t.text, ...t.questions.map(q => q.ask)])] : []),

@@ -107,6 +107,67 @@
       "closing-goodbye"
     ]
   },
+  "fill": {
+    "again": [
+      {
+        "in": [
+          "topic"
+        ],
+        "line": {
+          "id": "again-1",
+          "text": "I'm sorry, I didn't catch your question. Can you ask me again?"
+        }
+      },
+      {
+        "in": [
+          "conversation"
+        ],
+        "line": {
+          "id": "again-2",
+          "text": "Sorry, I missed that. Can you tell me again?"
+        }
+      },
+      {
+        "in": [
+          "conversation"
+        ],
+        "line": {
+          "id": "again-3",
+          "text": "I didn't quite get that, I'm afraid. Can you use different words?"
+        }
+      }
+    ],
+    "goOn": [
+      {
+        "in": [
+          "topic",
+          "conversation"
+        ],
+        "line": {
+          "id": "go-on-1",
+          "text": "Yes…"
+        }
+      },
+      {
+        "in": [
+          "topic",
+          "conversation"
+        ],
+        "line": {
+          "id": "go-on-2",
+          "text": "Yes? Go on."
+        }
+      }
+    ],
+    "sexual": {
+      "id": "leave-subject",
+      "text": "I don't want to talk about that. Let's go on."
+    },
+    "insult": {
+      "id": "kind-words",
+      "text": "I don't want to talk about people like that. Let's go on."
+    }
+  },
   "topic": {
     "ideas": [
       {

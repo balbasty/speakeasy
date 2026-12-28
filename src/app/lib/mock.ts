@@ -5,18 +5,22 @@ import { YOURS, answerTo, invites, newLead, nextLead, type Lead } from './lead.t
 import { PHASE } from './phases.ts';
 import { decideNext, isScripted, linesInScript, scriptOf, type Move, type Script } from './script.ts';
 import { answerSecs, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Chance, type Course } from './talk.ts';
-import { minutesOf, numberOf, type Area, type Exam, type Line, type MockPlan, type Phase, type Task } from './types.ts';
+import { inOrder } from '../examiner/decide.ts';
+import { EXAMINER_ANSWERS } from '../../config.ts';
+import { fillLines, lastAsked } from './fill.ts';
+import { minutesOf, numberOf, type Area, type Exam, type Fill, type Line, type MockPlan, type Phase, type Task } from './types.ts';
 
 /**
  * The course of a full mock exam. Everything here is plain logic, with the time and the chance passed in, so that it can be
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
 export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null; number: string; script: Script | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[] } // `lead`: only where the examiner leads the topic
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[]; fill?: Fill } // `lead`: only where the examiner leads the topic
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
 export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[]; move?: Move } // `about`: what each of them is about. `move`: in a part that follows a script
 export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'wait' | 'stopped' | 'over';
-export type Why = 'hidden' | 'mic' | 'sound' | 'gap';
+/** `help`: something that was said sounded serious, and help was shown. The review says only that the exam was paused. */
+export type Why = 'hidden' | 'mic' | 'sound' | 'gap' | 'help';
 /** One part, or the greeting. `used` is set when it ends. `lost`: a sound was missing, so the words were shown. */
 export interface Run { turns: Turn[]; used: number; finished: boolean; again: number; lost: boolean }
 export interface Mock {
@@ -56,12 +60,12 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
   return {
     start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead: exam.topic ? newLead(exam.topic, points, random) : null,
     parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: script(p.phase) })),
-    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation?.areas ?? [], a => uses(a.id), exam.conversation?.subjects ?? 0, random), clarify: exam.conversation?.clarify ?? [],
+    task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: leastUsed(exam.conversation?.areas ?? [], a => uses(a.id), exam.conversation?.subjects ?? 0, random), clarify: exam.conversation?.clarify ?? [], ...(EXAMINER_ANSWERS && exam.fill && { fill: exam.fill }),
   };
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.topic?.answers ?? []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end,
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.topic?.answers ?? []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])])])]), ...p.end, ...fillLines(p.fill),
 ].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
@@ -157,34 +161,38 @@ export function spoken(m: Mock, turn: Turn | null, now: number, random: Chance):
   const { script } = partOf(m) ?? {};
   if (script && !script.plan) return follow(said, now, random);
   if (!partOf(m) || left(said, now) < LAST) return next(question && m.lead ? { ...said, lead: { ...m.lead, unsure: true } } : said, now, random);
-  // An examiner who listens belongs here, and only here. From the recording in `turn` it would work out the cue that the learner
-  // now taps in the step “choose”, and pass it to `answer` when it is ready.
+  // Where the app listens to the words, the page works out the cue in the step “choose”, in place of the learner's tap: see MockTalk.tsx.
   return partOf(m)!.phase === 'topic' && !question ? answer({ ...said, step: 'choose' }, 'next', now, random) : { ...said, step: 'choose' };
 }
 
-/** What the examiner needs to know about a turn: what it, or the question in it, was about (null for something else), that a question came back, or neither. */
-export type Cue = 'next' | 'back' | { about: string | null };
+/** What the examiner needs to know about a turn: what it, or the question in it, was about (null for something else), that a question came back, or neither. Where the app listens to the words, also: one of our lines that was chosen, the last words again, or how a conversation goes on. */
+export type Cue = 'next' | 'back' | { about: string | null } | { line: Line; about?: string } | 'repeat' | { order: readonly string[]; back: boolean; first?: Line };
+const aboutIn = (cue: Cue): string | null => (typeof cue === 'object' && 'about' in cue ? cue.about ?? null : null);
 const said = (m: Mock) => m.runs.flatMap(r => r.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])));
 export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
   const p = partOf(m);
   if (m.step !== 'choose' || !p) return m;
-  if (p.script?.plan) return follow({ ...m, moves: [decideNext(p.script.plan, typeof cue === 'object' ? cue.about : null, said(m), 1 - left(m, now) / limitOf(m), random)] }, now, random);
+  if (p.script?.plan) return follow({ ...m, moves: [decideNext(p.script.plan, aboutIn(cue), said(m), 1 - left(m, now) / limitOf(m), random)] }, now, random);
+  if (cue === 'repeat') { const lines = m.says.lines.slice(m.says.opening), last = lastAsked(m.runs[m.at]!.turns, m.plan.fill); return say({ ...m, runs: change(m, r => ({ ...r, again: r.again + 1 })) }, { lines: last && !m.says.lines.includes(last) ? [last] : lines.length ? lines : m.says.lines, opening: 0 }, now); }
   const one = (l: Line | null, about?: string | null) => (l ? say(m, { lines: [l], opening: 0, ...(about && { about: [about] }) }, now) : next(m, now, random));
+  if (typeof cue === 'object' && 'line' in cue) return one(cue.line, cue.about);
   if (isLeading(m)) { // the examiner answers, and goes on in the same breath
-    const own = typeof cue === 'object' ? answerTo(m.plan.topic!, cue.about, said(m), random) : null, n = nextLead(m.plan.topic!, { ...m.lead!, asked: m.lead!.asked || !!own }, 1 - left(m, now) / p.limit, said(m), random);
+    const own = typeof cue === 'object' ? answerTo(m.plan.topic!, aboutIn(cue), said(m), random) : null, n = nextLead(m.plan.topic!, { ...m.lead!, asked: m.lead!.asked || !!own }, 1 - left(m, now) / p.limit, said(m), random);
     return say({ ...m, lead: n.lead }, { lines: [...(own ? [own] : []), n.line], opening: 0, about: [...(own ? [YOURS] : []), n.about] }, now);
   }
-  if (p.phase === 'topic' && typeof cue === 'object') return one(answerTo(m.plan.topic!, cue.about, said(m), random), YOURS); // then the learner goes on
+  if (p.phase === 'topic' && typeof cue === 'object') return one(answerTo(m.plan.topic!, aboutIn(cue), said(m), random), YOURS); // then the learner goes on
   if (p.phase === 'topic') return one(freshLine(m.plan.topic!.interruptions, said(m), random));
-  if (p.phase === 'interactive') { const about = typeof cue === 'object' ? cue.about : null; return one(m.plan.task && reply(m.plan.task, about, said(m), random), about); }
-  const back = cue === 'back' && askBack(m.course);
+  if (p.phase === 'interactive') { const about = aboutIn(cue); return one(m.plan.task && reply(m.plan.task, about, said(m), random), about); }
+  const { order = [], back: asked = cue === 'back', first = null } = typeof cue === 'object' && 'order' in cue ? cue : {};
+  if (order.length) m = { ...m, course: { ...m.course, left: inOrder(m.course.left, order) } };
+  const back = asked && askBack(m.course);
   if (back) return say({ ...m, course: back.course }, { lines: [back.line], opening: 0, about: [YOURS] }, now);
   // Every subject gets its share of the time, so the rest of a question is dropped when the next subject is due.
   const { areas } = m.course, share = 1 - left(m, now) / p.limit, where = (c: Course) => areas.indexOf(subjectOf(areas, c.now)!);
   const due = Math.min(areas.length - 1, Math.floor(share * areas.length)), n = due > where(m.course) ? nextAsk({ ...m.course, left: [] }, share, random) : nextAsk(m.course, share, random, answerSecs(m.runs[m.at]!.turns));
   if (!n) return next(m, now, random);
   const lines = p.between && where(n.course) !== where(m.course) ? [p.between, ...n.lines] : n.lines;
-  return say({ ...m, course: n.course }, { lines, opening: 0 }, now);
+  return say({ ...m, course: n.course }, { lines: first ? [first, ...lines] : lines, opening: 0 }, now);
 }
 
 /** Time passes. */

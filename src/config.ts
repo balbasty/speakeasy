@@ -12,6 +12,13 @@ export const GOOGLE_CLIENT_ID = '761091060227-t8c8832urd0ehu8d2h349snff0djnbrs.a
 /** The model that hears sounds, for “Check it” in the general practice. */
 export const SOUND_MODEL_CACHE = 'speakeasy:sound-model';
 
+declare const __EXAMINER_ANSWERS__: boolean | undefined;
+/**
+ * Whether Settings offers “The examiner answers what you ask”. Off until it has had its last review. What the examiner says for it is `fill` in the content.
+ * When it is off, nothing of it is offered, downloaded or started. EXAMINER_ANSWERS=on before the command builds the app with it.
+ */
+export const EXAMINER_ANSWERS: boolean = (typeof __EXAMINER_ANSWERS__ === 'boolean' ? __EXAMINER_ANSWERS__ : undefined) ?? false;
+
 declare const __SOUND_CHECK__: boolean | undefined;
 /**
  * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say

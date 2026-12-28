@@ -12,9 +12,13 @@
     "occasions-2-follow-2": "How long did it last",
     "songs-8-follow-1": "Do many people dance",
     "songs-intro": "Let's talk about music",
-    "transport-intro": "Let's talk about transport"
+    "transport-intro": "Let's talk about transport",
+    "go-on-2": "Yes? Go on"
   },
   "lines": {
+    "again-1": "35805fa87754d0b8",
+    "again-2": "2d481a02b9c95f5b",
+    "again-3": "e7789b0f44e4605a",
     "clarify-again": "aba0985a0e87f710",
     "clarify-explain": "b617d7ccaa3c43b5",
     "clarify-mean": "4956a4e9ac49cd28",
@@ -121,9 +125,13 @@
     "festivals-8-follow-1": "1e4e7046ea71fabe",
     "festivals-8-follow-2": "273e9e391c2fb21a",
     "festivals-intro": "02146df8678fc05c",
+    "go-on-1": "eed67b8c2a3caef6",
+    "go-on-2": "23221f36e3751b0a",
     "greeting-hello": "4667fe3b25e95571",
     "greeting-settle": "1cb6703f3096afc9",
     "greeting-start": "aea74764d5cd97fc",
+    "kind-words": "bd8cccfaa99d1315",
+    "leave-subject": "e0c2a6719ce5e553",
     "occasions-1-ask": "5d85b68057ea193e",
     "occasions-1-back": "84aa9eff2d921987",
     "occasions-1-follow-1": "68d1282a0ec48858",

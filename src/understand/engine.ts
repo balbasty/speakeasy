@@ -54,11 +54,11 @@ export class Understanding implements Examiner {
 
   constructor(private readonly start: Models, private readonly examples: ExampleFile, private readonly setup: Setup) { this.mode = { threads: setup.threads ?? usual(), together: setup.together }; }
 
-  /** Downloads both models if they are not on the device yet, tries them, and leaves the speech model ready. `onProgress` gets a share from 0 to 1. */
-  prepare(onProgress: (share: number) => void = () => {}): Promise<void> {
+  /** Downloads both models if they are not on the device yet, tries them, and leaves the speech model ready. `onProgress` gets a share from 0 to 1. `only`: with one of them. */
+  prepare(onProgress: (share: number) => void = () => {}, only?: Role): Promise<void> {
     return this.inTurn(async () => {
       this.progress = onProgress;
-      try { await this.use('match', async () => {}); await this.use('hear', async () => {}); onProgress(1); } finally { this.progress = () => {}; }
+      try { for (const r of only ? [only] : ['match', 'hear'] as const) await this.use(r, async () => {}); onProgress(1); } finally { this.progress = () => {}; }
     });
   }
   /** Gets ready early, for example while the examiner speaks: learns the task's examples once, then loads the speech model. It waits for a turn that is being understood. */

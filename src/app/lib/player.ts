@@ -37,6 +37,8 @@ export class Player {
     await Promise.all(Array.from({ length: 6 }, one));
     return lost;
   }
+  /** Which of these have a sound. */
+  async have(ids: readonly string[]): Promise<string[]> { return (await Promise.all(ids.map(async id => ((await this.file(id)) ? [id] : [])))).flat(); }
   private file(id: string): Promise<string | null> {
     let f = this.files.get(id);
     if (!f) {

@@ -12,7 +12,7 @@ import { isPhoneOrTablet } from '../pool.ts';
 import { Understanding } from '../understand/engine.ts';
 import type { ExampleFile, Models } from '../understand/engine.ts';
 import type { Recording } from '../understand/examiner.ts';
-import { asksAgain, sentences } from '../understand/text.ts';
+import { asksAgain, asksBack, sentences } from '../understand/text.ts';
 import { FAILURES, LEARN, MOST_LETTERS, PATIENCE, SPEECH } from './limits.ts';
 
 export type { Fixed } from '../safety/spoken.ts';
@@ -26,10 +26,12 @@ export interface TurnAnswer extends Heard { say: string | null; kind: 'reply' | 
 /** `next`: the ids of the follow-ups left, the best one first. `back`: the learner asked the question back. */
 export interface QuestionAnswer extends Heard { kind: 'answer'; again: boolean; back: boolean; next: string[] }
 
-export interface Options { patience?: number; random?: Chance }
+/** `careful`: only the model that writes down the words is in memory. Then our rules find a request to say something again and a question asked back, and nothing else is chosen. */
+export interface Options { patience?: number; random?: Chance; careful?: boolean }
 export class Listening {
   private readonly own: Understanding;
   private readonly patience: number;
+  private readonly careful: boolean;
   private state: 'off' | 'starting' | 'ready' = 'off';
   private failures = 0;
   private busy = false;
@@ -41,9 +43,9 @@ export class Listening {
   private round = 0;
   private task: Task | undefined;
 
-  constructor(models: Models, private readonly examples: ExampleFile, { patience = isPhoneOrTablet(navigator) ? PATIENCE.phone : PATIENCE.computer, random }: Options = {}) {
-    this.own = new Understanding(models, examples, { speech: SPEECH, together: true, threads: 1, ...(random && { random }) });
-    this.patience = patience;
+  constructor(models: Models, private readonly examples: ExampleFile, { patience = isPhoneOrTablet(navigator) ? PATIENCE.phone : PATIENCE.computer, random, careful = false }: Options = {}) {
+    this.own = new Understanding(models, examples, { speech: SPEECH, together: !careful, threads: 1, ...(random && { random }) });
+    this.patience = patience; this.careful = careful;
     addEventListener('pagehide', this.rest); document.addEventListener('visibilitychange', this.hidden);
   }
   private hidden = () => { if (document.hidden) this.rest(); };
@@ -59,14 +61,16 @@ export class Listening {
   private async work(round: number): Promise<void> {
     const now = () => round === this.round;
     try {
-      if (this.state === 'off') { this.state = 'starting'; await this.own.prepare(); }
+      if (this.state === 'off') { this.state = 'starting'; await this.own.prepare(undefined, this.careful ? 'hear' : undefined); }
       // A first turn that nobody sees: the examples of a task are learnt with it. The task may change meanwhile.
       for (let t; now() && (t = this.unknown());) { await this.own.turn(t, 'Hello.', { said: [] }); if (now()) this.learnt.add(t.id); }
       if (now()) { this.state = 'ready'; this.going = null; }
     } catch (e) { if (now()) this.failed(e); }
   }
-  /** The task, if its examples are still to be learnt. Without examples, only the rules work in it. */
-  private unknown(): Task | null { const { task } = this; return task && this.examples.tasks[task.id] && !this.learnt.has(task.id) ? task : null; }
+  /** Whether the meaning of a turn can be compared in this task. Without examples, only the rules work in it. */
+  private knows(t: Task): boolean { return !this.careful && !!this.examples.tasks[t.id]; }
+  /** The task, if its examples are still to be learnt. */
+  private unknown(): Task | null { const { task } = this; return task && this.knows(task) && !this.learnt.has(task.id) ? task : null; }
   /** Stops the models at once and gives their memory back. A later turn starts them again. */
   rest = (): void => { this.round++; this.state = 'off'; this.going = null; this.learnt.clear(); void this.own.stop().catch(() => {}); };
   /** The end of the part. */
@@ -77,7 +81,7 @@ export class Listening {
     if (this.state === 'ready') this.begin(task);
     const lines = new Set([task.prompt, ...task.replies.map(r => r.line), ...task.other].map(l => l.id));
     return this.attempt<TurnAnswer>(recording, { heard: '', say: null, kind: 'nothing' }, async heard => {
-      if (!this.examples.tasks[task.id]) return asksAgain(heard) ? { heard, kind: 'again', say: task.prompt.id } : { heard, kind: sentences(heard).length ? 'unsure' : 'nothing', say: null };
+      if (!this.knows(task)) return asksAgain(heard) ? { heard, kind: 'again', say: task.prompt.id } : { heard, kind: sentences(heard).length ? 'unsure' : 'nothing', say: null };
       const { understood: { kind }, say } = await this.own.turn(task, heard, { said }), id = say && 'line' in say ? say.line.id : null;
       return { heard, kind, say: id !== null && lines.has(id) ? id : null };
     });
@@ -85,6 +89,7 @@ export class Listening {
   async answer(question: Question, recording: Recording, left: readonly Line[]): Promise<QuestionAnswer | FixedAnswer> {
     const usual = left.map(l => l.id);
     return this.attempt<QuestionAnswer>(recording, { kind: 'answer', heard: '', again: false, back: false, next: usual }, async heard => {
+      if (this.careful) { const again = asksAgain(heard); return { kind: 'answer', heard, again, back: !again && asksBack(heard), next: usual }; }
       const { again, askedBack, next } = await this.own.answer(question, heard, left), ids = next.map(l => l.id);
       return { kind: 'answer', heard, again, back: askedBack, next: ids.length === usual.length && usual.every(id => ids.includes(id)) ? ids : usual };
     });

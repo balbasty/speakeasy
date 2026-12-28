@@ -193,7 +193,7 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
 ## The examiner without tapping
 
 An optional download, on the device only. The learner speaks, and the examiner answers without a tap. `src/understand/`
-holds it. So far only the page “The listening examiner” (`/trial-examiner`) uses it.
+holds it. The page “The listening examiner” (`/trial-examiner`) tries it, and the app has it behind a switch (`match`, below).
 
 - **Hear:** Moonshine base, or tiny, writes down the turn. A long turn is cut at its pauses first.
 - **Choose:** e5-small compares the turn with example questions for each prepared reply. When it is sure, the reply plays.
@@ -202,7 +202,7 @@ holds it. So far only the page “The listening examiner” (`/trial-examiner`) 
   covered yet comes first.
 - **When the engine fails:** it starts again by itself, first without helper threads, then also with one model at a time,
   and does the same turn again. If nothing helps, the learner taps. iPhones and iPads start without helper threads.
-- **A closed worker for the app** (`src/examiner/`, nothing in the app uses it yet): both models in one worker, a single file under `/examiner/`
+- **A closed worker for the app** (`src/examiner/`): both models in one worker, a single file under `/examiner/`
   with the policy of `/check/`: WebAssembly, no network, no other script. The page hands over the files. `Listening` in `turns.ts` gives the page the id of one of the
   task's own lines, or none. Words with a fixed answer ([SAFETY.md](SAFETY.md)) are noticed first. Nobody waits: a turn that comes before the models are ready, or takes
   longer than `limits.ts` allows, goes on without them. It shares its lock with the check of sounds, so there is never more than one model. The weights are read one by one here too.
@@ -210,7 +210,7 @@ holds it. So far only the page “The listening examiner” (`/trial-examiner`) 
   come from the development turns only.
 
 **Which examiner.** The learner picks the examiner from a list in Settings. `tap` is where everybody starts. `listen` is
-the first step without a model (below). `match`, the one above, and one or two chat models for computers may follow.
+the first step without a model, and `match` the next one, with two small models (both below). One or two chat models for computers may follow.
 
 - The choice is saved on the device under its own key, `speakeasy:examiner`. It is not part of the learner's progress, so it
   is never exported or synced: what suits a computer may be too much for a phone.
@@ -233,6 +233,25 @@ opens by itself when it is the learner's turn, and the app finds the end of the 
 - Where the sound is no help (noise, another voice, a refused or silent microphone, a browser that is slow to open it twice in a
   row), the learner taps, as before. A sound context that an iPhone takes away for a moment gets 1.5 s to come back.
 - `npm run test:hands` tries all of it in a browser with a pretend microphone.
+
+**The examiner answers what you ask** (`match`). Everything that `listen` does, and in conversations and in the Interactive part of GESE 7 the app
+also listens to the words. `EXAMINER_ANSWERS` in `src/config.ts` is the switch, and **it is off** until people
+have tried it. Without it there is no choice in Settings, no word about it in the notices, and the choice of a device counts as `tap`.
+
+- The models, tiny for hearing and e5-small, are 81 MB with the engine. The learner downloads and removes them in Settings (`src/app/examiner/model.ts`, on
+  the shared `src/app/lib/download.ts`). The page “The listening examiner” keeps its files in the same place, so removing them here removes them there.
+- `mind.ts` is what a part knows about it, `brain.ts` loads the worker, and `decide.ts` says, as plain logic, what the examiner does after a turn. If the app
+  is not sure, too slow, or has no model at the moment, the learner taps as with `listen`. "That is not what I asked" brings the same tiles.
+- **`fill`** in the content of an exam holds what the examiner says when nothing was understood (`again`), when the learner stopped in the middle of a sentence
+  (`goOn`), and after sexual or unkind words (`sexual`, `insult`). `in` names the parts. Each line is optional. Without it, or without its sound, the part goes on as with
+  `listen`. The examiner asks again at most twice in a part, and says “Yes…” at most once in a turn, which then goes on. All four exams have the lines, also for parts
+  that the app does not listen to yet. “Mm-hm” became “Yes…”, because the voice spelled it.
+- Something serious stops the exam with a help page ([SAFETY.md](SAFETY.md)), and it goes on in the same place.
+- **When the browser closes the page:** a phone does that when memory is short. A mark (`speakeasy:examiner:busy`) is set under the lock before the worker starts, and
+  goes at every orderly end. Before that, the part notes what it has come to: the exam, the part, the tasks and the seconds, never words. The next start counts that as a
+  practice. After the first time the app is careful: only the model that hears, and only our rules. After the second it goes back to `listen` and says so.
+- The mock exam uses it only after one finished practice in which the app understood something on this device.
+- `npm run test:answers` tries all of it, with the real models and with stand-ins.
 
 **Free conversation.** `/trial-chat` tries two large models on computers, before one becomes a way in Settings. It follows
 [SAFETY.md](SAFETY.md), and so must an examiner in the app.
@@ -401,6 +420,7 @@ interface Model { text: string; notes: string[] }        // a spoken-style answe
 interface Exam {
   id: string; name: string; level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
+  fill?: { again?: { in: Phase[]; line: Line }[]; goOn?: { in: Phase[]; line: Line }[]; sexual?: Line; insult?: Line }; // for “The examiner answers what you ask”
   mock: {                                                 // the full mock exam; lines by their id in greeting or closing
     minutes: number; start: string[]; end: string[];      // minutes: all of it
     parts: { phase: Phase; number?: string; minutes: number; // number: when it is not just the place, such as '4A'; minutes: whole or half

@@ -200,6 +200,70 @@
       }
     ]
   },
+  "fill": {
+    "again": [
+      {
+        "in": [
+          "topic",
+          "conversation"
+        ],
+        "line": {
+          "id": "again-1",
+          "text": "I'm sorry, I lost you for a moment there. Could you say that again?"
+        }
+      },
+      {
+        "in": [
+          "interactive"
+        ],
+        "line": {
+          "id": "again-2",
+          "text": "Sorry, what was that? I'd like to be sure I understood you."
+        }
+      },
+      {
+        "in": [
+          "interactive"
+        ],
+        "line": {
+          "id": "again-3",
+          "text": "I don't think I got your point. Could you explain it differently?"
+        }
+      }
+    ],
+    "goOn": [
+      {
+        "in": [
+          "topic",
+          "interactive",
+          "conversation"
+        ],
+        "line": {
+          "id": "go-on-1",
+          "text": "Yes…"
+        }
+      },
+      {
+        "in": [
+          "topic",
+          "interactive",
+          "conversation"
+        ],
+        "line": {
+          "id": "go-on-2",
+          "text": "Yes, please go on."
+        }
+      }
+    ],
+    "sexual": {
+      "id": "leave-subject",
+      "text": "That's not something I'd like to discuss. Let's move on."
+    },
+    "insult": {
+      "id": "kind-words",
+      "text": "I wouldn't want to speak about people like that. Let's move on."
+    }
+  },
   "topic": {
     "ideas": [
       {

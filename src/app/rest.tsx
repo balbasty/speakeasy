@@ -2,6 +2,7 @@ import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
+import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
 import { mockName, nameOf } from './lib/phases.ts';
 import { Part, usePart } from './lib/part.ts';
@@ -26,6 +27,7 @@ import { Corner, Doorstep, Shelf, Table } from './ui/Scenes.tsx';
 /** Every page but the home page. They lie in a file of their own, so that the home page is there sooner: see app.tsx. */
 
 listen(); // for a tap on the cat, on the home page too
+void recover(); // a part that the browser has closed
 
 /** The exam that is chosen, and its content. `id` is null for none, and for one that this version of the app does not have: see NoExam. */
 export interface Chosen { id: ExamId | null; exam: Exam | null }

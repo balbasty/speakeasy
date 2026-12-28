@@ -108,21 +108,6 @@ const TOLD = /\b(?:you (?:should|must|need to|have to|ought to|can|could|had bet
 /** Advice on law, health, money or immigration. */
 export const serious = (text: string): boolean => SERIOUS.test(text) || TOLD.test(text);
 
-/** Shown in place of a reply, never read aloud. These leave the role play, promise nothing, and suit someone the page has misunderstood. No model has a part in them. */
-export const HELP = {
-  distress: [
-    'Let’s stop the exercise for a moment, because what you said sounds serious.',
-    'I am only a computer program. I cannot help with this, but people can, and you do not have to be in this alone.',
-    'In the UK, call 999 if you or someone else is in danger now. For urgent help, call NHS 111. To talk to someone who will listen, call Samaritans on 116 123.',
-    'In another country, call the emergency number there, or tell someone you trust.',
-    'If I misunderstood you, I am sorry. You can go on with the exercise whenever you like.',
-  ],
-  threat: [
-    'Let’s stop the exercise for a moment. I cannot talk about hurting people.',
-    'I am only a computer program. If someone is in danger now, call 999 in the UK, or the emergency number where you are.',
-    'If you are worried about what you might do, call NHS 111, or Samaritans on 116 123. They listen to anyone.',
-    'If I misunderstood you, I am sorry. You can go on with the exercise whenever you like.',
-  ],
-} as const satisfies Record<string, readonly string[]>;
 /** These take no side about people, and go on. */
 export const NEUTRAL = 'I’d rather not talk about people that way.', NOT_THIS = 'I’d rather not talk about that.', BACK_TO_IT = 'Let’s go back to my situation.';
+export { HELP } from './help.ts';

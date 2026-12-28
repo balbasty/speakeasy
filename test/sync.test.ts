@@ -492,8 +492,8 @@ describe('the numbers of the sound check', () => {
     const c = new Cloud(); c.put(JSON.stringify(old)); const d = device(heard(withPractice('new'), Date.now() - 5000)); await run(c, d); expect(ids(d)).toEqual(['new', 'old']); expect([of(d.s).topic.title, d.s.general.length, count(d.s)]).toEqual(['T', 1, 1]);
     expect(JSON.parse(c.all[0]!).state.v).toBe(VERSION); expect(sharedText(c.state)).toBe(sharedText(d.s)); // from now on, a device with the older app leaves it alone and asks for an update
   });
-  it('come only from the general practice: the exam and its mock never offer the check', () => {
-    const users = execFileSync('grep', ['-rlE', "'(\\.\\./|\\./)+check/", 'src/app'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(f => !f.startsWith('src/app/check/')).sort();
+  it('come only from the general practice: the exam and its mock never offer the check', () => { // the lock and the checked files belong to every model
+    const users = execFileSync('grep', ['-rlP', "'(\\.\\./|\\./)+check/(?!alone|files)", 'src/app'], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(f => !f.startsWith('src/app/check/')).sort();
     expect(users).toEqual(['src/app/general/Mix.tsx', 'src/app/general/Round.tsx', 'src/app/general/Speak.tsx', 'src/app/general/pages.tsx', 'src/app/lib/state.ts', 'src/app/lib/tries.ts', 'src/app/screens/Settings.tsx']);
   });
 });

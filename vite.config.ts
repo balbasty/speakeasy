@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
 import './scripts/switch.ts'; // before src/config.ts
-import { MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
-import { withCheck } from './scripts/check-parts.ts';
+import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
+import { withAnswers, withCheck } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
@@ -96,7 +96,8 @@ function site(): Plugin {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
-      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK));
+      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS));
+      const terms = `${options.dir}/terms.html`; writeFileSync(terms, withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
@@ -197,7 +198,7 @@ function offline(fake: boolean): Plugin {
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
-        const own = filesOf(bundle, '/index.html').filter(f => SOUND_CHECK || !f.startsWith('check/')).concat(look), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'turn-recorder.js'], prints: Record<string, string> = {}, hash = createHash('sha256');
+        const own = filesOf(bundle, '/index.html').filter(f => (SOUND_CHECK || !f.startsWith('check/')) && (EXAMINER_ANSWERS || !f.startsWith('examiner/'))).concat(look), extra = ['icon.svg', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'turn-recorder.js'], prints: Record<string, string> = {}, hash = createHash('sha256');
         const page = bundle['index.html'];
         const note = (f: string, bytes: string | Uint8Array) => { prints[f] = print(bytes); hash.update(f).update(bytes); };
         for (const f of own) { const o = bundle[f]; note(f, f === look ? first : o!.type === 'chunk' ? o!.code : (o as { source: string | Uint8Array }).source); }
@@ -219,7 +220,7 @@ export default defineConfig(({ mode }) => {
     base: './',
     plugins: [credits(), site(), offline(fake)],
     resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'] },

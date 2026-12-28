@@ -10,7 +10,7 @@ export const PLANS: Record<ExamId, Plan> = {
   //                                                                            longest sentence: examiner, model answer
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
-  'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 300 } },
+  'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
@@ -43,7 +43,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
     said.set(l.text.toLowerCase(), l.id);
     short(l.id, l.text, plan.say);
     if (sentences(l.text).length > most(l.id)) bad(l.id, 'has too many sentences');
-    if (!/[.!?]$/.test(l.text)) bad(l.id, 'has no full stop or question mark at the end');
+    if (!/[.!?…]$/.test(l.text)) bad(l.id, 'has no full stop or question mark at the end');
   }
 
   // Amounts

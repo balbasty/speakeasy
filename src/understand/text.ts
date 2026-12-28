@@ -22,3 +22,6 @@ export function asksBack(text: string): boolean {
   return all.slice(-3).some(s => (isQuestion(s) && BACK.test(s)) || /^(?:and |but |so )*(?:what about|how about|and) you(?: then| yourself)?\b/i.test(s) || /[,;] (?:and|what about|how about) you[.?!]*$/i.test(s))
     || (last.split(' ').length > 6 && BACK_LATE.test(last.replace(/[.?!,;]+/g, '').replace(/ +/g, ' ').trim()));
 }
+const OPEN = /(?:^|[\s,])(?:and|because|but|so|or|um+|uh+|erm*|i think|i mean|for example|such as)$/i, WHOLE = /\b(?:(?:think|hope|guess|suppose|say|said|believe|afraid|or|and|not|even|why|do|did|does|just) so|(?:what|than|as|like) i (?:think|mean)|that's what i (?:think|mean))$/i;
+/** The learner stopped in the middle of a sentence. The speech model often puts a full stop there all the same. */
+export const unfinished = (text: string): boolean => { const last = sentences(text).at(-1) ?? '', s = last.replace(/[^a-z']+$/i, ''); return s.includes(' ') && !last.endsWith('?') && OPEN.test(s) && !WHOLE.test(s); };

@@ -42,7 +42,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   }
   const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? nameOf(exam, parts[i - 1]!.phase) : 'the greeting');
   const notes = [
-    ...m.stops.map(s => `The exam was interrupted during ${where(s.at)}, because ${WHY[s.why]}.`),
+    ...m.stops.map(s => (s.why === 'help' ? `The exam was paused during ${where(s.at)}.` : `The exam was interrupted during ${where(s.at)}, because ${WHY[s.why]}.`)),
     ...(words ? ['You chose to see the examiner’s words. In the real exam you only listen.'] : []), ...(lost ? ['A sound was missing, so you read some of the examiner’s words.'] : []),
     ...(again ? [`You asked to hear the examiner again ${again === 1 ? 'once' : `${again} times`}.`] : []), ...(recorded ? [] : ['Some or all of it was not recorded.']),
   ];

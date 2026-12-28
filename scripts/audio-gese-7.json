@@ -2,8 +2,13 @@
   "voice": "bf_emma",
   "speed": 0.8,
   "loudness": -18,
-  "spoken": {},
+  "spoken": {
+    "again-2": "I'm not sure I'm with you. Could you put that another way"
+  },
   "lines": {
+    "again-1": "c5b463e00ee8d0e0",
+    "again-2": "51efcc880e42ae37",
+    "again-3": "401ae5631fe9b69d",
     "birthday-other-1": "707c01830d6c03c2",
     "birthday-other-2": "c601c032ac14248b",
     "birthday-other-3": "05b0cc1d5586184c",
@@ -77,6 +82,8 @@
     "education-6-back": "9b0e6f7df039d858",
     "education-6-follow-1": "3ca00502b8200b97",
     "education-6-follow-2": "8565004926fb7236",
+    "go-on-1": "eed67b8c2a3caef6",
+    "go-on-2": "050b50b61aa127bf",
     "greeting-hello": "4028aeddb6b0b861",
     "greeting-settle": "8b0852089330ddec",
     "greeting-start": "90cba2238bf73740",
@@ -90,6 +97,8 @@
     "holiday-reply-4": "b849d861078c4f26",
     "holiday-reply-5": "7514f5c3e1157534",
     "holiday-reply-6": "f7405b1b84e11912",
+    "kind-words": "1a2ac170e303709f",
+    "leave-subject": "67e2dc47a27bf1d5",
     "loan-other-1": "500fd89338031ee3",
     "loan-other-2": "b0a19328d8dee74e",
     "loan-other-3": "8d7de4232eba4195",
@@ -270,5 +279,8 @@
     "topic-start": "7bc04360feed8dee",
     "topic-surprise": "d120c4529629dc09",
     "topic-why": "90bdd4333acc984f"
+  },
+  "speeds": {
+    "kind-words": 0.85
   }
 }

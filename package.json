@@ -14,6 +14,7 @@
     "test:hands": "node e2e/hands.mjs",
     "test:sizes": "node e2e/sizes.mjs",
     "test:examiner": "node e2e/examiner.mjs",
+    "test:answers": "node e2e/answers.mjs",
     "test:listener": "node e2e/listener.mjs",
     "test:chat": "node e2e/chat.mjs",
     "test:sync": "node e2e/sync.mjs",

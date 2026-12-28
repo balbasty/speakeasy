@@ -21,7 +21,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
   const s = useStore(), kind = KINDS[phase], options = kind.of(exam), [pick, setPick] = useState('any'), draw = (id: string): Script => scriptOf(exam, phase, x => uses(store.state, exam, x), Math.random, id === 'any' ? undefined : id)!;
   const [script, setScript] = useState(() => draw('any')), [stage, setStage] = useState<{ turns: Turn[]; practice: string | null } | 'setup' | 'talk'>('setup'), [sound, setSound] = useState<Sound>('idle');
   const ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (x, at) => { setSound(x); on.current?.sound(x, at); }, () => on.current?.cut()), run = useExam(player, () => {});
+  const player = ref.current ??= new Player(soundsOf(exam), (x, at) => { setSound(x); on.current?.sound(x, at); }, () => on.current?.cut()), run = useExam(exam, player, () => {});
   on.current = run;
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   useEffect(() => { player.prepare(linesInScript(script).map(l => l.id)); }, [script]);

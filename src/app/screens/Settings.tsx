@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { openFile, saveCopy } from '../lib/backup.ts';
 import { inWords } from '../lib/clock.ts';
 import { spoken } from '../lib/next.ts';
-import { SOUND_CHECK } from '../../config.ts';
+import { EXAMINER_ANSWERS, SOUND_CHECK } from '../../config.ts';
 import { Rough } from '../check/Rough.tsx';
 import { CheckSounds } from '../check/Sounds.tsx';
 import { ExaminerCard } from '../examiner/Card.tsx';
@@ -118,7 +118,7 @@ function Data() {
         <div class="row">{empty ? <button type="button" class="btn main" onClick={() => load(false)}>Load it</button> : <><button type="button" class="btn main" onClick={() => load(true)}>Combine</button><button type="button" class="btn" onClick={() => load(false)}>Replace</button></>}<button type="button" class="btn quiet" onClick={() => setFound(null)}>Cancel</button></div></div>}
       <Message m={msg} />
       <p class="row"><button type="button" class="btn danger" onClick={() => { setAll(false); setAsk(true); }}>Delete everything</button></p>
-      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, {SOUND_CHECK ? 'your topic and your settings, and the model of “Check my sounds”' : 'your topic and your settings'}. It also deletes the results and the models of “The listening examiner” and “Free conversation”. You cannot undo it.</p>
+      {ask && <Dialog title="Delete everything?" onClose={() => setAsk(false)}><p>This deletes your progress, {SOUND_CHECK ? 'your topic and your settings, and the model of “Check my sounds”' : 'your topic and your settings'}. It also deletes the results and the models of “The listening examiner”{EXAMINER_ANSWERS && ', of “The examiner answers what you ask”'} and {EXAMINER_ANSWERS && 'of '}“Free conversation”. You cannot undo it.</p>
         {sync.lastAt && <fieldset class="choice"><legend>Where?</legend>{([[false, 'Only on this device', 'You are signed out here. The copy in Google Drive stays. If you sign in again, your progress comes back.'], [true, 'Here, in Google Drive and on my other devices', 'Each of your other devices asks you before it deletes anything.']] as const).map(([v, name, more]) => <label key={name}><input type="radio" name="where" checked={all === v} onChange={() => setAll(v)} /> <span>{name}<small>{more}</small></span></label>)}</fieldset>}
         <p class="soft">The app keeps the date of this deletion, and its own files, so that it still works offline. To remove those too, clear this site’s data in your browser.</p>
         <div class="row"><button type="button" class="btn main" onClick={() => setAsk(false)}>Keep it</button><button type="button" class="btn danger" onClick={() => void wipe()}>Delete everything</button></div></Dialog>}

@@ -170,6 +170,49 @@
       }
     ]
   },
+  "fill": {
+    "again": [
+      {
+        "in": [
+          "decide"
+        ],
+        "line": {
+          "id": "again-1",
+          "text": "Sorry, which idea did you mean?"
+        }
+      }
+    ],
+    "goOn": [
+      {
+        "in": [
+          "roleplay",
+          "decide"
+        ],
+        "line": {
+          "id": "go-on-1",
+          "text": "Yes…"
+        }
+      },
+      {
+        "in": [
+          "personal",
+          "decide"
+        ],
+        "line": {
+          "id": "go-on-2",
+          "text": "OK, go on."
+        }
+      }
+    ],
+    "sexual": {
+      "id": "leave-subject",
+      "text": "Let's not talk about that. We'll go on."
+    },
+    "insult": {
+      "id": "kind-words",
+      "text": "Let's not talk about people that way. We'll go on."
+    }
+  },
   "personal": {
     "opening": [
       {
