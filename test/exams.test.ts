@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { worker } from '../scripts/worker.ts';
-import { ALL, EXAMS, LIST, aboutNames, byLevel, inUse, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
+import { ALL, EXAMS, LIST, aboutNames, byLevel, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
@@ -55,10 +55,14 @@ describe('choosing an exam', () => {
     expect(byLevel(all).map(g => [g.level, g.providers.map(p => [p.provider, p.exams.map(e => e.id)])])).toEqual([['A1', [['Trinity', ['b']]]], ['B1', [['Alpha', ['c', 'e']], ['Trinity', ['d']]]], ['C1', [['Zed', ['a']]]]]);
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
-  it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden).map(e => e.id)).toEqual(['languagecert-general']); expect(EXAMS).toEqual(ALL.filter(e => !e.hidden)); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
-  it('warns first where the level will soon not be enough for most people who want to settle', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1']); });
+  it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
+  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general']); });
+  it('says before anything else what is missing, where the app has only a part of an exam', async () => {
+    for (const o of EXAMS) { const e = await o.load(); expect(!!e.partly, o.id).toBe(!!o.notes); expect(!!o.levels, o.id).toBe(!!o.notes); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes); } }
+    expect(offered('languagecert-general').notes).toEqual(['Only speaking for now. Listening, reading and writing are not here yet.', 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.']); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
+  });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 28 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });

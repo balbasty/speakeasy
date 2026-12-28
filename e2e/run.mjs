@@ -7,6 +7,7 @@ import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
+import { aloudAt } from './aloud.mjs';
 import { partnerAt } from './partner.mjs';
 import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
@@ -300,6 +301,7 @@ for (const [size, width, height] of SIZES) {
   await examsAt({ step, open, fits, size, viewport, phone });
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
+  await aloudAt({ step, open, fits, size, viewport, phone });
   await skillsAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked, W });
