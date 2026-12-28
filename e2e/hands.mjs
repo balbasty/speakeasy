@@ -2,12 +2,12 @@
 // The browser's pretend microphone plays a file: a quiet room, somebody who speaks with a pause of two seconds inside, and the quiet room again. Needs ffmpeg.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { launch, layoutFaults, option, prepare, root, serve } from './serve.mjs';
 
-const { server, base } = serve(), tmp = mkdtempSync(join(tmpdir(), 'hands-')), wav = join(tmp, 'mic.wav'), clip = join(root, 'test/fixture/speech/question.mp3'), only = option('--only'), shots = option('--shots');
+const { server, base, out } = serve(), /* a build with EXAMINER_ANSWERS=on */ answers = readFileSync(join(out, 'sw.js'), 'utf8').includes('examiner/listener'), tmp = mkdtempSync(join(tmpdir(), 'hands-')), wav = join(tmp, 'mic.wav'), clip = join(root, 'test/fixture/speech/question.mp3'), only = option('--only'), shots = option('--shots');
 const NOISE = 'anoisesrc=c=pink:a=0.0015:r=48000:seed=3';
 // 1 s of room, the first 1.5 s of the clip, 2 s of room, all of the clip, 40 s of room.
 execFileSync('ffmpeg', ['-loglevel', 'error', '-i', clip, '-f', 'lavfi', '-t', '60', '-i', NOISE, '-filter_complex', '[0:a]aresample=48000,asplit[a][b];[a]atrim=0:1.5,adelay=1000[c];[b]adelay=4500[d];[c][d][1:a]amix=inputs=3:duration=longest:normalize=0,atrim=0:48', '-ac', '1', '-ar', '48000', '-c:a', 'pcm_s16le', wav]);
@@ -84,7 +84,7 @@ async function open({ exam = 'gese-7', way = 'listen', fast = 1, size = 'phone',
 
 for (const size of ['phone', 'laptop'].filter(s => !option('--size') || option('--size') === s)) await step(`${size}: the choice, and the offer`, async () => {
   const p = await open({ way: null, size }), { page, tap } = p;
-  await p.at('settings'); const card = page.locator('.examiners'); await card.waitFor(); assert.equal(await card.getByRole('radio').count(), 2); assert.ok(await card.getByRole('radio', { name: /^You tap/ }).isChecked()); assert.doesNotMatch(await card.innerText(), /Experimental|download/i); assert.equal(await card.getByRole('checkbox').count(), 0);
+  await p.at('settings'); const card = page.locator('.examiners'); await card.waitFor(); const ways = await card.getByRole('radio').count(); assert.equal(ways, answers ? 3 : 2); assert.ok(await card.getByRole('radio', { name: /^You tap/ }).isChecked()); if (!answers) assert.doesNotMatch(await card.innerText(), /Experimental|download/i); assert.equal(await card.getByRole('checkbox').count(), 0);
   await page.evaluate(() => localStorage.setItem('speakeasy:examiner:device', '{}')); await p.at('practise/conversation'); await page.getByText('Fewer taps?').waitFor(); await page.locator('.offer').scrollIntoViewIfNeeded(); await p.shot('offer'); assert.equal(await page.locator('.which').count(), 0); await tap('No, thanks'); assert.equal(await page.locator('.offer').count(), 0);
   for (const r of ['practise/topic', 'practise/mock', 'practise/conversation']) { await p.at(r); assert.equal(await page.locator('.offer').count(), 0, r); }
   await p.at('settings'); await card.getByText('The examiner hears when you stop').click(); await card.getByText('Give me more time').click(); await card.scrollIntoViewIfNeeded(); await p.shot('settings');
