@@ -1,5 +1,5 @@
 import { freshLine, leastUsed, shuffled, type Chance } from './talk.ts';
-import type { Chat, Exam, Heard, Hearing, Line, Personal, Phase, Joint, Play, Surprise } from './types.ts';
+import type { Chat, Exam, Heard, Hearing, Line, Pair, Personal, Phase, Joint, Play, Recorded, Surprise } from './types.ts';
 
 /**
  * The parts whose course is known before they begin are a list of moves: what the examiner says, and what comes after it.
@@ -18,19 +18,20 @@ export interface Move {
 export interface Script {
   phase: Phase; ids: string[]; moves: Move[];
   questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line }; hearing?: Hearing; surprise?: Surprise; recording?: Heard;
-  chat?: Chat & { asks?: number }; // what the partner answers once all the moves are done. `asks`: how many questions the learner has to ask, if there is a number
+  pair?: Pair;
+  chat?: Chat & { asks?: number; prompts?: Line[] }; // what the partner answers once all the moves are done. `asks`: how many questions the learner has to ask, if there is a number. `prompts`: what the examiner asks once the partner has nothing new to say
 }
-export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report' || p === 'ask';
+export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report' || p === 'ask' || p === 'recordings' || p === 'discuss';
 
 /** Seconds, all from the official format. For the notes, the content of an exam may say another time. */
 export const READ = 10, NOTES = 30, TALK = 90, REPORT = 60;
 const ANSWER = 20, PLAY = 45, REPLY = 15, TOGETHER = 120, QUESTIONS = 3;
 type Uses = (id: string) => number;
 
-/** What comes from the other parts, in a full exam. `after`: the text that was heard before the talk. `also`: the subject of the partner's talk, which both hear before they make notes. */
-export interface Around { after?: string | undefined; also?: Line | undefined }
+/** What comes from the other parts, in a full exam. `after`: the text that was heard before the talk. `also`: the subject of the partner's talk, which both hear before they make notes. `theme`: what the recordings were about. `shared`: the partner answers half of the questions. */
+export interface Around { after?: string | undefined; also?: Line | undefined; theme?: string | undefined; shared?: boolean }
 /** `pick`: the id of what the learner chose to practise. Without it, what was used least. */
-export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, { after, also }: Around = {}): Script | null {
+export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, { after, also, theme, shared }: Around = {}): Script | null {
   const one = <T extends { id: string }>(xs: readonly T[]): T => xs.find(x => x.id === pick) ?? leastUsed(xs, x => uses(x.id), 1, random)[0]!;
   const say = (...lines: Line[]): Move => ({ lines, then: 'answer' });
   if (phase === 'personal' && exam.personal) {
@@ -44,7 +45,7 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
     return { phase, ids: all.map(p => p.id), plays: all, moves: all.flatMap((p, i) => [{ ...say(...(i ? [second] : []), p.scene), ...(i && { must: PLAY }) }, say(p.reply)]) };
   }
   if (phase === 'decide' && exam.decide) {
-    const { tasks, other, agreed, sooner } = exam.decide, task = one(tasks);
+    const { tasks, other, agreed, sooner } = exam.decide, task = one(theme ? tasks.filter(t => t.theme === theme) : tasks);
     return { phase, ids: [task.id], plan: { ...task, other, agreed, sooner }, moves: [say(task.prompt)] };
   }
   if (phase === 'listening' && exam.listening) {
@@ -63,10 +64,21 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
     const { listen, thanks, talks, other } = exam.ask, t = one(talks);
     return { phase, ids: [t.id], chat: { ...t, other, asks: QUESTIONS }, moves: [{ lines: [t.prompt, listen, t.text], then: 'go' }, say(thanks)] };
   }
+  if (phase === 'recordings' && exam.recordings) {
+    const { first, second, secondPartner, again, forPartner, forYou, now, pairs } = exam.recordings, p = one(pairs), [a, b] = p.recordings as [Recorded, Recorded], texts = [a.text, b.text], asks = (r: Recorded) => r.questions.map(q => q.ask);
+    const go = (...lines: Line[]): Move => ({ lines, then: 'go' }), must = (...lines: Line[]): Move => ({ ...say(...lines), must: ANSWER }), mine = (shared ? asks(b) : [...asks(a), ...asks(b)]);
+    // In a full exam the learner answers about the first recording, and then about the details of the second. The partner does the rest.
+    const [q, ...rest] = mine, theirs = shared ? [forPartner, ...a.questions.flatMap(x => [x.ask, ...(x.partner ? [x.partner] : [])]), forYou] : [];
+    return { phase, ids: [p.id], pair: p, moves: [go(p.intro, ...texts), must(first), ...(shared && b.partner ? [go(secondPartner, b.partner)] : [must(second)]), go(again, ...(shared ? [forPartner, ...asks(a), forYou, ...asks(b)] : mine)), go(...texts), must(now, ...theirs, q!), ...rest.map(x => must(x))] };
+  }
+  if (phase === 'discuss' && exam.discuss) {
+    const { talks, other } = exam.discuss, t = one(theme ? talks.filter(x => x.theme === theme) : talks);
+    return { phase, ids: [t.id], chat: { ...t, other }, moves: [say(t.prompt)] };
+  }
   return null;
 }
 /** Every line that a script may need. */
-export const linesInScript = (s: Script): Line[] => [...s.moves.flatMap(m => m.lines), ...(s.plan ? [...[...s.plan.options, ...(s.plan.points ?? [])].map(o => o.line), ...s.plan.other, s.plan.agreed, s.plan.sooner] : []), ...(s.chat ? [...s.chat.replies.map(r => r.line), ...s.chat.other] : [])];
+export const linesInScript = (s: Script): Line[] => [...s.moves.flatMap(m => m.lines), ...(s.plan ? [...[...s.plan.options, ...(s.plan.points ?? [])].map(o => o.line), ...s.plan.other, s.plan.agreed, s.plan.sooner] : []), ...(s.chat ? [...s.chat.replies.map(r => r.line), ...s.chat.other, ...(s.chat.prompts ?? [])] : [])];
 
 /** The learner says that both have agreed. */
 export const AGREED = 'agreed';
@@ -81,9 +93,9 @@ export function decideNext(plan: NonNullable<Script['plan']>, about: string | nu
   return { lines: [freshLine(plan.other, said, random)!], then: 'answer', ...(own && { about: [own.name] }) };
 }
 /** What the partner says to what the learner asked or said. The same thing twice gets a general reply the second time. After the last question that the learner has to ask, the part is over. */
-export function chatNext({ replies, other, asks }: NonNullable<Script['chat']>, about: string | null, said: readonly string[], random: Chance = Math.random): Move {
-  const own = replies.find(r => r.about === about && !said.includes(r.line.id)), had = said.filter(id => [...replies.map(r => r.line), ...other].some(l => l.id === id)).length;
-  return { lines: [own?.line ?? freshLine(other, said, random)!], ...(own && { about: [own.about] }), then: asks && had + 1 >= asks ? 'go' : 'answer' };
+export function chatNext({ replies, other, asks, prompts = [] }: NonNullable<Script['chat']>, about: string | null, said: readonly string[], random: Chance = Math.random): Move {
+  const own = replies.find(r => r.about === about && !said.includes(r.line.id)), had = said.filter(id => [...replies.map(r => r.line), ...other].some(l => l.id === id)).length, unsaid = (l: Line) => !said.includes(l.id);
+  return { lines: [own?.line ?? (other.some(unsaid) ? null : prompts.find(unsaid)) ?? freshLine(other, said, random)!], ...(own && { about: [own.about] }), then: asks && had + 1 >= asks ? 'go' : 'answer' };
 }
 /** What was reached of a script: only that is saved with the practice. */
 export const reached = (s: Script, said: readonly string[]): string[] =>

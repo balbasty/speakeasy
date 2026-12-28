@@ -213,12 +213,12 @@ describe('an exam in which the examiner hears the end of a turn', () => {
     /** The examiner speaks, or it is quiet. */
     until() { while (this.m.step === 'examiner' || this.m.step === 'wait') { if (this.m.step === 'examiner') this.listen(2500); else this.wait(500); } return this; }
   }
-  const exams = ['gese-7', 'gese-5', 'languagecert-b1', 'ise-2'].map(id => [id, JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam] as const);
+  const exams = ['gese-7', 'gese-5', 'languagecert-b1', 'ise-2', 'ielts-life-b1'].map(id => [id, JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam] as const);
   it.each(exams)('needs no tap but for the tiles, keeps the order and says nothing twice: %s', (_, e) => {
     for (let seed = 1; seed <= 3; seed++) {
       const x = new Ears(planOf(e, () => 0, chance(seed), ['One', 'Two', 'Three', 'Four', 'Five']), seed); let n = 0;
-      while (x.until().m.step !== 'over') { const p = partOf(x.m)?.phase, about = p === 'interactive' ? { about: x.m.plan.task!.replies[n % 6]!.about } : p === 'decide' ? { about: partOf(x.m)!.script!.plan!.options[n % 6]!.name } : 'next'; expect(x.turn(p === 'topic' ? 24_000 : 5000 + (n % 4) * 3000, 700, about)).toBe('ended'); expect(++n).toBeLessThan(120); }
-      expect(x.m.runs.every(r => r.finished)).toBe(true); const tiles = x.m.plan.parts.filter(p => p.phase === 'interactive' || p.phase === 'decide' || (p.phase === 'topic' && x.m.plan.lead)); if (!x.m.plan.lead) expect(x.taps > 0).toBe(tiles.length > 0); if (!tiles.length) expect(x.taps).toBe(0);
+      while (x.until().m.step !== 'over') { const p = partOf(x.m)?.phase, about = p === 'interactive' ? { about: x.m.plan.task!.replies[n % 6]!.about } : p === 'decide' ? { about: partOf(x.m)!.script!.plan!.options[n % partOf(x.m)!.script!.plan!.options.length]!.name } : partOf(x.m)?.script?.chat ? { about: partOf(x.m)!.script!.chat!.replies[n % 4]!.about } : 'next'; expect(x.turn(p === 'topic' ? 24_000 : 5000 + (n % 4) * 3000, 700, about)).toBe('ended'); expect(++n).toBeLessThan(120); }
+      expect(x.m.runs.every(r => r.finished)).toBe(true); const tiles = x.m.plan.parts.filter(p => p.phase === 'interactive' || p.phase === 'decide' || !!p.script?.chat || (p.phase === 'topic' && x.m.plan.lead)); if (!x.m.plan.lead) expect(x.taps > 0).toBe(tiles.length > 0); if (!tiles.length) expect(x.taps).toBe(0);
       for (const r of x.m.runs) { const ids = r.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), asked = ids.filter(id => /-(ask|scene|reply|back)$|-reply-\d$/.test(id)); expect(new Set(asked).size).toBe(asked.length); }
     }
   }, 60_000);
@@ -228,6 +228,7 @@ describe('an exam in which the examiner hears the end of a turn', () => {
     expect(kinds(exams[1]![1], ['One', 'Two']).topic).toBe('answer'); // the examiner leads
     expect(kinds(exams[2]![1])).toEqual({ personal: 'answer', roleplay: 'answer', decide: 'answer', listening: 'answer', talk: 'answer talk' });
     expect(kinds(exams[3]![1]).report).toBe('answer talk');
+    expect(kinds(exams[4]![1])).toEqual({ personal: 'answer', talk: 'answer talk', ask: 'answer', recordings: 'answer', decide: 'answer', discuss: 'answer' });
   });
   it('keeps the clock running when nobody speaks, and goes on when the time is up', () => {
     const x = new Ears(planOf(real, () => 0, chance(1)), 1); x.until(); x.turn(4000); x.until(); expect(x.m.at).toBe(1); const before = x.left; expect(x.turn(0)).toBe('nobody'); expect(x.m.step).toBe('ready'); expect(Math.abs(before - x.left - 20_000)).toBeLessThan(50); expect(x.m.runs[1]!.turns.filter(t => t.who === 'you')).toHaveLength(0);

@@ -8,7 +8,7 @@ export type Level = (typeof LEVELS)[number];
 export const PAPERS = ['reading', 'texts', 'sources', 'writing'] as const;
 export type PaperPhase = (typeof PAPERS)[number];
 /** The kinds of parts that the app can play. Which of them an exam has, and in what order, comes from `mock.parts` and `paper.parts` in its content: see `partsOf`. */
-export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', ...PAPERS] as const;
+export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
 /** What the official guide of each exam lists. The content is checked against it: its areas, and the functions of its tasks and questions. */
@@ -46,6 +46,12 @@ export interface Hearing { id: string; title: string; intro: Line; text: Line; q
 export interface Chat { id: string; title: string; prompt: Line; replies: { about: string; line: Line }[]; other: Line[]; model: { who: Who; text: string }[] }
 /** A talk that the partner gives, and the answers to what the learner may ask about it. */
 export interface Told extends Omit<Chat, 'other'> { text: Line }
+/** Two short recordings of the same kind, and what each may be about: `answer` is one of the three `choices`. `partner`: what the partner answers, where a question is not for the learner. */
+export interface Recorded { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }
+/** `theme`: in a full exam, what is planned and discussed afterwards has the same one. */
+export interface Pair { id: string; title: string; theme: string; intro: Line; choices: string[]; recordings: Recorded[] }
+/** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both when nothing else fits any more. */
+export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
 /** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. */
 export interface Surprise { id: string; title: string; after?: string; prompt: Line; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
 /** A recording to report on. `again`: what the examiner asks for before the second time. `points`: what a good report has most of, each with the words of the text that say it. */
@@ -102,6 +108,10 @@ export interface Exam {
   talk?: Help & { prepare?: number; notes: Line; begin: Line; thanks: Line; topics: Surprise[]; more?: Line[] };
   /** The partner gives a talk, and the learner asks about it. `other`: what the partner says to any other question. */
   ask?: Help & { listen: Line; thanks: Line; talks: Told[]; other: Line[] };
+  /** Heard twice, with questions about the details before the second time. In a full exam the partner answers half: `secondPartner`, `forPartner` and `forYou` say whose turn it is. */
+  recordings?: Help & { first: Line; second: Line; secondPartner: Line; again: Line; forPartner: Line; forYou: Line; now: Line; pairs: Pair[] };
+  /** The two talk to each other. `other`: what the partner says to anything else. */
+  discuss?: Help & { other: Line[]; talks: Discussion[] };
   /** The learner hears a recording twice. `first`: before the first time. `ask`: after it, for a sentence or two on what it was about. `tell`: after the second time, for up to a minute, from notes. */
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
@@ -126,6 +136,7 @@ export function helpOf(e: Exam, phase: Phase): { checklist: string[]; phrases: P
   if (phase === 'sources' || phase === 'writing') return { checklist: [...new Set((e[phase]?.tasks ?? []).flatMap(t => t.checklist))], phrases: [] }; // each task has its own list
   return phase === 'reading' || phase === 'texts' ? { checklist: [], phrases: [] } : e[phase] ?? { checklist: [], phrases: [] };
 }
+const linesOfRecorded = (r: Recorded): Line[] => [r.text, ...(r.partner ? [r.partner] : []), ...r.questions.flatMap(q => [q.ask, ...(q.partner ? [q.partner] : [])])];
 const linesOfChat = (c: Chat): Line[] => [c.prompt, ...c.replies.map(r => r.line), ...c.other];
 /** Everything the examiner can say, and the partner, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Exam): Line[] => [
@@ -139,4 +150,6 @@ export const linesOf = (e: Exam): Line[] => [
   ...(e.talk ? [e.talk.notes, e.talk.begin, e.talk.thanks, ...e.talk.topics.flatMap(t => [t.prompt, ...(t.followUp ? [t.followUp] : []), ...(t.asks ?? [])]), ...(e.talk.more ?? [])] : []),
   ...(e.report ? [e.report.first, e.report.ask, e.report.tell, ...e.report.recordings.flatMap(r => [r.again, r.text])] : []),
   ...(e.ask ? [e.ask.listen, e.ask.thanks, ...e.ask.talks.flatMap(t => [t.prompt, t.text, ...t.replies.map(r => r.line)]), ...e.ask.other] : []),
+  ...(e.recordings ? [e.recordings.first, e.recordings.second, e.recordings.secondPartner, e.recordings.again, e.recordings.forPartner, e.recordings.forYou, e.recordings.now, ...e.recordings.pairs.flatMap(p => [p.intro, ...p.recordings.flatMap(linesOfRecorded)])] : []),
+  ...(e.discuss ? [...e.discuss.other, ...e.discuss.talks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.prompts])] : []),
 ];

@@ -16,11 +16,11 @@ function Playback({ take, n }: { take: Blob; n: number }) {
   return <audio controls preload="metadata" src={url} aria-label={`Your recording ${n}`} />;
 }
 
-const LONG = 400; // letters. A text as long as this is shown once, although it was heard twice
+const LONG = 400; // letters. A text as long as this, and any recording, is shown once, although it was heard twice
 /** What was said, in order, with the learner's own recordings. */
 export function Turns({ turns, words = false }: { turns: Turn[]; /** Also what the app understood, where it listened to the words. Not after a mock exam. */ words?: boolean }) {
   let n = 0;
-  const once = turns.filter((t, i) => t.who === 'you' || t.line.text.length < LONG || turns.findIndex(x => x.who === 'examiner' && x.line.id === t.line.id) === i);
+  const once = turns.filter((t, i) => t.who === 'you' || (t.line.by !== 'recording' && t.line.text.length < LONG) || turns.findIndex(x => x.who === 'examiner' && x.line.id === t.line.id) === i);
   return <ol class="turns">{once.map((t, i) => (t.who === 'examiner'
     ? <li key={i}><p class="who">{WHO[t.line.by ?? 'examiner']}{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
     : <li key={i} class="you"><p class="who">You <span class="soft">{inWords(t.secs)}</span></p>{t.take ? <Playback take={t.take.blob} n={++n} /> : <p class="soft">Not recorded</p>}{words && t.heard && <details class="heard"><summary>What the app understood</summary><p>{t.heard}</p><p class="soft">The app often mishears, also good English. This says nothing about your pronunciation.</p></details>}</li>))}</ol>;

@@ -56,8 +56,8 @@ export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: 
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
   // The subject of a talk belongs to the text that is heard before it.
-  const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt };
-  const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
+  const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), pair = scriptOf(exam, 'recordings', uses, random, undefined, { shared: true }), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt, theme: pair?.pair?.theme };
+  const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : p === 'recordings' ? pair : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
   return {
     start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead: exam.topic ? newLead(exam.topic, points, random) : null,
     parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: script(p.phase) })),

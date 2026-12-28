@@ -164,6 +164,10 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   report: <><path class="a-cream" d="M30 44H90V100H30Z" />{[[66, 44], [77, 36], [88, 40]].map(([y, w]) => <path key={y} class="a-deep" d={`M38 ${y}h${w}v4h-${w}Z`} />)}<path class="a-deep" d="M24 48V42a36 34 0 0 1 72 0V48H87V42a27 25 0 0 0 -54 0V48Z" /><path class="a-hot" d="M20 42h17v26H27q-7 0 -7 -7ZM83 42h17v19q0 7 -7 7H83Z" /></>,
   // One who talks, and a question
   ask: <><path class="a-cream" d="M14 16H70Q76 16 76 22V50Q76 56 70 56H38L26 68V56H14Q8 56 8 50V22Q8 16 14 16Z" />{[[26, 50], [36, 38]].map(([y, w]) => <path key={y} class="a-deep" d={`M17 ${y}h${w}v5h-${w}Z`} />)}<path class="a-hot" d="M52 48H106Q112 48 112 54V84Q112 90 106 90H100V102L88 90H52Q46 90 46 84V54Q46 48 52 48Z" /><path class="a-cream" d="M70 63q1 -8 9.500 -8t9.500 8q0 5 -7 8v3h-6v-6q7 -2 7 -5t-3.500 -3 -3.500 3ZM76 77h6v6h-6Z" /></>,
+  // Two recordings, one after the other
+  recordings: <>{[[34, 'a-hot'], [80, 'a-cool']].map(([y, c]) => <g key={y}><path class="a-cream" d={`M12 ${Number(y) - 20}h96v36h-96Z`} /><circle class={String(c)} cx="32" cy={Number(y) - 2} r="11" /><path class="a-cream" d={`M28 ${Number(y) - 8}l10 6 -10 6Z`} />{[8, 16, 24, 12, 20, 10].map((h, i) => <path key={i} class="a-deep" d={`M${52 + i * 9} ${Number(y) - 2 - h / 2}h4v${h}h-4Z`} />)}</g>)}</>,
+  // Two who talk
+  discuss: <><circle class="a-hot" cx="26" cy="62" r="11" /><path class="a-hot" d="M8 98a18 20 0 0 1 36 0Z" /><circle class="a-cool" cx="94" cy="62" r="11" /><path class="a-cool" d="M76 98a18 20 0 0 1 36 0Z" /><path class="a-cream" d="M12 12H54V36H34L26 46V36H12Z" /><path class="a-light" d="M66 20H108V44H94V54L86 44H66Z" /></>,
   // One long page
   reading: <><path class="a-cream" d="M28 8H92V100H28Z" /><path class="a-hot" d="M36 17H70V24H36Z" />{[32, 40, 48, 60, 68, 76, 88].map((y, i) => <path key={y} class="a-deep" d={`M36 ${y}h${i === 2 || i === 5 ? 30 : 48}v4h-${i === 2 || i === 5 ? 30 : 48}Z`} />)}</>,
   // Four short texts, one of them with bars

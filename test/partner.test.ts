@@ -53,10 +53,31 @@ describe('an exam for two', () => {
     const x = one(e, 'ask', 'told-2'); x.turn(); expect(x.said).toEqual(['told-2-prompt', 'ask-listen', 'told-2-text', 'ask-thanks']); x.say().tell({ about: 'fake thing 5' }).turn(); expect(x.last).toEqual(['told-2-5']); x.say().tell({ about: null }).turn(); expect(x.last[0]).toMatch(/^ask-other/); expect(x.m.step).toBe('ready'); x.say().tell({ about: 'fake thing 1' }).turn(); expect(x.said.at(-1)).toBe('told-2-1'); expect(x.m.step).toBe('over');
     const chat = scriptOf(e, 'ask', none, none, 'told-1')!.chat!; expect(chatNext(chat, 'fake thing 1', [], none).then).toBe('answer'); expect(chatNext(chat, 'fake thing 1', ['told-1-1', 'ask-other-1'], none)).toMatchObject({ then: 'go' });
   });
+  it('plays two recordings twice, and lets the learner answer every question when practising alone', () => {
+    const x = one(e, 'recordings', 'pair-2'), texts = () => x.said.filter(id => /-text-/.test(id)); x.turn(); expect(x.said).toEqual(['pair-2-intro', 'pair-2-text-1', 'pair-2-text-2', 'pair-first']); x.say().turn(); expect(x.last).toEqual(['pair-second']);
+    x.say().turn(); expect(x.said.slice(5)).toEqual(['pair-again', 'pair-2-ask-1a', 'pair-2-ask-1b', 'pair-2-ask-2a', 'pair-2-ask-2b', 'pair-2-text-1', 'pair-2-text-2', 'pair-now', 'pair-2-ask-1a']); // the questions come before the second time
+    for (const q of ['1b', '2a', '2b']) { x.say().turn(); expect(x.last).toEqual([`pair-2-ask-${q}`]); } x.say().turn(); expect(x.m.step).toBe('over'); expect(texts()).toHaveLength(4); expect(x.said.some(id => /partner|for-you/.test(id))).toBe(false);
+  });
+  it('shares the questions about the recordings with the partner in a full exam, and keeps one theme', () => {
+    for (const exam of [e, real]) for (let seed = 0; seed < 10; seed++) {
+      const parts = planOf(exam, none, chance(seed)).parts.map(p => p.script!), { pair, moves } = parts.find(s => s.pair)!, [a, b] = pair!.recordings, lines = moves.flatMap(m => m.lines.map(l => l.id));
+      expect(moves.filter(m => m.then === 'answer').map(m => m.lines.at(-1)!.id)).toEqual([exam.recordings!.first.id, ...b!.questions.map(q => q.ask.id)]); // three answers each
+      for (const l of [b!.partner!, ...a!.questions.map(q => q.partner!)]) expect(lines.filter(id => id === l.id)).toHaveLength(1); for (const r of [a!, b!]) expect(lines.filter(id => id === r.text.id)).toHaveLength(2);
+      const plan = parts.find(s => s.plan)!.plan!; expect(plan.theme).toBe(pair!.theme); expect(exam.discuss!.talks.find(t => t.id === parts.at(-1)!.ids[0])!.theme).toBe(pair!.theme);
+    }
+  });
+  it('lets the two discuss from one instruction, and the examiner helps only when the partner has nothing new', () => {
+    const x = one(e, 'discuss', 'both-1'); x.turn(); expect(x.said).toEqual(['both-1-prompt']); x.say().tell({ about: 'fake thing 2' }).turn(); expect(x.last).toEqual(['both-1-2']);
+    const next = () => { x.say().tell({ about: null }).turn(); return x.last[0]!; }; expect([next(), next()].toSorted()).toEqual(['both-other-1', 'both-other-2']); expect([next(), next()]).toEqual(['both-1-help-1', 'both-1-help-2']); x.say().tell({ about: 'fake thing 1' }).turn(); expect(x.last).toEqual(['both-1-1']);
+  });
+  it('checks the recordings', () => {
+    const wrong = (change: (x: Exam) => void) => { const x = duo(); change(x); return checkExam(x).join('\n'); };
+    expect(wrong(x => { x.recordings!.pairs[0]!.recordings[0]!.answer = 'nothing'; })).toContain('is not one of the choices'); expect(wrong(x => { x.recordings!.pairs[0]!.recordings[1]!.questions[0]!.quote = 'zzz'; })).toContain('is not in the text'); expect(wrong(x => { x.decide!.tasks.pop(); })).toContain('has nothing for the theme “fake theme 3”');
+  });
   it.each([['made up', e], ['real', real]] as const)('does the whole exam in its time and in its order: %s', (_, exam) => {
     for (let seed = 0; seed < 12; seed++) {
       const x = new Play(planOf(exam, none, chance(seed)), seed), all = new Set(linesOf(exam).map(l => l.id)), order: Phase[] = []; let n = 0;
-      while (x.turn().m.step !== 'over' && n++ < 100) { const p = partOf(x.m)!; if (order.at(-1) !== p.phase) order.push(p.phase); if (x.m.step === 'choose') x.tell({ about: n % 3 ? p.script!.chat!.replies[n % 4]!.about : null }); else x.say(x.last.includes('talk-begin') ? 88_000 : 8000); }
+      while (x.turn().m.step !== 'over' && n++ < 200) { const p = partOf(x.m)!; if (order.at(-1) !== p.phase) order.push(p.phase); if (x.m.step === 'choose') x.tell({ about: n % 3 ? (p.script!.chat?.replies.map(r => r.about) ?? [...p.script!.plan!.options, ...p.script!.plan!.points!].map(o => o.name))[n % 4]! : null }); else x.say(x.last.includes('talk-begin') ? 88_000 : 8000); }
       expect(order).toEqual(exam.mock.parts.map(p => p.phase)); expect(x.m.runs.every(r => r.finished)).toBe(true); for (const id of x.said) expect(all.has(id), id).toBe(true);
       expect(x.m.runs.reduce((s, r) => s + r.used, 0) / 60_000).toBeLessThan(exam.mock.parts.reduce((s, p) => s + p.minutes, 0) + 1);
       const of = (p: Phase) => x.m.plan.parts.find(y => y.phase === p)!.script!, told = of('ask').chat!; expect(of('talk').moves[0]!.lines.map(l => l.id)).toContain(told.prompt.id); expect(x.said.filter(id => id === told.prompt.id)).toHaveLength(2); // both subjects come before the minute for notes

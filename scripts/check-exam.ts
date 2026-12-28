@@ -14,7 +14,7 @@ export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
   'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, asked: false, from: 'www.trinitycollege.com' },
   'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
-  'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },
+  'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },
   'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
 
@@ -169,7 +169,7 @@ export function checkExam(data: unknown): string[] {
       turns(k.model, `${p}.model`);
     });
   });
-  const hearings = new Set<unknown>();
+  const hearings = new Set<unknown>(), themes = new Set<string>();
   part('listening', ['read', 'first', 'again', 'questions', 'texts'], o => {
     some(o, 'listening', ['read', 'first', 'again', 'questions']);
     list(o.texts, 'listening.texts', 1, MANY, (x, p) => {
@@ -197,6 +197,25 @@ export function checkExam(data: unknown): string[] {
     some(o, 'ask', ['listen', 'thanks']); list(o.other, 'ask.other', 2, MANY, heard);
     list(o.talks, 'ask.talks', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'text', 'replies', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); heard(k.text, `${p}.text`); replies(k, p); });
   });
+  part('recordings', ['first', 'second', 'secondPartner', 'again', 'forPartner', 'forYou', 'now', 'pairs'], o => {
+    some(o, 'recordings', ['first', 'second', 'secondPartner', 'again', 'forPartner', 'forYou', 'now']);
+    list(o.pairs, 'recordings.pairs', 1, MANY, (x, p) => {
+      const k = obj(x, p, ['id', 'title', 'theme', 'intro', 'choices', 'recordings']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); themes.add(text(k.theme, `${p}.theme`)); const intro = line(k.intro, `${p}.intro`), choices = texts(k.choices, `${p}.choices`, 3, 3);
+      for (const c of choices) if (!intro.includes(c)) bad(`${p}.intro`, `does not name “${c}”`);
+      const right = list(k.recordings, `${p}.recordings`, 2, 2, (y, q) => { const n = q.endsWith('[1]');
+        const r = obj(y, q, ['text', 'answer', 'questions', ...(n ? ['partner'] : [])]), whole = line(r.text, `${q}.text`, 'recording'); if (n) heard(r.partner, `${q}.partner`); if (!choices.includes(r.answer as string)) bad(`${q}.answer`, 'is not one of the choices');
+        list(r.questions, `${q}.questions`, 2, 2, (z, s) => { const c = obj(z, s, ['ask', 'answer', 'quote', ...(n ? [] : ['partner'])]); line(c.ask, `${s}.ask`); text(c.answer, `${s}.answer`); if (!n) heard(c.partner, `${s}.partner`); if (!whole.includes(text(c.quote, `${s}.quote`))) bad(`${s}.quote`, 'is not in the text'); });
+        return String(r.answer);
+      });
+      unique(right, `${p}.recordings`);
+    });
+  });
+  part('discuss', ['other', 'talks'], o => {
+    list(o.other, 'discuss.other', 2, MANY, heard);
+    list(o.talks, 'discuss.talks', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'theme', 'prompt', 'replies', 'prompts', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.prompts, `${p}.prompts`, 1, 3, line); replies(k, p); });
+  });
+  // In a full exam, the recordings, the plan and the discussion share a theme.
+  if (rules.phases.includes('recordings')) for (const [name, all] of [['decide', (e.decide as Obj | undefined)?.tasks], ['discuss', (e.discuss as Obj | undefined)?.talks]] as const) for (const t of themes) if (!Array.isArray(all) || !all.some(x => (x as Obj)?.theme === t)) bad(name, `has nothing for the theme “${t}”`);
   if (rules.partner) text(obj(e.partner, 'partner', ['name']).name, 'partner.name');
 
   part('report', ['first', 'ask', 'tell', 'recordings'], o => {

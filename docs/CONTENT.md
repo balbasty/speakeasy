@@ -15,6 +15,9 @@ All of it is original. Ids are permanent: change the text of a line, never its i
   The app cannot understand an answer, so every line must suit any sensible one. In a role play, `reply` is the examiner's second turn and has to fit whatever the learner said first.
   In `decide`, the learner taps the idea that was talked about and hears its `line`, and `other` when it is anything else. In `listening`, each question has one answer, and `quote` is copied from the text,
   which `npm run validate` checks. A talk names in `after` the listening text whose subject it goes on with.
+- IELTS Life Skills B1 is taken by two, and the app plays the other candidate, `partner`. A line that is not the examiner's says whose it is: `"by": "partner"` or `"by": "recording"`. The checks ask for it wherever the partner speaks.
+  In `personal` (`together`), `ask` and `discuss` the learner taps what the turn was about and hears that `reply`, or one of `other`. A reply covers its whole subject, so that it fits any question about it, and where the two talk to each other it ends with a question back.
+  In `recordings` the questions about the details are heard before the second time. Alone, the learner answers all six. In the full exam it is three, and the partner's lines answer the rest. The `theme` of the recordings is also that of the plan and of the discussion.
 - ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
   Its `closing` ids are `closing-to-task`, `closing-to-conversation` and `closing-to-listening`. The people, places and figures in its texts are invented, and the app says so.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
@@ -75,6 +78,7 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 `scripts/audio-<exam>.json` holds the settings and a hash for each line:
 
 - `voice`, `speed` and `loudness` (LUFS) apply to every line. Changing one remakes everything.
+- `by` gives another voice and speed to all lines of one speaker: `bm_lewis` for the partner, the lowest voice, so that nobody takes him for the examiner.
 - `voices` and `speeds` map a line id to another voice or speed. In ISE II they give the eight recordings three other speakers, and the length that the exam has.
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
@@ -97,6 +101,9 @@ For ISE II two models listened to every file (Moonshine base and Whisper small, 
 About 30 short lines had a stray sound before the first word or after the last one, or a word that was heard as another. They were made again: without the last mark in `spoken`, at another speed, or, in seven places, with
 other words in the content. What is still not heard as written is spelling, numbers, short forms (they're, they are) and names. The eight recordings last between 2:35 and 2:42, and the exam says 2:30 to 2:45.
 No person has listened yet, and no teacher has read the content.
+
+For IELTS Life Skills one model listened to every file (Moonshine base, 28 December 2026). Three lines were heard with a stray sound or a wrong word, and were made again with other words or without the last mark. The rest of what is not heard as written is numbers, spelling
+and short forms. No person has listened yet, and no teacher has read the content.
 
 ## General practice
 

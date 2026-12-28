@@ -69,7 +69,7 @@ async function open({ exam = 'gese-7', way = 'listen', fast = 1, size = 'phone',
     away: () => page.evaluate(() => { location.hash = '#/practise'; }).then(() => says(/^Practise$/)),
     async done() { await page.waitForTimeout(300); const f = await page.evaluate(() => window.faults); assert.deepEqual(f, []); await p.micOff(); await context.close(); },
     /** Plays a part, or all of them, without a tap but for the tiles. Counts those. */
-    async alone(end, ms = 400_000) {
+    async alone(end, ms = 600_000) {
       let tiles = 0; const seen = new Set();
       for (const till = Date.now() + ms; ;) {
         const now = await page.evaluate(() => ({ h: document.querySelector('h1')?.textContent ?? '', step: document.querySelector('.turn')?.dataset.step, part: document.querySelector('.part')?.textContent ?? '' })); if (now.part) seen.add(now.part);
@@ -94,7 +94,7 @@ for (const size of ['phone', 'laptop'].filter(s => !option('--size') || option('
   await p.at('settings'); await tap('Delete everything'); await page.locator('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted.').waitFor(); assert.equal(await page.evaluate(() => localStorage.getItem('speakeasy:examiner')), null); await p.context.close();
 });
 
-const PHASES = { 'gese-7': ['topic', 'interactive', 'conversation'], 'gese-5': ['topic', 'conversation'], 'languagecert-b1': ['personal', 'roleplay', 'decide', 'listening', 'talk'], 'ise-2': null };
+const PHASES = { 'gese-7': ['topic', 'interactive', 'conversation'], 'gese-5': ['topic', 'conversation'], 'languagecert-b1': ['personal', 'roleplay', 'decide', 'listening', 'talk'], 'ielts-life-b1': ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], 'ise-2': null };
 for (const exam of Object.keys(PHASES)) await step(`a whole mock exam without a tap: ${exam}`, async () => {
   const p = await open({ exam, fast: 4 }), { page, tap } = p; await p.at('practise/mock'); await tap('Check sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); await tap('Start and record');
   const { tiles, seen } = await p.alone(/That was the whole exam/); console.log(`   ${await p.turns()} turns, ${tiles} tiles, ${seen.join('; ')}`); await page.waitForTimeout(5500); await p.micOff(); const saved = await p.saved(), phases = saved.map(x => x.phase); if (PHASES[exam]) assert.deepEqual(phases, PHASES[exam]); else console.log(`   ${phases}`); assert.ok(saved.every(x => x.secs > 5)); assert.equal(phases.length, new Set(phases).size, 'each part is saved once');

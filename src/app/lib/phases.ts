@@ -11,7 +11,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   listening: { name: 'Listening' },
   talk: { name: 'Short talk' },
   report: { name: 'Listening report' },
-  ask: { name: 'Listen to your partner and ask' },
+  ask: { name: 'Listen to your partner and ask' }, recordings: { name: 'Two recordings' }, discuss: { name: 'Discuss together' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
   sources: { name: 'Writing from texts' },

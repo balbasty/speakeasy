@@ -8,7 +8,7 @@ Until then they are marked "to check".
 1. Trinity GESE Grade 7 (B2) and Grade 5 (B1): in the app.
 2. LanguageCert International ESOL SELT B1 (Speaking & Listening): in the app. Its kinds of task are for later exams too.
 3. Trinity ISE II (B2), all four skills: in the app. It is the first exam with reading and writing. Facts and sources: [ISE-2.md](ISE-2.md).
-4. IELTS Life Skills B1.
+4. IELTS Life Skills B1: being built. Its content and all six exercises are there, but `hidden` in `exams.ts` keeps it from the learner until its page and the last checks are done.
 5. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 6. PTE Home B1, then A1 and A2.
 7. IELTS for UKVI, speaking first, then reading and writing. C1 and C2 after that.
@@ -29,13 +29,16 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 |---|---|---|---|
 | Prepared topic | `topic` | GESE 4 and up, ISE | yes |
 | Learner leads with questions | `interactive` | GESE 7 and up, ISE II | yes |
-| Conversation on a subject | `conversation` | GESE, ISE, IELTS Life Skills | yes |
-| Short questions about yourself | `personal` | LanguageCert, IELTS (to check) | yes |
+| Conversation on a subject | `conversation` | GESE, ISE | yes |
+| Short questions about yourself | `personal` | LanguageCert, IELTS Life Skills (then the two ask each other), IELTS (to check) | yes |
 | Role play | `roleplay` | LanguageCert | yes |
-| Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner (to check) | yes; the app's examiner has fixed lines, said openly |
+| Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner | yes; the app's examiner or partner has fixed lines, said openly |
 | Listen twice, answer aloud | `listening` | LanguageCert | yes; the learner compares the answers |
 | Listen twice, make notes, report aloud | `report` | ISE II | yes; the learner compares the points |
-| Short talk on a surprise subject | `talk` | LanguageCert, IELTS (to check) | yes |
+| Short talk on a surprise subject | `talk` | LanguageCert, IELTS Life Skills, IELTS (to check) | yes |
+| Hear the partner's talk, then ask about it | `ask` | IELTS Life Skills | yes; the partner has fixed lines |
+| Two short recordings, with choices and details | `recordings` | IELTS Life Skills | yes; the learner compares the answers |
+| Discuss something with a partner | `discuss` | IELTS Life Skills | yes; the partner has fixed lines |
 | Talk from a picture | | GESE 2 and 3 (to check), PTE Home | no |
 | Repeat a sentence, retell a story | | PTE Home | in part, in general practice |
 | Read one long text: titles, true statements, gaps | `reading` | ISE II, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
@@ -43,7 +46,7 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Write from texts | `sources` | ISE II | yes; time, word count, checklist and model answers, but no grade |
 | Write about a subject: letter, essay, report | `writing` | every four-skills test | yes, the same way |
 
-The first three have their own course in `practice.ts` and `mock.ts`. The next six follow a **script** (`src/app/lib/script.ts`): a list of moves, each with the lines of the
+The first three have their own course in `practice.ts` and `mock.ts`. The spoken ones after them follow a **script** (`src/app/lib/script.ts`): a list of moves, each with the lines of the
 examiner and what comes after them (the learner answers, a silence, or the next move at once). One exercise and the same part of the mock exam run the same
 script. A new spoken kind needs a script, its checks in `scripts/check-exam.ts` and what lies on the table while it runs (`src/app/screens/Kinds.tsx`).
 

@@ -19,6 +19,18 @@
       "text": "Thank you. Now it's your partner's turn to talk."
     },
     {
+      "id": "to-recordings",
+      "text": "Thank you, both of you. Now we'll do some listening. You can write notes while you listen."
+    },
+    {
+      "id": "to-decide",
+      "text": "Thank you. The next thing is for the two of you to plan together. Here's a card with some ideas."
+    },
+    {
+      "id": "to-discuss",
+      "text": "Thank you. Let's put the card away, and stay with the same subject for a few more minutes."
+    },
+    {
       "id": "end",
       "text": "Thank you, both of you. That's the end of the test."
     },
@@ -126,6 +138,97 @@
             "item": "I used \"how\", \"why\", \"what\" or \"when\", so my partner could say more than \"yes\" or \"no\".",
             "go": "practise/sentences/questions",
             "name": "Short sentences: Questions"
+          }
+        ]
+      },
+      {
+        "phase": "recordings",
+        "number": "2A",
+        "minutes": 5,
+        "opening": [
+          "to-recordings"
+        ],
+        "name": "Two recordings",
+        "short": "You hear two short recordings twice. You say what they are about, and you answer questions about the details.",
+        "next": [
+          {
+            "item": "I understood the main idea of both recordings the first time.",
+            "go": "practise/quiet",
+            "name": "Without speaking"
+          },
+          {
+            "item": "My answers about the details were the same as the right ones, or close to them.",
+            "go": "practise/quiet",
+            "name": "Without speaking"
+          },
+          {
+            "item": "I gave short, clear answers, and I didn't leave any question out.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          }
+        ]
+      },
+      {
+        "phase": "decide",
+        "number": "2B",
+        "minutes": 3,
+        "opening": [
+          "to-decide"
+        ],
+        "name": "Plan together",
+        "short": "You and your partner choose one of three ideas, and then plan three more things.",
+        "next": [
+          {
+            "item": "I gave reasons for what I liked and what I didn't like.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I asked my partner questions: \"What do you think?\", \"Do you agree?\"",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I answered what my partner said, before I went on to the next thing.",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          },
+          {
+            "item": "I made suggestions: \"We could...\", \"Why don't we...?\", \"Shall we...?\"",
+            "go": "practise/phrases/suggesting",
+            "name": "Useful phrases: Making suggestions"
+          }
+        ]
+      },
+      {
+        "phase": "discuss",
+        "number": "2B",
+        "minutes": 4,
+        "opening": [
+          "to-discuss"
+        ],
+        "name": "Discuss together",
+        "short": "You and your partner talk to each other about the same subject.",
+        "next": [
+          {
+            "item": "I said what I think, and I gave a reason or an example.",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I asked my partner questions, and I listened to the answers.",
+            "go": "practise/sentences/questions",
+            "name": "Short sentences: Questions"
+          },
+          {
+            "item": "I said when I agreed, and I said politely when I didn't.",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          },
+          {
+            "item": "I kept the talk going when it got quiet: \"And what about...?\"",
+            "go": "practise/phrases/moving-on",
+            "name": "Useful phrases: Moving on"
           }
         ]
       }
@@ -2137,6 +2240,2431 @@
       "My questions were about what my partner said, not about something else.",
       "My questions had the right order of words: \"Why did you...?\", \"What was it like?\"",
       "I used \"how\", \"why\", \"what\" or \"when\", so my partner could say more than \"yes\" or \"no\"."
+    ]
+  },
+  "recordings": {
+    "first": {
+      "id": "rec-first",
+      "text": "First recording: what is it about?"
+    },
+    "second": {
+      "id": "rec-second",
+      "text": "And what is the second recording about?"
+    },
+    "secondPartner": {
+      "id": "rec-second-partner",
+      "text": "Thank you. And what about the second recording, Marco?"
+    },
+    "again": {
+      "id": "rec-again",
+      "text": "You'll hear both of them once more. Here are the questions first."
+    },
+    "forPartner": {
+      "id": "rec-for-partner",
+      "text": "Marco, these two questions are for you."
+    },
+    "forYou": {
+      "id": "rec-for-you",
+      "text": "And these two are for you."
+    },
+    "now": {
+      "id": "rec-now",
+      "text": "Now let's have the answers."
+    },
+    "pairs": [
+      {
+        "id": "pair-flat",
+        "title": "Messages about a flat",
+        "theme": "flat",
+        "intro": {
+          "id": "pair-flat-intro",
+          "text": "You'll hear two phone messages about a new flat. What is each one about: the keys, the furniture, or the neighbours?"
+        },
+        "choices": [
+          "the keys",
+          "the furniture",
+          "the neighbours"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-flat-text-1",
+              "text": "Hello, it's Julia from the office. I'm sorry, but I can't meet you at the flat on Friday morning, because I have to be in another town. So please come to the office and get the keys there. We're open until half past five. If that's too early for you, call my colleague Peter. He lives in the same street as you, and he can bring them to you in the evening.",
+              "by": "recording"
+            },
+            "answer": "the keys",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-flat-ask-1a",
+                  "text": "In the first message, when does the office close?"
+                },
+                "answer": "At half past five.",
+                "quote": "We're open until half past five.",
+                "partner": {
+                  "id": "pair-flat-partner-1a",
+                  "text": "It closes at half past five.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-flat-ask-1b",
+                  "text": "In the first message, who can bring the keys in the evening?"
+                },
+                "answer": "Her colleague Peter.",
+                "quote": "He lives in the same street as you, and he can bring them to you in the evening.",
+                "partner": {
+                  "id": "pair-flat-partner-1b",
+                  "text": "It's her colleague. I think his name's Peter.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-flat-text-2",
+              "text": "Hi, it's Adam. I've just measured the living room again, and I've got bad news. The big sofa won't go through the door. It's ten centimetres too wide! My brother says that we can take the legs off, but I don't think that's enough. Let's keep the small one, and sell the big one online. Could you take some photos of it tonight? Somebody at work is already interested.",
+              "by": "recording"
+            },
+            "answer": "the furniture",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-flat-ask-2a",
+                  "text": "In the second message, what's wrong with the big sofa?"
+                },
+                "answer": "It's too wide for the door.",
+                "quote": "The big sofa won't go through the door. It's ten centimetres too wide!"
+              },
+              {
+                "ask": {
+                  "id": "pair-flat-ask-2b",
+                  "text": "In the second message, what does Adam want the other person to do tonight?"
+                },
+                "answer": "Take some photos of the sofa.",
+                "quote": "Could you take some photos of it tonight?"
+              }
+            ],
+            "partner": {
+              "id": "pair-flat-partner-main",
+              "text": "The second one's about the furniture. He talks about a sofa.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-course",
+        "title": "Messages from a school",
+        "theme": "course",
+        "intro": {
+          "id": "pair-course-intro",
+          "text": "You'll hear two messages from a school for adults. What is each one about: a new teacher, another room, or a trip?"
+        },
+        "choices": [
+          "a new teacher",
+          "another room",
+          "a trip"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-course-text-1",
+              "text": "Good afternoon. This is a message for everybody in the Tuesday drawing class. There's water on the floor of room twelve, so we can't use it this week. Your class will be in the library instead, on the second floor. Please come in by the side door, because the main entrance is closed after six. And don't bring your paints this time, only pencils. The library has a new carpet!",
+              "by": "recording"
+            },
+            "answer": "another room",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-course-ask-1a",
+                  "text": "In the first message, where will the class be this week?"
+                },
+                "answer": "In the library, on the second floor.",
+                "quote": "Your class will be in the library instead, on the second floor.",
+                "partner": {
+                  "id": "pair-course-partner-1a",
+                  "text": "It'll be in the library, on the second floor.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-course-ask-1b",
+                  "text": "In the first message, what should the students bring?"
+                },
+                "answer": "Only pencils, no paints.",
+                "quote": "And don't bring your paints this time, only pencils.",
+                "partner": {
+                  "id": "pair-course-partner-1b",
+                  "text": "They should only bring pencils, because of the new carpet.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-course-text-2",
+              "text": "Hello, this is Nadia from the photography class. A few of you asked me about Saturday, so here's the plan. We'll meet at the harbour at seven in the morning. I know that's early, but the light is best then. We'll take photos of the fishing boats, and after that we'll have breakfast together. The breakfast is included in the price. Please wear warm clothes, because it's always windy there.",
+              "by": "recording"
+            },
+            "answer": "a trip",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-course-ask-2a",
+                  "text": "In the second message, why do they have to meet so early?"
+                },
+                "answer": "Because the light is best then.",
+                "quote": "I know that's early, but the light is best then."
+              },
+              {
+                "ask": {
+                  "id": "pair-course-ask-2b",
+                  "text": "In the second message, what will they do after they've taken the photos?"
+                },
+                "answer": "Have breakfast together.",
+                "quote": "after that we'll have breakfast together"
+              }
+            ],
+            "partner": {
+              "id": "pair-course-partner-main",
+              "text": "I think the second one's about a trip. They're going to the harbour.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-sport",
+        "title": "Messages from a sports centre",
+        "theme": "sport",
+        "intro": {
+          "id": "pair-sport-intro",
+          "text": "You'll hear two messages from a sports centre. What is each one about: the opening times, the prices, or something that was lost?"
+        },
+        "choices": [
+          "the opening times",
+          "the prices",
+          "something that was lost"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-sport-text-1",
+              "text": "Hello, this is a message for Mr Novak. We've found a blue bag under a bench, and there's a card with your name in it. There's also a pair of glasses and a towel. I'm afraid the towel is still very wet! You can get the bag at the desk any day until ten in the evening. Please bring something with your photo on it, so that we know it's really you.",
+              "by": "recording"
+            },
+            "answer": "something that was lost",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-sport-ask-1a",
+                  "text": "In the first message, where did they find the bag?"
+                },
+                "answer": "Under a bench.",
+                "quote": "We've found a blue bag under a bench",
+                "partner": {
+                  "id": "pair-sport-partner-1a",
+                  "text": "It was under a bench.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-sport-ask-1b",
+                  "text": "In the first message, what does the man need to bring?"
+                },
+                "answer": "Something with his photo on it.",
+                "quote": "Please bring something with your photo on it",
+                "partner": {
+                  "id": "pair-sport-partner-1b",
+                  "text": "He has to bring something with his photo on it.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-sport-text-2",
+              "text": "Thank you for calling the sports centre. From the first of March, the pool will open one hour earlier, at six in the morning, from Monday to Friday. At the weekend nothing will change, and we'll still open at nine. The climbing wall will be closed for the whole of March, because we're making it higher. We're sorry about that. If you've already booked a lesson there, we'll phone you this week.",
+              "by": "recording"
+            },
+            "answer": "the opening times",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-sport-ask-2a",
+                  "text": "In the second message, what time will the pool open from Monday to Friday?"
+                },
+                "answer": "At six in the morning.",
+                "quote": "the pool will open one hour earlier, at six in the morning"
+              },
+              {
+                "ask": {
+                  "id": "pair-sport-ask-2b",
+                  "text": "In the second message, why will the climbing wall be closed?"
+                },
+                "answer": "Because they're making it higher.",
+                "quote": "The climbing wall will be closed for the whole of March, because we're making it higher."
+              }
+            ],
+            "partner": {
+              "id": "pair-sport-partner-main",
+              "text": "The second one's about the opening times.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-food",
+        "title": "Messages about food",
+        "theme": "food",
+        "intro": {
+          "id": "pair-food-intro",
+          "text": "You'll hear two messages about food. What is each person talking about: a table in a restaurant, some shopping, or a recipe?"
+        },
+        "choices": [
+          "a table in a restaurant",
+          "some shopping",
+          "a recipe"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-food-text-1",
+              "text": "Hi, it's Tom. I'm trying to make your lemon cake, and I've got a problem. You wrote two hundred grams of sugar, but you didn't write how many eggs. Is it three or four? I've already used three, and it looks very dry. And do I put it in the oven for forty minutes, or for an hour? My sister's coming at five, so please call me back quickly. Thanks!",
+              "by": "recording"
+            },
+            "answer": "a recipe",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-food-ask-1a",
+                  "text": "In the first message, what information is missing?"
+                },
+                "answer": "How many eggs he needs.",
+                "quote": "you didn't write how many eggs",
+                "partner": {
+                  "id": "pair-food-partner-1a",
+                  "text": "He doesn't know how many eggs he needs.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-food-ask-1b",
+                  "text": "In the first message, who's coming at five?"
+                },
+                "answer": "His sister.",
+                "quote": "My sister's coming at five",
+                "partner": {
+                  "id": "pair-food-partner-1b",
+                  "text": "His sister's coming at five.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-food-text-2",
+              "text": "Hello Mum, it's me. I'm in the supermarket, and I've got your list here. They don't have the brown bread that you like, so I've taken the one with seeds. I've got the apples and the rice too. But I can't read the last word. Is it soap, or soup? You really need to write more clearly! I'll wait next to the cheese for a few minutes, so send me a message.",
+              "by": "recording"
+            },
+            "answer": "some shopping",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-food-ask-2a",
+                  "text": "In the second message, why did she take a different kind of bread?"
+                },
+                "answer": "They didn't have the brown bread that her mother likes.",
+                "quote": "They don't have the brown bread that you like, so I've taken the one with seeds."
+              },
+              {
+                "ask": {
+                  "id": "pair-food-ask-2b",
+                  "text": "In the second message, what's the problem with the list?"
+                },
+                "answer": "She can't read the last word.",
+                "quote": "But I can't read the last word."
+              }
+            ],
+            "partner": {
+              "id": "pair-food-partner-main",
+              "text": "The second one's about some shopping. She's in a supermarket.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-work",
+        "title": "Messages at work",
+        "theme": "work",
+        "intro": {
+          "id": "pair-work-intro",
+          "text": "You'll hear two messages for people at work. What is each one about: a meeting, a present, or a computer?"
+        },
+        "choices": [
+          "a meeting",
+          "a present",
+          "a computer"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-work-text-1",
+              "text": "Hi, it's Hannah from the second floor. As you know, Mr Lee is leaving us on Thursday, after eighteen years. We've bought him a watch, and we'd like everybody to write something on the card. It's in the top drawer of my desk. Please don't leave it on the table, because he often walks past! If you want to give some money too, there's an envelope next to it.",
+              "by": "recording"
+            },
+            "answer": "a present",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-work-ask-1a",
+                  "text": "In the first message, what have they bought for Mr Lee?"
+                },
+                "answer": "A watch.",
+                "quote": "We've bought him a watch",
+                "partner": {
+                  "id": "pair-work-partner-1a",
+                  "text": "They've bought him a watch.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-work-ask-1b",
+                  "text": "In the first message, where's the card?"
+                },
+                "answer": "In the top drawer of Hannah's desk.",
+                "quote": "It's in the top drawer of my desk.",
+                "partner": {
+                  "id": "pair-work-partner-1b",
+                  "text": "It's in her desk, in the top drawer.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-work-text-2",
+              "text": "Good morning, this is David. I'm calling about ten o'clock today. Our guests are still at the airport, because their plane was late, so we'll start at two in the afternoon instead. The room is the same. Could you please print the new price list for everybody? We'll need eight copies. And please tell Maria too, because she isn't answering her phone. I'll bring some sandwiches for all of us.",
+              "by": "recording"
+            },
+            "answer": "a meeting",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-work-ask-2a",
+                  "text": "In the second message, why will they start later?"
+                },
+                "answer": "The guests' plane was late.",
+                "quote": "Our guests are still at the airport, because their plane was late"
+              },
+              {
+                "ask": {
+                  "id": "pair-work-ask-2b",
+                  "text": "In the second message, how many copies do they need?"
+                },
+                "answer": "Eight.",
+                "quote": "We'll need eight copies."
+              }
+            ],
+            "partner": {
+              "id": "pair-work-partner-main",
+              "text": "I think the second one's about a meeting. It's in the afternoon now.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-street",
+        "title": "Messages from neighbours",
+        "theme": "street",
+        "intro": {
+          "id": "pair-street-intro",
+          "text": "You'll hear two messages from neighbours. What is each one about: an animal, some noise, or a parcel?"
+        },
+        "choices": [
+          "an animal",
+          "some noise",
+          "a parcel"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-street-text-1",
+              "text": "Hello, this is Martin from number nine. I just wanted to tell you something before tomorrow. We're putting a new floor in the kitchen, so it's going to be loud from eight in the morning. The men have promised to finish by Wednesday evening. I know that you work at night and sleep in the day, so I'm very sorry. If you like, you can use my mother's flat. It's empty, and it's very quiet.",
+              "by": "recording"
+            },
+            "answer": "some noise",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-street-ask-1a",
+                  "text": "In the first message, when will the work be finished?"
+                },
+                "answer": "By Wednesday evening.",
+                "quote": "The men have promised to finish by Wednesday evening.",
+                "partner": {
+                  "id": "pair-street-partner-1a",
+                  "text": "It'll be finished by Wednesday evening.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-street-ask-1b",
+                  "text": "In the first message, what does Martin offer?"
+                },
+                "answer": "His mother's flat, to sleep in.",
+                "quote": "If you like, you can use my mother's flat.",
+                "partner": {
+                  "id": "pair-street-partner-1b",
+                  "text": "He says that they can use his mother's flat, because it's empty.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-street-text-2",
+              "text": "Hi, it's Emma from upstairs. We're back from our holiday, and I can't thank you enough. Oscar looks wonderful! He's a bit fat, but very happy. I think you gave him fish every day, because now he doesn't want his normal food. There's a small box of chocolates for you in front of your door. And if you ever go away, we'd love to water your plants.",
+              "by": "recording"
+            },
+            "answer": "an animal",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-street-ask-2a",
+                  "text": "In the second message, what does Emma think that Oscar ate every day?"
+                },
+                "answer": "Fish.",
+                "quote": "I think you gave him fish every day"
+              },
+              {
+                "ask": {
+                  "id": "pair-street-ask-2b",
+                  "text": "In the second message, what is in front of the door?"
+                },
+                "answer": "A box of chocolates.",
+                "quote": "There's a small box of chocolates for you in front of your door."
+              }
+            ],
+            "partner": {
+              "id": "pair-street-partner-main",
+              "text": "The second one's about an animal. I think Oscar is a cat.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-repair",
+        "title": "Messages about repairs",
+        "theme": "repair",
+        "intro": {
+          "id": "pair-repair-intro",
+          "text": "You'll hear two messages from people who repair things. What is each one about: a bike, a coat, or a washing machine?"
+        },
+        "choices": [
+          "a bike",
+          "a coat",
+          "a washing machine"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-repair-text-1",
+              "text": "Good morning, Mrs Hill. I looked at it yesterday, and I've found the problem. There was a child's sock inside, and it stopped the water. I've taken it out, but one part is broken, and I have to order a new one. It'll be here on Monday, and it costs thirty-five pounds. Until then, please don't wash anything, or you'll have water all over your kitchen again.",
+              "by": "recording"
+            },
+            "answer": "a washing machine",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-repair-ask-1a",
+                  "text": "In the first message, what was inside the machine?"
+                },
+                "answer": "A child's sock.",
+                "quote": "There was a child's sock inside",
+                "partner": {
+                  "id": "pair-repair-partner-1a",
+                  "text": "There was a sock inside, a child's sock.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-repair-ask-1b",
+                  "text": "In the first message, how much does the new part cost?"
+                },
+                "answer": "Thirty-five pounds.",
+                "quote": "it costs thirty-five pounds",
+                "partner": {
+                  "id": "pair-repair-partner-1b",
+                  "text": "It costs thirty-five pounds.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-repair-text-2",
+              "text": "Hello, this is the little shop in Mill Lane. It's ready, and it looks almost new! I've put in a new zip, and I've closed the hole in the left pocket. By the way, I found a train ticket and ten pounds in there, so I've kept them for you. We're closed tomorrow, but you can come on Friday from nine. It's going to be cold at the weekend, so don't wait too long.",
+              "by": "recording"
+            },
+            "answer": "a coat",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-repair-ask-2a",
+                  "text": "In the second message, what did she find in the pocket?"
+                },
+                "answer": "A train ticket and ten pounds.",
+                "quote": "I found a train ticket and ten pounds in there"
+              },
+              {
+                "ask": {
+                  "id": "pair-repair-ask-2b",
+                  "text": "In the second message, when can the person come to the shop?"
+                },
+                "answer": "On Friday, from nine.",
+                "quote": "you can come on Friday from nine"
+              }
+            ],
+            "partner": {
+              "id": "pair-repair-partner-main",
+              "text": "The second one's about a coat, because she talks about a pocket and a zip.",
+              "by": "partner"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pair-library",
+        "title": "Messages from a library",
+        "theme": "library",
+        "intro": {
+          "id": "pair-library-intro",
+          "text": "You'll hear two messages from a library. What is each one about: a book, a job, or an evening with a writer?"
+        },
+        "choices": [
+          "a book",
+          "a job",
+          "an evening with a writer"
+        ],
+        "recordings": [
+          {
+            "text": {
+              "id": "pair-library-text-1",
+              "text": "Hello, Mr Costa. You wrote to us because you'd like to help in the library on Saturdays. That's wonderful! We need somebody who reads stories to the children, from ten to twelve. We can't pay you, but we'll give you lunch. Could you come and see me on Tuesday afternoon? I'm usually in the small office behind the stairs. And please bring your favourite children's story with you.",
+              "by": "recording"
+            },
+            "answer": "a job",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-library-ask-1a",
+                  "text": "In the first message, what will the man do for the children?"
+                },
+                "answer": "Read stories to them.",
+                "quote": "We need somebody who reads stories to the children",
+                "partner": {
+                  "id": "pair-library-partner-1a",
+                  "text": "He's going to read stories to the children.",
+                  "by": "partner"
+                }
+              },
+              {
+                "ask": {
+                  "id": "pair-library-ask-1b",
+                  "text": "In the first message, what will the library give him?"
+                },
+                "answer": "Lunch. It can't pay him.",
+                "quote": "We can't pay you, but we'll give you lunch.",
+                "partner": {
+                  "id": "pair-library-partner-1b",
+                  "text": "They can't pay him, but he'll get lunch.",
+                  "by": "partner"
+                }
+              }
+            ]
+          },
+          {
+            "text": {
+              "id": "pair-library-text-2",
+              "text": "Good afternoon, this is a message for Sara Klein. The one that you wanted has come back at last. It's a history of our town, with old photographs. We'll keep it for you for five days. After that, the next person on the list can have it, and eleven people are waiting! Somebody has written in it, I'm afraid, but you can still read everything. You'll find it on the shelf next to the door.",
+              "by": "recording"
+            },
+            "answer": "a book",
+            "questions": [
+              {
+                "ask": {
+                  "id": "pair-library-ask-2a",
+                  "text": "In the second message, how long will they keep it for her?"
+                },
+                "answer": "For five days.",
+                "quote": "We'll keep it for you for five days."
+              },
+              {
+                "ask": {
+                  "id": "pair-library-ask-2b",
+                  "text": "In the second message, where will she find it?"
+                },
+                "answer": "On the shelf next to the door.",
+                "quote": "You'll find it on the shelf next to the door."
+              }
+            ],
+            "partner": {
+              "id": "pair-library-partner-main",
+              "text": "I think the second one's about a book, a history of the town.",
+              "by": "partner"
+            }
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I think it's about..., because...",
+        "use": "to say the main idea"
+      },
+      {
+        "text": "She says that...",
+        "use": "to say what you heard"
+      },
+      {
+        "text": "He has to..., because...",
+        "use": "to give a reason you heard"
+      },
+      {
+        "text": "It was something like...",
+        "use": "when you are not quite sure"
+      },
+      {
+        "text": "I'm not sure, but I think...",
+        "use": "to try an answer anyway"
+      },
+      {
+        "text": "Sorry, could you say the question again?",
+        "use": "when you didn't understand the question"
+      }
+    ],
+    "checklist": [
+      "I understood the main idea of both recordings the first time.",
+      "My answers about the details were the same as the right ones, or close to them.",
+      "I wrote down numbers, times and names, not whole sentences.",
+      "I listened for the answers to the questions the second time.",
+      "I gave short, clear answers, and I didn't leave any question out."
+    ]
+  },
+  "decide": {
+    "tasks": [
+      {
+        "id": "do-flat",
+        "title": "Helping a friend to move",
+        "theme": "flat",
+        "prompt": {
+          "id": "do-flat-prompt",
+          "text": "A friend of yours is moving into a first flat next month, and you both want to help. Decide on one way to help, and then plan the three things on your card. Which idea do you like?"
+        },
+        "options": [
+          {
+            "name": "Carry the boxes",
+            "picture": "box",
+            "line": {
+              "id": "do-flat-1",
+              "text": "Carrying boxes is the biggest help, but I have a bad back. Could we ask somebody strong to come too?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Paint the walls",
+            "picture": "paint",
+            "line": {
+              "id": "do-flat-2",
+              "text": "I like painting, and it makes a flat feel new. But isn't it too much work for one day?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Cook a meal",
+            "picture": "pan",
+            "line": {
+              "id": "do-flat-3",
+              "text": "Nobody has time to cook on that day, so I think food is a great idea. What could we make?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "What to bring",
+            "line": {
+              "id": "do-flat-4",
+              "text": "I can bring some old clothes and a radio. What do you think we'll need?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Who else to ask",
+            "line": {
+              "id": "do-flat-5",
+              "text": "My flatmate has a van, so I'd ask him first. Do you know anybody who could help us?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "When to start",
+            "line": {
+              "id": "do-flat-6",
+              "text": "I'd start early, at about eight, because then we'll be finished by the evening. Is that all right for you?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think cooking a meal would be best, because our friend won't have time for that. What do you think?"
+          },
+          {
+            "who": "partner",
+            "text": "Nobody has time to cook on that day, so I think food is a great idea. What could we make?"
+          },
+          {
+            "who": "you",
+            "text": "We could make a big pot of soup and take some bread. So shall we choose the meal?"
+          },
+          {
+            "who": "partner",
+            "text": "I can bring some old clothes and a radio. What do you think we'll need?"
+          },
+          {
+            "who": "you",
+            "text": "We'll need plates and spoons, because everything will still be in boxes. Who else could we ask?"
+          },
+          {
+            "who": "partner",
+            "text": "My flatmate has a van, so I'd ask him first. Do you know anybody who could help us?"
+          },
+          {
+            "who": "you",
+            "text": "My sister could help us, because she's a good cook. When should we start?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd start early, at about eight, because then we'll be finished by the evening. Is that all right for you?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, eight is fine. Then we can bring the soup at lunchtime."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-course",
+        "title": "Learning something together",
+        "theme": "course",
+        "prompt": {
+          "id": "do-course-prompt",
+          "text": "The two of you want to learn something new together this winter. Decide on one course, and then plan the three things on your card. What would you like to learn?"
+        },
+        "options": [
+          {
+            "name": "The guitar",
+            "picture": "guitar",
+            "line": {
+              "id": "do-course-1",
+              "text": "I've always wanted to play the guitar, but my neighbours may not like it! Have you ever played an instrument?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Taking better photos",
+            "picture": "camera",
+            "line": {
+              "id": "do-course-2",
+              "text": "Photos are nice, and we could go outside. But is it a good course for the winter, when it's dark so early?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Computer skills",
+            "picture": "computer",
+            "line": {
+              "id": "do-course-3",
+              "text": "Computer skills would help me at work, but I sit in front of a screen all day. Wouldn't you like something more fun?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "Where to find a course",
+            "line": {
+              "id": "do-course-4",
+              "text": "I'd look on the website of the college, or ask in the library. Where would you look?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How much to pay",
+            "line": {
+              "id": "do-course-5",
+              "text": "I don't want to pay more than a hundred pounds. How much would you like to spend?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How to practise",
+            "line": {
+              "id": "do-course-6",
+              "text": "We could meet once a week and practise together. Which day is good for you?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I'd like to learn the guitar, because we could play together later. How about you?"
+          },
+          {
+            "who": "partner",
+            "text": "I've always wanted to play the guitar, but my neighbours may not like it! Have you ever played an instrument?"
+          },
+          {
+            "who": "you",
+            "text": "I played the piano when I was a child, but I've forgotten everything. Shall we try the guitar, then?"
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "Because music makes me happy, and it's good to do something with your hands. Where can we find a teacher?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd look on the website of the college, or ask in the library. Where would you look?"
+          },
+          {
+            "who": "you",
+            "text": "I'd ask in the music shop, because they know all the teachers. How much should we pay?"
+          },
+          {
+            "who": "partner",
+            "text": "I don't want to pay more than a hundred pounds. How much would you like to spend?"
+          },
+          {
+            "who": "you",
+            "text": "A hundred pounds is fine for me too, if it's for ten lessons."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-sport",
+        "title": "Sport after work",
+        "theme": "sport",
+        "prompt": {
+          "id": "do-sport-prompt",
+          "text": "Many people at your work sit all day, and they'd like to do some sport together. Decide on one kind of sport, and then plan the three things on your card. What would be good for everybody?"
+        },
+        "options": [
+          {
+            "name": "Swimming",
+            "picture": "swim",
+            "line": {
+              "id": "do-sport-1",
+              "text": "Swimming is healthy, and I love it now. But not everybody can swim, can they?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Dancing",
+            "picture": "dance",
+            "line": {
+              "id": "do-sport-2",
+              "text": "Dancing would be fun, but some of the men in my office would be too shy. Would you try it?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Football",
+            "picture": "ball",
+            "line": {
+              "id": "do-sport-3",
+              "text": "I'd love to play football, but what about people who haven't run for years?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "Which day",
+            "line": {
+              "id": "do-sport-4",
+              "text": "I think Wednesday is best, because it's the middle of the week. Which day would you choose?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "What people need",
+            "line": {
+              "id": "do-sport-5",
+              "text": "They'll need sports shoes and a bottle of water. Is there anything else?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How to tell everybody",
+            "line": {
+              "id": "do-sport-6",
+              "text": "I'd put a big notice in the kitchen, because everybody goes there. Or would you send an email?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What about swimming? It's good for your back when you sit all day."
+          },
+          {
+            "who": "partner",
+            "text": "Swimming is healthy, and I love it now. But not everybody can swim, can they?"
+          },
+          {
+            "who": "you",
+            "text": "That's true, some people can't swim. So maybe dancing is better, because everybody can learn it together."
+          },
+          {
+            "who": "partner",
+            "text": "Dancing would be fun, but some of the men in my office would be too shy. Would you try it?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I'd try it, if the teacher is friendly. So shall we take dancing? Which day is best?"
+          },
+          {
+            "who": "partner",
+            "text": "I think Wednesday is best, because it's the middle of the week. Which day would you choose?"
+          },
+          {
+            "who": "you",
+            "text": "Wednesday sounds good to me too. How can we tell everybody about it?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd put a big notice in the kitchen, because everybody goes there. Or would you send an email?"
+          },
+          {
+            "who": "you",
+            "text": "I'd do both, because some people never read their emails."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-food",
+        "title": "Food for new books",
+        "theme": "food",
+        "prompt": {
+          "id": "do-food-prompt",
+          "text": "Your English school needs money for new books. So the two of you are going to sell something to eat or drink for one afternoon. Decide what to sell, and then plan the three things on your card. What would people buy?"
+        },
+        "options": [
+          {
+            "name": "Home-made cakes",
+            "picture": "cake",
+            "line": {
+              "id": "do-food-1",
+              "text": "Everybody likes cake, so we'd sell a lot. But who's going to bake all of them?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Fresh fruit",
+            "picture": "carrot",
+            "line": {
+              "id": "do-food-2",
+              "text": "Fruit is healthy, and there's no work with it. But would people pay for an apple?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Hot drinks",
+            "picture": "cup",
+            "line": {
+              "id": "do-food-3",
+              "text": "Hot drinks are easy to make, and they're perfect on a cold day. But how do we keep them hot?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "Where to put the table",
+            "line": {
+              "id": "do-food-4",
+              "text": "I'd put the table next to the front door, because everybody has to pass it. What do you think?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "What it should cost",
+            "line": {
+              "id": "do-food-5",
+              "text": "One pound for each is easy, and nobody needs any change. Is that too cheap?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Who does what",
+            "line": {
+              "id": "do-food-6",
+              "text": "I can sell things, because I'm good with people. What would you like to do?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I'd sell cakes, because people always buy them when they see them."
+          },
+          {
+            "who": "partner",
+            "text": "Everybody likes cake, so we'd sell a lot. But who's going to bake all of them?"
+          },
+          {
+            "who": "you",
+            "text": "We could ask every student to bring one. Then nobody has too much work. Do you agree?"
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "Well, in my last school we did the same, and everything was gone after an hour. Where should we put the table?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd put the table next to the front door, because everybody has to pass it. What do you think?"
+          },
+          {
+            "who": "you",
+            "text": "That's a good place. And what should one piece cost?"
+          },
+          {
+            "who": "partner",
+            "text": "One pound for each is easy, and nobody needs any change. Is that too cheap?"
+          },
+          {
+            "who": "you",
+            "text": "No, one pound is fine, because people often give a bit more."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-work",
+        "title": "A new colleague",
+        "theme": "work",
+        "prompt": {
+          "id": "do-work-prompt",
+          "text": "A new colleague is starting at your work on Monday, and she doesn't know anybody. Decide on one nice thing to do for her, and then plan the three things on your card. What would you do?"
+        },
+        "options": [
+          {
+            "name": "A walk through the building",
+            "picture": "map",
+            "line": {
+              "id": "do-work-1",
+              "text": "She'd learn where everything is, and that's useful. But isn't it a bit boring on the first day?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Lunch together",
+            "picture": "plate",
+            "line": {
+              "id": "do-work-2",
+              "text": "I like the idea of lunch, because you can really talk. Should we go out, or stay in the building?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "A plant for her desk",
+            "picture": "plant",
+            "line": {
+              "id": "do-work-3",
+              "text": "A plant is friendly, and it doesn't cost much. But what if she doesn't like plants?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "Who should come",
+            "line": {
+              "id": "do-work-4",
+              "text": "I wouldn't ask everybody, because that's too many new faces. How many people would you invite?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "What to tell her",
+            "line": {
+              "id": "do-work-5",
+              "text": "I'd tell her where the good coffee is! What did you want to know on your first day?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "What to do later that week",
+            "line": {
+              "id": "do-work-6",
+              "text": "We could ask her on Friday how her week was. Or have you got a better idea?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think lunch together is the best idea, because she can meet people and relax."
+          },
+          {
+            "who": "partner",
+            "text": "I like the idea of lunch, because you can really talk. Should we go out, or stay in the building?"
+          },
+          {
+            "who": "you",
+            "text": "I'd go out to the little café, because it's quieter there. Who should come with us?"
+          },
+          {
+            "who": "partner",
+            "text": "I wouldn't ask everybody, because that's too many new faces. How many people would you invite?"
+          },
+          {
+            "who": "you",
+            "text": "Four or five people are enough. What should we tell her about the work?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd tell her where the good coffee is! What did you want to know on your first day?"
+          },
+          {
+            "who": "you",
+            "text": "I wanted to know who I could ask when I had a problem. So let's tell her that she can always ask us."
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "Because I was too shy to ask anybody, and I made a lot of mistakes!"
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-street",
+        "title": "The empty corner",
+        "theme": "street",
+        "prompt": {
+          "id": "do-street-prompt",
+          "text": "There's an empty corner at the end of your street, and the neighbours may use it. Decide what to put there, and then plan the three things on your card. What does your street need?"
+        },
+        "options": [
+          {
+            "name": "Two benches",
+            "picture": "bench",
+            "line": {
+              "id": "do-street-1",
+              "text": "Older people would love a place to sit. But would it be noisy there at night?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Fruit trees",
+            "picture": "tree",
+            "line": {
+              "id": "do-street-2",
+              "text": "Fruit trees are beautiful in spring, and we'd all have free apples. But don't they need years to grow?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Swings for children",
+            "picture": "swing",
+            "line": {
+              "id": "do-street-3",
+              "text": "The children in my street have nowhere to play, so I like this one. But is it safe so near the road?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "How to ask the neighbours",
+            "line": {
+              "id": "do-street-4",
+              "text": "I'd knock on every door, because people like to be asked. Do you think that takes too long?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How to pay for it",
+            "line": {
+              "id": "do-street-5",
+              "text": "Each house could give ten pounds, or we could sell some old things. What would you suggest?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Who looks after it",
+            "line": {
+              "id": "do-street-6",
+              "text": "We could make a list, and every week another family does it. Would that work in your street?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I like the benches, because people could sit there and get to know each other."
+          },
+          {
+            "who": "partner",
+            "text": "Older people would love a place to sit. But would it be noisy there at night?"
+          },
+          {
+            "who": "you",
+            "text": "I don't think so, because everybody in our street goes to bed early! So I'd still choose the benches."
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "I've seen it in my sister's street, and it worked very well there. How can we ask the neighbours?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd knock on every door, because people like to be asked. Do you think that takes too long?"
+          },
+          {
+            "who": "you",
+            "text": "It takes long, but it's a nice way to meet them. And how can we pay for the benches?"
+          },
+          {
+            "who": "partner",
+            "text": "Each house could give ten pounds, or we could sell some old things. What would you suggest?"
+          },
+          {
+            "who": "you",
+            "text": "I'd sell old things, because it's more fun than asking for money."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-repair",
+        "title": "A day for repairs",
+        "theme": "repair",
+        "prompt": {
+          "id": "do-repair-prompt",
+          "text": "You both want to help people in your town to repair things for free, for one day. Decide what kind of things to repair, and then plan the three things on your card. What do you think is most useful?"
+        },
+        "options": [
+          {
+            "name": "Bikes",
+            "picture": "bike",
+            "line": {
+              "id": "do-repair-1",
+              "text": "I know a lot about bikes now, so I could really help. Are you good with tools?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Clothes",
+            "picture": "shirt",
+            "line": {
+              "id": "do-repair-2",
+              "text": "Everybody has something with a hole in it. But I can't sew at all, so who could do that?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Lamps and radios",
+            "picture": "lamp",
+            "line": {
+              "id": "do-repair-3",
+              "text": "Old lamps are often easy to repair, but electricity can be dangerous. Do we know anybody who understands it?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "Where to do it",
+            "line": {
+              "id": "do-repair-4",
+              "text": "We need a big room, or maybe a garage. Do you know a good place?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "What we need",
+            "line": {
+              "id": "do-repair-5",
+              "text": "We'll need tools, tables and good light. What have I forgotten?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How to tell people",
+            "line": {
+              "id": "do-repair-6",
+              "text": "I'd tell the local radio, because they like stories like that. How would you do it?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I'd choose clothes, because everybody has something to repair at home."
+          },
+          {
+            "who": "partner",
+            "text": "Everybody has something with a hole in it. But I can't sew at all, so who could do that?"
+          },
+          {
+            "who": "you",
+            "text": "My aunt taught me how to sew, and she has two friends who could help. Is that all right for you?"
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "Because people throw away good clothes, and they're sorry about it later. Where could we do it?"
+          },
+          {
+            "who": "partner",
+            "text": "We need a big room, or maybe a garage. Do you know a good place?"
+          },
+          {
+            "who": "you",
+            "text": "There's a big room above the library, and it's free on Sundays. What do we need?"
+          },
+          {
+            "who": "partner",
+            "text": "We'll need tools, tables and good light. What have I forgotten?"
+          },
+          {
+            "who": "you",
+            "text": "Tea and biscuits, because people will have to wait!"
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      },
+      {
+        "id": "do-library",
+        "title": "An evening for young people",
+        "theme": "library",
+        "prompt": {
+          "id": "do-library-prompt",
+          "text": "Your library would like to have more young visitors, and it asks you for help. Decide on one free evening for them, and then plan the three things on your card. What would young people enjoy?"
+        },
+        "options": [
+          {
+            "name": "A film evening",
+            "picture": "film",
+            "line": {
+              "id": "do-library-1",
+              "text": "Everybody likes films, but young people can watch them at home. Why would they come to a library?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "A quiz",
+            "picture": "quiz",
+            "line": {
+              "id": "do-library-2",
+              "text": "A quiz is fun, because you play in teams and meet people. Who could write the questions?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Live music",
+            "picture": "music",
+            "line": {
+              "id": "do-library-3",
+              "text": "Live music in a library is a surprise, and I like that! Do you know a band that would play for free?",
+              "by": "partner"
+            }
+          }
+        ],
+        "points": [
+          {
+            "name": "The day and the time",
+            "line": {
+              "id": "do-library-4",
+              "text": "I'd do it on a Friday at seven, because there's no school the next day. Is that too late?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "Food and drinks",
+            "line": {
+              "id": "do-library-5",
+              "text": "Young people are always hungry, so I'd order pizza. But what about the books?",
+              "by": "partner"
+            }
+          },
+          {
+            "name": "How to invite them",
+            "line": {
+              "id": "do-library-6",
+              "text": "I'd ask the schools, and I'd let some young people make the poster. What else could we do?",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think a quiz would be best, because it's more active than a film."
+          },
+          {
+            "who": "partner",
+            "text": "A quiz is fun, because you play in teams and meet people. Who could write the questions?"
+          },
+          {
+            "who": "you",
+            "text": "We could write them together, and some of the answers could be in the books. What do you think?"
+          },
+          {
+            "who": "partner",
+            "text": "I see what you mean. Why do you think that would work?"
+          },
+          {
+            "who": "you",
+            "text": "Because then they have to walk around and open a few books. When should we do it?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd do it on a Friday at seven, because there's no school the next day. Is that too late?"
+          },
+          {
+            "who": "you",
+            "text": "Seven is perfect. Should we give them something to eat?"
+          },
+          {
+            "who": "partner",
+            "text": "Young people are always hungry, so I'd order pizza. But what about the books?"
+          },
+          {
+            "who": "you",
+            "text": "Let's eat in the hall, so the books stay clean."
+          },
+          {
+            "who": "partner",
+            "text": "Great, then we've got a plan. I'm happy with that!"
+          }
+        ]
+      }
+    ],
+    "other": [
+      {
+        "id": "do-why",
+        "text": "I see what you mean. Why do you think that would work?",
+        "by": "partner"
+      },
+      {
+        "id": "do-both",
+        "text": "Maybe you're right. Is there anything that could go wrong with it?",
+        "by": "partner"
+      },
+      {
+        "id": "do-sure",
+        "text": "That's a good point, and I hadn't thought of it. What should we talk about next?",
+        "by": "partner"
+      }
+    ],
+    "agreed": {
+      "id": "do-agreed",
+      "text": "Great, then we've got a plan. I'm happy with that!",
+      "by": "partner"
+    },
+    "sooner": {
+      "id": "do-sooner",
+      "text": "That sounds good, but we still have some time. What else should we plan?",
+      "by": "partner"
+    },
+    "phrases": [
+      {
+        "text": "What do you think about...?",
+        "use": "to ask for an opinion"
+      },
+      {
+        "text": "I like that idea, because...",
+        "use": "to agree"
+      },
+      {
+        "text": "I see what you mean, but...",
+        "use": "to disagree politely"
+      },
+      {
+        "text": "Why don't we...?",
+        "use": "to suggest something"
+      },
+      {
+        "text": "We could also...",
+        "use": "to add an idea"
+      },
+      {
+        "text": "Shall we choose...?",
+        "use": "to come to a decision"
+      },
+      {
+        "text": "What do we need to bring?",
+        "use": "to plan the details"
+      },
+      {
+        "text": "Who's going to...?",
+        "use": "to share the work"
+      },
+      {
+        "text": "What if it rains?",
+        "use": "to think about problems"
+      },
+      {
+        "text": "So we've decided to...",
+        "use": "to say what you agreed"
+      }
+    ],
+    "checklist": [
+      "I talked about two or more of the choices, not only one.",
+      "I gave reasons for what I liked and what I didn't like.",
+      "I asked my partner questions: \"What do you think?\", \"Do you agree?\"",
+      "I answered what my partner said, before I went on to the next thing.",
+      "We agreed on one choice, and then we planned the other things too.",
+      "I made suggestions: \"We could...\", \"Why don't we...?\", \"Shall we...?\""
+    ]
+  },
+  "discuss": {
+    "talks": [
+      {
+        "id": "both-flat",
+        "title": "Moving and feeling at home",
+        "theme": "flat",
+        "prompt": {
+          "id": "both-flat-prompt",
+          "text": "Now I'd like you to talk to each other about moving to a new home. Tell each other what is hard about it, and what makes a new place feel like your own."
+        },
+        "replies": [
+          {
+            "about": "What is hard about moving",
+            "line": {
+              "id": "both-flat-1",
+              "text": "For me, the worst thing is packing. I always find things that I forgot I had! What do you find hardest?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Feeling at home",
+            "line": {
+              "id": "both-flat-2",
+              "text": "I feel at home when my books are on the shelf and I know the way to the shop. When do you feel at home?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Moves in the past",
+            "line": {
+              "id": "both-flat-3",
+              "text": "I've moved five times, and once I did it all by bus. How many times have you moved?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "New neighbours",
+            "line": {
+              "id": "both-flat-4",
+              "text": "I think you should say hello in the first week. Did your neighbours help you when you moved in?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-flat-a",
+            "text": "What would each of you take first, if you had to move tomorrow?"
+          },
+          {
+            "id": "both-flat-b",
+            "text": "Is it better to live in one place all your life, or to move sometimes?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think the hardest thing is to leave your friends. What about you?"
+          },
+          {
+            "who": "partner",
+            "text": "For me, the worst thing is packing. I always find things that I forgot I had! What do you find hardest?"
+          },
+          {
+            "who": "you",
+            "text": "I threw away half of my things the last time, and I don't miss them. Have you moved often?"
+          },
+          {
+            "who": "partner",
+            "text": "I've moved five times, and once I did it all by bus. How many times have you moved?"
+          },
+          {
+            "who": "you",
+            "text": "Only twice. The second time it was easier, because I knew what to do."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "When I arrived, I put up photos of my family first. That helped me to feel at home. What helps you?"
+          },
+          {
+            "who": "partner",
+            "text": "I feel at home when my books are on the shelf and I know the way to the shop. When do you feel at home?"
+          }
+        ]
+      },
+      {
+        "id": "both-course",
+        "title": "Learning as an adult",
+        "theme": "course",
+        "prompt": {
+          "id": "both-course-prompt",
+          "text": "Now I'd like you to talk to each other about learning new things. Say how it's different when you're an adult, and what helps you to learn."
+        },
+        "replies": [
+          {
+            "about": "Children and adults",
+            "line": {
+              "id": "both-course-1",
+              "text": "Children learn faster, but I think adults know better what they want. Do you agree with that?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Teachers",
+            "line": {
+              "id": "both-course-2",
+              "text": "A good teacher is patient and makes you laugh. What was your best teacher like?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Learning on a screen",
+            "line": {
+              "id": "both-course-3",
+              "text": "I've tried courses on the internet, but I never finish them. Do they work for you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Learning by mistakes",
+            "line": {
+              "id": "both-course-4",
+              "text": "I learn most when I do something wrong, but I don't enjoy it! How do you feel about mistakes?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-course-a",
+            "text": "What do you both think: is it ever too late to learn something?"
+          },
+          {
+            "id": "both-course-b",
+            "text": "What should schools teach that they don't teach now?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think children learn faster, because they aren't afraid of mistakes. What do you think?"
+          },
+          {
+            "who": "partner",
+            "text": "Children learn faster, but I think adults know better what they want. Do you agree with that?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I agree. When I pay for a course myself, I work harder. Do you like courses on the internet?"
+          },
+          {
+            "who": "partner",
+            "text": "I've tried courses on the internet, but I never finish them. Do they work for you?"
+          },
+          {
+            "who": "you",
+            "text": "They're good for me, because I can stop and listen again. But I miss the other people."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "I had a teacher who sang with us, and I still remember all the words. How about you?"
+          },
+          {
+            "who": "partner",
+            "text": "A good teacher is patient and makes you laugh. What was your best teacher like?"
+          }
+        ]
+      },
+      {
+        "id": "both-sport",
+        "title": "Staying healthy",
+        "theme": "sport",
+        "prompt": {
+          "id": "both-sport-prompt",
+          "text": "Now I'd like you to talk to each other about staying healthy. Tell each other what you do in a normal week, and what you'd like to do better."
+        },
+        "replies": [
+          {
+            "about": "Sport",
+            "line": {
+              "id": "both-sport-1",
+              "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Do you do any sport?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Sleep",
+            "line": {
+              "id": "both-sport-2",
+              "text": "I should sleep more, but I always want to watch one more episode! How many hours do you sleep?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Healthy food",
+            "line": {
+              "id": "both-sport-3",
+              "text": "I eat a lot of vegetables in summer, and too many biscuits in winter. What about you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Finding the time",
+            "line": {
+              "id": "both-sport-4",
+              "text": "The problem is time. After work I only want to sit down. When do you find time for it?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-sport-a",
+            "text": "Is it easier to stay healthy in a town or in a village?"
+          },
+          {
+            "id": "both-sport-b",
+            "text": "Should people do sport at work, and should their boss pay for it?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I try to walk for half an hour every day. Do you do any sport?"
+          },
+          {
+            "who": "partner",
+            "text": "I swim on Sundays, and I cycle to work. I don't do more than that. Do you do any sport?"
+          },
+          {
+            "who": "you",
+            "text": "I'd like to cycle too, but the roads near my home are dangerous. And do you eat healthy food?"
+          },
+          {
+            "who": "partner",
+            "text": "I eat a lot of vegetables in summer, and too many biscuits in winter. What about you?"
+          },
+          {
+            "who": "you",
+            "text": "I cook fresh food at the weekend, but in the week I often eat too fast."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, yesterday I had a sandwich in the car, and then I couldn't sleep well. How many hours do you sleep?"
+          },
+          {
+            "who": "partner",
+            "text": "I should sleep more, but I always want to watch one more episode! How many hours do you sleep?"
+          }
+        ]
+      },
+      {
+        "id": "both-food",
+        "title": "Food then and now",
+        "theme": "food",
+        "prompt": {
+          "id": "both-food-prompt",
+          "text": "Now I'd like you to talk to each other about food. Compare what your family ate when you were young with what you eat today."
+        },
+        "replies": [
+          {
+            "about": "Food when you were a child",
+            "line": {
+              "id": "both-food-1",
+              "text": "We ate pasta almost every day, and I never got tired of it. What did you eat as a child?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "New kinds of food",
+            "line": {
+              "id": "both-food-2",
+              "text": "I ate Indian food for the first time here, and I cried because it was so hot! What new food have you tried here?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Eating together",
+            "line": {
+              "id": "both-food-3",
+              "text": "In my family, nobody could start before my grandmother sat down. Do you eat together at home?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Ready meals",
+            "line": {
+              "id": "both-food-4",
+              "text": "I buy a ready meal when I'm tired, but it always tastes the same. Do you ever buy them?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-food-a",
+            "text": "Do people cook less than they did in the past? What do you both think?"
+          },
+          {
+            "id": "both-food-b",
+            "text": "Which dish from your country should everybody try?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "When I was a child, my mother cooked everything herself. What did you eat?"
+          },
+          {
+            "who": "partner",
+            "text": "We ate pasta almost every day, and I never got tired of it. What did you eat as a child?"
+          },
+          {
+            "who": "you",
+            "text": "We had soup every evening, and I didn't like it then. Now I miss it! Have you tried any new food here?"
+          },
+          {
+            "who": "partner",
+            "text": "I ate Indian food for the first time here, and I cried because it was so hot! What new food have you tried here?"
+          },
+          {
+            "who": "you",
+            "text": "I love English breakfast, but I couldn't eat it every day."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "Well, beans in the morning are strange for me! Do you still eat together with your family?"
+          },
+          {
+            "who": "partner",
+            "text": "In my family, nobody could start before my grandmother sat down. Do you eat together at home?"
+          }
+        ]
+      },
+      {
+        "id": "both-work",
+        "title": "A good place to work",
+        "theme": "work",
+        "prompt": {
+          "id": "both-work-prompt",
+          "text": "Now I'd like you to talk to each other about work. Say what makes a place good to work in, and what makes it difficult."
+        },
+        "replies": [
+          {
+            "about": "Colleagues",
+            "line": {
+              "id": "both-work-1",
+              "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel. What are your colleagues like?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The boss",
+            "line": {
+              "id": "both-work-2",
+              "text": "A good boss listens, and says thank you. My first boss did that. What should a good boss do?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Working hours",
+            "line": {
+              "id": "both-work-3",
+              "text": "I don't like working at night, because I never see my friends. Which hours are best for you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Working from home",
+            "line": {
+              "id": "both-work-4",
+              "text": "I can't do my job from home, so I'm a bit jealous! Would you like to work at home?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-work-a",
+            "text": "Would you both rather have an interesting job, or a job with a lot of free time?"
+          },
+          {
+            "id": "both-work-b",
+            "text": "How can people help a colleague who has too much to do?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I think a good place to work needs friendly people. Do you agree?"
+          },
+          {
+            "who": "partner",
+            "text": "For me, colleagues are more important than anything else. We laugh a lot at the hotel. What are your colleagues like?"
+          },
+          {
+            "who": "you",
+            "text": "I work with five women, and we help each other when somebody is tired. What about the boss?"
+          },
+          {
+            "who": "partner",
+            "text": "A good boss listens, and says thank you. My first boss did that. What should a good boss do?"
+          },
+          {
+            "who": "you",
+            "text": "A good boss should trust people, and explain things clearly."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "My boss let me start later, so that I could take my son to school. Which hours are best for you?"
+          },
+          {
+            "who": "partner",
+            "text": "I don't like working at night, because I never see my friends. Which hours are best for you?"
+          }
+        ]
+      },
+      {
+        "id": "both-street",
+        "title": "Good neighbours",
+        "theme": "street",
+        "prompt": {
+          "id": "both-street-prompt",
+          "text": "Now I'd like you to talk to each other about neighbours. Say what good neighbours do for each other, and what can go wrong between them."
+        },
+        "replies": [
+          {
+            "about": "How neighbours help",
+            "line": {
+              "id": "both-street-1",
+              "text": "I carry Mrs Bell's shopping, and she keeps a key for me. What do your neighbours do for you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Noise",
+            "line": {
+              "id": "both-street-2",
+              "text": "The man above me plays the drums, but only until eight. What would you do about a noisy neighbour?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Knowing people's names",
+            "line": {
+              "id": "both-street-3",
+              "text": "I know the names of everybody on my stairs, but nobody in the next house. How many neighbours do you know?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Doing things together",
+            "line": {
+              "id": "both-street-4",
+              "text": "We had one big dinner in our building, and it changed everything. Does your street do anything together?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-street-a",
+            "text": "Is it possible to be too friendly with your neighbours?"
+          },
+          {
+            "id": "both-street-b",
+            "text": "Are people in small places better neighbours than people in big cities?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "My neighbour waters my plants when I'm away. Do you help your neighbours too?"
+          },
+          {
+            "who": "partner",
+            "text": "I carry Mrs Bell's shopping, and she keeps a key for me. What do your neighbours do for you?"
+          },
+          {
+            "who": "you",
+            "text": "That's kind. But when neighbours are noisy, I think it can be very difficult."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, a family upstairs had parties every weekend, so I talked to them. What would you do?"
+          },
+          {
+            "who": "partner",
+            "text": "The man above me plays the drums, but only until eight. What would you do about a noisy neighbour?"
+          },
+          {
+            "who": "you",
+            "text": "I'd talk to him too, because a letter isn't very friendly. Does your building do anything together?"
+          },
+          {
+            "who": "partner",
+            "text": "We had one big dinner in our building, and it changed everything. Does your street do anything together?"
+          }
+        ]
+      },
+      {
+        "id": "both-repair",
+        "title": "Old things and new things",
+        "theme": "repair",
+        "prompt": {
+          "id": "both-repair-prompt",
+          "text": "Now I'd like you to talk to each other about the things you own. Say when you repair something, when you buy a new one, and why."
+        },
+        "replies": [
+          {
+            "about": "Repairing things",
+            "line": {
+              "id": "both-repair-1",
+              "text": "I repair my bike, but I can't repair a phone. Nobody can open them! What can you repair yourself?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Buying new things",
+            "line": {
+              "id": "both-repair-2",
+              "text": "I only buy something new when the old one really doesn't work any more. How about you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Things from other people",
+            "line": {
+              "id": "both-repair-3",
+              "text": "Almost everything in my room belonged to somebody else before. Do you ever buy used things?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Things you keep",
+            "line": {
+              "id": "both-repair-4",
+              "text": "I still have my grandfather's radio. It doesn't work, but I'd never throw it away. What do you keep?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-repair-a",
+            "text": "Were things made better in the past? What do you both think?"
+          },
+          {
+            "id": "both-repair-b",
+            "text": "What could shops do, so that people throw away less?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I try to repair my clothes, because it's a pity to throw them away. What can you repair?"
+          },
+          {
+            "who": "partner",
+            "text": "I repair my bike, but I can't repair a phone. Nobody can open them! What can you repair yourself?"
+          },
+          {
+            "who": "you",
+            "text": "I'm afraid of everything with electricity, so I ask my cousin. Do you often buy new things?"
+          },
+          {
+            "who": "partner",
+            "text": "I only buy something new when the old one really doesn't work any more. How about you?"
+          },
+          {
+            "who": "you",
+            "text": "I'm the same, but my children always want the newest phone."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "My daughter's phone is only a year old, and she's already asking for another one. Have you kept anything really old?"
+          },
+          {
+            "who": "partner",
+            "text": "I still have my grandfather's radio. It doesn't work, but I'd never throw it away. What do you keep?"
+          }
+        ]
+      },
+      {
+        "id": "both-library",
+        "title": "Books, films and free evenings",
+        "theme": "library",
+        "prompt": {
+          "id": "both-library-prompt",
+          "text": "Now I'd like you to talk to each other about reading and watching films. Tell each other what you enjoy, and how your habits have changed."
+        },
+        "replies": [
+          {
+            "about": "Reading",
+            "line": {
+              "id": "both-library-1",
+              "text": "I only read on the bus, about ten pages a day. Do you have time to read?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Films and series",
+            "line": {
+              "id": "both-library-2",
+              "text": "I watch films in English with the words on the screen, and I learn a lot. What do you like watching?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Paper or screen",
+            "line": {
+              "id": "both-library-3",
+              "text": "I like real books, because I can write in them. Do you prefer paper or a screen?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Libraries",
+            "line": {
+              "id": "both-library-4",
+              "text": "I go to the library because it's warm and quiet, and they have good magazines. When were you last in one?",
+              "by": "partner"
+            }
+          }
+        ],
+        "prompts": [
+          {
+            "id": "both-library-a",
+            "text": "Is the film ever better than the book? What do you both think?"
+          },
+          {
+            "id": "both-library-b",
+            "text": "How can parents help children to enjoy reading?"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "I love stories about crime, and I read one every month. Do you like reading?"
+          },
+          {
+            "who": "partner",
+            "text": "I only read on the bus, about ten pages a day. Do you have time to read?"
+          },
+          {
+            "who": "you",
+            "text": "I read in bed, but I often fall asleep after two pages! What kind of films do you watch?"
+          },
+          {
+            "who": "partner",
+            "text": "I watch films in English with the words on the screen, and I learn a lot. What do you like watching?"
+          },
+          {
+            "who": "you",
+            "text": "I like comedies, because I want to laugh in the evening."
+          },
+          {
+            "who": "partner",
+            "text": "That's interesting. Can you give me an example?"
+          },
+          {
+            "who": "you",
+            "text": "Last week I saw one about a family on a broken bus, and I couldn't stop laughing. And do you prefer real books?"
+          },
+          {
+            "who": "partner",
+            "text": "I like real books, because I can write in them. Do you prefer paper or a screen?"
+          }
+        ]
+      }
+    ],
+    "other": [
+      {
+        "id": "talk-other-a",
+        "text": "That's interesting. Can you give me an example?",
+        "by": "partner"
+      },
+      {
+        "id": "talk-other-b",
+        "text": "Yes, I think a lot of people feel the same. Has it always been like that for you?",
+        "by": "partner"
+      },
+      {
+        "id": "talk-other-c",
+        "text": "I hadn't thought about it like that. Why is it so important to you?",
+        "by": "partner"
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Shall I start?",
+        "use": "to begin"
+      },
+      {
+        "text": "In my opinion, ...",
+        "use": "to say what you think"
+      },
+      {
+        "text": "It depends on...",
+        "use": "when there is more than one answer"
+      },
+      {
+        "text": "That's true, but...",
+        "use": "to agree, and add something"
+      },
+      {
+        "text": "I'm not so sure about that, because...",
+        "use": "to disagree politely"
+      },
+      {
+        "text": "When I was younger, I used to...",
+        "use": "to talk about the past"
+      },
+      {
+        "text": "It's much better than...",
+        "use": "to compare"
+      },
+      {
+        "text": "What about you?",
+        "use": "to ask the same thing back"
+      },
+      {
+        "text": "Going back to what you said about...",
+        "use": "to talk about something again"
+      },
+      {
+        "text": "Have you ever...?",
+        "use": "to keep the talk going"
+      }
+    ],
+    "checklist": [
+      "I started the talk myself, and I didn't wait for the examiner.",
+      "I said what I think, and I gave a reason or an example.",
+      "I asked my partner questions, and I listened to the answers.",
+      "I said when I agreed, and I said politely when I didn't.",
+      "I compared two things: \"more... than...\", \"not as... as...\", \"but in the past...\"",
+      "I kept the talk going when it got quiet: \"And what about...?\""
     ]
   }
 }

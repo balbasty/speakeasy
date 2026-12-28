@@ -144,6 +144,15 @@ Checked on 27 December 2026 on LanguageCert's own pages and files and on GOV.UK.
   B2 from that day. The guide for citizenship still says B1. `SETTLEMENT` in `abouts.tsx` says so with the date of the check.
 - Not found, so not claimed: whether a role play's situation is also on the screen, how many turns part 3 has, what each band of marks means, and how many marks 4A has by itself.
 
+## The exam: IELTS Life Skills B1 (not shown yet)
+
+Checked on 28 December 2026 in the two sample tests for B1 on ielts.org. They agree with each other.
+
+- 22 minutes at most, one examiner and two candidates. 1a (3 min): name, home, how long here, then the two find out about one subject from each other for two minutes. 1b (7): both subjects, one minute for notes, then each talks for 1½ minutes
+  and answers three questions from the other. 2a (5): two recordings, heard twice. 2b (7): plan together (3), then discuss the same theme (4).
+- Choices of ours: the learner is always the first candidate, 1b is divided into 4 and 3 minutes, and the partner's talk lasts about a minute. The examiner does not ask again when nobody starts to plan, because the app cannot tell silence from thinking.
+- Not found, so not claimed: how the four criteria make a pass, and what happens when the partner does not come.
+
 ## The exam: Trinity ISE II
 
 [ISE-2.md](ISE-2.md) has every fact with its source and the date of the check, and what was not found. In short, for the paper edition, which is the one for visas:
@@ -463,6 +472,10 @@ interface Exam {
   listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
   talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
   report?: { first: Line; ask: Line; tell: Line; recordings: { id; title; subject; speaker; text: Line; gist: string; again: Line; points: { heading; items: { point; proof }[] }[]; model: string }[] };   // a recording heard twice. ask: what was it about; tell: now report; again: what to listen for; proof: exact words of the text
+  // For two (`partner: { name }` in the exam): personal has `together: Chat[]` in place of areas, a talk has three `asks` by the partner and `prepare` in seconds, and what is decided has a `theme` and `points` to plan.
+  ask?: { listen: Line; thanks: Line; talks: (Chat & { text: Line })[]; other: Line[] };   // Chat: id; title; prompt: Line; replies: { about; line: Line }[]; model: { who; text }[]
+  recordings?: { first; second; secondPartner; again; forPartner; forYou; now: Line; pairs: { id; title; theme; intro: Line; choices: string[]; recordings: { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }[] }[] };
+  discuss?: { talks: (Chat & { theme: string; prompts: Line[] })[]; other: Line[] };   // prompts: the examiner's, once the partner has nothing new to say
   // On paper: no lines and no sounds. `paper` is their mock exam.
   paper?: { minutes: number; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] };   // one text with paragraphs, or four texts A to D; fifteen questions each: titles or which, truths, gaps. Each answer has `why` and `proof`
