@@ -39,7 +39,8 @@ export const MIC: Record<MicProblem, string> = {
 };
 export const CUT: Partial<Record<NonNullable<Take['cut']>, string>> = { hidden: 'Recording stopped because you left the page.', mic: 'Recording stopped because the microphone was switched off.' };
 
-export const Seats = ({ turn, examiner, you }: { turn: Seat; examiner: boolean; you: boolean }) => <div class="seats" data-turn={turn}><p>Examiner{examiner && <span> is speaking</span>}</p><p>You{you && <span> are speaking</span>}</p></div>;
+/** `partner`: whether the other candidate is speaking, in an exam for two. */
+export const Seats = ({ turn, examiner, partner, you }: { turn: Seat | 'partner'; examiner: boolean; partner?: boolean | undefined; you: boolean }) => <div class="seats" data-turn={turn}><p>Examiner{examiner && <span> is speaking</span>}</p>{partner !== undefined && <p>Partner{partner && <span> is speaking</span>}</p>}<p>You{you && <span> are speaking</span>}</p></div>;
 export const Problem = ({ text }: { text: string }) => (text ? <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{text}</span></p> : null);
 
 export const SILENT = 'We could not hear anything. Check that your microphone is on.';

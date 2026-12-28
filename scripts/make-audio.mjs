@@ -30,7 +30,7 @@ const { loudness, bitrate = 48 } = manifest;
 const content = JSON.parse(readFileSync(join(root, 'content', `${args.exam}.json`), 'utf8'));
 // Each line: id, what to say (`input`, or `phonemes`), voice and speed.
 const lines = args.exam === 'general' ? spokenClips(content, manifest)
-  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voices?.[l.id] ?? manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.speed }));
+  : linesOf(content).map((l) => ({ id: l.id, input: manifest.spoken[l.id] ?? l.text, voice: manifest.voices?.[l.id] ?? manifest.by?.[l.by] ?? manifest.voice, speed: manifest.speeds?.[l.id] ?? manifest.speed }));
 
 const hashOf = (line) =>
   createHash('sha256').update(JSON.stringify([line.voice, line.speed, loudness, line.phonemes ?? line.input, ...(bitrate === 48 ? [] : [bitrate]), ...(line.stretch ? [line.stretch] : [])])).digest('hex').slice(0, 16);

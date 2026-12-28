@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import type { Move, Script } from '../lib/script.ts';
-import type { Exam, Heard, Line, Phase } from '../lib/types.ts';
+import { inLetters } from '../lib/phases.ts';
+import { WHO, type Exam, type Heard, type Line, type Phase, type Who } from '../lib/types.ts';
 import { Icon } from '../ui/bits.tsx';
 import { Picture } from '../ui/Picture.tsx';
 
@@ -16,13 +17,17 @@ export function turnOf(s: Script, move: Move | undefined): string {
 }
 export const waitOf = (s: Script) => (s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : { says: 'Make your notes', left: 'left for notes' });
 
-/** The six ideas. They are buttons only when the examiner needs to know which one the turn was about. */
-const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell: ((about: string | null) => void) | null }) => <ul class="ideas" aria-label="The six ideas">{s.plan!.options.map(x => <li key={x.name}>{onTell
+/** The ideas. They are buttons only when the app needs to know which one the turn was about. */
+const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell: ((about: string | null) => void) | null }) => <ul class="ideas" aria-label={`The ${inLetters(s.plan!.options.length)} ideas`}>{s.plan!.options.map(x => <li key={x.name}>{onTell
   ? <button type="button" onClick={() => onTell(x.name)}><Picture name={x.picture} /><span>{x.name}{said.includes(x.line.id) && <><Icon name="tick" size={18} /><span class="sr"> (already discussed)</span></>}</span></button>
   : <div><Picture name={x.picture} /><span>{x.name}</span></div>}</li>)}</ul>;
+/** What there is to plan after the choice, or what else a turn may have been about. */
+const Points = ({ all, said, onTell }: { all: readonly { name: string; line: Line }[]; said: readonly string[]; onTell: ((about: string) => void) | null }) => (onTell
+  ? <div class="tiles">{all.map(p => <button key={p.name} type="button" class="btn" onClick={() => onTell(p.name)}>{p.name}{said.includes(p.line.id) && <><Icon name="tick" size={18} /><span class="sr"> (already discussed)</span></>}</button>)}</div>
+  : <ul class="bullets">{all.map(p => <li key={p.name}>{p.name}</li>)}</ul>);
 /** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. */
 export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
-  if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
+  if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{s.plan.points && <><h2>Then plan</h2><Points all={s.plan.points} said={said} onTell={onTell} /></>}{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
   if (s.recording && !said.includes(s.recording.again.id)) return null; // the first time is only for listening
   if (!s.hearing && !s.surprise && !s.recording) return null;
   const now = last(move)?.id;
@@ -31,10 +36,10 @@ export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; 
 }
 
 /** The three answers, to compare with before the checklist. */
-export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : s.recording ? <Points r={s.recording} /> : null);
+export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : s.recording ? <Report r={s.recording} /> : null);
 /** What there was to hear. Nobody can say in one minute all of it, so this is not a list of right answers. */
-const Points = ({ r }: { r: Heard }) => <><h3>What it was about</h3><p>{r.gist}</p>{r.points.map(g => <div key={g.heading}><h3>{g.heading}</h3><ul class="bullets">{g.items.map(i => <li key={i.point}>{i.point}</li>)}</ul></div>)}<p class="soft">Compare your report with these points. A good report has most of them, in your own words. It does not need all.</p></>;
-const Said = ({ who, children }: { who: 'you' | 'examiner'; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{who === 'you' ? 'You' : 'Examiner'}:</b> {children}</p>;
+const Report = ({ r }: { r: Heard }) => <><h3>What it was about</h3><p>{r.gist}</p>{r.points.map(g => <div key={g.heading}><h3>{g.heading}</h3><ul class="bullets">{g.items.map(i => <li key={i.point}>{i.point}</li>)}</ul></div>)}<p class="soft">Compare your report with these points. A good report has most of them, in your own words. It does not need all.</p></>;
+const Said = ({ who, children }: { who: Who; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{WHO[who]}:</b> {children}</p>;
 /** What good answers can look like, for what was reached. */
 export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
   if (s.questions) return <>{s.questions.filter((q, i, all) => said.includes(q.ask.id) || (i === 0 && !all.some(o => said.includes(o.ask.id)))).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;

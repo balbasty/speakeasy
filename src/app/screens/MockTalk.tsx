@@ -17,7 +17,7 @@ import { ASKS, FINISHED, Help, Listening, NOBODY, NotFinished, NotThat, ON, OPEN
 import { useTurns } from '../examiner/turns.ts';
 import type { useGuard } from '../lib/router.ts';
 import { AGREED } from '../lib/script.ts';
-import type { Exam, Phase } from '../lib/types.ts';
+import { WHO, type Exam, type Phase } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog } from '../ui/bits.tsx';
 import { Table } from '../ui/Scenes.tsx';
@@ -37,7 +37,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
   const ref = useRef<Mock | null>(null), recording = useRef<Recording | null>(null), hold = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), ending = useRef(false);
   const live = useRef(true), setMic = (on: boolean) => { live.current = on; showMic(on); }; // the timer needs the latest
   // Only where the examiner hears the end of a turn. `due`: finished parts that are saved once the learner can no longer say “I had not finished”.
-  const own = useRef<Hands | null>(null), due = useRef<[Mock, number][]>([]), back = useRef(false), [rests, setRests] = useState(false), [, redraw] = useState({}); // `rests`: this turn waits for a tap, because nobody spoke
+  const own = useRef<Hands | null>(null), due = useRef<[Mock, number][]>([]), back = useRef(false), [rests, setRests] = useState(false), [, redraw] = useState({}), [line, setLine] = useState(0); // `line`: which of the lines is heard now. `rests`: this turn waits for a tap, because nobody spoke
   const turns = useTurns<Undo>(() => { save(); if (ref.current?.step === 'over') own.current?.sleep(); });
   // Only where the app listens to the words: its models for this part, the turn that it is thinking about, and what the learner may take back.
   const mind = useRef<Mind | null>(null), listensNow = useRef(false), thought = useRef<object | null>(null), [thinks, setThinks] = useState(false), [help, setHelp] = useState<'distress' | 'threat' | null>(null), [why, setWhy] = useState<keyof typeof WHY_NOT | null>(null), doubt = useRef<Mock | null>(null), alone = useRef(false), [doubts, setDoubts] = useState(false);
@@ -150,7 +150,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
   function finish() { if (recording.current) recording.current.stop(); else if (!live.current) act(m => (m.step === 'speaking' ? spoken(m, aloud(m, now()), now(), chance) : m)); }
   const hands = mic && !!own.current?.on;
   return {
-    mock, mic, recorded, problem, meter, start: () => start(), finish,
+    mock, mic, recorded, problem, meter, line, start: () => start(), finish,
     /** Whether the microphone opens by itself in this part, what it hears, and whether “I had not finished” is offered. */
     hands, opens: hands && !rests, ear: turns.ear, can: turns.can, lapse: turns.lapse,
     /** Whether the app is thinking about a turn, what help the exam has stopped for, why the learner has to tap (null where the app does not listen to words), and whether “That is not what I asked” is offered. */
@@ -189,7 +189,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
       act(m => (m.step === 'speaking' ? end(m, now(), aloud(m, now())) : end(m, now())));
     },
     sound(s: Sound, line: number) {
-      if (s === 'playing') act(m => sounds(m, line, now()));
+      if (s === 'playing') { setLine(line); act(m => sounds(m, line, now())); }
       if (s === 'blocked') act(blocked);
       if (s === 'idle' || s === 'missing') act(m => heard(m, now(), chance, s === 'missing'));
     },
@@ -233,14 +233,14 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
     : step === 'choose' ? <>{script ? <><button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button>{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
     : step === 'stopped' ? <><button type="button" class="btn main" onClick={run.goOn}>{solo ? 'Go on' : 'Go on with the exam'}</button><button type="button" class="btn" onClick={run.end}>{solo ? 'Finish here' : 'End the exam here'}</button></>
     : <><button type="button" class="btn main" onClick={close}>{solo ? 'See how it went' : 'Look back at it'}</button>{wrong}</>;
-  const turn = step === 'examiner' || thinks ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing';
+  const turn = step === 'examiner' || thinks ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing', by = step === 'examiner' ? m.says.lines[run.line]?.by : undefined;
   const said = m.runs[m.at]?.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])) ?? [], stopped = m.stops.at(-1);
   return (
     <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
       aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!).left : turned !== null ? 'left to talk' : 'left'}</p>}>
-      <div class="scene"><Table turn={turn} talking={playing || yours} /></div>
+      <div class="scene"><Table turn={by ? 'wait' : turn} talking={!by && (playing || yours)} /></div>
       <div class="side">
-        <Seats turn={turn} examiner={playing} you={yours} />
+        <Seats turn={by === 'recording' ? 'wait' : by ?? turn} examiner={playing && !by} partner={exam.partner && playing && by === 'partner'} you={yours} />
         <section class="turn" data-step={thinks ? 'thinking' : step}>
           <p class="who part" role="status">{part && !solo ? `Part ${part.number}${parts.every((p, i) => p.number === String(i + 1)) ? ` of ${parts.length}` : ''}: ${nameOf(exam, part.phase)}` : ''}</p>
           <h1 ref={heading} tabIndex={-1}>{says}</h1>
@@ -248,7 +248,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
           {led && (step === 'examiner' || step === 'ready' || step === 'opening' || step === 'speaking') && <Point lead={m.lead} />}
           {opens ? <p>{OPENING}</p> : step === 'opening' && <p>Your browser may ask to use the microphone.</p>}
           {hearing ? <Listening ear={ear} task={task} meter={run.meter} /> : step === 'speaking' && run.mic && <meter ref={run.meter} min={0} max={0.6} value={0} aria-label="Sound level" />}
-          {step === 'choose' && script && <p>The app cannot understand you, so tap what fits best. The examiner then answers.</p>}
+          {step === 'choose' && script && <p>The app cannot understand you, so tap what fits best. {exam.partner ? 'Your partner' : 'The examiner'} then answers.</p>}
           {step === 'choose' && !thinks && part?.phase === 'interactive' && run.unsure && <p>{run.unsure}</p>}
           {step === 'choose' && !thinks && part?.phase === 'interactive' && m.plan.task && <Abouts task={m.plan.task} said={said} onTell={about => run.tell({ about })} />}
           {step === 'choose' && topic && <Questions exam={m.plan} onTell={about => run.tell({ about })} />}
@@ -261,7 +261,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
         </section>
         {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
         {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label="Examiner">
-          {show && m.says.lines.map(l => <p key={l.id} class="says">{l.text}</p>)}
+          {show && m.says.lines.map(l => <p key={l.id} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}
           {(step === 'ready' || solo || (run.doubts && step === 'examiner') || (hearing && isWaiting(ear))) && <p class="row">{((step === 'ready' && !opens) || (hearing && isWaiting(ear))) && <button type="button" class="btn quiet" onClick={run.again}>{solo ? 'Listen again' : 'Ask to hear it again'}</button>}{run.doubts && <NotThat onClick={run.notThat} />}{solo && !m.words && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}{hearing && spoke && solo && <button type="button" class="btn quiet" onClick={run.end}>Finish the practice</button>}</p>}
         </section>}

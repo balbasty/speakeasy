@@ -4,7 +4,7 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import { helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
+import { WHO, helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -22,7 +22,7 @@ export function Turns({ turns, words = false }: { turns: Turn[]; /** Also what t
   let n = 0;
   const once = turns.filter((t, i) => t.who === 'you' || t.line.text.length < LONG || turns.findIndex(x => x.who === 'examiner' && x.line.id === t.line.id) === i);
   return <ol class="turns">{once.map((t, i) => (t.who === 'examiner'
-    ? <li key={i}><p class="who">Examiner{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
+    ? <li key={i}><p class="who">{WHO[t.line.by ?? 'examiner']}{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
     : <li key={i} class="you"><p class="who">You <span class="soft">{inWords(t.secs)}</span></p>{t.take ? <Playback take={t.take.blob} n={++n} /> : <p class="soft">Not recorded</p>}{words && t.heard && <details class="heard"><summary>What the app understood</summary><p>{t.heard}</p><p class="soft">The app often mishears, also good English. This says nothing about your pronunciation.</p></details>}</li>))}</ol>;
 }
 export const Checks = ({ list, ticks, disabled, onChange }: { list: string[]; ticks: string[]; disabled: boolean; onChange: (ticks: string[]) => void }) =>

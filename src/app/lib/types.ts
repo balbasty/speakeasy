@@ -19,7 +19,11 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 
-export interface Line { id: string; text: string }
+/** `by`: whose voice it is, where that is not the examiner: the other candidate, in an exam for two, or somebody in a recording. */
+export interface Line { id: string; text: string; by?: 'partner' | 'recording' }
+/** Who a turn belongs to. `partner`: the other candidate. */
+export type Who = 'you' | 'examiner' | 'partner';
+export const WHO: Record<Who | 'recording', string> = { you: 'You', examiner: 'Examiner', partner: 'Partner', recording: 'Recording' };
 export interface Phrase { text: string; use: string }
 export interface Model { text: string; notes: string[] }
 export interface Task {
@@ -33,8 +37,8 @@ export interface Area { id: string; title: string; intro?: Line; words: { word: 
 export interface Personal { id: string; ask: Line; model: string }
 /** A situation. The learner is always themselves. `starts`: who speaks first. `scene` describes it and, where the examiner starts, ends with the first words. `reply` fits whatever the learner has said. `model`: what a learner could say, one text for each turn. */
 export interface Play { id: string; title: string; with: string; starts: 'examiner' | 'you'; task: string; scene: Line; reply: Line; model: string[] }
-/** Something to decide with the examiner, from a few ideas. `line` is what the examiner thinks of each: an opinion and a question. */
-export interface Joint { id: string; title: string; prompt: Line; options: { name: string; picture: string; line: Line }[]; model: { who: 'you' | 'examiner'; text: string }[] }
+/** Something to decide with the examiner, or with a partner, from a few ideas. `line` is what the other one thinks of each: an opinion and a question. `points`: what there is to plan after the choice. `theme`: see Pair. */
+export interface Joint { id: string; title: string; theme?: string; prompt: Line; options: { name: string; picture: string; line: Line }[]; points?: { name: string; line: Line }[]; model: { who: Who; text: string }[] }
 /** A text to hear, and questions about it. `quote` is where the text gives the answer, word for word. */
 export interface Hearing { id: string; title: string; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }
 /** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. */
@@ -71,7 +75,7 @@ export interface Said { in: Phase[]; line: Line }
 export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: Line }
 /** Every part is optional: an exam has those that `mock.parts` and `paper.parts` name, and no others. */
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill;
+  id: ExamId; name: string; level: Level; source: string; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string }; // `partner`: the exam is taken by two, and the app plays the other one
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -89,8 +93,8 @@ export interface Exam {
   decide?: Help & { tasks: Joint[]; other: Line[]; agreed: Line; sooner: Line };
   /** The learner reads the questions, hears the text twice and answers aloud. */
   listening?: Help & { read: Line; first: Line; again: Line; questions: Line; texts: Hearing[] };
-  /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. */
-  talk?: Help & { notes: Line; begin: Line; thanks: Line; topics: Surprise[]; more: Line[] };
+  /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. `prepare`: the seconds for notes, where they are not 30. */
+  talk?: Help & { prepare?: number; notes: Line; begin: Line; thanks: Line; topics: Surprise[]; more: Line[] };
   /** The learner hears a recording twice. `first`: before the first time. `ask`: after it, for a sentence or two on what it was about. `tell`: after the second time, for up to a minute, from notes. */
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
@@ -122,7 +126,7 @@ export const linesOf = (e: Exam): Line[] => [
   ...(e.conversation?.areas ?? []).flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, q.back])]), ...(e.conversation?.clarify ?? []),
   ...fillLines(e.fill), ...(e.personal ? [...e.personal.opening, ...e.personal.areas.flatMap(a => a.questions.map(q => q.ask))] : []),
   ...(e.roleplay ? [e.roleplay.second, ...e.roleplay.plays.flatMap(p => [p.scene, p.reply])] : []),
-  ...(e.decide ? [...e.decide.tasks.flatMap(t => [t.prompt, ...t.options.map(o => o.line)]), ...e.decide.other, e.decide.agreed, e.decide.sooner] : []),
+  ...(e.decide ? [...e.decide.tasks.flatMap(t => [t.prompt, ...[...t.options, ...(t.points ?? [])].map(o => o.line)]), ...e.decide.other, e.decide.agreed, e.decide.sooner] : []),
   ...(e.listening ? [e.listening.read, e.listening.first, e.listening.again, e.listening.questions, ...e.listening.texts.flatMap(t => [t.intro, t.text, ...t.questions.map(q => q.ask)])] : []),
   ...(e.talk ? [e.talk.notes, e.talk.begin, e.talk.thanks, ...e.talk.topics.flatMap(t => [t.prompt, t.followUp]), ...e.talk.more] : []),
   ...(e.report ? [e.report.first, e.report.ask, e.report.tell, ...e.report.recordings.flatMap(r => [r.again, r.text])] : []),

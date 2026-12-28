@@ -4,10 +4,11 @@ import { SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
  * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
+ * `partner`: the exam is for two, so the lines of the other candidate say whose they are, and what the two decide has points to plan.
  */
 export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
@@ -46,7 +47,8 @@ export function checkExam(data: unknown): string[] {
     if (typeof x !== 'string' || !ID.test(x) || x.length > 80) return bad(p, 'needs an id of lower-case letters, digits and single hyphens');
     if (all.has(x)) bad(p, `id “${x}” is already used at ${all.get(x)}`); else all.set(x, p);
   };
-  const line = (x: unknown, p: string) => { if (x === undefined) return ''; const o = obj(x, p, ['id', 'text']); id(o.id, `${p}.id`, lines); return text(o.text, `${p}.text`); };
+  /** `by`: who says it, where that is not the examiner. The content must say so, and only there. */
+  const line = (x: unknown, p: string, by?: string) => { if (x === undefined) return ''; const o = obj(x, p, ['id', 'text', ...(by ? ['by'] : [])]); if (by && o.by !== by) bad(`${p}.by`, `must be “${by}”`); id(o.id, `${p}.id`, lines); return text(o.text, `${p}.text`); };
   const texts = (x: unknown, p: string, least: number, most = MANY) => { const xs = list(x, p, least, most, text); unique(xs, p); return xs; };
   const phrases = (x: unknown, p: string) => unique(list(x, p, 1, MANY, (y, q) => { const o = obj(y, q, ['text', 'use']); text(o.use, `${q}.use`); return text(o.text, `${q}.text`); }), p);
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
@@ -130,7 +132,8 @@ export function checkExam(data: unknown): string[] {
     const o = obj(e[name], name, [...fields, 'phrases', 'checklist']);
     read(o); phrases(o.phrases, `${name}.phrases`); texts(o.checklist, `${name}.checklist`, 1, 30);
   };
-  const some = (o: Obj, p: string, fields: string[]) => { for (const f of fields) line(o[f], `${p}.${f}`); };
+  const some = (o: Obj, p: string, fields: string[], by?: string) => { for (const f of fields) line(o[f], `${p}.${f}`, by); }, other = rules.partner && 'partner', heard = (x: unknown, p: string) => line(x, p, other);
+  const WHO = ['you', other || 'examiner'], turns = (x: unknown, p: string) => { list(x, p, 4, 12, (y, q) => { const n = obj(y, q, ['who', 'text']); if (!WHO.includes(n.who as string)) bad(`${q}.who`, `must be “${WHO.join('” or “')}”`); text(n.text, `${q}.text`); }); };
   part('personal', ['opening', 'subjects', 'areas'], o => {
     list(o.opening, 'personal.opening', 1, 4, line);
     const areas = list(o.areas, 'personal.areas', 1, MANY, (x, p) => {
@@ -151,14 +154,15 @@ export function checkExam(data: unknown): string[] {
     for (const who of ['examiner', 'you']) if (!starts.includes(who)) bad('roleplay.plays', `none is started by “${who}”`);
   });
   part('decide', ['tasks', 'other', 'agreed', 'sooner'], o => {
-    some(o, 'decide', ['agreed', 'sooner']); list(o.other, 'decide.other', 2, MANY, line);
+    some(o, 'decide', ['agreed', 'sooner'], other); list(o.other, 'decide.other', 2, MANY, heard); const count = other ? 3 : 6;
     list(o.tasks, 'decide.tasks', 1, MANY, (x, p) => {
-      const k = obj(x, p, ['id', 'title', 'prompt', 'options', 'model']);
+      const k = obj(x, p, ['id', 'title', ...(other ? ['theme', 'points'] : []), 'prompt', 'options', 'model']);
       id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`);
+      if (other) { text(k.theme, `${p}.theme`); unique(list(k.points, `${p}.points`, 3, 3, (y, q) => { const n = obj(y, q, ['name', 'line']); heard(n.line, `${q}.line`); return text(n.name, `${q}.name`); }), `${p}.points`); }
       const pictures: string[] = [];
-      unique(list(k.options, `${p}.options`, 6, 6, (y, q) => { const n = obj(y, q, ['name', 'picture', 'line']); line(n.line, `${q}.line`); if (typeof n.picture !== 'string' || !Object.hasOwn(PICTURES, n.picture)) bad(`${q}.picture`, `there is no picture “${String(n.picture)}”`); pictures.push(String(n.picture)); return text(n.name, `${q}.name`); }), `${p}.options`);
+      unique(list(k.options, `${p}.options`, count, count, (y, q) => { const n = obj(y, q, ['name', 'picture', 'line']); heard(n.line, `${q}.line`); if (typeof n.picture !== 'string' || !Object.hasOwn(PICTURES, n.picture)) bad(`${q}.picture`, `there is no picture “${String(n.picture)}”`); pictures.push(String(n.picture)); return text(n.name, `${q}.name`); }), `${p}.options`);
       unique(pictures, `${p}.options`);
-      list(k.model, `${p}.model`, 4, 12, (y, q) => { const n = obj(y, q, ['who', 'text']); if (n.who !== 'you' && n.who !== 'examiner') bad(`${q}.who`, 'must be “you” or “examiner”'); text(n.text, `${q}.text`); });
+      turns(k.model, `${p}.model`);
     });
   });
   const hearings = new Set<unknown>();

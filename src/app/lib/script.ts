@@ -21,7 +21,7 @@ export interface Script {
 }
 export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report';
 
-/** Seconds, all from the official format. */
+/** Seconds, all from the official format. For the notes, the content of an exam may say another time. */
 export const READ = 10, NOTES = 30, TALK = 90, REPORT = 60;
 const ANSWER = 20, PLAY = 45;
 type Uses = (id: string) => number;
@@ -49,7 +49,7 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
   }
   if (phase === 'talk' && exam.talk) {
     const { topics, notes, begin, thanks, more } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics);
-    return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, notes], then: 'wait', secs: NOTES }, { ...say(begin), most: TALK }, say(thanks, t.followUp), ...shuffled(more, random).map(l => say(l))] };
+    return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, notes], then: 'wait', secs: exam.talk.prepare ?? NOTES }, { ...say(begin), most: TALK }, say(thanks, t.followUp), ...shuffled(more, random).map(l => say(l))] };
   }
   if (phase === 'report' && exam.report) {
     const { first, ask, tell, recordings } = exam.report, r = one(recordings);
@@ -58,17 +58,17 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
   return null;
 }
 /** Every line that a script may need. */
-export const linesInScript = (s: Script): Line[] => [...s.moves.flatMap(m => m.lines), ...(s.plan ? [...s.plan.options.map(o => o.line), ...s.plan.other, s.plan.agreed, s.plan.sooner] : [])];
+export const linesInScript = (s: Script): Line[] => [...s.moves.flatMap(m => m.lines), ...(s.plan ? [...[...s.plan.options, ...(s.plan.points ?? [])].map(o => o.line), ...s.plan.other, s.plan.agreed, s.plan.sooner] : [])];
 
 /** The learner says that both have agreed. */
 export const AGREED = 'agreed';
 /**
- * What the examiner says while both decide. `about`: the option that the learner talked about, or null for something else. `share`: how much of the time has gone.
+ * What the examiner, or the partner, says while both decide. `about`: the option or the point that the learner talked about, or null for something else. `share`: how much of the time has gone.
  * An option talked about twice gets a general reply the second time.
  */
 export function decideNext(plan: NonNullable<Script['plan']>, about: string | null, said: readonly string[], share: number, random: Chance = Math.random): Move {
   if (about === AGREED) return share < 0.5 && !said.includes(plan.sooner.id) ? { lines: [plan.sooner], then: 'answer' } : { lines: [plan.agreed], then: 'go' };
-  const own = plan.options.find(o => o.name === about);
+  const own = [...plan.options, ...(plan.points ?? [])].find(o => o.name === about);
   if (own && !said.includes(own.line.id)) return { lines: [own.line], about: [own.name], then: 'answer' };
   return { lines: [freshLine(plan.other, said, random)!], then: 'answer', ...(own && { about: [own.name] }) };
 }
