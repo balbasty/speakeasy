@@ -48,6 +48,8 @@ export const GAP = 10_000;
 /** Longer than any line takes to load and play. After that, it is the learner's turn, whatever became of the sound. */
 export const LINE_MOST = 25_000;
 /** The same for a long text: far more than its words need. */
+/** Seconds to read lines that could not be heard: about as long as hearing them. */
+const toRead = (lines: readonly Line[]) => Math.ceil(lines.reduce((n, l) => n + l.text.split(' ').length, 0) * .4) + 2;
 const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 
 /** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
@@ -119,6 +121,7 @@ export function heard(m: Mock, now: number, random: Chance, missing = false): Mo
   if (isLast(m)) return { ...m, step: 'over', words: missing };
   const then = m.says.move?.then;
   const ready: Mock = { ...m, step: 'ready', blocked: false, words: missing, clock: run(m.clock, now), runs: missing ? change(m, r => ({ ...r, lost: true })) : m.runs };
+  if (then === 'go' && missing && m.says.lines.some(l => l.by)) return { ...ready, step: 'wait', from: pause(ready.clock, now), says: { ...m.says, move: { ...m.says.move!, secs: toRead(m.says.lines) } } }; // what a partner or a recording said is needed later, so there is time to read it
   if (then === 'go') return follow(ready, now, random);
   if (then === 'wait') return { ...ready, step: 'wait', from: pause(ready.clock, now) };
   return left(ready, now) <= 0 ? next(ready, now, random) : ready;

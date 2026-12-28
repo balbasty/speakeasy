@@ -62,7 +62,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
     if (!turns.holds()) save();
     if (next.step === 'examiner') {
       if (next.says !== was?.says) {
-        const play = () => void player.play(...next.says.lines.map(l => l.id));
+        setLine(0); const play = () => void player.play(...next.says.lines.map(l => l.id));
         if ((was?.step === 'speaking' || alone.current) && listens()) turns.later(() => { if (ref.current?.step === 'examiner' && ref.current.says === next.says) play(); }, SPEAKS); else play();
       }
     } else if (was?.step === 'examiner') player.stop();
@@ -217,7 +217,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   const turned = turnLeft(m, now()), own = turned ?? time, spoke = m.runs[m.at]?.turns.some(t => t.who === 'you');
   const show = (words || m.words || shown) && (step === 'examiner' || step === 'ready' || step === 'wait' || step === 'over' || hearing);
   const task = led && m.lead!.at < 0 ? 'Your turn: say what your topic is' : invited ? 'Your turn: ask the examiner something' : script ? turnOf(script, move) : (part && !led && READY[part.phase]) || 'Your turn: answer';
-  const says = step === 'examiner' ? (m.blocked ? 'The examiner is waiting' : 'Listen') : opens ? 'Your turn' : step === 'ready' ? task : step === 'wait' ? waitOf(script!).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (hands ? ON : run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
+  const says = step === 'examiner' ? (m.blocked ? (script && exam.partner ? 'Tap to go on' : 'The examiner is waiting') : 'Listen') : opens ? 'Your turn' : step === 'ready' ? task : step === 'wait' ? waitOf(script!, m.words).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (hands ? ON : run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
     : thinks ? THINKS : step === 'choose' ? (script ? chooseOf(script) : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : help ? 'The exam is paused' : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : 'That was the whole exam';
   const finish = solo && <button type="button" class="btn quiet" onClick={run.end}>Finish</button>;
   const wrong = run.can && hands && <NotFinished main={step === 'examiner' || hearing} onClick={run.notFinished} />, back = part?.phase === 'conversation' && !!m.course.back;
@@ -230,14 +230,14 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
     : step === 'wait' ? (solo ? <button type="button" class="btn main" onClick={run.enough}>I am ready</button> : <button type="button" class="btn main" disabled>Start speaking</button>)
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <><button type="button" class="btn main" onClick={run.finish}>{topic && !led && !late ? 'Stop for a question' : 'I have finished speaking'}</button>{asks && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}</>
-    : step === 'choose' ? <>{script ? <>{script.plan ? <button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button> : !solo && <p class="soft">Tap what fits best. Your partner then answers.</p>}{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
+    : step === 'choose' ? <>{script ? <>{script.plan ? <button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button> : null}{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
     : step === 'stopped' ? <><button type="button" class="btn main" onClick={run.goOn}>{solo ? 'Go on' : 'Go on with the exam'}</button><button type="button" class="btn" onClick={run.end}>{solo ? 'Finish here' : 'End the exam here'}</button></>
     : <><button type="button" class="btn main" onClick={close}>{solo ? 'See how it went' : 'Look back at it'}</button>{wrong}</>;
   const turn = step === 'examiner' || thinks ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing', by = step === 'examiner' ? m.says.lines[run.line]?.by : undefined;
   const said = m.runs[m.at]?.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])) ?? [], stopped = m.stops.at(-1);
   return (
     <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
-      aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!).left : turned !== null ? 'left to talk' : 'left'}</p>}>
+      aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!, m.words).left : turned !== null ? 'left to talk' : 'left'}</p>}>
       <div class="scene"><Table turn={by ? 'wait' : turn} talking={!by && (playing || yours)} /></div>
       <div class="side">
         <Seats turn={by === 'recording' ? 'wait' : by ?? turn} examiner={playing && !by} partner={exam.partner && playing && by === 'partner'} you={yours} />
@@ -260,7 +260,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
           {step === 'over' && <p>Now you can listen to yourself and look back{!solo && ', one part at a time'}.</p>}
         </section>
         {script && step !== 'stopped' && step !== 'over' && <OnTable s={script} move={move} said={said} notes={jots[m.at] ?? ''} onNotes={text => setJots(x => ({ ...x, [m.at]: text }))} subject={solo && step === 'wait' && !show} onTell={step === 'choose' ? about => run.tell({ about }) : null} />}
-        {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label="Examiner">
+        {(show || step === 'ready' || (run.doubts && step === 'examiner') || (solo && (step === 'examiner' || step === 'wait' || hearing)) || (hearing && isWaiting(ear))) && <section class="examiner" aria-label={exam.partner ? 'What was said' : 'Examiner'}>
           {show && m.says.lines.map(l => <p key={l.id} class="says">{l.by && <b>{WHO[l.by]}: </b>}{l.text}</p>)}
           {m.words && show && <p class="soft">The sound is not available, so here are the words.</p>}
           {(step === 'ready' || solo || (run.doubts && step === 'examiner') || (hearing && isWaiting(ear))) && <p class="row">{((step === 'ready' && !opens) || (hearing && isWaiting(ear))) && <button type="button" class="btn quiet" onClick={run.again}>{solo ? 'Listen again' : 'Ask to hear it again'}</button>}{run.doubts && <NotThat onClick={run.notThat} />}{solo && !m.words && <button type="button" class="btn quiet" aria-expanded={shown} onClick={() => setShown(!shown)}>{shown ? 'Hide the words' : 'Show the words'}</button>}{hearing && spoke && solo && <button type="button" class="btn quiet" onClick={run.end}>Finish the practice</button>}</p>}
