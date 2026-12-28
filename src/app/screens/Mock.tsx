@@ -4,7 +4,7 @@ import { practiceOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
-import { hereOf, inLetters, inList, mockName, mockTime, nameOf, shortOf, wholeOf } from '../lib/phases.ts';
+import { hereOf, inLetters, inList, mockName, mockTime, nameOf, shortOf, skillOf, wholeOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { Offer, SwitchedBack } from '../examiner/Offer.tsx';
@@ -16,7 +16,7 @@ import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
-import { asMinutes, isLed, numberOf, pointsOf, type Exam } from '../lib/types.ts';
+import { asMinutes, isLed, sittingsOf, numberOf, pointsOf, type Exam } from '../lib/types.ts';
 import { Icon, Title, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -48,14 +48,14 @@ export function MockExam({ exam }: { exam: Exam }) {
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
   const { way: chosen } = useWay(), listens = chosen !== 'tap' && canListen(), { tried } = useAnswers(), match = listens && chosen === 'match' && !!exam.conversation, hears = match && tried;
-  if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={exam.partly ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
+  if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={hereOf(exam) ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
   if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam, led = isLed(exam), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || exam.conversation ? 'that you asked something' : null; // null: every part goes on by itself
   return (
     <Frame page="practise">
-      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{exam.partly && (exam.heard ? ` This is only the ${hereOf(exam)}. ${exam.paper ? 'The listening and the reading have mock exams of their own' : 'The listening has a mock exam of its own'}. ${upper(inList(exam.partly.missing))} ${exam.partly.missing.length > 1 ? 'are' : 'is'} not here yet.` : ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`)}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
+      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{exam.heard ? ` This is only the ${hereOf(exam)}. ${exam.paper ? `${upper(inList(['the listening', ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)]))} have mock exams of their own` : 'The listening has a mock exam of its own'}.${exam.partly ? ` ${upper(inList(exam.partly.missing))} ${exam.partly.missing.length > 1 ? 'are' : 'is'} not here yet.` : ''}` : exam.partly && ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
       <section class="card"><h2>What will happen</h2>
         {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
           : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
@@ -69,8 +69,8 @@ export function MockExam({ exam }: { exam: Exam }) {
         <p><a class="onward" href="#/my-topic">{topic.own ? 'Change my topic' : 'Write my own topic'}</a></p>
         <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>}
       <section class="card"><h2>What you need</h2><ul class="bullets">
-        <li>A quiet place, and {exam.partly ? mock.minutes + 3 : mock.minutes} minutes without a break. A phone call stops the exam.</li>
-        <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too.' + (exam.partly ? '' : ' In the real exam you get paper.') : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
+        <li>A quiet place, and {hereOf(exam) ? mock.minutes + 3 : mock.minutes} minutes without a break. A phone call stops the exam.</li>
+        <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too.' + (hereOf(exam) ? '' : ' In the real exam you get paper.') : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
         {exam.report && <li>Pen and paper for the listening, if you like. The screen has a place for notes too, from the second time on. In the real exam you get paper.</li>}
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>

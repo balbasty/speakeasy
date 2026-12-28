@@ -1,6 +1,6 @@
 import { Fragment } from 'preact';
 import { levelOf, offered } from '../lib/exams.ts';
-import { hereOf, inLetters as count, lengthOf, nameAnd, nameOf, skillOf, timeOf } from '../lib/phases.ts';
+import { hereOf, inLetters as count, lengthOf, nameAnd, nameOf, skillOf, timeOf, writes } from '../lib/phases.ts';
 import { numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
 import { Out, Title, upper } from '../ui/bits.tsx';
 import { ABOUT } from './abouts.tsx';
@@ -21,19 +21,20 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
       <Title sub={<>{provider} {name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
-      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {exam.partly ? `${lengthOf(exam)} The ${hereOf(exam)} has ${count(parts.length)} parts${exam.heard ? exam.paper ? ', and so do the listening and the reading' : ', and so does the listening' : ''}.` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
+      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} The ${hereOf(exam)} has ${count(parts.length)} parts${exam.heard ? exam.paper ? ', and so do the listening and the reading' : ', and so does the listening' : ''}.${writes(exam) ? ' The writing has two.' : ''}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
         {exam.paper && !exam.heard && <h3>Speaking and listening</h3>}{exam.heard && <h3>Speaking</h3>}
         <Lengths exam={exam} parts={parts} />
         {parts.map((p, i) => <Part key={p.phase} number={numberOf(exam, i)} phase={p.phase} />)}
         {exam.heard && <><h3>Listening</h3><p>30 questions, and you hear everything twice.</p><Lengths exam={exam} parts={exam.heard.parts} />{exam.heard.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</>}
-        {sittingsOf(exam).map(x => <Fragment key={x.skill}><h3>{upper(skillOf(x))}</h3>{x.skill === 'reading' && <p>30 questions in {x.minutes} minutes. There is one clock for all of it. The minutes for each part are our advice.</p>}<Lengths exam={exam} parts={x.parts} />{x.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</Fragment>)}</section>
+        {sittingsOf(exam).map(x => <Fragment key={x.skill}><h3>{upper(skillOf(x))}</h3>{x.skill === 'reading' && <p>30 questions in {x.minutes} minutes. There is one clock for all of it. The minutes for each part are our advice.</p>}{x.skill === 'writing' && <p>Two texts in {x.minutes} minutes. There is one clock for both. The minutes for each part are our advice.</p>}<Lengths exam={exam} parts={x.parts} />{x.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</Fragment>)}</section>
       {areas.length > 0 && <section class="card"><h2>The {count(areas.length)} subject areas</h2><List of={areas.map(a => a.title)} /></section>}
       <section class="card"><h2>What to show</h2>
         <h3>Things to do in English</h3><List of={about.functions} />
         <h3>Grammar</h3><List of={about.grammar} /></section>
       <section class="card"><h2>Marking</h2><p>{about.marks}</p>{about.looks && <><p>{exam.heard && 'In the speaking, '}{exam.heard ? 'the' : 'The'} examiner looks at:</p><List of={about.looks} /></>}
+        {about.pen && <><p>{about.pen.text}</p><List of={about.pen.looks} /></>}
         {!about.looks && <p>Examiners look at how well you communicate, whether you can do the things above, your grammar, your vocabulary, your pronunciation, and how smoothly you speak.</p>}
-        <p>{exam.heard ? 'This app counts your right answers in the listening' + (exam.paper ? ' and the reading' : '') + '. It cannot understand what you say, so it does not mark the speaking.' : exam.paper ? 'This app marks only the reading questions. It cannot understand what you say or write, so it does not mark that.' : 'This app does not mark you. It cannot understand your answers.'}</p></section>
+        <p>{exam.heard ? 'This app counts your right answers in the listening' + (exam.paper ? ' and the reading' : '') + (writes(exam) ? '. It cannot understand what you say or write, so it does not mark the speaking or the writing.' : '. It cannot understand what you say, so it does not mark the speaking.') : exam.paper ? 'This app marks only the reading questions. It cannot understand what you say or write, so it does not mark that.' : 'This app does not mark you. It cannot understand your answers.'}</p></section>
       {about.not && <section class="card"><h2>What this app does not do</h2><List of={about.not} /></section>}
       <section class="card"><h2>Source</h2><p>This page is our own short summary. The full rules are in {provider}’s guide{about.pages && `, pages ${about.pages}`}. If something differs, the guide is right.</p><p><Out href={exam.source}>{provider}’s exam guide</Out></p>{about.guide && <p><Out href={about.guide.url}>{about.guide.name}</Out></p>}</section>
       <Settlement of={exam.id} warned={!!brief.first} />

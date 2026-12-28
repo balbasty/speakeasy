@@ -1,5 +1,5 @@
 import { talkOf } from './script.ts';
-import { isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, type Exam, type Phase, type Sitting } from './types.ts';
+import { isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -28,12 +28,12 @@ export const nameAnd = (e: Exam | null, phase: Phase, sign: string): string => {
 /** A few of the shorter things to hear, on a page of its own. */
 export const MIX = { name: 'Listening mix', short: 'Four short conversations and a longer one, different each time.' };
 const MOCK = 'Full mock exam';
-/** What the mock exam with the examiner is, where the app has only some skills. The listening with marked answers is a sitting of its own. */
+/** What the mock exam with the examiner holds, where that is one skill of several: the listening with marked answers, the reading and the writing are sittings of their own, or the app does not have them. Otherwise nothing. */
 export const hereOf = (e: Exam): string => (e.heard ? 'speaking' : e.partly?.here ?? '');
 /** What the mock exam holds, such as “All of the speaking”. */
-export const wholeOf = (e: Exam): string => (e.partly ? `All of the ${hereOf(e)}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
+export const wholeOf = (e: Exam): string => (hereOf(e) ? `All of the ${hereOf(e)}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
 /** An exam with reading and writing, or with marked listening, has more than one mock exam: they are sittings of their own in the real one too. */
-export const mockName = (exam: Exam, paper: boolean | 'heard' | 'reading' | 'writing' = false) => (exam.partly ? `Mock exam: ${paper === 'heard' ? 'listening' : typeof paper === 'string' ? paper : hereOf(exam)}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
+export const mockName = (exam: Exam, paper: boolean | 'heard' | 'reading' | 'writing' = false) => (hereOf(exam) ? `Mock exam: ${paper === 'heard' ? 'listening' : typeof paper === 'string' ? paper : hereOf(exam)}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
 /** The sittings without an examiner and without sound: what each is called, and where its mock exam lies. */
 export const skillOf = ({ skill }: Sitting): string => (skill === 'both' ? 'reading and writing' : skill);
 export const mockOf = (e: Exam, s: Sitting): { name: string; path: string } => (s.skill === 'both' ? { name: mockName(e, true), path: 'paper' } : { name: mockName(e, s.skill), path: `paper/${s.skill}` });
@@ -44,9 +44,9 @@ export const writes = (e: Exam): boolean => sittingsOf(e).some(s => s.skill !== 
 export const takesOf = (e: Exam, phase: Phase): string => (isSpoken(phase) ? timeOf(e, phase) : `about ${asMinutes(hereFor(e, phase))}`);
 export const timeOf = (e: Exam, phase: Phase): string => `${isSpoken(phase) ? 'up to' : 'about'} ${asMinutes(minutesOf(e, phase))}`;
 /** How long an exam takes, in a sentence. */
-export const lengthOf = (e: Exam): string => (e.partly ? `The ${hereOf(e)} takes ${inList([`${e.mock.minutes} minutes`, ...(e.heard ? [`the listening about ${e.heard.minutes}`] : []), ...sittingsOf(e).map(s => `the ${skillOf(s)} ${s.minutes}`)]).replace(' and ', ', and ')}. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
+export const lengthOf = (e: Exam): string => (hereOf(e) ? `The ${hereOf(e)} takes ${inList([`${e.mock.minutes} minutes`, ...(e.heard ? [`the listening about ${e.heard.minutes}`] : []), ...sittingsOf(e).map(s => `the ${skillOf(s)} ${s.minutes}`)]).replace(' and ', ', and ')}. The whole exam${e.partly ? `, with ${inList(e.partly.missing)},` : ''} takes ${e.partly?.minutes ?? totalOf(e)} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
 /** How long the mock exam takes. Where nothing that has begun is dropped, long answers make it a little longer. */
-export const mockTime = (e: Exam): string => (e.partly ? `${e.mock.minutes} to ${e.mock.minutes + 3}` : `about ${e.mock.minutes}`);
+export const mockTime = (e: Exam): string => (hereOf(e) ? `${e.mock.minutes} to ${e.mock.minutes + 3}` : `about ${e.mock.minutes}`);
 /** “a, b and c” */
 export const inList = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
@@ -76,6 +76,6 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   missing: () => 'Six sentences are missing in a text. You choose from seven where each one goes.',
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,
   texts: e => `You read four short texts about the same subject and ${e.paper?.each ? 'say which one answers each of seven' : 'answer fifteen'} questions.`,
-  sources: () => 'You write a text of your own with the ideas of the four short texts.',
-  writing: () => 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
+  sources: e => e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
+  writing: e => e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };

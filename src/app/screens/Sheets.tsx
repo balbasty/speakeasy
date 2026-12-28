@@ -122,14 +122,16 @@ export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answ
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered: paper.texts.length < 2 })} /></details></section></>;
 
 /** What to write. */
-export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {task.words[0]} to {task.words[1]} words</p><h2>{task.title}</h2><p>{task.prompt}</p></section>;
+export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {task.words[0]} to {task.words[1]} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
+  {task.cover && <><p>Write about:</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
 const Length = ({ text, task: { words: [least, most] } }: { text: string; task: WritingTask }) => { const n = wordCount(text), fine = n >= least && n <= most; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? 'That is the right length.' : n > most ? `${n - most} more than ${most}.` : `The task asks for ${least} to ${most}.`}</span></p>; };
-export function Pad({ task, text, hand, onText, onHand }: { task: WritingTask; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
+/** `computer`: the real exam is typed. */
+export function Pad({ task, computer, text, hand, onText, onHand }: { task: WritingTask; computer: boolean; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
   return <section class="card pad"><h2>Your text</h2>
-    <ul class="checks"><li><label><input type="checkbox" checked={hand} onChange={e => onHand(e.currentTarget.checked)} /> <span>I write by hand, on paper, as in the real exam</span></label></li></ul>
+    <ul class="checks"><li><label><input type="checkbox" checked={hand} onChange={e => onHand(e.currentTarget.checked)} /> <span>I write by hand, on paper{!computer && ', as in the real exam'}</span></label></li></ul>
     {hand ? <p>Write on paper, and count the words there. The clock goes on here. Afterwards you see the checklist and a model answer.</p>
       : <><Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" ref={plain} spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
-        <p class="soft">Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.</p></>}
+        <p class="soft">{computer ? 'The app counts every word, also those of a title. It does not check or correct your spelling, so read your text again at the end.' : 'Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.'}</p></>}
     <p class="soft">Your text is only on this page. It is not saved and not sent. It is lost when you leave.</p></section>;
 }
 
@@ -143,4 +145,5 @@ export function Mine({ task, text, hand }: { task: WritingTask; text: string; ha
     <p class="row"><button type="button" class="btn" onClick={() => void copy()}>Copy my text</button></p><p class="soft" role="status">{copied}</p></>;
 }
 export const WritingModel = ({ task }: { task: WritingTask }) => <div class="model"><h3>A model answer</h3><p class="soft">{wordCount(task.model)} words. There are many other good answers.</p><Paragraphs text={task.model} />
+  {task.cover && <><h4>The three points</h4><ul class="bullets">{task.cover.map(c => <li key={c.point}>{upper(c.point)}: “{c.proof}”</li>)}</ul></>}
   {task.points && <><h4>Ideas in the texts</h4><p>A good answer uses several of these, in its own words. It does not need all.</p><ul class="bullets">{task.points.map(p => <li key={p.point}>{p.point} <small>(Text {p.from})</small></li>)}</ul></>}</div>;

@@ -30,6 +30,10 @@ declare const __MARKED_READING__: boolean | undefined;
 /** Whether it has its reading too. In the same way, the build looks for `paper` in the content. A build with the invented content can say MARKED_READING=off. There is no reading without the listening. */
 export const MARKED_READING: boolean = (typeof __MARKED_READING__ === 'boolean' ? __MARKED_READING__ : undefined) ?? false;
 
+declare const __MARKED_WRITING__: boolean | undefined;
+/** Whether it has its writing too, and so all four skills. The build looks for `sources` in the content. A build with the invented content can say MARKED_WRITING=off. There is no writing without the reading. */
+export const MARKED_WRITING: boolean = (typeof __MARKED_WRITING__ === 'boolean' ? __MARKED_WRITING__ : undefined) ?? false;
+
 declare const __SOUND_CHECK__: boolean | undefined;
 /**
  * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say

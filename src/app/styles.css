@@ -347,6 +347,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .options { list-style: none; margin: .75rem 0; padding: 0; } .options li { padding: .3rem 0; } .options b, .checks label b { margin-right: .35rem; }
 .letters { border: 0; border-top: 1.5px solid var(--line); margin: 0; padding: .9rem 0; min-width: 0; } .letters legend { float: left; width: 100%; padding: 0; } .letters > div { clear: both; display: flex; gap: .25rem; padding-top: .5rem; } .letters label { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; cursor: pointer; font-weight: 600; }
 .gapline { line-height: 2.2; } .gapline input[type=text] { display: inline-block; width: 11.5rem; max-width: 100%; min-height: 2.75rem; padding: .25rem .6rem; margin: 0 .3rem; line-height: 1.5; }
+.given { margin-top: 1rem; padding: .9rem 1rem; background: var(--sunk); border-radius: 6px; } .given h3 { margin: 0 0 .4rem; } .given p:last-child { margin-bottom: 0; }
 .pad textarea { min-height: 40dvh; resize: vertical; line-height: 1.6; } .count { font-variant-numeric: tabular-nums; }
 .results { list-style: none; margin: 0; padding: 0; } .results > li { padding: .8rem 0; border-top: 1.5px solid var(--line); } .results p { margin: .3rem 0; } .results .wrong > .msg .icon { color: var(--bad); }
 @media (min-width: 60rem) {

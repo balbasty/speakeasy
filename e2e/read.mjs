@@ -8,7 +8,7 @@ const PARTS = [['words', 'Choose the word', 11, 10], ['missing', 'Missing senten
 /** The right answers of the paper that lies open, by the title of its text or its first words. */
 const paperOn = async (page, part) => { const text = await page.locator('.panes').textContent(); return exam[part].papers.find(p => text.includes(p.texts[0].title ?? p.texts[0].text.slice(0, 16))); };
 const itemsOf = paper => paper.questions.flatMap(q => q.items);
-export async function readAt({ step, open, fits, size, viewport, phone, reads }) {
+export async function readAt({ step, open, fits, size, viewport, phone, reads, writes }) {
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [], wide = viewport.width >= 900, both = viewport.width >= 960;
   if (!reads) return step(`${size}: no reading yet, and nothing speaks of it`, async () => {
     const p = await open(device), { page } = p; await p.at('practise'); assert.equal(await page.getByRole('heading', { name: 'Reading', exact: true }).count(), 0); assert.equal(await page.getByText('Mock exam: reading').count(), 0);
@@ -29,10 +29,10 @@ export async function readAt({ step, open, fits, size, viewport, phone, reads })
   };
   await step(`${size}: reading for General, the pages`, async () => {
     const p = await open(device), { page } = p, text = () => page.locator('main').innerText();
-    await p.at('practise'); await page.getByRole('heading', { name: 'Reading', exact: true }).waitFor(); await page.getByText('Three mock exams, each with no pause and no hints.').waitFor(); for (const [i, [, name]] of PARTS.entries()) assert.equal(await page.getByRole('link', { name: `${i + 1}. ${name}` }).count(), 1); assert.doesNotMatch(await text(), /by hand|on paper|Reading and writing/); await fits(page, 'rd-practise', true);
+    await p.at('practise'); await page.getByRole('heading', { name: 'Reading', exact: true }).waitFor(); await page.getByText(`${writes ? 'Four' : 'Three'} mock exams, each with no pause and no hints.`).waitFor(); for (const [i, [, name]] of PARTS.entries()) assert.equal(await page.getByRole('link', { name: `${i + 1}. ${name}` }).count(), 1); assert.doesNotMatch(await text(), /by hand|on paper|Reading and writing/); await fits(page, 'rd-practise', true);
     for (const [part, name, , min] of PARTS) { await p.at(`practise/${part}`); await page.getByRole('button', { name: 'Start', exact: true }).waitFor(); await p.says(name); const t = await text(); assert.match(t, new RegExp(`the ${min} minutes here are our advice`)); assert.match(t, /The real test is on a computer/); assert.doesNotMatch(t, /undefined|NaN|on paper|fifteen|true statement|title/); await fits(page, `rd-${part}-start`, true); }
     for (const r of ['home', 'exam', 'progress', 'practise/paper/reading']) { await p.at(r); await page.locator('h1').first().waitFor(); assert.doesNotMatch(await text(), /undefined|NaN|\?,|\?:|reading and writing (?:takes|in one)/i, r); await fits(page, `rd-${r.replaceAll('/', '-')}`, true); }
-    assert.equal(await p.at('practise/paper').then(() => page.locator('h1').first().textContent()), 'Practise', 'the address of the other exam'); await p.at('practise/paper/writing'); await p.says('Page not found');
+    assert.equal(await p.at('practise/paper').then(() => page.locator('h1').first().textContent()), 'Practise', 'the address of the other exam'); if (!writes) { await p.at('practise/paper/writing'); await p.says('Page not found'); }
     if (phone) for (const name of ['Large', 'Larger']) { await page.setViewportSize(viewport); await p.at('settings'); await p.tap(name); for (const [width, height] of [[375, 629], [320, 568]]) for (const [part] of PARTS) {
       await page.setViewportSize({ width, height }); const at = `${name} ${width} ${part}`; await p.at(`practise/${part}`); assert.deepEqual(await layoutFaults(page), [], at); await p.tap('Start'); await page.locator('.desk').waitFor(); assert.deepEqual(await layoutFaults(page), [], `${at} desk`);
       if (part === 'missing') { await page.locator('.gap').first().click(); await page.locator('dialog').waitFor(); assert.deepEqual(await layoutFaults(page), [], `${at} dialog`); await page.locator('dialog .rows button').first().click(); } else await answer(page, part, 1); assert.deepEqual(await layoutFaults(page), [], `${at} answered`);
@@ -65,7 +65,7 @@ export async function readAt({ step, open, fits, size, viewport, phone, reads })
     await page.locator('.wrong summary').first().click(); await page.locator('.wrong details').first().getByText(/^Fake reason/).first().waitFor(); if (part === 'words') await page.locator('.wrong details').first().getByText(/^“Fake sentence 1 has the (tile|lamp|desk|door) in it/).waitFor();
     await page.getByText(/^Read the texts? again$/).click(); if (part === 'missing' || part === 'words') { const right = await page.locator('.put').allInnerTexts(), q = paper.questions.at(-1); assert.deepEqual(right, q.items.map(i => `${i.n} ${q.type === 'fill' ? i.options['abc'.indexOf(i.answer)] : q.options.find(o => o.letter === i.answer).text}`)); } await fits(page, `rd-${part}-why`, true);
     const [kept, ...more] = mine(await p.state()); assert.deepEqual([kept.phase, kept.score, kept.about, more.length], [part, [of - 1, of], [paper.id], 0]); assert.ok(kept.secs >= 17 * 60 && kept.secs < 19 * 60); await clean(page);
-    await p.at('progress'); await page.getByText(/of reading in 1 practice$/).waitFor(); await page.getByText(`${of - 1} of ${of} right`).waitFor(); await p.context.close();
+    await p.at('progress'); await page.getByText(writes ? /of reading and writing in 1 practice$/ : /of reading in 1 practice$/).waitFor(); await page.getByText(`${of - 1} of ${of} right`).waitFor(); await p.context.close();
   });
   for (const offline of [false, true]) await step(`${size}: the mock exam of the reading${offline ? ', offline, handed in early' : ', until the time is up'}`, async () => {
     const p = await open(device, offline ? /ERR_INTERNET_DISCONNECTED|Failed to load/ : undefined), { page, tap, says } = p, part = n => page.locator('.parts-nav button').nth(n - 1);

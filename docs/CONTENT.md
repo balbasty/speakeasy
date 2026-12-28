@@ -140,7 +140,7 @@ Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`,
 - `given` is `{ title, text }`: a short text such as an advertisement, a notice or a letter, 30 to 90 words with its title. It is not always a letter to answer. `\n` begins a line, and `\n\n` a paragraph.
 - `cover` has exactly three `{ point, proof }`. `point` is what the learner must write about, 2 to 12 words, as in “the food and drink”. `proof` is 4 to 30 words copied from the model answer: the place where it does so.
 - `checklist` has 5 to 8 sentences of 3 to 16 words that a learner can tick, such as “I wrote about all three points.” Together they are about what the examiners look at: the task, the grammar, the words and the spelling, and the order with its punctuation. Use the same sentence in several tasks where it fits: the app counts what is often left out.
-- `model` is a good answer at about B2, within the limits of the task, in 2 to 6 paragraphs. It never has seven words in a row from the task. A letter or an email begins with a greeting. A formal text or a report has no short forms, and an informal email has some. A review may have them.
+- `model` is a good answer at about B2, within the limits of the task, in 2 to 6 paragraphs, or up to 7 in a letter or an email, where the greeting and the goodbye count too. It never has seven words in a row from the task, except a title or a sentence that the task gives in quotation marks. A letter or an email begins with a greeting. A formal text or a report has no short forms, and an informal email has some. A review may have them.
 - There are no web addresses, email addresses, long numbers or real names of businesses.
 
 ```json

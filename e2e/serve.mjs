@@ -64,8 +64,10 @@ export function serve() {
   /** Whether LanguageCert General has its listening in this build. One without it is made with MARKED_LISTENING=off. */
   const heard = !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking for now');
   /** Whether it has its reading too. One without it is made with MARKED_READING=off. */
-  const reads = readFileSync(join(out, 'index.html'), 'utf8').includes('listening and reading for now');
-  return { server, site, asked, out, checks, heard, reads, base: `http://localhost:${server.address().port}/` };
+  const reads = heard && !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking and the listening for now');
+  /** Whether it has its writing too, and so all four skills. One without it is made with MARKED_WRITING=off. */
+  const writes = reads && !readFileSync(join(out, 'index.html'), 'utf8').includes('listening and reading for now');
+  return { server, site, asked, out, checks, heard, reads, writes, base: `http://localhost:${server.address().port}/` };
 }
 
 /** How a learner says how it went, with the check of sounds in the app and without. */

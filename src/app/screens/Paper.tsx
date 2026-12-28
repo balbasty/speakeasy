@@ -21,7 +21,9 @@ import { Mine, Pad, Prompt, Results, Sheet, Texts, WritingModel } from './Sheets
 
 /** Reading and writing: no examiner and no microphone. What the learner answers and writes stays in the memory of this page. Only numbers are saved: see practiceOn. */
 
-const GONE = 'What you wrote and answered is only on this page. If you leave it, it is gone.', GONE_READ = 'Your answers are only on this page. If you leave it, they are gone.';
+const GONE = 'What you wrote and answered is only on this page. If you leave it, it is gone.', GONE_READ = 'Your answers are only on this page. If you leave it, they are gone.', GONE_WROTE = 'What you write is only on this page. If you leave it, it is gone.';
+/** What is lost with the page. In an exam with a sitting for each skill, that is either answers or texts. */
+const goneOf = (exam: Exam, reads: boolean): string => (!exam.paper?.each ? GONE : reads ? GONE_READ : GONE_WROTE);
 /** Parts whose questions stand in the text itself, or need none. */
 const ONE_SIDE: readonly PaperPhase[] = ['words', 'missing'];
 const used = (w: Work) => (s: OnDesk) => w.used[s.phase] ?? 0;
@@ -59,7 +61,7 @@ function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; she
   const answer = (id: string, value: string) => setWork(w => ({ ...w, answers: { ...w.answers, [id]: value } }));
   const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameAnd(exam, s.phase, ':')} ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
   const hand = () => (missing.length || !solo ? setAsks('hand') : finish(false)), stay = () => { setAsks(null); way.stay(); };
-  const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = reads ? GONE_READ : GONE, asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0 && !ONE_SIDE.includes(phase), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
+  const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = goneOf(exam, reads), asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0 && !ONE_SIDE.includes(phase), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
   return (
     <Session title={solo ? nameOf(exam, phase) : title} onLeave={() => setAsks('leave')} scrollKey="desk"
       aside={<p class={`timer ${left <= 300_000 ? 'low' : ''}`} role="timer" aria-label={left > 0 ? `Time left: ${inWords(Math.ceil(left / 60_000) * 60)}` : 'The time is up'}><span>{minutes(Math.abs(left))}</span> {left > 0 ? 'left' : 'over'}</p>}
@@ -72,7 +74,7 @@ function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; she
           {both && <div class={`pane ${side === 'texts' ? '' : 'off'}`} role="region" aria-label={texts.length > 1 ? 'Texts' : 'Text'} tabIndex={0}>{task && <div class="narrow"><Prompt task={task} /></div>}<Texts of={texts} numbered={phase === 'reading'} /></div>}
           <div class={`pane ${side === 'sheet' || !both ? '' : 'off'}`} role="region" aria-label={paper ? 'Questions' : 'Write'} tabIndex={both ? 0 : undefined}>
             {paper && <Sheet paper={paper} answers={work.answers} onAnswer={answer} />}
-            {task && <><Prompt task={task} /><Pad task={task} text={work.written[task.id] ?? ''} hand={!!work.hand[task.id]} onText={t => setWork(w => ({ ...w, written: { ...w.written, [task.id]: t } }))} onHand={on => setWork(w => ({ ...w, hand: { ...w.hand, [task.id]: on } }))} />
+            {task && <><Prompt task={task} /><Pad task={task} computer={!!exam.paper?.each} text={work.written[task.id] ?? ''} hand={!!work.hand[task.id]} onText={t => setWork(w => ({ ...w, written: { ...w.written, [task.id]: t } }))} onHand={on => setWork(w => ({ ...w, hand: { ...w.hand, [task.id]: on } }))} />
               {solo && <section class="card"><details><summary>What a good text has</summary><ul class="bullets">{task.checklist.map(c => <li key={c}>{c}</li>)}</ul></details></section>}</>}
           </div>
         </div>
@@ -121,6 +123,7 @@ const STEPS: Record<PaperPhase, string[]> = {
 /** The same two parts, where the exam has other questions about them. */
 const EACH: Partial<Record<PaperPhase, string[]>> = {
   reading: ['Read the text. Its paragraphs have numbers.', 'Answer six questions. Choose one of three answers for each.', 'Then the app shows which answers are right, and why.'],
+  sources: ['Read the task and the short text that goes with it.', 'Write your own text about it, for the reader that the task names. Write about all three points.', 'Then check your text with a list, and compare it with a model answer.'],
   texts: ['Read four short texts about the same subject.', 'Answer seven questions, each with the letter of a text. You can use a text more than once.', 'Then the app shows which answers are right, and why.'],
 };
 /** One part on its own. */
@@ -146,7 +149,7 @@ export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }
       <section class="card"><h2>How it works</h2><ol class="how">{((exam.paper?.each && EACH[phase]) || STEPS[phase]).map(x => <li key={x}>{x}</li>)}</ol>{task && <p><b>{NO_GRADE}</b></p>}</section>
       <section class="card"><h2>{paper ? 'What to read' : 'What to write'}</h2><Choice label="Practise with" value={pick} folded={paper ? 'Choose what to read' : 'Choose a task'} onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the exam' }, ...options.map(x => ({ value: x.id, name: x.title, more: ['genre' in x ? `${upper(x.genre)}.` : `${upper(x.subject)}.`, uses(s, exam, x.id) && 'Practised before.'].filter(Boolean).join(' ') }))]} /></section>
       <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={() => setStage('desk')}>Start</button></p>
-        <p class="soft">{exam.paper?.each ? `The real test is on a computer. It has one clock for all four parts, so the ${asMinutes(sheet.minutes)} minutes here are our advice.` : `In the real exam you ${paper ? 'read and answer' : 'write'} on paper.`} {exam.paper?.each ? GONE_READ : GONE} {paper ? 'The app saves only how many answers were right.' : 'The app saves only the number of words and your checklist.'}</p></section>
+        <p class="soft">{exam.paper?.each ? `The real test is on a computer. It has one clock for ${paper ? 'all four parts' : 'both texts'}, so the ${asMinutes(sheet.minutes)} minutes here are our advice.` : `In the real exam you ${paper ? 'read and answer' : 'write'} on paper.`} {goneOf(exam, !!paper)} {paper ? 'The app saves only how many answers were right.' : 'The app saves only the number of words and your checklist.'}</p></section>
     </Frame>
   );
 }
@@ -154,7 +157,7 @@ const Guide = ({ exam }: { exam: Exam }) => { const guide = ABOUT[exam.id]?.guid
 
 /** All the parts of one sitting. The learner shares out the time, as in the real exam. */
 export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sitting }) {
-  const { name } = mockOf(exam, plan), reads = plan.skill === 'reading', gone = reads ? GONE_READ : GONE, [sheets, setSheets] = useState<OnDesk[]>([]), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>('before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
+  const { name } = mockOf(exam, plan), reads = plan.skill === 'reading', writes = plan.skill === 'writing', gone = goneOf(exam, reads), [sheets, setSheets] = useState<OnDesk[]>([]), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>('before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'desk' || (!!back && (Object.values(back.work.written).some(t => t.trim()) || Object.keys(back.work.answers).length > 0)), way = useGuard(risk, 'practise');
   useUnload(risk);
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>{gone}</LeaveQuestion>;
@@ -174,9 +177,9 @@ export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sittin
       <Title sub={back.early ? 'You handed in your work. Take your time to look back.' : 'The time is up, and your work was handed in. Take your time to look back.'} art={<Spot part="mock" />}>{reads ? `${total(0)} of ${total(1)} right` : YOURS}</Title>
       {reads && <section class="card"><h2>What this says</h2><p>{noPass(exam)}</p></section>}
       <section class="card"><h2>Part by part</h2><ul class="topics">{sheets.map((s, i) => <li key={s.phase}><button type="button" onClick={() => setAt(i)}><span><b>{i + 1}. {nameOf(exam, s.phase)}</b><span>{figures(s, back.work)} {took(s, back.work)}</span><small>{back.ids[s.phase] ? '' : 'Nothing was done here, so this part is not counted.'}{looks[i]?.open && <><Icon name="tick" size={18} /> Looked at</>}</small></span><Icon name="next" /></button></li>)}</ul></section>
-      {!reads && <><section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>
+      {!reads && <>{!writes && <section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>}
       <section class="card"><h2>Writing: no mark</h2><p>{NO_GRADE}</p><p>Open each text, check it with the list, and compare it with a model answer. If you can, show it to a teacher.</p></section></>}
-      <section class="card"><h2>How the real exam is marked</h2><p>{ABOUT[exam.id]?.marks}</p><p><Guide exam={exam} /></p></section>
+      <section class="card"><h2>How the real exam is marked</h2>{writes && ABOUT[exam.id]?.pen ? <><p>{ABOUT[exam.id]!.pen!.text}</p><ul class="bullets">{ABOUT[exam.id]!.pen!.looks.map(l => <li key={l}>{l}</li>)}</ul><p>{offered(exam.id).provider} gives a score from 0 to 100. This app cannot tell you your score or your level.</p></> : <p>{ABOUT[exam.id]?.marks}</p>}<p><Guide exam={exam} /></p></section>
       <p class="soft">{gone}</p>{question}
     </Session>;
   }
@@ -185,11 +188,11 @@ export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sittin
     <Frame page="practise">
       <Title sub={<>All of the {skillOf(plan)} in one go. It takes {inWords(plan.minutes * 60)}.</>} art={<Spot part="mock" />}>{name}</Title>
       <section class="card"><h2>What will happen</h2><ol class="how">{plan.parts.map(p => <li key={p.phase}><b>{nameAnd(exam, p.phase, ',')} about {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ol>
-        <p>You can do the parts in any order and go back to them. {reads && 'We do not know if the real test lets you do that. '}The minutes for each part are {reads ? 'our advice' : 'advice'}. Only the {inWords(plan.minutes * 60)} for all of it are fixed: then your work is handed in by itself.</p>
+        <p>You can do the parts in any order and go back to them. {exam.paper?.each && 'We do not know if the real test lets you do that. '}The minutes for each part are {exam.paper?.each ? 'our advice' : 'advice'}. Only the {inWords(plan.minutes * 60)} for all of it are fixed: then your work is handed in by itself.</p>
         <p>There is no pause. The clock goes on when the screen is off.</p></section>
-      <section class="card"><h2>Afterwards</h2>{reads ? <p>The app shows what was right, and why. {offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</p> : <p>The app marks the reading and explains each answer. <b>{NO_GRADE}</b> You get a checklist and a model answer for each text.</p>}</section>
-      <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and {inWords(plan.minutes * 60)} without a break.</li>{!reads && <li>Paper and a pen. In the real exam you write by hand, so do that here too if you can. You can also type.</li>}<li>A large screen helps: it shows the texts and the questions beside each other.{reads && ' The real test is on a computer.'}</li><li>Nothing else. Put lists of phrases away.</li></ul></section>
-      <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={begin}>Start the exam</button></p><p class="soft">{gone} The app saves only {reads ? 'how many answers were right, which texts you had and how long it took' : 'how many answers were right, the number of words, the time and your checklist'}.</p></section>
+      <section class="card"><h2>Afterwards</h2>{reads ? <p>The app shows what was right, and why. {offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</p> : writes ? <p><b>{NO_GRADE}</b> You get a checklist and a model answer for each text.</p> : <p>The app marks the reading and explains each answer. <b>{NO_GRADE}</b> You get a checklist and a model answer for each text.</p>}</section>
+      <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and {inWords(plan.minutes * 60)} without a break.</li>{writes ? <li>A keyboard helps. The real test is on a computer, so type here too if you can. You can also write on paper.</li> : !reads && <li>Paper and a pen. In the real exam you write by hand, so do that here too if you can. You can also type.</li>}{!writes && <li>A large screen helps: it shows the texts and the questions beside each other.{reads && ' The real test is on a computer.'}</li>}<li>Nothing else. Put lists of phrases away.</li></ul></section>
+      <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={begin}>Start the exam</button></p><p class="soft">{gone} The app saves only {reads ? 'how many answers were right, which texts you had and how long it took' : writes ? 'the number of words, which tasks you had, the time and your checklist' : 'how many answers were right, the number of words, the time and your checklist'}.</p></section>
     </Frame>
   );
 }

@@ -1,3 +1,3 @@
-import { reader } from './content.ts';
+import { writer } from './content.ts';
 
-export default reader();
+export default writer();

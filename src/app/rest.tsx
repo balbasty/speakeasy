@@ -2,7 +2,7 @@ import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
-import { MARKED_READING } from '../config.ts';
+import { MARKED_READING, MARKED_WRITING } from '../config.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
 import { MIX, mockName, mockOf, nameOf } from './lib/phases.ts';
@@ -45,7 +45,7 @@ function OnMix({ exam }: { exam: Exam }) { const L = usePart(heard); return L ? 
 const sitting = new Part(() => import('./screens/ListenMock.tsx'));
 function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); return L ? <L.ListenMock exam={exam} /> : <Frame page="practise"><Coming part={sitting} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = ['mock', 'paper', 'listen', 'listen-mix', ...(MARKED_READING ? ['paper/reading'] : [])];
+const OWN = ['mock', 'paper', 'listen', 'listen-mix', ...(MARKED_READING ? ['paper/reading'] : []), ...(MARKED_WRITING ? ['paper/writing'] : [])];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
