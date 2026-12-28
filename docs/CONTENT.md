@@ -107,6 +107,9 @@ No person has listened yet, and no teacher has read the content.
 For IELTS Life Skills one model listened to every file (Moonshine base, 28 December 2026). Three lines were heard with a stray sound or a wrong word, and were made again with other words or without the last mark. The rest of what is not heard as written is numbers, spelling
 and short forms. No person has listened yet, and no teacher has read the content.
 
+For LanguageCert General one model listened to every file (Moonshine base, 28 December 2026), and a second one (Whisper small) to about a third. Seven lines had a stray sound or a word that was heard as another (“Hm”, “a course”). They got other words, and were made and heard again.
+What is still not heard as written is numbers, short forms and words that sound the same. No person has listened yet, and no teacher has read the content.
+
 ## General practice
 
 `content/general.json` is original too. A pair of words must differ in one sound only, in standard southern British English, and both words

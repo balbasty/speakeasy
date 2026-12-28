@@ -25,7 +25,7 @@
     },
     {
       "id": "to-aloud",
-      "text": "Thank you. Now I have a text for you. You'll read it aloud to me, and then we'll talk about its subject."
+      "text": "Thank you. Now I have a text for you. You'll read it aloud to me, and then we'll talk about the subject."
     },
     {
       "id": "to-talk",
@@ -33,7 +33,7 @@
     },
     {
       "id": "end",
-      "text": "Thank you very much. That's the end of the speaking test."
+      "text": "That's the end of the speaking test. Thank you very much."
     },
     {
       "id": "goodbye",
@@ -164,7 +164,7 @@
       },
       {
         "id": "ask-from",
-        "text": "Thank you. And which country do you come from?"
+        "text": "Which country do you come from?"
       }
     ],
     "subjects": 5,
@@ -752,7 +752,7 @@
         },
         "reply": {
           "id": "role-offer-reply",
-          "text": "Hm, I'll have to think about that. What would worry you most if you were me?"
+          "text": "Well, I'll have to think about that. What would worry you most if you were me?"
         },
         "model": [
           "Congratulations, that's great news! I'd miss you, of course, but you've been unhappy in your job for a long time. Have you seen the place yet, and do you know anybody there?",
@@ -828,7 +828,7 @@
         },
         "reply": {
           "id": "role-cinema-reply",
-          "text": "Thank you. And what should the town do with the building, in your opinion?"
+          "text": "Thank you. And what do you think the town should do with the building?"
         },
         "model": [
           "I think it's a real shame. I saw my first film in English here, and I understood about half of it. The big cinema outside the town is more modern, but you can't get there by bus.",
@@ -866,7 +866,7 @@
         },
         "reply": {
           "id": "role-course-reply",
-          "text": "Well, a course costs money, and you'd be away from work. How would it help the whole team?"
+          "text": "Well, courses cost money, and you'd be away from work. How would it help the whole team?"
         },
         "model": [
           "Have you got a minute? I've found a course about working with tables and numbers on the computer. It takes four Fridays, and I wanted to ask if the company could pay for it.",
@@ -1018,7 +1018,7 @@
         },
         "reply": {
           "id": "role-room-reply",
-          "text": "Hm, nobody has ever had a party in there before. How can I be sure that everything will be clean the next morning?"
+          "text": "Well, nobody has ever had a party in there before. How can I be sure that everything will be clean the next morning?"
         },
         "model": [
           "Hi, I've got a slightly unusual question. Sandra is leaving us after twenty years, and we'd like to give her a small party. Could we use the big meeting room on Friday, from four to six?",
