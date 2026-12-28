@@ -1,7 +1,7 @@
 // How the app opens: the panel while it loads, the stored version, a new release, and what happens when something does not arrive.
 // Usage: node e2e/start.mjs [--dist <build made with --mode fixture>] [--before <builds of earlier versions, with commas between them>] [--only <part of a name>] [--shots <folder>]
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { blank, launch, layoutFaults, option, serve, until } from './serve.mjs';
 
 const { server, site, asked, out, base } = serve(), browser = await launch(), only = option('--only'), shots = option('--shots'), done = [];
@@ -142,7 +142,7 @@ await step('storage that fails: the app still opens from the site, and once it w
   await page.close(); page = await v.open(); await ready(page); await until(page, async () => !!(await caches.match(new URL('./', location.href).href))); await v.context.setOffline(true); await page.close(); page = await v.open(); await ready(page); await v.close();
 });
 for (const dir of option('--before')?.split(',') ?? []) await step(`from an earlier version and back again: ${dir.split('/').at(-1)}`, async () => {
-  const v = await visitor({ opening: 'off' }), here = page => page.evaluate(() => !!document.querySelector('meta[name=parts]')); site.dir = dir; let page = await v.open('#/practise/topic'); await page.locator('h1').first().waitFor(); await settled(page); assert.equal(await here(page), false);
+  const v = await visitor({ opening: 'off' }), entry = d => /type="module"[^>]* src="\.\/([^"]+)"/.exec(readFileSync(`${d}/index.html`, 'utf8'))[1], /* this version, or the earlier one: nothing else */ here = async page => { const src = await page.evaluate(() => document.querySelector('script[type=module]').getAttribute('src').slice(2)); assert.ok([entry(dir), entry(out)].includes(src), src); return src === entry(out); }; assert.notEqual(entry(dir), entry(out)); site.dir = dir; let page = await v.open('#/practise/topic'); await page.locator('h1').first().waitFor(); await settled(page); assert.equal(await here(page), false);
   await page.getByRole('button', { name: 'Start without recording', exact: true }).click(); await page.getByRole('button', { name: 'Start speaking', exact: true }).click(); const old = await stored(page), n = v.loads.length; site.dir = out;
   // A practice is open in the old version while this one takes charge.
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await until(page, async ([k]) => (await caches.keys()).filter(x => x.startsWith('speakeasy:app-')).some(x => x !== k), old); await settled(page); await page.waitForTimeout(3000); assert.equal(v.loads.length, n); await page.getByRole('heading', { name: 'Speak aloud now' }).waitFor();
