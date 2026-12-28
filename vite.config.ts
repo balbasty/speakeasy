@@ -12,7 +12,7 @@ import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, print, worker } from './scripts/worker.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
-import { EXAMS } from './src/app/lib/exams.ts';
+import { ALL } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
 import { FAKE } from './test/fixture/content.ts';
@@ -135,7 +135,7 @@ function withImports(bundle: Bundle, file: string, out = new Set<string>()): Set
 function partsOf(bundle: Bundle, page: string): string {
   const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
   const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
-  for (const { id } of EXAMS) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}\\.(json|ts)$`));
+  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}\\.(json|ts)$`));
   add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
   for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
   return out.join(' ');
@@ -188,7 +188,7 @@ function offline(fake: boolean): Plugin {
           start.source = full.replace(/(\n\s*)(<meta name="entrances")/, (_, gap: string, meta: string) => `${gap}<meta name="parts" content="${partsOf(bundle as Bundle, full.replace(`./${look}`, ''))}" />${gap}${meta}`);
         }
         const voices: Record<string, Record<string, Uint8Array>> = {};
-        for (const { id } of EXAMS) {
+        for (const { id } of ALL) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
           if (fake) { // tests get a short tone for every line but these, to see what happens without
             for (const l of linesOf(FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));

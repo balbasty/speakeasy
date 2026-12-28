@@ -11,6 +11,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   listening: { name: 'Listening' },
   talk: { name: 'Short talk' },
   report: { name: 'Listening report' },
+  ask: { name: 'Listen to your partner and ask' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
   sources: { name: 'Writing from texts' },
@@ -29,8 +30,9 @@ const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'ei
 /** A small number in words. */
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);
 /** What happens in a part, in one or two sentences. */
-export const shortOf = (e: Exam, phase: Phase): string => SHORT[phase](e);
-const SHORT: Record<Phase, (e: Exam) => string> = {
+export const shortOf = (e: Exam, phase: Phase): string => e.mock.parts.find(p => p.phase === phase)?.short ?? SHORT[phase]?.(e) ?? '';
+/** The kinds that need a partner have their words in the content. */
+const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   topic: e => isLed(e) ? `The examiner asks about the ${inLetters(pointsOf(e))} points on your form. You ask a question too.` : 'You talk about a topic you prepared. The examiner asks questions.',
   interactive: () => 'The examiner describes a situation. You ask questions and comment.',
   conversation: ({ conversation: { subjects } = { subjects: 0 } }) => `You and the examiner talk about ${inLetters(subjects)} subject ${subjects === 1 ? 'area' : 'areas'}.`,

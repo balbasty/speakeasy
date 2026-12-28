@@ -22,7 +22,7 @@ import { stayAwake } from '../lib/wake.ts';
 import { Dialog } from '../ui/bits.tsx';
 import { Table } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
-import { OnTable, turnOf, waitOf } from './Kinds.tsx';
+import { OnTable, chooseOf, turnOf, waitOf } from './Kinds.tsx';
 import { ASKED, Abouts, Form, NOTHING, Notes, Point, Questions } from './Practice.tsx';
 import { MIC, Problem, SILENT, Seats, type Turn } from './Talk.tsx';
 
@@ -218,7 +218,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   const show = (words || m.words || shown) && (step === 'examiner' || step === 'ready' || step === 'wait' || step === 'over' || hearing);
   const task = led && m.lead!.at < 0 ? 'Your turn: say what your topic is' : invited ? 'Your turn: ask the examiner something' : script ? turnOf(script, move) : (part && !led && READY[part.phase]) || 'Your turn: answer';
   const says = step === 'examiner' ? (m.blocked ? 'The examiner is waiting' : 'Listen') : opens ? 'Your turn' : step === 'ready' ? task : step === 'wait' ? waitOf(script!).says : step === 'opening' ? 'Starting the microphone' : step === 'speaking' ? (hands ? ON : run.mic ? 'Speak now. We are recording.' : 'Speak aloud now')
-    : thinks ? THINKS : step === 'choose' ? (script ? 'What did you talk about?' : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : help ? 'The exam is paused' : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : 'That was the whole exam';
+    : thinks ? THINKS : step === 'choose' ? (script ? chooseOf(script) : part?.phase === 'interactive' ? 'What did you ask about?' : topic ? 'What did you ask?' : 'What next?') : help ? 'The exam is paused' : step === 'stopped' ? (solo ? 'The practice has stopped' : 'The exam has stopped') : solo ? 'That was the last turn' : 'That was the whole exam';
   const finish = solo && <button type="button" class="btn quiet" onClick={run.end}>Finish</button>;
   const wrong = run.can && hands && <NotFinished main={step === 'examiner' || hearing} onClick={run.notFinished} />, back = part?.phase === 'conversation' && !!m.course.back;
   const actions = thinks ? <>{wrong || <button type="button" class="btn main" disabled>{FINISHED}</button>}<TapInstead onClick={run.tapInstead} /></>
@@ -230,7 +230,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
     : step === 'wait' ? (solo ? <button type="button" class="btn main" onClick={run.enough}>I am ready</button> : <button type="button" class="btn main" disabled>Start speaking</button>)
     : step === 'opening' ? <button type="button" class="btn main" disabled>Starting…</button>
     : step === 'speaking' ? <><button type="button" class="btn main" onClick={run.finish}>{topic && !led && !late ? 'Stop for a question' : 'I have finished speaking'}</button>{asks && !invited && !late && <button type="button" class="btn" onClick={run.asked}>{ASKED}</button>}</>
-    : step === 'choose' ? <>{script ? <><button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button>{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
+    : step === 'choose' ? <>{script ? <>{script.plan ? <button type="button" class="btn main" onClick={() => run.tell({ about: AGREED })}>We have agreed</button> : !solo && <p class="soft">Tap what fits best. Your partner then answers.</p>}{finish}</> : part?.phase === 'interactive' ? <p class="soft">Tap what fits best. The examiner then answers.</p> : topic ? <button type="button" class="btn" onClick={() => run.tell('next')}>{NOTHING}</button> : <><button type="button" class="btn main" onClick={() => run.tell('next')}>Next question</button>{m.course.back && <button type="button" class="btn" onClick={() => run.tell('back')}>I asked a question back</button>}</>}{wrong}</>
     : step === 'stopped' ? <><button type="button" class="btn main" onClick={run.goOn}>{solo ? 'Go on' : 'Go on with the exam'}</button><button type="button" class="btn" onClick={run.end}>{solo ? 'Finish here' : 'End the exam here'}</button></>
     : <><button type="button" class="btn main" onClick={close}>{solo ? 'See how it went' : 'Look back at it'}</button>{wrong}</>;
   const turn = step === 'examiner' || thinks ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing', by = step === 'examiner' ? m.says.lines[run.line]?.by : undefined;

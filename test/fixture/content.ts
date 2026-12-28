@@ -95,5 +95,17 @@ export function skilled(): Exam {
     reading: { papers: times(2, i => reading(`long-${i}`, false)) }, texts: { papers: times(2, i => reading(`set-${i}`, true)) }, sources: { tasks: times(2, i => toWrite(`from-${i}`, `set-${i}`)) }, writing: { tasks: times(2, i => toWrite(`own-${i}`)) },
   };
 }
+/** One for two: the app plays the partner too. */
+const partner = (id: string): Line => ({ id, text: `Fake partner line ${id}.`, by: 'partner' });
+const chat = (id: string, n: number) => ({ replies: times(n, i => ({ about: `fake thing ${i}`, line: partner(`${id}-${i}`) })), model: times(4, j => ({ who: j % 2 ? 'you' as const : 'partner' as const, text: `Fake turn ${j} of ${id}.` })) });
+export const duo = (): Exam => ({
+  id: 'ielts-life-b1', name: 'Fake exam for two', level: 'B1', source: 'https://ielts.org/', greeting: [line('hello')], closing: [line('to-talk'), line('to-ask'), line('bye')], partner: { name: 'Fakename' },
+  mock: { minutes: 22, start: [], end: ['bye'], parts: [
+    { phase: 'personal', number: '1A', minutes: 3, opening: ['hello'], name: 'Fake questions for two', short: 'fake words about it', next: [] }, { phase: 'talk', number: '1B', minutes: 4, opening: ['to-talk'], next: [] }, { phase: 'ask', number: '1B', minutes: 3, opening: ['to-ask'], short: 'fake words about asking', next: [] },
+  ] },
+  personal: { opening: [line('your-name'), line('your-home')], subjects: 0, areas: [], together: times(3, i => ({ id: `two-${i}`, title: `Fake subject for two ${i}`, prompt: line(`two-${i}-prompt`), ...chat(`two-${i}`, 4), other: [partner(`two-${i}-a`), partner(`two-${i}-b`)] })), phrases: phrases('personal'), checklist: checklist('personal') },
+  talk: { prepare: 60, notes: line('talk-notes'), begin: line('talk-begin'), thanks: line('talk-thanks'), topics: times(3, i => ({ id: `say-${i}`, title: `Fake talk ${i}`, prompt: line(`say-${i}-prompt`), asks: times(3, j => partner(`say-${i}-${j}`)), model: model(`talk ${i}`) })), phrases: phrases('talk'), checklist: checklist('talk') },
+  ask: { listen: line('ask-listen'), thanks: line('ask-thanks'), talks: times(3, i => ({ id: `told-${i}`, title: `Fake partner talk ${i}`, prompt: line(`told-${i}-prompt`), text: partner(`told-${i}-text`), ...chat(`told-${i}`, 5) })), other: times(3, i => partner(`ask-other-${i}`)), phrases: phrases('ask'), checklist: checklist('ask') },
+});
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo };

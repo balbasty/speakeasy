@@ -13,8 +13,13 @@ export function turnOf(s: Script, move: Move | undefined): string {
   if (s.phase === 'decide') return 'Your turn: say what you think';
   if (s.phase === 'talk' && move?.most) return 'Your turn: give your talk';
   if (s.phase === 'report') return move?.most ? 'Your turn: report what you heard' : 'Your turn: say what it was about';
+  if (s.chat && s.phase === 'ask') return 'Your turn: ask a question';
+  if (s.chat && last(move)?.id === s.chat.prompt.id) return 'Your turn: ask your partner';
+  if (s.chat && last(move)?.by) return 'Your turn: answer, and ask something';
   return 'Your turn: answer';
 }
+/** After a turn, where the app needs to know what it was about. */
+export const chooseOf = (s: Script) => (s.plan ? 'What did you talk about?' : 'What did you ask about?');
 export const waitOf = (s: Script) => (s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : { says: 'Make your notes', left: 'left for notes' });
 
 /** The ideas. They are buttons only when the app needs to know which one the turn was about. */
@@ -28,12 +33,14 @@ const Points = ({ all, said, onTell }: { all: readonly { name: string; line: Lin
 /** What lies on the table: the ideas, the questions, a place for notes. `onTell` is set when the learner has to say what the turn was about. */
 export function OnTable({ s, move, said, notes, onNotes, onTell }: { s: Script; move: Move | undefined; said: readonly string[]; notes: string; onNotes: (text: string) => void; onTell: ((about: string | null) => void) | null }) {
   if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{s.plan.points && <><h2>Then plan</h2><Points all={s.plan.points} said={said} onTell={onTell} /></>}{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
+  if (s.chat) return <>{onTell && <><Points all={s.chat.replies.map(r => ({ name: r.about, line: r.line }))} said={said} onTell={onTell} /><p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>{s.chat.asks ? 'Something else' : 'Something else, or I only answered'}</button></p></>}{s.chat.asks && <Jotter notes={notes} onNotes={onNotes} />}</>;
   if (s.recording && !said.includes(s.recording.again.id)) return null; // the first time is only for listening
   if (!s.hearing && !s.surprise && !s.recording) return null;
   const now = last(move)?.id;
   return <>{s.hearing && <section class="card notes form"><h2>The questions</h2><ol>{s.hearing.questions.map((q, i) => <li key={i} aria-current={q.ask.id === now ? 'true' : undefined}><b>{i + 1}</b><span>{q.ask.text}</span></li>)}</ol></section>}
-    <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label></>;
+    <Jotter notes={notes} onNotes={onNotes} /></>;
 }
+const Jotter = ({ notes, onNotes }: { notes: string; onNotes: (text: string) => void }) => <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label>;
 
 /** The three answers, to compare with before the checklist. */
 export const Answers = ({ s }: { s: Script }) => (s.hearing ? <><h3>The answers</h3><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>{q.answer}</dd></div>)}</dl></> : s.recording ? <Report r={s.recording} /> : null);
@@ -42,6 +49,7 @@ const Report = ({ r }: { r: Heard }) => <><h3>What it was about</h3><p>{r.gist}<
 const Said = ({ who, children }: { who: Who; children: ComponentChildren }) => <p class={`sayline ${who}`}><b>{WHO[who]}:</b> {children}</p>;
 /** What good answers can look like, for what was reached. */
 export function ScriptModel({ s, said }: { s: Script; said: readonly string[] }) {
+  if (s.chat) return <div class="model"><h3>{s.chat.title}</h3><Said who="examiner">{s.chat.prompt.text}</Said>{s.chat.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
   if (s.questions) return <>{s.questions.filter((q, i, all) => said.includes(q.ask.id) || (i === 0 && !all.some(o => said.includes(o.ask.id)))).map(q => <div key={q.id} class="model"><Said who="examiner">{q.ask.text}</Said><Said who="you">{q.model}</Said></div>)}</>;
   if (s.plays) return <>{s.plays.filter(p => said.includes(p.scene.id)).map(p => <div key={p.id} class="model"><h3>{p.title}</h3><p class="soft">You talk to {p.with}. {p.task}</p><Said who="examiner">{p.scene.text}</Said><Said who="you">{p.model[0]}</Said><Said who="examiner">{p.reply.text}</Said><Said who="you">{p.model[1]}</Said></div>)}</>;
   if (s.plan) return <div class="model"><h3>{s.plan.title}</h3><Said who="examiner">{s.plan.prompt.text}</Said>{s.plan.model.map((t, i) => <Said key={i} who={t.who}>{t.text}</Said>)}</div>;
@@ -51,33 +59,37 @@ export function ScriptModel({ s, said }: { s: Script; said: readonly string[] })
   return null;
 }
 
-type Kind = 'personal' | 'roleplay' | 'decide' | 'listening' | 'talk' | 'report';
+type Kind = 'personal' | 'roleplay' | 'decide' | 'listening' | 'talk' | 'report' | 'ask';
 export const isKind = (p: Phase): p is Kind => Object.hasOwn(KINDS, p);
 /** For the page before an exercise: how it works, and what there is to choose from. */
-export const KINDS: Record<Kind, { steps: string[]; any: string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
+export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) => string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
   personal: {
-    steps: ['Say your full name, and spell your family name letter by letter.', 'Then the examiner asks where you are from, and four questions about your life.', 'Give full answers of two or three sentences.'],
-    any: 'Four subjects, chosen for me', choose: 'Choose one subject', of: e => (e.personal?.areas ?? []).map(a => ({ id: a.id, title: a.title, uses: a.questions.map(q => q.id) })),
+    steps: e => e.partner ? ['Say your full name, and spell it. Say where you come from, and how long you have lived here.', `Then you and your partner, ${e.partner.name}, find out about one subject from each other, for about two minutes. The examiner does not help.`, 'Answer, then ask something too. After each turn, tap what you asked about.'] : ['Say your full name, and spell your family name letter by letter.', 'Then the examiner asks where you are from, and four questions about your life.', 'Give full answers of two or three sentences.'],
+    any: e => e.partner ? 'Surprise me' : 'Four subjects, chosen for me', choose: 'Choose one subject', of: e => [...(e.personal?.areas ?? []).map(a => ({ id: a.id, title: a.title, uses: a.questions.map(q => q.id) })), ...(e.personal?.together ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] }))],
   },
   roleplay: {
-    steps: ['The examiner describes a situation, and plays a person in it. You are always yourself.', 'In the first one the examiner speaks first. In the second one, you start.', 'You speak about two times in each.'],
-    any: 'Two situations, chosen for me', choose: 'Choose one situation', of: e => (e.roleplay?.plays ?? []).map(p => ({ id: p.id, title: p.title, more: `${p.starts === 'you' ? 'You start' : 'The examiner starts'}. ${p.task}`, uses: [p.id] })),
+    steps: () => ['The examiner describes a situation, and plays a person in it. You are always yourself.', 'In the first one the examiner speaks first. In the second one, you start.', 'You speak about two times in each.'],
+    any: () => 'Two situations, chosen for me', choose: 'Choose one situation', of: e => (e.roleplay?.plays ?? []).map(p => ({ id: p.id, title: p.title, more: `${p.starts === 'you' ? 'You start' : 'The examiner starts'}. ${p.task}`, uses: [p.id] })),
   },
   decide: {
-    steps: ['You see six ideas. The examiner says what you have to choose, and begins.', 'Say what you think, give reasons, and ask the examiner too.', 'After each turn, tap the idea that you talked about. The examiner answers.', 'Try to agree at the end. It does not matter if there is no time for that.'],
-    any: 'Surprise me', choose: 'Choose what to decide', of: e => (e.decide?.tasks ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+    steps: () => ['You see six ideas. The examiner says what you have to choose, and begins.', 'Say what you think, give reasons, and ask the examiner too.', 'After each turn, tap the idea that you talked about. The examiner answers.', 'Try to agree at the end. It does not matter if there is no time for that.'],
+    any: () => 'Surprise me', choose: 'Choose what to decide', of: e => (e.decide?.tasks ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   listening: {
-    steps: ['You have ten seconds to read three questions.', 'You hear the text twice. You can make notes.', 'The examiner asks the three questions. Answer aloud, in a few words.'],
-    any: 'Surprise me', choose: 'Choose a text', of: e => (e.listening?.texts ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+    steps: () => ['You have ten seconds to read three questions.', 'You hear the text twice. You can make notes.', 'The examiner asks the three questions. Answer aloud, in a few words.'],
+    any: () => 'Surprise me', choose: 'Choose a text', of: e => (e.listening?.texts ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   talk: {
-    steps: ['The examiner gives you a subject. In the exam, it belongs to the text that you have just heard.', 'You have 30 seconds for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', 'Answer one or more questions about it.'],
-    any: 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
+    steps: e => e.partner ? ['The examiner gives you a subject.', 'You have one minute for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', `Your partner, ${e.partner.name}, asks you three questions. Answer them in full sentences.`] : ['The examiner gives you a subject. In the exam, it belongs to the text that you have just heard.', 'You have 30 seconds for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', 'Answer one or more questions about it.'],
+    any: () => 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   report: {
-    steps: ['You hear a recording of almost three minutes. The first time, only listen. Then say in one or two sentences what it was about.', 'The examiner tells you what to listen for, and you hear it again. Now make notes: on paper, or on the screen.', 'Report what you heard, for up to one minute. Use your own words.'],
-    any: 'Surprise me', choose: 'Choose a recording', of: e => (e.report?.recordings ?? []).map(r => ({ id: r.id, title: r.title, more: `${r.speaker[0]!.toUpperCase()}${r.speaker.slice(1)}.`, uses: [r.id] })),
+    steps: () => ['You hear a recording of almost three minutes. The first time, only listen. Then say in one or two sentences what it was about.', 'The examiner tells you what to listen for, and you hear it again. Now make notes: on paper, or on the screen.', 'Report what you heard, for up to one minute. Use your own words.'],
+    any: () => 'Surprise me', choose: 'Choose a recording', of: e => (e.report?.recordings ?? []).map(r => ({ id: r.id, title: r.title, more: `${r.speaker[0]!.toUpperCase()}${r.speaker.slice(1)}.`, uses: [r.id] })),
+  },
+  ask: {
+    steps: e => [`Your partner, ${e.partner?.name}, talks for about a minute. Listen, and make notes.`, 'Then ask three questions about what you heard. Ask one at a time.', 'After each question, tap what it was about. Your partner answers.'],
+    any: () => 'Surprise me', choose: 'Choose a talk', of: e => (e.ask?.talks ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
 };
 /** How to say the letters in Britain. The ones that learners mix up most come first. */

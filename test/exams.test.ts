@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { worker } from '../scripts/worker.ts';
-import { EXAMS, LIST, aboutNames, byLevel, inUse, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
+import { ALL, EXAMS, LIST, aboutNames, byLevel, inUse, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
@@ -53,6 +53,7 @@ describe('choosing an exam', () => {
     expect(byLevel(all).map(g => [g.level, g.providers.map(p => [p.provider, p.exams.map(e => e.id)])])).toEqual([['A1', [['Trinity', ['b']]]], ['B1', [['Alpha', ['c', 'e']], ['Trinity', ['d']]]], ['C1', [['Zed', ['a']]]]]);
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
+  it('does not show one that is not finished, but knows it', () => { const hidden = ALL.filter(e => e.hidden).map(e => e.id); expect(hidden).toEqual(['ielts-life-b1']); expect(EXAMS.map(e => e.id)).not.toContain(hidden[0]); expect(offered(hidden[0]!).minutes).toBe(22); expect(inUse(S(hidden[0]!))).toBe(hidden[0]); });
   it('says what the list on GOV.UK said, and when', () => {
     expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ise-2', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-27'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 27 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
@@ -63,7 +64,7 @@ describe('choosing an exam', () => {
 describe('an exam with other parts', () => {
   const e = short(), done = (phase: 'topic' | 'interactive' | 'conversation', at: number, missed: string[] = [], about: string[] = []) => ({ id: `${phase}-${at}`, at, phase, about, secs: 60, turns: 2, ticked: [], missed: missed.map(m => keyOf(phase, m)), markedAt: 0 });
   it('names only its own', () => {
-    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect([...phasesOf(fixture()), ...phasesOf(scripted()), 'report', ...PAPERS]).toEqual(PHASES); expect(phasesOf(skilled())).toEqual([...phasesOf(fixture()), 'report', ...PAPERS]); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
+    expect(phasesOf(e)).toEqual(['topic', 'conversation']); expect([...phasesOf(fixture()), ...phasesOf(scripted()), 'report', 'ask', ...PAPERS]).toEqual(PHASES); expect(phasesOf(skilled())).toEqual([...phasesOf(fixture()), 'report', ...PAPERS]); expect([minutesOf(e, 'topic'), minutesOf(e, 'interactive')]).toEqual([5, 0]); expect(helpOf(e, 'interactive')).toEqual({ checklist: [], phrases: [] });
     expect(linesOf(e).some(l => l.id.startsWith('task-'))).toBe(false); expect(aboutNames(e, ['task-1', 'education', 'gone'])).toEqual(['Fake area education']); expect(aboutNames(fixture(), ['task-1'])).toEqual(['Fake situation 1']); expect(aboutNames(null, ['education'])).toEqual([]);
   });
   it('asks for a whole form before the first practice, where the examiner needs one', () => {

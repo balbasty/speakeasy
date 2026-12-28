@@ -3,7 +3,7 @@ import { GRACE, elapsed, newClock, pause, run, type Clock } from './clock.ts';
 import type { Kind } from './ends.ts';
 import { YOURS, answerTo, invites, newLead, nextLead, type Lead } from './lead.ts';
 import { PHASE } from './phases.ts';
-import { decideNext, isScripted, linesInScript, scriptOf, type Move, type Script } from './script.ts';
+import { chatNext, decideNext, isScripted, linesInScript, scriptOf, type Around, type Move, type Script } from './script.ts';
 import { answerSecs, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Chance, type Course } from './talk.ts';
 import { inOrder } from '../examiner/decide.ts';
 import { EXAMINER_ANSWERS } from '../../config.ts';
@@ -56,7 +56,8 @@ export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: 
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
   // The subject of a talk belongs to the text that is heard before it.
-  const heard = scriptOf(exam, 'listening', uses, random), script = (p: Phase) => (p === 'listening' ? heard : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, heard?.ids[0]) : null);
+  const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt };
+  const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
   return {
     start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead: exam.topic ? newLead(exam.topic, points, random) : null,
     parts: mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: script(p.phase) })),
@@ -159,7 +160,7 @@ export function spoken(m: Mock, turn: Turn | null, now: number, random: Chance):
   const said: Mock = turn ? { ...m, runs: change(m, r => ({ ...r, turns: [...r.turns, turn] })) } : m;
   const question = mayAsk(m) && (m.asking || (isLeading(m) && invites(m.plan.topic!, m.says.lines.at(-1))));
   const { script } = partOf(m) ?? {};
-  if (script && !script.plan) return follow(said, now, random);
+  if (script && !script.plan && (!script.chat || m.moves.length)) return follow(said, now, random); // with a plan, or with a partner once the moves are done, the learner says what the turn was about
   if (!partOf(m) || left(said, now) < LAST) return next(question && m.lead ? { ...said, lead: { ...m.lead, unsure: true } } : said, now, random);
   // Where the app listens to the words, the page works out the cue in the step “choose”, in place of the learner's tap: see MockTalk.tsx.
   return partOf(m)!.phase === 'topic' && !question ? answer({ ...said, step: 'choose' }, 'next', now, random) : { ...said, step: 'choose' };
@@ -173,6 +174,7 @@ export function answer(m: Mock, cue: Cue, now: number, random: Chance): Mock {
   const p = partOf(m);
   if (m.step !== 'choose' || !p) return m;
   if (p.script?.plan) return follow({ ...m, moves: [decideNext(p.script.plan, aboutIn(cue), said(m), 1 - left(m, now) / limitOf(m), random)] }, now, random);
+  if (p.script?.chat) return follow({ ...m, moves: [chatNext(p.script.chat, aboutIn(cue), said(m), random)] }, now, random);
   if (cue === 'repeat') { const lines = m.says.lines.slice(m.says.opening), last = lastAsked(m.runs[m.at]!.turns, m.plan.fill); return say({ ...m, runs: change(m, r => ({ ...r, again: r.again + 1 })) }, { lines: last && !m.says.lines.includes(last) ? [last] : lines.length ? lines : m.says.lines, opening: 0 }, now); }
   const one = (l: Line | null, about?: string | null) => (l ? say(m, { lines: [l], opening: 0, ...(about && { about: [about] }) }, now) : next(m, now, random));
   if (typeof cue === 'object' && 'line' in cue) return one(cue.line, cue.about);

@@ -1,0 +1,2142 @@
+{
+  "id": "ielts-life-b1",
+  "name": "IELTS Life Skills B1 (Speaking and Listening)",
+  "level": "B1",
+  "source": "https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration/ielts-life-skills-test/life-skills-test-format-in-detail",
+  "greeting": [
+    {
+      "id": "hello",
+      "text": "Hello, and welcome. I'm your examiner today, and this is Marco. You're going to do the test together."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-talk",
+      "text": "Thank you. The next part is a short talk from each of you. While one speaks, the other listens, and then asks three questions."
+    },
+    {
+      "id": "to-ask",
+      "text": "Thank you. Now it's your partner's turn to talk."
+    },
+    {
+      "id": "end",
+      "text": "Thank you, both of you. That's the end of the test."
+    },
+    {
+      "id": "goodbye",
+      "text": "It was nice to meet you. Goodbye, and have a good day."
+    }
+  ],
+  "partner": {
+    "name": "Marco"
+  },
+  "mock": {
+    "minutes": 22,
+    "start": [],
+    "end": [
+      "end",
+      "goodbye"
+    ],
+    "parts": [
+      {
+        "phase": "personal",
+        "number": "1A",
+        "minutes": 3,
+        "opening": [
+          "hello"
+        ],
+        "name": "Questions with a partner",
+        "short": "You answer a few questions about yourself. Then you and your partner find out about one subject from each other.",
+        "next": [
+          {
+            "item": "I spelled my name slowly and clearly, letter by letter.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          },
+          {
+            "item": "I asked my partner real questions, and I listened to the answers.",
+            "go": "practise/sentences/questions",
+            "name": "Short sentences: Questions"
+          },
+          {
+            "item": "I answered my partner's question first, and then I asked something back.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "I gave a reason or an example, not only \"yes\" or \"no\".",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          }
+        ]
+      },
+      {
+        "phase": "talk",
+        "number": "1B",
+        "minutes": 4,
+        "opening": [
+          "to-talk"
+        ],
+        "name": "Short talk",
+        "short": "You have one minute for notes, and you talk for up to one and a half minutes. Then your partner asks you three questions.",
+        "next": [
+          {
+            "item": "I talked for at least one minute without a long pause.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "I joined my sentences with \"because\", \"so\", \"but\", \"then\" or \"for example\".",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I said the end of past verbs: \"wanted\", \"worked\", \"stayed\".",
+            "go": "practise/sounds/ed",
+            "name": "Sounds and words: The past with -ed"
+          },
+          {
+            "item": "I answered my partner's three questions in full sentences.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          }
+        ]
+      },
+      {
+        "phase": "ask",
+        "number": "1B",
+        "minutes": 3,
+        "opening": [
+          "to-ask"
+        ],
+        "name": "Listen to your partner and ask",
+        "short": "Your partner talks for about a minute, and you ask three questions about it.",
+        "next": [
+          {
+            "item": "I asked three different questions.",
+            "go": "practise/phrases/asking-back",
+            "name": "Useful phrases: Asking back"
+          },
+          {
+            "item": "My questions had the right order of words: \"Why did you...?\", \"What was it like?\"",
+            "go": "practise/sentences/questions",
+            "name": "Short sentences: Questions"
+          },
+          {
+            "item": "I used \"how\", \"why\", \"what\" or \"when\", so my partner could say more than \"yes\" or \"no\".",
+            "go": "practise/sentences/questions",
+            "name": "Short sentences: Questions"
+          }
+        ]
+      }
+    ]
+  },
+  "personal": {
+    "opening": [
+      {
+        "id": "me-name",
+        "text": "First, please tell me your full name, and spell it for me."
+      },
+      {
+        "id": "me-from",
+        "text": "Thank you. And where do you come from?"
+      },
+      {
+        "id": "me-long",
+        "text": "How long have you lived here?"
+      }
+    ],
+    "subjects": 0,
+    "areas": [],
+    "together": [
+      {
+        "id": "two-food",
+        "title": "Buying food",
+        "prompt": {
+          "id": "two-food-prompt",
+          "text": "Now talk to each other. Find out where your partner buys food, how often, and why there."
+        },
+        "replies": [
+          {
+            "about": "Where you shop",
+            "line": {
+              "id": "two-food-1",
+              "text": "I usually go to the market near my flat, because the vegetables are fresh. Where do you go?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "How often, and when",
+            "line": {
+              "id": "two-food-2",
+              "text": "I go twice a week, after work, when it's quiet. Do you go on a special day?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What you like to buy",
+            "line": {
+              "id": "two-food-3",
+              "text": "I love good bread, and I always buy too much cheese. What do you always have in your kitchen?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Prices, or shopping online",
+            "line": {
+              "id": "two-food-4",
+              "text": "I look at the prices, and I never order food online. Have you ever tried it?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-food-a",
+            "text": "That's interesting. And do you like shopping for food, or is it boring for you?",
+            "by": "partner"
+          },
+          {
+            "id": "two-food-b",
+            "text": "I see. Do you write a list before you go, or do you just look around?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Hi Marco. Where do you usually buy your food?"
+          },
+          {
+            "who": "partner",
+            "text": "I usually go to the market near my flat, because the vegetables are fresh. Where do you go?"
+          },
+          {
+            "who": "you",
+            "text": "I go to a big supermarket near the station, because it's open late. How often do you go shopping?"
+          },
+          {
+            "who": "partner",
+            "text": "I go twice a week, after work, when it's quiet. Do you go on a special day?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I go every Saturday morning, and it takes two hours. What do you like buying most?"
+          },
+          {
+            "who": "partner",
+            "text": "I love good bread, and I always buy too much cheese. What do you always have in your kitchen?"
+          },
+          {
+            "who": "you",
+            "text": "I always have rice and eggs, because I can make a quick dinner with them."
+          },
+          {
+            "who": "partner",
+            "text": "I see. Do you write a list before you go, or do you just look around?"
+          },
+          {
+            "who": "you",
+            "text": "I write a list on my phone, but I always forget to look at it!"
+          }
+        ]
+      },
+      {
+        "id": "two-morning",
+        "title": "The start of the day",
+        "prompt": {
+          "id": "two-morning-prompt",
+          "text": "Now talk to each other. Find out what your partner does in the morning on a normal day, and what is different at the weekend."
+        },
+        "replies": [
+          {
+            "about": "What time you get up",
+            "line": {
+              "id": "two-morning-1",
+              "text": "I get up at six, because I start work at seven. It's hard in winter! What time do you get up?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Breakfast",
+            "line": {
+              "id": "two-morning-2",
+              "text": "I only have coffee at home, and I eat something at work. What do you have for breakfast?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Getting ready, or going out",
+            "line": {
+              "id": "two-morning-3",
+              "text": "I'm quick. I need twenty minutes, and then I cycle to work. How long do you need in the morning?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The weekend",
+            "line": {
+              "id": "two-morning-4",
+              "text": "On Sundays I sleep until nine, and then I call my parents. What do you do on Sunday mornings?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-morning-a",
+            "text": "Really? And are you more awake in the morning or in the evening?",
+            "by": "partner"
+          },
+          {
+            "id": "two-morning-b",
+            "text": "I understand. What would you change about your mornings, if you could?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What time do you get up on a normal day?"
+          },
+          {
+            "who": "partner",
+            "text": "I get up at six, because I start work at seven. It's hard in winter! What time do you get up?"
+          },
+          {
+            "who": "you",
+            "text": "I get up at half past seven, because my office opens at nine. Do you have a big breakfast?"
+          },
+          {
+            "who": "partner",
+            "text": "I only have coffee at home, and I eat something at work. What do you have for breakfast?"
+          },
+          {
+            "who": "you",
+            "text": "I have tea and toast, and I listen to the radio. What about the weekend? Is it different?"
+          },
+          {
+            "who": "partner",
+            "text": "On Sundays I sleep until nine, and then I call my parents. What do you do on Sunday mornings?"
+          },
+          {
+            "who": "you",
+            "text": "I like to go for a run before it gets busy. And then I have a long breakfast with my family."
+          },
+          {
+            "who": "partner",
+            "text": "Really? And are you more awake in the morning or in the evening?"
+          },
+          {
+            "who": "you",
+            "text": "In the evening, I think. I can read or study until midnight, but I can't talk before my first cup of tea."
+          }
+        ]
+      },
+      {
+        "id": "two-english",
+        "title": "Learning English",
+        "prompt": {
+          "id": "two-english-prompt",
+          "text": "Now talk to each other. Find out how your partner learned English, and what is still difficult."
+        },
+        "replies": [
+          {
+            "about": "How you learned",
+            "line": {
+              "id": "two-english-1",
+              "text": "I had lessons at school, but I learned most from films and from people at work. How did you learn?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What is difficult",
+            "line": {
+              "id": "two-english-2",
+              "text": "For me, it's the phone. When people speak fast, I get lost. What's the hardest thing for you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What helps you",
+            "line": {
+              "id": "two-english-3",
+              "text": "I write down three new words every day, and I use them the next day. What helps you most?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Using English every day",
+            "line": {
+              "id": "two-english-4",
+              "text": "I speak English at work, and Italian with my sister. When do you use English?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-english-a",
+            "text": "I know what you mean. Do you remember a funny mistake that you made in English?",
+            "by": "partner"
+          },
+          {
+            "id": "two-english-b",
+            "text": "That's true. Would you like to learn another language one day?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "How did you learn English, Marco?"
+          },
+          {
+            "who": "partner",
+            "text": "I had lessons at school, but I learned most from films and from people at work. How did you learn?"
+          },
+          {
+            "who": "you",
+            "text": "I started at school when I was eleven, but I only began to speak when I moved here. What do you find difficult?"
+          },
+          {
+            "who": "partner",
+            "text": "For me, it's the phone. When people speak fast, I get lost. What's the hardest thing for you?"
+          },
+          {
+            "who": "you",
+            "text": "I think it's the spelling, because you don't write words as you say them. Is there anything that really helps you?"
+          },
+          {
+            "who": "partner",
+            "text": "I write down three new words every day, and I use them the next day. What helps you most?"
+          },
+          {
+            "who": "you",
+            "text": "I read the news every morning, and I talk to my neighbour, who is very patient."
+          },
+          {
+            "who": "partner",
+            "text": "I know what you mean. Do you remember a funny mistake that you made in English?"
+          },
+          {
+            "who": "you",
+            "text": "Yes! I once told my boss that I was boring, but I wanted to say that I was bored."
+          }
+        ]
+      },
+      {
+        "id": "two-home",
+        "title": "The place where you live",
+        "prompt": {
+          "id": "two-home-prompt",
+          "text": "Now talk to each other. Find out what your partner's home is like, and what your partner would like to change."
+        },
+        "replies": [
+          {
+            "about": "What it is like",
+            "line": {
+              "id": "two-home-1",
+              "text": "I share a small flat with a friend. It's on the third floor, and there's no lift. What's your home like?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The best thing about it",
+            "line": {
+              "id": "two-home-2",
+              "text": "The best thing is the kitchen, because it gets the sun in the morning. What do you like most about your place?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What you would change",
+            "line": {
+              "id": "two-home-3",
+              "text": "I'd like a bigger bathroom, and thicker walls! What would you change in your home?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The area, or the neighbours",
+            "line": {
+              "id": "two-home-4",
+              "text": "It's a friendly street, but there's a lot of traffic. What's your area like?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-home-a",
+            "text": "That sounds nice. How long have you lived there?",
+            "by": "partner"
+          },
+          {
+            "id": "two-home-b",
+            "text": "I see. Would you rather live in the centre of a town, or outside it?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Do you live in a house or a flat?"
+          },
+          {
+            "who": "partner",
+            "text": "I share a small flat with a friend. It's on the third floor, and there's no lift. What's your home like?"
+          },
+          {
+            "who": "you",
+            "text": "I live in a flat too, with my husband and our son. It's quite new, and it's warm in winter. What do you like about your place?"
+          },
+          {
+            "who": "partner",
+            "text": "The best thing is the kitchen, because it gets the sun in the morning. What do you like most about your place?"
+          },
+          {
+            "who": "you",
+            "text": "I like our balcony, because I can grow tomatoes there. Is there anything you'd like to change?"
+          },
+          {
+            "who": "partner",
+            "text": "I'd like a bigger bathroom, and thicker walls! What would you change in your home?"
+          },
+          {
+            "who": "you",
+            "text": "I'd like another bedroom, so that my mother could stay with us."
+          },
+          {
+            "who": "partner",
+            "text": "I see. Would you rather live in the centre of a town, or outside it?"
+          },
+          {
+            "who": "you",
+            "text": "I'd rather live outside, because it's quieter and the air is cleaner. But I'd miss the shops."
+          }
+        ]
+      },
+      {
+        "id": "two-cooking",
+        "title": "Cooking and eating",
+        "prompt": {
+          "id": "two-cooking-prompt",
+          "text": "Now talk to each other. Find out what your partner likes to cook or eat, and who cooks at home."
+        },
+        "replies": [
+          {
+            "about": "Who cooks",
+            "line": {
+              "id": "two-cooking-1",
+              "text": "My flatmate and I take turns. He cooks on weekdays, and I cook at the weekend. Who cooks in your home?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Your favourite food",
+            "line": {
+              "id": "two-cooking-2",
+              "text": "My favourite is my mother's fish soup, but I can never make it like her. What's yours?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "How you learned to cook",
+            "line": {
+              "id": "two-cooking-3",
+              "text": "I learned from my father. He let me help when I was six. Who taught you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Eating out, or takeaway",
+            "line": {
+              "id": "two-cooking-4",
+              "text": "I don't eat out very often, maybe once a month. Do you prefer restaurants or eating at home?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-cooking-a",
+            "text": "That sounds delicious. Is it difficult to make?",
+            "by": "partner"
+          },
+          {
+            "id": "two-cooking-b",
+            "text": "I see. Is there any food that you really don't like?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Who does the cooking in your home?"
+          },
+          {
+            "who": "partner",
+            "text": "My flatmate and I take turns. He cooks on weekdays, and I cook at the weekend. Who cooks in your home?"
+          },
+          {
+            "who": "you",
+            "text": "My wife and I cook together, and the children wash up. Well, sometimes they do. What's your favourite dish?"
+          },
+          {
+            "who": "partner",
+            "text": "My favourite is my mother's fish soup, but I can never make it like her. What's yours?"
+          },
+          {
+            "who": "you",
+            "text": "I love chicken with rice and lemon, because my grandmother made it every Friday. Do you eat out a lot?"
+          },
+          {
+            "who": "partner",
+            "text": "I don't eat out very often, maybe once a month. Do you prefer restaurants or eating at home?"
+          },
+          {
+            "who": "you",
+            "text": "I prefer eating at home, because we can talk and nobody is in a hurry."
+          },
+          {
+            "who": "partner",
+            "text": "I see. Is there any food that you really don't like?"
+          },
+          {
+            "who": "you",
+            "text": "I don't like mushrooms. I've tried them many times, but I still can't eat them."
+          }
+        ]
+      },
+      {
+        "id": "two-weekend",
+        "title": "Your weekends",
+        "prompt": {
+          "id": "two-weekend-prompt",
+          "text": "Now talk to each other. Find out what your partner did last weekend, and what a perfect weekend would be."
+        },
+        "replies": [
+          {
+            "about": "Last weekend",
+            "line": {
+              "id": "two-weekend-1",
+              "text": "I worked on Saturday, but on Sunday I went to a football match with friends. What did you do last weekend?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What you usually do",
+            "line": {
+              "id": "two-weekend-2",
+              "text": "I usually clean the flat first, and then I meet my sister for coffee. What do you usually do?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "A perfect weekend",
+            "line": {
+              "id": "two-weekend-3",
+              "text": "For me, it would be two days by the sea, with no phone. What would your perfect weekend be?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Plans for the next one",
+            "line": {
+              "id": "two-weekend-4",
+              "text": "I'm going to paint my bedroom next weekend. It's going to be yellow! What are your plans?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-weekend-a",
+            "text": "That sounds good. Do you prefer busy weekends or quiet ones?",
+            "by": "partner"
+          },
+          {
+            "id": "two-weekend-b",
+            "text": "Nice. Who do you usually spend your weekends with?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Did you do anything nice last weekend?"
+          },
+          {
+            "who": "partner",
+            "text": "I worked on Saturday, but on Sunday I went to a football match with friends. What did you do last weekend?"
+          },
+          {
+            "who": "you",
+            "text": "I went to a street market with my cousin, and we found some old records. What do you usually do on Saturdays?"
+          },
+          {
+            "who": "partner",
+            "text": "I usually clean the flat first, and then I meet my sister for coffee. What do you usually do?"
+          },
+          {
+            "who": "you",
+            "text": "I do the shopping, and then I play basketball in the park. What would be the perfect weekend for you?"
+          },
+          {
+            "who": "partner",
+            "text": "For me, it would be two days by the sea, with no phone. What would your perfect weekend be?"
+          },
+          {
+            "who": "you",
+            "text": "I'd go to the mountains with my brothers, and we'd cook outside."
+          },
+          {
+            "who": "partner",
+            "text": "That sounds good. Do you prefer busy weekends or quiet ones?"
+          },
+          {
+            "who": "you",
+            "text": "I prefer quiet ones, because my week is full of meetings. But one visit from friends is always nice."
+          }
+        ]
+      },
+      {
+        "id": "two-family",
+        "title": "Family days",
+        "prompt": {
+          "id": "two-family-prompt",
+          "text": "Now talk to each other. Find out about a day that is special in your partner's family, and how they spend it."
+        },
+        "replies": [
+          {
+            "about": "Which day it is",
+            "line": {
+              "id": "two-family-1",
+              "text": "In my family it's my grandmother's birthday, in August. All of us go home for it. Which day is special for you?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What you do",
+            "line": {
+              "id": "two-family-2",
+              "text": "We eat outside at one long table, and my uncle plays the guitar. What do you do on that day?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The food",
+            "line": {
+              "id": "two-family-3",
+              "text": "There's always too much food, and a cake with cherries. Is there something that you always eat?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Who comes",
+            "line": {
+              "id": "two-family-4",
+              "text": "About thirty people come, and some of them only see each other then. Who comes to your family days?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-family-a",
+            "text": "How nice! Was it the same when you were a child?",
+            "by": "partner"
+          },
+          {
+            "id": "two-family-b",
+            "text": "I see. And who does most of the work on that day?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Is there a special day in your family?"
+          },
+          {
+            "who": "partner",
+            "text": "In my family it's my grandmother's birthday, in August. All of us go home for it. Which day is special for you?"
+          },
+          {
+            "who": "you",
+            "text": "It's the first day of spring. We visit my grandparents and stay all day. What do you do on your day?"
+          },
+          {
+            "who": "partner",
+            "text": "We eat outside at one long table, and my uncle plays the guitar. What do you do on that day?"
+          },
+          {
+            "who": "you",
+            "text": "We walk in the hills in the morning, and the children fly kites. What do you eat?"
+          },
+          {
+            "who": "partner",
+            "text": "There's always too much food, and a cake with cherries. Is there something that you always eat?"
+          },
+          {
+            "who": "you",
+            "text": "My aunt makes small cakes with nuts, and I could eat ten of them."
+          },
+          {
+            "who": "partner",
+            "text": "How nice! Was it the same when you were a child?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, but when I was a child there were more of us, because nobody had moved away yet."
+          }
+        ]
+      },
+      {
+        "id": "two-phone",
+        "title": "Your phone and your friends",
+        "prompt": {
+          "id": "two-phone-prompt",
+          "text": "Now talk to each other. Find out how your partner stays in touch with friends who live far away."
+        },
+        "replies": [
+          {
+            "about": "Calls or messages",
+            "line": {
+              "id": "two-phone-1",
+              "text": "I prefer calls, because I like to hear a voice. Messages are too cold for me. What do you prefer?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "How often",
+            "line": {
+              "id": "two-phone-2",
+              "text": "I talk to my best friend every Sunday evening. We've done that for years. How often do you talk to yours?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Friends far away",
+            "line": {
+              "id": "two-phone-3",
+              "text": "Most of my old friends live in Italy, and one lives in Canada. Where do your friends live?",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Too much time on the phone",
+            "line": {
+              "id": "two-phone-4",
+              "text": "I look at my phone too often, so I leave it in the kitchen at night. Do you use yours a lot?",
+              "by": "partner"
+            }
+          }
+        ],
+        "other": [
+          {
+            "id": "two-phone-a",
+            "text": "That's true. Have you ever lost touch with a friend, and found them again?",
+            "by": "partner"
+          },
+          {
+            "id": "two-phone-b",
+            "text": "I know. Have you ever sent somebody a real letter?",
+            "by": "partner"
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Do you prefer calling your friends, or sending messages?"
+          },
+          {
+            "who": "partner",
+            "text": "I prefer calls, because I like to hear a voice. Messages are too cold for me. What do you prefer?"
+          },
+          {
+            "who": "you",
+            "text": "I send messages, because my friends live in different time zones. How often do you speak to your best friend?"
+          },
+          {
+            "who": "partner",
+            "text": "I talk to my best friend every Sunday evening. We've done that for years. How often do you talk to yours?"
+          },
+          {
+            "who": "you",
+            "text": "We only talk once a month, but then it's for two hours. Do you think you use your phone too much?"
+          },
+          {
+            "who": "partner",
+            "text": "I look at my phone too often, so I leave it in the kitchen at night. Do you use yours a lot?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I do. I check it as soon as I wake up, and I don't like that."
+          },
+          {
+            "who": "partner",
+            "text": "I know. Have you ever sent somebody a real letter?"
+          },
+          {
+            "who": "you",
+            "text": "Yes, I sent one to my grandfather last year, and he read it to all his neighbours!"
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "My name's Moreau. That's M, O, R, E, A, U.",
+        "use": "to spell your name"
+      },
+      {
+        "text": "I've lived here since 2022.",
+        "use": "to say when something started"
+      },
+      {
+        "text": "How about you?",
+        "use": "to ask the same thing back"
+      },
+      {
+        "text": "Do you ever...?",
+        "use": "to ask about habits"
+      },
+      {
+        "text": "What do you like most about...?",
+        "use": "to ask for an opinion"
+      },
+      {
+        "text": "Really? Why's that?",
+        "use": "to show interest, and to hear more"
+      },
+      {
+        "text": "Me too, but...",
+        "use": "when something is the same for you"
+      },
+      {
+        "text": "It's different for me, because...",
+        "use": "when something is not the same for you"
+      },
+      {
+        "text": "Sorry, what did you say about...?",
+        "use": "when you didn't hear or understand"
+      },
+      {
+        "text": "Can I ask you something else?",
+        "use": "to go on to a new question"
+      }
+    ],
+    "checklist": [
+      "I spelled my name slowly and clearly, letter by letter.",
+      "I asked my partner real questions, and I listened to the answers.",
+      "I answered my partner's question first, and then I asked something back.",
+      "I gave a reason or an example, not only \"yes\" or \"no\".",
+      "I said something about my partner's answer: \"Really?\", \"Me too!\", \"That sounds nice.\"",
+      "We both spoke for about the same time."
+    ]
+  },
+  "talk": {
+    "prepare": 60,
+    "notes": {
+      "id": "talk-notes",
+      "text": "Before we begin, you can both think for one minute. Write down a few words, if that helps you."
+    },
+    "begin": {
+      "id": "talk-begin",
+      "text": "It's your turn first. Speak to Marco, and he'll listen. After that, he has three questions for you."
+    },
+    "thanks": {
+      "id": "talk-thanks",
+      "text": "Thank you. Marco, what would you like to ask?"
+    },
+    "topics": [
+      {
+        "id": "say-meal",
+        "title": "A meal you remember",
+        "prompt": {
+          "id": "say-meal-prompt",
+          "text": "Please tell Marco about a meal that you remember well. Say where it was, who was there, and why you remember it."
+        },
+        "asks": [
+          {
+            "id": "say-meal-1",
+            "text": "What did the food taste like?",
+            "by": "partner"
+          },
+          {
+            "id": "say-meal-2",
+            "text": "Would you go back there, or make it again?",
+            "by": "partner"
+          },
+          {
+            "id": "say-meal-3",
+            "text": "Who would you invite to a meal like that?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to tell you about a meal on a beach two summers ago. I was on holiday with my cousins and their children, seven of us altogether. My cousin had bought fish in the harbour that morning, and we wanted to cook it over a small fire. Everything was ready when it suddenly started to rain. First we were disappointed, but then the children found an old boat that was lying on the sand. We carried everything under it and sat very close together. The fish was a little burnt, and we only had bread and lemon with it. But I've never eaten anything better. We told stories until the rain stopped. I remember it so well because nothing went as we had planned, and nobody minded. Now we go back to that beach every summer.",
+          "notes": [
+            "on the beach, two summers ago",
+            "my cousins and their children",
+            "it rained, and we ate under a boat",
+            "the best fish of my life"
+          ]
+        }
+      },
+      {
+        "id": "say-mistake",
+        "title": "Something you were sorry you bought",
+        "prompt": {
+          "id": "say-mistake-prompt",
+          "text": "Please tell Marco about something that you bought, and then were not happy with. Say what it was, and what was wrong with it."
+        },
+        "asks": [
+          {
+            "id": "say-mistake-1",
+            "text": "How much time did you spend choosing it?",
+            "by": "partner"
+          },
+          {
+            "id": "say-mistake-2",
+            "text": "What did you do with it in the end?",
+            "by": "partner"
+          },
+          {
+            "id": "say-mistake-3",
+            "text": "Do you shop in a different way now?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about a pair of white shoes. I saw them in a sale last spring, and they were half price. The shop only had one pair left, and it was one size too small. The assistant said that they would get bigger if I wore them. I believed her, because I wanted to believe her. The next day I wore them to work, and after an hour my feet hurt so much that I took them off under my desk. Then, on the way home, it rained, and they weren't white any more. I tried to clean them, but it only made things worse. In the end I gave them to my niece, who uses them for painting. What did I learn? Now, when I see something cheap, I go home first and wait for a day. Usually I forget about it.",
+          "notes": [
+            "white shoes, in a sale",
+            "too small, but so cheap",
+            "one walk in the rain",
+            "now I always wait a day"
+          ]
+        }
+      },
+      {
+        "id": "say-weather",
+        "title": "When the weather changed your plans",
+        "prompt": {
+          "id": "say-weather-prompt",
+          "text": "Please tell Marco about a day when the weather changed your plans. Say what you wanted to do, and what you did."
+        },
+        "asks": [
+          {
+            "id": "say-weather-1",
+            "text": "How did you feel when you saw the weather?",
+            "by": "partner"
+          },
+          {
+            "id": "say-weather-2",
+            "text": "What did the other people say?",
+            "by": "partner"
+          },
+          {
+            "id": "say-weather-3",
+            "text": "Do you always look at the weather before you go out?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to talk about a day last October. Two friends and I wanted to go for a long bike ride along the river. We'd planned it for weeks. We met at eight in the morning, but there was thick fog, and we couldn't even see the bridge. We waited for an hour and drank all our tea. Then one of my friends remembered a small museum about old trains, which was only ten minutes away. I wasn't very interested in trains, to be honest. But an old man who had worked there all his life showed us everything. He even let us climb into an engine and ring the bell. We stayed until it closed. When we came out, the sun was shining, and we laughed. I think it was better than the bike ride, because I'd never have gone there on a sunny day.",
+          "notes": [
+            "a bike ride with two friends",
+            "thick fog, we saw nothing",
+            "a small museum about trains",
+            "better than the bike ride"
+          ]
+        }
+      },
+      {
+        "id": "say-newplace",
+        "title": "Your first weeks in a new place",
+        "prompt": {
+          "id": "say-newplace-prompt",
+          "text": "Please tell Marco about your first weeks in a new place. It can be a town, a job or a school. Say what was new for you."
+        },
+        "asks": [
+          {
+            "id": "say-newplace-1",
+            "text": "Who helped you most at the beginning?",
+            "by": "partner"
+          },
+          {
+            "id": "say-newplace-2",
+            "text": "What was the biggest surprise for you?",
+            "by": "partner"
+          },
+          {
+            "id": "say-newplace-3",
+            "text": "What would you tell somebody who is new there?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about my first weeks in the town where I live now. I arrived in January, when it was cold and dark at four o'clock. I didn't know anybody. On my first day I got lost twice, because all the streets looked the same to me. In the shops I was nervous, so I only bought things that I didn't have to ask for. Then, in the second week, I went into the library because I wanted to get warm. The woman there asked me what I liked reading, and she told me about a free group for people who are learning English. I went the same evening, and I met two people who are still my friends. After about three months it felt like home. When I see somebody with a map now, I always stop and ask if they need help.",
+          "notes": [
+            "a new town in January",
+            "lost twice in one day",
+            "the woman at the library",
+            "three months until it felt like home"
+          ]
+        }
+      },
+      {
+        "id": "say-room",
+        "title": "A room you like",
+        "prompt": {
+          "id": "say-room-prompt",
+          "text": "Please tell Marco about a room that you like. Say what is in it, what you do there, and why you like it."
+        },
+        "asks": [
+          {
+            "id": "say-room-1",
+            "text": "When do you like being there most?",
+            "by": "partner"
+          },
+          {
+            "id": "say-room-2",
+            "text": "Is there anything in it that you'd like to change?",
+            "by": "partner"
+          },
+          {
+            "id": "say-room-3",
+            "text": "Do you prefer to be there alone or with other people?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to tell you about my grandfather's workshop. It's a small room behind his house, with one window and a very long table. On the walls there are hundreds of tools, and each of them has its own place. The first thing you notice is the smell of wood. When I was a child, I went there after school, and he gave me little jobs. I had to find nails that were the same size, for example. I thought that I was helping him, but I think he just enjoyed the company. He's too old to work there now, so he's given me the key. I repair old chairs there at the weekend, while he sits by the window and tells me what I'm doing wrong. I like the room because time goes more slowly there. When I close the door, I forget about everything else.",
+          "notes": [
+            "my grandfather's workshop",
+            "tools on the walls, smell of wood",
+            "I learned to be patient there",
+            "now I repair chairs in it"
+          ]
+        }
+      },
+      {
+        "id": "say-healthy",
+        "title": "Something you do to feel well",
+        "prompt": {
+          "id": "say-healthy-prompt",
+          "text": "Please tell Marco about something that you do to feel well and stay fit. Say how you started, and what is good about it."
+        },
+        "asks": [
+          {
+            "id": "say-healthy-1",
+            "text": "Was it difficult at the beginning?",
+            "by": "partner"
+          },
+          {
+            "id": "say-healthy-2",
+            "text": "How do you feel afterwards?",
+            "by": "partner"
+          },
+          {
+            "id": "say-healthy-3",
+            "text": "Would you like to do it more often?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about swimming. I started two years ago, and it was my sister's idea. She was worried because I was always tired, so she gave me a ticket for the pool for my birthday. At first I could only swim four lengths, and an older lady passed me again and again. I was quite embarrassed! But I went back the next week, and slowly it became easier. Now I go twice a week before work, at half past six, when the pool is almost empty. I swim for forty minutes, and I don't think about anything. The hardest part is getting out of bed, especially in winter. But when I leave the building, I feel awake and happy. I sleep much better than before too. My advice is to go with a friend at the beginning, because then you can't stay at home.",
+          "notes": [
+            "swimming, twice a week",
+            "my sister gave me the ticket",
+            "six in the morning, almost empty",
+            "I sleep better now"
+          ]
+        }
+      },
+      {
+        "id": "say-family",
+        "title": "Something your family taught you",
+        "prompt": {
+          "id": "say-family-prompt",
+          "text": "Please tell Marco about something useful that you learned from your family. Say who taught you, and how you use it today."
+        },
+        "asks": [
+          {
+            "id": "say-family-1",
+            "text": "How old were you then?",
+            "by": "partner"
+          },
+          {
+            "id": "say-family-2",
+            "text": "Have you taught it to anybody else?",
+            "by": "partner"
+          },
+          {
+            "id": "say-family-3",
+            "text": "What would you like to teach your own children, or a young person?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to talk about sewing, which I learned from my aunt. She lived next door to us, and she had an old black machine that made a lot of noise. When I was twelve, I tore my favourite jacket. I was very sad, and I wanted to throw it away. My aunt said that she wouldn't repair it for me, but that she'd show me how to do it. It took us a whole afternoon, and it wasn't very pretty, but I wore that jacket for three more years. After that I made a bag, and then curtains for my room. Today I repair everything myself, and my friends bring me their trousers. It saves money, but that's not the most important thing. I enjoy it, because I can see what I've done at the end. Every time I sit at my machine, I think of my aunt.",
+          "notes": [
+            "my aunt, a sewing machine",
+            "first a bag, then curtains",
+            "I repair everything myself",
+            "it saves money, and I enjoy it"
+          ]
+        }
+      },
+      {
+        "id": "say-party",
+        "title": "A party you helped with",
+        "prompt": {
+          "id": "say-party-prompt",
+          "text": "Please tell Marco about a party or a celebration that you helped with. Say what it was for, and what you did."
+        },
+        "asks": [
+          {
+            "id": "say-party-1",
+            "text": "What was the most difficult part?",
+            "by": "partner"
+          },
+          {
+            "id": "say-party-2",
+            "text": "Did anything go wrong on the day?",
+            "by": "partner"
+          },
+          {
+            "id": "say-party-3",
+            "text": "What would you do differently next time?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about the party for my parents last June. They'd been married for forty years, and my brother and I wanted to surprise them. We kept it a secret for two months, which was very hard, because my mother always asks questions! My brother found a room with a garden, and I looked for photos. I found one from every year, and we put all forty on a long string between the trees. On the day, we told our parents that we were going for a walk. When they came into the garden, sixty people were standing there. My mother laughed and cried at the same time, and my father couldn't speak for a minute. The cake arrived an hour late, but nobody noticed. The best moment for me was at the end, when the two of them walked slowly from photo to photo.",
+          "notes": [
+            "my parents' forty years together",
+            "a secret for two months",
+            "photos from every year",
+            "my father could not speak"
+          ]
+        }
+      },
+      {
+        "id": "say-goodday",
+        "title": "A day when everything went well",
+        "prompt": {
+          "id": "say-goodday-prompt",
+          "text": "Please tell Marco about a day at work, at school or at home when everything went well. Say what happened."
+        },
+        "asks": [
+          {
+            "id": "say-goodday-1",
+            "text": "Why do you think it went so well?",
+            "by": "partner"
+          },
+          {
+            "id": "say-goodday-2",
+            "text": "Who did you tell about it first?",
+            "by": "partner"
+          },
+          {
+            "id": "say-goodday-3",
+            "text": "Do you have many days like that?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to tell you about a Saturday when I was working in a bakery. I'd been there for six weeks, and I'd never been alone in the shop. That morning the owner called me and said that her car had broken down. She asked me if I could open the shop by myself. I was very nervous, but I said yes. At eight o'clock there was already a queue to the street. I tried to stay calm, and I served one person after another. A regular customer even helped me to carry the bread from the back. At eleven the owner arrived, out of breath, and there was almost nothing left to sell. She counted the money twice, and it was exactly right. Then she gave me my own key to the shop. I was so proud that I walked home instead of taking the bus.",
+          "notes": [
+            "my first day alone in the bakery",
+            "a queue to the street",
+            "no mistakes with the money",
+            "the owner gave me the key"
+          ]
+        }
+      },
+      {
+        "id": "say-website",
+        "title": "An app or a website you use a lot",
+        "prompt": {
+          "id": "say-website-prompt",
+          "text": "Please tell Marco about an app or a website that you often use. Say what it does, and why it is useful for you."
+        },
+        "asks": [
+          {
+            "id": "say-website-1",
+            "text": "How did you find out about it?",
+            "by": "partner"
+          },
+          {
+            "id": "say-website-2",
+            "text": "Is there anything about it that you don't like?",
+            "by": "partner"
+          },
+          {
+            "id": "say-website-3",
+            "text": "What did you do before you had it?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about an app for people who like walking. It's a map that shows all the small paths, and it works without the internet, which is very useful in the hills. I started using it three years ago, after I got lost with my cousin. We'd followed a path that wasn't on our paper map, and we walked in a circle for two hours. Now I look at the app before every walk. It tells me how long the way is, and how steep. I can also write my own notes, for example where there's water, or a bench with a good view. Other people can read them, and I read theirs. There's one problem: it needs a lot of battery, so I still carry a paper map in my bag. But I've found places near my home that I'd never have seen without it.",
+          "notes": [
+            "a map for walkers",
+            "it works without the internet",
+            "lost once, never again",
+            "I add my own notes"
+          ]
+        }
+      },
+      {
+        "id": "say-journey",
+        "title": "A journey you often make",
+        "prompt": {
+          "id": "say-journey-prompt",
+          "text": "Please tell Marco about a journey that you often make. Say where you go, how you travel, and what you do on the way."
+        },
+        "asks": [
+          {
+            "id": "say-journey-1",
+            "text": "What's the best part of the journey?",
+            "by": "partner"
+          },
+          {
+            "id": "say-journey-2",
+            "text": "Has anything strange ever happened on the way?",
+            "by": "partner"
+          },
+          {
+            "id": "say-journey-3",
+            "text": "Would you prefer to travel in another way?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'm going to tell you about the journey to my mother's house. I make it once a month, on a Friday evening. There's a fast train, but I take the bus, because it's cheaper and it stops at the end of her road. It takes three hours. For the first hour I usually sleep, because I'm tired after work. Then we stop in a small town, where I always buy the same sandwich. After that I read, or I listen to music. The driver knows me now, and he asks about my mother. The best part is the end. The road goes along the sea for twenty minutes, and in summer I can watch the sun go down. When I see the lights of the village, I call my mother, and she puts the soup on the table. So for me the weekend begins on that bus.",
+          "notes": [
+            "to my mother's house, once a month",
+            "three hours on a slow bus",
+            "I know the driver",
+            "the last part is by the sea"
+          ]
+        }
+      },
+      {
+        "id": "say-nextyear",
+        "title": "A plan for next year",
+        "prompt": {
+          "id": "say-nextyear-prompt",
+          "text": "Please tell Marco about something that you want to do next year. Say what it is, and how you're going to do it."
+        },
+        "asks": [
+          {
+            "id": "say-nextyear-1",
+            "text": "What do you have to do first?",
+            "by": "partner"
+          },
+          {
+            "id": "say-nextyear-2",
+            "text": "What could make it difficult?",
+            "by": "partner"
+          },
+          {
+            "id": "say-nextyear-3",
+            "text": "Is anybody going to help you?",
+            "by": "partner"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about my plan for next year. I'm going to learn to drive. I'm thirty-four, and I've always said that I don't need a car, because there are good buses here. But last summer my family wanted to visit some friends in a village, and it took us four hours to get there. By car it takes one! So I've decided to have lessons every Saturday, starting in January. I've already found a teacher, and my neighbour has promised to practise with me. I'm a bit afraid of the big roads, because everybody goes so fast there. I may need more than one try, but that's normal. If I pass my test before the summer, I'm going to take my mother on a trip along the coast. She's never seen that part of the country, and she's already asking when we're leaving.",
+          "notes": [
+            "my driving test",
+            "lessons on Saturdays, from January",
+            "afraid of big roads",
+            "then a trip along the coast"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I'm going to tell you about...",
+        "use": "to begin"
+      },
+      {
+        "text": "It all started when...",
+        "use": "to begin a story"
+      },
+      {
+        "text": "First of all, ...",
+        "use": "for the first point"
+      },
+      {
+        "text": "The best thing about it was...",
+        "use": "to say what you liked"
+      },
+      {
+        "text": "After that, ...",
+        "use": "to go on with a story"
+      },
+      {
+        "text": "Let me give you an example.",
+        "use": "before an example"
+      },
+      {
+        "text": "What I remember best is...",
+        "use": "for the most important moment"
+      },
+      {
+        "text": "How can I say this?",
+        "use": "when you look for a word"
+      },
+      {
+        "text": "So that's why I'll never forget it.",
+        "use": "to finish"
+      },
+      {
+        "text": "That's a good question.",
+        "use": "to win some time before you answer"
+      }
+    ],
+    "checklist": [
+      "I wrote a few words as notes, not sentences.",
+      "I said at the start what I was going to talk about.",
+      "I talked for at least one minute without a long pause.",
+      "I gave an example, or told a short story.",
+      "I joined my sentences with \"because\", \"so\", \"but\", \"then\" or \"for example\".",
+      "I said the end of past verbs: \"wanted\", \"worked\", \"stayed\".",
+      "I answered my partner's three questions in full sentences."
+    ]
+  },
+  "ask": {
+    "listen": {
+      "id": "ask-listen",
+      "text": "Listen well, because you need three questions about it afterwards."
+    },
+    "thanks": {
+      "id": "ask-thanks",
+      "text": "Thank you, Marco. What are your three questions for him?"
+    },
+    "talks": [
+      {
+        "id": "told-swim",
+        "title": "Learning to swim",
+        "prompt": {
+          "id": "told-swim-prompt",
+          "text": "Marco, your subject is something that you learned as an adult."
+        },
+        "text": {
+          "id": "told-swim-text",
+          "text": "I'm going to tell you how I learned to swim. I grew up near the sea, but I couldn't swim until I was twenty-six. Nobody knew that, because I always said that the water was too cold for me. Then my sister had a little boy, and he wanted to go into the sea with me. I didn't want to say no to him, so I decided to do something about it. I found a course for adults at the pool in my street. There were eight of us, and the oldest was seventy-one. In the first lesson we only put our faces in the water, and I was really afraid. The teacher was very calm. She never laughed, and she always said the same thing: slowly is fine. After about ten weeks I swam across the pool for the first time, and everybody stood up and clapped. That summer I went home and swam in the sea with my nephew. He was five, and he told me that I was too slow. He was right, but I didn't mind at all.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "Why Marco was afraid",
+            "line": {
+              "id": "told-swim-1",
+              "text": "When I was a child, a big wave pulled me under. It was only a few seconds, but I never forgot it.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The teacher or the lessons",
+            "line": {
+              "id": "told-swim-2",
+              "text": "The lessons were on Tuesday evenings. The teacher was about fifty, and she'd learned to swim as an adult too.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The other people",
+            "line": {
+              "id": "told-swim-3",
+              "text": "I'm still in touch with two of them. The man of seventy-one sends me a message every New Year.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Swimming now",
+            "line": {
+              "id": "told-swim-4",
+              "text": "I swim once a week now, on Sunday mornings. I'm still slow, but I can swim for half an hour.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The nephew",
+            "line": {
+              "id": "told-swim-5",
+              "text": "His name's Leo, and he's nine now. He's in a swimming club, and he wins everything.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Why were you so afraid of the water?"
+          },
+          {
+            "who": "partner",
+            "text": "When I was a child, a big wave pulled me under. It was only a few seconds, but I never forgot it."
+          },
+          {
+            "who": "you",
+            "text": "I can understand that. Do you still go swimming?"
+          },
+          {
+            "who": "partner",
+            "text": "I swim once a week now, on Sunday mornings. I'm still slow, but I can swim for half an hour."
+          },
+          {
+            "who": "you",
+            "text": "That's great. Are you still in touch with the people from your course?"
+          },
+          {
+            "who": "partner",
+            "text": "I'm still in touch with two of them. The man of seventy-one sends me a message every New Year."
+          }
+        ]
+      },
+      {
+        "id": "told-job",
+        "title": "A first job",
+        "prompt": {
+          "id": "told-job-prompt",
+          "text": "Marco, your subject is your first job, and what you learned there."
+        },
+        "text": {
+          "id": "told-job-text",
+          "text": "I'd like to tell you about my first job. I was seventeen, and I worked in an ice cream shop for one summer. I thought that it would be easy, because I love ice cream. But on the first day there was a queue all afternoon, and people wanted three or four kinds in one cup. My arm hurt so much in the evening that I couldn't hold my fork. The owner was strict, but she was fair. She taught me to smile when I was tired, and to say the price clearly. In my second week I gave an old man the wrong change. He came back an hour later to return the money, and I've never forgotten that. At the end of the summer I'd saved enough to buy my first computer. But the most important thing was something else. Before that summer I was very shy, and after it I could talk to anybody. Now I work at the reception of a hotel, and I still use what she taught me. By the way, I couldn't eat ice cream for a year after that!",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "The hours or the money",
+            "line": {
+              "id": "told-job-1",
+              "text": "I worked six days a week, from two until ten. It wasn't much money, but it was my own.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The owner",
+            "line": {
+              "id": "told-job-2",
+              "text": "She had run the shop for thirty years. She still has it, and I visit her when I go home.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The best thing about it",
+            "line": {
+              "id": "told-job-3",
+              "text": "At the end of the day, we could take home what was left. My family loved that!",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "A problem or a mistake",
+            "line": {
+              "id": "told-job-4",
+              "text": "One day I left the fridge open all night. In the morning everything was soup, and I had to tell her.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The job now",
+            "line": {
+              "id": "told-job-5",
+              "text": "I like the hotel, because I meet people from everywhere. But I don't like working at night.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What were your working hours?"
+          },
+          {
+            "who": "partner",
+            "text": "I worked six days a week, from two until ten. It wasn't much money, but it was my own."
+          },
+          {
+            "who": "you",
+            "text": "That's a long day! Did you ever make a big mistake?"
+          },
+          {
+            "who": "partner",
+            "text": "One day I left the fridge open all night. In the morning everything was soup, and I had to tell her."
+          },
+          {
+            "who": "you",
+            "text": "Oh no! And do you enjoy your job now?"
+          },
+          {
+            "who": "partner",
+            "text": "I like the hotel, because I meet people from everywhere. But I don't like working at night."
+          }
+        ]
+      },
+      {
+        "id": "told-neighbour",
+        "title": "A good neighbour",
+        "prompt": {
+          "id": "told-neighbour-prompt",
+          "text": "Marco, your subject is somebody who lives near you."
+        },
+        "text": {
+          "id": "told-neighbour-text",
+          "text": "I'm going to tell you about Mrs Bell, who lives on the floor below me. When I moved in, I didn't meet her for two months. I only heard her radio in the morning. Then, one evening, I came home and I couldn't find my keys. It was raining, my flatmate was away, and my phone was dead. I was sitting on the stairs when she opened her door. She said, 'You look like somebody who needs soup.' So I had dinner with a person that I'd never spoken to before! She's eighty-two, and she used to be a bus driver. She knows every street in the town, and she tells wonderful stories about the people on her bus. Since that evening we've had soup together every Thursday. I carry her shopping up the stairs, and she corrects my English. She never lets me make the same mistake twice. My friends laugh, because I now use some very old words. But I think everybody needs a neighbour like her, and I hope that I'll be one too, one day.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "How they spend Thursdays",
+            "line": {
+              "id": "told-neighbour-1",
+              "text": "We eat at six, and then we play cards. She always wins, and I think she cheats a little.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Her family",
+            "line": {
+              "id": "told-neighbour-2",
+              "text": "She has a son in Scotland. He phones every day, and he comes to see her in the summer.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Her work as a driver",
+            "line": {
+              "id": "told-neighbour-3",
+              "text": "She drove a bus for twenty-eight years. She says that she was one of the first women to do it in this town.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What she teaches Marco",
+            "line": {
+              "id": "told-neighbour-4",
+              "text": "She taught me when to say 'quite'. I still get it wrong, and then she lifts one finger.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The keys",
+            "line": {
+              "id": "told-neighbour-5",
+              "text": "They were in my other jacket, at work. Now she has a key to our flat, just in case.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What do you usually do after dinner on Thursdays?"
+          },
+          {
+            "who": "partner",
+            "text": "We eat at six, and then we play cards. She always wins, and I think she cheats a little."
+          },
+          {
+            "who": "you",
+            "text": "That's funny. Does she have any family near here?"
+          },
+          {
+            "who": "partner",
+            "text": "She has a son in Scotland. He phones every day, and he comes to see her in the summer."
+          },
+          {
+            "who": "you",
+            "text": "I see. And did you find your keys in the end?"
+          },
+          {
+            "who": "partner",
+            "text": "They were in my other jacket, at work. Now she has a key to our flat, just in case."
+          }
+        ]
+      },
+      {
+        "id": "told-bike",
+        "title": "An old bike",
+        "prompt": {
+          "id": "told-bike-prompt",
+          "text": "Marco, your subject is something old that you like."
+        },
+        "text": {
+          "id": "told-bike-text",
+          "text": "I'd like to tell you about my bike. It's green, it's older than I am, and it cost me thirty pounds. I bought it three years ago from a man who was moving house. It had no lights, the chain was broken, and there was a bird's nest in the basket. My flatmate said that I'd paid too much. I'd never repaired anything in my life, but I found a place in the town where you can use the tools for free. Every Saturday I went there with my bike, and other people showed me what to do. It took me four months. I could have bought a new bike more quickly, but then I wouldn't know how it works. The first time I rode it to work, I stopped every five minutes to look at it! Now I use it every day, even in the rain. It's heavy, and it makes a strange noise when I go uphill. But people often stop me and ask me about it. And nobody has ever tried to steal it, because they think that it's too old.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "The repairs",
+            "line": {
+              "id": "told-bike-1",
+              "text": "The chain was easy, but the brakes were very difficult. I had to do them three times.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Where Marco goes on it",
+            "line": {
+              "id": "told-bike-2",
+              "text": "I ride to work, and it takes fifteen minutes. At the weekend I go along the river.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The bird's nest",
+            "line": {
+              "id": "told-bike-3",
+              "text": "It was empty, luckily. I gave it to my neighbour, and she keeps it on her kitchen table.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The place with the tools",
+            "line": {
+              "id": "told-bike-4",
+              "text": "It's in an old garage behind the station. You pay nothing, but you should help the next person.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "A new bike",
+            "line": {
+              "id": "told-bike-5",
+              "text": "No, I don't want a new one. I'll keep this one until one of us falls to pieces.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Which part was the most difficult to repair?"
+          },
+          {
+            "who": "partner",
+            "text": "The chain was easy, but the brakes were very difficult. I had to do them three times."
+          },
+          {
+            "who": "you",
+            "text": "And where do you usually go on your bike?"
+          },
+          {
+            "who": "partner",
+            "text": "I ride to work, and it takes fifteen minutes. At the weekend I go along the river."
+          },
+          {
+            "who": "you",
+            "text": "That sounds lovely. Would you like to buy a new one some day?"
+          },
+          {
+            "who": "partner",
+            "text": "No, I don't want a new one. I'll keep this one until one of us falls to pieces."
+          }
+        ]
+      },
+      {
+        "id": "told-wedding",
+        "title": "Late for a wedding",
+        "prompt": {
+          "id": "told-wedding-prompt",
+          "text": "Marco, your subject is a journey that didn't go as you planned."
+        },
+        "text": {
+          "id": "told-wedding-text",
+          "text": "I'm going to tell you how I almost missed my cousin's wedding. It was in a village in the mountains, two years ago. I wanted to save money, so I took a night bus, and then I had to change to a small local one. But the night bus was late, and the small one had already left. The next one was at five in the afternoon, and the wedding was at two! I was standing at the bus stop in my best suit, and there wasn't even a taxi. Then a farmer stopped and asked me where I was going. He had two sheep in the back, and one free seat at the front. He drove slowly, and he told me about every house on the way. We arrived at ten to two. My whole family was waiting outside, and they saw me getting out with my suit covered in hair. My cousin invited the farmer to stay for dinner, and he danced longer than anybody else. I've never been so happy to be somewhere. But now I always go a day early.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "The farmer",
+            "line": {
+              "id": "told-wedding-1",
+              "text": "He was called Piero, and he was about sixty. My cousin sends him a card every year.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The wedding or the party",
+            "line": {
+              "id": "told-wedding-2",
+              "text": "It was outside, under big trees. We danced until three in the morning.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What the family said",
+            "line": {
+              "id": "told-wedding-3",
+              "text": "My mother was angry for one minute, and then she couldn't stop laughing. She still tells everybody.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "How Marco got home",
+            "line": {
+              "id": "told-wedding-4",
+              "text": "My uncle drove me back. It was much faster, but not as interesting.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Why Marco went by bus",
+            "line": {
+              "id": "told-wedding-5",
+              "text": "The bus was only twelve euros, and a hire car was more than a hundred. I didn't have much money then.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What did your mother say when she saw you?"
+          },
+          {
+            "who": "partner",
+            "text": "My mother was angry for one minute, and then she couldn't stop laughing. She still tells everybody."
+          },
+          {
+            "who": "you",
+            "text": "I'm sure! What was the party like?"
+          },
+          {
+            "who": "partner",
+            "text": "It was outside, under big trees. We danced until three in the morning."
+          },
+          {
+            "who": "you",
+            "text": "And how did you get home after that?"
+          },
+          {
+            "who": "partner",
+            "text": "My uncle drove me back. It was much faster, but not as interesting."
+          }
+        ]
+      },
+      {
+        "id": "told-dinner",
+        "title": "Cooking for twenty people",
+        "prompt": {
+          "id": "told-dinner-prompt",
+          "text": "Marco, your subject is a time when you cooked for other people."
+        },
+        "text": {
+          "id": "told-dinner-text",
+          "text": "I'd like to tell you about the biggest dinner I've ever made. Last winter my flatmate asked me to cook for his birthday. He said that a few friends were coming, so I bought food for six. On the morning of the party he told me that he'd counted again, and there would be twenty! Our kitchen is tiny, and we've only got two big pans. First I wanted to order pizza, but then I had an idea. I asked our neighbours for help. The family next door let me use their oven, and a student upstairs brought eight chairs. I made my father's pasta with tomatoes, because you can make a lot of it, and everybody likes it. By six o'clock there was food in three different kitchens, and I was running up and down the stairs. We didn't have enough plates, so some people ate out of cups. But there was nothing left at the end, and all the neighbours stayed. It was the loudest evening in the history of our building. The next day I slept until noon, and my flatmate washed up. It took him three hours.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "The recipe",
+            "line": {
+              "id": "told-dinner-1",
+              "text": "It's very simple: tomatoes, garlic, olive oil, and a lot of time. You mustn't hurry it.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The flatmate",
+            "line": {
+              "id": "told-dinner-2",
+              "text": "His name's Dan. We've shared the flat for three years, and he still can't count.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The neighbours",
+            "line": {
+              "id": "told-dinner-3",
+              "text": "We hardly knew them before. Now we have a dinner together every winter, and everybody brings something.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The presents or the party",
+            "line": {
+              "id": "told-dinner-4",
+              "text": "We gave him a very big pan. I think that you can guess why!",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Cooking for so many again",
+            "line": {
+              "id": "told-dinner-5",
+              "text": "Yes, I'd do it again. But next time I'd like to know the number a week before!",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What do you put in your father's pasta?"
+          },
+          {
+            "who": "partner",
+            "text": "It's very simple: tomatoes, garlic, olive oil, and a lot of time. You mustn't hurry it."
+          },
+          {
+            "who": "you",
+            "text": "I'd like to try that. Did you know your neighbours before the party?"
+          },
+          {
+            "who": "partner",
+            "text": "We hardly knew them before. Now we have a dinner together every winter, and everybody brings something."
+          },
+          {
+            "who": "you",
+            "text": "That's a nice idea. Would you cook for twenty people again?"
+          },
+          {
+            "who": "partner",
+            "text": "Yes, I'd do it again. But next time I'd like to know the number a week before!"
+          }
+        ]
+      },
+      {
+        "id": "told-balcony",
+        "title": "Tomatoes on the balcony",
+        "prompt": {
+          "id": "told-balcony-prompt",
+          "text": "Marco, your subject is something that you do at home."
+        },
+        "text": {
+          "id": "told-balcony-text",
+          "text": "I'm going to tell you about my tomatoes. I don't have a garden, but we have a small balcony, about as big as a bed. Two years ago I found a tomato plant next to the bins. Somebody had thrown it away. It was almost dead, but I was sorry for it, so I took it upstairs and gave it some water. After a week it had new leaves. In August I ate my first tomato, and I called my father to tell him. He laughed, because he grows hundreds of them. But he was proud, I think. Last year I had six plants, and this year I have eleven. There's no room for a chair any more, and my flatmate has to dry his clothes inside. I get up ten minutes earlier to water them before work. My father gives me advice on the phone, and I hold the camera in front of each plant so that he can see it. It's become our thing. We used to talk about nothing for two minutes, and now we talk for half an hour. So a plant from the bins has given me tomatoes, and a lot more too.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "What else grows there",
+            "line": {
+              "id": "told-balcony-1",
+              "text": "I've got some herbs too, and one strawberry plant. It gave me exactly two strawberries.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What Marco does with the tomatoes",
+            "line": {
+              "id": "told-balcony-2",
+              "text": "I eat most of them with bread and salt. I give the rest to my neighbour downstairs.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The father",
+            "line": {
+              "id": "told-balcony-3",
+              "text": "He's sixty-eight, and he has a small shop. He works in his garden every evening.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The flatmate",
+            "line": {
+              "id": "told-balcony-4",
+              "text": "He complained at first. But he likes the tomatoes, so now he waters them when I'm away.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "A real garden one day",
+            "line": {
+              "id": "told-balcony-5",
+              "text": "Yes, I'd love a garden. A small one is enough, with a table under a tree.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Do you grow anything else on your balcony?"
+          },
+          {
+            "who": "partner",
+            "text": "I've got some herbs too, and one strawberry plant. It gave me exactly two strawberries."
+          },
+          {
+            "who": "you",
+            "text": "Only two! And what does your flatmate think about it?"
+          },
+          {
+            "who": "partner",
+            "text": "He complained at first. But he likes the tomatoes, so now he waters them when I'm away."
+          },
+          {
+            "who": "you",
+            "text": "That's good. Would you like to have a real garden one day?"
+          },
+          {
+            "who": "partner",
+            "text": "Yes, I'd love a garden. A small one is enough, with a table under a tree."
+          }
+        ]
+      },
+      {
+        "id": "told-photo",
+        "title": "A course in the evening",
+        "prompt": {
+          "id": "told-photo-prompt",
+          "text": "Marco, your subject is a hobby, and how you started it."
+        },
+        "text": {
+          "id": "told-photo-text",
+          "text": "I'd like to tell you about my photography course. My sister gave it to me for my thirtieth birthday. I wasn't sure about it, because I only took photos with my phone, and most of them were of food. The course was on Monday evenings, in a school near the park. The teacher gave us strange homework. In the first week we had to take twenty photos of the same chair! I was bored after five. But then I put the chair in front of the window, and I lay down on the floor. Suddenly I saw it in a new way. Another week we had to take photos of hands. I asked the people at my hotel, and almost all of them said yes. I took a picture of our cook, who has worked there for forty years, and I gave it to him. He was so pleased that he hung it in the kitchen. The course finished last spring, but five of us still meet once a month. We walk around the town, and we show each other what we've seen. I look at things more slowly now, and I like that.",
+          "by": "partner"
+        },
+        "replies": [
+          {
+            "about": "The camera",
+            "line": {
+              "id": "told-photo-1",
+              "text": "I bought an old one from the teacher. It's heavy, but it takes beautiful pictures in the evening.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The group",
+            "line": {
+              "id": "told-photo-2",
+              "text": "There's a nurse, two students, a man who drives a train, and me. We're very different.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "What Marco likes to photograph",
+            "line": {
+              "id": "told-photo-3",
+              "text": "I like people at work, and streets after the rain. I never take photos of food now.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "The sister",
+            "line": {
+              "id": "told-photo-4",
+              "text": "Her name's Carla. She says that she's tired of my phone pictures, and that's why she did it.",
+              "by": "partner"
+            }
+          },
+          {
+            "about": "Showing the photos",
+            "line": {
+              "id": "told-photo-5",
+              "text": "We had a small show in a café last month. I was nervous, but three people asked me for a copy.",
+              "by": "partner"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What kind of camera do you use?"
+          },
+          {
+            "who": "partner",
+            "text": "I bought an old one from the teacher. It's heavy, but it takes beautiful pictures in the evening."
+          },
+          {
+            "who": "you",
+            "text": "I see. And what do you like taking photos of?"
+          },
+          {
+            "who": "partner",
+            "text": "I like people at work, and streets after the rain. I never take photos of food now."
+          },
+          {
+            "who": "you",
+            "text": "That sounds beautiful. Have you ever shown your photos to other people?"
+          },
+          {
+            "who": "partner",
+            "text": "We had a small show in a café last month. I was nervous, but three people asked me for a copy."
+          }
+        ]
+      }
+    ],
+    "other": [
+      {
+        "id": "ask-other-a",
+        "text": "That's a good question. To be honest, I don't remember exactly.",
+        "by": "partner"
+      },
+      {
+        "id": "ask-other-b",
+        "text": "Nobody has ever asked me that! I'd have to think about it.",
+        "by": "partner"
+      },
+      {
+        "id": "ask-other-c",
+        "text": "I'm not sure, but I can ask my family and tell you next time.",
+        "by": "partner"
+      }
+    ],
+    "phrases": [
+      {
+        "text": "You said that... Why was that?",
+        "use": "to ask about something you heard"
+      },
+      {
+        "text": "What was it like?",
+        "use": "to ask how something was"
+      },
+      {
+        "text": "How did you feel when...?",
+        "use": "to ask about feelings"
+      },
+      {
+        "text": "What happened after that?",
+        "use": "to hear the rest of a story"
+      },
+      {
+        "text": "How long did it take?",
+        "use": "to ask about time"
+      },
+      {
+        "text": "Do you still...?",
+        "use": "to ask if something is true now"
+      },
+      {
+        "text": "Would you do it again?",
+        "use": "to ask about the future"
+      },
+      {
+        "text": "Who helped you with that?",
+        "use": "to ask about people"
+      },
+      {
+        "text": "Can you tell me more about...?",
+        "use": "to ask for more"
+      },
+      {
+        "text": "I'd also like to know...",
+        "use": "before your next question"
+      }
+    ],
+    "checklist": [
+      "I made short notes while my partner was talking.",
+      "I asked three different questions.",
+      "My questions were about what my partner said, not about something else.",
+      "My questions had the right order of words: \"Why did you...?\", \"What was it like?\"",
+      "I used \"how\", \"why\", \"what\" or \"when\", so my partner could say more than \"yes\" or \"no\"."
+    ]
+  }
+}

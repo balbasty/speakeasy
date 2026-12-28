@@ -162,6 +162,8 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   talk: <><path class="a-cream" d="M14 16H72V94H14Z" /><path class="a-hot" d="M14 16H72V27H14Z" />{[[40, 34], [54, 24], [68, 38]].map(([y, w]) => <path key={y} class="a-deep" d={`M22 ${y}h${w}v5h-${w}Z`} />)}<circle class="a-deep" cx="84" cy="68" r="25" /><circle class="a-light" cx="84" cy="68" r="19" /><path class="a-deep" d="M82 54h4v13l9 6 -2.500 3.500 -10.500 -7Z" /></>,
   // Headphones on a page of notes
   report: <><path class="a-cream" d="M30 44H90V100H30Z" />{[[66, 44], [77, 36], [88, 40]].map(([y, w]) => <path key={y} class="a-deep" d={`M38 ${y}h${w}v4h-${w}Z`} />)}<path class="a-deep" d="M24 48V42a36 34 0 0 1 72 0V48H87V42a27 25 0 0 0 -54 0V48Z" /><path class="a-hot" d="M20 42h17v26H27q-7 0 -7 -7ZM83 42h17v19q0 7 -7 7H83Z" /></>,
+  // One who talks, and a question
+  ask: <><path class="a-cream" d="M14 16H70Q76 16 76 22V50Q76 56 70 56H38L26 68V56H14Q8 56 8 50V22Q8 16 14 16Z" />{[[26, 50], [36, 38]].map(([y, w]) => <path key={y} class="a-deep" d={`M17 ${y}h${w}v5h-${w}Z`} />)}<path class="a-hot" d="M52 48H106Q112 48 112 54V84Q112 90 106 90H100V102L88 90H52Q46 90 46 84V54Q46 48 52 48Z" /><path class="a-cream" d="M70 63q1 -8 9.500 -8t9.500 8q0 5 -7 8v3h-6v-6q7 -2 7 -5t-3.500 -3 -3.500 3ZM76 77h6v6h-6Z" /></>,
   // One long page
   reading: <><path class="a-cream" d="M28 8H92V100H28Z" /><path class="a-hot" d="M36 17H70V24H36Z" />{[32, 40, 48, 60, 68, 76, 88].map((y, i) => <path key={y} class="a-deep" d={`M36 ${y}h${i === 2 || i === 5 ? 30 : 48}v4h-${i === 2 || i === 5 ? 30 : 48}Z`} />)}</>,
   // Four short texts, one of them with bars

@@ -7,21 +7,25 @@ export interface Offered {
   listed: boolean; // whether it is on the list of tests that GOV.UK approves for visas: see LIST. The app only says what the list says
   /** For one that is not on the list, but that its provider offers for visas or settlement: what the provider says, and where. The label then says “not yet”. That rests on the provider's words, and is no promise by GOV.UK. */
   awaited?: { says: string; url: string };
+  hidden?: true; // not finished: nothing offers it, but its content and its parts work for a device that has it chosen
   load: () => Promise<Exam>;
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
 export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-27' };
-export const EXAMS: readonly Offered[] = [
+export const ALL: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1 (Speaking & Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
+  { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1 (Speaking and Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 22, listed: true, hidden: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
   { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
+/** Those that a learner can choose. */
+export const EXAMS = ALL.filter(e => !e.hidden);
 /** One of the list. Only for an id that comes from `inUse` or from the content of an exam. */
-export const offered = (id: ExamId): Offered => EXAMS.find(e => e.id === id)!;
+export const offered = (id: ExamId): Offered => ALL.find(e => e.id === id)!;
 /** Which exam the screens are about: the one that the learner prepares for, or null for none, and for one that this version of the app does not have. */
-export const inUse = (s: Pick<State, 'exam' | 'exams'>): ExamId | null => EXAMS.find(e => e.id === preparing(s))?.id ?? null;
+export const inUse = (s: Pick<State, 'exam' | 'exams'>): ExamId | null => ALL.find(e => e.id === preparing(s))?.id ?? null;
 /** The content of an exam, or null if it could not be loaded. */
 export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load().catch(() => null);
 /** The list in the order of a chooser: by level, the easiest first, and then by who gives the exam. */
@@ -35,6 +39,6 @@ export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.report?.recordings ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }

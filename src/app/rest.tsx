@@ -43,7 +43,7 @@ const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChil
 };
 const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corner />, exam: () => <Table turn="wait" talking={false} />, progress: () => <Shelf />, privacy: () => <Doorstep /> };
 const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
-  personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />,
+  personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />, ask: of => <ScriptPractice {...of} phase="ask" />,
   reading: of => <OnPaper {...of} phase="reading" />, texts: of => <OnPaper {...of} phase="texts" />, sources: of => <OnPaper {...of} phase="sources" />, writing: of => <OnPaper {...of} phase="writing" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
