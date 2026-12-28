@@ -18,7 +18,7 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - IELTS Life Skills B1 is taken by two, and the app plays the other candidate, `partner`. A line that is not the examiner's says whose it is: `"by": "partner"` or `"by": "recording"`. The checks ask for it wherever the partner speaks. The general lines (`other`) fit any answer, so they never begin with praise, and what the partner asks after a talk is not what the subject of the talk already asks for.
   In `personal` (`together`), `ask` and `discuss` the learner taps what the turn was about and hears that `reply`, or one of `other`. A reply covers its whole subject, so that it fits any question about it, and where the two talk to each other it ends with a question back.
   In `recordings` the questions about the details are heard before the second time. Alone, the learner answers all six. In the full exam it is three, and the partner's lines answer the rest. The `theme` of the recordings is also that of the plan and of the discussion.
-- LanguageCert General has only its speaking and its listening here, and `partly` says so. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
+- LanguageCert General has its speaking, its listening and its reading here, and `partly` says that the writing is missing. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
   After that each text has three questions, and each talk has three too. They ask for an opinion, for other people, or for “what if”, and never for something that the text, its `main` or a good talk has already said. The next line never judges the last answer. In a text, only a year may be in figures. No subject or situation is one of LanguageCert's own.
   `apart` lists what is about the same thing in different parts, with the ids of texts, situations, subjects of talks, questions, or whole areas of questions. Only one of each group comes in a mock exam. Look for such pairs whenever something is added.
 - ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
@@ -48,7 +48,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -69,7 +69,7 @@ So that nobody can answer without listening, the check also looks at how long th
 
 ## The reading (LanguageCert General)
 
-The app shows the reading as soon as its papers are in `content/languagecert-general.json`. To begin with there are four papers of each part. While they are written they are in a file of their own, `{ "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }`. Check such a file with
+There are four papers of each part in `content/languagecert-general.json`, and `partly` is `{ here: 'speaking, listening and reading', missing: ['writing'], … }`. While new ones are written they are in a file of their own, `{ "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }`. Check such a file with
 
 ```sh
 node scripts/try-reading.ts <file.json>

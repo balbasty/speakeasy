@@ -43,7 +43,8 @@ export async function readAt({ step, open, fits, size, viewport, phone, reads })
   for (const [part, name, of] of PARTS) await step(`${size}: reading for General, ${part}`, async () => {
     const p = await open(device), { page, tap, says } = p; await page.clock.install(); await p.at(`practise/${part}`); await tap('Start'); await page.locator('.desk').waitFor(); await fits(page, `rd-${part}-before`); assert.equal(await page.locator('.sides').count(), part === 'words' || part === 'missing' ? 0 : 1);
     if (part === 'words') {
-      assert.equal(await page.locator('.one-of').count(), 11); assert.equal(await page.locator('.one-of u').count(), 6); const hole = page.locator('.hole').first(); assert.equal(await hole.textContent(), '7 '); await hole.click();
+      assert.equal(await page.locator('.one-of').count(), 11); assert.equal(await page.locator('.one-of u').count(), 6); const lines = await page.locator('.filling p').evaluateAll(all => all.flatMap(p => { const r = document.createRange(), ys = [...p.childNodes].filter(n => n.nodeType === 3).flatMap(n => { r.selectNodeContents(n); return [...r.getClientRects()].map(q => Math.round(q.top)); }), u = [...new Set(ys)].sort((a, b) => a - b); return u.slice(1).map((y, i) => y - u[i]); }));
+      assert.ok(Math.max(...lines) - Math.min(...lines) <= 2, `the lines with a gap are as high as the others: ${lines}`); const hole = page.locator('.hole').first(); assert.equal(await hole.textContent(), '7 '); await hole.click();
       assert.equal(await page.evaluate(() => document.activeElement.name), itemsOf(await paperOn(page, part))[6].id, 'the gap leads to its choices'); await page.keyboard.press('Space'); await page.keyboard.press('ArrowDown'); assert.equal(await hole.getAttribute('aria-label'), 'Gap 7: snow. Go to its choices');
     }
     if (part === 'missing') {

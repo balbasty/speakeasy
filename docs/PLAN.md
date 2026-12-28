@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, the speaking and the listening of its General SELT (A2 to C1), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
+six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, the speaking, the listening and the reading of its General SELT (A2 to C1), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -156,15 +156,17 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 - The examiner only says the subject of the short talk. The exercise writes it down during the notes, because the learner cannot ask the app about it. The mock exam does not.
 - Not found on ielts.org, so not claimed: the marking criteria and how they make a pass, the rules for taking the exam again, and what happens when the partner does not come. The old page with questions and answers now leads to the general one.
 
-## The exam: LanguageCert General SELT, the speaking and the listening
+## The exam: LanguageCert General SELT, the speaking, the listening and the reading
 
 Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for A2 to C1, in four skills and 142 minutes. **The app has the 12 minutes of speaking and the 35 minutes of listening**, and says first that reading and writing are missing: in the list of exams, on the page about the exam, in Settings and in the name of the mock exam (`partly` in the content, `notes` in `exams.ts`).
+- One test for A2 to C1, in four skills and 142 minutes. **The app has the 12 minutes of speaking, the 35 minutes of listening and the 50 minutes of reading**, and says first that writing is missing: in the list of exams, on the page about the exam, in Settings and in the name of the mock exam (`partly` in the content, `notes` in `exams.ts`).
 - **The listening:** four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
   `src/app/lib/listen.ts` holds the timeline as plain functions. In the mock exam the recording is the clock: no pause, no third time, and all parts stay open until the end. It starts only when every sound is there. One practice is saved for each part that was heard to its end, with numbers only, never what was chosen or typed.
   Which sets were begun is noted in `sessionStorage` until the tab is closed, so that a reload brings another set. There is no microphone in any of it.
+- **The reading:** four parts and 30 questions, 50 minutes: 1 choose a word (questions 1 to 11), 2 put sentences back into a text (12 to 17), 3 which of four texts (18 to 24), 4 one long text (25 to 30). Each part alone, and a mock exam of its own (`/practise/paper/reading`) with one clock for all of it, which hands the work in at the end. The desk is that of ISE II (`Paper.tsx`, `Sheets.tsx`).
+  The minutes for each part (10, 12, 12 and 16) are our advice; the exam fixes only the 50. Each right answer is one point in the app. How the exam makes a score of them was not found, so the app gives none. There are four papers of each part, and every question has a reason for its answer.
 - Four parts, equally important: 1 name, spelling, country, then up to five questions on different subjects; 2 two role plays, the examiner starts one and the learner the other, and a third if there is time; 3 twenty seconds to look at a text, read it aloud, then questions, in the practice tests first what it is about; 4 a subject that is said twice, thirty seconds for notes, one to two minutes to talk, then questions.
 - The examiner is not in the room. The exam is recorded, and a second examiner listens to the recording. Five criteria from 0 to 8, the first counts twice. The scores go from 0 to 100: 40 is B1, 60 is B2, 75 is C1. Results in three working days.
 - **Settlement:** on both lists of approved tests, with 60 in each of the four skills for B2. The rules ask for B2 in speaking and listening from people who apply on 26 March 2027 or later ([Appendix KoLL](https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll),
@@ -198,7 +200,7 @@ Version 5 stayed as it was. It already keeps, merges and rewrites exams and part
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
 - **Parts that follow a script** (LanguageCert, and the listening of ISE II): one exercise for each part, with the official times. See below.
-- **Reading and writing** (ISE II): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
+- **Reading and writing** (ISE II, and the reading of LanguageCert General): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
