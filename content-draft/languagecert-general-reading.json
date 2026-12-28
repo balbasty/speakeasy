@@ -8,7 +8,7 @@
         "texts": [
           {
             "title": "The basket at the castle",
-            "text": "Every evening, when the last visitors have gone, Priya Nair walks round Thornbeck Castle with a laundry basket. By the time she gets back to her office, it is usually half full. Umbrellas and gloves [7] up most of the space on her shelves, but she has also found a violin, a wedding cake and one very calm tortoise.\n\nEach object is kept for three months. After that it goes to a charity, [8] somebody has claimed it. You might think people would hurry to get their things back. In [9], four out of five never ask.\n\nOne man, however, rang four times about a single sock. His grandmother had knitted it, and he was [10] to get it back. Priya posted it to him the same day. The following winter, a small parcel arrived. He had learned to knit, and had [11] her a pair in the same colours."
+            "text": "Every evening, when the last visitors have gone, Priya Nair walks round Thornbeck Castle with a laundry basket. By the time she gets back to her office, it is usually half full. Umbrellas and gloves [7] up most of the space on her shelves, but she has also found a violin, a wedding cake and one very calm tortoise.\n\nMost things are kept for three months. After that they go to a charity, [8] somebody has claimed them. You might think people would hurry to get their things back. In [9], four out of five never ask.\n\nOne man, however, rang four times about a single sock. His grandmother had knitted it, and he was [10] to get it back. Priya posted it to him the same day. The following winter, a small parcel arrived. He had learned to knit, and had [11] her a pair in the same colours."
           }
         ],
         "questions": [
@@ -159,12 +159,12 @@
                   "if"
                 ],
                 "answer": "a",
-                "why": "'Unless' means 'if not': if nobody has claimed it, the charity gets it.",
+                "why": "'Unless' means 'if not': if nobody has claimed them, the charity gets them.",
                 "not": {
-                  "b": "If somebody has claimed it, that is a reason to keep it for them, and not to give it away.",
+                  "b": "If somebody has claimed something, that is a reason to keep it, and not to give it away.",
                   "c": "This turns it round: what somebody has claimed goes back to that person."
                 },
-                "proof": "After that it goes to a charity, [8] somebody has claimed it."
+                "proof": "After that they go to a charity, [8] somebody has claimed them."
               },
               {
                 "id": "words-castle-q9",
@@ -2129,7 +2129,7 @@
                 "ask": "What do we understand about Rosa's last move?",
                 "options": [
                   "Peter believes that it is against the rules.",
-                  "Peter does not know how to answer it.",
+                  "Peter has not found an answer to it yet.",
                   "The computer has helped Peter to understand it."
                 ],
                 "answer": "b",
