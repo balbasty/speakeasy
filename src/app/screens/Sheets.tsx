@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { GAP_MAX, TEXT_MAX, fits, marksOf, toggled, wordCount, type Answers } from '../lib/paper.ts';
 import { inLetters } from '../lib/phases.ts';
-import type { Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
+import type { Choosing, Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
 import { Icon, upper } from '../ui/bits.tsx';
 
 /** What lies on the desk in the reading and writing parts, and how it looks afterwards. All of it is shown as text, also what the learner typed. */
@@ -31,7 +31,13 @@ const HEAD: Record<Questions['type'], (q: Questions) => ComponentChildren> = {
   which: () => 'Which text is each statement about? You can choose a text more than once.',
   truths: q => `Choose the ${inLetters(q.type === 'truths' ? q.numbers.length : 0)} statements that are true. The order does not matter.`,
   gaps: q => `Complete the ${q.type === 'gaps' && q.groups.length > 1 ? 'notes' : 'sentences'}. Use one, two or three words from the ${q.type === 'gaps' && q.groups.length > 1 ? 'texts' : 'text'}, or a number.`,
+  choose: () => 'Choose the best answer for each question.',
 };
+/** “a” for the first choice */
+const letterOf = (i: number) => 'abcdef'[i]!;
+export const chosen = (i: Choosing, letter: string): string => i.options['abcdef'.indexOf(letter || ' ')] ?? '';
+/** One question with a few choices. `ask`: what stands above them, where the question has no words of its own. */
+export const Choices = ({ of: i, ask, now, onAnswer }: { of: Choosing; ask?: string; now: string; onAnswer: (id: string, value: string) => void }) => <fieldset class="choice one-of"><legend>{i.n}. {i.ask ?? ask}</legend>{i.options.map((o, k) => <label key={k}><input type="radio" name={i.id} checked={now === letterOf(k)} onChange={() => onAnswer(i.id, letterOf(k))} /> <span><b>{letterOf(k)}</b> {o}</span></label>)}</fieldset>;
 /** One kind of question, to be answered. */
 function Asked({ q, answers, onAnswer }: { q: Questions; answers: Answers; onAnswer: (id: string, value: string) => void }) {
   if (q.type === 'titles') return <><ul class="options">{q.options.map(o => <li key={o.letter}><b>{o.letter}</b> {o.text}</li>)}</ul>
@@ -42,19 +48,24 @@ function Asked({ q, answers, onAnswer }: { q: Questions; answers: Answers; onAns
     return <><ul class="checks">{q.options.map(o => <li key={o.letter}><label><input type="checkbox" checked={now.includes(o.letter)} disabled={now.length >= most && !now.includes(o.letter)} onChange={() => onAnswer(q.id, toggled(now, o.letter, most))} /> <span><b>{o.letter}</b> {o.text}</span></label></li>)}</ul>
       <p class="soft" role="status">{now.length} of {most} chosen.{now.length >= most && ' To change your mind, take one out first.'}</p></>;
   }
+  if (q.type === 'choose') return <>{q.items.map(i => <Choices key={i.id} of={i} ask="Which is right?" now={answers[i.id] ?? ''} onAnswer={onAnswer} />)}</>;
   return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {before}<input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after}</p>; })}</div>)}</>;
 }
 export const Sheet = ({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: (id: string, value: string) => void }) => <>{paper.questions.map(q => { const [a, b] = numbers(q); return <section key={q.type} class="card"><h2>Questions {a} to {b}</h2><p>{HEAD[q.type](q)}</p><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>; })}</>;
 
-/** A question that has been marked: right or wrong, what was right, and where the text says it. */
-const Result = ({ n, ask, mine, right, answer, why, proof, from }: { n: string; ask: ComponentChildren; mine: string; right: boolean; answer: string; why: string; proof: string; from?: string }) => <li class={right ? 'right' : 'wrong'}>
-  <p><b>{n}</b> {ask}</p><p class="msg"><Icon name={right ? 'tick' : 'close'} size={20} /> <span><b>{right ? 'Right' : mine ? 'Not right' : 'No answer'}.</b> {mine && <>You: {mine}. </>}{!right && <>Answer: <b>{answer}</b>.</>}</span></p>
-  <details><summary>Why</summary><p>{why}</p><p>{from && `Text ${from}: `}“<span class="lines">{proof}</span>”</p></details></li>;
+/** A question that has been marked: right or wrong, what was right, and where the text says it. `verdict`: in place of “Not right”. `more`: what else there is to say about the answers. */
+export const Result = ({ n, ask, mine, right, answer, why, proof, from, verdict = 'Not right', more }: { n: string; ask: ComponentChildren; mine: string; right: boolean; answer: string; why: string; proof?: string | undefined; from?: string; verdict?: string; more?: ComponentChildren }) => <li class={right ? 'right' : 'wrong'}>
+  <p><b>{n}</b> {ask}</p><p class="msg"><Icon name={right ? 'tick' : 'close'} size={20} /> <span><b>{right ? 'Right' : mine ? verdict : 'No answer'}.</b> {mine && <>You: {mine}. </>}{!right && <>Answer: <b>{answer}</b>.</>}</span></p>
+  <details><summary>Why</summary><p>{why}</p>{proof && <p>{from && `Text ${from}: `}“<span class="lines">{proof}</span>”</p>}{more}</details></li>;
+/** A question with a few choices, afterwards: also why each wrong one is wrong. */
+export const Chosen = ({ of: i, ask = i.ask ?? '', now }: { of: Choosing; ask?: string; now: string }) => <Result n={`${i.n}.`} ask={ask} mine={now && `${now}, “${chosen(i, now)}”`} right={now === i.answer} answer={`${i.answer}, “${chosen(i, i.answer)}”`} why={i.why} proof={i.proof}
+  more={<ul class="bullets">{i.options.map((o, k) => letterOf(k) !== i.answer && <li key={k}><b>{letterOf(k)}</b> “{o}”: {i.not[letterOf(k)]}</li>)}</ul>} />;
 function Marked({ q, answers }: { q: Questions; answers: Answers }) {
   if (q.type === 'titles') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return o ? `${o.letter}, ${o.text}` : ''; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={`Paragraph ${i.paragraph}`} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={i.proof} />)}</ol><p class="soft">Nobody needs title {name(q.unused.letter)}. {q.unused.why}</p></>; }
   if (q.type === 'which') return <ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={i.text} mine={answers[i.id] ? `text ${answers[i.id]}` : ''} right={answers[i.id] === i.answer} answer={`text ${i.answer}`} why={i.why} proof={i.proof} from={i.answer} />)}</ol>;
   if (q.type === 'truths') { const now = answers[q.id] ?? ''; return <ol class="results">{q.options.map(o => { const chosen = now.includes(o.letter); return <li key={o.letter} class={chosen === o.correct ? 'right' : 'wrong'}><p><b>{o.letter}</b> {o.text}</p>
     <p class="msg"><Icon name={chosen === o.correct ? 'tick' : 'close'} size={20} /> <span><b>{o.correct ? 'True' : 'Not true'}.</b> {chosen ? 'You chose it.' : 'You did not choose it.'}</span></p><details><summary>Why</summary><p>{o.why}</p><p>{o.from && `Text ${o.from}: `}“<span class="lines">{o.proof}</span>”</p></details></li>; })}</ol>; }
+  if (q.type === 'choose') return <ol class="results">{q.items.map(i => <Chosen key={i.id} of={i} now={answers[i.id] ?? ''} />)}</ol>;
   return <ol class="results">{itemsOf(q).map(i => { if (!('sentence' in i)) return null; const mine = (answers[i.id] ?? '').trim(); return <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace(/___\.?/, '…')} mine={mine && `“${mine}”`} right={fits(mine, i.accept)} answer={i.answer} why={i.why} proof={i.proof} from={i.from} />; })}</ol>;
 }
 export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answers }) => <>{paper.questions.map(q => { const [a, b] = numbers(q), { right, of } = marksOf(q, answers); return <section key={q.type} class="card"><h2>Questions {a} to {b}</h2><p><b>{right} of {of} right</b></p><p>{HEAD[q.type](q)}</p><Marked q={q} answers={answers} /></section>; })}

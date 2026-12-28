@@ -170,6 +170,14 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   discuss: <><circle class="a-hot" cx="26" cy="62" r="11" /><path class="a-hot" d="M8 98a18 20 0 0 1 36 0Z" /><circle class="a-cool" cx="94" cy="62" r="11" /><path class="a-cool" d="M76 98a18 20 0 0 1 36 0Z" /><path class="a-cream" d="M12 12H54V36H34L26 46V36H12Z" /><path class="a-light" d="M66 20H108V44H94V54L86 44H66Z" /></>,
   // A page, and the voice that reads it
   aloud: <><path class="a-cream" d="M12 14H70V94H12Z" />{[[28, 42], [40, 34], [52, 42], [64, 38], [76, 24]].map(([y, w]) => <path key={y} class="a-deep" d={`M20 ${y}h${w}v5h-${w}Z`} />)}<path class="a-hot" d="M58 44H82L98 30V80L82 66H58Z" />{[[102, 16], [109, 30]].map(([x, h]) => <path key={x} class="a-cool" d={`M${x} ${55 - h! / 2}h4v${h}h-4Z`} />)}</>,
+  // A talk without its end
+  finish: <><path class="a-cream" d="M14 12H78Q84 12 84 18V36Q84 42 78 42H34L22 54V42H14Q8 42 8 36V18Q8 12 14 12Z" /><path class="a-deep" d="M18 22h52v5h-52ZM18 31h34v5h-34Z" /><path class="a-hot" d="M42 58H106Q112 58 112 64V84Q112 90 106 90H98V102L86 90H42Q36 90 36 84V64Q36 58 42 58Z" /><path class="a-cream" d="M52 70h9v9h-9ZM69 70h9v9h-9ZM86 70h9v9h-9Z" /></>,
+  // Two bubbles, and what was asked about them
+  dialogues: <><path class="a-hot" d="M12 10H56V34H32L22 44V34H12Z" /><path class="a-cool" d="M64 20H108V44H98V54L88 44H64Z" />{[62, 82].map((y, i) => <g key={y}><path class="a-cream" d={`M20 ${y}H100V${y + 14}H20Z`} /><circle class={i ? 'a-deep' : 'a-hot'} cx="29" cy={y + 7} r="4" /><path class="a-deep" d={`M39 ${y + 5}h${i ? 40 : 52}v4h-${i ? 40 : 52}Z`} /></g>)}</>,
+  // A notepad with gaps
+  notes: <><path class="a-cream" d="M24 14H96V100H24Z" /><path class="a-deep" d="M24 14H96V28H24Z" />{[36, 52, 68, 84].map(x => <path key={x} class="a-light" d={`M${x - 2} 6h4v16h-4Z`} />)}{[40, 54, 68, 82].map((y, i) => <g key={y}><path class="a-deep" d={`M32 ${y}h${[20, 14, 24, 16][i]}v4h-${[20, 14, 24, 16][i]}Z`} /><path class={i % 2 ? 'a-cool' : 'a-hot'} d={`M62 ${y - 3}h26v9h-26Z`} /></g>)}</>,
+  // Two at a table with a microphone
+  debate: <><circle class="a-hot" cx="26" cy="40" r="12" /><path class="a-hot" d="M6 80a20 22 0 0 1 40 0Z" /><circle class="a-cool" cx="94" cy="40" r="12" /><path class="a-cool" d="M74 80a20 22 0 0 1 40 0Z" /><path class="a-deep" d="M54 34q0 -7 6 -7t6 7v14q0 7 -6 7t-6 -7ZM58 58h4v22h-4Z" /><path class="a-top" d="M4 80H116V89H4Z" /><path class="a-cream" d="M22 12h16v5h-16ZM84 12h16v5h-16Z" /></>,
   // One long page
   reading: <><path class="a-cream" d="M28 8H92V100H28Z" /><path class="a-hot" d="M36 17H70V24H36Z" />{[32, 40, 48, 60, 68, 76, 88].map((y, i) => <path key={y} class="a-deep" d={`M36 ${y}h${i === 2 || i === 5 ? 30 : 48}v4h-${i === 2 || i === 5 ? 30 : 48}Z`} />)}</>,
   // Four short texts, one of them with bars

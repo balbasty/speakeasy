@@ -1,5 +1,6 @@
 import type { Exam, Line, Model, ReadingPaper, WritingTask } from '../../src/app/lib/types.ts';
 import { SYLLABUS } from '../../src/app/lib/types.ts';
+import { withListening } from './heard.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -129,5 +130,7 @@ export const general = (): Exam => {
     talk: { most: 120, notes: talk!.notes, begin: talk!.begin, thanks: talk!.thanks, phrases: talk!.phrases, checklist: talk!.checklist, topics: times(4, i => ({ id: `about-${i}`, title: `Fake surprise ${i}`, prompt: line(`about-${i}-prompt`), asks: times(3, j => line(`about-${i}-${j}`)), model: model(`surprise ${i}`) })) },
   };
 };
+/** The same with a listening that is marked. */
+export const hearing = (): Exam => withListening(general());
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': general };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': hearing };

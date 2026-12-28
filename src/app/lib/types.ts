@@ -7,10 +7,16 @@ export type Level = (typeof LEVELS)[number];
 /** The kinds of parts that are done with a pen in the real exam: reading and writing. They have their own screens (screens/Paper.tsx), and no examiner. */
 export const PAPERS = ['reading', 'texts', 'sources', 'writing'] as const;
 export type PaperPhase = (typeof PAPERS)[number];
-/** The kinds of parts that the app can play. Which of them an exam has, and in what order, comes from `mock.parts` and `paper.parts` in its content: see `partsOf`. */
-export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...PAPERS] as const;
+/** The parts of a listening with marked answers: everything is heard twice, by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. */
+export const HEARD = ['finish', 'dialogues', 'notes', 'debate'] as const;
+export type HeardPhase = (typeof HEARD)[number];
+/** The kinds of parts that the app can play. Which of them an exam has, and in what order, comes from `mock.parts`, `heard.parts` and `paper.parts` in its content: see `partsOf`. */
+export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
+export const isHeard = (p: Phase): p is HeardPhase => (HEARD as readonly string[]).includes(p);
+/** A part where the learner speaks. Only its time is speaking time. */
+export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
 /** What the official guide of each exam lists. The content is checked against it: its areas, and the functions of its tasks and questions. */
 export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly string[]; functions: readonly string[] }>> = {
   'gese-7': { level: 'B2', areas: ['education', 'customs', 'places', 'produce', 'memories', 'pollution'], functions: ['advice', 'suggest', 'past', 'possible', 'elicit', 'agree'] },
@@ -22,7 +28,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
 };
 
 /** `by`: whose voice it is, where that is not the examiner: the other candidate, in an exam for two, or somebody in a recording. */
-export interface Line { id: string; text: string; by?: 'partner' | 'recording' }
+export interface Line { id: string; text: string; by?: 'partner' | 'recording'; turns?: Turn[] } // `turns`: only in what `linesOf` says about a recording with several voices. The content never has it here
 /** Who a turn belongs to. `partner`: the other candidate. */
 export type Who = 'you' | 'examiner' | 'partner';
 export const WHO: Record<Who | 'recording', string> = { you: 'You', examiner: 'Examiner', partner: 'Partner', recording: 'Recording' };
@@ -61,6 +67,12 @@ export interface ReadOut { id: string; title: string; text: Line; main: string; 
 export interface Heard { id: string; title: string; subject: string; speaker: string; text: Line; gist: string; again: Line; points: { heading: string; items: { point: string; proof: string }[] }[]; model: string }
 /** A text to read. Its paragraphs are split by an empty line. `letter`: where there are several. `facts` in place of `text`: an infographic, as tables. */
 export interface Passage { letter?: string; kind: string; title: string; text?: string; facts?: { source: string; sections: { heading: string; rows: { label: string; value: string }[] }[] } }
+/** What one person says in a recording. `by`: which of the speakers, counted from 0. */
+export interface Turn { by: number; text: string }
+/** Somebody in a recording. Which voice that is stands in scripts/audio-<exam>.json. `as`: such as “a customer”, for the transcript, where “Man” and “Woman” are not enough. */
+export interface Speaker { sex: 'f' | 'm'; as?: string }
+/** One sound file with one or more voices. Its id is the name of the file. */
+export interface Recording { id: string; speakers: Speaker[]; turns: Turn[] }
 /** Why an answer is right: a reason, and the sentence of the text that shows it. `from`: the letter of that text. */
 interface Because { why: string; proof: string; from?: string }
 /** The kinds of questions, each with only one right answer. `n` is the number on the paper. */
@@ -68,7 +80,17 @@ export type Questions =
   | { type: 'titles'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; paragraph: number; answer: string } & Because)[]; unused: { letter: string; why: string } } // a title for each paragraph, and one too many
   | { type: 'which'; items: ({ id: string; n: number; text: string; answer: string } & Because)[] } // which of the texts
   | { type: 'truths'; id: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order
-  | { type: 'gaps'; groups: { heading?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[] } & Because)[] }[] }; // `___` is the gap: up to three words of the text
+  | { type: 'gaps'; groups: { heading?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only
+  | { type: 'choose'; items: Choosing[] }; // one of a few choices
+/** `ask` is missing where the choices are what somebody says next. `answer`: “a” is the first of the `options`. `not`: why each of the others is wrong, by its letter. `proof`: words of the recording. It can be missing only where the choices are what somebody says next. `focus`: what the question asks for, such as “reason”, for the checks only. */
+export interface Choosing { id: string; n: number; ask?: string; options: string[]; answer: string; why: string; not: Record<string, string>; proof?: string; focus?: string }
+/** Something to hear twice, with its questions. `context`: what the narrator says before it. `level`: how hard it is, for the checks only. */
+export interface Listen { id: string; title: string; subject: string; level?: 'B1' | 'B2' | 'C1'; context?: Line; recording: Recording; questions: Extract<Questions, { type: 'choose' | 'gaps' }> }
+/** The listening sitting. `sets`: the ids that make one exam. `lines`: what the narrator says: for each part a title, its instructions and its last words, and “Conversation One” and so on. `beep`: a tone. */
+export interface HeardPlan {
+  minutes: number; parts: { phase: HeardPhase; minutes: number; name?: string }[]; sets: { id: string; finish: string[]; dialogues: string[]; notes: string; debate: string }[];
+  lines: { titles: Line[]; rules: Line[][]; numbers: Line[]; ends: Line[]; beep: Line };
+}
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
 /** Something to write. `set`: the reading paper whose texts it uses, and `points`: the ideas in them. The app counts the words and does not mark them. */
 export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most: number]; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[] }
@@ -91,7 +113,7 @@ export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: L
 /** An exam of which the app has only some skills. `here`: what `mock` holds. `missing`: the rest. `minutes`: all of the real exam. */
 export interface Partly { here: string; missing: string[]; minutes: number }
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; partly?: Partly; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; // `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one
+  id: ExamId; name: string; level: Level; source: string; partly?: Partly; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; heard?: HeardPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; // `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -121,6 +143,7 @@ export interface Exam {
   discuss?: Help & { other: Line[]; talks: Discussion[] };
   /** The learner hears a recording twice. `first`: before the first time. `ask`: after it, for a sentence or two on what it was about. `tell`: after the second time, for up to a minute, from notes. */
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
+  finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper; writing without texts
 }
@@ -128,12 +151,12 @@ export interface Exam {
 export const isLed = (e: Exam): boolean => !!e.topic?.openers;
 /** How many points a topic must have for this exam. 0: as many as the learner likes. */
 export const pointsOf = (e: Exam | null): number => e?.topic?.openers?.length ?? 0;
-/** The parts of an exam, in its own order: those with the examiner, then those on paper. */
-export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.paper?.parts ?? [])];
+/** The parts of an exam, in its own order: those with the examiner, then those with recordings, then those on paper. */
+export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
 export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
 export const minutesOf = (e: Exam, phase: Phase): number => partsOf(e).find(p => p.phase === phase)?.minutes ?? 0;
 /** All of it together. */
-export const totalOf = (e: Exam): number => e.mock.minutes + (e.paper?.minutes ?? 0);
+export const totalOf = (e: Exam): number => e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0);
 /** What the exam calls a part: its place in the list, unless the content says otherwise. */
 export const numberOf = (e: Exam, at: number): string => e.mock.parts[at]?.number ?? String(at + 1);
 /** Minutes as people write them, such as “2½”. */
@@ -141,10 +164,16 @@ export const asMinutes = (n: number): string => `${Math.floor(n) || ''}${n % 1 ?
 /** The checklist and the phrases of a part. */
 export function helpOf(e: Exam, phase: Phase): { checklist: string[]; phrases: Phrase[] } {
   if (phase === 'sources' || phase === 'writing') return { checklist: [...new Set((e[phase]?.tasks ?? []).flatMap(t => t.checklist))], phrases: [] }; // each task has its own list
-  return phase === 'reading' || phase === 'texts' ? { checklist: [], phrases: [] } : e[phase] ?? { checklist: [], phrases: [] };
+  return phase === 'reading' || phase === 'texts' || isHeard(phase) ? { checklist: [], phrases: [] } : e[phase] ?? { checklist: [], phrases: [] };
 }
 const linesOfRecorded = (r: Recorded): Line[] => [r.text, ...(r.partner ? [r.partner] : []), ...r.questions.flatMap(q => [q.ask, ...(q.partner ? [q.partner] : [])])];
 const linesOfChat = (c: Chat): Line[] => [c.prompt, ...c.replies.map(r => r.line), ...c.other];
+/** Everything to hear in the listening with marked answers, part by part. */
+export const listensOf = (e: Exam, phases: readonly HeardPhase[] = HEARD): Listen[] => phases.flatMap(p => e[p]?.items ?? []);
+/** A recording as one line, so that it is loaded, stored and checked like every other sound. */
+export const lineOf = (r: Recording): Line => ({ id: r.id, text: r.turns.map(t => t.text).join(' '), turns: r.turns });
+/** The sounds of that listening: the narrator, the tone and the recordings. */
+export const heardLinesOf = (e: Exam): Line[] => (e.heard ? [...e.heard.lines.titles, ...e.heard.lines.rules.flat(), ...e.heard.lines.numbers, ...e.heard.lines.ends, e.heard.lines.beep, ...listensOf(e).flatMap(x => [...(x.context ? [x.context] : []), lineOf(x.recording)])] : []);
 /** Everything the examiner can say, and the partner, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Exam): Line[] => [
   ...e.greeting, ...e.closing, ...(e.partner?.goOn ?? []), ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),
@@ -160,4 +189,5 @@ export const linesOf = (e: Exam): Line[] => [
   ...(e.ask ? [e.ask.listen, e.ask.thanks, ...e.ask.talks.flatMap(t => [t.prompt, t.text, ...t.replies.map(r => r.line)]), ...e.ask.other] : []),
   ...(e.recordings ? [e.recordings.first, e.recordings.second, e.recordings.secondPartner, e.recordings.again, e.recordings.forPartner, e.recordings.forYou, e.recordings.now, ...e.recordings.pairs.flatMap(p => [p.intro, ...p.recordings.flatMap(linesOfRecorded)])] : []),
   ...(e.discuss ? [...e.discuss.other, ...e.discuss.talks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.prompts])] : []),
+  ...heardLinesOf(e),
 ];

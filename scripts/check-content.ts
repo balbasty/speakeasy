@@ -1,7 +1,8 @@
-import { helpOf, linesOf, type Exam, type ExamId, type Line } from '../src/app/lib/types.ts';
+import { heardLinesOf, helpOf, linesOf, type Exam, type ExamId, type Line } from '../src/app/lib/types.ts';
 import { inMinutes } from '../src/app/lib/phases.ts';
 import { talkOf } from '../src/app/lib/script.ts';
 import { RULES } from './check-exam.ts';
+import { checkHeard } from './check-heard.ts';
 import { checkPaper } from './check-paper.ts';
 
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
@@ -20,6 +21,8 @@ export const PLANS: Record<ExamId, Plan> = {
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
 const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?|earn\w*)\b/i;
 
+/** What the examiner says, and the partner. A recording with marked answers has rules of its own: see check-heard.ts. */
+const spokenLines = (exam: Exam): Line[] => { const own = new Set(heardLinesOf(exam).map(l => l.id)); return linesOf(exam).filter(l => !own.has(l.id)); };
 const sentences = (text: string) => text.split(/(?<=[.!?])["”]?\s+/), count = (text: string) => text.split(/\s+/).length;
 /** Its words in small letters. “I've” stays one word, and so does “neighbour's”. */
 export const wordsOf = (text: string): string[] => text.toLowerCase().match(/\p{L}+(?:'\p{L}+)*/gu) ?? [];
@@ -35,7 +38,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const amount = (p: string, n: number, least: number, most = least) => { if (n < least || n > most) bad(p, `has ${n}, but needs ${least === most ? least : `${least} to ${most}`}`); };
   const short = (p: string, text: string, most: number) => { for (const s of sentences(text)) if (count(s) > most) bad(p, `a sentence of ${count(s)} words, but ${most} is the most: “${s}”`); };
   const asks = (p: string, text: string) => { if (!text.endsWith('?')) bad(p, 'is not a question'); };
-  const { topic, conversation } = exam, functions = RULES[exam.id]!.functions, tasks = exam.interactive?.tasks ?? [], lines = linesOf(exam);
+  const { topic, conversation } = exam, functions = RULES[exam.id]!.functions, tasks = exam.interactive?.tasks ?? [], lines = spokenLines(exam);
 
   const most = (id: string) => (exam.aloud?.passages.some(t => t.text.id === id) ? 10 : exam.listening?.texts.some(t => t.text.id === id) || exam.ask?.talks.some(t => t.text.id === id) || exam.recordings?.pairs.some(p => p.recordings.some(r => r.text.id === id)) ? 25 : exam.report?.recordings.some(r => r.text.id === id) ? 45 : exam.roleplay?.plays.some(p => p.scene.id === id) ? 7 : plan.scripted ? 5 : 4); // sentences
 
@@ -81,6 +84,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
       amount(`${q.id} model, in words`, count(q.model.text), ...plan.model); amount(`${q.id} notes`, q.model.notes.length, 2, 4); short(`${q.id} model`, q.model.text, plan.answer);
     }
   }
+  checkHeard(exam, bad, amount);
   if (plan.paper) checkPaper(exam, bad, amount);
   if (plan.scripted) checkScripted(exam, plan, plan.scripted, bad, amount, short);
   for (const f of functions) if (!used.has(f)) bad('functions', `nothing practises “${f}”`);
@@ -102,7 +106,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
 /** The parts that follow a script. */
 function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void) {
   const words = (p: string, text: string, [least, most]: [number, number]) => { amount(`${p}, in words`, count(text), least, most); short(p, text, plan.answer); };
-  amount('lines', linesOf(exam).length, 1, s.lines);
+  amount('lines', spokenLines(exam).length, 1, s.lines);
   for (const { phase: p } of exam.mock.parts) { const { phrases, checklist } = helpOf(exam, p); amount(`${p}.phrases`, phrases.length, 5, 14); amount(`${p}.checklist`, checklist.length, 5, 8); }
   amount('personal.areas', exam.personal?.areas.length ?? 0, s.subjects);
   for (const a of exam.personal?.areas ?? []) { amount(a.id, a.questions.length, s.questions); for (const q of a.questions) { if (!q.ask.text.includes('?')) bad(q.ask.id, 'is not a question'); words(`${q.id} model`, q.model, plan.model); } }

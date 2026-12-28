@@ -1,5 +1,5 @@
 import { talkOf } from './script.ts';
-import { isLed, asMinutes, isPaper, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
+import { isLed, asMinutes, isSpoken, minutesOf, partsOf, pointsOf, type Exam, type Phase } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -14,6 +14,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   report: { name: 'Listening report' },
   ask: { name: 'Listen to your partner and ask' }, recordings: { name: 'Two recordings' }, discuss: { name: 'Discuss together' },
   aloud: { name: 'Read aloud and answer' },
+  finish: { name: 'Choose the next line' }, dialogues: { name: 'Conversations with questions' }, notes: { name: 'Complete the notes' }, debate: { name: 'Listen to a discussion' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
   sources: { name: 'Writing from texts' },
@@ -22,14 +23,16 @@ export const PHASE: Record<Phase, { name: string }> = {
 /** What the exam itself calls the part, where its content says so. */
 export const nameOf = (e: Exam | null, phase: Phase): string => (e && partsOf(e).find(p => p.phase === phase)?.name) || PHASE[phase].name;
 const MOCK = 'Full mock exam';
+/** What the mock exam with the examiner is, where the app has only some skills. The listening with marked answers is a sitting of its own. */
+export const hereOf = (e: Exam): string => (e.heard ? 'speaking' : e.partly?.here ?? '');
 /** What the mock exam holds, such as “All of the speaking”. */
-export const wholeOf = (e: Exam): string => (e.partly ? `All of the ${e.partly.here}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
-/** An exam with reading and writing has two mock exams: they are two sittings in the real one too. */
-export const mockName = (exam: Exam, paper = false) => (exam.partly ? `Mock exam: ${exam.partly.here}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
-/** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time. */
-export const timeOf = (e: Exam, phase: Phase): string => `${isPaper(phase) ? 'about' : 'up to'} ${asMinutes(minutesOf(e, phase))}`;
+export const wholeOf = (e: Exam): string => (e.partly ? `All of the ${hereOf(e)}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
+/** An exam with reading and writing, or with marked listening, has two mock exams: they are two sittings in the real one too. */
+export const mockName = (exam: Exam, paper: boolean | 'heard' = false) => (exam.partly ? `Mock exam: ${paper === 'heard' ? 'listening' : hereOf(exam)}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
+/** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time, and recordings take the time that they take. */
+export const timeOf = (e: Exam, phase: Phase): string => `${isSpoken(phase) ? 'up to' : 'about'} ${asMinutes(minutesOf(e, phase))}`;
 /** How long an exam takes, in a sentence. */
-export const lengthOf = (e: Exam): string => (e.partly ? `The ${e.partly.here} takes ${e.mock.minutes} minutes. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
+export const lengthOf = (e: Exam): string => (e.partly ? `The ${hereOf(e)} takes ${e.mock.minutes} minutes${e.heard ? `, and the listening about ${e.heard.minutes}` : ''}. The whole exam, with ${inList(e.partly.missing)}, takes ${e.partly.minutes} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
 /** How long the mock exam takes. Where nothing that has begun is dropped, long answers make it a little longer. */
 export const mockTime = (e: Exam): string => (e.partly ? `${e.mock.minutes} to ${e.mock.minutes + 3}` : `about ${e.mock.minutes}`);
 /** “a, b and c” */
@@ -53,6 +56,10 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   talk: e => `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
   aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you say what it is about, and answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} more questions.`,
   report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
+  finish: () => 'You hear short conversations without their end, and choose what comes next.',
+  dialogues: () => 'You hear conversations between two people, and answer two questions about each.',
+  notes: () => 'You hear one person talking, and complete seven notes with one to three words.',
+  debate: () => 'You hear two people discussing something, and answer six questions.',
   reading: () => 'You read one long text and answer fifteen questions about it.',
   texts: () => 'You read four short texts about the same subject and answer fifteen questions.',
   sources: () => 'You write a text of your own with the ideas of the four short texts.',

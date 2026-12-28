@@ -1,3 +1,3 @@
-import { general } from './content.ts';
+import { hearing } from './content.ts';
 
-export default general();
+export default hearing();

@@ -1,7 +1,7 @@
 import { plainly } from '../general/answers.ts';
 import type { Practice } from './state.ts';
 import { leastUsed, type Chance } from './talk.ts';
-import { minutesOf, type Exam, type PaperPhase, type Passage, type Phase, type Questions, type ReadingPaper, type WritingTask } from './types.ts';
+import { minutesOf, type Exam, type HeardPhase, type Listen, type PaperPhase, type Passage, type Phase, type Questions, type ReadingPaper, type WritingTask } from './types.ts';
 
 /** What the learner has answered, by the id of the question. A set of true statements is the letters together: “ACDFG”. Kept in memory only. */
 export type Answers = Readonly<Record<string, string>>;
@@ -23,7 +23,7 @@ export function toggled(now: string, letter: string, most: number): string {
 /** Points for one kind of question: how many are right, and how many there are. Each true statement counts one, wherever it stands. */
 export function marksOf(q: Questions, answers: Answers): { right: number; of: number } {
   switch (q.type) {
-    case 'titles': case 'which': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
+    case 'titles': case 'which': case 'choose': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
     case 'truths': { const chosen = answers[q.id] ?? ''; return { right: q.options.filter(o => o.correct && chosen.includes(o.letter)).length, of: q.numbers.length }; }
     case 'gaps': { const items = q.groups.flatMap(g => g.items); return { right: items.filter(i => fits(answers[i.id] ?? '', i.accept)).length, of: items.length }; }
   }
@@ -65,4 +65,36 @@ export function practiceOn(s: Sheet, w: Work, now = Date.now()): Practice | null
   const secs = Math.min(4 * 3600, Math.max(1, Math.round((w.used[s.phase] ?? 0) / 1000)));
   return { id: crypto.randomUUID(), at: now, phase: s.phase, about: [(s.paper ?? s.task)!.id], secs, turns: 0, ticked: [], missed: [], markedAt: 0,
     ...(s.paper ? { score: scoreOf(s.paper, w.answers) } : w.hand[s.task!.id] ? {} : { words: wordCount(w.written[s.task!.id] ?? '') }) };
+}
+
+/* ---------- The listening with marked answers. Its typed answers are read a little more kindly than those of a reading paper, where the word stands in the text. ---------- */
+/** Without a first “a”, “an” or “the”, which never decides. Everything else does. */
+const bare = (x: string) => plainly(x).replace(/^(?:an?|the) (?=\S)/, '');
+/** Whether one word becomes the other when one letter is changed, added or taken away, or two neighbours change places. */
+export function oneOff(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0; while (i < a.length && a[i] === b[i]) i++; while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  const x = a.slice(i, a.length - j), y = b.slice(i, b.length - j); return x.length <= 1 && y.length <= 1 || x.length === 2 && x[0] === y[1] && x[1] === y[0];
+}
+/** A long word, and no number: “15” for “16” is a wrong answer, and not a mistake in spelling. */
+const SPELT = /^\p{L}{5,}$/u;
+export type Typed = 'right' | 'almost' | 'wrong' | 'none';
+/** What a typed answer is worth. “almost”: one letter of one long word is wrong. That counts as wrong, because we do not know what the real test does. */
+export function typedAs(typed: string, accept: readonly string[]): Typed {
+  const t = bare(typed), words = t.split(' ');
+  if (!t) return 'none';
+  if (accept.some(a => bare(a) === t)) return 'right';
+  return accept.some(a => { const right = bare(a).split(' '), off = right.flatMap((w, i) => (w === words[i] ? [] : [i])); return right.length === words.length && off.length === 1 && SPELT.test(right[off[0]!]!) && oneOff(words[off[0]!]!, right[off[0]!]!); }) ? 'almost' : 'wrong';
+}
+/** The questions of a recording that are answered one by one. */
+export const heardItems = (x: Listen) => (x.questions.type === 'choose' ? x.questions.items : x.questions.groups.flatMap(g => g.items));
+/** How many of the questions of a recording are right, and how many there are. */
+export const heardScore = (x: Listen, answers: Answers): [right: number, of: number] => {
+  const all = heardItems(x); return [all.filter(i => ('accept' in i ? typedAs(answers[i.id] ?? '', i.accept) === 'right' : answers[i.id] === i.answer)).length, all.length];
+};
+/** What is saved after recordings were heard and marked: which, how many answers were right, and how long it took. Never an answer. `before`: the same practice, saved after an earlier recording. With more seconds it takes its place on every device. Null when there is nothing to count. */
+export function practiceHeard(phase: HeardPhase, done: readonly Listen[], answers: Answers, ms: number, before: Practice | null = null, now = Date.now()): Practice | null {
+  if (!done.length) return null;
+  const score = done.map(x => heardScore(x, answers)).reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]);
+  return { id: before?.id ?? crypto.randomUUID(), at: before?.at ?? now, phase, about: done.map(x => x.id), secs: Math.min(4 * 3600, Math.max((before?.secs ?? 0) + 1, Math.round(ms / 1000))), turns: 0, ticked: [], missed: [], markedAt: 0, score };
 }
