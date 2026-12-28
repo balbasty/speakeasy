@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { CHECK_CSP, headersFor } from '../scripts/headers.ts';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { mixAt } from './mix.mjs';
@@ -401,7 +402,9 @@ await step('the policies hold: only Free conversation may reach another site, an
 await step('every file is small enough for Cloudflare, and none holds inline code', async () => {
   for (const f of readdirSync(out, { recursive: true })) { const s = statSync(join(out, f)); assert.ok(s.size <= 25 * 1024 * 1024, f); }
   for (const f of ['index.html', 'trial-examiner.html', 'trial-chat.html', '404.html']) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), /<script(?![^>]*\bsrc=)|<style|\sstyle=|\son\w+=/i, f);
-  const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; assert.doesNotMatch(app, /engine\/|models\/|\.wasm|chat|trial/, 'the app keeps no engine and no model'); for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), f.startsWith('assets/CreditTabs-') ? /innerHTML|eval\(|fetch\(|XMLHttpRequest|import\(/ : /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f); // the credits name Hugging Face, and only show text
+  const app = readFileSync(join(out, 'sw.js'), 'utf8').match(/FILES = (\[.*?\])/)[1]; assert.doesNotMatch(app, /engine\/|models\/|\.wasm|chat|trial/, 'the app keeps no engine and no model'); for (const f of JSON.parse(app).filter(x => x.endsWith('.js'))) assert.doesNotMatch(readFileSync(join(out, f), 'utf8'), f.startsWith('assets/CreditTabs-') ? /innerHTML|eval\(|fetch\(|XMLHttpRequest|import\(/ : f.startsWith('examiner/') ? /eval\(/ : /huggingface|hf\.co|innerHTML\s*=\s*[^=]*location|eval\(/, f); // the credits name Hugging Face, and only show text
+  // The library in the examiner's worker knows the address of Hugging Face. So it is the policy that keeps this worker, like that of the check, from every network.
+  const closed = JSON.parse(app).filter(f => /^(?:check|examiner)\//.test(f)); assert.equal(closed.length, Number(checks) + Number(app.includes('examiner/'))); for (const f of closed) assert.equal(headersFor(readFileSync(join(out, '_headers'), 'utf8'), `/${f}`)['content-security-policy'], `${CHECK_CSP}; frame-ancestors 'none'`, f);
 });
 await browser.close(); server.close();
 console.log(`\n${done.length} checks passed. The site answered ${asked.length} requests, and the app tried to reach no other.`);
