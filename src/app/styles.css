@@ -327,6 +327,10 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .session:has(:is(.ideas, .jotter, .card.passage)) .scene { flex: none; height: min(36vw, 9rem, 20dvh); }
 .ideas { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin: .9rem 0; padding: 0; } .ideas li { display: grid; } .ideas li > * { display: flex; flex-direction: column; font: inherit; line-height: 1.25; color: var(--ink); padding: 0; background: var(--paper); border: 1.5px solid var(--line); border-radius: 6px; overflow: hidden; } .ideas button { cursor: pointer; border-color: var(--edge); font-weight: 600; touch-action: manipulation; } .ideas li > * > span { padding: .45rem .5rem .55rem; text-align: center; margin-block: auto; } .ideas .icon { vertical-align: -.2em; margin-left: .3rem; }
 .picture { display: block; width: 100%; height: 4.6rem; padding: .45rem; background: var(--tile, #2f8a90); } .ideas li:nth-child(3n + 2) .picture { background: var(--stone2); } .ideas li:nth-child(3n) .picture { background: var(--shelf); }
+/* On a phone and on a low screen, the text to read aloud needs the room of the picture. */
+@media (min-width: 34rem) and (min-height: 34rem) and (max-height: 50rem) { .session:has(.card.passage) .scene { display: none; } }
+@media (max-width: 33.9rem) and (max-height: 44rem) { .session:has(.card.passage) .seats { display: none; } }
+@media (max-width: 33.9rem) { .session:has(.card.passage) .scene { display: none; } .session:has(.card.passage) .turn { margin-top: 0; } .session:has(.card.passage) .turn h1 { font-size: 1.45rem; } .session .card.passage { padding-block: .7rem; } .session .card.passage p { line-height: 1.5; margin: 0; } }
 .passage p, p.passage { font-size: 1.12em; line-height: 1.65; max-width: 38em; } .readback { margin-top: 1rem; }
 .topics button .first { font-weight: 700; }
 .jotter textarea { width: 100%; min-height: 6rem; resize: vertical; } .jotter small { display: block; color: var(--soft); margin-top: .3rem; }
