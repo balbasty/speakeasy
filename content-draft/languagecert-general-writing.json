@@ -39,7 +39,7 @@
           "I checked my verbs and their tenses.",
           "I checked the spelling, the full stops and the commas."
         ],
-        "model": "Dear Sir or Madam,\n\nI am writing to complain about the van that I hired from you last Saturday.\n\nYour advertisement promises clean vans with a full tank. However, the floor was covered in mud, so I had to clean it before I could begin. In addition, the tank was almost empty.\n\nThe worst problem came in the afternoon, when the back door would not open. I rang your team four times, but nobody answered. In the end, a neighbour managed to open it with a screwdriver, and I returned the van two hours late.\n\nI then had to pay £30 for the delay, although it was not my fault. I would like you to refund this amount, together with the cost of the fuel. I would also like to know why nobody answered the phone. I look forward to hearing from you.\n\nYours faithfully,\nRobin Carter"
+        "model": "Dear Sir or Madam,\n\nI am writing to complain about the van that I hired from you last Saturday.\n\nYour advertisement promises clean vans with a full tank. However, the floor was covered in mud, so I had to clean it before I could begin. In addition, the tank was almost empty.\n\nThe worst problem came in the afternoon, when the back door would not open. I rang your team four times, but nobody answered. In the end, a neighbour managed to open it with a screwdriver, and I returned the van two hours late.\n\nI then had to pay £30 for the delay, although it was not my fault. I would like you to refund this amount, together with the cost of the fuel. I would also like to know why nobody answered the phone.\n\nI look forward to hearing from you.\n\nYours faithfully,\nRobin Carter"
       },
       {
         "id": "answer-pottery",
@@ -62,7 +62,7 @@
           },
           {
             "point": "two things you want to know that the advertisement does not say",
-            "proof": "is there somebody who can help if something goes wrong?"
+            "proof": "Secondly, would it be possible to leave unfinished pieces at the studio?"
           }
         ],
         "words": [
@@ -79,7 +79,7 @@
           "I checked my verbs and their tenses.",
           "I checked the spelling, the full stops and the commas."
         ],
-        "model": "Dear studio team,\n\nI have just seen your advertisement, and I am very interested in becoming a member.\n\nI took a beginners' course in pottery two years ago and loved it. Unfortunately, I had to stop when my son was born, and I have missed it ever since.\n\nAs I work until five, I would probably come on two evenings a week. I would like to start with simple bowls and cups for my family.\n\nBefore I decide, I have two questions. Firstly, is there somebody who can help if something goes wrong? I can use a wheel, but I have never used an oven on my own. Secondly, would it be possible to leave unfinished pieces at the studio? I travel by bus, and wet clay is not easy to carry. Could I also come and look round next week?\n\nKind regards,\nAlex Moreau"
+        "model": "Dear studio team,\n\nI have just seen your advertisement, and I am very interested in becoming a member.\n\nI took a beginners' course in pottery two years ago and loved it. Unfortunately, I had to stop when my son was born, and I have missed it ever since.\n\nAs I work until five, I would probably come on two evenings a week. I would like to start with simple bowls and cups for my family.\n\nBefore I decide, I have two questions. Firstly, is there somebody who can help if something goes wrong? I can use a wheel, but I have never used an oven on my own. Secondly, would it be possible to leave unfinished pieces at the studio? I travel by bus, and wet clay is not easy to carry.\n\nCould I also come and look round next week?\n\nKind regards,\nAlex Moreau"
       },
       {
         "id": "answer-garden",
@@ -119,7 +119,7 @@
           "I checked my verbs and their tenses.",
           "I checked the spelling, the full stops and the commas."
         ],
-        "model": "Dear Ms Lane,\n\nI would like to apply for the job of Saturday assistant.\n\nFor the past three years I have worked three evenings a week in a station café, so I am used to busy hours and impatient customers. I have never worked with plants. However, I look after the small garden behind our building, and I have learned a lot from my mistakes there.\n\nFrom Monday to Friday I study accounting, so I sit in front of a screen all day. I am free on Saturdays, and I would enjoy spending them outdoors.\n\nIf a customer asked me something I did not know, I would say so honestly and find a colleague who could help. I would also listen to the answer, so that I could help the next customer myself. I would be happy to tell you more in an interview.\n\nYours sincerely,\nNadia Benali"
+        "model": "Dear Ms Lane,\n\nI would like to apply for the job of Saturday assistant.\n\nFor the past three years I have worked three evenings a week in a station café, so I am used to busy hours and impatient customers. I have never worked with plants. However, I look after the small garden behind our building, and I have learned a lot from my mistakes there.\n\nFrom Monday to Friday I study accounting, so I sit in front of a screen all day. I am free on Saturdays, and I would enjoy spending them outdoors.\n\nIf a customer asked me something I did not know, I would say so honestly and find a colleague who could help. I would also listen to the answer, so that I could help the next customer myself.\n\nI would be happy to tell you more in an interview.\n\nYours sincerely,\nNadia Benali"
       },
       {
         "id": "answer-table",
