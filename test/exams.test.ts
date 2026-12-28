@@ -17,6 +17,7 @@ import { fixture, led, scripted, short, skilled } from './fixture/content.ts';
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 describe('the exams that the app offers', () => {
+  it('gives each part of each exam its colour', () => { const css = read('../src/app/styles.css'); expect(PHASES.filter(p => !css.includes(`.part-${p} { --part: var(`))).toEqual([]); });
   it('are listed once each, and are not a set of the service worker', () => { const ids = EXAMS.map(e => e.id); expect(new Set(ids).size).toBe(ids.length); for (const id of ids) { expect(id).toMatch(/^[a-z][a-z0-9-]*$/); expect(['more', 'sounds', 'app']).not.toContain(id); } });
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
