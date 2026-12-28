@@ -2,11 +2,12 @@ import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
+import { MARKED_READING } from '../config.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
-import { MIX, mockName, nameOf } from './lib/phases.ts';
+import { MIX, mockName, mockOf, nameOf } from './lib/phases.ts';
 import { Part, usePart } from './lib/part.ts';
-import { PHASES, phasesOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase } from './lib/types.ts';
+import { PHASES, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
@@ -33,9 +34,9 @@ void recover(); // a part that the browser has closed
 export interface Chosen { id: ExamId | null; exam: Exam | null }
 /** The reading and writing on paper, which only some exams have. In a file of its own, for whoever opens it. */
 const paper = new Part(() => import('./screens/Paper.tsx'));
-function OnPaper({ exam, phase }: { exam: Exam; phase?: PaperPhase }) {
+function OnPaper({ exam, of }: { exam: Exam; of: PaperPhase | Sitting }) {
   const P = usePart(paper);
-  return !P ? <Frame page="practise"><Coming part={paper} /></Frame> : phase ? <P.PaperPractice exam={exam} phase={phase} /> : <P.PaperMock exam={exam} />;
+  return !P ? <Frame page="practise"><Coming part={paper} /></Frame> : typeof of === 'string' ? <P.PaperPractice exam={exam} phase={of} /> : <P.PaperMock exam={exam} sitting={of} />;
 }
 /** The listening with marked answers, in the same way. */
 const heard = new Part(() => import('./screens/Listen.tsx'));
@@ -44,7 +45,7 @@ function OnMix({ exam }: { exam: Exam }) { const L = usePart(heard); return L ? 
 const sitting = new Part(() => import('./screens/ListenMock.tsx'));
 function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); return L ? <L.ListenMock exam={exam} /> : <Frame page="practise"><Coming part={sitting} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = ['mock', 'paper', 'listen', 'listen-mix'];
+const OWN = ['mock', 'paper', 'listen', 'listen-mix', ...(MARKED_READING ? ['paper/reading'] : [])];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -53,7 +54,7 @@ const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corn
 const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
   personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />, ask: of => <ScriptPractice {...of} phase="ask" />, recordings: of => <ScriptPractice {...of} phase="recordings" />, discuss: of => <ScriptPractice {...of} phase="discuss" />, aloud: of => <ScriptPractice {...of} phase="aloud" />,
   finish: of => <OnHeard {...of} phase="finish" />, dialogues: of => <OnHeard {...of} phase="dialogues" />, notes: of => <OnHeard {...of} phase="notes" />, debate: of => <OnHeard {...of} phase="debate" />,
-  words: of => <OnPaper {...of} phase="words" />, missing: of => <OnPaper {...of} phase="missing" />, reading: of => <OnPaper {...of} phase="reading" />, texts: of => <OnPaper {...of} phase="texts" />, sources: of => <OnPaper {...of} phase="sources" />, writing: of => <OnPaper {...of} phase="writing" /> };
+  words: of => <OnPaper {...of} of="words" />, missing: of => <OnPaper {...of} of="missing" />, reading: of => <OnPaper {...of} of="reading" />, texts: of => <OnPaper {...of} of="texts" />, sources: of => <OnPaper {...of} of="sources" />, writing: of => <OnPaper {...of} of="writing" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
 function generalPage(a: string, b: string, exam: Exam | null): { title: string; view: () => ComponentChildren } | null {
@@ -61,7 +62,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
   if (a === 'mock' && !b && exam) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
-  if (a === 'paper' && !b && exam?.paper) return { title: mockName(exam, true), view: () => <OnPaper exam={exam} /> };
+  const own = a === 'paper' && exam && sittingsOf(exam).find(x => mockOf(exam, x).path === [a, b].filter(Boolean).join('/')); if (own) return { title: mockOf(exam, own).name, view: () => <OnPaper exam={exam} of={own} /> };
   if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };
   if (a === 'listen-mix' && !b && exam?.heard) return { title: MIX.name, view: () => <OnMix exam={exam} /> };
   if (!isGeneral(a)) return null;
@@ -73,11 +74,11 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
 /** An old link, or one for another exam: this exam does not have the part. */
 const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {phasesOf(exam).map(p => nameOf(exam, p)).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
 
-/** Parts that no exam has yet, so their addresses lead nowhere. */
-const LATER: readonly string[] = ['words', 'missing'];
+/** Parts that no exam has in a build without the reading of LanguageCert General, so their addresses lead nowhere. */
+const LATER: readonly string[] = MARKED_READING ? [] : ['words', 'missing'];
 /** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
 export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
-  const phase = page === 'practise' && PHASES.includes(a as Phase) && (!LATER.includes(a) || !!exam && phasesOf(exam).includes(a as Phase)) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(a) && !b) || tabs) ? PAGES[page]! : null;
+  const phase = page === 'practise' && PHASES.includes(a as Phase) && !LATER.includes(a) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(b ? `${a}/${b}` : a)) || tabs) ? PAGES[page]! : null;
   const own = page === 'practise' ? generalPage(a, b, exam) : null, has = phase && exam ? phasesOf(exam).includes(phase) : null, P = found && phase && has ? PRACTICE[phase] : null;
   return {
     title: own ? own.title : found && phase ? nameOf(exam, phase) : found?.title ?? 'Page not found',

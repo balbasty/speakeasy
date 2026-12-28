@@ -1,12 +1,13 @@
+import { Fragment } from 'preact';
 import { isDue } from '../general/schedule.ts';
 import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { doneIn, nextStep, onPaper, spoken, withSound } from '../lib/next.ts';
 import { Part, usePart } from '../lib/part.ts';
-import { inLetters, lengthOf, mockName, nameOf, shortOf, takesOf, timeOf } from '../lib/phases.ts';
+import { inLetters, lengthOf, mockName, mockOf, nameOf, shortOf, takesOf, skillOf, timeOf, writes } from '../lib/phases.ts';
 import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { pointsOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
+import { pointsOf, sittingsOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
 import { Icon, Title, plural, upper } from '../ui/bits.tsx';
 import { InstallCard } from '../ui/Install.tsx';
 import { BRIEF, Settlement } from './brief.tsx';
@@ -24,8 +25,8 @@ export const review = new Part(async () => { const [{ known }, { dueOf }] = awai
 export const waiting = (s: State) => s.general.some(m => isDue(m, Date.now()));
 
 /** The parts of one sitting, and its mock exam. */
-const Sitting = ({ exam, parts, mock }: { exam: Exam; parts: readonly { phase: Phase }[]; mock: 'mock' | 'paper' | 'listen' }) => <><ol class="parts">{parts.map(({ phase: p }) => <li key={p} class={`part-${p}`}><b><i />{nameOf(exam, p)}</b><span>{timeOf(exam, p)} min</span><small>{shortOf(exam, p)}</small></li>)}</ol>
-  <p class="row"><a class="btn" href={`#/practise/${mock}`}>{mockName(exam, mock === 'listen' ? 'heard' : mock === 'paper')}</a></p></>;
+const Parts = ({ exam, parts, mock, name = mockName(exam) }: { exam: Exam; parts: readonly { phase: Phase }[]; mock: string; name?: string }) => <><ol class="parts">{parts.map(({ phase: p }) => <li key={p} class={`part-${p}`}><b><i />{nameOf(exam, p)}</b><span>{timeOf(exam, p)} min</span><small>{shortOf(exam, p)}</small></li>)}</ol>
+  <p class="row"><a class="btn" href={`#/practise/${mock}`}>{name}</a></p></>;
 
 export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
   const s = useStore(), of = id && offered(id), done = id ? doneIn(s, id, exam) : [], next = exam && nextStep(s, exam), n = done.length, paper = onPaper(done).length, heard = withSound(done).length, due = usePart(review, waiting(s))?.count(s) ?? 0, general = s.general.length;
@@ -36,10 +37,12 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
         ? <section class="card next"><p class="who">Start here</p><h2>{hasTopic(prepOf(s, exam.id).topic) ? 'Finish your topic' : 'Choose your topic'}</h2><p>In the first part of the exam you talk about a topic of your own. {pointsOf(exam) ? `Pick one and write ${inLetters(pointsOf(exam))} short points about it.` : 'Pick one and write a few notes.'}</p><p class="row"><a class="btn main" href="#/my-topic">{hasTopic(prepOf(s, exam.id).topic) ? 'Go to my topic' : 'Choose my topic'}</a><a class="btn" href="#/practise">All exercises</a></p></section>
         : <section class="card next"><p class="who">Your next step</p><h2>{nameOf(exam, next)}</h2><p>{shortOf(exam, next)} {upper(takesOf(exam, next))} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
       {exam && <section class="card"><h2>The exam</h2><p>{BRIEF[exam.id]?.how} {lengthOf(exam)}</p>
-        {exam.heard ? <><h3>Speaking</h3><Sitting exam={exam} parts={exam.mock.parts} mock="mock" /><h3>Listening</h3><Sitting exam={exam} parts={exam.heard.parts} mock="listen" /></> : exam.paper ? <><h3>Speaking and listening</h3><Sitting exam={exam} parts={exam.mock.parts} mock="mock" /><h3>Reading and writing</h3><Sitting exam={exam} parts={exam.paper.parts} mock="paper" /></> : <Sitting exam={exam} parts={exam.mock.parts} mock="mock" />}
+        {(exam.heard || exam.paper) && <h3>{exam.heard ? 'Speaking' : 'Speaking and listening'}</h3>}<Parts exam={exam} parts={exam.mock.parts} mock="mock" />
+        {exam.heard && <><h3>Listening</h3><Parts exam={exam} parts={exam.heard.parts} mock="listen" name={mockName(exam, 'heard')} /></>}
+        {sittingsOf(exam).map(x => { const { name, path } = mockOf(exam, x); return <Fragment key={path}><h3>{upper(skillOf(x))}</h3><Parts exam={exam} parts={x.parts} mock={path} name={name} /></Fragment>; })}
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>}
       <section class="card"><h2>General practice</h2><p>Sounds and words, short sentences and useful phrases. Good for any exam.</p><p class="row"><a class="btn" href="#/practise/sounds">Sounds and words</a><a class="btn" href="#/practise/sentences">Short sentences</a><a class="btn" href="#/practise/phrases">Useful phrases</a><a class="btn" href="#/practise/quiet">Without speaking</a>{due > 0 && <a class="btn" href="#/practise/review">Review: {due}</a>}</p></section>
-      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. {n > paper + heard && <>You have spoken for <b>{inWords(spoken(done))}</b>.</>}{heard > 0 && ` ${heard} of listening.`}{paper > 0 && ` ${paper} of reading or writing.`}</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}{id && <ExamDate exam={id} />}</section>
+      <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. {n > paper + heard && <>You have spoken for <b>{inWords(spoken(done))}</b>.</>}{heard > 0 && ` ${heard} of listening.`}{paper > 0 && ` ${paper} of ${exam && !writes(exam) ? 'reading' : 'reading or writing'}.`}</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}{id && <ExamDate exam={id} />}</section>
       {id && <Settlement of={id} />}
       {n > 0 && <InstallCard />}
     </>

@@ -7,8 +7,8 @@ import { checkReading, wholeText } from '../scripts/check-reading.ts';
 import { isGeneral } from '../src/app/general/names.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
 import { doneIn, onPaper, spoken } from '../src/app/lib/next.ts';
-import { answered, chosenFor, cutAt, inGaps, marksOf, noWork, placed, practiceOn, scoreOf, sheetOf, wordCount, type Answers, type Work } from '../src/app/lib/paper.ts';
-import { nameOf, shortOf, timeOf } from '../src/app/lib/phases.ts';
+import { answered, around, chosenFor, cutAt, inGaps, marksOf, noWork, placed, practiceOn, scoreOf, sheetOf, wordCount, type Answers, type Work } from '../src/app/lib/paper.ts';
+import { lengthOf, mockName, mockOf, nameOf, shortOf, skillOf, timeOf, wholeOf, writes } from '../src/app/lib/phases.ts';
 import { PHASES, READS, helpOf, linesOf, phasesOf, sittingsOf, totalOf, type Exam, type Questions, type ReadPhase, type ReadingPaper } from '../src/app/lib/types.ts';
 import { hearing, reader, skilled } from './fixture/content.ts';
 
@@ -18,6 +18,10 @@ const right = (p: ReadingPaper): Answers => Object.fromEntries(p.questions.flatM
 const work = (answers: Answers): Work => ({ ...noWork(), answers, used: { words: 60_000, missing: 61_000, texts: 62_000, reading: 63_000 } });
 
 describe('a text with gaps', () => {
+  it('shows the words around one, as far as the sentence goes', () => {
+    const t = 'One is here. Two has [7] in it, and [8] too! Three.\n\nFour? [9] Five “ends.” Six.\n\n[10] Seven.';
+    expect([around(t, 7), around(t, 8)]).toEqual([['Two has ', ' in it, and (8) too!'], ['Two has (7) in it, and ', ' too!']]); expect([around(t, 9, true), around(t, 10, true), around(t, 9), around(t, 99)]).toEqual([['Four?', 'Five “ends.”'], ['', 'Seven.'], ['', ' Five “ends.”'], ['', '']]);
+  });
   it('is cut at them, and can be filled', () => { expect(cutAt('[7] One [12]. Two (3) [x] [123].')).toEqual(['', 7, ' One ', 12, '. Two (3) [x] [123].']); expect(cutAt('No gap.')).toEqual(['No gap.']); expect(inGaps('A [7] b [8].', n => `<${n}>`)).toBe('A <7> b <8>.'); });
   it('is whole with the right answers', () => { for (const p of READS) expect(wholeText(first(p))).not.toMatch(/\[/); expect(wholeText(first('words'))).toContain('Fake thing 1 has rain in the middle.'); expect(wholeText(first('missing'))).toContain('here. Fake lost sentence D belongs to set 1. Then'); });
 });
@@ -52,6 +56,11 @@ describe('an exam with this reading', () => {
   it('is a sitting with a clock of its own, and the writing can be another', () => {
     const times = (x: Exam) => sittingsOf(x).map(s => [s.skill, s.minutes, s.parts.length]); expect(times(e)).toEqual([['reading', 50, 4]]); expect(times(skilled())).toEqual([['both', 120, 4]]); expect(times(hearing())).toEqual([]);
     expect(times({ ...e, paper: { minutes: 95, each: true, parts: [...e.paper!.parts, { phase: 'sources', minutes: 18 }, { phase: 'writing', minutes: 27 }] } })).toEqual([['reading', 50, 4], ['writing', 45, 2]]);
+  });
+  it('names its mock exam, its length and its skill, and ISE II keeps its own', () => {
+    const [own] = sittingsOf(e), [both] = sittingsOf(skilled()); expect([mockOf(e, own!), skillOf(own!), writes(e), mockName(e), mockName(e, 'heard'), wholeOf(e)]).toEqual([{ name: 'Mock exam: reading', path: 'paper/reading' }, 'reading', false, 'Mock exam: speaking', 'Mock exam: listening', 'All of the speaking']);
+    expect([mockOf(skilled(), both!), skillOf(both!), writes(skilled()), writes(hearing())]).toEqual([{ name: 'Full mock exam: reading and writing', path: 'paper' }, 'reading and writing', true, false]);
+    expect(lengthOf(e)).toBe('The speaking takes 12 minutes, the listening about 35, and the reading 50. The whole exam, with writing, takes 142 minutes.');
   });
   it('has no part with the address of a page of the general practice', () => { expect(PHASES.filter(isGeneral)).toEqual([]); });
 });

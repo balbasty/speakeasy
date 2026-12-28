@@ -78,9 +78,9 @@ function closed(): Plugin {
   };
 }
 
-function site(listens: boolean): Plugin {
+function site(listens: boolean, reads: boolean): Plugin {
   /** What there is of LanguageCert General, in the description of the site and in the terms. */
-  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return listens ? html.replace('(only the speaking for now)', '(only the speaking and the listening for now)') : html; };
+  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return html.replace('(only the speaking for now)', reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
   let ending = '';
   return {
     name: 'site',
@@ -137,7 +137,7 @@ function withImports(bundle: Bundle, file: string, out = new Set<string>()): Set
 function partsOf(bundle: Bundle, page: string): string {
   const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
   const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
-  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken)?\\.(json|ts)$`));
+  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken|-heard)?\\.(json|ts)$`));
   add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
   for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
   return out.join(' ');
@@ -218,13 +218,14 @@ function offline(fake: boolean, listens: boolean): Plugin {
 
 export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
-  /** Whether the exam has a listening, from the content itself: see src/config.ts. */
-  const listens = fake ? process.env['MARKED_LISTENING'] !== 'off' : 'heard' in (JSON.parse(readFileSync(path('./content/languagecert-general.json'), 'utf8')) as object);
+  /** Whether the exam has a listening, and a reading, from the content itself: see src/config.ts. */
+  const real = JSON.parse(readFileSync(path('./content/languagecert-general.json'), 'utf8')) as object, listens = fake ? process.env['MARKED_LISTENING'] !== 'off' : 'heard' in real;
+  const reads = listens && (fake ? process.env['MARKED_READING'] !== 'off' : 'paper' in real);
   return {
     base: './',
-    plugins: [credits(), site(listens), offline(fake, listens)],
-    resolve: { alias: fake ? [...(listens ? [] : [{ find: '#content/languagecert-general', replacement: path('./test/fixture/languagecert-general-spoken.ts') }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __MARKED_LISTENING__: JSON.stringify(listens), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    plugins: [credits(), site(listens, reads), offline(fake, listens)],
+    resolve: { alias: fake ? [...(reads ? [] : [{ find: '#content/languagecert-general', replacement: path(`./test/fixture/languagecert-general-${listens ? 'heard' : 'spoken'}.ts`) }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
+    define: { __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'] },

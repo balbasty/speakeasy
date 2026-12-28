@@ -6,7 +6,7 @@ import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'languagecert-general', NONE = /(?!)/, SECRET = '<img src=x onerror=alert(1)> secret';
 const PARTS = [['finish', 'Choose the next line'], ['dialogues', 'Conversations with questions'], ['notes', 'Complete the notes'], ['debate', 'Listen to a discussion']];
-export async function listenAt({ step, open, fits, size, viewport, phone }) {
+export async function listenAt({ step, open, fits, size, viewport, phone, reads }) {
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [];
   /** Nothing that was chosen or typed is anywhere in the browser. */
   const clean = async page => assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, (await indexedDB.databases?.()) ?? []])), /secret|garden|Tick th|Fake/);
@@ -17,7 +17,7 @@ export async function listenAt({ step, open, fits, size, viewport, phone }) {
   };
   await step(`${size}: listening, the pages`, async () => {
     const p = await open(device, NONE), { page } = p, text = () => page.locator('main').innerText();
-    await p.at('practise'); await page.getByRole('heading', { name: 'Listening', exact: true }).waitFor(); await page.getByText('No microphone. Use headphones.').waitFor(); await page.getByRole('heading', { name: 'The speaking and the listening in one go' }).waitFor(); await page.getByText('Mock exam: speaking').waitFor(); assert.equal(await page.getByRole('link', { name: /^Listening mix/ }).count(), 2); for (const [i, [, name]] of PARTS.entries()) await page.getByRole('link', { name: new RegExp(`^${i + 1}\\. ${name}`) }).waitFor(); await fits(page, 'lh-practise', true);
+    await p.at('practise'); await page.getByRole('heading', { name: 'Listening', exact: true }).waitFor(); await page.getByText('No microphone. Use headphones.').waitFor(); await page.getByRole('heading', { name: reads ? 'Each skill in one go' : 'The speaking and the listening in one go' }).waitFor(); await page.getByText('Mock exam: speaking').waitFor(); assert.equal(await page.getByRole('link', { name: /^Listening mix/ }).count(), 2); for (const [i, [, name]] of PARTS.entries()) await page.getByRole('link', { name: new RegExp(`^${i + 1}\\. ${name}`) }).waitFor(); await fits(page, 'lh-practise', true);
     for (const [part, name] of PARTS) { await p.at(`practise/${part}`); await p.says(name); assert.match(await text(), /The microphone is never used\./); assert.doesNotMatch(await text(), /undefined|NaN|\d ?%|you pass/); await page.getByText('Choose what to hear').click(); await fits(page, `lh-${part}-start`, true); }
     for (const r of ['home', 'exam', 'progress']) { await p.at(r); await page.locator('h1').first().waitFor(); await fits(page, `lh-${r}`, true); assert.doesNotMatch(await text(), /undefined|NaN/); }
     if (phone) for (const name of ['Large', 'Larger']) { await page.setViewportSize(viewport); await p.at('settings'); await p.tap(name); for (const [width, height] of [[375, 629], [320, 568]]) for (const [part] of PARTS) {

@@ -1,3 +1,3 @@
-import { hearing } from './content.ts';
+import { reader } from './content.ts';
 
-export default hearing();
+export default reader();

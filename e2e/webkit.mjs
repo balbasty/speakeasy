@@ -10,7 +10,7 @@ import { args, faint, judge, last } from './quiet.mjs';
 import { blank, option, root, serve, tapFaults, tapsNoted } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
-const { server, site, base, asked } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
+const { server, site, base, asked, reads } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
 const clip = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', join(root, 'test/fixture/speech/question.mp3'), '-f', 's16le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 }).toString('base64');
@@ -35,6 +35,7 @@ async function step(name, run, strategy = 'normal') {
     },
     /** A real click, which lets the page make a sound. */
     async click(name) { const b = Object.values(await ask('POST', `/${sessionId}/element`, { using: 'xpath', value: `//button[normalize-space()='${name}']` }))[0]; await ask('POST', `/${sessionId}/execute/sync`, { script: "arguments[0].scrollIntoView({ block: 'center' })", args: [{ 'element-6066-11e4-a52e-4f735466cecf': b }] }); await wait(300); await ask('POST', `/${sessionId}/element/${b}/click`, {}); },
+    size: (width, height) => ask('POST', `/${sessionId}/window/rect`, { width, height }),
     ready: () => until('Ready', "!!document.querySelector('.ready') || document.querySelector('.problem')?.textContent", 200e3),
     /** One turn with synthetic speech from a pretend microphone. */
     async turn() {
@@ -145,6 +146,19 @@ try {
     // The tap here starts a sound after a pause, as on a phone. Then the second time starts by itself.
     await p.click('Play it now'); await bar('First time'); await bar('Second time in'); await bar('Second time'); await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/notes'", 10e3); await bar('Paused'); await p.tap('Stay'); await p.click('Go on'); await bar('Both times are over'); await p.tap('Check'); await p.until('the marks', "document.querySelector('h1').textContent === '1 of 7 right'", 10e3);
     const kept = await p.js('return JSON.stringify([{ ...localStorage }, { ...sessionStorage }])'); assert.doesNotMatch(kept, /garden/); assert.match(kept, /score\\*":\[1,7\]/);
+  });
+  // Safari gives a button no focus when it is tapped, so the app has to lead back to the gap by itself.
+  if (reads) await step('a text without some of its sentences', async p => {
+    await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('languagecert-general')))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/missing')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Missing sentences'", 30e3); await p.click('Start'); await p.until('the gaps', "document.querySelectorAll('.gap').length === 6", 10e3);
+    const at = sel => p.js(`const e = [...document.querySelectorAll('${sel}')].at(-1); e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]`), tap = async sel => { await p.press(await at(sel)); await wait(400); }, focus = () => p.js("return document.activeElement.className + ' ' + document.activeElement.textContent.slice(0, 5)");
+    assert.ok(await p.js("return innerWidth < 900")); await tap('.gap'); await p.until('the list', "!!document.querySelector('dialog[open]')", 5e3); const place = await p.js("return document.querySelector('.session-body').scrollTop"); await tap('dialog .rows li:nth-child(2) button'); assert.equal(await p.js("return document.querySelector('dialog')"), null); assert.equal(await focus(), 'gap full 17. B'); assert.equal(await p.js("return document.querySelector('.session-body').scrollTop"), place, 'the text stays where it was');
+    await tap('.gap'); await p.until('the list', "!!document.querySelector('dialog[open]')", 5e3); await p.js("document.querySelector('dialog').close()"); await p.until('no list', "!document.querySelector('dialog')", 5e3); assert.match(await focus(), /^gap full 17/); await p.size(1200, 800); await wait(500); assert.ok(await p.js("return innerWidth >= 900 && !!document.querySelector('.beside')")); await tap('.gap'); await tap('.beside .rows li:nth-child(3) button'); assert.equal(await focus(), 'gap full 17. C');
+    await p.tap('Check my answers'); await p.until('the question', "!!document.querySelector('dialog[open]')", 5e3); await p.js("document.querySelector('dialog .row .btn:last-child').click()"); await p.until('the marks', "/^\\d of 6 right$/.test(document.querySelector('h1').textContent)", 10e3); assert.match(await p.js("return localStorage.getItem('speakeasy:state')"), /"score":\[\d,6\]/); await p.js('localStorage.clear()');
+  });
+  if (reads) await step('a mock exam of the reading', async p => {
+    await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('languagecert-general')))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/paper/reading')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Mock exam: reading'", 30e3); await p.js('const now = Date.now.bind(Date); window.add = 0; Date.now = () => now() + window.add;'); await p.click('Start the exam');
+    await p.until('the first part', "document.querySelectorAll('.one-of').length === 11", 10e3); await p.js("document.querySelectorAll('.one-of').forEach(f => f.querySelector('input').click())"); await p.tap('Go to part 2'); await p.until('the gaps', "document.querySelectorAll('.gap').length === 6", 10e3); await p.js("document.querySelectorAll('.parts-nav button')[3].click()"); await p.until('the long text', "document.querySelectorAll('.numbered li').length > 1", 10e3); assert.equal(await p.js("return document.documentElement.scrollWidth > innerWidth"), false);
+    await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/paper/reading'", 10e3); await p.tap('Stay'); await p.js('window.add = 50 * 60_000 - 20_000'); await wait(1500); assert.match(await p.js("return document.querySelector('.timer').textContent"), /^0:\d\d left$/); await p.js('window.add = 50 * 60_000'); await p.until('the end', "/^\\d+ of 30 right$/.test(document.querySelector('h1').textContent) && document.querySelector('main').innerText.includes('The time is up')", 10e3); await p.js('localStorage.clear()');
   });
   // One tap at the start, and then every sound begins by itself, also after a silence. The clock goes fast, the sounds as they are.
   await step('a mock exam of the listening', async p => {

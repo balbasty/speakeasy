@@ -1,4 +1,4 @@
-import { MARKED_LISTENING } from '../../config.ts';
+import { MARKED_LISTENING, MARKED_READING } from '../../config.ts';
 import { preparing, type State } from './state.ts';
 import { LEVELS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
@@ -22,8 +22,8 @@ export const ALL: readonly Offered[] = [
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1 (Speaking & Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
   { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1 (Speaking and Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
   { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
-  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...(MARKED_LISTENING ? { skills: 'Speaking and listening', minutes: 47 } : { skills: 'Speaking', minutes: 12 }), listed: true,
-    notes: [MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.', 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'], load: () => import('#content/languagecert-general').then(m => m.default as Exam) },
+  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...(MARKED_READING ? { skills: 'Speaking, listening and reading', minutes: 97 } : MARKED_LISTENING ? { skills: 'Speaking and listening', minutes: 47 } : { skills: 'Speaking', minutes: 12 }), listed: true,
+    notes: [MARKED_READING ? 'Speaking, listening and reading for now. Writing is not here yet.' : MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.', 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'], load: () => import('#content/languagecert-general').then(m => m.default as Exam) },
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];

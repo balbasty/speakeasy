@@ -63,7 +63,9 @@ export function serve() {
   if (checks !== readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds')) throw new Error('The privacy notice and the stored files disagree about the check of sounds');
   /** Whether LanguageCert General has its listening in this build. One without it is made with MARKED_LISTENING=off. */
   const heard = !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking for now');
-  return { server, site, asked, out, checks, heard, base: `http://localhost:${server.address().port}/` };
+  /** Whether it has its reading too. One without it is made with MARKED_READING=off. */
+  const reads = readFileSync(join(out, 'index.html'), 'utf8').includes('listening and reading for now');
+  return { server, site, asked, out, checks, heard, reads, base: `http://localhost:${server.address().port}/` };
 }
 
 /** How a learner says how it went, with the check of sounds in the app and without. */

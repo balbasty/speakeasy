@@ -69,7 +69,7 @@ So that nobody can answer without listening, the check also looks at how long th
 
 ## The reading (LanguageCert General)
 
-The format is ready, and the pages are not. So real papers wait in a file of their own, `{ "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }`, and `npm run validate` stops while they are in `content/languagecert-general.json`. Check such a file with
+The app shows the reading as soon as its papers are in `content/languagecert-general.json`. To begin with there are four papers of each part. While they are written they are in a file of their own, `{ "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }`. Check such a file with
 
 ```sh
 node scripts/try-reading.ts <file.json>
@@ -175,7 +175,7 @@ node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 
 For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
 
-The app's own words about the listening come from the content. The build looks for `heard` (`MARKED_LISTENING` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of it. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening.
+The app's own words about the listening come from the content. The build looks for `heard` (`MARKED_LISTENING` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of it. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening. In the same way it looks for `paper` (`MARKED_READING`), and `MARKED_READING=off` leaves out only the reading.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last

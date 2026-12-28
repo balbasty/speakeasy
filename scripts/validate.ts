@@ -1,6 +1,6 @@
 // Checks the content before every build. Usage: node scripts/validate.ts
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { isHeard, linesOf, listensOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
+import { READS, isHeard, linesOf, listensOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
 import { beepClips, examClips, outdated, unready, type Manifest } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { RULES, checkAudio, checkExam } from './check-exam.ts';
@@ -19,7 +19,6 @@ const exams = EXAMS.map(name => {
   const file = `content/${name}.json`, data = existsSync(file) ? read(file) : fail([`${file} is missing`]), errors = checkExam(data);
   if (errors.length) fail(errors.map(e => `${name} ${e}`));
   const exam = data as Exam, folder = `public/audio/${name}`, list = `scripts/words-${name}.txt`;
-  if (exam.words) fail([`${file} has a reading, and the app has no pages for it yet. Until then, try it with scripts/try-reading.ts`]);
   if (exam.id !== name) fail([`${file} is ${exam.id}`]);
   const odd = checkContent(exam, existsSync(list) ? wordList(readFileSync(list, 'utf8')) : undefined);
   const examples = `content/understand/${name}.json`; // only for exams whose spoken examples are used to try speech recognition
@@ -31,7 +30,7 @@ const exams = EXAMS.map(name => {
   for (const [f, b] of files) if (b.length < (made.beeps?.[f.replace(/\.mp3$/, '')] ? 1000 : 5000)) missing.push(`${name} audio ${f} is too short`);
   for (const id of outdated([...examClips(exam, made), ...beepClips(made)], made)) missing.push(`${name} audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`);
   if (missing.length) fail(missing);
-  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
+  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.words ? `${READS.reduce((n, p) => n + (exam[p]?.papers.length ?? 0), 0)} reading papers, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
 });
 // Progress is stored by these ids, so two exams must not share one.

@@ -163,7 +163,8 @@ export const pointsOf = (e: Exam | null): number => e?.topic?.openers?.length ??
 export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
 export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
 /** The sittings with reading and writing. `minutes`: the clock of each. */
-export const sittingsOf = (e: Exam): { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPlan['parts'] }[] => {
+export interface Sitting { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPlan['parts'] }
+export const sittingsOf = (e: Exam): Sitting[] => {
   if (!e.paper) return []; if (!e.paper.each) return [{ skill: 'both', minutes: e.paper.minutes, parts: e.paper.parts }];
   return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts }] : []; });
 };

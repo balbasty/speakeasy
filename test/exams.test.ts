@@ -1,4 +1,4 @@
-import { MARKED_LISTENING } from '../src/config.ts';
+import { MARKED_LISTENING, MARKED_READING } from '../src/config.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import { shortOf } from '../src/app/lib/phases.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
 import { SIGNS } from '../src/app/lib/topic.ts';
-import { HEARD, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
+import { HEARD, READS, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { BRIEF } from '../src/app/screens/brief.tsx';
 import { listed, unlisted } from '../src/app/screens/Choose.tsx';
@@ -24,10 +24,10 @@ describe('the exams that the app offers', () => {
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
     expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(BRIEF[id]!.settlement).toBeTruthy();
-    // The invented content has a listening, and the real one may not have it yet. A build asks the content that it has: see MARKED_LISTENING.
-    expect(minutes - (id === 'languagecert-general' && MARKED_LISTENING && !e.heard ? 35 : 0)).toBe(totalOf(e)); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
+    // The invented content has a listening and a reading, and the real one may not have them yet. A build asks the content that it has: see MARKED_LISTENING and MARKED_READING.
+    expect(minutes - (id === 'languagecert-general' ? (MARKED_LISTENING && !e.heard ? 35 : 0) + (MARKED_READING && !e.paper ? 50 : 0) : 0)).toBe(totalOf(e)); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
-    expect(Object.keys(about.parts).filter(p => e.heard || !HEARD.includes(p as never)).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
+    expect(Object.keys(about.parts).filter(p => (e.heard || !HEARD.includes(p as never)) && (e.paper || !READS.includes(p as never))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
     const areas = e.conversation?.areas ?? []; expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });
@@ -61,8 +61,8 @@ describe('choosing an exam', () => {
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
   it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general']); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
-    for (const o of EXAMS) { const e = await o.load(); expect(!!e.partly, o.id).toBe(!!o.notes); expect(!!o.levels, o.id).toBe(!!o.notes); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes + (e.heard?.minutes ?? 0)); expect(o.skills.toLowerCase()).toBe(e.partly.here); expect(!!e.heard).toBe(MARKED_LISTENING); } }
-    expect(offered('languagecert-general').notes).toEqual([MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.', 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.']); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
+    for (const o of EXAMS) { const e = await o.load(); expect(!!e.partly, o.id).toBe(!!o.notes); expect(!!o.levels, o.id).toBe(!!o.notes); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0)); expect(o.skills.toLowerCase()).toBe(e.partly.here); expect([!!e.heard, !!e.paper]).toEqual([MARKED_LISTENING, MARKED_READING]); } }
+    expect(offered('languagecert-general').notes).toEqual([MARKED_READING ? 'Speaking, listening and reading for now. Writing is not here yet.' : MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.', 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.']); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
   });
   it('says what the list on GOV.UK said, and when', () => {
     expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');

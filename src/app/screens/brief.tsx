@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { MARKED_LISTENING } from '../../config.ts';
+import { MARKED_LISTENING, MARKED_READING } from '../../config.ts';
 import { offered } from '../lib/exams.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Out } from '../ui/bits.tsx';
@@ -18,7 +18,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'ielts-life-b1': { how: 'One examiner and two people who take the exam together, in person at a test centre. You talk with the examiner and with the other person.', settlement: 'ielts', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> This exam is level B1. The GOV.UK list has no IELTS Life Skills exam at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
-  'languagecert-general': { how: MARKED_LISTENING ? 'In the speaking, one examiner, who is not in the room with you. In the listening, questions on a screen.' : 'One examiner, who is not in the room with you.', settlement: 'general', first: <><p><b>{MARKED_LISTENING ? 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.' : 'For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.'}</b> The real exam tests all four skills.</p>
+  'languagecert-general': { how: MARKED_LISTENING ? `In the speaking, one examiner, who is not in the room with you. In the listening${MARKED_READING ? ' and the reading' : ''}, questions on a screen.` : 'One examiner, who is not in the room with you.', settlement: 'general', first: <><p><b>{MARKED_READING ? 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.' : MARKED_LISTENING ? 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.' : 'For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.'}</b> The real exam tests all four skills.</p>
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
 };

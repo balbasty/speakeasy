@@ -3,11 +3,11 @@ import { inWords, minutes } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
 import { answered, chosenFor, isDone, noWork, practiceOn, scoreOf, sheetOf, wordCount, type Sheet as OnDesk, type Work } from '../lib/paper.ts';
-import { mockName, nameOf, shortOf, timeOf } from '../lib/phases.ts';
+import { mockOf, nameAnd, nameOf, shortOf, skillOf, timeOf } from '../lib/phases.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, keyOf, mark } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { asMinutes, type Exam, type PaperPhase } from '../lib/types.ts';
+import { asMinutes, type Exam, type PaperPhase, type Sitting } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Out, Title, plural, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -21,7 +21,9 @@ import { Mine, Pad, Prompt, Results, Sheet, Texts, WritingModel } from './Sheets
 
 /** Reading and writing: no examiner and no microphone. What the learner answers and writes stays in the memory of this page. Only numbers are saved: see practiceOn. */
 
-const GONE = 'What you wrote and answered is only on this page. If you leave it, it is gone.';
+const GONE = 'What you wrote and answered is only on this page. If you leave it, it is gone.', GONE_READ = 'Your answers are only on this page. If you leave it, they are gone.';
+/** Parts whose questions stand in the text itself, or need none. */
+const ONE_SIDE: readonly PaperPhase[] = ['words', 'missing'];
 const used = (w: Work) => (s: OnDesk) => w.used[s.phase] ?? 0;
 /** Saves what was done, and says under which id. */
 function keep(exam: Exam, sheets: readonly OnDesk[], w: Work): Partial<Record<PaperPhase, string>> {
@@ -35,7 +37,7 @@ function keep(exam: Exam, sheets: readonly OnDesk[], w: Work): Partial<Record<Pa
  * The desk: texts on one side, questions or a sheet to write on at the other. A phone shows one side at a time.
  * The clock is the real time and goes on when the page is hidden, because somebody may write on paper with the screen off. `limit`: the exam ends there by itself. In an exercise, the time is only advice.
  */
-function Desk({ exam, sheets, solo, way, onDone }: { exam: Exam; sheets: readonly OnDesk[]; solo: boolean; way: Way; onDone: (w: Work, early: boolean) => void }) {
+function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; sheets: readonly OnDesk[]; solo: boolean; title?: string; way: Way; onDone: (w: Work, early: boolean) => void }) {
   const [work, setWork] = useState<Work>(noWork), [at, setAt] = useState(0), [side, setSide] = useState<'texts' | 'sheet'>('texts'), [now, setNow] = useState(Date.now), [asks, setAsks] = useState<'leave' | 'hand' | null>(null);
   const start = useRef(now), last = useRef(now), spent = useRef<Work['used']>({}), latest = useRef(work), over = useRef(false), root = useRef<HTMLDivElement>(null), places = useRef<Record<string, number>>({});
   latest.current = work;
@@ -55,16 +57,16 @@ function Desk({ exam, sheets, solo, way, onDone }: { exam: Exam; sheets: readonl
   const turn = (to: 'texts' | 'sheet') => { hold(); setSide(to); };
   const open = (i: number) => { if (i === at) return; hold(); book(); setAt(i); setSide(sheets[i]!.texts.length ? 'texts' : 'sheet'); };
   const answer = (id: string, value: string) => setWork(w => ({ ...w, answers: { ...w.answers, [id]: value } }));
-  const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameOf(exam, s.phase)}: ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
+  const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameAnd(exam, s.phase, ':')} ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
   const hand = () => (missing.length || !solo ? setAsks('hand') : finish(false)), stay = () => { setAsks(null); way.stay(); };
-  const asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0, final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
+  const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = reads ? GONE_READ : GONE, asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0 && !ONE_SIDE.includes(phase), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
   return (
-    <Session title={solo ? nameOf(exam, phase) : 'Reading and writing'} onLeave={() => setAsks('leave')} scrollKey="desk"
+    <Session title={solo ? nameOf(exam, phase) : title} onLeave={() => setAsks('leave')} scrollKey="desk"
       aside={<p class={`timer ${left <= 300_000 ? 'low' : ''}`} role="timer" aria-label={left > 0 ? `Time left: ${inWords(Math.ceil(left / 60_000) * 60)}` : 'The time is up'}><span>{minutes(Math.abs(left))}</span> {left > 0 ? 'left' : 'over'}</p>}
       actions={solo || at === sheets.length - 1 ? <button type="button" class="btn main" onClick={hand}>{final}</button> : <><button type="button" class="btn main" onClick={() => open(at + 1)}><span class="short">Go to part {at + 2}</span></button><button type="button" class="btn quiet" onClick={hand}>Hand in</button></>}>
-      <div ref={root} class={`desk ${both ? 'both' : ''}`}>
-        {!solo && <nav class="seg parts-nav" aria-label="Parts">{sheets.map((s, i) => <button key={s.phase} type="button" aria-pressed={i === at} aria-label={`Part ${i + 1}: ${nameOf(exam, s.phase)}${isDone(s, work) ? ', begun' : ''}`} onClick={() => open(i)}>{i + 1}{isDone(s, work) && <Icon name="tick" size={18} />}</button>)}</nav>}
-        <Title key={at} sub={solo ? (left > 0 ? null : `The ${asMinutes(sheet.minutes)} minutes are over. Go on if you like: in the exam, this time is only advice.`) : `Part ${at + 1} of ${sheets.length}. Advice: ${asMinutes(sheet.minutes)} minutes. Used here: ${Math.floor((used({ ...work, used: spent.current })(sheet) + Math.max(0, now - last.current)) / 60_000)}.`}>{nameOf(exam, phase)}</Title>
+      <div ref={root} class={`desk ${both ? 'both' : phase === 'missing' ? 'gapped' : ''}`}>
+        {!solo && <nav class="seg parts-nav" aria-label="Parts">{sheets.map((s, i) => <button key={s.phase} type="button" aria-pressed={i === at} aria-label={`Part ${i + 1}: ${isDone(s, work) ? `${nameAnd(exam, s.phase, ',')} begun` : nameOf(exam, s.phase)}`} onClick={() => open(i)}>{i + 1}{isDone(s, work) && <Icon name="tick" size={18} />}</button>)}</nav>}
+        <Title key={at} sub={solo ? (left > 0 ? null : `The ${asMinutes(sheet.minutes)} minutes are over. Go on if you like: ${exam.paper?.each ? 'this time is only our advice' : 'in the exam, this time is only advice'}.`) : `Part ${at + 1} of ${sheets.length}. Advice: ${asMinutes(sheet.minutes)} minutes. Used here: ${Math.floor((used({ ...work, used: spent.current })(sheet) + Math.max(0, now - last.current)) / 60_000)}.`}>{nameOf(exam, phase)}</Title>
         {both && <div class="seg sides" role="group" aria-label="What to show"><button type="button" aria-pressed={side === 'texts'} onClick={() => turn('texts')}>{texts.length > 1 ? 'Texts' : 'Text'}</button><button type="button" aria-pressed={side === 'sheet'} onClick={() => turn('sheet')}>{paper ? 'Questions' : 'Write'}{paper && <small> {answered(paper, work.answers)} of {asked}</small>}</button></div>}
         <div class="panes" key={`p${at}`}>
           {both && <div class={`pane ${side === 'texts' ? '' : 'off'}`} role="region" aria-label={texts.length > 1 ? 'Texts' : 'Text'} tabIndex={0}>{task && <div class="narrow"><Prompt task={task} /></div>}<Texts of={texts} numbered={phase === 'reading'} /></div>}
@@ -78,7 +80,7 @@ function Desk({ exam, sheets, solo, way, onDone }: { exam: Exam; sheets: readonl
       </div>
       {asks === 'hand' && <Dialog title={solo ? `${final}?` : 'Hand in your work?'} onClose={stay}>{missing.length ? <ul class="bullets">{missing.map(m => <li key={m}>{m}</li>)}</ul> : <p>You have done something in every part.</p>}{!solo && <p>After that you cannot change anything. There are {inWords(Math.max(0, Math.ceil(left / 60_000)) * 60)} left.</p>}
         <p class="row"><button type="button" class="btn main" onClick={stay}>Go on working</button><button type="button" class="btn" onClick={() => finish(!solo)}>{final}</button></p></Dialog>}
-      {(asks === 'leave' || way.asked) && asks !== 'hand' && <Dialog title={solo ? 'Leave this practice?' : 'Leave the exam?'} onClose={stay}><p>{GONE} It is not counted.{!solo && ' If you hand it in first, you can look back at it.'} The clock goes on.</p>
+      {(asks === 'leave' || way.asked) && asks !== 'hand' && <Dialog title={solo ? 'Leave this practice?' : 'Leave the exam?'} onClose={stay}><p>{gone} {reads ? 'They are' : 'It is'} not counted.{!solo && ' If you hand it in first, you can look back at it.'} The clock goes on.</p>
         <p class="row"><button type="button" class="btn main" onClick={stay}>Stay</button><button type="button" class="btn" onClick={way.leave}>Leave</button></p></Dialog>}
     </Session>
   );
@@ -106,7 +108,7 @@ function figures(s: OnDesk, w: Work): string {
   return w.hand[s.task!.id] ? 'Written by hand.' : `${plural(wordCount(w.written[s.task!.id] ?? ''), 'word')}.`;
 }
 const took = (s: OnDesk, w: Work) => `It took ${inWords(Math.max(1, Math.round(used(w)(s) / 1000)))}.`;
-const noPass = (exam: Exam) => `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
+const noPass = (exam: Exam) => exam.paper?.each ? `${offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level. All texts and questions are written for this app. No teacher has checked them.` : `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
 
 const STEPS: Record<PaperPhase, string[]> = {
   words: ['Read six sentences. In each one, find another word for the marked one.', 'Read a short text, and choose a word for each of its five gaps.', 'Then the app shows which answers are right, and why.'],
@@ -115,6 +117,11 @@ const STEPS: Record<PaperPhase, string[]> = {
   texts: ['Read four short texts about one subject. One of them is a picture with figures.', 'Say which text a statement is about, find the five true statements, and complete the notes with words from the texts.', 'Then the app shows which answers are right, and why.'],
   sources: ['Read four short texts and the task.', 'Write your own text with ideas from them. Use your own words, and nothing that is not in the texts.', 'Then check your text with a list, and compare it with a model answer.'],
   writing: ['Read the task, and make a short plan.', 'Write your text. Leave a few minutes to read it again.', 'Then check your text with a list, and compare it with a model answer.'],
+};
+/** The same two parts, where the exam has other questions about them. */
+const EACH: Partial<Record<PaperPhase, string[]>> = {
+  reading: ['Read the text. Its paragraphs have numbers.', 'Answer six questions. Choose one of three answers for each.', 'Then the app shows which answers are right, and why.'],
+  texts: ['Read four short texts about the same subject.', 'Answer seven questions, each with the letter of a text. You can use a text more than once.', 'Then the app shows which answers are right, and why.'],
 };
 /** One part on its own. */
 export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }) {
@@ -136,22 +143,22 @@ export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }
   return (
     <Frame page="practise">
       <Title sub={<>{shortOf(exam, phase)} {upper(timeOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
-      <section class="card"><h2>How it works</h2><ol class="how">{STEPS[phase].map(x => <li key={x}>{x}</li>)}</ol>{task && <p><b>{NO_GRADE}</b></p>}</section>
+      <section class="card"><h2>How it works</h2><ol class="how">{((exam.paper?.each && EACH[phase]) || STEPS[phase]).map(x => <li key={x}>{x}</li>)}</ol>{task && <p><b>{NO_GRADE}</b></p>}</section>
       <section class="card"><h2>{paper ? 'What to read' : 'What to write'}</h2><Choice label="Practise with" value={pick} folded={paper ? 'Choose what to read' : 'Choose a task'} onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the exam' }, ...options.map(x => ({ value: x.id, name: x.title, more: ['genre' in x ? `${upper(x.genre)}.` : `${upper(x.subject)}.`, uses(s, exam, x.id) && 'Practised before.'].filter(Boolean).join(' ') }))]} /></section>
       <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={() => setStage('desk')}>Start</button></p>
-        <p class="soft">In the real exam you {paper ? 'read and answer' : 'write'} on paper. {GONE} {paper ? 'The app saves only how many answers were right.' : 'The app saves only the number of words and your checklist.'}</p></section>
+        <p class="soft">{exam.paper?.each ? `The real test is on a computer. It has one clock for all four parts, so the ${asMinutes(sheet.minutes)} minutes here are our advice.` : `In the real exam you ${paper ? 'read and answer' : 'write'} on paper.`} {exam.paper?.each ? GONE_READ : GONE} {paper ? 'The app saves only how many answers were right.' : 'The app saves only the number of words and your checklist.'}</p></section>
     </Frame>
   );
 }
 const Guide = ({ exam }: { exam: Exam }) => { const guide = ABOUT[exam.id]?.guide; return <Out href={guide?.url ?? exam.source}>{guide?.name ?? `${offered(exam.id).provider}’s exam guide`}</Out>; };
 
-/** All four parts in one sitting. The learner shares out the time, as in the real exam. */
-export function PaperMock({ exam }: { exam: Exam }) {
-  const plan = exam.paper!, name = mockName(exam, true), [sheets, setSheets] = useState<OnDesk[]>([]), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>('before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
+/** All the parts of one sitting. The learner shares out the time, as in the real exam. */
+export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sitting }) {
+  const { name } = mockOf(exam, plan), reads = plan.skill === 'reading', gone = reads ? GONE_READ : GONE, [sheets, setSheets] = useState<OnDesk[]>([]), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>('before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'desk' || (!!back && (Object.values(back.work.written).some(t => t.trim()) || Object.keys(back.work.answers).length > 0)), way = useGuard(risk, 'practise');
   useUnload(risk);
-  const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>{GONE}</LeaveQuestion>;
-  if (stage === 'desk') return <Desk exam={exam} sheets={sheets} solo={false} way={way} onDone={(work, early) => setStage({ work, early, ids: keep(exam, sheets, work) })} />;
+  const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>{gone}</LeaveQuestion>;
+  if (stage === 'desk') return <Desk exam={exam} sheets={sheets} solo={false} title={upper(skillOf(plan))} way={way} onDone={(work, early) => setStage({ work, early, ids: keep(exam, sheets, work) })} />;
   const YOURS = 'Your exam';
   if (back && at !== null) {
     const s = sheets[at]!, look = looks[at] ?? { ticks: [], open: false }, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
@@ -164,24 +171,25 @@ export function PaperMock({ exam }: { exam: Exam }) {
   if (back) {
     const marks = sheets.flatMap(s => (s.paper ? [scoreOf(s.paper, back.work.answers)] : [])), total = (i: 0 | 1) => marks.reduce((n, m) => n + m[i], 0);
     return <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<><button type="button" class="btn main" onClick={() => setAt(0)}><span class="short">Look at {nameOf(exam, sheets[0]!.phase)}</span></button><BackButton to="Practise" onClick={way.exit} /></>}>
-      <Title sub={back.early ? 'You handed in your work. Take your time to look back.' : 'The time is up, and your work was handed in. Take your time to look back.'} art={<Spot part="mock" />}>{YOURS}</Title>
+      <Title sub={back.early ? 'You handed in your work. Take your time to look back.' : 'The time is up, and your work was handed in. Take your time to look back.'} art={<Spot part="mock" />}>{reads ? `${total(0)} of ${total(1)} right` : YOURS}</Title>
+      {reads && <section class="card"><h2>What this says</h2><p>{noPass(exam)}</p></section>}
       <section class="card"><h2>Part by part</h2><ul class="topics">{sheets.map((s, i) => <li key={s.phase}><button type="button" onClick={() => setAt(i)}><span><b>{i + 1}. {nameOf(exam, s.phase)}</b><span>{figures(s, back.work)} {took(s, back.work)}</span><small>{back.ids[s.phase] ? '' : 'Nothing was done here, so this part is not counted.'}{looks[i]?.open && <><Icon name="tick" size={18} /> Looked at</>}</small></span><Icon name="next" /></button></li>)}</ul></section>
-      <section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>
-      <section class="card"><h2>Writing: no mark</h2><p>{NO_GRADE}</p><p>Open each text, check it with the list, and compare it with a model answer. If you can, show it to a teacher.</p></section>
+      {!reads && <><section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>
+      <section class="card"><h2>Writing: no mark</h2><p>{NO_GRADE}</p><p>Open each text, check it with the list, and compare it with a model answer. If you can, show it to a teacher.</p></section></>}
       <section class="card"><h2>How the real exam is marked</h2><p>{ABOUT[exam.id]?.marks}</p><p><Guide exam={exam} /></p></section>
-      <p class="soft">{GONE}</p>{question}
+      <p class="soft">{gone}</p>{question}
     </Session>;
   }
   const begin = () => { const chosen = chosenFor(exam, id => uses(store.state, exam, id)); setSheets(plan.parts.flatMap(p => sheetOf(exam, p.phase, chosen[p.phase]) ?? [])); setLooks({}); setStage('desk'); };
   return (
     <Frame page="practise">
-      <Title sub={<>All of the reading and writing in one go. It takes {inWords(plan.minutes * 60)}.</>} art={<Spot part="mock" />}>{name}</Title>
-      <section class="card"><h2>What will happen</h2><ol class="how">{plan.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, about {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ol>
-        <p>You can do the parts in any order and go back to them. The minutes for each part are advice. Only the {inWords(plan.minutes * 60)} for all of it are fixed: then your work is handed in by itself.</p>
+      <Title sub={<>All of the {skillOf(plan)} in one go. It takes {inWords(plan.minutes * 60)}.</>} art={<Spot part="mock" />}>{name}</Title>
+      <section class="card"><h2>What will happen</h2><ol class="how">{plan.parts.map(p => <li key={p.phase}><b>{nameAnd(exam, p.phase, ',')} about {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ol>
+        <p>You can do the parts in any order and go back to them. {reads && 'We do not know if the real test lets you do that. '}The minutes for each part are {reads ? 'our advice' : 'advice'}. Only the {inWords(plan.minutes * 60)} for all of it are fixed: then your work is handed in by itself.</p>
         <p>There is no pause. The clock goes on when the screen is off.</p></section>
-      <section class="card"><h2>Afterwards</h2><p>The app marks the reading and explains each answer. <b>{NO_GRADE}</b> You get a checklist and a model answer for each text.</p></section>
-      <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and {inWords(plan.minutes * 60)} without a break.</li><li>Paper and a pen. In the real exam you write by hand, so do that here too if you can. You can also type.</li><li>A large screen helps: it shows the texts and the questions beside each other.</li><li>Nothing else. Put lists of phrases away.</li></ul></section>
-      <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={begin}>Start the exam</button></p><p class="soft">{GONE} The app saves only how many answers were right, the number of words, the time and your checklist.</p></section>
+      <section class="card"><h2>Afterwards</h2>{reads ? <p>The app shows what was right, and why. {offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</p> : <p>The app marks the reading and explains each answer. <b>{NO_GRADE}</b> You get a checklist and a model answer for each text.</p>}</section>
+      <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and {inWords(plan.minutes * 60)} without a break.</li>{!reads && <li>Paper and a pen. In the real exam you write by hand, so do that here too if you can. You can also type.</li>}<li>A large screen helps: it shows the texts and the questions beside each other.{reads && ' The real test is on a computer.'}</li><li>Nothing else. Put lists of phrases away.</li></ul></section>
+      <section class="card start"><h2>Ready?</h2><p class="row"><button type="button" class="btn main" onClick={begin}>Start the exam</button></p><p class="soft">{gone} The app saves only {reads ? 'how many answers were right, which texts you had and how long it took' : 'how many answers were right, the number of words, the time and your checklist'}.</p></section>
     </Frame>
   );
 }

@@ -31,6 +31,11 @@ export function marksOf(q: Questions, answers: Answers): { right: number; of: nu
 export const cutAt = (text: string): (string | number)[] => text.split(/\[(\d{1,2})\]/).map((x, i) => (i % 2 ? Number(x) : x));
 /** The text with something in its gaps. */
 export const inGaps = (text: string, say: (n: number) => string): string => cutAt(text).map(x => (typeof x === 'number' ? say(x) : x)).join('');
+/** The words around the gap `n`, up to where a sentence begins and ends. `between`: the gap stands between whole sentences, so these are the one before and the one after. */
+export function around(text: string, n: number, between = false): [before: string, after: string] {
+  const [a = '', b = ''] = (text.split('\n\n').find(p => p.includes(`[${n}]`)) ?? '').split(`[${n}]`), say = (x: string) => inGaps(x, k => `(${k})`);
+  return [say((between ? a.trimEnd() : a).replace(/^[\s\S]*[.!?]['"’”)]*\s+/, '')), say((between ? b.trimStart() : b).replace(/([.!?]['"’”)]*)\s[\s\S]*$/, '$1'))];
+}
 /** Puts a sentence into a gap, and takes it out of the gap where it was. The same sentence again, or none, leaves the gap empty. */
 export function placed(q: Extract<Questions, { type: 'insert' }>, answers: Answers, id: string, letter: string): Answers {
   const empty = !letter || answers[id] === letter; return { ...answers, ...Object.fromEntries(q.items.filter(i => i.id !== id && letter && answers[i.id] === letter).map(i => [i.id, ''])), [id]: empty ? '' : letter };
