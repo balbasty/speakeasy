@@ -22,7 +22,7 @@ import { Choices, Chosen, Result } from './Sheets.tsx';
 
 /** The listening with marked answers: no examiner and no microphone. What the learner chooses and types stays in the memory of this page. Only how many answers were right is saved: see practiceHeard. */
 
-const PATIENCE = 45_000; // for one recording, on a slow connection
+const PATIENCE = 45_000; // so long may nothing of a recording arrive, on a slow connection
 /** Who hears what the player does. */
 export type Ears = { current: { sound: (s: Sound) => void; cut: () => void } | null };
 /** The player of a page. `sound`: what it does now. */
@@ -119,10 +119,12 @@ export function useHearing(player: Player, on: Ears, course: Course) {
 interface Done { m: Hearing; answers: Answers }
 /** An exercise as it goes: questions while the recording plays, and after each one what was right. */
 function Exercise({ exam, title, course, player, on, replay, way, onSave, onRisk, onDone, onAgain, onExit }: { exam: Exam; title: string; course: Course; player: Player; on: Ears; replay: Sound; way: Way; onSave: (p: Practice) => void; onRisk: (on: boolean) => void; onDone: (d: Done) => void; onAgain: () => void; onExit: () => void }) {
-  const { m, act, now, pause, goOn: on_ } = useHearing(player, on, course), [answers, setAnswers] = useState<Answers>({}), [leaving, setLeaving] = useState(false), says = useRef(''), bar = useRef<HTMLButtonElement>(null), saved = useRef<Partial<Record<HeardPhase, Practice>>>({});
+  const { m, act, now, pause, goOn: on_ } = useHearing(player, on, course), [answers, setAnswers] = useState<Answers>({}), [leaving, setLeaving] = useState(false), [late, setLate] = useState(false), says = useRef(''), bar = useRef<HTMLButtonElement>(null), saved = useRef<Partial<Record<HeardPhase, Practice>>>({});
   const c = cueOf(m), t = thingOf(m) ?? course.things[0]!, { item, phase } = t, at = course.things.indexOf(t), own = course.things.filter(x => x.phase === phase), checked = isChecked(m), many = course.things.length > 1, final = at === course.things.length - 1, name = own.length > 1 ? `${THING[phase]} ${own.indexOf(t) + 1} of ${own.length}` : nameOf(exam, phase), silent = m.silent.includes(item.id), time = left(m, now), asks = leaving || way.asked;
   says.current = saysOf(m, says.current);
   useEffect(() => stayAwake(), []);
+  // On a slow connection the page must not say that something plays.
+  useEffect(() => { if (replay !== 'loading') return setLate(false); const t = setTimeout(() => setLate(true), 500); return () => clearTimeout(t); }, [replay]);
   // Before the page is painted: somebody who sees the marks and goes back at once must not be asked.
   useLayoutEffect(() => { onRisk(!checked && !isOver(m)); }, [checked, isOver(m)]);
   useEffect(() => { if (asks) pause(); }, [asks]);
@@ -135,7 +137,7 @@ function Exercise({ exam, title, course, player, on, replay, way, onSave, onRisk
   };
   const then = (f: (m: Hearing, now: number) => Hearing) => { bar.current?.focus({ preventScroll: true }); act(f); }, stay = () => { setLeaving(false); way.stay(); };
   if (!c) return null;
-  const between = c.is === 'wait' && c.why === 'between', reading = c.is === 'wait' && c.why === 'read', [icon, what] = nowOf(m);
+  const between = c.is === 'wait' && c.why === 'between', reading = c.is === 'wait' && c.why === 'read', [icon, what] = late && c.is !== 'wait' && !m.held ? ['clock', 'Getting the sound'] as const : nowOf(m);
   const next = () => { player.stop(); act(onward); }, single = final && !many;
   if (checked) return (
     <Session title={title} {...(single && { back: 'Practise' })} onLeave={onExit} scrollKey={`marked ${at}`} actions={single ? <><button type="button" class="btn main" onClick={onAgain}>Practise again</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={next}>{final ? 'See how it went' : `Next ${THING[course.things[at + 1]!.phase].toLowerCase()}`}</button>}>

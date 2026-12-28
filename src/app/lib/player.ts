@@ -15,18 +15,21 @@ export class Player {
   private sounding = false;
   private begun = 0; // the turn whose sound has begun and has not ended
   private place = 0; // where it stood when it was stopped from outside, or held
-  /** `onCut`: something outside the page has stopped the sound, such as a phone call. `patience`: how long one file may take, in milliseconds. */
-  constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience = 10_000) {
+  /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds. */
+  constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience?: number) {
     this.audio.addEventListener('ended', () => this.ended?.());
     this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } });
   }
   private async get(id: string): Promise<string | null> {
-    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), this.patience);
+    const stop = new AbortController(), begin = () => setTimeout(() => stop.abort(), this.patience ?? 10_000); let timer = begin();
     this.loading.add(stop);
     try {
       const r = await fetch(`${this.folder}${id}.mp3`, { signal: stop.signal });
       if (!r.ok || !/^audio\//.test(r.headers.get('content-type') ?? '')) return null; // some servers send a page in place of a missing file
-      return URL.createObjectURL(await r.blob());
+      if (this.patience === undefined || !r.body) return URL.createObjectURL(await r.blob());
+      const parts: Uint8Array<ArrayBuffer>[] = [], from = r.body.getReader();
+      for (let x = await from.read(); !x.done; x = await from.read()) { parts.push(x.value); clearTimeout(timer); timer = begin(); }
+      return URL.createObjectURL(new Blob(parts, { type: 'audio/mpeg' }));
     } catch { return null; } finally { clearTimeout(timer); this.loading.delete(stop); }
   }
   /** Gets lines ready, so that they start at once. */

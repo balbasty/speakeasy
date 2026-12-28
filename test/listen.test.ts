@@ -104,6 +104,10 @@ describe('the player, stopped and going on', () => {
     const { p } = await start(); audio.currentTime = 9; audio.pause(); audio.currentTime = 0; expect(await p.goOn()).toBe(false); // back at the start
     const b = (await start()).p; audio.pause(); audio.fails = true; expect(await b.goOn()).toBe(false); const c = (await start()).p; c.stop(); expect([c.hold(), await c.goOn()]).toEqual([false, false]); const d = (await start()).p; audio.end(); await later(); expect([d.hold(), await d.goOn()]).toEqual([false, false]); expect(await new Player('./', () => {}).goOn()).toBe(false);
   });
+  it('goes on with a slow file for as long as something arrives, but only where it has patience', async () => {
+    vi.useFakeTimers(); vi.stubGlobal('fetch', (_: string, { signal }: { signal: AbortSignal }) => { let n = 0; return Promise.resolve(new Response(new ReadableStream({ start(c) { signal.addEventListener('abort', () => c.error(new Error('aborted'))); const more = () => { if (signal.aborted) return; if (n++ === 6) return c.close(); c.enqueue(new Uint8Array(4)); setTimeout(more, 40_000); }; more(); } }), { headers: { 'content-type': 'audio/mpeg' } })); });
+    for (const [patience, want] of [[45_000, 0], [undefined, 1], [30_000, 1]] as const) { let lost = -1; void new Player('./', () => {}, undefined, patience).load(['a'], () => {}).then(n => { lost = n; }); await vi.advanceTimersByTimeAsync(300_000); expect(lost).toBe(want); }
+  });
   it('waits for a file as long as it is told, and ten seconds otherwise', async () => {
     vi.useFakeTimers(); vi.stubGlobal('fetch', (_: string, { signal }: { signal: AbortSignal }) => new Promise((_ok, no) => signal.addEventListener('abort', () => no(new Error('aborted')))));
     for (const [ms, patience] of [[10_000, undefined], [45_000, 45_000]] as const) { let lost = -1; const p = new Player('./', () => {}, undefined, patience); void p.load(['a'], () => {}).then(n => { lost = n; }); await vi.advanceTimersByTimeAsync(ms - 100); expect(lost).toBe(-1); await vi.advanceTimersByTimeAsync(200); expect(lost).toBe(1); }
