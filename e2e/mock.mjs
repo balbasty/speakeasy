@@ -12,7 +12,7 @@ export function person(p, parts = 3) {
     async check() { await p.at('practise'); await p.at('practise/mock'); await tap('Check sound and microphone'); await says('Sound and microphone'); await page.waitForFunction(() => [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)); },
     async start(record = true) { await me.check(); await tap(record ? 'Start and record' : 'Start without recording'); await page.getByRole('heading', { name: /Listen|Your turn: answer/ }).waitFor(); },
     /** Until it is the learner's turn, whatever the examiner says before. */
-    turn: () => page.getByRole('button', { name: 'Start speaking', disabled: false, exact: true }).waitFor(),
+    turn: (most = 30_000) => page.getByRole('button', { name: 'Start speaking', disabled: false, exact: true }).waitFor({ timeout: most }),
     async speak(ms = 1000) { await me.turn(); await tap('Start speaking'); await says(/Speak now. We are recording.|Speak aloud now/); await page.waitForTimeout(ms); },
     async stop() { await page.getByRole('button', { name: /Stop for a question|I have finished speaking/ }).click(); },
     part: n => page.locator('.part', { hasText: `Part ${n} of ${parts}` }).waitFor(),
