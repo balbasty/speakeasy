@@ -99,8 +99,11 @@ export interface HeardPlan {
   lines: { titles: Line[]; rules: Line[][]; numbers: Line[]; ends: Line[]; beep: Line };
 }
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
-/** Something to write. `set`: the reading paper whose texts it uses, and `points`: the ideas in them. The app counts the words and does not mark them. */
-export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most: number]; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[] }
+/**
+ * Something to write. The app counts the words and does not mark them. `set`: the reading paper whose texts it uses, and `points`: the ideas in them.
+ * `given`: a short text of its own that it goes with, such as an advertisement. `cover`: what the learner has to write about, and the words of the model answer that do it.
+ */
+export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most: number]; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[] }
 
 interface Help { phrases: Phrase[]; checklist: string[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
@@ -153,7 +156,7 @@ export interface Exam {
   finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] }; // sentences and a text with choices of words; a text without some of its sentences
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
-  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper; writing without texts
+  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper, or from a short text of its own; writing without texts
 }
 /** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */
 export const isLed = (e: Exam): boolean => !!e.topic?.openers;

@@ -117,6 +117,40 @@ So that nobody can answer without reading, the check also looks at
 
 It cannot tell whether two answers are right. In `swap`, each wrong word must make the sentence wrong or change its meaning. In `insert`, try all seven sentences in all six gaps. Then give every question to a reader who does not have the key, as for the choices in the general practice below. All texts are our own: read the official papers for their kind, and take no sentence, person or subject from them.
 
+## The writing (LanguageCert General)
+
+The tasks go into `sources` (part 1) and `writing` (part 2) in `content/languagecert-general.json`. With them the app has all four skills, so `partly` goes, and `paper` gets two more parts: `{ "phase": "sources", "minutes": 18, "name": "Write about a short text" }` and `{ "phase": "writing", "minutes": 27, "name": "Story, email or article" }`, 95 minutes in all. The minutes for each part are our advice: the exam gives 45 for both. While tasks are written they are in a file of their own, `{ "sources": { "tasks": […] }, "writing": { "tasks": […] } }`. Check it with
+
+```sh
+node scripts/try-writing.ts <file.json>
+```
+
+`test/fixture/write.ts` is a complete made-up example, and `scripts/check-writing.ts` has every rule below. There are at least eight tasks of each part. A mock exam takes one of each, in any combination, so no two tasks may be about the same `subject`. Ids are permanent, and are used nowhere else in any exam.
+
+| Part | Kind (`genre`), at least three of them | `words` |
+| --- | --- | --- |
+| `sources`: with a short text and three points to write about | `formal email`, `formal letter`, `report`, `review` | `[100, 150]` |
+| `writing`: informal, with no text | `informal email` (at least two), `story`, `article`, `description` | `[150, 200]` |
+
+LanguageCert's handbook names a short letter, an email or a report for part 1, neutral or formal, to a reader that the task names. Both practice tests of 2023 have a review for a website there, of a place that an advertisement describes. One of them has an essay about the writer's own life in part 2, which the handbook does not name, so we have none.
+
+Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`, and one in `sources` has `given` and `cover` too.
+
+- `prompt` is 8 to 50 words. It says what happened, what to write and for whom. It does not say how many words to write, and in `sources` not the three points either: the app shows both.
+- `given` is `{ title, text }`: a short text such as an advertisement, a notice or a letter, 30 to 90 words with its title. It is not always a letter to answer. `\n` begins a line, and `\n\n` a paragraph.
+- `cover` has exactly three `{ point, proof }`. `point` is what the learner must write about, 2 to 12 words, as in “the food and drink”. `proof` is 4 to 30 words copied from the model answer: the place where it does so.
+- `checklist` has 5 to 8 sentences of 3 to 16 words that a learner can tick, such as “I wrote about all three points.” Together they are about what the examiners look at: the task, the grammar, the words and the spelling, and the order with its punctuation. Use the same sentence in several tasks where it fits: the app counts what is often left out.
+- `model` is a good answer at about B2, within the limits of the task, in 2 to 6 paragraphs. It never has seven words in a row from the task. A letter or an email begins with a greeting. A formal text or a report has no short forms, and an informal email has some. A review may have them.
+- There are no web addresses, email addresses, long numbers or real names of businesses.
+
+```json
+{ "id": "reply-pool", "title": "The new pool", "subject": "swimming pool", "genre": "review",
+  "prompt": "You went to this pool last week. Write a review of your visit for a website about the town.",
+  "given": { "title": "Swim at Marlow Baths", "text": "Our new pool is open every day…" },
+  "cover": [{ "point": "how clean the place was", "proof": "the changing rooms were spotless" }, …],
+  "words": [100, 150], "checklist": ["I wrote about all three points.", …], "model": "…" }
+```
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.

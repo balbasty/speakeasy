@@ -1,6 +1,7 @@
 import type { Exam, Line, Model, ReadingPaper, WritingTask } from '../../src/app/lib/types.ts';
 import { SYLLABUS } from '../../src/app/lib/types.ts';
 import { withReading } from './read.ts';
+import { withWriting } from './write.ts';
 import { withListening } from './heard.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
@@ -135,5 +136,6 @@ export const general = (): Exam => {
 export const hearing = (): Exam => withListening(general());
 /** The same with a reading too. */
 export const reader = (): Exam => withReading(hearing());
+export const writer = (): Exam => withWriting(reader());
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
 export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': reader };
