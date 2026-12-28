@@ -12,8 +12,8 @@ export function readingIn(begin: string, turns: readonly Turn[]): Blob[] {
 }
 /** After reading aloud: the learner and an example, one after the other. The app only plays them. It says nothing about how it was, because it cannot know. */
 export function ReadBack({ exam, passage, turns }: { exam: Exam; passage: ReadOut; turns: readonly Turn[] }) {
-  const [sound, setSound] = useState<Sound>('idle'), [now, setNow] = useState<'you' | 'example' | null>(null), mine = readingIn(exam.aloud!.begin.id, turns), order = useRef<('you' | 'example')[]>([]), ref = useRef<Player | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); setNow(s === 'playing' || s === 'loading' ? order.current[at] ?? null : null); });
+  const [sound, setSound] = useState<Sound>('idle'), [now, setNow] = useState<'you' | 'example' | null>(null), [lost, setLost] = useState<'you' | 'example'>('example'), mine = readingIn(exam.aloud!.begin.id, turns), order = useRef<('you' | 'example')[]>([]), ref = useRef<Player | null>(null);
+  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); setLost(order.current[at] ?? 'example'); setNow(s === 'playing' || s === 'loading' ? order.current[at] ?? null : null); });
   useEffect(() => {
     const hide = () => { if (document.hidden) player.stop(); };
     player.prepare([passage.text.id]); document.addEventListener('visibilitychange', hide);
@@ -25,7 +25,7 @@ export function ReadBack({ exam, passage, turns }: { exam: Exam; passage: ReadOu
     <p class="passage">{passage.text.text}</p>
     <p class="row">{mine.length > 0 && <button type="button" class="btn" onClick={() => play(true, true)}><Icon name="play" size={20} />You, then the example</button>}{mine.length > 0 && <button type="button" class="btn quiet" data-now={now === 'you'} onClick={() => play(true, false)}>You</button>}<button type="button" class={mine.length ? 'btn quiet' : 'btn'} data-now={now === 'example'} onClick={() => play(false, true)}>Example</button>{now && <button type="button" class="btn quiet" onClick={() => player.stop()}>Stop</button>}</p>
     <p class="soft" role="status">{now === 'you' ? 'You' : now === 'example' ? 'The example' : ''}</p>
-    {sound === 'missing' && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>This sound is not here. Check your connection, then tap again.</span></p>}
+    {sound === 'missing' && <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{lost === 'you' ? 'Your browser cannot play your recording. You can still hear the example.' : 'This sound is not here. Check your connection, then tap again.'}</span></p>}
     {sound === 'blocked' && <p class="soft" role="status">Your browser did not start the sound. Tap again.</p>}
     <p class="soft">The example is a computer voice, and there are other good ways to read this text. The app gives no score for reading aloud.</p></section>;
 }
