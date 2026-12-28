@@ -4,7 +4,7 @@ import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
-import { mockName, nameOf } from './lib/phases.ts';
+import { MIX, mockName, nameOf } from './lib/phases.ts';
 import { Part, usePart } from './lib/part.ts';
 import { PHASES, phasesOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
@@ -40,6 +40,11 @@ function OnPaper({ exam, phase }: { exam: Exam; phase?: PaperPhase }) {
 /** The listening with marked answers, in the same way. */
 const heard = new Part(() => import('./screens/Listen.tsx'));
 function OnHeard({ exam, phase }: { exam: Exam; phase: HeardPhase }) { const L = usePart(heard); return L ? <L.ListenPractice exam={exam} phase={phase} /> : <Frame page="practise"><Coming part={heard} /></Frame>; }
+function OnMix({ exam }: { exam: Exam }) { const L = usePart(heard); return L ? <L.ListenMix exam={exam} /> : <Frame page="practise"><Coming part={heard} /></Frame>; }
+const sitting = new Part(() => import('./screens/ListenMock.tsx'));
+function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); return L ? <L.ListenMock exam={exam} /> : <Frame page="practise"><Coming part={sitting} /></Frame>; }
+/** Pages of an exam that are not one of its parts. */
+const OWN = ['mock', 'paper', 'listen', 'listen-mix'];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -57,6 +62,8 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
   if (a === 'mock' && !b && exam) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
   if (a === 'paper' && !b && exam?.paper) return { title: mockName(exam, true), view: () => <OnPaper exam={exam} /> };
+  if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };
+  if (a === 'listen-mix' && !b && exam?.heard) return { title: MIX.name, view: () => <OnMix exam={exam} /> };
   if (!isGeneral(a)) return null;
   if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };
   const topic = topicOf(a, b);
@@ -68,7 +75,7 @@ const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{name
 
 /** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
 export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
-  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && (a === 'mock' || a === 'paper') && !b) || tabs) ? PAGES[page]! : null;
+  const phase = page === 'practise' && PHASES.includes(a as Phase) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(a) && !b) || tabs) ? PAGES[page]! : null;
   const own = page === 'practise' ? generalPage(a, b, exam) : null, has = phase && exam ? phasesOf(exam).includes(phase) : null, P = found && phase && has ? PRACTICE[phase] : null;
   return {
     title: own ? own.title : found && phase ? nameOf(exam, phase) : found?.title ?? 'Page not found',

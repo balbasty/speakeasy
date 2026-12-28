@@ -14,7 +14,7 @@ import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
 import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until } from './serve.mjs';
 
-const { server, site, asked, out, checks, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
+const { server, site, asked, out, checks, heard, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
 const problems = [], outside = [], done = [];
 const only = option('--only');
@@ -299,12 +299,12 @@ for (const [size, width, height] of SIZES) {
     const about = g7(await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
-  await examsAt({ step, open, fits, size, viewport, phone });
+  await examsAt({ step, open, fits, size, viewport, phone, heard });
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
-  await aloudAt({ step, open, fits, size, viewport, phone });
+  await aloudAt({ step, open, fits, size, viewport, phone, heard });
   await skillsAt({ step, open, fits, size, viewport, phone });
-  await listenAt({ step, open, fits, size, viewport, phone });
+  if (heard) await listenAt({ step, open, fits, size, viewport, phone });
   await mockAt({ step, open, fits, size, viewport, phone });
   await generalAt({ step, open, fits, size, viewport, phone, asked, W });
   await mixAt({ step, open, fits, size, viewport, phone, W });

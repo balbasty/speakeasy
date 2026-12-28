@@ -6,7 +6,7 @@ import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
 import './scripts/switch.ts'; // before src/config.ts
 import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
-import { withAnswers, withCheck } from './scripts/check-parts.ts';
+import { withAnswers, withCheck, withListening } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
@@ -15,7 +15,7 @@ import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { ALL } from './src/app/lib/exams.ts';
 import { linesOf } from './src/app/lib/types.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
-import { FAKE } from './test/fixture/content.ts';
+import { FAKE, general as spokenOnly } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the chat trial only
@@ -78,7 +78,7 @@ function closed(): Plugin {
   };
 }
 
-function site(): Plugin {
+function site(listens: boolean): Plugin {
   let ending = '';
   return {
     name: 'site',
@@ -91,12 +91,12 @@ function site(): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : (listens ? html.replace('(only the speaking for now)', '(only the speaking and the listening for now)') : html).replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
-      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS));
+      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withListening(withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS), listens));
       const terms = `${options.dir}/terms.html`; writeFileSync(terms, withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
@@ -135,7 +135,7 @@ function withImports(bundle: Bundle, file: string, out = new Set<string>()): Set
 function partsOf(bundle: Bundle, page: string): string {
   const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
   const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
-  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}\\.(json|ts)$`));
+  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken)?\\.(json|ts)$`));
   add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
   for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
   return out.join(' ');
@@ -168,7 +168,7 @@ function firstOf(bundle: Record<string, { type: string; fileName: string; module
 }
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
-function offline(fake: boolean): Plugin {
+function offline(fake: boolean, listens: boolean): Plugin {
   let first = '';
   return {
     name: 'offline', apply: 'build',
@@ -191,7 +191,7 @@ function offline(fake: boolean): Plugin {
         for (const { id } of ALL) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
           if (fake) { // tests get a short tone for every line but these, to see what happens without
-            for (const l of linesOf(FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+            for (const l of linesOf(id === 'languagecert-general' && !listens ? spokenOnly() : FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
             for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
           } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
         }
@@ -216,11 +216,13 @@ function offline(fake: boolean): Plugin {
 
 export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
+  /** Whether the exam has a listening, from the content itself: see src/config.ts. */
+  const listens = fake ? process.env['MARKED_LISTENING'] !== 'off' : 'heard' in (JSON.parse(readFileSync(path('./content/languagecert-general.json'), 'utf8')) as object);
   return {
     base: './',
-    plugins: [credits(), site(), offline(fake)],
-    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    plugins: [credits(), site(listens), offline(fake, listens)],
+    resolve: { alias: fake ? [...(listens ? [] : [{ find: '#content/languagecert-general', replacement: path('./test/fixture/languagecert-general-spoken.ts') }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
+    define: { __MARKED_LISTENING__: JSON.stringify(listens), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'] },

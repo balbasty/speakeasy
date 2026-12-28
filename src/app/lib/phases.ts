@@ -22,6 +22,8 @@ export const PHASE: Record<Phase, { name: string }> = {
 };
 /** What the exam itself calls the part, where its content says so. */
 export const nameOf = (e: Exam | null, phase: Phase): string => (e && partsOf(e).find(p => p.phase === phase)?.name) || PHASE[phase].name;
+/** A few of the shorter things to hear, on a page of its own. */
+export const MIX = { name: 'Listening mix', short: 'Four short conversations and a longer one, different each time.' };
 const MOCK = 'Full mock exam';
 /** What the mock exam with the examiner is, where the app has only some skills. The listening with marked answers is a sitting of its own. */
 export const hereOf = (e: Exam): string => (e.heard ? 'speaking' : e.partly?.here ?? '');

@@ -9,7 +9,7 @@ Until then they are marked "to check".
 2. LanguageCert International ESOL SELT B1 (Speaking & Listening): in the app. Its kinds of task are for later exams too.
 3. Trinity ISE II (B2), all four skills: in the app. It is the first exam with reading and writing. Facts and sources: [ISE-2.md](ISE-2.md).
 4. IELTS Life Skills B1: done. No person has listened to its sounds yet, and no teacher has read its content.
-5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **only the speaking is in the app.** Listening comes next, then reading, then writing. The app says first that they are missing.
+5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **only the speaking is in the app.** The listening is built and waits for its recordings. Then come reading and writing. The app says first that they are missing.
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home B1, then A1 and A2.
 8. IELTS for UKVI, speaking first, then reading and writing. C1 and C2 after that.
@@ -35,6 +35,7 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Role play | `roleplay` | LanguageCert B1 and General | yes |
 | Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner | yes; the app's examiner or partner has fixed lines, said openly |
 | Listen twice, answer aloud | `listening` | LanguageCert | yes; the learner compares the answers |
+| Listen twice, choose or write the answer | `finish`, `dialogues`, `notes`, `debate` | LanguageCert General | built, not in the app yet; the app marks it, because every question has a right answer |
 | Listen twice, make notes, report aloud | `report` | ISE II | yes; the learner compares the points |
 | Read a short text aloud, then answer | `aloud` | LanguageCert General | yes; the learner and an example one after the other, no score |
 | Short talk on a surprise subject | `talk` | LanguageCert B1 and General, IELTS Life Skills, IELTS (to check) | yes |

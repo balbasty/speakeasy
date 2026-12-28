@@ -19,6 +19,13 @@ declare const __EXAMINER_ANSWERS__: boolean | undefined;
  */
 export const EXAMINER_ANSWERS: boolean = (typeof __EXAMINER_ANSWERS__ === 'boolean' ? __EXAMINER_ANSWERS__ : undefined) ?? true;
 
+declare const __MARKED_LISTENING__: boolean | undefined;
+/**
+ * Whether LanguageCert General has its listening with marked answers. Nobody sets this: the build looks for `heard` in the content, so that what the app says of the exam
+ * before its content is loaded can never be ahead of it. Only a build with the invented content can say MARKED_LISTENING=off, to test the time before.
+ */
+export const MARKED_LISTENING: boolean = (typeof __MARKED_LISTENING__ === 'boolean' ? __MARKED_LISTENING__ : undefined) ?? false;
+
 declare const __SOUND_CHECK__: boolean | undefined;
 /**
  * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say

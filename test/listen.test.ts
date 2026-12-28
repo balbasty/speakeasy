@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { canCheck, check, counts, courseOf, cueOf, cut, ended, exerciseOf, goOn, halt, isOver, isRunning, left, listen, moreTime, noSound, onward, partsHeard, placeOf, soon, soundsIn, startAgain, thingOf, tick, tryAgain, type Course, type Hearing } from '../src/app/lib/listen.ts';
+import { canCheck, check, counts, courseOf, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, partsHeard, pickSet, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing } from '../src/app/lib/listen.ts';
 import { elapsed } from '../src/app/lib/clock.ts';
 import { Player } from '../src/app/lib/player.ts';
 import { HEARD, linesOf } from '../src/app/lib/types.ts';
 import { hearing } from './fixture/content.ts';
 
-const e = hearing(), exam = courseOf(e, 'heard-1'), task = (part: (typeof HEARD)[number], n = 1) => exerciseOf(e, part, e[part]!.items.slice(0, n));
+const e = hearing(), exam = courseOf(e, 'heard-1'), task = (part: (typeof HEARD)[number], n = 1) => exerciseOf(e, e[part]!.items.slice(0, n).map(item => ({ phase: part, item })));
 /** Plays a course as a device would: each sound takes `secs`, and the clock ticks four times a second. */
 class Run {
   m: Hearing; t = 0; log: string[] = [];
@@ -67,6 +67,27 @@ describe('an exercise', () => {
   it('goes on without a sound that is not there, and does not count it', () => {
     const x = new Run(task('finish')).to('hear'), { go } = x.m; x.act((m, t) => noSound(m, go - 1, t)); expect(x.m.silent).toEqual([]); x.act((m, t) => noSound(m, go, t)); expect(cueOf(x.m)!.is).toBe('answer'); expect([x.m.silent, x.m.plays]).toEqual([['next-1-1'], {}]); x.act(check); expect(counts(x.m, 'next-1-1')).toBe(false); const z = new Run(task('finish')).to('hear').act((m, t) => noSound(m, m.go, t)).act(tryAgain).all().act(check); expect([z.m.silent, z.m.plays['next-1-1-heard'], counts(z.m, 'next-1-1')]).toEqual([[], 2, true]);
     const y = new Run(task('dialogues')); y.step().act((m, t) => noSound(m, m.go, t)); expect(cueOf(y.m)).toMatchObject({ is: 'wait', why: 'read' }); expect(y.m.silent).toEqual([]);
+  });
+});
+
+describe('what to hear', () => {
+  const chance = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647, often = (done: Record<string, number>) => (id: string) => done[id] ?? 0, ids = (ts: { item: { id: string } }[]) => ts.map(t => t.item.id);
+  it('for an exam is the set of which least was heard, and chance decides between equals', () => {
+    expect(new Set([1, 2, 3, 4, 5, 6, 7, 8].map(n => pickSet(e, often({}), [], chance(n * 7919))))).toEqual(new Set(['heard-1', 'heard-2']));
+    for (let n = 1; n < 30; n++) { expect(pickSet(e, often({ 'next-1-3': 1 }), [], chance(n))).toBe('heard-2'); expect(pickSet(e, often({ 'next-2-1': 1, 'next-2-2': 1, 'pad-1': 9 }), [], chance(n))).toBe('heard-1'); }
+  });
+  it('is another set when one was begun on this page already', () => { for (let n = 1; n < 30; n++) { expect(pickSet(e, often({ 'next-2-1': 1 }), ['heard-1'], chance(n))).toBe('heard-2'); expect(pickSet(e, often({ 'next-2-1': 1 }), ['heard-1', 'heard-2'], chance(n))).toBe('heard-1'); } });
+  it('for the mix is four conversations and one with questions, from the first set first', () => {
+    for (let n = 1; n < 20; n++) { const m = mixOf(e, often({}), chance(n), false); expect(m.map(t => t.phase)).toEqual(['finish', 'finish', 'finish', 'finish', 'dialogues']); expect(new Set(ids(m)).size).toBe(5); expect(ids(m).every(id => id.includes('-1'))).toBe(true); }
+    expect(new Set([1, 2, 3, 4, 5].map(n => ids(mixOf(e, often({}), chance(n * 7919), false)).join())).size).toBeGreaterThan(1);
+    const done = often(Object.fromEntries(ids(inSet(e, 'heard-1')).filter(x => x !== 'next-1-7').map(x => [x, 1]))); expect(ids(mixOf(e, done, chance(3), false))[0]).toBe('next-1-7'); expect(ids(mixOf(e, done, chance(3), false)).slice(1).every(x => /-2-/.test(x))).toBe(true);
+  });
+  it('for the longer mix is the talk and the discussion in turn', () => { const last = (done: Record<string, number>) => mixOf(e, often(done), chance(5), true).at(-1)!.item.id; expect([last({}), last({ 'pad-1': 1 }), last({ 'pad-1': 1, 'views-1': 1 }), last({ 'pad-1': 1, 'pad-2': 1, 'views-1': 1 })]).toEqual(['pad-1', 'views-1', 'pad-2', 'views-2']); });
+  it('has no subject twice in a row, if it can', () => { const x = structuredClone(e); x.finish!.items.forEach((y, i) => { y.subject = i % 2 ? 'a' : 'b'; }); for (let n = 1; n < 20; n++) { const s = mixOf(x, often({}), chance(n), false).map(t => t.item.subject); s.slice(1).forEach((y, i) => { expect(y).not.toBe(s[i]); }); } });
+  it('says the title of each part once, and counts the time of each part by itself', () => {
+    const things = mixOf(e, often({}), chance(1), false), x = new Run(exerciseOf(e, things)); expect(x.log).toEqual(['part-1']); for (let i = 0; i < 4; i++) x.all().act(check).act(onward); expect(x.log.filter(l => l.startsWith('part-'))).toEqual(['part-1', 'part-2']);
+    const first = timeIn(x.m, 'finish', x.t); expect(first).toBeGreaterThan(60_000); x.all().act(startAgain); expect(x.log.at(-1)).toBe(`${things[4]!.item.id}-context`); x.all(); expect(timeIn(x.m, 'finish', x.t)).toBe(first); expect(timeIn(x.m, 'finish', x.t) + timeIn(x.m, 'dialogues', x.t)).toBe(elapsed(x.m.used, x.t)); expect(timeIn(x.m, 'notes', x.t)).toBe(0);
+    const whole = new Run(exam).all(); expect(HEARD.reduce((n, p) => n + timeIn(whole.m, p, whole.t), 0)).toBe(elapsed(whole.m.used, whole.t));
   });
 });
 

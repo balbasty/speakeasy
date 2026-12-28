@@ -9,7 +9,7 @@ import { HEARD } from './types.ts';
 
 /** `of`: which of the things to hear it belongs to, or -1 for the beginning and the end of a part. `answer`: an exercise waits here until the learner checks. */
 export type Cue = { part: HeardPhase; of: number } & (
-  | { is: 'say'; ids: string[] }
+  | { is: 'say'; ids: string[]; title?: true }
   | { is: 'hear'; id: string; time: 1 | 2 }
   | { is: 'wait'; ms: number; why: 'pause' | 'read' | 'between' | 'check' }
   | { is: 'answer' });
@@ -53,12 +53,12 @@ export function courseOf(exam: Exam, set: string): Course {
   });
   return { solo: false, things, cues: clean(cues) };
 }
-/** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. It begins with the title of the part: a phone lets a page make sounds only after one that a tap has started. */
-export function exerciseOf(exam: Exam, part: HeardPhase, items: readonly Listen[]): Course {
-  const p = PAUSES[part], { lines } = exam.heard!, things = items.map(item => ({ phase: part, item }));
+/** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. Each part begins with its title: a phone lets a page make sounds only after one that a tap has started. */
+export function exerciseOf(exam: Exam, things: readonly Thing[]): Course {
+  const { lines } = exam.heard!;
   return { solo: true, things, cues: things.flatMap((t, of) => {
-    const [first, second] = hear(t, part, of, lines.beep.id, undefined);
-    return clean([...(of ? [] : [say(part, of, lines.titles[HEARD.indexOf(part)]!.id)]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
+    const part = t.phase, p = PAUSES[part], [first, second] = hear(t, part, of, lines.beep.id, undefined);
+    return clean([...(things[of - 1]?.phase === part ? [] : [{ ...say(part, of, lines.titles[HEARD.indexOf(part)]!.id), title: true } as Cue]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
   }) };
 }
 /** Every sound that a course needs, to be there before it begins. */
@@ -68,6 +68,7 @@ export const soundsIn = (c: Course): string[] => [...new Set(c.cues.flatMap(x =>
 export interface Hearing {
   course: Course; at: number; go: number; wait: Clock; used: Clock; held: 'pause' | 'cut' | null; free: boolean;
   plays: Readonly<Record<string, number>>; cuts: number; restarts: number; // how often each recording has begun; interruptions; recordings that had to begin again after one
+  spent: Partial<Record<HeardPhase, number>>; // the milliseconds of the parts that are over
   again: readonly string[]; silent: readonly string[]; checked: readonly string[]; // ids of the things to hear: begun again by the learner, without a sound, and marked
 }
 export const cueOf = (m: Hearing): Cue | null => m.course.cues[m.at] ?? null;
@@ -76,12 +77,14 @@ export const isOver = (m: Hearing) => m.at >= m.course.cues.length;
 export const thingOf = (m: Hearing): Thing | null => { const c = cueOf(m); return c && c.of >= 0 ? m.course.things[c.of]! : null; };
 const has = (xs: readonly string[], x: string) => (xs.includes(x) ? xs : [...xs, x]);
 
+/** How long a part has taken so far, without the time when it stood still. Nothing for one that has not begun. */
+export const timeIn = (m: Hearing, part: HeardPhase, now: number): number => m.spent[part] ?? (cueOf(m)?.part === part ? elapsed(m.used, now) - Object.values(m.spent).reduce((a, b) => a + b, 0) : 0);
 /** Another cue begins. A recording counts as heard from its first moment. */
 function enter(m: Hearing, at: number, now: number): Hearing {
-  const c = m.course.cues[at], id = c?.is === 'hear' ? c.id : null;
-  return { ...m, at, go: m.go + 1, free: false, held: null, wait: c?.is === 'wait' ? run(newClock(), now) : newClock(), used: c ? run(m.used, now) : rest(m.used, now), plays: id ? { ...m.plays, [id]: (m.plays[id] ?? 0) + 1 } : m.plays };
+  const c = m.course.cues[at], id = c?.is === 'hear' ? c.id : null, was = m.course.cues[m.at];
+  return { ...m, spent: was && was.part !== c?.part ? { ...m.spent, [was.part]: timeIn(m, was.part, now) } : m.spent, at, go: m.go + 1, free: false, held: null, wait: c?.is === 'wait' ? run(newClock(), now) : newClock(), used: c ? run(m.used, now) : rest(m.used, now), plays: id ? { ...m.plays, [id]: (m.plays[id] ?? 0) + 1 } : m.plays };
 }
-export const listen = (course: Course, now: number): Hearing => enter({ course, at: 0, go: 0, wait: newClock(), used: newClock(), held: null, free: false, plays: {}, cuts: 0, restarts: 0, again: [], silent: [], checked: [] }, 0, now);
+export const listen = (course: Course, now: number): Hearing => enter({ course, at: 0, go: 0, wait: newClock(), used: newClock(), held: null, free: false, plays: {}, cuts: 0, restarts: 0, spent: {}, again: [], silent: [], checked: [] }, 0, now);
 /** The time that is left of a pause, in milliseconds. Null when nothing is counted down. */
 export const left = (m: Hearing, now: number): number | null => { const c = cueOf(m); return c?.is === 'wait' && !m.free ? Math.max(0, c.ms - elapsed(m.wait, now)) : null; };
 /** The time goes on. */
@@ -124,8 +127,8 @@ export function check(m: Hearing, now: number): Hearing {
   const of = cueOf(m)!.of, x = enter(m, m.course.cues.findIndex(c => c.of === of && c.is === 'answer'), now);
   return { ...x, used: rest(x.used, now), checked: has(m.checked, m.course.things[of]!.item.id) };
 }
-/** Where one recording of an exercise begins. The title of the part, at the very start, does not come again. */
-const beginning = (m: Hearing, of: number) => m.course.cues.findIndex((x, i) => i > 0 && x.of === of);
+/** Where one recording of an exercise begins. The title of the part does not come again. */
+const beginning = (m: Hearing, of: number) => m.course.cues.findIndex(x => x.of === of && !(x.is === 'say' && x.title));
 /** The same thing from its beginning. It is then heard more than twice, so it no longer counts. */
 export function startAgain(m: Hearing, now: number): Hearing {
   const c = cueOf(m), t = thingOf(m); if (!m.course.solo || !c || !t || isChecked(m) || !m.plays[t.item.recording.id]) return m;
@@ -135,6 +138,26 @@ export function startAgain(m: Hearing, now: number): Hearing {
 export function tryAgain(m: Hearing, now: number): Hearing { const c = cueOf(m), t = thingOf(m); return c && t && !isChecked(m) && m.silent.includes(t.item.id) ? enter({ ...m, silent: m.silent.filter(x => x !== t.item.id) }, beginning(m, c.of), now) : m; }
 /** After the marks: the next thing, or the end. */
 export const onward = (m: Hearing, now: number): Hearing => (isChecked(m) ? enter(m, m.at + 1, now) : m);
+
+/* ---------- What to hear ---------- */
+type Often = (id: string) => number;
+const itemOf = (exam: Exam, phase: HeardPhase, id: string): Thing[] => exam[phase]!.items.filter(x => x.id === id).map(item => ({ phase, item }));
+/** The things of one set, in the order of the exam. */
+export const inSet = (exam: Exam, set: string, phases: readonly HeardPhase[] = HEARD): Thing[] => { const s = exam.heard!.sets.find(x => x.id === set)!; return phases.flatMap(p => [s[p]].flat().flatMap(id => itemOf(exam, p, id))); };
+/** The set for an exam: one that was not begun yet on this page, then the one of which least was heard before. Chance decides between equals. */
+export function pickSet(exam: Exam, often: Often, begun: readonly string[], random: () => number): string {
+  const all = exam.heard!.sets.map(s => ({ id: s.id, by: [Number(begun.includes(s.id)), inSet(exam, s.id).filter(t => often(t.item.id)).length, random()] }));
+  return all.sort((a, b) => a.by.map((x, i) => x - b.by[i]!).find(x => x) ?? 0)[0]!.id;
+}
+/** A short mix: four conversations without their end, and one with questions. `long`: then also the talk or the discussion, whichever was heard less. What was heard least comes first, then what is in the first sets, so that the last set stays new for an exam. No subject comes twice in a row. */
+export function mixOf(exam: Exam, often: Often, random: () => number, long: boolean): Thing[] {
+  const { sets } = exam.heard!, total = (p: HeardPhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
+  for (const [phase, n] of [['finish', 4], ['dialogues', 1], ...(long ? [[total('debate') < total('notes') ? 'debate' : 'notes', 1] as const] : [])] as [HeardPhase, number][]) {
+    const left = sets.flatMap((s, i) => inSet(exam, s.id, [phase]).map(t => ({ t, by: [often(t.item.id), i, random()] }))).sort((a, b) => a.by.map((x, i) => x - b.by[i]!).find(x => x) ?? 0).map(x => x.t);
+    for (let i = 0; i < n && left.length; i++) out.push(...left.splice(Math.max(0, left.findIndex(t => t.item.subject !== out.at(-1)?.item.subject)), 1));
+  }
+  return out;
+}
 
 /** What counts: marked, heard no more than twice, and not without a sound. */
 export const counts = (m: Hearing, id: string): boolean => m.checked.includes(id) && !m.again.includes(id) && !m.silent.includes(id);

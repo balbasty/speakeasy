@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { dueOf } from '../general/choose.ts';
 import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
 import { MIXED } from '../general/names.ts';
-import { mockName, mockTime, nameOf, shortOf, timeOf, wholeOf } from '../lib/phases.ts';
+import { MIX, mockName, mockTime, nameOf, shortOf, timeOf, wholeOf } from '../lib/phases.ts';
 import { doneIn } from '../lib/next.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
@@ -18,13 +18,15 @@ const door = (s: State, exam: Exam, p: Phase, number: string): Group['doors'][nu
   const last = doneIn(s, exam.id, exam).findLast(x => x.phase === p);
   return { path: p, name: `${number}. ${nameOf(exam, p)}`, text: shortOf(exam, p), note: `${upper(timeOf(exam, p))} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
 };
+const MIX_DOOR: Group['doors'][number] = { path: 'listen-mix', name: MIX.name, text: MIX.short, note: 'About 5 minutes, or longer. Needs sound.', art: <Spot part="mix" /> };
 const groups = (s: State, exam: Exam | null): Group[] => [
   ...(exam ? [{ id: 'exam', name: exam.heard ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
-  ...(exam?.heard ? [{ id: 'heard', name: 'Listening', about: 'No microphone. Use headphones.', doors: exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1))) }] : []),
+  ...(exam?.heard ? [{ id: 'heard', name: 'Listening', about: 'No microphone. Use headphones.', doors: [MIX_DOOR, ...exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1)))] }] : []),
   ...(exam?.paper ? [{ id: 'paper', name: 'Reading and writing', about: 'No microphone. In the real exam this is on paper, so write by hand now and then.', doors: exam.paper.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1))) }] : []),
-  ...(exam ? [{ id: 'mock', name: exam.partly ? wholeOf(exam) : 'The whole exam', about: exam.paper ? 'The real exam has two sittings. Here are both, with no pause and no hints.' : 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: mockName(exam), text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `${upper(mockTime(exam))} minutes.`, art: <Spot part="mock" /> },
+  ...(exam ? [{ id: 'mock', name: exam.heard ? 'The speaking and the listening in one go' : exam.partly ? wholeOf(exam) : 'The whole exam', about: exam.heard ? 'Two mock exams, each with no pause and no hints.' : exam.paper ? 'The real exam has two sittings. Here are both, with no pause and no hints.' : 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: mockName(exam), text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `${upper(mockTime(exam))} minutes.`, art: <Spot part="mock" /> },
+    ...(exam.heard ? [{ path: 'listen', name: mockName(exam, 'heard'), text: 'All four parts. Afterwards you see what was right, and why.', note: `About ${exam.heard.minutes} minutes.`, art: <Spot part="mock" /> }] : []),
     ...(exam.paper ? [{ path: 'paper', name: mockName(exam, true), text: 'All four tasks. Afterwards the app marks the reading, and you look at your texts yourself.', note: `${exam.paper.minutes} minutes.`, art: <Spot part="mock" /> }] : [])] }] : []),
-  { id: 'quiet', name: 'When you cannot speak', about: 'Short exercises on your own. The microphone is never used.', doors: [{ path: 'quiet', name: QUIET.name, text: QUIET.short, note: quietNote(s.general), art: <Spot part="quiet" /> }] },
+  { id: 'quiet', name: 'When you cannot speak', about: 'Short exercises on your own. The microphone is never used.', doors: [{ path: 'quiet', name: QUIET.name, text: QUIET.short, note: quietNote(s.general), art: <Spot part="quiet" /> }, ...(exam?.heard ? [MIX_DOOR] : [])] },
   { id: 'general', name: 'General practice', about: 'Useful for any exam, and for every day. No time limit.', doors: [
     { path: 'mix', name: MIXED.name, text: MIXED.short, note: 'Ten exercises, different each time.', art: <Spot part="mix" /> },
     ...Object.keys(GENERAL).filter(isGeneral).map(k => ({ path: k, name: GENERAL[k].name, text: GENERAL[k].short, note: generalNote(k, s.general), art: <Spot part={k} /> })),

@@ -48,7 +48,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-Only the fake content of the tests has it so far: `test/fixture/heard.ts` is a complete example of two sets, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+The app can do all of it, and waits for its real sets and their recordings. Only the fake content of the tests has it so far: `test/fixture/heard.ts` is a complete example of two sets, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. With them, `partly` is `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -110,7 +110,7 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
   text.
 - `bitrates` gives one sound another bitrate. `beeps` names plain tones: `{ "beep": { "hz": 880, "secs": 0.6 } }`.
 
-A recording may have several voices in one file. No exam uses this yet. Each turn is made by itself, all turns of one voice are brought to the
+A recording may have several voices in one file: its line has `turns`. Only the listening with marked answers uses this. Each turn is made by itself, all turns of one voice are brought to the
 same loudness as those of the other, and then they are joined:
 
 - `casts` maps a recording to the voice of each speaker. `speeds` and `spoken` may also name one turn: `<id>:2` is the second.
@@ -124,6 +124,15 @@ After any change, listen to the new files and run `npm run validate`. It stops w
 ```sh
 node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 ```
+
+For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
+
+**When the listening of LanguageCert General comes in:**
+
+1. Put `finish`, `dialogues`, `notes`, `debate`, `heard` and the new `partly` in `content/languagecert-general.json`, and in the manifest a voice for each speaker (`casts`) and the tone (`beeps`). Make the sounds, run `npm run validate` and `listen-exam.mjs`.
+2. Nothing has to be switched on. The build sees `heard` in the content (`MARKED_LISTENING` in `src/config.ts`), and then the list of exams, the pages about the exam, both notices about privacy and the description of the site speak of the listening.
+3. By hand: README.md (first lines), PLAN.md (the first lines and the section about this exam) and EXAMS.md still say that only the speaking is in the app.
+4. Run all browser tests with the real sounds. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening, to test the time before.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
