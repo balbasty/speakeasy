@@ -2284,11 +2284,11 @@
       {
         "id": "listening-b",
         "finish": [
-          "next-cafe-music",
+          "next-town-hall-band",
           "next-sandwich",
           "next-slides",
           "next-battery",
-          "next-haircut",
+          "next-wrong-day",
           "next-manager",
           "next-tide"
         ],
@@ -2784,12 +2784,12 @@
         }
       },
       {
-        "id": "next-cafe-music",
+        "id": "next-town-hall-band",
         "title": "Music at the town hall",
         "subject": "an evening out",
         "level": "B1",
         "recording": {
-          "id": "next-cafe-music-heard",
+          "id": "next-town-hall-band-heard",
           "speakers": [
             {
               "sex": "m"
@@ -2817,7 +2817,7 @@
           "type": "choose",
           "items": [
             {
-              "id": "next-cafe-music-q1",
+              "id": "next-town-hall-band-q1",
               "n": 1,
               "options": [
                 "Great, I'll see you on Saturday, then.",
@@ -2996,12 +2996,12 @@
         }
       },
       {
-        "id": "next-haircut",
+        "id": "next-wrong-day",
         "title": "The wrong day",
         "subject": "an appointment",
         "level": "B2",
         "recording": {
-          "id": "next-haircut-heard",
+          "id": "next-wrong-day-heard",
           "speakers": [
             {
               "sex": "f"
@@ -3029,7 +3029,7 @@
           "type": "choose",
           "items": [
             {
-              "id": "next-haircut-q5",
+              "id": "next-wrong-day-q5",
               "n": 5,
               "options": [
                 "Don't worry, you're just half an hour late.",
@@ -3408,7 +3408,7 @@
             },
             {
               "by": 1,
-              "text": "I've done that. They'll be ready. What I haven't got is anybody to drive the van."
+              "text": "I've done that. They'll be ready. What I haven't got is anybody to take the van."
             },
             {
               "by": 0,
@@ -3443,7 +3443,7 @@
               "ask": "What is the man going to do?",
               "options": [
                 "ring the warehouse about the samples",
-                "transport some of the furniture",
+                "drive the samples to the fair",
                 "find somebody with a licence"
               ],
               "answer": "b",
@@ -3588,7 +3588,7 @@
             },
             {
               "by": 0,
-              "text": "That's right, I'm afraid. It makes the whole journey nearly five minutes faster."
+              "text": "That's right, I'm afraid. The journey takes too long at the moment. This makes it nearly five minutes faster."
             },
             {
               "by": 1,
@@ -3621,14 +3621,14 @@
               "ask": "What is the woman unhappy about?",
               "options": [
                 "how little the letter explained",
-                "how slow the journey will be",
+                "how long the bus will take",
                 "how far she will have to walk"
               ],
               "answer": "c",
               "why": "Without the stop at Mill Lane, she needs twenty minutes on foot from the next one.",
               "not": {
                 "a": "She says that the letter was very clear, and that she has no quarrel with it.",
-                "b": "The journey will be five minutes faster, and she does not complain about it."
+                "b": "The bus will be nearly five minutes faster, and she does not complain about that."
               },
               "proof": "That's twenty minutes, on foot, with my shopping.",
               "focus": "gist"
@@ -3704,11 +3704,11 @@
             },
             {
               "by": 1,
-              "text": "Hm. It looks awfully narrow to me, and I don't want to drag him down here for nothing."
+              "text": "It looks awfully narrow to me, and I don't want to drag him down here for nothing."
             },
             {
               "by": 0,
-              "text": "No, you're right. Have you got a tape? Let me go and see how wide it is first. Then I'll call him."
+              "text": "No, you're right. Have you got a tape measure? Let me go and see how wide it is first. Then I'll call him."
             }
           ]
         },
@@ -3788,7 +3788,7 @@
             },
             {
               "by": 1,
-              "text": "There's spare cloth there, so I can soon make those longer. No, it's the lining I'm worried about. Look, inside, it's coming apart. I'll have to put a new one in, but I've got just the thing for that."
+              "text": "There's spare cloth there, so I can soon make those longer. What does worry me is the lining. Look, inside, it's coming apart. I'll have to put a new one in, but I've got just the thing for that."
             },
             {
               "by": 0,
@@ -3796,7 +3796,7 @@
             },
             {
               "by": 1,
-              "text": "Ooh, that's tight. But yes, you can have it by the eighteenth."
+              "text": "Oh, that's tight. But yes, you can have it by the eighteenth."
             },
             {
               "by": 0,
@@ -3830,7 +3830,7 @@
                 "a": "The man asks about the sleeves. She can soon make them longer, so they do not worry her.",
                 "b": "The man thought that they would be the problem, but she says that they are perfect."
               },
-              "proof": "it's the lining I'm worried about",
+              "proof": "What does worry me is the lining.",
               "focus": "opinion"
             },
             {
@@ -3920,17 +3920,17 @@
               "n": 12,
               "ask": "What does the woman say about the newsletter?",
               "options": [
-                "It has very few readers.",
-                "It takes two days to write.",
+                "It takes less time than before.",
+                "Ninety people opened it last month.",
                 "It has too few photos."
               ],
               "answer": "a",
-              "why": "Only eleven of ninety people opened it last month.",
+              "why": "It took two days in the past. Now she can do it in a morning.",
               "not": {
-                "b": "The man thinks so, but she says that it takes her only a morning now.",
+                "b": "Ninety people get it. Only eleven of them opened it.",
                 "c": "She put lots of photos in this time, and the man says that they were great."
               },
-              "proof": "eleven people opened it last month",
+              "proof": "I've got that down to a morning",
               "focus": "detail"
             },
             {
@@ -3988,7 +3988,7 @@
             },
             {
               "by": 1,
-              "text": "No, it survived the bus. My sister rang, just when I should have been taking it out of the oven, and, well, you know my sister. By the time we'd finished, it was black underneath."
+              "text": "No, it survived the bus. My neighbour rang, just when I should have been taking it out of the oven, and, well, you know how she talks. By the time we'd finished, it was black underneath."
             },
             {
               "by": 0,
@@ -4025,7 +4025,7 @@
                 "It had too much lemon in it."
               ],
               "answer": "b",
-              "why": "Her sister phoned, and she forgot to take the cake out of the oven. So it was black underneath.",
+              "why": "Her neighbour phoned, and she forgot to take the cake out of the oven. So it was black underneath.",
               "not": {
                 "a": "The man thinks of the bus, but the cake survived that.",
                 "c": "It is a lemon cake, and the man says that it is usually amazing."
@@ -4088,7 +4088,7 @@
             },
             {
               "by": 1,
-              "text": "I see. Well, these things happen. But I'm opening on the first."
+              "text": "I see. Well, mistakes get made. But I'm opening on the first."
             },
             {
               "by": 0,
@@ -4324,6 +4324,7 @@
                   "answer": "reading glasses",
                   "accept": [
                     "reading glasses",
+                    "your reading glasses",
                     "glasses",
                     "pair of glasses"
                   ],
@@ -4414,8 +4415,7 @@
                   "answer": "wooden spoon",
                   "accept": [
                     "wooden spoon",
-                    "spoon",
-                    "old wooden spoon"
+                    "spoon"
                   ],
                   "decoys": [
                     "ruler",
@@ -4433,7 +4433,9 @@
                     "street markets",
                     "markets",
                     "street market",
-                    "market"
+                    "market",
+                    "street market pictures",
+                    "market scenes"
                   ],
                   "decoys": [
                     "sunsets",
@@ -4505,7 +4507,10 @@
                     "cargo ship",
                     "ship",
                     "cargo ship crews",
-                    "ship crews"
+                    "ship crews",
+                    "ships crews",
+                    "to cargo ships",
+                    "on cargo ships"
                   ],
                   "decoys": [
                     "hospitals"
@@ -4572,7 +4577,7 @@
             },
             {
               "by": 0,
-              "text": "Hm. I'd never looked at it like that."
+              "text": "Mm. I'd never looked at it like that."
             },
             {
               "by": 1,
@@ -4816,7 +4821,7 @@
             },
             {
               "by": 1,
-              "text": "Oh, there is. There are cleaners, there are bakers, there are people coming off the last train. And it's only five minutes. No, it's the pavement. It's full of holes. I've fallen over twice, and that's with the lights on."
+              "text": "Oh, there is. There are cleaners, there are bakers, there are people coming off the last train. And it's only five minutes. The trouble is the pavement. It's full of holes. I've fallen over twice, and that's with the lights on."
             },
             {
               "by": 0,
@@ -4848,11 +4853,11 @@
             },
             {
               "by": 1,
-              "text": "You reckon? Doesn't it say how large the savings are, or how they'll be spent?"
+              "text": "You reckon? Doesn't the leaflet give a figure? Or say what the money's for?"
             },
             {
               "by": 0,
-              "text": "Er, no. I worked that out myself. It just says that we'd see the first ones by next summer."
+              "text": "Well, no. I worked that out myself. It just says we'd start saving by next summer."
             },
             {
               "by": 1,
@@ -4860,7 +4865,7 @@
             },
             {
               "by": 0,
-              "text": "Hm. What my son's excited about is the stars. He got a telescope for his birthday, and the only thing he's seen so far is the lamp outside our house."
+              "text": "What my son's excited about is the stars. He got a telescope for his birthday, and the only thing he's seen so far is the lamp outside our house."
             },
             {
               "by": 1,
@@ -4880,11 +4885,11 @@
             },
             {
               "by": 1,
-              "text": "They cost a fortune! It'd take twenty years to pay for them."
+              "text": "Oh, I've seen those. They're clever. Yes, I'd be happy with them."
             },
             {
               "by": 0,
-              "text": "I still think they'd be worth it. And why wait till midnight? I'd say eleven."
+              "text": "Good. But why wait till midnight? I'd say eleven."
             },
             {
               "by": 1,
@@ -4944,13 +4949,13 @@
                 "b": "The man supposes this, but she says that there are other people about.",
                 "c": "The way from the bus stop is only five minutes."
               },
-              "proof": "No, it's the pavement. It's full of holes.",
+              "proof": "The trouble is the pavement. It's full of holes.",
               "focus": "detail"
             },
             {
               "id": "views-lights-q27",
               "n": 27,
-              "ask": "What does the woman think was wrong with the trial in Ellerford?",
+              "ask": "What does the woman think was wrong with the trial?",
               "options": [
                 "It did not last long enough.",
                 "It was done in an unsuitable place.",
@@ -4968,7 +4973,7 @@
             {
               "id": "views-lights-q28",
               "n": 28,
-              "ask": "Why does the café in Ellerford close early, according to the man?",
+              "ask": "Why does the café close early now?",
               "options": [
                 "Its owner wants more free time.",
                 "It has a cheaper competitor.",
@@ -4988,8 +4993,8 @@
               "n": 29,
               "ask": "What does the leaflet say about the savings?",
               "options": [
-                "how they will be spent",
-                "how large they will be",
+                "how the money will be used",
+                "what the yearly figure is",
                 "when they will begin"
               ],
               "answer": "c",
@@ -4998,25 +5003,25 @@
                 "a": "Mending the pavement is only the man's own idea. The leaflet says nothing about it.",
                 "b": "The forty thousand pounds are not in the leaflet. The man worked that out himself."
               },
-              "proof": "It just says that we'd see the first ones by next summer.",
+              "proof": "It just says we'd start saving by next summer.",
               "focus": "fact and opinion"
             },
             {
               "id": "views-lights-q30",
               "n": 30,
-              "ask": "What do the speakers agree about?",
+              "ask": "What do the speakers disagree about?",
               "options": [
-                "where it should stay bright",
-                "what kind of lamps to buy",
-                "what time the lights should go off"
+                "when the switching off should begin",
+                "which streets should stay bright",
+                "what kind of new lamps to get"
               ],
               "answer": "a",
-              "why": "They both want light along the bus route, and not in the other streets.",
+              "why": "He would like eleven, and she says no, because her last bus comes at half past.",
               "not": {
-                "b": "He would like lamps that come on when somebody walks past. She thinks that they cost too much.",
-                "c": "He would like eleven, and she says no, because of her last bus."
+                "b": "They both want light along the bus route, and not in the other streets.",
+                "c": "He would like lamps that come on when somebody walks past, and she would be happy with them too."
               },
-              "proof": "Yes, I'd sign up to that.",
+              "proof": "But why wait till midnight? I'd say eleven.",
               "focus": "both speakers"
             }
           ]
