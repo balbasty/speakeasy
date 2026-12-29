@@ -3,12 +3,14 @@ import { heardWords } from './check-heard.ts';
 import type { Own } from './audio-lines.ts';
 
 /** Other ways to write the same words, as speech models do. */
-const SAME: Record<string, string> = Object.fromEntries('learned learnt|traveling travelling|traveled travelled|favorite favourite|favorites favourites|ok okay|neighbor neighbour|neighbors neighbours|neighborhood neighbourhood|theater theatre|program programme|programs programmes|color colour|colors colours|organized organised|organizing organising|center centre|gray grey|goodby goodbye|practicing practising|apologize apologise|recognize recognise|realized realised|realize realise|behavior behaviour|license licence|mom mum'.split('|').map(x => x.split(' ') as [string, string]));
-const SHORT: [RegExp, string][] = [[/\b(i|you|we|they) have\b/g, "$1've"], [/\bi am\b/g, "i'm"], [/\b(they|we|you) are\b/g, "$1're"], [/\b(it|there|that|he|she|what|who|where) is\b/g, "$1's"], [/\b(i|you|we|they|he|she|it) will\b/g, "$1'll"], [/\b(do|does|did|is|are|was|were|have|has|had|would|could|should) not\b/g, "$1n't"], [/\bgood bye\b/g, 'goodbye']];
+const SAME: Record<string, string> = Object.fromEntries('practice practise|learned learnt|traveling travelling|traveled travelled|favorite favourite|favorites favourites|ok okay|neighbor neighbour|neighbors neighbours|neighborhood neighbourhood|theater theatre|program programme|programs programmes|color colour|colors colours|organized organised|organizing organising|center centre|gray grey|goodby goodbye|practicing practising|apologize apologise|recognize recognise|realized realised|realize realise|behavior behaviour|license licence|mom mum'.split('|').map(x => x.split(' ') as [string, string]));
+const SHORT: [RegExp, string][] = [[/\b(i|you|we|they) have\b/g, "$1've"], [/\bi am\b/g, "i'm"], [/\b(they|we|you) are\b/g, "$1're"], [/\b(it|there|that|he|she|what|who|where) is\b/g, "$1's"], [/\b(i|you|we|they|he|she|it) will\b/g, "$1'll"], [/\b(do|does|did|is|are|was|were|have|has|had|would|could|should) not\b/g, "$1n't"], [/\bgood bye\b/g, 'goodbye'], [/\bany more\b/g, 'anymore'], [/\bto day\b/g, 'today']];
 /** “the 80s” and “the 1960s”, as they are said. */
 const TENS = 'twenties thirties forties fifties sixties seventies eighties nineties'.split(' '), decades = (x: string) => x.replace(/\b(\d\d)?([2-9])0'?s\b/g, (_, c: string | undefined, n: string) => `${c ? `${c} ` : ''}${TENS[Number(n) - 2]}`);
+/** “£35”, as it is said. With pence it stays as it is, because there is more than one way to say that. */
+const money = (x: string) => x.replace(/£(\d+)\b(?!\.\d)/g, (_, n: string) => `${n} pound${n === '1' ? '' : 's'}`);
 /** Only what can be heard: no marks, one spelling, short forms, and numbers in words. */
-export const asHeard = (x: string): string => heardWords(SHORT.reduce((s, [from, to]) => s.replace(from, to), decades(x.toLowerCase().replace(/’/g, "'").replace(/(?<=[a-z])-(?=[a-z])/g, ' ')))).trim().split(' ').map(w => SAME[w] ?? w).join(' ');
+export const asHeard = (x: string): string => heardWords(SHORT.reduce((s, [from, to]) => s.replace(from, to), decades(money(x.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')).replace(/’/g, "'").replace(/(?<=[a-z])-(?=[a-z])/g, ' ')))).trim().split(' ').map(w => SAME[w] ?? w).join(' ');
 /** How far what was heard is from the text: 0 for the same words, and up to 1. */
 export function far(heard: string, text: string): number {
   const a = asHeard(heard).split(' '), b = asHeard(text).split(' '); let row = b.map((_, i) => i + 1);
