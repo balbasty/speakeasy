@@ -62,7 +62,7 @@ export const otherUsual = (exam: string, m: Pick<Manifest, 'voice'>): string[] =
 /** `scripts/people/<exam>-<person>.json`: what is special about one person in one exam. Voice and speed are those of the person, and the loudness is that of the exam.
  * `spoken`, `speeds` and `takes` are for lines that were not heard as written at first. `lines` belongs to the sounds: whoever makes them writes it, and with the pins of a release it says what those were made from.
  * `pack`: where the sounds are, for the build. make-audio.mjs takes it out when it changes a sound. */
-export interface Own { bitrate: number; spoken?: Record<string, string>; speeds?: Record<string, number>; takes?: Record<string, number>; lines: Record<string, string>; pack?: Pack }
+export interface Own { bitrate: number; spoken?: Record<string, string>; speeds?: Record<string, number>; takes?: Record<string, number>; /** Lines that could not be made, and why. The usual voice says them. */ without?: Record<string, string>; lines: Record<string, string>; pack?: Pack }
 /** The bytes and the fingerprint (the start of the SHA-256) of each sound, by its line. */
 export type Known = Record<string, readonly [size: number, print: string]>;
 /** All sounds of one person for one exam in one file, one after the other in the order of their ids: a file of a release, called `<sha256>.bin`. */

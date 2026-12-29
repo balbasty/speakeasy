@@ -30,7 +30,10 @@ export const fine = (away: number, secs: number): boolean => away <= (secs > LON
 export interface Way { speed?: number | undefined; spoken?: string | undefined; take?: number | undefined }
 /** What to try, one after the other. Piper says a line differently each time, and Kokoro only at another speed. The last mark makes some voices add a sound, so it goes in the end. */
 const PIPER: [speed: number | null, cut?: true][] = [[null], [null], [0.9], [0.78], [null], [0.87], [null, true], [0.9, true]], KOKORO: typeof PIPER = [[0.8], [0.95], [0.85], [null, true], [0.85, true]];
-export const ways = (piper: boolean, { spoken }: Way, text: string): Way[] => (piper ? PIPER : KOKORO).map(([speed, cut], n) => ({ speed: speed ?? undefined, spoken: cut ? (spoken ?? text).replace(/[.?!…]$/, '') : spoken, take: piper ? n + 1 : undefined }));
+/** For a sound that is silent, or far too short or long: that is chance with Piper, so there are more takes, and other speeds for Kokoro. */
+const MORE: Record<'piper' | 'kokoro', typeof PIPER> = { piper: [[null], [null], [0.9], [null], [null], [0.85], [null], [null]], kokoro: [[0.9], [0.75], [1]] };
+/** `odd`: with those for such a sound at the end. The takes go on from the one before, so that a later release does not try the same ones again. */
+export const ways = (piper: boolean, { spoken, take = 0 }: Way, text: string, odd = false): Way[] => [...(piper ? PIPER : KOKORO), ...(odd ? MORE[piper ? 'piper' : 'kokoro'] : [])].map(([speed, cut], n) => ({ speed: speed ?? undefined, spoken: cut ? (spoken ?? text).replace(/[.?!…]$/, '') : spoken, take: piper ? take + n + 1 : undefined }));
 export const wayOf = (own: Own, id: string): Way => ({ speed: own.speeds?.[id], spoken: own.spoken?.[id], take: own.takes?.[id] });
 /** Notes how a line is said, in order, and leaves out what is empty. */
 export function setWay(own: Own, id: string, way: Way) {
@@ -41,4 +44,4 @@ export function setWay(own: Own, id: string, way: Way) {
   }
 }
 /** The fields in the order in which people look for them. */
-export const inOrder = ({ bitrate, spoken, speeds, takes, lines, pack }: Own): Own => ({ bitrate, ...(spoken && { spoken }), ...(speeds && { speeds }), ...(takes && { takes }), lines, ...(pack && { pack }) });
+export const inOrder = ({ bitrate, spoken, speeds, takes, without, lines, pack }: Own): Own => ({ bitrate, ...(spoken && { spoken }), ...(speeds && { speeds }), ...(takes && { takes }), ...(without && { without }), lines, ...(pack && { pack }) });

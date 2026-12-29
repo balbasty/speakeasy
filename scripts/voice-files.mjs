@@ -4,23 +4,24 @@
 // For the workflow “Make voice files”, which also takes --only <exam>/<person>,… for a few people:
 //   node scripts/voice-files.mjs jobs --release voices-1                            whose sounds are not in a release yet, or not all of them as they are today
 //   node scripts/voice-files.mjs pack --release voices-1 --out <folder>             one file for each person and exam, from public/audio/people, with its pins
-//   node scripts/voice-files.mjs check --release voices-1 --out <folder>            all of them together: everything must be there and right. Writes pins.json and heard.md
+//   node scripts/voice-files.mjs check --release voices-1 --out <folder> --to <new folder>   all of them together: puts what is complete and right in the new folder, for the release, with pins.json and heard.md, which also say who is missing
+//   node scripts/voice-files.mjs free --release voices-1                            fails if this release exists, or if GitHub does not say
 import { appendFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { clashes, otherUsual, ownFile, written } from './audio-lines.ts';
 import { download } from './download.ts';
-import { clipsOf, current, FOLDER, getPacks, oddPack, packed, pinsOf, put, RELEASE, RELEASED, roles, summary, unpacked } from './people.ts';
+import { clipsOf, current, FOLDER, gaps, getPacks, isFree, oddPack, packed, pinsOf, put, RELEASE, RELEASED, roles, summary, unfit, unpacked } from './people.ts';
 
-const { positionals: [what], values: args } = parseArgs({ allowPositionals: true, options: { release: { type: 'string' }, out: { type: 'string' }, only: { type: 'string' }, packs: { type: 'string' } } });
+const { positionals: [what], values: args } = parseArgs({ allowPositionals: true, options: { release: { type: 'string' }, out: { type: 'string' }, to: { type: 'string' }, only: { type: 'string' }, packs: { type: 'string' } } });
 const root = resolve(import.meta.dirname, '..'), people = join(root, FOLDER), read = (f) => JSON.parse(readFileSync(f, 'utf8')), begun = Date.now(), stop = (...why) => { console.error(why.join('\n')); process.exit(1); };
 const all = roles(), only = args.only ? args.only.split(',') : null, unknown = only?.filter((n) => !all.some((r) => r.name === n)) ?? [], chosen = only ? all.filter((r) => only.includes(r.name)) : all;
 if (unknown.length) stop(`Nobody can be another examiner by the name of ${unknown.join(', ')}. The names are ${all.map((r) => r.name).join(', ')}`);
 if (what !== 'get' && !RELEASE.test(args.release ?? '')) stop('Give the name of the release: --release voices-1, or a higher number');
 if (['pack', 'check'].includes(what) && !args.out) stop('Say which folder: --out <folder>');
 const fileOf = (r) => join(root, ownFile(r.id, r.person.id)), called = (r) => `${r.id}-${r.person.id}`, mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
-/** Whether these sounds are all that a person has to say today, and nothing else. */
-const whole = (r, sounds) => { const n = clipsOf(r).length; return n > 0 && Object.keys(current(r, sounds)).length === n && Object.keys(sounds).length === n; };
+/** Whether a release has all that a person has to say today, and nothing else. */
+const whole = (r) => { const sounds = r.own?.pack?.sounds, g = sounds && gaps(r, sounds); return !!g && !g.missing.length && !g.extra.length; };
 
 if (what === 'get') {
   // If some cannot be had, this still succeeds: the app matters more than its other voices.
@@ -32,7 +33,7 @@ if (what === 'get') {
 }
 
 if (what === 'jobs') {
-  const todo = chosen.filter((r) => !r.own?.pack || !whole(r, r.own.pack.sounds)), clash = todo.flatMap((r) => [...otherUsual(r.id, r.made), ...clashes(r.exam, r.made, r.person)].map((e) => `${r.name}: ${e}`));
+  const todo = chosen.filter((r) => !whole(r)), clash = todo.flatMap((r) => [...otherUsual(r.id, r.made), ...clashes(r.exam, r.made, r.person)].map((e) => `${r.name}: ${e}`));
   if (clash.length) stop(...clash);
   if (!todo.length) stop('Every sound of today is in a release already, so there is nothing to make');
   const out = `names=${todo.map((r) => r.name).join(',')}\nmatrix=${JSON.stringify({ include: todo.map((r) => ({ exam: r.id, person: r.person.id })) })}\n`;
@@ -41,36 +42,47 @@ if (what === 'jobs') {
 } else if (what === 'pack') {
   mkdirSync(args.out, { recursive: true });
   for (const r of chosen) {
-    const { bytes, pack } = packed(join(people, r.person.id, r.id), args.release), wrong = !r.own ? ['it has no file in scripts/people'] : !whole(r, pack.sounds) ? [`it has ${Object.keys(current(r, pack.sounds)).length} of ${clipsOf(r).length} sounds of today, and ${Object.keys(pack.sounds).length} in all`] : oddPack(pack);
+    const { bytes, pack } = packed(join(people, r.person.id, r.id), args.release), unfitting = r.own ? unfit(r, pack.sounds) : 'it has no file in scripts/people', wrong = unfitting ? [unfitting] : oddPack(pack);
     if (wrong.length) stop(...wrong.map((w) => `${r.name}: ${w}`));
     if (r.own.pack?.sha256 === pack.sha256 && r.own.pack.release !== args.release) { console.log(`${r.name} is in ${r.own.pack.release} already`); continue; }
     const own = written({ ...r.own, pack }); writeFileSync(join(args.out, `${pack.sha256}.bin`), bytes); writeFileSync(join(args.out, `${called(r)}.json`), own); writeFileSync(fileOf(r), own);
     console.log(`${r.name}: ${Object.keys(pack.sounds).length} sounds, ${mb(bytes.length)}, ${pack.sha256}.bin`);
   }
+} else if (what === 'free') {
+  if (!await isFree(args.release, process.env.GITHUB_REPOSITORY || 'balbasty/speakeasy', process.env.GH_TOKEN)) stop(`${args.release} exists already. A release is never changed: take the next number`);
+  console.log(`${args.release} is free.`);
 } else if (what === 'check') {
-  const errors = [], pins = {}, bins = new Set(), used = new Set(['pins.json', 'heard.md']), rows = [], left = [];
+  if (!args.to || existsSync(args.to)) stop('Say where the files for the release go: --to <a folder that does not exist yet>');
+  const people = {}, missing = {}, files = {}, rows = [], left = [], out = [], at = (f) => join(args.out, f), json = (f) => { try { return read(at(f)); } catch { return null; } };
+  /** Why the release cannot have this person, or null. */
+  const fault = (r, own, notes) => {
+    if (!own) return existsSync(at(`${called(r)}.json`)) ? 'its pins cannot be read' : notes ? `nothing is new, so what ${r.own?.pack?.release ?? 'an earlier release'} has stays` : 'its job did not finish. The log of the job says why';
+    const odd = oddPack(own.pack ?? {}); if (odd.length) return odd.join('; ');
+    if (own.pack.release !== args.release) return `it is pinned to ${own.pack.release}`;
+    const file = `${own.pack.sha256}.bin`, bytes = existsSync(at(file)) ? readFileSync(at(file)) : null;
+    if (!bytes || !unpacked(bytes, own.pack)) return `${file} is missing or wrong`;
+    const no = unfit({ ...r, own }, own.pack.sounds); if (no) return no;
+    files[file] = bytes; return null;
+  };
   for (const r of chosen) {
-    const name = `${called(r)}.json`, notes = `${called(r)}.heard.json`; used.add(name).add(notes);
-    if (!existsSync(join(args.out, name))) { errors.push(`${r.name} is missing`); continue; }
-    const own = read(join(args.out, name)), now = { ...r, own }, odd = oddPack(own.pack ?? {}); if (odd.length) { errors.push(...odd.map((e) => `${r.name}: ${e}`)); continue; }
-    const bin = `${own.pack.sha256}.bin`; used.add(bin); bins.add(bin);
-    if (own.pack.release !== args.release) errors.push(`${r.name} is pinned to ${own.pack.release}`);
-    if (!existsSync(join(args.out, bin)) || !unpacked(readFileSync(join(args.out, bin)), own.pack)) errors.push(`${r.name}: ${bin} is missing or wrong`);
-    if (!whole(now, own.pack.sounds)) errors.push(`${r.name} does not have the sounds of today`);
-    pins[r.name] = own;
-    if (existsSync(join(args.out, notes))) { const h = read(join(args.out, notes)); rows.push(`| ${r.name} | ${h.clips} | ${h.made} | ${h.again} | ${h.left.length} |`); left.push(...h.left.map((l) => `- ${r.name}, \`${l.id}\`: “${l.text}” was heard as “${l.heard}”`)); }
+    const own = json(`${called(r)}.json`), h = json(`${called(r)}.heard.json`), why = fault(r, own, h);
+    if (why) { missing[r.name] = why; continue; }
+    people[r.name] = own; out.push(...Object.entries(own.without ?? {}).map(([id, w]) => `- ${r.name}, \`${id}\`: ${w}`));
+    if (h) { rows.push(`| ${r.name} | ${h.clips} | ${h.made} | ${h.again} | ${h.left.length} |`); left.push(...h.left.map((l) => `- ${r.name}, \`${l.id}\`: “${l.text}” was heard as “${l.heard}”`)); }
   }
-  errors.push(...readdirSync(args.out).filter((f) => !used.has(f)).map((f) => `${f} was not expected`));
-  if (errors.length) stop(...errors);
-  const report = `# What a speech model heard\n\nEach new sound was written down by Whisper small (English), and made again up to eight times if that was not the text. What is left is mostly spelling, and words that sound the same. A person should listen to these lines.\n\n| | Sounds | New | Made again | Not heard as written |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${left.join('\n')}\n`;
-  writeFileSync(join(args.out, 'pins.json'), `${JSON.stringify(pins)}\n`); writeFileSync(join(args.out, 'heard.md'), report);
+  const gone = Object.entries(missing).map(([name, why]) => `- ${name}: ${why}`), some = Object.keys(people).length;
+  const report = `# What is in this release\n\n${some} of the ${chosen.length} that were to be made.${gone.length ? ` **These are missing.** A later release can add them.\n\n${gone.join('\n')}` : ''}\n${out.length ? `\n## Lines without a sound\n\nNone of the tries was right, so the usual voice says them.\n\n${out.join('\n')}\n` : ''}\n## What a speech model heard\n\nEach new sound was written down by Whisper small (English), and made again up to eight times if that was not the text. What is left is mostly spelling, and words that sound the same. A person should listen to these lines.\n\n| | Sounds | New | Made again | Not heard as written |\n|---|---|---|---|---|\n${rows.join('\n')}\n\n${left.join('\n')}\n`;
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report.slice(0, 900_000)); // GitHub takes 1 MB
-  console.log(`All ${bins.size} files are right.`);
+  if (gone.length) console.error(`Missing:\n${gone.join('\n')}`);
+  if (!some) stop('Nothing is complete, so there is no release');
+  mkdirSync(args.to, { recursive: true }); for (const [f, b] of Object.entries(files)) writeFileSync(join(args.to, f), b);
+  writeFileSync(join(args.to, 'pins.json'), `${JSON.stringify({ people, missing })}\n`); writeFileSync(join(args.to, 'heard.md'), report);
+  console.log(`${Object.keys(files).length} files are right.`);
 } else if (what === 'pin') {
   const host = { name: 'The release', waits: [2, 5, 10], patience: 120 }, until = Date.now() + 30 * 60_000;
   const get = async (file, ok) => { const copy = args.packs && join(args.packs, file); if (!copy) return download(host, RELEASED(args.release, file), { ok, until, log: console.log }); const b = readFileSync(copy); if (!ok(b)) stop(`${copy} is not the expected file`); return b; };
-  let pins; await get('pins.json', (b) => { try { pins = JSON.parse(String(Buffer.from(b))); return !!pins && typeof pins === 'object'; } catch { return false; } });
-  const mine = Object.keys(pins).map((name) => ({ name, role: all.find((r) => r.name === name), own: pins[name] })), wrong = mine.flatMap(({ name, role, own }) => (!role ? [`${name} is nobody here`] : [...oddPack(own?.pack ?? {}), ...(own?.pack?.release === args.release ? [] : ['it is pinned to another release'])].map((e) => `${name}: ${e}`)));
+  let pins; await get('pins.json', (b) => { try { pins = JSON.parse(String(Buffer.from(b))); return !!pins?.people && typeof pins.people === 'object'; } catch { return false; } });
+  const mine = Object.entries(pins.people).map(([name, own]) => ({ name, role: all.find((r) => r.name === name), own })), wrong = mine.flatMap(({ name, role, own }) => (!role ? [`${name} is nobody here`] : [...oddPack(own?.pack ?? {}), ...(own?.pack?.release === args.release ? [] : ['it is pinned to another release'])].map((e) => `${name}: ${e}`)));
   if (wrong.length || !mine.length) stop(...wrong, 'These pins cannot be used');
   for (const { name, role: r, own } of mine) {
     let sounds; await get(`${own.pack.sha256}.bin`, (b) => !!(sounds = unpacked(b, own.pack)));
@@ -79,6 +91,7 @@ if (what === 'jobs') {
     console.log(`${name}: ${mb(own.pack.bytes)}, ${Object.keys(own.pack.sounds).length} sounds${now < n ? `. ${n - now} of ${n} lines have changed since then, and keep the usual voice` : ''}`);
   }
   rmSync(`${people}.new`, { recursive: true, force: true });
+  for (const [name, why] of Object.entries(pins.missing ?? {})) console.log(`${name} is not in this release: ${why}`);
   console.log(`${mine.length} pins are in scripts/people. Look at the changes, run npm run validate, and commit them.`);
-} else stop('Say what to do: get, pin, jobs, pack or check');
+} else stop('Say what to do: get, pin, free, jobs, pack or check');
 process.exit(0);

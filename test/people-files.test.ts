@@ -1,10 +1,12 @@
+import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { hashOf, outdated, personClips, seedOf, written, type Own } from '../scripts/audio-lines.ts';
-import { clipsOf, current, enough, getPacks, holds, LIMIT, oddPack, packed, pinsOf, RELEASED, roles, SITE, soundsIn, summary, unpacked, type Pin, type Role } from '../scripts/people.ts';
+import { clipsOf, current, enough, fitting, gaps, getPacks, holds, isFree, LIMIT, oddPack, packed, pinsOf, RELEASED, roles, SITE, soundsIn, summary, unfit, unpacked, type Pin, type Role } from '../scripts/people.ts';
 import { asHeard, far, fine, inOrder, setWay, strange, wayOf, ways } from '../scripts/takes.ts';
+import { download, type Host } from '../scripts/download.ts';
 import { ALL } from '../src/app/lib/exams.ts';
 
 let dir = ''; const root = () => join(dir, 'people');
@@ -54,9 +56,31 @@ describe('getting the voices for the site', () => {
   });
   it('is quick where no release exists yet and the site has nothing', async () => { const all = three(), p = places(all, none, none), got = await p.run(); expect(Object.keys(got.away)).toHaveLength(3); expect(p.time()).toBe(0); expect(existsSync(join(root(), 'callum'))).toBe(false); });
   it('begins nothing after its limit', async () => { const p = places(three(), has, has, 0.6 * LIMIT), got = await p.run(); expect(p.time()).toBeLessThan(2 * LIMIT); expect(Object.values(got.away).join()).toMatch(/out of time|^$/); expect(got.here.length + Object.keys(got.away).length).toBe(3); });
+  it('goes on with the release after one file that is slow, and with the site for that one', async () => {
+    const all = three(), slow = () => { throw Object.assign(new Error('x'), { name: 'TimeoutError' }); }, p = places(all, (x, l) => (x.pin.name === 'one/callum' ? slow() : has(x, l)), has), got = await p.run();
+    expect(got.away).toEqual({}); expect(p.asked.filter(a => a === 'r one/callum')).toHaveLength(3); expect(p.asked).toContain('r two/callum'); expect(p.asked.filter(a => a.startsWith('s')).every(a => a.startsWith('s one/callum'))).toBe(true); expect(p.log.join()).not.toMatch(/not asked again/);
+  });
   it('leaves other sounds alone, which may be somebody’s work', async () => { const all = three(), at = folderOf(all[1]!.pin); mkdirSync(at, { recursive: true }); writeFileSync(join(at, 'a.mp3'), sound(9)); const p = places(all, has, none), got = await p.run(); expect(got.other).toEqual(['one/megan']); expect(soundsIn(at)!.a![0]).toBe(2509); expect(p.log.join()).toMatch(/They stay/); });
   it('takes a copy that is here, unless it is wrong', async () => { const all = three(), copies = join(dir, 'copies'); mkdirSync(copies); for (const x of all) writeFileSync(join(copies, `${x.pin.pack.sha256}.bin`), x === all[0] ? 'broken' : x.bytes); const p = places(all, has, none); expect((await p.run({ copies })).here).toHaveLength(3); expect(p.asked).toEqual(['r one/callum']); });
   it('does nothing without pins', async () => { const got = await getPacks(root(), []); expect(got.here).toEqual([]); expect(summary(got)).toMatch(/no sounds are pinned/); });
+});
+
+describe('a place that has many files', () => {
+  const ok = () => true, late = () => { throw Object.assign(new Error('x'), { name: 'TimeoutError' }); }, how = (get: () => Response) => ({ ok, until: Infinity, wait: async () => {}, get: (async () => get()) as unknown as typeof fetch }), good = () => new Response('x');
+  const host = (lives?: number): Host => ({ name: 'It', waits: [1], patience: 9, ...(lives && { lives }) });
+  it('is given up after several failures in a row, and not after as many with others between', async () => {
+    const h = host(3); for (const get of [late, late, good, late, late]) await download(h, 'u', how(get)).catch(() => {}); expect(h.off).toBeUndefined(); await expect(download(h, 'u', how(late))).rejects.toThrow('too slow'); expect(h.off).toBe('too slow'); await expect(download(h, 'u', how(good))).rejects.toThrow('too slow');
+  });
+  it('is given up after the first one, if nothing is said', async () => { const h = host(); await download(h, 'u', how(late)).catch(() => {}); expect(h.off).toBe('too slow'); });
+  it('is given up at once when it refuses twice', async () => { const h = host(3); let n = 0; await download(h, 'u', how(() => { n++; return new Response('', { status: 429 }); })).catch(() => {}); expect(n).toBe(2); expect(h.off).toBe('status 429'); });
+  it('is not asked again by a file that was waiting when another one found out', async () => { const h = host(3); let n = 0; await expect(download(h, 'u', { ...how(() => { n++; return late(); }), wait: async () => { h.off = 'status 403'; } })).rejects.toThrow('status 403'); expect(n).toBe(1); });
+});
+
+describe('the room on the site', () => {
+  const sounds = (n: number) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`l${i}`, [3000, 'x'] as const])), all = ['a', 'b'].flatMap(exam => ['x', 'y', 'z'].map(person => ({ exam, person, sounds: sounds(10) }))), fit = (room: number, list = all) => [...fitting(list, room, ['x', 'y', 'z'], ['a', 'b'])].map(p => `${p.exam}/${p.person}`);
+  it('is for everybody, if there is enough', () => { expect(fit(60)).toHaveLength(6); });
+  it('goes to the first people of every exam, whatever the order they come in', () => { expect(fit(59)).toEqual(['a/x', 'b/x', 'a/y', 'b/y', 'a/z']); expect(fit(25)).toEqual(['a/x', 'b/x']); expect(fit(25, all.toReversed())).toEqual(['a/x', 'b/x']); expect(fit(9)).toEqual([]); expect(fit(-1)).toEqual([]); });
+  it('does not skip somebody for a smaller one, so that it stays the same people', () => { const list = all.map(p => (p.person === 'y' && p.exam === 'a' ? { ...p, sounds: sounds(30) } : p)); expect(fit(45, list)).toEqual(['a/x', 'b/x']); });
 });
 
 describe('the sounds of today', () => {
@@ -66,6 +90,10 @@ describe('the sounds of today', () => {
   it('leave out a line whose words have changed, and one that is gone, so that the usual voice says it', () => {
     const r = role(), sounds = all(r); expect(current(r, sounds)).toEqual(sounds); expect(current(r, { ...sounds, gone: [3000, 'x'] })).toEqual(sounds); const exam = structuredClone(r.exam); exam.greeting[0]!.text += ' And hello again.'; const now = current({ ...r, exam }, sounds); expect(Object.keys(sounds).filter(id => !now[id])).toEqual([exam.greeting[0]!.id]); expect(enough(r, now)).toBe(true);
     expect(enough(r, Object.fromEntries(Object.entries(sounds).slice(0, 0.85 * Object.keys(sounds).length)))).toBe(false); expect(current({ ...r, own: null }, sounds)).toEqual({});
+  });
+  it('fit a release if all are there, but for a few that could not be made', () => {
+    const r = role(), sounds = all(r), ids = Object.keys(sounds), but = (n: number) => Object.fromEntries(Object.entries(sounds).slice(n)), without = (n: number): Role => ({ ...r, own: { ...r.own!, without: Object.fromEntries(ids.slice(0, n).map(id => [id, 'it is silent'])) } });
+    expect(unfit(r, sounds)).toBeNull(); expect(unfit(r, but(1))).toMatch(/1 lines have no sound/); expect(unfit(without(1), but(1))).toBeNull(); expect(unfit(without(1), but(2))).toMatch(/1 lines/); expect(unfit(without(60), but(60))).toMatch(/too many/); expect(unfit(r, { ...sounds, gone: [3000, 'x'] })).toMatch(/not needed: gone/); expect(gaps(without(1), but(1))).toEqual({ missing: [ids[0]], extra: [] });
   });
   it('are other ones with another take, but as before without one', () => {
     const r = role(), id = r.exam.greeting[0]!.id; expect(current({ ...r, own: { ...r.own!, takes: { [id]: 2 } } }, all(r))).not.toHaveProperty(id); expect(outdated(clipsOf({ ...r, own: { ...r.own!, takes: { [id]: 0 } } }), { ...r.own!, speed: 1, loudness: r.made.loudness })).toEqual([]);
@@ -80,13 +108,39 @@ describe('listening to what was made', () => {
   it('tries another take of Piper each time, and another speed of Kokoro', () => {
     const piper = ways(true, {}, 'Why?'), kokoro = ways(false, { spoken: 'Wye?' }, 'Why?'); expect(piper.map(w => w.take)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]); expect(piper.at(-1)).toMatchObject({ speed: 0.9, spoken: 'Why' }); expect(kokoro.every(w => w.take === undefined)).toBe(true); expect(kokoro[0]).toMatchObject({ speed: 0.8, spoken: 'Wye?' }); expect(kokoro.at(-1)!.spoken).toBe('Wye');
   });
+  it('has more tries for a sound that cannot be right, and never the takes of the last release again', () => { expect(ways(true, {}, 'Why?', true).map(w => w.take)).toEqual(Array.from({ length: 16 }, (_, i) => i + 1)); expect(ways(true, { take: 16 }, 'Why?')[0]!.take).toBe(17); expect(ways(false, {}, 'Why?', true).length).toBeGreaterThan(ways(false, {}, 'Why?').length); expect(new Set(ways(false, {}, 'Why?', true).map(w => `${w.speed} ${w.spoken}`)).size).toBe(8); });
   it('notes how a line is said, and nothing for the usual way', () => { const own: Own = { bitrate: 40, speeds: { b: 1 }, lines: {} }; setWay(own, 'a', { speed: 0.9, take: 3 }); expect(own).toEqual({ bitrate: 40, speeds: { a: 0.9, b: 1 }, takes: { a: 3 }, lines: {} }); expect(wayOf(own, 'a')).toEqual({ speed: 0.9, spoken: undefined, take: 3 }); setWay(own, 'a', {}); setWay(own, 'b', {}); expect(own).toEqual({ bitrate: 40, lines: {} }); expect(Object.keys(inOrder({ lines: {}, speeds: { a: 1 }, bitrate: 40 }))).toEqual(['bitrate', 'speeds', 'lines']); });
+});
+
+describe('what goes into a release', () => {
+  const run = (...more: string[]) => spawnSync(process.execPath, ['scripts/voice-files.mjs', ...more], { cwd: new URL('..', import.meta.url), encoding: 'utf8', env: { ...process.env, GITHUB_STEP_SUMMARY: join(dir, 'summary') } }), NAMES = ['gese-5/callum', 'gese-5/megan'];
+  /** What the job of one person hands over. `gone`: the lines that could not be made. */
+  function job(name: string, gone = 0, note = true) {
+    const [id, who] = name.split('/') as [string, string], r = roles([id]).find(x => x.person.id === who)!, folder = join(dir, `s-${who}`), out = join(dir, 'packs'); mkdirSync(folder); mkdirSync(out, { recursive: true });
+    const clips = clipsOf({ ...r, own: null }), own: Own = { bitrate: 40, lines: {} }; clips.forEach((c, i) => { if (i < gone) { if (note) (own.without ??= {})[c.id] = 'it is silent'; return; } own.lines[c.id] = hashOf(c, { bitrate: 40, loudness: r.made.loudness }); writeFileSync(join(folder, `${c.id}.mp3`), sound((i + who.length) % 200)); });
+    const { bytes, pack } = packed(folder, 'voices-9'), at = (f: string) => join(out, f); writeFileSync(at(`${pack.sha256}.bin`), bytes); writeFileSync(at(`${id}-${who}.json`), written({ ...own, pack })); writeFileSync(at(`${id}-${who}.heard.json`), JSON.stringify({ clips: clips.length, made: clips.length, again: 0, left: [], out: [] })); return { bin: at(`${pack.sha256}.bin`), json: at(`${id}-${who}.json`), first: clips[0]!.id };
+  }
+  const check = () => run('check', '--release', 'voices-9', '--only', NAMES.join(), '--out', join(dir, 'packs'), '--to', join(dir, 'release')), pins = () => JSON.parse(readFileSync(join(dir, 'release/pins.json'), 'utf8')) as { people: Record<string, Own>; missing: Record<string, string> }, says = () => readFileSync(join(dir, 'release/heard.md'), 'utf8');
+  it('is everybody, if all jobs are done', () => { NAMES.forEach(n => job(n)); const x = check(); expect(x.stderr).toBe(''); expect(x.status).toBe(0); expect(Object.keys(pins().people)).toEqual(NAMES); expect(pins().missing).toEqual({}); expect(readdirSync(join(dir, 'release'))).toHaveLength(4); expect(says()).toMatch(/2 of the 2/); expect(says()).not.toMatch(/missing/); });
+  it('is whoever is complete, and says who is not, and why', () => {
+    job(NAMES[0]!); writeFileSync(join(dir, 'packs/odd.bin'), 'x'); const x = check(); expect(x.status).toBe(0); expect(Object.keys(pins().people)).toEqual([NAMES[0]]); expect(pins().missing).toEqual({ [NAMES[1]!]: expect.stringMatching(/did not finish/) }); expect(readdirSync(join(dir, 'release'))).toHaveLength(3);
+    for (const t of [says(), readFileSync(join(dir, 'summary'), 'utf8')]) expect(t).toMatch(/1 of the 2[^]*missing[^]*gese-5\/megan: its job did not finish/);
+  });
+  it.each([['a broken file', (j: ReturnType<typeof job>) => { const b = readFileSync(j.bin); b[9]! ^= 1; writeFileSync(j.bin, b); }, /missing or wrong/], ['broken pins', (j: ReturnType<typeof job>) => writeFileSync(j.json, '{'), /cannot be read/], ['another release', (j: ReturnType<typeof job>) => writeFileSync(j.json, readFileSync(j.json, 'utf8').replace('voices-9', 'voices-8')), /pinned to voices-8/]])('never has %s', (_, spoil, why) => { job(NAMES[0]!); const j = job(NAMES[1]!); spoil(j); expect(check().status).toBe(0); expect(pins().missing[NAMES[1]!]).toMatch(why); expect(readdirSync(join(dir, 'release'))).toHaveLength(3); });
+  it('may lack a line that could not be made, but not one that nobody has noticed', () => { const j = job(NAMES[0]!, 1); job(NAMES[1]!, 1, false); expect(check().status).toBe(0); expect(pins().people[NAMES[0]!]!.without).toEqual({ [j.first]: 'it is silent' }); expect(says()).toMatch(new RegExp(`Lines without a sound[^]*gese-5/callum, \`${j.first}\`: it is silent`)); expect(pins().missing[NAMES[1]!]).toMatch(/1 lines have no sound/); });
+  it('is nothing at all if nobody is complete, also where no job has handed over anything', () => { const x = check(); expect(x.status).toBe(1); expect(x.stderr).toMatch(/Nothing is complete/); expect(existsSync(join(dir, 'release'))).toBe(false); job(NAMES[0]!, 100); expect(check().status).toBe(1); expect(existsSync(join(dir, 'release'))).toBe(false); });
+  it('has a name that is free, and GitHub has to say so', async () => {
+    const says = (status: number) => (async (url: string) => { expect(url).toBe('https://api.github.com/repos/a/b/releases/tags/voices-9'); return new Response(null, { status }); }) as typeof fetch; expect(await isFree('voices-9', 'a/b', '', says(404))).toBe(true); expect(await isFree('voices-9', 'a/b', 't', says(200))).toBe(false);
+    for (const s of [401, 403, 429, 500, 502]) await expect(isFree('voices-9', 'a/b', '', says(s))).rejects.toThrow(/does not say/); await expect(isFree('voices-9', 'a/b', '', (async () => { throw new TypeError('fetch failed'); }) as typeof fetch)).rejects.toThrow('fetch failed');
+  });
 });
 
 describe('the workflow that makes the voices', () => {
   const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), flow = read('.github/workflows/make-voice-files.yml');
   it('never puts what a person types into a command', () => { const lines = flow.split('\n').filter(l => /^\s*(- )?run:/.test(l)); expect(lines.length).toBeGreaterThan(8); for (const l of lines) expect(l).not.toContain('${{'); expect(flow).not.toMatch(/run: [|>]/); });
   it('may write only where the release is made, after everything has been checked', () => { expect(flow.match(/contents: write/g)).toHaveLength(1); expect(flow.indexOf('contents: write')).toBeGreaterThan(flow.indexOf('\n  store:')); expect(flow.indexOf('voice-files.mjs check')).toBeLessThan(flow.indexOf('gh release create')); expect(flow).not.toMatch(/gh release (upload|edit|delete)/); expect(flow).toMatch(/^permissions: \{\}$/m); expect(flow).toContain("if: github.ref == 'refs/heads/main'"); });
+  it('makes a release of what is done when some jobs have failed, but not when it was cancelled or had no plan', () => { const store = flow.slice(flow.indexOf('\n  store:')); expect(store).toContain("if: ${{ !cancelled() && needs.plan.result == 'success' }}"); expect(store).toMatch(/voice-files\.mjs check .*--to=release\n/); expect(store).toMatch(/gh release create "\$RELEASE" release\/\*\.bin release\/pins\.json release\/heard\.md/); });
+  it('asks first whether the name is free, and keeps the models as long as the voices', () => { expect(flow.indexOf('voice-files.mjs free')).toBeLessThan(flow.indexOf('voice-models.mjs')); expect(flow).not.toContain('gh release view'); expect([...flow.matchAll(/retention-days: (\d+)/g)].map(m => m[1])).toEqual(['7', '7']); });
   it('has fixed programs and models', () => { const models = JSON.parse(read('scripts/voices/models.json')) as { revision: string; files: Record<string, [number, string]> }[]; for (const m of models) { expect(m.revision).toMatch(/^[0-9a-f]{40}$/); for (const [size, sha] of Object.values(m.files)) { expect(size).toBeGreaterThan(0); expect(sha).toMatch(/^[0-9a-f]{64}$/); } } for (const v of Object.values((JSON.parse(read('scripts/voices/package.json')) as { dependencies: Record<string, string> }).dependencies)) expect(v).toMatch(/^\d/); for (const l of read('scripts/voices/requirements.txt').split('\n').filter(x => /^[a-z]/.test(x))) expect(l).toMatch(/==[\d.]+ \\$/); expect(flow).toContain('--require-hashes'); });
   it('puts the credit of each voice in the release', () => { const notes = read('docs/voice-files.md'); for (const x of ['CSTR', 'datashare.ed.ac.uk/handle/10283/3270', 'datashare.ed.ac.uk/handle/10283/3443', 'CC BY 4.0', 'Kokoro']) expect(notes).toContain(x); for (const r of roles()) expect(notes).toContain(r.person.label); });
 });

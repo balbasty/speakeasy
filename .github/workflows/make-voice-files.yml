@@ -38,11 +38,10 @@ jobs:
         env:
           RELEASE: ${{ inputs.release }}
           ONLY: ${{ inputs.only }}
-      - run: if gh release view "$RELEASE"; then echo "$RELEASE exists already"; exit 1; fi
+      - run: node scripts/voice-files.mjs free --release="$RELEASE" # it also fails if GitHub does not say
         env:
           RELEASE: ${{ inputs.release }}
           GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
       - run: node scripts/voice-models.mjs models # once for all, so that Hugging Face is not asked by every job
       - uses: actions/upload-artifact@v7
         with:
@@ -50,7 +49,7 @@ jobs:
           path: models
           if-no-files-found: error
           compression-level: 0
-          retention-days: 3
+          retention-days: 7 # as long as the voices, so that a job can run again
   make:
     needs: plan
     runs-on: ubuntu-latest
@@ -58,7 +57,7 @@ jobs:
     permissions:
       contents: read
     strategy:
-      fail-fast: false # if one fails, “Re-run failed jobs” makes only that one again
+      fail-fast: false # if one fails, the release has the others
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       RELEASE: ${{ inputs.release }}
@@ -99,6 +98,7 @@ jobs:
           overwrite: true # by a job that runs again
   store:
     needs: [plan, make]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }} # also when some jobs have failed: `check` takes only what is complete, says who is missing, and fails if there is nothing
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -117,10 +117,10 @@ jobs:
           pattern: voice-*
           path: packs
           merge-multiple: true
-      - run: node scripts/voice-files.mjs check --release="$RELEASE" --only="$NAMES" --out=packs
+      - run: node scripts/voice-files.mjs check --release="$RELEASE" --only="$NAMES" --out=packs --to=release
         env:
           NAMES: ${{ needs.plan.outputs.names }}
-      - run: gh release create "$RELEASE" packs/*.bin packs/pins.json packs/heard.md --title "Voice files ${RELEASE#voices-}" --notes-file docs/voice-files.md --latest=false --target "$GITHUB_SHA"
+      - run: gh release create "$RELEASE" release/*.bin release/pins.json release/heard.md --title "Voice files ${RELEASE#voices-}" --notes-file docs/voice-files.md --latest=false --target "$GITHUB_SHA"
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}

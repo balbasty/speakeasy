@@ -35,6 +35,29 @@ export function current(r: Role, sounds: Known): Known {
 /** Whether there is enough to offer this person: nine lines in ten. */
 export const enough = (r: Role, now: Known): boolean => { const all = clipsOf(r).length; return all > 0 && Object.keys(now).length >= 0.9 * all; };
 
+/** What is not as it is today: the lines without a sound, and the sounds that no line needs or that are old. */
+export function gaps(r: Role, sounds: Known): { missing: string[]; extra: string[] } { const now = current(r, sounds); return { missing: clipsOf(r).map(c => c.id).filter(id => !Object.hasOwn(now, id)), extra: Object.keys(sounds).filter(id => !Object.hasOwn(now, id)) }; }
+/** Why a release cannot have these sounds, or null. A line may only be missing if it could not be made and `without` says so, and if there is still enough. */
+export function unfit(r: Role, sounds: Known): string | null {
+  const { missing, extra } = gaps(r, sounds), silent = missing.filter(id => !Object.hasOwn(r.own?.without ?? {}, id)), some = (ids: string[]) => ids.slice(0, 5).join(', ') + (ids.length > 5 ? ' and others' : '');
+  return extra.length ? `${extra.length} sounds are old or not needed: ${some(extra)}` : silent.length ? `${silent.length} lines have no sound: ${some(silent)}` : !enough(r, current(r, sounds)) ? `${missing.length} lines have no sound, which is too many` : null;
+}
+/**
+ * Which of these the site has room for. Cloudflare refuses a site with too many files, and then nothing at all is published, so whoever comes last here stays away: first everybody's
+ * place in src/people.json counts, and then the exam's place in RULES. So each exam keeps some people, and the same ones each time.
+ */
+export function fitting<T extends { exam: string; person: string; sounds: Known }>(all: readonly T[], room: number, people: readonly string[] = (read('src/people.json') as Person[]).map(p => p.id), exams: readonly string[] = Object.keys(RULES)): Set<T> {
+  const place = (p: T) => people.indexOf(p.person) * exams.length + exams.indexOf(p.exam), fit = new Set<T>(); let left = room;
+  for (const p of [...all].sort((a, b) => place(a) - place(b))) { left -= Object.keys(p.sounds).length; if (left < 0) break; fit.add(p); }
+  return fit;
+}
+/** Whether no release has this name yet. Throws if GitHub does not say so clearly: it would be a pity to find out after hours. */
+export async function isFree(release: string, repo: string, token = '', get: typeof fetch = fetch): Promise<boolean> {
+  const { status } = await get(`https://api.github.com/repos/${repo}/releases/tags/${release}`, { headers: { accept: 'application/vnd.github+json', ...(token && { authorization: `Bearer ${token}` }) }, signal: AbortSignal.timeout(30_000) });
+  if (status !== 200 && status !== 404) throw new Error(`GitHub does not say whether ${release} exists: status ${status}`);
+  return status === 404;
+}
+
 const mp3s = (folder: string) => (existsSync(folder) ? readdirSync(folder).filter(f => f.endsWith('.mp3')).sort() : []);
 /** The sounds in a folder. Null if it has none. */
 export function soundsIn(folder: string): Known | null { const all = mp3s(folder); return all.length ? Object.fromEntries(all.map(f => { const b = readFileSync(join(folder, f)); return [f.slice(0, -4), [b.length, print(b)] as const]; })) : null; }
@@ -83,7 +106,7 @@ type Options = { /** A folder with the files of a release. */ copies?: string; /
 /** Gets the sounds that are not in `root` yet: from the release, 42 files at most, and what it does not give from the live site, line by line. All sounds of a person, or none. */
 export async function getPacks(root: string, pins: readonly Pin[], { copies, released, now = Date.now, log = () => {}, ...how }: Options = {}): Promise<Got> {
   const until = now() + LIMIT, got: Got = { here: [], other: [], away: {}, fetched: {} }, whys = new Map<string, string[]>(), left: Pin[] = [];
-  const release: Host = { name: 'Our release', waits: [1, 3], patience: 30 }, site: Host = { name: 'Our site', waits: [1], patience: 15 };
+  const release: Host = { name: 'Our release', waits: [1, 3], patience: 30, lives: 4 }, site: Host = { name: 'Our site', waits: [1], patience: 15, lives: 4 }; // one slow file says nothing about the next
   const count = (host: Host, n: number) => { got.fetched[host.name] = (got.fetched[host.name] ?? 0) + n; }, how_ = { ...how, now, until, log };
   /** Several at a time, until the list is empty. */
   const each = async <T>(list: readonly T[], many: number, run: (x: T) => Promise<void>) => { const rest = [...list]; await Promise.all(Array.from({ length: many }, async () => { for (let x = rest.shift(); x !== undefined; x = rest.shift()) await run(x); })); };

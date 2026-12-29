@@ -1,6 +1,6 @@
 Files the site's build needs: recordings of the examiner's lines, made with the voices of other people. This is not a version of the app.
 
-Each `.bin` file holds all sounds of one person for one exam, as MP3 files one after the other, and is named after its SHA-256. `pins.json` says which is which: for each person and exam the file, and for each line its bytes and the start of its SHA-256, in the order of the names of the lines. `heard.md` lists the lines that a speech model did not hear as written.
+Each `.bin` file holds all sounds of one person for one exam, as MP3 files one after the other, and is named after its SHA-256. `pins.json` says which is which: for each person and exam the file, and for each line its bytes and the start of its SHA-256, in the order of the names of the lines. `heard.md` says who is missing in this release, if anybody is, and lists the lines that have no sound and those that a speech model did not hear as written.
 
 The recordings are by Speakeasy, https://github.com/balbasty/speakeasy, under the Creative Commons Attribution 4.0 International licence (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/. They are computer voices, and the names of the people are invented. If you use them, also credit the voice:
 
