@@ -9,7 +9,7 @@ import { layoutFaults } from './serve.mjs';
 const EXAM = 'ielts-ukvi', NONE = /(?!)/, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">';
 const PARTS = [['enquiry', 'Everyday conversation'], ['briefing', 'Everyday talk'], ['tutorial', 'Study discussion'], ['lecture', 'Lecture']], exam = single(), NOT = /undefined|NaN|\d ?%|\bbands?\b|5\.5|you passed|you pass|same as the real|LanguageCert|twice|second time/i;
 const stretches = part => exam.heard.sets[0][part].map(id => exam[part].items.find(x => x.id === id));
-export async function onceAt({ step, open, fits, size, viewport, phone }) {
+export async function onceAt({ step, open, fits, size, viewport, phone, reads }) {
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [];
   /** Nothing that was chosen or typed is anywhere in the browser, and none of it was read as HTML. */
   const clean = async page => { assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, (await indexedDB.databases?.()) ?? []])), /secret|garden|ribbon|promise|Fake/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text'); };
@@ -32,7 +32,7 @@ export async function onceAt({ step, open, fits, size, viewport, phone }) {
     // An exam where everything is heard once has no mix, and none of the parts of the other listening.
     await p.at('practise/listen-mix'); await p.says(/^Practise$/); for (const r of ['finish', 'notes']) { await p.at(`practise/${r}`); await page.getByText('does not have this part').waitFor(); }
     await p.at('practise'); assert.equal(await page.getByRole('link', { name: /Listening mix/ }).count(), 0); for (const [part, name] of PARTS) assert.match(await page.locator(`main a[href$="practise/${part}"]`).first().innerText(), new RegExp(name)); await fits(page, 'lo-practise', true);
-    await p.at('exam'); const about = await text(); for (const says of [/40 questions, and you hear everything once\./, /The speaking has three parts, the listening four and the writing two\./, /The listening and the writing are on a computer\./, /4\. Lecture, about 8 minutes/, /only British and American/]) assert.match(about, says); assert.doesNotMatch(about, /twice\.|30 questions/); await fits(page, 'lo-exam', true); await p.at('home'); await page.getByRole('link', { name: 'Mock exam: listening' }).waitFor(); await fits(page, 'lo-home', true); await p.context.close();
+    await p.at('exam'); const about = await text(); for (const says of [/40 questions, and you hear everything once\./, reads ? /The speaking has three parts, the listening four, the reading three and the writing two\./ : /The speaking has three parts, the listening four and the writing two\./, reads ? /The other skills are on a computer\./ : /The listening and the writing are on a computer\./, /4\. Lecture, about 8 minutes/, /only British and American/]) assert.match(about, says); assert.doesNotMatch(about, /twice\.|30 questions/); await fits(page, 'lo-exam', true); await p.at('home'); await page.getByRole('link', { name: 'Mock exam: listening' }).waitFor(); await fits(page, 'lo-home', true); await p.context.close();
   });
   if (phone) await step(`${size}: IELTS listening, with larger text and on small screens`, async () => {
     const p = await enter('enquiry'), { page, tap } = p;
