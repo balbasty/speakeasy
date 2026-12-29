@@ -1,0 +1,5 @@
+// A device that loses a sound and says nothing. In the middle, its place stands still. At the end, nobody hears that it has ended. `never`: it does not begin.
+export const DEAF = () => { window.deaf = window.never = 0; const { addEventListener, play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { if (!window.never) return play.call(this); window.never--; return new Promise(() => {}); }; HTMLMediaElement.prototype.addEventListener = function (type, f, ...more) { return addEventListener.call(this, type, type === 'ended' ? e => { if (window.deaf > 0) window.deaf--; else f(e); } : f, ...more); }; };
+/** Lets the sound stand still, and gives its place. */
+export const freeze = async page => { await page.waitForFunction(() => window.element.currentTime > .2 && window.element.duration > 1 && !window.element.paused); return page.evaluate(() => { window.element.playbackRate = 0; return { at: window.element.currentTime, count: window.heard.length }; }); };
+export const placeNow = page => page.evaluate(() => ({ at: window.element.currentTime, count: window.heard.length }));

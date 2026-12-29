@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { courseOf } from '../src/app/lib/listen.ts';
 import { hearing } from '../test/fixture/content.ts';
+import { DEAF, freeze, placeNow } from './still.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'languagecert-general', NONE = /(?!)/, SECRET = '<img src=x onerror=alert(1)> secret';
@@ -78,6 +79,13 @@ export async function listenAt({ step, open, fits, size, viewport, phone, reads 
     const part = n => page.locator('.parts-nav button').nth(n - 1).click(), ready = async () => { await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); };
     return Object.assign(p, { on, part, ready, start: async () => { await ready(); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); }, set: async () => (await page.evaluate(() => JSON.parse(sessionStorage.getItem('speakeasy:heard-begun')))).at(-1), now });
   };
+  await step(`${size}: listening, a sound that stands still`, async () => {
+    const p = await enter('notes', NONE, ({ page }) => page.addInitScript(DEAF)), { page, tap, now } = p, on = () => page.locator('.session-actions').getByRole('button', { name: 'Go on' }).click(); await p.begin(); await now('Time to read'); await page.evaluate(() => { window.never = 1; }); await tap('Play it now'); await now('Interrupted'); await on(); await now('First time');
+    const { at, count } = await freeze(page), from = Date.now(); await now('Interrupted'); assert.ok(Date.now() - from > 7000, 'not too soon'); await on(); await now('First time');
+    // Going on alone did not help. The next time the file is opened again, at the same place.
+    await now('Interrupted'); const again = await placeNow(page); assert.ok(Math.abs(again.at - at) < .3, `${again.at}, ${at}`); await on(); await page.waitForFunction(x => window.element.currentTime > x, at); await now('Second time in'); assert.equal((await placeNow(page)).count, count, 'it did not begin again');
+    await page.evaluate(() => { window.deaf = 1; }); await page.clock.fastForward(11_000); await now('Second time'); await now('Both times are over'); assert.equal(await page.evaluate(() => window.deaf), 0); assert.equal((await placeNow(page)).count, count + 1); await p.context.close();
+  });
   await step(`${size}: mock exam, listening`, async () => {
     const p = await sit(/ERR_INTERNET_DISCONNECTED .*\/assets\//), { page, tap, says, on, part } = p; await says('Mock exam: listening'); const before = await page.locator('main').innerText(); assert.match(before, /about 35 minutes/); assert.match(before, /We could not find out\./); assert.match(before, /The microphone is never used/); await fits(page, 'lm-before', true);
     await p.ready(); await fits(page, 'lm-check', true); await tap('Play a sentence'); await p.context.setOffline(true); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); assert.equal(await page.getByRole('button', { name: /Pause|More time|Check|again/ }).count(), 0, 'nothing can be stopped or heard again');

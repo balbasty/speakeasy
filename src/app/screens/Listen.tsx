@@ -28,7 +28,7 @@ export type Ears = { current: { sound: (s: Sound) => void; cut: () => void } | n
 /** The player of a page. `sound`: what it does now. */
 export function useListener(exam: Exam): { player: Player; on: Ears; sound: Sound } {
   const [sound, setSound] = useState<Sound>('idle'), on: Ears = useRef<Ears['current']>(null), ref = useRef<Player | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), x => { setSound(x); on.current?.sound(x); }, () => { on.current?.cut(); setSound(x => (x === 'playing' ? 'idle' : x)); }, PATIENCE);
+  const player = ref.current ??= new Player(soundsOf(exam), x => { setSound(x); on.current?.sound(x); }, () => { on.current?.cut(); setSound(x => (x === 'playing' ? 'idle' : x)); }, PATIENCE, true);
   useEffect(() => () => { player.close(); ref.current = null; }, []);
   return { player, on, sound };
 }

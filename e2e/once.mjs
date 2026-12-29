@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { courseOf } from '../src/app/lib/listen.ts';
 import { blocksOf } from '../src/app/lib/types.ts';
 import { single } from '../test/fixture/content.ts';
+import { DEAF, freeze, placeNow } from './still.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'ielts-ukvi', NONE = /(?!)/, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">';
@@ -79,6 +80,12 @@ export async function onceAt({ step, open, fits, size, viewport, phone }) {
     const on = async text => { for (let i = 0; i < 4000; i++) { const x = await bar.textContent({ timeout: 1000 }).catch(() => ''); if (text.test(x)) return x; if (/time to/.test(x) || /^Part \d(, recording \d of 2)?$/.test(x)) await page.clock.fastForward(1000); await page.waitForTimeout(25); } throw new Error(`never: ${text}`); };
     return Object.assign(p, { on, part: n => page.locator('.parts-nav button').nth(n - 1).click(), ready: async () => { await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); }, over: async () => { for (let i = 0; i < 2000 && await bar.count(); i++) { await page.clock.fastForward(1000); await page.waitForTimeout(40); } } });
   };
+  await step(`${size}: IELTS listening, a sound that stands still in the mock exam`, async () => {
+    const p = await sit(NONE, ({ page }) => page.addInitScript(DEAF)), { page, tap, on } = p; await p.ready(); await tap('Start the exam'); await on(/^Part 1, recording 1 of 2, playing/);
+    const { at, count } = await freeze(page); await p.now('Interrupted'); assert.ok(Math.abs((await placeNow(page)).at - at) < .3); await tap('Go on'); await on(/^Part 1, recording 2 of 2, time to read/); assert.equal((await placeNow(page)).count, count + 1, 'only the narrator after it');
+    // The end of a line of the narrator, and of a recording.
+    await page.evaluate(() => { window.deaf = 2; }); await on(/^Part 1, recording 2 of 2, playing/); await on(/^Part 1, time to check/); assert.equal(await page.evaluate(() => window.deaf), 0); await tap('End the exam'); await page.getByRole('dialog').getByRole('button', { name: /^End/ }).click(); await p.says(/right$/); assert.match(await p.text(), /The exam was interrupted once\./); assert.doesNotMatch(await p.text(), /started again/); await p.context.close();
+  });
   await step(`${size}: IELTS listening, the mock exam`, async () => {
     const p = await sit(/ERR_INTERNET_DISCONNECTED .*\/assets\//), { page, tap, says, on, part } = p; await says('Mock exam: listening'); const before = await p.text(); for (const says of [/about 30 minutes/, /You hear everything once\./, /The pauses here are those of the official practice recording\. The real ones may differ\./, /The official practice test shows no clock\. Here the pauses are counted down\./, /Here you tap a letter\./, /The microphone is never used/]) assert.match(before, says); assert.doesNotMatch(before, NOT); assert.equal(before.match(/\bonce\b/g).length, 1); assert.equal(before.match(/\bscore\b/g).length, 1); await fits(page, 'lo-mock-before', true);
     await p.ready(); await p.context.setOffline(true); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); assert.equal(await page.getByRole('button', { name: /Pause|More time|Play|Check|again/ }).count(), 0, 'nothing can be stopped or heard again');
