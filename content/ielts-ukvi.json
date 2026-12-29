@@ -2814,6 +2814,25 @@
           "u1-lecture-a",
           "u1-lecture-b"
         ]
+      },
+      {
+        "id": "u2",
+        "enquiry": [
+          "u2-enquiry-a",
+          "u2-enquiry-b"
+        ],
+        "briefing": [
+          "u2-briefing-a",
+          "u2-briefing-b"
+        ],
+        "tutorial": [
+          "u2-tutorial-a",
+          "u2-tutorial-b"
+        ],
+        "lecture": [
+          "u2-lecture-a",
+          "u2-lecture-b"
+        ]
       }
     ],
     "pauses": {
@@ -3238,6 +3257,368 @@
             ]
           }
         ]
+      },
+      {
+        "id": "u2-enquiry-a",
+        "title": "A night under the stars",
+        "subject": "an observatory visit",
+        "context": {
+          "id": "u2-enquiry-a-context",
+          "text": "Part 1. You will hear a woman phoning an observatory, where people look at the stars. First you have some time to look at questions 1 to 7."
+        },
+        "go": {
+          "id": "u2-enquiry-a-go",
+          "text": "Now listen, and answer questions 1 to 7."
+        },
+        "recording": {
+          "id": "u2-enquiry-a-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "a member of staff"
+            },
+            {
+              "sex": "f",
+              "as": "a visitor"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello, Larkstone Observatory. What can I do for you?"
+            },
+            {
+              "by": 1,
+              "text": "Oh, hello. I'd like to arrange a visit for a group of us from work."
+            },
+            {
+              "by": 0,
+              "text": "Lovely. Are you teachers? We get a lot of those."
+            },
+            {
+              "by": 1,
+              "text": "No, we're nurses, from the same hospital. We all work nights, so we're good at staying awake."
+            },
+            {
+              "by": 0,
+              "text": "You'll need that here! And how many of you will there be?"
+            },
+            {
+              "by": 1,
+              "text": "Well, there are twenty-four of us, but somebody has to look after the patients, so it'll be eighteen."
+            },
+            {
+              "by": 0,
+              "text": "And when would you like to come?"
+            },
+            {
+              "by": 1,
+              "text": "We were thinking of December, because it gets dark so early then."
+            },
+            {
+              "by": 0,
+              "text": "It does, but it's nearly always cloudy up here before Christmas. I'd come in October, if you can. The sky's much clearer."
+            },
+            {
+              "by": 1,
+              "text": "All right, let's do that."
+            },
+            {
+              "by": 0,
+              "text": "Now, the evening begins with a short talk, and you can choose what it's about. We've got one about the moon, and one about comets."
+            },
+            {
+              "by": 1,
+              "text": "We had a talk about the moon at work last year, so the other one, please."
+            },
+            {
+              "by": 0,
+              "text": "Good choice. Normal tickets are fourteen pounds, but for more than ten people, it's only eleven each."
+            },
+            {
+              "by": 1,
+              "text": "That's great. And should everyone bring a warm coat?"
+            },
+            {
+              "by": 0,
+              "text": "No need, we've got a cupboard full of those. But the seats upstairs are made of metal, and you'll be on them for two hours. So please tell everyone to bring a cushion."
+            },
+            {
+              "by": 1,
+              "text": "That'll make them laugh. And I suppose we can't take our phones up there?"
+            },
+            {
+              "by": 0,
+              "text": "Phones are fine, if the screen is dark. A small torch is all right, too. But no umbrellas, please. They drip on the telescope, so we ask people to leave them downstairs."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Evening visit",
+                "text": "Their job: [1]\nHow many will come: [2]\nMonth: [3]\nThe talk will be about: [4]",
+                "items": [
+                  {
+                    "id": "u2-q01",
+                    "n": 1,
+                    "sentence": "Their job: ___",
+                    "answer": "nurses",
+                    "accept": [
+                      "nurses",
+                      "nurse",
+                      "nursing"
+                    ],
+                    "decoys": [
+                      "teachers"
+                    ],
+                    "why": "He guesses teachers, but they work in a hospital.",
+                    "proof": "No, we're nurses, from the same hospital."
+                  },
+                  {
+                    "id": "u2-q02",
+                    "n": 2,
+                    "sentence": "How many will come: ___",
+                    "answer": "eighteen",
+                    "accept": [
+                      "eighteen",
+                      "18"
+                    ],
+                    "decoys": [
+                      "twenty-four"
+                    ],
+                    "why": "There are twenty-four in all, but some of them have to work.",
+                    "proof": "so it'll be eighteen"
+                  },
+                  {
+                    "id": "u2-q03",
+                    "n": 3,
+                    "sentence": "Month: ___",
+                    "answer": "October",
+                    "accept": [
+                      "October",
+                      "Oct"
+                    ],
+                    "decoys": [
+                      "December"
+                    ],
+                    "why": "December is too cloudy, so she agrees to October.",
+                    "proof": "I'd come in October, if you can."
+                  },
+                  {
+                    "id": "u2-q04",
+                    "n": 4,
+                    "sentence": "The talk will be about: ___",
+                    "answer": "comets",
+                    "accept": [
+                      "comets",
+                      "comet"
+                    ],
+                    "decoys": [
+                      "the moon"
+                    ],
+                    "why": "They had a talk about the moon last year, so she takes the other one.",
+                    "proof": "and one about comets"
+                  }
+                ]
+              },
+              {
+                "heading": "Costs and rules",
+                "text": "Price for each person: £[5]\nEverybody should bring: a [6]\nNot allowed upstairs: [7]",
+                "items": [
+                  {
+                    "id": "u2-q05",
+                    "n": 5,
+                    "sentence": "Price for each person: £___",
+                    "answer": "eleven",
+                    "accept": [
+                      "eleven",
+                      "11"
+                    ],
+                    "decoys": [
+                      "fourteen"
+                    ],
+                    "why": "Fourteen pounds is the normal price. A large group pays less.",
+                    "proof": "it's only eleven each"
+                  },
+                  {
+                    "id": "u2-q06",
+                    "n": 6,
+                    "sentence": "Everybody should bring: a ___",
+                    "answer": "cushion",
+                    "accept": [
+                      "cushion"
+                    ],
+                    "decoys": [
+                      "coat"
+                    ],
+                    "why": "There are enough coats there. But the seats are made of metal.",
+                    "proof": "So please tell everyone to bring a cushion."
+                  },
+                  {
+                    "id": "u2-q07",
+                    "n": 7,
+                    "sentence": "Not allowed upstairs: ___",
+                    "answer": "umbrellas",
+                    "accept": [
+                      "umbrellas",
+                      "umbrella"
+                    ],
+                    "decoys": [
+                      "phones",
+                      "torch"
+                    ],
+                    "why": "Phones and small torches are all right. Umbrellas drip on the telescope.",
+                    "proof": "But no umbrellas, please."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u2-enquiry-b",
+        "title": "Before the visit",
+        "subject": "an observatory visit",
+        "context": {
+          "id": "u2-enquiry-b-context",
+          "text": "Soon you will hear more of the conversation. Now you have some time to look at questions 8 to 10."
+        },
+        "go": {
+          "id": "u2-enquiry-b-go",
+          "text": "Now listen, and answer questions 8 to 10."
+        },
+        "recording": {
+          "id": "u2-enquiry-b-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "a member of staff"
+            },
+            {
+              "sex": "f",
+              "as": "a visitor"
+            }
+          ],
+          "turns": [
+            {
+              "by": 1,
+              "text": "And what happens if it's cloudy on the night?"
+            },
+            {
+              "by": 0,
+              "text": "Well, we used to show films in the room downstairs, but there's water coming through the ceiling at the moment. And it's hard to find another evening, because we're usually full until spring. So I'm afraid we'd just have to give you back what you've paid."
+            },
+            {
+              "by": 1,
+              "text": "That's a pity, but I understand. Now, how do we get to you? Is it far to walk from the station?"
+            },
+            {
+              "by": 0,
+              "text": "It's only two miles, but it's a narrow road, and there's no light at all. I wouldn't do it."
+            },
+            {
+              "by": 1,
+              "text": "Then we could all share cars."
+            },
+            {
+              "by": 0,
+              "text": "You could, if there weren't so many of you. We've only got space for three cars up here."
+            },
+            {
+              "by": 1,
+              "text": "All right, I'll hire a minibus. If we all pay a bit, it won't be too expensive."
+            },
+            {
+              "by": 0,
+              "text": "That's what most groups do. Now, if you like, we can make hot soup for everybody."
+            },
+            {
+              "by": 1,
+              "text": "Lovely. I'll have to ask the others, but I won't see them until Monday. Do you need any money from me today?"
+            },
+            {
+              "by": 0,
+              "text": "No, we'll send you a bill in September. What I do need is the booking form from our website, and quite soon, because another group would like the same evening."
+            },
+            {
+              "by": 1,
+              "text": "Then I'd better do that first. I'm at my desk, so you'll have it in ten minutes."
+            },
+            {
+              "by": 0,
+              "text": "Wonderful."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u2-q08",
+                "n": 8,
+                "ask": "What will happen if the sky is cloudy?",
+                "options": [
+                  "They will get a refund.",
+                  "They will come on another evening.",
+                  "They will see films downstairs."
+                ],
+                "answer": "a",
+                "why": "The observatory would give them back what they have paid.",
+                "not": {
+                  "b": "It is hard to find one, because the observatory is usually full until spring.",
+                  "c": "They used to show films, but water is coming through the ceiling of that room."
+                },
+                "proof": "we'd just have to give you back what you've paid",
+                "focus": "plan"
+              },
+              {
+                "id": "u2-q09",
+                "n": 9,
+                "ask": "How will the group travel to the observatory?",
+                "options": [
+                  "on foot from the station",
+                  "in a hired minibus",
+                  "in several shared cars"
+                ],
+                "answer": "b",
+                "why": "There is no space for so many cars, so she will hire a minibus.",
+                "not": {
+                  "a": "The road from the station is narrow and has no light.",
+                  "c": "There is space for only three cars."
+                },
+                "proof": "All right, I'll hire a minibus.",
+                "focus": "decision"
+              },
+              {
+                "id": "u2-q10",
+                "n": 10,
+                "ask": "What will the woman do first after this call?",
+                "options": [
+                  "pay some of the money",
+                  "ask the others about soup",
+                  "complete an online form"
+                ],
+                "answer": "c",
+                "why": "Another group would like the same evening, so she will do it at once.",
+                "not": {
+                  "a": "She will get a bill in September.",
+                  "b": "She will not see the others until Monday."
+                },
+                "proof": "Then I'd better do that first.",
+                "focus": "next step"
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -3528,6 +3909,450 @@
                 "proof": "so fill a flask before you leave the house"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "u2-briefing-a",
+        "title": "A place with a long past",
+        "subject": "an old airfield",
+        "context": {
+          "id": "u2-briefing-a-context",
+          "text": "Part 2. You will hear a volunteer welcoming visitors to an old airfield. First you have some time to look at questions 11 to 15."
+        },
+        "go": {
+          "id": "u2-briefing-a-go",
+          "text": "Now listen, and answer questions 11 to 15."
+        },
+        "recording": {
+          "id": "u2-briefing-a-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a volunteer"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good morning, everyone, and welcome to Wexcombe Airfield. My name's Carol, and I'm one of about sixty volunteers here. Let me tell you a little about the place."
+            },
+            {
+              "by": 0,
+              "text": "Planes flew from here for nearly fifty years. When that ended, some people in the village were delighted. They'd complained about the noise for years, but nobody ever listened. And the company that ran it wasn't short of money, either. It's just that planes got bigger and our runway didn't. They'd have needed another five hundred metres, and there's a river in the way."
+            },
+            {
+              "by": 0,
+              "text": "After that, the place stood empty. We asked the council to buy it for the village, and they said no, very politely. Then we collected money to buy it ourselves, but we got enough for about one corner, so we gave it all back. And one morning, a farmer from just down the road rang me up. He'd bought it for his sheep, and he said, \"Just use it, Carol, and shut the gates at night.\" It's still his, and he's never asked us for a penny."
+            },
+            {
+              "by": 0,
+              "text": "You've probably seen our old fire engine at the gate. Yes, it still goes. Children beg us for a ride, but it hasn't got any seat belts, so the answer is no. And last summer, we tried to water the young trees with it, but there's a hole in the tank. What it's still very good at is pulling. When a lorry gets stuck in the mud here, or a tree falls across the path, we don't call anybody. We just start the old engine."
+            },
+            {
+              "by": 0,
+              "text": "The runway is yours today, all of it. If you've got a kite in the car, go and get it, because the wind is perfect. You can take a bicycle on it, too. Just don't have your picnic on it, please. People drop bits of bread, and then the birds come, hundreds of them. There are tables next to the pond."
+            },
+            {
+              "by": 0,
+              "text": "People often ask me why I spend every weekend here. They think it must be the big, wide view. It's nice, but I live on a hill, and mine at home is better. Or it must be the peace and quiet. Well, come back in the school holidays! No, it's the men and women who used to fly from here. One of them comes every Sunday and tells me about the same bad landing, and it always ends in a different way."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u2-q11",
+                "n": 11,
+                "ask": "Why did planes stop using the airfield?",
+                "options": [
+                  "The village complained about the noise.",
+                  "Its runway was too short.",
+                  "The company was losing money."
+                ],
+                "answer": "b",
+                "why": "The planes got bigger, and there was no room for a longer runway.",
+                "not": {
+                  "a": "People complained, but nobody ever listened to them.",
+                  "c": "The company was not short of money."
+                },
+                "proof": "It's just that planes got bigger and our runway didn't.",
+                "focus": "reason"
+              },
+              {
+                "id": "u2-q12",
+                "n": 12,
+                "ask": "Who does the airfield belong to now?",
+                "options": [
+                  "the village council",
+                  "a local farmer",
+                  "a group of volunteers"
+                ],
+                "answer": "b",
+                "why": "A farmer bought it, and he lets the volunteers use it.",
+                "not": {
+                  "a": "The council did not want to buy it.",
+                  "c": "They did not collect enough money, so they gave it back."
+                },
+                "proof": "It's still his, and he's never asked us for a penny.",
+                "focus": "detail"
+              },
+              {
+                "id": "u2-q13",
+                "n": 13,
+                "ask": "What do the volunteers use the old fire engine for?",
+                "options": [
+                  "watering the young trees",
+                  "giving rides to children",
+                  "moving things that are heavy"
+                ],
+                "answer": "c",
+                "why": "It pulls lorries out of the mud, and trees off the path.",
+                "not": {
+                  "a": "They tried that, but there is a hole in the tank.",
+                  "b": "It has no seat belts, so they always say no."
+                },
+                "proof": "What it's still very good at is pulling.",
+                "focus": "purpose"
+              },
+              {
+                "id": "u2-q14",
+                "n": 14,
+                "ask": "What are visitors asked not to do on the runway?",
+                "options": [
+                  "fly a kite",
+                  "ride a bicycle",
+                  "eat their lunch"
+                ],
+                "answer": "c",
+                "why": "People drop bread, and then hundreds of birds come.",
+                "not": {
+                  "a": "The wind is perfect for a kite, so she tells them to get it.",
+                  "b": "She says that they can take a bicycle on it."
+                },
+                "proof": "Just don't have your picnic on it, please.",
+                "focus": "rule"
+              },
+              {
+                "id": "u2-q15",
+                "n": 15,
+                "ask": "What does Carol like best about the airfield?",
+                "options": [
+                  "old pilots' stories",
+                  "the wide view",
+                  "the quiet hours"
+                ],
+                "answer": "a",
+                "why": "She loves to hear about the same bad landing every Sunday.",
+                "not": {
+                  "b": "It is nice, but the view from her home is better.",
+                  "c": "It is not quiet at all in the school holidays."
+                },
+                "proof": "No, it's the men and women who used to fly from here.",
+                "focus": "opinion"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u2-briefing-b",
+        "title": "Where to find everything",
+        "subject": "an old airfield",
+        "context": {
+          "id": "u2-briefing-b-context",
+          "text": "Soon you will hear more of the talk. Now you have some time to look at the map and at questions 16 to 20."
+        },
+        "go": {
+          "id": "u2-briefing-b-go",
+          "text": "Now listen, and answer questions 16 to 20."
+        },
+        "recording": {
+          "id": "u2-briefing-b-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a volunteer"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Right, let me tell you where everything is. We're standing at the gate, at the bottom of your map, and we're looking up Main Road towards the runway."
+            },
+            {
+              "by": 0,
+              "text": "First, coffee. If you came last year, you'll remember that the café was on the left, just after the gate. Those are the toilets now. The café has moved to the other side of the road, so it's the first thing that you come to on your right."
+            },
+            {
+              "by": 0,
+              "text": "Now walk up Main Road until you get to the Long Path, and turn left there. In a moment, you'll see the pond. We were going to put the playground beside it, but the parents weren't happy about the water. So it's on the other side of the path, on your right, and you'll get to it as soon as you've turned the corner, before you reach the pond."
+            },
+            {
+              "by": 0,
+              "text": "If you stay on that path until it stops, you'll find the plant stall. That's on your right as well, looking across at the water. Nearly everything there was grown by us."
+            },
+            {
+              "by": 0,
+              "text": "Then turn round, come back to Main Road, go straight across it, and follow the Long Path the other way. The big building on your left is the hangar. A lot of people go in there and look for the bike hire, because that's where it used to be. But it's full of old engines now. So walk past the whole building, and the bike hire is just after it, on the same side. If you're standing on the grass opposite the hangar, you're in our car park, and you've missed it."
+            },
+            {
+              "by": 0,
+              "text": "And last of all, the museum. Go back to Main Road, walk up to the runway, and go straight over it. On the other side, you'll see the old control tower on your left. You'd expect the museum to be there, and so did we, but the stairs aren't safe. And the hut next to the tower belongs to a radio club. So turn right instead, and it's just before the trees begin."
+            },
+            {
+              "by": 0,
+              "text": "We close at five. Have a lovely day."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Where on the map is each place?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "at the west end of the path, across it from the pond"
+              },
+              {
+                "letter": "B",
+                "text": "north of the runway, between the road and the trees"
+              },
+              {
+                "letter": "C",
+                "text": "near the gate, between the road and the pond"
+              },
+              {
+                "letter": "D",
+                "text": "north of the path, at the east end of the hangar"
+              },
+              {
+                "letter": "E",
+                "text": "near the gate, east of the road"
+              },
+              {
+                "letter": "F",
+                "text": "north of the runway, beside the tower"
+              },
+              {
+                "letter": "G",
+                "text": "in the corner north of the path and west of the road"
+              },
+              {
+                "letter": "H",
+                "text": "south of the path, opposite the hangar"
+              }
+            ],
+            "items": [
+              {
+                "id": "u2-q16",
+                "n": 16,
+                "text": "the café",
+                "answer": "E",
+                "why": "It has moved across the road, so it is now on the right of somebody who comes in.",
+                "proof": "so it's the first thing that you come to on your right"
+              },
+              {
+                "id": "u2-q17",
+                "n": 17,
+                "text": "the playground",
+                "answer": "G",
+                "why": "It is on the right of the path, soon after the corner, and not beside the pond.",
+                "proof": "you'll get to it as soon as you've turned the corner, before you reach the pond"
+              },
+              {
+                "id": "u2-q18",
+                "n": 18,
+                "text": "the plant stall",
+                "answer": "A",
+                "why": "It is at the end of the same path, across from the water.",
+                "proof": "If you stay on that path until it stops, you'll find the plant stall."
+              },
+              {
+                "id": "u2-q19",
+                "n": 19,
+                "text": "the bike hire",
+                "answer": "D",
+                "why": "It is no longer inside the hangar, but just after it, on the same side of the path.",
+                "proof": "So walk past the whole building, and the bike hire is just after it, on the same side."
+              },
+              {
+                "id": "u2-q20",
+                "n": 20,
+                "text": "the museum",
+                "answer": "B",
+                "why": "People turn right on the other side of the runway, and it is before the trees.",
+                "proof": "So turn right instead, and it's just before the trees begin."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "C",
+                "why": "The café was there last year. Now it is where the toilets are."
+              },
+              {
+                "letter": "F",
+                "why": "This is the hut of a radio club."
+              },
+              {
+                "letter": "H",
+                "why": "This is the car park of the volunteers."
+              }
+            ],
+            "plan": {
+              "title": "Wexcombe Airfield",
+              "h": 76,
+              "north": true,
+              "areas": [
+                {
+                  "kind": "water",
+                  "at": [
+                    8,
+                    58,
+                    22,
+                    12
+                  ],
+                  "name": "Pond"
+                },
+                {
+                  "kind": "building",
+                  "at": [
+                    62,
+                    36,
+                    23,
+                    9
+                  ],
+                  "name": "Hangar"
+                },
+                {
+                  "kind": "green",
+                  "at": [
+                    70,
+                    8,
+                    20,
+                    11
+                  ],
+                  "name": "Trees"
+                },
+                {
+                  "kind": "building",
+                  "at": [
+                    10,
+                    8,
+                    18,
+                    8
+                  ],
+                  "name": "Tower"
+                }
+              ],
+              "ways": [
+                {
+                  "kind": "road",
+                  "points": [
+                    [
+                      50,
+                      76
+                    ],
+                    [
+                      50,
+                      53
+                    ],
+                    [
+                      50,
+                      28
+                    ]
+                  ],
+                  "name": "Main Road"
+                },
+                {
+                  "kind": "road",
+                  "points": [
+                    [
+                      4,
+                      26
+                    ],
+                    [
+                      52,
+                      26
+                    ],
+                    [
+                      96,
+                      26
+                    ]
+                  ],
+                  "name": "Runway"
+                },
+                {
+                  "kind": "path",
+                  "points": [
+                    [
+                      4,
+                      53
+                    ],
+                    [
+                      50,
+                      53
+                    ],
+                    [
+                      96,
+                      53
+                    ]
+                  ],
+                  "name": "Long Path"
+                }
+              ],
+              "spots": [
+                {
+                  "letter": "A",
+                  "x": 9,
+                  "y": 43
+                },
+                {
+                  "letter": "B",
+                  "x": 61,
+                  "y": 13
+                },
+                {
+                  "letter": "C",
+                  "x": 40,
+                  "y": 65
+                },
+                {
+                  "letter": "D",
+                  "x": 92,
+                  "y": 42
+                },
+                {
+                  "letter": "E",
+                  "x": 58,
+                  "y": 64
+                },
+                {
+                  "letter": "F",
+                  "x": 38,
+                  "y": 13
+                },
+                {
+                  "letter": "G",
+                  "x": 38,
+                  "y": 43
+                },
+                {
+                  "letter": "H",
+                  "x": 84,
+                  "y": 62
+                }
+              ],
+              "start": {
+                "x": 50,
+                "y": 73,
+                "name": "You are at the gate"
+              }
+            }
           }
         ]
       }
@@ -3929,6 +4754,439 @@
             ]
           }
         ]
+      },
+      {
+        "id": "u2-tutorial-a",
+        "title": "Four hundred notices",
+        "subject": "a study of noticeboards",
+        "context": {
+          "id": "u2-tutorial-a-context",
+          "text": "Part 3. You will hear two students, Nina and Joel, talking about the notices that people put on public boards. First you have some time to look at questions 21 to 25."
+        },
+        "go": {
+          "id": "u2-tutorial-a-go",
+          "text": "Now listen, and answer questions 21 to 25."
+        },
+        "recording": {
+          "id": "u2-tutorial-a-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "Nina"
+            },
+            {
+              "sex": "m",
+              "as": "Joel"
+            }
+          ],
+          "turns": [
+            {
+              "by": 1,
+              "text": "Nina, shall we go through our noticeboard project once more before we write the report?"
+            },
+            {
+              "by": 0,
+              "text": "Yes, let's. I still can't believe how many notices there were. More than four hundred, and on only five boards."
+            },
+            {
+              "by": 1,
+              "text": "And I had to describe every one of them! I'd better check what we did in the end. We didn't write down what each of them was about, did we?"
+            },
+            {
+              "by": 0,
+              "text": "No, we wanted to. But half of them were about three things at once, so we gave up after the first board."
+            },
+            {
+              "by": 1,
+              "text": "Right. But we did find out when each one was put up."
+            },
+            {
+              "by": 0,
+              "text": "Yes, there was usually a date on it, or somebody in the building could tell us."
+            },
+            {
+              "by": 1,
+              "text": "Then there was the size. I bought a special ruler for that."
+            },
+            {
+              "by": 0,
+              "text": "And you never took it out of your bag, Joel. The paper was nearly always the same, so there was no point."
+            },
+            {
+              "by": 1,
+              "text": "True. But I did note whether it came out of a printer or somebody had used a pen."
+            },
+            {
+              "by": 0,
+              "text": "That was a good idea of yours. What about pictures? Did you count those?"
+            },
+            {
+              "by": 1,
+              "text": "I tried to. But then we couldn't agree on what a picture is. Is a little smiling face a picture? So I took that out again."
+            },
+            {
+              "by": 0,
+              "text": "And we never did the languages, because we couldn't even name all of them. But the place on the board is in your table, isn't it? High up, low down, in a corner?"
+            },
+            {
+              "by": 1,
+              "text": "Yes, for every single one."
+            },
+            {
+              "by": 0,
+              "text": "Good. Now, people are going to ask why we always went there at seven in the morning."
+            },
+            {
+              "by": 1,
+              "text": "I ask myself that, too. All my photos are dark. The light was terrible."
+            },
+            {
+              "by": 0,
+              "text": "It was. And it wasn't because of the cleaners, either. They only clear the boards at the end of the month, so nothing would've been gone by lunchtime."
+            },
+            {
+              "by": 1,
+              "text": "No, I remember now. You went to the first one at noon, didn't you?"
+            },
+            {
+              "by": 0,
+              "text": "I did, and there was always somebody reading! I couldn't see half of it, and I couldn't very well push them away."
+            },
+            {
+              "by": 1,
+              "text": "I'd have loved to see that. By the way, our tutor has read the first draft."
+            },
+            {
+              "by": 0,
+              "text": "And what did she say?"
+            },
+            {
+              "by": 1,
+              "text": "She was very kind. I offered to move the part about our method to the end, but she says that the order is the same for everybody. And she laughed about our title, so that can stay."
+            },
+            {
+              "by": 0,
+              "text": "So she's happy with it?"
+            },
+            {
+              "by": 1,
+              "text": "Not quite. We've got eleven charts in there, and she says that nobody looks at more than four. So we'll have to throw some out."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "truths",
+            "id": "u2-q21-23",
+            "ask": "Which three things did they record about each notice?",
+            "numbers": [
+              21,
+              22,
+              23
+            ],
+            "options": [
+              {
+                "letter": "A",
+                "text": "what it was about",
+                "correct": false,
+                "why": "They wanted to, but many notices were about three things at once.",
+                "proof": "We didn't write down what each of them was about, did we?"
+              },
+              {
+                "letter": "B",
+                "text": "how long it had been there",
+                "correct": true,
+                "why": "They found out when somebody put it on the board.",
+                "proof": "But we did find out when each one was put up."
+              },
+              {
+                "letter": "C",
+                "text": "how big it was",
+                "correct": false,
+                "why": "Joel bought a ruler, but he never used it.",
+                "proof": "The paper was nearly always the same, so there was no point."
+              },
+              {
+                "letter": "D",
+                "text": "if it was printed or handwritten",
+                "correct": true,
+                "why": "Joel noted whether somebody had used a printer or a pen.",
+                "proof": "But I did note whether it came out of a printer or somebody had used a pen."
+              },
+              {
+                "letter": "E",
+                "text": "if it had a picture",
+                "correct": false,
+                "why": "They could not agree on what a picture is, so Joel took this out again.",
+                "proof": "But then we couldn't agree on what a picture is."
+              },
+              {
+                "letter": "F",
+                "text": "which language it was in",
+                "correct": false,
+                "why": "They could not name all the languages.",
+                "proof": "And we never did the languages"
+              },
+              {
+                "letter": "G",
+                "text": "where on the board it was",
+                "correct": true,
+                "why": "It is in Joel's table for every notice.",
+                "proof": "But the place on the board is in your table, isn't it?"
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u2-q24",
+                "n": 24,
+                "ask": "Why did they always visit the boards early in the morning?",
+                "options": [
+                  "The boards would soon be empty.",
+                  "The light was better for photos.",
+                  "Others would not be in their way."
+                ],
+                "answer": "c",
+                "why": "When Nina went at noon, there was always somebody in front of the board.",
+                "not": {
+                  "a": "The cleaners clear the boards only at the end of the month.",
+                  "b": "The light was terrible, and Joel's photos are dark."
+                },
+                "proof": "I did, and there was always somebody reading!",
+                "focus": "reason"
+              },
+              {
+                "id": "u2-q25",
+                "n": 25,
+                "ask": "What will they change after their tutor's comments?",
+                "options": [
+                  "the title of the report",
+                  "how many graphs it has",
+                  "the order of its parts"
+                ],
+                "answer": "b",
+                "why": "There are too many charts, so some of them have to go.",
+                "not": {
+                  "a": "The tutor laughed about it, so it can stay.",
+                  "c": "The order is the same for everybody."
+                },
+                "proof": "So we'll have to throw some out.",
+                "focus": "decision"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u2-tutorial-b",
+        "title": "Five boards, five stories",
+        "subject": "a study of noticeboards",
+        "context": {
+          "id": "u2-tutorial-b-context",
+          "text": "Soon you will hear more of the conversation. Now you have some time to look at questions 26 to 30."
+        },
+        "go": {
+          "id": "u2-tutorial-b-go",
+          "text": "Now listen, and answer questions 26 to 30."
+        },
+        "recording": {
+          "id": "u2-tutorial-b-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "Nina"
+            },
+            {
+              "sex": "m",
+              "as": "Joel"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So let's take the five boards one by one, and say what was special about each of them."
+            },
+            {
+              "by": 1,
+              "text": "All right. The library first. It looks so neat that I was sure somebody tidied it every day."
+            },
+            {
+              "by": 0,
+              "text": "Me too, but I asked, and nobody touches it. And I'd expected lots of book clubs there."
+            },
+            {
+              "by": 1,
+              "text": "There were two of those. The rest came from people with things that they didn't need any more. Skates, lamps, even a table for table tennis. And nobody wanted a penny for them."
+            },
+            {
+              "by": 0,
+              "text": "You got your rucksack there, didn't you?"
+            },
+            {
+              "by": 1,
+              "text": "I did. Next, the launderette. I'd expected cats there. Lost cats, found cats, cats that need a home."
+            },
+            {
+              "by": 0,
+              "text": "There was only one cat. But somebody had written under it, \"I think I saw him on Tuesday\", and under that, \"No, that was mine\", in green ink."
+            },
+            {
+              "by": 1,
+              "text": "Yes, and it was like that all over the board. One person asks something, and the next three tell him what they think. It's like a chat, but on paper."
+            },
+            {
+              "by": 0,
+              "text": "I loved that one. Then there's the sports hall. I wanted to put up a notice about our project, and I couldn't."
+            },
+            {
+              "by": 1,
+              "text": "Why not? Was it full?"
+            },
+            {
+              "by": 0,
+              "text": "No, half empty. But you have to take your notice to the office, and if the man there likes it, he puts a stamp on it."
+            },
+            {
+              "by": 1,
+              "text": "And if he doesn't? Well, never mind. The next one is the supermarket. They've got little cards there, so I'd imagined that they would all look the same."
+            },
+            {
+              "by": 0,
+              "text": "Not at all! People draw on them, and stick things on. And did you notice whose name was at the bottom?"
+            },
+            {
+              "by": 1,
+              "text": "The guitar teacher! There were thirty cards on that board, and he'd put up sixteen of them himself."
+            },
+            {
+              "by": 0,
+              "text": "I nearly rang him, just to ask if he's got any students."
+            },
+            {
+              "by": 1,
+              "text": "And that leaves the church hall. I walked past that board twice before I found it."
+            },
+            {
+              "by": 0,
+              "text": "Everybody does. They keep the spare chairs in front of it, and you have to climb over them if you want to read anything."
+            },
+            {
+              "by": 1,
+              "text": "It's a pity."
+            },
+            {
+              "by": 0,
+              "text": "So, five boards and five stories. Shall I write about the first two, and you do the others?"
+            },
+            {
+              "by": 1,
+              "text": "Wait a minute. That's two for you and three for me."
+            },
+            {
+              "by": 0,
+              "text": "You see? You've always been good with numbers, Joel."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "match",
+            "ask": "What did they notice about each board?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "People needed permission to use it"
+              },
+              {
+                "letter": "B",
+                "text": "Most things on it were free"
+              },
+              {
+                "letter": "C",
+                "text": "Somebody kept it in good order"
+              },
+              {
+                "letter": "D",
+                "text": "People answered each other on it"
+              },
+              {
+                "letter": "E",
+                "text": "It was difficult to get to"
+              },
+              {
+                "letter": "F",
+                "text": "Over half was from one person"
+              },
+              {
+                "letter": "G",
+                "text": "Most notices were about animals"
+              },
+              {
+                "letter": "H",
+                "text": "All the cards looked alike"
+              }
+            ],
+            "items": [
+              {
+                "id": "u2-q26",
+                "n": 26,
+                "text": "the library",
+                "answer": "B",
+                "why": "People gave away things that they did not need.",
+                "proof": "And nobody wanted a penny for them."
+              },
+              {
+                "id": "u2-q27",
+                "n": 27,
+                "text": "the launderette",
+                "answer": "D",
+                "why": "One person asks something, and others write what they think.",
+                "proof": "One person asks something, and the next three tell him what they think."
+              },
+              {
+                "id": "u2-q28",
+                "n": 28,
+                "text": "the sports hall",
+                "answer": "A",
+                "why": "A man in the office has to put a stamp on each notice.",
+                "proof": "But you have to take your notice to the office"
+              },
+              {
+                "id": "u2-q29",
+                "n": 29,
+                "text": "the supermarket",
+                "answer": "F",
+                "why": "A guitar teacher had put up sixteen of the thirty cards.",
+                "proof": "he'd put up sixteen of them himself"
+              },
+              {
+                "id": "u2-q30",
+                "n": 30,
+                "text": "the church hall",
+                "answer": "E",
+                "why": "There are chairs in front of it, and people have to climb over them.",
+                "proof": "They keep the spare chairs in front of it"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "C",
+                "why": "Joel thought so in the library, but nobody touches that board."
+              },
+              {
+                "letter": "G",
+                "why": "Joel expected cats in the launderette, but there was only one."
+              },
+              {
+                "letter": "H",
+                "why": "Joel expected that in the supermarket, but people draw on the cards and stick things on them."
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -4231,6 +5489,308 @@
                     "proof": "it's been put into perfume for centuries"
                   }
                 ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u2-lecture-a",
+        "title": "Small things with a long story",
+        "subject": "buttons",
+        "context": {
+          "id": "u2-lecture-a-context",
+          "text": "Part 4. You will hear a historian giving a talk about buttons. First you have some time to look at questions 31 to 40."
+        },
+        "go": {
+          "id": "u2-lecture-a-go",
+          "text": "Now listen, and answer questions 31 to 40."
+        },
+        "recording": {
+          "id": "u2-lecture-a-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "a historian"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good evening. I'd like you to look down for a moment, at whatever is holding your shirt together. We use buttons every day, and we hardly ever think about them. I didn't, until I was given a jar of old ones. People always guess that it came from my grandmother. No, it was my dentist. The jar stood in his waiting room, and when he retired, he gave it to me."
+            },
+            {
+              "by": 0,
+              "text": "There were buttons thousands of years ago, probably as decoration. But to close their clothes, people mostly used pins and belts. The first buttonholes that we know of are from Germany, in the thirteenth century. And tonight, I want to tell you about two places that once lived on buttons."
+            },
+            {
+              "by": 0,
+              "text": "The first is Dorset, in the south of England. In the sixteen twenties, a merchant there began to sell buttons made of sheep's horn and thread. The best known kind is a small ring, with thread sewn around it and across it. In the books, you'll read that it looks like the wheel of a cart. I've got one here, and what I see is a daisy."
+            },
+            {
+              "by": 0,
+              "text": "He didn't build a factory. Women in the villages did the work at home, while they looked after their children. How many could one of them make in a day? I've read a hundred and forty-four in one book. But I'd rather believe the ones that say about seventy."
+            },
+            {
+              "by": 0,
+              "text": "Then the buttons were sorted, and sewn onto cards. The colour of the card told you how good they were, and the very best ones were sold abroad. Now, you might imagine those on gold, or on silver. Well, they were on pink."
+            },
+            {
+              "by": 0,
+              "text": "In eighteen fifty-one, a button machine was shown in London, and in the end, no one could live on this work any longer. Many families sailed to Canada or Australia."
+            },
+            {
+              "by": 0,
+              "text": "I once tried to make some of these buttons for a coat. I was worried about my eyes, because the thread is so thin, but with a good lamp, that was no trouble. And a friend had sent me the right rings, so I can't blame the material. It's just that I sat there from breakfast until dinner, and I had three."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "How his interest began",
+                "text": "He was given a jar of old buttons by his [31]",
+                "items": [
+                  {
+                    "id": "u2-q31",
+                    "n": 31,
+                    "sentence": "He was given a jar of old buttons by his ___",
+                    "answer": "dentist",
+                    "accept": [
+                      "dentist"
+                    ],
+                    "decoys": [
+                      "grandmother"
+                    ],
+                    "why": "People guess his grandmother, but the jar stood in his dentist's waiting room.",
+                    "proof": "No, it was my dentist."
+                  }
+                ]
+              },
+              {
+                "heading": "Dorset buttons",
+                "text": "To the speaker, a Dorset button looks like a [32]\nHe believes a woman made about [33] buttons a day\nColour of the cards for the best buttons: [34]",
+                "items": [
+                  {
+                    "id": "u2-q32",
+                    "n": 32,
+                    "sentence": "To the speaker, a Dorset button looks like a ___",
+                    "answer": "daisy",
+                    "accept": [
+                      "daisy"
+                    ],
+                    "decoys": [
+                      "wheel"
+                    ],
+                    "why": "The books speak of a wheel, but he sees a daisy.",
+                    "proof": "what I see is a daisy"
+                  },
+                  {
+                    "id": "u2-q33",
+                    "n": 33,
+                    "sentence": "He believes a woman made about ___ buttons a day",
+                    "answer": "seventy",
+                    "accept": [
+                      "seventy",
+                      "70"
+                    ],
+                    "decoys": [
+                      "a hundred and forty-four"
+                    ],
+                    "why": "One book says a hundred and forty-four, but the speaker does not believe it.",
+                    "proof": "But I'd rather believe the ones that say about seventy."
+                  },
+                  {
+                    "id": "u2-q34",
+                    "n": 34,
+                    "sentence": "Colour of the cards for the best buttons: ___",
+                    "answer": "pink",
+                    "accept": [
+                      "pink"
+                    ],
+                    "decoys": [
+                      "gold",
+                      "silver"
+                    ],
+                    "why": "People imagine gold or silver, but the cards were pink.",
+                    "proof": "Well, they were on pink."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u2-q35",
+                "n": 35,
+                "ask": "What was the problem when the speaker made buttons himself?",
+                "options": [
+                  "He needed far too much time.",
+                  "He had the wrong material.",
+                  "He could not see the thread."
+                ],
+                "answer": "a",
+                "why": "He worked from breakfast until dinner and made only three.",
+                "not": {
+                  "b": "A friend had sent him the right rings.",
+                  "c": "He was worried about his eyes, but a good lamp was enough."
+                },
+                "proof": "It's just that I sat there from breakfast until dinner, and I had three.",
+                "focus": "problem"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u2-lecture-b",
+        "title": "The city on the river",
+        "subject": "buttons",
+        "recording": {
+          "id": "u2-lecture-b-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "a historian"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "My second place is Muscatine, a small city on the Mississippi River. Around eighteen ninety, a button maker from Germany came there because of the mussels. The river was full of them, and the inside of their shells shines like a pearl. At its peak, the city made one and a half billion buttons a year, about a third of all the pearl buttons in the world."
+            },
+            {
+              "by": 0,
+              "text": "Now, if you cut round buttons out of a shell, most of the shell is left over. A lot of it was crushed, for roads or for chickens. But some of the shells are still there, with neat round holes in them, and when I went to Muscatine, I wanted one. I spent a whole morning on the river bank, and I found an old spoon. Then I sat down in a playground to eat my lunch, and there was one right between my feet. My wife wanted to put candles in it, but I was quicker. It's on my desk now, and it holds my pencils."
+            },
+            {
+              "by": 0,
+              "text": "But mussels grow slowly, and after ten years, there were hardly any left near the city. It was only then that something was done. The government opened a research station on the river, to breed young mussels and put them back into the water. It was the shells that the factories needed, by the way, and not the pearls. For years, the scientists worked very hard. But there were new dams, and the water was getting dirtier, and most of the mussels never came back. In the early nineteen thirties, nobody wanted to pay for the breeding any longer, and it stopped. And later, there was plastic. It was cheap, and it didn't mind a washing machine."
+            },
+            {
+              "by": 0,
+              "text": "So what happens to all the old buttons? I've got nine jars of them now. I offered them to a museum, and they said, very politely, that they had enough. And if you're thinking of the money, you can buy a whole jar for the price of a sandwich. But I'm always losing buttons, so I just take the next one out of the jar. If you look at my shirt tonight, you'll see five different ones. Thank you."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1
+            },
+            "groups": [
+              {
+                "heading": "A visit to Muscatine",
+                "text": "Buttons were cut from the shells of mussels\nHe found an old shell with holes in it in a [36]\nThe shell now holds his [37]",
+                "items": [
+                  {
+                    "id": "u2-q36",
+                    "n": 36,
+                    "sentence": "He found an old shell with holes in it in a ___",
+                    "answer": "playground",
+                    "accept": [
+                      "playground"
+                    ],
+                    "decoys": [
+                      "river bank"
+                    ],
+                    "why": "He found only a spoon by the river. Then he saw a shell while he was eating his lunch.",
+                    "proof": "Then I sat down in a playground to eat my lunch, and there was one right between my feet."
+                  },
+                  {
+                    "id": "u2-q37",
+                    "n": 37,
+                    "sentence": "The shell now holds his ___",
+                    "answer": "pencils",
+                    "accept": [
+                      "pencils",
+                      "pencil"
+                    ],
+                    "decoys": [
+                      "candles"
+                    ],
+                    "why": "His wife wanted to put candles in it, but it is on his desk.",
+                    "proof": "it holds my pencils"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "truths",
+            "id": "u2-q38-39",
+            "ask": "A research station on the river bred young mussels. Which two things does the speaker say about it?",
+            "numbers": [
+              38,
+              39
+            ],
+            "options": [
+              {
+                "letter": "A",
+                "text": "It was opened before mussels became rare.",
+                "correct": false,
+                "why": "There were hardly any left near the city when something was done.",
+                "proof": "It was only then that something was done."
+              },
+              {
+                "letter": "B",
+                "text": "It belonged to the government.",
+                "correct": true,
+                "why": "The government opened it.",
+                "proof": "The government opened a research station on the river"
+              },
+              {
+                "letter": "C",
+                "text": "It hoped to get pearls from the mussels.",
+                "correct": false,
+                "why": "The factories needed the shells, and not the pearls.",
+                "proof": "It was the shells that the factories needed, by the way, and not the pearls."
+              },
+              {
+                "letter": "D",
+                "text": "It brought most of the mussels back.",
+                "correct": false,
+                "why": "Most of them never came back, because of dams and dirty water.",
+                "proof": "most of the mussels never came back"
+              },
+              {
+                "letter": "E",
+                "text": "It stopped the breeding for lack of money.",
+                "correct": true,
+                "why": "In the early 1930s, nobody wanted to pay for it any longer.",
+                "proof": "nobody wanted to pay for the breeding any longer, and it stopped"
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u2-q40",
+                "n": 40,
+                "ask": "What does the speaker do with his old buttons?",
+                "options": [
+                  "He uses them on his own clothes.",
+                  "He gives them to a museum.",
+                  "He sells them for a little money."
+                ],
+                "answer": "a",
+                "why": "When he loses a button, he takes an old one, so his shirt has five different ones.",
+                "not": {
+                  "b": "He offered them to a museum, but it had enough.",
+                  "c": "A whole jar costs no more than a sandwich, so it is not worth it."
+                },
+                "proof": "so I just take the next one out of the jar",
+                "focus": "detail"
               }
             ]
           }
