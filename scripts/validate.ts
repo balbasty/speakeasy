@@ -9,7 +9,7 @@ import { clipsOf, type General } from '../src/app/general/types.ts';
 import { checkGeneral, checkGeneralAudio } from './check-general.ts';
 import { checkExamples } from './check-examples.ts';
 
-/** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see IELTS_UKVI in src/config.ts. */
+/** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
 const COMING = ['ielts-ukvi'];
 const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20; // MB of sound for one exam
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };

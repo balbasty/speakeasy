@@ -7,7 +7,7 @@ import { Part, usePart } from '../lib/part.ts';
 import { inLetters, lengthOf, mockName, mockOf, nameOf, shortOf, takesOf, skillOf, timeOf, writes } from '../lib/phases.ts';
 import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { pointsOf, sittingsOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
+import { bySkill, pointsOf, sittingsOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
 import { Icon, Title, plural, upper } from '../ui/bits.tsx';
 import { InstallCard } from '../ui/Install.tsx';
 import { BRIEF, Settlement } from './brief.tsx';
@@ -37,7 +37,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
         ? <section class="card next"><p class="who">Start here</p><h2>{hasTopic(prepOf(s, exam.id).topic) ? 'Finish your topic' : 'Choose your topic'}</h2><p>In the first part of the exam you talk about a topic of your own. {pointsOf(exam) ? `Pick one and write ${inLetters(pointsOf(exam))} short points about it.` : 'Pick one and write a few notes.'}</p><p class="row"><a class="btn main" href="#/my-topic">{hasTopic(prepOf(s, exam.id).topic) ? 'Go to my topic' : 'Choose my topic'}</a><a class="btn" href="#/practise">All exercises</a></p></section>
         : <section class="card next"><p class="who">Your next step</p><h2>{nameOf(exam, next)}</h2><p>{shortOf(exam, next)} {upper(takesOf(exam, next))} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
       {exam && <section class="card"><h2>The exam</h2><p>{BRIEF[exam.id]?.how} {lengthOf(exam)}</p>
-        {(exam.heard || exam.paper) && <h3>{exam.heard ? 'Speaking' : 'Speaking and listening'}</h3>}<Parts exam={exam} parts={exam.mock.parts} mock="mock" />
+        {(exam.heard || exam.paper) && <h3>{bySkill(exam) ? 'Speaking' : 'Speaking and listening'}</h3>}<Parts exam={exam} parts={exam.mock.parts} mock="mock" />
         {exam.heard && <><h3>Listening</h3><Parts exam={exam} parts={exam.heard.parts} mock="listen" name={mockName(exam, 'heard')} /></>}
         {sittingsOf(exam).map(x => { const { name, path } = mockOf(exam, x); return <Fragment key={path}><h3>{upper(skillOf(x))}</h3><Parts exam={exam} parts={x.parts} mock={path} name={name} /></Fragment>; })}
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>}

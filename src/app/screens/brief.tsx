@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
-import { MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../../config.ts';
 import { offered } from '../lib/exams.ts';
+import { inList } from '../lib/phases.ts';
+import { has, isHere, notHere, skillsOf } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Out } from '../ui/bits.tsx';
 import { CHECKED, ListLink, listed } from './Choose.tsx';
@@ -11,6 +12,11 @@ interface Brief {
   settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'ukvi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
+/** What the app has of an exam that is taken skill by skill. */
+const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of))}</b>{notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
+/** Where each skill of LanguageCert General happens. */
+const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
+const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },
@@ -18,9 +24,9 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'ielts-life-b1': { how: 'One examiner and two people who take the exam together, in person at a test centre. You talk with the examiner and with the other person.', settlement: 'ielts', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> This exam is level B1. The GOV.UK list has no IELTS Life Skills exam at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
-  'languagecert-general': { how: MARKED_LISTENING ? `In the speaking, one examiner, who is not in the room with you. In the listening${MARKED_WRITING ? ' and the reading, questions on a screen. In the writing, two texts, on a computer too.' : `${MARKED_READING ? ' and the reading' : ''}, questions on a screen.`}` : 'One examiner, who is not in the room with you.', settlement: 'general', first: <><p><b>{MARKED_WRITING ? 'This app has exercises for all four skills of this exam: speaking, listening, reading and writing.' : MARKED_READING ? 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.' : MARKED_LISTENING ? 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.' : 'For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.'}</b>{!MARKED_WRITING && ' The real exam tests all four skills.'}</p>
+  'languagecert-general': { how: HOW, settlement: 'general', first: <><Here of="languagecert-general" />
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
-  'ielts-ukvi': { how: 'One examiner, in person at a test centre. The speaking is recorded.', settlement: 'ukvi', first: <><p><b>For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.</b> The real exam tests all four skills.</p>
+  'ielts-ukvi': { how: 'One examiner, in person at a test centre. The speaking is recorded.', settlement: 'ukvi', first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
 };

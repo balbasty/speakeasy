@@ -48,7 +48,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading and the writing, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -230,7 +230,7 @@ node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 
 For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
 
-The app's own words about the listening come from the content. The build looks for `heard` (`MARKED_LISTENING` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of it. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening. In the same way it looks for `paper` (`MARKED_READING`), and `MARKED_READING=off` leaves out only the reading.
+The app's own words about what it has of LanguageCert General and of IELTS for UKVI come from the content. `scripts/skills.ts` looks which skills are there, in any order (`SKILLS` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of them. `SKILLS=languagecert-general:speaking+listening npx vite build --mode fixture --outDir <folder>` makes the made-up exam with these skills only.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last

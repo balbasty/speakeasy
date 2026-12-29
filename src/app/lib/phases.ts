@@ -1,5 +1,5 @@
 import { talkOf } from './script.ts';
-import { isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
+import { bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -29,7 +29,7 @@ export const nameAnd = (e: Exam | null, phase: Phase, sign: string): string => {
 export const MIX = { name: 'Listening mix', short: 'Four short conversations and a longer one, different each time.' };
 const MOCK = 'Full mock exam';
 /** What the mock exam with the examiner holds, where that is one skill of several: the listening with marked answers, the reading and the writing are sittings of their own, or the app does not have them. Otherwise nothing. */
-export const hereOf = (e: Exam): string => (e.heard ? 'speaking' : e.partly?.here ?? '');
+export const hereOf = (e: Exam): string => (e.partly || bySkill(e) ? 'speaking' : '');
 /** What the mock exam holds, such as “All of the speaking”. */
 export const wholeOf = (e: Exam): string => (hereOf(e) ? `All of the ${hereOf(e)}` : e.paper ? 'All of the speaking and listening' : 'The whole exam');
 /** An exam with reading and writing, or with marked listening, has more than one mock exam: they are sittings of their own in the real one too. */

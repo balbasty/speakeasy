@@ -61,15 +61,10 @@ export function serve() {
   /** Whether this build has the check of sounds. */
   const checks = readFileSync(join(out, 'sw.js'), 'utf8').includes('check/checker');
   if (checks !== readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds')) throw new Error('The privacy notice and the stored files disagree about the check of sounds');
-  /** Whether LanguageCert General has its listening in this build. One without it is made with MARKED_LISTENING=off. */
-  const heard = !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking for now');
-  /** Whether it has its reading too. One without it is made with MARKED_READING=off. */
-  const reads = heard && !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking and the listening for now');
-  /** Whether it has its writing too, and so all four skills. One without it is made with MARKED_WRITING=off. */
-  const writes = reads && !readFileSync(join(out, 'index.html'), 'utf8').includes('listening and reading for now');
-  /** Whether it has IELTS for UKVI. A build without it is made with IELTS_UKVI=off. */
-  const ukvi = readFileSync(join(out, 'index.html'), 'utf8').includes('IELTS for UKVI');
-  if (ukvi !== readFileSync(join(out, 'terms.html'), 'utf8').includes('IELTS for UKVI')) throw new Error('The terms and the description disagree about IELTS for UKVI');
+  /** What the app has of an exam that is taken skill by skill, from the description of the site: null for one that is not there. A build with less is made with SKILLS=…, see scripts/skills.ts. */
+  const inPage = (file, name) => { const says = new RegExp(`${name} \\(([^)]+)\\)`).exec(readFileSync(join(out, file), 'utf8'))?.[1].replace(/, and no .*/, ''); return says ? (/all four/.test(says) ? ['speaking', 'listening', 'reading', 'writing'] : says.match(/speaking|listening|reading|writing/g)) : null; };
+  const general = inPage('index.html', 'LanguageCert General SELT') ?? [], [heard, reads, writes] = ['listening', 'reading', 'writing'].map(s => general.includes(s)), ukvi = inPage('index.html', 'IELTS for UKVI');
+  for (const name of ['LanguageCert General SELT', 'IELTS for UKVI']) if (String(inPage('index.html', name)) !== String(inPage('terms.html', name))) throw new Error(`The terms and the description disagree about ${name}`);
   return { server, site, asked, out, checks, heard, reads, writes, ukvi, base: `http://localhost:${server.address().port}/` };
 }
 

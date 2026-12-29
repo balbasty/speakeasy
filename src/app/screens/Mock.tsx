@@ -16,7 +16,7 @@ import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
-import { asMinutes, isLed, sittingsOf, numberOf, pointsOf, type Exam } from '../lib/types.ts';
+import { asMinutes, bySkill, isLed, sittingsOf, numberOf, pointsOf, type Exam } from '../lib/types.ts';
 import { Icon, Title, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -52,10 +52,10 @@ export function MockExam({ exam }: { exam: Exam }) {
   if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
-  const { mock } = exam, led = isLed(exam), card = exam.talk?.topics.some(t => t.card), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || (exam.conversation && !exam.conversation.neutral) ? 'that you asked something' : null; // null: every part goes on by itself
+  const { mock } = exam, others = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)], led = isLed(exam), card = exam.talk?.topics.some(t => t.card), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || (exam.conversation && !exam.conversation.neutral) ? 'that you asked something' : null; // null: every part goes on by itself
   return (
     <Frame page="practise">
-      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{exam.heard ? ` This is only the ${hereOf(exam)}. ${exam.paper ? `${upper(inList(['the listening', ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)]))} have mock exams of their own` : 'The listening has a mock exam of its own'}.${exam.partly ? ` ${upper(inList(exam.partly.missing))} ${exam.partly.missing.length > 1 ? 'are' : 'is'} not here yet.` : ''}` : exam.partly && ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
+      <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{bySkill(exam) ? ` This is only the ${hereOf(exam)}. ${upper(inList(others))} ${others.length > 1 ? 'have mock exams of their own' : 'has a mock exam of its own'}.${exam.partly ? ` ${upper(inList(exam.partly.missing))} ${exam.partly.missing.length > 1 ? 'are' : 'is'} not here yet.` : ''}` : exam.partly && ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
       <section class="card"><h2>What will happen</h2>
         {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
           : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>Part {numberOf(exam, i)}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}

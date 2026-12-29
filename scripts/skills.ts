@@ -1,0 +1,49 @@
+import { HEARD, READS, sittingsOf, type Exam } from '../src/app/lib/types.ts';
+import type { Skill } from '../src/config.ts'; // the type only: src/config.ts must not run before scripts/switch.ts
+
+const ALL: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'];
+export type Table = Record<string, readonly Skill[]>;
+
+/** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. */
+export function skillsIn(e: Exam): Skill[] | null {
+  if (!e.partly && !e.heard && !e.paper?.each) return null;
+  const own = sittingsOf(e).map(s => s.skill); return ALL.filter(s => s === 'speaking' || (s === 'listening' ? !!e.heard : own.includes(s as 'reading')));
+}
+
+/**
+ * The table of src/config.ts, from the content. `said` is for tests with the invented content, to build the app as it was before a skill came:
+ * SKILLS=languagecert-general:speaking+listening,ielts-ukvi:speaking. An exam that is not named keeps all it has, and one without any skill is not in the app.
+ */
+export function skillsFrom(exams: readonly Exam[], said = ''): Table {
+  const table: Table = Object.fromEntries(exams.flatMap(e => { const has = skillsIn(e); return has ? [[e.id, has]] : []; }));
+  for (const one of said.split(',').filter(Boolean)) {
+    const [id = '', list = ''] = one.split(':'), named = list.split('+').filter(Boolean), had = table[id];
+    if (!had || !one.includes(':') || named.some(s => !had.includes(s as Skill)) || (named.length && !named.includes('speaking'))) throw new Error(`SKILLS has “${one}”. It must be an exam that is taken skill by skill, a colon, and skills that it has, with the speaking: ${Object.entries(table).map(([k, v]) => `${k}:${v.join('+')}`).join(',')}`);
+    if (named.length) table[id] = had.filter(s => named.includes(s)); else delete table[id];
+  }
+  return table;
+}
+
+/** A made-up exam with only these skills, as if the others had not been written yet. `whole`: the minutes of the real exam. */
+export function only(e: Exam, skills: readonly Skill[] | undefined, whole: number): Exam {
+  const has = skillsIn(e) ?? [], left = ALL.filter(s => skills?.includes(s)), gone = has.filter(s => !left.includes(s)); if (!skills || !gone.length) return e;
+  const x: Exam = { ...e, partly: { here: listed(left), missing: ALL.filter(s => !left.includes(s)), minutes: whole } }, drop = (...fields: (keyof Exam)[]) => { for (const f of fields) delete x[f]; };
+  if (gone.includes('listening')) drop('heard', ...HEARD); if (gone.includes('reading')) drop(...READS); if (gone.includes('writing')) drop('sources', 'writing');
+  const parts = (e.paper?.parts ?? []).filter(p => x[p.phase]); if (parts.length) x.paper = { ...e.paper!, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts }; else drop('paper');
+  return x;
+}
+/** “a, b and c” */
+export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
+
+/** What each exam is called in the description of the site and in the terms, and what stands there where the app has only the speaking. */
+const NAMES: Record<string, [name: string, alone: string]> = { 'languagecert-general': ['LanguageCert General SELT', 'only the speaking for now'], 'ielts-ukvi': ['IELTS for UKVI', 'only the speaking part'] };
+/** Fills the places of a page that are marked with the id of such an exam, as in `{ielts-ukvi}`: “, IELTS for UKVI (…)”, with what the app has of it. Without the exam, nothing stands there. */
+export function withSkills(html: string, table: Table): string {
+  for (const [id, [name]] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);
+  const out = html.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => { const own = NAMES[id], has = table[id]; if (!own) throw new Error(`There is a place for “${id}”, which is no such exam`); return has ? `, ${own[0]} (${amount(has, own[1])})` : ''; });
+  return out;
+}
+function amount(has: readonly Skill[], alone: string): string {
+  const gone = ALL.filter(s => !has.includes(s));
+  return !gone.length ? 'all four skills' : has.length === 1 ? alone : has.length === 2 ? `only ${listed(has.map(s => `the ${s}`))} for now` : `${listed(has)} for now, and no ${listed(gone)} yet`;
+}

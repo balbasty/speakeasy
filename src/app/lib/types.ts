@@ -168,6 +168,8 @@ export const pointsOf = (e: Exam | null): number => e?.topic?.openers?.length ??
 /** The parts of an exam, in its own order: those with the examiner, then those with recordings, then those on paper. */
 export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
 export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
+/** Whether the app has several skills of an exam, each with a sitting and a mock exam of its own. The first is the speaking. */
+export const bySkill = (e: Exam): boolean => !!e.heard || !!e.paper?.each;
 /** The sittings with reading and writing. `minutes`: the clock of each. */
 export interface Sitting { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPlan['parts'] }
 export const sittingsOf = (e: Exam): Sitting[] => {

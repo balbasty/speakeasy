@@ -1,7 +1,8 @@
 import { PICTURES } from '../src/app/ui/pictures.ts';
 import { cardsFormat } from './check-cards.ts';
 import { heardFormat } from './check-heard.ts';
-import { readFormat } from './check-reading.ts';
+import { planFormat, readFormat } from './check-reading.ts';
+import { listed } from './skills.ts';
 import { writeFormat } from './check-writing.ts';
 import { HEARD, READS, SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
@@ -15,9 +16,9 @@ interface Rules { level: string; functions: readonly string[]; areas: readonly s
  * `partner`: the exam is for two, so the lines of the other candidate say whose they are, and what the two decide has points to plan.
  * `partly`: the app has only some skills of the exam, and the content says which. The talk then has a time of its own, and three questions about each subject. `minutes` of each part, and of the `whole` exam with the other skills.
  * `heard`: it may have a listening with marked answers. `minutes` of each part, and of the `whole` sitting with its beginning and its end.
- * `read`: with that listening, it may have a reading too, which is a sitting of its own. See check-reading.ts.
+ * `read`: it may have a reading, which is a sitting of its own. See check-reading.ts.
  * `cards`: the talk has a card, a discussion goes on from it, and each subject of the questions about the learner is asked to its end. See check-cards.ts.
- * `write`: with that reading, it may have a writing too, the last of the four skills. Then nothing is missing, and `partly` goes. See check-writing.ts.
+ * `write`: it may have a writing, a sitting of its own too. See check-writing.ts. These skills come in any order. With all four nothing is missing, and `partly` goes.
  */
 export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
@@ -66,15 +67,16 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const listens = !!rules.heard && !!data && typeof data === 'object' && 'heard' in data, reads = listens && !!rules.read && 'paper' in data, writes = reads && !!rules.write && 'sources' in data; // optional, like `fill`
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(rules.partly ? [...(writes ? [] : ['partly']), 'apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...HEARD] : []), ...(reads ? ['paper', ...READS] : []), ...(writes ? ['sources', 'writing'] : []), ...rules.phases]);
+  const holds = (...fields: string[]) => !!data && typeof data === 'object' && fields.some(f => f in data), listens = !!rules.heard && holds('heard'), reads = !!rules.read && holds(...READS), writes = !!rules.write && holds('sources', 'writing'); // each is optional, like `fill`, and in any order
+  const here = ['speaking', ...(listens ? ['listening'] : []), ...(reads ? ['reading'] : []), ...(writes ? ['writing'] : [])], misses = !!rules.partly && here.length < 4;
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(misses ? ['partly'] : []), ...(rules.partly ? ['apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...HEARD] : []), ...(reads || writes ? ['paper'] : []), ...(reads ? READS : []), ...(writes ? ['sources', 'writing'] : []), ...rules.phases]);
   if (e.fill !== undefined) { // every line of it is optional
     const has = (o: unknown, names: string[]) => names.filter(n => !!o && typeof o === 'object' && n in o), f = obj(e.fill, 'fill', has(e.fill, ['again', 'goOn', 'sexual', 'insult', 'repeat']));
     for (const k of ['again', 'goOn'] as const) if (f[k] !== undefined) list(f[k], `fill.${k}`, 1, 6, (x, p) => { const o = obj(x, p, ['in', 'line']); list(o.in, `${p}.in`, 1, rules.phases.length, (y, q) => { if (!rules.phases.includes(y as Phase) || isPaper(y as Phase)) bad(q, 'must be a spoken part of this exam'); }); line(o.line, `${p}.line`); });
     line(f.sexual, 'fill.sexual'); line(f.insult, 'fill.insult'); line(f.repeat, 'fill.repeat');
   }
   const seconds = (x: unknown, p: string, least: number, most: number) => { if (!(Number.isInteger(x) && (x as number) >= least && (x as number) <= most)) bad(p, 'must be seconds'); };
-  if (rules.partly && !writes) { const o = obj(e.partly, 'partly', ['here', 'missing', 'minutes']); const here = reads ? 'speaking, listening and reading' : listens ? 'speaking and listening' : 'speaking'; if (o.here !== here) bad('partly.here', listens ? `must be “${here}”` : 'must be “speaking”, because all the parts here are spoken'); texts(o.missing, 'partly.missing', 1, 3).forEach((x, i) => { if (![...(listens ? [] : ['listening']), ...(reads ? [] : ['reading']), 'writing'].includes(x)) bad(`partly.missing[${i}]`, 'must be a skill that is not here'); }); if (o.minutes !== rules.partly.whole) bad('partly.minutes', `must be ${rules.partly.whole}`); }
+  if (misses) { const o = obj(e.partly, 'partly', ['here', 'missing', 'minutes']); if (o.here !== listed(here)) bad('partly.here', here.length > 1 ? `must be “${listed(here)}”` : 'must be “speaking”, because all the parts here are spoken'); texts(o.missing, 'partly.missing', 4 - here.length, 4 - here.length).forEach((x, i) => { if (!['listening', 'reading', 'writing'].includes(x) || here.includes(x)) bad(`partly.missing[${i}]`, 'must be a skill that is not here'); }); if (o.minutes !== rules.partly!.whole) bad('partly.minutes', `must be ${rules.partly!.whole}`); }
   if (e.id !== exam) bad('id', `must be one of ${Object.keys(RULES).map(x => `“${x}”`).join(', ')}`);
   if (e.level !== rules.level) bad('level', `must be “${rules.level}”`);
   text(e.name, 'name');
@@ -254,7 +256,7 @@ export function checkExam(data: unknown): string[] {
   });
 
   if (listens) heardFormat(e, tools(), rules.heard!);
-  if (reads) readFormat(e, tools(), rules.read!, writes ? rules.write! : undefined); if (writes) writeFormat(e, tools());
+  if (reads) readFormat(e, tools()); if (writes) writeFormat(e, tools()); if (reads || writes) planFormat(e, tools(), reads ? rules.read : undefined, writes ? rules.write : undefined);
 
   // Reading: each question has only one right answer, and the words of the text that show it.
   const several = new Map<unknown, Map<string, string>>(); // the texts of each paper with several, by letter

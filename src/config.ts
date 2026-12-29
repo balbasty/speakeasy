@@ -19,24 +19,14 @@ declare const __EXAMINER_ANSWERS__: boolean | undefined;
  */
 export const EXAMINER_ANSWERS: boolean = (typeof __EXAMINER_ANSWERS__ === 'boolean' ? __EXAMINER_ANSWERS__ : undefined) ?? true;
 
-declare const __MARKED_LISTENING__: boolean | undefined;
+export type Skill = 'speaking' | 'listening' | 'reading' | 'writing';
+declare const __SKILLS__: Readonly<Record<string, readonly Skill[]>> | undefined;
 /**
- * Whether LanguageCert General has its listening with marked answers. Nobody sets this: the build looks for `heard` in the content, so that what the app says of the exam
- * before its content is loaded can never be ahead of it. Only a build with the invented content can say MARKED_LISTENING=off, to test the time before.
+ * Which skills the app has of each exam that is taken skill by skill, in any order. The other exams are not in it: they are always here as a whole. Nobody sets this: the build makes it from
+ * the content (scripts/skills.ts), so that what the app says of an exam before its content is loaded can never be ahead of it. Without the content of an exam that is still being
+ * written, nothing in the app, the terms or the description names it. Only a build with the invented content can leave something out, to test the time before: SKILLS=ielts-ukvi:speaking.
  */
-export const MARKED_LISTENING: boolean = (typeof __MARKED_LISTENING__ === 'boolean' ? __MARKED_LISTENING__ : undefined) ?? false;
-
-declare const __MARKED_READING__: boolean | undefined;
-/** Whether it has its reading too. In the same way, the build looks for `paper` in the content. A build with the invented content can say MARKED_READING=off. There is no reading without the listening. */
-export const MARKED_READING: boolean = (typeof __MARKED_READING__ === 'boolean' ? __MARKED_READING__ : undefined) ?? false;
-
-declare const __MARKED_WRITING__: boolean | undefined;
-/** Whether it has its writing too, and so all four skills. The build looks for `sources` in the content. A build with the invented content can say MARKED_WRITING=off. There is no writing without the reading. */
-export const MARKED_WRITING: boolean = (typeof __MARKED_WRITING__ === 'boolean' ? __MARKED_WRITING__ : undefined) ?? false;
-
-declare const __IELTS_UKVI__: boolean | undefined;
-/** Whether the app has IELTS for UKVI. The build looks for its content, and without it nothing in the app, the terms or the description names it. A build with the invented content can say IELTS_UKVI=off. */
-export const IELTS_UKVI: boolean = (typeof __IELTS_UKVI__ === 'boolean' ? __IELTS_UKVI__ : undefined) ?? false;
+export const SKILLS: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __SKILLS__ === 'object' ? __SKILLS__ : undefined) ?? {};
 
 declare const __SOUND_CHECK__: boolean | undefined;
 /**

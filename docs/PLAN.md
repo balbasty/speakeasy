@@ -161,7 +161,7 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own; there is none for all four in one go. A build with a part of the content says first what is missing (`partly` in the content, `notes` in `exams.ts`, the flags in `config.ts`).
+- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own; there is none for all four in one go. A build with a part of the content says first what is missing (`partly` in the content, `notes` in `exams.ts`, `SKILLS` in `config.ts`).
 - **The listening:** four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
   `src/app/lib/listen.ts` holds the timeline as plain functions. In the mock exam the recording is the clock: no pause, no third time, and all parts stay open until the end. It starts only when every sound is there. One practice is saved for each part that was heard to its end, with numbers only, never what was chosen or typed.
   Which sets were begun is noted in `sessionStorage` until the tab is closed, so that a reload brings another set. There is no microphone in any of it.
@@ -193,7 +193,7 @@ Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.o
 - **What the app does not say:** a band, a level, that somebody will pass or is ready, that our questions are as hard as the real ones, or which version or test somebody needs. It says that one skill can be taken again only at some centres.
 - **Settlement:** on both lists, with 5.5 in each of the four skills for B2 (4.0 for B1, 7.0 for C1, 8.5 for C2). The rules ask for B2 in speaking and listening from 26 March 2027. Whether low scores in reading and writing matter was not found, and the page says that we do not know.
 - The Home Office plans a new test in place of today's, and the IELTS partners have said that they will not offer to run it. No date was found.
-- `IELTS_UKVI` in `config.ts` says whether the content is there. Without it, nothing in the app, the terms or the description names this exam. `IELTS_UKVI=off npx vite build --mode fixture` makes such a build.
+- `SKILLS` in `config.ts` says which skills the app has of this exam and of LanguageCert General. The build makes it from the content (`scripts/skills.ts`), in any order. Without the content of an exam, nothing in the app, the terms or the description names it. `SKILLS=ielts-ukvi:speaking npx vite build --mode fixture` makes a build with less, and `SKILLS=ielts-ukvi:` one without the exam.
 
 ## The exam: Trinity ISE II
 
