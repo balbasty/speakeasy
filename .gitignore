@@ -7,3 +7,6 @@ dist-*/
 coverage/
 .wrangler/
 public/models/
+# made or fetched: a release has them, and scripts/people says what they must be
+public/audio/people/
+public/audio/people.new/

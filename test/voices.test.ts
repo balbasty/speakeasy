@@ -48,12 +48,31 @@ describe('the sounds of a person', () => {
 });
 
 describe('the worker’s list of a person’s sounds', () => {
-  const tone = new Uint8Array([1, 2]), other = new Uint8Array([3]);
-  it('is short, and says where the person has no sound', () => { expect(packOf(['a.mp3', 'b.mp3', 'c.mp3'], { 'a.mp3': tone, 'c.mp3': other })).toEqual({ size: 3, prints: `${print(tone).slice(0, 8)}        ${print(other).slice(0, 8)}` }); expect(() => packOf(['a.mp3'], { 'x.mp3': tone })).toThrow(/x\.mp3 is not a sound of the exam/); });
+  const tone = new Uint8Array([1, 2]), other = new Uint8Array([3]), known = (b: Uint8Array) => [b.length, print(b)] as const;
+  it('is short, and says where the person has no sound', () => { expect(packOf(['a', 'b', 'c'], { a: known(tone), c: known(other) })).toEqual({ size: 3, prints: `${print(tone).slice(0, 8)}        ${print(other).slice(0, 8)}` }); expect(() => packOf(['a'], { x: known(tone) })).toThrow(/x is not a sound of the exam/); });
   it('becomes a set of sounds like the others', () => {
-    const source = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'v', [''], { 'exam-1': { 'audio/exam-1/a.mp3': tone, 'audio/exam-1/b.mp3': tone } }, { 'audio/general/y.mp3': other }, {}, { 'exam-1/george': packOf(['a.mp3', 'b.mp3'], { 'b.mp3': other }) });
+    const source = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'v', [''], { 'exam-1': { 'audio/exam-1/a.mp3': tone, 'audio/exam-1/b.mp3': tone } }, { 'audio/general/y.mp3': other }, {}, { 'exam-1/george': packOf(['a', 'b'], { b: known(other) }) });
     const self = { addEventListener() {}, location: { origin: 'https://x', href: 'https://x/sw.js' } }, { SETS, SOUNDS, EXTRA } = new Function('self', 'location', `${source}; return { SETS, SOUNDS, EXTRA };`)(self, self.location) as { SETS: Record<string, { of: Record<string, string>; size: number }>; SOUNDS: Record<string, string>; EXTRA: string[] };
     expect(SETS['exam-1/george']).toEqual({ size: 1, of: { 'audio/people/george/exam-1/b.mp3': print(other).slice(0, 8) } }); expect(Object.keys(SOUNDS)).toHaveLength(4); expect(EXTRA).toEqual(['more', 'exam-1/george']);
+  });
+  describe('when the build could not get the sounds', () => {
+    /** The worker with a store, two pages and a site that notes what it is asked for. */
+    function installed(away: boolean) {
+      const kept = new Map<string, Response>(), asked: string[] = [], told: Record<string, { have: number; total: number; state: string; why?: string }>[] = [], on: Record<string, (e: unknown) => void> = {}, waits: Promise<unknown>[] = [];
+      const cache = { keys: async () => [...kept.keys()].map(url => ({ url })), match: async (r: string | { url: string }) => kept.get(typeof r === 'string' ? r : r.url)?.clone(), put: async (r: string, x: Response) => { kept.set(r, x); }, delete: async (r: { url: string }) => kept.delete(r.url) }, caches = { open: async () => cache, keys: async () => [], match: async (r: string) => cache.match(r) };
+      const page = { postMessage: (m: never) => { told.push(m); } }, self = { addEventListener: (k: string, f: (e: unknown) => void) => { on[k] = f; }, location: { origin: 'https://x', href: 'https://x/sw.js' }, registration: {}, navigator: {}, clients: { matchAll: async () => [page] } }, known = (b: Uint8Array) => [b.length, print(b)] as const;
+      const source = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'v', [''], { 'exam-1': { 'audio/exam-1/a.mp3': tone, 'audio/exam-1/b.mp3': tone } }, {}, {}, { 'exam-1/george': packOf(['a', 'b'], { a: known(tone), b: known(other) }, away) });
+      const { sweep, keyFor } = new Function('self', 'location', 'caches', 'fetch', `${source}; return { sweep, keyFor };`)(self, self.location, caches, async (url: string) => { asked.push(url); return new Response('', { status: 404 }); }) as { sweep: () => Promise<void>; keyFor: (p: string) => string };
+      const say = async (m: object) => { on.message!({ data: m, source: page, waitUntil: (p: Promise<unknown>) => { waits.push(p); } }); await Promise.all(waits.splice(0)); return told.at(-1)?.['exam-1/george']; };
+      return { kept, asked, sweep, keyFor, say };
+    }
+    const A = 'audio/people/george/exam-1/a.mp3', B = 'audio/people/george/exam-1/b.mp3', WANTED = 'https://x/wanted/exam-1/george';
+    it('what is stored of them stays, and so does the wish to have them', async () => { const { kept, sweep, keyFor } = installed(true); for (const k of [keyFor(A), WANTED, 'https://x/audio/old.mp3?1']) kept.set(k, new Response('x')); await sweep(); expect([...kept.keys()]).toEqual([keyFor(A), WANTED]); });
+    it('a page of an earlier version that asks for them hears that the app has changed, and nothing is fetched', async () => {
+      const { kept, asked, keyFor, say } = installed(true); kept.set(keyFor(A), new Response('x')); expect(await say({ 'exam-1/george': 'fill' })).toMatchObject({ have: 1, total: 2, state: 'part', why: 'stale' }); expect(asked).toEqual([]); expect(kept.size).toBe(1);
+      kept.set(keyFor(B), new Response('x')); const all = await say({ 'exam-1/george': 'look' }); expect(all).toMatchObject({ have: 2, state: 'done' }); expect(all!.why).toBeUndefined(); expect(await say({ 'exam-1/george': 'drop' })).toMatchObject({ have: 0 }); expect(kept.size).toBe(0);
+    });
+    it('and otherwise they are fetched', async () => { const { asked, say } = installed(false); await say({ 'exam-1/george': 'fill' }); expect(asked).toEqual([`https://x/${A}`, `https://x/${B}`]); });
   });
 });
 

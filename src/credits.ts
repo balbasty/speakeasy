@@ -56,13 +56,13 @@ export const CREDITS: readonly Credit[] = [
   {
     id: 'alba', name: 'Alba', licence: 'CC BY 4.0', home: 'https://datashare.ed.ac.uk/handle/10283/3270', where: 'app',
     what: `A computer voice with a Scottish accent. It was made for Piper from the Alba recordings of the Centre for Speech Technology Research (CSTR), University of Edinburgh. It ${HIFI}`,
-    use: 'It speaks as the examiner if you choose Alba in Settings. With this voice we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voice.',
+    use: 'It speaks as the examiner where Settings offers you Alba for your exam, and you choose her. With this voice we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voice.',
     texts: [CC_BY],
   },
   {
     id: 'vctk', name: 'VCTK', licence: 'CC BY 4.0', home: 'https://datashare.ed.ac.uk/handle/10283/3443', where: 'app',
     what: `Computer voices with accents from many places. They were ${VCTK}. They ${HIFI}`,
-    use: 'They speak as the examiner if you choose Callum (p252), Jack (p270), Megan (p253) or Erin (p293) in Settings. We invented these names. With these voices we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voices.',
+    use: 'They speak as the examiner where Settings offers you Callum (p252), Jack (p270), Megan (p253) or Erin (p293) for your exam, and you choose one of them. We invented these names. With these voices we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voices.',
     texts: [CC_BY],
   },
   {
