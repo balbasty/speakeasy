@@ -54,7 +54,7 @@ jobs:
   make:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 300 # the longest, ISE II, should need about 90
     permissions:
       contents: read
     strategy:
