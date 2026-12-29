@@ -21,9 +21,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'languagecert-general': { how: MARKED_LISTENING ? `In the speaking, one examiner, who is not in the room with you. In the listening${MARKED_WRITING ? ' and the reading, questions on a screen. In the writing, two texts, on a computer too.' : `${MARKED_READING ? ' and the reading' : ''}, questions on a screen.`}` : 'One examiner, who is not in the room with you.', settlement: 'general', first: <><p><b>{MARKED_WRITING ? 'This app has exercises for all four skills of this exam: speaking, listening, reading and writing.' : MARKED_READING ? 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.' : MARKED_LISTENING ? 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.' : 'For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.'}</b>{!MARKED_WRITING && ' The real exam tests all four skills.'}</p>
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ielts-ukvi': { how: 'One examiner, in person at a test centre. The speaking is recorded.', settlement: 'ukvi', first: <><p><b>For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.</b> The real exam tests all four skills.</p>
-    <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p>
-    <p>There are two versions, General Training and Academic. The speaking is the same in both. IELTS says that UK Visas and Immigration accepts both. A university, an employer or a professional body may want one of them, so <b>ask them before you book</b>.</p>
-    <p>For a visa it must be “IELTS for UKVI”, at an approved centre.</p></> },
+    <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
 };
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
@@ -41,7 +39,9 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://selt.languagecert.org/">LanguageCert: which test for which visa</Out></p></>,
-  ukvi: <><p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
+  ukvi: <><p>There are two versions, General Training and Academic. The speaking is the same in both. IELTS says that UK Visas and Immigration accepts both. A university, an employer or a professional body may want one of them, so <b>ask them before you book</b>.</p>
+    <p>For a visa it must be “IELTS for UKVI”, at an approved centre.</p>
+    <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>This test has four skills. <b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</p>
     <p>A test counts for two years before you apply. We read all of this on 29 December 2026.</p>
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
