@@ -1,7 +1,8 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
 //   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ielts-ukvi|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
-//   node scripts/make-audio.mjs --exam gese-5 --person callum --piper <python with piper-tts> --piper-voices <folder>   Another person of src/people.json as the examiner. One with a voice of Kokoro needs --tts, and some need both.
+//   node scripts/make-audio.mjs --exam gese-5 --person callum --piper <python with piper-tts> --piper-voices <folder>   Another person of src/people.json as the examiner. One with a voice of Kokoro needs --tts, and some need both. make-voice.mjs does this and listens too.
+//   --models <folder>   The model of Kokoro as scripts/voice-models.mjs gets it. Without it, kokoro-js gets the newest from Hugging Face.
 //   node scripts/make-audio.mjs --tts <folder> --trial <file.json>   A trial outside the repository: the file has the settings of a manifest, and `recordings`. The sounds go beside it.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -11,7 +12,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { resample } from '../src/audio.ts';
-import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, othersOf, otherUsual, ownFile, personClips } from './audio-lines.ts';
+import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, othersOf, otherUsual, ownFile, personClips, seedOf, written } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { evened, joined, LONG, pieces, toneOf, trim } from './join-sounds.ts';
 
@@ -19,6 +20,7 @@ const { values: args } = parseArgs({
   options: {
     exam: { type: 'string', default: 'gese-7' },
     tts: { type: 'string' },
+    models: { type: 'string' },
     trial: { type: 'string' },
     person: { type: 'string' },
     piper: { type: 'string' },
@@ -53,7 +55,7 @@ const hashOf = (line) => hash(line, { loudness, bitrate });
 const fileOf = (id) => join(outDir, `${id}.mp3`);
 const save = () => {
   manifest.lines = Object.fromEntries(Object.entries(manifest.lines).sort(([a], [b]) => (a < b ? -1 : 1)));
-  writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  writeFileSync(manifestPath, written(manifest));
 };
 
 const only = args.only?.split(',');
@@ -62,10 +64,13 @@ const changed = lines.filter((l) =>
 const todo = changed.slice(0, Number(args.limit));
 console.log(`${lines.length} lines, ${changed.length} to make, ${todo.length} now`);
 if (args.dry) process.exit(0);
+// The sounds of a person may be in a release and not here. Then nothing is made: every line would be new, although its words are not.
+const ids = new Set(lines.map((l) => l.id)), pinned = manifest.pack?.sounds ?? {}, away = Object.keys(pinned).filter((id) => ids.has(id) && !existsSync(fileOf(id)));
+if (away.length) throw new Error(`${away.length} sounds of ${person.label} are not here, but in the release ${manifest.pack.release}. Get them first: npm run people. To make all of them again, take \`pack\` out of ${manifestPath}`);
 mkdirSync(outDir, { recursive: true });
 mkdirSync(dirname(manifestPath), { recursive: true });
 
-const ids = new Set(lines.map((l) => l.id));
+if (todo.length || Object.keys(pinned).some((id) => !ids.has(id))) delete manifest.pack; // what is here will not be what the release has
 if (!args.trial) for (const file of readdirSync(outDir, { recursive: true })) if (file.endsWith('.mp3') && !ids.has(file.replace(/\.mp3$/, ''))) rmSync(join(outDir, file));
 for (const id of Object.keys(manifest.lines)) if (!ids.has(id)) delete manifest.lines[id];
 save();
@@ -77,7 +82,8 @@ if (piper && !(args.piper && args['piper-voices'])) throw new Error('Give the Py
 // One thread for each line and several lines at once: with short lines this is much faster than many threads for one line.
 async function openKokoro() {
   const require = createRequire(join(resolve(args.tts), 'package.json'));
-  const { KokoroTTS } = require('kokoro-js'), { AutoTokenizer, StyleTextToSpeech2Model } = require('@huggingface/transformers');
+  const { KokoroTTS } = require('kokoro-js'), { AutoTokenizer, StyleTextToSpeech2Model, env } = require('@huggingface/transformers');
+  if (args.models) { env.localModelPath = resolve(args.models) + '/'; env.allowRemoteModels = false; }
   const MODEL = 'onnx-community/Kokoro-82M-v1.0-ONNX', session_options = { intraOpNumThreads: 1, interOpNumThreads: 1 };
   return new KokoroTTS(await StyleTextToSpeech2Model.from_pretrained(MODEL, { dtype: 'fp32', device: 'cpu', session_options }), await AutoTokenizer.from_pretrained(MODEL));
 }
@@ -91,16 +97,16 @@ const speakers = piper ? Array.from({ length: Number(args.jobs) }, () => {
 
 const RATE = 24000; // of the voice, and of the files
 const began = Date.now();
-async function sayPiper({ input, voice, speed }) {
+async function sayPiper({ input, voice, speed, seed }) {
   const file = rawFile(), s = speakers.pop();
-  const { rate, phonemes } = await s.ask({ text: input, voice, speed, file }).finally(() => speakers.push(s));
+  const { rate, phonemes } = await s.ask({ text: input, voice, speed, file, ...(seed !== undefined && { seed }) }).finally(() => speakers.push(s));
   if (args.only) console.log(`${voice}: ${phonemes}`);
   const b = readFileSync(file);
   rmSync(file);
   return trim(resample(new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)), rate, RATE), RATE);
 }
-async function say({ input, phonemes, voice, speed }) {
-  if (isPiper(voice)) return sayPiper({ input, voice, speed });
+async function say({ input, phonemes, voice, speed, seed }) {
+  if (isPiper(voice)) return sayPiper({ input, voice, speed, seed });
   if (phonemes) return trim((await tts.generate_from_ids(tts.tokenizer(phonemes, { truncation: true }).input_ids, { voice, speed })).audio, RATE);
   // A long text: the voice cannot take it in one go, and would leave out the end without a word.
   const parts = input.length < LONG ? [{ input, rest: 0 }] : pieces(input), said = [];
@@ -109,7 +115,7 @@ async function say({ input, phonemes, voice, speed }) {
 }
 async function make(line) {
   if (line.tone) return write(line, toneOf(line.tone, RATE));
-  if (!line.parts) return write(line, await say(line));
+  if (!line.parts) return write(line, await say(person ? { ...line, seed: seedOf(args.exam, person.id, line.id, line.take) } : line));
   const turns = [];
   for (const part of line.parts) turns.push({ voice: part.voice, sound: await say(part) });
   const { all, starts } = joined(evened(turns, loudness, RATE, loudnessOf), line.rests, RATE, line.lead);

@@ -1,0 +1,35 @@
+[
+  {
+    "repo": "onnx-community/Kokoro-82M-v1.0-ONNX",
+    "revision": "1939ad2a8e416c0acfeecc08a694d14ef25f2231",
+    "files": {
+      "config.json": [44, "df34b4f930b23447cd4dc410fabfb42eb3f24e803e6c3f97d618fb359380a36f"],
+      "tokenizer.json": [3497, "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34"],
+      "tokenizer_config.json": [113, "be1cb066d6ef6b074b3f15e6a6dd21ac88ff3cdaedf325f0aaed686c70f75d20"],
+      "onnx/model.onnx": [325532232, "8fbea51ea711f2af382e88c833d9e288c6dc82ce5e98421ea61c058ce21a34cb"]
+    }
+  },
+  {
+    "repo": "onnx-community/whisper-small.en",
+    "revision": "482fb8ba081b6e906f92efe103622316b2a0cc69",
+    "files": {
+      "config.json": [2203, "8825c4174cb86f94d9fa67614942f8aa17bfbbdf2fae5426d4adfd0bc5893c43"],
+      "generation_config.json": [1956, "5490747ca976d6b3765280a0697d66489020c2afa6e754244d9cd093e1639331"],
+      "preprocessor_config.json": [339, "a6a76d28c93edb273669eb9e0b0636a2bddbb1272c3261e47b7ca6dfdbac1b8d"],
+      "tokenizer.json": [2405679, "5eb60cec1e77aeeb6869a2bb5a8e01a84c3fe5d072d75369343021fe6f5310d0"],
+      "tokenizer_config.json": [282662, "93879c3dccdd4b976f709acd85b44778873f30c275e67026f30ca1e4c975230c"],
+      "onnx/encoder_model_quantized.onnx": [92326170, "dae677b93ca77f911d858238e277026fa8f95a94cb899ea443ec78ee62726edf"],
+      "onnx/decoder_model_merged_quantized.onnx": [156750076, "29132c41903c252d0f2b9e59ee1e7d75f7d0b64d37f3e36d1ecc4a1a1af62953"]
+    }
+  },
+  {
+    "repo": "rhasspy/piper-voices",
+    "revision": "b35e8d70c72a6e090b48d2886a80bce91d8a9593",
+    "files": {
+      "en/en_GB/alba/medium/en_GB-alba-medium.onnx": [63221984, "1f9da809b6da1ef4190bb5dd6cce4f4af803274539e9cf9e0693085150bac3d7"],
+      "en/en_GB/alba/medium/en_GB-alba-medium.onnx.json": [6295, "ed4b1f015a8aae5eb26d4bdeed7b712c660f5698a0dd954aa6df9c8be60b900b"],
+      "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx": [76972979, "fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3"],
+      "en/en_GB/vctk/medium/en_GB-vctk-medium.onnx.json": [8061, "8cc5a7678bf893c35cb6fde5d0812fb7e2b63e1eef54db250afd525277471f2d"]
+    }
+  }
+]
