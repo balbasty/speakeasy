@@ -1,7 +1,7 @@
 // Checks the content before every build. Usage: node scripts/validate.ts
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { READS, isHeard, linesOf, listensOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
-import { beepClips, clashes, examClips, otherUsual, outdated, ownFile, PEOPLE, personClips, unready, type Manifest, type Own } from './audio-lines.ts';
+import { beepClips, clashes, examClips, othersOf, otherUsual, outdated, ownFile, personClips, unready, type Manifest, type Own } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { RULES, checkAudio, checkExam, checkSounds } from './check-exam.ts';
 import { checkContent, wordList } from './check-content.ts';
@@ -32,7 +32,7 @@ const exams = EXAMS.map(name => {
   for (const [f, b] of files) if (b.length < (made.beeps?.[f.replace(/\.mp3$/, '')] ? 1000 : 5000)) missing.push(`${name} audio ${f} is too short`);
   for (const id of outdated([...examClips(exam, made), ...beepClips(made)], made)) missing.push(`${name} audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`);
   // Other people as the examiner, only where there are sounds of them. Then all of them must be there, and nobody else may sound the same.
-  const people = PEOPLE.slice(1).flatMap(p => {
+  const people = othersOf(name).flatMap(p => {
     const at = `public/audio/people/${p.id}/${name}`, its = ownFile(name, p.id); if (!existsSync(at) && !existsSync(its)) return [];
     const own = existsSync(its) ? read(its) as Own : fail([`${its} is missing`]), clips = personClips(exam, made, p, own), sounds = new Map((existsSync(at) ? readdirSync(at) : []).map(f => [f, readFileSync(`${at}/${f}`)])), who = `${name} audio of ${p.label}:`;
     missing.push(...checkSounds(clips.map(c => c.id), sounds).map(e => `${who} ${e}`), ...clashes(exam, made, p).map(e => `${who} ${e}`), ...outdated(clips, { ...own, speed: p.speed, loudness: made.loudness }).map(id => `${who} ${id}.mp3 was made from other words, or in another voice or speed. Make it again`));
@@ -46,9 +46,9 @@ const exams = EXAMS.map(name => {
   return exam;
 });
 // A folder that the build would leave aside, or the settings of sounds that nobody has.
-const PEOPLE_AUDIO = 'public/audio/people', has = (exam: string, person: string) => EXAMS.includes(exam) && PEOPLE.slice(1).some(p => p.id === person), dirs = (at: string) => (existsSync(at) ? readdirSync(at) : []);
-const strays = [...dirs(PEOPLE_AUDIO).flatMap(p => dirs(`${PEOPLE_AUDIO}/${p}`).filter(e => !has(e, p)).map(e => `${PEOPLE_AUDIO}/${p}/${e}`)), ...dirs('scripts/people').filter(f => !EXAMS.some(e => PEOPLE.slice(1).some(p => ownFile(e, p.id) === `scripts/people/${f}`))).map(f => `scripts/people/${f}`)];
-if (strays.length) fail(strays.map(s => `${s} belongs to nobody in src/people.json, or to no exam`));
+const PEOPLE_AUDIO = 'public/audio/people', has = (exam: string, person: string) => EXAMS.includes(exam) && othersOf(exam).some(p => p.id === person), dirs = (at: string) => (existsSync(at) ? readdirSync(at) : []);
+const strays = [...dirs(PEOPLE_AUDIO).flatMap(p => dirs(`${PEOPLE_AUDIO}/${p}`).filter(e => !has(e, p)).map(e => `${PEOPLE_AUDIO}/${p}/${e}`)), ...dirs('scripts/people').filter(f => !EXAMS.some(e => othersOf(e).some(p => ownFile(e, p.id) === `scripts/people/${f}`))).map(f => `scripts/people/${f}`)];
+if (strays.length) fail(strays.map(s => `${s} belongs to nobody in src/people.json who can be another examiner, or to no exam`));
 // Progress is stored by these ids, so two exams must not share one.
 const owners = new Map<string, string>(), shared: string[] = [];
 for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.words?.papers ?? []), ...(e.missing?.papers ?? []), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }

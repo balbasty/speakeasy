@@ -12,7 +12,7 @@ import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scrip
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
 import { filesOf, packName, packOf, print, worker } from './scripts/worker.ts';
-import { PEOPLE } from './scripts/audio-lines.ts';
+import { othersOf } from './scripts/audio-lines.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { ALL } from './src/app/lib/exams.ts';
 import { linesOf, type Exam } from './src/app/lib/types.ts';
@@ -180,7 +180,7 @@ function packs(fake: boolean): Record<string, Record<string, Record<string, Uint
     const folder = path(`./public/audio/people/${person}/${exam}`);
     return existsSync(folder) ? Object.fromEntries(readdirSync(folder).sort().filter(f => f.endsWith('.mp3')).map(f => [f, readFileSync(`${folder}/${f}`)])) : {};
   };
-  return Object.fromEntries(ALL.flatMap(({ id }) => { const some = PEOPLE.slice(1).map(p => [p.id, of(id, p.id)] as const).filter(([, sounds]) => Object.keys(sounds).length); return some.length ? [[id, Object.fromEntries(some)]] : []; }));
+  return Object.fromEntries(ALL.flatMap(({ id }) => { const some = othersOf(id).map(p => [p.id, of(id, p.id)] as const).filter(([, sounds]) => Object.keys(sounds).length); return some.length ? [[id, Object.fromEntries(some)]] : []; }));
 }
 /** What the page has to know about them: see src/app/examiner/voice.ts. */
 function offers(all: ReturnType<typeof packs>, fake: boolean): Offers {

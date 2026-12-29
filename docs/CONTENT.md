@@ -288,7 +288,7 @@ The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says abo
 
 ### Other people as the examiner
 
-A learner can choose who speaks as the examiner. The people are in `src/people.json`, and the first one is the usual voice. `id` is used in folders and saved on devices, so it never changes.
+A learner can choose who speaks as the examiner. The people are in `src/people.json`, and the first one is the usual voice of every exam that no `usualFor` names: George is the usual one of IELTS for UKVI. The usual person has the exam's own sounds, at the speed of `scripts/audio-<exam>.json`. `id` is used in folders and saved on devices, so it never changes.
 `engine` is `kokoro` or `piper`, `voice` the name of the voice, `speaker` the person in it if it has several, `credit` an entry in `src/credits.ts`, and `instead` gives other speakers another voice
 where they would sound like this person. The names are invented, because these are computer voices.
 
@@ -308,7 +308,7 @@ node scripts/listen-exam.mjs --exam gese-5 --person callum --models <folder> --o
 - A sound made with Piper is a little different each time. If a line is said badly, `--only <id>` makes it again, and also prints the sounds that it was asked to say.
 - To say a line in other sounds, or to work on `scripts/piper-say.py`: these voices have one sign each for the vowels of "my", "town", "boy" and "day" (`phoneme_id_map`). Taken apart into two letters, "I" was heard
   as "he", "kite" as "Kate", and "I've" lost its "v".
-- For now only Grade 5 has other people. IELTS for UKVI cannot have them yet, because its usual voice is not that of the first person in the list.
+- The usual voice of an exam in `scripts/audio-<exam>.json` must be that of its usual person, or the checks stop.
 
 Whisper small listened to all sounds of the six people in Grade 5 (29 December 2026). A line that was not heard as written was made again, up to eight times, also at another speed or without the last mark, and the best one was kept.
 What is left is mostly spelling and words that sound the same (two, too). Two lines are a little less clear with several voices: "Tell me about a place you've visited recently" was heard as "you visited", and "with music on" as one word.

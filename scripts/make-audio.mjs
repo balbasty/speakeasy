@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { resample } from '../src/audio.ts';
-import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, otherUsual, ownFile, PEOPLE, personClips } from './audio-lines.ts';
+import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, othersOf, otherUsual, ownFile, personClips } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { evened, joined, LONG, pieces, toneOf, trim } from './join-sounds.ts';
 
@@ -31,8 +31,8 @@ const { values: args } = parseArgs({
 });
 
 const root = resolve(import.meta.dirname, '..');
-const person = args.person && PEOPLE.slice(1).find((p) => p.id === args.person);
-if (args.person && (!person || args.exam === 'general')) throw new Error(`Nobody called ${args.person} can be the examiner here`);
+const person = args.person && othersOf(args.exam).find((p) => p.id === args.person);
+if (args.person && (!person || args.exam === 'general')) throw new Error(`Nobody called ${args.person} can be another examiner here`);
 const usualPath = join(root, 'scripts', `audio-${args.exam}.json`), usual = person && JSON.parse(readFileSync(usualPath, 'utf8'));
 if (usual && otherUsual(args.exam, usual).length) throw new Error(otherUsual(args.exam, usual)[0]);
 const manifestPath = args.trial ? resolve(args.trial) : person ? join(root, ownFile(args.exam, person.id)) : usualPath;

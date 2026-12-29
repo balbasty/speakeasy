@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Person } from '../src/app/lib/people.ts';
+import { usualAmong } from '../src/app/lib/usual.ts';
 import { heardLinesOf, linesOf, listensOf, type Exam, type Line } from '../src/app/lib/types.ts';
 
 /** `scripts/audio-<exam>.json`: how the sounds are made, and in `lines` what each of them was made from.
@@ -53,8 +54,11 @@ export const outdated = (clips: readonly Clip[], m: Manifest): string[] => clips
 export const isPiper = (voice: string): boolean => !/^[ab][fm]_/.test(voice);
 export const voiceOf = (p: Pick<Person, 'voice' | 'speaker'>): string => (p.speaker ? `${p.voice}#${p.speaker}` : p.voice);
 export const PEOPLE: readonly Person[] = JSON.parse(readFileSync(new URL('../src/people.json', import.meta.url), 'utf8')) as Person[];
-/** Why nobody else can be the examiner of an exam yet. Where there is a choice, the app says that its usual voice is the first person of the list, so it must really be that one. IELTS for UKVI has another. */
-export const otherUsual = (exam: string, m: Pick<Manifest, 'voice' | 'speed'>): string[] => { const { label, voice, speed } = PEOPLE[0]!; return m.voice === voice && m.speed === speed ? [] : [`${exam} has the usual voice ${m.voice} at speed ${m.speed}, and the app would call it ${label} (${voice}, ${speed}). It can have no other people until the app knows a usual person for each exam`]; };
+/** Whose voice the exam's own sounds have, and everybody else. */
+export const usualOf = (exam: string): Person => usualAmong(PEOPLE, exam);
+export const othersOf = (exam: string): Person[] => PEOPLE.filter(p => p !== usualOf(exam));
+/** Why nobody else can be the examiner of an exam. Where there is a choice, the app names the usual person, so the exam's own sounds must really have that voice. Their speed is the exam's own. */
+export const otherUsual = (exam: string, m: Pick<Manifest, 'voice'>): string[] => { const { label, voice } = usualOf(exam); return m.voice === voice ? [] : [`${exam} has the usual voice ${m.voice}, and the app would call it ${label} (${voice}). Say in src/people.json whose voice it is: \`usualFor\``]; };
 /** `scripts/people/<exam>-<person>.json`: what is special about one person in one exam. Voice and speed are those of the person, and the loudness is that of the exam. */
 export interface Own { bitrate: number; spoken?: Record<string, string>; speeds?: Record<string, number>; lines: Record<string, string> }
 export const ownFile = (exam: string, person: string): string => `scripts/people/${exam}-${person}.json`;
