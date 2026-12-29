@@ -6,7 +6,8 @@ import { licences, packageOf, packagesOf, thirdParty, uncredited } from '../scri
 import { reflow } from '../src/app/lib/reflow.ts';
 import { CREDITS, type Credit } from '../src/credits.ts';
 import { MODELS } from '../src/models.ts';
-import { SOURCES as CHATS } from '../src/trial-chat/models.ts';
+import { SOURCES as CHATS, VOICE } from '../src/trial-chat/models.ts';
+import { PEOPLE } from '../src/trial-chat/piper/people.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), read = (f: string) => readFileSync(`${root}/${f}`, 'utf8');
@@ -28,13 +29,14 @@ describe('the credits', () => {
     expect(uncredited(['preact', 'left-pad'])).toEqual(['left-pad']);
     expect(['/x/node_modules/@a/b/dist/c.js', '/x/node_modules/.pnpm/d@1/node_modules/d/e.js?worker', '\0vite/preload-helper.js', '\0rolldown/runtime.js', '/x/src/app.tsx'].map(packageOf)).toEqual(['@a/b', 'd', 'vite', 'rolldown', null]);
   });
-  it('name every model', () => expect([...new Set([...MODELS, ...SOURCES, ...Object.values(CHATS)].map(m => m.id as string))].sort()).toEqual(CREDITS.flatMap(c => c.models ?? []).sort()));
+  it('name every model', () => expect([...new Set([...MODELS, ...SOURCES, ...Object.values(CHATS), VOICE].map(m => m.id as string))].sort()).toEqual(CREDITS.flatMap(c => c.models ?? []).sort()));
   it('name every voice that speaks', () => {
     const exam = JSON.parse(read('scripts/audio-gese-7.json')) as { voice: string }, general = JSON.parse(read('scripts/audio-general.json')) as { voices: Record<string, string>; changes: Record<string, { voice?: string }> };
     for (const v of [exam.voice, ...Object.values(general.voices), ...Object.values(general.changes).flatMap(c => c.voice ?? [])]) expect(CREDITS.find(c => c.id === 'kokoro')!.use).toContain(v);
   });
+  it('name every person who can read the replies of the large models', () => { for (const p of PEOPLE) expect(CREDITS.find(c => c.id === 'piper')!.use).toContain(p.id); });
   it('have an address, a home and a real licence text each', () => {
-    const texts = licences(), sign: Record<string, RegExp> = { MIT: /Permission is hereby granted, free of charge/, 'Apache 2.0': /Apache License\s+Version 2\.0, January 2004/, 'SIL Open Font License 1.1': /SIL OPEN FONT LICENSE Version 1\.1/ };
+    const texts = licences(), sign: Record<string, RegExp> = { MIT: /Permission is hereby granted, free of charge/, 'Apache 2.0': /Apache License\s+Version 2\.0, January 2004/, 'SIL Open Font License 1.1': /SIL OPEN FONT LICENSE Version 1\.1/, 'CC BY 4.0': /Creative Commons Attribution 4\.0 International/, 'GPL 3 or later': /GNU GENERAL PUBLIC LICENSE\s+Version 3, 29 June 2007/ };
     expect(new Set([...CREDITS.map(c => c.id), 'tools']).size).toBe(CREDITS.length + 1);
     for (const c of CREDITS) { expect(c.id).toMatch(/^[a-z0-9-]+$/); expect(c.home).toMatch(/^https:/); expect(texts[c.id], c.id).toMatch(sign[c.licence]!); for (const t of c.texts) expect(!!t.from, t.file).toBe(t.file.startsWith('licences/')); }
     expect(texts.vite).not.toMatch(/jridgewell/);
@@ -53,7 +55,7 @@ describe('the credits', () => {
     const all = thirdParty(), texts = licences();
     for (const c of CREDITS) { expect(all).toContain(`${c.name}\n${c.home}\nLicence: ${c.licence}`); expect(all).toContain(texts[c.id]); }
     for (const m of Object.values(CHATS)) expect(all).toContain(`${m.repo}, a LiteRT-LM copy, unchanged (revision ${m.revision})`);
-    for (const m of SOURCES) expect(all).toContain(`${m.repo}, an ONNX copy, unchanged (revision ${m.revision})`);
+    for (const m of [...SOURCES, VOICE]) expect(all).toContain(`${m.repo}, an ONNX copy, unchanged (revision ${m.revision})`);
   });
   it('need one object more for one thing more', () => {
     const more: Credit = { id: 'new', name: 'New', what: 'A.', use: 'B.', where: 'app', licence: 'MIT', home: 'https://example.com', packages: ['left-pad'], texts: [{ file: 'node_modules/preact/LICENSE' }] };
