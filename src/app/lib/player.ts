@@ -3,8 +3,8 @@ import { EVERY, look, verdict, watch } from './still.ts';
 /** `blocked`: the browser wants a tap first. `missing`: there is no sound, so the words are shown instead. */
 export type Sound = 'idle' | 'loading' | 'playing' | 'blocked' | 'missing';
 
-/** A device now and then refuses a good sound, mostly a long one, and takes it the next time. So long it waits before it tries again, in milliseconds. */
-const AGAIN = [200, 400, 800, 1600];
+/** WebKit refuses a good sound now and then: one start in four of a recording of two minutes, and one in four of the tries after that. So long it waits before each new try, in milliseconds, and all of it is well below the time of the guard. The address of the file in place of its bytes was never refused, but it needs the network. */
+const AGAIN = [200, 400, 600, 800, 800, 800];
 
 /**
  * Plays lines and recordings, one at a time and always through the same audio element: once a tap has started it, iPhones
