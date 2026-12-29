@@ -1,4 +1,4 @@
-// The pages of the listening of LanguageCert General, compared with those of commit 9e2099f, before that of IELTS came. Usage: node e2e/same.mjs [--dist <build made with --mode fixture>] [--keep <folder>] [--write yes]
+// The pages of the listening of LanguageCert General, compared with those of commit a9a0578, which has no listening of IELTS yet. Usage: node e2e/same.mjs [--dist <build made with --mode fixture>] [--keep <folder>] [--write yes]
 // The repository has a print of each page. `--keep` writes the pages themselves, and a picture of each, so that two builds can be compared. `--write` makes the prints anew: only for a change that is wanted.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
