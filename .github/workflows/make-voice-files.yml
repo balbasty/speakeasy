@@ -1,8 +1,11 @@
 # Makes the sounds of other people as the examiner, listens to them, and puts them in a new release of this repository. No sound is ever in Git.
-# Runs only by hand, when lines have changed or somebody new can be chosen. It makes only what is not in a release yet, and fails if the release already exists.
+# Runs by hand from main, or when a push to the branch below changes .github/voice-files.json, which then says what to make. That is for when lines have changed or somebody new can be chosen. It makes only what is not in a release yet, and fails if the release already exists.
 # Afterwards, `node scripts/voice-files.mjs pin --release <name>` writes what the site needs to know into scripts/people/: see docs/CONTENT.md.
 name: Make voice files
 on:
+  push:
+    branches: [claude/admiring-noether-vqda2j] # never main: a merge must not make a release
+    paths: [.github/voice-files.json]
   workflow_dispatch:
     inputs:
       release:
@@ -18,12 +21,13 @@ concurrency:
   group: make-voice-files
 jobs:
   plan:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
     outputs:
+      release: ${{ steps.asked.outputs.release }}
       names: ${{ steps.jobs.outputs.names }}
       matrix: ${{ steps.jobs.outputs.matrix }}
     steps:
@@ -33,14 +37,24 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - id: jobs # it also refuses a name that is not that of a release, or of a person and an exam
-        run: node scripts/voice-files.mjs jobs --release="$RELEASE" --only="$ONLY"
+      - id: asked # what the form says, or the file after a push
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            RELEASE=$(jq -er .release .github/voice-files.json)
+            ONLY=$(jq -r '.only // ""' .github/voice-files.json)
+          fi
+          printf 'release=%s\nonly=%s\n' "${RELEASE//$'\n'/}" "${ONLY//$'\n'/}" >> "$GITHUB_OUTPUT"
         env:
           RELEASE: ${{ inputs.release }}
           ONLY: ${{ inputs.only }}
+      - id: jobs # it also refuses a name that is not that of a release, or of a person and an exam
+        run: node scripts/voice-files.mjs jobs --release="$RELEASE" --only="$ONLY"
+        env:
+          RELEASE: ${{ steps.asked.outputs.release }}
+          ONLY: ${{ steps.asked.outputs.only }}
       - run: node scripts/voice-files.mjs free --release="$RELEASE" # it also fails if GitHub does not say
         env:
-          RELEASE: ${{ inputs.release }}
+          RELEASE: ${{ steps.asked.outputs.release }}
           GH_TOKEN: ${{ github.token }}
       - run: node scripts/voice-models.mjs models # once for all, so that Hugging Face is not asked by every job
       - uses: actions/upload-artifact@v7
@@ -60,7 +74,7 @@ jobs:
       fail-fast: false # if one fails, the release has the others
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
-      RELEASE: ${{ inputs.release }}
+      RELEASE: ${{ needs.plan.outputs.release }}
       EXAM: ${{ matrix.exam }}
       PERSON: ${{ matrix.person }}
     steps:
@@ -104,7 +118,7 @@ jobs:
     permissions:
       contents: write # to create the release
     env:
-      RELEASE: ${{ inputs.release }}
+      RELEASE: ${{ needs.plan.outputs.release }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -120,7 +134,7 @@ jobs:
       - run: node scripts/voice-files.mjs check --release="$RELEASE" --only="$NAMES" --out=packs --to=release
         env:
           NAMES: ${{ needs.plan.outputs.names }}
-      - run: gh release create "$RELEASE" release/*.bin release/pins.json release/heard.md --title "Voice files ${RELEASE#voices-}" --notes-file docs/voice-files.md --latest=false --target "$GITHUB_SHA"
+      - run: gh release create "$RELEASE" release/*.bin release/pins.json release/heard.md --title "Voice files ${RELEASE#voices-}" --notes-file docs/voice-files.md --latest=false # its tag is on main: GitHub may refuse one on a commit with another version of a workflow
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
