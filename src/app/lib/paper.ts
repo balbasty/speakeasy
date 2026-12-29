@@ -1,7 +1,7 @@
 import { plainly } from '../general/answers.ts';
 import type { Practice } from './state.ts';
 import { leastUsed, type Chance } from './talk.ts';
-import { blocksOf, isRead, minutesOf, type Block, type Choosing, type Exam, type HeardPhase, type Limit, type Matched, type PaperPhase, type Passage, type Questions, type ReadingPaper, type ToHear, type WritingTask } from './types.ts';
+import { SECTIONS, blocksOf, isRead, minutesOf, type Block, type Choosing, type Exam, type HeardPhase, type Limit, type Matched, type PaperPhase, type Passage, type Questions, type ReadingPaper, type ToHear, type WritingTask } from './types.ts';
 
 /** What the learner has answered, by the id of the question. A set of true statements is the letters together: “ACDFG”. Kept in memory only. */
 export type Answers = Readonly<Record<string, string>>;
@@ -19,12 +19,14 @@ export function toggled(now: string, letter: string, most: number): string {
   return now.length < most ? [...now, letter].sort().join('') : now;
 }
 
+/** Whether typed words are right. With a limit, which only IELTS has, they are read like those of its listening: see `typedAs`. */
+export const isTyped = (q: { limit?: Limit }, typed: string, accept: readonly string[]): boolean => (q.limit ? typedAs(typed, accept) === 'right' : fits(typed, accept));
 /** Points for one kind of question: how many are right, and how many there are. Each true statement counts one, wherever it stands. */
 export function marksOf(q: Questions, answers: Answers): { right: number; of: number } {
   switch (q.type) {
-    case 'titles': case 'which': case 'choose': case 'swap': case 'fill': case 'insert': case 'match': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
+    case 'titles': case 'which': case 'choose': case 'swap': case 'fill': case 'insert': case 'match': case 'agree': return { right: q.items.filter(i => answers[i.id] === i.answer).length, of: q.items.length };
     case 'truths': { const chosen = answers[q.id] ?? ''; return { right: q.options.filter(o => o.correct && chosen.includes(o.letter)).length, of: q.numbers.length }; }
-    case 'gaps': { const items = q.groups.flatMap(g => g.items); return { right: items.filter(i => fits(answers[i.id] ?? '', i.accept)).length, of: items.length }; }
+    case 'gaps': { const items = q.groups.flatMap(g => g.items); return { right: items.filter(i => isTyped(q, answers[i.id] ?? '', i.accept)).length, of: items.length }; }
   }
 }
 /** A text cut at its gaps: words, the number of a question, words, and so on. */
@@ -40,6 +42,15 @@ export function around(text: string, n: number, between = false): [before: strin
 export function placed(q: { items: readonly { id: string }[] }, answers: Answers, id: string, letter: string): Answers {
   const empty = !letter || answers[id] === letter; return { ...answers, ...Object.fromEntries(q.items.filter(i => i.id !== id && letter && answers[i.id] === letter).map(i => [i.id, ''])), [id]: empty ? '' : letter };
 }
+/** The paragraphs of a text. One can begin with a heading in a line of its own. */
+export const piecesOf = (text: string): { heading: string; text: string }[] => text.split('\n\n').map(p => { const [, heading = '', rest = p] = /^# (.+)\n([\s\S]*)$/.exec(p) ?? []; return { heading, text: rest }; });
+/** Where some words stand: “Text 2”, “Paragraph C”, or both. Nothing where there is only one place. */
+export function placeOf(p: ReadingPaper, words: string): string {
+  const t = p.texts.find(x => x.text?.includes(words)), k = t?.lettered ? piecesOf(t.text!).findIndex(x => x.text.includes(words)) : -1, all = [...(t?.letter ? [`text ${t.letter}`] : []), ...(k < 0 ? [] : [`paragraph ${lettersOf(k + 1).at(-1)}`])].join(', ');
+  return all.slice(0, 1).toUpperCase() + all.slice(1);
+}
+/** The first letters of the alphabet: A, B, C and so on. */
+export const lettersOf = (n: number): string[] => Array.from({ length: n }, (_, i) => String.fromCharCode(65 + i));
 export function scoreOf(p: ReadingPaper, answers: Answers): [right: number, of: number] {
   const all = p.questions.map(q => marksOf(q, answers));
   return [all.reduce((n, m) => n + m.right, 0), all.reduce((n, m) => n + m.of, 0)];
@@ -54,7 +65,7 @@ type Uses = (id: string) => number;
 export function chosenFor(exam: Exam, uses: Uses, random: Chance = Math.random): Chosen {
   const one = <T extends { id: string }>(xs: readonly T[], n: (x: T) => number = x => uses(x.id)): T | undefined => leastUsed(xs, n, 1, random)[0];
   const source = one(exam.sources?.tasks ?? [], t => uses(t.id) + uses(t.set ?? ''));
-  return { words: one(exam.words?.papers ?? [])?.id, missing: one(exam.missing?.papers ?? [])?.id, reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id };
+  return { words: one(exam.words?.papers ?? [])?.id, missing: one(exam.missing?.papers ?? [])?.id, reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id, ...Object.fromEntries(SECTIONS.map(p => [p, one(exam[p]?.papers ?? [])?.id])) };
 }
 /** One part as it lies on the desk: questions about texts, or something to write, with or without texts. */
 export interface Sheet { phase: PaperPhase; minutes: number; paper?: ReadingPaper; task?: WritingTask; texts: Passage[] }
