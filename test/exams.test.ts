@@ -1,26 +1,23 @@
-import type { Skill } from '../src/config.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import { withListening } from '../scripts/check-parts.ts';
 import { skillsIn } from '../scripts/skills.ts';
 import { worker } from '../scripts/worker.ts';
-import { ALL, EXAMS, LIST, aboutNames, byLevel, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
+import { ALL, EXAMS, LIST, aboutNames, byProvider, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
-import { inShort, skillsOf } from '../src/app/lib/skills.ts';
+import { FOUR, missing, skillsOf } from '../src/app/lib/skills.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
 import { SIGNS } from '../src/app/lib/topic.ts';
 import { HEARD, READS, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { BRIEF } from '../src/app/screens/brief.tsx';
-import { listed, unlisted } from '../src/app/screens/Choose.tsx';
+import { flags, listed, unlisted } from '../src/app/screens/Choose.tsx';
 import { DOES } from '../src/app/screens/Models.tsx';
 import { fixture, led, scripted, short, skilled } from './fixture/content.ts';
 
 const UKVI = skillsOf('ielts-ukvi').length > 0;
-/** The minutes of each skill, as the pages about these exams give them. */
-const LONG: Record<string, Record<Skill, number>> = { 'languagecert-general': { speaking: 12, listening: 35, reading: 50, writing: 45 }, 'ielts-ukvi': { speaking: 13, listening: 30, reading: 60, writing: 60 } };
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 describe('the exams that the app offers', () => {
@@ -29,8 +26,7 @@ describe('the exams that the app offers', () => {
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
     expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(BRIEF[id]!.settlement).toBeTruthy();
-    // The invented content can have a skill that the real one does not have yet. A build asks the content that it has: see SKILLS in src/config.ts.
-    const more = skillsOf(id).filter(x => !skillsIn(e)?.includes(x)), extra = more.reduce((n, x) => n + LONG[id]![x], 0); expect(minutes - extra).toBe(totalOf(e)); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
+    expect(minutes).toBe(e.partly?.minutes ?? totalOf(e)); expect(`${e.name} `).toMatch(new RegExp(`^${provider} ${offered(id).name.replace(/[()]/g, '\\$&')} `)); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
     expect(Object.keys(about.parts).filter(p => (e.heard || !HEARD.includes(p as never)) && (e.paper || !READS.includes(p as never)) && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
     const areas = (e.conversation?.areas ?? []).filter(a => !a.after); expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
@@ -58,20 +54,25 @@ describe('choosing an exam', () => {
     const a = chooseExam(S(null), 'gese-5'), b = chooseExam({ ...S(null), examAt: a.examAt }, 'gese-7'); expect(mergeStates(a, b).exam).toBe('gese-7'); expect(mergeStates(b, a).exam).toBe('gese-7');
     const gone = erase(a); expect(preparing(mergeStates(a, gone))).toBe(null); expect(preparing(mergeStates(chooseExam(gone, 'gese-7'), a))).toBe('gese-7');
   });
-  it('from a long list, goes by level and then by who gives the exam', () => {
-    const one = (id: string, provider: string, level: Offered['level']): Offered => ({ ...EXAMS[0]!, id, provider, level }), all = [one('a', 'Zed', 'C1'), one('b', 'Trinity', 'A1'), one('c', 'Alpha', 'B1'), one('d', 'Trinity', 'B1'), one('e', 'Alpha', 'B1')];
-    expect(byLevel(all).map(g => [g.level, g.providers.map(p => [p.provider, p.exams.map(e => e.id)])])).toEqual([['A1', [['Trinity', ['b']]]], ['B1', [['Alpha', ['c', 'e']], ['Trinity', ['d']]]], ['C1', [['Zed', ['a']]]]]);
-    expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
+  it('from a long list, goes by who gives the exam and then by level', () => {
+    const one = (id: string, provider: string, level: Offered['level']): Offered => ({ ...EXAMS[0]!, id, provider, level }), all = [one('a', 'Zed', 'C1'), one('b', 'Trinity', 'B2'), one('c', 'Alpha', 'B1'), one('d', 'Trinity', 'A1'), one('e', 'Alpha', 'B1')];
+    expect(byProvider(all).map(g => [g.provider, g.exams.map(e => e.id)])).toEqual([['Alpha', ['c', 'e']], ['Trinity', ['d', 'b']], ['Zed', ['a']]]);
+    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? ['General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT']], ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
+  });
+  it('has a tag only for what is unusual: a skill that is missing, or not on the list of GOV.UK', () => {
+    const on = offered('gese-5'), off = offered('gese-7'); expect([flags(on, []), flags(on, ['reading']), flags(off, []), flags(off, ['reading'])]).toEqual([[], ['Incomplete'], ['Not yet on the GOV.UK list'], ['Incomplete', 'Not yet on the GOV.UK list']]);
+    for (const e of EXAMS) { expect(flags(e).some(f => f.includes('GOV.UK')), e.id).toBe(!e.listed); expect(flags(e).includes('Incomplete'), e.id).toBe(missing(e.id).length > 0); expect(e.skills).toEqual(FOUR.filter(s => e.skills.includes(s))); }
+    expect(missing('x', { x: ['speaking', 'writing'] })).toEqual(['listening', 'reading']); expect(missing('x', { x: FOUR })).toEqual([]); expect(missing('gese-5')).toEqual([]);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
   it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(UKVI ? ['ielts-ukvi'] : [])]); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
-    for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.notes); expect(!!e.partly, o.id).toBe(!!o.notes?.some(n => /not here yet/.test(n))); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0)); expect(o.skills.toLowerCase()).toBe(e.partly.here); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); } }
-    expect(offered('languagecert-general').notes).toEqual([...inShort(skillsOf('languagecert-general'), LONG['languagecert-general']!).missing, 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.']); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
+    for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.scores); expect(e.partly?.missing ?? [], o.id).toEqual(missing(o.id)); expect(o.minutes, o.id).toBe(e.partly?.minutes ?? totalOf(e)); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); } }
+    expect(offered('languagecert-general').scores).toBe('For B2 you need 60 or more in each skill.'); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
   });
   it.runIf(UKVI)('claims no more about IELTS for UKVI than is known', () => {
     const o = offered('ielts-ukvi'), about = JSON.stringify(ABOUT['ielts-ukvi']), page = read('../src/app/screens/brief.tsx'), own = page.slice(page.indexOf("'ielts-ukvi': {"), page.indexOf("'ise-2': {")) + page.slice(page.indexOf('  ukvi: <>'), page.indexOf('  ielts: <>'));
-    expect(o.notes).toEqual([...inShort(skillsOf('ielts-ukvi'), LONG['ielts-ukvi']!).missing, 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.']); expect(levelOf(o)).toBe('levels B1 to C2');
+    expect(o.scores).toBe('For B2 you need 5.5 in each skill.'); expect(own).toContain('The speaking is the same in both.'); expect(levelOf(o)).toBe('levels B1 to C2');
     expect(about).toContain('This one asks prepared questions.'); expect(about).toContain('unofficial'); expect(own).toContain('We found no date.'); expect(own).toContain('We do not know if your scores for reading and writing count too.'); expect(own).toContain('ask them before you book');
     expect(about + own).not.toMatch(/\bbands?\b|you will pass|ready for|you need (?:General|Academic)/i);
   });

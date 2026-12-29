@@ -1,33 +1,34 @@
 import type { Skill } from '../../config.ts';
-import { inShort, skillsOf } from './skills.ts';
+import { FOUR, skillsOf } from './skills.ts';
 import { preparing, type State } from './state.ts';
 import { LEVELS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
 /** The exams that the app offers. Each has its content in a file of its own, which is loaded only when it is needed and is stored with the app. */
 export interface Offered {
-  id: ExamId; provider: string; name: string; level: Level; skills: string; minutes: number;
+  id: ExamId; provider: string; level: Level;
+  name: string; // the short one, without the provider, the level or the skills where the tags say them. The full one, which people need for booking, is in the content
+  skills: readonly Skill[]; minutes: number; // of the whole real exam, also where the app has only some of the skills
   listed: boolean; // whether it is on the list of tests that GOV.UK approves for visas: see LIST. The app only says what the list says
-  /** For one that is not on the list, but that its provider offers for visas or settlement: what the provider says, and where. The label then says “not yet”. That rests on the provider's words, and is no promise by GOV.UK. */
+  /** For one that is not on the list, but that its provider offers for visas or settlement: what the provider says, and where. The tag then says “not yet”. That rests on the provider's words, and is no promise by GOV.UK. */
   awaited?: { says: string; url: string };
   /** For one test that covers several levels: which ones. `level` is then the one that the app practises. */
   levels?: string;
-  /** What nobody may miss before choosing it. The chooser says it first. */
-  notes?: string[];
+  /** For the same: what the level that the app practises asks for. The list does not say it, only the pages of the chosen exam. */
+  scores?: string;
   hidden?: true; // not finished: nothing offers it, but its content and its parts work for a device that has it chosen
   load: () => Promise<Exam>;
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
 export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-28' };
-/** An exam that is taken skill by skill, with the skills that are here. `minutes`: those of each skill, because they are needed before the content is loaded. */
-const partly = (id: ExamId, minutes: Record<Skill, number>, ...notes: string[]): Pick<Offered, 'skills' | 'minutes' | 'notes'> => { const { missing, ...own } = inShort(skillsOf(id), minutes); return { ...own, notes: [...missing, ...notes] }; };
+const SPOKEN: readonly Skill[] = ['speaking', 'listening'];
 export const ALL: readonly Offered[] = [
-  { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
-  { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1 (Speaking & Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
-  { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1 (Speaking and Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
-  { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
-  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...partly('languagecert-general', { speaking: 12, listening: 35, reading: 50, writing: 45 }, 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'), listed: true, load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
-  ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', ...partly('ielts-ukvi', { speaking: 13, listening: 30, reading: 60, writing: 60 }, 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.'), listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
-  { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
+  { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: SPOKEN, minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
+  { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1', level: 'B1', skills: SPOKEN, minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
+  { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1', level: 'B1', skills: SPOKEN, minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
+  { id: 'ise-2', provider: 'Trinity', name: 'ISE II', level: 'B2', skills: FOUR, minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
+  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 142, listed: true, load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
+  ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
+  { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: SPOKEN, minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
 /** Those that a learner can choose. */
@@ -40,11 +41,8 @@ export const levelOf = (e: Offered): string => (e.levels ? `levels ${e.levels}` 
 export const inUse = (s: Pick<State, 'exam' | 'exams'>): ExamId | null => ALL.find(e => e.id === preparing(s))?.id ?? null;
 /** The content of an exam, or null if it could not be loaded. */
 export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load().catch(() => null);
-/** The list in the order of a chooser: by level, the easiest first, and then by who gives the exam. */
-export const byLevel = (all: readonly Offered[] = EXAMS): { level: Level; providers: { provider: string; exams: Offered[] }[] }[] => LEVELS.flatMap(level => {
-  const of = all.filter(e => e.level === level), names = [...new Set(of.map(e => e.provider))].sort();
-  return of.length ? [{ level, providers: names.map(provider => ({ provider, exams: of.filter(e => e.provider === provider) })) }] : [];
-});
+/** The list in the order of a chooser: by who gives the exam, and then by level, the easiest first. */
+export const byProvider = (all: readonly Offered[] = EXAMS): { provider: string; exams: Offered[] }[] => [...new Set(all.map(e => e.provider))].sort().map(provider => ({ provider, exams: all.filter(e => e.provider === provider).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) }));
 
 export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
 /** What a practice was about, in words, from the ids stored with it. Ids that no longer exist are left out. */

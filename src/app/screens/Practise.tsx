@@ -1,28 +1,32 @@
 import type { ComponentChildren } from 'preact';
+import type { Skill } from '../../config.ts';
 import { dueOf } from '../general/choose.ts';
 import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
 import { MIXED } from '../general/names.ts';
-import { MIX, hereOf, inLetters, mockName, mockOf, mockTime, nameOf, shortOf, skillOf, takesOf, wholeOf, writes } from '../lib/phases.ts';
+import { MIX, hereOf, inLetters, mockName, mockOf, mockTime, nameOf, shortOf, skillOf, takesOf, wholeOf } from '../lib/phases.ts';
 import { doneIn } from '../lib/next.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import { bySkill, heardHere, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
+import { bySkill, heardHere, numberOf, sittingsOf, inSitting, withExaminer, type Exam, type Phase } from '../lib/types.ts';
 import { Icon, Title, date, plural, upper } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
+import { Skills } from '../ui/Skills.tsx';
 import { Now } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
 /** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
-interface Group { id: string; name: string; about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
+interface Group { id: string; name: string; skills?: readonly Skill[]; // shown in place of the name
+  about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
 const door = (s: State, exam: Exam, p: Phase, number: string): Group['doors'][number] => {
   const last = doneIn(s, exam.id, exam).findLast(x => x.phase === p);
   return { path: p, name: `${number}. ${nameOf(exam, p)}`, text: shortOf(exam, p), note: `${upper(takesOf(exam, p))} minutes. ${last ? `Last practised on ${date(last.at)}.` : 'Not practised yet.'}`, art: <Spot part={p} /> };
 };
+const HEARS: readonly Skill[] = ['listening'];
 const MIX_DOOR: Group['doors'][number] = { path: 'listen-mix', name: MIX.name, text: MIX.short, note: 'About 5 minutes, or longer. Needs sound.', art: <Spot part="mix" /> };
 const groups = (s: State, exam: Exam | null): Group[] => [
-  ...(exam ? [{ id: 'exam', name: bySkill(exam) ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
-  ...(exam?.heard ? [{ id: 'heard', name: 'Listening', about: 'No microphone. Use headphones.', doors: [MIX_DOOR, ...exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1)))] }] : []),
-  ...(exam ? sittingsOf(exam).map(x => ({ id: x.skill === 'both' ? 'paper' : x.skill, name: upper(skillOf(x)), about: x.skill === 'both' ? 'No microphone. In the real exam this is on paper, so write by hand now and then.' : 'No microphone and no sound.', doors: x.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1))) })) : []),
+  ...(exam ? [{ id: 'exam', name: bySkill(exam) ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', skills: exam.heard || exam.paper ? withExaminer(exam) : undefined, about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
+  ...(exam?.heard ? [{ id: 'heard', name: 'Listening', skills: HEARS, about: 'No microphone. Use headphones.', doors: [MIX_DOOR, ...exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1)))] }] : []),
+  ...(exam ? sittingsOf(exam).map(x => ({ id: x.skill === 'both' ? 'paper' : x.skill, name: upper(skillOf(x)), skills: inSitting(x), about: x.skill === 'both' ? 'No microphone. In the real exam this is on paper, so write by hand now and then.' : 'No microphone and no sound.', doors: x.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1))) })) : []),
   ...(exam ? [{ id: 'mock', name: bySkill(exam) ? (exam.paper ? 'Each skill in one go' : 'The speaking and the listening in one go') : hereOf(exam) ? wholeOf(exam) : 'The whole exam', about: bySkill(exam) ? `${upper(inLetters(1 + Number(!!exam.heard) + sittingsOf(exam).length))} mock exams, each with no pause and no hints.` : exam.paper ? 'The real exam has two sittings. Here are both, with no pause and no hints.' : 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: mockName(exam), text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `${upper(mockTime(exam))} minutes.`, art: <Spot part="mock" /> },
     ...(exam.heard ? [{ path: 'listen', name: mockName(exam, 'heard'), text: 'All four parts. Afterwards you see what was right, and why.', note: `About ${heardHere(exam)} minutes.`, art: <Spot part="mock" /> }] : []),
     ...sittingsOf(exam).map(x => ({ ...mockOf(exam, x), text: x.skill === 'reading' ? 'All four parts. Afterwards you see what was right, and why.' : x.skill === 'writing' ? 'Both texts. Afterwards you check them with a list, and compare them with a model answer.' : 'All four tasks. Afterwards the app marks the reading, and you look at your texts yourself.', note: `${x.minutes} minutes.`, art: <Spot part="mock" /> }))] }] : []),
@@ -38,9 +42,9 @@ export function Practise({ exam }: { exam: Exam | null }) {
   const all = groups(useStore(), exam);
   return (
     <>
-      <Title sub={exam && writes(exam) ? 'Speak aloud, listen, read and write.' : 'Speak aloud, or listen and read.'}>Practise</Title>
+      <Title sub={exam ? null : 'Speak aloud, or listen and read.'}>Practise</Title>
       {exam ? <p class="now-for"><Now id={exam.id} /></p> : <NoExam />}
-      {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.name}</h2><p class="soft">{g.about}</p>
+      {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.skills ? <Skills of={g.skills} /> : g.name}</h2><p class="soft">{g.about}</p>
         <ul class="doors">{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p><p class="soft">{d.note}</p></div><Icon name="next" /></a></li>)}</ul></section>)}
       {exam && <p class="soft">All exercises here are invented for this app. No teacher has checked them.</p>}
       <p><a class="onward" href="#/exam">About the exam <Icon name="next" size={18} /></a></p>

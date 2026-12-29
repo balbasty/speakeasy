@@ -4,11 +4,11 @@ import { checkExam } from '../scripts/check-exam.ts';
 import { only, skillsFrom, skillsIn, withSkills } from '../scripts/skills.ts';
 import type { Skill } from '../src/config.ts';
 import { hereOf, lengthOf, mockName, mockOf, wholeOf } from '../src/app/lib/phases.ts';
-import { inShort, isHere } from '../src/app/lib/skills.ts';
+import { isHere } from '../src/app/lib/skills.ts';
 import { HEARD, READS, phasesOf, sittingsOf } from '../src/app/lib/types.ts';
 import { carded, fixture, general, hearing, reader, skilled, writer } from './fixture/content.ts';
 
-const G = 'languagecert-general', ALL: Skill[] = ['speaking', 'listening', 'reading', 'writing'], MINUTES = { speaking: 12, listening: 35, reading: 50, writing: 45 };
+const G = 'languagecert-general', ALL: Skill[] = ['speaking', 'listening', 'reading', 'writing'];
 const page = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), have = (...skills: Skill[]) => only(writer(), skills, 142);
 
 describe('the skills that the app has of an exam', () => {
@@ -36,13 +36,13 @@ describe('the skills that the app has of an exam', () => {
 
 describe('what the app says of them', () => {
   // The words of LanguageCert General as they were while its skills came one by one.
-  it.each<[Skill[], string, number, string, string, string]>([
-    [['speaking'], 'Speaking', 12, 'Only speaking for now. Listening, reading and writing are not here yet.', 'For now, this app has only the speaking part of this exam. Listening, reading and writing are not here yet.', 'only the speaking for now'],
-    [['speaking', 'listening'], 'Speaking and listening', 47, 'Speaking and listening for now. Reading and writing are not here yet.', 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.', 'only the speaking and the listening for now'],
-    [['speaking', 'listening', 'reading'], 'Speaking, listening and reading', 97, 'Speaking, listening and reading for now. Writing is not here yet.', 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.', 'speaking, listening and reading for now, and no writing yet'],
-    [ALL, 'Speaking, listening, reading and writing', 142, '', 'This app has exercises for all four skills of this exam: speaking, listening, reading and writing.', 'all four skills'],
-    [['speaking', 'writing'], 'Speaking and writing', 57, 'Speaking and writing for now. Listening and reading are not here yet.', 'This app has the speaking and the writing of this exam. Listening and reading are not here yet.', 'only the speaking and the writing for now'],
-  ])('%j', (skills, name, minutes, missing, whole, site) => { expect(inShort(skills, MINUTES)).toEqual({ skills: name, minutes, missing: missing ? [missing] : [] }); expect(isHere(skills)).toBe(whole); expect(withSkills(`a{${G}}{ielts-ukvi} and b`, { [G]: skills })).toBe(`a, LanguageCert General SELT (${site}) and b`); });
+  it.each<[Skill[], string, string]>([
+    [['speaking'], 'This app has only the speaking part of this exam. Listening, reading and writing are not here yet.', 'only the speaking for now'],
+    [['speaking', 'listening'], 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.', 'only the speaking and the listening for now'],
+    [['speaking', 'listening', 'reading'], 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.', 'speaking, listening and reading for now, and no writing yet'],
+    [ALL, 'This app has exercises for all four skills of this exam: speaking, listening, reading and writing.', 'all four skills'],
+    [['speaking', 'writing'], 'This app has the speaking and the writing of this exam. Listening and reading are not here yet.', 'only the speaking and the writing for now'],
+  ])('%j', (skills, whole, site) => { expect(isHere(skills)).toBe(whole); expect(withSkills(`a{${G}}{ielts-ukvi} and b`, { [G]: skills })).toBe(`a, LanguageCert General SELT (${site}) and b`); });
   it('stands in a marked place of the description and of the terms', () => {
     for (const f of ['index.html', 'public/terms.html']) { expect(page(f)).toContain(`{${G}}{ielts-ukvi}`); expect(withSkills(page(f), {})).not.toMatch(/General SELT|IELTS for UKVI|\{[a-z-]+\}/); expect(withSkills(page(f), { 'ielts-ukvi': ['speaking'] })).toContain('B1, IELTS for UKVI ('); }
     expect(() => withSkills('LanguageCert General SELT', {})).toThrow('outside its marked place'); expect(() => withSkills('{gese-9}', {})).toThrow('no such exam');
