@@ -66,6 +66,7 @@ describe('choosing an exam', () => {
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
   it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(UKVI ? ['ielts-ukvi'] : [])]); });
+  it('says on Home too what the short text about settling may not leave out', () => { const doubts = EXAMS.filter(e => BRIEF[e.id]!.doubt).map(e => e.id); expect(doubts).toEqual(EXAMS.filter(e => e.skills.length === 4).map(e => e.id)); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
     for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.scores); expect(e.partly?.missing ?? [], o.id).toEqual(missing(o.id)); expect(o.minutes, o.id).toBe(e.partly?.minutes ?? totalOf(e)); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); } }
     expect(offered('languagecert-general').scores).toBe('For B2 you need 60 or more in each skill.'); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);

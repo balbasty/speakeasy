@@ -6,7 +6,7 @@ ul.bullets, ol.how { margin: .5rem 0; padding-left: 1.3rem; }
 .bullets li, .how li { margin: .35rem 0; }
 .parts, .doors, .turns, .checks, .points, .areas, .missed, .log, .steps { list-style: none; margin: .5rem 0; padding: 0; }
 .parts li, .areas li, .missed li, .log li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: .7rem 0; border-top: 1.5px solid var(--line); }
-.parts small, .log small, .missed small { flex-basis: 100%; }
+.log small, .missed small { flex-basis: 100%; }
 .group { margin: 1.5rem 0 1.75rem; } .group > h2 { margin-bottom: 0; } .group > .soft { margin-top: .25rem; }
 .doors a { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr) auto; align-items: center; gap: .9rem; padding: 0 .7rem 0 0; margin: .8rem 0; overflow: hidden; color: inherit; text-decoration: none; }
 .doors .spot { height: 100%; min-height: 7rem; } .doors a > div { padding: .85rem 0; } .doors h3 { margin: 0; font: 400 1.3rem/1.2 var(--serif); } .doors p { margin: .3rem 0 0; line-height: 1.35; } .doors .soft { font-size: .9rem; }
@@ -319,6 +319,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .skill-speaking { --tint: #6a4a1c; } .skill-listening { --tint: #74394c; } .skill-reading { --tint: #1c5a5c; } .skill-writing { --tint: #594678; }
 [data-theme='light'] .skill-speaking { --tint: #fcdc9c; } [data-theme='light'] .skill-listening { --tint: #f9cbc8; } [data-theme='light'] .skill-reading { --tint: #b5dfdc; } [data-theme='light'] .skill-writing { --tint: #dccbec; }
 .skill.gone { color: var(--soft); background: none; border: 1.5px dashed var(--edge); } .flag { padding-inline: .4rem; background: none; border: 1.5px dashed var(--ink); }
+.sitting-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin: 1.5rem 0 .75rem; } .sitting-head h3 { margin: 0; }
 :is(h2, h3) .skill { font-size: 1.05rem; padding: .25rem .6rem .25rem .45rem; } .group > h2:has(.skills) + .soft { margin-top: .5rem; }
 /* A topic that the examiner leads: the form, and the point that is talked about */
 .form ol { list-style: none; margin: .5rem 0 0; padding: 0; } .form li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; padding: .5rem .6rem; border-top: 1.5px solid var(--line); text-align: left; } .form li b { color: var(--soft); }

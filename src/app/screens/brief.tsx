@@ -3,13 +3,14 @@ import { offered } from '../lib/exams.ts';
 import { inList } from '../lib/phases.ts';
 import { has, isHere, notHere, skillsOf } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
-import { Out } from '../ui/bits.tsx';
-import { CHECKED, ListLink, listed } from './Choose.tsx';
+import { Icon, Out } from '../ui/bits.tsx';
+import { CHECKED, unlisted } from './Choose.tsx';
 
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
   settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'ukvi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
 /** What the app has of an exam that is taken skill by skill. */
@@ -25,12 +26,13 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'ielts-life-b1': { how: 'One examiner and two people who take the exam together, in person at a test centre. You talk with the examiner and with the other person.', settlement: 'ielts', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> This exam is level B1. The GOV.UK list has no IELTS Life Skills exam at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
-  'languagecert-general': { how: HOW, settlement: 'general', first: <><Here of="languagecert-general" />
+  'languagecert-general': { how: HOW, settlement: 'general', doubt: <><b>We do not know if your scores for reading and writing count too.</b> For settlement, LanguageCert’s website shows only its B1 test. Ask before you book.</>, first: <><Here of="languagecert-general" />
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
-  'ielts-ukvi': { how: UKVI, settlement: 'ukvi', first: <><Here of="ielts-ukvi" />
+  'ielts-ukvi': { how: UKVI, settlement: 'ukvi', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</>, first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
-  'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
+  'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
 };
+const SETTLE = 'If you want to settle in the UK';
 /** Facts for people who want to settle in the UK, by who gives the exam. The app never says which exam or level somebody needs. Read them again with LIST in lib/exams.ts. */
 const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
   trinity: <><p>Trinity says: <b>Grade 5</b>, level B1, is for applications to settle before 26 March 2027. <b>Grade 7</b>, level B2, is for applications from that day on.</p>
@@ -61,9 +63,16 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>The rules on GOV.UK ask for level B2 in speaking and listening on most routes to settle from 26 March 2027. Many people therefore need only an exam in speaking and listening, which is shorter. This one tests reading and writing too, which some visas ask for.</p>
     <p>The Home Office plans to replace all these tests with one new test. When it starts was not yet known on 27 December 2026.</p></>,
 };
-/** `warned`: `first` has been said already. */
-export const Settlement = ({ of, warned = false }: { of: ExamId; warned?: boolean }) => { const about = BRIEF[of], e = offered(of); return about && (
-  <section class="card"><h2>If you want to settle in the UK</h2>{!warned && about.first}{SETTLEMENT[about.settlement]}
-    <p>GOV.UK has a list of approved tests. {e.name}: {listed(e).replace(/^O/, 'o').replace(/^N/, 'n')} on {CHECKED}. Rules and lists change.</p>
-    <p><b>Before you book, check on GOV.UK</b> which level you need and which tests are accepted. This app cannot tell you.</p>
-    <p><Out href="https://www.gov.uk/english-language">English language rules on GOV.UK</Out></p><p><ListLink /></p></section>); };
+/** The whole text, at the end of the page about the exam. What the list says, and the link to it, are at the top of that page. */
+export const Settlement = ({ of }: { of: ExamId }) => { const about = BRIEF[of]; return about && (
+  <section class="card"><h2>{SETTLE}</h2>{SETTLEMENT[about.settlement]}
+    <p>Rules and lists change. <b>Before you book, check on GOV.UK</b> which level you need and which tests are accepted. This app cannot tell you.</p>
+    <p><Out href="https://www.gov.uk/english-language">English language rules on GOV.UK</Out></p></section>); };
+/** The same for Home, in a few lines: the level and the date, what is in doubt, and the list. */
+export const Settling = ({ of }: { of: ExamId }) => { const about = BRIEF[of], e = offered(of); return about && (
+  <section class="card"><h2>{SETTLE}</h2>
+    <p>Most routes ask for level <b>B2</b> in speaking and listening <b>if you apply on 26 March 2027 or later</b>{e.level === 'B1' && ', and B1 before that. This exam is level B1'}. Some routes are different.</p>
+    {about.doubt && <p>{about.doubt}</p>}
+    <p>{unlisted(e) ?? `This exam was on the GOV.UK list of approved tests on ${CHECKED}. Rules and lists change.`}</p>
+    <p><b>Before you book, check on GOV.UK</b> which level and which test you need. This app cannot tell you.</p>
+    <p><a class="onward" href="#/exam">More about settling, and the links <Icon name="next" size={18} /></a></p></section>); };

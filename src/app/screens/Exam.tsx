@@ -38,7 +38,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
         <p>{asked.length ? `This app counts your right answers in ${inList(asked)}. ${writes(exam) ? 'It cannot understand what you say or write, so it does not mark the speaking or the writing.' : 'It cannot understand what you say, so it does not mark the speaking.'}` : apart ? 'This app does not mark you. It cannot understand what you say or write.' : exam.paper ? 'This app marks only the reading questions. It cannot understand what you say or write, so it does not mark that.' : 'This app does not mark you. It cannot understand your answers.'}</p></section>
       {about.not && <section class="card"><h2>What this app does not do</h2><List of={about.not} /></section>}
       <section class="card"><h2>Source</h2><p>This page is our own short summary. The full rules are in {provider}’s guide{about.pages && `, pages ${about.pages}`}. If something differs, the guide is right.</p><p><Out href={exam.source}>{provider}’s exam guide</Out></p>{about.guide && <p><Out href={about.guide.url}>{about.guide.name}</Out></p>}{about.pen?.guide && <p><Out href={about.pen.guide.url}>{about.pen.guide.name}</Out></p>}</section>
-      <Settlement of={exam.id} warned={!!brief.first} />
+      <Settlement of={exam.id} />
     </>
   );
 }
