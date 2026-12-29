@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { WHY, downloadMore, removeMore, useMore, useOffline } from '../lib/offline.ts';
+import { MORE, WHY, downloadExtra, removeExtra, useMore, useOffline } from '../lib/offline.ts';
 import { Icon, Message } from '../ui/bits.tsx';
 
 const inMB = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
@@ -12,10 +12,10 @@ export function Download() {
   return <div class="download">
     {more.state === 'done' ? <><p class="msg"><Icon name="tick" size={20} /> <span>Downloaded{size && ` (${size})`}. All of the general practice works without a connection.</span></p>
         {!asked ? <p class="row"><button type="button" class="btn" onClick={() => ask(true)}>Remove the download</button></p>
-          : <><p>Remove the sounds from this device? Your progress stays.</p><p class="row"><button type="button" class="btn main" onClick={() => { removeMore(); ask(false); }}>Remove</button><button type="button" class="btn" onClick={() => ask(false)}>Keep</button></p></>}</>
-      : more.state === 'busy' ? <><p>Downloading the sounds: {more.have} of {more.total}. You can go on using the app.</p><progress value={more.have} max={more.total} aria-label="Sounds of the general practice downloaded" /><p class="row"><button type="button" class="btn" onClick={removeMore}>Stop and remove</button></p></>
+          : <><p>Remove the sounds from this device? Your progress stays.</p><p class="row"><button type="button" class="btn main" onClick={() => { removeExtra(MORE); ask(false); }}>Remove</button><button type="button" class="btn" onClick={() => ask(false)}>Keep</button></p></>}</>
+      : more.state === 'busy' ? <><p>Downloading the sounds: {more.have} of {more.total}. You can go on using the app.</p><progress value={more.have} max={more.total} aria-label="Sounds of the general practice downloaded" /><p class="row"><button type="button" class="btn" onClick={() => removeExtra(MORE)}>Stop and remove</button></p></>
       : <><p>{more.wanted ? 'Not all downloaded.' : 'Not downloaded.'} {more.have ? `${more.have} of ${more.total} sounds are here. ` : ''}The exercises that you read already work without a connection. The others need their sounds.</p>
-        <p class="row"><button type="button" class="btn" onClick={downloadMore}>Download for offline{size && ` (${size})`}</button></p></>}
+        <p class="row"><button type="button" class="btn" onClick={() => downloadExtra(MORE)}>Download for offline{size && ` (${size})`}</button></p></>}
     <Message m={why ? { bad: true, text: why } : null} />
   </div>;
 }

@@ -28,6 +28,7 @@ npm run build      # validates, gets the model files it can, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
+npm run test:voices  # another person as the examiner, somebody new each time, without a connection, and after an update
 npm run test:sync  # Google Drive sync, against a made-up Google
 npm run test:examiner   # tries The listening examiner in dist/ with the real models and synthetic speech; takes several minutes
 npm run test:real -- --dist dist   # one part of GESE 7 with the real content, recordings and models; only the microphone is made up

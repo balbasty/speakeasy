@@ -43,7 +43,7 @@ export const byLevel = (all: readonly Offered[] = EXAMS): { level: Level; provid
   return of.length ? [{ level, providers: names.map(provider => ({ provider, exams: of.filter(e => e.provider === provider) })) }] : [];
 });
 
-export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
+export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 /** What a practice was about, in words, from the ids stored with it. Ids that no longer exist are left out. */
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];

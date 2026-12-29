@@ -12,6 +12,7 @@
     "test": "vitest run",
     "test:e2e": "node e2e/run.mjs",
     "test:hands": "node e2e/hands.mjs",
+    "test:voices": "node e2e/voices.mjs",
     "test:sizes": "node e2e/sizes.mjs",
     "test:examiner": "node e2e/examiner.mjs",
     "test:answers": "node e2e/answers.mjs",

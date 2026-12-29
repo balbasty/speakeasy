@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { soundsOf } from '../lib/exams.ts';
+import { voicesNow } from '../examiner/voice.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import type { Exam, ReadOut } from '../lib/types.ts';
 import { Icon } from '../ui/bits.tsx';
@@ -13,7 +13,7 @@ export function readingIn(begin: string, turns: readonly Turn[]): Blob[] {
 /** After reading aloud: the learner and an example, one after the other. The app only plays them. It says nothing about how it was, because it cannot know. */
 export function ReadBack({ exam, passage, turns }: { exam: Exam; passage: ReadOut; turns: readonly Turn[] }) {
   const [sound, setSound] = useState<Sound>('idle'), [now, setNow] = useState<'you' | 'example' | null>(null), [lost, setLost] = useState<'you' | 'example'>('example'), mine = readingIn(exam.aloud!.begin.id, turns), order = useRef<('you' | 'example')[]>([]), ref = useRef<Player | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); setLost(order.current[at] ?? 'example'); setNow(s === 'playing' || s === 'loading' ? order.current[at] ?? null : null); });
+  const player = ref.current ??= new Player(voicesNow(exam.id), (s, at) => { setSound(s); setLost(order.current[at] ?? 'example'); setNow(s === 'playing' || s === 'loading' ? order.current[at] ?? null : null); });
   useEffect(() => {
     const hide = () => { if (document.hidden) player.stop(); };
     player.prepare([passage.text.id]); document.addEventListener('visibilitychange', hide);

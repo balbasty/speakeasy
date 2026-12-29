@@ -1,0 +1,84 @@
+import { readFileSync } from 'node:fs';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { clashes, examClips, hashOf, isPiper, PEOPLE as SPOKEN, personClips, voiceOf, type Manifest } from '../scripts/audio-lines.ts';
+import { packOf, print, worker } from '../scripts/worker.ts';
+import { ANY, canCome, choiceFor, drawnFor, forgetDrawn, peopleFor, saveVoice, savedVoice, VOICE_KEY, voicesOf, type Offers } from '../src/app/examiner/voice.ts';
+import { ALL } from '../src/app/lib/exams.ts';
+import { PEOPLE, USUAL } from '../src/app/lib/people.ts';
+import { Player } from '../src/app/lib/player.ts';
+import { heardLinesOf, linesOf, type Exam } from '../src/app/lib/types.ts';
+
+const read = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')) as unknown, exam = (id: string) => read(`content/${id}.json`) as Exam, manifest = (id: string) => read(`scripts/audio-${id}.json`) as Manifest;
+const person = (id: string) => PEOPLE.find(p => p.id === id)!, OTHERS = PEOPLE.slice(1);
+/** A place to keep things, as the browser has it. */
+function drawer(): Storage { const m = new Map<string, string>(); return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } } as unknown as Storage; }
+const offers: Offers = { one: { sample: 'hello', people: { george: { size: 1, usual: [] }, megan: { size: 2, usual: ['p-1'] }, somebody: { size: 3, usual: [] } } }, two: { sample: 'hello', people: {} } };
+
+describe('the people who can be the examiner', () => {
+  it('begin with the usual one, who has the voice and the speed of every exam', () => { expect(PEOPLE).toEqual(SPOKEN); expect(USUAL.id).toBe('emma'); for (const { id } of ALL) expect([manifest(id).voice, manifest(id).speed]).toEqual([USUAL.voice, USUAL.speed]); });
+  it('have an id, a name and a voice of their own', () => { for (const of of [PEOPLE.map(p => p.id), PEOPLE.map(p => p.label), PEOPLE.map(voiceOf)]) expect(new Set(of).size).toBe(PEOPLE.length); for (const p of PEOPLE) { expect(p.id).toMatch(/^[a-z]+$/); expect(p.id).not.toBe(ANY); expect(isPiper(voiceOf(p))).toBe(p.engine === 'piper'); expect(p.accent).toMatch(/^a (wo)?man, .+ accent$/); } });
+  it('never sound like the partner or like somebody in a recording, in any exam', () => { for (const { id } of ALL) for (const p of OTHERS) expect(clashes(exam(id), manifest(id), p), `${id} ${p.id}`).toEqual([]); });
+  it('would be found out if they did', () => {
+    const duo = exam('ielts-life-b1'), m = manifest('ielts-life-b1'), { instead: _, ...alone } = person('george'); expect(clashes(duo, m, alone).length).toBeGreaterThan(0);
+    expect(clashes(duo, m, { ...alone, instead: { bm_george: 'bf_alice' } }).join()).toMatch(/the same voice twice/); expect(clashes(duo, m, { ...alone, instead: { bm_george: 'bm_lewis' } }).join()).toMatch(/has the voice of the partner/);
+  });
+});
+
+describe('the sounds of a person', () => {
+  const clips = (id: string, p: string, own = {}) => personClips(exam(id), manifest(id), person(p), own);
+  it('are all of the exam where there is only the examiner', () => { const all = clips('gese-5', 'callum'); expect(all.map(c => c.id)).toEqual(linesOf(exam('gese-5')).map(l => l.id)); expect(new Set(all.map(c => c.voice))).toEqual(new Set(['en_GB-vctk-medium#p252'])); });
+  it('hold the long recordings of ISE II too', () => { const all = clips('ise-2', 'alba'), of = exam('ise-2').report!.recordings.map(r => r.text.id); expect(of.length).toBe(8); for (const id of of) expect(all.find(c => c.id === id)?.voice).toBe('en_GB-alba-medium'); });
+  it('leave out the partner and the recordings, whose voices stay, but where somebody would sound the same', () => {
+    const lines = linesOf(exam('ielts-life-b1')), by = new Map(lines.map(l => [l.id, l.by])), mine = lines.filter(l => !l.by).length; expect(clips('ielts-life-b1', 'megan')).toHaveLength(mine);
+    const george = clips('ielts-life-b1', 'george'); expect([...new Set(george.filter(c => by.get(c.id) === 'recording').map(c => c.voice))]).toEqual(['bm_daniel']); expect(george.some(c => by.get(c.id) === 'partner')).toBe(false);
+    const jack = clips('ielts-life-b1', 'jack'); expect([...new Set(jack.filter(c => by.get(c.id) === 'partner').map(c => c.voice))]).toEqual(['bm_george']); expect(jack.find(c => by.get(c.id) === 'partner')!.speed).toBe(0.85);
+  });
+  it('leave the listening with marked answers as it is: it has a narrator, and no examiner', () => { const of = exam('languagecert-general'), heard = new Set(heardLinesOf(of).map(l => l.id)), all = clips('languagecert-general', 'erin'); expect(heard.size).toBeGreaterThan(20); expect(all).toHaveLength(linesOf(of).length - heard.size); expect(all.some(c => heard.has(c.id))).toBe(false); });
+  it('are made again when something about them changes, and only then', () => {
+    const m = { loudness: -18, bitrate: 32 }, one = (own = {}) => clips('gese-5', 'callum', own).find(c => c.id === 'greeting-hello')!, was = hashOf(one(), m);
+    expect(hashOf(one({ speeds: { 'greeting-start': 1 } }), m)).toBe(was); for (const own of [{ speeds: { 'greeting-hello': 0.9 } }, { spoken: { 'greeting-hello': 'Hi' } }]) expect(hashOf(one(own), m)).not.toBe(was); expect(hashOf(one(), { ...m, bitrate: 48 })).not.toBe(was); expect(hashOf({ ...one(), voice: 'en_GB-vctk-medium#p270' }, m)).not.toBe(was);
+  });
+  it('leave those of the exams as they were', () => { for (const { id } of ALL) { const m = manifest(id); for (const c of examClips(exam(id), m)) expect(m.lines[c.id], `${id} ${c.id}`).toBe(hashOf(c, m)); } });
+});
+
+describe('the worker’s list of a person’s sounds', () => {
+  const tone = new Uint8Array([1, 2]), other = new Uint8Array([3]);
+  it('is short, and says where the person has no sound', () => { expect(packOf(['a.mp3', 'b.mp3', 'c.mp3'], { 'a.mp3': tone, 'c.mp3': other })).toEqual({ size: 3, prints: `${print(tone).slice(0, 8)}        ${print(other).slice(0, 8)}` }); expect(() => packOf(['a.mp3'], { 'x.mp3': tone })).toThrow(/x\.mp3 is not a sound of the exam/); });
+  it('becomes a set of sounds like the others', () => {
+    const source = worker(readFileSync(new URL('../src/app/sw.js', import.meta.url), 'utf8'), 'v', [''], { 'exam-1': { 'audio/exam-1/a.mp3': tone, 'audio/exam-1/b.mp3': tone } }, { 'audio/general/y.mp3': other }, {}, { 'exam-1/george': packOf(['a.mp3', 'b.mp3'], { 'b.mp3': other }) });
+    const self = { addEventListener() {}, location: { origin: 'https://x', href: 'https://x/sw.js' } }, { SETS, SOUNDS, EXTRA } = new Function('self', 'location', `${source}; return { SETS, SOUNDS, EXTRA };`)(self, self.location) as { SETS: Record<string, { of: Record<string, string>; size: number }>; SOUNDS: Record<string, string>; EXTRA: string[] };
+    expect(SETS['exam-1/george']).toEqual({ size: 1, of: { 'audio/people/george/exam-1/b.mp3': print(other).slice(0, 8) } }); expect(Object.keys(SOUNDS)).toHaveLength(4); expect(EXTRA).toEqual(['more', 'exam-1/george']);
+  });
+});
+
+describe('the choice', () => {
+  it('is there only where somebody else has sounds, and never for a person that this version does not know', () => { expect(peopleFor('one', offers).map(p => p.id)).toEqual(['emma', 'george', 'megan']); expect([peopleFor('two', offers), peopleFor('three', offers), peopleFor('constructor', offers)]).toEqual([[], [], []]); expect([choiceFor('one', 'megan', offers), choiceFor('one', 'jack', offers), choiceFor('one', ANY, offers), choiceFor('two', ANY, offers), choiceFor('two', 'megan', offers)]).toEqual(['megan', 'emma', ANY, 'emma', 'emma']); });
+  it('is saved on the device, and nothing at all for the usual voice', () => { const d = drawer(), disk = () => d; expect(savedVoice(disk)).toBe('emma'); expect(saveVoice('megan', disk)).toBe(true); expect(savedVoice(disk)).toBe('megan'); saveVoice(ANY, disk); expect(savedVoice(disk)).toBe(ANY); saveVoice('emma', disk); expect(d.getItem(VOICE_KEY)).toBeNull(); d.setItem(VOICE_KEY, 'constructor'); expect(savedVoice(disk)).toBe('emma'); });
+  it('copes with a browser that keeps nothing', () => { const none = () => { throw new Error('blocked'); }; expect(savedVoice(none)).toBe('emma'); expect(saveVoice('megan', none)).toBe(false); expect(drawnFor('one', 'mock', ['megan'], () => 0, none, offers)).toBe('megan'); });
+  it('leads to the person’s sounds first, and then to the usual ones', () => { expect(voicesOf('one', 'emma', offers)).toEqual([{ folder: './audio/one/' }]); expect(voicesOf('one', 'megan', offers)).toEqual([{ folder: './audio/people/megan/one/', without: new Set(['p-1']) }, { folder: './audio/one/' }]); expect(voicesOf('two', 'megan', offers)).toEqual([{ folder: './audio/two/' }]); });
+});
+
+describe('somebody new each time', () => {
+  const all = ['emma', 'george', 'megan'];
+  it('is the same person until the practice is over, whatever chance says', () => {
+    const d = drawer(), tab = () => d, draw = (where: string, x: number) => drawnFor('one', where, all, () => x, tab, offers);
+    expect(draw('mock', 0.5)).toBe('george'); expect(draw('mock', 0.99)).toBe('george'); expect(draw('topic', 0.99)).toBe('megan'); expect(draw('topic', 0)).toBe('megan'); forgetDrawn(tab); expect(draw('topic', 0)).toBe('emma'); expect(d.getItem('speakeasy:voice-drawn')).toContain('"topic"');
+  });
+  it('does not trust what is noted', () => { const d = drawer(), tab = () => d; for (const x of ['{', 'null', '[]', '{"exam":"one","where":"mock","person":"jack"}', '{"exam":"one","where":"mock","person":7}']) { d.setItem('speakeasy:voice-drawn', x); expect(drawnFor('one', 'mock', all, () => 1, tab, offers)).toBe('megan'); } });
+  it('is only somebody whose sounds are here, without a connection', () => { expect(canCome('one', true, () => false, offers)).toEqual(all); expect(canCome('one', false, p => p === 'megan', offers)).toEqual(['emma', 'megan']); expect(canCome('one', false, () => false, offers)).toEqual(['emma']); });
+});
+
+describe('the player', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+  /** The addresses it asks for, when only some of them have a sound. */
+  function site(has: (url: string) => boolean): string[] { const asked: string[] = []; vi.stubGlobal('Audio', class { addEventListener() {} removeAttribute() {} pause() {} load() {} }); vi.stubGlobal('fetch', async (url: string) => { asked.push(url); return has(url) ? new Response('x', { headers: { 'content-type': 'audio/mpeg' } }) : new Response('', { status: 404 }); }); return asked; }
+  const settled = () => new Promise(r => setTimeout(r, 20));
+  it('takes the usual sound where the person has none, or where it is missing, and asks for no more than it needs', async () => {
+    const asked = site(u => !u.endsWith('people/megan/one/gone.mp3')), p = new Player(voicesOf('one', 'megan', offers), () => {}); p.prepare(['hello', 'p-1', 'gone']); await settled();
+    expect(asked.sort()).toEqual(['./audio/one/gone.mp3', './audio/one/p-1.mp3', './audio/people/megan/one/gone.mp3', './audio/people/megan/one/hello.mp3']); p.close();
+  });
+  it('gets the same lines ready again for somebody else, and does nothing for the same person', async () => {
+    const asked = site(() => true), p = new Player(voicesOf('one', 'emma', offers), () => {}); p.prepare(['hello']); await settled(); p.use(voicesOf('one', 'emma', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3']);
+    p.use(voicesOf('one', 'george', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3', './audio/people/george/one/hello.mp3']); p.close();
+  });
+});

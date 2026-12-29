@@ -1,5 +1,8 @@
 /** `blocked`: the browser wants a tap first. `missing`: there is no sound, so the words are shown instead. */
 export type Sound = 'idle' | 'loading' | 'playing' | 'blocked' | 'missing';
+/** Whose sounds: a folder with a file for each line. `without`: the lines that are not in it. */
+export interface Voice { folder: string; without?: ReadonlySet<string> }
+const SOON = 6000; // milliseconds: so long may a sound take that another voice can stand in for
 
 /**
  * Plays lines and recordings, one at a time and always through the same audio element: once a tap has started it, iPhones
@@ -11,21 +14,33 @@ export class Player {
   private turn = 0;
   private ended: (() => void) | null = null;
   private readonly loading = new Set<AbortController>();
+  private readonly early = new Set<string>(); // the lines to have ready, whoever speaks
+  private voices: readonly Voice[];
   private closed = false;
   private sounding = false;
   private played = false; // whether any sound has begun yet
   private begun = 0; // the turn whose sound has begun and has not ended
   private place = 0; // where it stood when it was stopped from outside, or held
-  /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds. */
-  constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience?: number) {
+  /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds.
+   * With several voices, the first is the one to hear. A sound that it does not have, or that does not come, is heard in the next one. */
+  constructor(voices: string | readonly Voice[], private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience?: number) {
+    this.voices = typeof voices === 'string' ? [{ folder: voices }] : voices;
     this.audio.addEventListener('ended', () => this.ended?.());
     this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } });
   }
   private async get(id: string): Promise<string | null> {
-    const stop = new AbortController(), begin = () => setTimeout(() => stop.abort(), this.patience ?? 10_000); let timer = begin();
+    const from = this.voices.filter(v => !v.without?.has(id)), whose = this.voices;
+    for (const [n, v] of from.entries()) {
+      const url = await this.fetch(`${v.folder}${id}.mp3`, this.patience ?? (n < from.length - 1 ? SOON : 10_000));
+      if (url || this.closed || this.voices !== whose) return url;
+    }
+    return null;
+  }
+  private async fetch(file: string, patience: number): Promise<string | null> {
+    const stop = new AbortController(), begin = () => setTimeout(() => stop.abort(), patience); let timer = begin();
     this.loading.add(stop);
     try {
-      const r = await fetch(`${this.folder}${id}.mp3`, { signal: stop.signal });
+      const r = await fetch(file, { signal: stop.signal });
       if (!r.ok || !/^audio\//.test(r.headers.get('content-type') ?? '')) return null; // some servers send a page in place of a missing file
       if (this.patience === undefined || !r.body) return URL.createObjectURL(await r.blob());
       const parts: Uint8Array<ArrayBuffer>[] = [], from = r.body.getReader();
@@ -34,7 +49,16 @@ export class Player {
     } catch { return null; } finally { clearTimeout(timer); this.loading.delete(stop); }
   }
   /** Gets lines ready, so that they start at once. */
-  prepare(ids: readonly string[]): void { for (const id of ids) void this.file(id); }
+  prepare(ids: readonly string[]): void { for (const id of ids) { this.early.add(id); void this.file(id); } }
+  /** Lets somebody else speak from now on, and gets the same lines ready again. Only while nothing plays. */
+  use(voices: readonly Voice[]): void {
+    if (voices.map(v => v.folder).join() === this.voices.map(v => v.folder).join()) return;
+    this.voices = voices;
+    for (const l of this.loading) l.abort();
+    const old = [...this.files.values()]; this.files.clear();
+    for (const f of old) void f.then(url => { if (url) URL.revokeObjectURL(url); });
+    this.prepare([...this.early]);
+  }
   /** The same, a few at a time, for a slow connection. Says how many have been tried, and in the end how many did not come. */
   async load(ids: readonly string[], tell: (tried: number) => void): Promise<number> {
     const left = [...new Set(ids)];
@@ -49,7 +73,8 @@ export class Player {
     let f = this.files.get(id);
     if (!f) {
       this.files.set(id, f = this.get(id));
-      void f.then(url => { if (!url) this.files.delete(id); else if (this.closed) URL.revokeObjectURL(url); }); // try again next time
+      const mine = f;
+      void f.then(url => { if (this.files.get(id) === mine && !url) this.files.delete(id); else if (url && this.closed) URL.revokeObjectURL(url); }); // try again next time
     }
     return f;
   }

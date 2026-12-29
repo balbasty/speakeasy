@@ -10,10 +10,12 @@ import { withAnswers, withCheck, withListening } from './scripts/check-parts.ts'
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
 import { publish, summary } from './scripts/models.ts';
-import { filesOf, print, worker } from './scripts/worker.ts';
+import { filesOf, packName, packOf, print, worker } from './scripts/worker.ts';
+import { PEOPLE } from './scripts/audio-lines.ts';
 import { ENGINE_VERSION } from './src/check/lazy.ts';
 import { ALL } from './src/app/lib/exams.ts';
-import { linesOf } from './src/app/lib/types.ts';
+import { linesOf, type Exam } from './src/app/lib/types.ts';
+import type { Offers } from './src/app/examiner/voice.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
 import { FAKE, general as spokenOnly } from './test/fixture/content.ts';
 
@@ -169,8 +171,27 @@ function firstOf(bundle: Record<string, { type: string; fileName: string; module
   }
 }
 
+/** Tests get only these people, for this exam: a short tone for each line. */
+const FAKE_PACKS: Record<string, string[]> = { 'gese-5': ['george', 'callum', 'megan'] };
+/** The sounds of other people who can be the examiner, by exam and person, and in each by the name of the file. Whoever has a folder with sounds in it is offered, and nobody else. */
+function packs(fake: boolean): Record<string, Record<string, Record<string, Uint8Array>>> {
+  const of = (exam: string, person: string): Record<string, Uint8Array> => {
+    if (fake) return FAKE_PACKS[exam]?.includes(person) ? Object.fromEntries(linesOf(FAKE[exam]!()).map(l => [`${l.id}.mp3`, readFileSync(path('./test/fixture/tone.mp3'))])) : {};
+    const folder = path(`./public/audio/people/${person}/${exam}`);
+    return existsSync(folder) ? Object.fromEntries(readdirSync(folder).sort().filter(f => f.endsWith('.mp3')).map(f => [f, readFileSync(`${folder}/${f}`)])) : {};
+  };
+  return Object.fromEntries(ALL.flatMap(({ id }) => { const some = PEOPLE.slice(1).map(p => [p.id, of(id, p.id)] as const).filter(([, sounds]) => Object.keys(sounds).length); return some.length ? [[id, Object.fromEntries(some)]] : []; }));
+}
+/** What the page has to know about them: see src/app/examiner/voice.ts. */
+function offers(all: ReturnType<typeof packs>, fake: boolean): Offers {
+  return Object.fromEntries(Object.entries(all).map(([id, of]) => {
+    const exam = fake ? FAKE[id]!() : JSON.parse(readFileSync(path(`./content/${id}.json`), 'utf8')) as Exam, lines = linesOf(exam);
+    return [id, { sample: lines[0]!.id, people: Object.fromEntries(Object.entries(of).map(([person, sounds]) => [person, { size: Object.values(sounds).reduce((n, b) => n + b.length, 0), usual: lines.filter(l => !sounds[`${l.id}.mp3`]).map(l => l.id) }])) }];
+  }));
+}
+
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
-function offline(fake: boolean, listens: boolean): Plugin {
+function offline(fake: boolean, listens: boolean, people: ReturnType<typeof packs>): Plugin {
   let first = '';
   return {
     name: 'offline', apply: 'build',
@@ -197,6 +218,11 @@ function offline(fake: boolean, listens: boolean): Plugin {
             for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
           } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
         }
+        const others = Object.fromEntries(Object.entries(people).flatMap(([exam, of]) => Object.entries(of).map(([person, sounds]) => {
+          if (fake) for (const [f, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName: `audio/people/${person}/${exam}/${f}`, source });
+          const usual = Object.keys(voices[exam]!).map(p => p.slice(`audio/${exam}/`.length)); // a made-up exam leaves some sounds out, and then they are in no list
+          return [packName(exam, person), packOf(usual, fake ? Object.fromEntries(Object.entries(sounds).filter(([f]) => usual.includes(f))) : sounds)];
+        })));
         const more: Record<string, Uint8Array> = {}, general = JSON.parse(readFileSync(path('./content/general.json'), 'utf8')) as General;
         for (const { id } of clipsOf(general)) if (existsSync(path(`./public/audio/general/${id}.mp3`))) more[`audio/general/${id}.mp3`] = readFileSync(path(`./public/audio/general/${id}.mp3`));
         // “/” only: Cloudflare redirects /index.html, and a browser does not accept a redirected page from a service worker.
@@ -210,7 +236,7 @@ function offline(fake: boolean, listens: boolean): Plugin {
         const sw = readFileSync(path('./src/app/sw.js'), 'utf8');
         const version = hash.update(sw).digest('hex').slice(0, 12);
         if (page?.type === 'asset') page.source = String(page.source).replace(builtMeta, m => `${m}\n    <meta name="version" content="${version}" />`); // the worker tells by it whether a page is of its version
-        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, version, ['', ...own, ...extra], voices, more, prints) });
+        this.emitFile({ type: 'asset', fileName: 'sw.js', source: worker(sw, version, ['', ...own, ...extra], voices, more, prints, others) });
       },
     },
   };
@@ -220,12 +246,12 @@ export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   /** Whether the exam has a listening, a reading and a writing, from the content itself: see src/config.ts. */
   const real = JSON.parse(readFileSync(path('./content/languagecert-general.json'), 'utf8')) as object, listens = fake ? process.env['MARKED_LISTENING'] !== 'off' : 'heard' in real;
-  const reads = listens && (fake ? process.env['MARKED_READING'] !== 'off' : 'paper' in real), writes = reads && (fake ? process.env['MARKED_WRITING'] !== 'off' : 'sources' in real);
+  const reads = listens && (fake ? process.env['MARKED_READING'] !== 'off' : 'paper' in real), writes = reads && (fake ? process.env['MARKED_WRITING'] !== 'off' : 'sources' in real), people = packs(fake);
   return {
     base: './',
-    plugins: [credits(), site(listens, reads, writes), offline(fake, listens)],
+    plugins: [credits(), site(listens, reads, writes), offline(fake, listens, people)],
     resolve: { alias: fake ? [...(writes ? [] : [{ find: '#content/languagecert-general', replacement: path(`./test/fixture/languagecert-general-${reads ? 'read' : listens ? 'heard' : 'spoken'}.ts`) }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    define: { __PACKS__: JSON.stringify(offers(people, fake)), __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 }, // the build machine of Cloudflare can be several times slower than ours

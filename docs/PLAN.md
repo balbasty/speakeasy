@@ -296,6 +296,27 @@ choose it, on each device. `EXAMINER_ANSWERS=off npm run build` makes a build wi
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
 
+## The examiner's voice
+
+The examiner of an exam can have the voice of somebody else: the learner chooses a person in Settings, or on the page before a part or a mock exam. "Surprise me" brings
+somebody new each time. All of them are computer voices. `src/people.json` holds them, and the first one is the usual voice. docs/CONTENT.md says how their sounds are made.
+
+- **The data decide where there is a choice.** The build looks for `public/audio/people/<person>/<exam>/`. An exam without such a folder offers nothing. For now only Grade 5
+  has them, as a trial: with all exams, six people would add several hundred MB to the repository, so the owner decides first where they are kept.
+- **The chosen person is the examiner, and nobody else.** The partner and the speakers of recordings with a name keep their voices. If one of them sounded like the chosen
+  person, `instead` in `src/people.json` gives that one another voice, and `npm run validate` and the tests check it for every exam. In ISE II the chosen person also reads the long recordings.
+  The listening with marked answers has a narrator and no examiner, and stays as it is.
+- **A device setting.** The choice is under its own key, `speakeasy:voice`: an id, `any`, or nothing for the usual voice. As with `speakeasy:examiner`, it is never exported or synced,
+  so nothing changes in the saved state. A person that a version does not know counts as the usual voice, and the key stays.
+- **One person from the beginning to the end.** `useCast` in `src/app/examiner/voice.ts` decides when a part or a mock exam begins, from the tap. Whoever is drawn is noted in `sessionStorage`
+  (`speakeasy:voice-drawn`, for this exam and part) until it is finished or left. So after a reload the same person comes again.
+- **Without a connection**, or on a device that saves data, only people whose sounds are all on the device are drawn. The usual voice always is one of them.
+- **A missing sound** is played in the usual voice (`Player`, which tries the folders of a voice in turn), never as silence.
+- **Storing:** the sounds of a person in an exam are a set in the service worker, such as `gese-5/callum`, with the rules of the general practice: nobody gets one without asking, an update
+  keeps it and brings only what has changed, and it can be removed. Choosing a person is asking. "Surprise me" stores only what is played, unless the learner stores all voices.
+  `sw.js` holds 8 letters of the fingerprint of each sound, about 2 KB for each person in Grade 5.
+- `npm run test:voices -- --dist <a build made with --mode fixture>` tries all of it in a browser, with a beep for each sound.
+
 ## General practice
 
 Useful for any exam, and kept apart from the exam exercises. Three exercises and a review, without time limits.

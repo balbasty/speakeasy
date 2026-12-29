@@ -6,6 +6,7 @@ import { EXAMINER_ANSWERS, SOUND_CHECK } from '../../config.ts';
 import { Rough } from '../check/Rough.tsx';
 import { CheckSounds } from '../check/Sounds.tsx';
 import { ExaminerCard } from '../examiner/Card.tsx';
+import { VoiceCard } from '../examiner/Voices.tsx';
 import { Download } from '../general/Download.tsx';
 import { WHY, download, useOffline } from '../lib/offline.ts';
 import { MAX_FILE, StateError, allPractices, changeSettings, combineWith, hasTopic, isBlank, preparing, replaceWith, type Settings, type State } from '../lib/state.ts';
@@ -40,6 +41,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
       <YourExam id={id} />
       <ExaminerCard />
+      {id && <VoiceCard exam={id} />}
       {SOUND_CHECK && <CheckSounds synced={connected} />}
       <Data />
       <Sync holds={holds} />
