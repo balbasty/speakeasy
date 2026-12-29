@@ -1,13 +1,27 @@
-// Checks papers for the reading of LanguageCert General before they are in the content. Usage: node scripts/try-reading.ts <file.json>
-// The file has { "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }. See docs/CONTENT.md.
+// Checks papers for the reading of LanguageCert General or of IELTS for UKVI before they are in the content. Usage: node scripts/try-reading.ts [--exam ielts-ukvi] <file.json> …
+// A file has { "words": { "papers": […] }, "missing": …, "texts": …, "reading": … }, or, for IELTS, any of "everyday", "workplace" and "article". The papers of several files are checked together. See docs/CONTENT.md.
 import { readFileSync } from 'node:fs';
-import { READS, type Exam } from '../src/app/lib/types.ts';
+import { READS, SECTIONS, type Exam, type ReadPhase, type ReadingPaper } from '../src/app/lib/types.ts';
+import { wordCount } from '../src/app/lib/paper.ts';
 import { checkContent } from './check-content.ts';
 import { checkExam } from './check-exam.ts';
+import { checkSections } from './check-sections.ts';
 
-const file = process.argv[2]; if (!file) { console.error('Usage: node scripts/try-reading.ts <file.json>'); process.exit(1); }
-const read = (f: string | URL) => JSON.parse(readFileSync(f, 'utf8')) as Exam, exam = read(new URL('../content/languagecert-general.json', import.meta.url)), papers = read(file);
-const whole = { ...exam, ...papers };
-const form = checkExam(whole), errors = form.length ? form : checkContent(whole);
-console.log(errors.length ? `${errors.join('\n')}\n\n${errors.length} problems.${form.length ? ' Lengths and balance are checked when the form is right.' : ''}` : `No problems in ${READS.reduce((n, p) => n + whole[p]!.papers.length, 0)} papers. A person must still answer every question without the key.`);
-process.exitCode = errors.length ? 1 : 0;
+type Papers = Partial<Record<ReadPhase, { papers: ReadingPaper[] }>>;
+const args = process.argv.slice(2), at = args.indexOf('--exam'), id = at < 0 ? 'languagecert-general' : args.splice(at, 2)[1] ?? '', KINDS: Record<string, readonly ReadPhase[]> = { 'languagecert-general': READS, 'ielts-ukvi': SECTIONS }, kinds = Object.hasOwn(KINDS, id) ? KINDS[id]! : [];
+if (!args.length || !kinds.length) { console.error(`Usage: node scripts/try-reading.ts [--exam ${Object.keys(KINDS).join('|')}] <file.json> …`); process.exit(1); }
+const read = (f: string | URL): unknown => JSON.parse(readFileSync(f, 'utf8')), exam = read(new URL(`../content/${id}.json`, import.meta.url)) as Exam, files = args.map(f => read(f) as Papers), errors: string[] = [];
+for (const [i, f] of files.entries()) for (const k of Object.keys(f)) if (!kinds.includes(k as ReadPhase)) errors.push(`${args[i]}: “${k}” is no part of this reading. Its parts are ${kinds.join(', ')}`);
+const mine: Papers = Object.fromEntries(kinds.flatMap(k => { const papers = files.flatMap(f => f[k]?.papers ?? []); return papers.length ? [[k, { papers }]] : []; })), there = kinds.filter(k => mine[k]), papers = there.flatMap(k => mine[k]!.papers);
+let stopped = '';
+if (id === 'ielts-ukvi') {
+  // What the exam already has of these parts is left out, and what is said about the whole exam too, so that one section can be tried alone.
+  errors.push(...checkExam({ ...exam, ...Object.fromEntries(kinds.map(k => [k, mine[k]])) }).filter(e => there.some(k => e.startsWith(`${k}.`) || e.startsWith(`${k}:`))));
+  try { checkSections({ id, ...mine } as unknown as Exam, (p, what) => { errors.push(`${p}: ${what}`); }, (p, n, least, most = least) => { if (n < least || n > most) errors.push(`${p}: has ${n}, but needs ${least === most ? least : `${least} to ${most}`}`); }); } catch { stopped = ' Not everything could be checked, because the form is not right yet.'; }
+  if (!errors.length) for (const p of papers) console.log(`${p.id}: ${p.texts.map(t => wordCount(`${t.title} ${t.text}`)).join(' + ')} words, ${p.questions.map(q => q.type).join(', ')}`);
+} else {
+  const whole = { ...exam, ...mine } as Exam, form = checkExam(whole); errors.push(...form.length ? form : checkContent(whole)); if (form.length) stopped = ' Lengths and balance are checked when the form is right.';
+}
+if (!papers.length) errors.push('There are no papers');
+const all = [...new Set(errors)]; console.log(all.length ? `${all.join('\n')}\n\n${all.length} problems.${stopped}` : `No problems in ${papers.length} paper${papers.length === 1 ? '' : 's'}. A person must still answer every question without the key.`);
+process.exitCode = all.length ? 1 : 0;

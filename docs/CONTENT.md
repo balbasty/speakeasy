@@ -153,7 +153,7 @@ Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`,
 
 ## The writing of IELTS for UKVI (General Training)
 
-The tasks go into `sources` (the letter, Task 1 in the exam) and `writing` (the essay, Task 2) in `content/ielts-ukvi.json`, with a plan of their own: `"paper": { "minutes": 60, "each": true, "parts": [{ "phase": "sources", "minutes": 20, "name": "Write a letter" }, { "phase": "writing", "minutes": 40, "name": "Write an essay" }] }`. The names of the two fields are older than this exam. The 20 and 40 minutes are the advice of IELTS itself. As long as the listening and the reading are not here, `partly` is `{ "here": "speaking and writing", "missing": ["listening", "reading"], "minutes": 165 }`. New tasks are written in a file of their own, `{ "sources": { "tasks": […] }, "writing": { "tasks": […] } }`. Check it with
+The tasks go into `sources` (the letter, Task 1 in the exam) and `writing` (the essay, Task 2) in `content/ielts-ukvi.json`, with a plan of their own: `"paper": { "minutes": 60, "each": true, "parts": [{ "phase": "sources", "minutes": 20, "name": "Write a letter" }, { "phase": "writing", "minutes": 40, "name": "Write an essay" }] }`. The names of the two fields are older than this exam. The 20 and 40 minutes are the advice of IELTS itself. While a skill is missing, `partly` says which: `{ "here": "speaking and writing", "missing": ["listening", "reading"], "minutes": 165 }`. New tasks are written in a file of their own, `{ "sources": { "tasks": […] }, "writing": { "tasks": […] } }`. Check it with
 
 ```sh
 node scripts/try-writing.ts --exam ielts-ukvi <file.json>
@@ -178,6 +178,68 @@ node scripts/try-writing.ts --exam ielts-ukvi <file.json>
 - `point` has 3 to 14 words, and begins with a verb in small letters: “explain why you left the bag there”. The app shows the points under “In your letter:”. `proof` is 4 to 30 words copied from the model answer.
 - `model` is whole connected text at about B2, with no notes, lists or headings, because a text can lose points for them. A letter has no address and begins with “Dear”. Only a personal one can begin with “Hi” or “Hello”. A formal letter and an essay have no short forms, a personal letter has some, and a semi-formal one may. It never has seven words in a row from its own `prompt` or `cover`.
 - All texts are our own, and so are their subjects. Take none from the examples of IELTS. Use straight quotation marks and apostrophes, and no addresses, long numbers or real names of businesses.
+
+## The reading of IELTS for UKVI (General Training)
+
+Three sections go into `everyday`, `workplace` and `article` in `content/ielts-ukvi.json`, each `{ "papers": […] }` with the same number of papers. A mock exam takes one paper of each, in any combination, so no two papers may be about the same `subject`. New ones are written in files of their own, with one paper, one section or everything. This checks them, several files together:
+
+```sh
+node scripts/try-reading.ts --exam ielts-ukvi <file.json> …
+```
+
+`test/fixture/sections.ts` is a complete made-up example with every kind of question, and `scripts/check-sections.ts` has every rule. Ids are permanent.
+
+| Section | Questions | Texts | Words, with titles | Always has |
+| --- | --- | --- | --- | --- |
+| `everyday` | 1 to 14 | 2 or 3 short ones, such as notices and advertisements | 650 to 725, each text 150 to 420 | `agree` |
+| `workplace` | 15 to 27 | 2 about work, such as rules, training or an application | 700 to 775, each text 300 to 450 | `gaps` |
+| `article` | 28 to 40 | 1 of general interest | 800 to 875 | `match` and `choose` |
+
+Together that is 40 questions and 2,150 to 2,375 words. IELTS says how many questions there are, but not how many each section has: 14, 13 and 13 are ours, and so are the 20 minutes for each. The plan is `"paper": { "minutes": 120, "each": true, "parts": [{ "phase": "everyday", "minutes": 20 }, { "phase": "workplace", "minutes": 20 }, { "phase": "article", "minutes": 20 }, …the two of the writing] }`. With all four skills in the file, `"whole": 165` takes the place of `partly`: IELTS names 165 minutes for the exam, and the parts make 163.
+
+A paper is `{ id, title, subject, texts, questions }`. Learners see `title` in a list before they read, so it must give no answer away.
+
+- **A text** is `{ letter, kind?, title, text, lettered? }`. `letter` is “1”, “2” or “3” in the order of the texts, and is left out in `article`. `kind` is what it is, in small letters, such as “notice”. An empty line (`\n\n`) begins a paragraph, and `\n` a line. A paragraph can begin with a heading in a line of its own: `# Opening hours\nMonday to Friday`. `lettered: true` gives its 4 to 10 paragraphs the letters A, B, C and so on, for headings and for “which paragraph”. A page of small advertisements is one such text.
+- **Questions** are 2 to 4 blocks of at least two kinds, numbered in one row. In a section with several texts, each block has `from`, the number of its text, and the blocks follow the order of the texts. Only the `match` that asks “which text” has none.
+- Every question has `id`, `n`, `answer`, `why` and `proof`. `why` is one or two short sentences in plain English. `proof` is copied word for word from one paragraph, 3 to 45 words, and stands only once in the texts, because the app says where it is.
+
+| Block | Its fields | Rules |
+| --- | --- | --- |
+| `agree` | `views?`, `items: [{ id, n, text, answer, why, proof }]` | 4 to 8 statements in the order of the text. The answer is `true`, `false` or `not given`. With `views: true` the questions are about what the writer thinks, and it is `yes`, `no` or `not given`. For “not given”, `why` says what the text does say, and `proof` is that place |
+| `match` | `ask`, `options: [{ letter, text? }]`, `items` as above, `once?`, `unused?` | 3 to 10 options of at most 60 letters, and at least 3 questions. `once`: no letter is right twice, and `unused` has `{ letter, why }` for each one that is left over, at least one. See below |
+| `gaps` | `as`, `limit`, `groups: [{ heading?, text?, items: [{ …, sentence, accept }] }]` | in the order of the text. `limit` is `{ words: 1, 2 or 3, number? }`, and the app writes the instruction from it. `answer` stands in `proof`, and `accept` begins with it. See below |
+| `choose` | `items: [{ …, ask, options, not }]` | at least 3 questions in the order of the text, with four options, `a` to `d`. `not` says why each of the others is wrong |
+
+**The kinds of `match`:**
+
+- headings: the options have the letters i, ii, iii and so on, with `once`, and each `text` of an item is “Paragraph A”, “Paragraph B” in their order.
+- which paragraph, or which text: the options have a `letter` and no `text`: all the letters of the paragraphs, or all the numbers of the texts. A letter can be right more than once, and one can be right for none.
+- people, places and the like: the options are the names, with the letters A, B, C, and the items are the statements.
+- endings: each `text` of an item has `___` where the letter goes, in the order of the text, usually with `once`.
+
+**The kinds of `gaps`,** in `as`:
+
+- `notes`: up to 6 groups. `text` has a line of at most 60 letters for each `\n`, with `[21]` for the gap of question 21. `sentence` is the same line with `___`, and may begin with more words.
+- `table`: one group. Each line of `text` is a row, with ` | ` between its 2 to 4 cells, and the first one has the headings. A cell has at most 40 letters. `sentence` names the row and the column and ends like the cell: `Evening class, cost: £___`.
+- `summary`: one group of running text. `sentence` is the whole sentence with `___`, and with `(37)` for another gap in it. The check says what it must be.
+- `sentences` and `answers`: one group without `text`. `sentence` stands on the page itself. An answer to a short question is `What must visitors bring? ___`.
+
+`accept` has a number in figures and in words. Capitals, spaces and a first “a”, “an” or “the” never matter, and spelling does.
+
+```json
+{ "type": "agree", "from": "1", "items": [{ "id": "everyday-pool-q1", "n": 1, "text": "Children can swim alone from the age of eight.", "answer": "false", "why": "They need an adult until they are ten.", "proof": "Anyone under ten must come with an adult" }] }
+{ "type": "gaps", "from": "2", "as": "notes", "limit": { "words": 2, "number": true }, "groups": [{ "heading": "Before the first day", "text": "Send: a copy of your [21]", "items": [{ "id": "workplace-kitchen-q21", "n": 21, "sentence": "Send: a copy of your ___",
+  "answer": "food certificate", "accept": ["food certificate"], "why": "The office needs it a week before you start.", "proof": "email us your food certificate a week before you start" }] }] }
+```
+
+So that nobody can answer without reading, the check also looks at
+
+- the answers: true, false and not given each come up in every `agree`, none in much more than a third. The same answer is never right three times in a row, and the letters of a `match` are not in their order. Over all papers each of a to d is right in 12% to 38% of the questions, and each of true, false and not given in 24% to 43%.
+- the words: no statement, heading, right choice or sentence with a gap has five words in a row from its text. The right paragraph shares the most words with at most half of its questions. In `choose`, every wrong option has a word of the text, and at least one has as many as the right one.
+- lengths: the longest option has at most 1.6 times the words of the shortest, or one more. The right one is the longest, or the shortest, in at most half of the questions.
+- the page: no answer to a gap stands in the questions about the same text, or in another answer.
+
+It cannot tell whether two answers are right, or whether “not given” is really not there. Give every question to a reader who does not have the key. All texts are our own: take no text, task, name or subject from IELTS.
 
 ## The listening of IELTS for UKVI
 

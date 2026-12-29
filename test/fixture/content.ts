@@ -4,6 +4,7 @@ import { withReading } from './read.ts';
 import { withLetters, withWriting } from './write.ts';
 import { withListening, type Twice } from './heard.ts';
 import { withOnce, type Single } from './once.ts';
+import { withSections } from './sections.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -142,6 +143,8 @@ export const writer = (): Exam => withWriting(reader());
 export const penned = (): Exam => withLetters(carded());
 /** The same with a listening that is heard once. */
 export const single = (): Single => withOnce(penned());
+/** The same with a reading: all four skills. */
+export const complete = () => withSections(single());
 /** One with a card for the talk, and a discussion that goes on from it. */
 export const carded = (): Exam => ({
   id: 'ielts-ukvi', name: 'Fake exam with a card', level: 'B2', source: 'https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 165 }, apart: [['self-1', 'card-1'], ['self-2', 'card-2'], ['self-3', 'self-4']],
@@ -157,4 +160,4 @@ export const carded = (): Exam => ({
   conversation: { subjects: 1, neutral: line('no-opinion'), phrases: phrases('conversation'), checklist: checklist('conversation'), areas: times(4, i => ({ id: `discuss-${i}`, title: `Fake discussion ${i}`, after: `card-${i}`, questions: times(2, j => ({ id: `discuss-${i}-${j}`, title: `Fake theme ${i}.${j}`, intro: line(`discuss-${i}-${j}-intro`), ask: line(`discuss-${i}-${j}-ask`), followUps: times(2, k => line(`discuss-${i}-${j}-follow-${k}`)), model: model(`theme ${i}.${j}`) })) })) },
 });
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'ielts-ukvi': single };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'ielts-ukvi': complete };

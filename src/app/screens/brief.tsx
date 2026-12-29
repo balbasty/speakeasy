@@ -18,7 +18,7 @@ const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of))}</b>{notHer
 /** Where each skill of LanguageCert General happens. */
 const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
 const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';
-const UKVI = has('ielts-ukvi', 'listening') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. The listening and the writing are on a computer.' : has('ielts-ukvi', 'writing') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. In the writing, two texts, on a computer.' : 'One examiner, in person at a test centre. The speaking is recorded.';
+const UKVI = has('ielts-ukvi', 'listening') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. ' + (has('ielts-ukvi', 'reading') ? 'The other skills are on a computer.' : 'The listening and the writing are on a computer.') : has('ielts-ukvi', 'writing') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. In the writing, two texts, on a computer.' : 'One examiner, in person at a test centre. The speaking is recorded.';
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },

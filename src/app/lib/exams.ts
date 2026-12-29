@@ -1,7 +1,7 @@
 import type { Skill } from '../../config.ts';
 import { FOUR, skillsOf } from './skills.ts';
 import { preparing, type State } from './state.ts';
-import { LEVELS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
+import { LEVELS, SECTIONS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
 /** The exams that the app offers. Each has its content in a file of its own, which is loaded only when it is needed and is stored with the app. */
 export interface Offered {
@@ -49,6 +49,6 @@ export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...SECTIONS.flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }
