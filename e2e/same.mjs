@@ -1,24 +1,16 @@
 // The pages of the listening of LanguageCert General, compared with those of commit a9a0578, which has no listening of IELTS yet. Usage: node e2e/same.mjs [--dist <build made with --mode fixture>] [--keep <folder>] [--write yes]
 // The repository has a print of each page. `--keep` writes the pages themselves, and a picture of each, so that two builds can be compared. `--write` makes the prints anew: only for a change that is wanted.
-import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { launch, option, prepare, root, serve } from './serve.mjs';
+import { printer } from './print.mjs';
+import { launch, prepare, root, serve } from './serve.mjs';
 
-const EXAM = 'languagecert-general', FILE = join(root, 'test/fixture/heard-pages.json'), keep = option('--keep'), pages = {};
-const { server, base } = serve(), browser = await launch(); if (keep) mkdirSync(keep, { recursive: true });
-/** The page as text, with what is chosen and typed. The names of files, all that runs with the clock, and the empty styles that a picture leaves behind are left out. */
-const read = page => page.evaluate(() => {
-  const all = document.body.cloneNode(true), here = [...document.body.querySelectorAll('input, textarea, select, button')]; [...all.querySelectorAll('input, textarea, select, button')].forEach((e, i) => { const { checked, value, disabled } = here[i]; e.setAttribute('data-is', JSON.stringify([checked, value, disabled])); });
-  for (const e of all.querySelectorAll('script, style, link, .entrance, #early')) e.remove();
-  return all.innerHTML.replace(/ style=""/g, '').replace(/(assets\/[\w-]+?)-[\w-]{8}\./g, '$1.').replace(/\d+:\d\d/g, '0:00').replace(/It took [^.<]*/g, 'It took some time').replace(/>\s*</g, '>\n<');
-});
+const EXAM = 'languagecert-general', prints = printer(join(root, 'test/fixture/heard-pages.json'));
+const { server, base } = serve(), browser = await launch();
 async function open(path) {
   const context = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce', colorScheme: 'light' }); await prepare(context, EXAM); await context.addInitScript(() => { sessionStorage.setItem('speakeasy:in', '1'); });
   await context.addInitScript(() => { Math.random = () => 0.3; }); const page = await context.newPage(); await page.clock.install(); await page.goto(`${base}#/${path}`); await page.locator('h1').first().waitFor();
   const bar = page.locator('.soundbar p'), tap = name => page.getByRole('button', { name, exact: true }).click(), says = name => page.getByRole('heading', { name, level: 1 }).waitFor();
-  const shot = async name => { const text = await read(page); assert.ok(!(name in pages)); pages[name] = createHash('sha256').update(text).digest('hex').slice(0, 16); if (keep) { writeFileSync(join(keep, `${name}.html`), text); await page.screenshot({ path: join(keep, `${name}.png`), fullPage: true, animations: 'disabled', mask: [page.locator('.soundbar .count')] }); } };
+  const shot = name => prints.shot(page, name);
   return { context, page, tap, says, shot, now: text => bar.filter({ hasText: text }).waitFor() };
 }
 try {
@@ -38,5 +30,4 @@ try {
   for (let i = 0; i < 4000 && await page.locator('.soundbar').count(); i++) { await page.clock.fastForward(1000); await page.waitForTimeout(40); }
   await says(/of 30 right$/); await shot('mock-7-result'); await page.getByRole('button', { name: /^Fake talk/ }).click(); await page.getByText('Read what was said').waitFor(); await shot('mock-8-notes'); await p.context.close();
 } finally { await browser.close(); server.close(); }
-if (option('--write')) writeFileSync(FILE, `${JSON.stringify(pages, null, 2)}\n`);
-assert.deepEqual(pages, JSON.parse(readFileSync(FILE, 'utf8'))); console.log(`${Object.keys(pages).length} pages are as they were`);
+prints.compare();
