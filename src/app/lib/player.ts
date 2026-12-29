@@ -3,6 +3,9 @@ import { EVERY, look, verdict, watch } from './still.ts';
 /** `blocked`: the browser wants a tap first. `missing`: there is no sound, so the words are shown instead. */
 export type Sound = 'idle' | 'loading' | 'playing' | 'blocked' | 'missing';
 
+/** A device now and then refuses a good sound, mostly a long one, and takes it the next time. So long it waits before it tries again, in milliseconds. */
+const AGAIN = [200, 400, 800, 1600];
+
 /**
  * Plays lines and recordings, one at a time and always through the same audio element: once a tap has started it, iPhones
  * let it play again without one. The files are fetched whole, so a missing one is noticed and stored ones work offline.
@@ -19,10 +22,13 @@ export class Player {
   private begun = 0; // the turn whose sound has begun and has not ended
   private place = 0; // where it stood when it was stopped from outside, or held
   private stuck = 0; // how often the sound of this turn has stood still
+  private going: { turn: number; is: Promise<boolean> } | null = null; // on its way on from where it was held
   /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds. `guarded`: a sound that stands still by itself is cut too. */
   constructor(private readonly folder: string, private readonly onChange: (s: Sound, at: number) => void, private readonly onCut?: () => void, private readonly patience?: number, private readonly guarded = false) {
+    const lost = () => { if (this.sounding) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } };
     this.audio.addEventListener('ended', () => this.ended?.());
-    this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } });
+    this.audio.addEventListener('pause', () => { if (this.audio.paused && !this.audio.ended) lost(); });
+    if (onCut) this.audio.addEventListener('error', lost); // it broke in the middle, and no end will come
   }
   /** Looks at the sound of this turn until it is over. One that never began is stopped, and begins later. */
   private guard(mine: number): () => void {
@@ -36,6 +42,15 @@ export class Player {
       this.stuck++; this.onCut?.(); if (fresh) this.stop(); else audio.pause();
     }, EVERY);
     return () => clearInterval(timer);
+  }
+  /** Starts what the element holds, always the same element, so that the learner's tap still counts. A refusal means that nothing was heard, so trying again repeats nothing. `fresh`: the file is opened again first, and goes on from `place`. Null: it plays. Otherwise the name of the error. */
+  private async start(mine: number, place = 0, fresh = false): Promise<string | null> {
+    const { audio } = this, there = () => { audio.currentTime = place; }; // not before the length is known: WebKit would stand still there
+    for (let n = 0; ; n++) {
+      if (fresh || n) { audio.load(); if (place) audio.addEventListener('loadedmetadata', there, { once: true }); }
+      try { await audio.play(); return null; } catch (e) { const { name } = e as Error; if (mine !== this.turn || name === 'NotAllowedError' || name === 'AbortError' || n >= AGAIN.length) return name; } finally { audio.removeEventListener('loadedmetadata', there); }
+      await new Promise(r => setTimeout(r, AGAIN[n])); if (mine !== this.turn) return 'AbortError';
+    }
   }
   private async get(id: string): Promise<string | null> {
     const stop = new AbortController(), begin = () => setTimeout(() => stop.abort(), this.patience ?? 10_000); let timer = begin();
@@ -83,7 +98,8 @@ export class Player {
       if (!url) return say('missing');
       const over = new Promise<void>(r => { this.ended = r; });
       this.audio.src = url; this.stuck = 0; const enough = this.guard(mine);
-      try { await this.audio.play(); this.played = true; this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { enough(); say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
+      const no = await this.start(mine); if (no) { enough(); say(no === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
+      this.played = true; this.sounding = mine === this.turn; this.begun = mine; say('playing');
       await over; enough();
       if (mine === this.turn) { this.sounding = false; this.begun = 0; }
       done();
@@ -94,12 +110,16 @@ export class Player {
   /** Stops the sound for a moment, without `onCut`. False: nothing was to be heard yet, so there is nothing to go on with. */
   hold(): boolean { if (!this.sounding) return false; this.sounding = false; this.place = this.audio.currentTime; this.audio.pause(); return true; }
   /** On from where the sound was held, or stopped from outside. False: the device no longer has it, so it must be played again from its beginning. */
-  async goOn(): Promise<boolean> {
-    const mine = this.turn, { audio } = this;
+  goOn(): Promise<boolean> {
+    const mine = this.turn; if (this.going?.turn === mine) return this.going.is; // a second tap
+    const is = this.again(mine).finally(() => { if (this.going?.is === is) this.going = null; }); this.going = { turn: mine, is }; return is;
+  }
+  private async again(mine: number): Promise<boolean> {
+    const { audio } = this;
     if (this.sounding) return true;
-    if (!mine || this.begun !== mine || audio.ended || audio.error || audio.currentTime < this.place - 1) return false; // some phones go back to the start of a sound that they have dropped
-    if (this.stuck > 1) { audio.load(); audio.currentTime = this.place; } // going on was not enough the last time
-    try { await audio.play(); if (mine !== this.turn) return false; this.sounding = true; return true; } catch { return false; }
+    if (!mine || this.begun !== mine || audio.ended || !audio.error && audio.currentTime < this.place - 1) return false; // some phones go back to the start of a sound that they have dropped
+    if (await this.start(mine, this.place, !!audio.error || this.stuck > 1) || mine !== this.turn) return false; // going on was not enough the last time
+    return this.sounding = true;
   }
   stop(): void { this.turn++; this.sounding = false; this.audio.pause(); this.ended?.(); this.onChange('idle', 0); }
   /** Lets go of every file. */
