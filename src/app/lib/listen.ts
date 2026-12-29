@@ -1,5 +1,6 @@
 import { elapsed, newClock, pause as rest, run, type Clock } from './clock.ts';
-import { HEARD, type Exam, type HeardPhase, type ToHear, type TwicePhase, type TwicePlan } from './types.ts';
+import { onceOf, practiceOnce } from './once.ts';
+import { HEARD, isOnce, type Exam, type HeardPhase, type ToHear, type TwicePhase } from './types.ts';
 
 /**
  * The course of a listening: what is said, what is heard, and how long the pauses are. It plays nothing itself. The screen plays the sound of the cue that is on, and tells how it went.
@@ -38,7 +39,8 @@ const hear = ({ item }: Thing, part: TwicePhase, of: number, beep: string, numbe
 };
 /** The exam: the parts of one set, exactly as the official recording goes. */
 export function courseOf(exam: Exam, set: string): Course {
-  const { lines, sets } = exam.heard as TwicePlan, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
+  if (isOnce(exam.heard!)) return onceOf(exam, exam.heard, set);
+  const { lines, sets } = exam.heard!, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
   HEARD.forEach((part, n) => {
     const p = PAUSES[part], ids = [chosen[part]].flat(), rules = lines.rules[n]!;
     cues.push(say(part, -1, lines.titles[n]!.id), { part, of: -1, is: 'wait', ms: p.title * 1000, why: 'pause' });
@@ -55,7 +57,8 @@ export function courseOf(exam: Exam, set: string): Course {
 }
 /** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. Each part begins with its title: a phone lets a page make sounds only after one that a tap has started. */
 export function exerciseOf(exam: Exam, things: readonly Thing[]): Course {
-  const { lines } = exam.heard as TwicePlan;
+  if (isOnce(exam.heard!)) return practiceOnce(exam.heard, things);
+  const { lines } = exam.heard!;
   return { solo: true, plays: 2, things, cues: things.flatMap((t, of) => {
     const part = t.phase as TwicePhase, p = PAUSES[part], [first, second] = hear(t, part, of, lines.beep.id, undefined);
     return clean([...(things[of - 1]?.phase === part ? [] : [{ ...say(part, of, lines.titles[HEARD.indexOf(part)]!.id), title: true } as Cue]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
@@ -151,7 +154,8 @@ export function pickSet(exam: Exam, often: Often, begun: readonly string[], rand
 }
 /** A short mix: four conversations without their end, and one with questions. `long`: then also the talk or the discussion, whichever was heard less. What was heard least comes first, then what is in the first sets, so that the last set stays new for an exam. No subject comes twice in a row. */
 export function mixOf(exam: Exam, often: Often, random: () => number, long: boolean): Thing[] {
-  const { sets } = exam.heard as TwicePlan, total = (p: TwicePhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
+  if (isOnce(exam.heard!)) return []; // a stretch is short already
+  const { sets } = exam.heard!, total = (p: TwicePhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
   for (const [phase, n] of [['finish', 4], ['dialogues', 1], ...(long ? [[total('debate') < total('notes') ? 'debate' : 'notes', 1] as const] : [])] as [TwicePhase, number][]) {
     const left = sets.flatMap((s, i) => inSet(exam, s.id, [phase]).map(t => ({ t, by: [often(t.item.id), i, random()] }))).sort((a, b) => a.by.map((x, i) => x - b.by[i]!).find(x => x) ?? 0).map(x => x.t);
     for (let i = 0; i < n && left.length; i++) out.push(...left.splice(Math.max(0, left.findIndex(t => t.item.subject !== out.at(-1)?.item.subject)), 1));

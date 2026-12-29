@@ -3,6 +3,7 @@ import { SYLLABUS } from '../../src/app/lib/types.ts';
 import { withReading } from './read.ts';
 import { withLetters, withWriting } from './write.ts';
 import { withListening, type Twice } from './heard.ts';
+import { withOnce, type Single } from './once.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -139,6 +140,8 @@ export const reader = (): Exam => withReading(hearing());
 export const writer = (): Exam => withWriting(reader());
 /** The one with cards, and with a writing too: a letter and an essay. */
 export const penned = (): Exam => withLetters(carded());
+/** The same with a listening that is heard once. */
+export const single = (): Single => withOnce(penned());
 /** One with a card for the talk, and a discussion that goes on from it. */
 export const carded = (): Exam => ({
   id: 'ielts-ukvi', name: 'Fake exam with a card', level: 'B2', source: 'https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 165 }, apart: [['self-1', 'card-1'], ['self-2', 'card-2'], ['self-3', 'self-4']],
