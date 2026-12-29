@@ -4,10 +4,111 @@
   "loudness": -18,
   "spoken": {
     "card-quickly-1": "Do you prefer to learn alone or with other people.",
-    "wider-contest-1-follow-1": "How can adults help a child who HAS lost?"
+    "wider-contest-1-follow-1": "How can adults help a child who HAS lost?",
+    "heard-minute": "You have one minute left",
+    "u1-briefing-a-heard:5": "Then we come to the market square. Last year we had a band there, and it was lovely, but everybody stood still to listen, and half the parade got stuck in the lane. So, no band, this time. If somebody wants to take a photograph, smile, and ask them to do it while they walk."
   },
   "speeds": {
-    "card-quickly-1": 0.95
+    "card-quickly-1": 0.95,
+    "heard-opening-1": 0.9,
+    "heard-opening-2": 0.9,
+    "heard-opening-3": 0.9,
+    "heard-end-1": 0.9,
+    "heard-end-2": 0.9,
+    "heard-end-3": 0.9,
+    "heard-end-4": 0.9,
+    "heard-final": 0.9,
+    "heard-minute": 0.9,
+    "heard-over": 0.9,
+    "u1-enquiry-a-context": 0.9,
+    "u1-enquiry-a-go": 0.9,
+    "u1-enquiry-b-context": 0.9,
+    "u1-enquiry-b-go": 0.9,
+    "u1-briefing-a-context": 0.9,
+    "u1-briefing-a-go": 0.9,
+    "u1-briefing-b-context": 0.9,
+    "u1-briefing-b-go": 0.9,
+    "u1-tutorial-a-context": 0.9,
+    "u1-tutorial-a-go": 0.9,
+    "u1-tutorial-b-context": 0.9,
+    "u1-tutorial-b-go": 0.9,
+    "u1-lecture-a-context": 0.9,
+    "u1-lecture-a-go": 0.9,
+    "u1-enquiry-a-heard": 0.87,
+    "u1-enquiry-b-heard": 0.87,
+    "u1-briefing-a-heard": 0.87,
+    "u1-briefing-b-heard": 0.87,
+    "u1-tutorial-a-heard": 0.9,
+    "u1-tutorial-b-heard": 0.9,
+    "u1-lecture-a-heard": 0.78,
+    "u1-lecture-b-heard": 0.78
+  },
+  "casts": {
+    "u1-enquiry-a-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "u1-enquiry-b-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "u1-briefing-a-heard": [
+      "bm_george"
+    ],
+    "u1-briefing-b-heard": [
+      "bm_george"
+    ],
+    "u1-tutorial-a-heard": [
+      "af_heart",
+      "bm_lewis"
+    ],
+    "u1-tutorial-b-heard": [
+      "af_heart",
+      "bm_lewis"
+    ],
+    "u1-lecture-a-heard": [
+      "bf_isabella"
+    ],
+    "u1-lecture-b-heard": [
+      "bf_isabella"
+    ]
+  },
+  "voices": {
+    "heard-opening-1": "bf_emma",
+    "heard-opening-2": "bf_emma",
+    "heard-opening-3": "bf_emma",
+    "heard-end-1": "bf_emma",
+    "heard-end-2": "bf_emma",
+    "heard-end-3": "bf_emma",
+    "heard-end-4": "bf_emma",
+    "heard-final": "bf_emma",
+    "heard-minute": "bf_emma",
+    "heard-over": "bf_emma",
+    "u1-enquiry-a-context": "bf_emma",
+    "u1-enquiry-a-go": "bf_emma",
+    "u1-enquiry-b-context": "bf_emma",
+    "u1-enquiry-b-go": "bf_emma",
+    "u1-briefing-a-context": "bf_emma",
+    "u1-briefing-a-go": "bf_emma",
+    "u1-briefing-b-context": "bf_emma",
+    "u1-briefing-b-go": "bf_emma",
+    "u1-tutorial-a-context": "bf_emma",
+    "u1-tutorial-a-go": "bf_emma",
+    "u1-tutorial-b-context": "bf_emma",
+    "u1-tutorial-b-go": "bf_emma",
+    "u1-lecture-a-context": "bf_emma",
+    "u1-lecture-a-go": "bf_emma"
+  },
+  "turnRest": 0.3,
+  "bitrates": {
+    "u1-enquiry-a-heard": 40,
+    "u1-enquiry-b-heard": 40,
+    "u1-briefing-a-heard": 40,
+    "u1-briefing-b-heard": 40,
+    "u1-tutorial-a-heard": 40,
+    "u1-tutorial-b-heard": 40,
+    "u1-lecture-a-heard": 40,
+    "u1-lecture-b-heard": 40
   },
   "lines": {
     "again-1": "c95677daf243f0e5",
@@ -121,6 +222,16 @@
     "first-week-intro": "2e51e79fbbe5fe97",
     "go-on-1": "ee86b1a178b0e171",
     "goodbye": "a6f629296a2f3592",
+    "heard-end-1": "d005d466fce1c0af",
+    "heard-end-2": "53748637edca15a9",
+    "heard-end-3": "5e05a17b47b158f2",
+    "heard-end-4": "bb12199ba40f3956",
+    "heard-final": "eba36a06e5b397ff",
+    "heard-minute": "005367d99f1e1a77",
+    "heard-opening-1": "d019f13480164e24",
+    "heard-opening-2": "c71656c30046ccb7",
+    "heard-opening-3": "71d935d417bbbf86",
+    "heard-over": "121521d4e62dcef3",
     "hello": "e87532d3dd49a72c",
     "kind-words": "cd866d9ae0add1e3",
     "leave-subject": "e8b029b9a1ef33b7",
@@ -137,6 +248,28 @@
     "to-conversation": "355be5a44ee52525",
     "to-questions": "ad61e03fe8e9f5ae",
     "to-talk": "1b1a05ccb2b30f99",
+    "u1-briefing-a-context": "414f2b5d6ce0f3a1",
+    "u1-briefing-a-go": "4e4a5409d6cc69d8",
+    "u1-briefing-a-heard": "fccf11afceab9593",
+    "u1-briefing-b-context": "47f9cc959c83363f",
+    "u1-briefing-b-go": "6d101107df939a06",
+    "u1-briefing-b-heard": "8f3742985d2968df",
+    "u1-enquiry-a-context": "07455521bf3c0d70",
+    "u1-enquiry-a-go": "d67c5f07f7eecc9c",
+    "u1-enquiry-a-heard": "53d84ca1f9703bb1",
+    "u1-enquiry-b-context": "e3837b5d7fae8c54",
+    "u1-enquiry-b-go": "cc0b960f77fb0d55",
+    "u1-enquiry-b-heard": "31e248e4a96396ef",
+    "u1-lecture-a-context": "270cd2cd58cc7d7f",
+    "u1-lecture-a-go": "4281161b98695297",
+    "u1-lecture-a-heard": "176c8f53ef26ae8b",
+    "u1-lecture-b-heard": "928cd8731d12baa4",
+    "u1-tutorial-a-context": "ede7a5e0c5e7089e",
+    "u1-tutorial-a-go": "5dcdeda104ec42cc",
+    "u1-tutorial-a-heard": "e29ea145b7afb5b7",
+    "u1-tutorial-b-context": "d4a6e79ba24f5882",
+    "u1-tutorial-b-go": "c8c45a2df951d367",
+    "u1-tutorial-b-heard": "3bdb54d440b2223d",
     "wider-business-1-ask": "1788f31bcdd27b73",
     "wider-business-1-follow-1": "472d764b90894b26",
     "wider-business-1-follow-2": "c9a2991a12f25ada",
