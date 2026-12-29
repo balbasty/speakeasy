@@ -3,13 +3,7 @@
   "name": "IELTS General Training (for UKVI)",
   "level": "B2",
   "source": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking",
-  "partly": {
-    "here": "speaking, listening and writing",
-    "missing": [
-      "reading"
-    ],
-    "minutes": 165
-  },
+  "whole": 165,
   "apart": [
     [
       "first-music",
@@ -208,9 +202,21 @@
     ]
   },
   "paper": {
-    "minutes": 60,
+    "minutes": 120,
     "each": true,
     "parts": [
+      {
+        "phase": "everyday",
+        "minutes": 20
+      },
+      {
+        "phase": "workplace",
+        "minutes": 20
+      },
+      {
+        "phase": "article",
+        "minutes": 20
+      },
       {
         "phase": "sources",
         "minutes": 20,
@@ -5791,6 +5797,1974 @@
                 },
                 "proof": "so I just take the next one out of the jar",
                 "focus": "detail"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "everyday": {
+    "papers": [
+      {
+        "id": "everyday-fruit-markets",
+        "title": "A fruit farm and five markets",
+        "subject": "a pick-your-own farm and local markets",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "leaflet",
+            "title": "Pick your own fruit at Tolvey Farm",
+            "text": "Come and fill a basket! From June to September our fields are open to anyone who would like to pick their own strawberries, raspberries and plums.\n\n# When to come\nWe are open from 8 a.m. to 6 p.m. from Sunday to Friday. On Saturdays our staff need the fields for themselves, because they pick fruit for the town market. When it is very hot, we close at noon and open again the next morning. So before you set off, ring our information line on 5550 162. A new message each morning gives the times for that day and says which fruit is ready.\n\n# Your basket\nGo to the hut at the gate first and choose an empty basket. A small one costs £6 and a large one £10. After that there is nothing more to pay, even if you fill it to the top. We take cards and cash. When you come back, we put your fruit into paper bags, and the basket stays with us.\n\n# In the fields\nStaff will show you which rows to pick from that day. Please take ripe fruit and leave the rest for other visitors. Children must stay with an adult. Dogs can walk along the rows with you if you keep them on a short lead, and there is fresh water for them behind the hut.\n\n# If it rains\nThe ground gets soft, so wear strong shoes or borrow a pair of rubber boots from us. We send people home if there is thunder, but a wet day is often a good time to come: the rows are quiet and the fruit is cool.\n\n# Before you leave\nOur shop sells fruit that our staff have picked the same morning, as well as jam, honey and ice cream. The café beside the pond opens at weekends and serves breakfast until eleven."
+          },
+          {
+            "letter": "2",
+            "kind": "small advertisements",
+            "title": "Five markets in Kelderby this October",
+            "text": "# The Arches\nEvery Sunday, 9 to 2, under the railway bridge in Cobb Street. More than forty tables of old furniture, lamps, records and all kinds of surprises. Anyone may sell: turn up before eight, pay £12 and take any free table. Is there something strange in your cupboard at home? Show it to Mrs Oduya at the first table. For £2 she will tell you how old it is and how much somebody might pay for it.\n\n# Second-hand Books\nFirst Saturday of the month, 10 to 4, in the market hall. Twenty booksellers bring everything from comics to cookery. The price is inside the cover, and the sellers do not take less. After three o'clock, though, you can fill a paper bag with whatever you like for £3. To sell here, reserve a table by email two weeks before. Tea and cakes are on sale upstairs, whatever the weather.\n\n# Plants for Plants\nSunday 12 October, 11 to 1, on the grass behind the library. Put your young plants or packets of seeds on the long table. For each plant or packet, take one ticket. Then choose something new for every ticket in your hand. Please write the name of the plant on the pot. If it is wet, look for us inside the primary school across the road. We meet just twice a year, so tell your friends.\n\n# Lamplight Market\nFridays, 5 to 10, in the main square. Hot food from fourteen small kitchens, live music, and presents made by local people. Come hungry, and bring a card, as most stalls no longer take cash. Every stall has a roof, so do not let a little rain keep you at home. Would you like to cook here? All our places are taken at the moment, but send us your name and we will write when one is free.\n\n# Small Feet\nSaturday 18 October, 9.30 to 12, at the sports centre. Toys, clothes and pushchairs for children up to the age of ten, all clean and in good condition. A table costs £8, and sellers keep everything they earn. With the money for the tables, we buy picture books for the town's nursery schools. Tables must be reserved by 10 October. Our helpers will carry large things to your car.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "from": "1",
+            "items": [
+              {
+                "id": "everyday-fruit-markets-q1",
+                "n": 1,
+                "text": "Visitors can pick fruit at the farm on Saturdays.",
+                "answer": "false",
+                "why": "The farm is open from Sunday to Friday. On Saturdays the staff pick fruit for the market, and visitors cannot come.",
+                "proof": "On Saturdays our staff need the fields for themselves"
+              },
+              {
+                "id": "everyday-fruit-markets-q2",
+                "n": 2,
+                "text": "The farm is closed in the afternoon when the weather is very hot.",
+                "answer": "true",
+                "why": "On very hot days it closes at noon, which is twelve o'clock, and does not open again until the next morning.",
+                "proof": "When it is very hot, we close at noon and open again the next morning."
+              },
+              {
+                "id": "everyday-fruit-markets-q3",
+                "n": 3,
+                "text": "The price depends on the weight of the fruit you have picked.",
+                "answer": "false",
+                "why": "You pay for a small or a large basket before you start. It does not matter how much fruit you put into it.",
+                "proof": "After that there is nothing more to pay, even if you fill it to the top."
+              },
+              {
+                "id": "everyday-fruit-markets-q4",
+                "n": 4,
+                "text": "Visitors may eat some of the fruit while they are picking.",
+                "answer": "not given",
+                "why": "The text says which fruit to take and which to leave. It does not say if you may eat any of it in the fields.",
+                "proof": "Please take ripe fruit and leave the rest for other visitors."
+              },
+              {
+                "id": "everyday-fruit-markets-q5",
+                "n": 5,
+                "text": "Dogs are allowed in the fields where people pick fruit.",
+                "answer": "true",
+                "why": "Dogs can walk along the rows of fruit with you, but you must keep them on a short lead.",
+                "proof": "Dogs can walk along the rows with you if you keep them on a short lead"
+              },
+              {
+                "id": "everyday-fruit-markets-q6",
+                "n": 6,
+                "text": "The farm advises people not to come when it is raining.",
+                "answer": "false",
+                "why": "The farm says that a wet day is often a good time to come. Only thunder is a reason to send people home.",
+                "proof": "a wet day is often a good time to come: the rows are quiet and the fruit is cool"
+              },
+              {
+                "id": "everyday-fruit-markets-q7",
+                "n": 7,
+                "text": "The jam in the shop is made from fruit that grows on the farm.",
+                "answer": "not given",
+                "why": "The text says that the shop sells jam, but not who makes it or where its fruit comes from. Only the fresh fruit is picked by the staff.",
+                "proof": "Our shop sells fruit that our staff have picked the same morning, as well as jam, honey and ice cream."
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "from": "2",
+            "ask": "Which market is right for each sentence?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              }
+            ],
+            "items": [
+              {
+                "id": "everyday-fruit-markets-q8",
+                "n": 8,
+                "text": "Some of the money is used to help young children.",
+                "answer": "E",
+                "why": "The money that sellers pay for their tables buys books for nursery schools, which are for very young children.",
+                "proof": "With the money for the tables, we buy picture books for the town's nursery schools."
+              },
+              {
+                "id": "everyday-fruit-markets-q9",
+                "n": 9,
+                "text": "Someone there can give you an idea of the value of an old object.",
+                "answer": "A",
+                "why": "Mrs Oduya tells you the age of your object and how much money you could get for it. That costs £2.",
+                "proof": "For £2 she will tell you how old it is and how much somebody might pay for it."
+              },
+              {
+                "id": "everyday-fruit-markets-q10",
+                "n": 10,
+                "text": "In bad weather, it takes place at a different address.",
+                "answer": "C",
+                "why": "It is normally outside on the grass, but if it rains it moves into the school across the road.",
+                "proof": "If it is wet, look for us inside the primary school across the road."
+              },
+              {
+                "id": "everyday-fruit-markets-q11",
+                "n": 11,
+                "text": "It is cheaper to buy things there near the end.",
+                "answer": "B",
+                "why": "In the last hour, from three to four, you pay only £3 for a whole bag of books.",
+                "proof": "After three o'clock, though, you can fill a paper bag with whatever you like for £3."
+              },
+              {
+                "id": "everyday-fruit-markets-q12",
+                "n": 12,
+                "text": "It has no room for new sellers at present.",
+                "answer": "D",
+                "why": "All the places for cooks are taken, so you have to wait until one is free.",
+                "proof": "All our places are taken at the moment, but send us your name and we will write when one is free."
+              },
+              {
+                "id": "everyday-fruit-markets-q13",
+                "n": 13,
+                "text": "You can decide on the same day that you want to sell something.",
+                "answer": "A",
+                "why": "You do not have to reserve a table. You come before eight, pay and take a free one.",
+                "proof": "Anyone may sell: turn up before eight, pay £12 and take any free table."
+              },
+              {
+                "id": "everyday-fruit-markets-q14",
+                "n": 14,
+                "text": "The number of things you can take home depends on what you bring.",
+                "answer": "C",
+                "why": "You get one ticket for each plant or packet of seeds that you bring, and one new thing for each ticket.",
+                "proof": "Then choose something new for every ticket in your hand."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "everyday-by-the-sea",
+        "title": "A few days by the sea",
+        "subject": "beach huts, a launderette and a week of activities",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "leaflet",
+            "title": "Rent a beach hut at Orrin Sands",
+            "text": "Our thirty wooden huts stand in a row above the beach. Each one has a table, four chairs, a small cooker and a view of the sea.\n\n# Prices\nFrom May to September a hut costs £28 a day. In the other months it is half the price. If you take a hut for a whole week, the last day is free. Nobody may sleep in the huts.\n\n# Booking\nBook online or at the desk beside the pier. If you have not arrived by 11.30 in the morning, we can give your hut to someone else, so ring us if you are late. You can get your money back up to three days before your visit.\n\n# The key\nThe key is waiting for you in the toy shop opposite the huts. Leave £10 there, and you will get it back in the evening. Bring the key back before seven, when the shop closes.\n\n# What to bring\nThere are plates, cups and pans in the cupboard. Please bring your own spoons, because ours always disappear. The huts have no electric light, and in spring and autumn it gets dark early. For drinking water, use the tap beside the steps.\n\n# Before you go home\nOur cleaners wash the floors every night. You can help them: shake the sand out of the mat, put the chairs on the table and take your rubbish with you. If something is broken, do not try to repair it. Tell the shop when you return the key."
+          },
+          {
+            "letter": "2",
+            "kind": "notice",
+            "title": "Mill Street Launderette",
+            "text": "We are open every day from 6 a.m. to 10 p.m. The doors close automatically at ten, so please start your last wash before 8.45. A member of staff is here from eight until six.\n\n# Washing\nWe have twelve washing machines. A small wash is £5 and a large one £8. Do not put money into the machine. Pay at the grey box on the wall and press the number of your machine. You do not need any washing powder, because the machines add soap by themselves. If you put in more, you will soon be standing in a white cloud! For soap without perfume, press the green button before you start.\n\n# Drying\nThe dryers are along the back wall and cost £1 for ten minutes. Please come back in time. When a machine has stopped and nobody is there, the next person can take out your things and put them into one of the blue baskets. If you forget something, we keep it for a month.\n\n# While you wait\nThere are magazines, a children's corner and free wifi. The bakery next door sells hot drinks, and you can bring them in.\n\n# No time?\nLeave your bag with us before ten in the morning and collect it between five and six. We wash, dry and fold everything for £15 a bag. We do not iron, not even shirts, but we can give you the number of somebody who does."
+          },
+          {
+            "letter": "3",
+            "kind": "programme",
+            "title": "This week at the Harbour Rooms",
+            "text": "All our activities are open to everyone, and you do not have to live in the town.\n\n# Monday\n10.00: Gentle exercise on chairs. £3. Leave your shoes at the door of the big hall. 2.00: Table games. Free. Have you got a good game at home? Bring it!\n\n# Tuesday\n12.30: Lunch club. Three courses for £6. Our cook buys the food the evening before, so give your name to the office by Monday at noon. 7.30: Singing for fun. £2. You do not need to read music.\n\n# Wednesday\nThe school uses all the rooms until four o'clock. 5.00: Help with your phone or computer. Free. Two students from the college will answer your questions. There is time for six people, so come early.\n\n# Thursday\n2.30: Film afternoon. £2 with tea and cake. This week it is an old comedy about a hotel. It got the most votes from last Thursday's audience.\n\n# Friday\n10.00: Drawing. £5. We give you paper and pencils, and this week we are drawing shoes. From six o'clock you can rent the big hall for a family party. It costs £40 for the evening.\n\n# Saturday\n8.30: Big breakfast. Pay what you like: the box is at the door. 11.15: Walk to the lighthouse with Tom. We are back by one. Dogs are welcome, and the path is flat."
+          }
+        ],
+        "questions": [
+          {
+            "type": "gaps",
+            "from": "1",
+            "as": "notes",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Our day in a beach hut",
+                "text": "Cost in July: £[1]\nWe have to be there by [2] a.m.\nGet the key from the [3]\nTake some [4] with us\nBefore we leave: put the [5] on the table",
+                "items": [
+                  {
+                    "id": "everyday-by-the-sea-q1",
+                    "n": 1,
+                    "sentence": "Cost in July: £___",
+                    "answer": "28",
+                    "accept": [
+                      "28",
+                      "twenty-eight"
+                    ],
+                    "why": "July is between May and September, so a day costs £28.",
+                    "proof": "From May to September a hut costs £28 a day."
+                  },
+                  {
+                    "id": "everyday-by-the-sea-q2",
+                    "n": 2,
+                    "sentence": "We have to be there by ___ a.m.",
+                    "answer": "11.30",
+                    "accept": [
+                      "11.30",
+                      "half past eleven",
+                      "eleven thirty"
+                    ],
+                    "why": "After 11.30 they can give your hut to someone else.",
+                    "proof": "If you have not arrived by 11.30 in the morning, we can give your hut to someone else"
+                  },
+                  {
+                    "id": "everyday-by-the-sea-q3",
+                    "n": 3,
+                    "sentence": "Get the key from the ___",
+                    "answer": "toy shop",
+                    "accept": [
+                      "toy shop",
+                      "toyshop"
+                    ],
+                    "why": "The key is not at the booking desk. It is in the toy shop, which is opposite the huts. Write both words, because \"shop\" alone does not say which shop it is.",
+                    "proof": "The key is waiting for you in the toy shop opposite the huts."
+                  },
+                  {
+                    "id": "everyday-by-the-sea-q4",
+                    "n": 4,
+                    "sentence": "Take some ___ with us",
+                    "answer": "spoons",
+                    "accept": [
+                      "spoons"
+                    ],
+                    "why": "There are plates, cups and pans in the hut, but no spoons.",
+                    "proof": "Please bring your own spoons, because ours always disappear."
+                  },
+                  {
+                    "id": "everyday-by-the-sea-q5",
+                    "n": 5,
+                    "sentence": "Before we leave: put the ___ on the table",
+                    "answer": "chairs",
+                    "accept": [
+                      "chairs"
+                    ],
+                    "why": "The cleaners wash the floor at night, so the chairs must not stand on it.",
+                    "proof": "put the chairs on the table"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "agree",
+            "from": "2",
+            "items": [
+              {
+                "id": "everyday-by-the-sea-q6",
+                "n": 6,
+                "text": "Customers should bring their own washing powder.",
+                "answer": "false",
+                "why": "The machines add soap by themselves. If you put in more, there is too much.",
+                "proof": "You do not need any washing powder, because the machines add soap by themselves."
+              },
+              {
+                "id": "everyday-by-the-sea-q7",
+                "n": 7,
+                "text": "The machines can use two different kinds of soap.",
+                "answer": "true",
+                "why": "There is the usual soap, and there is one without perfume. You get that one with the green button.",
+                "proof": "For soap without perfume, press the green button before you start."
+              },
+              {
+                "id": "everyday-by-the-sea-q8",
+                "n": 8,
+                "text": "There are fewer dryers than washing machines.",
+                "answer": "not given",
+                "why": "The text says that there are twelve washing machines. It tells you where the dryers are and what they cost, but not how many there are.",
+                "proof": "The dryers are along the back wall and cost £1 for ten minutes."
+              },
+              {
+                "id": "everyday-by-the-sea-q9",
+                "n": 9,
+                "text": "Customers are sometimes allowed to take other people's washing out of a machine.",
+                "answer": "true",
+                "why": "If the machine has stopped and you are not there, the next person can put your things into a basket.",
+                "proof": "the next person can take out your things and put them into one of the blue baskets"
+              },
+              {
+                "id": "everyday-by-the-sea-q10",
+                "n": 10,
+                "text": "The staff iron shirts for customers who pay for it.",
+                "answer": "false",
+                "why": "The staff wash, dry and fold your clothes, but they do not iron anything.",
+                "proof": "We do not iron, not even shirts"
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "from": "3",
+            "ask": "On which day is this true?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "Monday"
+              },
+              {
+                "letter": "B",
+                "text": "Tuesday"
+              },
+              {
+                "letter": "C",
+                "text": "Wednesday"
+              },
+              {
+                "letter": "D",
+                "text": "Thursday"
+              },
+              {
+                "letter": "E",
+                "text": "Friday"
+              },
+              {
+                "letter": "F",
+                "text": "Saturday"
+              }
+            ],
+            "items": [
+              {
+                "id": "everyday-by-the-sea-q11",
+                "n": 11,
+                "text": "Visitors have chosen what will happen.",
+                "answer": "D",
+                "why": "The people who came last Thursday voted for the film.",
+                "proof": "It got the most votes from last Thursday's audience."
+              },
+              {
+                "id": "everyday-by-the-sea-q12",
+                "n": 12,
+                "text": "You have to say a day earlier that you are coming.",
+                "answer": "B",
+                "why": "The cook needs to know how many people will come to lunch, so you give your name by Monday at noon.",
+                "proof": "give your name to the office by Monday at noon"
+              },
+              {
+                "id": "everyday-by-the-sea-q13",
+                "n": 13,
+                "text": "There is no fixed price.",
+                "answer": "F",
+                "why": "Everyone can decide how much to pay for the big breakfast. You put the money into a box.",
+                "proof": "Pay what you like: the box is at the door."
+              },
+              {
+                "id": "everyday-by-the-sea-q14",
+                "n": 14,
+                "text": "If you come late, there may be no place for you.",
+                "answer": "C",
+                "why": "There is time for only six people, so the seventh person gets no help with a phone or computer.",
+                "proof": "There is time for six people, so come early."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "everyday-three-groups",
+        "title": "Three groups that would like to meet you",
+        "subject": "three groups that are looking for new people",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "advertisement",
+            "title": "The Hollowmere Band is looking for you",
+            "text": "Would you like to be part of a brass band? Then come to the Old Fire Station on a Thursday evening. We start at seven and finish at half past eight.\n\nThis group is for adults who have never played a note. Last year our youngest beginner was nineteen and our oldest was eighty-one. If you already know what to do with a trumpet, please write to our main band. They will be happy to hear from you.\n\nOn your first evening you can try four instruments and choose one. We lend it to you, and it goes home with you the same night. But please do not play it there yet! In the first month, beginners easily learn things the wrong way, so we want you to play only when our teacher, Fran, can hear you. After that, ten minutes a day is enough.\n\nAn evening costs £6, and you pay only when you come. There is coffee in the break, and people often stay for a chat. We have no meetings in August.\n\nIn December, after only three months, the group gives its first concert on the steps of the town hall. Wear a warm coat! Nobody has to play. If you do not feel ready, you can hold the lamps or give out the song sheets."
+          },
+          {
+            "letter": "2",
+            "kind": "leaflet",
+            "title": "The Tuesday Film Club",
+            "text": "We watch a film every Tuesday from October to April, in the room above the Corner Café. All our films are more than thirty years old, and they come from all over the world.\n\nThere is one thing that makes us different: we never tell you the title. When you arrive, you will see an object on the piano. Last week it was a red umbrella. That is all the help you get! Some people guess the film at once, and others understand the object only at the very end.\n\nThe doors open at seven, and the film begins at 7.20. There are only 24 seats, and we cannot keep one for you. The seats are old and made of wood, so do what our members do and bring a cushion.\n\nEach member chooses one film a year. After the film we talk about it for 25 minutes. The person who chose it has to listen first and may speak only at the end. You do not have to know anything about films, and it is fine if you did not like it.\n\nTo become a member, you pay £30 for the whole season. You can also come as a guest for £5 an evening. Turn off your phone, please, and leave noisy food at home."
+          },
+          {
+            "letter": "3",
+            "kind": "advertisement",
+            "title": "Give a Sunday to the canal",
+            "text": "The old canal is one of the most beautiful places in our town, and it stays that way because about thirty people spend a Sunday there now and then. Would you like to help?\n\nWe meet on the last Sunday of every month, also in winter, from ten until three. We cut back bushes, paint gates and pull things out of the water. Last year we found nineteen bicycles, a bath and a piano.\n\nYou do not need to be strong, and there is no need to know anything about canals. We have tools and gloves for everybody. Just wear old clothes. At one o'clock there is hot soup and fresh bread for all of us. If it rains, we eat under one of the bridges.\n\nThe canal is eleven miles long, so we meet at a different bridge each time. Send us your email address, and on the Thursday before we will tell you which one it is. Children can come if they bring an adult with them.\n\nWe cannot pay you, of course. But after five Sundays, you can use the group's own boat for a day. We show you how to drive it, and you can take up to six friends."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "from": "1",
+            "items": [
+              {
+                "id": "everyday-three-groups-q1",
+                "n": 1,
+                "text": "Children can join the group if a parent comes with them.",
+                "answer": "false",
+                "why": "The group is only for adults. The youngest beginner last year was nineteen.",
+                "proof": "This group is for adults who have never played a note."
+              },
+              {
+                "id": "everyday-three-groups-q2",
+                "n": 2,
+                "text": "New members take an instrument home after their first evening.",
+                "answer": "true",
+                "why": "You choose an instrument on your first evening, and you take it home that night.",
+                "proof": "We lend it to you, and it goes home with you the same night."
+              },
+              {
+                "id": "everyday-three-groups-q3",
+                "n": 3,
+                "text": "Members should play a little at home from the first week.",
+                "answer": "false",
+                "why": "In the first month you should play only when the teacher can hear you. You begin to play at home after that.",
+                "proof": "we want you to play only when our teacher, Fran, can hear you"
+              },
+              {
+                "id": "everyday-three-groups-q4",
+                "n": 4,
+                "text": "The evenings are cheaper for students.",
+                "answer": "not given",
+                "why": "The text says that an evening costs £6 and that you pay only when you come. It does not mention other prices.",
+                "proof": "An evening costs £6, and you pay only when you come."
+              },
+              {
+                "id": "everyday-three-groups-q5",
+                "n": 5,
+                "text": "The group's first concert takes place in the open air.",
+                "answer": "true",
+                "why": "The concert is on the steps of the town hall, so it is outside. That is why people should wear a warm coat.",
+                "proof": "the group gives its first concert on the steps of the town hall"
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "from": "2",
+            "as": "answers",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "everyday-three-groups-q6",
+                    "n": 6,
+                    "sentence": "When people arrive, what gives them an idea of that evening's film? ___",
+                    "answer": "an object",
+                    "accept": [
+                      "an object",
+                      "one object"
+                    ],
+                    "why": "Nobody tells you the title, but there is an object on the piano. It has something to do with the film. \"Umbrella\" is wrong, because that was only the object for last week's film.",
+                    "proof": "you will see an object on the piano"
+                  },
+                  {
+                    "id": "everyday-three-groups-q7",
+                    "n": 7,
+                    "sentence": "How many people can sit down in the room? ___",
+                    "answer": "24",
+                    "accept": [
+                      "24",
+                      "twenty-four"
+                    ],
+                    "why": "There are 24 seats, and you cannot reserve one.",
+                    "proof": "There are only 24 seats, and we cannot keep one for you."
+                  },
+                  {
+                    "id": "everyday-three-groups-q8",
+                    "n": 8,
+                    "sentence": "What should people take with them to the club? ___",
+                    "answer": "a cushion",
+                    "accept": [
+                      "a cushion",
+                      "cushions"
+                    ],
+                    "why": "The seats are made of wood, so it is a good idea to bring a cushion.",
+                    "proof": "do what our members do and bring a cushion"
+                  },
+                  {
+                    "id": "everyday-three-groups-q9",
+                    "n": 9,
+                    "sentence": "How many minutes does the discussion take? ___",
+                    "answer": "25",
+                    "accept": [
+                      "25",
+                      "twenty-five",
+                      "25 minutes",
+                      "twenty-five minutes"
+                    ],
+                    "why": "After the film, the club talks about it for 25 minutes.",
+                    "proof": "After the film we talk about it for 25 minutes."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "ask": "Which text is right for each sentence?",
+            "options": [
+              {
+                "letter": "1"
+              },
+              {
+                "letter": "2"
+              },
+              {
+                "letter": "3"
+              }
+            ],
+            "items": [
+              {
+                "id": "everyday-three-groups-q10",
+                "n": 10,
+                "text": "The group does not always meet in the same place.",
+                "answer": "3",
+                "why": "The canal is long, and the group meets at another bridge each month.",
+                "proof": "we meet at a different bridge each time"
+              },
+              {
+                "id": "everyday-three-groups-q11",
+                "n": 11,
+                "text": "The group stops for one month every year.",
+                "answer": "1",
+                "why": "The band does not meet in August.",
+                "proof": "We have no meetings in August."
+              },
+              {
+                "id": "everyday-three-groups-q12",
+                "n": 12,
+                "text": "If you come often enough, you get something special.",
+                "answer": "3",
+                "why": "After five Sundays you can have the boat of the group for a day.",
+                "proof": "after five Sundays, you can use the group's own boat for a day"
+              },
+              {
+                "id": "everyday-three-groups-q13",
+                "n": 13,
+                "text": "Each person can decide something for the others once a year.",
+                "answer": "2",
+                "why": "Every member of the film club chooses one film a year, and everybody watches it.",
+                "proof": "Each member chooses one film a year."
+              },
+              {
+                "id": "everyday-three-groups-q14",
+                "n": 14,
+                "text": "You can help at an event without doing what most of the others do.",
+                "answer": "1",
+                "why": "If you do not feel ready to play in the concert, you can hold the lamps or give out the song sheets.",
+                "proof": "you can hold the lamps or give out the song sheets"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "workplace": {
+    "papers": [
+      {
+        "id": "workplace-cars-visits",
+        "title": "Company cars and a day with colleagues",
+        "subject": "company cars and visits to other departments",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "rules for staff",
+            "title": "Using a company car",
+            "text": "The company has six electric cars that staff can use for visits to customers. Please read these rules before you book one, even if you have driven our cars before.\n\n# Booking\nYou can reserve a car in the online calendar up to four weeks ahead. Before your first booking, take your driving licence to the Facilities team, who will make a copy. They will ask to see it again every January, and anyone who forgets is removed from the calendar until they have done so. If you plan to drive more than 120 miles in one day, talk to your manager first. A train ticket or a hired car may cost the company less.\n\n# Collecting the car\nThe keys are in a locked cabinet beside the post room. One hour before your booking begins, you will receive a code that opens it. The cabinet also holds a tablet with photographs of each car from every side. Walk round your car and make sure that it looks the same. If you find a mark that is not shown, report it before you drive away. Otherwise we have to assume that it happened during your trip.\n\n# On the road\nOnly employees may drive. You may carry customers, but not friends or members of your family. The company refunds what you pay at car parks if you hand in the receipt. It does not refund the cost of a car wash, because all six cars are cleaned here every Friday.\n\n# Bringing it back\nYour colleagues may need the car an hour after you, and a full charge takes most of the night. So plan your route well: when you return, the battery must be at least 40 per cent full. Park in one of the green spaces and plug the car in, even if you have driven only a few miles. If you see that you are going to be late, call reception and not the next driver, because the staff there can move that person to another car. Anyone who brings a car back late twice without calling cannot book again for a month."
+          },
+          {
+            "letter": "2",
+            "kind": "information for staff",
+            "title": "A day in another department",
+            "text": "# Where the idea came from\nEvery spring, staff can spend a day with a colleague in another part of the company. Managers did not invent the scheme. It was the warehouse team who asked for it, because Sales kept promising delivery for the next day when there were far too few hours left to pack everything. After the first visits, the two teams wrote a new order form together.\n\n# Who can take part\nThe scheme is open to everyone who has worked here for six months, including part-time staff. You may choose any department except your own and Payroll, where the information on the screens is private. Please note that this is not a way to apply for a job. A day in Design will not help you if you want a job there later.\n\n# How to apply\nSend the form to the Learning team by 14 February. Tell us why you are interested and write down three questions that you hope the day will answer. We will use them to find the right host for you, so please do not name the person you would like to visit. Last year we had to return several forms for that reason. If your host works at another site, we will pay for your journey.\n\n# On the day\nHosts, please do your normal work. Last year some of you made a presentation or saved your most interesting jobs for the visit, and that is not what guests come for. Answer your emails, go to your meetings and let your guest watch. Guests, please follow your host's working hours, even if that means an early start. Last year guest after guest came at nine and discovered that the busiest part of the day was over. You may help with small tasks if your host suggests it, and we hope that you will have lunch with the team.\n\n# Afterwards\nWe do not want a written report. At your next team meeting, take ten minutes to describe what surprised you and one thing that your own department could do differently. In the autumn, your host will be invited to spend a day with you."
+          }
+        ],
+        "questions": [
+          {
+            "type": "gaps",
+            "from": "1",
+            "as": "table",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Company cars: a short guide",
+                "text": "When | What to do | Remember\nFirst booking | Show your driving licence | Show it again in [15] each year\nLong journeys | Ask your manager | If it is over [16] miles a day\nCollecting the car | Compare it with the [17] on the tablet | Report anything new\nDuring the trip | Keep receipts from car parks | No money back for a [18]\nComing back | Leave at least [19]% in the battery | Use a green space\nRunning late | Phone [20] | Twice without a call: a month's ban",
+                "items": [
+                  {
+                    "id": "workplace-cars-visits-q15",
+                    "n": 15,
+                    "sentence": "First booking, remember: Show it again in ___ each year",
+                    "answer": "January",
+                    "accept": [
+                      "January",
+                      "Jan"
+                    ],
+                    "why": "The Facilities team wants to see your licence again every January.",
+                    "proof": "They will ask to see it again every January"
+                  },
+                  {
+                    "id": "workplace-cars-visits-q16",
+                    "n": 16,
+                    "sentence": "Long journeys, remember: If it is over ___ miles a day",
+                    "answer": "120",
+                    "accept": [
+                      "120",
+                      "one hundred and twenty",
+                      "one hundred twenty",
+                      "a hundred and twenty"
+                    ],
+                    "why": "For more than 120 miles in one day, you have to talk to your manager first.",
+                    "proof": "If you plan to drive more than 120 miles in one day, talk to your manager first."
+                  },
+                  {
+                    "id": "workplace-cars-visits-q17",
+                    "n": 17,
+                    "sentence": "Collecting the car, what to do: Compare it with the ___ on the tablet",
+                    "answer": "photographs",
+                    "accept": [
+                      "photographs",
+                      "photos",
+                      "pictures"
+                    ],
+                    "why": "The tablet shows each car from every side, and your car must look the same.",
+                    "proof": "The cabinet also holds a tablet with photographs of each car from every side."
+                  },
+                  {
+                    "id": "workplace-cars-visits-q18",
+                    "n": 18,
+                    "sentence": "During the trip, remember: No money back for a ___",
+                    "answer": "car wash",
+                    "accept": [
+                      "car wash",
+                      "carwash"
+                    ],
+                    "why": "The company gives you back the cost of a car park, but not of a car wash, because the cars are cleaned at work.",
+                    "proof": "It does not refund the cost of a car wash"
+                  },
+                  {
+                    "id": "workplace-cars-visits-q19",
+                    "n": 19,
+                    "sentence": "Coming back, what to do: Leave at least ___% in the battery",
+                    "answer": "40",
+                    "accept": [
+                      "40",
+                      "forty"
+                    ],
+                    "why": "You cannot bring the car back with less than 40 per cent, because the next driver may need the car soon.",
+                    "proof": "the battery must be at least 40 per cent full"
+                  },
+                  {
+                    "id": "workplace-cars-visits-q20",
+                    "n": 20,
+                    "sentence": "Running late, what to do: Phone ___",
+                    "answer": "reception",
+                    "accept": [
+                      "reception",
+                      "reception staff"
+                    ],
+                    "why": "You call reception, because the staff there can find another car for the next driver.",
+                    "proof": "If you see that you are going to be late, call reception and not the next driver"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "from": "2",
+            "as": "notes",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Planning a visit",
+                "text": "No visits to: [21]\nThe form goes to: the [22] team",
+                "items": [
+                  {
+                    "id": "workplace-cars-visits-q21",
+                    "n": 21,
+                    "sentence": "No visits to: ___",
+                    "answer": "Payroll",
+                    "accept": [
+                      "Payroll"
+                    ],
+                    "why": "Nobody can visit Payroll, because there is private information on the screens there.",
+                    "proof": "You may choose any department except your own and Payroll"
+                  },
+                  {
+                    "id": "workplace-cars-visits-q22",
+                    "n": 22,
+                    "sentence": "The form goes to: the ___ team",
+                    "answer": "Learning",
+                    "accept": [
+                      "Learning"
+                    ],
+                    "why": "The Learning team collects the forms and finds a host for each person.",
+                    "proof": "Send the form to the Learning team by 14 February."
+                  }
+                ]
+              },
+              {
+                "heading": "After the visit",
+                "text": "Speak to your own team for [23] minutes",
+                "items": [
+                  {
+                    "id": "workplace-cars-visits-q23",
+                    "n": 23,
+                    "sentence": "Speak to your own team for ___ minutes",
+                    "answer": "ten",
+                    "accept": [
+                      "ten",
+                      "10"
+                    ],
+                    "why": "You do not write a report. You tell your team about the day in ten minutes at a meeting.",
+                    "proof": "At your next team meeting, take ten minutes to describe what surprised you"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "from": "2",
+            "ask": "How does each sentence end?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "wanted to change to a different department"
+              },
+              {
+                "letter": "B",
+                "text": "prepared for the day in an unhelpful way"
+              },
+              {
+                "letter": "C",
+                "text": "arrived when the most active hours were over"
+              },
+              {
+                "letter": "D",
+                "text": "wrote too little about their reasons"
+              },
+              {
+                "letter": "E",
+                "text": "were not given enough time for their work"
+              },
+              {
+                "letter": "F",
+                "text": "asked to see one particular colleague"
+              },
+              {
+                "letter": "G",
+                "text": "had to pay for their own journey"
+              }
+            ],
+            "items": [
+              {
+                "id": "workplace-cars-visits-q24",
+                "n": 24,
+                "text": "The people who first asked for the scheme ___.",
+                "answer": "E",
+                "why": "The warehouse team asked for it. Sales had promised quick delivery to customers, and then there were not enough hours for the packing.",
+                "proof": "Sales kept promising delivery for the next day when there were far too few hours left to pack everything"
+              },
+              {
+                "id": "workplace-cars-visits-q25",
+                "n": 25,
+                "text": "Some of the people who applied last year ___.",
+                "answer": "F",
+                "why": "They wrote the name of the person they would like to visit. That is not allowed, so their forms came back.",
+                "proof": "please do not name the person you would like to visit. Last year we had to return several forms for that reason."
+              },
+              {
+                "id": "workplace-cars-visits-q26",
+                "n": 26,
+                "text": "Some of last year's hosts ___.",
+                "answer": "B",
+                "why": "They made a presentation or kept their most interesting jobs for that day. Guests want to see normal work.",
+                "proof": "Last year some of you made a presentation or saved your most interesting jobs for the visit"
+              },
+              {
+                "id": "workplace-cars-visits-q27",
+                "n": 27,
+                "text": "Many of last year's guests ___.",
+                "answer": "C",
+                "why": "They came at nine, but the team had started earlier, and the busiest part of the day was already over.",
+                "proof": "guest after guest came at nine and discovered that the busiest part of the day was over"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "A",
+                "why": "The text says that a visit will not help you to get a job in another department. It does not say that anybody wanted that."
+              },
+              {
+                "letter": "D",
+                "why": "The form asks for your reasons, but the text does not say that anybody wrote too little about them."
+              },
+              {
+                "letter": "G",
+                "why": "The company pays for a journey to another site, so nobody has to do that."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "workplace-replies-shifts",
+        "title": "Writing to customers and changing shifts",
+        "subject": "emails to customers and swapping shifts",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "advice for staff",
+            "title": "Answering customers in writing",
+            "text": "You will find about sixty prepared answers in the shared folder. They are correct, polite and quick to use, but every customer can recognise them at once. Take one if it helps you, but write the beginning and the end yourself, and mention one detail that only this customer could have told you. It takes less than a minute.\n\nWhen you ask the warehouse for a delivery date, you will often hear something like \"Thursday, or Friday at the latest\". Write Friday. Nobody has ever complained that a parcel came too soon, but a customer who has stayed at home all Thursday for nothing will remember it for years. If the warehouse cannot give you a date, say so, and say when you will ask again. The same is true of money that we send back: say ten days, even if it usually takes six.\n\nIf the same customer has written three times about the same problem, a fourth email from us will not solve it. Pick up the phone. Most people are friendlier when they hear a voice, and a question that has gone back and forth for a week can be settled in five minutes. Afterwards, send two or three lines with what you have agreed, so that you both have it in writing.\n\nRead the whole message before you type a word, and then read the last line again. Customers often begin with a long story about their holiday, their cousin or the box that the lamp came in, and put what they really want to know at the very end. When we looked at the second emails that people sent us in March, one in three had been written only because our first reply did not answer the real question.\n\nMost of us begin with \"We are very sorry to hear that\". There is nothing wrong with being sorry, but it is not news. Somebody whose lamp does not work wants to know whether a new one is on its way. Tell them this in your first sentence, and be sorry in your second. The other way round, it sounds like an excuse.",
+            "lettered": true
+          },
+          {
+            "letter": "2",
+            "kind": "information for staff",
+            "title": "Swapping a shift",
+            "text": "# What is different\nUntil now, you have arranged swaps among yourselves and told your team leader afterwards. We had no problem with that until we learned this winter that some colleagues had been paying others up to £20 to take a Sunday shift. From 1 May, every swap goes through the staff app, where everybody has the same chance.\n\n# How to offer a shift\nPut your shift on the \"Offers\" page at least 36 hours before it begins. Everyone with the right training can see it, and the first person to accept will get it. Your team leader then checks the swap, usually on the same day. When the shift turns blue on your screen, it belongs to your colleague. Until then, it is yours.\n\n# Limits\nYou can give away up to six shifts a month and take as many as you like, but there must be eleven hours between the end of one shift and the start of the next. Please do not ask anyone to come back sooner, even as a favour. During the summer sale, no swaps are possible at all. If you take a shift on a Sunday, you also get the extra pay for it.\n\n# If nobody accepts\nThe app will not look for anybody else, and we have asked team leaders not to do so either. Twice a year, you may still stay at home, without pay, and your team will manage with one person fewer. The rest of the time, please come in as if you had never made the offer.\n\n# What we learned from the test\nOur shop in the station has used the app since January. We expected more swaps there, because everything had become so easy. In fact there were about a third fewer than before. When we asked why, people told us that they felt watched, because the whole shop could see who was giving shifts away. We have listened: from May, only your team leader will see your name. If you have any questions, Nadia in the office will be glad to help."
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "from": "1",
+            "ask": "Which heading is right for each paragraph?",
+            "once": true,
+            "options": [
+              {
+                "letter": "i",
+                "text": "Keep a record of what was agreed"
+              },
+              {
+                "letter": "ii",
+                "text": "Action comes before regret"
+              },
+              {
+                "letter": "iii",
+                "text": "A later promise is a safer one"
+              },
+              {
+                "letter": "iv",
+                "text": "How quickly we have to answer"
+              },
+              {
+                "letter": "v",
+                "text": "Time to try something else"
+              },
+              {
+                "letter": "vi",
+                "text": "The important part is easy to miss"
+              },
+              {
+                "letter": "vii",
+                "text": "Check your text before it goes out"
+              },
+              {
+                "letter": "viii",
+                "text": "Something personal in a standard text"
+              }
+            ],
+            "items": [
+              {
+                "id": "workplace-replies-shifts-q15",
+                "n": 15,
+                "text": "Paragraph A",
+                "answer": "viii",
+                "why": "You can use a prepared answer, but you should write some of it yourself and mention something about this customer.",
+                "proof": "mention one detail that only this customer could have told you"
+              },
+              {
+                "id": "workplace-replies-shifts-q16",
+                "n": 16,
+                "text": "Paragraph B",
+                "answer": "iii",
+                "why": "If there are two possible days, tell the customer the second one. Then the parcel cannot be late.",
+                "proof": "Nobody has ever complained that a parcel came too soon"
+              },
+              {
+                "id": "workplace-replies-shifts-q17",
+                "n": 17,
+                "text": "Paragraph C",
+                "answer": "v",
+                "why": "After three emails about one problem, it is better to phone.",
+                "proof": "a fourth email from us will not solve it"
+              },
+              {
+                "id": "workplace-replies-shifts-q18",
+                "n": 18,
+                "text": "Paragraph D",
+                "answer": "vi",
+                "why": "What the customer really wants to know is often in the last line, and we do not notice it.",
+                "proof": "put what they really want to know at the very end"
+              },
+              {
+                "id": "workplace-replies-shifts-q19",
+                "n": 19,
+                "text": "Paragraph E",
+                "answer": "ii",
+                "why": "First say what you are doing about the problem, and then say that you are sorry.",
+                "proof": "Tell them this in your first sentence, and be sorry in your second."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "i",
+                "why": "Paragraph C says that you should write down what you have agreed on the phone, but that is only the last step. The paragraph is about phoning and not writing again."
+              },
+              {
+                "letter": "iv",
+                "why": "Paragraph A says that a personal change takes less than a minute. No paragraph says how soon a customer must get an answer."
+              },
+              {
+                "letter": "vii",
+                "why": "Paragraph D is about reading the customer's message carefully, and not about checking your own."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "from": "2",
+            "as": "sentences",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "workplace-replies-shifts-q20",
+                    "n": 20,
+                    "sentence": "You must make your offer ___ hours or more before you are due to work.",
+                    "answer": "36",
+                    "accept": [
+                      "36",
+                      "thirty-six"
+                    ],
+                    "why": "An offer has to be in the app at least 36 hours before the shift begins.",
+                    "proof": "Put your shift on the \"Offers\" page at least 36 hours before it begins."
+                  },
+                  {
+                    "id": "workplace-replies-shifts-q21",
+                    "n": 21,
+                    "sentence": "A swap is complete when the colour of your shift changes to ___ in the app.",
+                    "answer": "blue",
+                    "accept": [
+                      "blue"
+                    ],
+                    "why": "The shift turns blue when the team leader has checked the swap.",
+                    "proof": "When the shift turns blue on your screen, it belongs to your colleague."
+                  },
+                  {
+                    "id": "workplace-replies-shifts-q22",
+                    "n": 22,
+                    "sentence": "Nobody can hand over more than ___ shifts in one month.",
+                    "answer": "six",
+                    "accept": [
+                      "six",
+                      "6"
+                    ],
+                    "why": "You can give away six shifts a month. There is no limit for the shifts that you take.",
+                    "proof": "You can give away up to six shifts a month"
+                  },
+                  {
+                    "id": "workplace-replies-shifts-q23",
+                    "n": 23,
+                    "sentence": "Staff have to work all their own shifts while the ___ is on.",
+                    "answer": "summer sale",
+                    "accept": [
+                      "summer sale",
+                      "sale"
+                    ],
+                    "why": "While the summer sale is on, nobody can swap a shift.",
+                    "proof": "During the summer sale, no swaps are possible at all."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "2",
+            "items": [
+              {
+                "id": "workplace-replies-shifts-q24",
+                "n": 24,
+                "ask": "Why did the company want a new system for swaps?",
+                "options": [
+                  "Team leaders heard about swaps too late.",
+                  "Some shifts were left without any staff.",
+                  "Colleagues gave each other money for swaps.",
+                  "People without training took difficult shifts."
+                ],
+                "answer": "c",
+                "why": "Some people had paid others up to £20 to work for them on a Sunday, and the company did not like that.",
+                "not": {
+                  "a": "Team leaders heard about swaps afterwards, but the company had no problem with that.",
+                  "b": "The text does not say that a shift was ever without staff.",
+                  "d": "The app shows a shift only to people with the right training, but the text does not say that this was a problem before."
+                },
+                "proof": "some colleagues had been paying others up to £20 to take a Sunday shift"
+              },
+              {
+                "id": "workplace-replies-shifts-q25",
+                "n": 25,
+                "ask": "What does the company allow twice a year?",
+                "options": [
+                  "Staying at home if nobody takes your shift",
+                  "Giving a shift away on the day itself",
+                  "Swapping a shift during the busiest weeks",
+                  "Working two shifts without a long break"
+                ],
+                "answer": "a",
+                "why": "If nobody accepts your offer, you can stay at home without pay. You can do this two times in a year.",
+                "not": {
+                  "b": "You have to offer a shift at least 36 hours before it begins, and the text does not mention an exception.",
+                  "c": "While the summer sale is on, swaps are never possible.",
+                  "d": "There must always be eleven hours between two shifts."
+                },
+                "proof": "Twice a year, you may still stay at home"
+              },
+              {
+                "id": "workplace-replies-shifts-q26",
+                "n": 26,
+                "ask": "What happened when one shop tested the app?",
+                "options": [
+                  "The test was stopped after a few shifts.",
+                  "Team leaders had more work than before.",
+                  "Sunday shifts became popular with staff.",
+                  "Staff swapped less than they used to."
+                ],
+                "answer": "d",
+                "why": "The company expected more swaps, but there were about a third fewer than before.",
+                "not": {
+                  "a": "The test began in January. The text does not say that it was stopped.",
+                  "b": "The text does not say how much work the team leaders in this shop had.",
+                  "c": "Sundays are in the text because of the extra pay, but not in the part about the test."
+                },
+                "proof": "In fact there were about a third fewer than before."
+              },
+              {
+                "id": "workplace-replies-shifts-q27",
+                "n": 27,
+                "ask": "What did the staff in that shop say about the app?",
+                "options": [
+                  "It offered them shifts that they did not want.",
+                  "It let too many people see what they did.",
+                  "It became slow when everybody used it.",
+                  "It did not tell them who had taken a shift."
+                ],
+                "answer": "b",
+                "why": "They felt watched, because all their colleagues could see the names of people who gave shifts away.",
+                "not": {
+                  "a": "People see offers in the app, but the text does not say that they complained about them.",
+                  "c": "The text says that everything had become easy. It does not say that the app was slow.",
+                  "d": "The problem was that they could see too much about each other, and not too little."
+                },
+                "proof": "they felt watched, because the whole shop could see who was giving shifts away"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "workplace-tours-ideas",
+        "title": "Guiding visitors and sharing ideas",
+        "subject": "factory tours and ideas from staff",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "advice for staff",
+            "title": "Showing visitors round the factory",
+            "text": "Thank you for offering to show visitors round our biscuit factory. The day before a tour, reception will give you the list of names. Please count them. The packing hall is loud, and we own fourteen pairs of ear protectors, two of which are for you and your partner. If there are more than twelve visitors, reception has to find a second pair of guides, and the two groups go through the hall one after the other.\n\nStart in the old oven room. Visitors would rather begin in the shop, and some will tell you so, but nowhere else in the building can a whole group hear every word you say. Explain the safety rules there and check that everyone has understood them. In the shop, half of them would be looking at the shelves.\n\nOn the way through the halls, your partner leads and you walk at the back. This feels strange at first, but it has two advantages. You can see at once if somebody has stopped, and people at the end of the line, who usually hear nothing, have you beside them. Everyone stays between the yellow lines.\n\nYou will be asked things that you cannot answer. Please do not guess. Say that you do not know, write down the question with an email address, and give it to Mr Lindqvist in the office. He sends an answer within a week. There are two subjects that we never discuss with visitors: our recipes and the names of the supermarkets we bake for.\n\nPhotographs are welcome in every room except the laboratory. Our colleagues, however, are not part of the show. Visitors who would like a picture with somebody in it must ask that person first, and \"no\" needs no explanation.\n\nFinish at the main door and be on time, because many groups have a coach waiting. We used to hand out a form with twelve questions, but so few came back that we have given it up. Ask everyone one thing instead: \"What surprised you most?\" Then give each person a bag of broken biscuits. We tried pretty boxes for a year, and people liked the bags better.",
+            "lettered": true
+          },
+          {
+            "letter": "2",
+            "kind": "information for staff",
+            "title": "Your idea, please",
+            "text": "# Why we are changing the system\nThe wooden box beside the lifts has been there for as long as most of us can remember. In the last two years we have found eleven notes in it, and four of those were about the coffee. When we asked around, we heard the same thing again and again: people had plenty of ideas, but nobody had ever told them what had happened to the last one.\n\n# What is new\nFrom 1 June, ideas go where everybody can read them. Write yours on a yellow card, put the name of your team at the top and pin it to the board in the bicycle shed, which most of us pass twice a day. You do not have to give your own name. If you like somebody else's idea, draw a star on the card. At the end of each month, we pick three colleagues by chance, but never a manager. They choose two ideas from the board, and the stars help them to decide.\n\n# What happens next\nEach idea that has been chosen is tried out by one team for six weeks. To keep the test fair, this is never the team that the idea came from. If the idea was yours, you may help to plan the test, and you can do so during your working hours. After that, the team tells all of us at the monthly meeting whether it was worth the trouble. If it was, everyone will work that way. If it was not, we take the card down, and the same idea cannot come back for two years. That may sound hard, but it leaves room for new ones.\n\n# What you get\nWe thought about a prize of £100. Then we talked to two other companies that had offered money, and both had regretted it: people stopped talking to each other about their ideas and argued about who had been first. So there is no money to win. If your idea works, there will be a big breakfast for your whole team.\n\n# What to write about\nSmall things are welcome. Last autumn a driver suggested that we keep the heaviest boxes next to the door, and that saves each driver about ten minutes a day. Please do not use the cards for questions about pay or for complaints about a colleague. Speak to Personnel about those."
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "from": "1",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              }
+            ],
+            "items": [
+              {
+                "id": "workplace-tours-ideas-q15",
+                "n": 15,
+                "text": "something that is done after the visitors have gone home",
+                "answer": "D",
+                "why": "If you could not answer a question, a colleague sends the visitor an email during the next week.",
+                "proof": "He sends an answer within a week."
+              },
+              {
+                "id": "workplace-tours-ideas-q16",
+                "n": 16,
+                "text": "a number that depends on the equipment the company has",
+                "answer": "A",
+                "why": "There are only fourteen pairs of ear protectors, so a group cannot have more than twelve visitors and two guides.",
+                "proof": "we own fourteen pairs of ear protectors, two of which are for you and your partner"
+              },
+              {
+                "id": "workplace-tours-ideas-q17",
+                "n": 17,
+                "text": "a method that was dropped because it did not work well",
+                "answer": "F",
+                "why": "The company does not use the form with twelve questions any more, because few people gave it back.",
+                "proof": "so few came back that we have given it up"
+              },
+              {
+                "id": "workplace-tours-ideas-q18",
+                "n": 18,
+                "text": "a position that helps the guide to look after the group",
+                "answer": "C",
+                "why": "You walk behind the visitors. So you can see everybody, and the last people can hear you.",
+                "proof": "You can see at once if somebody has stopped"
+              },
+              {
+                "id": "workplace-tours-ideas-q19",
+                "n": 19,
+                "text": "the reason why one place is better than another",
+                "answer": "B",
+                "why": "The tour starts in the oven room and not in the shop, because everybody can hear you there.",
+                "proof": "nowhere else in the building can a whole group hear every word you say"
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "from": "2",
+            "as": "summary",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "How ideas are collected",
+                "text": "In two years, staff put only [20] notes into the old box. From June, they can write an idea on a card and hang it up in the [21]. Colleagues who like the idea add a [22] to the card. Two ideas are chosen each month, and one team tests each of them for [23] weeks.",
+                "items": [
+                  {
+                    "id": "workplace-tours-ideas-q20",
+                    "n": 20,
+                    "sentence": "In two years, staff put only ___ notes into the old box.",
+                    "answer": "eleven",
+                    "accept": [
+                      "eleven",
+                      "11"
+                    ],
+                    "why": "There were eleven notes in the box in two years, and four of them were about coffee.",
+                    "proof": "In the last two years we have found eleven notes in it"
+                  },
+                  {
+                    "id": "workplace-tours-ideas-q21",
+                    "n": 21,
+                    "sentence": "From June, they can write an idea on a card and hang it up in the ___.",
+                    "answer": "bicycle shed",
+                    "accept": [
+                      "bicycle shed",
+                      "bike shed",
+                      "shed"
+                    ],
+                    "why": "The new board is in the bicycle shed, because most people go there twice a day.",
+                    "proof": "pin it to the board in the bicycle shed"
+                  },
+                  {
+                    "id": "workplace-tours-ideas-q22",
+                    "n": 22,
+                    "sentence": "Colleagues who like the idea add a ___ to the card.",
+                    "answer": "star",
+                    "accept": [
+                      "star"
+                    ],
+                    "why": "If you like an idea, you draw a star on the card.",
+                    "proof": "draw a star on the card"
+                  },
+                  {
+                    "id": "workplace-tours-ideas-q23",
+                    "n": 23,
+                    "sentence": "Two ideas are chosen each month, and one team tests each of them for ___ weeks.",
+                    "answer": "six",
+                    "accept": [
+                      "six",
+                      "6"
+                    ],
+                    "why": "One team tries the idea for six weeks. Then it tells the others if it was good.",
+                    "proof": "tried out by one team for six weeks"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "agree",
+            "from": "2",
+            "items": [
+              {
+                "id": "workplace-tours-ideas-q24",
+                "n": 24,
+                "text": "Staff may put up more than one card a month.",
+                "answer": "not given",
+                "why": "The text says what to write on your card and where to put it. It does not say how many cards you may write.",
+                "proof": "put the name of your team at the top and pin it to the board"
+              },
+              {
+                "id": "workplace-tours-ideas-q25",
+                "n": 25,
+                "text": "Each test will be done by the team of the person who had the idea.",
+                "answer": "false",
+                "why": "Another team does the test, because that is fairer. The person who had the idea may only help to plan it.",
+                "proof": "this is never the team that the idea came from"
+              },
+              {
+                "id": "workplace-tours-ideas-q26",
+                "n": 26,
+                "text": "An idea that fails the test is kept off the board for some time.",
+                "answer": "true",
+                "why": "The card is taken down, and nobody can put the same idea on the board again for two years.",
+                "proof": "the same idea cannot come back for two years"
+              },
+              {
+                "id": "workplace-tours-ideas-q27",
+                "n": 27,
+                "text": "The person with a successful idea will be paid something extra.",
+                "answer": "false",
+                "why": "Nobody gets any money for an idea. If the idea works, there is a breakfast for the whole team.",
+                "proof": "So there is no money to win."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "article": {
+    "papers": [
+      {
+        "id": "article-selling-time",
+        "title": "The exact time, please",
+        "subject": "how people bought and asked for the exact time",
+        "texts": [
+          {
+            "title": "The exact time, please",
+            "text": "Ask a stranger for the time today, and the answer will come from a phone that is corrected, silently and free of charge, without its owner ever noticing. It is easy to forget that exact time has to come from somewhere. In the 1830s, London's watchmakers were in no danger of forgetting. The clocks they relied on were at the observatory in Greenwich, several miles from their workshops, and so one after another they turned up at its door, hoping to set their instruments. The head of the observatory, George Airy, whose staff had stars to observe, found this so tiresome that he restricted such visits to a single day of the week.\n\nIf the watchmakers could not come to the time, the time would have to go to them. From 1836 one of Airy's assistants, John Henry Belville, set a fine watch by the observatory's clock and carried it round to subscribers, who paid by the year for a regular look at it. The watch, by the celebrated maker John Arnold, is said to have been intended for a royal duke. Belville had its gold case exchanged for a silver one, reasoning that thieves would find it less attractive. When he died in 1856, his widow, Maria, took over his customers and served them until she was past eighty. In 1892 it was the turn of their daughter, Ruth.\n\nBy then the trade should have been dead. Signals sent along telegraph wires could now correct a clock automatically, with no need for a lady with a watch in her handbag. Yet Ruth Belville still had around forty customers in 1908, when John Wynne, a director of a company that sold time by wire, gave a lecture in which he made fun of this old-fashioned method and hinted that the woman behind it owed her success to her charm. (That may even have been true, but no amount of charm would have kept a watchmaker loyal to a watch that was wrong.) Wynne was careful to mention no name. The Times printed his remarks, but not the rather relevant fact that he was in the same business himself. Other journalists soon worked out whom he meant, and hurried to interview her. What might have finished Miss Belville made her famous instead, and she carried on until around 1940, when she was in her eighties.\n\nIn her later years she had a different competitor. The telephone had brought back Airy's problem in a modern form: instead of knocking at the door, people rang. In Paris, the observatory's only line was so often blocked by callers wanting the time that its director, Ernest Esclangon, decided to let a machine reply. It started work on 14 February 1933, speaking with the voice of a radio announcer. Around 140,000 calls were made to it on the first day. Only 20,000 or so got through.\n\nBritain followed three years later. Until then, callers had asked an operator, who looked up at the clock in the telephone exchange and read out what it showed, a reply that was already slightly out of date when it was heard. To find a voice for its machine, the Post Office turned to those same operators, some 15,000 of them, and held a competition. It was an odd invitation, if you think about it: the best of them would win a prize for making part of her own job unnecessary. The judges included a famous actress and the country's leading poet, but they did not simply sit in front of the finalists. They listened to them reading poetry through telephones. The winner, Ethel Cain, received ten guineas, a little over ten pounds.\n\nHer voice was not stored on anything that we would recognise as a recording. Each phrase was a photograph of sound, printed on a disc of glass, and had a ring to itself. Motors and light-sensitive cells, enough to fill a small room, picked out the right phrases and joined them into a sentence. Signals from Greenwich kept the whole thing correct to a tenth of a second. The service opened in London in 1936, but the rest of the country had to wait until 1942, when a second set of machines was installed in Liverpool.\n\nYou might suppose that nobody needs such a service now. Yet as recently as 2016, the British one was still receiving about twelve million calls a year. When Australia's was closed in 2019, because it did not suit the company's new network, it was still answering some two million calls a year, and one musician was so sorry to lose it that he rang again and again, 66 times in all, until he had captured every word it could say. Nostalgia explains part of this, no doubt, and so does habit. But I suspect that Miss Belville's customers would offer another reason. A number on a screen simply appears, and we seldom ask who put it there. Those customers could have had their time from a wire. What they paid for was a person who had stood at the source herself, and who would answer for what she told them.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which heading is right for each paragraph?",
+            "once": true,
+            "options": [
+              {
+                "letter": "i",
+                "text": "An attack that helped its victim"
+              },
+              {
+                "letter": "ii",
+                "text": "How to keep something valuable from thieves"
+              },
+              {
+                "letter": "iii",
+                "text": "Too many visitors for a busy workplace"
+              },
+              {
+                "letter": "iv",
+                "text": "An old nuisance in a new form"
+              },
+              {
+                "letter": "v",
+                "text": "The end of a trade that had lost its purpose"
+              },
+              {
+                "letter": "vi",
+                "text": "Work that stayed in one family"
+              },
+              {
+                "letter": "vii",
+                "text": "A voice chosen in the way callers would hear it"
+              },
+              {
+                "letter": "viii",
+                "text": "A prize for the most accurate operator"
+              }
+            ],
+            "items": [
+              {
+                "id": "article-selling-time-q28",
+                "n": 28,
+                "text": "Paragraph A",
+                "answer": "iii",
+                "why": "So many watchmakers came to the observatory that its head allowed them to come on one day of the week only.",
+                "proof": "found this so tiresome that he restricted such visits to a single day of the week"
+              },
+              {
+                "id": "article-selling-time-q29",
+                "n": 29,
+                "text": "Paragraph B",
+                "answer": "vi",
+                "why": "The father started to carry the time to customers, then his wife did it, and then their daughter.",
+                "proof": "In 1892 it was the turn of their daughter, Ruth."
+              },
+              {
+                "id": "article-selling-time-q30",
+                "n": 30,
+                "text": "Paragraph C",
+                "answer": "i",
+                "why": "Wynne made fun of Ruth Belville, but journalists then wrote about her and she became famous.",
+                "proof": "What might have finished Miss Belville made her famous instead"
+              },
+              {
+                "id": "article-selling-time-q31",
+                "n": 31,
+                "text": "Paragraph D",
+                "answer": "iv",
+                "why": "Airy had too many people at his door. In Paris, too many people rang. It is the same problem, now by telephone.",
+                "proof": "instead of knocking at the door, people rang"
+              },
+              {
+                "id": "article-selling-time-q32",
+                "n": 32,
+                "text": "Paragraph E",
+                "answer": "vii",
+                "why": "The judges used telephones to listen to the finalists, just as people who rang the service would hear the voice.",
+                "proof": "They listened to them reading poetry through telephones."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "ii",
+                "why": "Paragraph B says that the gold case was changed because of thieves, but that is only a detail about the watch."
+              },
+              {
+                "letter": "v",
+                "why": "Paragraph C says that the trade should have been dead, but it went on: Ruth Belville still had customers and worked for many more years."
+              },
+              {
+                "letter": "viii",
+                "why": "Paragraph E is about a prize for a voice. How accurate the operators were did not matter."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "summary",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "The first British machine",
+                "text": "What callers heard was not one long recording. On the discs, each phrase was really a [33], and it was given its own [34]. While motors turned the discs, [35] that reacted to light helped to find the right pieces and put them together. At first the service was offered only in the capital, and people elsewhere were not able to use it before the year [36].",
+                "items": [
+                  {
+                    "id": "article-selling-time-q33",
+                    "n": 33,
+                    "sentence": "On the discs, each phrase was really a ___, and it was given its own (34).",
+                    "answer": "photograph",
+                    "accept": [
+                      "photograph",
+                      "photo"
+                    ],
+                    "why": "The sound of each phrase was turned into a photograph, and this was printed on the glass.",
+                    "proof": "Each phrase was a photograph of sound"
+                  },
+                  {
+                    "id": "article-selling-time-q34",
+                    "n": 34,
+                    "sentence": "On the discs, each phrase was really a (33), and it was given its own ___.",
+                    "answer": "ring",
+                    "accept": [
+                      "ring"
+                    ],
+                    "why": "Each phrase was in a separate ring on the disc.",
+                    "proof": "had a ring to itself"
+                  },
+                  {
+                    "id": "article-selling-time-q35",
+                    "n": 35,
+                    "sentence": "While motors turned the discs, ___ that reacted to light helped to find the right pieces and put them together.",
+                    "answer": "cells",
+                    "accept": [
+                      "cells"
+                    ],
+                    "why": "The machine had motors and cells. The cells were \"light-sensitive\", which means that they reacted to light.",
+                    "proof": "Motors and light-sensitive cells, enough to fill a small room, picked out the right phrases"
+                  },
+                  {
+                    "id": "article-selling-time-q36",
+                    "n": 36,
+                    "sentence": "At first the service was offered only in the capital, and people elsewhere were not able to use it before the year ___.",
+                    "answer": "1942",
+                    "accept": [
+                      "1942",
+                      "nineteen forty-two",
+                      "one thousand nine hundred and forty-two"
+                    ],
+                    "why": "It began in London in 1936, and the rest of the country had it six years later, in 1942.",
+                    "proof": "the rest of the country had to wait until 1942"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "article-selling-time-q37",
+                "n": 37,
+                "ask": "What is the writer's answer to Wynne's remark about charm?",
+                "options": [
+                  "A man with such success would have been praised.",
+                  "Her watch had to be right, whatever she was like.",
+                  "Wynne had never watched her at work with customers.",
+                  "Most of her customers were too busy to notice it."
+                ],
+                "answer": "b",
+                "why": "The writer says that charm would not have been enough. Watchmakers would not have stayed with her if her watch had been wrong.",
+                "not": {
+                  "a": "The writer does not compare her with a man.",
+                  "c": "The text does not say if Wynne had ever seen her at work.",
+                  "d": "The writer says that she may really have been charming, but not that her customers did not notice it."
+                },
+                "proof": "no amount of charm would have kept a watchmaker loyal to a watch that was wrong"
+              },
+              {
+                "id": "article-selling-time-q38",
+                "n": 38,
+                "ask": "Before 1936, how did a British operator find the time for a caller?",
+                "options": [
+                  "By looking at a clock in the building",
+                  "By listening to a signal from Greenwich",
+                  "By ringing a number at the observatory",
+                  "By checking a watch that was set every day"
+                ],
+                "answer": "a",
+                "why": "There was a clock in the telephone exchange, where the operators worked. The operator looked at it and read out the time.",
+                "not": {
+                  "b": "Signals from Greenwich kept the machine correct. The text does not say that operators listened to them.",
+                  "c": "In Paris, people rang the observatory. British operators did not have to do that.",
+                  "d": "The text is about a watch in the part about the Belvilles, and not in the part about the operators."
+                },
+                "proof": "looked up at the clock in the telephone exchange and read out what it showed"
+              },
+              {
+                "id": "article-selling-time-q39",
+                "n": 39,
+                "ask": "What does the writer find strange about the Post Office competition?",
+                "options": [
+                  "The finalists did not read out any times.",
+                  "The judges knew little about telephones.",
+                  "The prize was small for a national service.",
+                  "The winner would leave her colleagues less to do."
+                ],
+                "answer": "d",
+                "why": "The operators were asked to help with a machine that would do part of their own work.",
+                "not": {
+                  "a": "The finalists read poetry, but the writer does not find that strange.",
+                  "b": "The judges were an actress, a poet and others. The writer does not say what they knew about telephones.",
+                  "c": "The writer says how much the prize was, but not that it was too small."
+                },
+                "proof": "the best of them would win a prize for making part of her own job unnecessary"
+              },
+              {
+                "id": "article-selling-time-q40",
+                "n": 40,
+                "ask": "According to the writer, why did people pay Ruth Belville and not use a wire?",
+                "options": [
+                  "She charged less than the companies with wires.",
+                  "She brought them news of others in the same trade.",
+                  "She had visited the place where the time came from.",
+                  "She came back at once if a clock was wrong again."
+                ],
+                "answer": "c",
+                "why": "The writer thinks that they paid for a person who had been to the observatory herself and was responsible for what she told them.",
+                "not": {
+                  "a": "The text says that they paid, but never that it was cheap.",
+                  "b": "The text says that she had around forty customers, but not that she told them about each other.",
+                  "d": "She came regularly. The text does not say that she came again when a clock was wrong."
+                },
+                "proof": "What they paid for was a person who had stood at the source herself"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "article-paths",
+        "title": "The line across the grass",
+        "subject": "paths that people make themselves",
+        "texts": [
+          {
+            "title": "The line across the grass",
+            "text": "Behind the station in my town there is a neat path that bends politely around a square lawn. Hardly anyone uses it. The rest of us march straight across, and thousands of feet have drawn a thin brown line from one corner to the other. Every spring until this one, the council sowed new grass, put up a small notice and hoped. By June the line was back, and the notice, which kindly asked us to keep to the path, was lying beside it. I regularly complain about the people who do this, usually to whoever is walking beside me on the grass.\n\nTracks of this kind are known as desire paths, or desire lines, and the name is less poetic than it sounds. When American traffic planners of the 1940s wrote \"desire line\", they meant a straight line on a map, drawn from the point where a journey began to the point where it was meant to end. It showed the way people would have gone if no river, building or railway had been there. Only later did the expression climb down from the planner's wall and settle in the mud under our shoes.\n\nWhy do we do it? To save time, everybody says, and I said so too until I took a watch to the lawn. The proper path costs eleven seconds more. (I tested this twice, in both directions, because I could hardly believe it.) No day was ever rescued by eleven seconds. What annoys us, I suspect, is the bend itself. When we can see the very door we are heading for, being sent another way feels faintly insulting. My evidence comes from the weather. On foggy mornings, when the station cannot be made out from the corner, the majority follow the path without protest.\n\nSome planners have learned to wait. Michigan State University is the favourite example: walkways, it is said, were laid where the students had already worn the grass away. In Finland, planners are supposed to visit parks after the first snow, when the official paths are hidden and footprints reveal where people really go. How often this happens I have been unable to discover, and I meet the Finnish tale so frequently, in almost identical words, that I have begun to wonder. Still, what it recommends is sound: look first, build afterwards.\n\nYet this wisdom has its limits, and its admirers seldom mention them. Footprints tell us about those who came. They are silent about the woman with the pushchair who looked at the mud and turned back, or the man who would rather not cross a dark field in December. Nor do footprints explain themselves: they cannot say whether a person was late, lost or merely curious. And a crowd is not always worth following. Once there is a track, others take it because it is there, and for all we know, the first to do so was a dog chasing a ball. A designer who pours asphalt on every brown line has not listened to the public, only to the part of it that is quick on its feet.\n\nThere are also places where the line ought to disappear. On a steep hillside, feet loosen the soil and rain carries it away. A track that was as narrow as a towel can become as wide as a road, simply because each new walker steps around the puddles in the middle. Notices are useless here. Last summer, a man who was carrying stones uphill, and was glad of a reason to put them down, told me what does help. A fallen branch is laid across the beginning of the shortcut, and a prickly bush is planted at the corner. The official route gets flat stones that stay dry. Nobody has been forbidden anything. The better way has merely become the easier one, and most walkers never notice that they have been persuaded.\n\nAnd our lawn? This year the council tried something new. It gave up the notice, bought no fence and poured no asphalt. Instead it put a bench in the middle of the grass, exactly on the line, facing the evening sun. I expected angry letters in the local paper. There were none. A friend who designs gardens calls the bench a trick, and I call it the best idea that the council has had for years. Within a month the brown line had divided in two and flowed neatly round the bench on either side. What astonishes me is not how soon this happened but the shape of the result. We now walk in a curve every day, without a murmur, although a curve was the very thing we had refused to accept for twenty years. I sat there yesterday with a sandwich and tried to work out what had changed. The best I can offer is this: the first bend was given to us, and the second one is ours.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              },
+              {
+                "letter": "G"
+              }
+            ],
+            "items": [
+              {
+                "id": "article-paths-q28",
+                "n": 28,
+                "text": "a doubt about a story that is often told",
+                "answer": "D",
+                "why": "The writer has read the same story about Finland so often, in nearly the same words, that it may not be true.",
+                "proof": "I meet the Finnish tale so frequently, in almost identical words, that I have begun to wonder"
+              },
+              {
+                "id": "article-paths-q29",
+                "n": 29,
+                "text": "natural objects that are used to guide walkers",
+                "answer": "F",
+                "why": "A branch and a bush close the shortcut, and flat stones make the official way more pleasant.",
+                "proof": "A fallen branch is laid across the beginning of the shortcut, and a prickly bush is planted at the corner."
+              },
+              {
+                "id": "article-paths-q30",
+                "n": 30,
+                "text": "a hint that the writer breaks a rule while criticising others for it",
+                "answer": "A",
+                "why": "The writer complains about people who walk on the grass, but is walking there too.",
+                "proof": "I regularly complain about the people who do this, usually to whoever is walking beside me on the grass."
+              },
+              {
+                "id": "article-paths-q31",
+                "n": 31,
+                "text": "people whose needs are easily forgotten",
+                "answer": "E",
+                "why": "Some people do not come, because of the mud or the dark. They leave no footprints, so planners do not think of them.",
+                "proof": "They are silent about the woman with the pushchair who looked at the mud and turned back"
+              },
+              {
+                "id": "article-paths-q32",
+                "n": 32,
+                "text": "how a technical expression got a new meaning",
+                "answer": "B",
+                "why": "For planners it was a line on a map. Later it became the name of a track on the ground.",
+                "proof": "Only later did the expression climb down from the planner's wall and settle in the mud under our shoes."
+              }
+            ]
+          },
+          {
+            "type": "agree",
+            "views": true,
+            "items": [
+              {
+                "id": "article-paths-q33",
+                "n": 33,
+                "text": "The time that people save is too small to explain why they cross the lawn.",
+                "answer": "yes",
+                "why": "The writer measured the time, and the path takes only eleven seconds more. That is not enough to be the real reason.",
+                "proof": "No day was ever rescued by eleven seconds."
+              },
+              {
+                "id": "article-paths-q34",
+                "n": 34,
+                "text": "Universities are better at planning paths than towns are.",
+                "answer": "not given",
+                "why": "The writer mentions one university as a well-known example, but does not compare universities with towns.",
+                "proof": "Michigan State University is the favourite example"
+              },
+              {
+                "id": "article-paths-q35",
+                "n": 35,
+                "text": "Notices can be of some help in places where the ground is easily damaged.",
+                "answer": "no",
+                "why": "The writer says that notices are useless on a steep hillside, where feet and rain carry the soil away. Other things help there.",
+                "proof": "Notices are useless here."
+              },
+              {
+                "id": "article-paths-q36",
+                "n": 36,
+                "text": "The bench caused less trouble than the writer had expected.",
+                "answer": "yes",
+                "why": "The writer thought that people would send angry letters to the newspaper, but nobody did.",
+                "proof": "I expected angry letters in the local paper. There were none."
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "article-paths-q37",
+                "n": 37,
+                "ask": "What does the writer say about foggy mornings?",
+                "options": [
+                  "People walk faster because they are cold.",
+                  "People follow the person in front of them.",
+                  "People leave the path because they cannot see it.",
+                  "The direct way is less popular at such times."
+                ],
+                "answer": "d",
+                "why": "When people cannot see the station from the corner, most of them take the official path.",
+                "not": {
+                  "a": "The text says nothing about cold weather or about walking faster.",
+                  "b": "It is the path that they follow, and not another person.",
+                  "c": "It is the station that they cannot see, and most of them stay on the path."
+                },
+                "proof": "when the station cannot be made out from the corner, the majority follow the path without protest"
+              },
+              {
+                "id": "article-paths-q38",
+                "n": 38,
+                "ask": "Who may have been the first to use a new track, in the writer's view?",
+                "options": [
+                  "A child who was chasing a ball",
+                  "An animal that was playing",
+                  "A visitor who was lost",
+                  "A gardener who was sowing grass"
+                ],
+                "answer": "b",
+                "why": "The writer says that it may have been a dog that ran after a ball. Then there is no good reason to follow it.",
+                "not": {
+                  "a": "There is a ball in the text, but it is a dog that runs after it.",
+                  "c": "The text says nothing about people who are lost.",
+                  "d": "The council sowed new grass, but the text does not say that a gardener makes a track."
+                },
+                "proof": "for all we know, the first to do so was a dog chasing a ball"
+              },
+              {
+                "id": "article-paths-q39",
+                "n": 39,
+                "ask": "Why was the man on the hill happy to talk to the writer?",
+                "options": [
+                  "It gave him a break from his work.",
+                  "He needed help with a heavy load.",
+                  "He wanted walkers to use his new route.",
+                  "He had not seen anyone else that day."
+                ],
+                "answer": "a",
+                "why": "He was carrying stones up the hill. While he talked, he could put them down for a while.",
+                "not": {
+                  "b": "He was carrying heavy stones, but he did not ask for help.",
+                  "c": "He explained how walkers can be persuaded, but that is not why he was glad.",
+                  "d": "The text does not say how many people he had met."
+                },
+                "proof": "a man who was carrying stones uphill, and was glad of a reason to put them down"
+              },
+              {
+                "id": "article-paths-q40",
+                "n": 40,
+                "ask": "What does the writer find surprising about the tracks beside the bench?",
+                "options": [
+                  "They appeared within a shorter time than the old one.",
+                  "They are used by more people than the old one.",
+                  "They are not as direct as the old one was.",
+                  "They are nearer to the path than the old one."
+                ],
+                "answer": "c",
+                "why": "For years people did not want to walk round the lawn. Now they walk in a curve of their own, and nobody complains.",
+                "not": {
+                  "a": "The new tracks came within a month, but the writer says that this is not the surprising thing.",
+                  "b": "The text says that people use them every day, but not that there are more people.",
+                  "d": "This is true for one of them at most, and the writer does not mention it."
+                },
+                "proof": "We now walk in a curve every day, without a murmur"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "article-house-numbers",
+        "title": "Why I am still at 14a",
+        "subject": "house numbers",
+        "texts": [
+          {
+            "title": "Why I am still at 14a",
+            "text": "I live at number 14a, which is not, as visitors reasonably suppose, beside number 14. It is across the road, squeezed between 9 and 11, and I have been apologising for it for seven years. My own parents gave up at the second attempt and rang me from the bakery. Last winter, after a sofa meant for us had spent the night in a stranger's garage, I began to wonder who decides these things, and whether anybody has ever done it well.\n\nHouse numbers are younger than you might think, and they were not invented for our convenience. When Vienna received its first ones, in the 1770s, the state was looking for young men for its army, not for a way to help the postman. Paris settled in 1805 on the plan that much of Europe now follows, with odd numbers on one side and even ones on the other. Elsewhere, people went their own way. In Florence, shops and homes are counted separately, so a street may well have two number 18s. In parts of Japan, buildings were numbered in the order in which they went up, and 3 could stand next to 12. Visitors call this chaos. I would call it a sensible answer to a question that visitors do not happen to be asking.\n\nMarta Selwood has brought the post to my part of town for twenty-two years, and she regards numbers as something for beginners. \"You learn the doors,\" she told me. \"Blue door, big dog, the man who likes to chat.\" It is not the strange number that annoys her but the missing one, and the owners of expensive gates, she says, are the worst. Nor does she have any patience with names. \"Rose Cottage is charming until there are three of them.\"\n\nDev Parmar drives a taxi, and I had expected him to tell me that his screen had solved everything. \"It takes me to the building and then it goes quiet,\" he said. \"Eighty flats, four entrances, no lights. That is where my job begins.\" He would like every entrance to have a number that can be read from a moving car, with a lamp above it, and he would happily pay a little more tax for both. \"Nine years,\" he said, \"and I still have to get out and walk.\"\n\nIlse Brandt would be glad to make them. In her workshop she paints house numbers on metal plates, and business, she says, has never been better, although every phone now has a map. I supposed that people simply wanted something pretty. \"Some do,\" she said. \"But half of my customers are about to sell. Somebody has told them that a handsome number brings a better price.\" She will paint flowers, cats or football scarves around it. The one thing she refuses to do is to write it out in letters. \"Nobody can read 'one hundred and seventeen' from across a road.\"\n\nThe person who actually hands out the numbers in our town is Colm Farrant, who has a small office on the third floor of the town hall. He gives out about 300 a year, and most of the letters he gets are about 13. For a long time his office simply left it out if a builder asked. \"Then they wanted us to leave out 4 as well,\" he sighed, \"and one gentleman did not care for 17. I had streets with more gaps than houses.\" Since then, 13 has been used like any other number. He also knew all about 14a. In 1961 the family at number 14 owned a piece of land on the other side of the road, where they grew potatoes, and when they built a second house on it, they asked for a number like their own. So it became 14a. \"Somebody here wanted to be nice,\" said Mr Farrant, \"and people have been getting lost ever since.\" I could have a new one, he added. It would cost nothing, and the form had only four pages. I took it home and meant to fill it in that evening.\n\nIn the countryside of New Zealand, I have learned, a number tells you a distance. You measure the metres from the beginning of the road to the gate and divide by ten, so number 508 is about five kilometres along. If a new house is built, its number is already waiting for it. Of all the systems I have come across, this is the only one that tells strangers how far they still have to go, and I admire it greatly. And yet the form is still lying on my desk. The night that our sofa went missing, we knocked at fifteen doors to look for it. Four of those neighbours have invited us to supper since. With a sensible number, I would have had somewhere to sit that evening, and I would still not know who lives at 9 and 11.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Who says it?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "Marta Selwood"
+              },
+              {
+                "letter": "B",
+                "text": "Dev Parmar"
+              },
+              {
+                "letter": "C",
+                "text": "Ilse Brandt"
+              },
+              {
+                "letter": "D",
+                "text": "Colm Farrant"
+              }
+            ],
+            "items": [
+              {
+                "id": "article-house-numbers-q28",
+                "n": 28,
+                "text": "Modern technology is useful, but it stops too early.",
+                "answer": "B",
+                "why": "Dev Parmar's screen takes him to the right building, but it does not help him to find the right entrance.",
+                "proof": "It takes me to the building and then it goes quiet"
+              },
+              {
+                "id": "article-house-numbers-q29",
+                "n": 29,
+                "text": "Trying to be kind to somebody has caused problems for others.",
+                "answer": "D",
+                "why": "Colm Farrant's office gave a family the number they had asked for, and visitors have not been able to find the house since.",
+                "proof": "Somebody here wanted to be nice"
+              },
+              {
+                "id": "article-house-numbers-q30",
+                "n": 30,
+                "text": "If you know an area well, you use other signs to find a house.",
+                "answer": "A",
+                "why": "Marta Selwood looks at the doors, the dogs and the people, and not at the numbers.",
+                "proof": "Blue door, big dog, the man who likes to chat."
+              },
+              {
+                "id": "article-house-numbers-q31",
+                "n": 31,
+                "text": "Some orders are turned down, because the result would be hard to read.",
+                "answer": "C",
+                "why": "Ilse Brandt does not write numbers in letters, because nobody can read them from the other side of the road.",
+                "proof": "Nobody can read 'one hundred and seventeen' from across a road."
+              },
+              {
+                "id": "article-house-numbers-q32",
+                "n": 32,
+                "text": "Giving a house a name does not make it easier to find.",
+                "answer": "A",
+                "why": "Marta Selwood says that names do not help either, because several houses can have the same one.",
+                "proof": "Rose Cottage is charming until there are three of them."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "article-house-numbers-q33",
+                    "n": 33,
+                    "sentence": "The writer became interested in the subject when a ___ went to the wrong address.",
+                    "answer": "sofa",
+                    "accept": [
+                      "sofa"
+                    ],
+                    "why": "The new sofa stood in a stranger's garage for a night, because nobody could find 14a.",
+                    "proof": "after a sofa meant for us had spent the night in a stranger's garage"
+                  },
+                  {
+                    "id": "article-house-numbers-q34",
+                    "n": 34,
+                    "sentence": "People with expensive ___ are the least likely to show their number.",
+                    "answer": "gates",
+                    "accept": [
+                      "gates",
+                      "gate"
+                    ],
+                    "why": "The missing numbers annoy the postwoman, and people with expensive gates are the worst.",
+                    "proof": "the owners of expensive gates, she says, are the worst"
+                  },
+                  {
+                    "id": "article-house-numbers-q35",
+                    "n": 35,
+                    "sentence": "Every year, the town needs around ___ new numbers.",
+                    "answer": "300",
+                    "accept": [
+                      "300",
+                      "three hundred"
+                    ],
+                    "why": "The man at the town hall gives out about 300 numbers a year.",
+                    "proof": "He gives out about 300 a year"
+                  },
+                  {
+                    "id": "article-house-numbers-q36",
+                    "n": 36,
+                    "sentence": "The writer's home stands on land that was once used for growing ___.",
+                    "answer": "potatoes",
+                    "accept": [
+                      "potatoes",
+                      "potato"
+                    ],
+                    "why": "The family at number 14 had potatoes there before they built the house.",
+                    "proof": "on the other side of the road, where they grew potatoes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "article-house-numbers-q37",
+                "n": 37,
+                "ask": "What does the taxi driver say about better signs on buildings?",
+                "options": [
+                  "He has asked the town for them several times.",
+                  "The owners of the flats should pay for them.",
+                  "He would accept a higher tax to have them.",
+                  "They would help him to finish work earlier."
+                ],
+                "answer": "c",
+                "why": "He would like bigger numbers and lamps, and he would be happy to pay a little more tax for both.",
+                "not": {
+                  "a": "He says what he would like, but not that he has asked anybody for it.",
+                  "b": "He speaks about a building with eighty flats, but he offers to pay something himself.",
+                  "d": "He still has to get out and walk, but he does not say that he finishes late."
+                },
+                "proof": "he would happily pay a little more tax for both"
+              },
+              {
+                "id": "article-house-numbers-q38",
+                "n": 38,
+                "ask": "Who are many of the painted number plates made for?",
+                "options": [
+                  "People who have just built a house",
+                  "People who are planning to move away",
+                  "People who live in large blocks of flats",
+                  "People who are tired of helping lost drivers"
+                ],
+                "answer": "b",
+                "why": "Half of the customers are about to sell their houses. They hope to get more money for a house with a handsome number.",
+                "not": {
+                  "a": "The text says that builders write to the town hall. It does not say that they buy painted plates.",
+                  "c": "It is the taxi driver who speaks about a building with eighty flats.",
+                  "d": "The taxi driver gets out to look for the entrance, but the text does not say that such people buy the plates."
+                },
+                "proof": "half of my customers are about to sell"
+              },
+              {
+                "id": "article-house-numbers-q39",
+                "n": 39,
+                "ask": "Why does the town no longer leave out number 13?",
+                "options": [
+                  "Drivers lost time looking for the missing house.",
+                  "A new rule for the whole country forbids it.",
+                  "People at number 15 wanted to be 13 instead.",
+                  "Builders asked for other numbers to be left out too."
+                ],
+                "answer": "d",
+                "why": "First it was 13, then 4 and then 17. There were too many gaps, so the office stopped doing it.",
+                "not": {
+                  "a": "Drivers have trouble in this text, but not because of a missing 13.",
+                  "b": "It was the decision of this office. The text does not mention a rule for the country.",
+                  "c": "People write letters about 13, but the text does not say that anybody wanted to have it."
+                },
+                "proof": "Then they wanted us to leave out 4 as well"
+              },
+              {
+                "id": "article-house-numbers-q40",
+                "n": 40,
+                "ask": "What did Colm Farrant say about a new number for the writer's house?",
+                "options": [
+                  "The writer would get it free of charge.",
+                  "The writer would have to wait a few months.",
+                  "The neighbours would have to agree to it.",
+                  "The number would have to include a letter again."
+                ],
+                "answer": "a",
+                "why": "The writer can have a new number, and it costs nothing.",
+                "not": {
+                  "b": "The text does not say how long it would take.",
+                  "c": "The writer mentions the neighbours, but nobody says that they have to agree.",
+                  "d": "The old number is 14a, but the text does not say what the new one would look like."
+                },
+                "proof": "It would cost nothing, and the form had only four pages."
               }
             ]
           }
