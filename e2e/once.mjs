@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { courseOf } from '../src/app/lib/listen.ts';
 import { blocksOf } from '../src/app/lib/types.ts';
 import { single } from '../test/fixture/content.ts';
-import { DEAF, freeze, placeNow } from './still.mjs';
+import { DEAF, follow, freeze, noted, placeNow } from './still.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'ielts-ukvi', NONE = /(?!)/, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">';
 const PARTS = [['enquiry', 'Everyday conversation'], ['briefing', 'Everyday talk'], ['tutorial', 'Study discussion'], ['lecture', 'Lecture']], exam = single(), NOT = /undefined|NaN|\d ?%|\bbands?\b|5\.5|you passed|you pass|same as the real|LanguageCert|twice|second time/i;
 const stretches = part => exam.heard.sets[0][part].map(id => exam[part].items.find(x => x.id === id));
-export async function onceAt({ step, open, fits, size, viewport, phone }) {
+export async function onceAt({ step, open, fits, size, viewport, phone, reads }) {
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [];
   /** Nothing that was chosen or typed is anywhere in the browser, and none of it was read as HTML. */
   const clean = async page => { assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, (await indexedDB.databases?.()) ?? []])), /secret|garden|ribbon|promise|Fake/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text'); };
@@ -32,7 +32,7 @@ export async function onceAt({ step, open, fits, size, viewport, phone }) {
     // An exam where everything is heard once has no mix, and none of the parts of the other listening.
     await p.at('practise/listen-mix'); await p.says(/^Practise$/); for (const r of ['finish', 'notes']) { await p.at(`practise/${r}`); await page.getByText('does not have this part').waitFor(); }
     await p.at('practise'); assert.equal(await page.getByRole('link', { name: /Listening mix/ }).count(), 0); for (const [part, name] of PARTS) assert.match(await page.locator(`main a[href$="practise/${part}"]`).first().innerText(), new RegExp(name)); await fits(page, 'lo-practise', true);
-    await p.at('exam'); const about = await text(); for (const says of [/40 questions, and you hear everything once\./, /The speaking has three parts, the listening four and the writing two\./, /The listening and the writing are on a computer\./, /4\. Lecture, about 8 minutes/, /only British and American/]) assert.match(about, says); assert.doesNotMatch(about, /twice\.|30 questions/); await fits(page, 'lo-exam', true); await p.at('home'); await page.getByRole('link', { name: 'Mock exam: listening' }).waitFor(); await fits(page, 'lo-home', true); await p.context.close();
+    await p.at('exam'); const about = await text(); for (const says of [/40 questions, and you hear everything once\./, reads ? /The speaking has three parts, the listening four, the reading three and the writing two\./ : /The speaking has three parts, the listening four and the writing two\./, reads ? /The other skills are on a computer\./ : /The listening and the writing are on a computer\./, /4\. Lecture, about 8 minutes/, /only British and American/]) assert.match(about, says); assert.doesNotMatch(about, /twice\.|30 questions/); await fits(page, 'lo-exam', true); await p.at('home'); await page.getByRole('link', { name: 'Mock exam: listening' }).waitFor(); await fits(page, 'lo-home', true); await p.context.close();
   });
   if (phone) await step(`${size}: IELTS listening, with larger text and on small screens`, async () => {
     const p = await enter('enquiry'), { page, tap } = p;
@@ -77,7 +77,7 @@ export async function onceAt({ step, open, fits, size, viewport, phone }) {
   /** The sounds go by eight times as fast, and the clock is moved over the pauses. */
   const sit = async (quiet = NONE, before = async () => {}) => {
     const p = await enter('listen', quiet, async q => { await q.page.addInitScript(() => { window.rate = 8; }); await before(q); }), { page, tap } = p, bar = page.locator('.soundbar p');
-    const on = async text => { for (let i = 0; i < 4000; i++) { const x = await bar.textContent({ timeout: 1000 }).catch(() => ''); if (text.test(x)) return x; if (/time to/.test(x) || /^Part \d(, recording \d of 2)?$/.test(x)) await page.clock.fastForward(1000); await page.waitForTimeout(25); } throw new Error(`never: ${text}`); };
+    const on = follow(page, /time to|^Part \d(, recording \d of 2)?$/);
     return Object.assign(p, { on, part: n => page.locator('.parts-nav button').nth(n - 1).click(), ready: async () => { await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); }, over: async () => { for (let i = 0; i < 2000 && await bar.count(); i++) { await page.clock.fastForward(1000); await page.waitForTimeout(40); } } });
   };
   await step(`${size}: IELTS listening, a sound that stands still in the mock exam`, async () => {
@@ -93,7 +93,7 @@ export async function onceAt({ step, open, fits, size, viewport, phone }) {
     // A later part can be answered before its sound, and the page stays there until the sound moves on.
     await part(4); await says('Lecture'); await p.answer(stretches('lecture')[1]); await fits(page, 'lo-mock-4', true); await page.evaluate(() => document.activeElement.blur()); await on(/^Part 1, time to check/); await on(/^Part 2/); await says('Everyday talk'); await p.answer(stretches('briefing')[0], { 11: 'A' }); await fits(page, 'lo-mock-2', true);
     // Interrupted: it waits, and goes on from its place.
-    await on(/^Part 2, recording 1 of 2, playing/); await page.waitForFunction(() => window.element.currentTime > 0); await p.hide(true); await p.now('Interrupted'); await page.clock.fastForward(60_000); await p.hide(false); await p.now('Interrupted'); await fits(page, 'lo-mock-cut', true); await tap('Go on'); await on(/^Part 2, recording 1 of 2, playing/); await on(/^Part 2, recording 2 of 2/); await on(/^Part 2, time to check 0:45/); await fits(page, 'lo-mock-check');
+    await on(/^Part 2, recording 1 of 2, playing/); await page.waitForFunction(() => window.element.currentTime > 0); await p.hide(true); await p.now('Interrupted'); await page.clock.fastForward(60_000); await p.hide(false); await p.now('Interrupted'); await fits(page, 'lo-mock-cut', true); await tap('Go on'); await on(/^Part 2, recording 1 of 2, playing/); await on(/^Part 2, recording 2 of 2/); await on(/^Part 2, time to check/); assert.ok((await noted(page)).some(x => /^Part 2, time to check 0:4[45]/.test(x)), `the time to check has 45 seconds: ${await noted(page)}`); await fits(page, 'lo-mock-check');
     await on(/^Part 3/); await says('Study discussion'); await p.answer(stretches('tutorial')[0]); await p.answer(stretches('tutorial')[1], { 26: 'ABD' }); await fits(page, 'lo-mock-3', true);
     // Back asks, and the sound goes on. Nothing is saved yet.
     await page.goBack(); const ask = page.getByRole('dialog', { name: 'End the exam?' }); await ask.waitFor(); await fits(page, 'lo-mock-ask'); assert.deepEqual(mine(await p.state()), []); await tap('Go on'); await page.locator('dialog').waitFor({ state: 'detached' });

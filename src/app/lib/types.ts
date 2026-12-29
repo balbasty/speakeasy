@@ -6,8 +6,9 @@ export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
 /** The kinds of parts that are done with a pen in the real exam: reading and writing. They have their own screens (screens/Paper.tsx), and no examiner. */
-export const READS = ['words', 'missing', 'reading', 'texts'] as const, PAPERS = [...READS, 'sources', 'writing'] as const;
-export type ReadPhase = (typeof READS)[number];
+export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, PAPERS = [...READS, ...SECTIONS, 'sources', 'writing'] as const;
+export type Section = (typeof SECTIONS)[number];
+export type ReadPhase = (typeof READS)[number] | Section;
 export type PaperPhase = (typeof PAPERS)[number];
 /** The parts of a listening with marked answers, which goes by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. In `HEARD` everything is heard twice, and in `ONCE` once. */
 export const HEARD = ['finish', 'dialogues', 'notes', 'debate'] as const, ONCE = ['enquiry', 'briefing', 'tutorial', 'lecture'] as const;
@@ -18,7 +19,7 @@ export type HeardPhase = TwicePhase | OncePhase;
 export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
-export const isRead = (p: Phase): p is ReadPhase => (READS as readonly string[]).includes(p);
+export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS] as readonly string[]).includes(p);
 export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE] as readonly string[]).includes(p);
 /** A part where the learner speaks. Only its time is speaking time. */
 export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
@@ -73,8 +74,8 @@ export interface Surprise { id: string; title: string; after?: string; prompt: L
 export interface ReadOut { id: string; title: string; text: Line; main: string; asks: { ask: Line; model: string }[] }
 /** A recording to report on. `again`: what the examiner asks for before the second time. `points`: what a good report has most of, each with the words of the text that say it. */
 export interface Heard { id: string; title: string; subject: string; speaker: string; text: Line; gist: string; again: Line; points: { heading: string; items: { point: string; proof: string }[] }[]; model: string }
-/** A text to read. Its paragraphs are split by an empty line. `letter`: where there are several. `[12]` in the text is the gap of question 12. `kind`, `title`: missing where they would give an answer away. `facts` in place of `text`: an infographic, as tables. */
-export interface Passage { letter?: string; kind?: string; title?: string; text?: string; facts?: { source: string; sections: { heading: string; rows: { label: string; value: string }[] }[] } }
+/** A text to read. Its paragraphs are split by an empty line. `letter`: where there are several. `[12]` in the text is the gap of question 12. `kind`, `title`: missing where they would give an answer away. `facts` in place of `text`: an infographic, as tables. `lettered`: its paragraphs have letters, because the questions name them. In such an exam `letter` is a number, and a line that begins with “# ” is a heading. */
+export interface Passage { letter?: string; kind?: string; title?: string; text?: string; lettered?: true; facts?: { source: string; sections: { heading: string; rows: { label: string; value: string }[] }[] } }
 /** What one person says in a recording. `by`: which of the speakers, counted from 0. */
 export interface Turn { by: number; text: string }
 /** Somebody in a recording. Which voice that is stands in scripts/audio-<exam>.json. `as`: such as “a customer”, for the transcript, where “Man” and “Woman” are not enough. */
@@ -95,12 +96,15 @@ export type Questions =
   | { type: 'titles'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; paragraph: number; answer: string } & Because)[]; unused: { letter: string; why: string } } // a title for each paragraph, and one too many
   | { type: 'which'; items: ({ id: string; n: number; text: string; answer: string; not?: Not } & Because)[] } // which of the texts
   | { type: 'truths'; id: string; ask?: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order. `ask`: what they answer, where it is not simply which are true
-  | { type: 'gaps'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given
-  | { type: 'match'; ask: string; options: { letter: string; text: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true; plan?: Plan } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter. `plan`: the letters are places on a map, and the text of each option says in words where its letter is
-  | { type: 'choose'; items: Choosing[] } // one of a few choices
+  | { type: 'agree'; from?: string; views?: true; items: (Matched & { answer: Verdict })[] } // whether a statement agrees with the text. `views`: with what the writer thinks, so the answers are yes and no, and not true and false. `why` for “not given” says what the text does say, and `proof` is where
+  | { type: 'gaps'; from?: string; as?: 'notes' | 'table' | 'summary' | 'sentences' | 'answers'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given. `as`: in a table, each line of `text` is a row, with ` | ` between its cells, and the first one has the headings. A summary is running text. Sentences, and questions with a short answer, have no `text`
+  | { type: 'match'; from?: string; ask: string; options: { letter: string; text?: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true; plan?: Plan } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter. `plan`: the letters are places on a map, and the text of each option says in words where its letter is. Options without a text are the paragraphs of the text, or the texts
+  | { type: 'choose'; from?: string; items: Choosing[] } // one of a few choices
   | { type: 'swap'; items: (Choosing & { ask: string; mark: string })[] } // which word can replace `mark`, which stands once in the sentence `ask`
   | { type: 'fill'; items: Choosing[] } // which word fits a gap of the text
   | { type: 'insert'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; answer: string; not: Not } & Because)[]; unused: { letter: string; why: string } }; // a sentence for each gap of the text, and one too many
+/** `from`, on all questions of a kind: the text that they are about, where there are several. */
+export type Verdict = 'true' | 'false' | 'yes' | 'no' | 'not given';
 /** Why other answers are wrong, by their letters. */
 export type Not = Record<string, string | undefined>;
 /** `ask` is missing where the choices are what somebody says next. `answer`: “a” is the first of the `options`. `not`: why each of the others is wrong, by its letter. `proof`: words of the recording. It can be missing only where the choices are what somebody says next. `focus`: what the question asks for, such as “reason”, for the checks only. */
@@ -156,7 +160,7 @@ export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: L
 /** An exam of which the app has only some skills. `here`: what `mock` holds. `missing`: the rest. `minutes`: all of the real exam. */
 export interface Partly { here: string; missing: string[]; minutes: number }
 export interface Exam {
-  id: ExamId; name: string; level: Level; source: string; partly?: Partly; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; heard?: HeardPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; short?: Line[]; // `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one. `short`: what the examiner says after a very short answer, in `personal` and `conversation`: see SHORT in talk.ts
+  id: ExamId; name: string; level: Level; source: string; partly?: Partly; whole?: number; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; heard?: HeardPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; short?: Line[]; // `whole`: the minutes of an exam with all its skills, where the provider names another number than its parts make. `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one. `short`: what the examiner says after a very short answer, in `personal` and `conversation`: see SHORT in talk.ts
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
     /** Only where the examiner leads the topic. The learner prepares as many points as there are `openers`: each of them picks one, and the examiner covers at least `least`. */
@@ -190,6 +194,7 @@ export interface Exam {
   enquiry?: { items: Stretch[] }; briefing?: { items: Stretch[] }; tutorial?: { items: Stretch[] }; lecture?: { items: Stretch[] }; // the same, heard once: two people about something everyday, one person about it, two about their studies, one about a subject
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] }; // sentences and a text with choices of words; a text without some of its sentences
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
+  everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS: two or three short texts, two about work, one long one
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper, or from a short text of its own; writing without texts
 }
 /** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */
@@ -216,7 +221,7 @@ export const hereFor = (e: Exam, phase: Phase): number => e.heard?.parts.find(p 
 export const heardHere = (e: Exam): number => (e.heard?.parts.some(p => p.here) ? e.heard.parts.reduce((n, p) => n + (p.here ?? p.minutes), 0) : e.heard?.minutes ?? 0);
 export const minutesOf = (e: Exam, phase: Phase): number => partsOf(e).find(p => p.phase === phase)?.minutes ?? 0;
 /** All of it together. */
-export const totalOf = (e: Exam): number => e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0);
+export const totalOf = (e: Exam): number => e.whole ?? e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0);
 /** What the exam calls a part: its place in the list, unless the content says otherwise. */
 export const numberOf = (e: Exam, at: number): string => e.mock.parts[at]?.number ?? String(at + 1);
 /** Minutes as people write them, such as “2½”. */

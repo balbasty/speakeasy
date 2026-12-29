@@ -25,6 +25,16 @@ export function isOver(answer: string, { words, number }: Limit): boolean {
   return plainWords > words || numbers > 1;
 }
 
+/** Checks what counts as right for a gap: the answer from the text, and other ways to write it. `r`: where the gap is. */
+export function typedFormat({ answer, accept, proof, limit }: { answer: string; accept: readonly string[]; proof: string; limit: Limit }, r: string, bad: Tools['bad']) {
+  if (accept[0] !== answer) bad(`${r}.accept`, 'must begin with the answer'); if (answer && !holds(proof, answer)) bad(`${r}.proof`, 'does not hold the answer, word for word');
+  for (const w of accept) if (isOver(w, limit)) bad(`${r}.accept`, `“${w}” is over the limit: ${limitIn(limit)}`);
+  accept.forEach((w, j) => { if (accept.some((b, m) => m < j && typedAs(w, [b]) === 'right')) bad(`${r}.accept`, `“${w}” counts already, because capitals and a first article never matter`); });
+  const figures = (w: string) => w.replace(/(?<=\d),(?=\d{3}\b)/g, '').match(/(?<![\d.:])\d{1,6}(?![\d.:]|\p{L})/gu) ?? [];
+  if (!accept.some(w => MONTH.test(w))) { for (const w of accept) for (const n of figures(w)) if (!accept.some(b => holds(b.replace(/-/g, ' '), numberInWords(Number(n)).replace(/-/g, ' ')))) bad(`${r}.accept`, `“${w}” has a number, so it needs the words too: “${numberInWords(Number(n))}”`); }
+  if (accept.some(w => w.split(/\s+/).some(v => !/\d/.test(v) && isNumber(v))) && !accept.some(w => /\d/.test(w))) bad(`${r}.accept`, 'has a number in words, but never in figures');
+}
+
 /** Checks the form of a listening where everything is heard once: docs/CONTENT.md. `rule`: the minutes of the parts, and of all of it. */
 export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, exercise }: Tools, rule: { minutes: readonly number[]; whole: number }) {
   const known = new Map<OncePhase, Map<string, { first: number; marks: number; led: boolean; who: string; subject: string }>>(), kinds = new Map<string, Set<string>>(), subjects = new Map<string, string>(), mapped = new Set<string>();
@@ -60,12 +70,7 @@ export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, e
           const inLine = cutAt(shown).filter(s => typeof s === 'number'), items = list(c.items, `${g}.items`, 1, TEN, (i, r) => {
             const a = start(i, r, ['sentence', 'answer', 'accept', 'decoys']), sentence = text(a.sentence, `${r}.sentence`), answer = text(a.answer, `${r}.answer`), accept = texts(a.accept, `${r}.accept`, 1, 20);
             if (sentence.split('___').length !== 2) bad(`${r}.sentence`, 'must have one gap, written ___'); else if (!shown.split('\n').some(s => s.split(`[${String(a.n)}]`)[1] === sentence.split('___')[1])) bad(`${r}.sentence`, `does not end like the line of the text with [${String(a.n)}]`); // it may begin with more, where the line alone does not say enough
-            if (accept[0] !== answer) bad(`${r}.accept`, 'must begin with the answer'); if (answer && !holds(String(a.proof), answer)) bad(`${r}.proof`, 'does not hold the answer, word for word');
-            for (const w of accept) if (isOver(w, limit)) bad(`${r}.accept`, `“${w}” is over the limit: ${limitIn(limit)}`);
-            accept.forEach((w, j) => { if (accept.some((b, m) => m < j && typedAs(w, [b]) === 'right')) bad(`${r}.accept`, `“${w}” counts already, because capitals and a first article never matter`); });
-            const figures = (w: string) => w.replace(/(?<=\d),(?=\d{3}\b)/g, '').match(/(?<![\d.:])\d{1,6}(?![\d.:]|\p{L})/gu) ?? [];
-            if (!accept.some(w => MONTH.test(w))) { for (const w of accept) for (const n of figures(w)) if (!accept.some(b => holds(b.replace(/-/g, ' '), numberInWords(Number(n)).replace(/-/g, ' ')))) bad(`${r}.accept`, `“${w}” has a number, so it needs the words too: “${numberInWords(Number(n))}”`); }
-            if (accept.some(w => w.split(/\s+/).some(v => !/\d/.test(v) && isNumber(v))) && !accept.some(w => /\d/.test(w))) bad(`${r}.accept`, 'has a number in words, but never in figures');
+            typedFormat({ answer, accept, proof: String(a.proof), limit }, r, bad);
             for (const d of texts(a.decoys, `${r}.decoys`, 1, 6)) { if (!holds(whole, d)) bad(`${r}.decoys`, `“${d}” is not in the recording`); if (['right', 'almost'].includes(typedAs(d, accept))) bad(`${r}.decoys`, `“${d}” is right, or almost`); }
             return a.n;
           }); if (inLine.join() !== items.join()) bad(`${g}.text`, `has the gaps ${inLine.join(', ') || 'none'}, and the questions are ${items.join(', ')}`);
@@ -138,7 +143,7 @@ export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, e
 
 /* ---------- What the form alone does not show ---------- */
 /** All that stands on the page about some questions. A gap is left out. */
-const shownIn = (q: Block): string[] => (q.type === 'gaps' ? q.groups.flatMap(g => [g.heading ?? '', ...(g.text ?? '').replace(/\[\d+\]/g, '|').split('\n')]) : q.type === 'choose' ? q.items.flatMap(i => [i.ask ?? '', ...i.options]) : [q.ask ?? '', ...q.options.map(o => o.text), ...(q.type === 'match' ? q.items.map(i => i.text) : [])]);
+const shownIn = (q: Block): string[] => (q.type === 'gaps' ? q.groups.flatMap(g => [g.heading ?? '', ...(g.text ?? '').replace(/\[\d+\]/g, '|').split('\n')]) : q.type === 'choose' ? q.items.flatMap(i => [i.ask ?? '', ...i.options]) : [q.ask ?? '', ...q.options.map(o => o.text ?? ''), ...(q.type === 'match' ? q.items.map(i => i.text) : [])]);
 /** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. */
 export function checkOnce(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
   const { heard } = exam; if (!heard || !isOnce(heard)) return;

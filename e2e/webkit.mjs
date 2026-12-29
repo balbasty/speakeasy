@@ -3,6 +3,7 @@
 process.env.JSC_useSharedArrayBuffer = '1';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
@@ -10,7 +11,7 @@ import { args, faint, judge, last } from './quiet.mjs';
 import { blank, option, root, serve, tapFaults, tapsNoted } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
-const { server, site, base, asked, reads, writes, ukvi } = serve(), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
+const { server, site, base, asked, out, reads, writes, ukvi } = serve(), fixture = existsSync(join(out, 'test/fixture')), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
 const clip = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', join(root, 'test/fixture/speech/question.mp3'), '-f', 's16le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 }).toString('base64');
@@ -159,6 +160,16 @@ try {
     await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('languagecert-general')))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/paper/reading')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Mock exam: reading'", 30e3); await p.js('const now = Date.now.bind(Date); window.add = 0; Date.now = () => now() + window.add;'); await p.click('Start the exam');
     await p.until('the first part', "document.querySelectorAll('.one-of').length === 11", 10e3); await p.js("document.querySelectorAll('.one-of').forEach(f => f.querySelector('input').click())"); await p.tap('Go to part 2'); await p.until('the gaps', "document.querySelectorAll('.gap').length === 6", 10e3); await p.js("document.querySelectorAll('.parts-nav button')[3].click()"); await p.until('the long text', "document.querySelectorAll('.numbered li').length > 1", 10e3); assert.equal(await p.js("return document.documentElement.scrollWidth > innerWidth"), false);
     await p.js('history.back()'); await p.until('the question', "!!document.querySelector('dialog[open]') && location.hash === '#/practise/paper/reading'", 10e3); await p.tap('Stay'); await p.js('window.add = 50 * 60_000 - 20_000'); await wait(1500); assert.match(await p.js("return document.querySelector('.timer').textContent"), /^0:\d\d left$/); await p.js('window.add = 50 * 60_000'); await p.until('the end', "/^\\d+ of 30 right$/.test(document.querySelector('h1').textContent) && document.querySelector('main').innerText.includes('The time is up')", 10e3); await p.js('localStorage.clear()');
+  });
+  if (ukvi?.includes('reading')) await step('the reading of IELTS, with letters, gaps and a table', async p => {
+    await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('ielts-ukvi')))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/paper/reading')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Mock exam: reading'", 30e3); await p.js('const now = Date.now.bind(Date); window.add = 0; Date.now = () => now() + window.add;'); await p.click('Start the exam');
+    const side = () => p.js("[...document.querySelectorAll('.sides button')].at(-1).click()"), narrow = async () => assert.equal(await p.js('return document.documentElement.scrollWidth > innerWidth'), false), count = sel => p.js(`return document.querySelectorAll('${sel}').length`);
+    // Any paper goes through this. What only the fixture has is counted too.
+    for (const [n, counts] of [[1, { '.verdict': 6 }], [2, { '.gap-table [role=row]': 3 }], [3, { '.lettered li': 6 }]]) {
+      if (n > 1) await p.tap(`Go to part ${n}`); await p.until(`part ${n}`, `document.querySelector('main').innerText.includes('Part ${n} of 3')`, 10e3); if (fixture) for (const sel in counts) assert.equal(await count(sel), counts[sel], sel); await narrow(); await side();
+      const [asked, typed] = await p.js("const sets = [...document.querySelectorAll('.verdict, .one-of, .pick-letter')], gaps = [...document.querySelectorAll('.note-gap input')]; sets.forEach(f => f.querySelectorAll('input')[1].click()); gaps.forEach(t => { t.value = '<b>secret</b>'; t.dispatchEvent(new Event('input', { bubbles: true })); }); return [sets.length, gaps.length]"); assert.ok(asked + typed > 0, `part ${n} has questions`); if (fixture && n === 2) await p.until('one letter, once', "document.querySelectorAll('.letter-key .taken').length === 1", 5e3); assert.equal(await count('main input:checked') > 0, asked > 0); await narrow();
+    }
+    await p.js('window.add = 60 * 60_000'); await p.until('the end', "/^\\d+ of 40 right$/.test(document.querySelector('h1').textContent) && document.querySelector('main').innerText.includes('The time is up')", 10e3); assert.doesNotMatch(await p.js('return JSON.stringify([{ ...localStorage }, { ...sessionStorage }])'), /secret/); await p.js('localStorage.clear()');
   });
   for (const [exam, min, given] of [...(writes ? [['languagecert-general', 45, '']] : []), ...(ukvi?.includes('writing') ? [['ielts-ukvi', 60, '!']] : [])]) await step(`a mock exam of the writing${given && ', a letter and an essay'}`, async p => { // `given`: whether a short text goes with the first task
     await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank(exam)))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/paper/writing')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Mock exam: writing'", 30e3); await p.js('const now = Date.now.bind(Date); window.add = 0; Date.now = () => now() + window.add;'); await p.click('Start the exam');

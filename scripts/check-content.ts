@@ -6,6 +6,7 @@ import { checkCards } from './check-cards.ts';
 import { checkHeard } from './check-heard.ts';
 import { checkOnce } from './check-once.ts';
 import { checkReading } from './check-reading.ts';
+import { checkSections } from './check-sections.ts';
 import { checkWriting } from './check-writing.ts';
 import { checkPaper } from './check-paper.ts';
 
@@ -92,7 +93,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
       amount(`${q.id} model, in words`, count(q.model.text), ...plan.model); amount(`${q.id} notes`, q.model.notes.length, 2, 4); short(`${q.id} model`, q.model.text, plan.answer);
     }
   }
-  checkHeard(exam, bad, amount); checkOnce(exam, bad, amount); checkReading(exam, bad, amount); checkWriting(exam, bad, amount);
+  checkHeard(exam, bad, amount); checkOnce(exam, bad, amount); checkReading(exam, bad, amount); checkSections(exam, bad, amount); checkWriting(exam, bad, amount);
   if (plan.paper) checkPaper(exam, bad, amount);
   if (plan.scripted) checkScripted(exam, plan, plan.scripted, bad, amount, short);
   for (const f of functions) if (!used.has(f)) bad('functions', `nothing practises “${f}”`);

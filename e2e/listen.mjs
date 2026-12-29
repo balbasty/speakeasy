@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { courseOf } from '../src/app/lib/listen.ts';
 import { hearing } from '../test/fixture/content.ts';
-import { DEAF, freeze, placeNow } from './still.mjs';
+import { DEAF, follow, freeze, placeNow } from './still.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'languagecert-general', NONE = /(?!)/, SECRET = '<img src=x onerror=alert(1)> secret';
@@ -75,7 +75,7 @@ export async function listenAt({ step, open, fits, size, viewport, phone, reads 
   const sit = async (quiet = NONE, before = async () => {}) => {
     const p = await enter('listen', quiet, async q => { await q.page.addInitScript(() => { const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = this.playbackRate = 8; return play.call(this); }; }); await before(q); }), { page, tap, now } = p;
     /** On until the bar says this. */
-    const on = async text => { for (let i = 0; i < 4000; i++) { const x = await page.locator('.soundbar p').textContent({ timeout: 1000 }).catch(() => ''); if (text.test(x)) return x; if (/time to|second time in|^Part \d(, \w+ \d of \d)?$/.test(x)) await page.clock.fastForward(1000); await page.waitForTimeout(25); } throw new Error(`never: ${text}`); };
+    const on = follow(page, /time to|second time in|^Part \d(, \w+ \d of \d)?$/);
     const part = n => page.locator('.parts-nav button').nth(n - 1).click(), ready = async () => { await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); };
     return Object.assign(p, { on, part, ready, start: async () => { await ready(); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); }, set: async () => (await page.evaluate(() => JSON.parse(sessionStorage.getItem('speakeasy:heard-begun')))).at(-1), now });
   };

@@ -1,8 +1,9 @@
 import { cutAt, inGaps, wordCount } from '../src/app/lib/paper.ts';
-import { READS, type Choosing, type Exam, type PaperPhase, type Questions, type ReadPhase, type ReadingPaper } from '../src/app/lib/types.ts';
+import { READS, SECTIONS, type Choosing, type Exam, type PaperPhase, type Questions, type ReadingPaper } from '../src/app/lib/types.ts';
 import { ABSOLUTE, LETTERS, content, holds, type Tools } from './check-heard.ts';
 
 type Obj = Record<string, unknown>;
+type ReadPhase = (typeof READS)[number];
 type Of<T extends Questions['type']> = Extract<Questions, { type: T }>;
 const FOUR = ['a', 'b', 'c', 'd'], TEXTS = ['A', 'B', 'C', 'D'], LOST = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], many = 1000;
 /** One paper of each part, as the handbook describes it: its texts, its kinds of questions with how many there are, and the first number. */
@@ -18,11 +19,11 @@ const paragraphs = (text: string) => text.split('\n\n');
 const has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x;
 /** The minutes of the parts of a sitting, and of all of it. */
 interface Rule { minutes: readonly number[]; whole: number }
-/** Checks the plan of the reading and of the writing, or of the one that is there. */
-export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule, write?: Rule) {
-  const order: PaperPhase[] = [...(read ? ORDER : []), ...(write ? ['sources', 'writing'] as const : [])], minutes = [...(read?.minutes ?? []), ...(write?.minutes ?? [])], whole = (read?.whole ?? 0) + (write?.whole ?? 0);
+/** Checks the plan of the reading and of the writing, or of the one that is there. `sections`: the reading is that of IELTS. */
+export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule, write?: Rule, sections = false) {
+  const order: PaperPhase[] = [...(read ? sections ? SECTIONS : ORDER : []), ...(write ? ['sources', 'writing'] as const : [])], minutes = [...(read?.minutes ?? []), ...(write?.minutes ?? [])], whole = (read?.whole ?? 0) + (write?.whole ?? 0);
   const plan = obj(e.paper, 'paper', ['minutes', 'each', 'parts']); if (plan.minutes !== whole) bad('paper.minutes', `must be ${whole}`); if (plan.each !== true) bad('paper.each', 'must be true');
-  list(plan.parts, 'paper.parts', order.length, order.length, (x, p) => { const i = Number(/\d+/.exec(p)), named = !['words', 'missing'].includes(order[i]!) || has(x, 'name'), o = obj(x, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== order[i]) bad(`${p}.phase`, `must be “${order[i]}”`); if (o.minutes !== minutes[i]) bad(`${p}.minutes`, `must be ${minutes[i]}`); if (named) text(o.name, `${p}.name`); });
+  list(plan.parts, 'paper.parts', order.length, order.length, (x, p) => { const i = Number(/\d+/.exec(p)), named = !['words', 'missing', ...SECTIONS].includes(order[i]!) || has(x, 'name'), o = obj(x, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== order[i]) bad(`${p}.phase`, `must be “${order[i]}”`); if (o.minutes !== minutes[i]) bad(`${p}.minutes`, `must be ${minutes[i]}`); if (named) text(o.name, `${p}.name`); });
 }
 /** Checks the form of the reading of LanguageCert General. */
 export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: Tools) {
@@ -88,7 +89,7 @@ export function wholeText(p: ReadingPaper, text = p.texts[0]!.text!): string {
   for (const q of p.questions) { if (q.type === 'fill') for (const i of q.items) said.set(i.n, i.options[LETTERS.indexOf(i.answer)] ?? ''); if (q.type === 'insert') for (const i of q.items) said.set(i.n, q.options.find(o => o.letter === i.answer)?.text ?? ''); }
   return inGaps(text, n => said.get(n) ?? '');
 }
-const runs = (text: string, n: number) => { const w = text.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []; return w.slice(n - 1).map((_, i) => w.slice(i, i + n).join(' ')); };
+export const runs = (text: string, n: number) => { const w = text.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []; return w.slice(n - 1).map((_, i) => w.slice(i, i + n).join(' ')); };
 /** Lengths, and what would let somebody answer without reading: see docs/CONTENT.md. */
 export function checkReading(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
   if (!exam.words) return;

@@ -12,7 +12,7 @@ Until then they are marked "to check".
 5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **all four skills are in the app.** No person has listened to all of its sounds yet, and no teacher has read its content.
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home B1, then A1 and A2.
-8. IELTS for UKVI (General Training, practised at B2): **the speaking, the listening (two sets) and the writing are in the app.** The speaking and the listening are the same in Academic, and the writing is not. No person has listened to its sounds yet, and no teacher has read its content. Then the reading, and the reading and writing of Academic, each as a release of its own. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
+8. IELTS for UKVI (General Training, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of the reading. The speaking and the listening are the same in Academic, and the reading and the writing are not. No person has listened to its sounds yet, and no teacher has read its content. Then the reading and writing of Academic, as a release of its own. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
 9. C1 and C2 after that.
 
 ## Catalogue

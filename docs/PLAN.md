@@ -179,12 +179,14 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
   After it there are four questions: what the text is mainly about, then three for an opinion. With long answers the whole takes up to 15 minutes, and the app says so. Two parts of one mock exam are never about the same thing (`apart`).
 - LanguageCert's own website shows this test for work visas, and for settlement only its B1 test (read on 28 December 2026). The page about the exam says so, and advises asking LanguageCert or UKVI before booking.
 
-## The exam: IELTS for UKVI, the speaking, the listening and the writing
+## The exam: IELTS for UKVI
 
 Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking), its
 [scoring](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), its [tests for UK visas](https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration), and on GOV.UK.
 
-- One entry, `ielts-ukvi`, General Training first. Speaking and listening are the same in Academic, so there will be no second entry: its reading and writing come later as a choice inside this one. **The app has the speaking, the listening and the writing** (`partly`). The whole test takes about 2 hours 45.
+- One entry, `ielts-ukvi`, General Training first. Speaking and listening are the same in Academic, so there will be no second entry: its reading and writing come later as a choice inside this one. **The app has all four skills.** The whole test takes about 2 hours 45, which is `whole` in the content, because the parts make two minutes less.
+- **The reading**, 60 minutes on a computer, 40 questions about three sections: short everyday texts, two texts about work, one long text of general interest. There are three papers for each section (`everyday`, `workplace`, `article`), and any three make an exam. How many questions and minutes each section has is not published, so 14, 13 and 13 questions and 20 minutes each are ours, and the pages say so.
+  Three exercises, and a mock exam with one clock that hands itself in; going back is allowed in the real test too. There are no diagrams to label. Typed words are read like those of the listening, so a first “the” never makes an answer wrong. Where it is a word too many, the result says that the real test counts it. The app counts right answers and gives no score: IELTS publishes average marks only, and none for 5.5.
 - **The speaking**, 11 to 14 minutes, with an examiner in the same room, recorded: 1 identity, then everyday subjects, 4 to 5 minutes; 2 a card, one minute for notes, up to two minutes to talk, perhaps one or two short questions, 3 to 4 minutes; 3 a discussion that goes on from the card, more general, 4 to 5 minutes. Four criteria count equally. The mock exam has 4½ + 4 + 4½ minutes.
 - **The writing**, 60 minutes on a computer, from [IELTS's page about it](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-writing): a letter that answers a situation, with three points, personal, semi-formal or formal, at least 150 words in about 20 minutes; and an essay about an opinion, an argument or a problem, at least 250 words in about 40 minutes. Both have to be done, and the essay counts twice as much. Four criteria count equally in each. Notes, lists and copied texts can lose points.
   There are two exercises, and a mock exam with one clock for both texts, in any order. At zero the work is handed in by itself. Longer texts are fine, so the counter has no most. The app says the style of a letter only afterwards. It gives no score. Whether the real screen counts words or checks spelling, and whether one can go back to the first text, was not found, and the pages say so.
@@ -222,7 +224,7 @@ Version 5 stayed as it was. It already keeps, merges and rewrites exams and part
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
 - **Parts that follow a script** (LanguageCert, and the listening of ISE II): one exercise for each part, with the official times. See below.
-- **Reading and writing** (ISE II, LanguageCert General, which has a clock for each of the two, and the writing of IELTS for UKVI): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
+- **Reading and writing** (ISE II, LanguageCert General, which has a clock for each of the two, and IELTS for UKVI): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
@@ -558,6 +560,8 @@ interface Exam {
   paper?: { minutes: number; each?: true; parts: { phase: PaperPhase; name?: string; minutes: number }[] };
   // `each`: the reading and the writing are two sittings, each with a clock of its own (LanguageCert General, IELTS for UKVI). Without it, one clock runs for both (ISE II).
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] };   // LanguageCert General: words to replace and gaps to fill; a text without six of its sentences. Its `texts` and `reading` have other questions: see CONTENT.md. The app shows them as soon as the content has them
+  everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] };   // IELTS for UKVI: its three sections, numbered 1 to 40, with several blocks of questions each: agree, match, gaps, choose. See CONTENT.md
+  whole?: number;   // the minutes of the whole exam, where the provider names another number than its parts make
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] };   // one text with paragraphs, or four texts A to D; fifteen questions each: titles or which, truths, gaps. Each answer has `why` and `proof`
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] };     // prompt, words: [least, most?], checklist, model; in sources also `set` (the id in texts) and `points`, or `given` and `cover`, or `style` and `cover`
 }

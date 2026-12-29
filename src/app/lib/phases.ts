@@ -19,6 +19,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   words: { name: 'Choose the word' }, missing: { name: 'Missing sentences' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
+  everyday: { name: 'Everyday texts' }, workplace: { name: 'Texts about work' }, article: { name: 'One long text' },
   sources: { name: 'Writing from texts' },
   writing: { name: 'Writing' },
 };
@@ -83,6 +84,9 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   missing: () => 'Six sentences are missing in a text. You choose from seven where each one goes.',
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,
   texts: e => `You read four short texts about the same subject and ${e.paper?.each ? 'say which one answers each of seven' : 'answer fifteen'} questions.`,
+  everyday: () => 'You read two or three short texts, such as notices and advertisements, and answer fourteen questions.',
+  workplace: () => 'You read two texts that people need at work, and answer thirteen questions.',
+  article: () => 'You read one long text about something of general interest, and answer thirteen questions.',
   sources: e => e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
   writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };
