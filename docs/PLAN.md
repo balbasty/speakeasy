@@ -455,7 +455,7 @@ interface Model { text: string; notes: string[] }        // a spoken-style answe
 interface Exam {
   id: string; name: string; level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | 'C2'; source: string;
   greeting: Line[]; closing: Line[];                      // start, moving between phases, end
-  fill?: { again?: { in: Phase[]; line: Line }[]; goOn?: { in: Phase[]; line: Line }[]; sexual?: Line; insult?: Line }; // for “The examiner answers what you ask”
+  fill?: { again?: { in: Phase[]; line: Line }[]; goOn?: { in: Phase[]; line: Line }[]; sexual?: Line; insult?: Line; repeat?: Line }; // for “The examiner answers what you ask”
   mock: {                                                 // the full mock exam; lines by their id in greeting or closing
     minutes: number; start: string[]; end: string[];      // minutes: all of it
     parts: { phase: Phase; number?: string; minutes: number; // number: when it is not just the place, such as '4A'; minutes: whole or half
@@ -497,6 +497,8 @@ interface Exam {
   decide?: { tasks: { id; title; prompt: Line; options: { name; picture; line: Line }[]; model: { who; text }[] }[]; other: Line[]; agreed: Line; sooner: Line };   // picture: a name in src/app/ui/pictures.ts
   listening?: { read: Line; first: Line; again: Line; questions: Line; texts: { id; title; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }[] };   // quote: the exact words in the text that give the answer
   talk?: { notes: Line; begin: Line; thanks: Line; topics: { id; title; after: string; prompt: Line; followUp: Line; model: Model }[]; more: Line[] };   // after: the id of the listening text that it belongs to
+  // IELTS for UKVI: personal has `every: { first: string[]; check; start: Line; between: Line[] }` and an `intro` in each area, and asks all the questions of an area. A talk has `prepare`, `most`, `longer`, `stop`, and in each topic a `card: { describe; points; explain }` and two `asks`.
+  // Its conversation has `neutral: Line`, and areas with `after: <card id>` whose questions are themes: `title` and `intro`, no `back`, no `functions`. `short: Line[]` in the exam is said after a very short answer. See CONTENT.md.
   aloud?: { prepare: number; look: Line; begin: Line; thanks: Line; main: Line; passages: { id; title; text: Line; main: string; asks: { ask: Line; model: string }[] }[] };   // seconds to look at the text. The sound of `text` is the example, which the examiner never says. `main`: the first question, and in a text a good answer to it
   // `apart: string[][]`: ids of which only one of each group comes in one mock exam.
   // `partly: { here: string; missing: string[]; minutes: number }` in the exam: the app has only some of its skills; the minutes are those of the whole. A talk then has `most` seconds (90 without it) and three `asks` by the examiner, and `whole` in role plays keeps the last reply even when the time is over.

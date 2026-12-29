@@ -61,7 +61,7 @@ export function Talk({ exam, examiner, choice, onAttempt, onChange }: Props) {
     course.current = { ...(task && { task }), ...(question && { question }), said: [], left: question?.followUps ?? [], back: question?.back ?? null, last };
     setLog([]); setAttempt(null); setProblem(''); setStage('ready');
     say([last]);
-    player.current?.prepare(task ? [...task.replies.map(r => r.line.id), ...task.other.map(l => l.id)] : [...question!.followUps.map(l => l.id), question!.back.id]);
+    player.current?.prepare(task ? [...task.replies.map(r => r.line.id), ...task.other.map(l => l.id)] : [...question!.followUps.map(l => l.id), question!.back!.id]);
     examiner.warm(task);
   }
 

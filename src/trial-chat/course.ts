@@ -54,7 +54,7 @@ export class Course {
     const line = this.last = firstLine(subject), { question } = subject;
     this.talk = opening(subject);
     this.said = [line.id];
-    this.asked = question ? { areas: areas.filter(a => a.id === subject.area), asked: [question.id], now: question, left: question.followUps, back: question.back, unclear: null } : null;
+    this.asked = question ? { areas: areas.filter(a => a.id === subject.area), asked: [question.id], now: question, left: question.followUps, back: question.back ?? null, unclear: null, neutral: null, short: [], more: false } : null;
     this.reopen();
   }
   /** Settles when the model has read the talk so far. The learner can speak before that. */

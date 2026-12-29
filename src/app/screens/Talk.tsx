@@ -9,7 +9,7 @@ import type { Ear, Kind } from '../lib/ends.ts';
 import { OPENS, SPEAKS, type Hands, type Turned } from '../lib/hands.ts';
 import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
-import { answerSecs } from '../lib/talk.ts';
+import { answerSecs, spokeSecs } from '../lib/talk.ts';
 import { lastAsked } from '../lib/fill.ts';
 import type { Fill, Line } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
@@ -18,11 +18,11 @@ import { Table, type Turn as Seat } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 
 /** What was said, in order. A recording exists only here, in memory, and goes when the practice is left. */
-export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you'; secs: number; take: Take | null; /** What the app understood, if it listened to the words. Only for the review of a practice, never saved. */ heard?: string };
+export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you'; secs: number; take: Take | null; /** What the app understood, if it listened to the words. Only for the review of a practice, never saved. */ heard?: string; /** Without the silence that ended it, in seconds, where the app found the end by itself. */ spoke?: number };
 type Step = 'ready' | 'opening' | 'speaking' | 'thinking' | 'help' | 'choose' | 'over';
 /** What the part of the exam can do from outside: make the examiner speak, or end the practice. */
 export interface Said { line: Line; about?: string }
-export interface Hand { say: (...what: Said[]) => void; share: () => number; said: () => string[]; secs: () => number; finish: () => void; carryOn: () => void; /** The app has ended the turn by itself, so “carry on” means that this was wrong. */ guessed: () => boolean; /** The last question again, not what the examiner said only to hear more: `fill`. */ repeat: (fill?: Fill) => void; /** Why the learner has to tap, although the app listens to the words. */ unsure: () => string }
+export interface Hand { say: (...what: Said[]) => void; share: () => number; said: () => string[]; secs: () => number; /** The same without the silence that ended it: see spokeSecs. */ spoke: () => number; finish: () => void; carryOn: () => void; /** The app has ended the turn by itself, so “carry on” means that this was wrong. */ guessed: () => boolean; /** The last question again, not what the examiner said only to hear more: `fill`. */ repeat: (fill?: Fill) => void; /** Why the learner has to tap, although the app listens to the words. */ unsure: () => string }
 /** What came of the words of a turn. `go`: null when the part goes on as if nobody had listened. `doubt`: the learner may say that it was something else. */
 export interface Answered { heard: string; help?: 'distress' | 'threat'; why?: keyof typeof WHY_NOT; go: ((h: Hand) => void) | null; doubt?: boolean }
 
@@ -117,7 +117,7 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
       if (mine.signal.aborted || !take) { if (!mine.signal.aborted) { setProblem(CUT.hidden!); setStep('ready'); } return; }
       ways.setEar(null);
       const guessed = 'guessed' in r && (r as Turned).guessed() && !take.cut, unsaid = guessed && !(r as Turned).spoke();
-      if (take.secs > 0 && !unsaid) add({ who: 'you', secs: take.secs, take });
+      if (take.secs > 0 && !unsaid) add({ who: 'you', secs: take.secs, take, ...(guessed && { spoke: (r as Turned).length() }) });
       if (h && take.cut === 'mic') h.sleep(); // a call, for example, has taken the sound away. The next tap gets it back
       if (guessed) {
         const { ending: e, keep: k, lines: l } = latest.current;
@@ -195,8 +195,8 @@ export function Talk({ title, limit, player, sound, first, record, notes, point,
     stop.current?.abort(); onDone(all.current); }
   const hand: Hand = {
     say: (...what) => { const soon = alone.current && !!own; if (!soon) { ways.lapse(); hands?.wake(); } setRests(false); setShown(false); setDoubt(null); for (const { line, about } of what) add({ who: 'examiner', line, ...(about && { about }) }); setLines(what.map(w => w.line)); setStep('ready'); const play = () => { setSaying(false); void player.play(...what.map(w => w.line.id)); }; if (soon) { setSaying(true); ways.later(play, SPEAKS); } else play(); },
-    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), secs: () => answerSecs(all.current), finish, carryOn: () => void (ways.holds() ? notFinished() : start()), guessed: () => !!own && ways.can,
-    repeat: fill => { const last = lastAsked(all.current, fill), { lines } = latest.current; hand.say(...(last && !lines.includes(last) ? [last] : lines).map(line => ({ line }))); }, unsure: () => (!mind || !hands?.on ? '' : why.current ? WHY_NOT[why.current] : UNSURE),
+    share: () => 1 - tick() / limit, said: () => all.current.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), secs: () => answerSecs(all.current), spoke: () => spokeSecs(all.current), finish, carryOn: () => void (ways.holds() ? notFinished() : start()), guessed: () => !!own && ways.can,
+    repeat: fill => { const last = lastAsked(all.current, fill), { lines } = latest.current; hand.say(...[...(fill?.repeat ? [fill.repeat] : []), ...(last && !lines.includes(last) ? [last] : lines).filter(l => l.id !== fill?.repeat?.id)].map(line => ({ line }))); }, unsure: () => (!mind || !hands?.on ? '' : why.current ? WHY_NOT[why.current] : UNSURE),
   };
   const listening = saying || sound === 'loading' || sound === 'playing', opens = !!own && !rests && ((step === 'ready' && !listening && sound !== 'blocked') || step === 'opening'), hearing = !!own && step === 'speaking', waiting = hearing && isWaiting(ways.ear);
   // The microphone opens by itself, a moment after the examiner's last sound.

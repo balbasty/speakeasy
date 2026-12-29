@@ -137,5 +137,19 @@ export const hearing = (): Exam => withListening(general());
 /** The same with a reading too. */
 export const reader = (): Exam => withReading(hearing());
 export const writer = (): Exam => withWriting(reader());
+/** One with a card for the talk, and a discussion that goes on from it. */
+export const carded = (): Exam => ({
+  id: 'ielts-ukvi', name: 'Fake exam with a card', level: 'B2', source: 'https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 165 }, apart: [['self-1', 'card-1'], ['self-2', 'card-2'], ['self-3', 'self-4']],
+  greeting: [line('hello')], closing: [line('to-talk'), line('to-conversation'), line('bye')], short: times(3, i => line(`more-${i}`)),
+  fill: { again: [{ in: ['conversation'], line: line('fill-again') }], goOn: [{ in: ['conversation'], line: line('fill-go-on') }], sexual: line('fill-not-this'), insult: line('fill-kindly'), repeat: line('fill-repeat') },
+  mock: { minutes: 13, start: [], end: ['bye'], parts: [
+    { phase: 'personal', number: '1', minutes: 4.5, opening: ['hello'], short: 'Fake words about the questions.', next: [] },
+    { phase: 'talk', number: '2', name: 'Talk from a card', minutes: 4, opening: ['to-talk'], short: 'Fake words about the card.', next: [{ item: 'Fake talk check 1', go: 'practise/quiet', name: 'Fake exercise: talking' }] },
+    { phase: 'conversation', number: '3', name: 'Discussion', minutes: 4.5, opening: ['to-conversation'], short: 'Fake words about the discussion.', next: [] },
+  ] },
+  personal: { every: { first: ['self-1', 'self-2'], check: line('ask-document'), start: line('to-questions'), between: [line('next-1'), line('next-2')] }, opening: [line('ask-name'), line('ask-call')], subjects: 3, areas: times(5, i => ({ id: `self-${i}`, title: `Fake subject ${i}`, intro: line(`self-${i}-intro`), questions: times(4, j => ({ id: `self-${i}-${j}`, ask: line(`self-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) })), phrases: phrases('personal'), checklist: checklist('personal') },
+  talk: { prepare: 60, most: 120, notes: line('talk-notes'), begin: line('talk-begin'), longer: line('talk-longer'), stop: line('talk-stop'), thanks: line('talk-thanks'), phrases: phrases('talk'), checklist: checklist('talk'), topics: times(4, i => ({ id: `card-${i}`, title: `Fake card ${i}`, prompt: line(`card-${i}-prompt`), card: { describe: `Describe fake thing ${i}.`, points: times(3, j => `fake point ${i}.${j}`), explain: `and explain fake reason ${i}.` }, asks: times(2, j => line(`card-${i}-ask-${j}`)), model: model(`card ${i}`) })) },
+  conversation: { subjects: 1, neutral: line('no-opinion'), phrases: phrases('conversation'), checklist: checklist('conversation'), areas: times(4, i => ({ id: `discuss-${i}`, title: `Fake discussion ${i}`, after: `card-${i}`, questions: times(2, j => ({ id: `discuss-${i}-${j}`, title: `Fake theme ${i}.${j}`, intro: line(`discuss-${i}-${j}-intro`), ask: line(`discuss-${i}-${j}-ask`), followUps: times(2, k => line(`discuss-${i}-${j}-follow-${k}`)), model: model(`theme ${i}.${j}`) })) })) },
+});
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'ielts-ukvi': carded };

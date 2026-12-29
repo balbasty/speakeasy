@@ -151,6 +151,27 @@ Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`,
   "words": [100, 150], "checklist": ["I wrote about all three points.", …], "model": "…" }
 ```
 
+## The speaking of IELTS for UKVI
+
+`content/ielts-ukvi.json` has three parts, `personal`, `talk` and `conversation`. New texts are written in a copy of that file. Check it, before there are sounds, with
+
+```sh
+node scripts/try-speaking.ts <file.json>
+```
+
+`test/fixture/cards.ts` is a complete made-up example, and `scripts/check-cards.ts` has the rules. There are 12 subjects, 14 cards, and one discussion for each card. Ids are permanent, and those of subjects, cards, discussions and their questions are used nowhere else in any exam.
+
+- **Part 1**, `personal.areas`: `{ id, title, intro, questions: [{ id, ask, model }] }`, with exactly four questions, asked in this order. `intro` names the subject and ends with a full stop. An exam has three subjects; the first is one of `personal.every.first` (the week, or the home). `check` is said only in the full mock exam, `start` before the first subject, and `between` before the second and the third. A model answer has 25 to 55 words.
+- **Part 2**, `talk.topics`: `{ id, title, prompt, card: { describe, points, explain }, asks, model }`. The card stays on the screen. `describe` is one sentence that begins with “Describe”, and `prompt` says the same aloud. Three `points` of 2 to 12 words, with a small letter and no full stop, and one that begins with “and explain”. Two short questions follow. The model talk has 190 to 250 words, and its `notes` are what a learner could have written in the minute.
+  `longer` is said once after a talk of less than a minute, and `stop` in place of `thanks` when the two minutes are over.
+- **Part 3**, `conversation.areas`: `{ id, title, after, questions }`. `after` is the id of the card. The two questions are its themes: `{ id, title, intro, ask, followUps, model }`, each with two follow-ups and a model answer of 60 to 110 words (its `notes` may be empty). Each theme gets half of the time, and goes from concrete to general.
+- `short` holds what the examiner says after an answer of less than five seconds in parts 1 and 3, at most twice in a part and never twice in a row. `conversation.neutral` is said when the learner asks something back, which the app can only hear in the way that listens to the words. `fill.repeat` comes before a question that is asked again.
+- `apart` can also name two subjects of part 1.
+
+**The examiner cannot understand an answer.** So every question must fit after “yes”, “no”, “it depends” and “I don't know”. It goes on from the question, not from the answer: another group of people, the past, the future, a cause, the opposite opinion. It never praises and never says “you said”. The checks look for such words, but only a person can tell whether a question fits.
+
+No subject, card or question is one of IELTS's own, and no wording is copied from its cards, its sample answers or its criteria. The checklists are in our words.
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.

@@ -61,6 +61,8 @@ export class Ends {
 
   /** Whether the learner has said something in this recording. */
   get spoke(): boolean { return this.said >= 200; }
+  /** From the first to the last thing that the learner said, in seconds: a turn without the silence around it. */
+  get length(): number { return (this.latest - this.first + RUN * MS) / 1000; }
   /** The pause that would end the turn now, in ms. */
   get pause(): number {
     const p = this.kind === 'talk' ? PAUSE.talk : this.kind === 'topic' ? (this.latest - this.first >= TALKED ? PAUSE.topic : PAUSE.early) : this.said < SHORT ? PAUSE.begun : PAUSE.answer;

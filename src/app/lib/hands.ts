@@ -10,7 +10,7 @@ const ASKS = 2500;
 /** A microphone that is on for so long, in ms, without giving any sound, is not one. */
 const DEAD = 4000;
 
-export interface Turned extends Recording { /** The app has found the end by itself. */ guessed(): boolean; /** Whether there was a voice in it. */ spoke(): boolean }
+export interface Turned extends Recording { /** The app has found the end by itself. */ guessed(): boolean; /** Whether there was a voice in it. */ spoke(): boolean; /** How long the learner spoke, in seconds, without the silence before and after it. */ length(): number }
 /**
  * The microphone of one part, when the app finds the end of each turn. There is one sound context for the whole part: an iPhone starts one only
  * from a tap. The microphone itself is opened for each turn, and closed again before the examiner speaks.
@@ -64,6 +64,6 @@ export class Hands {
     const dead = setTimeout(() => { if (!heard && this.on) change('dead'); }, DEAD), { stop, done } = r;
     const end = () => { over = true; clearTimeout(dead); };
     void done.then(end);
-    return { stop, done, guessed: () => guessed, spoke: () => ends.spoke };
+    return { stop, done, guessed: () => guessed, spoke: () => ends.spoke, length: () => ends.length };
   }
 }

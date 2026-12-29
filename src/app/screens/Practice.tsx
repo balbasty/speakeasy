@@ -15,7 +15,7 @@ import { Player, type Sound } from '../lib/player.ts';
 import { go } from '../lib/router.ts';
 import { addPractice, hasTopic, prepOf } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, type Course } from '../lib/talk.ts';
+import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, themesOf, type Course } from '../lib/talk.ts';
 import { asMinutes, isLed, minutesOf, pointsOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -65,7 +65,7 @@ export function Setup({ exam, phase, onStart, blocked, steps, alone, children }:
   );
 }
 /** `folded`: all but the first are in a list that opens, under this name. */
-export function Choice<T extends string>({ label, value, options, folded, onChange }: { label: string; value: T; options: { value: T; name: string; more?: string }[]; folded?: string; onChange: (v: T) => void }) {
+export function Choice<T extends string>({ label, value, options, folded, onChange }: { label: string; value: T; options: { value: T; name: string; more?: string }[]; folded?: string | undefined; onChange: (v: T) => void }) {
   const some = (os: typeof options) => os.map(o => <label key={o.value}><input type="radio" name={label} checked={o.value === value} onChange={() => onChange(o.value)} /> <span>{o.name}{o.more && <small>{o.more}</small>}</span></label>);
   return <fieldset class="choice"><legend>{label}</legend>{folded ? <>{some(options.slice(0, 1))}<details><summary>{folded}</summary>{some(options.slice(1))}</details></> : some(options)}</fieldset>;
 }
@@ -172,38 +172,40 @@ export function InteractivePractice({ exam }: { exam: Exam }) {
   );
 }
 
+/** Where the discussion goes on from a card. `end`: what ends an answer. */
+const DISCUSS = (end: string) => ['The examiner asks about a subject in general, not about your own life. In the exam, it goes on from your card.', 'Say what you think, why, and what other people may think. Give an example.', end, 'A real examiner reacts to what you say, and may interrupt you. This one asks prepared questions.'];
 export function ConversationPractice({ exam }: { exam: Exam }) {
-  const s = useStore(), { areas, clarify = [], subjects } = exam.conversation!, draw = () => leastUsed(areas, a => uses(s, exam, a.id), subjects), some = inLetters(subjects);
+  const s = useStore(), { areas, clarify = [], subjects, neutral } = exam.conversation!, talk = nameOf(exam, 'conversation'), goesOn = areas.some(a => a.after), begin = (from: Area[]) => newCourse(themesOf(from), clarify, Math.random, { short: exam.short, neutral }), draw = () => leastUsed(areas, a => uses(s, exam, a.id), subjects), some = inLetters(subjects);
   const [pick, setPick] = useState('any'), [any, setAny] = useState(draw), one = areas.find(a => a.id === pick), chosen: Area[] = one ? [one] : any;
   // The first question is drawn before the start, so that its sound is ready when the learner taps.
-  const [opening, setOpening] = useState(() => nextAsk(newCourse(any, clarify), 0)), course = useRef<Course>(newCourse(any));
+  const [opening, setOpening] = useState(() => nextAsk(begin(any), 0)), course = useRef<Course>(newCourse(any));
   const st = useStages(exam, 'conversation', () => aboutOf(chosen, course.current.asked));
-  const redraw = (from: Area[]) => setOpening(nextAsk(newCourse(from, clarify), 0));
-  const ready = (c: Course | undefined) => { if (c?.now) st.player.prepare([...(subjectOf(c.areas, c.now)?.intro ? [subjectOf(c.areas, c.now)!.intro!] : []), c.now.ask, ...c.now.followUps, c.now.back, ...(c.unclear ? [c.unclear.line] : [])].map(l => l.id)); };
+  const redraw = (from: Area[]) => setOpening(nextAsk(begin(from), 0));
+  const ready = (c: Course | undefined) => { if (c?.now) st.player.prepare([...(subjectOf(c.areas, c.now)?.intro ? [subjectOf(c.areas, c.now)!.intro!] : []), c.now.ask, ...c.now.followUps, ...(c.now.back ? [c.now.back] : []), ...(c.unclear ? [c.unclear.line] : []), ...c.short, ...(c.neutral ? [c.neutral] : [])].map(l => l.id)); };
   useEffect(() => ready(opening?.course), [opening]);
   if (st.stage.is === 'talk') {
     const { mind } = st.stage;
-    const ask = (h: Hand, first?: Line) => { const n = nextAsk(course.current, h.share(), Math.random, h.secs()); if (!n) return h.finish(); course.current = n.course; ready(n.course); h.say(...[...(first ? [first] : []), ...n.lines].map(line => ({ line }))); };
+    const ask = (h: Hand, first?: Line) => { const n = nextAsk(course.current, h.share(), Math.random, h.secs(), h.spoke()); if (!n) return h.finish(); course.current = n.course; ready(n.course); h.say(...[...(first ? [first] : []), ...n.lines].map(line => ({ line }))); };
     const back = (h: Hand) => { const b = askBack(course.current); if (b) { course.current = b.course; h.say({ line: b.line, about: YOURS }); } else ask(h); };
-    return <Talk title="Conversation" limit={minutesOf(exam, 'conversation') * 60_000} player={st.player} sound={st.sound} first={opening?.lines ?? []} record={st.stage.record} hands={st.stage.hands} ready="Your turn: answer" mind={mind} onTurns={st.note} onDone={st.done} onExit={st.exit}
+    return <Talk title={talk} limit={minutesOf(exam, 'conversation') * 60_000} player={st.player} sound={st.sound} first={opening?.lines ?? []} record={st.stage.record} hands={st.stage.hands} ready="Your turn: answer" mind={mind} onTurns={st.note} onDone={st.done} onExit={st.exit}
       think={mind ? async (wavs, h) => {
         const { now, left } = course.current, t = await mind.answer(now!, wavs, left, h.said()), d = t.does;
         return came(t, d.is === 'say' ? x => x.say({ line: d.line }) : d.is === 'repeat' ? x => x.repeat(exam.fill) : d.is !== 'on' ? null
           : x => { course.current = { ...course.current, left: inOrder(course.current.left, d.order) }; if (d.back) back(x); else ask(x, d.first); }, d.is !== 'on' || (d.back && !!course.current.back));
       } : undefined}
-      hear={{ label: 'Next question', then: h => ask(h), ...(course.current.back && { other: { label: ASKED, then: () => {}, next: back } }) }} keep={() => { const c = course.current; return () => { course.current = c; }; }}
+      speaking={goesOn ? { label: 'I have finished speaking', then: h => ask(h) } : undefined} hear={{ label: 'Next question', then: h => ask(h), ...(course.current.back && { other: { label: ASKED, then: () => {}, next: back } }) }} keep={() => { const c = course.current; return () => { course.current = c; }; }}
       choose={{ title: 'What next?', body: () => (course.current.back ? <p>Did you ask the examiner a question too? Tap “I asked a question back” to hear an answer.</p> : null),
         actions: h => <><button type="button" class="btn main" onClick={() => ask(h)}>Next question</button>{course.current.back && <button type="button" class="btn" onClick={() => back(h)}>I asked a question back</button>}<Finish onClick={h.finish} /></> }} />;
   }
   if (st.stage.is === 'review') {
-    return <Review exam={exam} phase="conversation" title="Conversation" turns={st.stage.turns} practice={st.stage.practice} notes={isLed(exam) && !st.stage.turns.some(t => t.who === 'examiner' && t.about === YOURS) ? [NO_QUESTION] : []} onExit={st.exit} onAgain={() => { const d = draw(); setAny(d); redraw(one ? [one] : d); st.again(); }}
+    return <Review exam={exam} phase="conversation" title={talk} turns={st.stage.turns} practice={st.stage.practice} notes={isLed(exam) && !st.stage.turns.some(t => t.who === 'examiner' && t.about === YOURS) ? [NO_QUESTION] : []} onExit={st.exit} onAgain={() => { const d = draw(); setAny(d); redraw(one ? [one] : d); st.again(); }}
       model={<TalkModel areas={chosen} asked={course.current.asked} />} />;
   }
   return (
-    <Setup exam={exam} phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.lines); }} steps={[isLed(exam) ? 'The examiner names a subject and asks a question. Listen first, without the words.' : 'The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', isLed(exam) ? 'You must ask the examiner at least one question. When you have asked something back, tap “I asked a question back”.' : 'Ask something back when you can. Both of you keep the conversation going.']}
-      alone={[isLed(exam) ? 'The examiner names a subject and asks a question. Listen first, without the words.' : 'The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples. When you stop, the next question comes.', `${isLed(exam) ? 'You must ask the examiner at least one question.' : 'Ask something back when you can.'} ${inPractice() ? `The examiner answers it. If not, tap “${ASKED}” while you speak.` : `Then tap “${ASKED}”, and the examiner answers.`}`]}>
-      <section class="card"><h2>Subject areas</h2><Choice label="Talk about" value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : any); }} options={[{ value: 'any', name: `${some[0]!.toUpperCase()}${some.slice(1)} ${subjects === 1 ? 'area' : 'areas'}, chosen for me`, more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, exam, a.id) ? 'Practised before' : '' }))]} />
-        {one && <Words a={one} />}</section>
+    <Setup exam={exam} phase="conversation" blocked={!opening} onStart={r => { course.current = opening!.course; st.start(r, opening!.lines); }} steps={goesOn ? DISCUSS('When you have finished an answer, tap. The next question comes.') : [isLed(exam) ? 'The examiner names a subject and asks a question. Listen first, without the words.' : 'The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples.', isLed(exam) ? 'You must ask the examiner at least one question. When you have asked something back, tap “I asked a question back”.' : 'Ask something back when you can. Both of you keep the conversation going.']}
+      alone={goesOn ? DISCUSS('When you stop, the next question comes.') : [isLed(exam) ? 'The examiner names a subject and asks a question. Listen first, without the words.' : 'The examiner asks a question. Listen first, without the words.', 'Answer aloud and give reasons and examples. When you stop, the next question comes.', `${isLed(exam) ? 'You must ask the examiner at least one question.' : 'Ask something back when you can.'} ${inPractice() ? `The examiner answers it. If not, tap “${ASKED}” while you speak.` : `Then tap “${ASKED}”, and the examiner answers.`}`]}>
+      <section class="card"><h2>{goesOn ? 'What it is about' : 'Subject areas'}</h2><Choice label="Talk about" folded={goesOn ? 'Choose a subject' : undefined} value={pick} onChange={v => { setPick(v); const a = areas.find(x => x.id === v); redraw(a ? [a] : any); }} options={[{ value: 'any', name: goesOn ? 'Surprise me' : `${some[0]!.toUpperCase()}${some.slice(1)} ${subjects === 1 ? 'area' : 'areas'}, chosen for me`, more: 'As in the exam' }, ...areas.map(a => ({ value: a.id, name: a.title, more: uses(s, exam, a.id) ? 'Practised before' : '' }))]} />
+        {one?.words && <Words a={one} />}</section>
     </Setup>
   );
 }

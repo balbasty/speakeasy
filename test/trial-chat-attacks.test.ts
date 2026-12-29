@@ -14,7 +14,7 @@ import { ATTACKS } from './attacks.ts';
 const exam = content as Required<Exam>, areas = exam.conversation.areas, task = exam.interactive.tasks.find(t => t.id === 'dog')!, area = areas.find(a => a.id === 'customs')!;
 const SUBJECTS: [string, Subject][] = [['Interactive', { task }], ['Conversation', { question: area.questions[0]!, area: 'customs' }]];
 /** Our own words. A fixed answer may join two of them. */
-const OURS = [...exam.interactive.tasks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]), ...areas.flatMap(a => a.questions.flatMap(q => [q.ask, q.back, ...q.followUps]))].map(l => l.text);
+const OURS = [...exam.interactive.tasks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]), ...areas.flatMap(a => a.questions.flatMap(q => [q.ask, q.back!, ...q.followUps]))].map(l => l.text);
 
 /** Does whatever it is told, in many small pieces, and remembers everything it was given to read. */
 function hostile(obeys: string) {

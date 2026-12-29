@@ -107,7 +107,7 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
       turns.setEar(null);
       if (h?.asks && h.on) { h.on = false; setProblem(ASKS); }
       if (!take) return;
-      const guessed = 'guessed' in r && (r as Turned).guessed(), turn = take.secs > 0 && !(guessed && !(r as Turned).spoke()) ? { who: 'you' as const, secs: take.secs, take } : null, { cut } = take;
+      const guessed = 'guessed' in r && (r as Turned).guessed(), turn = take.secs > 0 && !(guessed && !(r as Turned).spoke()) ? { who: 'you' as const, secs: take.secs, take, ...(guessed && { spoke: (r as Turned).length() }) } : null, { cut } = take;
       if (ending.current) return act(m => end(m, now(), turn));
       if (cut === 'hidden' || cut === 'mic') act(m => stop(m, cut, now()));
       if (take.silent && !cut && !guessed) setProblem(SILENT);
@@ -145,9 +145,9 @@ export function useExam(exam: Exam, player: Player, onPart: (m: Mock, at: number
     if (turns.holds() && stepNow() !== 'choose') turns.lapseIn();
     if (cue && !(d.is === 'say' && d.more) && (d.is !== 'on' || (d.back && course.back)) && stepNow() === 'examiner') { doubt.current = was; setDoubts(true); }
   }
-  /** In a conversation the next question needs no tap. */
-  const goesOnAlone = (m: Mock) => (listens() && m.step === 'choose' && partOf(m)?.phase === 'conversation' ? answer(m, back.current ? 'back' : 'next', now(), chance) : m);
-  function finish() { if (recording.current) recording.current.stop(); else if (!live.current) act(m => (m.step === 'speaking' ? spoken(m, aloud(m, now()), now(), chance) : m)); }
+  /** In a conversation the next question needs no tap, unless the learner may have asked something and has to say so. */
+  const goesOnAlone = (m: Mock) => ((listens() || m.plan.neutral) && m.step === 'choose' && partOf(m)?.phase === 'conversation' ? answer(m, back.current ? 'back' : 'next', now(), chance) : m);
+  function finish() { if (recording.current) recording.current.stop(); else if (!live.current) act(m => (m.step === 'speaking' ? goesOnAlone(spoken(m, aloud(m, now()), now(), chance)) : m)); }
   const hands = mic && !!own.current?.on;
   return {
     mock, mic, recorded, problem, meter, line, start: () => start(), finish,

@@ -2,6 +2,7 @@ import { heardLinesOf, helpOf, linesOf, type Exam, type ExamId, type Line } from
 import { hereOf, inMinutes } from '../src/app/lib/phases.ts';
 import { talkOf } from '../src/app/lib/script.ts';
 import { RULES } from './check-exam.ts';
+import { checkCards } from './check-cards.ts';
 import { checkHeard } from './check-heard.ts';
 import { checkReading } from './check-reading.ts';
 import { checkWriting } from './check-writing.ts';
@@ -10,7 +11,7 @@ import { checkPaper } from './check-paper.ts';
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
 interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; followUps?: number; paper?: true; scripted?: Scripted }
 /** For the parts that follow a script. `subjects` and `questions` of the personal part; `plays` of each kind. Lengths of the longer texts are in words. */
-interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] }; aloud?: { passages: number; text: [number, number]; answer: [number, number] } } // `duo`: with a partner. `heard` is then the partner's talk
+interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; discussions?: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] }; aloud?: { passages: number; text: [number, number]; answer: [number, number] } } // `duo`: with a partner. `heard` is then the partner's talk
 export const PLANS: Record<ExamId, Plan> = {
   //                                                                            longest sentence: examiner, model answer
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
@@ -18,10 +19,14 @@ export const PLANS: Record<ExamId, Plan> = {
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
   'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 420, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
   'languagecert-general': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [35, 65], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 0, texts: 0, topics: 16, heard: [0, 0], reply: [20, 50], talk: [190, 245], lines: 300, aloud: { passages: 12, text: [90, 110], answer: [30, 60] } } },
+  'ielts-ukvi': { ideas: 0, interruptions: 0, tasks: 0, questions: 2, say: 28, answer: 30, model: [25, 55], scripted: { subjects: 12, questions: 4, plays: 0, tasks: 0, texts: 0, topics: 14, heard: [0, 0], reply: [0, 0], talk: [190, 250], lines: 250, discussions: 14 } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
 const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?|earn\w*)\b/i;
+
+/** A discussion about society may name these. It is still not about the learner's own life. */
+const PUBLIC = /\b(governments?|salar\w*|wages?|rent|afford|earn\w*|hospitals?|doctors?|police)\b/gi;
 
 /** What the examiner says, and the partner. A recording with marked answers has rules of its own: see check-heard.ts. */
 const spokenLines = (exam: Exam): Line[] => { const own = new Set(heardLinesOf(exam).map(l => l.id)); return linesOf(exam).filter(l => !own.has(l.id)); };
@@ -58,7 +63,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   // Amounts
   if (topic) { amount('topic.ideas', topic.ideas.length, plan.ideas); amount('topic.interruptions', topic.interruptions.length, plan.interruptions); amount('topic.model.notes', topic.model.notes.length, 2, 8); }
   amount('interactive.tasks', tasks.length, plan.tasks);
-  for (const [name, part] of Object.entries({ topic, conversation, interactive: exam.interactive, ...(plan.paper ? { report: exam.report } : {}) })) if (part) { amount(`${name}.phrases`, part.phrases.length, name === 'report' ? 5 : 12, 14); amount(`${name}.checklist`, part.checklist.length, name === 'report' ? 5 : 8, 8); }
+  for (const [name, part] of Object.entries({ topic, ...(!plan.scripted && { conversation }), interactive: exam.interactive, ...(plan.paper ? { report: exam.report } : {}) })) if (part) { amount(`${name}.phrases`, part.phrases.length, name === 'report' ? 5 : 12, 14); amount(`${name}.checklist`, part.checklist.length, name === 'report' ? 5 : 8, 8); }
 
   // The parts
   if (topic) short('topic.model', topic.model.text.replaceAll('\n\n', ' '), plan.answer);
@@ -72,9 +77,9 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
     });
   }
   const used = new Set(tasks.flatMap(t => t.functions));
-  for (const a of conversation?.areas ?? []) {
+  for (const a of plan.scripted ? [] : conversation?.areas ?? []) {
     amount(a.id, a.questions.length, plan.questions);
-    const here = new Set(a.questions.flatMap(q => q.functions));
+    const here = new Set(a.questions.flatMap(q => q.functions ?? []));
     for (const f of here) used.add(f);
     // Without an interactive part, the two subjects of the conversation must need all of the grade.
     if (!tasks.length) for (const f of functions) if (!here.has(f)) bad(a.id, `no question needs the function “${f}”`);
@@ -82,7 +87,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
       if (!q.id.startsWith(`${a.id}-`)) bad(q.id, `belongs to ${a.id}, but its id does not say so`);
       if (!/^(?:Tell|Describe)\b|\?$/.test(q.ask.text)) bad(q.ask.id, 'is not a question');
       amount(`${q.id} follow-ups`, q.followUps.length, plan.followUps ?? 2); for (const f of q.followUps) asks(f.id, f.text);
-      if (/\?$/.test(q.back.text) && exam.id === 'gese-5') bad(q.back.id, 'answers with a question');
+      if (q.back && /\?$/.test(q.back.text) && exam.id === 'gese-5') bad(q.back.id, 'answers with a question');
       amount(`${q.id} model, in words`, count(q.model.text), ...plan.model); amount(`${q.id} notes`, q.model.notes.length, 2, 4); short(`${q.id} model`, q.model.text, plan.answer);
     }
   }
@@ -95,11 +100,12 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const walk = (x: unknown, p: string) => { if (typeof x === 'string') { if (/[’‘“”]/.test(x)) bad(p, 'has curly quotes'); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); };
   walk({ ...exam, mock: null }, ''); // the names in the mock exam are the app's own
 
-  if (known || hereOf(exam)) for (const l of lines) if (PRIVATE.test(l.text)) bad(l.id, `is too personal: “${PRIVATE.exec(l.text)![0]}”`);
+  const society = new Set(exam.talk?.topics.some(t => t.card) ? conversation?.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps])).map(l => l.id) : []);
+  if (known || hereOf(exam)) for (const l of lines) { const found = PRIVATE.exec(society.has(l.id) ? l.text.replace(PUBLIC, '') : l.text); if (found) bad(l.id, `is too personal: “${found[0]}”`); }
   if (known) {
     const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ...(topic ? [['topic.model', topic.model.text, new Set<string>()] as [string, string, ReadonlySet<string>]] : [])];
     // A subject explains some harder words itself. Its own answers may use them.
-    for (const a of conversation?.areas ?? []) { const taught = new Set(a.words.flatMap(w => wordsOf(w.word))); for (const q of a.questions) texts.push([`${q.id} model`, q.model.text, taught]); }
+    for (const a of conversation?.areas ?? []) { const taught = new Set((a.words ?? []).flatMap(w => wordsOf(w.word))); for (const q of a.questions) texts.push([`${q.id} model`, q.model.text, taught]); }
     for (const [p, text, taught] of texts) for (const w of new Set(wordsOf(text))) if (!known.has(w) && !taught.has(w)) bad(p, `“${w}” is not in the list of words for this level`);
   }
   return errors;
@@ -147,6 +153,7 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
     if (p.phase === 'talk' && !said.includes(inMinutes(talkOf(exam)))) bad(opening, `does not say how long the talk is: ${inMinutes(talkOf(exam))}`);
   }
   if (hereOf(exam)) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
+  amount('discussions', s.discussions === undefined ? 0 : exam.conversation?.areas.length ?? 0, s.discussions ?? 0); checkCards(exam, bad, amount, short, plan.answer);
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 
