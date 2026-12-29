@@ -1,4 +1,5 @@
 /** The content format, as agreed in docs/PLAN.md. */
+import type { Skill } from '../../config.ts';
 import { fillLines } from './fill.ts';
 /** An exam's id, such as “gese-7”. The exams that the app offers are listed in exams.ts, and nowhere else. */
 export type ExamId = string;
@@ -197,6 +198,9 @@ export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
 export const bySkill = (e: Exam): boolean => !!e.heard || !!e.paper?.each;
 /** The sittings with reading and writing. `minutes`: the clock of each. */
 export interface Sitting { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPlan['parts'] }
+/** Which skills a sitting holds, and the meeting with an examiner. */
+export const withExaminer = (e: Exam): readonly Skill[] => (bySkill(e) ? ['speaking'] : ['speaking', 'listening']);
+export const inSitting = ({ skill }: Sitting): readonly Skill[] => (skill === 'both' ? ['reading', 'writing'] : [skill]);
 export const sittingsOf = (e: Exam): Sitting[] => {
   if (!e.paper) return []; if (!e.paper.each) return [{ skill: 'both', minutes: e.paper.minutes, parts: e.paper.parts }];
   return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts }] : []; });

@@ -14,12 +14,12 @@ const Lengths = ({ exam, parts }: { exam: Exam; parts: readonly { phase: Phase; 
 export function ExamPage({ exam }: { exam: Exam | null }) {
   const about = exam && ABOUT[exam.id], brief = exam && BRIEF[exam.id];
   if (!exam || !about || !brief) return <><Title>About the exam</Title><NoExam /></>;
-  const of = offered(exam.id), { provider, name } = of, { parts } = exam.mock, areas = exam.conversation?.areas.some(a => a.after) ? [] : exam.conversation?.areas ?? []; // the subjects of a discussion are ours, and no list of the exam
+  const of = offered(exam.id), { provider } = of, { parts } = exam.mock, areas = exam.conversation?.areas.some(a => a.after) ? [] : exam.conversation?.areas ?? []; // the subjects of a discussion are ours, and no list of the exam
   const apart = bySkill(exam), asked = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).filter(s => s.skill === 'reading').map(s => `the ${s.skill}`)]; // `asked`: the skills with questions, which the app can mark
   const Part = ({ number, phase }: { number: string; phase: Phase }) => { const own = about.parts[phase], H = exam.paper || exam.heard ? 'h4' : 'h3'; return <><H>{number}. {nameAnd(exam, phase, ',')} {timeOf(exam, phase)} minutes</H><p>{own?.text}</p><List of={own?.points ?? []} /></>; };
   return (
     <>
-      <Title sub={<>{provider} {name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
+      <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
       <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} The ${hereOf(exam)} has ${count(parts.length)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
@@ -38,7 +38,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
         <p>{asked.length ? `This app counts your right answers in ${inList(asked)}. ${writes(exam) ? 'It cannot understand what you say or write, so it does not mark the speaking or the writing.' : 'It cannot understand what you say, so it does not mark the speaking.'}` : apart ? 'This app does not mark you. It cannot understand what you say or write.' : exam.paper ? 'This app marks only the reading questions. It cannot understand what you say or write, so it does not mark that.' : 'This app does not mark you. It cannot understand your answers.'}</p></section>
       {about.not && <section class="card"><h2>What this app does not do</h2><List of={about.not} /></section>}
       <section class="card"><h2>Source</h2><p>This page is our own short summary. The full rules are in {provider}’s guide{about.pages && `, pages ${about.pages}`}. If something differs, the guide is right.</p><p><Out href={exam.source}>{provider}’s exam guide</Out></p>{about.guide && <p><Out href={about.guide.url}>{about.guide.name}</Out></p>}{about.pen?.guide && <p><Out href={about.pen.guide.url}>{about.pen.guide.name}</Out></p>}</section>
-      <Settlement of={exam.id} warned={!!brief.first} />
+      <Settlement of={exam.id} />
     </>
   );
 }
