@@ -24,7 +24,7 @@ npm run dev        # work on the app. The experimental pages are at /trial-exami
 npm run validate   # checks the content and its sound files
 npm run typecheck
 npm test
-npm run build      # validates, gets the model files it can, then makes dist/
+npm run build      # validates, gets the model files and the other voices that it can, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
@@ -44,6 +44,7 @@ npm run test:sounds -- --dist dist   # “Check my sounds” and “Check it” 
 - `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
 - `content/<exam>.json` is the content of an exam, such as `gese-7` or `ise-2`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
 - `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
+- `scripts/people/<exam>-<person>.json` says what the sounds of another examiner must be. They are not in Git: the workflow **Make voice files** makes them and puts them in a release, and `npm run people` gets them. See “Other people as the examiner” in docs/CONTENT.md.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 
@@ -60,9 +61,11 @@ After a release, the next opening still shows the stored version at once and fet
 
 The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (The listening examiner, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
 
+Then it gets the sounds of other people as the examiner, about 330 MB: from the release that `scripts/people/` names, and what that does not give from the live site, line by line. This step ends after 3 minutes. If somebody's sounds cannot be had, the site is published without that voice, and whoever has it stored keeps it for the next time.
+
 If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.
 
-GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
+GitHub only runs the checks (`.github/workflows/check.yml`), and by hand the two workflows that make a release with files for the build. It does not publish the site.
 
 ## Credits
 

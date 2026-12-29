@@ -321,11 +321,13 @@ choose it, on each device. `EXAMINER_ANSWERS=off npm run build` makes a build wi
 ## The examiner's voice
 
 The examiner of an exam can have the voice of somebody else: the learner chooses a person in Settings, or on the page before a part or a mock exam. "Surprise me" brings
-somebody new each time. All of them are computer voices. `src/people.json` holds them, and the first one is the usual voice. docs/CONTENT.md says how their sounds are made.
+somebody new each time. All of them are computer voices. `src/people.json` holds them. docs/CONTENT.md says how their sounds are made.
 
-- **The data decide where there is a choice.** The build looks for `public/audio/people/<person>/<exam>/`. An exam without such a folder offers nothing. For now only Grade 5
-  has them, as a trial: with all exams, six people would add several hundred MB to the repository, so the owner decides first where they are kept.
-  IELTS for UKVI has a usual voice of its own (`bm_george`, not Emma), so it can have other people only after the app knows a usual person for each exam. Until then `make-audio.mjs` and `npm run validate` refuse them.
+- **The data decide where there is a choice.** An exam offers those people whose sounds the build has. With all exams they are more than 300 MB, so they are not in Git: a workflow makes them and puts them in a release,
+  and `scripts/people/` says what each file must be. Without them the site is whole, only with fewer voices.
+- **Each exam has a usual person**, whose voice its own sounds have: George for IELTS for UKVI, and Emma for the others (`usualFor` in `src/people.json`). Who has chosen nothing hears the usual person of each exam. Another choice holds in every exam that offers
+  this person. Choosing the usual person of the exam in use takes the choice away again.
+- **Nobody loses what is stored.** If a build cannot get somebody's sounds, the service worker still knows them (`away`): they stay on the device, and so does the choice, until the next build has them again.
 - **The chosen person is the examiner, and nobody else.** The partner and the speakers of recordings with a name keep their voices. If one of them sounded like the chosen
   person, `instead` in `src/people.json` gives that one another voice, and `npm run validate` and the tests check it for every exam. In ISE II the chosen person also reads the long recordings.
   The listening with marked answers has a narrator and no examiner, and stays as it is.
