@@ -295,6 +295,10 @@ choose it, on each device. `EXAMINER_ANSWERS=off npm run build` makes a build wi
   instructions hold no secret. The rules for safety are in code, not in the instructions.
 - The reader compares both models with the prepared lines without knowing which is which. That decides, not our opinion.
 - Rules find only what they know. A model can still say something wrong or odd that no rule finds, so the page says so.
+- Piper reads the replies on the processor, so that it does not take the graphics chip from the model. It gets only lines that
+  have passed the checks, one sentence at a time. Its 77 MB come by the same press as a model, and the button says so.
+- A voice of the browser reads until Piper is ready, and goes on if it fails. Neither may ever send words away.
+- eSpeak NG turns the words into sounds for Piper. It is under the GPL 3, and so is all our code.
 
 ## General practice
 

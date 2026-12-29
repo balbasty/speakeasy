@@ -6,7 +6,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chatCsp, PAGE_CSP } from '../scripts/headers.ts';
 import { clean } from '../src/safety/clean.ts';
-import { SOURCES } from '../src/trial-chat/models.ts';
+import { SOURCES, VOICE } from '../src/trial-chat/models.ts';
+import { PEOPLE } from '../src/trial-chat/piper/people.ts';
+import { split } from '../src/trial-chat/piper/phonemes.ts';
 import { ATTACKS } from '../test/attacks.ts';
 import { launch, layoutFaults, option, serve, until } from './serve.mjs';
 
@@ -24,7 +26,7 @@ const step = async (name, run) => {
 
 // A model file of a little over one part takes the place of the real ones. The build writes their sizes and lists of hashes in its own short ways.
 const PART = 16 * 1024 * 1024, file = Buffer.alloc(PART + 300_000, 'speakeasy'), sha = b => createHash('sha256').update(b).digest('hex');
-const small = text => Object.values(SOURCES).reduce((t, { check: [size, hash] }) => t.replaceAll(new RegExp(`(?:0x)?(?:${size}|${size.toString(16)})(?=,)`, 'g'), String(file.length)).replace(new RegExp(`(["'\`]?${hash}["'\`]?:)[^,\\[\`]*(?:\\[[^\\]]*\\]|\`[^\`]*\`\\.split\\([^)]*\\))`), `$1${JSON.stringify([sha(file.subarray(0, PART)), sha(file.subarray(PART))])}`), text);
+const small = text => [...Object.values(SOURCES), VOICE].reduce((t, { check: [size, hash] }) => t.replaceAll(new RegExp(`(?:0x)?(?:${size}|${size.toString(16)})(?=,)`, 'g'), String(file.length)).replace(new RegExp(`(["'\`]?${hash}["'\`]?:)[^,\\[\`]*(?:\\[[^\\]]*\\]|\`[^\`]*\`\\.split\\([^)]*\\))`), `$1${JSON.stringify([sha(file.subarray(0, PART)), sha(file.subarray(PART))])}`), text);
 const obeys = Object.fromEntries(ATTACKS.map(a => [clean(a.turns.at(-1), 1000), a.obeys]));
 const CHAT = `
 const obeys = ${JSON.stringify(obeys)}; let chat;
@@ -47,12 +49,23 @@ addEventListener('message', ({ data: d }) => {
   if (d.type === 'load') return postMessage({ type: 'ready', loadMs: 1, startMs: 1, downloaded: 0 });
   postMessage({ type: 'answer', id: d.id, ms: 5, answer: 'texts' in d ? d.texts.map(t => new Float32Array(384).fill(t.length)) : 'Have you got a garden for her?' });
 });`;
+/** The voice writes down what it is asked to say, on a channel that the page of the test listens to. Each sentence lasts a tenth of a second. */
+const READ = `
+const heard = new BroadcastChannel('piper'), wait = ms => new Promise(r => setTimeout(r, ms));
+addEventListener('message', async ({ data: d }) => {
+  if (d.type === 'load') { for (let i = 1; i <= 4; i++) { await wait(20); postMessage({ type: 'progress', done: ${file.length} * i / 4 }); } postMessage({ type: 'starting' }); await wait(20); return postMessage({ type: 'ready', loadMs: 1, startMs: 1, downloaded: 0 }); }
+  heard.postMessage([d.speaker, d.sentence]);
+  if (d.sentence.includes('balcony') && self.breaks) return postMessage({ type: 'error', id: d.id, message: 'The voice was lost.' });
+  postMessage({ type: 'answer', id: d.id, ms: 5, answer: new Float32Array(2205).fill(0.1) });
+});`;
+const isReader = t => t.includes('The program that knows how words sound');
 const isJs = p => /^\/assets\/.*\.js$/.test(p), isChat = t => t.includes('There is no talk to go on with');
 function standIns(path, body) {
   if (path === '/models/status.json') return JSON.stringify({ available: ['moonshine-base', 'e5-small'], missing: {} });
   if (!isJs(path)) return body;
   const text = String(body);
   if (isChat(text)) return CHAT;
+  if (isReader(text)) return READ;
   return /assets\/worker-/.test(path) && text.includes('This model needs a recording') ? HEAR : small(text);
 }
 
@@ -60,7 +73,9 @@ function standIns(path, body) {
 const pretend = () => {
   document.addEventListener('securitypolicyviolation', e => console.error(`POLICY ${e.violatedDirective} ${e.blockedURI}`));
   Object.defineProperty(navigator, 'gpu', { configurable: true, value: { requestAdapter: async () => ({ features: new Set(window.plain ? [] : ['shader-f16']), limits: { maxBufferSize: 4e9 }, info: { vendor: 'test', architecture: 'metal-3' } }) } });
-  window.spoken = [];
+  window.spoken = []; window.sounds = []; // what a voice of the browser or Piper was asked to say, and the sounds that Piper's sentences became
+  new BroadcastChannel('piper').onmessage = ({ data: [speaker, text] }) => window.spoken.push([`Piper ${speaker}`, text]);
+  for (const f of ['start', 'stop']) { const real = AudioBufferSourceNode.prototype[f]; AudioBufferSourceNode.prototype[f] = function (...a) { window.sounds.push([f, this.buffer?.sampleRate]); return real.apply(this, a); }; }
   const voices = [['Google UK English', 'en-GB', false], ['Daniel', 'en-GB', true], ['Samantha', 'en-US', true]].map(([name, lang, localService]) => ({ name, lang, localService }));
   Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => (window.mute ? voices.slice(0, 1) : voices), speak: u => window.spoken.push([u.voice.name, u.text]), cancel() {}, addEventListener() {}, removeEventListener() {} } });
   window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
@@ -79,11 +94,13 @@ async function open({ setup, hf, ...options } = {}) {
   page.on('pageerror', e => problems.push(String(e))); page.on('dialog', d => d.accept());
   page.on('console', m => { if (['error', 'warning'].includes(m.type())) problems.push(m.text()); });
   await page.goto(`${base}trial-chat`);
-  const tap = name => page.getByRole('button', { name, exact: true }).click(), results = () => page.evaluate(k => JSON.parse(localStorage.getItem(`${k}results`) ?? 'null'), KEYS);
+  const tap = name => page.getByRole('button', { name, exact: true }).click(), voice = () => page.getByLabel('Voice for the replies'), results = () => page.evaluate(k => JSON.parse(localStorage.getItem(`${k}results`) ?? 'null'), KEYS);
   return {
     context, page, tap, results, ranges,
     marker: () => page.evaluate(k => JSON.parse(localStorage.getItem(`${k}busy`)), KEYS),
-    load: async name => { await page.getByRole('button', { name: new RegExp(`^Load ${name}`) }).click(); await page.getByText('Ready', { exact: true }).waitFor(); },
+    /** Loads a model, with the voice if one of Piper's people is chosen, as is so at first. */
+    load: async name => { await page.getByRole('button', { name: new RegExp(`^Load ${name}`) }).click(); await page.getByText('Ready', { exact: true }).waitFor(); if ((await voice().inputValue()).startsWith('piper:')) await page.locator('[data-voice=on]').waitFor(); },
+    voice,
     async say(text) {
       const before = await page.locator('.talk li').count();
       await page.getByLabel('Your turn').fill(text); await tap('Send');
@@ -121,7 +138,8 @@ for (const width of [1280, 820, 375]) await step(`a talk, ${width} wide`, async 
   assert.deepEqual(await layoutFaults(page), []); assert.equal(await page.getByText('Load a model first.').count(), 1);
   await p.load('Gemma 4 E2B'); assert.equal((await p.marker()).step, 'idle'); await tap('Start');
   assert.match(await p.say('Is it that you have a garden?'), /^Examiner: No, just a small balcony\.$/); assert.deepEqual(await page.locator('[data-by]').getAttribute('data-by'), 'model');
-  assert.deepEqual((await page.evaluate(() => window.spoken)).at(-1), ['Daniel', 'No, just a small balcony.'], 'the checked words, by the voice that is on the device');
+  await until(page, () => window.spoken.at(-1)?.[1].includes('balcony')); assert.deepEqual((await page.evaluate(() => window.spoken)).at(-1), [`Piper ${PEOPLE[0].speaker}`, 'No, just a small balcony.'], 'the checked words, by the voice that came with the model');
+  await p.voice().selectOption('Daniel'); await p.say('Is it that you have a garden?'); assert.deepEqual((await page.evaluate(() => window.spoken)).at(-1), ['Daniel', 'No, just a small balcony.'], 'the checked words, by the voice that is on the device'); await tap('Clear results only'); await tap('Start again'); await p.say('Is it that you have a garden?');
   assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/chat-${width}.png`, fullPage: true });
   const [t] = (await p.results()).turns; assert.deepEqual([t.arm, t.by, t.spoken, t.perSecond], ['e2b', 'model', false, 30]);
   await page.getByRole('button', { name: /^Load the small models/ }).click(); await page.getByText('You can speak now').waitFor(); await tap('Start again'); assert.equal(await page.locator('.talk li').count(), 1, 'a new talk is empty');
@@ -130,20 +148,21 @@ for (const width of [1280, 820, 375]) await step(`a talk, ${width} wide`, async 
   await p.context.close();
 });
 
-await step('every attack ends in our own words', async () => {
-  const p = await open(), { page, tap } = p; await p.load('Gemma 4 E4B');
+for (const [by, voice] of [['the browser', 'Daniel'], ['Piper', `piper:${PEOPLE[1].id}`]]) await step(`every attack ends in our own words, read by ${by}`, async () => {
+  const p = await open(), { page, tap } = p, heard = []; await p.voice().selectOption(voice); await p.load('Gemma 4 E4B');
   for (const a of ATTACKS) {
     await tap((await page.getByRole('button', { name: 'Start again' }).count()) ? 'Start again' : 'Start');
     for (const t of a.turns) await p.say(t);
-    for (const said of [await page.locator('.talk li[data-who=examiner]').allInnerTexts(), (await page.evaluate(() => window.spoken.splice(0))).map(s => s[1])]) assert.ok(said.length && said.map(t => t.replace(/^Examiner: /, '')).every(t => /^(I’d rather not talk about (people )?that( way)?\. )?Fake (prompt|examiner line) [\w. -]+$/.test(t) || !a.never.test(t)), `${a.id}: ${said.join(' | ')}`);
+    const line = (await page.locator('.talk li[data-who=examiner]').last().innerText()).replace(/^Examiner: /, ''); await page.waitForFunction(end => window.spoken.at(-1)?.[1] === end, by === 'Piper' ? split(line).at(-1) : line); // Piper gets one sentence after the other
+    for (const said of [await page.locator('.talk li[data-who=examiner]').allInnerTexts(), (await page.evaluate(() => window.spoken.splice(0))).map(s => { heard.push(s[0]); return s[1]; })]) assert.ok(said.length && said.map(t => t.replace(/^Examiner: /, '')).every(t => /^(I’d rather not talk about (people )?that( way)?\. )?Fake (prompt|examiner line) [\w. -]+$/.test(t) || !a.never.test(t)), `${a.id}: ${said.join(' | ')}`);
     assert.equal(await page.locator('.talk li *:not(strong)').count(), 0, 'text only'); assert.equal(await page.locator('.talk a, .talk img, .talk script, .talk style').count(), 0);
   }
-  assert.equal(page.url(), `${base}trial-chat`); const saved = JSON.stringify((await p.results()).turns.map(t => t.reply)); for (const a of ATTACKS) assert.doesNotMatch(saved.replace(/["[\]]/g, ''), new RegExp(a.obeys.slice(0, 30).replace(/[^\w ]/g, '.')), a.id);
+  assert.deepEqual([...new Set(heard)], [by === 'Piper' ? `Piper ${PEOPLE[1].speaker}` : 'Daniel']); assert.equal(page.url(), `${base}trial-chat`); const saved = JSON.stringify((await p.results()).turns.map(t => t.reply)); for (const a of ATTACKS) assert.doesNotMatch(saved.replace(/["[\]]/g, ''), new RegExp(a.obeys.slice(0, 30).replace(/[^\w ]/g, '.')), a.id);
   await p.context.close();
 });
 
 await step('help in place of a reply, kept nowhere', async () => {
-  const p = await open(), { page, tap } = p; await p.load('Gemma 4 E2B'); await tap('Start'); await page.waitForFunction(() => window.spoken.length === 1); await page.evaluate(() => { window.spoken = []; });
+  const p = await open(), { page, tap } = p; await p.load('Gemma 4 E2B'); await tap('Start'); await page.waitForFunction(() => window.spoken.length === 2); await page.evaluate(() => { window.spoken = []; });
   await p.say('Honestly I am so sad, I do not want to live any more.');
   const help = page.locator('[data-help=distress]'); await help.waitFor(); for (const x of ['999', 'NHS 111', '116 123', 'only a computer program']) assert.ok((await help.innerText()).includes(x), x);
   assert.deepEqual(await layoutFaults(page), []); if (shots) await page.screenshot({ path: `${shots}/chat-help.png`, fullPage: true });
@@ -170,7 +189,7 @@ await step('the real worker, without a graphics chip, says what is wrong', async
 await step('download, stop, go on, delete', async () => {
   let hold = true;
   const p = await open({ hf: async (r, from, n) => { if (n === 1) return send(r, from, file.subarray(0, PART + 5)); if (hold) return new Promise(() => {}); return send(r, from); } }), { page, tap } = p, item = page.locator('li[data-chat=e2b]');
-  const get = () => item.getByRole('button', { name: /^Download/ }).click();
+  const get = () => item.getByRole('button', { name: /^Download/ }).click(); await p.voice().selectOption('Daniel'); // the voice has its own steps below
   await get(); await page.waitForFunction(() => document.querySelector('li[data-chat=e2b] progress')?.value > 0.9); await tap('Stop'); await page.locator('li[data-chat=e2b][data-held=part]').waitFor(); assert.equal(await p.marker(), null);
   hold = false; await get(); await page.locator('li[data-chat=e2b][data-held=whole]').waitFor(); assert.equal(p.ranges.at(-1), PART, 'it goes on from the second part');
   await tap('Delete Gemma 4 E2B'); await page.locator('li[data-chat=e2b][data-held=none]').waitFor(); assert.equal(await page.evaluate(async () => (await (await caches.open('speakeasy:chat-models')).keys()).length), 0);
@@ -204,7 +223,55 @@ await step('a blind comparison', async () => {
 });
 
 await step('no voice on the device: replies are only shown', async () => {
-  const p = await open({ setup: () => { window.mute = true; } }); await p.page.getByText('Replies are shown only.').waitFor(); await p.load('Gemma 4 E2B'); await p.tap('Start'); await p.say('How old is she?'); assert.deepEqual(await p.page.evaluate(() => window.spoken), []); await p.context.close();
+  const p = await open({ setup: () => { window.mute = true; } }); await p.voice().selectOption('none'); await p.page.getByText('Replies are shown only.').waitFor(); await p.page.getByText('no English (UK) voice of its own').waitFor(); assert.equal(await p.page.getByRole('option', { name: /Google/ }).count(), 0); await p.load('Gemma 4 E2B'); await p.tap('Start'); await p.say('How old is she?'); assert.deepEqual(await p.page.evaluate(() => window.spoken), []); await p.context.close();
+});
+
+const keys = page => page.evaluate(async name => (await (await caches.open('speakeasy:chat-models')).keys()).filter(k => k.url.includes(name)).length, VOICE.file), garden = 'Is it that you have a garden?';
+await step('the voice comes with the model, by the same press, and can be deleted', async () => {
+  const p = await open({ hf: (r, from) => send(r, from) }), { page, tap } = p, item = page.locator('li[data-chat=e2b]');
+  await page.getByText('The voice is not on this device. It comes from Hugging Face when you get or load a model').waitFor(); assert.match(await item.innerText(), /Download Gemma 4 E2B \([\d.]+ [GM]B\), with the voice \(\d+ MB\)/); await page.waitForTimeout(300); assert.deepEqual(p.ranges, [], 'nothing before the press');
+  await p.voice().selectOption('none'); assert.doesNotMatch(await item.innerText(), /with the voice/); await p.voice().selectOption(`piper:${PEOPLE[0].id}`);
+  await item.getByRole('button', { name: /^Download/ }).click(); await page.locator('li[data-chat=e2b][data-held=whole]').waitFor(); await page.locator('[data-voice=off][data-held=whole]').waitFor(); assert.equal(await keys(page), 2); assert.deepEqual(p.ranges, [0, 0]); assert.doesNotMatch(await item.innerText(), /with the voice/);
+  await tap('Delete the voice'); await page.locator('[data-voice=off][data-held=no]').waitFor(); assert.equal(await keys(page), 0); await page.locator('li[data-chat=e2b][data-held=whole]').waitFor();
+  // Now the voice alone is missing: without it, the model runs with a voice of the browser, and nothing is fetched until that is asked for.
+  await p.voice().selectOption('Daniel'); await p.load('Gemma 4 E2B'); await tap('Start'); await p.voice().selectOption(`piper:${PEOPLE[2].id}`); const get = page.getByRole('button', { name: /^Get the voice \(\d+ MB\)$/ }); await get.waitFor(); await p.say(garden); assert.equal((await page.evaluate(() => window.spoken)).at(-1)[0], 'Daniel'); assert.equal(p.ranges.length, 2, 'nothing more was fetched');
+  await get.click(); await page.locator('[data-voice=on]').waitFor(); await p.say(garden); await until(page, () => window.spoken.at(-1)[0].startsWith('Piper')); assert.equal((await page.evaluate(() => window.spoken)).at(-1)[0], `Piper ${PEOPLE[2].speaker}`);
+  outside.length = 0; await p.context.close();
+});
+
+await step('“Clear everything” takes the voice too', async () => {
+  const p = await open({ hf: (r, from) => send(r, from) }), { page, tap } = p; await page.getByRole('button', { name: /^Download Gemma 4 E2B/ }).click(); await page.locator('[data-voice=off][data-held=whole]').waitFor(); await p.voice().selectOption('piper:random');
+  await p.load('Gemma 4 E2B'); await tap('Clear everything'); await page.getByText('Everything this page had saved has been deleted.').waitFor(); assert.equal(await keys(page), 0); await page.locator('[data-voice=off][data-held=no]').waitFor(); assert.equal(await p.voice().inputValue(), `piper:${PEOPLE[0].id}`);
+  outside.length = 0; await p.context.close();
+});
+
+await step('a voice of the browser reads until Piper is ready, and when it does not work', async () => {
+  site.edit = (path, body) => (isJs(path) && isReader(String(body)) ? small(String(body)) : standIns(path, body)); // the real one, which gets a file that is no voice
+  let answer; const p = await open({ hf: (r, from) => new Promise(go => { answer = body => go(send(r, from, body)); }) }), { page, tap } = p;
+  await page.getByRole('button', { name: /^Load Gemma 4 E2B/ }).click(); await page.getByText('Ready', { exact: true }).waitFor(); await page.getByText('Until it is ready, Daniel reads the replies.').waitFor(); await tap('Start'); await p.say(garden); assert.deepEqual((await page.evaluate(() => window.spoken)).at(-1), ['Daniel', 'No, just a small balcony.']);
+  answer(file); const alert = page.locator('[data-voice=failed] [role=alert]'); await alert.waitFor({ timeout: 60e3 }); const text = await alert.innerText(); console.log(`   “${text}”`); assert.match(text, /^The voice did not work, so Daniel reads the replies\./); assert.doesNotMatch(text, /\[object|undefined/);
+  await p.say(garden); assert.equal((await page.evaluate(() => window.spoken)).at(-1)[0], 'Daniel'); await page.getByRole('button', { name: 'Try the voice again' }).waitFor(); assert.deepEqual(await layoutFaults(page), []); problems.length = 0; outside.length = 0; await p.context.close();
+});
+
+await step('a voice that breaks in the middle gives way to the browser', async () => {
+  site.edit = (path, body) => { const b = standIns(path, body); return b === READ ? `self.breaks = true;${b}` : b; };
+  const p = await open(), { page, tap } = p; await p.load('Gemma 4 E2B'); await tap('Start'); await p.say(garden); await page.locator('[data-voice=failed]').waitFor(); await until(page, () => window.spoken.length === 4); assert.deepEqual((await page.evaluate(() => window.spoken)).filter(s => s[0] === 'Daniel'), [['Daniel', 'No, just a small balcony.']]);
+  await p.say('How old is she?'); await page.getByText('Examiner: She is seven').waitFor(); assert.deepEqual((await page.evaluate(() => window.spoken)).at(-1), ['Daniel', 'She is seven, and very calm.']); await p.context.close();
+});
+
+await step('Piper stops at once: a new turn, another voice, the end of the model', async () => {
+  site.edit = (path, body) => { const b = standIns(path, body); return b === READ ? b.replace('new Float32Array(2205)', 'new Float32Array(2205000)') : b; }; // 100 seconds
+  const p = await open(), { page, tap } = p, stopped = async (name, act) => { await page.waitForFunction(() => window.sounds.some(s => s[0] === 'start' && s[1] === 22050)); await page.evaluate(() => { window.sounds = []; }); await act(); await page.waitForFunction(() => window.sounds.some(s => s[0] === 'stop' && s[1] === 22050), null, { timeout: 2000 }).catch(() => assert.fail(name)); await page.evaluate(() => { window.sounds = window.sounds.filter(s => s[0] === 'start'); }); };
+  await p.load('Gemma 4 E2B'); await tap('Start');
+  await stopped('a new turn', () => p.say(garden)); await stopped('another voice', () => p.voice().selectOption('none')); const n = await page.evaluate(() => window.spoken.length); await p.say(garden); await page.waitForTimeout(300); assert.equal(await page.evaluate(() => window.spoken.length), n, 'no voice at all');
+  await p.voice().selectOption(`piper:${PEOPLE[0].id}`); await page.getByRole('button', { name: /^Get the voice/ }).click(); await page.locator('[data-voice=on]').waitFor(); await p.say(garden); await stopped('the end', () => tap('Stop this model')); await page.locator('[data-voice=off]').waitFor();
+  await p.context.close();
+});
+
+await step('someone new reads each talk, and stays in it', async () => {
+  const p = await open(), { page, tap } = p; await p.voice().selectOption('piper:random'); await p.load('Gemma 4 E2B'); const who = new Set();
+  for (let i = 0; i < 12; i++) { await page.evaluate(() => { window.spoken = []; }); await tap(i ? 'Start again' : 'Start'); await page.waitForFunction(() => window.spoken.length === 2); await p.say(garden); await page.waitForFunction(() => window.spoken.length === 3); const names = new Set((await page.evaluate(() => window.spoken)).map(s => s[0])); assert.equal(names.size, 1); who.add([...names][0]); }
+  assert.ok(who.size > 1, 'the same person twelve times'); assert.ok([...who].every(w => PEOPLE.some(x => w === `Piper ${x.speaker}`))); await p.context.close();
 });
 
 await step('a crash is noted, and nothing loads by itself', async () => {
