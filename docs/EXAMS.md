@@ -18,7 +18,7 @@ Until then they are marked "to check".
 ## Catalogue
 
 - One small list of exams, `src/app/lib/exams.ts`: id, provider, name, level, skills, minutes, whether it was on the GOV.UK list and on which date.
-- Choosing: levels at the top, exams by provider below. The app says what the list says, never what a person needs.
+- Choosing: exams by provider, the easiest first. A row is a name and tags: level, minutes of the whole exam, skills. Only what is unusual has a tag of its own: “Incomplete”, and not on the GOV.UK list. The app says what the list says, never what a person needs.
 - Exam ids are plain names (`gese-5`, `languagecert-b1`). A test with many levels has one id.
 - Each exam has its own content file and sound folder; only the chosen exam's sounds are fetched. At most 300 sound files for one spoken meeting, 400 if both also ask and a recording is heard (ISE II has 394), and 17,000 files in all (Cloudflare allows 20,000).
 - Not shared: examiner lines, tasks, checklists, mock exam. Shared: general practice and phrases, by level.

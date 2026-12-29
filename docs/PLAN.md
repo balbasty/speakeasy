@@ -161,7 +161,7 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own; there is none for all four in one go. A build with a part of the content says first what is missing (`partly` in the content, `notes` in `exams.ts`, `SKILLS` in `config.ts`).
+- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own; there is none for all four in one go. A build with a part of the content shows what is missing (`partly` in the content, `SKILLS` in `config.ts`).
 - **The listening:** four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
   `src/app/lib/listen.ts` holds the timeline as plain functions. In the mock exam the recording is the clock: no pause, no third time, and all parts stay open until the end. It starts only when every sound is there. One practice is saved for each part that was heard to its end, with numbers only, never what was chosen or typed.
   Which sets were begun is noted in `sessionStorage` until the tab is closed, so that a reload brings another set. There is no microphone in any of it.
@@ -184,7 +184,7 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
 Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking), its
 [scoring](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), its [tests for UK visas](https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration), and on GOV.UK.
 
-- One entry, `ielts-ukvi`, General Training first. Speaking and listening are the same in Academic, so there will be no second entry: its reading and writing come later as a choice inside this one. **The app has the speaking and the writing** (`partly`, and `notes` in `exams.ts`). The whole test takes about 2 hours 45.
+- One entry, `ielts-ukvi`, General Training first. Speaking and listening are the same in Academic, so there will be no second entry: its reading and writing come later as a choice inside this one. **The app has the speaking and the writing** (`partly`). The whole test takes about 2 hours 45.
 - **The speaking**, 11 to 14 minutes, with an examiner in the same room, recorded: 1 identity, then everyday subjects, 4 to 5 minutes; 2 a card, one minute for notes, up to two minutes to talk, perhaps one or two short questions, 3 to 4 minutes; 3 a discussion that goes on from the card, more general, 4 to 5 minutes. Four criteria count equally. The mock exam has 4½ + 4 + 4½ minutes.
 - **The writing**, 60 minutes on a computer, from [IELTS's page about it](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-writing): a letter that answers a situation, with three points, personal, semi-formal or formal, at least 150 words in about 20 minutes; and an essay about an opinion, an argument or a problem, at least 250 words in about 40 minutes. Both have to be done, and the essay counts twice as much. Four criteria count equally in each. Notes, lists and copied texts can lose points.
   There are two exercises, and a mock exam with one clock for both texts, in any order. At zero the work is handed in by itself. Longer texts are fine, so the counter has no most. The app says the style of a letter only afterwards. It gives no score. Whether the real screen counts words or checks spelling, and whether one can go back to the first text, was not found, and the pages say so.
@@ -471,7 +471,7 @@ task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
 **Several exams.** The list in `src/app/lib/exams.ts` says which exams the app offers: provider, name, level, skills, minutes, and whether GOV.UK's
-list of approved tests had it when somebody last looked (`LIST.checked`). The chooser is made from it, by level and then by provider. No other
+list of approved tests had it when somebody last looked (`LIST.checked`). The chooser is made from it, by provider and then by level. No other
 file may assume how many there are, who gives them, or which parts they have. A new exam needs:
 
 - its content, loaded as a file of its own when it is chosen, and stored with the app for offline use;
