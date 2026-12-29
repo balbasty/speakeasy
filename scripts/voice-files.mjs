@@ -34,6 +34,7 @@ if (what === 'get') {
 }
 
 if (what === 'jobs') {
+  console.log(`Asked for: ${args.release}, ${args.only || 'everybody'}`);
   const todo = chosen.filter((r) => !whole(r)), clash = todo.flatMap((r) => [...otherUsual(r.id, r.made), ...clashes(r.exam, r.made, r.person)].map((e) => `${r.name}: ${e}`));
   if (clash.length) stop(...clash);
   if (!todo.length) stop('Every sound of today is in a release already, so there is nothing to make');
