@@ -1,10 +1,10 @@
-import { Fragment, type ComponentChildren } from 'preact';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { inWords, minutes } from '../lib/clock.ts';
 import { offered, soundsOf } from '../lib/exams.ts';
 import { canCheck, check, counts, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isChecked, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing, type Thing } from '../lib/listen.ts';
 import { uses } from '../lib/next.ts';
-import { GAP_MAX, heardItems, heardScore, practiceHeard, typedAs, type Answers } from '../lib/paper.ts';
+import { GAP_MAX, gapsOf, heardScore, isBegun, practiceHeard, proofsOf, type Answers } from '../lib/paper.ts';
 import { MIX, nameOf, shortOf, takesOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
@@ -18,7 +18,7 @@ import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import type { Way } from './MockTalk.tsx';
 import { Choice } from './Practice.tsx';
-import { Choices, Chosen, Result } from './Sheets.tsx';
+import { Blocks, Choices, Chosen, Typed, onEnter } from './Sheets.tsx';
 
 /** The listening with marked answers: no examiner and no microphone. What the learner chooses and types stays in the memory of this page. Only how many answers were right is saved: see practiceHeard. */
 
@@ -32,7 +32,7 @@ export function useListener(exam: Exam): { player: Player; on: Ears; sound: Soun
   useEffect(() => () => { player.close(); ref.current = null; }, []);
   return { player, on, sound };
 }
-const FEW = 'One to three words.', NEXT = 'What comes next?', STRICT = 'We do not know if the real test accepts a small spelling mistake. So we count it as wrong.';
+const FEW = 'One to three words.', NEXT = 'What comes next?';
 /** What one recording is called on the page. */
 export const THING: Record<HeardPhase, string> = { finish: 'Conversation', dialogues: 'Conversation', notes: 'Talk', debate: 'Discussion', enquiry: 'Recording', briefing: 'Recording', tutorial: 'Recording', lecture: 'Recording' };
 export const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that comes next.', dialogues: 'Choose the best answer for each question.', notes: `Write what you hear. ${FEW}`, debate: 'Choose the best answer for each question.', enquiry: '', briefing: '', tutorial: '', lecture: '' };
@@ -40,16 +40,17 @@ export const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that 
 /* ---------- The questions ---------- */
 /** A notepad with gaps. Enter goes to the next one. */
 function Notes({ of, answers, onAnswer }: { of: Extract<Block, { type: 'gaps' }>; answers: Answers; onAnswer: (id: string, value: string) => void }) {
-  const box = useRef<HTMLDivElement>(null), next = (e: KeyboardEvent) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const all = [...box.current!.querySelectorAll('input')], to = all[all.indexOf(e.currentTarget as HTMLInputElement) + 1]; if (to) to.focus(); else (e.currentTarget as HTMLInputElement).blur(); };
+  const box = useRef<HTMLDivElement>(null), next = onEnter(box);
   return <div class="card notepad" ref={box}>{of.groups.map((g, k) => <div key={k}><h2>{g.heading}</h2><p id="few" class="soft">{FEW}</p>{g.items.map(i => { const [before = '', after = ''] = i.sentence.split('___'); return <p key={i.id}><span aria-hidden="true">{i.n}. {before}</span>
     <input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before.replace(/:\s*$/, '')}, gap${after.trim() && ` ${after}`}`} aria-describedby="few" autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={plain} onKeyDown={next} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after && <span aria-hidden="true">{after}</span>}</p>; })}</div>)}</div>;
 }
-export const Questions = ({ of, ...rest }: { of: ToHear; answers: Answers; onAnswer: (id: string, value: string) => void }) => <>{blocksOf(of).map((q, k) => (q.type === 'gaps' ? <Notes key={k} of={q} {...rest} /> : <Fragment key={k}>{q.items.map(i => <section key={i.id} class="card"><Choices of={i} ask={NEXT} now={rest.answers[i.id] ?? ''} onAnswer={rest.onAnswer} /></section>)}</Fragment>))}</>;
+export const Questions = ({ of: { questions: q }, ...rest }: { of: ToHear; answers: Answers; onAnswer: (id: string, value: string) => void }) => (Array.isArray(q) ? <Blocks of={q} {...rest} /> : q.type === 'gaps' ? <Notes of={q} {...rest} />
+  : <>{q.items.map(i => <section key={i.id} class="card"><Choices of={i} ask={NEXT} now={rest.answers[i.id] ?? ''} onAnswer={rest.onAnswer} /></section>)}</>);
 
 /* ---------- Afterwards ---------- */
 const nameFor = (s: Speaker) => (s.as ? upper(s.as) : s.sex === 'f' ? 'Woman' : 'Man');
 /** What was said, with the words that show the answers. They are bold and coloured, and the number of the question stands beside them. */
-function Transcript({ of: { speakers, turns }, proofs }: { of: Recording; proofs: { n: number; proof: string }[] }) {
+function Transcript({ of: { speakers, turns }, proofs }: { of: Recording; proofs: ReturnType<typeof proofsOf> }) {
   const marked = (text: string): ComponentChildren => {
     const at = proofs.flatMap(p => { const from = text.indexOf(p.proof); return from < 0 ? [] : [{ from, to: from + p.proof.length, n: [p.n] }]; }).sort((a, b) => a.from - b.from), parts: typeof at = [];
     for (const x of at) { const was = parts.at(-1); if (was && x.from < was.to) { was.to = Math.max(was.to, x.to); was.n.push(...x.n); } else parts.push(x); }
@@ -59,18 +60,15 @@ function Transcript({ of: { speakers, turns }, proofs }: { of: Recording; proofs
 }
 /** One recording, marked: each question, what was said, and the sound as often as somebody likes. `replay`: what the player does with it. */
 export function Marked({ of: x, answers, replay, onReplay }: { of: ToHear; answers: Answers; replay: Sound; onReplay: () => void }) {
-  const [q] = blocksOf(x) as [Block], { recording } = x, playing = replay === 'playing' || replay === 'loading';
-  const typed = q.type === 'gaps' ? q.groups.flatMap(g => g.items).map(i => ({ i, mine: (answers[i.id] ?? '').trim(), is: typedAs(answers[i.id] ?? '', i.accept) })) : [];
+  const { questions: q, recording } = x, playing = replay === 'playing' || replay === 'loading';
   return <>
-    <section class="card"><h2>{q.type === 'gaps' ? 'Your notes' : 'Your answers'}</h2><ol class="results">{q.type === 'choose' ? q.items.map(i => <Chosen key={i.id} of={i} ask={i.ask ?? NEXT} now={answers[i.id] ?? ''} />)
-      : typed.map(({ i, mine, is }) => <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace(/___\.?/, '…')} mine={mine && `“${mine}”`} right={is === 'right'} verdict={is === 'almost' ? 'Almost: check the spelling' : 'Not right'} answer={i.answer} why={i.why} proof={i.proof} more={i.accept.length > 1 && <p>Also right: {i.accept.slice(1).map(a => `“${a}”`).join(', ')}.</p>} />)}</ol>
-      {typed.some(t => t.is === 'almost') && <p>{STRICT}</p>}</section>
+    {Array.isArray(q) ? <Blocks of={q} answers={answers} /> : <section class="card"><h2>{q.type === 'gaps' ? 'Your notes' : 'Your answers'}</h2>{q.type === 'gaps' ? <Typed of={gapsOf(q)} answers={answers} /> : <ol class="results">{q.items.map(i => <Chosen key={i.id} of={i} ask={i.ask ?? NEXT} now={answers[i.id] ?? ''} />)}</ol>}</section>}
     <section class="card"><h2>Listen again</h2><p>Listen again and read along. You can do this as often as you like.</p><p class="row"><button type="button" class="btn" onClick={onReplay}><Icon name={playing ? 'close' : 'play'} size={20} /> {playing ? 'Stop' : 'Listen again'}</button></p>{replay === 'missing' && <p role="alert">This sound is not here. Check your connection, and try again.</p>}
-      <details><summary>Read what was said</summary><Transcript of={recording} proofs={heardItems(x).flatMap(i => (i.proof ? [{ n: i.n, proof: i.proof }] : []))} /></details></section></>;
+      <details><summary>Read what was said</summary><Transcript of={recording} proofs={proofsOf(x)} /></details></section></>;
 }
 export const Honest = ({ exam }: { exam: Exam }) => <><p>{offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer; in the real test you hear people.</p></>;
 /** Has any of its questions an answer? */
-export const isTried = (x: ToHear, answers: Answers) => heardItems(x).some(i => (answers[i.id] ?? '').trim());
+export const isTried = (x: ToHear, answers: Answers) => blocksOf(x).some(q => isBegun(q, answers));
 export const inWordsOf = ([right, of]: readonly [number, number], tried: boolean) => (of > 1 ? `${right} of ${of} right` : right ? 'Right' : tried ? 'Not right' : 'No answer');
 const uncounted = (m: Hearing, x: ToHear, answers: Answers): string | null => (m.silent.includes(x.id) ? 'There was no sound, so this is not counted.' : m.again.includes(x.id) ? 'You started this one again, so it is not counted.' : !isTried(x, answers) ? 'You gave no answer, so this is not counted.' : null);
 

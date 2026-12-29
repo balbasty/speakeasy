@@ -1,4 +1,4 @@
-import { heardItems, typedAs, wordCount } from '../src/app/lib/paper.ts';
+import { heardItems, proofsOf, typedAs, wordCount } from '../src/app/lib/paper.ts';
 import { HEARD, isOnce, listensOf, type Choosing, type Exam, type Listen, type Recording, type Speaker, type TwicePhase as HeardPhase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
@@ -96,7 +96,7 @@ export const heardWords = (x: string) => plain(x.replace(/(?<=\d),(?=\d{3}\b)/g,
 /** What a learner needs from a recording and the model did not hear: the words of an answer, in one of its forms, and the words that prove one. */
 export function unheard(exam: Exam, recording: string, heard: string): string[] {
   const x = listensOf(exam).find(y => y.recording.id === recording), all = heardWords(heard), said = (w: string) => all.includes(heardWords(w.replace(article, ''))); if (!x) return [];
-  return [...new Set(heardItems(x).flatMap(i => [...('accept' in i && !i.accept.some(said) ? [i.answer] : []), ...(i.proof && !said(i.proof) ? [i.proof] : [])]))];
+  return [...new Set([...heardItems(x).flatMap(i => ('accept' in i && !i.accept.some(said) ? [i.answer] : [])), ...proofsOf(x).flatMap(i => (said(i.proof) ? [] : [i.proof]))])];
 }
 
 /* ---------- What the form alone does not show ---------- */

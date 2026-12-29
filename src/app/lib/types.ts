@@ -83,11 +83,14 @@ export interface Recording { id: string; speakers: Speaker[]; turns: Turn[] }
 /** Why an answer is right: a reason, and the sentence of the text that shows it. `from`: the letter of that text. */
 interface Because { why: string; proof: string; from?: string }
 /** The kinds of questions, each with only one right answer. `n` is the number on the paper. */
+/** The longest answer that a gap takes. A number in words is one number. */
+export interface Limit { words: 1 | 2 | 3; number?: boolean }
 export type Questions =
   | { type: 'titles'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; paragraph: number; answer: string } & Because)[]; unused: { letter: string; why: string } } // a title for each paragraph, and one too many
   | { type: 'which'; items: ({ id: string; n: number; text: string; answer: string; not?: Not } & Because)[] } // which of the texts
-  | { type: 'truths'; id: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order
-  | { type: 'gaps'; groups: { heading?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only
+  | { type: 'truths'; id: string; ask?: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order. `ask`: what they answer, where it is not simply which are true
+  | { type: 'gaps'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given
+  | { type: 'match'; ask: string; options: { letter: string; text: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter
   | { type: 'choose'; items: Choosing[] } // one of a few choices
   | { type: 'swap'; items: (Choosing & { ask: string; mark: string })[] } // which word can replace `mark`, which stands once in the sentence `ask`
   | { type: 'fill'; items: Choosing[] } // which word fits a gap of the text
@@ -95,11 +98,12 @@ export type Questions =
 /** Why other answers are wrong, by their letters. */
 export type Not = Record<string, string | undefined>;
 /** `ask` is missing where the choices are what somebody says next. `answer`: “a” is the first of the `options`. `not`: why each of the others is wrong, by its letter. `proof`: words of the recording. It can be missing only where the choices are what somebody says next. `focus`: what the question asks for, such as “reason”, for the checks only. */
+export type Matched = { id: string; n: number; text: string; answer: string } & Because;
 export interface Choosing { id: string; n: number; ask?: string; options: string[]; answer: string; why: string; not: Not; proof?: string; focus?: string }
 /** Something to hear twice, with its questions. `context`: what the narrator says before it. `level`: how hard it is, for the checks only. */
 export interface Listen<Q = Extract<Questions, { type: 'choose' | 'gaps' }>> { id: string; title: string; subject: string; level?: 'B1' | 'B2' | 'C1'; context?: Line; recording: Recording; questions: Q }
 /** The kinds of questions about something to hear. */
-export type Block = Extract<Questions, { type: 'gaps' | 'choose' }>;
+export type Block = Extract<Questions, { type: 'gaps' | 'choose' | 'truths' | 'match' }>;
 /** A part of a recording that is heard once, in a file of its own. `context`: what the narrator says before the time to look at the questions. `look`: that time in seconds, where it is not the usual one. `go`: the call to listen. Without `context` and `go` it follows the one before it after a short silence. */
 export interface Stretch extends Listen<Block[]> { go?: Line; look?: number }
 export type ToHear = Listen | Stretch;
