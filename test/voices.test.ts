@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { clashes, examClips, hashOf, isPiper, othersOf, otherUsual, PEOPLE as SPOKEN, personClips, usualOf as usualThere, voiceOf, type Manifest } from '../scripts/audio-lines.ts';
 import { packOf, print, worker } from '../scripts/worker.ts';
-import { ANY, canCome, choiceFor, drawnFor, folderOf, forgetDrawn, peopleFor, saveVoice, savedVoice, VOICE_KEY, voicesOf, type Offers } from '../src/app/examiner/voice.ts';
+import { deleteEverything } from '../src/app/lib/store.ts';
+import { ANY, canCome, choiceFor, drawnFor, folderOf, peopleFor, saveVoice, savedVoice, VOICE_KEY, voicesOf, type Offers } from '../src/app/examiner/voice.ts';
 import { ALL } from '../src/app/lib/exams.ts';
 import { PEOPLE, usualOf } from '../src/app/lib/people.ts';
 import { Player } from '../src/app/lib/player.ts';
@@ -89,19 +90,16 @@ describe('the choice', () => {
     expect(peopleFor('ielts-ukvi', offers).map(p => p.id)).toEqual(['george', 'emma', 'megan']); expect(voicesOf('ielts-ukvi', 'george', offers)).toEqual([{ folder: './audio/ielts-ukvi/' }]); expect(folderOf('ielts-ukvi', 'george')).toBe('./audio/ielts-ukvi/');
     expect(voicesOf('ielts-ukvi', 'emma', offers)).toEqual([{ folder: './audio/people/emma/ielts-ukvi/', without: new Set() }, { folder: './audio/ielts-ukvi/' }]);
   });
-  it('copes with a browser that keeps nothing', () => { const none = () => { throw new Error('blocked'); }; expect(savedVoice(none)).toBe(''); expect(saveVoice('megan', 'one', none)).toBe(false); expect(drawnFor('one', 'mock', ['megan'], () => 0, none, offers)).toBe('megan'); });
+  it('copes with a browser that keeps nothing', () => { const none = () => { throw new Error('blocked'); }; expect(savedVoice(none)).toBe(''); expect(saveVoice('megan', 'one', none)).toBe(false); });
   it('leads to the person’s sounds first, and then to the usual ones', () => { expect(voicesOf('one', 'emma', offers)).toEqual([{ folder: './audio/one/' }]); expect(voicesOf('one', 'megan', offers)).toEqual([{ folder: './audio/people/megan/one/', without: new Set(['p-1']) }, { folder: './audio/one/' }]); expect(voicesOf('two', 'megan', offers)).toEqual([{ folder: './audio/two/' }]); });
 });
 
 describe('somebody new each time', () => {
   const all = ['emma', 'george', 'megan'];
-  it('is the same person until the practice is over, whatever chance says', () => {
-    const d = drawer(), tab = () => d, draw = (where: string, x: number) => drawnFor('one', where, all, () => x, tab, offers);
-    expect(draw('mock', 0.5)).toBe('george'); expect(draw('mock', 0.99)).toBe('george'); expect(draw('topic', 0.99)).toBe('megan'); expect(draw('topic', 0)).toBe('megan'); forgetDrawn(tab); expect(draw('topic', 0)).toBe('emma'); expect(d.getItem('speakeasy:voice-drawn')).toContain('"topic"');
-  });
-  it('does not trust what is noted', () => { const d = drawer(), tab = () => d; for (const x of ['{', 'null', '[]', '{"exam":"one","where":"mock","person":"jack"}', '{"exam":"one","where":"mock","person":7}']) { d.setItem('speakeasy:voice-drawn', x); expect(drawnFor('one', 'mock', all, () => 1, tab, offers)).toBe('megan'); } });
+  it('is anybody of those who can come', () => { expect([0, 0.33, 0.34, 0.67, 0.99, 1].map(x => drawnFor('one', all, () => x))).toEqual(['emma', 'emma', 'george', 'megan', 'megan', 'megan']); });
+  it('has nothing noted that could bring back somebody from before a reload', () => { expect(readFileSync(new URL('../src/app/examiner/voice.ts', import.meta.url), 'utf8')).not.toMatch(/sessionStorage/); });
   it('is only somebody whose sounds are here, without a connection', () => { expect(canCome('one', true, () => false, offers)).toEqual(all); expect(canCome('one', false, p => p === 'megan', offers)).toEqual(['emma', 'megan']); expect(canCome('one', false, () => false, offers)).toEqual(['emma']); expect(canCome('ielts-ukvi', false, () => false, offers)).toEqual(['george']); expect(canCome('ielts-ukvi', false, p => p === 'emma', offers)).toEqual(['george', 'emma']); });
-  it('is the usual person of the exam where nobody can be drawn', () => { const d = drawer(); expect(drawnFor('ielts-ukvi', 'mock', [], () => 0, () => d, offers)).toBe('george'); });
+  it('is the usual person of the exam where nobody can be drawn', () => { expect(drawnFor('ielts-ukvi', [], () => 0)).toBe('george'); });
 });
 
 describe('the player', () => {
@@ -117,4 +115,19 @@ describe('the player', () => {
     const asked = site(() => true), p = new Player(voicesOf('one', 'emma', offers), () => {}); p.prepare(['hello']); await settled(); p.use(voicesOf('one', 'emma', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3']);
     p.use(voicesOf('one', 'george', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3', './audio/people/george/one/hello.mp3']); p.close();
   });
+});
+
+describe('“Delete everything”', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+  const at = 'https://x/', people = ['audio/people/megan/one/hello.mp3?12345678', 'wanted/one/megan', 'audio/people/jack/ise-2/a.mp3?1', 'wanted/ielts-ukvi/emma'], stay = ['audio/one/hello.mp3?1', 'audio/general/cues/a.mp3?1', 'wanted/more'];
+  function device(names: string[], worker: boolean) {
+    const kept = new Set([...people, ...stay].map(u => at + u)), told: unknown[] = [], open: string[] = [];
+    vi.stubGlobal('caches', { keys: async () => names, delete: async () => true, open: async (n: string) => { open.push(n); return { keys: async () => [...kept].map(url => ({ url })), delete: async (r: { url: string }) => kept.delete(r.url) }; } });
+    vi.stubGlobal('localStorage', drawer()); vi.stubGlobal('sessionStorage', drawer()); vi.stubGlobal('window', { localStorage: drawer() }); vi.stubGlobal('dispatchEvent', () => true);
+    vi.stubGlobal('navigator', worker ? { serviceWorker: { getRegistration: async () => ({ active: { postMessage: (m: unknown) => told.push(m) } }) } } : {}); return { kept, told, open };
+  }
+  it('takes the voices of other people, tells the worker, and keeps the usual ones and the general practice', async () => {
+    const d = device(['speakeasy:sounds'], true); await deleteEverything(); expect([...d.kept]).toEqual(stay.map(u => at + u)); expect(d.told).toEqual([{ 'one/megan': 'drop', 'ise-2/jack': 'drop', 'ielts-ukvi/emma': 'drop' }]);
+  });
+  it('works without a worker, and makes no store where there is none', async () => { const d = device(['speakeasy:sounds'], false); await deleteEverything(); expect(d.kept.size).toBe(3); const e = device([], true); await deleteEverything(); expect(e.open).toEqual([]); expect(e.told).toEqual([]); });
 });

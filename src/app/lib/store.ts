@@ -5,6 +5,8 @@ import { NewerVersionError, combineWith, erase, mergeStates, newState, parseStat
 export const PREFIX = 'speakeasy:';
 export const TRIAL_PREFIX = 'speakeasy-trial:'; // a trial of speech models that is gone, but devices may still hold what it saved
 export const KEY = `${PREFIX}state`, RESCUE_KEY = `${PREFIX}unreadable`;
+/** The examiner's sounds and the general practice: src/app/sw.js keeps them. */
+const SOUND_CACHE = 'speakeasy:sounds';
 export type SaveStatus = 'ok' | 'unavailable' | 'full' | 'newer';
 const quota = (e: unknown) => e instanceof DOMException && /quota/i.test(e.name);
 
@@ -90,10 +92,21 @@ export function useStore(): State {
 
 /** Tells a download that is still running to stop. */
 export const DELETED = 'speakeasy-deleted';
-/** Deletes everything the app and the trial pages have saved, also the one that is gone, except the app's own files. */
+/** Lets the voices of other people go, with the wish to have them. The usual voices and the general practice stay, because the app needs them without a connection. */
+async function dropPeople(): Promise<void> {
+  const kept = await caches.open(SOUND_CACHE), sets = new Set<string>(), mine = (await kept.keys()).filter(({ url }) => {
+    const [, person, exam] = /\/audio\/people\/([^/]+)\/([^/]+)\//.exec(url) ?? [], set = exam ? `${exam}/${person}` : /\/wanted\/([^/]+\/[^/]+)$/.exec(url)?.[1];
+    if (set) sets.add(set); return !!set;
+  });
+  // The worker first: it may be storing one of them right now, and stops when it hears this.
+  if (sets.size) (await navigator.serviceWorker?.getRegistration())?.active?.postMessage(Object.fromEntries([...sets].map(s => [s, 'drop'])));
+  await Promise.all(mine.map(r => kept.delete(r)));
+}
+/** Deletes everything the app and the trial pages have saved, also the one that is gone, except the app's own files and usual sounds. */
 export async function deleteEverything(keep?: readonly string[]): Promise<void> {
   store.wipe(keep);
   dispatchEvent(new Event(DELETED));
   try { for (const k of Object.keys(sessionStorage)) if (k.startsWith(PREFIX) || k.startsWith(TRIAL_PREFIX)) sessionStorage.removeItem(k); } catch { /* nothing there to reach */ }
   for (const name of await caches.keys()) if (name.startsWith(TRIAL_PREFIX) || name === EXAMINER_CACHE || name === CHAT_CACHE || name === SOUND_MODEL_CACHE) await caches.delete(name);
+  if ((await caches.keys()).includes(SOUND_CACHE)) await dropPeople();
 }

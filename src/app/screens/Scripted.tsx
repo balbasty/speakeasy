@@ -22,7 +22,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
   const s = useStore(), kind = KINDS[phase], options = kind.of(exam), [pick, setPick] = useState('any'), draw = (id: string): Script => scriptOf(exam, phase, x => uses(store.state, exam, x), Math.random, id === 'any' ? undefined : id)!;
   const [script, setScript] = useState(() => draw('any')), [stage, setStage] = useState<{ turns: Turn[]; practice: string | null } | 'setup' | 'talk'>('setup'), [sound, setSound] = useState<Sound>('idle');
   const ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (x, at) => { setSound(x); on.current?.sound(x, at); }, () => on.current?.cut()), run = useExam(exam, player, () => {}), cast = useCast(exam.id, phase, player);
+  const player = ref.current ??= new Player(soundsOf(exam), (x, at) => { setSound(x); on.current?.sound(x, at); }, () => on.current?.cut()), run = useExam(exam, player, () => {}), cast = useCast(exam.id, player);
   on.current = run;
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   useEffect(() => { player.prepare(linesInScript(script).map(l => l.id)); }, [script]);
@@ -30,7 +30,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
   const done = (m: Mock) => {
     const { turns } = m.runs[1]!, practice = practiceOf(phase, reached(script, saidIn(turns)), turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
     if (practice) store.update(x => addPractice(x, exam.id, practice));
-    cast.over(); setStage({ turns, practice: practice?.id ?? null });
+    setStage({ turns, practice: practice?.id ?? null });
   };
   if (stage === 'talk') return run.mock && <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={false} way={{ asked: false, stay: () => {}, leave: exit, exit }} form={null} solo onDone={done} />;
   if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { cast.again(); setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} exam={exam} turns={stage.turns} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} />} />;

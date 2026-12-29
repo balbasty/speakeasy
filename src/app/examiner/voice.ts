@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { isObject, quietly } from '../../untrusted.ts';
+import { quietly } from '../../untrusted.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { chosenVoice, isHere, lookAtExtras, packOf, saving } from '../lib/offline.ts';
 import { PEOPLE, usualOf, type Person } from '../lib/people.ts';
@@ -61,20 +61,8 @@ export function voicesOf(exam: ExamId, person: string, offers = OFFERS): Voice[]
 export const folderOf = (exam: ExamId, person: string): string => (person === usualOf(exam).id ? soundsOf({ id: exam }) : `./audio/people/${person}/${exam}/`);
 
 /* ---------- Somebody else each time ---------- */
-/** Who has been drawn for the practice that is going on in this tab, so that it is the same person after a reload. Gone when the practice is left. */
-const DRAWN = `${VOICE_KEY}-drawn`;
-interface Drawn { exam: ExamId; where: string; person: string }
-type Tab = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-const readDrawn = (tab: () => Tab): Drawn | null => { const x = quietly(() => JSON.parse(tab().getItem(DRAWN) ?? 'null') as unknown); return isObject(x) && [x.exam, x.where, x.person].every(y => typeof y === 'string') ? x as unknown as Drawn : null; };
-export const forgetDrawn = (tab: () => Tab = () => sessionStorage) => { quietly(() => tab().removeItem(DRAWN)); };
-/** One of `among`, or the person who was drawn before the page was reloaded. */
-export function drawnFor(exam: ExamId, where: string, among: readonly string[], chance: () => number = Math.random, tab: () => Tab = () => sessionStorage, offers = OFFERS): string {
-  const was = readDrawn(tab);
-  if (was?.exam === exam && was.where === where && peopleFor(exam, offers).some(p => p.id === was.person)) return was.person;
-  const person = among[Math.min(among.length - 1, Math.floor(chance() * among.length))] ?? usualOf(exam).id;
-  quietly(() => tab().setItem(DRAWN, JSON.stringify({ exam, where, person } satisfies Drawn)));
-  return person;
-}
+/** One of `among`. */
+export const drawnFor = (exam: ExamId, among: readonly string[], chance: () => number = Math.random): string => among[Math.min(among.length - 1, Math.floor(chance() * among.length))] ?? usualOf(exam).id;
 /** Who can come: everybody, and without a connection, or with little data to spend, only those whose sounds are all on this device. */
 export const canCome = (exam: ExamId, online = navigator.onLine && !saving(), here: (person: string) => boolean = p => isHere(packOf(exam, p)), offers = OFFERS): string[] => peopleFor(exam, offers).map(p => p.id).filter(p => p === usualOf(exam).id || online || here(p));
 
@@ -83,16 +71,14 @@ let last: { exam: ExamId; person: string } | null = null;
 export const voicesNow = (exam: ExamId): Voice[] => voicesOf(exam, last?.exam === exam ? last.person : usualOf(exam).id);
 
 /**
- * Who speaks in one practice, or in one mock exam. `begin` when it begins, from the tap: from then on it is the same person, whatever is chosen elsewhere. `over` when it has been
- * finished, and `again` when somebody is back on the page before it. Leaving the page ends it too, but not a reload: then the same person goes on.
+ * Who speaks in one practice, or in one mock exam. `begin` when it begins, from the tap: from then on it is the same person, whatever is chosen elsewhere. `again` when somebody is back
+ * on the page before it. A reload ends every practice, as leaving does, so the next one draws anew, from those who can come then.
  */
-export function useCast(exam: ExamId, where: string, player: Player): { begin: () => void; over: () => void; again: () => void } {
+export function useCast(exam: ExamId, player: Player): { begin: () => void; again: () => void } {
   const choice = choiceFor(exam, useVoice()), going = useRef(false), use = (person: string) => player.use(voicesOf(exam, person)), before = () => use(choice === ANY ? usualOf(exam).id : choice);
   useEffect(() => { if (!going.current) before(); if (choice === ANY) lookAtExtras(packsOf(exam)); }, [choice]);
-  useEffect(() => () => forgetDrawn(), []);
   return {
-    begin() { going.current = true; if (choice !== ANY) forgetDrawn(); const person = choice === ANY ? drawnFor(exam, where, canCome(exam)) : choice; last = { exam, person }; use(person); },
-    over: () => forgetDrawn(),
+    begin() { going.current = true; const person = choice === ANY ? drawnFor(exam, canCome(exam)) : choice; last = { exam, person }; use(person); },
     again() { going.current = false; before(); },
   };
 }

@@ -327,14 +327,13 @@ somebody new each time. All of them are computer voices. `src/people.json` holds
   and `scripts/people/` says what each file must be. Without them the site is whole, only with fewer voices.
 - **Each exam has a usual person**, whose voice its own sounds have: George for IELTS for UKVI, and Emma for the others (`usualFor` in `src/people.json`). Who has chosen nothing hears the usual person of each exam. Another choice holds in every exam that offers
   this person. Choosing the usual person of the exam in use takes the choice away again.
-- **Nobody loses what is stored.** If a build cannot get somebody's sounds, the service worker still knows them (`away`): they stay on the device, and so does the choice, until the next build has them again.
+- **Nobody loses what is stored.** If a build cannot get somebody's sounds, the service worker still knows them (`away`): they stay on the device, and so does the choice, until the next build has them again. Only “Delete everything” takes them, and "Remove".
 - **The chosen person is the examiner, and nobody else.** The partner and the speakers of recordings with a name keep their voices. If one of them sounded like the chosen
   person, `instead` in `src/people.json` gives that one another voice, and `npm run validate` and the tests check it for every exam. In ISE II the chosen person also reads the long recordings.
   The listening with marked answers has a narrator and no examiner, and stays as it is.
 - **A device setting.** The choice is under its own key, `speakeasy:voice`: an id, `any`, or nothing for the usual voice. As with `speakeasy:examiner`, it is never exported or synced,
   so nothing changes in the saved state. A person that a version does not know counts as the usual voice, and the key stays.
-- **One person from the beginning to the end.** `useCast` in `src/app/examiner/voice.ts` decides when a part or a mock exam begins, from the tap. Whoever is drawn is noted in `sessionStorage`
-  (`speakeasy:voice-drawn`, for this exam and part) until it is finished or left. So after a reload the same person comes again.
+- **One person from the beginning to the end.** `useCast` in `src/app/examiner/voice.ts` decides when a part or a mock exam begins, from the tap. No practice goes on after a reload, so nothing is noted: the next one draws anew.
 - **Without a connection**, or on a device that saves data, only people whose sounds are all on the device are drawn. The usual voice always is one of them.
 - **A missing sound** is played in the usual voice (`Player`, which tries the folders of a voice in turn), never as silence.
 - **Storing:** the sounds of a person in an exam are a set in the service worker, such as `gese-5/callum`, with the rules of the general practice: nobody gets one without asking, an update

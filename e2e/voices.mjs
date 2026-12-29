@@ -17,7 +17,7 @@ async function open(exam = EXAM, quiet = /(?!)/) {
   const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); }, tap = name => page.getByRole('button', { name, exact: true }).click();
   const stored = () => page.evaluate(async () => (await (await caches.open('speakeasy:sounds')).keys()).map(r => new URL(r.url).pathname + new URL(r.url).search));
   const usual = async () => { await at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 30000 }); }, draw = x => page.evaluate(y => sessionStorage.setItem('draw', y), x);
-  const pick = name => page.getByRole('radio', { name: new RegExp(`^${name}`) }).check(), drawn = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('speakeasy:voice-drawn'))?.person ?? null);
+  const pick = name => page.getByRole('radio', { name: new RegExp(`^${name}`) }).check(), drawn = () => heard.find(h => h.who !== 'emma')?.who ?? 'emma' /* her sounds are ready before the tap */;
   const start = async (route = 'practise/conversation') => { await at(route); await tap('Start without recording'); await page.getByRole('button', { name: 'Start speaking' }).waitFor({ timeout: 20000 }); };
   const quit = async () => { await page.getByRole('button', { name: 'Leave' }).first().click(); const sure = page.getByRole('dialog').getByRole('button', { name: 'Leave' }); await page.waitForTimeout(150); if (await sure.count()) await sure.click(); await page.getByRole('heading', { name: 'Practise', level: 1 }).waitFor(); };
   return { context, page, heard, at, tap, stored, usual, draw, pick, drawn, start, quit };
@@ -47,18 +47,20 @@ await step('a sound that is missing is heard in the usual voice', async () => {
   await p.usual(); await p.pick('Callum'); await page.getByText('Callum’s voice is not all on this device yet').waitFor({ timeout: 30000 }); await page.getByText(/The app was being updated/).waitFor(); p.heard.length = 0; await p.start(); const intro = p.heard.filter(h => h.id.endsWith('-intro'));
   assert.deepEqual(whose(intro), ['callum', 'emma']); assert.deepEqual(whose(p.heard.filter(h => !h.id.endsWith('-intro'))), ['callum']); assert.equal(await page.getByText('The sound is missing').count(), 0); await p.context.close();
 });
-await step('somebody new each time, and the same person after a reload', async () => {
-  const p = await open(), { page } = p; await p.usual(); await p.pick('Surprise me'); await page.getByText('only Emma can come').waitFor(); await p.draw(.99);
-  p.heard.length = 0; await p.start(); assert.equal(await p.drawn(), 'megan'); assert.ok(whose(p.heard).includes('megan')); await p.draw(.3); p.heard.length = 0;
-  await page.reload(); await p.start(); assert.equal(await p.drawn(), 'megan', 'the same person'); assert.ok(!whose(p.heard).includes('george')); await p.quit(); assert.equal(await p.drawn(), null);
-  await p.start(); assert.equal(await p.drawn(), 'george', 'somebody else'); await p.quit();
-  // The mock exam: from the check of the sound until the end.
-  await p.at('practise/mock'); await p.tap('Check sound and microphone'); await page.getByText('The examiner’s voice is ready').waitFor({ timeout: 20000 }); assert.equal(await p.drawn(), 'george'); await p.draw(.99); p.heard.length = 0; await page.reload(); await p.at('practise/mock'); await p.tap('Check sound and microphone'); await page.getByText('The examiner’s voice is ready').waitFor({ timeout: 20000 }); assert.equal(await p.drawn(), 'george'); assert.ok(whose(p.heard).includes('george') && !whose(p.heard).includes('megan')); await p.context.close();
+await step('somebody new each time, also after a reload', async () => {
+  const p = await open(), { page } = p, again = async (x, run) => { await p.draw(x); p.heard.length = 0; await run(); return p.drawn(); }; await p.usual(); await p.pick('Surprise me'); await page.getByText('only Emma can come').waitFor();
+  assert.equal(await again(.99, p.start), 'megan'); await page.reload(); assert.equal(await again(.3, p.start), 'george', 'the practice before is gone, and so is its person'); assert.ok(!whose(p.heard).includes('megan')); await p.quit();
+  assert.equal(await again(.99, p.start), 'megan', 'somebody else'); await p.quit();
+  // The mock exam: one person from the check of the sound on, whatever chance says then.
+  const check = async () => { await p.at('practise/mock'); await p.tap('Check sound and microphone'); await page.getByText('The examiner’s voice is ready').waitFor({ timeout: 20000 }); };
+  assert.equal(await again(.3, check), 'george'); await p.draw(.99); await page.getByRole('button', { name: /^Start/ }).first().click(); await page.waitForTimeout(800); assert.ok(!whose(p.heard).includes('megan')); await page.reload(); assert.equal(await again(.99, check), 'megan'); assert.ok(!whose(p.heard).includes('george'));
+  // A practice with somebody whose sounds are not here, then no connection: only somebody who is here can come.
+  await p.context.close(); const q = await open(EXAM, /ERR_INTERNET_DISCONNECTED/); await q.usual(); await q.pick('Surprise me'); await q.draw(.99); await q.start(); assert.equal(q.drawn(), 'megan'); await q.context.setOffline(true); await q.page.reload(); q.heard.length = 0; await q.start(); assert.deepEqual(whose(q.heard), ['emma']); await q.context.close();
 });
 await step('without a connection, only somebody who is here', async () => {
   const p = await open(EXAM, /ERR_INTERNET_DISCONNECTED/), { page } = p; await p.usual(); await p.pick('Megan'); await page.getByText('Megan’s voice is on this device').waitFor({ timeout: 30000 }); await p.pick('Surprise me'); await page.getByText('only Emma and Megan can come').waitFor();
   await p.context.setOffline(true); await page.reload(); await p.at('home'); const drew = [];
-  for (const x of [0, .4, .6, .99]) { await p.draw(x); await p.at('practise/conversation'); await page.waitForTimeout(300); p.heard.length = 0; await p.tap('Start without recording'); await page.getByRole('button', { name: 'Start speaking' }).waitFor(); drew.push(await p.drawn()); assert.ok(whose(p.heard).every(w => ['emma', 'megan'].includes(w))); await p.quit(); }
+  for (const x of [0, .4, .6, .99]) { await p.draw(x); await p.at('practise/conversation'); await page.waitForTimeout(300); p.heard.length = 0; await p.tap('Start without recording'); await page.getByRole('button', { name: 'Start speaking' }).waitFor(); drew.push(p.drawn()); assert.ok(whose(p.heard).every(w => ['emma', 'megan'].includes(w))); await p.quit(); }
   assert.deepEqual(drew, ['emma', 'emma', 'megan', 'megan']); await p.context.close();
 });
 await step('an update keeps the voices, and brings what has changed', async () => {
@@ -91,6 +93,16 @@ await step('a version without somebody’s sounds loses neither what is stored n
     // And with his sounds again he is the examiner as before, without a download.
     await turn(out); await page.reload(); await p.at('settings'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); assert.ok(await page.getByRole('radio', { name: /^Callum/ }).isChecked()); assert.equal(people().length, mark); p.heard.length = 0; await p.start(); assert.deepEqual(whose(p.heard), ['callum']); await p.context.close();
   } finally { rmSync(without, { recursive: true, force: true }); }
+});
+await step('“Delete everything” takes the voices of other people, and keeps what the app needs without a connection', async () => {
+  const p = await open(EXAM, /ERR_INTERNET_DISCONNECTED/), { page } = p, others = async () => (await p.stored()).filter(s => /people|wanted/.test(s)), own = async () => (await p.stored()).filter(s => s.includes('/audio/gese-5/')).length;
+  await p.usual(); await p.pick('Callum'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); const usual = await own(); assert.ok((await others()).length > 5);
+  const wipe = async () => { await p.at('settings'); await p.tap('Delete everything'); await page.getByRole('dialog').getByText('the voice of somebody else').waitFor(); await page.getByRole('dialog').getByRole('button', { name: 'Delete everything' }).click(); await page.getByText('Everything has been deleted').waitFor(); };
+  await wipe(); await page.waitForTimeout(500); assert.deepEqual(await others(), []); assert.equal(await own(), usual); assert.equal(await page.evaluate(k => localStorage.getItem(k), VOICE), null);
+  // Also while they are being stored: they do not come back.
+  await page.evaluate(s => localStorage.setItem('speakeasy:state', JSON.stringify(s)), blank(EXAM)); await page.reload(); await p.at('settings'); await page.locator('.voices').waitFor(); site.answer = (path, _, res) => { if (!path.startsWith('/audio/people/')) return false; setTimeout(() => { res.writeHead(200, { 'content-type': 'audio/mpeg' }); res.end(readFileSync(join(out, path))); }, 300); return true; };
+  await p.pick('Megan'); await page.waitForTimeout(600); assert.ok((await others()).length > 0, 'it has begun'); await wipe(); site.answer = undefined; await page.waitForTimeout(4000); assert.deepEqual(await others(), []);
+  await page.reload(); await page.waitForTimeout(3000); assert.deepEqual(await others(), []); await page.context().setOffline(true); await page.evaluate(s => localStorage.setItem('speakeasy:state', JSON.stringify(s)), blank(EXAM)); await page.reload(); await p.start(); await p.context.close();
 });
 await step('letting the voices go again', async () => {
   const p = await open(), { page } = p; await p.usual(); await p.pick('Callum'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); await page.getByRole('button', { name: /^Remove the extra voice / }).click(); await page.getByText('Remove Callum from this device? Then Emma is the examiner again.').waitFor(); await p.tap('Remove');

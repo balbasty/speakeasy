@@ -31,7 +31,7 @@ type Stage = { is: 'setup' } | { is: 'talk'; record: boolean; hands: Hands | nul
 /** Setting up, talking and looking back, which work the same way for every part of the exam. */
 function useStages(exam: Exam, phase: Phase, about: () => string[]) {
   const [stage, setStage] = useState<Stage>({ is: 'setup' }), [sound, setSound] = useState<Sound>('idle'), ref = useRef<Player | null>(null), mind = useRef<Mind | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), setSound), cast = useCast(exam.id, phase, player);
+  const player = ref.current ??= new Player(soundsOf(exam), setSound), cast = useCast(exam.id, player);
   useEffect(() => () => { mind.current?.end(); ref.current?.close(); ref.current = null; }, []);
   const secs = (turns: Turn[]) => turns.flatMap(t => (t.who === 'you' ? [t.secs] : []));
   const exit = () => go('practise');
@@ -45,7 +45,7 @@ function useStages(exam: Exam, phase: Phase, about: () => string[]) {
       mind.current?.end(true); mind.current = null; // first, because the recordings need the memory
       const practice = practiceOf(phase, about(), secs(turns));
       if (practice) store.update(s => addPractice(s, exam.id, practice));
-      cast.over(); setStage({ is: 'review', turns, practice: practice?.id ?? null });
+      setStage({ is: 'review', turns, practice: practice?.id ?? null });
     },
   };
 }

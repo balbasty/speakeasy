@@ -34,7 +34,7 @@ type Stage = 'before' | 'check' | 'exam' | 'review';
 export function MockExam({ exam }: { exam: Exam }) {
   const [stage, setStage] = useState<Stage>('before'), topic = useTopicPick(exam), [words, setWords] = useState(false), [plan, setPlan] = useState<Plan | null>(null);
   const [sound, setSound] = useState<Sound>('idle'), [saved, setSaved] = useState<Record<number, string>>({}), ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut()), cast = useCast(exam.id, 'mock', player);
+  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut()), cast = useCast(exam.id, player);
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   /** A part that is finished is saved at once, as a practice of that part. */
   const keep = (m: Mock, at: number) => {
@@ -51,7 +51,7 @@ export function MockExam({ exam }: { exam: Exam }) {
 
   const { way: chosen } = useWay(), listens = chosen !== 'tap' && canListen(), { tried } = useAnswers(), match = listens && chosen === 'match' && !!exam.conversation, hears = match && tried;
   if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={hereOf(exam) ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} onBack={() => { player.stop(); cast.again(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => { cast.over(); if (m.runs.some(r => spokenIn(r) > 0)) to('review'); else way.exit(); }} />;
+  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => { if (m.runs.some(r => spokenIn(r) > 0)) to('review'); else way.exit(); }} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam, others = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)], led = isLed(exam), card = exam.talk?.topics.some(t => t.card), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || (exam.conversation && !exam.conversation.neutral) ? 'that you asked something' : null; // null: every part goes on by itself
