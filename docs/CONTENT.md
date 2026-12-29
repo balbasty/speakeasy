@@ -151,6 +151,34 @@ Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`,
   "words": [100, 150], "checklist": ["I wrote about all three points.", …], "model": "…" }
 ```
 
+## The writing of IELTS for UKVI (General Training)
+
+The tasks go into `sources` (the letter, Task 1 in the exam) and `writing` (the essay, Task 2) in `content/ielts-ukvi.json`, with a plan of their own: `"paper": { "minutes": 60, "each": true, "parts": [{ "phase": "sources", "minutes": 20, "name": "Write a letter" }, { "phase": "writing", "minutes": 40, "name": "Write an essay" }] }`. The names of the two fields are older than this exam. The 20 and 40 minutes are the advice of IELTS itself. As long as the listening and the reading are not here, `partly` is `{ "here": "speaking and writing", "missing": ["listening", "reading"], "minutes": 165 }`. New tasks are written in a file of their own, `{ "sources": { "tasks": […] }, "writing": { "tasks": […] } }`. Check it with
+
+```sh
+node scripts/try-writing.ts --exam ielts-ukvi <file.json>
+```
+
+`withLetters` in `test/fixture/write.ts` is a complete made-up example, and `scripts/check-writing.ts` has the rules. There are at least eight letters and eight essays. A mock exam takes any letter with any essay, so no two tasks may have the same `subject`. Ids are permanent, and are used nowhere else in any exam.
+
+| Field | Letter (`sources`) | Essay (`writing`) |
+| --- | --- | --- |
+| `id` | begins with `letter-` | begins with `essay-` |
+| `title`, `subject` | 1 to 6 words with no full stop, and 1 to 4 words | the same |
+| `genre` | `letter` | `essay` |
+| `style` | `personal`, `semi-formal` or `formal`, at least two of each | not there |
+| `prompt` | one paragraph of 15 to 60 words: the situation, and to whom to write | one paragraph of 20 to 70 words: an opinion, an argument or a problem, and what to discuss |
+| `cover` | exactly three `{ point, proof }` | not there |
+| `words` | `[150]`: at least 150, with no most | `[250]` |
+| `checklist` | 5 to 8 sentences of 3 to 16 words | the same |
+| `model` | 150 to 210 words, 3 to 8 paragraphs with the greeting and the goodbye | 250 to 330 words, 4 to 6 paragraphs |
+
+- The most for a model answer is our own rule. IELTS sets no most, but a much longer text takes more time than there is.
+- `prompt` does not say how many words or minutes, because the app shows both. In a letter it does not list the points, and it does not name the style: the learner has to see that from the reader, as in the exam. The app says it only afterwards.
+- `point` has 3 to 14 words, and begins with a verb in small letters: “explain why you left the bag there”. The app shows the points under “In your letter:”. `proof` is 4 to 30 words copied from the model answer.
+- `model` is whole connected text at about B2, with no notes, lists or headings, because a text can lose points for them. A letter has no address and begins with “Dear”. Only a personal one can begin with “Hi” or “Hello”. A formal letter and an essay have no short forms, a personal letter has some, and a semi-formal one may. It never has seven words in a row from its own `prompt` or `cover`.
+- All texts are our own, and so are their subjects. Take none from the examples of IELTS. Use straight quotation marks and apostrophes, and no addresses, long numbers or real names of businesses.
+
 ## The speaking of IELTS for UKVI
 
 `content/ielts-ukvi.json` has three parts, `personal`, `talk` and `conversation`. New texts are written in a copy of that file. Check it, before there are sounds, with

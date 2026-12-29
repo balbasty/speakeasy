@@ -37,6 +37,8 @@ export const mockName = (exam: Exam, paper: boolean | 'heard' | 'reading' | 'wri
 /** The sittings without an examiner and without sound: what each is called, and where its mock exam lies. */
 export const skillOf = ({ skill }: Sitting): string => (skill === 'both' ? 'reading and writing' : skill);
 export const mockOf = (e: Exam, s: Sitting): { name: string; path: string } => (s.skill === 'both' ? { name: mockName(e, true), path: 'paper' } : { name: mockName(e, s.skill), path: `paper/${s.skill}` });
+/** What the learner does on paper, such as “reading and writing”. */
+export const onPaperIn = (e: Exam, word: 'and' | 'or'): string => [...new Set(sittingsOf(e).flatMap(s => (s.skill === 'both' ? ['reading', 'writing'] : [s.skill])))].join(` ${word} `);
 /** Whether there is something to write. */
 export const writes = (e: Exam): boolean => sittingsOf(e).some(s => s.skill !== 'reading');
 /** With an examiner the time is a limit. On paper it is only advice, because the learner shares out the time, and recordings take the time that they take. */
@@ -76,6 +78,6 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   missing: () => 'Six sentences are missing in a text. You choose from seven where each one goes.',
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,
   texts: e => `You read four short texts about the same subject and ${e.paper?.each ? 'say which one answers each of seven' : 'answer fifteen'} questions.`,
-  sources: e => e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
-  writing: e => e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
+  sources: e => e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
+  writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };

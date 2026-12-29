@@ -122,9 +122,9 @@ export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answ
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered: paper.texts.length < 2 })} /></details></section></>;
 
 /** What to write. */
-export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {task.words[0]} to {task.words[1]} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
-  {task.cover && <><p>Write about:</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
-const Length = ({ text, task: { words: [least, most] } }: { text: string; task: WritingTask }) => { const n = wordCount(text), fine = n >= least && n <= most; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? 'That is the right length.' : n > most ? `${n - most} more than ${most}.` : `The task asks for ${least} to ${most}.`}</span></p>; };
+export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {task.words[1] ? `${task.words[0]} to ${task.words[1]}` : `at least ${task.words[0]}`} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
+  {task.cover && <><p>{task.given ? 'Write about:' : `In your ${task.genre}:`}</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
+const Length = ({ text, task: { words: [least, most] } }: { text: string; task: WritingTask }) => { const n = wordCount(text), over = most ? n - most : 0, fine = n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${most ? `${least} to ${most}` : `at least ${least}`}.`}</span></p>; };
 /** `computer`: the real exam is typed. */
 export function Pad({ task, computer, text, hand, onText, onHand }: { task: WritingTask; computer: boolean; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
   return <section class="card pad"><h2>Your text</h2>
@@ -144,6 +144,8 @@ export function Mine({ task, text, hand }: { task: WritingTask; text: string; ha
   return <>{paper}{hand && <p>You also typed this:</p>}<Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea ref={field} rows={12} readOnly value={text} spellcheck={false} /></label>
     <p class="row"><button type="button" class="btn" onClick={() => void copy()}>Copy my text</button></p><p class="soft" role="status">{copied}</p></>;
 }
-export const WritingModel = ({ task }: { task: WritingTask }) => <div class="model"><h3>A model answer</h3><p class="soft">{wordCount(task.model)} words. There are many other good answers.</p><Paragraphs text={task.model} />
+/** Why a letter is written as it is. */
+const STYLE: Record<NonNullable<WritingTask['style']>, string> = { personal: 'This letter is personal, because you know the reader well.', 'semi-formal': 'This letter is semi-formal, because you know the reader, but not as a friend.', formal: 'This letter is formal, because you do not know the reader.' };
+export const WritingModel = ({ task }: { task: WritingTask }) => <div class="model"><h3>A model answer</h3><p class="soft">{wordCount(task.model)} words. There are many other good answers.{task.style && ` ${STYLE[task.style]}`}</p><Paragraphs text={task.model} />
   {task.cover && <><h4>The three points</h4><ul class="bullets">{task.cover.map(c => <li key={c.point}>{upper(c.point)}: “{c.proof}”</li>)}</ul></>}
   {task.points && <><h4>Ideas in the texts</h4><p>A good answer uses several of these, in its own words. It does not need all.</p><ul class="bullets">{task.points.map(p => <li key={p.point}>{p.point} <small>(Text {p.from})</small></li>)}</ul></>}</div>;

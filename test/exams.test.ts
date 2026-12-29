@@ -71,7 +71,7 @@ describe('choosing an exam', () => {
   });
   it.runIf(UKVI)('claims no more about IELTS for UKVI than is known', () => {
     const o = offered('ielts-ukvi'), about = JSON.stringify(ABOUT['ielts-ukvi']), page = read('../src/app/screens/brief.tsx'), own = page.slice(page.indexOf("'ielts-ukvi': {"), page.indexOf("'ise-2': {")) + page.slice(page.indexOf('  ukvi: <>'), page.indexOf('  ielts: <>'));
-    expect(o.notes).toEqual(['Only speaking for now. Listening, reading and writing are not here yet.', 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.']); expect(levelOf(o)).toBe('levels B1 to C2');
+    expect(o.notes).toEqual([...inShort(skillsOf('ielts-ukvi'), LONG['ielts-ukvi']!).missing, 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.']); expect(levelOf(o)).toBe('levels B1 to C2');
     expect(about).toContain('This one asks prepared questions.'); expect(about).toContain('unofficial'); expect(own).toContain('We found no date.'); expect(own).toContain('We do not know if your scores for reading and writing count too.'); expect(own).toContain('ask them before you book');
     expect(about + own).not.toMatch(/\bbands?\b|you will pass|ready for|you need (?:General|Academic)/i);
   });

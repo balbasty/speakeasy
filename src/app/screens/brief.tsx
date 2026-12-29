@@ -17,6 +17,7 @@ const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of))}</b>{notHer
 /** Where each skill of LanguageCert General happens. */
 const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
 const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';
+const UKVI = has('ielts-ukvi', 'writing') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. In the writing, two texts, on a computer.' : 'One examiner, in person at a test centre. The speaking is recorded.';
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },
@@ -26,7 +27,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
   'languagecert-general': { how: HOW, settlement: 'general', first: <><Here of="languagecert-general" />
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
-  'ielts-ukvi': { how: 'One examiner, in person at a test centre. The speaking is recorded.', settlement: 'ukvi', first: <><Here of="ielts-ukvi" />
+  'ielts-ukvi': { how: UKVI, settlement: 'ukvi', first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills' },
 };

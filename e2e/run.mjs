@@ -12,6 +12,7 @@ import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { aloudAt } from './aloud.mjs';
 import { cardsAt } from './cards.mjs';
+import { lettersAt } from './letters.mjs';
 import { partnerAt } from './partner.mjs';
 import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
@@ -324,7 +325,8 @@ for (const [size, width, height] of SIZES) {
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone, heard, reads, writes });
-  if (ukvi) await cardsAt({ step, open, fits, size, viewport, phone });
+  if (ukvi) await cardsAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing') });
+  if (ukvi) await lettersAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing') });
   await skillsAt({ step, open, fits, size, viewport, phone });
   if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads });
   await readAt({ step, open, fits, size, viewport, phone, reads, writes });

@@ -104,9 +104,10 @@ export interface HeardPlan {
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
 /**
  * Something to write. The app counts the words and does not mark them. `set`: the reading paper whose texts it uses, and `points`: the ideas in them.
+ * `words`: without a `most`, the exam asks for “at least” so many. `style`: how the reader of a letter is spoken to. The app says it only afterwards, because in the exam the learner has to see it from the task.
  * `given`: a short text of its own that it goes with, such as an advertisement. `cover`: what the learner has to write about, and the words of the model answer that do it.
  */
-export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most: number]; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[] }
+export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most?: number]; style?: 'personal' | 'semi-formal' | 'formal'; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[] }
 
 interface Help { phrases: Phrase[]; checklist: string[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
