@@ -188,9 +188,9 @@ examples, so real learners will do somewhat worse.
 ## Audio
 
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`.
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`. For IELTS for UKVI it is `bm_george`.
 
-Use `--exam gese-5`, `--exam languagecert-b1` or `--exam ise-2` for the others. Without it, the script works on Grade 7.
+Use `--exam gese-5`, `--exam languagecert-b1`, `--exam ise-2` or another id for the others. Without it, the script works on Grade 7.
 
 Kokoro cuts off a long text, so a line of 330 letters or more is made sentence group by sentence group, with a short rest between them.
 
@@ -251,7 +251,10 @@ and short forms. No person has listened yet, and no teacher has read the content
 For LanguageCert General one model listened to every file (Moonshine base, 28 December 2026), and a second one (Whisper small) to about a third. Seven lines had a stray sound or a word that was heard as another (“Hm”, “a course”). They got other words, and were made and heard again.
 What is still not heard as written is numbers, short forms and words that sound the same. No person has listened yet, and no teacher has read the content.
 
-The 60 sounds of its listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
+For IELTS for UKVI two models listened to all 239 files (Moonshine base and Whisper small, 29 December 2026). The examiner has a voice of his own, `bm_george` at speed 0.88. Two lines were heard with another word (“other peoples”, “a child who is lost”), and were made again with `spoken` and `speeds`.
+What is still not heard as written is British spelling, numbers, one short form and “presents” (as “presence”). No person has listened yet, and no teacher has read the content.
+
+The 60 sounds of LanguageCert General's listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
 The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 

@@ -67,7 +67,10 @@ export function serve() {
   const reads = heard && !readFileSync(join(out, 'index.html'), 'utf8').includes('only the speaking and the listening for now');
   /** Whether it has its writing too, and so all four skills. One without it is made with MARKED_WRITING=off. */
   const writes = reads && !readFileSync(join(out, 'index.html'), 'utf8').includes('listening and reading for now');
-  return { server, site, asked, out, checks, heard, reads, writes, base: `http://localhost:${server.address().port}/` };
+  /** Whether it has IELTS for UKVI. A build without it is made with IELTS_UKVI=off. */
+  const ukvi = readFileSync(join(out, 'index.html'), 'utf8').includes('IELTS for UKVI');
+  if (ukvi !== readFileSync(join(out, 'terms.html'), 'utf8').includes('IELTS for UKVI')) throw new Error('The terms and the description disagree about IELTS for UKVI');
+  return { server, site, asked, out, checks, heard, reads, writes, ukvi, base: `http://localhost:${server.address().port}/` };
 }
 
 /** How a learner says how it went, with the check of sounds in the app and without. */

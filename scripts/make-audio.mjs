@@ -1,6 +1,6 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
-//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
+//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ielts-ukvi|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
 //   node scripts/make-audio.mjs --tts <folder> --trial <file.json>   A trial outside the repository: the file has the settings of a manifest, and `recordings`. The sounds go beside it.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

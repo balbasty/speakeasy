@@ -1,4 +1,4 @@
-import { MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../../config.ts';
+import { IELTS_UKVI, MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../../config.ts';
 import { preparing, type State } from './state.ts';
 import { LEVELS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
@@ -24,6 +24,8 @@ export const ALL: readonly Offered[] = [
   { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
   { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...(MARKED_WRITING ? { skills: 'Speaking, listening, reading and writing', minutes: 142 } : MARKED_READING ? { skills: 'Speaking, listening and reading', minutes: 97 } : MARKED_LISTENING ? { skills: 'Speaking and listening', minutes: 47 } : { skills: 'Speaking', minutes: 12 }), listed: true,
     notes: [...(MARKED_WRITING ? [] : [MARKED_READING ? 'Speaking, listening and reading for now. Writing is not here yet.' : MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.']), 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'], load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
+  ...(IELTS_UKVI ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', skills: 'Speaking', minutes: 13, listed: true,
+    notes: ['Only speaking for now. Listening, reading and writing are not here yet.', 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.'], load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];

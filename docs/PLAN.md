@@ -179,6 +179,22 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
   After it there are four questions: what the text is mainly about, then three for an opinion. With long answers the whole takes up to 15 minutes, and the app says so. Two parts of one mock exam are never about the same thing (`apart`).
 - LanguageCert's own website shows this test for work visas, and for settlement only its B1 test (read on 28 December 2026). The page about the exam says so, and advises asking LanguageCert or UKVI before booking.
 
+## The exam: IELTS for UKVI, the speaking
+
+Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking), its
+[scoring](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail), its [tests for UK visas](https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration), and on GOV.UK.
+
+- One entry, `ielts-ukvi`, General Training first. Speaking and listening are the same in Academic, so there will be no second entry: its reading and writing come later as a choice inside this one. **The app has only the speaking** (`partly`, and `notes` in `exams.ts`). The whole test takes about 2 hours 45.
+- **The speaking**, 11 to 14 minutes, with an examiner in the same room, recorded: 1 identity, then everyday subjects, 4 to 5 minutes; 2 a card, one minute for notes, up to two minutes to talk, perhaps one or two short questions, 3 to 4 minutes; 3 a discussion that goes on from the card, more general, 4 to 5 minutes. Four criteria count equally. The mock exam has 4½ + 4 + 4½ minutes.
+- **Our choices:** three subjects with four questions in part 1, the first of them always the week or the home; two themes with three questions each in part 3; the discussion always belongs to the card of the same exam.
+- **What this examiner can do.** It cannot react to what was said, and the pages say so. It can measure how long somebody spoke: after less than five seconds in parts 1 and 3 it says a general line, such as asking for a little more, at most twice in a part and never twice in a row (`isShort` and `SHORT_MOST` in `talk.ts`). The silence that ends a turn does not count. After a talk of less than a minute it asks once to go on (`LEAST` in `script.ts`), and after two minutes it stops the learner.
+  It has no opinion. When the app listens to the words and hears a question back, the examiner says one neutral line. In the other ways there is nothing to tap in part 3, because nothing has to be told.
+- The card is on the screen from the moment it is given until the end of the talk, then it is gone, like the notes. Notes are never saved.
+- **What the app does not say:** a band, a level, that somebody will pass or is ready, that our questions are as hard as the real ones, or which version or test somebody needs. It says that one skill can be taken again only at some centres.
+- **Settlement:** on both lists, with 5.5 in each of the four skills for B2 (4.0 for B1, 7.0 for C1, 8.5 for C2). The rules ask for B2 in speaking and listening from 26 March 2027. Whether low scores in reading and writing matter was not found, and the page says that we do not know.
+- The Home Office plans a new test in place of today's, and the IELTS partners have said that they will not offer to run it. No date was found.
+- `IELTS_UKVI` in `config.ts` says whether the content is there. Without it, nothing in the app, the terms or the description names this exam. `IELTS_UKVI=off npx vite build --mode fixture` makes such a build.
+
 ## The exam: Trinity ISE II
 
 [ISE-2.md](ISE-2.md) has every fact with its source and the date of the check, and what was not found. In short, for the paper edition, which is the one for visas:

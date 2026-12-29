@@ -37,7 +37,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
     <Setup exam={exam} phase={phase} onStart={start} steps={kind.steps(exam)}>
       <section class="card"><h2>{phase === 'roleplay' ? 'Situations' : 'What it is about'}</h2>
         <Choice label="Practise with" value={pick} folded={kind.choose} onChange={v => { setPick(v); setScript(draw(v)); }} options={[{ value: 'any', name: kind.any(exam), more: 'As in the exam' }, ...options.map(x => ({ value: x.id, name: x.title, more: [x.more, x.uses.some(id => uses(s, exam, id)) && 'Practised before.'].filter(Boolean).join(' ') }))]} /></section>
-      {phase === 'personal' && <Letters />}
+      {phase === 'personal' && !exam.personal?.every && <Letters />}
     </Setup>
   );
 }

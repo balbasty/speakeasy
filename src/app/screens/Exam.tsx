@@ -14,7 +14,7 @@ const Lengths = ({ exam, parts }: { exam: Exam; parts: readonly { phase: Phase; 
 export function ExamPage({ exam }: { exam: Exam | null }) {
   const about = exam && ABOUT[exam.id], brief = exam && BRIEF[exam.id];
   if (!exam || !about || !brief) return <><Title>About the exam</Title><NoExam /></>;
-  const of = offered(exam.id), { provider, name } = of, { parts } = exam.mock, areas = exam.conversation?.areas ?? [];
+  const of = offered(exam.id), { provider, name } = of, { parts } = exam.mock, areas = exam.conversation?.areas.some(a => a.after) ? [] : exam.conversation?.areas ?? []; // the subjects of a discussion are ours, and no list of the exam
   const Part = ({ number, phase }: { number: string; phase: Phase }) => { const own = about.parts[phase], H = exam.paper || exam.heard ? 'h4' : 'h3'; return <><H>{number}. {nameAnd(exam, phase, ',')} {timeOf(exam, phase)} minutes</H><p>{own?.text}</p><List of={own?.points ?? []} /></>; };
   return (
     <>

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
 import './scripts/switch.ts'; // before src/config.ts
-import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
+import { EXAMINER_ANSWERS, IELTS_UKVI, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withAnswers, withCheck, withListening } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
 import { licences, packagesOf, thirdParty, uncredited } from './scripts/credits.ts';
@@ -78,9 +78,11 @@ function closed(): Plugin {
   };
 }
 
+/** The words about IELTS for UKVI in the same places. They are left out as long as the app does not have it. */
+const UKVI = ', IELTS for UKVI (only the speaking part)';
 function site(listens: boolean, reads: boolean, writes: boolean): Plugin {
   /** What there is of LanguageCert General, in the description of the site and in the terms. */
-  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return html.replace('(only the speaking for now)', writes ? '(all four skills)' : reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
+  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); if (/IELTS for UKVI/.test(html) && !html.includes(UKVI)) throw new Error('The words about IELTS for UKVI are not as expected'); return (IELTS_UKVI ? html : html.replace(UKVI, '')).replace('(only the speaking for now)', writes ? '(all four skills)' : reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
   let ending = '';
   return {
     name: 'site',
@@ -224,8 +226,8 @@ export default defineConfig(({ mode }) => {
   return {
     base: './',
     plugins: [credits(), site(listens, reads, writes), offline(fake, listens)],
-    resolve: { alias: fake ? [...(writes ? [] : [{ find: '#content/languagecert-general', replacement: path(`./test/fixture/languagecert-general-${reads ? 'read' : listens ? 'heard' : 'spoken'}.ts`) }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    resolve: { alias: fake ? [...(writes ? [] : [{ find: '#content/languagecert-general', replacement: path(`./test/fixture/languagecert-general-${reads ? 'read' : listens ? 'heard' : 'spoken'}.ts`) }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : IELTS_UKVI ? [] : [{ find: '#content/ielts-ukvi', replacement: path('./content/gese-5.json') }] /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
+    define: { __IELTS_UKVI__: JSON.stringify(IELTS_UKVI), __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'] },

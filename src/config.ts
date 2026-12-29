@@ -34,6 +34,10 @@ declare const __MARKED_WRITING__: boolean | undefined;
 /** Whether it has its writing too, and so all four skills. The build looks for `sources` in the content. A build with the invented content can say MARKED_WRITING=off. There is no writing without the reading. */
 export const MARKED_WRITING: boolean = (typeof __MARKED_WRITING__ === 'boolean' ? __MARKED_WRITING__ : undefined) ?? false;
 
+declare const __IELTS_UKVI__: boolean | undefined;
+/** Whether the app has IELTS for UKVI. The build looks for its content, and without it nothing in the app, the terms or the description names it. A build with the invented content can say IELTS_UKVI=off. */
+export const IELTS_UKVI: boolean = (typeof __IELTS_UKVI__ === 'boolean' ? __IELTS_UKVI__ : undefined) ?? false;
+
 declare const __SOUND_CHECK__: boolean | undefined;
 /**
  * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say

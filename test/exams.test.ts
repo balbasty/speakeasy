@@ -1,4 +1,4 @@
-import { MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../src/config.ts';
+import { IELTS_UKVI, MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../src/config.ts';
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
@@ -28,7 +28,7 @@ describe('the exams that the app offers', () => {
     expect(minutes - (id === 'languagecert-general' ? (MARKED_LISTENING && !e.heard ? 35 : 0) + (MARKED_READING && !e.paper ? 50 : 0) + (MARKED_WRITING && !e.sources ? 45 : 0) : 0)).toBe(totalOf(e)); expect(e.name).toBe(`${provider} ${offered(id).name}`); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
     expect(Object.keys(about.parts).filter(p => (e.heard || !HEARD.includes(p as never)) && (e.paper || !READS.includes(p as never)) && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
-    const areas = e.conversation?.areas ?? []; expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
+    const areas = (e.conversation?.areas ?? []).filter(a => !a.after); expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });
   it('come from a file of their own, loaded when needed', async () => {
@@ -59,13 +59,19 @@ describe('choosing an exam', () => {
     expect(byLevel().map(g => g.level)).toEqual(['B1', 'B2']); expect(byLevel().flatMap(g => g.providers.flatMap(p => p.exams))).toHaveLength(EXAMS.length);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
-  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general']); });
+  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(IELTS_UKVI ? ['ielts-ukvi'] : [])]); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
-    for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.notes); expect(!!e.partly, o.id).toBe(!!o.notes?.some(n => /not here yet/.test(n))); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0)); expect(o.skills.toLowerCase()).toBe(e.partly.here); expect([!!e.heard, !!e.paper]).toEqual([MARKED_LISTENING, MARKED_READING]); } }
+    for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.notes); expect(!!e.partly, o.id).toBe(!!o.notes?.some(n => /not here yet/.test(n))); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(o.minutes).toBe(e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0)); expect(o.skills.toLowerCase()).toBe(e.partly.here); expect([!!e.heard, !!e.paper], o.id).toEqual(o.id === 'languagecert-general' ? [MARKED_LISTENING, MARKED_READING] : [false, false]); } }
     expect(offered('languagecert-general').notes).toEqual([...(MARKED_WRITING ? [] : [MARKED_READING ? 'Speaking, listening and reading for now. Writing is not here yet.' : MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.']), 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.']); expect([levelOf(offered('languagecert-general')), levelOf(offered('gese-7'))]).toEqual(['levels A2 to C1', 'level B2']);
   });
+  it.runIf(IELTS_UKVI)('claims no more about IELTS for UKVI than is known', () => {
+    const o = offered('ielts-ukvi'), about = JSON.stringify(ABOUT['ielts-ukvi']), page = read('../src/app/screens/brief.tsx'), own = page.slice(page.indexOf("'ielts-ukvi': {"), page.indexOf("'ise-2': {")) + page.slice(page.indexOf('  ukvi: <>'), page.indexOf('  ielts: <>'));
+    expect(o.notes).toEqual(['Only speaking for now. Listening, reading and writing are not here yet.', 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.']); expect(levelOf(o)).toBe('levels B1 to C2');
+    expect(about).toContain('This one asks prepared questions.'); expect(about).toContain('unofficial'); expect(own).toContain('We found no date.'); expect(own).toContain('We do not know if your scores for reading and writing count too.'); expect(own).toContain('ask them before you book');
+    expect(about + own).not.toMatch(/\bbands?\b|you will pass|ready for|you need (?:General|Academic)/i);
+  });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ...(IELTS_UKVI ? [['ielts-ukvi', true]] : []), ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 28 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });
