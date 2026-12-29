@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CREDITS, PLACES, TOOLS, type Credit, type Text } from '../src/credits.ts';
+import { CREDITS, OURS, PLACES, SOURCE, TOOLS, type Credit, type Text } from '../src/credits.ts';
 import { MODELS } from '../src/models.ts';
-import { SOURCES as CHATS } from '../src/trial-chat/models.ts';
+import { SOURCES as CHATS, VOICE } from '../src/trial-chat/models.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
 const read = (file: string) => readFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), 'utf8');
@@ -21,7 +21,7 @@ export const licences = (credits = CREDITS): Record<string, string> => Object.fr
 
 /** All of it as one plain file. */
 export function thirdParty(credits = CREDITS): string {
-  const models = [...new Map([...[...MODELS, ...SOURCES].map(m => ({ ...m, made: 'an ONNX copy' })), ...Object.values(CHATS).map(m => ({ ...m, made: 'a LiteRT-LM copy' }))].map(m => [m.id as string, m])).values()];
+  const models = [...new Map([...[...MODELS, ...SOURCES, VOICE].map(m => ({ ...m, made: 'an ONNX copy' })), ...Object.values(CHATS).map(m => ({ ...m, made: 'a LiteRT-LM copy' }))].map(m => [m.id as string, m])).values()];
   const about = (c: Credit) => [
     c.name, c.home, `Licence: ${c.licence}`, '', c.what, c.use, PLACES[c.where],
     ...(c.packages ? [`Packages: ${c.packages.join(', ')}`] : []),
@@ -29,7 +29,7 @@ export function thirdParty(credits = CREDITS): string {
     ...c.texts.filter(t => t.from).map(t => `Text from: ${t.from}`),
   ].join('\n');
   const tools = `Tools\n\nWe also work with these. They are not part of the site.\n\n${TOOLS.map(t => `${t.name} (${t.licence}): ${t.use}.`).join('\n')}`;
-  return `Software, fonts, voice and models used by this site\n\n${[...credits.map(c => `${about(c)}\n\n${'-'.repeat(72)}\n\n${joined(c)}`), tools].join(`\n\n${LINE}\n${LINE}\n\n`)}\n`;
+  return `Speakeasy\n${SOURCE}\n\n${OURS}\n\n${LINE}\n${LINE}\n\nSoftware, fonts, voice and models used by this site\n\n${[...credits.map(c => `${about(c)}\n\n${'-'.repeat(72)}\n\n${joined(c)}`), tools].join(`\n\n${LINE}\n${LINE}\n\n`)}\n`;
 }
 
 /** The npm package a module is part of, or null for our own code. Some tools name the modules they add “vite/…” and “rolldown/…”. */

@@ -1,4 +1,9 @@
 import { EXAMINER_ANSWERS, SOUND_CHECK } from './config.ts';
+import { ESPEAK } from './trial-chat/piper/espeak-source.ts';
+
+export const SOURCE = 'https://github.com/balbasty/speakeasy';
+/** What we made ourselves, and what others may do with it. The README says more. */
+export const OURS = 'Our own code is free software under the GNU General Public License, version 3 (GPL-3.0-only). It comes with no warranty. Our own texts and recordings are under Creative Commons Attribution 4.0 (CC BY 4.0), also the recordings of other people as the examiner. If you use one with the voice Alba or VCTK, credit the Centre for Speech Technology Research (CSTR), University of Edinburgh, too. What other people made keeps its own terms.';
 
 /**
  * Everything in this site that other people made. The credits page and third-party.txt are both made from this list.
@@ -21,6 +26,9 @@ export interface Credit {
 const COPIED = 'https://raw.githubusercontent.com';
 const ORT = `${COPIED}/microsoft/onnxruntime/8d85527a010e294a26b274749f74294b2a32cec5`; // the commit that onnxruntime-web was built from
 const CC_BY: Text = { file: 'licences/cc-by-4.0.txt', from: `${COPIED}/spdx/license-list-data/main/text/CC-BY-4.0.txt (the text of https://creativecommons.org/licenses/by/4.0/legalcode)` };
+/** Two entries need it: one for our recordings, one for the voice that Free conversation loads. */
+const VCTK = 'made for Piper from the CSTR VCTK Corpus (version 0.92) by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald, Centre for Speech Technology Research (CSTR), University of Edinburgh';
+const HIFI = 'started from a voice that had learned from recordings of Hi-Fi TTS by NVIDIA (CC BY 4.0).';
 const APACHE: Text = { file: 'licences/apache-2.0.txt', from: 'https://www.apache.org/licenses/LICENSE-2.0.txt' };
 
 export const CREDITS: readonly Credit[] = [
@@ -47,13 +55,13 @@ export const CREDITS: readonly Credit[] = [
   },
   {
     id: 'alba', name: 'Alba', licence: 'CC BY 4.0', home: 'https://datashare.ed.ac.uk/handle/10283/3270', where: 'app',
-    what: 'A computer voice with a Scottish accent. It was made for Piper from the Alba recordings of the Centre for Speech Technology Research (CSTR), University of Edinburgh. It started from a voice that had learned from recordings of Hi-Fi TTS by NVIDIA (CC BY 4.0).',
+    what: `A computer voice with a Scottish accent. It was made for Piper from the Alba recordings of the Centre for Speech Technology Research (CSTR), University of Edinburgh. It ${HIFI}`,
     use: 'It speaks as the examiner if you choose Alba in Settings. With this voice we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voice.',
     texts: [CC_BY],
   },
   {
     id: 'vctk', name: 'VCTK', licence: 'CC BY 4.0', home: 'https://datashare.ed.ac.uk/handle/10283/3443', where: 'app',
-    what: 'Computer voices with accents from many places. They were made for Piper from the CSTR VCTK Corpus (version 0.92) by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald, Centre for Speech Technology Research (CSTR), University of Edinburgh. They started from a voice that had learned from recordings of Hi-Fi TTS by NVIDIA (CC BY 4.0).',
+    what: `Computer voices with accents from many places. They were ${VCTK}. They ${HIFI}`,
     use: 'They speak as the examiner if you choose Callum (p252), Jack (p270), Megan (p253) or Erin (p293) in Settings. We invented these names. With these voices we made new recordings of the examiner’s words, slower and with a different loudness. The app holds only these recordings, not the voices.',
     texts: [CC_BY],
   },
@@ -106,6 +114,18 @@ export const CREDITS: readonly Credit[] = [
     id: 'gemma', name: 'Gemma 4', licence: 'Apache 2.0', home: 'https://huggingface.co/google/gemma-4-E2B-it', where: 'chat', models: ['e2b', 'e4b'],
     what: 'Two language models from Google DeepMind, E2B and the larger E4B.', use: 'They play the examiner in a conversation. Your computer gets them from Hugging Face, and only if you ask for them.',
     texts: [APACHE],
+  },
+  {
+    id: 'piper', name: 'Piper, the VCTK voice', licence: 'CC BY 4.0', home: 'https://huggingface.co/rhasspy/piper-voices', where: 'chat', models: ['piper'],
+    what: `A model that turns text into speech. It was ${VCTK}: https://datashare.ed.ac.uk/handle/10283/3443. It ${HIFI}`,
+    use: 'It reads the replies of the examiner aloud, on your own computer, which gets it from Hugging Face, and only if you ask for it. We offer six of its 109 people: p228, p232, p252, p270, p253 and p293. We make them a little slower and equally loud. This page does not use the program Piper, only this voice.',
+    texts: [CC_BY],
+  },
+  {
+    id: 'espeak-ng', name: 'eSpeak NG', licence: 'GPL 3 or later', home: 'https://github.com/espeak-ng/espeak-ng', where: 'chat',
+    what: 'A program that speaks many languages, by Jonathan Duddington, Reece H. Dunn and many others. Copyright (C) 2005 to 2015 by Jonathan Duddington, (C) 2012 to 2021 by Reece H. Dunn, and by those who are named in its files.',
+    use: `It tells the voice Piper how English words sound. We use only that part, with its rules for British English, in one file that we built ourselves from version ${ESPEAK.version}. Exactly that source: https://github.com/espeak-ng/espeak-ng/tree/${ESPEAK.commit}. What we added, and how to build it: ${SOURCE}/tree/main/scripts/espeak.`,
+    texts: [{ file: 'LICENSE', title: 'eSpeak NG' }, { file: 'licences/unicode-data.txt', title: 'The Unicode data in eSpeak NG', from: `${COPIED}/espeak-ng/espeak-ng/${ESPEAK.commit}/COPYING.UCD` }, { file: 'licences/wasi-libc.txt', title: 'The C library in our file (wasi-libc and musl)', from: 'Zig 0.13.0, the folder lib/libc/wasi, and its own licence' }],
   },
 ];
 

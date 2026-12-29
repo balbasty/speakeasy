@@ -1,4 +1,4 @@
-/** SHA-256 of each 16 MiB part of the two large models, by the SHA-256 of the whole file. Made by scripts/chat-part-hashes.mjs. */
+/** SHA-256 of each 16 MiB part of the two large models and of the voice, by the SHA-256 of the whole file. Made by scripts/chat-part-hashes.mjs. */
 export const WEIGHTS: Record<string, readonly string[]> = {
   '3a08e8d94e23b814ae5414469c370c503813949acb8ceaa17e4ebf8a35af35b5': [
     'c8c40d1b32cfe280c81d29e3399dde12c2275edc42c03ecb4cd5f35aa17a81fe',
@@ -300,5 +300,12 @@ export const WEIGHTS: Record<string, readonly string[]> = {
     '02ce2f907026b21120999637b59dc0a0758b9467977cfdc5934c281ac3b2d1a4',
     '59452f9d979a84ac795d43400e4e787948261819c7892ee9d3133ff882ef9193',
     '6aa1dbf5726be6f6c8d316c1b8590c1947c67bf76abb478f6c00bdbbf1a5118b',
+  ],
+  'fc3d92d266b1a6c03af2a38215e0eee430ca7fb360f641d7c3dcb17c7670c0f3': [
+    'fd396ea1246468afe3a48c71e1979aa72c77efbf41f1247c431ebf82b1f43b8f',
+    '63faa900a86742eef95ff7995f36a0551eae09dd5c7a8c2f7d0863e113e73a2a',
+    '12782204d2bc146025ef8305a31902f1006f11253936e1f181c071333fde610f',
+    '0782a564d4d9d28b82331878e0d8a8ca15a765c3440cd7e88ea65131aabb7459',
+    '8643baac981076118799c0c411c2e220004ba029352498429769afb240d27371',
   ],
 };

@@ -240,8 +240,8 @@ A learner can choose who speaks as the examiner. The people are in `src/people.j
 `engine` is `kokoro` or `piper`, `voice` the name of the voice, `speaker` the person in it if it has several, `credit` an entry in `src/credits.ts`, and `instead` gives other speakers another voice
 where they would sound like this person. The names are invented, because these are computer voices.
 
-[Piper](https://github.com/OHF-Voice/piper1-gpl) speaks with accents that Kokoro does not have. The program has the GPL, and it is only used on our computer: the app has the finished sounds. The voices Alba and VCTK are
-CC BY 4.0, from the University of Edinburgh. Piper needs a Python with `piper-tts` (1.5 or later) and a folder with `en_GB-alba-medium.onnx`, `en_GB-vctk-medium.onnx` and the `.onnx.json` of each, from
+[Piper](https://github.com/OHF-Voice/piper1-gpl) speaks with accents that Kokoro does not have. The program has the GPL 3 or later, and it is only used on our computer: the app has the finished sounds. The voices Alba and VCTK are
+CC BY 4.0, from the University of Edinburgh. Our recordings with them are CC BY 4.0 too, and name both. Piper needs a Python with `piper-tts` (1.5 or later) and a folder with `en_GB-alba-medium.onnx`, `en_GB-vctk-medium.onnx` and the `.onnx.json` of each, from
 [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
 
 ```sh
