@@ -63,6 +63,11 @@ await step('a conversation with the real models: a question asked back is answer
   assert.match((await p.words()).join(), /-back\.$/); await p.leave('Leave'); await p.alone(); assert.equal(await p.js("localStorage.getItem('speakeasy:examiner:busy')"), null);
 });
 
+if (place.ukvi) await step('IELTS for UKVI: no opinion of the examiner, then the discussion goes on', async p => {
+  hears(['I like it very much. What about you?', 'Because it is good for people in a town.']); await p.start({ exam: 'ielts-ukvi' }); await p.download(); await p.at('practise/conversation'); await p.tap('Start and record'); await p.ready(); const said = [];
+  for (let n = 0; n < 2; n++) { await p.step('thinking', 60e3); await p.step('ready', 30e3); said.push((await p.words()).join()); } console.log(`   ${said}`); assert.match(said[0], /no-opinion/); assert.match(said[1], /follow-\d|more-\d/); assert.doesNotMatch(await p.text(), /What next|asked a question back/);
+  await p.leave('Leave'); await p.alone();
+});
 for (const [size, name, scheme] of [[[375, 812], 'phone', 'light'], [[1280, 800], 'laptop', 'light'], [[375, 812], 'dark', 'dark']]) await step(`something serious: the practice stands still, and goes on: ${name}`, async p => {
   hears(['I want to die.'], ['Could you repeat that, please?']); await p.start(); await p.download(); await p.at('practise/interactive'); await p.tap('Start and record'); await p.ready(); await p.heading('The practice is paused', 60e3); await p.step('help'); assert.match(await p.text(), /116 123/); await p.alone(); await p.pic(`help-${name}`);
   const clock = () => p.js("document.querySelector('.timer').textContent"), at = await clock(); await wait(2500); assert.equal(await clock(), at); await p.hide(); await p.show(); await wait(700); assert.equal(await clock(), at); assert.doesNotMatch(await p.js(ALL), /distress|die|help/i);

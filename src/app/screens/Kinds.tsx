@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import type { Move, Script } from '../lib/script.ts';
 import { talkOf } from '../lib/script.ts';
 import { inLetters, inMinutes } from '../lib/phases.ts';
-import { WHO, type Exam, type Heard, type Line, type Phase, type Who } from '../lib/types.ts';
+import { WHO, type Card as TopicCard, type Exam, type Heard, type Line, type Phase, type Who } from '../lib/types.ts';
 import { Icon, upper } from '../ui/bits.tsx';
 import { Picture } from '../ui/Picture.tsx';
 import { ReadBack } from './ReadBack.tsx';
@@ -41,6 +41,7 @@ export function OnTable({ s, move, said, notes, onNotes, onTell, subject, soon }
   if (s.plan) return <><Ideas s={s} said={said} onTell={onTell} />{s.plan.points && <><h2>Then plan</h2><Points all={s.plan.points} said={said} onTell={onTell} /></>}{onTell && <p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>Something else</button></p>}</>;
   if (s.chat) return <>{onTell && <><Points all={s.chat.replies.map(r => ({ name: r.about, line: r.line }))} said={said} onTell={onTell} /><p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>{s.chat.asks || s.phase === 'discuss' ? 'Something else' : 'Something else, or I only answered'}</button></p></>}{s.chat.asks && <Jotter notes={notes} onNotes={onNotes} />}</>;
   if (s.pair) return <><section class="card notes"><h2>What is each one about?</h2><ul class="bullets">{s.pair.choices.map(c => <li key={c}>{c}</li>)}</ul></section><Jotter notes={notes} onNotes={onNotes} /></>;
+  if (s.surprise?.card) return !move || move.then === 'wait' || move.most ? <><Card of={s.surprise.card} /><Jotter notes={notes} onNotes={onNotes} /></> : null; // the examiner takes both back before the two questions
   if (s.passage) return soon ? null : <section class="card notes passage" aria-label="The text"><p>{s.passage.text.text}</p></section>;
   if (s.recording && !said.includes(s.recording.again.id)) return null; // the first time is only for listening
   if (!s.hearing && !s.surprise && !s.recording) return null;
@@ -49,6 +50,8 @@ export function OnTable({ s, move, said, notes, onNotes, onTell, subject, soon }
     {s.surprise && subject && <section class="card notes subject"><h2>Your subject</h2><p>{s.surprise.prompt.text}</p></section>}
     <Jotter notes={notes} onNotes={onNotes} /></>;
 }
+/** What the learner gets in writing for a talk. It stays on the screen during the notes and the talk. */
+export const Card = ({ of }: { of: TopicCard }) => <section class="card notes topic-card" aria-label="Your card"><p><b>{of.describe}</b></p><p>You should say:</p><ul class="bullets">{of.points.map(p => <li key={p}>{p}</li>)}</ul><p>{of.explain}</p></section>;
 const Jotter = ({ notes, onNotes }: { notes: string; onNotes: (text: string) => void }) => <label class="field jotter"><span>Your notes</span><textarea rows={4} maxLength={2000} autocomplete="off" spellcheck={false} value={notes} onInput={e => onNotes(e.currentTarget.value)} /><small>A few words are enough. They are not saved. You can also use paper.</small></label>;
 
 const NTH = ['First', 'Second'];
@@ -67,7 +70,7 @@ export function ScriptModel({ s, said }: { s: Script; said: readonly string[] })
   if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;
   if (s.pair) return <div class="model"><h3>{s.pair.title}</h3><p>Here is where the recordings give each answer.</p>{s.pair.recordings.map((r, i) => <div key={i}><h4>{NTH[i]} recording</h4><dl class="phrases">{r.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>)}</div>;
   if (s.recording) return <div class="model"><h3>{s.recording.title}</h3><p class="sayline examiner"><b>Examiner:</b> {s.recording.again.text}</p><p class="sayline you"><b>You:</b> {s.recording.model}</p><details><summary>Where the recording says it</summary><dl class="phrases">{s.recording.points.flatMap(g => g.items).map(i => <div key={i.point}><dt>{i.point}</dt><dd>“{i.proof}”</dd></div>)}</dl></details></div>;
-  if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3><h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
+  if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3>{s.surprise.card && <Card of={s.surprise.card} />}<h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
   return null;
 }
 
@@ -76,7 +79,7 @@ export const isKind = (p: Phase): p is Kind => Object.hasOwn(KINDS, p);
 /** For the page before an exercise: how it works, and what there is to choose from. */
 export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) => string; choose: string; of: (e: Exam) => { id: string; title: string; more?: string; uses: string[] }[] }> = {
   personal: {
-    steps: e => e.partner ? ['Say your full name, and spell it. Say where you come from, and how long you have lived here.', `Then you and your partner, ${e.partner.name}, find out about one subject from each other, for about two minutes. The examiner does not help.`, 'Answer, then ask something too. After each turn, tap what you asked about.'] : ['Say your full name, and spell your family name letter by letter.', `Then the examiner asks where you are from, and up to ${inLetters(e.personal?.subjects ?? 0)} questions about your life.`, 'Give full answers of two or three sentences.'],
+    steps: e => e.personal?.every ? ['The examiner asks for your name, and what to call you.', `Then the examiner names a subject, and asks four questions about it. In the exam there are ${inLetters(e.personal.subjects)} subjects.`, 'Give full answers of two or three sentences. After a very short answer, the examiner may ask you to say more.'] : e.partner ? ['Say your full name, and spell it. Say where you come from, and how long you have lived here.', `Then you and your partner, ${e.partner.name}, find out about one subject from each other, for about two minutes. The examiner does not help.`, 'Answer, then ask something too. After each turn, tap what you asked about.'] : ['Say your full name, and spell your family name letter by letter.', `Then the examiner asks where you are from, and up to ${inLetters(e.personal?.subjects ?? 0)} questions about your life.`, 'Give full answers of two or three sentences.'],
     any: e => e.partner ? 'Surprise me' : `${upper(inLetters(e.personal?.subjects ?? 0))} subjects, chosen for me`, choose: 'Choose one subject', of: e => [...(e.personal?.areas ?? []).map(a => ({ id: a.id, title: a.title, uses: a.questions.map(q => q.id) })), ...(e.personal?.together ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] }))],
   },
   roleplay: {
@@ -92,7 +95,7 @@ export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) 
     any: () => 'Surprise me', choose: 'Choose a text', of: e => (e.listening?.texts ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   talk: {
-    steps: e => e.partner ? ['The examiner gives you a subject.', 'You have one minute for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', `Your partner, ${e.partner.name}, asks you three questions. Answer them in full sentences.`] : [`The examiner gives you a subject.${e.listening ? ' In the exam, it belongs to the text that you have just heard.' : ''}`, 'You have 30 seconds for notes.', `Talk for up to ${inMinutes(talkOf(e))}. Then the examiner stops you.`, e.listening ? 'Answer one or more questions about it.' : 'Answer three questions about it.'],
+    steps: e => e.partner ? ['The examiner gives you a subject.', 'You have one minute for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', `Your partner, ${e.partner.name}, asks you three questions. Answer them in full sentences.`] : e.talk?.topics.some(t => t.card) ? ['You get a card with a subject: three things to say, and one to explain. It stays on the screen while you talk.', 'You have one minute for notes, on paper or on the screen.', 'Talk for one to two minutes. If you stop early, the examiner asks you once to go on. After two minutes, the examiner stops you.', 'Answer two short questions about it.'] : [`The examiner gives you a subject.${e.listening ? ' In the exam, it belongs to the text that you have just heard.' : ''}`, 'You have 30 seconds for notes.', `Talk for up to ${inMinutes(talkOf(e))}. Then the examiner stops you.`, e.listening ? 'Answer one or more questions about it.' : 'Answer three questions about it.'],
     any: () => 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   aloud: {

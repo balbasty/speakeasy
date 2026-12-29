@@ -4,7 +4,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
-import './scripts/switch.ts'; // before src/config.ts
+import { REAL } from './scripts/switch.ts'; // before src/config.ts
+import { only, skillsFrom, withSkills, type Table } from './scripts/skills.ts';
 import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withAnswers, withCheck, withListening } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
@@ -17,7 +18,7 @@ import { ALL } from './src/app/lib/exams.ts';
 import { linesOf, type Exam } from './src/app/lib/types.ts';
 import type { Offers } from './src/app/examiner/voice.ts';
 import { clipsOf, type General } from './src/app/general/types.ts';
-import { FAKE, general as spokenOnly } from './test/fixture/content.ts';
+import { FAKE } from './test/fixture/content.ts';
 
 const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the chat trial only
@@ -80,9 +81,8 @@ function closed(): Plugin {
   };
 }
 
-function site(listens: boolean, reads: boolean, writes: boolean): Plugin {
-  /** What there is of LanguageCert General, in the description of the site and in the terms. */
-  const hereNow = (html: string) => { if (!html.includes('(only the speaking for now)') && /LanguageCert General/.test(html)) throw new Error('The words about LanguageCert General are not as expected'); return html.replace('(only the speaking for now)', writes ? '(all four skills)' : reads ? '(speaking, listening and reading for now, and no writing yet)' : listens ? '(only the speaking and the listening for now)' : '$&'); };
+/** The pages as they are published. What they say of the exams that are taken skill by skill comes from the content. */
+function site(skills: Table): Plugin {
   let ending = '';
   return {
     name: 'site',
@@ -95,13 +95,13 @@ function site(listens: boolean, reads: boolean, writes: boolean): Plugin {
         res.end(parts[name]);
       });
     },
-    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? html : hereNow(html).replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
+    transformIndexHtml: { order: 'post', handler: (html, ctx) => (ctx.server ? withSkills(html, skills) : withSkills(html, skills).replace('<meta charset="utf-8" />', `<meta charset="utf-8" />\n    <meta http-equiv="Content-Security-Policy" content="${({ '/trial-examiner.html': EXAMINER_CSP, '/trial-chat.html': chatCsp(HOSTS) } as Record<string, string>)[ctx.path] ?? PAGE_CSP}" />\n    <meta name="referrer" content="no-referrer" />`)) },
     writeBundle(options) {
       mkdirSync(`${options.dir}/engine`, { recursive: true });
       for (const [f, bytes] of Object.entries(parts)) writeFileSync(`${options.dir}/engine/${f}`, bytes);
       for (const f of readdirSync(`${options.dir}/assets`)) if (f.startsWith('ort-wasm')) rmSync(`${options.dir}/assets/${f}`); // a second copy that is never used
-      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withListening(withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS), listens));
-      const terms = `${options.dir}/terms.html`; writeFileSync(terms, hereNow(withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS)));
+      const notice = `${options.dir}/privacy.html`; writeFileSync(notice, withListening(withAnswers(withCheck(readFileSync(notice, 'utf8'), SOUND_CHECK), EXAMINER_ANSWERS), Object.values(skills).some(s => s.includes('listening'))));
+      const terms = `${options.dir}/terms.html`; writeFileSync(terms, withSkills(withAnswers(readFileSync(terms, 'utf8'), EXAMINER_ANSWERS), skills));
       const status = publish(`${options.dir}/models`); // no parts of a model that is not whole
       writeFileSync(`${options.dir}/third-party.txt`, thirdParty());
       writeFileSync(`${options.dir}/_headers`, headersFile(HOSTS));
@@ -191,7 +191,7 @@ function offers(all: ReturnType<typeof packs>, fake: boolean): Offers {
 }
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
-function offline(fake: boolean, listens: boolean, people: ReturnType<typeof packs>): Plugin {
+function offline(fake: boolean, skills: Table, people: ReturnType<typeof packs>): Plugin {
   let first = '';
   return {
     name: 'offline', apply: 'build',
@@ -211,10 +211,10 @@ function offline(fake: boolean, listens: boolean, people: ReturnType<typeof pack
           start.source = full.replace(/(\n\s*)(<meta name="entrances")/, (_, gap: string, meta: string) => `${gap}<meta name="parts" content="${partsOf(bundle as Bundle, full.replace(`./${look}`, ''))}" />${gap}${meta}`);
         }
         const voices: Record<string, Record<string, Uint8Array>> = {};
-        for (const { id } of ALL) {
+        for (const { id } of ALL.filter(e => !Object.hasOwn(REAL, e.id) || Object.hasOwn(skills, e.id))) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
           if (fake) { // tests get a short tone for every line but these, to see what happens without
-            for (const l of linesOf(id === 'languagecert-general' && !listens ? spokenOnly() : FAKE[id]!())) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
+            for (const l of linesOf(only(FAKE[id]!(), skills[id], 0))) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
             for (const [fileName, source] of Object.entries(sounds)) this.emitFile({ type: 'asset', fileName, source });
           } else if (existsSync(folder)) for (const f of readdirSync(folder).sort()) if (f.endsWith('.mp3')) sounds[`audio/${id}/${f}`] = readFileSync(`${folder}/${f}`);
         }
@@ -244,14 +244,14 @@ function offline(fake: boolean, listens: boolean, people: ReturnType<typeof pack
 
 export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
-  /** Whether the exam has a listening, a reading and a writing, from the content itself: see src/config.ts. */
-  const real = JSON.parse(readFileSync(path('./content/languagecert-general.json'), 'utf8')) as object, listens = fake ? process.env['MARKED_LISTENING'] !== 'off' : 'heard' in real;
-  const reads = listens && (fake ? process.env['MARKED_READING'] !== 'off' : 'paper' in real), writes = reads && (fake ? process.env['MARKED_WRITING'] !== 'off' : 'sources' in real), people = packs(fake);
+  /** What the app has of each exam, from the content itself: see src/config.ts. */
+  const said = process.env['SKILLS']; if (said && !fake) throw new Error('SKILLS is only for a build with the invented content');
+  const skills = fake ? skillsFrom(Object.keys(FAKE).filter(id => ALL.some(e => e.id === id)).map(id => FAKE[id]!()), said) : REAL, people = packs(fake);
   return {
     base: './',
-    plugins: [credits(), site(listens, reads, writes), offline(fake, listens, people)],
-    resolve: { alias: fake ? [...(writes ? [] : [{ find: '#content/languagecert-general', replacement: path(`./test/fixture/languagecert-general-${reads ? 'read' : listens ? 'heard' : 'spoken'}.ts`) }]), { find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : [] /* the real ones: `imports` in package.json */ },
-    define: { __PACKS__: JSON.stringify(offers(people, fake)), __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    plugins: [credits(), site(skills), offline(fake, skills, people)],
+    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : Object.hasOwn(REAL, 'ielts-ukvi') ? [] : [{ find: '#content/ielts-ukvi', replacement: path('./content/gese-5.json') }] /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
+    define: { __PACKS__: JSON.stringify(offers(people, fake)), __SKILLS__: JSON.stringify(skills), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 }, // the build machine of Cloudflare can be several times slower than ours

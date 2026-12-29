@@ -47,13 +47,13 @@ describe('after a turn that the app has listened to', () => {
 });
 
 describe('in a mock exam', () => {
-  const at = (phase: string): Mock => { let m = begin(planOf(exam, () => 0, () => 0.9), 0, () => 0.9); m = { ...m, at: exam.mock.parts.findIndex(p => p.phase === phase) }; m = heard({ ...m, step: 'examiner', says: { lines: [], opening: 0 } }, 0, () => 0.9); m = { ...m, at: m.at + 1, step: 'ready', says: { lines: [task.prompt], opening: 0 }, clock: { used: 0, since: 0 } }; if (phase === 'conversation') m = { ...m, course: { ...m.course, now: question, left: question.followUps, back: question.back } }; return spoken(speaking(opening(m, 10), 10), { who: 'you', secs: 3, take: null }, 3000, () => 0.9); }, r = () => 0.9;
+  const at = (phase: string): Mock => { let m = begin(planOf(exam, () => 0, () => 0.9), 0, () => 0.9); m = { ...m, at: exam.mock.parts.findIndex(p => p.phase === phase) }; m = heard({ ...m, step: 'examiner', says: { lines: [], opening: 0 } }, 0, () => 0.9); m = { ...m, at: m.at + 1, step: 'ready', says: { lines: [task.prompt], opening: 0 }, clock: { used: 0, since: 0 } }; if (phase === 'conversation') m = { ...m, course: { ...m.course, now: question, left: question.followUps, back: question.back! } }; return spoken(speaking(opening(m, 10), 10), { who: 'you', secs: 3, take: null }, 3000, () => 0.9); }, r = () => 0.9;
   const last = (m: Mock) => m.says.lines.map(l => l.id);
   it('the examiner says the line that was chosen', () => { const m = answer(at('interactive'), { line: task.replies[2]!.line, about: 'fake thing 3' }, 3000, r); expect([m.step, last(m)]).toEqual(['examiner', ['task-1-reply-3']]); expect(m.runs[m.at]!.turns.at(-1)).toMatchObject({ who: 'examiner', about: 'fake thing 3' }); });
   it('says the last words again, and counts that', () => { const m = at('conversation'), n = answer(m, 'repeat', 3000, r); expect(last(n)).toEqual(last(m)); expect(n.runs[n.at]!.again).toBe(m.runs[m.at]!.again + 1); });
   it('goes on with the follow-up that fits best, after a calm sentence if there is one, and answers a question asked back', () => {
     const m = at('conversation'), [a, b] = question.followUps.map(l => l.id), n = answer(m, { order: [b!, a!], back: false, first: fill.insult! }, 3000, r); expect(last(n)).toEqual([fill.insult!.id, b]); expect(n.course.left.map(l => l.id)).toEqual([a]);
-    const q = answer(m, { order: [b!, a!], back: true }, 3000, r); expect(last(q)).toEqual([question.back.id]); expect(q.course.left.map(l => l.id)).toEqual([b, a]);
+    const q = answer(m, { order: [b!, a!], back: true }, 3000, r); expect(last(q)).toEqual([question.back!.id]); expect(q.course.left.map(l => l.id)).toEqual([b, a]);
   });
   it('“That is not what I asked” ends with the part, so that it cannot open the part again', () => {
     const { limit } = at('interactive').plan.parts.find(p => p.phase === 'interactive')!, was = at('interactive'), late = { ...was, clock: { used: limit - 15_000, since: 3000 } }, told = answer(late, { line: task.replies[0]!.line, about: 'x' }, 3000, r); expect([told.step, mayDoubt(late, told)]).toEqual(['examiner', true]);

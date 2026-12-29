@@ -2,10 +2,10 @@ import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
-import { MARKED_READING, MARKED_WRITING } from '../config.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
 import { MIX, mockName, mockOf, nameOf } from './lib/phases.ts';
+import { anyHas, has } from './lib/skills.ts';
 import { Part, usePart } from './lib/part.ts';
 import { PHASES, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
@@ -45,7 +45,7 @@ function OnMix({ exam }: { exam: Exam }) { const L = usePart(heard); return L ? 
 const sitting = new Part(() => import('./screens/ListenMock.tsx'));
 function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); return L ? <L.ListenMock exam={exam} /> : <Frame page="practise"><Coming part={sitting} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = ['mock', 'paper', 'listen', 'listen-mix', ...(MARKED_READING ? ['paper/reading'] : []), ...(MARKED_WRITING ? ['paper/writing'] : [])];
+const OWN = ['mock', 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -74,8 +74,8 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
 /** An old link, or one for another exam: this exam does not have the part. */
 const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {phasesOf(exam).map(p => nameOf(exam, p)).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
 
-/** Parts that no exam has in a build without the reading of LanguageCert General, so their addresses lead nowhere. */
-const LATER: readonly string[] = MARKED_READING ? [] : ['words', 'missing'];
+/** Parts that only the reading of LanguageCert General has. In a build without it, their addresses lead nowhere. */
+const LATER: readonly string[] = has('languagecert-general', 'reading') ? [] : ['words', 'missing'];
 /** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
 export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
   const phase = page === 'practise' && PHASES.includes(a as Phase) && !LATER.includes(a) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(b ? `${a}/${b}` : a)) || tabs) ? PAGES[page]! : null;

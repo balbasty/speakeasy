@@ -3,7 +3,7 @@ import { GeneralProgress, known } from '../general/pages.tsx';
 import { inWords } from '../lib/clock.ts';
 import { aboutNames } from '../lib/exams.ts';
 import { doneIn, oftenMissed, onPaper, spoken, uses, withSound } from '../lib/next.ts';
-import { nameOf, writes } from '../lib/phases.ts';
+import { nameOf, onPaperIn } from '../lib/phases.ts';
 import type { Practice } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
 import { PHASES, phasesOf, type Exam, type ExamId, type Phase } from '../lib/types.ts';
@@ -24,7 +24,7 @@ export function Progress({ id, exam }: { id: ExamId | null; exam: Exam | null })
   return (
     <>
       <Title sub="What you practised, and for how long. This is not a mark, and it does not say if you will pass.">Progress</Title>
-      <section class="card"><h2>So far</h2>{(aloud > 0 || !(paper.length + heard.length)) && <><p class="big">{inWords(spoken(ps))}</p><p>of speaking in {plural(aloud, 'practice', 'practices')}</p><Shares ps={ps} phases={phases} /></>}{heard.length > 0 && <p><b>{inWords(total(heard))}</b> of listening in {plural(heard.length, 'practice', 'practices')}</p>}{paper.length > 0 && <p><b>{inWords(total(paper))}</b> of {exam && !writes(exam) ? 'reading' : 'reading and writing'} in {plural(paper.length, 'practice', 'practices')}</p>}
+      <section class="card"><h2>So far</h2>{(aloud > 0 || !(paper.length + heard.length)) && <><p class="big">{inWords(spoken(ps))}</p><p>of speaking in {plural(aloud, 'practice', 'practices')}</p><Shares ps={ps} phases={phases} /></>}{heard.length > 0 && <p><b>{inWords(total(heard))}</b> of listening in {plural(heard.length, 'practice', 'practices')}</p>}{paper.length > 0 && <p><b>{inWords(total(paper))}</b> of {exam ? onPaperIn(exam, 'and') : 'reading and writing'} in {plural(paper.length, 'practice', 'practices')}</p>}
         <table><thead><tr><th scope="col">Part</th><th scope="col">Practices</th><th scope="col">{exam?.paper || exam?.heard ? 'Time' : 'Speaking'}</th></tr></thead><tbody>{phases.map(p => { const own = ps.filter(x => x.phase === p); return <tr key={p}><th scope="row" class={`part-${p}`}><i />{nameOf(exam, p)}</th><td>{own.length}</td><td>{own.length ? inWords(total(own)) : '–'}</td></tr>; })}</tbody></table></section>
       <GeneralProgress />
       <section class="card"><h2>Often left out</h2>{missed.length ? <><p>You often left these unticked. Try them next time.</p><ul class="missed">{missed.map(m => <li key={m.phase + m.item}><span>{m.item}</span><small>{nameOf(exam, m.phase)}: left out {m.missed} of {m.of} times</small></li>)}</ul></> : <p>When you leave the same point unticked more than once, it shows here.</p>}</section>

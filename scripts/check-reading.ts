@@ -15,9 +15,17 @@ const ORDER: readonly ReadPhase[] = ['words', 'missing', 'texts', 'reading'];
 const row = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 const paragraphs = (text: string) => text.split('\n\n');
 
-/** Checks the form of the reading of LanguageCert General. `rule`: the minutes of the parts, and of all of it. `write`: the same for the writing, whose two parts come after it in the same plan. */
-export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: Tools, rule: { minutes: readonly number[]; whole: number }, write?: { minutes: readonly number[]; whole: number }) {
-  const has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x;
+const has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x;
+/** The minutes of the parts of a sitting, and of all of it. */
+interface Rule { minutes: readonly number[]; whole: number }
+/** Checks the plan of the reading and of the writing, or of the one that is there. */
+export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule, write?: Rule) {
+  const order: PaperPhase[] = [...(read ? ORDER : []), ...(write ? ['sources', 'writing'] as const : [])], minutes = [...(read?.minutes ?? []), ...(write?.minutes ?? [])], whole = (read?.whole ?? 0) + (write?.whole ?? 0);
+  const plan = obj(e.paper, 'paper', ['minutes', 'each', 'parts']); if (plan.minutes !== whole) bad('paper.minutes', `must be ${whole}`); if (plan.each !== true) bad('paper.each', 'must be true');
+  list(plan.parts, 'paper.parts', order.length, order.length, (x, p) => { const i = Number(/\d+/.exec(p)), named = !['words', 'missing'].includes(order[i]!) || has(x, 'name'), o = obj(x, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== order[i]) bad(`${p}.phase`, `must be “${order[i]}”`); if (o.minutes !== minutes[i]) bad(`${p}.minutes`, `must be ${minutes[i]}`); if (named) text(o.name, `${p}.name`); });
+}
+/** Checks the form of the reading of LanguageCert General. */
+export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: Tools) {
   /** Reasons against other answers: against all of them, or, with `some`, against at least one. */
   const not = (x: unknown, p: string, letters: readonly string[], answer: unknown, some = false) => {
     const others = letters.filter(l => l !== answer), o = obj(x, p, some ? others.filter(l => has(x, l)) : others);
@@ -69,9 +77,6 @@ export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: To
       function article(before: string, all: string[], r: string) { const a = /\b(an?) $/i.exec(before)?.[1]?.toLowerCase(); if (a) for (const w of all) if (/^(?:[aeio]|u(?!s|ni|ti)|hour|honest)/i.test(w) !== (a === 'an')) bad(`${r}.options`, `“${w}” does not fit after “${a}”`); }
     });
   }
-  const order: PaperPhase[] = [...ORDER, ...(write ? ['sources', 'writing'] as const : [])], minutes = [...rule.minutes, ...(write?.minutes ?? [])], whole = rule.whole + (write?.whole ?? 0);
-  const plan = obj(e.paper, 'paper', ['minutes', 'each', 'parts']); if (plan.minutes !== whole) bad('paper.minutes', `must be ${whole}`); if (plan.each !== true) bad('paper.each', 'must be true');
-  list(plan.parts, 'paper.parts', order.length, order.length, (x, p) => { const i = Number(/\d+/.exec(p)), named = i > 1 || has(x, 'name'), o = obj(x, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== order[i]) bad(`${p}.phase`, `must be “${order[i]}”`); if (o.minutes !== minutes[i]) bad(`${p}.minutes`, `must be ${minutes[i]}`); if (named) text(o.name, `${p}.name`); });
 }
 
 /* ---------- What the form alone does not show ---------- */

@@ -1,0 +1,2778 @@
+{
+  "id": "ielts-ukvi",
+  "name": "IELTS General Training (for UKVI)",
+  "level": "B2",
+  "source": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking",
+  "partly": {
+    "here": "speaking and writing",
+    "missing": [
+      "listening",
+      "reading"
+    ],
+    "minutes": 165
+  },
+  "apart": [
+    [
+      "first-music",
+      "card-live"
+    ],
+    [
+      "first-sport",
+      "card-contest"
+    ],
+    [
+      "first-travel",
+      "first-way"
+    ],
+    [
+      "first-languages",
+      "card-quickly"
+    ]
+  ],
+  "greeting": [
+    {
+      "id": "hello",
+      "text": "Hello, and welcome to the speaking test. I'm your examiner today."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-talk",
+      "text": "Thank you. That's the end of part one. In part two, I'll give you a card with a subject, and I'd like you to talk about it for one to two minutes."
+    },
+    {
+      "id": "to-conversation",
+      "text": "Thank you. We'll put your card away now. In the last part, I'd like to ask you some more general questions that are linked to it."
+    },
+    {
+      "id": "end",
+      "text": "Thank you. That's the end of the speaking test."
+    },
+    {
+      "id": "goodbye",
+      "text": "Goodbye, and enjoy the rest of your day."
+    }
+  ],
+  "short": [
+    {
+      "id": "more-1",
+      "text": "Could you say a little more about that?"
+    },
+    {
+      "id": "more-2",
+      "text": "What else comes to mind when you think about it?"
+    },
+    {
+      "id": "more-3",
+      "text": "Is there anything that you'd like to add?"
+    }
+  ],
+  "fill": {
+    "again": [
+      {
+        "in": [
+          "conversation"
+        ],
+        "line": {
+          "id": "again-2",
+          "text": "Sorry, I didn't catch that. Could you say it again, please?"
+        }
+      }
+    ],
+    "goOn": [
+      {
+        "in": [
+          "conversation"
+        ],
+        "line": {
+          "id": "go-on-1",
+          "text": "Please go on."
+        }
+      }
+    ],
+    "sexual": {
+      "id": "leave-subject",
+      "text": "I'd prefer to leave that subject. Let's go on with the test."
+    },
+    "insult": {
+      "id": "kind-words",
+      "text": "I'd rather not talk about people in that way. Let's go on with the test."
+    },
+    "repeat": {
+      "id": "again-1",
+      "text": "Of course. I'll ask you once more."
+    }
+  },
+  "mock": {
+    "minutes": 13,
+    "start": [],
+    "end": [
+      "end",
+      "goodbye"
+    ],
+    "parts": [
+      {
+        "phase": "personal",
+        "number": "1",
+        "minutes": 4.5,
+        "opening": [
+          "hello"
+        ],
+        "short": "The examiner asks your name, and then four questions about each of three everyday subjects.",
+        "next": [
+          {
+            "item": "I began to speak without a long silence.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "I talked about the present and also about the past or the future.",
+            "go": "practise/quiet",
+            "name": "Practise without speaking"
+          },
+          {
+            "item": "I said the ends of words, such as the \"s\" in \"lives\" and the \"d\" in \"moved\".",
+            "go": "practise/sounds/last-sounds",
+            "name": "Sounds and words: The last sound"
+          }
+        ]
+      },
+      {
+        "phase": "talk",
+        "number": "2",
+        "name": "Talk from a card",
+        "minutes": 4,
+        "opening": [
+          "to-talk"
+        ],
+        "short": "You get a card with a subject, and one minute for notes. Then you talk for one to two minutes, and answer two short questions.",
+        "next": [
+          {
+            "item": "When I couldn't find a word, I said it in another way and went on.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          },
+          {
+            "item": "I used long sentences too, with words such as \"because\", \"although\", \"which\" or \"when\".",
+            "go": "practise/sentences/longer",
+            "name": "Short sentences: Longer sentences"
+          },
+          {
+            "item": "I made my pauses between ideas, and not in the middle of them.",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I said the important words more strongly than the others.",
+            "go": "practise/sentences/contrast",
+            "name": "Short sentences: Showing a difference"
+          }
+        ]
+      },
+      {
+        "phase": "conversation",
+        "number": "3",
+        "name": "Discussion",
+        "minutes": 4.5,
+        "opening": [
+          "to-conversation"
+        ],
+        "short": "The examiner asks more general questions that go on from your card. You give opinions, reasons and examples.",
+        "next": [
+          {
+            "item": "I gave an opinion in every answer, and a reason for it.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I showed the other side at least once, for example with \"on the other hand\".",
+            "go": "practise/phrases/agreeing",
+            "name": "Useful phrases: Agreeing and disagreeing"
+          },
+          {
+            "item": "I used at least one sentence with \"if\" and \"would\".",
+            "go": "practise/quiet",
+            "name": "Practise without speaking"
+          },
+          {
+            "item": "I said how sure I was at least once, for example with \"probably\" or \"it might\".",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I could understand every word of mine in the recording.",
+            "go": "practise/sounds/last-sounds",
+            "name": "Sounds and words: The last sound"
+          }
+        ]
+      }
+    ]
+  },
+  "paper": {
+    "minutes": 60,
+    "each": true,
+    "parts": [
+      {
+        "phase": "sources",
+        "minutes": 20,
+        "name": "Write a letter"
+      },
+      {
+        "phase": "writing",
+        "minutes": 40,
+        "name": "Write an essay"
+      }
+    ]
+  },
+  "personal": {
+    "every": {
+      "first": [
+        "first-week",
+        "first-home"
+      ],
+      "check": {
+        "id": "ask-document",
+        "text": "Thank you. In the real test, the examiner looks at your identity document now. Here, we can go straight on."
+      },
+      "start": {
+        "id": "to-questions",
+        "text": "In this first part, I'd like to ask you some questions about yourself and about everyday subjects."
+      },
+      "between": [
+        {
+          "id": "next-subject-1",
+          "text": "Thank you. Now for something different."
+        },
+        {
+          "id": "next-subject-2",
+          "text": "All right. We'll leave that there and take another subject."
+        }
+      ]
+    },
+    "opening": [
+      {
+        "id": "ask-name",
+        "text": "Could you tell me your full name, please?"
+      },
+      {
+        "id": "ask-call",
+        "text": "Thank you. And what would you like me to call you?"
+      }
+    ],
+    "subjects": 3,
+    "areas": [
+      {
+        "id": "first-week",
+        "title": "What you do during the week",
+        "intro": {
+          "id": "first-week-intro",
+          "text": "Let's talk about what you do during the week."
+        },
+        "questions": [
+          {
+            "id": "first-week-1",
+            "ask": {
+              "id": "first-week-1-ask",
+              "text": "Do you work, do you study, or do you spend your days in another way?"
+            },
+            "model": "At the moment I'm doing a course in hotel management, and I work in a café on Saturdays. The course takes up most of my week, because we have classes every morning and a lot of reading to do."
+          },
+          {
+            "id": "first-week-2",
+            "ask": {
+              "id": "first-week-2-ask",
+              "text": "Which part of a normal week do you enjoy most?"
+            },
+            "model": "Probably Wednesday evening, because that's when I meet three friends to play cards. We're all rather bad at it, but it cuts the week in two, and Thursday always feels easier afterwards."
+          },
+          {
+            "id": "first-week-3",
+            "ask": {
+              "id": "first-week-3-ask",
+              "text": "What would you like to spend less time on?"
+            },
+            "model": "Definitely travelling. It takes me nearly an hour to get to college, and the bus is usually too full to read. If I lived closer, I'd have time for a proper breakfast."
+          },
+          {
+            "id": "first-week-4",
+            "ask": {
+              "id": "first-week-4-ask",
+              "text": "What would you like to be doing in a few years that you don't do now?"
+            },
+            "model": "I'd love to run a small guest house by the sea. I'm already learning how to do the accounts, which isn't my favourite subject, but I know I'll need it."
+          }
+        ]
+      },
+      {
+        "id": "first-home",
+        "title": "Your home",
+        "intro": {
+          "id": "first-home-intro",
+          "text": "I'd like to ask you about your home."
+        },
+        "questions": [
+          {
+            "id": "first-home-1",
+            "ask": {
+              "id": "first-home-1-ask",
+              "text": "What can you see from your windows?"
+            },
+            "model": "My kitchen looks out on a car park, which isn't very exciting. But from the bedroom I can see the tops of some old trees, and in spring there are so many birds that I don't need an alarm clock."
+          },
+          {
+            "id": "first-home-2",
+            "ask": {
+              "id": "first-home-2-ask",
+              "text": "Have you changed anything in your home since you've lived there?"
+            },
+            "model": "Yes, I painted the hall yellow. It used to be dark brown, and you felt as if you were walking into a cave. It took a whole weekend, and there's still some paint on my shoes."
+          },
+          {
+            "id": "first-home-3",
+            "ask": {
+              "id": "first-home-3-ask",
+              "text": "Is your home a good place to work or study in?"
+            },
+            "model": "Not really, because I share it with two other people, and one of them plays the trumpet. When I need to concentrate, I sit in the library until it closes."
+          },
+          {
+            "id": "first-home-4",
+            "ask": {
+              "id": "first-home-4-ask",
+              "text": "If you could add one thing to your home, what would it be?"
+            },
+            "model": "I'd add a balcony, even a tiny one. I grew up in a house where we ate outside all summer, and I miss that. A chair and a pot of mint would be enough."
+          }
+        ]
+      },
+      {
+        "id": "first-travel",
+        "title": "Getting around",
+        "intro": {
+          "id": "first-travel-intro",
+          "text": "Let's talk about getting around."
+        },
+        "questions": [
+          {
+            "id": "first-travel-1",
+            "ask": {
+              "id": "first-travel-1-ask",
+              "text": "How do you usually get from place to place?"
+            },
+            "model": "Mostly by bicycle, because my town's quite flat and parking's a nightmare. When it's pouring with rain, I take the tram, although it's always packed on those days."
+          },
+          {
+            "id": "first-travel-2",
+            "ask": {
+              "id": "first-travel-2-ask",
+              "text": "What do you like to do during a long journey?"
+            },
+            "model": "If I'm on a train, I listen to programmes about history. But the truth is that I often just look out of the window, and then I can't remember what the programme was about."
+          },
+          {
+            "id": "first-travel-3",
+            "ask": {
+              "id": "first-travel-3-ask",
+              "text": "Would you rather travel early in the morning or late in the evening?"
+            },
+            "model": "Early in the morning, without a doubt. The streets are empty, the air's fresh, and if something goes wrong, you've still got the whole day to solve it."
+          },
+          {
+            "id": "first-travel-4",
+            "ask": {
+              "id": "first-travel-4-ask",
+              "text": "What would make it easier to get around in your area?"
+            },
+            "model": "I think we need buses that run later. After ten in the evening there's nothing, so if you want to see a film, you often have to go before the end."
+          }
+        ]
+      },
+      {
+        "id": "first-meals",
+        "title": "Meals",
+        "intro": {
+          "id": "first-meals-intro",
+          "text": "I'd like to ask you about meals."
+        },
+        "questions": [
+          {
+            "id": "first-meals-1",
+            "ask": {
+              "id": "first-meals-1-ask",
+              "text": "Which meal of the day matters most to you?"
+            },
+            "model": "Dinner, because it's the only one that I don't eat in a hurry. We turn off the television, sit down together, and everybody complains about their day. It sounds awful, but I love it."
+          },
+          {
+            "id": "first-meals-2",
+            "ask": {
+              "id": "first-meals-2-ask",
+              "text": "Do you prefer to cook, or to let somebody else do it?"
+            },
+            "model": "I prefer to cook, as long as nobody stands behind me and gives advice. It's the one hour when I'm not thinking about anything else. Washing up is a different story, though."
+          },
+          {
+            "id": "first-meals-3",
+            "ask": {
+              "id": "first-meals-3-ask",
+              "text": "How has the way you eat changed over the last few years?"
+            },
+            "model": "It's changed quite a lot. I used to buy ready meals two or three times a week, because I thought I had no time. Now I make a big pot of soup on Sundays, and it lasts until Wednesday."
+          },
+          {
+            "id": "first-meals-4",
+            "ask": {
+              "id": "first-meals-4-ask",
+              "text": "What food from another country would you like to try?"
+            },
+            "model": "I'd like to try proper Ethiopian food, the kind that you eat with a soft, flat bread instead of a fork. A classmate told me about it, and I've been curious ever since."
+          }
+        ]
+      },
+      {
+        "id": "first-music",
+        "title": "Music",
+        "intro": {
+          "id": "first-music-intro",
+          "text": "Let's talk about music."
+        },
+        "questions": [
+          {
+            "id": "first-music-1",
+            "ask": {
+              "id": "first-music-1-ask",
+              "text": "When do you listen to music during the day?"
+            },
+            "model": "Mainly when I'm doing boring jobs, like ironing or cleaning the bath. I can't listen to it while I'm reading, because I start following the words of the song instead of the book."
+          },
+          {
+            "id": "first-music-2",
+            "ask": {
+              "id": "first-music-2-ask",
+              "text": "How did you discover the music that you like now?"
+            },
+            "model": "Mostly through my older sister. We shared a room, and she decided what we listened to, so I knew all her favourite songs by heart before I was ten."
+          },
+          {
+            "id": "first-music-3",
+            "ask": {
+              "id": "first-music-3-ask",
+              "text": "Have you ever learned to play an instrument, or would you like to?"
+            },
+            "model": "My uncle tried to teach me the guitar one summer, but my fingers hurt and I gave up far too early. If I tried again, I'd choose the piano, because at least every key makes a clean sound."
+          },
+          {
+            "id": "first-music-4",
+            "ask": {
+              "id": "first-music-4-ask",
+              "text": "What kind of music would you turn off straight away?"
+            },
+            "model": "The songs that shops play before the winter holidays. I don't mind them in the first week, but after a month of the same five songs, I walk out without buying anything."
+          }
+        ]
+      },
+      {
+        "id": "first-messages",
+        "title": "Messages and calls",
+        "intro": {
+          "id": "first-messages-intro",
+          "text": "I'd like to ask you about messages and phone calls."
+        },
+        "questions": [
+          {
+            "id": "first-messages-1",
+            "ask": {
+              "id": "first-messages-1-ask",
+              "text": "Do you prefer to call people or to send them a message?"
+            },
+            "model": "It depends on what it's about. For practical things, such as a time or an address, a message is better. But if a friend sounds sad, I call, because you can hear much more in a voice."
+          },
+          {
+            "id": "first-messages-2",
+            "ask": {
+              "id": "first-messages-2-ask",
+              "text": "How quickly do you usually answer messages?"
+            },
+            "model": "Too quickly, my friends would say. If I don't reply at once, I forget completely, and then I find the message three weeks later and feel terrible."
+          },
+          {
+            "id": "first-messages-3",
+            "ask": {
+              "id": "first-messages-3-ask",
+              "text": "When did you last write something to somebody by hand?"
+            },
+            "model": "That was in the summer, when I sent my aunt a postcard from the mountains. My handwriting's so bad that she phoned me to ask what it said."
+          },
+          {
+            "id": "first-messages-4",
+            "ask": {
+              "id": "first-messages-4-ask",
+              "text": "What annoys you about the way people use their phones?"
+            },
+            "model": "What really annoys me is when people watch videos on the bus without headphones. I don't want to be rude, so I usually just change seats, but one day I'll say something."
+          }
+        ]
+      },
+      {
+        "id": "first-languages",
+        "title": "Languages",
+        "intro": {
+          "id": "first-languages-intro",
+          "text": "Let's talk about languages."
+        },
+        "questions": [
+          {
+            "id": "first-languages-1",
+            "ask": {
+              "id": "first-languages-1-ask",
+              "text": "Which languages do you hear around you in a normal week?"
+            },
+            "model": "Quite a few, actually. At home we speak Tamil, at work it's English, and the family next door speaks Polish. I can already say good morning and thank you in Polish."
+          },
+          {
+            "id": "first-languages-2",
+            "ask": {
+              "id": "first-languages-2-ask",
+              "text": "What helps you to remember new words?"
+            },
+            "model": "I have to use a new word three times on the same day, or it's gone. So my colleagues sometimes hear strange sentences from me, but it works much better than a list."
+          },
+          {
+            "id": "first-languages-3",
+            "ask": {
+              "id": "first-languages-3-ask",
+              "text": "What's difficult about your first language for people who want to learn it?"
+            },
+            "model": "The letters, I think, because we've got far more of them than English has. And the way we speak isn't the way we write, so even good learners are confused when they listen to a conversation."
+          },
+          {
+            "id": "first-languages-4",
+            "ask": {
+              "id": "first-languages-4-ask",
+              "text": "Do you feel like a different person when you speak another language?"
+            },
+            "model": "A little, yes. In English I'm more polite, perhaps because I learned it from textbooks where everybody says please. In my own language I interrupt people all the time."
+          }
+        ]
+      },
+      {
+        "id": "first-presents",
+        "title": "Presents",
+        "intro": {
+          "id": "first-presents-intro",
+          "text": "I'd like to ask you about presents."
+        },
+        "questions": [
+          {
+            "id": "first-presents-1",
+            "ask": {
+              "id": "first-presents-1-ask",
+              "text": "How do you choose a present for somebody?"
+            },
+            "model": "I listen carefully for months. When somebody says that they'd love to try something, I make a note of it in my phone. That's how my brother got a book about bees."
+          },
+          {
+            "id": "first-presents-2",
+            "ask": {
+              "id": "first-presents-2-ask",
+              "text": "Would you rather get something useful or something surprising?"
+            },
+            "model": "Something useful, I must admit. A good umbrella makes me happier than a funny statue, because I think of the person who gave it to me every time it rains."
+          },
+          {
+            "id": "first-presents-3",
+            "ask": {
+              "id": "first-presents-3-ask",
+              "text": "Is it a good idea to give people money as a present?"
+            },
+            "model": "It can be, if you know what it's for. When my cousin moved into her first flat, we all put something in an envelope so that she could buy a washing machine. Without a reason, it feels a bit cold."
+          },
+          {
+            "id": "first-presents-4",
+            "ask": {
+              "id": "first-presents-4-ask",
+              "text": "When do people give presents in the place where you grew up?"
+            },
+            "model": "In my family, children get something at New Year, and adults usually get nothing except food. Guests always bring sweets, though, so nobody has to go without."
+          }
+        ]
+      },
+      {
+        "id": "first-animals",
+        "title": "Animals",
+        "intro": {
+          "id": "first-animals-intro",
+          "text": "Let's talk about animals."
+        },
+        "questions": [
+          {
+            "id": "first-animals-1",
+            "ask": {
+              "id": "first-animals-1-ask",
+              "text": "Which animals do you see most often where you live?"
+            },
+            "model": "Pigeons, I'm afraid, hundreds of them. But there's also a fox that crosses our street at night, and he's so calm that he stops and looks at you."
+          },
+          {
+            "id": "first-animals-2",
+            "ask": {
+              "id": "first-animals-2-ask",
+              "text": "Did you have an animal, or want one, when you were a child?"
+            },
+            "model": "I desperately wanted a dog, but we lived on the fifth floor and my mother said no. In the end, I got two snails in a box, which I found quite exciting at the time."
+          },
+          {
+            "id": "first-animals-3",
+            "ask": {
+              "id": "first-animals-3-ask",
+              "text": "Which animals are you afraid of, if any?"
+            },
+            "model": "I'm not really scared of spiders or snakes, but I don't trust geese. One of them chased me across a farm when I was seven, and I still cross the road when I see one."
+          },
+          {
+            "id": "first-animals-4",
+            "ask": {
+              "id": "first-animals-4-ask",
+              "text": "What do you think about keeping animals in a city flat?"
+            },
+            "model": "I think it's fine for a cat, or for a fish, of course. A big dog is different, because it needs to run, and most people underestimate how much time that takes."
+          }
+        ]
+      },
+      {
+        "id": "first-way",
+        "title": "Finding your way",
+        "intro": {
+          "id": "first-way-intro",
+          "text": "I'd like to ask you about finding your way."
+        },
+        "questions": [
+          {
+            "id": "first-way-1",
+            "ask": {
+              "id": "first-way-1-ask",
+              "text": "How do you find your way in a place that you don't know?"
+            },
+            "model": "I look at the map on my phone before I leave, and I try to remember one or two big buildings. I don't like walking around with my eyes on a screen, because you miss everything."
+          },
+          {
+            "id": "first-way-2",
+            "ask": {
+              "id": "first-way-2-ask",
+              "text": "How often do people ask you for directions?"
+            },
+            "model": "All the time, even when I'm on holiday. I must have a helpful face. The trouble is that I mix up left and right, so I usually just walk part of the way with them."
+          },
+          {
+            "id": "first-way-3",
+            "ask": {
+              "id": "first-way-3-ask",
+              "text": "Have you ever enjoyed being lost?"
+            },
+            "model": "Yes, once, in the old part of a town in Morocco. I'd been looking for my hotel for an hour when I found a tiny square where two men were playing chess, and I stayed there all afternoon."
+          },
+          {
+            "id": "first-way-4",
+            "ask": {
+              "id": "first-way-4-ask",
+              "text": "Should children still learn to read a paper map?"
+            },
+            "model": "I'd say so. A phone tells you where to turn, but a map shows you how everything fits together. Besides, a map doesn't run out of battery in the middle of a forest."
+          }
+        ]
+      },
+      {
+        "id": "first-remember",
+        "title": "Remembering things",
+        "intro": {
+          "id": "first-remember-intro",
+          "text": "Let's talk about remembering things."
+        },
+        "questions": [
+          {
+            "id": "first-remember-1",
+            "ask": {
+              "id": "first-remember-1-ask",
+              "text": "What kind of things do you forget most easily?"
+            },
+            "model": "Names, without a doubt. I can tell you what somebody was wearing and what we talked about, but the name disappears within five minutes. It's quite embarrassing at parties."
+          },
+          {
+            "id": "first-remember-2",
+            "ask": {
+              "id": "first-remember-2-ask",
+              "text": "How do you remind yourself of something important?"
+            },
+            "model": "I put an object in the wrong place, which sounds odd. If I have to post a letter, I leave it in my shoe, so I can't go out without noticing it."
+          },
+          {
+            "id": "first-remember-3",
+            "ask": {
+              "id": "first-remember-3-ask",
+              "text": "What did you have to learn by heart at school?"
+            },
+            "model": "We had to learn a long poem about a river. I still know the first half, and sometimes I say it to myself when I can't sleep. The second half has gone for ever."
+          },
+          {
+            "id": "first-remember-4",
+            "ask": {
+              "id": "first-remember-4-ask",
+              "text": "What would you like to be able to remember better?"
+            },
+            "model": "I wish I could remember how my grandmother made her pickled lemons. I watched her hundreds of times, but I never wrote anything down, and nobody else in the family did either."
+          }
+        ]
+      },
+      {
+        "id": "first-sport",
+        "title": "Sport",
+        "intro": {
+          "id": "first-sport-intro",
+          "text": "I'd like to ask you about sport."
+        },
+        "questions": [
+          {
+            "id": "first-sport-1",
+            "ask": {
+              "id": "first-sport-1-ask",
+              "text": "How big a part does sport play in your life?"
+            },
+            "model": "Not as big as I'd like. I play badminton with a neighbour every other week, and that's about it. We laugh more than we run, but it still counts."
+          },
+          {
+            "id": "first-sport-2",
+            "ask": {
+              "id": "first-sport-2-ask",
+              "text": "What sport did you do at school, and how did you feel about it?"
+            },
+            "model": "We did a lot of gymnastics, and I couldn't stand it, because I was the tallest in the class and I kept falling off things. Handball was better, since nobody expected me to be elegant."
+          },
+          {
+            "id": "first-sport-3",
+            "ask": {
+              "id": "first-sport-3-ask",
+              "text": "Which sport is most popular in the place where you grew up?"
+            },
+            "model": "Volleyball, which surprises people, because they always expect football. Every village has a court, and on summer evenings you'll find three generations playing on the same team."
+          },
+          {
+            "id": "first-sport-4",
+            "ask": {
+              "id": "first-sport-4-ask",
+              "text": "What sport would you like to try one day?"
+            },
+            "model": "I've always wanted to try rowing. I like the idea of being on the water at six in the morning, although I'm not so sure about getting up at five."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "At the moment I'm...",
+        "use": "to say what you are doing in this part of your life"
+      },
+      {
+        "text": "I'm originally from..., but I've lived here since...",
+        "use": "to say where you are from"
+      },
+      {
+        "text": "It depends on what it's about.",
+        "use": "when there is more than one answer"
+      },
+      {
+        "text": "Mostly..., because...",
+        "use": "to answer and give a reason at once"
+      },
+      {
+        "text": "I used to..., but these days I...",
+        "use": "to say what has changed"
+      },
+      {
+        "text": "I must admit that...",
+        "use": "to say something honest or a little surprising"
+      },
+      {
+        "text": "What I like most is...",
+        "use": "to put the important thing first"
+      },
+      {
+        "text": "I can't stand...",
+        "use": "to say that you dislike something very much"
+      },
+      {
+        "text": "If I had the chance, I'd...",
+        "use": "to talk about a wish"
+      },
+      {
+        "text": "I've never thought about that before.",
+        "use": "to gain a moment"
+      },
+      {
+        "text": "Sorry, could you repeat the question?",
+        "use": "when you didn't hear it"
+      },
+      {
+        "text": "Sorry, what does that word mean?",
+        "use": "when one word is new"
+      }
+    ],
+    "checklist": [
+      "I answered every question with two or more sentences.",
+      "I gave a reason, a detail or an example in most answers.",
+      "I began to speak without a long silence.",
+      "I used words of my own, and did not just repeat the question.",
+      "I talked about the present and also about the past or the future.",
+      "I did not use \"good\", \"nice\" or \"very\" again and again.",
+      "I said the ends of words, such as the \"s\" in \"lives\" and the \"d\" in \"moved\"."
+    ]
+  },
+  "talk": {
+    "prepare": 60,
+    "most": 120,
+    "notes": {
+      "id": "talk-notes",
+      "text": "You have one minute to think about what you're going to say. You can make some notes if you like."
+    },
+    "begin": {
+      "id": "talk-begin",
+      "text": "Your minute is over. You can talk for up to two minutes, and I'll tell you when the time is up. Please start now."
+    },
+    "longer": {
+      "id": "talk-longer",
+      "text": "You still have some time. What else could you say about it?"
+    },
+    "stop": {
+      "id": "talk-stop",
+      "text": "Thank you. I'll have to stop you there, because the time is up."
+    },
+    "thanks": {
+      "id": "talk-thanks",
+      "text": "Thank you."
+    },
+    "topics": [
+      {
+        "id": "card-laugh",
+        "title": "Somebody who makes people laugh",
+        "prompt": {
+          "id": "card-laugh-prompt",
+          "text": "I'd like you to describe somebody you know who makes other people laugh."
+        },
+        "card": {
+          "describe": "Describe somebody you know who makes other people laugh.",
+          "points": [
+            "who this person is",
+            "how you know each other",
+            "what they do or say that is funny"
+          ],
+          "explain": "and explain how you feel after you have spent time with them."
+        },
+        "asks": [
+          {
+            "id": "card-laugh-1",
+            "text": "What is this person like when they have to be serious?"
+          },
+          {
+            "id": "card-laugh-2",
+            "text": "Who else do you know with a good sense of humour?"
+          }
+        ],
+        "model": {
+          "text": "I'm going to talk about my colleague Samir, who's easily the funniest person I know. We met about four years ago, when I started working in the kitchen of a big school. On my first day I was really nervous, and he told me, with a completely serious face, that new people had to sing before lunch. I actually started singing! Everybody laughed, and after that I wasn't nervous any more. What's interesting is that he never tells jokes, you know, the kind that you learn by heart. He just notices things. For example, he can copy the way our boss opens a door, and you know at once who it is. He also gives names to all the machines. The old oven is called Margaret, and when she doesn't work, he apologises to us for her bad mood. But he's careful as well. I've never heard him laugh at somebody who was having a hard time. Mostly, he laughs at himself. So how do I feel after a day with him? Well, tired, because the work's hard, but somehow lighter. Things that seemed like a big problem in the morning look quite small by the afternoon. When he was away for two weeks last spring, the kitchen was, um, clean and quiet and absolutely horrible. That's when I understood that being funny isn't a small thing. It's something that he gives to all of us, every single day.",
+          "notes": [
+            "Samir, school kitchen, four years",
+            "first day: \"sing before lunch\"",
+            "no jokes, he notices things; the oven Margaret",
+            "after: tired, but lighter"
+          ]
+        }
+      },
+      {
+        "id": "card-familiar",
+        "title": "Somebody you often see but don't know well",
+        "prompt": {
+          "id": "card-familiar-prompt",
+          "text": "I'd like you to describe somebody you often see but don't know well."
+        },
+        "card": {
+          "describe": "Describe somebody you often see but don't know well.",
+          "points": [
+            "where and when you see this person",
+            "what they look like",
+            "what they are usually doing"
+          ],
+          "explain": "and explain why you have noticed this person."
+        },
+        "asks": [
+          {
+            "id": "card-familiar-1",
+            "text": "What would you ask this person if you had the chance?"
+          },
+          {
+            "id": "card-familiar-2",
+            "text": "Are you good at remembering faces?"
+          }
+        ],
+        "model": {
+          "text": "There's a man I see almost every morning, and I don't even know his name. I walk through a small park on my way to the station, at about twenty past seven, and he's always there, near the pond. He's probably about seventy, quite tall, with a grey beard, and he wears a bright red hat, even in summer. What he does is a bit unusual. He's got a long stick with a kind of hook at the end, and he takes rubbish out of the water. Cans, plastic bags, once even a child's scooter. He does it very slowly and calmly, as if he were fishing. At first I thought that somebody paid him for it. But he's got no uniform, and he's there at weekends as well, so I suppose he just decided to do it. We've never had a real conversation. We say good morning, and once he held up an old football and said, \"Not bad today!\" I think I noticed him because of the hat, to be honest, but that isn't why I still look for him. It's more that everybody else in the park is in a hurry, me included, and he isn't. He's looking after a place that belongs to all of us, and he doesn't make any fuss about it. When he isn't there, I actually worry a little. And, um, since last winter I've started picking up a can now and then myself.",
+          "notes": [
+            "park, twenty past seven, near the pond",
+            "tall, grey beard, red hat",
+            "long stick, takes rubbish out of the water",
+            "everybody hurries, he doesn't"
+          ]
+        }
+      },
+      {
+        "id": "card-square",
+        "title": "A place that is sometimes full and sometimes empty",
+        "prompt": {
+          "id": "card-square-prompt",
+          "text": "I'd like you to describe a place that you've seen both full of people and almost empty."
+        },
+        "card": {
+          "describe": "Describe a place that you have seen both full of people and almost empty.",
+          "points": [
+            "where it is",
+            "what it is like when it is full",
+            "what it is like when it is almost empty"
+          ],
+          "explain": "and explain when you like it better."
+        },
+        "asks": [
+          {
+            "id": "card-square-1",
+            "text": "What is this place like in bad weather?"
+          },
+          {
+            "id": "card-square-2",
+            "text": "Would you take a visitor there?"
+          }
+        ],
+        "model": {
+          "text": "The place I'd like to describe is the main square in my home town, in the south of Italy. It's in front of the old town hall, and it's got a fountain in the middle and cafés on three sides. On Saturday evenings, you can hardly cross it. Whole families walk up and down, teenagers sit on the edge of the fountain, and children are still playing football at eleven o'clock. It's loud and warm, and it smells of coffee and, um, roasted nuts. You can't go there if you're in a hurry, because you'll meet at least five people who want to know how your mother is. Then there's the other square. One summer I had a job in a bakery, so I had to cross it at four in the morning. There was nobody there, just a man cleaning the street and a few cats. I could hear the water in the fountain, which you never notice during the day. And I looked up for the first time, and saw that there were stone faces above the windows. I'd lived there for nineteen years, and I'd never seen them! So when do I like it better? I know that most people would say on Saturday, because a square without people is a bit sad. But I prefer it early in the morning. When it's full, I look at the people, and when it's empty, I finally look at the place.",
+          "notes": [
+            "main square, my home town, fountain",
+            "Saturday evening: families, football, noise",
+            "four in the morning: cats, water, stone faces",
+            "better empty: I see the place"
+          ]
+        }
+      },
+      {
+        "id": "card-water",
+        "title": "A river, a lake or a coast",
+        "prompt": {
+          "id": "card-water-prompt",
+          "text": "I'd like you to describe a river, a lake or a part of the coast that you know."
+        },
+        "card": {
+          "describe": "Describe a river, a lake or a part of the coast that you know.",
+          "points": [
+            "where it is",
+            "what it looks like",
+            "what people do there"
+          ],
+          "explain": "and explain why it is important to the people who live near it."
+        },
+        "asks": [
+          {
+            "id": "card-water-1",
+            "text": "How many people from other areas know about it?"
+          },
+          {
+            "id": "card-water-2",
+            "text": "Would you like to live right beside the water?"
+          }
+        ],
+        "model": {
+          "text": "I'm going to talk about the river in the town where I grew up, in the north of Slovenia. It's quite wide there, and the colour changes all the time. In spring it's brown and fast, because the snow in the mountains is melting. In August it's green and so calm that you see every bridge twice, once in the air and once in the water. People use it for almost everything. There are rowing clubs, old men who fish and never seem to catch anything, and students who sit on the wall with their guitars. When I was a child, nobody swam there, because it was too dirty. But it's much cleaner these days, and now there's a small wooden platform where people jump in. Some of them even do it in December, which I think is, um, completely mad. Why does it matter so much? Well, the town's only there because of the river. In the past, men brought wood down it on huge rafts, and that's how families lived. Today it isn't about wood any more. I think it helps people to slow down. My parents aren't romantic at all, but they walk along it every single evening, and they always come back in a better mood. I live abroad now, and I've noticed that the first thing I do in a new city is look for the water. If there isn't any, something's missing.",
+          "notes": [
+            "the river in the town where I grew up",
+            "brown in spring, green in August",
+            "rowing, fishing, guitars, jumping in",
+            "past: wood; today: people slow down"
+          ]
+        }
+      },
+      {
+        "id": "card-simple",
+        "title": "A simple thing that works well",
+        "prompt": {
+          "id": "card-simple-prompt",
+          "text": "I'd like you to describe a small, simple thing that you use and that works very well."
+        },
+        "card": {
+          "describe": "Describe a small, simple thing that you use and that works very well.",
+          "points": [
+            "what it looks like",
+            "what you use it for",
+            "how often you use it"
+          ],
+          "explain": "and explain what makes it so good."
+        },
+        "asks": [
+          {
+            "id": "card-simple-1",
+            "text": "What would you use if you didn't have it?"
+          },
+          {
+            "id": "card-simple-2",
+            "text": "Would it make a good present for somebody?"
+          }
+        ],
+        "model": {
+          "text": "This might sound a bit silly, but I want to talk about my vegetable peeler. It's a small metal thing, about as long as my hand, with a blade across the top. It isn't pretty. There's no plastic on it, no colour, nothing. I use it mainly for potatoes and carrots, of course, but I've discovered other jobs for it too. It makes very thin slices of cheese, for example, and if you pull it along a piece of chocolate, you get beautiful curls for the top of a cake. I suppose I use it five or six times a week, because I cook for four people and we eat a lot of vegetables. So what makes it so good? First of all, the blade isn't fixed. It moves a little, so it follows the shape of the potato, and you don't have to think about it. Secondly, it works for everybody. My flatmate's left-handed, and she has problems with scissors, but not with this. And it doesn't break, because there's almost nothing that could. I once bought an electric one, and it was, um, a disaster. It was noisy, it took up half the shelf, and it threw pieces of carrot at the wall. After a week I went back to the old one. What I like is that somebody, a long time ago, looked at a boring little problem and thought about it properly. You don't notice good design like that. You only notice that dinner's ready.",
+          "notes": [
+            "vegetable peeler, metal, not pretty",
+            "potatoes, cheese, chocolate",
+            "five or six times a week",
+            "blade moves, left hand too, can't break"
+          ]
+        }
+      },
+      {
+        "id": "card-photo",
+        "title": "A photograph you like",
+        "prompt": {
+          "id": "card-photo-prompt",
+          "text": "I'd like you to describe a photograph that you like to look at."
+        },
+        "card": {
+          "describe": "Describe a photograph that you like to look at.",
+          "points": [
+            "what it shows",
+            "who took it, and when",
+            "where you keep it"
+          ],
+          "explain": "and explain why it is special to you."
+        },
+        "asks": [
+          {
+            "id": "card-photo-1",
+            "text": "What would a stranger think of this photograph?"
+          },
+          {
+            "id": "card-photo-2",
+            "text": "How often do you take photographs yourself?"
+          }
+        ],
+        "model": {
+          "text": "The photograph I'm going to describe shows my two aunts on a motorbike. It's black and white, and it was taken in, I think, the early seventies by my grandfather, who'd just bought his first camera. My aunts are maybe seventeen and nineteen. They're both wearing long skirts and sunglasses, and the younger one, who's sitting at the back, has got a live chicken under her arm. Nobody in the family can tell me why! My grandfather always said that they were on their way to the market, but my aunts just laugh when you ask them. The original's in an album, but one of them had a copy made for me when I moved abroad. It's on the wall next to my front door, so I see it every time I go out. Why is it so special? First, it's a really good picture. The road behind them is completely empty, and you can see the wind in their hair. But mainly, it shows me two people that I'd never met, if that makes sense. I knew my aunts as, you know, serious women who told me to finish my dinner. And here they are, young and a bit wild, and they look as if they could drive to the end of the world. It reminds me that older people have had a whole life that we know very little about. And on a bad day, I look at that chicken and I can't help laughing.",
+          "notes": [
+            "my two aunts on a motorbike, a live chicken",
+            "grandfather's first camera, early seventies",
+            "copy next to my front door",
+            "they were young and wild; the chicken"
+          ]
+        }
+      },
+      {
+        "id": "card-clothes",
+        "title": "Something you wore for a special reason",
+        "prompt": {
+          "id": "card-clothes-prompt",
+          "text": "I'd like you to describe something that you wore for a special reason."
+        },
+        "card": {
+          "describe": "Describe something that you wore for a special reason.",
+          "points": [
+            "what it was, and what it looked like",
+            "where it came from",
+            "when you wore it"
+          ],
+          "explain": "and explain how you felt while you were wearing it."
+        },
+        "asks": [
+          {
+            "id": "card-clothes-1",
+            "text": "What did you do with it afterwards?"
+          },
+          {
+            "id": "card-clothes-2",
+            "text": "How much do you enjoy buying clothes?"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you about the day I was a bee. I help at our local library now and then, and every summer there's a reading day for children. Last year it was all about gardens, and, well, nobody else wanted to wear the costume. It was a big round thing, yellow and black, with silver wings and a kind of cap with two long feelers that never stopped moving. One of the librarians had made it out of an old mattress, so it was incredibly warm and I couldn't sit down. I wore it for about four hours, first in the library and then in the street outside, where I gave people a programme. How did I feel? For the first ten minutes, I felt ridiculous. I'm quite a shy person, and I was sure that somebody I knew would walk past. But then something funny happened. A little boy asked me, very politely, how I made honey, and I just invented an answer in a strange voice. After that, I couldn't stop. I danced, I made bee noises, I even talked to the bus driver. I think it was because nobody could see me. They only saw a bee, so I didn't have to worry about what they thought. I hadn't expected that at all. So clothes can, um, give you permission to be somebody else for a while. I wouldn't wear it every day, though. It took me two showers to cool down.",
+          "notes": [
+            "bee costume, yellow and black, wings",
+            "librarian made it from an old mattress",
+            "reading day for children, last summer",
+            "first ridiculous, then free"
+          ]
+        }
+      },
+      {
+        "id": "card-contest",
+        "title": "A competition",
+        "prompt": {
+          "id": "card-contest-prompt",
+          "text": "I'd like you to describe a competition that you took part in or watched."
+        },
+        "card": {
+          "describe": "Describe a competition that you took part in or watched.",
+          "points": [
+            "what kind of competition it was",
+            "where and when it took place",
+            "what happened"
+          ],
+          "explain": "and explain what you thought of the result."
+        },
+        "asks": [
+          {
+            "id": "card-contest-1",
+            "text": "Would you like to be a judge in a competition like that?"
+          },
+          {
+            "id": "card-contest-2",
+            "text": "What other kind of competition would you like to see?"
+          }
+        ],
+        "model": {
+          "text": "About three years ago, I took part in a sandcastle competition, which is something I never thought I'd say. It was on a beach in the north of Spain, at the end of August, and I was only there to visit a friend. She'd put our names on the list without asking me. There were about twenty teams, and each team had two hours, two buckets and, um, one spade. Most people built castles with towers, and some of them were amazing. We had no plan at all. So we sat there for a while, and then my friend said, \"Why don't we make somebody who's fallen asleep?\" And that's what we did. We made a huge man lying on his back, with a round stomach and his mouth open, and we put a real newspaper over his eyes. People kept stopping and laughing, and one lady actually spoke to him. Then the sea started coming closer and closer, and we had to build a wall to save his feet. Well, we didn't win. We came third, and a family with a perfect dragon got first prize. What did I think of that? To be honest, I thought it was absolutely fair. They'd brought their own tools, and the dragon even had teeth made of shells. But when the judges had gone, all the children came to our man and sat on him until he disappeared. For me, that was better than a prize.",
+          "notes": [
+            "sandcastles, Spain, end of August",
+            "friend put our names down",
+            "man asleep, newspaper, sea coming closer",
+            "third: fair, but children loved ours"
+          ]
+        }
+      },
+      {
+        "id": "card-live",
+        "title": "A live performance",
+        "prompt": {
+          "id": "card-live-prompt",
+          "text": "I'd like you to describe a time when you saw somebody perform live. It can be on a stage, in the street or anywhere else."
+        },
+        "card": {
+          "describe": "Describe a time when you saw somebody perform live.",
+          "points": [
+            "who performed, and what they did",
+            "where you were",
+            "what the audience was like"
+          ],
+          "explain": "and explain why you remember it."
+        },
+        "asks": [
+          {
+            "id": "card-live-1",
+            "text": "Would you like to perform in front of people yourself?"
+          },
+          {
+            "id": "card-live-2",
+            "text": "What kind of performance would you never go to?"
+          }
+        ],
+        "model": {
+          "text": "What I'd like to describe is, um, a very small concert, if you can call it that. It was last autumn, in an underground station, late in the evening. I'd had a long day, and I just wanted to get home. Then I heard a sound that I couldn't recognise, somewhere between a violin and a human voice. When I came round the corner, I saw an elderly woman who was playing a saw. Yes, a real saw, the kind that you cut wood with! She held it between her knees, bent it with one hand and played it with a bow. The audience was just everybody who happened to be there: a cleaner with his machine, two girls in party dresses, a man with a pizza box. At the beginning people only slowed down, as you do. But after a minute, nobody was walking any more. Nobody spoke either. A train came, the doors opened, and only about half of us got on. I stayed for three trains. When she'd finished, there was a short silence, and then we clapped as if we were in an opera house. She smiled and packed the saw into a shopping bag. I think I remember it so well because I hadn't expected anything. When you buy a ticket, you've already decided that it's going to be special. That evening, it just happened to me, between two ordinary parts of the day.",
+          "notes": [
+            "underground station, last autumn, late",
+            "elderly woman playing a saw",
+            "cleaner, girls, man with pizza; nobody moved",
+            "I hadn't expected anything"
+          ]
+        }
+      },
+      {
+        "id": "card-game",
+        "title": "A game you know well",
+        "prompt": {
+          "id": "card-game-prompt",
+          "text": "I'd like you to describe a game that you've played many times."
+        },
+        "card": {
+          "describe": "Describe a game that you have played many times.",
+          "points": [
+            "what kind of game it is",
+            "who you play it with",
+            "how you learned it"
+          ],
+          "explain": "and explain what makes it fun."
+        },
+        "asks": [
+          {
+            "id": "card-game-1",
+            "text": "How do you feel when you lose?"
+          },
+          {
+            "id": "card-game-2",
+            "text": "What other game would you like to learn?"
+          }
+        ],
+        "model": {
+          "text": "The game I know best is dominoes. It's very simple, at least at first. You've got these flat pieces with dots on them, and you put them in a line so that the numbers match. The first person with no pieces left wins. I learned it from the old men outside the barber's shop in our street, back in Jamaica. I was about nine, and I used to stand behind them and watch. One day somebody was missing, so they let me sit down. They didn't explain anything. If I made a mistake, they just looked at the sky, and I learned very quickly what that meant. These days I play it with my flatmates, usually on Friday nights, and sometimes with my uncle, although he takes it, um, extremely seriously. So what makes it fun? Well, a child can play it, but after a while you realise that there's much more to it. You have to remember what everyone's played, and you try to guess what they've still got in their hands. My uncle says that he can tell what I've got just from the way I breathe! And then there's the noise. Where I come from, you don't put a domino on the table, you slam it down, and everybody shouts. The neighbours must think we're fighting. I also like that you can talk, eat and argue while you play. Some of the best conversations I've had were over a game of dominoes.",
+          "notes": [
+            "dominoes: simple at first",
+            "old men outside the barber's shop, I was nine",
+            "now: flatmates, Fridays; my uncle",
+            "guess what they've got, noise, talking"
+          ]
+        }
+      },
+      {
+        "id": "card-quickly",
+        "title": "Something you learned in a short time",
+        "prompt": {
+          "id": "card-quickly-prompt",
+          "text": "I'd like you to describe a time when you had to learn something quickly."
+        },
+        "card": {
+          "describe": "Describe a time when you had to learn something quickly.",
+          "points": [
+            "what you had to learn",
+            "why there was so little time",
+            "how you did it"
+          ],
+          "explain": "and explain how well it worked."
+        },
+        "asks": [
+          {
+            "id": "card-quickly-1",
+            "text": "Do you prefer to learn alone or with other people?"
+          },
+          {
+            "id": "card-quickly-2",
+            "text": "What would you do differently if you had to do it again?"
+          }
+        ],
+        "model": {
+          "text": "I'd like to tell you how I once had to learn some sign language in five days. I'd just started a job at the reception desk of a small hotel, and on Monday my manager told me that a group of deaf visitors would arrive on Saturday. A colleague who knew sign language was supposed to look after them, but she'd broken her wrist. So I had five days, and I knew absolutely nothing. First, I wrote down the twenty sentences that I say most often, such as \"Here's your key\". I didn't try to learn the whole language, because that would've been impossible. Then I found some videos, and I practised in front of the mirror every evening. I practised on the bus as well, and, um, people did look at me a bit strangely. My colleague helped me too, with her one good hand. She kept telling me to use my face, because it's part of the language. So how well did it work? Well, on Saturday I welcomed the first guest, and he smiled and answered so fast that I didn't understand a thing. I'd learned how to speak, but not how to listen! But he saw my panic, he slowed down, and after that we managed. I made some terrible mistakes. Apparently, I told one lady that her room was hungry. They laughed, but in a kind way. And when they left, they taught me the sign for \"friend\".",
+          "notes": [
+            "sign language for hotel guests",
+            "colleague broke her wrist, five days",
+            "twenty sentences, videos, mirror, bus",
+            "I could \"speak\", not \"listen\"; they slowed down"
+          ]
+        }
+      },
+      {
+        "id": "card-mistake",
+        "title": "A mistake with a good result",
+        "prompt": {
+          "id": "card-mistake-prompt",
+          "text": "I'd like you to describe a mistake that turned out well in the end. It can be your own mistake or somebody else's."
+        },
+        "card": {
+          "describe": "Describe a mistake that turned out well in the end.",
+          "points": [
+            "what the mistake was",
+            "how it happened",
+            "what you or other people did about it"
+          ],
+          "explain": "and explain why the result was a good one."
+        },
+        "asks": [
+          {
+            "id": "card-mistake-1",
+            "text": "How many people have you told this story?"
+          },
+          {
+            "id": "card-mistake-2",
+            "text": "How long do you usually think about a mistake?"
+          }
+        ],
+        "model": {
+          "text": "This is a story about a mistake with a number. Last year, it was my job to buy the plants for the garden behind our building. We share it with seven other families, and we'd agreed on twenty strawberry plants. I ordered them online, late at night, when I was half asleep, and I typed one zero too many. So on Friday morning, a man rang the bell and said, \"Where do you want your two hundred strawberry plants?\" I honestly thought he was joking. I tried to send them back, but the company wouldn't take them. So there I was, with boxes all the way up the stairs. In the end, we planted about forty, and I put a sign on the street: free strawberries, please take some. And then, well, it was incredible. People came who'd lived in our street for years and had never spoken to us. Somebody took ten for a school, and somebody else put them in old boots on his balcony. By Sunday evening, every single plant had found a home. Why was it a good result? Because now, when you walk down our street in June, you see strawberries everywhere, and people stop and compare them. We've even started a small summer party, and everyone brings something with strawberries in it. If I'd typed the right number, we'd have had, um, a nice little garden, and nothing else would've changed. I check my orders twice now, though!",
+          "notes": [
+            "two hundred strawberry plants, not twenty",
+            "ordered late at night, one zero too many",
+            "sign on the street: free, take some",
+            "now strawberries everywhere, summer party"
+          ]
+        }
+      },
+      {
+        "id": "card-dayout",
+        "title": "A day out for a group",
+        "prompt": {
+          "id": "card-dayout-prompt",
+          "text": "I'd like you to describe a day out that you'd like to plan for a group of people."
+        },
+        "card": {
+          "describe": "Describe a day out that you would like to plan for a group of people.",
+          "points": [
+            "who would come",
+            "where you would go",
+            "what you would do there"
+          ],
+          "explain": "and explain why they would enjoy it."
+        },
+        "asks": [
+          {
+            "id": "card-dayout-1",
+            "text": "What would you do if it rained all day?"
+          },
+          {
+            "id": "card-dayout-2",
+            "text": "How often are you the person who organises things?"
+          }
+        ],
+        "model": {
+          "text": "If I could plan a day out, I'd take my whole English class to the coast. There are twelve of us, from nine different countries, and we've only ever seen each other in, um, a classroom with a broken window. We'd go to a small fishing town that's about an hour away by train. I'd choose a Sunday in May, when it's warm but not too crowded. In the morning, we'd walk along the cliffs to the lighthouse. It isn't far, and you can turn back whenever you want, so nobody would have to be very fit. Then we'd have a picnic on the beach, and everyone would bring something from their own country. I already know that there'd be far too much food. In the afternoon, I wouldn't plan anything at all. I've been on trips where every minute was organised, and by four o'clock people just wanted to go home. So they could swim, or sleep, or look for shells. Why do I think they'd enjoy it? Mainly because we'd finally talk like normal people. In class we talk about grammar and about, you know, imaginary holidays. On a beach, you might find out that the quiet man from the back row is a fantastic singer. And I think that it's easier to speak a new language when you're walking next to somebody and nobody's correcting you. We'd come back with sand in our shoes and, hopefully, a lot of new words.",
+          "notes": [
+            "my English class, twelve people",
+            "small fishing town, train, Sunday in May",
+            "cliffs, lighthouse, picnic; afternoon free",
+            "we'd talk like normal people"
+          ]
+        }
+      },
+      {
+        "id": "card-business",
+        "title": "A small business of your own",
+        "prompt": {
+          "id": "card-business-prompt",
+          "text": "I'd like you to describe a small business that you'd open if you could."
+        },
+        "card": {
+          "describe": "Describe a small business that you would open if you could.",
+          "points": [
+            "what it would sell or offer",
+            "where it would be",
+            "who would come to it"
+          ],
+          "explain": "and explain why you think it would do well."
+        },
+        "asks": [
+          {
+            "id": "card-business-1",
+            "text": "What would you call it?"
+          },
+          {
+            "id": "card-business-2",
+            "text": "How much would you enjoy being your own boss?"
+          }
+        ],
+        "model": {
+          "text": "If I could open a small business, it would be a place where you can wash your clothes and have a good cup of coffee at the same time. I got the idea when I was living in a shared house without a washing machine. Every Thursday I sat in a cold room with grey walls for an hour and a half, watching my socks go round. There was one plastic chair, and nobody talked. And I thought, um, why does it have to be like this? So mine would be bright and warm, with plants, big tables and lots of books. You'd put your clothes in, order some soup or a piece of cake, and a small light on your table would tell you when the machine had finished. I'd open it near a university, or in an area with lots of small flats. My customers would be students, people who've just moved to the city, and maybe families with huge blankets that don't fit in the machine at home. Why do I think it would do well? Well, people have to wash their clothes, whatever happens, so they'd always come back. And while they're waiting, they've got nothing to do, so of course they'd eat something. But it isn't only about selling cake. When you move to a new place, it's really hard to meet people, and here you'd see the same faces every week. I'd need somebody who can repair the machines, though, because I certainly can't.",
+          "notes": [
+            "launderette with a café",
+            "near a university, small flats",
+            "students, new people, families with blankets",
+            "always needed; waiting people eat; meet others"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I'm going to talk about...",
+        "use": "to begin"
+      },
+      {
+        "text": "The place I'd like to describe is...",
+        "use": "to begin with the subject of the card"
+      },
+      {
+        "text": "I first heard about it when...",
+        "use": "to go back to the beginning"
+      },
+      {
+        "text": "What's interesting is that...",
+        "use": "to make the listener curious"
+      },
+      {
+        "text": "For example, ...",
+        "use": "to give a detail"
+      },
+      {
+        "text": "It's a kind of...",
+        "use": "to explain something when you don't know the word"
+      },
+      {
+        "text": "After a while, ...",
+        "use": "to go on with a story"
+      },
+      {
+        "text": "As far as I can remember, ...",
+        "use": "when you are not sure of a detail"
+      },
+      {
+        "text": "What I mean is...",
+        "use": "to say something again in a clearer way"
+      },
+      {
+        "text": "Another thing I should mention is...",
+        "use": "to add a point when you still have time"
+      },
+      {
+        "text": "So why is it special? Well, ...",
+        "use": "to come to the last point on the card"
+      },
+      {
+        "text": "Looking back, I think that...",
+        "use": "to finish with an opinion"
+      }
+    ],
+    "checklist": [
+      "I talked for more than one minute.",
+      "I talked about all three points on the card, and also explained the last one.",
+      "I used words that show the order, such as \"at first\", \"after that\" and \"in the end\".",
+      "When I couldn't find a word, I said it in another way and went on.",
+      "I used at least three describing words that are more exact than \"good\" or \"nice\".",
+      "I used long sentences too, with words such as \"because\", \"although\", \"which\" or \"when\".",
+      "I made my pauses between ideas, and not in the middle of them.",
+      "I said the important words more strongly than the others."
+    ]
+  },
+  "conversation": {
+    "subjects": 1,
+    "neutral": {
+      "id": "asked-1",
+      "text": "I'm afraid I can't give you my opinion in this test. I'd like to hear yours."
+    },
+    "areas": [
+      {
+        "id": "wider-laugh",
+        "title": "Somebody who makes people laugh",
+        "after": "card-laugh",
+        "questions": [
+          {
+            "id": "wider-laugh-1",
+            "title": "Laughing at work and at school",
+            "intro": {
+              "id": "wider-laugh-1-intro",
+              "text": "Let's start with places where people work or study."
+            },
+            "ask": {
+              "id": "wider-laugh-1-ask",
+              "text": "How useful is it to laugh together at work or at school?"
+            },
+            "followUps": [
+              {
+                "id": "wider-laugh-1-follow-1",
+                "text": "When is it better not to make jokes?"
+              },
+              {
+                "id": "wider-laugh-1-follow-2",
+                "text": "How can a manager or a teacher create a friendly atmosphere?"
+              }
+            ],
+            "model": {
+              "text": "I'd say it's very useful, because people who laugh together find it easier to ask each other for help. In my evening class, for example, nobody dared to speak during the first week. Then the teacher made a silly mistake and laughed about it herself, and suddenly we were all talking. We still had a lot to do, but we'd stopped worrying about looking stupid.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-laugh-2",
+            "title": "Humour in different countries",
+            "intro": {
+              "id": "wider-laugh-2-intro",
+              "text": "Now let's think about humour in different countries."
+            },
+            "ask": {
+              "id": "wider-laugh-2-ask",
+              "text": "Why don't people from different countries always laugh at the same things?"
+            },
+            "followUps": [
+              {
+                "id": "wider-laugh-2-follow-1",
+                "text": "How can somebody learn to understand the humour of another country?"
+              },
+              {
+                "id": "wider-laugh-2-follow-2",
+                "text": "How does the humour of young people differ from that of older people?"
+              }
+            ],
+            "model": {
+              "text": "I think it's because a joke is often about things that everybody already knows, such as a famous person or an old television programme. If you didn't grow up with them, there's nothing to laugh at. Words are a problem too. A lot of English jokes play with two meanings of one word, and when I translate them for my family, they just look at me politely.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-familiar",
+        "title": "Somebody you often see but don't know well",
+        "after": "card-familiar",
+        "questions": [
+          {
+            "id": "wider-familiar-1",
+            "title": "Talking to strangers",
+            "intro": {
+              "id": "wider-familiar-1-intro",
+              "text": "Let's start with people who don't know each other."
+            },
+            "ask": {
+              "id": "wider-familiar-1-ask",
+              "text": "In what situations do strangers start talking to each other?"
+            },
+            "followUps": [
+              {
+                "id": "wider-familiar-1-follow-1",
+                "text": "Why do some people find it easier than others to talk to strangers?"
+              },
+              {
+                "id": "wider-familiar-1-follow-2",
+                "text": "Do you think that people talk to strangers less than they used to?"
+              }
+            ],
+            "model": {
+              "text": "Usually when something unexpected happens, I think. If a train stops in the middle of nowhere, people who've ignored each other for an hour suddenly share their biscuits. Animals and small children help as well, because they give you something easy to talk about. I've got a friend with a huge white dog, and she can't walk ten metres without a conversation. Without a reason like that, most of us are afraid of disturbing somebody.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-familiar-2",
+            "title": "Machines instead of people",
+            "intro": {
+              "id": "wider-familiar-2-intro",
+              "text": "Now let's talk about shops, stations and other services."
+            },
+            "ask": {
+              "id": "wider-familiar-2-ask",
+              "text": "What changes when a machine does the job of the person behind the counter?"
+            },
+            "followUps": [
+              {
+                "id": "wider-familiar-2-follow-1",
+                "text": "Which services should always be offered by a person?"
+              },
+              {
+                "id": "wider-familiar-2-follow-2",
+                "text": "What might shops and stations look like in twenty years?"
+              }
+            ],
+            "model": {
+              "text": "For customers, the most obvious change is speed. If I only want a ticket, a machine is perfect, because I don't have to wait. But machines aren't good at unusual problems. Last month I'd bought a ticket for the wrong day, and no button on the screen could help me, while a man at the desk solved it in thirty seconds. I also think that a short chat matters more than we realise, especially to people who live alone.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-square",
+        "title": "A place that is sometimes full and sometimes empty",
+        "after": "card-square",
+        "questions": [
+          {
+            "id": "wider-square-1",
+            "title": "Crowds",
+            "intro": {
+              "id": "wider-square-1-intro",
+              "text": "Let's start with crowds."
+            },
+            "ask": {
+              "id": "wider-square-1-ask",
+              "text": "Why do some people enjoy being in a crowd, while others avoid it?"
+            },
+            "followUps": [
+              {
+                "id": "wider-square-1-follow-1",
+                "text": "Where do people have to put up with crowds in everyday life?"
+              },
+              {
+                "id": "wider-square-1-follow-2",
+                "text": "What can be done to make a busy place more pleasant?"
+              }
+            ],
+            "model": {
+              "text": "I think that a crowd can give you energy. At a big concert, you feel part of something, and you sing although you'd never sing alone. But that only works if you've chosen to be there. For people who are sensitive to noise, or who like to decide how fast they walk, the same crowd is simply exhausting. My sister loves street festivals, for example, and I need a quiet day after each one.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-square-2",
+            "title": "Places that everybody wants to see",
+            "intro": {
+              "id": "wider-square-2-intro",
+              "text": "Now let's talk about places that attract a lot of visitors."
+            },
+            "ask": {
+              "id": "wider-square-2-ask",
+              "text": "What happens to a town when it suddenly becomes popular with tourists?"
+            },
+            "followUps": [
+              {
+                "id": "wider-square-2-follow-1",
+                "text": "Should a town be allowed to limit the number of visitors?"
+              },
+              {
+                "id": "wider-square-2-follow-2",
+                "text": "How could tourists be encouraged to go somewhere less famous?"
+              }
+            ],
+            "model": {
+              "text": "Both good and bad things happen, I'd say. There are new jobs, old buildings are repaired, and young people don't have to move away. The trouble is that the town starts to live for its guests. I know a fishing village that appeared in a film. Within three years, the butcher's and the shoe shop had both started selling souvenirs, so the local people had to go to the next town for a pair of shoes. In my opinion, that's too high a price.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-water",
+        "title": "A river, a lake or a coast",
+        "after": "card-water",
+        "questions": [
+          {
+            "id": "wider-water-1",
+            "title": "Free time by the water",
+            "intro": {
+              "id": "wider-water-1-intro",
+              "text": "Let's start with free time."
+            },
+            "ask": {
+              "id": "wider-water-1-ask",
+              "text": "Why do so many people like to spend their free time near water?"
+            },
+            "followUps": [
+              {
+                "id": "wider-water-1-follow-1",
+                "text": "Should beaches and river banks be open to everybody, free of charge?"
+              },
+              {
+                "id": "wider-water-1-follow-2",
+                "text": "What problems can visitors cause at a beach or a lake?"
+              }
+            ],
+            "model": {
+              "text": "I suppose it's because water does something to your mind. It moves all the time, but it doesn't want anything from you, so you can look at it for an hour without getting bored. There's also something for everybody. At the lake near my old school, you'd see teenagers jumping in, a couple with a flask of tea and somebody asleep under a newspaper, all within fifty metres. Not many places can offer that.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-water-2",
+            "title": "Towns beside water",
+            "intro": {
+              "id": "wider-water-2-intro",
+              "text": "Now let's think about towns beside a river or the sea."
+            },
+            "ask": {
+              "id": "wider-water-2-ask",
+              "text": "What are the advantages and disadvantages of living in a town beside water?"
+            },
+            "followUps": [
+              {
+                "id": "wider-water-2-follow-1",
+                "text": "How can towns make better use of the water they have?"
+              },
+              {
+                "id": "wider-water-2-follow-2",
+                "text": "How might life by the sea change over the next fifty years?"
+              }
+            ],
+            "model": {
+              "text": "The biggest advantage used to be transport, because goods came in by boat, and that's why so many old cities are next to a river. Nowadays, I'd say it's quality of life. The air feels fresher, and there's always somewhere to go in the evening. The disadvantage is that water isn't always friendly. In my cousin's town, the river comes into the cellars every few years, so people keep everything valuable upstairs.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-simple",
+        "title": "A simple thing that works well",
+        "after": "card-simple",
+        "questions": [
+          {
+            "id": "wider-simple-1",
+            "title": "The design of everyday things",
+            "intro": {
+              "id": "wider-simple-1-intro",
+              "text": "Let's start with the things that people use every day."
+            },
+            "ask": {
+              "id": "wider-simple-1-ask",
+              "text": "Why are some everyday things so difficult to use?"
+            },
+            "followUps": [
+              {
+                "id": "wider-simple-1-follow-1",
+                "text": "How important is it for useful things to be beautiful too?"
+              },
+              {
+                "id": "wider-simple-1-follow-2",
+                "text": "How could designers make life easier for older people?"
+              }
+            ],
+            "model": {
+              "text": "My guess is that designers sometimes forget who's going to use the thing. They add more and more functions, because that looks good in an advertisement. Our washing machine, for instance, has sixteen programmes, and I've never met anybody who uses more than three. I think companies should simply watch ordinary people at home before they sell anything. They'd learn more in one afternoon than in a month of meetings.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-simple-2",
+            "title": "Inventions",
+            "intro": {
+              "id": "wider-simple-2-intro",
+              "text": "Now let's talk about inventions."
+            },
+            "ask": {
+              "id": "wider-simple-2-ask",
+              "text": "Which invention has changed daily life the most, in your opinion?"
+            },
+            "followUps": [
+              {
+                "id": "wider-simple-2-follow-1",
+                "text": "Which inventions would people be better off without?"
+              },
+              {
+                "id": "wider-simple-2-follow-2",
+                "text": "What should somebody invent next?"
+              }
+            ],
+            "model": {
+              "text": "Most people would probably say the internet, but I'd choose the fridge. Before that, somebody in every family had to think about fresh food every single day, and in summer it went bad within hours. My great-aunt told me that she used to keep the butter in a bucket in the well. A fridge isn't exciting, but it gave people time and safer food. I think that matters more than being able to send a photo in a second.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-photo",
+        "title": "A photograph you like",
+        "after": "card-photo",
+        "questions": [
+          {
+            "id": "wider-photo-1",
+            "title": "Taking photos today",
+            "intro": {
+              "id": "wider-photo-1-intro",
+              "text": "Let's start with the way people take photos today."
+            },
+            "ask": {
+              "id": "wider-photo-1-ask",
+              "text": "Are there moments when people should put the camera away?"
+            },
+            "followUps": [
+              {
+                "id": "wider-photo-1-follow-1",
+                "text": "Why do people share so many pictures of their lives?"
+              },
+              {
+                "id": "wider-photo-1-follow-2",
+                "text": "What will happen to all these photos in the future?"
+              }
+            ],
+            "model": {
+              "text": "Yes, I think there are quite a few. If you watch a child opening a present through a screen, you're not really there. I noticed that at a friend's wedding, where fifty people held up their phones, and you couldn't see the couple any more. One person could take the pictures and pass them on to the others. That way, everybody would have a memory, and they'd actually see something too.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-photo-2",
+            "title": "Pictures and the truth",
+            "intro": {
+              "id": "wider-photo-2-intro",
+              "text": "Now let's talk about pictures in the news and in advertising."
+            },
+            "ask": {
+              "id": "wider-photo-2-ask",
+              "text": "How much can people trust the pictures that they see?"
+            },
+            "followUps": [
+              {
+                "id": "wider-photo-2-follow-1",
+                "text": "Who should tell people when a picture has been changed?"
+              },
+              {
+                "id": "wider-photo-2-follow-2",
+                "text": "Which is more powerful, a picture or a text?"
+              }
+            ],
+            "model": {
+              "text": "Less than they used to, I'd say. These days anybody can change a photo in a few seconds, or even create one of something that never happened. And even a real picture only shows one corner of a situation. When I was looking for a holiday flat, for example, the photos were real, but they didn't show the motorway next to the house. So I don't believe that every picture lies, but I always look for a second source.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-clothes",
+        "title": "Something you wore for a special reason",
+        "after": "card-clothes",
+        "questions": [
+          {
+            "id": "wider-clothes-1",
+            "title": "Clothes at school and at work",
+            "intro": {
+              "id": "wider-clothes-1-intro",
+              "text": "Let's start with what people wear at school and at work."
+            },
+            "ask": {
+              "id": "wider-clothes-1-ask",
+              "text": "Is it a good idea for everybody in a school or a company to wear the same clothes?"
+            },
+            "followUps": [
+              {
+                "id": "wider-clothes-1-follow-1",
+                "text": "How much do clothes tell us about a person?"
+              },
+              {
+                "id": "wider-clothes-1-follow-2",
+                "text": "Are people more relaxed about clothes than they were in the past?"
+              }
+            ],
+            "model": {
+              "text": "For a school, I'd say yes, with some freedom. If all the pupils wear the same sweater, nobody's laughed at for having the wrong one, and mornings are quicker. That was my own experience, at least. For adults, I'm less sure. On a train it's helpful, because you can see who to ask. But if you sit at a computer all day, I don't see what a uniform would change.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-clothes-2",
+            "title": "Fashion",
+            "intro": {
+              "id": "wider-clothes-2-intro",
+              "text": "Now let's think about fashion."
+            },
+            "ask": {
+              "id": "wider-clothes-2-ask",
+              "text": "Why do fashions change so quickly?"
+            },
+            "followUps": [
+              {
+                "id": "wider-clothes-2-follow-1",
+                "text": "What could persuade people to keep their clothes for longer?"
+              },
+              {
+                "id": "wider-clothes-2-follow-2",
+                "text": "Some people say that they never follow fashion. Is that really possible?"
+              }
+            ],
+            "model": {
+              "text": "Mainly because somebody wants to sell something, if you ask me. If trousers had the same shape for ten years, shops would have a problem. But I think we also enjoy it, because a new colour is an easy way to change something. What's different now is the internet. My niece told me that a certain bag was the thing to have, and by the time I'd found one for her birthday, it was already out.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-contest",
+        "title": "A competition",
+        "after": "card-contest",
+        "questions": [
+          {
+            "id": "wider-contest-1",
+            "title": "Children and competition",
+            "intro": {
+              "id": "wider-contest-1-intro",
+              "text": "Let's start with competition between children."
+            },
+            "ask": {
+              "id": "wider-contest-1-ask",
+              "text": "Should children compete with each other at school?"
+            },
+            "followUps": [
+              {
+                "id": "wider-contest-1-follow-1",
+                "text": "How can adults help a child who has lost?"
+              },
+              {
+                "id": "wider-contest-1-follow-2",
+                "text": "What can children learn from working in a team?"
+              }
+            ],
+            "model": {
+              "text": "In small amounts, yes. A race or a quiz can be great fun, and children notice who's faster anyway, so there's no point in hiding it. What I don't like is when everything becomes a competition, even reading. In my primary school, there was a list on the wall with the number of books that each child had finished. Some of us just chose the thinnest ones. So we learned how to win, but not how to enjoy a story.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-contest-2",
+            "title": "Competition between adults",
+            "intro": {
+              "id": "wider-contest-2-intro",
+              "text": "Now let's talk about adults and companies."
+            },
+            "ask": {
+              "id": "wider-contest-2-ask",
+              "text": "Does competition make people and companies better at what they do?"
+            },
+            "followUps": [
+              {
+                "id": "wider-contest-2-follow-1",
+                "text": "Which areas of life should be free of competition?"
+              },
+              {
+                "id": "wider-contest-2-follow-2",
+                "text": "Do you think that people are more competitive now than they were in the past?"
+              }
+            ],
+            "model": {
+              "text": "On the whole, I think it does, because nobody tries very hard if customers have no choice. When I was young, there was one café in our town, and the coffee was awful. Then a second one opened across the road, and within a month both of them had good coffee and friendly staff. With people it's similar. If a colleague does something brilliantly, I want to improve too.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-live",
+        "title": "A live performance",
+        "after": "card-live",
+        "questions": [
+          {
+            "id": "wider-live-1",
+            "title": "Live or at home",
+            "intro": {
+              "id": "wider-live-1-intro",
+              "text": "Let's start with live events."
+            },
+            "ask": {
+              "id": "wider-live-1-ask",
+              "text": "Why do people go to live events when they could watch something at home?"
+            },
+            "followUps": [
+              {
+                "id": "wider-live-1-follow-1",
+                "text": "How should an audience behave during a live event?"
+              },
+              {
+                "id": "wider-live-1-follow-2",
+                "text": "Do you think that live events could disappear one day?"
+              }
+            ],
+            "model": {
+              "text": "I think it's because you can't press pause. Something could go wrong, or something wonderful could happen, and you'd be one of the few people who saw it. I once went to a play where the lights went out, and the actors simply carried on with a torch. No recording could have given me that. At home I always end up doing something else at the same time, so I hardly remember what I've watched.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-live-2",
+            "title": "Music, theatre and art in a town",
+            "intro": {
+              "id": "wider-live-2-intro",
+              "text": "Now let's talk about culture in towns."
+            },
+            "ask": {
+              "id": "wider-live-2-ask",
+              "text": "How important is it for a town to have places for music, theatre and art?"
+            },
+            "followUps": [
+              {
+                "id": "wider-live-2-follow-1",
+                "text": "How can more people be encouraged to visit theatres and museums?"
+              },
+              {
+                "id": "wider-live-2-follow-2",
+                "text": "Should children spend more time on music and art at school?"
+              }
+            ],
+            "model": {
+              "text": "For me it's quite important, although I know that you can't eat a theatre. Places like that give people a reason to leave the house and to meet others who aren't like them. In the town where I used to live, the old fire station became an arts centre, and suddenly there was a choir and a film club. Teenagers even had a room where they could practise with their bands. It changed how the whole town felt.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-game",
+        "title": "A game you know well",
+        "after": "card-game",
+        "questions": [
+          {
+            "id": "wider-game-1",
+            "title": "Children and play",
+            "intro": {
+              "id": "wider-game-1-intro",
+              "text": "Let's start with the games that children play."
+            },
+            "ask": {
+              "id": "wider-game-1-ask",
+              "text": "What do children learn from playing games?"
+            },
+            "followUps": [
+              {
+                "id": "wider-game-1-follow-1",
+                "text": "How much should adults join in when children play?"
+              },
+              {
+                "id": "wider-game-1-follow-2",
+                "text": "How is the way children play different from the way their grandparents played?"
+              }
+            ],
+            "model": {
+              "text": "More than from some lessons, in my opinion. They learn to wait for their turn, to follow rules and to be annoyed without hitting anybody. My nephew's six, and when he started playing board games with us, he'd throw the pieces on the floor if he lost. After a few months, he could shake hands and ask for another game. Nobody had given him a talk about it. The game itself had taught him.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-game-2",
+            "title": "Adults and computer games",
+            "intro": {
+              "id": "wider-game-2-intro",
+              "text": "Now let's talk about adults."
+            },
+            "ask": {
+              "id": "wider-game-2-ask",
+              "text": "Why do so many adults spend their free time on computer games?"
+            },
+            "followUps": [
+              {
+                "id": "wider-game-2-follow-1",
+                "text": "Can a computer game be as good for people as a book?"
+              },
+              {
+                "id": "wider-game-2-follow-2",
+                "text": "How might computer games change over the next twenty years?"
+              }
+            ],
+            "model": {
+              "text": "I think it's because a game gives you clear goals, and real life often doesn't. After a day when nothing was finished, it feels good to complete something in twenty minutes. It's also a way to be with people. My old classmates live in four different countries, and they meet online every Sunday to build a city together. They talk about their lives the whole time, so the game's almost an excuse.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-quickly",
+        "title": "Something you learned in a short time",
+        "after": "card-quickly",
+        "questions": [
+          {
+            "id": "wider-quickly-1",
+            "title": "Learning under pressure",
+            "intro": {
+              "id": "wider-quickly-1-intro",
+              "text": "Let's start with learning under pressure."
+            },
+            "ask": {
+              "id": "wider-quickly-1-ask",
+              "text": "Do people learn better when they have very little time?"
+            },
+            "followUps": [
+              {
+                "id": "wider-quickly-1-follow-1",
+                "text": "What kind of things can nobody learn in a hurry?"
+              },
+              {
+                "id": "wider-quickly-1-follow-2",
+                "text": "How can teachers help students who feel under pressure?"
+              }
+            ],
+            "model": {
+              "text": "Up to a point, yes. A date in the calendar makes you concentrate, and you stop looking for the perfect book. I'd never have learned to drive, for example, if I hadn't already booked the test. But what goes in fast tends to go out fast as well. After most of my school exams, I'd forgotten everything by the weekend. So pressure is good for starting, but you need time if you want to keep something.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-quickly-2",
+            "title": "Learning as an adult",
+            "intro": {
+              "id": "wider-quickly-2-intro",
+              "text": "Now let's think about learning in adult life."
+            },
+            "ask": {
+              "id": "wider-quickly-2-ask",
+              "text": "Why do adults have to go on learning after they've left school?"
+            },
+            "followUps": [
+              {
+                "id": "wider-quickly-2-follow-1",
+                "text": "What stops some adults from learning something new?"
+              },
+              {
+                "id": "wider-quickly-2-follow-2",
+                "text": "Should companies give people time to learn during working hours?"
+              }
+            ],
+            "model": {
+              "text": "The main reason is that jobs change faster than people do. My neighbour's a mechanic, and he told me that a modern car is mostly a computer, so he's had to go back to the classroom three times. What he learned at eighteen isn't wrong, but it isn't enough. It's the same in private life. Even buying a train ticket has become something that you have to learn, and then learn again two years later.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-mistake",
+        "title": "A mistake with a good result",
+        "after": "card-mistake",
+        "questions": [
+          {
+            "id": "wider-mistake-1",
+            "title": "Mistakes at school and at work",
+            "intro": {
+              "id": "wider-mistake-1-intro",
+              "text": "Let's start with mistakes at school and at work."
+            },
+            "ask": {
+              "id": "wider-mistake-1-ask",
+              "text": "How should a teacher or a manager react when somebody makes a mistake?"
+            },
+            "followUps": [
+              {
+                "id": "wider-mistake-1-follow-1",
+                "text": "Why do some people try to hide their mistakes?"
+              },
+              {
+                "id": "wider-mistake-1-follow-2",
+                "text": "In which jobs is even a small mistake a serious problem?"
+              }
+            ],
+            "model": {
+              "text": "First of all, calmly, because fear doesn't make anybody more careful. I think the best question is how it happened, and not who did it. In a warehouse where I worked, we kept sending out the wrong boxes. The manager came and watched us for an hour, and she saw that two labels looked almost the same. She changed the colour of one of them, and the problem was gone.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-mistake-2",
+            "title": "People, machines and mistakes",
+            "intro": {
+              "id": "wider-mistake-2-intro",
+              "text": "Now let's talk about people and machines."
+            },
+            "ask": {
+              "id": "wider-mistake-2-ask",
+              "text": "Do you think that computers make fewer mistakes than people?"
+            },
+            "followUps": [
+              {
+                "id": "wider-mistake-2-follow-1",
+                "text": "Who's responsible when a machine makes a mistake?"
+              },
+              {
+                "id": "wider-mistake-2-follow-2",
+                "text": "Would people be happy in a world where nothing ever went wrong?"
+              }
+            ],
+            "model": {
+              "text": "With numbers, definitely. A computer doesn't get tired or bored, even after a million of them. But it doesn't notice when something makes no sense. Once, our online shop suggested that I should buy forty kilos of salt, just because I'd bought one packet for the winter. Any person would have laughed. So I'd say that computers make fewer mistakes, but stranger ones, and it's still a good idea for somebody to look at the result.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-dayout",
+        "title": "A day out for a group",
+        "after": "card-dayout",
+        "questions": [
+          {
+            "id": "wider-dayout-1",
+            "title": "Organising things together",
+            "intro": {
+              "id": "wider-dayout-1-intro",
+              "text": "Let's start with plans that involve a lot of people."
+            },
+            "ask": {
+              "id": "wider-dayout-1-ask",
+              "text": "Why is it often hard to organise something for a large group?"
+            },
+            "followUps": [
+              {
+                "id": "wider-dayout-1-follow-1",
+                "text": "What makes somebody a good organiser?"
+              },
+              {
+                "id": "wider-dayout-1-follow-2",
+                "text": "Is it better if one person decides, or if everybody does?"
+              }
+            ],
+            "model": {
+              "text": "Because everybody says that they don't mind, and then it turns out that they do. One person can't walk far, another one doesn't eat meat, and somebody always has to be home by six. When we tried to arrange a dinner for fourteen people, it took forty messages to find a date, and in the end two of them forgot. I also think that people in a big group answer late, because they hope that somebody else will do the work.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-dayout-2",
+            "title": "Free time",
+            "intro": {
+              "id": "wider-dayout-2-intro",
+              "text": "Now let's think about free time in general."
+            },
+            "ask": {
+              "id": "wider-dayout-2-ask",
+              "text": "Do people need to go somewhere special to have a good day off?"
+            },
+            "followUps": [
+              {
+                "id": "wider-dayout-2-follow-1",
+                "text": "Do people have enough free time nowadays?"
+              },
+              {
+                "id": "wider-dayout-2-follow-2",
+                "text": "How might people spend their free time in the future?"
+              }
+            ],
+            "model": {
+              "text": "Not at all, I'd say, although advertisements want us to believe it. What people need is a change, and that can be very close. Last month I took a bus to the last stop, simply because I'd never seen it. I found a small lake and a café with terrible cake, and I came home feeling as if I'd been away for a week. A beach on the other side of the world is lovely too, of course, but it isn't necessary.",
+              "notes": []
+            }
+          }
+        ]
+      },
+      {
+        "id": "wider-business",
+        "title": "A small business of your own",
+        "after": "card-business",
+        "questions": [
+          {
+            "id": "wider-business-1",
+            "title": "Small shops and businesses",
+            "intro": {
+              "id": "wider-business-1-intro",
+              "text": "Let's start with small shops and businesses."
+            },
+            "ask": {
+              "id": "wider-business-1-ask",
+              "text": "What can a small business offer that a big company can't?"
+            },
+            "followUps": [
+              {
+                "id": "wider-business-1-follow-1",
+                "text": "Why do so many small businesses close after a short time?"
+              },
+              {
+                "id": "wider-business-1-follow-2",
+                "text": "What might the main street of a town look like in thirty years?"
+              }
+            ],
+            "model": {
+              "text": "Mostly attention, I think. The owner of a small shop knows what's on the shelves and often knows who's asking. There's a tiny shoe repair place near me, and the woman there once refused to take my boots, because she said they weren't worth it. A big company would just have sold me something. She lost a customer that day, but I've sent at least ten people to her since. That kind of trust is hard to build when you've got a thousand shops.",
+              "notes": []
+            }
+          },
+          {
+            "id": "wider-business-2",
+            "title": "Starting something new",
+            "intro": {
+              "id": "wider-business-2-intro",
+              "text": "Now let's talk about people who start something new."
+            },
+            "ask": {
+              "id": "wider-business-2-ask",
+              "text": "What kind of person is likely to be successful with a new idea?"
+            },
+            "followUps": [
+              {
+                "id": "wider-business-2-follow-1",
+                "text": "Can people learn to be good at business, or are they born that way?"
+              },
+              {
+                "id": "wider-business-2-follow-2",
+                "text": "What should young people know before they start something of their own?"
+              }
+            ],
+            "model": {
+              "text": "I used to think that it was the cleverest person, but now I'd say it's the one who can hear the word no and carry on. New ideas nearly always go wrong at first. A former classmate of mine wanted to sell snacks made from insects, and people laughed at her for two years. She listened to her customers, she kept changing the recipe, and now six people work with her. So patience is probably more important than a perfect plan.",
+              "notes": []
+            }
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "On the whole, I think that...",
+        "use": "to give a general opinion"
+      },
+      {
+        "text": "It depends on the situation. If..., then...",
+        "use": "when there is more than one answer"
+      },
+      {
+        "text": "The main reason is that...",
+        "use": "to say why"
+      },
+      {
+        "text": "Take..., for example.",
+        "use": "to give an example"
+      },
+      {
+        "text": "Some people would say that..., but...",
+        "use": "to show another opinion before your own"
+      },
+      {
+        "text": "That's true up to a point, but...",
+        "use": "to agree with only part of an idea"
+      },
+      {
+        "text": "On the other hand, ...",
+        "use": "to show the other side"
+      },
+      {
+        "text": "People tend to...",
+        "use": "to talk about what is usual"
+      },
+      {
+        "text": "It's likely that...",
+        "use": "to talk about the future"
+      },
+      {
+        "text": "If that happened, people would...",
+        "use": "to imagine a result"
+      },
+      {
+        "text": "I'm not an expert, but I'd guess that...",
+        "use": "when you know little about the subject"
+      },
+      {
+        "text": "Do you mean..., or...?",
+        "use": "to check what the question means"
+      }
+    ],
+    "checklist": [
+      "I gave an opinion in every answer, and a reason for it.",
+      "I gave an example in at least two answers.",
+      "I talked about people in general, and not just about myself.",
+      "I showed the other side at least once, for example with \"on the other hand\".",
+      "I used at least one sentence with \"if\" and \"would\".",
+      "I said how sure I was at least once, for example with \"probably\" or \"it might\".",
+      "I used another word for something in the question at least once.",
+      "I could understand every word of mine in the recording."
+    ]
+  },
+  "sources": {
+    "tasks": [
+      {
+        "id": "letter-sewing-machine",
+        "title": "Not back on Sunday",
+        "subject": "a borrowed sewing machine",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "A good friend has lent you a sewing machine. You promised to give it back this week, but you need to keep it a little longer. Write a letter to your friend.",
+        "cover": [
+          {
+            "point": "say what you have used the machine for",
+            "proof": "I've made curtains for both bedrooms"
+          },
+          {
+            "point": "explain why you cannot return it yet",
+            "proof": "I've broken the needle, and a small metal piece came off at the same time"
+          },
+          {
+            "point": "suggest when and how you will give it back",
+            "proof": "How about if I bring it over the Saturday after that?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Priya,\n\nI hope you had a lovely time at your sister's. I'm writing about your sewing machine, because I'm afraid you won't get it back on Sunday as I promised.\n\nIt's been so useful! I've made curtains for both bedrooms, and last week I even turned an old tablecloth into two cushions. They aren't perfect, but everybody who sees them thinks I bought them.\n\nThe problem is that I've broken the needle, and a small metal piece came off at the same time. It was my fault, because I tried to sew through some very thick material. I've already ordered the right parts, and the shop says they'll be here by next Thursday. Please don't worry: a friend who mends these machines will check that everything works properly.\n\nHow about if I bring it over the Saturday after that? I could come at about eleven, and then I'd like to take you out for lunch to say thank you. If you need a machine before then, just tell me and I'll find one for you.\n\nSorry again, and see you soon!\n\nLots of love,\nElena"
+      },
+      {
+        "id": "letter-old-town",
+        "title": "Moving to my old town",
+        "subject": "moving to a town",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "A good friend has found a job in a town where you used to live, and is going to move there next month. Write a letter to your friend.",
+        "cover": [
+          {
+            "point": "recommend a part of the town to live in",
+            "proof": "I'd look for a flat near the old harbour"
+          },
+          {
+            "point": "describe what you liked about living there",
+            "proof": "What I liked most was how easy it was to get to know people."
+          },
+          {
+            "point": "warn your friend about something",
+            "proof": "There's one thing you should be ready for, and that's the wind."
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Tomasz,\n\nCongratulations on the new job! I was so pleased when I read that you're moving to my old town, because I spent four very happy years there.\n\nIf I were you, I'd look for a flat near the old harbour. It's only ten minutes from the centre by bike, the rents aren't too high, and there's a good market on Fridays. The streets around the station are cheaper, but the trains start at five in the morning, so you wouldn't sleep much.\n\nWhat I liked most was how easy it was to get to know people. I joined a walking group in my first month, and some of its members are still close friends of mine. In summer we used to meet on the beach after work and stay until it got dark.\n\nThere's one thing you should be ready for, and that's the wind. It blows nearly all winter, and umbrellas are useless, so buy a proper coat before you go. Most restaurants close early, too.\n\nWould you like me to introduce you to some of my old friends? They'd be happy to show you around.\n\nAll the best,\nAmir"
+      },
+      {
+        "id": "letter-anniversary",
+        "title": "Fifty years together",
+        "subject": "a family party",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "Your grandparents will soon have been married for fifty years, and you are organising a party for them. Your favourite cousin lives abroad. Write a letter to your cousin.",
+        "cover": [
+          {
+            "point": "describe your plans for the party",
+            "proof": "It'll be on Saturday the 14th, in the garden of my parents' house."
+          },
+          {
+            "point": "explain why you would like your cousin to come",
+            "proof": "it would mean so much to them if you came"
+          },
+          {
+            "point": "ask your cousin to help you with something",
+            "proof": "Would you mind choosing about ten and sending me copies by the end of July?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Mei,\n\nHow are you? I've got some exciting news. Grandma and Grandad got married fifty years ago this September, so we're going to give them a party.\n\nIt'll be on Saturday the 14th, in the garden of my parents' house. We're expecting about forty guests, and everybody is going to bring a dish. After lunch, my brother's band will play the songs that the two of them used to dance to.\n\nI know it's a long journey, but it would mean so much to them if you came. They talk about you all the time, and Grandma still has one of your drawings on her kitchen wall. Besides, we cousins haven't all been in the same place since we were at school. You could stay with me for as long as you like.\n\nCould I also ask you for some help? I'm making a book of old family photographs, and I know your mum gave you a whole box of them. Would you mind choosing about ten and sending me copies by the end of July?\n\nLet me know soon if you can come. I'm already looking forward to seeing you!\n\nLove,\nJing"
+      },
+      {
+        "id": "letter-bathroom",
+        "title": "Two weeks of builders",
+        "subject": "a new bathroom",
+        "genre": "letter",
+        "style": "semi-formal",
+        "prompt": "You are going to have some work done in your flat, and it will be noisy. Your neighbour Mr Okafor lives below you, but you do not know him very well. Write a letter to Mr Okafor.",
+        "cover": [
+          {
+            "point": "explain what work will be done and when",
+            "proof": "On Monday 3 March, two builders are coming to replace my old bathroom."
+          },
+          {
+            "point": "say how you will try to keep the noise down",
+            "proof": "I have asked the builders not to start before nine and to finish by four"
+          },
+          {
+            "point": "ask Mr Okafor for something that the builders need",
+            "proof": "Would it be possible for them to come in for about ten minutes one day next week?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Mr Okafor,\n\nI live in the flat above yours, and I am writing to let you know about some work that will begin here soon.\n\nOn Monday 3 March, two builders are coming to replace my old bathroom. They will take out the bath, put in a shower and lay a new floor. If everything goes well, they should need about two weeks.\n\nI am afraid that the first few days will be quite loud. I am sorry about this, especially as you often work at home. To make this easier for you, I have asked the builders not to start before nine and to finish by four. They will not work at weekends, and I will clean the stairs myself every evening.\n\nThere is also something I would like to ask you. The builders have to look at the pipes above your bathroom ceiling. Would it be possible for them to come in for about ten minutes one day next week? Any time that suits you would be fine, and I would of course be there too.\n\nIf you have any questions, please knock on my door.\n\nYours sincerely,\nLucia Ferreira"
+      },
+      {
+        "id": "letter-missed-classes",
+        "title": "Three missed lessons",
+        "subject": "missing an evening course",
+        "genre": "letter",
+        "style": "semi-formal",
+        "prompt": "You are taking an evening course, and you have to hand in a project at the end. You will not be able to go to the next few classes. Write a letter to your teacher, Ms Lindqvist.",
+        "cover": [
+          {
+            "point": "explain why you will miss the classes",
+            "proof": "I have been asked to do the evening shift for her until the end of April"
+          },
+          {
+            "point": "say how you plan to keep up with the course",
+            "proof": "I will also do the exercises in the book on my days off"
+          },
+          {
+            "point": "ask a question about the final project",
+            "proof": "Could you tell me whether I could have a few more days for it?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Ms Lindqvist,\n\nI am a student in your web design class on Tuesday evenings. I am writing because I will have to miss the next three lessons.\n\nThe reason is a change at work. One of my colleagues at the hotel has had an operation, and I have been asked to do the evening shift for her until the end of April. I would have preferred another solution, but nobody else was free.\n\nI am enjoying the course very much, and I do not want to fall behind. Daniela, who sits next to me, has offered to send me her notes after every lesson. I will also do the exercises in the book on my days off, and I could show them to you when I come back.\n\nThere is one thing that I am not sure about. The project has to be finished by 10 May, which is only a week after my return. Could you tell me whether I could have a few more days for it? If not, I would be grateful for some advice on which parts to do first.\n\nThank you very much for your help.\n\nYours sincerely,\nSamuel Mensah"
+      },
+      {
+        "id": "letter-first-bus",
+        "title": "The first bus",
+        "subject": "a new bus timetable",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "The bus company in your area has a new timetable, and the times are a problem for you. Write a letter to the company.",
+        "cover": [
+          {
+            "point": "say which bus you take and why you need it",
+            "proof": "I have used this bus to get to the hospital for the last six years."
+          },
+          {
+            "point": "explain what problems the new times cause",
+            "proof": "This means that I arrive twenty minutes late"
+          },
+          {
+            "point": "suggest what the company could do",
+            "proof": "would it be possible to start earlier from Monday to Friday only?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing about the new timetable for bus 14, which came into use at the start of this month.\n\nI have used this bus to get to the hospital for the last six years. I work there as a cleaner, and my shift begins at half past six in the morning. As I do not have a car, I depend on this service.\n\nUntil last month, the first bus left at 5.50, but now it does not leave until 6.25. This means that I arrive twenty minutes late, and I have often had to ask a neighbour for a lift. I am not the only person with this problem, because several nurses used to travel with me.\n\nI understand that it is expensive to run a bus for a small number of passengers. However, would it be possible to start earlier from Monday to Friday only? Another solution would be to change the route of bus 9, which passes near the hospital at 6.10, so that it stops there.\n\nI would be grateful if you could consider these suggestions, and I look forward to your reply.\n\nYours faithfully,\nNadia Rahman"
+      },
+      {
+        "id": "letter-theatre",
+        "title": "Help at the theatre",
+        "subject": "a theatre visit",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "You recently went to a theatre with an older relative. There was a problem when you arrived, and a member of staff was very helpful. Write a letter to the manager of the theatre, whose name you do not know.",
+        "cover": [
+          {
+            "point": "describe the problem",
+            "proof": "there was a notice on it saying that it was out of order"
+          },
+          {
+            "point": "explain how the member of staff helped you",
+            "proof": "He found two free seats on the ground floor"
+          },
+          {
+            "point": "suggest how the theatre could avoid such problems",
+            "proof": "you could send a short message to everybody who has booked seats upstairs"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI would like to thank one of your staff for his kindness when I came to your theatre with my grandmother on Friday 8 November.\n\nMy grandmother is eighty-four and cannot climb stairs. I had booked seats on the first floor because your website said that there was a lift. When we arrived, however, there was a notice on it saying that it was out of order, and the play was due to begin in fifteen minutes.\n\nA young man called Mateo, who was checking tickets, noticed us straight away. He found two free seats on the ground floor, brought my grandmother a glass of water and stayed with her while I hung up our coats. After the play, he even walked with her to the taxi. Thanks to him, she had a wonderful evening.\n\nMay I also make a suggestion? If the lift is not working, you could send a short message to everybody who has booked seats upstairs. They could then ask for help in advance.\n\nI hope that you will pass on our thanks to Mateo.\n\nYours faithfully,\nAisha Karimi"
+      },
+      {
+        "id": "letter-sports-centre",
+        "title": "Half a year too much",
+        "subject": "leaving a sports centre",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "You have paid for a whole year at a sports centre, but soon you will not be able to go there any more. You have never met the manager. Write a letter to the manager.",
+        "cover": [
+          {
+            "point": "give some details of your membership",
+            "proof": "I joined on 2 January and paid £360 for the year."
+          },
+          {
+            "point": "explain why you will have to stop",
+            "proof": "My company is closing its office here and has offered me a position in another city"
+          },
+          {
+            "point": "say what you would like the manager to do",
+            "proof": "I would like to ask you to return the other half of the fee"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing to ask whether I can end my membership of your sports centre early.\n\nI joined on 2 January and paid £360 for the year. My membership includes the swimming pool and all the evening classes.\n\nUnfortunately, I will not be able to use the centre after the end of June. My company is closing its office here and has offered me a position in another city, almost three hours away by train. I only heard about this last week, so I could not have known it when I joined.\n\nI have read your rules, but they do not say what happens when a member moves away. As I will have used only six months of my membership, I would like to ask you to return the other half of the fee. If this is not possible, perhaps my colleague Ivan Petrov could use the centre in my place until December. He would be very glad to do so.\n\nI have enjoyed my time at the centre, and your staff have always been friendly. Could you please let me know your decision before 15 June?\n\nYours faithfully,\nGrace Nakamura"
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "essay-practical-skills",
+        "title": "Bread and budgets",
+        "subject": "practical skills at school",
+        "genre": "essay",
+        "prompt": "Some people say that schools should teach practical skills, such as cooking and planning a budget, even if this leaves less time for other subjects. How far do you agree with them? Give reasons for your opinion, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I said clearly whether I agree.",
+          "I also wrote about what other people could say against my opinion.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Most people leave school with some knowledge of history and chemistry, but many of them have never cooked a proper meal or thought about how to save money. I believe that schools should teach such skills, as long as the lessons do not take up too much of the week.\n\nThe main reason is that everybody needs these skills. Not every pupil will use chemistry later, but all of them will have to eat and pay bills. A young person who can cook a few simple dishes will probably eat better and spend less. In the same way, somebody who understands what a loan really costs is less likely to get into debt. When I moved into my first flat, I knew very little about food or money, and I made several expensive mistakes.\n\nIt is sometimes said that parents should teach these things at home. However, some parents work long hours, and others never learned to cook or to save money. If schools do the job, every child has the same chance.\n\nI understand the worry about other subjects. Reading, maths and science are necessary for many careers, and no pupil should lose important lessons in them. Nevertheless, two hours a week would be enough for practical skills, and these can also support the rest of the timetable. Working out the cost of a meal is a good exercise in maths, for example, and baking bread shows pupils some real chemistry.\n\nIn conclusion, I largely agree with the statement. Practical lessons prepare young people for the life that they will actually lead, and with careful planning the other subjects need not suffer."
+      },
+      {
+        "id": "essay-closing-day",
+        "title": "One day with the doors shut",
+        "subject": "shop closing days",
+        "genre": "essay",
+        "prompt": "All shops should be closed on one day of the week, so that the people who work in them can rest. How far do you agree with this opinion? Give your reasons, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I said clearly whether I agree.",
+          "I also wrote about what other people could say against my opinion.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In some places shops are open every day, while in others they are all shut on Sundays. Although I can see why people like the idea of a quiet day, I do not think that every shop should have to close.\n\nMy first reason is that many customers need shops to be open at the weekend. People who work from Monday to Friday often have no other time to buy food or choose a pair of shoes. If everything were closed on Sunday, the shops would be terribly crowded on Saturday. Some things, such as medicine or milk for a baby, cannot wait until the next morning at all.\n\nIn addition, the rule would not suit all workers. As a student, I had a job in a bookshop every Sunday, and without it I could not have paid my rent. Small family shops might also lose money, because the weekend is often their best time.\n\nThose who support the idea say that shop workers need free time and want to see their families. This is certainly true, and it is a strong argument. However, it is possible to protect workers without closing every shop. Employees could have two free days a week, including at least one full weekend a month. Besides, nurses, bus drivers and waiters also work on Sundays, and nobody suggests that hospitals or restaurants should close.\n\nFor these reasons, I disagree with the statement. Everybody should have enough time to rest, but it does not have to be the same day for all. Fair working hours would do more for shop staff than a locked door."
+      },
+      {
+        "id": "essay-housework",
+        "title": "Whose turn is it?",
+        "subject": "children and housework",
+        "genre": "essay",
+        "prompt": "Some people think that children should have regular jobs to do at home. Others believe that children should use their time for school work and play. Discuss both views and say what you think. Give reasons and examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about both views.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In some families even small children lay the table or feed the cat, while in others the parents do everything. There are reasons for both, but in my view a little housework is good for every child.\n\nThose who are against it point out that children already have busy days. After six or seven hours at school they have homework, and perhaps a music lesson or football training as well. They also need time to play, because this is how they relax and learn to get on with others. Some parents add that it is quicker to do the work themselves than to ask three times and then wash the plates again.\n\nOn the other hand, many people feel that children should help because a home belongs to everybody who lives in it. Those who have to clean the bathroom will think twice before they leave it in a mess. Regular tasks also teach skills that are needed later. My brother and I took turns to cook on Saturdays from the age of twelve, and when we left home, we could look after ourselves without any trouble.\n\nI agree with this second view, provided that the jobs suit the age of the child and do not take long. Fifteen minutes a day is not too much, and it leaves plenty of time for homework and friends. It is also important that boys and girls do the same work, and that parents remember to say thank you.\n\nTo sum up, children do need time to study and to play, but this is not a reason to free them from all housework. A small job every day teaches them to be responsible, and it makes life easier for the whole family."
+      },
+      {
+        "id": "essay-one-employer",
+        "title": "Stay or go?",
+        "subject": "staying with one employer",
+        "genre": "essay",
+        "prompt": "Some people think that it is best to work for the same company for many years. Others believe that it is better to change jobs every few years. Discuss both views and say what you think. Give reasons and examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about both views.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "My grandfather spent forty years with one printing firm, while I have already had three employers. Both ways have their advantages, and I think that the right choice depends on how far somebody has come in their career.\n\nStaying with one company has clear benefits. People who have been there for a long time know how everything works and whom to ask when there is a problem. Their colleagues trust them, so they may be given more interesting tasks or more freedom. A steady job also makes it easier to plan other parts of life, such as buying a flat or starting a family.\n\nThose who prefer to move on, however, argue that people stop learning when they do the same thing for too long. A new workplace brings new methods, new colleagues and often a higher salary. I noticed this myself when I moved from a large hotel to a small one. Suddenly I had to deal with bookings, complaints and even the accounts, and I learned more in one year than in the four years before.\n\nIn my opinion, a change is usually the better choice at the beginning of a career, because young people need to find out what they are good at. Later, the advantages of staying become more important. Even then, nobody should stay only out of habit. If the work no longer offers anything new, it is probably time to leave.\n\nIn conclusion, both paths can lead to a good working life. I would advise young people to try several employers, and to stay when they find one where they can continue to develop."
+      },
+      {
+        "id": "essay-sleep",
+        "title": "Tired again",
+        "subject": "too little sleep",
+        "genre": "essay",
+        "prompt": "Many adults do not get enough sleep. What are the causes of this problem, and what can be done about it? Give reasons for your answer, and some examples from what you know.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about the causes and about the solutions.",
+          "My solutions go with the causes.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Almost everybody I know complains about being tired. We all understand that sleep is important, yet many of us go to bed too late and get up too early. There are several reasons for this, but most of them can be changed.\n\nOne cause is the way we work. Some employees have long journeys or irregular hours, and others answer messages from their boss until late in the evening. By the time they have eaten and tidied up, there is hardly any free time left, so they stay up to enjoy a little of it. This is understandable, but they pay for it the next morning.\n\nAnother cause is what people do just before they go to bed. Many watch one more episode of a series or read the news on a bright screen. Instead of becoming calm, they are still wide awake at midnight. Coffee in the afternoon or a noisy bedroom can make things worse.\n\nEmployers can help with the first problem. They could agree that nobody has to answer messages after six o'clock, and where possible they could let staff choose when to start. A friend of mine now begins work at ten instead of eight, and she says that she feels like a different person. The second problem is mainly in our own hands. It helps to go to bed at the same time every day, to leave the phone in another room and to read a few pages of a book instead.\n\nIn short, people sleep too little because of both their work and their evening habits. Employers can make things easier, but each of us also has to decide that a good night is worth more than another hour in front of a screen."
+      },
+      {
+        "id": "essay-no-cash",
+        "title": "Cards only",
+        "subject": "shops without cash",
+        "genre": "essay",
+        "prompt": "In some places, shops and cafés no longer take cash, and customers have to pay by card or phone. Do you think that this has more advantages or more disadvantages? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about advantages and disadvantages.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In the café next to my office, a small sign says \"Cards only\". More and more businesses are making the same decision. It has some practical benefits, but in my opinion the drawbacks are more serious.\n\nIt is easy to see why shop owners like the idea. Paying by card takes only a second, so queues move faster. Staff do not have to count coins at the end of the day, and there is no money in the shop for anybody to steal. Customers benefit too, because they do not need to look for a cash machine, and they can check later what they have spent.\n\nHowever, not everybody can pay in this way. Some older people have never used a card and find the machines confusing, and children who want to spend their pocket money often do not have one. Tourists may have to pay an extra charge each time. When a shop refuses cash, all these people are simply left out.\n\nThere are other drawbacks as well. Machines sometimes fail: last winter the power went off in our street, and the only shop that could sell us candles was the one that still accepted coins. In addition, many people find it harder to control their spending when they cannot see the money leaving their hands. For this reason, my neighbour puts a fixed amount in her purse every Monday.\n\nFor me, then, the disadvantages are greater. Cards are quick and safe, and most of us will continue to use them. Nevertheless, shops should accept cash as well, so that every customer has a choice and nobody goes home without bread because a machine is broken."
+      },
+      {
+        "id": "essay-family-meals",
+        "title": "Dinner at four different times",
+        "subject": "families eating separately",
+        "genre": "essay",
+        "prompt": "In many families, people eat at different times instead of having their meals together. Why is this happening, and do you think that it is a problem? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I answered both questions.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "When I was a child, dinner was at seven and everybody had to be there. In my sister's home today, four people often eat at four different times. There are several reasons for this change, and I think that it can become a problem if a family never sits down together.\n\nThe most important reason is that the members of a family have different timetables. Both parents may have jobs, and one of them perhaps works in the evening. The children have sports training or music lessons, which often take place exactly when dinner would be ready. It is hard to find an hour that suits everybody.\n\nPreparing food has also become much easier. With a freezer and a microwave, anybody can have a hot meal in five minutes, so there is no need to wait for the others. In some homes, people do not even eat the same things, for example because one of them is a vegetarian.\n\nIn my view, eating separately now and then does no harm. If it happens every day, though, something valuable is lost. For many families, the table is the only place where they really talk. Children learn there to listen, to tell a story and to wait for their turn, and parents notice when somebody is unusually quiet. Those who eat alone in front of a screen miss all this, and they often eat too fast as well.\n\nIn conclusion, busy lives and quick food have made shared meals less common. I do not think that families need to eat together every day, but they should choose two or three meals a week, even if it is only breakfast on Sunday, and keep that time free."
+      },
+      {
+        "id": "essay-patience",
+        "title": "Two minutes in a queue",
+        "subject": "patience",
+        "genre": "essay",
+        "prompt": "Many people today become impatient when they have to wait, even for a short time. Why do you think this is, and is patience still important in modern life? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I answered both questions.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "The other day, a man in front of me at the baker's left the shop because he had been waiting for two minutes. Most of us have probably done something similar. I think that modern life has made us less patient, but also that we need patience as much as ever.\n\nThe main reason, in my opinion, is that so many things have become fast. We can watch a film the moment we think of it, and a parcel often arrives the day after we order it. When we get used to this, any delay feels like a mistake. A slow website annoys us, although our grandparents had to go to a library for the same information.\n\nAnother reason is that people try to fit too much into one day. If every hour is planned, five minutes in a queue can upset the whole timetable. Somebody who is free that afternoon will hardly notice the same five minutes.\n\nNevertheless, the most important things in life still take time. Nobody can learn the piano in a weekend, and a friendship needs years to grow. When I started to run, I could not see any progress for two months, and I nearly gave up. I am glad that I went on. Patience also matters in our contact with others. Children, older people and new colleagues all need somebody who lets them do things at their own speed.\n\nTo conclude, people find it difficult to wait because they are used to quick results and have very full days. Patience is still important, however, since it helps us to reach our goals and to treat each other kindly."
+      }
+    ]
+  }
+}

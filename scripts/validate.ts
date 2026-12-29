@@ -1,7 +1,7 @@
 // Checks the content before every build. Usage: node scripts/validate.ts
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { READS, isHeard, linesOf, listensOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
-import { beepClips, clashes, examClips, outdated, ownFile, PEOPLE, personClips, unready, type Manifest, type Own } from './audio-lines.ts';
+import { beepClips, clashes, examClips, otherUsual, outdated, ownFile, PEOPLE, personClips, unready, type Manifest, type Own } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { RULES, checkAudio, checkExam, checkSounds } from './check-exam.ts';
 import { checkContent, wordList } from './check-content.ts';
@@ -9,7 +9,9 @@ import { clipsOf, type General } from '../src/app/general/types.ts';
 import { checkGeneral, checkGeneralAudio } from './check-general.ts';
 import { checkExamples } from './check-examples.ts';
 
-const EXAMS = Object.keys(RULES), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20; // MB of sound for one exam
+/** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
+const COMING = ['ielts-ukvi'];
+const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20; // MB of sound for one exam
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };
 const read = (file: string): unknown => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return fail([`${file} cannot be read: ${(e as Error).message}`]); } };
 
@@ -37,9 +39,10 @@ const exams = EXAMS.map(name => {
     for (const [f, b] of sounds) if (b.length < 2500) missing.push(`${who} ${f} is too short`);
     return [`${p.label} (${([...sounds.values()].reduce((n, b) => n + b.length, 0) / 1e6).toFixed(1)} MB)`];
   });
+  if (people.length) missing.push(...otherUsual(name, made));
   if (missing.length) fail(missing);
   if (people.length) console.log(`${exam.name} can also be heard with ${people.join(', ')}.`);
-  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.words ? `${READS.reduce((n, p) => n + (exam[p]?.papers.length ?? 0), 0)} reading papers, ` : ''}${exam.words && exam.sources ? `${exam.sources.tasks.length + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
+  console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.words ? `${READS.reduce((n, p) => n + (exam[p]?.papers.length ?? 0), 0)} reading papers, ` : ''}${exam.paper?.each && exam.sources ? `${exam.sources.tasks.length + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.talk?.topics.some(t => t.card) ? `${exam.talk.topics.length} cards with a talk and a discussion, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
 });
 // A folder that the build would leave aside, or the settings of sounds that nobody has.

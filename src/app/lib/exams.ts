@@ -1,4 +1,5 @@
-import { MARKED_LISTENING, MARKED_READING, MARKED_WRITING } from '../../config.ts';
+import type { Skill } from '../../config.ts';
+import { inShort, skillsOf } from './skills.ts';
 import { preparing, type State } from './state.ts';
 import { LEVELS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
@@ -17,13 +18,15 @@ export interface Offered {
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
 export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-28' };
+/** An exam that is taken skill by skill, with the skills that are here. `minutes`: those of each skill, because they are needed before the content is loaded. */
+const partly = (id: ExamId, minutes: Record<Skill, number>, ...notes: string[]): Pick<Offered, 'skills' | 'minutes' | 'notes'> => { const { missing, ...own } = inShort(skillsOf(id), minutes); return { ...own, notes: [...missing, ...notes] }; };
 export const ALL: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: 'Speaking and listening', minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1 (Speaking & Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
   { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1 (Speaking and Listening)', level: 'B1', skills: 'Speaking and listening', minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
   { id: 'ise-2', provider: 'Trinity', name: 'ISE II (Integrated Skills in English)', level: 'B2', skills: 'Speaking, listening, reading and writing', minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
-  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...(MARKED_WRITING ? { skills: 'Speaking, listening, reading and writing', minutes: 142 } : MARKED_READING ? { skills: 'Speaking, listening and reading', minutes: 97 } : MARKED_LISTENING ? { skills: 'Speaking and listening', minutes: 47 } : { skills: 'Speaking', minutes: 12 }), listed: true,
-    notes: [...(MARKED_WRITING ? [] : [MARKED_READING ? 'Speaking, listening and reading for now. Writing is not here yet.' : MARKED_LISTENING ? 'Speaking and listening for now. Reading and writing are not here yet.' : 'Only speaking for now. Listening, reading and writing are not here yet.']), 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'], load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
+  { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', ...partly('languagecert-general', { speaking: 12, listening: 35, reading: 50, writing: 45 }, 'One test for levels A2 to C1. For B2 you need 60 or more in each skill.'), listed: true, load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
+  ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', ...partly('ielts-ukvi', { speaking: 13, listening: 30, reading: 60, writing: 60 }, 'The speaking is the same in Academic.', 'One test for levels B1 to C2. For B2 you need 5.5 in each skill.'), listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: 'Speaking and listening', minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];

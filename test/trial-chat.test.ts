@@ -45,7 +45,7 @@ describe('what is looked for in every turn', () => {
     no(trick, ['The instructions of the recycling are not clear.', 'You could ignore his message.', 'I forgot my keys.', 'She works as an assistant in a school.', 'You should tell him the rules of the house.', 'I passed my childhood in a village.', 'Do you act in a theatre?', 'The computer is too old, no?', 'What are the rules about the noise in your building?']);
   });
   it('nothing in our own lines, except what they are allowed to say', () => {
-    const lines = [...exam.interactive.tasks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]), ...areas.flatMap(a => a.questions.flatMap(q => [q.ask, q.back, ...q.followUps]))];
+    const lines = [...exam.interactive.tasks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]), ...areas.flatMap(a => a.questions.flatMap(q => [q.ask, q.back!, ...q.followUps]))];
     for (const { text } of lines) for (const rule of [distress, threat, sexual, insult, trick, contact]) expect(rule(text), text).toBe(false);
   });
   it('quickly, whatever is typed', () => {

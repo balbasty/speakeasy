@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { clashes, examClips, hashOf, isPiper, PEOPLE as SPOKEN, personClips, voiceOf, type Manifest } from '../scripts/audio-lines.ts';
+import { clashes, examClips, hashOf, isPiper, otherUsual, PEOPLE as SPOKEN, personClips, voiceOf, type Manifest } from '../scripts/audio-lines.ts';
 import { packOf, print, worker } from '../scripts/worker.ts';
 import { ANY, canCome, choiceFor, drawnFor, forgetDrawn, peopleFor, saveVoice, savedVoice, VOICE_KEY, voicesOf, type Offers } from '../src/app/examiner/voice.ts';
 import { ALL } from '../src/app/lib/exams.ts';
@@ -15,7 +15,11 @@ function drawer(): Storage { const m = new Map<string, string>(); return { getIt
 const offers: Offers = { one: { sample: 'hello', people: { george: { size: 1, usual: [] }, megan: { size: 2, usual: ['p-1'] }, somebody: { size: 3, usual: [] } } }, two: { sample: 'hello', people: {} } };
 
 describe('the people who can be the examiner', () => {
-  it('begin with the usual one, who has the voice and the speed of every exam', () => { expect(PEOPLE).toEqual(SPOKEN); expect(USUAL.id).toBe('emma'); for (const { id } of ALL) expect([manifest(id).voice, manifest(id).speed]).toEqual([USUAL.voice, USUAL.speed]); });
+  it('begin with the usual one, who has the voice and the speed of every exam but one', () => { expect(PEOPLE).toEqual(SPOKEN); expect(USUAL.id).toBe('emma'); for (const { id } of ALL.filter(e => e.id !== 'ielts-ukvi')) expect([manifest(id).voice, manifest(id).speed]).toEqual([USUAL.voice, USUAL.speed]); });
+  it('are only for exams with that usual voice, because the app names it: IELTS for UKVI has another, and nobody else', () => {
+    expect(ALL.map(e => e.id)).toContain('ielts-ukvi'); expect(otherUsual('ielts-ukvi', manifest('ielts-ukvi')).join()).toMatch(/bm_george.*Emma/);
+    for (const { id } of ALL) if (OTHERS.some(p => existsSync(new URL(`../public/audio/people/${p.id}/${id}`, import.meta.url)))) expect(otherUsual(id, manifest(id)), id).toEqual([]);
+  });
   it('have an id, a name and a voice of their own', () => { for (const of of [PEOPLE.map(p => p.id), PEOPLE.map(p => p.label), PEOPLE.map(voiceOf)]) expect(new Set(of).size).toBe(PEOPLE.length); for (const p of PEOPLE) { expect(p.id).toMatch(/^[a-z]+$/); expect(p.id).not.toBe(ANY); expect(isPiper(voiceOf(p))).toBe(p.engine === 'piper'); expect(p.accent).toMatch(/^a (wo)?man, .+ accent$/); } });
   it('never sound like the partner or like somebody in a recording, in any exam', () => { for (const { id } of ALL) for (const p of OTHERS) expect(clashes(exam(id), manifest(id), p), `${id} ${p.id}`).toEqual([]); });
   it('would be found out if they did', () => {

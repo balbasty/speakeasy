@@ -24,8 +24,8 @@ const step = async (name, run) => { if (only && !name.includes(only)) return; co
 const whose = heard => [...new Set(heard.map(h => h.who))].sort(), people = () => asked.filter(a => a.startsWith('/audio/people/'));
 const shot = async (page, name) => { assert.deepEqual(await layoutFaults(page), [], name); if (!shots) return; mkdirSync(shots, { recursive: true }); await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${name}.png` }); };
 
-await step('an exam with one voice has no choice', async () => {
-  const p = await open('gese-7'); await p.at('settings'); await p.page.getByRole('heading', { name: 'The examiner', exact: true }).waitFor(); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0);
+for (const exam of ['gese-7', 'ielts-ukvi']) await step(`an exam with one voice has no choice: ${exam}`, async () => {
+  const p = await open(exam); await p.at('settings'); await p.page.getByRole('heading', { name: 'The examiner', exact: true }).waitFor(); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0);
   await p.page.evaluate(k => localStorage.setItem(k, 'callum'), VOICE); await p.page.reload(); await p.at('practise/conversation'); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0); await p.page.waitForTimeout(300); assert.deepEqual(people(), []); await p.context.close();
 });
 await step('nobody who has chosen nothing downloads more', async () => {

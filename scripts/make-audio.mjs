@@ -1,6 +1,6 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
-//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
+//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ielts-ukvi|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
 //   node scripts/make-audio.mjs --exam gese-5 --person callum --piper <python with piper-tts> --piper-voices <folder>   Another person of src/people.json as the examiner. One with a voice of Kokoro needs --tts, and some need both.
 //   node scripts/make-audio.mjs --tts <folder> --trial <file.json>   A trial outside the repository: the file has the settings of a manifest, and `recordings`. The sounds go beside it.
 import { execFileSync, spawn, spawnSync } from 'node:child_process';
@@ -11,7 +11,7 @@ import { dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline';
 import { parseArgs } from 'node:util';
 import { resample } from '../src/audio.ts';
-import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, ownFile, PEOPLE, personClips } from './audio-lines.ts';
+import { beepClips, examClips, hashOf as hash, isPiper, joinedClip, otherUsual, ownFile, PEOPLE, personClips } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
 import { evened, joined, LONG, pieces, toneOf, trim } from './join-sounds.ts';
 
@@ -34,6 +34,7 @@ const root = resolve(import.meta.dirname, '..');
 const person = args.person && PEOPLE.slice(1).find((p) => p.id === args.person);
 if (args.person && (!person || args.exam === 'general')) throw new Error(`Nobody called ${args.person} can be the examiner here`);
 const usualPath = join(root, 'scripts', `audio-${args.exam}.json`), usual = person && JSON.parse(readFileSync(usualPath, 'utf8'));
+if (usual && otherUsual(args.exam, usual).length) throw new Error(otherUsual(args.exam, usual)[0]);
 const manifestPath = args.trial ? resolve(args.trial) : person ? join(root, ownFile(args.exam, person.id)) : usualPath;
 const outDir = args.trial ? join(dirname(manifestPath), 'sounds') : person ? join(root, 'public/audio/people', person.id, args.exam) : join(root, 'public/audio', args.exam);
 const manifest = person && !existsSync(manifestPath) ? { bitrate: 40 } : JSON.parse(readFileSync(manifestPath, 'utf8'));

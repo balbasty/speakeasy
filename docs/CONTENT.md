@@ -48,7 +48,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading and the writing, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -151,6 +151,55 @@ Every task has `{ id, title, subject, genre, prompt, words, checklist, model }`,
   "words": [100, 150], "checklist": ["I wrote about all three points.", …], "model": "…" }
 ```
 
+## The writing of IELTS for UKVI (General Training)
+
+The tasks go into `sources` (the letter, Task 1 in the exam) and `writing` (the essay, Task 2) in `content/ielts-ukvi.json`, with a plan of their own: `"paper": { "minutes": 60, "each": true, "parts": [{ "phase": "sources", "minutes": 20, "name": "Write a letter" }, { "phase": "writing", "minutes": 40, "name": "Write an essay" }] }`. The names of the two fields are older than this exam. The 20 and 40 minutes are the advice of IELTS itself. As long as the listening and the reading are not here, `partly` is `{ "here": "speaking and writing", "missing": ["listening", "reading"], "minutes": 165 }`. New tasks are written in a file of their own, `{ "sources": { "tasks": […] }, "writing": { "tasks": […] } }`. Check it with
+
+```sh
+node scripts/try-writing.ts --exam ielts-ukvi <file.json>
+```
+
+`withLetters` in `test/fixture/write.ts` is a complete made-up example, and `scripts/check-writing.ts` has the rules. There are at least eight letters and eight essays. A mock exam takes any letter with any essay, so no two tasks may have the same `subject`. Ids are permanent, and are used nowhere else in any exam.
+
+| Field | Letter (`sources`) | Essay (`writing`) |
+| --- | --- | --- |
+| `id` | begins with `letter-` | begins with `essay-` |
+| `title`, `subject` | 1 to 6 words with no full stop, and 1 to 4 words | the same |
+| `genre` | `letter` | `essay` |
+| `style` | `personal`, `semi-formal` or `formal`, at least two of each | not there |
+| `prompt` | one paragraph of 15 to 60 words: the situation, and to whom to write | one paragraph of 20 to 70 words: an opinion, an argument or a problem, and what to discuss |
+| `cover` | exactly three `{ point, proof }` | not there |
+| `words` | `[150]`: at least 150, with no most | `[250]` |
+| `checklist` | 5 to 8 sentences of 3 to 16 words | the same |
+| `model` | 150 to 210 words, 3 to 8 paragraphs with the greeting and the goodbye | 250 to 330 words, 4 to 6 paragraphs |
+
+- The most for a model answer is our own rule. IELTS sets no most, but a much longer text takes more time than there is.
+- `prompt` does not say how many words or minutes, because the app shows both. In a letter it does not list the points, and it does not name the style: the learner has to see that from the reader, as in the exam. The app says it only afterwards.
+- `point` has 3 to 14 words, and begins with a verb in small letters: “explain why you left the bag there”. The app shows the points under “In your letter:”. `proof` is 4 to 30 words copied from the model answer.
+- `model` is whole connected text at about B2, with no notes, lists or headings, because a text can lose points for them. A letter has no address and begins with “Dear”. Only a personal one can begin with “Hi” or “Hello”. A formal letter and an essay have no short forms, a personal letter has some, and a semi-formal one may. It never has seven words in a row from its own `prompt` or `cover`.
+- All texts are our own, and so are their subjects. Take none from the examples of IELTS. Use straight quotation marks and apostrophes, and no addresses, long numbers or real names of businesses.
+
+## The speaking of IELTS for UKVI
+
+`content/ielts-ukvi.json` has three parts, `personal`, `talk` and `conversation`. New texts are written in a copy of that file. Check it, before there are sounds, with
+
+```sh
+node scripts/try-speaking.ts <file.json>
+```
+
+`test/fixture/cards.ts` is a complete made-up example, and `scripts/check-cards.ts` has the rules. There are 12 subjects, 14 cards, and one discussion for each card. Ids are permanent, and those of subjects, cards, discussions and their questions are used nowhere else in any exam.
+
+- **Part 1**, `personal.areas`: `{ id, title, intro, questions: [{ id, ask, model }] }`, with exactly four questions, asked in this order. `intro` names the subject and ends with a full stop. An exam has three subjects; the first is one of `personal.every.first` (the week, or the home). `check` is said only in the full mock exam, `start` before the first subject, and `between` before the second and the third. A model answer has 25 to 55 words.
+- **Part 2**, `talk.topics`: `{ id, title, prompt, card: { describe, points, explain }, asks, model }`. The card stays on the screen. `describe` is one sentence that begins with “Describe”, and `prompt` says the same aloud. Three `points` of 2 to 12 words, with a small letter and no full stop, and one that begins with “and explain”. Two short questions follow. The model talk has 190 to 250 words, and its `notes` are what a learner could have written in the minute.
+  `longer` is said once after a talk of less than a minute, and `stop` in place of `thanks` when the two minutes are over.
+- **Part 3**, `conversation.areas`: `{ id, title, after, questions }`. `after` is the id of the card. The two questions are its themes: `{ id, title, intro, ask, followUps, model }`, each with two follow-ups and a model answer of 60 to 110 words (its `notes` may be empty). Each theme gets half of the time, and goes from concrete to general.
+- `short` holds what the examiner says after an answer of less than five seconds in parts 1 and 3, at most twice in a part and never twice in a row. `conversation.neutral` is said when the learner asks something back, which the app can only hear in the way that listens to the words. `fill.repeat` comes before a question that is asked again.
+- `apart` can also name two subjects of part 1.
+
+**The examiner cannot understand an answer.** So every question must fit after “yes”, “no”, “it depends” and “I don't know”. It goes on from the question, not from the answer: another group of people, the past, the future, a cause, the opposite opinion. It never praises and never says “you said”. The checks look for such words, but only a person can tell whether a question fits.
+
+No subject, card or question is one of IELTS's own, and no wording is copied from its cards, its sample answers or its criteria. The checklists are in our words.
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.
@@ -167,9 +216,9 @@ examples, so real learners will do somewhat worse.
 ## Audio
 
 Every line has a file, `public/audio/<exam>/<id>.mp3`: mono, 24 kHz, 48 kbps. It is synthetic speech made with
-[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`.
+[Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache-2.0), voice `bf_emma`. For IELTS for UKVI it is `bm_george`.
 
-Use `--exam gese-5`, `--exam languagecert-b1` or `--exam ise-2` for the others. Without it, the script works on Grade 7.
+Use `--exam gese-5`, `--exam languagecert-b1`, `--exam ise-2` or another id for the others. Without it, the script works on Grade 7.
 
 Kokoro cuts off a long text, so a line of 330 letters or more is made sentence group by sentence group, with a short rest between them.
 
@@ -209,7 +258,7 @@ node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 
 For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
 
-The app's own words about the listening come from the content. The build looks for `heard` (`MARKED_LISTENING` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of it. `MARKED_LISTENING=off npx vite build --mode fixture --outDir <folder>` makes the made-up exam without a listening. In the same way it looks for `paper` (`MARKED_READING`), and `MARKED_READING=off` leaves out only the reading.
+The app's own words about what it has of LanguageCert General and of IELTS for UKVI come from the content. `scripts/skills.ts` looks which skills are there, in any order (`SKILLS` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of them. `SKILLS=languagecert-general:speaking+listening npx vite build --mode fixture --outDir <folder>` makes the made-up exam with these skills only.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last
@@ -230,7 +279,10 @@ and short forms. No person has listened yet, and no teacher has read the content
 For LanguageCert General one model listened to every file (Moonshine base, 28 December 2026), and a second one (Whisper small) to about a third. Seven lines had a stray sound or a word that was heard as another (“Hm”, “a course”). They got other words, and were made and heard again.
 What is still not heard as written is numbers, short forms and words that sound the same. No person has listened yet, and no teacher has read the content.
 
-The 60 sounds of its listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
+For IELTS for UKVI two models listened to all 239 files (Moonshine base and Whisper small, 29 December 2026). The examiner has a voice of his own, `bm_george` at speed 0.88. Two lines were heard with another word (“other peoples”, “a child who is lost”), and were made again with `spoken` and `speeds`.
+What is still not heard as written is British spelling, numbers, one short form and “presents” (as “presence”). No person has listened yet, and no teacher has read the content.
+
+The 60 sounds of LanguageCert General's listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
 The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 
@@ -256,7 +308,7 @@ node scripts/listen-exam.mjs --exam gese-5 --person callum --models <folder> --o
 - A sound made with Piper is a little different each time. If a line is said badly, `--only <id>` makes it again, and also prints the sounds that it was asked to say.
 - To say a line in other sounds, or to work on `scripts/piper-say.py`: these voices have one sign each for the vowels of "my", "town", "boy" and "day" (`phoneme_id_map`). Taken apart into two letters, "I" was heard
   as "he", "kite" as "Kate", and "I've" lost its "v".
-- For now only Grade 5 has other people.
+- For now only Grade 5 has other people. IELTS for UKVI cannot have them yet, because its usual voice is not that of the first person in the list.
 
 Whisper small listened to all sounds of the six people in Grade 5 (29 December 2026). A line that was not heard as written was made again, up to eight times, also at another speed or without the last mark, and the best one was kept.
 What is left is mostly spelling and words that sound the same (two, too). Two lines are a little less clear with several voices: "Tell me about a place you've visited recently" was heard as "you visited", and "with music on" as one word.

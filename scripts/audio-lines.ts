@@ -53,6 +53,8 @@ export const outdated = (clips: readonly Clip[], m: Manifest): string[] => clips
 export const isPiper = (voice: string): boolean => !/^[ab][fm]_/.test(voice);
 export const voiceOf = (p: Pick<Person, 'voice' | 'speaker'>): string => (p.speaker ? `${p.voice}#${p.speaker}` : p.voice);
 export const PEOPLE: readonly Person[] = JSON.parse(readFileSync(new URL('../src/people.json', import.meta.url), 'utf8')) as Person[];
+/** Why nobody else can be the examiner of an exam yet. Where there is a choice, the app says that its usual voice is the first person of the list, so it must really be that one. IELTS for UKVI has another. */
+export const otherUsual = (exam: string, m: Pick<Manifest, 'voice' | 'speed'>): string[] => { const { label, voice, speed } = PEOPLE[0]!; return m.voice === voice && m.speed === speed ? [] : [`${exam} has the usual voice ${m.voice} at speed ${m.speed}, and the app would call it ${label} (${voice}, ${speed}). It can have no other people until the app knows a usual person for each exam`]; };
 /** `scripts/people/<exam>-<person>.json`: what is special about one person in one exam. Voice and speed are those of the person, and the loudness is that of the exam. */
 export interface Own { bitrate: number; spoken?: Record<string, string>; speeds?: Record<string, number>; lines: Record<string, string> }
 export const ownFile = (exam: string, person: string): string => `scripts/people/${exam}-${person}.json`;
