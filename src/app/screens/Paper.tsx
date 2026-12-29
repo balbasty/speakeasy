@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { inWords, minutes } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
-import { answered, chosenFor, isDone, noWork, practiceOn, scoreOf, sheetOf, wordCount, type Sheet as OnDesk, type Work } from '../lib/paper.ts';
+import { FEW_WORDS, answered, chosenFor, isDone, noWork, practiceOn, scoreOf, sheetOf, wordCount, type Sheet as OnDesk, type Work } from '../lib/paper.ts';
 import { mockOf, nameAnd, nameOf, shortOf, skillOf, timeOf } from '../lib/phases.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, keyOf, mark } from '../lib/state.ts';
@@ -59,7 +59,7 @@ function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; she
   const turn = (to: 'texts' | 'sheet') => { hold(); setSide(to); };
   const open = (i: number) => { if (i === at) return; hold(); book(); setAt(i); setSide(sheets[i]!.texts.length ? 'texts' : 'sheet'); };
   const answer = (id: string, value: string) => setWork(w => ({ ...w, answers: { ...w.answers, [id]: value } }));
-  const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameAnd(exam, s.phase, ':')} ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: no text yet`]));
+  const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameAnd(exam, s.phase, ':')} ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: ${hasWords(s, work) ? FEW : 'no text yet'}`]));
   const hand = () => (missing.length || !solo ? setAsks('hand') : finish(false)), stay = () => { setAsks(null); way.stay(); };
   const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = goneOf(exam, reads), asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0 && !ONE_SIDE.includes(phase), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
   return (
@@ -109,6 +109,8 @@ function figures(s: OnDesk, w: Work): string {
   if (s.paper) { const [right, of] = scoreOf(s.paper, w.answers); return `${right} of ${of} right.`; }
   return w.hand[s.task!.id] ? 'Written by hand.' : `${plural(wordCount(w.written[s.task!.id] ?? ''), 'word')}.`;
 }
+/** Some words, though perhaps too few to count: see isDone. */
+const hasWords = (s: OnDesk, w: Work) => !!s.task && wordCount(w.written[s.task.id] ?? '') > 0, FEW = `fewer than ${FEW_WORDS} words`;
 const took = (s: OnDesk, w: Work) => `It took ${inWords(Math.max(1, Math.round(used(w)(s) / 1000)))}.`;
 const noPass = (exam: Exam) => exam.paper?.each ? `${offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level. All texts and questions are written for this app. No teacher has checked them.` : `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
 
@@ -138,7 +140,7 @@ export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }
   if (stage === 'desk') return <Desk exam={exam} sheets={[sheet]} solo way={way} onDone={work => setStage({ work, practice: keep(exam, [sheet], work)[phase] })} />;
   const again = () => { setLook({ ticks: [], open: false }); setAny(draw()); setPick('any'); setStage('setup'); scrollTo(0, 0); };
   if (back) return <Session title={name} back="Practise" onLeave={exit} scrollKey="review" actions={task && !look.open ? <Compare onSave={() => { note(exam, back.practice, phase, look.ticks, task.checklist.filter(c => !look.ticks.includes(c))); setLook({ ...look, open: true }); }} onSkip={() => setLook({ ...look, open: true })} /> : <><button type="button" class="btn main" onClick={again}>Practise again</button><BackButton to="Practise" onClick={exit} /></>}>
-    <Title sub={<>{took(sheet, back.work)} {back.practice ? '' : `There was ${paper ? 'no answer' : 'no text'}, so this is not counted.`}</>} art={<Spot part={phase} />}>{paper ? figures(sheet, back.work).slice(0, -1) : 'How did it go?'}</Title>
+    <Title sub={<>{took(sheet, back.work)} {back.practice ? '' : hasWords(sheet, back.work) ? `Your text has ${FEW}, so this is not counted.` : `There was ${paper ? 'no answer' : 'no text'}, so this is not counted.`}</>} art={<Spot part={phase} />}>{paper ? figures(sheet, back.work).slice(0, -1) : 'How did it go?'}</Title>
     {paper && <p class="soft">{noPass(exam)}</p>}
     <PartBack exam={exam} sheet={sheet} work={back.work} look={look} onLook={setLook} practice={back.practice} />
     <p class="soft">Exam format: <Guide exam={exam} /></p>{question}
@@ -176,7 +178,7 @@ export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sittin
     return <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<><button type="button" class="btn main" onClick={() => setAt(0)}><span class="short">Look at {nameOf(exam, sheets[0]!.phase)}</span></button><BackButton to="Practise" onClick={way.exit} /></>}>
       <Title sub={back.early ? 'You handed in your work. Take your time to look back.' : 'The time is up, and your work was handed in. Take your time to look back.'} art={<Spot part="mock" />}>{reads ? `${total(0)} of ${total(1)} right` : YOURS}</Title>
       {reads && <section class="card"><h2>What this says</h2><p>{noPass(exam)}</p></section>}
-      <section class="card"><h2>Part by part</h2><ul class="topics">{sheets.map((s, i) => <li key={s.phase}><button type="button" onClick={() => setAt(i)}><span><b>{i + 1}. {nameOf(exam, s.phase)}</b><span>{figures(s, back.work)} {took(s, back.work)}</span><small>{back.ids[s.phase] ? '' : 'Nothing was done here, so this part is not counted.'}{looks[i]?.open && <><Icon name="tick" size={18} /> Looked at</>}</small></span><Icon name="next" /></button></li>)}</ul></section>
+      <section class="card"><h2>Part by part</h2><ul class="topics">{sheets.map((s, i) => <li key={s.phase}><button type="button" onClick={() => setAt(i)}><span><b>{i + 1}. {nameOf(exam, s.phase)}</b><span>{figures(s, back.work)} {took(s, back.work)}</span><small>{back.ids[s.phase] ? '' : hasWords(s, back.work) ? `Your text has ${FEW}, so this part is not counted.` : 'Nothing was done here, so this part is not counted.'}{looks[i]?.open && <><Icon name="tick" size={18} /> Looked at</>}</small></span><Icon name="next" /></button></li>)}</ul></section>
       {!reads && <>{!writes && <section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>}
       <section class="card"><h2>Writing: no mark</h2><p>{NO_GRADE}</p><p>Open each text, check it with the list, and compare it with a model answer. If you can, show it to a teacher.</p></section></>}
       <section class="card"><h2>How the real exam is marked</h2>{writes && ABOUT[exam.id]?.pen ? <><p>{ABOUT[exam.id]!.pen!.text}</p><ul class="bullets">{ABOUT[exam.id]!.pen!.looks.map(l => <li key={l}>{l}</li>)}</ul><p>{offered(exam.id).provider} gives a score from 0 to 100. This app cannot tell you your score or your level.</p></> : <p>{ABOUT[exam.id]?.marks}</p>}<p><Guide exam={exam} /></p></section>

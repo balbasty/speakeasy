@@ -69,7 +69,7 @@ export function sheetOf(exam: Exam, phase: PaperPhase, id: string | undefined): 
 export interface Work { answers: Answers; written: Readonly<Record<string, string>>; hand: Readonly<Record<string, boolean>>; used: Partial<Record<PaperPhase, number>> } // used: milliseconds
 export const noWork = (): Work => ({ answers: {}, written: {}, hand: {}, used: {} });
 /** Less than this is not a text yet. */
-const FEW_WORDS = 10;
+export const FEW_WORDS = 10;
 export const isDone = (s: Sheet, w: Work): boolean => (s.paper ? answered(s.paper, w.answers) > 0 : !!w.hand[s.task!.id] || wordCount(w.written[s.task!.id] ?? '') >= FEW_WORDS);
 /** What is saved of a part: how long it took, and how many answers were right or how many words were written. Never an answer and never the text. Null when there is nothing to count. */
 export function practiceOn(s: Sheet, w: Work, now = Date.now()): Practice | null {
