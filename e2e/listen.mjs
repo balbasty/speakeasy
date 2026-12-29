@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { courseOf } from '../src/app/lib/listen.ts';
 import { hearing } from '../test/fixture/content.ts';
+import { DEAF, freeze, placeNow } from './still.mjs';
 import { layoutFaults } from './serve.mjs';
 
 const EXAM = 'languagecert-general', NONE = /(?!)/, SECRET = '<img src=x onerror=alert(1)> secret';
@@ -78,6 +79,13 @@ export async function listenAt({ step, open, fits, size, viewport, phone, reads 
     const part = n => page.locator('.parts-nav button').nth(n - 1).click(), ready = async () => { await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); };
     return Object.assign(p, { on, part, ready, start: async () => { await ready(); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); }, set: async () => (await page.evaluate(() => JSON.parse(sessionStorage.getItem('speakeasy:heard-begun')))).at(-1), now });
   };
+  await step(`${size}: listening, a sound that stands still`, async () => {
+    const p = await enter('notes', NONE, ({ page }) => page.addInitScript(DEAF)), { page, tap, now } = p, on = () => page.locator('.session-actions').getByRole('button', { name: 'Go on' }).click(); await p.begin(); await now('Time to read'); await page.evaluate(() => { window.never = 1; }); await tap('Play it now'); await now('Interrupted'); await on(); await now('First time');
+    const { at, count } = await freeze(page), from = Date.now(); await now('Interrupted'); assert.ok(Date.now() - from > 7000, 'not too soon'); await on(); await now('First time');
+    // Going on alone did not help. The next time the file is opened again, at the same place.
+    await now('Interrupted'); const again = await placeNow(page); assert.ok(Math.abs(again.at - at) < .3, `${again.at}, ${at}`); await on(); await page.waitForFunction(x => window.element.currentTime > x, at); await now('Second time in'); assert.equal((await placeNow(page)).count, count, 'it did not begin again');
+    await page.evaluate(() => { window.deaf = 1; }); await page.clock.fastForward(11_000); await now('Second time'); await now('Both times are over'); assert.equal(await page.evaluate(() => window.deaf), 0); assert.equal((await placeNow(page)).count, count + 1); await p.context.close();
+  });
   await step(`${size}: mock exam, listening`, async () => {
     const p = await sit(/ERR_INTERNET_DISCONNECTED .*\/assets\//), { page, tap, says, on, part } = p; await says('Mock exam: listening'); const before = await page.locator('main').innerText(); assert.match(before, /about 35 minutes/); assert.match(before, /We could not find out\./); assert.match(before, /The microphone is never used/); await fits(page, 'lm-before', true);
     await p.ready(); await fits(page, 'lm-check', true); await tap('Play a sentence'); await p.context.setOffline(true); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); assert.equal(await page.getByRole('button', { name: /Pause|More time|Check|again/ }).count(), 0, 'nothing can be stopped or heard again');
@@ -86,7 +94,7 @@ export async function listenAt({ step, open, fits, size, viewport, phone, reads 
     // A later part can be answered before its sound, and the page stays there until the sound moves on.
     await part(4); await says('Listen to a discussion'); assert.equal(await page.locator('.one-of').count(), 6); for (const n of [25, 26, 27, 28]) await choose(n); await fits(page, 'lm-part-4', true); await on(/^Part 2/); await says('Conversations with questions'); await page.getByText(/^You hear two fake people talking about matter \d\.1\./).waitFor(); for (let n = 8; n <= 16; n++) await choose(n); await fits(page, 'lm-part-2', true);
     // Interrupted: it waits, and goes on from its place.
-    await on(/conversation 2 of 5, first time/); await p.hide(true); await p.now('Interrupted'); await page.clock.fastForward(60_000); await p.hide(false); await p.now('Interrupted'); await fits(page, 'lm-cut', true); await tap('Go on'); await on(/^Part 2/);
+    await on(/conversation 2 of 5, first time/); await page.waitForFunction(() => window.element.currentTime > 0); await p.hide(true); await p.now('Interrupted'); await page.clock.fastForward(60_000); await p.hide(false); await p.now('Interrupted'); await fits(page, 'lm-cut', true); await tap('Go on'); await on(/^Part 2/);
     await on(/^Part 3/); await says('Complete the notes'); const gaps = page.locator('.notepad input'); for (let i = 0; i < 7; i++) await gaps.nth(i).fill(i === 1 ? SECRET : WORDS[i]); await fits(page, 'lm-part-3', true); await part(1); await page.locator('.one-of').first().locator('label').nth(('abc'.indexOf(letter(1)) + 1) % 3).click(); await part(3); assert.equal(await gaps.nth(1).inputValue(), SECRET); await gaps.nth(2).focus();
     // Whoever is typing is not taken away.
     await on(/^Part 4/); await says('Complete the notes'); assert.ok(await gaps.nth(2).evaluate(e => e === document.activeElement)); await tap('What plays now'); await says('Listen to a discussion'); assert.equal(await page.locator('.one-of input:checked').count(), 4);

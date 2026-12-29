@@ -4,9 +4,8 @@
   "level": "B2",
   "source": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking",
   "partly": {
-    "here": "speaking and writing",
+    "here": "speaking, listening and writing",
     "missing": [
-      "listening",
       "reading"
     ],
     "minutes": 165
@@ -2772,6 +2771,1470 @@
           "I checked the full stops and the commas."
         ],
         "model": "The other day, a man in front of me at the baker's left the shop because he had been waiting for two minutes. Most of us have probably done something similar. I think that modern life has made us less patient, but also that we need patience as much as ever.\n\nThe main reason, in my opinion, is that so many things have become fast. We can watch a film the moment we think of it, and a parcel often arrives the day after we order it. When we get used to this, any delay feels like a mistake. A slow website annoys us, although our grandparents had to go to a library for the same information.\n\nAnother reason is that people try to fit too much into one day. If every hour is planned, five minutes in a queue can upset the whole timetable. Somebody who is free that afternoon will hardly notice the same five minutes.\n\nNevertheless, the most important things in life still take time. Nobody can learn the piano in a weekend, and a friendship needs years to grow. When I started to run, I could not see any progress for two months, and I nearly gave up. I am glad that I went on. Patience also matters in our contact with others. Children, older people and new colleagues all need somebody who lets them do things at their own speed.\n\nTo conclude, people find it difficult to wait because they are used to quick results and have very full days. Patience is still important, however, since it helps us to reach our goals and to treat each other kindly."
+      }
+    ]
+  },
+  "heard": {
+    "plays": 1,
+    "minutes": 30,
+    "parts": [
+      {
+        "phase": "enquiry",
+        "minutes": 6
+      },
+      {
+        "phase": "briefing",
+        "minutes": 7
+      },
+      {
+        "phase": "tutorial",
+        "minutes": 7
+      },
+      {
+        "phase": "lecture",
+        "minutes": 8
+      }
+    ],
+    "sets": [
+      {
+        "id": "u1",
+        "enquiry": [
+          "u1-enquiry-a",
+          "u1-enquiry-b"
+        ],
+        "briefing": [
+          "u1-briefing-a",
+          "u1-briefing-b"
+        ],
+        "tutorial": [
+          "u1-tutorial-a",
+          "u1-tutorial-b"
+        ],
+        "lecture": [
+          "u1-lecture-a",
+          "u1-lecture-b"
+        ]
+      }
+    ],
+    "pauses": {
+      "start": 5,
+      "each": 5,
+      "least": 15,
+      "whole": 65,
+      "gap": 4,
+      "rest": 5,
+      "check": [
+        60,
+        45,
+        30,
+        45
+      ],
+      "final": [
+        60,
+        60
+      ]
+    },
+    "lines": {
+      "opening": [
+        {
+          "id": "heard-opening-1",
+          "text": "This is a practice listening test, made for this app."
+        },
+        {
+          "id": "heard-opening-2",
+          "text": "It has four parts, and each part has its own questions. There is time to read the questions before you listen, and time to check your answers afterwards."
+        },
+        {
+          "id": "heard-opening-3",
+          "text": "You will hear everything once only."
+        }
+      ],
+      "ends": [
+        {
+          "id": "heard-end-1",
+          "text": "That is the end of part 1. You now have one minute to check your answers."
+        },
+        {
+          "id": "heard-end-2",
+          "text": "That is the end of part 2. You now have 45 seconds to check your answers."
+        },
+        {
+          "id": "heard-end-3",
+          "text": "That is the end of part 3. You now have 30 seconds to check your answers."
+        },
+        {
+          "id": "heard-end-4",
+          "text": "That is the end of part 4. You now have 45 seconds to check your answers."
+        }
+      ],
+      "final": {
+        "id": "heard-final",
+        "text": "You now have two minutes to check all your answers."
+      },
+      "minute": {
+        "id": "heard-minute",
+        "text": "You have one minute left."
+      },
+      "over": {
+        "id": "heard-over",
+        "text": "That is the end of the test."
+      }
+    }
+  },
+  "enquiry": {
+    "items": [
+      {
+        "id": "u1-enquiry-a",
+        "title": "Something from the past",
+        "subject": "old video tapes",
+        "context": {
+          "id": "u1-enquiry-a-context",
+          "text": "Part 1. You will hear a man phoning a shop about some old video tapes. First you have some time to look at questions 1 to 6."
+        },
+        "go": {
+          "id": "u1-enquiry-a-go",
+          "text": "Now listen, and answer questions 1 to 6."
+        },
+        "recording": {
+          "id": "u1-enquiry-a-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a shop assistant"
+            },
+            {
+              "sex": "m",
+              "as": "a customer"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good morning, Tansy Lane Photos, Amina speaking. How can I help?"
+            },
+            {
+              "by": 1,
+              "text": "Oh, hello. I've got a box of old video tapes at home, and I'd like to have them copied onto something I can actually watch. Is that something you do?"
+            },
+            {
+              "by": 0,
+              "text": "It certainly is. Let me start an order for you. What's your surname, please?"
+            },
+            {
+              "by": 1,
+              "text": "It's Mellick."
+            },
+            {
+              "by": 0,
+              "text": "Is that Merrick, with a double R?"
+            },
+            {
+              "by": 1,
+              "text": "No, people often hear that. It's Mellick, M-E-double L-I-C-K."
+            },
+            {
+              "by": 0,
+              "text": "Lovely, thank you. And how many tapes have you got?"
+            },
+            {
+              "by": 1,
+              "text": "Well, I told my sister there were about twenty, but I counted them last night, and it's only fourteen."
+            },
+            {
+              "by": 0,
+              "text": "That's fine. And what's on them? I have to ask, because we can't copy films that were sold in shops."
+            },
+            {
+              "by": 1,
+              "text": "No, no, my father made all of these. My sister was hoping for birthdays, but I'm afraid it's nearly all football. He filmed our local team every weekend."
+            },
+            {
+              "by": 0,
+              "text": "How nice! And have the tapes been somewhere dry?"
+            },
+            {
+              "by": 1,
+              "text": "I think so. They started off in the garage, but Dad got worried about the damp, so he moved them into a wardrobe, and that's where they've been ever since."
+            },
+            {
+              "by": 0,
+              "text": "Good, that was the right thing to do. Now, the price. It's normally fifteen pounds a tape, but if you bring ten or more, it goes down to twelve."
+            },
+            {
+              "by": 1,
+              "text": "Oh, that's better than I expected. And how long does it take?"
+            },
+            {
+              "by": 0,
+              "text": "Usually about two weeks. But one of our machines is being repaired at the moment, so I'd rather say five, and then nobody's disappointed."
+            },
+            {
+              "by": 1,
+              "text": "That's all right. They've waited thirty years, so there's no hurry."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Order form",
+                "text": "Service: copying old video tapes\nSurname: [1]\nHow many tapes: [2]\nWhat most of them show: [3]\nWhere they are kept now: in a [4]",
+                "items": [
+                  {
+                    "id": "u1-q01",
+                    "n": 1,
+                    "sentence": "Surname: ___",
+                    "answer": "Mellick",
+                    "accept": [
+                      "Mellick"
+                    ],
+                    "decoys": [
+                      "Merrick"
+                    ],
+                    "why": "The assistant hears another name first, so he spells his own.",
+                    "proof": "It's Mellick, M-E-double L-I-C-K."
+                  },
+                  {
+                    "id": "u1-q02",
+                    "n": 2,
+                    "sentence": "How many tapes: ___",
+                    "answer": "fourteen",
+                    "accept": [
+                      "fourteen",
+                      "14"
+                    ],
+                    "decoys": [
+                      "twenty"
+                    ],
+                    "why": "Twenty was only a guess. Then he counted them.",
+                    "proof": "I counted them last night, and it's only fourteen"
+                  },
+                  {
+                    "id": "u1-q03",
+                    "n": 3,
+                    "sentence": "What most of them show: ___",
+                    "answer": "football",
+                    "accept": [
+                      "football",
+                      "soccer"
+                    ],
+                    "decoys": [
+                      "birthdays"
+                    ],
+                    "why": "His sister hoped for birthdays, but his father filmed the local team.",
+                    "proof": "I'm afraid it's nearly all football"
+                  },
+                  {
+                    "id": "u1-q04",
+                    "n": 4,
+                    "sentence": "Where they are kept now: in a ___",
+                    "answer": "wardrobe",
+                    "accept": [
+                      "wardrobe"
+                    ],
+                    "decoys": [
+                      "garage"
+                    ],
+                    "why": "They were in the garage only at first.",
+                    "proof": "so he moved them into a wardrobe"
+                  }
+                ]
+              },
+              {
+                "heading": "Price and time",
+                "text": "Price for each tape: £[5]\nReady after: about [6] weeks",
+                "items": [
+                  {
+                    "id": "u1-q05",
+                    "n": 5,
+                    "sentence": "Price for each tape: £___",
+                    "answer": "twelve",
+                    "accept": [
+                      "twelve",
+                      "12"
+                    ],
+                    "decoys": [
+                      "fifteen"
+                    ],
+                    "why": "Fifteen pounds is the normal price. He has more than ten tapes, so he pays less.",
+                    "proof": "if you bring ten or more, it goes down to twelve"
+                  },
+                  {
+                    "id": "u1-q06",
+                    "n": 6,
+                    "sentence": "Ready after: about ___ weeks",
+                    "answer": "five",
+                    "accept": [
+                      "five",
+                      "5"
+                    ],
+                    "decoys": [
+                      "two"
+                    ],
+                    "why": "It usually takes two weeks, but a machine is being repaired.",
+                    "proof": "so I'd rather say five"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u1-enquiry-b",
+        "title": "Before he comes to the shop",
+        "subject": "old video tapes",
+        "context": {
+          "id": "u1-enquiry-b-context",
+          "text": "Before you hear the rest of the conversation, you have some time to look at questions 7 to 10."
+        },
+        "go": {
+          "id": "u1-enquiry-b-go",
+          "text": "Now listen, and answer questions 7 to 10."
+        },
+        "recording": {
+          "id": "u1-enquiry-b-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a shop assistant"
+            },
+            {
+              "sex": "m",
+              "as": "a customer"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Now, there are a few things to do before you bring them in. Could you mark each tape for us?"
+            },
+            {
+              "by": 1,
+              "text": "Should I write the date on them? I don't always know it."
+            },
+            {
+              "by": 0,
+              "text": "No, don't worry about dates. And please don't use numbers, because we put our own on everything. Just write a letter on each one, starting with A."
+            },
+            {
+              "by": 1,
+              "text": "Right, I can do that. And they're all in a cardboard box. Is that good enough, or shall I put them in a suitcase?"
+            },
+            {
+              "by": 0,
+              "text": "Well, boxes break, because tapes are heavier than you'd think. And in a suitcase they fall over each other. If you've got a basket, that's best. They can stand up in it."
+            },
+            {
+              "by": 1,
+              "text": "I've got one of those. When's the best time to come? I could do Thursday."
+            },
+            {
+              "by": 0,
+              "text": "We close at lunchtime on Thursdays. How about Friday?"
+            },
+            {
+              "by": 1,
+              "text": "I'm at work all day, I'm afraid. Are you open on Saturday?"
+            },
+            {
+              "by": 0,
+              "text": "We are, from nine till four, so let's say that. Are you coming by car?"
+            },
+            {
+              "by": 1,
+              "text": "Yes. Can I still park next to the library?"
+            },
+            {
+              "by": 0,
+              "text": "Not any more, they've built flats there. But there's a free car park behind the bakery, and it's only a minute's walk."
+            },
+            {
+              "by": 1,
+              "text": "Perfect. Thank you very much for your help."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "What the customer should do",
+                "text": "Write on each tape: a [7]\nCarry the tapes in: a [8]\nDay of his visit: [9]\nPark behind: the [10]",
+                "items": [
+                  {
+                    "id": "u1-q07",
+                    "n": 7,
+                    "sentence": "Write on each tape: a ___",
+                    "answer": "letter",
+                    "accept": [
+                      "letter"
+                    ],
+                    "decoys": [
+                      "date",
+                      "numbers"
+                    ],
+                    "why": "Dates are not needed, and the shop puts its own numbers on everything.",
+                    "proof": "Just write a letter on each one"
+                  },
+                  {
+                    "id": "u1-q08",
+                    "n": 8,
+                    "sentence": "Carry the tapes in: a ___",
+                    "answer": "basket",
+                    "accept": [
+                      "basket"
+                    ],
+                    "decoys": [
+                      "cardboard box",
+                      "suitcase"
+                    ],
+                    "why": "A box may break, and in a suitcase the tapes fall over each other.",
+                    "proof": "If you've got a basket, that's best."
+                  },
+                  {
+                    "id": "u1-q09",
+                    "n": 9,
+                    "sentence": "Day of his visit: ___",
+                    "answer": "Saturday",
+                    "accept": [
+                      "Saturday"
+                    ],
+                    "decoys": [
+                      "Thursday",
+                      "Friday"
+                    ],
+                    "why": "The shop closes early on Thursday, and he works on Friday.",
+                    "proof": "Are you open on Saturday?"
+                  },
+                  {
+                    "id": "u1-q10",
+                    "n": 10,
+                    "sentence": "Park behind: the ___",
+                    "answer": "bakery",
+                    "accept": [
+                      "bakery",
+                      "baker's"
+                    ],
+                    "decoys": [
+                      "library"
+                    ],
+                    "why": "There are flats beside the library now, so he cannot park there.",
+                    "proof": "there's a free car park behind the bakery"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "briefing": {
+    "items": [
+      {
+        "id": "u1-briefing-a",
+        "title": "Along the route",
+        "subject": "a lantern parade",
+        "context": {
+          "id": "u1-briefing-a-context",
+          "text": "Part 2. You will hear an organiser talking to the helpers at a lantern parade. First you have some time to look at questions 11 to 15."
+        },
+        "go": {
+          "id": "u1-briefing-a-go",
+          "text": "Now listen, and answer questions 11 to 15."
+        },
+        "recording": {
+          "id": "u1-briefing-a-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "an organiser"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good evening, everybody, and thank you for giving up your Tuesday. I look after the lantern parade, and a week on Saturday you'll be the people in the orange jackets. So let me take you along the route, place by place, and tell you what to expect."
+            },
+            {
+              "by": 0,
+              "text": "We meet in the school yard at six. In previous years, that's where we got the lanterns ready, but with three hundred people it took for ever, so this time everybody will switch theirs on at home. Your job there is to keep a path open from the door to the gate. The wheelchairs and pushchairs go first, and last year they couldn't get past the crowd."
+            },
+            {
+              "by": 0,
+              "text": "From the yard it's two minutes to the footbridge. An engineer has looked at it, and it doesn't need any work. But it does move a little when a lot of people walk on it, and some of them get frightened. So let about twenty go over, wait until they're off, and then let the next twenty go."
+            },
+            {
+              "by": 0,
+              "text": "After that comes Mill Lane. There are street lamps there, but the council has agreed to switch them off for half an hour, because lanterns look so much better that way. It does mean that people can't see their feet, and there are two steps near the end. So stand beside those with your torch."
+            },
+            {
+              "by": 0,
+              "text": "Then we come to the market square. Last year we had a band there, and it was lovely, but everybody stood still to listen, and half the parade got stuck in the lane. So, no band this time. If somebody wants to take a photograph, smile, and ask them to do it while they walk."
+            },
+            {
+              "by": 0,
+              "text": "And we finish at the boathouse, by the lake. People always ask me if they can float their lanterns on the water, and I'm sorry, but no, because of the birds. What you need to know is this. The school classes walk with their teachers, and it's only there, at the end, that parents take over. So please don't let a child go before the teacher has ticked the name."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "match",
+            "ask": "What does the organiser say about each place?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "People go through in groups"
+              },
+              {
+                "letter": "B",
+                "text": "Music will be played here"
+              },
+              {
+                "letter": "C",
+                "text": "It will be darker than usual"
+              },
+              {
+                "letter": "D",
+                "text": "Repairs have just been finished"
+              },
+              {
+                "letter": "E",
+                "text": "Everybody must keep moving here"
+              },
+              {
+                "letter": "F",
+                "text": "Children are handed over here"
+              },
+              {
+                "letter": "G",
+                "text": "Some people need a clear way out"
+              }
+            ],
+            "items": [
+              {
+                "id": "u1-q11",
+                "n": 11,
+                "text": "the school yard",
+                "answer": "G",
+                "why": "People with wheelchairs and pushchairs leave first, and the crowd must not block them.",
+                "proof": "Your job there is to keep a path open from the door to the gate."
+              },
+              {
+                "id": "u1-q12",
+                "n": 12,
+                "text": "the footbridge",
+                "answer": "A",
+                "why": "About twenty go over, and then the next twenty.",
+                "proof": "So let about twenty go over, wait until they're off, and then let the next twenty go."
+              },
+              {
+                "id": "u1-q13",
+                "n": 13,
+                "text": "Mill Lane",
+                "answer": "C",
+                "why": "The street lamps will be off for half an hour.",
+                "proof": "the council has agreed to switch them off for half an hour"
+              },
+              {
+                "id": "u1-q14",
+                "n": 14,
+                "text": "the market square",
+                "answer": "E",
+                "why": "Last year people stood still, and the parade got stuck. Now they even have to take photographs while they walk.",
+                "proof": "ask them to do it while they walk"
+              },
+              {
+                "id": "u1-q15",
+                "n": 15,
+                "text": "the boathouse",
+                "answer": "F",
+                "why": "The teachers let the children go to their parents there.",
+                "proof": "it's only there, at the end, that parents take over"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "B",
+                "why": "There was a band in the square last year, but there is none this time."
+              },
+              {
+                "letter": "D",
+                "why": "An engineer looked at the footbridge, but it needed no work."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u1-briefing-b",
+        "title": "Lights, weather and what to bring",
+        "subject": "a lantern parade",
+        "context": {
+          "id": "u1-briefing-b-context",
+          "text": "Before you hear the rest of the talk, you have some time to look at questions 16 to 20."
+        },
+        "go": {
+          "id": "u1-briefing-b-go",
+          "text": "Now listen, and answer questions 16 to 20."
+        },
+        "recording": {
+          "id": "u1-briefing-b-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "an organiser"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So that's the route. Now, a word about the lanterns themselves. Some of you will remember that we used to have real candles. People think the fire brigade made us stop, but in nine years nobody burnt so much as a finger. And the wind was never a problem, because the lanterns had a little glass inside. No, it was simply the price. We needed three hundred new candles every year, and the electric lights go back in the cupboard and come out again."
+            },
+            {
+              "by": 0,
+              "text": "The electric ones can go out too, of course. When that happens, you'll want to open the lantern and change the battery. Please don't, because the paper tears at once. Last year we told people to walk close to somebody with a bright one, but nobody likes to do that. So this time we've made some extra ones. You'll each have two, folded flat, in the back of your jacket, and you can simply hand one over."
+            },
+            {
+              "by": 0,
+              "text": "Then there's the weather. A little rain doesn't matter, because the paper has wax on it. If it's heavy, well, in the past we kept the Sunday free and tried again, but half of you couldn't come. Somebody has suggested leaving out the lake, but that's where the parents are waiting. So we'll all sit in the school hall until the worst is over, and then we'll set off."
+            },
+            {
+              "by": 0,
+              "text": "Finally, what to bring. You'll get your jacket from us, and there's a torch in the left pocket and a map in the right one, so don't worry about those. What we can't give you is something warm for your hands. You'll be standing still for up to an hour, so please don't forget that. You can leave your phone at home if you like. It won't work down by the lake, and each group leader will have a radio. And the van that sold tea last year isn't coming, I'm sorry to say, so fill a flask before you leave the house."
+            },
+            {
+              "by": 0,
+              "text": "Right, that's enough from me. Who's got a question?"
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u1-q16",
+                "n": 16,
+                "ask": "Why does the parade no longer use real candles?",
+                "options": [
+                  "They were a danger to people.",
+                  "They went out in the wind.",
+                  "They cost too much money."
+                ],
+                "answer": "c",
+                "why": "They needed three hundred new ones every year, and electric lights can be used again.",
+                "not": {
+                  "a": "Nobody burnt so much as a finger in nine years.",
+                  "b": "The wind was never a problem, because there was glass inside the lanterns."
+                },
+                "proof": "No, it was simply the price.",
+                "focus": "reason"
+              },
+              {
+                "id": "u1-q17",
+                "n": 17,
+                "ask": "What should helpers do when a lantern goes out?",
+                "options": [
+                  "give its owner another one",
+                  "put another battery in it",
+                  "ask its owner to walk near another light"
+                ],
+                "answer": "a",
+                "why": "Each helper has two extra lanterns and can hand one over.",
+                "not": {
+                  "b": "The paper tears when somebody opens the lantern.",
+                  "c": "They tried that last year, but nobody likes to do it."
+                },
+                "proof": "and you can simply hand one over",
+                "focus": "instruction"
+              },
+              {
+                "id": "u1-q18",
+                "n": 18,
+                "ask": "What will happen if there is heavy rain?",
+                "options": [
+                  "The route will be shorter.",
+                  "The parade will start later.",
+                  "The parade will move to Sunday."
+                ],
+                "answer": "b",
+                "why": "They will wait in the school hall until the worst is over.",
+                "not": {
+                  "a": "Somebody suggested that, but the parents are waiting at the lake.",
+                  "c": "They did that in the past, but many helpers could not come."
+                },
+                "proof": "So we'll all sit in the school hall until the worst is over, and then we'll set off.",
+                "focus": "plan"
+              }
+            ]
+          },
+          {
+            "type": "truths",
+            "id": "u1-q19-20",
+            "ask": "Which two things should the helpers bring from home?",
+            "numbers": [
+              19,
+              20
+            ],
+            "options": [
+              {
+                "letter": "A",
+                "text": "a torch",
+                "correct": false,
+                "why": "There is one in the left pocket of the jacket.",
+                "proof": "there's a torch in the left pocket"
+              },
+              {
+                "letter": "B",
+                "text": "a pair of gloves",
+                "correct": true,
+                "why": "They need something warm for their hands, and the organiser cannot give it to them.",
+                "proof": "What we can't give you is something warm for your hands."
+              },
+              {
+                "letter": "C",
+                "text": "a mobile phone",
+                "correct": false,
+                "why": "It will not work by the lake, and the group leaders have radios.",
+                "proof": "You can leave your phone at home if you like."
+              },
+              {
+                "letter": "D",
+                "text": "a map of the route",
+                "correct": false,
+                "why": "There is one in the right pocket of the jacket.",
+                "proof": "a map in the right one"
+              },
+              {
+                "letter": "E",
+                "text": "a hot drink",
+                "correct": true,
+                "why": "Nobody will sell tea this year, so they should fill a flask.",
+                "proof": "so fill a flask before you leave the house"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "tutorial": {
+    "items": [
+      {
+        "id": "u1-tutorial-a",
+        "title": "An unusual exhibition",
+        "subject": "old lunch boxes",
+        "context": {
+          "id": "u1-tutorial-a-context",
+          "text": "Part 3. You will hear two students, Leah and Marek, talking about an exhibition that they are preparing. First you have some time to look at questions 21 to 25."
+        },
+        "go": {
+          "id": "u1-tutorial-a-go",
+          "text": "Now listen, and answer questions 21 to 25."
+        },
+        "recording": {
+          "id": "u1-tutorial-a-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "Leah"
+            },
+            {
+              "sex": "m",
+              "as": "Marek"
+            }
+          ],
+          "turns": [
+            {
+              "by": 1,
+              "text": "Leah, have you got a few minutes? I'd like to go through our exhibition before we see our tutor."
+            },
+            {
+              "by": 0,
+              "text": "Sure. I've been telling everybody that we're doing one on lunch boxes, and they all laugh."
+            },
+            {
+              "by": 1,
+              "text": "I tell them it was your idea, and that you chose it because everyone's got a story about their lunch box."
+            },
+            {
+              "by": 0,
+              "text": "That sounds good, doesn't it? But I only thought of that later, when I had to write the plan. To be honest, the others on the course were all doing chairs and lamps, and I haven't got a car. I wanted something that fits in a bag."
+            },
+            {
+              "by": 1,
+              "text": "Really? And I was sure it was because of your grandfather's old one."
+            },
+            {
+              "by": 0,
+              "text": "No, my mother only sent me that afterwards."
+            },
+            {
+              "by": 1,
+              "text": "Well, it works. I've been reading the interviews with the people from the old glassworks, and I couldn't stop."
+            },
+            {
+              "by": 0,
+              "text": "Me neither. Weren't you amazed that they all swapped their food?"
+            },
+            {
+              "by": 1,
+              "text": "Not really, we did that at school. And twenty minutes for lunch is what I get in my own job. No, it was the photos. Two hundred people, and you can't tell one lunch box from another! I'd imagined all sorts of shapes and colours."
+            },
+            {
+              "by": 0,
+              "text": "I hadn't even noticed. Now, what about the city museum? They've offered us eleven boxes."
+            },
+            {
+              "by": 1,
+              "text": "I know. I was worried about the insurance, but the college is paying for that. And if one gets damaged, well, they're metal, and the museum says that one more scratch won't matter. So why not take them all?"
+            },
+            {
+              "by": 0,
+              "text": "Because they'd have to go behind glass. People couldn't open them and look inside, and to me, a lunch box you can't open is just a piece of metal."
+            },
+            {
+              "by": 1,
+              "text": "Hm, you're right. Let's borrow three really old ones, then, and find the others ourselves."
+            },
+            {
+              "by": 0,
+              "text": "Great. Did you see what our tutor wrote about our plan?"
+            },
+            {
+              "by": 1,
+              "text": "I did. I was sure she'd say that there wasn't enough for visitors to do, but she thinks there's plenty. And she doesn't mind that we stop in nineteen ninety and say nothing about today."
+            },
+            {
+              "by": 0,
+              "text": "No, but she isn't happy yet. It's all about the workers who ate the lunches, she says, and there isn't a word about whoever got up at five to make them."
+            },
+            {
+              "by": 1,
+              "text": "And she has a point. So let's put that right. Oh, and we still need a title."
+            },
+            {
+              "by": 0,
+              "text": "I kind of like \"What's in the Box?\"."
+            },
+            {
+              "by": 1,
+              "text": "It sounds like a quiz to me. We could put two or three on the student page and let people vote."
+            },
+            {
+              "by": 0,
+              "text": "We tried that with the poster, remember? Forty people, forty opinions."
+            },
+            {
+              "by": 1,
+              "text": "True. Or we wait until the texts are written, and see if there's a good line in there."
+            },
+            {
+              "by": 0,
+              "text": "The printer needs it by Friday, Marek."
+            },
+            {
+              "by": 1,
+              "text": "Oh. Well, a quiz isn't the worst thing in the world. All right, let's take yours."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u1-q21",
+                "n": 21,
+                "ask": "Why did Leah choose lunch boxes as the subject?",
+                "options": [
+                  "Most people have a memory of them.",
+                  "They were easy for her to carry.",
+                  "Her grandfather had left her one."
+                ],
+                "answer": "b",
+                "why": "She has no car, so she wanted something that fits in a bag.",
+                "not": {
+                  "a": "She only thought of that later, when she wrote the plan.",
+                  "c": "Her mother sent her the old box only after she had chosen."
+                },
+                "proof": "I wanted something that fits in a bag",
+                "focus": "reason"
+              },
+              {
+                "id": "u1-q22",
+                "n": 22,
+                "ask": "What surprised Marek about the workers at the glassworks?",
+                "options": [
+                  "They swapped their food.",
+                  "Their lunch break was very short.",
+                  "Their boxes looked the same."
+                ],
+                "answer": "c",
+                "why": "In the photos he could not tell one lunch box from another.",
+                "not": {
+                  "a": "He did the same at school, so it was nothing new to him.",
+                  "b": "He gets only twenty minutes in his own job."
+                },
+                "proof": "and you can't tell one lunch box from another",
+                "focus": "surprise"
+              },
+              {
+                "id": "u1-q23",
+                "n": 23,
+                "ask": "Why do they decide to borrow only a few boxes from the museum?",
+                "options": [
+                  "They would have to stay closed.",
+                  "The insurance would be expensive.",
+                  "The boxes might get damaged."
+                ],
+                "answer": "a",
+                "why": "The boxes would be behind glass, and Leah wants people to look inside.",
+                "not": {
+                  "b": "The college is paying for the insurance.",
+                  "c": "They are metal, and the museum does not mind another scratch."
+                },
+                "proof": "People couldn't open them and look inside",
+                "focus": "reason"
+              },
+              {
+                "id": "u1-q24",
+                "n": 24,
+                "ask": "What does their tutor think is wrong with the plan?",
+                "options": [
+                  "There is not enough for visitors to do.",
+                  "It should say more about today.",
+                  "It leaves out some of the people."
+                ],
+                "answer": "c",
+                "why": "It says nothing about those who made the lunches.",
+                "not": {
+                  "a": "Marek expected that, but she thinks there is plenty.",
+                  "b": "She does not mind that they stop in 1990."
+                },
+                "proof": "there isn't a word about whoever got up at five to make them",
+                "focus": "criticism"
+              },
+              {
+                "id": "u1-q25",
+                "n": 25,
+                "ask": "What do they agree to do about the title?",
+                "options": [
+                  "use the one that Leah likes",
+                  "let the other students vote for one",
+                  "look for one in the finished texts"
+                ],
+                "answer": "a",
+                "why": "It sounds like a quiz, but Marek accepts it, because there is no time to wait.",
+                "not": {
+                  "b": "They tried that with the poster, and everybody had another opinion.",
+                  "c": "Marek suggests it, but the printer needs the title by Friday."
+                },
+                "proof": "All right, let's take yours.",
+                "focus": "decision"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u1-tutorial-b",
+        "title": "Five weeks to go",
+        "subject": "old lunch boxes",
+        "context": {
+          "id": "u1-tutorial-b-context",
+          "text": "Before you hear the rest of the conversation, you have some time to look at questions 26 to 30."
+        },
+        "go": {
+          "id": "u1-tutorial-b-go",
+          "text": "Now listen, and answer questions 26 to 30."
+        },
+        "recording": {
+          "id": "u1-tutorial-b-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "Leah"
+            },
+            {
+              "sex": "m",
+              "as": "Marek"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "OK, so what do we do when? We've got five weeks."
+            },
+            {
+              "by": 1,
+              "text": "I'd begin with the hall, while it's still empty. The lamps in there are so cold and white."
+            },
+            {
+              "by": 0,
+              "text": "We're not allowed to touch those, I've asked. What worries me more is the noise from the café next door. Let's go into the hall in week one, play something on the headphones, and find out if we can follow a story at all."
+            },
+            {
+              "by": 1,
+              "text": "Yes, and if we can't, there's still time to ask for another room. Then we need more boxes. We could put up a notice at the college."
+            },
+            {
+              "by": 0,
+              "text": "Students don't have forty-year-old lunch boxes, Marek. But there's a place on Hill Street where retired people meet for coffee. Let's go there in week two, and take some cake."
+            },
+            {
+              "by": 1,
+              "text": "Good idea. And once we've got the boxes, I suppose we take a photo of each person, to hang above the table."
+            },
+            {
+              "by": 0,
+              "text": "I asked my neighbour about that, and she said, \"My box, yes, my face, no.\" I'd rather have their voices. So in week three, each of them talks for a minute about what was in the box and who packed it."
+            },
+            {
+              "by": 1,
+              "text": "That's much better. And it gives us the people who made the lunches, too. I'll write the texts for the walls in the evenings, and in week four we can show them to our tutor."
+            },
+            {
+              "by": 0,
+              "text": "She's seen enough of them, I think. What about your sister's class? They're ten years old. If they get bored or don't understand a word, they'll tell us, and they won't be polite about it."
+            },
+            {
+              "by": 1,
+              "text": "All right, I'll ask her. So that leaves week five. It'd be nice if visitors could take something home. A postcard, maybe?"
+            },
+            {
+              "by": 0,
+              "text": "Have you seen what's left of our budget? But by then, we'll know everyone's favourite sandwich. We could type out how to make each one, on small pieces of paper."
+            },
+            {
+              "by": 1,
+              "text": "And people can try it for lunch the next day. I like that. Shall we tell our tutor?"
+            },
+            {
+              "by": 0,
+              "text": "Let's. She's in her office until four."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "match",
+            "flow": true,
+            "ask": "What will Leah and Marek do at each stage?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "hear what some children think"
+              },
+              {
+                "letter": "B",
+                "text": "change the lighting"
+              },
+              {
+                "letter": "C",
+                "text": "write down some recipes"
+              },
+              {
+                "letter": "D",
+                "text": "record people's memories"
+              },
+              {
+                "letter": "E",
+                "text": "visit a group of older people"
+              },
+              {
+                "letter": "F",
+                "text": "make portraits of the owners"
+              },
+              {
+                "letter": "G",
+                "text": "test the sound in the hall"
+              },
+              {
+                "letter": "H",
+                "text": "design a picture card"
+              }
+            ],
+            "items": [
+              {
+                "id": "u1-q26",
+                "n": 26,
+                "text": "In week one, they will ___.",
+                "answer": "G",
+                "why": "They want to know if visitors can follow a story when there is noise from the café.",
+                "proof": "find out if we can follow a story at all"
+              },
+              {
+                "id": "u1-q27",
+                "n": 27,
+                "text": "In week two, they will ___.",
+                "answer": "E",
+                "why": "They will go to a place where retired people meet for coffee.",
+                "proof": "there's a place on Hill Street where retired people meet for coffee"
+              },
+              {
+                "id": "u1-q28",
+                "n": 28,
+                "text": "In week three, they will ___.",
+                "answer": "D",
+                "why": "Leah would rather have the owners' voices than their faces.",
+                "proof": "each of them talks for a minute about what was in the box and who packed it"
+              },
+              {
+                "id": "u1-q29",
+                "n": 29,
+                "text": "In week four, they will ___.",
+                "answer": "A",
+                "why": "They will show the texts to a class of ten-year-olds.",
+                "proof": "What about your sister's class?"
+              },
+              {
+                "id": "u1-q30",
+                "n": 30,
+                "text": "In week five, they will ___.",
+                "answer": "C",
+                "why": "Visitors can take a piece of paper that says how to make a sandwich.",
+                "proof": "We could type out how to make each one, on small pieces of paper"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "B",
+                "why": "Marek would like to, but they are not allowed to touch the lamps."
+              },
+              {
+                "letter": "F",
+                "why": "Marek suggests a photo of each person, but Leah's neighbour did not want one."
+              },
+              {
+                "letter": "H",
+                "why": "Marek thinks of a postcard, but there is not enough money."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lecture": {
+    "items": [
+      {
+        "id": "u1-lecture-a",
+        "title": "Two living things in one",
+        "subject": "lichens",
+        "context": {
+          "id": "u1-lecture-a-context",
+          "text": "Part 4. You will hear a botanist giving a talk about lichens, which grow on walls and trees. First you have some time to look at questions 31 to 40."
+        },
+        "go": {
+          "id": "u1-lecture-a-go",
+          "text": "Now listen, and answer questions 31 to 40."
+        },
+        "recording": {
+          "id": "u1-lecture-a-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a botanist"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good evening. I'd like to talk about something that you've all walked past today: lichens, the grey, green or yellow patches that you see on walls, trees and old roofs."
+            },
+            {
+              "by": 0,
+              "text": "For a long time, scientists put them among the plants. Then, in the eighteen sixties, a Swiss botanist claimed that a lichen is really two living things: a fungus, usually with tiny green algae inside it. Many experts were furious. It wasn't that he'd studied too few of them, because he'd spent years on the subject. And yes, he compared the fungus to a spider with its prey, and they made fun of that. But what they really couldn't bear was the thought that a whole group of living things, with its own place in every textbook, had been put in the wrong box."
+            },
+            {
+              "by": 0,
+              "text": "Today, we know that he was right. The algae use sunlight to make sugar, and the fungus feeds on it. In return, we're often told, the algae get a safe home. A fair deal between equal partners, then? I'm not so sure. In a laboratory, the algae often grow well by themselves. I prefer to think of the fungus as a farmer. I don't mean that it does all the hard work, because the algae do most of that. A farmer gives his sheep water and a safe field, but he doesn't do it for the sheep."
+            },
+            {
+              "by": 0,
+              "text": "Now, lichens have no roots, so they take in water straight from the rain and the damp air. And when there isn't any? People imagine that they keep a supply inside, as a cactus does, or that they just slow down, like an animal in winter. In fact, they dry out so completely that you can crumble them between your fingers. A lichen in that state has switched itself off, like a lamp, and a few minutes after the next shower, it's on again."
+            },
+            {
+              "by": 0,
+              "text": "But whatever is in the rain goes into the lichen too. When our cities burned a lot of coal, the smoke killed most of the lichens there. Many have come back since. My neighbour's garden wall is covered with bright yellow ones. At first she was afraid that they'd eat up her bricks, but they do almost no harm. Now she's proud of them, because she's read that lichens mean clean air. I haven't told her yet that these do very well on the nitrogen from cars and farms, and that we live beside a main road."
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "u1-q31",
+                "n": 31,
+                "ask": "Why did many experts reject the Swiss botanist's claim?",
+                "options": [
+                  "He had not studied enough lichens.",
+                  "It put their own system in doubt.",
+                  "They found his comparison silly."
+                ],
+                "answer": "b",
+                "why": "They could not bear the thought that a whole group had been put in the wrong place.",
+                "not": {
+                  "a": "He had spent years on the subject.",
+                  "c": "They made fun of the spider, but that was not the real reason."
+                },
+                "proof": "had been put in the wrong box",
+                "focus": "reason"
+              },
+              {
+                "id": "u1-q32",
+                "n": 32,
+                "ask": "What does the speaker suggest when she compares the fungus to a farmer?",
+                "options": [
+                  "It gives as much as it takes.",
+                  "It works harder than the algae.",
+                  "It acts mainly in its own interest."
+                ],
+                "answer": "c",
+                "why": "A farmer looks after his sheep, but he does not do it for them.",
+                "not": {
+                  "a": "She asks if the deal is fair, and says that she is not so sure.",
+                  "b": "She says that the algae do most of the hard work."
+                },
+                "proof": "but he doesn't do it for the sheep",
+                "focus": "meaning"
+              },
+              {
+                "id": "u1-q33",
+                "n": 33,
+                "ask": "What happens inside a lichen when there is no water?",
+                "options": [
+                  "It stops working altogether.",
+                  "It only slows down a little.",
+                  "It lives on its supply."
+                ],
+                "answer": "a",
+                "why": "It switches itself off like a lamp until it rains.",
+                "not": {
+                  "b": "An animal in winter does that. A lichen switches itself off.",
+                  "c": "A cactus does that. A lichen dries out completely."
+                },
+                "proof": "A lichen in that state has switched itself off, like a lamp",
+                "focus": "detail"
+              },
+              {
+                "id": "u1-q34",
+                "n": 34,
+                "ask": "What does the speaker say about the lichens on her neighbour's wall?",
+                "options": [
+                  "They show that the air is clean.",
+                  "They are there because of the traffic.",
+                  "They are slowly damaging the bricks."
+                ],
+                "answer": "b",
+                "why": "The yellow ones live well on nitrogen from cars, and the wall is beside a main road.",
+                "not": {
+                  "a": "The neighbour believes that, but the speaker knows that it is not true.",
+                  "c": "The neighbour was afraid of that, but they do almost no harm."
+                },
+                "proof": "these do very well on the nitrogen from cars and farms",
+                "focus": "opinion"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "u1-lecture-b",
+        "title": "Shapes and uses",
+        "subject": "lichens",
+        "recording": {
+          "id": "u1-lecture-b-heard",
+          "speakers": [
+            {
+              "sex": "f",
+              "as": "a botanist"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So how do you tell them apart? If you begin with the shape, three groups will do."
+            },
+            {
+              "by": 0,
+              "text": "First, there are the crusts. They're completely flat, and they hold on so tightly that you couldn't get a knife under them. Children often think that they're old chewing gum, and their parents think of paint. To me, some of them look more like a map, with a thin black line around every country."
+            },
+            {
+              "by": 0,
+              "text": "The second group is the leafy ones, which you can lift a little at the edges. The books will send you to the trunk of an old tree, and you may well find some there. But if you're just starting, I'd look at a fence. The light is better, and there's no rough bark to confuse you."
+            },
+            {
+              "by": 0,
+              "text": "And the third group is the bushy ones. Some of them stand up like tiny trees. Others hang down from a branch, and when I first saw those, I thought of a torn curtain. The books usually speak of a beard. But since I moved to the coast, I'd say seaweed."
+            },
+            {
+              "by": 0,
+              "text": "Now, lichens grow extremely slowly, some of them by less than a millimetre a year. Suppose you'd like to know when the ice left a certain valley, and nobody wrote it down. You can't just measure the lichens on the rocks, because you don't know how fast they grow in that place. Gravestones would be perfect, since each of them has a date on it, but people sometimes like to clean them. So some researchers have used old bridges instead. If you know when a bridge was built, its lichens give you the speed."
+            },
+            {
+              "by": 0,
+              "text": "Lichens have also given us colours. In Scotland, people used to boil some kinds together with their wool, and it came out brown. But one kind, a pale grey one, was left for weeks, or even months, in a liquid that smelled terrible, and the dye that came out of it turned wool purple."
+            },
+            {
+              "by": 0,
+              "text": "And there's one more use, which you may be wearing tonight. People always guess that it's a medicine. But the one I mean grows on oak trees, and it's been put into perfume for centuries. Now, are there any questions?"
+            }
+          ]
+        },
+        "questions": [
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": false
+            },
+            "groups": [
+              {
+                "heading": "Crusts",
+                "text": "Shape: completely flat\nThe speaker compares them to: [35]",
+                "items": [
+                  {
+                    "id": "u1-q35",
+                    "n": 35,
+                    "sentence": "The speaker compares crusts to: ___",
+                    "answer": "map",
+                    "accept": [
+                      "map",
+                      "maps"
+                    ],
+                    "decoys": [
+                      "chewing gum",
+                      "paint"
+                    ],
+                    "why": "Children think of chewing gum, and their parents of paint. The speaker thinks of a map.",
+                    "proof": "some of them look more like a map"
+                  }
+                ]
+              },
+              {
+                "heading": "Leafy lichens",
+                "text": "Shape: loose at the edges\nWhere beginners should look: [36]",
+                "items": [
+                  {
+                    "id": "u1-q36",
+                    "n": 36,
+                    "sentence": "Where beginners should look: ___",
+                    "answer": "fence",
+                    "accept": [
+                      "fence",
+                      "fences"
+                    ],
+                    "decoys": [
+                      "trunk",
+                      "tree"
+                    ],
+                    "why": "The books send people to old trees, but the light is better at a fence.",
+                    "proof": "I'd look at a fence"
+                  }
+                ]
+              },
+              {
+                "heading": "Bushy lichens",
+                "text": "Shape: some stand up, others hang down\nThe speaker now compares them to: [37]",
+                "items": [
+                  {
+                    "id": "u1-q37",
+                    "n": 37,
+                    "sentence": "The speaker now compares them to: ___",
+                    "answer": "seaweed",
+                    "accept": [
+                      "seaweed"
+                    ],
+                    "decoys": [
+                      "curtain",
+                      "beard"
+                    ],
+                    "why": "She thought of a curtain the first time, and a beard is what the books say.",
+                    "proof": "since I moved to the coast, I'd say seaweed"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "limit": {
+              "words": 1,
+              "number": false
+            },
+            "groups": [
+              {
+                "heading": "Lichens and people",
+                "text": "Use: finding the age of rocks\nSome researchers first measured lichens on: old [38]\nColour that came from a pale grey lichen: [39]\nOne lichen has long been added to: [40]",
+                "items": [
+                  {
+                    "id": "u1-q38",
+                    "n": 38,
+                    "sentence": "Some researchers first measured lichens on: old ___",
+                    "answer": "bridges",
+                    "accept": [
+                      "bridges"
+                    ],
+                    "decoys": [
+                      "rocks",
+                      "gravestones"
+                    ],
+                    "why": "Gravestones have dates, but people clean them. So some researchers used bridges.",
+                    "proof": "So some researchers have used old bridges instead."
+                  },
+                  {
+                    "id": "u1-q39",
+                    "n": 39,
+                    "sentence": "Colour that came from a pale grey lichen: ___",
+                    "answer": "purple",
+                    "accept": [
+                      "purple"
+                    ],
+                    "decoys": [
+                      "brown"
+                    ],
+                    "why": "Other kinds made the wool brown.",
+                    "proof": "the dye that came out of it turned wool purple"
+                  },
+                  {
+                    "id": "u1-q40",
+                    "n": 40,
+                    "sentence": "One lichen has long been added to: ___",
+                    "answer": "perfume",
+                    "accept": [
+                      "perfume",
+                      "perfumes"
+                    ],
+                    "decoys": [
+                      "medicine"
+                    ],
+                    "why": "People guess that it is a medicine, but it is something that smells good.",
+                    "proof": "it's been put into perfume for centuries"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   }

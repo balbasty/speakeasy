@@ -179,6 +179,54 @@ node scripts/try-writing.ts --exam ielts-ukvi <file.json>
 - `model` is whole connected text at about B2, with no notes, lists or headings, because a text can lose points for them. A letter has no address and begins with “Dear”. Only a personal one can begin with “Hi” or “Hello”. A formal letter and an essay have no short forms, a personal letter has some, and a semi-formal one may. It never has seven words in a row from its own `prompt` or `cover`.
 - All texts are our own, and so are their subjects. Take none from the examples of IELTS. Use straight quotation marks and apostrophes, and no addresses, long numbers or real names of businesses.
 
+## The listening of IELTS for UKVI
+
+Everything is heard once. Four parts with ten marks each go into `enquiry`, `briefing`, `tutorial` and `lecture` in `content/ielts-ukvi.json`, and their plan into `heard`. An exam has all five or none. A new set is written in a file of its own, `{ "heard": …, "enquiry": { "items": […] }, … }`. This checks it, also before it has any sound:
+
+```sh
+node scripts/try-listening.ts <file.json>
+```
+
+`test/fixture/once.ts` is a complete made-up example with every kind of question, and `scripts/check-once.ts` has every rule. Ids are permanent.
+
+| Part | Numbers | Who speaks | Words heard | About |
+| --- | --- | --- | --- | --- |
+| `enquiry` | 1 to 10 | a woman and a man | 420 to 500 | something practical, such as a booking |
+| `briefing` | 11 to 20 | one person | 650 to 760 | a talk to a group about a place or an event |
+| `tutorial` | 21 to 30 | a woman and a man | 720 to 840 | study or training |
+| `lecture` | 31 to 40 | one person | 660 to 780 | one subject, for people who do not study it |
+
+A part has one or two **stretches**. Each is one sound file with the questions that are answered from it: `id`, `title`, `subject`, `context`, `go`, `recording`, `questions`, and `look` if the time to look is not the usual one.
+
+- `context` is what the narrator says before the time to look, and `go` the call to listen. Both name the questions, as in “questions 11 to 15”. The first of a part begins with “Part 2.” None says how long the time is.
+- `lecture` always has two stretches. The second follows after a short silence, without `context` and `go`. So the first names questions 31 to 40.
+- `recording` is as in the listening above, and each speaker has an `as`. Both stretches of a part have the same speakers and the same `subject`. No other part of any set has that subject.
+- `questions` is a list of 1 to 3 blocks. Every `proof` stands word for word in one turn, in the order of the questions.
+
+| Block | Its fields | Rules |
+| --- | --- | --- |
+| `gaps` | `limit`, `groups: [{ heading?, text, items }]` | `limit` is `{ words: 1, 2 or 3, number? }`, and the app writes the instruction from it. `text` is what stands on the page, a line of at most 60 letters for each `\n`, with `[7]` for the gap of question 7. In a table, each row is a group. `sentence` is the same line with `___`. It may begin with more words, where the line alone does not say enough. The other fields are as in the listening above. No answer stands on the page of its part |
+| `choose` | `items` | three options, with the rules of the listening above for their length and their words |
+| `truths` | `id`, `ask`, `numbers`, `options: [{ letter, text, correct, why, proof }]` | 2 right of 5, or 3 right of 6 to 8. A mark for each |
+| `match` | `ask`, `options: [{ letter, text }]`, `items: [{ id, n, text, answer, why, proof }]`, `once?`, `unused?`, `flow?`, `plan?` | 4 to 8 options of at most 34 letters, which is one line of a phone. None is said word for word. `once`: no letter is right twice, and `unused` has a reason for each one that is left over, at least one. `flow`: each `text` is a step with `___`. Otherwise it is said in the recording |
+
+**A map** is a `match` with a `plan`, one in a set at most. The text of each option then says in words where its letter is (60 letters at most), and stands under “The map in words”, also for a screen reader.
+
+```
+"plan": { "title": "Harbour", "h": 60, "north": true,
+  "areas": [ { "kind": "building", "at": [62, 32, 30, 14], "name": "Museum" } ],
+  "ways": [ { "kind": "road", "points": [[0, 24], [100, 24]], "name": "Shore Road" } ],
+  "spots": [ { "letter": "A", "x": 12, "y": 24 } ], "start": { "x": 50, "y": 56, "name": "You are here" } }
+```
+
+- It is 100 wide and `h` (40 to 80) high, x to the right and y down. `at`: x, y, width, height. An area is a `building`, `green` or `water`, and a way is a `road` or a `path`. `north`, `start` and the names may be left out.
+- Checked: everything is inside, each letter has one spot, spots are 9 apart, no name is too long or behind a letter, and no name is a place that is asked for.
+- Not checked: that the talk, the map and the words agree. Look at a picture of the map, and let a second person answer from the map and the transcript alone.
+
+A set has at least three kinds of blocks, and one of them is `match`.
+
+`heard` is `{ plays: 1, minutes: 30, parts, sets, pauses, lines }`, with 6, 7, 7 and 8 minutes for the parts. A set is `{ id, enquiry: [ids], briefing: [ids], tutorial: [ids], lecture: [ids] }`. `pauses` are seconds. We measured them in the official practice recording, and the real test may differ: `{ start: 5, each: 5, least: 15, whole: 65, gap: 4, rest: 5, check: [60, 45, 30, 45], final: [60, 60] }`. There are `each` seconds for a question, but never fewer than `least`, and `whole` for all ten of a part. `gap` comes after `go`, and `rest` before the second stretch of `lecture`. `lines` are `opening` (1 to 3), `ends` (4, each with its time to check), `final`, `minute` and `over`.
+
 ## The speaking of IELTS for UKVI
 
 `content/ielts-ukvi.json` has three parts, `personal`, `talk` and `conversation`. New texts are written in a copy of that file. Check it, before there are sounds, with
@@ -281,6 +329,9 @@ What is still not heard as written is numbers, short forms and words that sound 
 
 For IELTS for UKVI two models listened to all 239 files (Moonshine base and Whisper small, 29 December 2026). The examiner has a voice of his own, `bm_george` at speed 0.88. Two lines were heard with another word (“other peoples”, “a child who is lost”), and were made again with `spoken` and `speeds`.
 What is still not heard as written is British spelling, numbers, one short form and “presents” (as “presence”). No person has listened yet, and no teacher has read the content.
+
+The 32 sounds of the first set of its listening were made on 29 December 2026, and the same two models listened to all of them. The narrator is `bf_emma` at speed 0.9. The conversation has `bf_lily` and `bm_lewis`, the talk `bm_george`, the discussion `af_heart` (American) and `bm_lewis`, and the lecture `bf_isabella`. Their speeds, 0.78 to 0.9,
+bring them near the length of the official practice recording. “No band” was heard as “no ban”, and “minute left” had a sound after it, so `spoken` changes the punctuation of these two. Every answer was heard, but for the invented name Mellick, which is spelt out. The mock exam takes about 27 minutes. No person has listened yet.
 
 The 60 sounds of LanguageCert General's listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.

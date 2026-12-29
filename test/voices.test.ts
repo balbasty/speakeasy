@@ -41,6 +41,7 @@ describe('the sounds of a person', () => {
     const jack = clips('ielts-life-b1', 'jack'); expect([...new Set(jack.filter(c => by.get(c.id) === 'partner').map(c => c.voice))]).toEqual(['bm_george']); expect(jack.find(c => by.get(c.id) === 'partner')!.speed).toBe(0.85);
   });
   it('leave the listening with marked answers as it is: it has a narrator, and no examiner', () => { const of = exam('languagecert-general'), heard = new Set(heardLinesOf(of).map(l => l.id)), all = clips('languagecert-general', 'erin'); expect(heard.size).toBeGreaterThan(20); expect(all).toHaveLength(linesOf(of).length - heard.size); expect(all.some(c => heard.has(c.id))).toBe(false); });
+  it('leave the listening that is heard once as it is, too', () => { const of = exam('ielts-ukvi'), heard = new Set(heardLinesOf(of).map(l => l.id)), all = clips('ielts-ukvi', 'erin'); expect(heard.size).toBeGreaterThan(20); expect(all).toHaveLength(linesOf(of).length - heard.size); expect(all.some(c => heard.has(c.id))).toBe(false); });
   it('are made again when something about them changes, and only then', () => {
     const m = { loudness: -18, bitrate: 32 }, one = (own = {}) => clips('gese-5', 'callum', own).find(c => c.id === 'greeting-hello')!, was = hashOf(one(), m);
     expect(hashOf(one({ speeds: { 'greeting-start': 1 } }), m)).toBe(was); for (const own of [{ speeds: { 'greeting-hello': 0.9 } }, { spoken: { 'greeting-hello': 'Hi' } }]) expect(hashOf(one(own), m)).not.toBe(was); expect(hashOf(one(), { ...m, bitrate: 48 })).not.toBe(was); expect(hashOf({ ...one(), voice: 'en_GB-vctk-medium#p270' }, m)).not.toBe(was);
@@ -114,6 +115,14 @@ describe('the player', () => {
   it('gets the same lines ready again for somebody else, and does nothing for the same person', async () => {
     const asked = site(() => true), p = new Player(voicesOf('one', 'emma', offers), () => {}); p.prepare(['hello']); await settled(); p.use(voicesOf('one', 'emma', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3']);
     p.use(voicesOf('one', 'george', offers)); await settled(); expect(asked).toEqual(['./audio/one/hello.mp3', './audio/people/george/one/hello.mp3']); p.close();
+  });
+  it('cuts a sound that stands still, also one of the second voice', async () => {
+    const asked = site(u => !u.includes('people/')), said: string[] = [], cuts: number[] = [], audio = { currentTime: 0, duration: 60, paused: true, ended: false };
+    vi.stubGlobal('Audio', class { constructor() { return Object.assign(audio, { addEventListener() {}, removeAttribute() {}, load() {}, pause() { audio.paused = true; }, play: async () => { audio.paused = false; } }); } }); vi.stubGlobal('document', { hidden: false }); vi.useFakeTimers();
+    try {
+      const p = new Player(voicesOf('one', 'megan', offers), s => said.push(s), () => cuts.push(audio.currentTime), undefined, true); void p.play('hello'); await vi.advanceTimersByTimeAsync(100); expect(asked).toEqual(['./audio/people/megan/one/hello.mp3', './audio/one/hello.mp3']); expect(said.at(-1)).toBe('playing');
+      audio.currentTime = 5; await vi.advanceTimersByTimeAsync(7000); expect(cuts).toEqual([]); await vi.advanceTimersByTimeAsync(3000); expect(cuts).toEqual([5]); expect(audio.paused).toBe(true); expect(await p.goOn()).toBe(true); expect(audio.paused).toBe(false); p.close();
+    } finally { vi.useRealTimers(); }
   });
 });
 

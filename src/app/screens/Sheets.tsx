@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
-import { GAP_MAX, TEXT_MAX, around, cutAt, fits, inGaps, marksOf, placed, toggled, wordCount, type Answers } from '../lib/paper.ts';
+import { GAP_MAX, TEXT_MAX, around, cutAt, fits, gapsOf, inGaps, limitIn, marksOf, placed, toggled, typedAs, wordCount, type Answers } from '../lib/paper.ts';
 import { inLetters } from '../lib/phases.ts';
-import type { Choosing, Not, Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
+import type { Block, Choosing, Not, Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
 import { Dialog, Icon, plain, upper } from '../ui/bits.tsx';
+import { PlanMap } from '../ui/PlanMap.tsx';
 
 /** What lies on the desk in the reading and writing parts, and how it looks afterwards. All of it is shown as text, also what the learner typed. */
 
@@ -30,12 +31,13 @@ const numbers = (q: Questions): [number, number] => { const n = q.type === 'trut
 const HEAD: Record<Questions['type'], (q: Questions) => ComponentChildren> = {
   titles: () => 'Choose a title for each paragraph. One title is too many.',
   which: q => `${q.type === 'which' && q.items[0]?.not ? 'Choose the text that answers each question.' : 'Which text is each statement about?'} You can choose a text more than once.`,
-  truths: q => `Choose the ${inLetters(q.type === 'truths' ? q.numbers.length : 0)} statements that are true. The order does not matter.`,
-  gaps: q => `Complete the ${q.type === 'gaps' && q.groups.length > 1 ? 'notes' : 'sentences'}. Use one, two or three words from the ${q.type === 'gaps' && q.groups.length > 1 ? 'texts' : 'text'}, or a number.`,
+  truths: q => (q.type === 'truths' && q.ask ? '' : `Choose the ${inLetters(q.type === 'truths' ? q.numbers.length : 0)} statements that are true. The order does not matter.`),
+  gaps: q => q.type === 'gaps' && q.limit ? limitIn(q.limit) : `Complete the ${q.type === 'gaps' && q.groups.length > 1 ? 'notes' : 'sentences'}. Use one, two or three words from the ${q.type === 'gaps' && q.groups.length > 1 ? 'texts' : 'text'}, or a number.`,
   choose: () => 'Choose the best answer for each question.',
   swap: () => 'Choose the word that can replace the marked one. The sentence must still mean the same.',
   fill: () => 'Choose the word that fits each gap.',
   insert: () => 'Choose a sentence for each gap. One sentence is too many.',
+  match: q => (q.type === 'match' && q.once ? 'Each letter is right for one question at most.' : 'You can choose a letter more than once.'),
 };
 /** “a” for the first choice */
 const letterOf = (i: number) => 'abcdef'[i]!;
@@ -79,8 +81,32 @@ function Missing({ q, text, head, answers, onAnswer }: { q: Kind<'insert'>; text
     <p class="soft" role="status">{said}{free.length > 1 ? `Not used yet: ${free.join(', ')}.` : `Every gap has a sentence. ${free.join()} is left over.`}</p></section>
     {wide ? <section class="card beside"><h2 ref={list} tabIndex={-1}>Gap {now!.n}</h2>{choices}</section> : now && <Dialog title={`Gap ${now.n}`} onClose={() => setAt(null)}>{choices}</Dialog>}</div>;
 }
+/** A letter for each question, from one list. The list stays in view while the page moves, and shows where its letters are. */
+function Matching({ q, answers, onAnswer }: { q: Kind<'match'>; answers: Answers; onAnswer: OnAnswer }) {
+  const [said, setSaid] = useState(''), where = (letter: string) => q.items.filter(i => answers[i.id] === letter);
+  const pick = (id: string, letter: string) => {
+    const had = q.once && letter ? where(letter).find(i => i.id !== id) : undefined, next = had ? placed(q, answers, id, letter) : { ...answers, [id]: letter };
+    for (const i of q.items) if ((next[i.id] ?? '') !== (answers[i.id] ?? '')) onAnswer(i.id, next[i.id] ?? '');
+    setSaid(had ? `${letter} was the answer to question ${had.n}, which is empty now.` : '');
+  };
+  /** The arrows only move. A letter is chosen with the space bar, so that none is taken from another question on the way. */
+  const move = (e: KeyboardEvent) => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!by) return; e.preventDefault(); const all = [...(e.currentTarget as HTMLElement).querySelectorAll('input')]; all[(all.indexOf(e.target as HTMLInputElement) + by + all.length) % all.length]?.focus(); };
+  const key = <ul class="letter-key">{q.options.map(o => { const at = where(o.letter); return <li key={o.letter} class={q.once && at.length ? 'taken' : undefined}><b>{o.letter}</b> <span>{o.text}</span>{at.length > 0 && <small><span class="sr">chosen for question </span>{at.map(i => i.n).join(', ')}</small>}</li>; })}</ul>;
+  return <>{q.plan ? <><div class="map-key"><PlanMap of={q.plan} taken={q.options.filter(o => where(o.letter).length).map(o => o.letter)} /></div><details><summary>The map in words</summary>{key}</details></> : key}
+    <div class={q.flow ? 'steps-down' : undefined}>{q.items.map(i => { const now = answers[i.id] ?? '', [a, b] = i.text.split('___'); return <fieldset key={i.id} class="pick-letter" onKeyDown={move}><legend>{i.n}. {b === undefined ? upper(i.text) : <>{a}<b class="slot"><span class="sr">gap </span>{now || ' '}</b>{b}</>}</legend>
+      <div>{q.options.map(o => <label key={o.letter}><input type="radio" name={i.id} checked={now === o.letter} onClick={() => { if (now === o.letter) pick(i.id, ''); }} onChange={() => pick(i.id, o.letter)} /><span>{o.letter}<span class="sr">: {o.text}</span></span></label>)}</div></fieldset>; })}</div>
+    <p class="soft" role="status">{said}</p></>;
+}
+/** From one gap to the next with Enter, and out of the last one. `box`: what holds them. */
+export const onEnter = (box: { current: HTMLElement | null }) => (e: KeyboardEvent) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const all = [...box.current!.querySelectorAll('input')], to = all[all.indexOf(e.currentTarget as HTMLInputElement) + 1]; if (to) to.focus(); else (e.currentTarget as HTMLInputElement).blur(); };
+/** Notes, a form or a table, line by line, with the gaps inside the lines. */
+function Lines({ q, answers, onAnswer }: { q: Kind<'gaps'>; answers: Answers; onAnswer: OnAnswer }) {
+  const box = useRef<HTMLDivElement>(null), next = onEnter(box);
+  return <div class="note-lines" ref={box}>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{(g.text ?? g.items.map(i => i.sentence.replace('___', `[${i.n}]`)).join('\n')).split('\n').map((l, j) => <p key={j}>{cutAt(l).map(x => { const i = g.items.find(y => y.n === x); if (!i) return x; const [before = '', after = ''] = i.sentence.split('___');
+    return <span key={i.id} class="note-gap"><b aria-hidden="true">{i.n}</b><input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before.replace(/:\s*$/, '')} (gap)${after}`} autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={plain} onKeyDown={next} onInput={e => onAnswer(i.id, e.currentTarget.value)} /></span>; })}</p>)}</div>)}</div>;
+}
 /** One kind of question, to be answered. */
-function Asked({ q, text, answers, onAnswer }: { q: Exclude<Questions, { type: 'insert' }>; text: Passage; answers: Answers; onAnswer: OnAnswer }) {
+function Asked({ q, text, answers, onAnswer }: { q: Exclude<Questions, { type: 'insert' }>; text?: Passage; answers: Answers; onAnswer: OnAnswer }) {
   if (q.type === 'titles') return <><ul class="options">{q.options.map(o => <li key={o.letter}><b>{o.letter}</b> {o.text}</li>)}</ul>
     {q.items.map(i => <label key={i.id} class="field pick"><span>{i.n}. Paragraph {i.paragraph}</span><select value={answers[i.id] ?? ''} onChange={e => onAnswer(i.id, e.currentTarget.value)}><option value="">Choose a title</option>{q.options.map(o => <option key={o.letter} value={o.letter}>{o.letter}. {o.text}</option>)}</select></label>)}</>;
   if (q.type === 'which') return <>{q.items.map(i => <fieldset key={i.id} class="letters"><legend>{i.n}. {i.text}</legend><div>{LETTERS.map(l => <label key={l}><input type="radio" name={i.id} checked={answers[i.id] === l} onChange={() => onAnswer(i.id, l)} /> <span><span class="sr">Text </span>{l}</span></label>)}</div></fieldset>)}</>;
@@ -89,8 +115,9 @@ function Asked({ q, text, answers, onAnswer }: { q: Exclude<Questions, { type: '
     return <><ul class="checks">{q.options.map(o => <li key={o.letter}><label><input type="checkbox" checked={now.includes(o.letter)} disabled={now.length >= most && !now.includes(o.letter)} onChange={() => onAnswer(q.id, toggled(now, o.letter, most))} /> <span><b>{o.letter}</b> {o.text}</span></label></li>)}</ul>
       <p class="soft" role="status">{now.length} of {most} chosen.{now.length >= most && ' To change your mind, take one out first.'}</p></>;
   }
+  if (q.type === 'match') return <Matching q={q} answers={answers} onAnswer={onAnswer} />;
   if (q.type === 'swap') return <>{q.items.map(i => <Choices key={i.id} of={i} shown={<Marking of={i} />} now={answers[i.id] ?? ''} onAnswer={onAnswer} />)}</>;
-  if (q.type === 'fill') return <Filling q={q} text={text} answers={answers} onAnswer={onAnswer} />;
+  if (q.type === 'fill') return <Filling q={q} text={text!} answers={answers} onAnswer={onAnswer} />;
   if (q.type === 'choose') return <>{q.items.map(i => <Choices key={i.id} of={i} ask="Which is right?" now={answers[i.id] ?? ''} onAnswer={onAnswer} />)}</>;
   return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {before}<input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" ref={plain} spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after}</p>; })}</div>)}</>;
 }
@@ -105,19 +132,32 @@ export const Chosen = ({ of: i, ask = i.ask ?? '', now, proof = i.proof }: { of:
   more={<ul class="bullets">{i.options.map((o, k) => letterOf(k) !== i.answer && <li key={k}><b>{letterOf(k)}</b> “{o}”: {i.not[letterOf(k)]}</li>)}</ul>} />;
 /** Why the answer of the learner is wrong, where the content says it. */
 const against = (i: { answer: string; not?: Not }, mine: string, what: string) => mine && mine !== i.answer && i.not?.[mine] && <p>Why not {what} {mine}? {i.not[mine]}</p>;
+const STRICT = 'We do not know if the real test accepts a small spelling mistake. So we count it as wrong.';
+/** Typed words, afterwards. A wrong letter in a long word is named, and still wrong. */
+export function Typed({ of, answers }: { of: Kind<'gaps'>['groups'][number]['items']; answers: Answers }) {
+  const all = of.map(i => ({ i, mine: (answers[i.id] ?? '').trim(), is: typedAs(answers[i.id] ?? '', i.accept) }));
+  return <><ol class="results">{all.map(({ i, mine, is }) => <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace(/___\.?/, '…')} mine={mine && `“${mine}”`} right={is === 'right'} verdict={is === 'almost' ? 'Almost: check the spelling' : 'Not right'} answer={i.answer} why={i.why} proof={i.proof} more={i.accept.length > 1 && <p>Also right: {i.accept.slice(1).map(a => `“${a}”`).join(', ')}.</p>} />)}</ol>
+    {all.some(t => t.is === 'almost') && <p>{STRICT}</p>}</>;
+}
 /** The right word or sentence for each gap of a text. */
 const rightIn = (paper: ReadingPaper) => (n: number): string => { for (const q of paper.questions) { if (q.type === 'fill') { const i = q.items.find(x => x.n === n); if (i) return chosen(i, i.answer); } if (q.type === 'insert') { const i = q.items.find(x => x.n === n); if (i) return q.options.find(o => o.letter === i.answer)?.text ?? ''; } } return ''; };
-function Marked({ q, paper, answers }: { q: Questions; paper: ReadingPaper; answers: Answers }) {
-  const text = paper.texts[0]!.text ?? '', right = rightIn(paper);
+function Marked({ q, paper, answers }: { q: Questions; paper?: ReadingPaper; answers: Answers }) {
+  const text = paper?.texts[0]!.text ?? '', right = paper ? rightIn(paper) : () => '';
   if (q.type === 'titles' || q.type === 'insert') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return !o ? '' : q.type === 'titles' ? `${o.letter}, ${o.text}` : `${o.letter}, “${o.text.replace(/\.$/, '')}”`; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={'paragraph' in i ? `Paragraph ${i.paragraph}` : (([a, b]) => (a ? <>After “{a}”</> : <>Before “{b}”</>))(around(text, i.n, true))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={inGaps(i.proof, right)} more={'not' in i && against(i, answers[i.id] ?? '', 'sentence')} />)}</ol><p class="soft">{q.type === 'titles' ? 'Nobody needs title' : 'No gap needs sentence'} {name(q.unused.letter)}. {q.unused.why}</p></>; }
+  if (q.type === 'match') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return o ? `${l}, “${o.text}”` : ''; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={upper(i.text.replace(/___\.?/, '…'))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={i.proof} />)}</ol>{q.plan && <details><summary>The map</summary><PlanMap of={q.plan} /></details>}
+    {q.unused?.length && <details><summary>The other letters</summary><ul class="bullets">{q.unused.map(u => <li key={u.letter}>{name(u.letter)}: {u.why}</li>)}</ul></details>}</>; }
   if (q.type === 'which') return <ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={i.text} mine={answers[i.id] ? `text ${answers[i.id]}` : ''} right={answers[i.id] === i.answer} answer={`text ${i.answer}`} why={i.why} proof={i.proof} from={i.answer} more={against(i, answers[i.id] ?? '', 'text')} />)}</ol>;
   if (q.type === 'truths') { const now = answers[q.id] ?? ''; return <ol class="results">{q.options.map(o => { const chosen = now.includes(o.letter); return <li key={o.letter} class={chosen === o.correct ? 'right' : 'wrong'}><p><b>{o.letter}</b> {o.text}</p>
-    <p class="msg"><Icon name={chosen === o.correct ? 'tick' : 'close'} size={20} /> <span><b>{o.correct ? 'True' : 'Not true'}.</b> {chosen ? 'You chose it.' : 'You did not choose it.'}</span></p><details><summary>Why</summary><p>{o.why}</p><p>{o.from && `Text ${o.from}: `}“<span class="lines">{o.proof}</span>”</p></details></li>; })}</ol>; }
+    <p class="msg"><Icon name={chosen === o.correct ? 'tick' : 'close'} size={20} /> <span><b>{q.ask ? (o.correct ? 'Yes' : 'No') : o.correct ? 'True' : 'Not true'}.</b> {chosen ? 'You chose it.' : 'You did not choose it.'}</span></p><details><summary>Why</summary><p>{o.why}</p><p>{o.from && `Text ${o.from}: `}“<span class="lines">{o.proof}</span>”</p></details></li>; })}</ol>; }
   if (q.type === 'swap') return <ol class="results">{q.items.map(i => <Chosen key={i.id} of={i} ask={<Marking of={i} />} now={answers[i.id] ?? ''} proof={swapped(i, chosen(i, i.answer))} />)}</ol>;
   if (q.type === 'fill') return <ol class="results">{q.items.map(i => <Chosen key={i.id} of={i} ask={around(text, i.n).join('…')} now={answers[i.id] ?? ''} proof={i.proof && inGaps(i.proof, right)} />)}</ol>;
   if (q.type === 'choose') return <ol class="results">{q.items.map(i => <Chosen key={i.id} of={{ ...i, options: i.options.map(o => o.replace(/\.$/, '')) }} now={answers[i.id] ?? ''} />)}</ol>;
+  if (!paper) return <Typed of={gapsOf(q)} answers={answers} />;
   return <ol class="results">{itemsOf(q).map(i => { if (!('sentence' in i)) return null; const mine = (answers[i.id] ?? '').trim(); return <Result key={i.id} n={`${i.n}.`} ask={i.sentence.replace(/___\.?/, '…')} mine={mine && `“${mine}”`} right={fits(mine, i.accept)} answer={i.answer} why={i.why} proof={i.proof} from={i.from} />; })}</ol>;
 }
+/** The questions about something to hear, one kind after the other. `done`: they are marked now. */
+export const Blocks = ({ of, answers, onAnswer }: { of: readonly Block[]; answers: Answers; onAnswer?: OnAnswer }) => <>{of.map((q, k) => { const [a, b] = numbers(q), how = HEAD[q.type](q); return <section key={k} class="card block"><h2>Question{a === b ? '' : 's'} {a}{b > a && ` ${b === a + 1 ? 'and' : 'to'} ${b}`}</h2>{'ask' in q && q.ask && <p>{q.ask}</p>}
+  {onAnswer ? <>{how && <p class="soft">{how}</p>}{q.type === 'gaps' ? <Lines q={q} answers={answers} onAnswer={onAnswer} /> : <Asked q={q} answers={answers} onAnswer={onAnswer} />}</> : <Marked q={q} answers={answers} />}</section>; })}</>;
 export const Results = ({ paper, answers }: { paper: ReadingPaper; answers: Answers }) => <>{paper.questions.map(q => { const [a, b] = numbers(q), { right, of } = marksOf(q, answers); return <section key={q.type} class="card"><h2>Questions {a} to {b}</h2><p><b>{right} of {of} right</b></p><p>{HEAD[q.type](q)}</p><Marked q={q} paper={paper} answers={answers} /></section>; })}
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered: paper.texts.length < 2 })} /></details></section></>;
 
