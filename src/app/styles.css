@@ -401,6 +401,14 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 /* Notes with the gaps inside the lines. */
 .note-lines > div + div { margin-top: 1rem; padding-top: .9rem; border-top: 1.5px solid var(--line); } .note-lines h3 { margin: 0 0 .3rem; } .note-lines p { margin: .35rem 0; line-height: 1.5; } .note-gap { display: inline-flex; align-items: center; gap: .35rem; max-width: 100%; vertical-align: middle; } .note-gap b { flex: none; color: var(--kicker); } .note-gap input { width: 10.5rem; min-width: 0; min-height: 2.75rem; padding: .25rem .6rem; scroll-margin: 6.5rem 0 1rem; }
 
+/* The reading of IELTS: letters for paragraphs, many letters to choose from, a summary, and a table. Where the page is narrow, a row of the table is a small list. */
+.lettered li > div > h3 { margin: 0 0 .3rem; } .lettered li > div > p { margin: 0 0 1rem; }
+.pick-letter > div.many { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5px; } .pick-letter .many label { box-shadow: 0 0 0 1.5px var(--line); } .pick-letter .many label + label { border-left: 0; } .verdict label > span { text-align: center; line-height: 1.2; } .letter-key.many b { min-width: 1.8em; }
+.desk .letter-key { top: 3.9rem; } .summary p { line-height: 2.6; } .summary .note-gap { margin-inline: .1rem; } .summary input { line-height: 1.5; }
+.gap-table { container-type: inline-size; } .gap-table .heads { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .gap-table [role=row]:not(.heads) { padding: .7rem 0; border-top: 1.5px solid var(--line); } .gap-table [role=rowheader] { font-weight: 600; } .gap-table [role=cell] { display: grid; grid-template-columns: minmax(0, 1fr); gap: .1rem; margin-top: .5rem; } .gap-table small { color: var(--soft); }
+@container (min-width: 32rem) { .gap-table [role=row], .gap-table .heads { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .8rem; align-items: center; } .gap-table .heads { position: static; width: auto; height: auto; clip-path: none; padding-bottom: .5rem; font-weight: 600; align-items: end; } .gap-table [role=cell] { margin: 0; } .gap-table small { display: none; } .gap-table input { width: 100%; flex: 1; } }
+@media (max-width: 22rem) { .desk .letter-key { position: static; max-height: none; } .desk .pick-letter, .desk .pick-letter input { scroll-margin-top: 7rem; } } @media (min-width: 60rem) { .desk.both .letter-key { top: 0; } }
+
 /* The microphone opens by itself, and the app hears when a turn is over. */
 .task { margin: 0 auto .25rem; font-size: 1.15rem; }
 .ear { display: flex; gap: .5rem; align-items: center; justify-content: center; min-height: 3.2rem; margin: .5rem auto 0; max-width: 24rem; }

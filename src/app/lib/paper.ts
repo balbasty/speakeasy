@@ -21,6 +21,11 @@ export function toggled(now: string, letter: string, most: number): string {
 
 /** Whether typed words are right. With a limit, which only IELTS has, they are read like those of its listening: see `typedAs`. */
 export const isTyped = (q: { limit?: Limit }, typed: string, accept: readonly string[]): boolean => (q.limit ? typedAs(typed, accept) === 'right' : fits(typed, accept));
+/** The “a”, “an” or “the” that makes a typed answer longer than the task allows. It does not decide here, but in the real test it is a word like any other. */
+export function spareIn({ words, number }: Limit, typed: string): string {
+  const all = plainly(typed).split(' '), long = all.filter(w => !number || !/^[^\p{L}]*\d/u.test(w)).length > words;
+  return long && /^(?:an?|the)$/.test(all[0]!) ? all[0]! : '';
+}
 /** Points for one kind of question: how many are right, and how many there are. Each true statement counts one, wherever it stands. */
 export function marksOf(q: Questions, answers: Answers): { right: number; of: number } {
   switch (q.type) {

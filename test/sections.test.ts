@@ -7,7 +7,7 @@ import { checkContent } from '../scripts/check-content.ts';
 import { only, skillsIn } from '../scripts/skills.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
 import { onPaper, spoken } from '../src/app/lib/next.ts';
-import { answered, chosenFor, gapsOf, marksOf, noWork, piecesOf, placeOf, practiceOn, scoreOf, sheetOf, type Answers } from '../src/app/lib/paper.ts';
+import { answered, chosenFor, gapsOf, marksOf, noWork, piecesOf, placeOf, practiceOn, scoreOf, sheetOf, spareIn, type Answers } from '../src/app/lib/paper.ts';
 import { lengthOf, mockName, mockOf, nameOf, shortOf, wholeOf } from '../src/app/lib/phases.ts';
 import { SECTIONS, helpOf, minutesOf, phasesOf, sittingsOf, totalOf, type Questions, type ReadingPaper, type Section } from '../src/app/lib/types.ts';
 import { complete, single } from './fixture/content.ts';
@@ -25,6 +25,7 @@ describe('the reading of IELTS', () => {
     for (const q of all.flatMap(p => p.questions)) { if (q.type === 'truths' || q.type === 'gaps') continue; const [i] = q.items; for (const x of ['', 'zz', 'not', '<b>true</b>']) expect(marksOf(q, { [i!.id]: x }).right).toBe(0); expect(marksOf(q, { [i!.id]: i!.answer }).right).toBe(1); }
     const q = paper('workplace').questions[0] as Extract<Questions, { type: 'gaps' }>, [a, , c] = gapsOf(q), of = (id: string, x: string) => marksOf(q, { [id]: x }).right; expect(['basket', ' Basket. ', 'the basket', 'baskett', 'big basket', '<i>basket</i>'].map(x => of(a!.id, x))).toEqual([1, 1, 1, 0, 0, 0]); expect(['fifteen', '15', '16'].map(x => of(c!.id, x))).toEqual([1, 1, 0]);
   });
+  it('names a first “the” that is a word too many, which is right here', () => { const of = (typed: string, words: 1 | 2 | 3, number?: true) => spareIn({ words, ...(number && { number }) }, typed); expect([of('the garden', 1), of(' The  Garden. ', 1), of('a big garden', 2), of('the 15', 1), of('an ID', 1)]).toEqual(['the', 'the', 'a', 'the', 'an']); expect([of('garden', 1), of('the garden', 2), of('big garden', 1), of('the 15', 1, true), of('', 1)]).toEqual(['', '', '', '', '']); });
   it('says where the words of a text stand', () => {
     expect(piecesOf('One.\n\n# Two\nand three\nfour')).toEqual([{ heading: '', text: 'One.' }, { heading: 'Two', text: 'and three\nfour' }]); const [q] = paper('article').questions.slice(-1), of = (p: ReadingPaper) => itemsOf(p).map(i => placeOf(p, i.proof!)); expect(q!.type).toBe('match');
     expect(of(paper('article')).slice(0, 5)).toEqual(['Paragraph A', 'Paragraph B', 'Paragraph C', 'Paragraph D', 'Paragraph A']); expect(new Set(of(paper('everyday')))).toEqual(new Set(['Text 1', 'Text 2', 'Text 3'])); expect(placeOf({ ...paper('article'), texts: [{ ...paper('article').texts[0]!, letter: '2' }] }, 'The clue for 29')).toBe('Text 2, paragraph B'); expect(placeOf(paper('article'), 'nowhere')).toBe('');
