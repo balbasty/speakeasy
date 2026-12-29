@@ -103,7 +103,7 @@ export const CREDITS: readonly Credit[] = [
   {
     id: 'piper', name: 'Piper, the VCTK voice', licence: 'CC BY 4.0', home: 'https://huggingface.co/rhasspy/piper-voices', where: 'chat', models: ['piper'],
     what: 'A model that turns text into speech. It was made for Piper from the CSTR VCTK Corpus (version 0.92) by Junichi Yamagishi, Christophe Veaux and Kirsten MacDonald, Centre for Speech Technology Research (CSTR), University of Edinburgh: https://datashare.ed.ac.uk/handle/10283/3443. It started from a voice that had learned from recordings of Hi-Fi TTS by NVIDIA (CC BY 4.0).',
-    use: 'It reads the replies of the examiner aloud, on your own computer, which gets it from Hugging Face, and only if you ask for it. We offer six of its 109 people: p228, p226, p252, p270, p253 and p293. We make them a little slower and equally loud. We do not use the program Piper itself, only this voice.',
+    use: 'It reads the replies of the examiner aloud, on your own computer, which gets it from Hugging Face, and only if you ask for it. We offer six of its 109 people: p228, p232, p252, p270, p253 and p293. We make them a little slower and equally loud. We do not use the program Piper itself, only this voice.',
     texts: [CC_BY],
   },
   {
