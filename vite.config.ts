@@ -230,6 +230,6 @@ export default defineConfig(({ mode }) => {
     define: { __IELTS_UKVI__: JSON.stringify(IELTS_UKVI), __MARKED_LISTENING__: JSON.stringify(listens), __MARKED_READING__: JSON.stringify(reads), __MARKED_WRITING__: JSON.stringify(writes), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
-    test: { include: ['test/**/*.test.ts'] },
+    test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 }, // the build machine of Cloudflare can be several times slower than ours
   };
 });
