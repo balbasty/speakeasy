@@ -25,6 +25,7 @@ export function noteHistory() {
     const { from, at } = history.state ?? {}, fresh = from === undefined;
     here = typeof at === 'number' ? at : !e ? 0 : fresh ? here + 1 : here - 1; // an entry with a note but no place comes from an older version of the app
     if (fresh || typeof at !== 'number') history.replaceState({ from: fresh ? last : from, at: here }, '');
+    before = history.state.from;
     leaving = false;
     if (guard && e) {
       if (here === guard.at) return e.stopImmediatePropagation(); // back again, and the page never knew
@@ -35,10 +36,16 @@ export function noteHistory() {
   };
   note();
   addEventListener('hashchange', note); // the first to hear of it, before any page
+  // The same address opened again. Some browsers then add an entry without a note, or lose the note, and there is no hashchange. It is the same place, so it gets the same note.
+  addEventListener('popstate', () => {
+    if (location.hash !== last) return;
+    if (history.state === null) history.replaceState({ from: before, at: here }, '');
+    else if (leaving) history.back(); // on the way up, from one entry of this page to the other
+  });
 }
 /** The page before this one, if the learner came from it since the app was opened. */
 export const cameFrom = (): string | null => (moved && typeof history.state?.from === 'string' ? parseHash(history.state.from).join('/') : null);
-let moved = false, here = 0, guard: { at: number; wants: number | null; ask: () => void } | null = null;
+let moved = false, here = 0, /** The `from` of this page. */ before: string | null = null, guard: { at: number; wants: number | null; ask: () => void } | null = null;
 /**
  * While `on`, whatever leads away inside the app (Back, a link, another address) leads straight back here and sets `asked`, so that the page can ask first.
  * The page stays as it is meanwhile. Whoever leads away once more while `asked` is set gets there. `parent` is the page above.
@@ -48,7 +55,7 @@ export function useGuard(on: boolean, parent: string) {
   useLayoutEffect(() => {
     if (!on) return;
     // Opened by its address: Back would leave the app, which cannot be stopped everywhere. So the page above takes a place before this one.
-    if (typeof history.state?.from !== 'string') { const mine = location.hash; history.replaceState({ from: null, at: here }, '', `#/${parent}`); history.pushState({ from: `#/${parent}`, at: ++here }, '', mine); }
+    if (typeof history.state?.from !== 'string') { const mine = location.hash; history.replaceState({ from: null, at: here }, '', `#/${parent}`); history.pushState({ from: before = `#/${parent}`, at: ++here }, '', mine); }
     const own = guard = { at: here, wants: null, ask: () => setAsked(true) };
     return () => { if (guard === own) guard = null; setAsked(false); };
   }, [on]);

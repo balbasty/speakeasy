@@ -37,6 +37,15 @@ export async function writeAt({ step, open, fits, size, viewport, phone, writes 
     const [kept, ...more] = mine(await p.state()); assert.deepEqual([kept.phase, kept.words, kept.about, kept.ticked.length, kept.missed.length, 'score' in kept, more.length], [part, n, [task.id], 1, 4, false, 0]); assert.ok(kept.secs >= (min + 1) * 60 && kept.secs < (min + 2) * 60); await clean(page);
     await page.goBack(); await page.getByRole('dialog', { name: 'Leave this page?' }).getByRole('button', { name: 'Leave' }).click(); await says(/^Practise$/); await clean(page); await p.at('progress'); await page.getByText(/of reading and writing in 1 practice$/).waitFor(); await p.context.close();
   });
+  await step(`${size}: writing for General, a few words only`, async () => {
+    const p = await open(device), { page, tap, says } = p, field = page.locator('.pad textarea'), text = () => page.locator('main').innerText(), FEW = 'one two three four five six seven', ask = page.locator('dialog');
+    for (const [words, says_, warns] of [[FEW, 'Your text has fewer than 10 words, so this is not counted.', 'fewer than 10 words'], ['', 'There was no text, so this is not counted.', 'no text yet']]) {
+      await p.at('practise/sources'); await tap('Start'); await field.fill(words); await tap('I have finished writing'); await ask.getByText(warns).waitFor(); await ask.getByRole('button', { name: 'I have finished writing' }).click(); await says('How did it go?'); await page.getByText(says_).waitFor(); if (words) { assert.match(await text(), /\b7 words/); assert.doesNotMatch(await text(), /no text/); } await fits(page, `wr-few-${words ? 7 : 0}`);
+      await page.goBack(); if (words) await ask.getByRole('button', { name: 'Leave' }).click(); await ask.waitFor({ state: 'detached' });
+    }
+    await p.at('practise/paper/writing'); await tap('Start the exam'); await field.fill(FEW); await tap('Go to part 2'); await tap('Hand in'); await ask.getByText('Write about a short text: fewer than 10 words').waitFor(); await ask.getByText('Story, email or article: no text yet').waitFor(); await ask.getByRole('button', { name: 'Hand in' }).click(); await says('Your exam');
+    await page.getByText('Your text has fewer than 10 words, so this part is not counted.').waitFor(); assert.equal(await page.getByText('Nothing was done here, so this part is not counted.').count(), 1); assert.deepEqual(mine(await p.state()), []); await p.context.close();
+  });
   for (const offline of [false, true]) await step(`${size}: the mock exam of the writing${offline ? ', offline, handed in early' : ', until the time is up'}`, async () => {
     const p = await open(device, offline ? /ERR_INTERNET_DISCONNECTED|Failed to load/ : undefined), { page, tap, says } = p, field = page.locator('.pad textarea'), part = n => page.locator('.parts-nav button').nth(n - 1);
     if (offline) { await p.at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 30000 }); await p.context.setOffline(true); await page.reload(); }

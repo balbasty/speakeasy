@@ -13,6 +13,7 @@ export class Player {
   private readonly loading = new Set<AbortController>();
   private closed = false;
   private sounding = false;
+  private played = false; // whether any sound has begun yet
   private begun = 0; // the turn whose sound has begun and has not ended
   private place = 0; // where it stood when it was stopped from outside, or held
   /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds. */
@@ -56,6 +57,8 @@ export class Player {
   async play(...list: (string | Blob)[]): Promise<void> {
     const mine = ++this.turn;
     this.sounding = false; this.audio.pause(); this.ended?.(); // what was playing before lets go of its recording
+    // Safari lets this element play later without a tap only if a tap has started or loaded it. The first sound may be missing, and then nothing would start it. So the tap loads it, still empty.
+    if (!this.played) this.audio.load();
     for (const [at, x] of list.entries()) {
       const say = (s: Sound) => { if (mine === this.turn) this.onChange(s, at); };
       say('loading');
@@ -64,7 +67,7 @@ export class Player {
       if (!url) return say('missing');
       const over = new Promise<void>(r => { this.ended = r; });
       this.audio.src = url;
-      try { await this.audio.play(); this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
+      try { await this.audio.play(); this.played = true; this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
       await over;
       if (mine === this.turn) { this.sounding = false; this.begun = 0; }
       done();

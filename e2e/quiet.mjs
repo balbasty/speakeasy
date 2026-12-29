@@ -13,6 +13,7 @@ export function faint([mp3, down]) {
   HTMLMediaElement.prototype.play = function () { window.quiet.played++; return play.call(this); };
   navigator.mediaDevices.getUserMedia = window.MediaDevices.prototype.getUserMedia = async () => {
     const a = new Real(), s = a.createBufferSource(), g = a.createGain(), to = a.createMediaStreamDestination();
+    to.channelCount = 1; // as a phone's microphone. With two, WebKitGTK often gives one channel some milliseconds late, and the mix of both is weaker and hollow
     s.buffer = await a.decodeAudioData(Uint8Array.from(atob(mp3), c => c.charCodeAt(0)).buffer); s.loop = true; g.gain.value = 10 ** (down / 20); s.connect(g).connect(to); s.start(); return to.stream;
   };
 }

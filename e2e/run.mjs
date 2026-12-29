@@ -76,6 +76,24 @@ for (const [size, width, height] of SIZES) {
     await p.context.close();
   });
 
+  // An address opened again takes a new entry in the browser's history, without a word to the page. A link to the page itself may do the same.
+  await step(`${size}: the same address opened again`, async () => {
+    const p = await open({ viewport, hasTouch: phone, isMobile: phone, exam: 'ise-2' }), { page, tap, says } = p, field = page.locator('.pad textarea'), hash = h => page.waitForFunction(h => location.hash === h, h), at = () => page.evaluate(() => history.state?.at);
+    const again = async () => { const many = await page.evaluate(() => history.length); await page.goto(page.url()); assert.equal(await page.evaluate(() => history.length), many + 1); }, write = () => page.locator('main a[href="#/practise/writing"]').first().click(), here = () => page.getByRole('heading', { name: 'Writing', exact: true, level: 1 }).waitFor(), asks = () => page.getByRole('dialog', { name: 'Leave this practice?' });
+    // Back from a text asks first, wherever the address was opened again: on the page above, or on this one.
+    for (const [above, own] of [[1, 0], [0, 1], [2, 2]]) {
+      await p.at('home'); await p.at('practise'); await says(/^Practise$/); const place = await at(); for (let i = 0; i < above; i++) { await again(); assert.equal(await at(), place); }
+      await write(); await here(); for (let i = 0; i < own; i++) await again(); await tap('Start'); await field.fill('one two three'); assert.equal(await at(), place + 1);
+      for (let i = 0; i < own; i++) await page.goBack(); await page.goBack(); await asks().waitFor(); await hash('#/practise/writing'); await tap('Stay'); assert.equal(await field.inputValue(), 'one two three');
+      await page.goBack(); await asks().waitFor(); await hash('#/practise/writing'); await asks().getByRole('button', { name: 'Leave' }).click(); await hash('#/practise'); await says(/^Practise$/); assert.equal(await field.count(), 0);
+    }
+    // The way up goes past the second entry too, and works again afterwards.
+    await p.at('home'); await p.at('practise'); await write(); await here(); await again(); await page.locator('nav.up a, .session-top button').first().click(); await hash('#/practise'); await says(/^Practise$/); await write(); await here(); await page.locator('nav.up a, .session-top button').first().click(); await hash('#/practise'); await says(/^Practise$/);
+    // Where the entry is the same one and has only lost its note, it gets it back.
+    const note = await page.evaluate(() => history.state); await page.evaluate(() => { history.replaceState(null, ''); dispatchEvent(new PopStateEvent('popstate')); }); assert.deepEqual(await page.evaluate(() => history.state), note);
+    await p.context.close();
+  });
+
   await step(`${size}: the credits`, async () => {
     const p = await open({ viewport, hasTouch: phone, isMobile: phone }), { page } = p, scripts = [];
     page.on('request', r => scripts.push(r.url()));
