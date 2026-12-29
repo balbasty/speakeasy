@@ -9,7 +9,7 @@ import type { Player, Sound } from '../lib/player.ts';
 import { useGuard, useUnload } from '../lib/router.ts';
 import { addPractice } from '../lib/state.ts';
 import { PREFIX, store } from '../lib/store.ts';
-import { heardHere, HEARD, type Exam, type HeardPhase, type Listen } from '../lib/types.ts';
+import { heardHere, isOnce, type Exam, type HeardPhase, type ToHear } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Title, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -26,11 +26,12 @@ const BEGUN = `${PREFIX}heard-begun`;
 const begun = (): string[] => { try { const x: unknown = JSON.parse(sessionStorage.getItem(BEGUN) ?? '[]'); return Array.isArray(x) ? x.filter(y => typeof y === 'string') : []; } catch { return []; } };
 const noteBegun = (set: string) => { try { sessionStorage.setItem(BEGUN, JSON.stringify([...new Set([...begun(), set])])); } catch { /* then a reload can give the same set again */ } };
 const KNOWN = 'You have already heard part of this set, so the result says less.';
-const partName = (exam: Exam, p: HeardPhase) => `Part ${HEARD.indexOf(p) + 1}: ${nameOf(exam, p)}`;
+const partsOf = (exam: Exam): HeardPhase[] => exam.heard!.parts.map(x => x.phase);
+const partName = (exam: Exam, p: HeardPhase) => `Part ${partsOf(exam).indexOf(p) + 1}: ${nameOf(exam, p)}`;
 const numbered = (p: HeardPhase) => p === 'finish' || p === 'dialogues';
 
 /** Where the recording is, in words. */
-const whereOf = (m: Hearing): string => { const p = placeOf(m); return p ? `Part ${HEARD.indexOf(p.part) + 1}${p.n && p.of > 1 ? `, ${THING[p.part].toLowerCase()} ${p.n} of ${p.of}` : ''}` : ''; };
+const whereOf = (m: Hearing): string => { const p = placeOf(m); return p ? `Part ${[...new Set(m.course.things.map(t => t.phase))].indexOf(p.part) + 1}${p.n && p.of > 1 ? `, ${THING[p.part].toLowerCase()} ${p.n} of ${p.of}` : ''}` : ''; };
 /** What happens now. */
 function doesOf(m: Hearing): string {
   const c = cueOf(m), p = placeOf(m); if (!c || !p) return '';
@@ -45,7 +46,7 @@ function saysOf(m: Hearing, was: string): string {
 
 interface Heard { m: Hearing; answers: Answers; early: boolean }
 function Sitting({ exam, course, player, on, way, onDone }: { exam: Exam; course: Course; player: Player; on: Ears; way: Way; onDone: (h: Heard) => void }) {
-  const { m, now, goOn } = useHearing(player, on, course), [answers, setAnswers] = useState<Answers>({}), [part, setPart] = useState<HeardPhase>('finish'), [ending, setEnding] = useState(false), says = useRef(''), page = useRef<HTMLDivElement>(null);
+  const { m, now, goOn } = useHearing(player, on, course), [answers, setAnswers] = useState<Answers>({}), [part, setPart] = useState<HeardPhase>(course.things[0]!.phase), [ending, setEnding] = useState(false), says = useRef(''), page = useRef<HTMLDivElement>(null);
   const c = cueOf(m), plays = placeOf(m)?.part ?? part, time = left(m, now), does = doesOf(m), asks = ending || way.asked, open = course.things.filter(t => t.phase === part), finished = partsHeard(m), done = (p: HeardPhase) => course.things.some(t => t.phase === p && isTried(t.item, answers));
   says.current = saysOf(m, says.current);
   useEffect(() => stayAwake(), []);
@@ -61,7 +62,7 @@ function Sitting({ exam, course, player, on, way, onDone }: { exam: Exam; course
       actions={<>{m.held ? <button type="button" class="btn main even" onClick={() => void goOn()}>Go on</button> : <button type="button" class={part === plays ? 'btn even' : 'btn main even'} onClick={follow}>What plays now</button>}<button type="button" class="btn quiet even" onClick={() => setEnding(true)}>End the exam</button></>}>
       <div ref={page} class="sitting">
         <div class="soundbar"><Icon name={m.held ? 'info' : c.is === 'wait' ? 'clock' : 'play'} size={22} /><p><b>{m.held ? 'Interrupted' : `${whereOf(m)}${does && ','}`}</b>{!m.held && does && <> <span class="count">{does}{time !== null && ` ${minutes(time)}`}</span></>}</p></div>
-        <nav class="seg parts-nav" aria-label="Parts">{HEARD.map((p, i) => <button key={p} type="button" aria-pressed={p === part} aria-label={`${partName(exam, p)}${p === plays ? ', playing now' : ''}${done(p) ? ', begun' : ''}`} onClick={() => setPart(p)}>{i + 1}{p === plays ? <Icon name="play" size={18} /> : done(p) && <Icon name="tick" size={18} />}</button>)}</nav>
+        <nav class="seg parts-nav" aria-label="Parts">{partsOf(exam).map((p, i) => <button key={p} type="button" aria-pressed={p === part} aria-label={`${partName(exam, p)}${p === plays ? ', playing now' : ''}${done(p) ? ', begun' : ''}`} onClick={() => setPart(p)}>{i + 1}{p === plays ? <Icon name="play" size={18} /> : done(p) && <Icon name="tick" size={18} />}</button>)}</nav>
         <Title sub={TASK[part]}>{nameOf(exam, part)}</Title>
         {m.held && <p class="msg"><Icon name="info" size={20} /> <span>The sound was interrupted. It goes on from where it stopped. Choose “Go on” when you are ready.</span></p>}
         {open.map((t, i) => { const at = course.things.indexOf(t), current = c.of === at; return <section key={t.item.id} id={`thing-${at}`} class={`thing ${current ? 'now' : ''}`} aria-label={numbered(part) ? `${THING[part]} ${i + 1}` : nameOf(exam, part)}>
@@ -106,14 +107,14 @@ export function ListenMock({ exam }: { exam: Exam }) {
   if (stage === 'exam' && plan) return <Sitting exam={exam} course={plan.course} player={player} on={on} way={way} onDone={finish} />;
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your answers are only on this page. If you leave it, they are gone. What was counted stays in your progress.</LeaveQuestion>;
   if (back && plan) {
-    const { m, answers } = back, { things } = m.course, over = partsHeard(m), YOURS = 'Your exam', ended = (p: HeardPhase) => over.includes(p), note = (x: Listen) => (m.silent.includes(x.id) ? 'There was no sound, so this is not counted.' : null);
+    const { m, answers } = back, { things } = m.course, over = partsHeard(m), YOURS = 'Your exam', ended = (p: HeardPhase) => over.includes(p), note = (x: ToHear) => (m.silent.includes(x.id) ? 'There was no sound, so this is not counted.' : null);
     if (look !== null) return <><OneThing of={things[look]!} answers={answers} note={note(things[look]!.item)} player={player} sound={sound} scrollKey={`look ${look}`} onBack={() => setLook(null)} />{question}</>;
     const scoreOf = (ps: readonly HeardPhase[]) => things.filter(t => ps.includes(t.phase) && !m.silent.includes(t.item.id)).map(t => heardScore(t.item, answers)).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]), [right, of] = scoreOf(over);
     return <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<BackButton to="Practise" main onClick={way.exit} />}>
       <Title sub={back.early ? `You ended the exam early. ${over.length ? `Only ${over.length === 1 ? 'the part' : `the ${inLetters(over.length)} parts`} that you heard to the end ${over.length === 1 ? 'counts' : 'count'}.` : 'No part was heard to its end, so nothing is counted.'}` : 'You did all of the listening. Take your time to look back.'} art={<Spot part="mock" />}>{of ? `${right} of ${of} right` : YOURS}</Title>
       <section class="card"><h2>What this says</h2><Honest exam={exam} /></section>
       <Notes m={m} before={plan.before} known={plan.known} />
-      {HEARD.map((p, i) => { const own = things.filter(t => t.phase === p), [a, b] = scoreOf([p]); return <section key={p} class="card"><h2>{i + 1}. {nameOf(exam, p)}</h2>
+      {partsOf(exam).map((p, i) => { const own = things.filter(t => t.phase === p), [a, b] = scoreOf([p]); return <section key={p} class="card"><h2>{i + 1}. {nameOf(exam, p)}</h2>
         <p>{ended(p) ? <><b>{a} of {b} right.</b>{!saved.includes(p) && ' You gave no answer here, so this part is not in your progress.'}</> : 'You did not hear this part to the end, so it is not counted.'}</p><Each of={own} from={things.indexOf(own[0]!)} answers={answers} note={note} onOpen={j => { player.stop(); setLook(j); }} /></section>; })}
       <section class="card"><h2>How the real test is marked</h2><p>{ABOUT[exam.id]?.marks}</p></section>
       <p class="soft">Your answers are only on this page. When you leave it, they are gone.</p>{question}</Session>;
@@ -145,7 +146,7 @@ function Check({ exam, plan, player, sound, onBack, onStart }: { exam: Exam; pla
           {lost === null && <progress max={sounds.length} value={tried} aria-label="The recordings" />}
           {!!lost && <div role="alert"><p class="msg bad"><Icon name="info" size={20} /> <span>{plural(lost, 'recording')} of {sounds.length} {lost === 1 ? 'is' : 'are'} not here, so the exam cannot start. {navigator.onLine ? 'Check your connection, then try again.' : 'There is no connection. Connect, then try again.'}</span></p><p class="row"><button type="button" class="btn" onClick={load}>Try again</button></p></div>}</section>
         <section class="card"><h2>2. Your sound</h2><p>Play a sentence, and set the volume with the buttons on your phone. The exam is as loud as this.</p>
-          <p class="row"><button type="button" class="btn" disabled={lost === null} onClick={() => { setPlayed(true); void player.play(exam.heard!.lines.rules[0]![0]!.id); }}><Icon name="play" size={20} /> Play a sentence</button></p>
+          <p class="row"><button type="button" class="btn" disabled={lost === null} onClick={() => { setPlayed(true); void player.play(isOnce(exam.heard!) ? exam.heard.lines.opening[0]!.id : exam.heard!.lines.rules[0]![0]!.id); }}><Icon name="play" size={20} /> Play a sentence</button></p>
           {played && sound === 'idle' && <p class="soft">Too quiet? Turn up the sound of your device, or use headphones.</p>}{sound === 'blocked' && <p role="alert">Your browser did not start the sound. Tap again.</p>}</section>
         <section class="card"><h2>3. Ready?</h2><ul class="bullets">{plan.known && <li><b>{KNOWN}</b></li>}{plan.before > 0 && <li>You have heard {plan.before} of these {plan.course.things.length} recordings before in this app.</li>}<li>You have about {heardHere(exam)} minutes, and calls are switched off.</li><li>Keep this page open. If you close it, the exam is gone, and nothing is counted.</li></ul></section>
       </div>

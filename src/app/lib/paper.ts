@@ -1,7 +1,7 @@
 import { plainly } from '../general/answers.ts';
 import type { Practice } from './state.ts';
 import { leastUsed, type Chance } from './talk.ts';
-import { isRead, minutesOf, type Exam, type HeardPhase, type Listen, type PaperPhase, type Passage, type Questions, type ReadingPaper, type WritingTask } from './types.ts';
+import { blocksOf, isRead, minutesOf, type Choosing, type Exam, type HeardPhase, type PaperPhase, type Passage, type Questions, type ReadingPaper, type ToHear, type WritingTask } from './types.ts';
 
 /** What the learner has answered, by the id of the question. A set of true statements is the letters together: “ACDFG”. Kept in memory only. */
 export type Answers = Readonly<Record<string, string>>;
@@ -99,13 +99,14 @@ export function typedAs(typed: string, accept: readonly string[]): Typed {
   return accept.some(a => { const right = bare(a).split(' '), off = right.flatMap((w, i) => (w === words[i] ? [] : [i])); return right.length === words.length && off.length === 1 && SPELT.test(right[off[0]!]!) && oneOff(words[off[0]!]!, right[off[0]!]!); }) ? 'almost' : 'wrong';
 }
 /** The questions of a recording that are answered one by one. */
-export const heardItems = (x: Listen) => (x.questions.type === 'choose' ? x.questions.items : x.questions.groups.flatMap(g => g.items));
+type Gap = Extract<Questions, { type: 'gaps' }>['groups'][number]['items'][number];
+export const heardItems = (x: ToHear): (Choosing | Gap)[] => blocksOf(x).flatMap((q): (Choosing | Gap)[] => (q.type === 'choose' ? q.items : q.groups.flatMap(g => g.items)));
 /** How many of the questions of a recording are right, and how many there are. */
-export const heardScore = (x: Listen, answers: Answers): [right: number, of: number] => {
+export const heardScore = (x: ToHear, answers: Answers): [right: number, of: number] => {
   const all = heardItems(x); return [all.filter(i => ('accept' in i ? typedAs(answers[i.id] ?? '', i.accept) === 'right' : answers[i.id] === i.answer)).length, all.length];
 };
 /** What is saved after recordings were heard and marked: which, how many answers were right, and how long it took. Never an answer. `before`: the same practice, saved after an earlier recording. With more seconds it takes its place on every device. Null when there is nothing to count. */
-export function practiceHeard(phase: HeardPhase, done: readonly Listen[], answers: Answers, ms: number, before: Practice | null = null, now = Date.now()): Practice | null {
+export function practiceHeard(phase: HeardPhase, done: readonly ToHear[], answers: Answers, ms: number, before: Practice | null = null, now = Date.now()): Practice | null {
   if (!done.length) return null;
   const score = done.map(x => heardScore(x, answers)).reduce(([a, b], [c, d]) => [a + c, b + d], [0, 0]);
   return { id: before?.id ?? crypto.randomUUID(), at: before?.at ?? now, phase, about: done.map(x => x.id), secs: Math.min(4 * 3600, Math.max((before?.secs ?? 0) + 1, Math.round(ms / 1000))), turns: 0, ticked: [], missed: [], markedAt: 0, score };

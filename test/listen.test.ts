@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { canCheck, check, counts, courseOf, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, partsHeard, pickSet, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing } from '../src/app/lib/listen.ts';
 import { elapsed } from '../src/app/lib/clock.ts';
 import { Player } from '../src/app/lib/player.ts';
-import { HEARD, linesOf } from '../src/app/lib/types.ts';
+import { HEARD, linesOf, type TwicePhase } from '../src/app/lib/types.ts';
 import { hearing } from './fixture/content.ts';
 
 const e = hearing(), exam = courseOf(e, 'heard-1'), task = (part: (typeof HEARD)[number], n = 1) => exerciseOf(e, e[part]!.items.slice(0, n).map(item => ({ phase: part, item })));
@@ -33,7 +33,7 @@ describe('the exam', () => {
     expect(Object.values(r.m.plays)).toEqual(Array(14).fill(2)); expect(isOver(r.m)).toBe(true);
     const x = new Run(exam); while (!isOver(x.m)) { x.act(halt).act(moreTime).act(soon).act(check).act(startAgain).act(onward); expect(x.m.held).toBe(null); expect(canCheck(x.m)).toBe(false); x.step(); } expect(x.log).toEqual(r.log); expect(Object.values(x.m.plays).every(n => n === 2)).toBe(true); expect(x.m.used).toEqual(r.m.used);
   });
-  it('takes about 35 minutes with recordings as long as the real ones', () => { const secs = { finish: 12, dialogues: 55, notes: 195, debate: 215 }, total = exam.cues.reduce((n, c) => n + (c.is === 'wait' ? c.ms / 1000 : c.is === 'say' ? 4 : c.is === 'hear' ? secs[c.part] : 0), 0) / 60; expect(total).toBeGreaterThan(30); expect(total).toBeLessThan(36); });
+  it('takes about 35 minutes with recordings as long as the real ones', () => { const secs = { finish: 12, dialogues: 55, notes: 195, debate: 215 }, total = exam.cues.reduce((n, c) => n + (c.is === 'wait' ? c.ms / 1000 : c.is === 'say' ? 4 : c.is === 'hear' ? secs[c.part as TwicePhase] : 0), 0) / 60; expect(total).toBeGreaterThan(30); expect(total).toBeLessThan(36); });
   it('knows where it stands, and which parts are done', () => {
     const x = new Run(exam); expect(placeOf(x.m)).toEqual({ part: 'finish', n: 0, of: 7, time: 0 }); expect(thingOf(x.m)).toBe(null); x.to('hear'); expect(placeOf(x.m)).toEqual({ part: 'finish', n: 1, of: 7, time: 1 }); x.step().to('hear'); expect(placeOf(x.m)).toEqual({ part: 'finish', n: 1, of: 7, time: 2 }); expect(thingOf(x.m)!.item.id).toBe('next-1-1'); expect(partsHeard(x.m)).toEqual([]);
     while (cueOf(x.m)!.part !== 'notes') x.step(); expect(partsHeard(x.m)).toEqual(['finish', 'dialogues']); expect(partsHeard(r.m)).toEqual(HEARD); expect(placeOf(r.m)).toBe(null);

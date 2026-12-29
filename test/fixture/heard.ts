@@ -1,4 +1,4 @@
-import type { Choosing, Exam, Line, Listen, Turn } from '../../src/app/lib/types.ts';
+import type { Choosing, Exam, Line, Listen, Turn, TwicePlan } from '../../src/app/lib/types.ts';
 
 /** A made-up listening with marked answers, for tests: two sets in the amounts and the balance that scripts/check-heard.ts asks for. */
 const line = (id: string, text = `Fake narrator line ${id}.`): Line => ({ id, text });
@@ -24,8 +24,10 @@ const set = (s: number): { finish: Listen[]; dialogues: Listen[]; notes: Listen;
     questions: { type: 'gaps', groups: [{ heading: `Fake notepad ${s}`, items: times(7, i => ({ id: `pad-${s}-q${17 + i}`, n: 17 + i, sentence: `Fake label ${i}: ___`, answer: WORD[i - 1]!, accept: [WORD[i - 1]!, ...(i === 4 ? ['15'] : []), ...(i === 7 ? ['spoon of silver'] : [])], decoys: [OTHER[i - 1]!], why: `Fake reason for label ${i}.`, proof: `it is the ${WORD[i - 1]}` })) }] } },
   debate: { id: `views-${s}`, title: `Fake discussion ${s}`, subject: `fake question ${s}`, level: 'C1', recording: { id: `views-${s}-heard`, speakers: two, turns: filled(times(20, i => ({ by: (i + 1) % 2, text: i === 1 ? `Fake views ${s}. ${FRUITS}` : i % 3 === 2 && i < 18 ? `The proof for ${24 + (i + 1) / 3} is here.` : `Fake turn ${i}.` })), 550) }, questions: { type: 'choose', items: times(6, i => choice(`views-${s}`, 24 + i, s)) } },
 });
+/** An exam whose listening is heard twice. */
+export type Twice = Omit<Exam, 'heard'> & { heard?: TwicePlan };
 /** The same exam, now with a listening. */
-export function withListening(e: Exam): Exam {
+export function withListening(e: Exam): Twice {
   const sets = times(2, set);
   return {
     ...e, partly: { ...e.partly!, here: 'speaking and listening', missing: ['reading', 'writing'] },

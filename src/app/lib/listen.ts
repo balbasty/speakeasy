@@ -1,6 +1,5 @@
 import { elapsed, newClock, pause as rest, run, type Clock } from './clock.ts';
-import type { Exam, HeardPhase, Listen } from './types.ts';
-import { HEARD } from './types.ts';
+import { HEARD, type Exam, type HeardPhase, type ToHear, type TwicePhase, type TwicePlan } from './types.ts';
 
 /**
  * The course of a listening: what is said, what is heard, and how long the pauses are. It plays nothing itself. The screen plays the sound of the cue that is on, and tells how it went.
@@ -13,11 +12,12 @@ export type Cue = { part: HeardPhase; of: number } & (
   | { is: 'hear'; id: string; time: 1 | 2 }
   | { is: 'wait'; ms: number; why: 'pause' | 'read' | 'between' | 'check' }
   | { is: 'answer' });
-export interface Thing { phase: HeardPhase; item: Listen }
-export interface Course { solo: boolean; things: readonly Thing[]; cues: readonly Cue[] }
+export interface Thing { phase: HeardPhase; item: ToHear }
+/** `plays`: how often everything is heard. */
+export interface Course { solo: boolean; plays: 1 | 2; things: readonly Thing[]; cues: readonly Cue[] }
 
 /** Seconds, from the official recordings: docs/CONTENT.md. `rules`: after the instructions, where the time to read begins at once for some parts. `number`: after “Conversation One”. `context`: after the sentence about it. `between`: after the first time, and `after`: after the second. `last`: after the very last. */
-export const PAUSES: Record<HeardPhase, { title: number; rules: number; number: number; context: number; between: number; after: number; last: number }> = {
+export const PAUSES: Record<TwicePhase, { title: number; rules: number; number: number; context: number; between: number; after: number; last: number }> = {
   finish: { title: 2, rules: 10, number: 2, context: 0, between: 5, after: 5, last: 10 },
   dialogues: { title: 2, rules: 2, number: 2, context: 15, between: 10, after: 2, last: 2 },
   notes: { title: 2, rules: 30, number: 0, context: 0, between: 10, after: 10, last: 10 },
@@ -26,19 +26,19 @@ export const PAUSES: Record<HeardPhase, { title: number; rules: number; number: 
 /** Between two lines of the instructions. */
 const LINES = 2;
 /** Who is announced again before the second time, by number, and where a tone comes instead. */
-const NUMBERED: readonly HeardPhase[] = ['finish', 'dialogues'], BEEPS: Partial<Record<HeardPhase, readonly (1 | 2)[]>> = { notes: [1], debate: [1, 2] };
+const NUMBERED: readonly TwicePhase[] = ['finish', 'dialogues'], BEEPS: Partial<Record<TwicePhase, readonly (1 | 2)[]>> = { notes: [1], debate: [1, 2] };
 
 const say = (part: HeardPhase, of: number, id: string): Cue => ({ part, of, is: 'say', ids: [id] });
 /** Without the pauses that are none. */
 const clean = (cues: Cue[]) => cues.filter(c => c.is !== 'wait' || c.ms > 0);
-const hear = ({ item }: Thing, part: HeardPhase, of: number, beep: string, number: string | undefined): [first: Cue[], second: Cue[]] => {
+const hear = ({ item }: Thing, part: TwicePhase, of: number, beep: string, number: string | undefined): [first: Cue[], second: Cue[]] => {
   const p = PAUSES[part], once = (time: 1 | 2): Cue[] => [...(BEEPS[part]?.includes(time) ? [say(part, of, beep)] : []), { part, of, is: 'hear', id: item.recording.id, time }];
   const again: Cue[] = part === 'finish' && number ? [say(part, of, number), { part, of, is: 'wait', ms: p.number * 1000, why: 'pause' }] : [];
   return [once(1), [{ part, of, is: 'wait', ms: p.between * 1000, why: 'between' }, ...again, ...once(2)]];
 };
 /** The exam: the parts of one set, exactly as the official recording goes. */
 export function courseOf(exam: Exam, set: string): Course {
-  const { lines, sets } = exam.heard!, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
+  const { lines, sets } = exam.heard as TwicePlan, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
   HEARD.forEach((part, n) => {
     const p = PAUSES[part], ids = [chosen[part]].flat(), rules = lines.rules[n]!;
     cues.push(say(part, -1, lines.titles[n]!.id), { part, of: -1, is: 'wait', ms: p.title * 1000, why: 'pause' });
@@ -51,13 +51,13 @@ export function courseOf(exam: Exam, set: string): Course {
     });
     cues.push(say(part, -1, lines.ends[n]!.id));
   });
-  return { solo: false, things, cues: clean(cues) };
+  return { solo: false, plays: 2, things, cues: clean(cues) };
 }
 /** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. Each part begins with its title: a phone lets a page make sounds only after one that a tap has started. */
 export function exerciseOf(exam: Exam, things: readonly Thing[]): Course {
-  const { lines } = exam.heard!;
-  return { solo: true, things, cues: things.flatMap((t, of) => {
-    const part = t.phase, p = PAUSES[part], [first, second] = hear(t, part, of, lines.beep.id, undefined);
+  const { lines } = exam.heard as TwicePlan;
+  return { solo: true, plays: 2, things, cues: things.flatMap((t, of) => {
+    const part = t.phase as TwicePhase, p = PAUSES[part], [first, second] = hear(t, part, of, lines.beep.id, undefined);
     return clean([...(things[of - 1]?.phase === part ? [] : [{ ...say(part, of, lines.titles[HEARD.indexOf(part)]!.id), title: true } as Cue]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
   }) };
 }
@@ -141,9 +141,9 @@ export const onward = (m: Hearing, now: number): Hearing => (isChecked(m) ? ente
 
 /* ---------- What to hear ---------- */
 type Often = (id: string) => number;
-const itemOf = (exam: Exam, phase: HeardPhase, id: string): Thing[] => exam[phase]!.items.filter(x => x.id === id).map(item => ({ phase, item }));
+const itemOf = (exam: Exam, phase: HeardPhase, id: string): Thing[] => exam[phase]!.items.flatMap(item => (item.id === id ? [{ phase, item }] : []));
 /** The things of one set, in the order of the exam. */
-export const inSet = (exam: Exam, set: string, phases: readonly HeardPhase[] = HEARD): Thing[] => { const s = exam.heard!.sets.find(x => x.id === set)!; return phases.flatMap(p => [s[p]].flat().flatMap(id => itemOf(exam, p, id))); };
+export const inSet = (exam: Exam, set: string, phases: readonly HeardPhase[] = exam.heard!.parts.map(p => p.phase)): Thing[] => { const s = exam.heard!.sets.find(x => x.id === set)! as Partial<Record<HeardPhase, string | string[]>>; return phases.flatMap(p => [s[p] ?? []].flat().flatMap(id => itemOf(exam, p, id))); };
 /** The set for an exam: one that was not begun yet on this page, then the one of which least was heard before. Chance decides between equals. */
 export function pickSet(exam: Exam, often: Often, begun: readonly string[], random: () => number): string {
   const all = exam.heard!.sets.map(s => ({ id: s.id, by: [Number(begun.includes(s.id)), inSet(exam, s.id).filter(t => often(t.item.id)).length, random()] }));
@@ -151,8 +151,8 @@ export function pickSet(exam: Exam, often: Often, begun: readonly string[], rand
 }
 /** A short mix: four conversations without their end, and one with questions. `long`: then also the talk or the discussion, whichever was heard less. What was heard least comes first, then what is in the first sets, so that the last set stays new for an exam. No subject comes twice in a row. */
 export function mixOf(exam: Exam, often: Often, random: () => number, long: boolean): Thing[] {
-  const { sets } = exam.heard!, total = (p: HeardPhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
-  for (const [phase, n] of [['finish', 4], ['dialogues', 1], ...(long ? [[total('debate') < total('notes') ? 'debate' : 'notes', 1] as const] : [])] as [HeardPhase, number][]) {
+  const { sets } = exam.heard as TwicePlan, total = (p: TwicePhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
+  for (const [phase, n] of [['finish', 4], ['dialogues', 1], ...(long ? [[total('debate') < total('notes') ? 'debate' : 'notes', 1] as const] : [])] as [TwicePhase, number][]) {
     const left = sets.flatMap((s, i) => inSet(exam, s.id, [phase]).map(t => ({ t, by: [often(t.item.id), i, random()] }))).sort((a, b) => a.by.map((x, i) => x - b.by[i]!).find(x => x) ?? 0).map(x => x.t);
     for (let i = 0; i < n && left.length; i++) out.push(...left.splice(Math.max(0, left.findIndex(t => t.item.subject !== out.at(-1)?.item.subject)), 1));
   }
@@ -162,7 +162,7 @@ export function mixOf(exam: Exam, often: Often, random: () => number, long: bool
 /** What counts: marked, heard no more than twice, and not without a sound. */
 export const counts = (m: Hearing, id: string): boolean => m.checked.includes(id) && !m.again.includes(id) && !m.silent.includes(id);
 /** The parts of an exam whose last recording has been heard to its end. If the exam ends early, only these are kept. */
-export const partsHeard = (m: Hearing): HeardPhase[] => HEARD.filter(p => { const last = m.course.cues.findLastIndex(c => c.part === p && c.is === 'hear'); return last >= 0 && m.at > last; });
+export const partsHeard = (m: Hearing): HeardPhase[] => [...new Set(m.course.things.map(t => t.phase))].filter(p => { const last = m.course.cues.findLastIndex(c => c.part === p && c.is === 'hear'); return last >= 0 && m.at > last; });
 /** Where it stands, in numbers: which of how many in its part, and the first or the second time. */
 export function placeOf(m: Hearing): { part: HeardPhase; n: number; of: number; time: 0 | 1 | 2 } | null {
   const c = cueOf(m); if (!c) return null;

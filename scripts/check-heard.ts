@@ -1,5 +1,5 @@
 import { heardItems, typedAs, wordCount } from '../src/app/lib/paper.ts';
-import { HEARD, listensOf, type Choosing, type Exam, type HeardPhase, type Listen, type Recording, type Speaker } from '../src/app/lib/types.ts';
+import { HEARD, isOnce, listensOf, type Choosing, type Exam, type Listen, type Recording, type Speaker, type TwicePhase as HeardPhase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 /** What check-exam.ts lends: each reads one thing and notes what is wrong with it. */
@@ -32,7 +32,7 @@ export function numberInWords(n: number): string {
 const NUMBER = new Set([...ONES.slice(2), ...TENS.slice(2), 'hundred', 'thousand', 'million', 'half', 'quarter']); // “one” is more often no number
 const tokens = (x: string) => plain(x).trim().split(' '), isNumber = (x: string) => tokens(x).some(w => NUMBER.has(w));
 /** Words in an answer. A number in words is one of them, however long it is. */
-const answerLength = (x: string) => { let n = 0, was = false; const ws = tokens(x.replace(article, '')); ws.forEach((w, i) => { const is = NUMBER.has(w) || (was && w === 'and' && NUMBER.has(ws[i + 1] ?? '')) || (['one', 'a'].includes(w) && ['hundred', 'thousand'].includes(ws[i + 1] ?? '')); if (!is || !was) n++; was = is; }); return n; };
+export const answerLength = (x: string) => { let n = 0, was = false; const ws = tokens(x.replace(article, '')); ws.forEach((w, i) => { const is = NUMBER.has(w) || (was && w === 'and' && NUMBER.has(ws[i + 1] ?? '')) || (['one', 'a'].includes(w) && ['hundred', 'thousand'].includes(ws[i + 1] ?? '')); if (!is || !was) n++; was = is; }); return n; };
 
 /** Checks the form of the listening with marked answers. `rule`: the minutes of the parts, and of all of it. */
 export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, exercise }: Tools, rule: { minutes: readonly number[]; whole: number }) {
@@ -107,8 +107,8 @@ export const ABSOLUTE = /\b(?:always|never|all|only|every|none|nobody|everybody|
 const share = (n: number, of: number) => `${n} of ${of}`;
 /** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. */
 export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
-  const { heard } = exam; if (!heard) return;
-  const find = (id: string) => listensOf(exam).find(x => x.id === id)!, letters: string[] = [], absolute = { right: 0, wrong: 0 }, narrator = [...heard.lines.titles, ...heard.lines.rules.flat(), ...heard.lines.numbers, ...heard.lines.ends];
+  const { heard } = exam; if (!heard || isOnce(heard)) return;
+  const find = (id: string) => listensOf(exam, HEARD).find(x => x.id === id)!, letters: string[] = [], absolute = { right: 0, wrong: 0 }, narrator = [...heard.lines.titles, ...heard.lines.rules.flat(), ...heard.lines.numbers, ...heard.lines.ends];
   for (const l of narrator) if (!/[.!?]$/.test(l.text)) bad(l.id, 'has no full stop at the end');
   for (const [i, time] of [[2, 'thirty seconds'], [3, 'one minute']] as const) if (!heard.lines.rules[i]!.some(l => l.text.includes(time))) bad(`heard.lines.rules[${i}]`, `does not say how long there is to read: ${time}`);
   const texts = new Map<string, string>(); for (const l of [...narrator, ...listensOf(exam).flatMap(x => [...(x.context ? [x.context] : []), { id: x.recording.id, text: saidIn(x.recording) }])]) { const same = texts.get(l.text.toLowerCase()); if (same) bad(l.id, `says the same as ${same}`); texts.set(l.text.toLowerCase(), l.id); }

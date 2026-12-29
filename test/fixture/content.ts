@@ -2,7 +2,7 @@ import type { Exam, Line, Model, ReadingPaper, WritingTask } from '../../src/app
 import { SYLLABUS } from '../../src/app/lib/types.ts';
 import { withReading } from './read.ts';
 import { withLetters, withWriting } from './write.ts';
-import { withListening } from './heard.ts';
+import { withListening, type Twice } from './heard.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -133,7 +133,7 @@ export const general = (): Exam => {
   };
 };
 /** The same with a listening that is marked. */
-export const hearing = (): Exam => withListening(general());
+export const hearing = (): Twice => withListening(general());
 /** The same with a reading too. */
 export const reader = (): Exam => withReading(hearing());
 export const writer = (): Exam => withWriting(reader());

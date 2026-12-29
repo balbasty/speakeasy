@@ -8,8 +8,9 @@ import { aboutNames } from '../src/app/lib/exams.ts';
 import { nextStep, onPaper, spoken, withSound } from '../src/app/lib/next.ts';
 import { answered, fits, heardScore, marksOf, oneOff, practiceHeard, typedAs } from '../src/app/lib/paper.ts';
 import { lengthOf, mockName, nameOf, shortOf, takesOf, timeOf, wholeOf } from '../src/app/lib/phases.ts';
-import { HEARD, heardLinesOf, helpOf, isSpoken, linesOf, phasesOf, heardHere, totalOf, type Exam } from '../src/app/lib/types.ts';
+import { HEARD, heardLinesOf, helpOf, isSpoken, linesOf, phasesOf, heardHere, totalOf } from '../src/app/lib/types.ts';
 import { general, hearing, skilled } from './fixture/content.ts';
+import type { Twice as Exam } from './fixture/heard.ts';
 
 const e = hearing(), talk = e.notes!.items[0]!, row = (n: number) => e.finish!.items[n]!;
 
