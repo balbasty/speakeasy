@@ -34,7 +34,7 @@ describe('the sounds of a text', () => {
     const known = JSON.parse(readFileSync(fileURLToPath(new URL('./piper-sounds.json', import.meta.url)), 'utf8')) as Record<string, number[]>; expect(Object.keys(known).length).toBeGreaterThan(100);
     for (const [text, numbers] of Object.entries(known)) expect(ids(espeak(text).replace(/\n$/, '').normalize('NFD')), text).toEqual(numbers);
   });
-  it('have a short sound before the v that Piper would leave out', () => {
+  it('have a short sound before a v that would often be too weak to hear', () => {
     expect(all('I’ve seen it, we’ve, you’ve, they’ve. Who’ve you told?')).toMatch(/^aɪəv sˈiːn ɪt, w[ˈˌ]?iːəv, j[ˈˌ]?uːəv, ð[ˈˌ]?eɪəv\. \| h[ˈˌ]?uːəv juː/); expect(all('Eve and five of us weave.')).not.toContain('əv ænd'); expect(all('Five of us arrive.')).toMatch(/^fˈaɪv .*ɹˈaɪv\.$/);
   });
   it('are cut into sentences, of which each has words', () => {
