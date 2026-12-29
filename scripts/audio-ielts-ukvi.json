@@ -41,7 +41,29 @@
     "u1-tutorial-a-heard": 0.9,
     "u1-tutorial-b-heard": 0.9,
     "u1-lecture-a-heard": 0.78,
-    "u1-lecture-b-heard": 0.78
+    "u1-lecture-b-heard": 0.78,
+    "u2-enquiry-a-heard": 0.87,
+    "u2-enquiry-a-context": 0.9,
+    "u2-enquiry-a-go": 0.9,
+    "u2-enquiry-b-heard": 0.87,
+    "u2-enquiry-b-context": 0.9,
+    "u2-enquiry-b-go": 0.9,
+    "u2-briefing-a-heard": 0.82,
+    "u2-briefing-a-context": 0.9,
+    "u2-briefing-a-go": 0.9,
+    "u2-briefing-b-heard": 0.82,
+    "u2-briefing-b-context": 0.9,
+    "u2-briefing-b-go": 0.9,
+    "u2-tutorial-a-heard": 0.9,
+    "u2-tutorial-a-context": 0.9,
+    "u2-tutorial-a-go": 0.9,
+    "u2-tutorial-b-heard": 0.9,
+    "u2-tutorial-b-context": 0.9,
+    "u2-tutorial-b-go": 0.9,
+    "u2-lecture-a-heard": 0.82,
+    "u2-lecture-a-context": 0.9,
+    "u2-lecture-a-go": 0.9,
+    "u2-lecture-b-heard": 0.82
   },
   "casts": {
     "u1-enquiry-a-heard": [
@@ -71,6 +93,34 @@
     ],
     "u1-lecture-b-heard": [
       "bf_isabella"
+    ],
+    "u2-enquiry-a-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "u2-enquiry-b-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "u2-briefing-a-heard": [
+      "bf_isabella"
+    ],
+    "u2-briefing-b-heard": [
+      "bf_isabella"
+    ],
+    "u2-tutorial-a-heard": [
+      "af_heart",
+      "bm_lewis"
+    ],
+    "u2-tutorial-b-heard": [
+      "af_heart",
+      "bm_lewis"
+    ],
+    "u2-lecture-a-heard": [
+      "am_michael"
+    ],
+    "u2-lecture-b-heard": [
+      "am_michael"
     ]
   },
   "voices": {
@@ -97,7 +147,21 @@
     "u1-tutorial-b-context": "bf_emma",
     "u1-tutorial-b-go": "bf_emma",
     "u1-lecture-a-context": "bf_emma",
-    "u1-lecture-a-go": "bf_emma"
+    "u1-lecture-a-go": "bf_emma",
+    "u2-enquiry-a-context": "bf_emma",
+    "u2-enquiry-a-go": "bf_emma",
+    "u2-enquiry-b-context": "bf_emma",
+    "u2-enquiry-b-go": "bf_emma",
+    "u2-briefing-a-context": "bf_emma",
+    "u2-briefing-a-go": "bf_emma",
+    "u2-briefing-b-context": "bf_emma",
+    "u2-briefing-b-go": "bf_emma",
+    "u2-tutorial-a-context": "bf_emma",
+    "u2-tutorial-a-go": "bf_emma",
+    "u2-tutorial-b-context": "bf_emma",
+    "u2-tutorial-b-go": "bf_emma",
+    "u2-lecture-a-context": "bf_emma",
+    "u2-lecture-a-go": "bf_emma"
   },
   "turnRest": 0.3,
   "bitrates": {
@@ -108,7 +172,15 @@
     "u1-tutorial-a-heard": 40,
     "u1-tutorial-b-heard": 40,
     "u1-lecture-a-heard": 40,
-    "u1-lecture-b-heard": 40
+    "u1-lecture-b-heard": 40,
+    "u2-enquiry-a-heard": 40,
+    "u2-enquiry-b-heard": 40,
+    "u2-briefing-a-heard": 40,
+    "u2-briefing-b-heard": 40,
+    "u2-tutorial-a-heard": 40,
+    "u2-tutorial-b-heard": 40,
+    "u2-lecture-a-heard": 40,
+    "u2-lecture-b-heard": 40
   },
   "lines": {
     "again-1": "c95677daf243f0e5",
@@ -270,6 +342,28 @@
     "u1-tutorial-b-context": "d4a6e79ba24f5882",
     "u1-tutorial-b-go": "c8c45a2df951d367",
     "u1-tutorial-b-heard": "3bdb54d440b2223d",
+    "u2-briefing-a-context": "6356d15a26fe25f6",
+    "u2-briefing-a-go": "4e4a5409d6cc69d8",
+    "u2-briefing-a-heard": "b68de22cdb4d1dad",
+    "u2-briefing-b-context": "b9ba39ba0a930858",
+    "u2-briefing-b-go": "6d101107df939a06",
+    "u2-briefing-b-heard": "e129d549710cb5f3",
+    "u2-enquiry-a-context": "e328b3e23c0f75aa",
+    "u2-enquiry-a-go": "f0f06778628b48da",
+    "u2-enquiry-a-heard": "87971d4ff74e505d",
+    "u2-enquiry-b-context": "e7cc47351a066ecd",
+    "u2-enquiry-b-go": "d487008373687294",
+    "u2-enquiry-b-heard": "6fe9967e45246b3c",
+    "u2-lecture-a-context": "ac4eef3a7dcb76c1",
+    "u2-lecture-a-go": "4281161b98695297",
+    "u2-lecture-a-heard": "2e983d7765b4d35e",
+    "u2-lecture-b-heard": "9db1807a107a5460",
+    "u2-tutorial-a-context": "7aad9866b55378e8",
+    "u2-tutorial-a-go": "5dcdeda104ec42cc",
+    "u2-tutorial-a-heard": "6137eadb375b260b",
+    "u2-tutorial-b-context": "63330bd45595df63",
+    "u2-tutorial-b-go": "c8c45a2df951d367",
+    "u2-tutorial-b-heard": "d7a94a87e53b11f8",
     "wider-business-1-ask": "1788f31bcdd27b73",
     "wider-business-1-follow-1": "472d764b90894b26",
     "wider-business-1-follow-2": "c9a2991a12f25ada",
