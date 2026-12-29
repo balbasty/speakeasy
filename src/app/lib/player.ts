@@ -1,3 +1,5 @@
+import { EVERY, look, verdict, watch } from './still.ts';
+
 /** `blocked`: the browser wants a tap first. `missing`: there is no sound, so the words are shown instead. */
 export type Sound = 'idle' | 'loading' | 'playing' | 'blocked' | 'missing';
 /** Whose sounds: a folder with a file for each line. `without`: the lines that are not in it. */
@@ -21,12 +23,26 @@ export class Player {
   private played = false; // whether any sound has begun yet
   private begun = 0; // the turn whose sound has begun and has not ended
   private place = 0; // where it stood when it was stopped from outside, or held
-  /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds.
+  private stuck = 0; // how often the sound of this turn has stood still
+  /** `onCut`: something outside the page has stopped the sound, such as a phone call. A file may take ten seconds. With `patience` it may take longer, as long as it goes on arriving: this is how long nothing may come, in milliseconds. `guarded`: a sound that stands still by itself is cut too.
    * With several voices, the first is the one to hear. A sound that it does not have, or that does not come, is heard in the next one. */
-  constructor(voices: string | readonly Voice[], private readonly onChange: (s: Sound, at: number) => void, onCut?: () => void, private readonly patience?: number) {
+  constructor(voices: string | readonly Voice[], private readonly onChange: (s: Sound, at: number) => void, private readonly onCut?: () => void, private readonly patience?: number, private readonly guarded = false) {
     this.voices = typeof voices === 'string' ? [{ folder: voices }] : voices;
     this.audio.addEventListener('ended', () => this.ended?.());
     this.audio.addEventListener('pause', () => { if (this.sounding && this.audio.paused && !this.audio.ended) { this.sounding = false; this.place = this.audio.currentTime; onCut?.(); } });
+  }
+  /** Looks at the sound of this turn until it is over. One that never began is stopped, and begins later. */
+  private guard(mine: number): () => void {
+    if (!this.guarded) return () => {};
+    let w = watch(performance.now());
+    const { audio } = this, timer = setInterval(() => {
+      if (mine !== this.turn) return clearInterval(timer);
+      const fresh = this.begun !== mine, seen = { at: audio.currentTime, length: audio.duration, meant: !document.hidden && (this.sounding || fresh) }; w = look(w, performance.now(), seen); const is = verdict(w, seen); if (!is) return;
+      w = watch(performance.now()); this.sounding = false; this.place = audio.currentTime;
+      if (is === 'over') return this.ended?.();
+      this.stuck++; this.onCut?.(); if (fresh) this.stop(); else audio.pause();
+    }, EVERY);
+    return () => clearInterval(timer);
   }
   private async get(id: string): Promise<string | null> {
     const from = this.voices.filter(v => !v.without?.has(id)), whose = this.voices;
@@ -91,9 +107,9 @@ export class Player {
       if (mine !== this.turn) return done();
       if (!url) return say('missing');
       const over = new Promise<void>(r => { this.ended = r; });
-      this.audio.src = url;
-      try { await this.audio.play(); this.played = true; this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
-      await over;
+      this.audio.src = url; this.stuck = 0; const enough = this.guard(mine);
+      try { await this.audio.play(); this.played = true; this.sounding = mine === this.turn; this.begun = mine; say('playing'); } catch (e) { enough(); say((e as Error).name === 'NotAllowedError' ? 'blocked' : 'missing'); return done(); }
+      await over; enough();
       if (mine === this.turn) { this.sounding = false; this.begun = 0; }
       done();
       if (mine !== this.turn) return;
@@ -107,6 +123,7 @@ export class Player {
     const mine = this.turn, { audio } = this;
     if (this.sounding) return true;
     if (!mine || this.begun !== mine || audio.ended || audio.error || audio.currentTime < this.place - 1) return false; // some phones go back to the start of a sound that they have dropped
+    if (this.stuck > 1) { audio.load(); audio.currentTime = this.place; } // going on was not enough the last time
     try { await audio.play(); if (mine !== this.turn) return false; this.sounding = true; return true; } catch { return false; }
   }
   stop(): void { this.turn++; this.sounding = false; this.audio.pause(); this.ended?.(); this.onChange('idle', 0); }

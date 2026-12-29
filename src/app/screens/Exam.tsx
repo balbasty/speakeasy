@@ -1,7 +1,7 @@
 import { Fragment } from 'preact';
 import { levelOf, offered } from '../lib/exams.ts';
 import { hereOf, inLetters as count, inList, lengthOf, nameAnd, nameOf, skillOf, timeOf, writes } from '../lib/phases.ts';
-import { bySkill, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
+import { bySkill, isOnce, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
 import { Out, Title, upper } from '../ui/bits.tsx';
 import { ABOUT } from './abouts.tsx';
 import { BRIEF, Settlement } from './brief.tsx';
@@ -22,11 +22,11 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
       <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
-      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} The ${hereOf(exam)} has ${count(parts.length)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
+      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} ${exam.heard && isOnce(exam.heard) ? `The ${hereOf(exam)} has ${inList([`${count(parts.length)} parts`, `the listening ${count(exam.heard.parts.length)}`, ...(writes(exam) ? ['the writing two'] : [])])}.` : `The ${hereOf(exam)} has ${count(parts.length)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}`}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
         {exam.paper && !apart && <h3>Speaking and listening</h3>}{apart && <h3>Speaking</h3>}
         <Lengths exam={exam} parts={parts} />
         {parts.map((p, i) => <Part key={p.phase} number={numberOf(exam, i)} phase={p.phase} />)}
-        {exam.heard && <><h3>Listening</h3><p>30 questions, and you hear everything twice.</p><Lengths exam={exam} parts={exam.heard.parts} />{exam.heard.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</>}
+        {exam.heard && <><h3>Listening</h3><p>{isOnce(exam.heard) ? '40 questions, and you hear everything once.' : '30 questions, and you hear everything twice.'}</p><Lengths exam={exam} parts={exam.heard.parts} />{exam.heard.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</>}
         {sittingsOf(exam).map(x => <Fragment key={x.skill}><h3>{upper(skillOf(x))}</h3>{x.skill === 'reading' && <p>30 questions in {x.minutes} minutes. There is one clock for all of it. The minutes for each part are our advice.</p>}{x.skill === 'writing' && <p>Two texts in {x.minutes} minutes. There is one clock for both. The minutes for each part are {about.pen?.advice ?? 'our advice'}.</p>}<Lengths exam={exam} parts={x.parts} />{x.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</Fragment>)}</section>
       {areas.length > 0 && <section class="card"><h2>The {count(areas.length)} subject areas</h2><List of={areas.map(a => a.title)} /></section>}
       <section class="card"><h2>What to show</h2>

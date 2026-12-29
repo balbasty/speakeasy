@@ -47,7 +47,7 @@ export const CREDITS: readonly Credit[] = [
   {
     id: 'kokoro', name: 'Kokoro', licence: 'Apache 2.0', home: 'https://huggingface.co/hexgrad/Kokoro-82M', where: 'everywhere',
     what: 'A model that turns text into speech, made by hexgrad. A small part of what it learned from was recordings from Koniwa (CC BY 3.0) and SIWIS (CC BY 4.0).',
-    use: 'It made the voices of the examiner and of the examples, before we published the app. They are called bf_emma, bf_isabella, bf_alice, bf_lily, bm_george, bm_lewis, bm_fable and bm_daniel. The app holds only the finished sounds, not the model.',
+    use: 'It made the voices of the examiner and of the examples, before we published the app. They are called bf_emma, bf_isabella, bf_alice, bf_lily, af_heart, bm_george, bm_lewis, bm_fable and bm_daniel. The app holds only the finished sounds, not the model.',
     texts: [APACHE],
   },
   {

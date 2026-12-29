@@ -7,7 +7,7 @@ import { offered } from './lib/exams.ts';
 import { MIX, mockName, mockOf, nameOf } from './lib/phases.ts';
 import { anyHas, has } from './lib/skills.ts';
 import { Part, usePart } from './lib/part.ts';
-import { PHASES, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
+import { isOnce, PHASES, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
@@ -54,6 +54,7 @@ const SCENE: Record<string, () => ComponentChildren> = { 'my-topic': () => <Corn
 const PRACTICE: Record<Phase, (of: { exam: Exam }) => ComponentChildren> = { topic: TopicPractice, interactive: InteractivePractice, conversation: ConversationPractice,
   personal: of => <ScriptPractice {...of} phase="personal" />, roleplay: of => <ScriptPractice {...of} phase="roleplay" />, decide: of => <ScriptPractice {...of} phase="decide" />, listening: of => <ScriptPractice {...of} phase="listening" />, talk: of => <ScriptPractice {...of} phase="talk" />, report: of => <ScriptPractice {...of} phase="report" />, ask: of => <ScriptPractice {...of} phase="ask" />, recordings: of => <ScriptPractice {...of} phase="recordings" />, discuss: of => <ScriptPractice {...of} phase="discuss" />, aloud: of => <ScriptPractice {...of} phase="aloud" />,
   finish: of => <OnHeard {...of} phase="finish" />, dialogues: of => <OnHeard {...of} phase="dialogues" />, notes: of => <OnHeard {...of} phase="notes" />, debate: of => <OnHeard {...of} phase="debate" />,
+  enquiry: of => <OnHeard {...of} phase="enquiry" />, briefing: of => <OnHeard {...of} phase="briefing" />, tutorial: of => <OnHeard {...of} phase="tutorial" />, lecture: of => <OnHeard {...of} phase="lecture" />,
   words: of => <OnPaper {...of} of="words" />, missing: of => <OnPaper {...of} of="missing" />, reading: of => <OnPaper {...of} of="reading" />, texts: of => <OnPaper {...of} of="texts" />, sources: of => <OnPaper {...of} of="sources" />, writing: of => <OnPaper {...of} of="writing" /> };
 
 /** The mock exam, and the general practice, whose addresses are looked up in the lists of the content. */
@@ -64,7 +65,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'mock' && !b && exam) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
   const own = a === 'paper' && exam && sittingsOf(exam).find(x => mockOf(exam, x).path === [a, b].filter(Boolean).join('/')); if (own) return { title: mockOf(exam, own).name, view: () => <OnPaper exam={exam} of={own} /> };
   if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };
-  if (a === 'listen-mix' && !b && exam?.heard) return { title: MIX.name, view: () => <OnMix exam={exam} /> };
+  if (a === 'listen-mix' && !b && exam?.heard && !isOnce(exam.heard)) return { title: MIX.name, view: () => <OnMix exam={exam} /> };
   if (!isGeneral(a)) return null;
   if (!b) return { title: GENERAL[a].name, view: () => <GeneralPage kind={a} /> };
   const topic = topicOf(a, b);
