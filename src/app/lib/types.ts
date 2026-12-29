@@ -83,6 +83,11 @@ export interface Speaker { sex: 'f' | 'm'; as?: string }
 export interface Recording { id: string; speakers: Speaker[]; turns: Turn[] }
 /** Why an answer is right: a reason, and the sentence of the text that shows it. `from`: the letter of that text. */
 interface Because { why: string; proof: string; from?: string }
+/** A flat plan for a listening, 100 units wide and `h` high, with x to the right and y down. `ways` are drawn over `areas`, and `spots` are the letters to choose from. */
+export interface Plan { title: string; h: number; north?: true;
+  areas: { kind: 'building' | 'green' | 'water'; at: [x: number, y: number, w: number, h: number]; name?: string }[];
+  ways: { kind: 'road' | 'path'; points: [x: number, y: number][]; name?: string }[];
+  spots: { letter: string; x: number; y: number }[]; start?: { x: number; y: number; name: string } }
 /** The kinds of questions, each with only one right answer. `n` is the number on the paper. */
 /** The longest answer that a gap takes. A number in words is one number. */
 export interface Limit { words: 1 | 2 | 3; number?: boolean }
@@ -91,7 +96,7 @@ export type Questions =
   | { type: 'which'; items: ({ id: string; n: number; text: string; answer: string; not?: Not } & Because)[] } // which of the texts
   | { type: 'truths'; id: string; ask?: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order. `ask`: what they answer, where it is not simply which are true
   | { type: 'gaps'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given
-  | { type: 'match'; ask: string; options: { letter: string; text: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter
+  | { type: 'match'; ask: string; options: { letter: string; text: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true; plan?: Plan } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter. `plan`: the letters are places on a map, and the text of each option says in words where its letter is
   | { type: 'choose'; items: Choosing[] } // one of a few choices
   | { type: 'swap'; items: (Choosing & { ask: string; mark: string })[] } // which word can replace `mark`, which stands once in the sentence `ask`
   | { type: 'fill'; items: Choosing[] } // which word fits a gap of the text

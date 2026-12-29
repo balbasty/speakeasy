@@ -4,6 +4,7 @@ import { GAP_MAX, TEXT_MAX, around, cutAt, fits, gapsOf, inGaps, limitIn, marksO
 import { inLetters } from '../lib/phases.ts';
 import type { Block, Choosing, Not, Passage, Questions, ReadingPaper, WritingTask } from '../lib/types.ts';
 import { Dialog, Icon, plain, upper } from '../ui/bits.tsx';
+import { PlanMap } from '../ui/PlanMap.tsx';
 
 /** What lies on the desk in the reading and writing parts, and how it looks afterwards. All of it is shown as text, also what the learner typed. */
 
@@ -90,7 +91,8 @@ function Matching({ q, answers, onAnswer }: { q: Kind<'match'>; answers: Answers
   };
   /** The arrows only move. A letter is chosen with the space bar, so that none is taken from another question on the way. */
   const move = (e: KeyboardEvent) => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!by) return; e.preventDefault(); const all = [...(e.currentTarget as HTMLElement).querySelectorAll('input')]; all[(all.indexOf(e.target as HTMLInputElement) + by + all.length) % all.length]?.focus(); };
-  return <><ul class="letter-key">{q.options.map(o => { const at = where(o.letter); return <li key={o.letter} class={q.once && at.length ? 'taken' : undefined}><b>{o.letter}</b> <span>{o.text}</span>{at.length > 0 && <small><span class="sr">chosen for question </span>{at.map(i => i.n).join(', ')}</small>}</li>; })}</ul>
+  const key = <ul class="letter-key">{q.options.map(o => { const at = where(o.letter); return <li key={o.letter} class={q.once && at.length ? 'taken' : undefined}><b>{o.letter}</b> <span>{o.text}</span>{at.length > 0 && <small><span class="sr">chosen for question </span>{at.map(i => i.n).join(', ')}</small>}</li>; })}</ul>;
+  return <>{q.plan ? <><div class="map-key"><PlanMap of={q.plan} taken={q.options.filter(o => where(o.letter).length).map(o => o.letter)} /></div><details><summary>The map in words</summary>{key}</details></> : key}
     <div class={q.flow ? 'steps-down' : undefined}>{q.items.map(i => { const now = answers[i.id] ?? '', [a, b] = i.text.split('___'); return <fieldset key={i.id} class="pick-letter" onKeyDown={move}><legend>{i.n}. {b === undefined ? upper(i.text) : <>{a}<b class="slot"><span class="sr">gap </span>{now || ' '}</b>{b}</>}</legend>
       <div>{q.options.map(o => <label key={o.letter}><input type="radio" name={i.id} checked={now === o.letter} onClick={() => { if (now === o.letter) pick(i.id, ''); }} onChange={() => pick(i.id, o.letter)} /><span>{o.letter}<span class="sr">: {o.text}</span></span></label>)}</div></fieldset>; })}</div>
     <p class="soft" role="status">{said}</p></>;
@@ -142,7 +144,7 @@ const rightIn = (paper: ReadingPaper) => (n: number): string => { for (const q o
 function Marked({ q, paper, answers }: { q: Questions; paper?: ReadingPaper; answers: Answers }) {
   const text = paper?.texts[0]!.text ?? '', right = paper ? rightIn(paper) : () => '';
   if (q.type === 'titles' || q.type === 'insert') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return !o ? '' : q.type === 'titles' ? `${o.letter}, ${o.text}` : `${o.letter}, “${o.text.replace(/\.$/, '')}”`; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={'paragraph' in i ? `Paragraph ${i.paragraph}` : (([a, b]) => (a ? <>After “{a}”</> : <>Before “{b}”</>))(around(text, i.n, true))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={inGaps(i.proof, right)} more={'not' in i && against(i, answers[i.id] ?? '', 'sentence')} />)}</ol><p class="soft">{q.type === 'titles' ? 'Nobody needs title' : 'No gap needs sentence'} {name(q.unused.letter)}. {q.unused.why}</p></>; }
-  if (q.type === 'match') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return o ? `${l}, “${o.text}”` : ''; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={upper(i.text.replace(/___\.?/, '…'))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={i.proof} />)}</ol>
+  if (q.type === 'match') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return o ? `${l}, “${o.text}”` : ''; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={upper(i.text.replace(/___\.?/, '…'))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={i.proof} />)}</ol>{q.plan && <details><summary>The map</summary><PlanMap of={q.plan} /></details>}
     {q.unused?.length && <details><summary>The other letters</summary><ul class="bullets">{q.unused.map(u => <li key={u.letter}>{name(u.letter)}: {u.why}</li>)}</ul></details>}</>; }
   if (q.type === 'which') return <ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={i.text} mine={answers[i.id] ? `text ${answers[i.id]}` : ''} right={answers[i.id] === i.answer} answer={`text ${i.answer}`} why={i.why} proof={i.proof} from={i.answer} more={against(i, answers[i.id] ?? '', 'text')} />)}</ol>;
   if (q.type === 'truths') { const now = answers[q.id] ?? ''; return <ol class="results">{q.options.map(o => { const chosen = now.includes(o.letter); return <li key={o.letter} class={chosen === o.correct ? 'right' : 'wrong'}><p><b>{o.letter}</b> {o.text}</p>

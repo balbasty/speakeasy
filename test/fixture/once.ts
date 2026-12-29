@@ -1,4 +1,4 @@
-import type { Block, Exam, Line, OncePhase, OncePlan, Stretch, Turn } from '../../src/app/lib/types.ts';
+import type { Block, Exam, Line, OncePhase, OncePlan, Plan, Stretch, Turn } from '../../src/app/lib/types.ts';
 
 /** A made-up listening where everything is heard once: one set with every kind of question, in the amounts that scripts/check-once.ts asks for, and with the pauses of the official practice recording. */
 const line = (id: string, text: string): Line => ({ id, text });
@@ -29,6 +29,10 @@ function stretch(phase: OncePhase, half: 'a' | 'b', from: number, to: number, qu
   const led = phase !== 'lecture' || half === 'a', ask = `questions ${from} to ${look}`;
   return { id, title: `Fake ${phase} ${half}`, subject: `fake ${phase} matter`, ...(led && { context: line(`${id}-context`, `${half === 'a' ? `Part ${part}. You will hear fake people in part ${part}. ` : `More of part ${part} is coming. `}Please look at ${ask}.`), go: line(`${id}-go`, `Now listen, and answer ${ask}.`) }), recording: { id: `${id}-heard`, speakers, turns }, questions };
 }
+const MAP: Plan = {
+  title: 'Fake harbour', h: 60, north: true, areas: [{ kind: 'water', at: [0, 0, 100, 16], name: 'Fake lake' }, { kind: 'green', at: [6, 34, 30, 20], name: 'Park' }, { kind: 'building', at: [62, 32, 30, 14], name: 'Museum' }],
+  ways: [{ kind: 'road', points: [[0, 24], [100, 24]], name: 'Shore Road' }, { kind: 'path', points: [[50, 24], [50, 58]] }], spots: [{ letter: 'A', x: 12, y: 24 }, { letter: 'B', x: 44, y: 44 }, { letter: 'C', x: 84, y: 24 }, { letter: 'D', x: 88, y: 53 }], start: { x: 50, y: 56, name: 'You are here' },
+};
 const parts = (): Record<OncePhase, Stretch[]> => ({
   enquiry: [
     stretch('enquiry', 'a', 1, 6, [{ type: 'gaps', limit: { words: 1, number: true }, groups: [{ heading: 'Fake form', text: 'A fact that is given\nName: [1]\nPlace: by the [2]\nTool: [3]', items: [gap(1, 0, 'Name: '), gap(2, 1, 'Place: by the '), gap(3, 2, 'Tool: ')] }, { heading: 'Fake price', text: 'Price: £[4] a day\nBring: a [5]\nLight: [6]', items: [gap(4, 3, 'Price: £', ' a day'), gap(5, 4, 'Bring: a '), gap(6, 5, 'Light: ')] }] }]),
@@ -38,7 +42,7 @@ const parts = (): Record<OncePhase, Stretch[]> => ({
     stretch('briefing', 'b', 16, 20, [several('once-q16-17', 'Which two things are free?', [16, 17], 'ABCDE', 'BE'), { type: 'choose', items: [choice(18), choice(19), choice(20)] }])],
   tutorial: [
     stretch('tutorial', 'a', 21, 25, [matching(21, 'CEAFB', 'ABCDEF', i => `In week ${i + 1}, they will ___.`, { once: true, flow: true })]),
-    stretch('tutorial', 'b', 26, 30, [several('once-q26-28', 'Which three things did they change?', [26, 27, 28], 'ABCDEFG', 'ADF'), matching(29, 'CC', 'ABCD', i => ['the last page', 'the first page'][i]!, {})])],
+    stretch('tutorial', 'b', 26, 30, [several('once-q26-28', 'Which three things did they change?', [26, 27, 28], 'ABCDEFG', 'ADF'), { ...matching(29, 'CC', 'ABCD', i => ['the old pier', 'the tea hut'][i]!, {}), plan: MAP } as Block])],
   lecture: [
     stretch('lecture', 'a', 31, 34, [{ type: 'choose', items: [31, 32, 33, 34].map(choice) }], 40),
     stretch('lecture', 'b', 35, 40, [{ type: 'gaps', limit: { words: 1 }, groups: [['Fake stone', 35], ['Fake wood', 37], ['Fake cloth', 39]].map(([heading, n]) => ({ heading: String(heading), text: `Colour: [${n}]\nFound in: [${Number(n) + 1}]`, items: [gap(Number(n), Number(n) - 25, 'Colour: '), gap(Number(n) + 1, Number(n) - 24, 'Found in: ')] })) }])],

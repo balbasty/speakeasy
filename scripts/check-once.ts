@@ -1,3 +1,4 @@
+import { along } from '../src/app/lib/along.ts';
 import { cutAt, gapsOf, heardScore, limitIn, proofsOf, typedAs, wordCount } from '../src/app/lib/paper.ts';
 import { ONCE, blocksOf, isOnce, type Block, type Exam, type Limit, type OncePhase, type Speaker } from '../src/app/lib/types.ts';
 import { LETTERS, content, holds, numberInWords, saidIn, type Tools } from './check-heard.ts';
@@ -26,7 +27,7 @@ export function isOver(answer: string, { words, number }: Limit): boolean {
 
 /** Checks the form of a listening where everything is heard once: docs/CONTENT.md. `rule`: the minutes of the parts, and of all of it. */
 export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, exercise }: Tools, rule: { minutes: readonly number[]; whole: number }) {
-  const known = new Map<OncePhase, Map<string, { first: number; marks: number; led: boolean; who: string; subject: string }>>(), kinds = new Map<string, Set<string>>(), subjects = new Map<string, string>();
+  const known = new Map<OncePhase, Map<string, { first: number; marks: number; led: boolean; who: string; subject: string }>>(), kinds = new Map<string, Set<string>>(), subjects = new Map<string, string>(), mapped = new Set<string>();
   for (const phase of ONCE) {
     const { speakers } = PART[phase], own = new Map(); known.set(phase, own);
     list(obj(e[phase], phase, ['items']).items, `${phase}.items`, 1, MANY, (x, p) => {
@@ -49,7 +50,7 @@ export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, e
       });
       const first = Number(numbers[0]); if (numbers.join() !== row(first, numbers.length).join()) bad(`${p}.questions`, `must be numbered in one row, and they are ${numbers.join(', ')}`);
       places.forEach((x, i) => { if (i && x.at >= 0 && x.at <= places[i - 1]!.at) bad(x.q, 'comes before that of the question above it: the questions must be in the order of the recording'); });
-      own.set(String(k.id), { first, marks: numbers.length, led, who: JSON.stringify(people), subject }); kinds.set(String(k.id), new Set(mine));
+      own.set(String(k.id), { first, marks: numbers.length, led, who: JSON.stringify(people), subject }); kinds.set(String(k.id), new Set(mine)); if (Array.isArray(k.questions) && k.questions.some(y => has(y, 'plan'))) mapped.add(String(k.id));
 
       function gaps(y: unknown, q: string) {
         const o = obj(y, q, ['type', 'limit', 'groups']), l = obj(o.limit, `${q}.limit`, ['words', ...(has(o.limit, 'number') ? ['number'] : [])]), limit = l as unknown as Limit; if (![1, 2, 3].includes(Number(l.words))) bad(`${q}.limit.words`, 'must be 1, 2 or 3'); if (l.number !== undefined && typeof l.number !== 'boolean') bad(`${q}.limit.number`, 'must be true or false');
@@ -82,17 +83,35 @@ export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, e
         if (all.length && right.length !== wanted.length) bad(`${q}.options`, `has ${right.length} right, and ${wanted.length} numbers`); if (right.length) places.push({ q: `${q}.options`, at: Math.min(...right) });
       }
       function match(y: unknown, q: string) {
-        const o = obj(y, q, ['type', 'ask', 'options', 'items', ...['once', 'unused', 'flow'].filter(f => has(y, f))]); text(o.ask, `${q}.ask`); for (const f of ['once', 'flow']) if (o[f] !== undefined && o[f] !== true) bad(`${q}.${f}`, 'must be true, or not be there');
-        const all = lettered(o.options, `${q}.options`, 4, 8, [], (c, r) => { const t = String(c.text); if (t.length > WIDEST) bad(`${r}.text`, `has ${t.length} letters, and ${WIDEST} is the most`); if (typeof c.text === 'string' && holds(whole, t)) bad(`${r}.text`, `“${t}” is said word for word, so it can be picked without understanding`); }).map(c => String(c.letter));
+        const o = obj(y, q, ['type', 'ask', 'options', 'items', ...['once', 'unused', 'flow', 'plan'].filter(f => has(y, f))]), drawn = o.plan !== undefined, most = drawn ? LINE : WIDEST; text(o.ask, `${q}.ask`); for (const f of ['once', 'flow']) if (o[f] !== undefined && o[f] !== true) bad(`${q}.${f}`, 'must be true, or not be there');
+        const all = lettered(o.options, `${q}.options`, 4, 8, [], (c, r) => { const t = String(c.text); if (t.length > most) bad(`${r}.text`, `has ${t.length} letters, and ${most} is the most`); if (typeof c.text === 'string' && holds(whole, t)) bad(`${r}.text`, `“${t}” is said word for word, so it can be picked without understanding`); }).map(c => String(c.letter));
         const right = list(o.items, `${q}.items`, 2, TEN, (z, r) => {
           const c = start(z, r, ['text', 'answer']), t = text(c.text, `${r}.text`), gapsIn = t.split('___').length - 1; if (gapsIn !== (o.flow ? 1 : 0)) bad(`${r}.text`, o.flow ? 'must have one ___ for the letter' : 'must have no gap, because it is no step of a flow chart');
           if (t && !o.flow && !holds(whole, t.replace(article, ''))) bad(`${r}.text`, `“${t}” is not said in the recording`); if (!all.includes(String(c.answer))) bad(`${r}.answer`, 'is not one of the letters'); return String(c.answer);
         }), left = all.filter(l => !right.includes(l));
+        if (drawn) { if (o.flow) bad(`${q}.plan`, 'cannot be with “flow”'); plan(o.plan, `${q}.plan`, all, (o.items as Obj[] ?? []).map(i => String(i?.text))); }
         if (o.once === true) { if (new Set(right).size < right.length) bad(`${q}.items`, 'has a letter twice, although each is used once'); if (!left.length) bad(`${q}.options`, 'needs at least one letter that is left over'); }
         if (o.once === true || o.unused !== undefined) { const idle = list(o.unused, `${q}.unused`, 0, 8, (z, r) => { const c = obj(z, r, ['letter', 'why']); text(c.why, `${r}.why`); return String(c.letter); }); if (o.unused === undefined) bad(q, '“unused” is missing'); else if (idle.sort().join('') !== left.join('')) bad(`${q}.unused`, `must name ${left.join(', ') || 'no letter'}, and it names ${idle.join(', ') || 'none'}`); }
         if (right.length > 2 && right.join('') === [...right].sort().join('')) bad(`${q}.items`, `the answers are in the order of the letters: ${right.join('')}`);
       }
     });
+  }
+
+  /** A map: everything lies inside it, each letter has a place that a finger can tell from the next one, and it names no place that is asked for. */
+  function plan(y: unknown, q: string, letters: string[], asked: string[]) {
+    const o = obj(y, q, ['title', 'h', 'areas', 'ways', 'spots', ...['north', 'start'].filter(f => has(y, f))]), h = Number(o.h), names: { name: string; p: string; from: readonly [number, number]; to: readonly [number, number] }[] = []; text(o.title, `${q}.title`); if (!(typeof o.h === 'number' && h >= 40 && h <= 80)) bad(`${q}.h`, 'must be 40 to 80'); if (o.north !== undefined && o.north !== true) bad(`${q}.north`, 'must be true, or not be there');
+    const inside = (x: unknown, z: unknown, p: string, edge = 0) => { if (![x, z].every(n => typeof n === 'number' && Number.isFinite(n)) || Number(x) < edge || Number(x) > 100 - edge || Number(z) < edge || Number(z) > h - edge) bad(p, 'is not inside the map'); };
+    /** `room`: how wide the name may be. A letter is about 2.3 wide. `x`, `z`: its middle, and `turn`: how it is turned. */
+    const name = (said: unknown, p: string, room: number, x: number, z: number, turn = 0) => { if (said === undefined) return; const t = text(said, p), half = t.length * 1.15, a = turn * Math.PI / 180, dx = half * Math.cos(a), dz = half * Math.sin(a); names.push({ name: t, p, from: [x - dx, z - dz], to: [x + dx, z + dz] }); if (t.length * 2.3 > room) bad(p, `“${t}” is too long for its place`); };
+    list(o.areas, `${q}.areas`, 0, 20, (z, p) => { const a = obj(z, p, ['kind', 'at', ...(has(z, 'name') ? ['name'] : [])]), [x = NaN, t = NaN, w = NaN, d = NaN, ...more] = Array.isArray(a.at) ? a.at as number[] : []; if (!['building', 'green', 'water'].includes(String(a.kind))) bad(`${p}.kind`, 'must be “building”, “green” or “water”'); inside(x, t, `${p}.at`); inside(x + w, t + d, `${p}.at`); if (more.length || !(w > 0 && d > 0)) bad(`${p}.at`, 'must be x, y, width and height'); name(a.name, `${p}.name`, w, x + w / 2, t + d / 2); });
+    list(o.ways, `${q}.ways`, 1, 20, (z, p) => { const a = obj(z, p, ['kind', 'points', ...(has(z, 'name') ? ['name'] : [])]); if (!['road', 'path'].includes(String(a.kind))) bad(`${p}.kind`, 'must be “road” or “path”'); const at = list(a.points, `${p}.points`, 2, 12, (b, r) => { const [x, t] = Array.isArray(b) && b.length === 2 ? b as number[] : []; inside(x, t, r); return [Number(x), Number(t)] as [number, number]; }); name(a.name, `${p}.name`, Math.max(0, ...at.slice(1).map(([x, t], i) => Math.hypot(x - at[i]![0], t - at[i]![1]))), ...(m => [m.x, m.y, m.turn] as const)(along(at))); });
+    const spots = list(o.spots, `${q}.spots`, 1, 8, (z, p) => { const a = obj(z, p, ['letter', 'x', 'y']); inside(a.x, a.y, p, 4.5); return { letter: String(a.letter), x: Number(a.x), y: Number(a.y), p }; });
+    if (spots.map(s => s.letter).sort().join('') !== letters.join('')) bad(`${q}.spots`, `must have the letters ${letters.join(', ')}, each once`); spots.forEach((s, i) => { const near = spots.slice(0, i).find(b => Math.hypot(b.x - s.x, b.y - s.y) < 9); if (near) bad(s.p, `is too near ${near.letter}`); });
+    if (o.start !== undefined) { const a = obj(o.start, `${q}.start`, ['x', 'y', 'name']); inside(a.x, a.y, `${q}.start`, 2); name(a.name, `${q}.start.name`, Math.abs(Number(a.x) - (Number(a.x) > 60 ? 0 : 100)) - 3, Number(a.x) + (Number(a.x) > 60 ? -1 : 1) * (3 + String(a.name).length * 1.15), Number(a.y)); }
+    /** How far a letter is from the line that a name stands on. */
+    const away = (s: { x: number; y: number }, [ax, ay]: readonly [number, number], [bx, by]: readonly [number, number]) => { const k = Math.min(1, Math.max(0, ((s.x - ax) * (bx - ax) + (s.y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2 || 1))); return Math.hypot(s.x - ax - k * (bx - ax), s.y - ay - k * (by - ay)); };
+    for (const n of names) for (const s of spots) if (away(s, n.from, n.to) < 5.5) bad(n.p, `“${n.name}” is behind the letter ${s.letter}`);
+    for (const n of names) if (asked.some(a => holds(n.name, a.replace(article, '')))) bad(n.p, `“${n.name}” is a place that is asked for, so the map gives the answer away`);
   }
 
   const h = obj(e.heard, 'heard', ['plays', 'minutes', 'parts', 'sets', 'pauses', 'lines']); if (h.plays !== 1) bad('heard.plays', 'must be 1'); if (h.minutes !== rule.whole) bad('heard.minutes', `must be ${rule.whole}`);
@@ -111,6 +130,7 @@ export function onceFormat(e: Obj, { bad, obj, text, line, texts, list, sound, e
       own.forEach((y, i) => { if (phase === 'lecture' && y.led !== !i) bad(y.id, i ? 'must have no “context” and no “go”: it follows without the narrator' : 'must have a “context” and a “go”'); if (i && y.who !== own[0]!.who) bad(y.id, `must have the same speakers as ${own[0]!.id}`); if (i && y.subject !== own[0]!.subject) bad(y.id, `must have the subject of ${own[0]!.id}`); });
       const about = own[0]?.subject.toLowerCase(); if (about) { if (subjects.has(about)) bad(own[0]!.id, `is about “${about}”, like ${subjects.get(about)}`); subjects.set(about, own[0]!.id); }
     });
+    const maps = ONCE.flatMap(phase => (Array.isArray(o[phase]) ? o[phase] as unknown[] : []).filter(y => mapped.has(String(y)))); if (maps.length > 1) bad(p, `has ${maps.length} maps, and one is the most`);
     if (here.size < 3) bad(p, `has ${here.size} kinds of questions, but needs at least 3`); if (!here.has('match')) bad(p, 'has no “match”');
   });
   for (const [phase, all] of known) for (const y of all.keys()) if (!used.has(y)) bad(`${phase}.items`, `“${y}” is in no set`);

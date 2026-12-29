@@ -208,7 +208,20 @@ A part has one or two **stretches**. Each is one sound file with the questions t
 | `gaps` | `limit`, `groups: [{ heading?, text, items }]` | `limit` is `{ words: 1, 2 or 3, number? }`, and the app writes the instruction from it. `text` is what stands on the page, a line of at most 60 letters for each `\n`, with `[7]` for the gap of question 7. In a table, each row is a group. `sentence` is the same line with `___`. It may begin with more words, where the line alone does not say enough. The other fields are as in the listening above. No answer stands on the page of its part |
 | `choose` | `items` | three options, with the rules of the listening above for their length and their words |
 | `truths` | `id`, `ask`, `numbers`, `options: [{ letter, text, correct, why, proof }]` | 2 right of 5, or 3 right of 6 to 8. A mark for each |
-| `match` | `ask`, `options: [{ letter, text }]`, `items: [{ id, n, text, answer, why, proof }]`, `once?`, `unused?`, `flow?` | 4 to 8 options of at most 34 letters, which is one line of a phone. None is said word for word. `once`: no letter is right twice, and `unused` has a reason for each one that is left over, at least one. `flow`: each `text` is a step with `___`. Otherwise it is said in the recording |
+| `match` | `ask`, `options: [{ letter, text }]`, `items: [{ id, n, text, answer, why, proof }]`, `once?`, `unused?`, `flow?`, `plan?` | 4 to 8 options of at most 34 letters, which is one line of a phone. None is said word for word. `once`: no letter is right twice, and `unused` has a reason for each one that is left over, at least one. `flow`: each `text` is a step with `___`. Otherwise it is said in the recording |
+
+**A map** is a `match` with a `plan`, one in a set at most. The text of each option then says in words where its letter is (60 letters at most), and stands under “The map in words”, also for a screen reader.
+
+```
+"plan": { "title": "Harbour", "h": 60, "north": true,
+  "areas": [ { "kind": "building", "at": [62, 32, 30, 14], "name": "Museum" } ],
+  "ways": [ { "kind": "road", "points": [[0, 24], [100, 24]], "name": "Shore Road" } ],
+  "spots": [ { "letter": "A", "x": 12, "y": 24 } ], "start": { "x": 50, "y": 56, "name": "You are here" } }
+```
+
+- It is 100 wide and `h` (40 to 80) high, x to the right and y down. `at`: x, y, width, height. An area is a `building`, `green` or `water`, and a way is a `road` or a `path`. `north`, `start` and the names may be left out.
+- Checked: everything is inside, each letter has one spot, spots are 9 apart, no name is too long or behind a letter, and no name is a place that is asked for.
+- Not checked: that the talk, the map and the words agree. Look at a picture of the map, and let a second person answer from the map and the transcript alone.
 
 A set has at least three kinds of blocks, and one of them is `match`.
 
