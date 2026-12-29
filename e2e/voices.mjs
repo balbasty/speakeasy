@@ -1,17 +1,19 @@
 // Tries the voices of other people as the examiner: choosing one, somebody new each time, without a connection, and after an update. Usage: npm run test:voices [-- --shots <folder>] [--dist <build made with --mode fixture>] [--only <part of a name>]
 import assert from 'node:assert/strict';
-import { mkdirSync } from 'node:fs';
-import { launch, layoutFaults, option, prepare, serve, until } from './serve.mjs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { blank, launch, layoutFaults, option, prepare, root, serve, until } from './serve.mjs';
 
-const { server, site, asked, ukvi, base } = serve(), browser = await launch(), shots = option('--shots'), only = option('--only'), small = { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true };
-const VOICE = 'speakeasy:voice', EXAM = 'gese-5', OF = /\/audio\/people\/(\w+)\/gese-5\/([\w-]+)\.mp3/, USUAL = /\/audio\/gese-5\/([\w-]+)\.mp3/, SECOND = 'audio/people/callum/gese-5/';
+const { server, site, asked, out, ukvi, base } = serve(), browser = await launch(), shots = option('--shots'), only = option('--only'), small = { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true };
+const VOICE = 'speakeasy:voice', EXAM = 'gese-5', OF = /\/audio\/people\/(\w+)\/([\w-]+)\/([\w-]+)\.mp3/, USUAL = /\/audio\/(gese-5|ielts-ukvi)\/([\w-]+)\.mp3/, SECOND = 'audio/people/callum/gese-5/';
 const done = [], problems = [];
 async function open(exam = EXAM, quiet = /(?!)/) {
   const context = await browser.newContext(small); await prepare(context, exam);
   await context.addInitScript(() => { window.draw = 0; Math.random = () => Number(sessionStorage.getItem('draw') ?? 0); });
   const page = await context.newPage(), heard = [];
   page.on('pageerror', e => problems.push(String(e))); page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !quiet.test(`${m.text()} ${m.location().url}`)) problems.push(`${m.text()} ${m.location().url}`); });
-  page.on('request', r => { const p = OF.exec(r.url()), u = USUAL.exec(r.url()); if (p || u) heard.push(p ? { who: p[1], id: p[2] } : { who: 'emma', id: u[1] }); });
+  page.on('request', r => { const p = OF.exec(r.url()), u = USUAL.exec(r.url()); if (p || u) heard.push(p ? { who: p[1], id: p[3] } : { who: u[1] === 'ielts-ukvi' ? 'george' : 'emma', id: u[2] }); });
   const at = async route => { await page.goto(`${base}#/${route}`); await page.locator('h1').first().waitFor(); }, tap = name => page.getByRole('button', { name, exact: true }).click();
   const stored = () => page.evaluate(async () => (await (await caches.open('speakeasy:sounds')).keys()).map(r => new URL(r.url).pathname + new URL(r.url).search));
   const usual = async () => { await at('settings'); await page.getByText('Everything for the exam exercises is stored on this device').waitFor({ timeout: 30000 }); }, draw = x => page.evaluate(y => sessionStorage.setItem('draw', y), x);
@@ -20,12 +22,12 @@ async function open(exam = EXAM, quiet = /(?!)/) {
   const quit = async () => { await page.getByRole('button', { name: 'Leave' }).first().click(); const sure = page.getByRole('dialog').getByRole('button', { name: 'Leave' }); await page.waitForTimeout(150); if (await sure.count()) await sure.click(); await page.getByRole('heading', { name: 'Practise', level: 1 }).waitFor(); };
   return { context, page, heard, at, tap, stored, usual, draw, pick, drawn, start, quit };
 }
-const step = async (name, run) => { if (only && !name.includes(only)) return; const t = Date.now(); site.answer = site.edit = undefined; site.edition = 1; try { await run(); } catch (e) { console.error(`FAILED ${name}`, problems); throw e; } assert.deepEqual(problems, [], name); done.push(name); console.log(`ok ${name} (${Date.now() - t} ms)`); };
+const step = async (name, run) => { if (only && !name.includes(only)) return; const t = Date.now(); site.answer = site.edit = undefined; site.edition = 1; site.dir = out; try { await run(); } catch (e) { console.error(`FAILED ${name}`, problems); throw e; } assert.deepEqual(problems, [], name); done.push(name); console.log(`ok ${name} (${Date.now() - t} ms)`); };
 const whose = heard => [...new Set(heard.map(h => h.who))].sort(), people = () => asked.filter(a => a.startsWith('/audio/people/'));
 const shot = async (page, name) => { assert.deepEqual(await layoutFaults(page), [], name); if (!shots) return; mkdirSync(shots, { recursive: true }); await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${name}.png` }); };
 
-for (const exam of ['gese-7', ...(ukvi ? ['ielts-ukvi'] : [])]) await step(`an exam with one voice has no choice: ${exam}`, async () => {
-  const p = await open(exam); await p.at('settings'); await p.page.getByRole('heading', { name: 'The examiner', exact: true }).waitFor(); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0);
+await step('an exam with one voice has no choice', async () => {
+  const p = await open('gese-7'); await p.at('settings'); await p.page.getByRole('heading', { name: 'The examiner', exact: true }).waitFor(); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0);
   await p.page.evaluate(k => localStorage.setItem(k, 'callum'), VOICE); await p.page.reload(); await p.at('practise/conversation'); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0); await p.page.waitForTimeout(300); assert.deepEqual(people(), []); await p.context.close();
 });
 await step('nobody who has chosen nothing downloads more', async () => {
@@ -65,6 +67,30 @@ await step('an update keeps the voices, and brings what has changed', async () =
   const other = '00000000'; site.edition = 2; site.edit = (file, body) => (file === '/sw.js' ? String(body).replace(/("gese-5\/callum":\{"size":\d+,"prints":")\w{8}/, `$1${other}`) : body);
   await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update())); await until(page, async () => (await caches.keys()).some(k => k.endsWith('e2'))); await page.waitForTimeout(500); await page.reload(); await p.at('settings');
   await page.getByText('Callum’s voice is not all on this device yet').waitFor({ timeout: 30000 }); const again = people().slice(mark); assert.equal(new Set(again).size, 1, 'only the sound that has changed'); await until(page, async n => (await (await caches.open('speakeasy:sounds')).keys()).filter(r => r.url.includes('/people/callum/')).length >= n, before - 1); await p.context.close();
+});
+if (ukvi) await step('IELTS for UKVI has George as its usual voice, and Emma as another', async () => {
+  const p = await open('ielts-ukvi'), { page } = p, key = () => page.evaluate(k => localStorage.getItem(k), VOICE); await p.usual(); await page.locator('.voices label').filter({ hasText: 'George' }).getByText('The usual voice').waitFor(); assert.ok(await page.getByRole('radio', { name: /^George/ }).isChecked()); assert.equal(await page.locator('.voices label').filter({ hasText: 'The usual voice' }).count(), 1); assert.deepEqual(people(), people().filter(a => !a.includes('/ielts-ukvi/')));
+  await p.start(); assert.deepEqual(whose(p.heard), ['george']); await p.quit(); await p.at('settings'); p.heard.length = 0; await p.tap('Listen to Emma'); await page.waitForTimeout(600); assert.deepEqual(whose(p.heard), ['emma']); assert.ok(people().some(a => a.startsWith('/audio/people/emma/ielts-ukvi/')));
+  await p.pick('Emma'); await page.getByText('Emma’s voice is on this device').waitFor({ timeout: 30000 }); assert.equal(await key(), 'emma'); await shot(page, 'voices-ukvi'); p.heard.length = 0; await p.start(); assert.deepEqual(whose(p.heard), ['emma']); await p.quit();
+  // The same choice in another exam, where Emma is the usual one, and back.
+  const change = async exam => { await page.evaluate(s => localStorage.setItem('speakeasy:state', JSON.stringify(s)), blank(exam)); await page.reload(); await p.at('settings'); }, checked = name => page.getByRole('radio', { name: new RegExp(`^${name}`) }).isChecked();
+  await change(EXAM); await page.locator('.voices').waitFor(); assert.ok(await checked('Emma')); await change('ielts-ukvi'); await page.locator('.voices').waitFor(); assert.ok(await checked('Emma')); await p.pick('George'); assert.equal(await key(), null); assert.ok(await checked('George')); await change(EXAM); await page.locator('.voices').waitFor(); assert.ok(await checked('Emma'));
+  await p.pick('Callum'); await change('ielts-ukvi'); await page.locator('.voices').waitFor(); assert.ok(await checked('Callum')); await p.context.close();
+});
+await step('a version without somebody’s sounds loses neither what is stored nor the choice', async () => {
+  const without = join(root, `dist-e2e/${process.pid}-away`); execFileSync(process.execPath, [join(root, 'node_modules/vite/bin/vite.js'), 'build', '--mode', 'fixture', '--outDir', without, '--emptyOutDir'], { cwd: root, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, NODE_ENV: 'production', PACKS_AWAY: 'gese-5/callum' } });
+  try {
+    const p = await open(), { page } = p, mine = async () => (await p.stored()).filter(s => s.includes(SECOND)).length, turn = async dir => { // until the worker of this build is the one in charge: the files of the other one can still be there
+      const version = readFileSync(join(dir, 'index.html'), 'utf8').match(/<meta name="version" content="(\w+)"/)[1]; site.dir = dir; await page.evaluate(() => navigator.serviceWorker.getRegistration().then(r => r.update()));
+      await until(page, version => new Promise(done => { const hear = e => { if (!e.data?.app) return; navigator.serviceWorker.removeEventListener('message', hear); done(e.data.app.version === version); }; navigator.serviceWorker.addEventListener('message', hear); navigator.serviceWorker.controller.postMessage({ app: 'which' }); setTimeout(done, 1000, false); }), version);
+    };
+    await p.usual(); await p.pick('Callum'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); const all = await mine(); assert.ok(all > 5);
+    // The page of before goes on with what is stored. The next one does not offer him, so the usual voice speaks, and nothing is fetched or deleted.
+    const mark = people().length; await turn(without); await page.waitForTimeout(3000); assert.equal(await mine(), all); await page.reload(); await p.at('settings'); await page.locator('.voices').waitFor(); assert.equal(await page.getByRole('radio', { name: /^Callum/ }).count(), 0); assert.ok(await page.getByRole('radio', { name: /^Emma/ }).isChecked()); p.heard.length = 0; await p.start(); assert.deepEqual(whose(p.heard), ['emma']); await p.quit();
+    await page.reload(); await p.at('home'); await page.waitForTimeout(3000); assert.equal(await mine(), all, 'also after the tidying up'); assert.equal(await page.evaluate(k => localStorage.getItem(k), VOICE), 'callum'); assert.equal(people().length, mark);
+    // And with his sounds again he is the examiner as before, without a download.
+    await turn(out); await page.reload(); await p.at('settings'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); assert.ok(await page.getByRole('radio', { name: /^Callum/ }).isChecked()); assert.equal(people().length, mark); p.heard.length = 0; await p.start(); assert.deepEqual(whose(p.heard), ['callum']); await p.context.close();
+  } finally { rmSync(without, { recursive: true, force: true }); }
 });
 await step('letting the voices go again', async () => {
   const p = await open(), { page } = p; await p.usual(); await p.pick('Callum'); await page.getByText('Callum’s voice is on this device').waitFor({ timeout: 30000 }); await page.getByRole('button', { name: /^Remove the extra voice / }).click(); await page.getByText('Remove Callum from this device? Then Emma is the examiner again.').waitFor(); await p.tap('Remove');

@@ -1,0 +1,126 @@
+# Makes the sounds of other people as the examiner, listens to them, and puts them in a new release of this repository. No sound is ever in Git.
+# Runs only by hand, when lines have changed or somebody new can be chosen. It makes only what is not in a release yet, and fails if the release already exists.
+# Afterwards, `node scripts/voice-files.mjs pin --release <name>` writes what the site needs to know into scripts/people/: see docs/CONTENT.md.
+name: Make voice files
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: The name of the new release, such as voices-1
+        required: true
+        type: string
+      only:
+        description: Only these, for a try, such as gese-5/callum,gese-7/alba. Empty means everything that is missing
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: make-voice-files
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      names: ${{ steps.jobs.outputs.names }}
+      matrix: ${{ steps.jobs.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - id: jobs # it also refuses a name that is not that of a release, or of a person and an exam
+        run: node scripts/voice-files.mjs jobs --release="$RELEASE" --only="$ONLY"
+        env:
+          RELEASE: ${{ inputs.release }}
+          ONLY: ${{ inputs.only }}
+      - run: if gh release view "$RELEASE"; then echo "$RELEASE exists already"; exit 1; fi
+        env:
+          RELEASE: ${{ inputs.release }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - run: node scripts/voice-models.mjs models # once for all, so that Hugging Face is not asked by every job
+      - uses: actions/upload-artifact@v7
+        with:
+          name: models
+          path: models
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+  make:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300 # the longest, ISE II, should need about 90
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false # if one fails, “Re-run failed jobs” makes only that one again
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      RELEASE: ${{ inputs.release }}
+      EXAM: ${{ matrix.exam }}
+      PERSON: ${{ matrix.person }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            scripts/voices/package-lock.json
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: npm ci --ignore-scripts
+      - run: npm ci --ignore-scripts --prefix scripts/voices
+      - run: pip install --require-hashes --only-binary=":all:" -r scripts/voices/requirements.txt
+      - run: sudo apt-get update && sudo apt-get install --yes --no-install-recommends ffmpeg
+      - uses: actions/download-artifact@v8
+        with:
+          name: models
+          path: models
+      - run: node scripts/voice-files.mjs get --only="$EXAM/$PERSON" # what an earlier release has of this person, so that only new lines are made
+      - run: mkdir packs && node scripts/make-voice.mjs --exam="$EXAM" --person="$PERSON" --models=models --tts=scripts/voices --piper=python --report="packs/$EXAM-$PERSON.heard.json"
+      - run: node scripts/voice-files.mjs pack --release="$RELEASE" --only="$EXAM/$PERSON" --out=packs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: voice-${{ matrix.exam }}-${{ matrix.person }}
+          path: packs
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+          overwrite: true # by a job that runs again
+  store:
+    needs: [plan, make]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # to create the release
+    env:
+      RELEASE: ${{ inputs.release }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: voice-*
+          path: packs
+          merge-multiple: true
+      - run: node scripts/voice-files.mjs check --release="$RELEASE" --only="$NAMES" --out=packs
+        env:
+          NAMES: ${{ needs.plan.outputs.names }}
+      - run: gh release create "$RELEASE" packs/*.bin packs/pins.json packs/heard.md --title "Voice files ${RELEASE#voices-}" --notes-file docs/voice-files.md --latest=false --target "$GITHUB_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

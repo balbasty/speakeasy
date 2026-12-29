@@ -1,0 +1,5 @@
+# What speaks with the voices of Piper, for scripts/piper-say.py. requirements.txt has every package that this needs, with its hashes:
+#   uv pip compile scripts/voices/requirements.in --generate-hashes --python-version 3.11 --python-platform x86_64-unknown-linux-gnu -o scripts/voices/requirements.txt
+piper-tts==1.9.2
+onnxruntime==1.32.0
+numpy==2.4.6

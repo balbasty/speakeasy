@@ -7,7 +7,7 @@
   "imports": { "#content/*": "./content/*.json" },
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && npm run models && vite build",
+    "build": "npm run validate && npm run models && npm run people && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -24,6 +24,7 @@
     "test:sounds": "node e2e/sounds.mjs",
     "test:webkit": "node e2e/webkit.mjs",
     "models": "node scripts/model-files.mjs",
+    "people": "node scripts/voice-files.mjs get",
     "validate": "node scripts/validate.ts"
   },
   "engines": {

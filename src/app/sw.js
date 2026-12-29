@@ -8,12 +8,14 @@ const PRINTS = __PRINTS__; // the fingerprint of each, but of the page itself, w
 // changes the exam loses the other one.
 const SETS = __SETS__;
 // Other people who can be the examiner of an exam: a set for each, such as `gese-5/callum`. Nobody has one who has not asked for it. The list holds only
-// the fingerprints, in the order of the exam's own sounds, with spaces where the person has none: see packOf in scripts/worker.ts.
+// the fingerprints, in the order of the exam's own sounds, with spaces where the person has none: see packOf in scripts/worker.ts. With `away`, the build could
+// not get these sounds, so the site does not have them and the app does not offer them. What is stored of them stays, for when they are back.
 const PACKS = __PACKS__, PRINT = 8;
 for (const [name, { size, prints }] of Object.entries(PACKS)) {
   const [exam, person] = name.split('/');
   SETS[name] = { size, of: Object.fromEntries(Object.keys(SETS[exam].of).map((path, n) => [path.replace('audio/', `audio/people/${person}/`), prints.slice(n * PRINT, (n + 1) * PRINT).trim()]).filter(([, p]) => p)) };
 }
+const AWAY = new Set(Object.keys(PACKS).filter(name => PACKS[name].away));
 const EXTRA = ['more', ...Object.keys(PACKS)]; // what somebody has to ask for, and can let go again
 const SOUNDS = Object.assign({}, ...Object.values(SETS).map(s => s.of));
 const ALIAS = { 'gese-7': 'sounds' }; // what the set was called when there was one exam. For pages of that version that are still open: to be removed after one release
@@ -172,10 +174,10 @@ self.addEventListener('message', e => {
   for (const set of Object.keys(SETS)) {
     const ask = e.data?.[set] ?? e.data?.[ALIAS[set]];
     if (ask === 'drop' && EXTRA.includes(set)) e.waitUntil(dropping[set] ??= drop(set));
-    if (ask === 'fill') e.waitUntil(filling[set] ??= fillOnce(set));
-    if (ask === 'look') e.waitUntil((async () => {
+    if (ask === 'fill' && !AWAY.has(set)) e.waitUntil(filling[set] ??= fillOnce(set));
+    if (ask === 'look' || (ask === 'fill' && AWAY.has(set))) e.waitUntil((async () => { // a page of an earlier version may still ask for what is away: it hears that the app has changed
       const left = progress[set] ? null : (await missing(set).catch(() => Object.keys(SETS[set].of))).length;
-      e.source?.postMessage(progress[set] ?? await report(set, totalOf(set) - left, left ? 'part' : 'done'));
+      e.source?.postMessage(progress[set] ?? await report(set, totalOf(set) - left, left ? 'part' : 'done', left && AWAY.has(set) ? 'stale' : undefined));
     })());
   }
 });
