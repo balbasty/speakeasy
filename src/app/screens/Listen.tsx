@@ -10,7 +10,7 @@ import { Player, type Sound } from '../lib/player.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, type Practice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { blocksOf, hereFor, type Block, type Exam, type HeardPhase, type Recording, type Speaker, type ToHear } from '../lib/types.ts';
+import { blocksOf, hereFor, isOnce, type Block, type Exam, type HeardPhase, type Recording, type Speaker, type ToHear } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -36,6 +36,9 @@ const FEW = 'One to three words.', NEXT = 'What comes next?';
 /** What one recording is called on the page. */
 export const THING: Record<HeardPhase, string> = { finish: 'Conversation', dialogues: 'Conversation', notes: 'Talk', debate: 'Discussion', enquiry: 'Recording', briefing: 'Recording', tutorial: 'Recording', lecture: 'Recording' };
 export const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that comes next.', dialogues: 'Choose the best answer for each question.', notes: `Write what you hear. ${FEW}`, debate: 'Choose the best answer for each question.', enquiry: '', briefing: '', tutorial: '', lecture: '' };
+
+/** What the narrator says about a recording, without the number of the part and those of the questions: they stand on the page. */
+export const aboutIt = (x: ToHear): string => (x.context?.text ?? '').split(/(?<=[.!?]) /).filter(s => !/^Part \d|\bquestions? \d/i.test(s)).join(' ');
 
 /* ---------- The questions ---------- */
 /** A notepad with gaps. Enter goes to the next one. */
@@ -66,7 +69,7 @@ export function Marked({ of: x, answers, replay, onReplay }: { of: ToHear; answe
     <section class="card"><h2>Listen again</h2><p>Listen again and read along. You can do this as often as you like.</p><p class="row"><button type="button" class="btn" onClick={onReplay}><Icon name={playing ? 'close' : 'play'} size={20} /> {playing ? 'Stop' : 'Listen again'}</button></p>{replay === 'missing' && <p role="alert">This sound is not here. Check your connection, and try again.</p>}
       <details><summary>Read what was said</summary><Transcript of={recording} proofs={proofsOf(x)} /></details></section></>;
 }
-export const Honest = ({ exam }: { exam: Exam }) => <><p>{offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer; in the real test you hear people.</p></>;
+export const Honest = ({ exam }: { exam: Exam }) => (isOnce(exam.heard!) ? <><p>This is not a score. The app cannot tell you your result in the real test.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer, and they are only British and American. In the real test you hear people, also from Australia and New Zealand.</p></> : <><p>{offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer; in the real test you hear people.</p></>);
 /** Has any of its questions an answer? */
 export const isTried = (x: ToHear, answers: Answers) => blocksOf(x).some(q => isBegun(q, answers));
 export const inWordsOf = ([right, of]: readonly [number, number], tried: boolean) => (of > 1 ? `${right} of ${of} right` : right ? 'Right' : tried ? 'Not right' : 'No answer');
@@ -77,9 +80,9 @@ const uncounted = (m: Hearing, x: ToHear, answers: Answers): string | null => (m
 function nowOf(m: Hearing): [IconName, string] {
   const c = cueOf(m), place = placeOf(m);
   if (m.held) return ['pause', m.held === 'cut' ? 'Interrupted' : 'Paused'];
-  if (c?.is === 'answer') return m.silent.length && m.silent.includes(thingOf(m)!.item.id) ? ['info', 'No sound'] : ['tick', 'Both times are over'];
+  if (c?.is === 'answer') return m.silent.length && m.silent.includes(thingOf(m)!.item.id) ? ['info', 'No sound'] : ['tick', m.course.plays > 1 ? 'Both times are over' : 'The recording is over'];
   if (c?.is === 'wait') return ['clock', c.why === 'read' ? 'Time to read' : c.why === 'between' ? 'Second time in' : 'Next'];
-  return c?.is === 'hear' ? ['play', c.time === 1 ? 'First time' : 'Second time'] : ['play', place?.time ? 'Second time' : 'Listen'];
+  return c?.is === 'hear' ? ['play', m.course.plays < 2 ? 'You hear this once' : c.time === 1 ? 'First time' : 'Second time'] : ['play', place?.time ? 'Second time' : 'Listen'];
 }
 /** What a screen reader says. It changes only while nothing is to be heard, so that two voices never speak at once. */
 function saysOf(m: Hearing, was: string): string {
@@ -154,11 +157,11 @@ function Exercise({ exam, title, course, player, on, replay, way, onSave, onRisk
           {!!m.plays[item.recording.id] && !between && <button type="button" class="btn quiet" onClick={() => then(startAgain)}>Start this one again</button>}</>}>
       <div class="soundbar"><Icon name={icon} size={22} /><p><b>{m.free ? 'Time to read' : what}</b>{time !== null && !m.held && c.is === 'wait' && c.why !== 'pause' && <span class="count"> {minutes(time)}</span>}</p>
         <button ref={bar} type="button" class="iconbtn" aria-label={m.held ? 'Go on' : 'Pause'} aria-disabled={!m.held && !isRunning(m)} onClick={() => { if (m.held) void on_(); else pause(); }}><Icon name={m.held ? 'play' : 'pause'} /></button></div>
-      <Title key={`ask ${at}`} sub={<>{item.context && `${item.context.text} `}{TASK[phase]}</>}>{name}</Title>
+      <Title key={`ask ${at}`} sub={[aboutIt(item), TASK[phase], course.plays < 2 && !final && !course.things[at + 1]!.item.context && 'The narrator names all ten questions. The last ones come with the second recording.'].filter(Boolean).join(' ')}>{name}</Title>
       {silent && c.is === 'answer' && <section class="card" role="alert"><p>This recording is not here. Check your connection and try again, or go on without it. It is then not counted.</p></section>}
       {m.held === 'cut' && <p class="msg"><Icon name="info" size={20} /> <span>The sound was interrupted. It goes on from where it stopped.</span></p>}
       <Questions of={item} answers={answers} onAnswer={(id, v) => setAnswers(a => ({ ...a, [id]: v }))} />
-      <p class="soft">{m.again.includes(item.id) ? 'You started this one again. You hear it more than twice, so it is not counted.' : 'You can change your answers until you check them. If you start one again, it is not counted.'}</p>
+      <p class="soft">{m.again.includes(item.id) ? `You started this one again. You hear it more than ${course.plays > 1 ? 'twice' : 'once'}, so it is not counted.` : 'You can change your answers until you check them. If you start one again, it is not counted.'}</p>
       <p class="sr" role="status">{says.current}</p>
       {asks && <Dialog title="Leave this practice?" onClose={stay}><p>{Object.keys(saved.current).length ? 'What you have checked is counted. The recording that you are in is not.' : 'This practice is not counted, and your answers are gone.'}</p>
         <p class="row"><button type="button" class="btn main" onClick={stay}>Stay</button><button type="button" class="btn" onClick={way.leave}>Leave</button></p></Dialog>}
@@ -166,12 +169,13 @@ function Exercise({ exam, title, course, player, on, replay, way, onSave, onRisk
   );
 }
 
+const ONE = ['You get time to read the questions.', 'You hear a recording once. Answer while it plays.', 'After each of the two recordings, the app shows what is right, and why.'];
 const STEPS: Record<HeardPhase, string[]> = {
   finish: ['You see three lines. Read them first.', 'You hear a short conversation without its end, two times. Choose the line that comes next.', 'After each conversation, the app shows what is right, and why.'],
   dialogues: ['You read what the conversation is about, and two questions.', 'You hear the conversation two times. Choose the best answers.', 'After each conversation, the app shows what is right, and why.'],
   notes: ['You have half a minute to read the notes. They are in the order of the talk.', 'You hear one person talking, two times. Write one to three words in each gap, or a number.', 'Then the app shows what is right, and why. A wrong letter makes an answer wrong.'],
   debate: ['You have one minute to read six questions.', 'You hear a woman and a man who do not fully agree, two times. Choose the best answers.', 'Then the app shows what is right, and why.'],
-  enquiry: [], briefing: [], tutorial: [], lecture: [],
+  enquiry: ONE, briefing: ONE, tutorial: ONE, lecture: ONE,
 };
 
 /** The exercises of a page, from the start to the look back. `children`: the page before the start. It gets what to do when somebody starts. */
@@ -213,7 +217,7 @@ export function ListenPractice({ exam, phase }: { exam: Exam; phase: HeardPhase 
   return <Rounds exam={exam} title={name} art={phase} first={things} fresh={() => { setAny(draw()); setPick('any'); }}>{begin =>
     <Frame page="practise">
       <Title sub={<>{shortOf(exam, phase)} {upper(takesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
-      <section class="card"><h2>How it works</h2><ol class="how">{STEPS[phase].map(x => <li key={x}>{x}</li>)}</ol><p>{PAUSE}</p></section>
+      <section class="card"><h2>How it works</h2><ol class="how">{STEPS[phase].map(x => <li key={x}>{x}</li>)}</ol><p>{things.some(t => blocksOf(t.item).some(q => q.type === 'match')) ? `${PAUSE.slice(0, -1)}, and there you drag an answer to its place. Here you tap its letter.` : PAUSE}</p></section>
       {sets.length > 1 && <section class="card"><h2>What to hear</h2><Choice label="Practise with" value={pick} folded="Choose what to hear" onChange={setPick} options={[{ value: 'any', name: 'Choose for me', more: 'What you have heard least' }, ...sets.map((x, i) => label(x.id, i))]} /></section>}
       <section class="card start"><h2>Ready?</h2><p>{SOUND}</p><p class="row"><button type="button" class="btn main" onClick={() => begin(things)}>Start</button></p><p class="soft">{KEPT}</p></section>
     </Frame>}</Rounds>;

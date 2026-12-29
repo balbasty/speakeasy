@@ -16,7 +16,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { ABOUT } from './abouts.tsx';
-import { Each, Honest, OneThing, Questions, TASK, THING, isTried, useHearing, useListener, type Ears } from './Listen.tsx';
+import { Each, Honest, OneThing, Questions, TASK, THING, aboutIt, isTried, useHearing, useListener, type Ears } from './Listen.tsx';
 import { LeaveQuestion, type Way } from './MockTalk.tsx';
 
 /** The listening in one sitting. The recording is the clock: nothing can be paused or heard a third time. All four parts stay open until the end. What the learner answers stays in the memory of this page. */
@@ -28,7 +28,7 @@ const noteBegun = (set: string) => { try { sessionStorage.setItem(BEGUN, JSON.st
 const KNOWN = 'You have already heard part of this set, so the result says less.';
 const partsOf = (exam: Exam): HeardPhase[] => exam.heard!.parts.map(x => x.phase);
 const partName = (exam: Exam, p: HeardPhase) => `Part ${partsOf(exam).indexOf(p) + 1}: ${nameOf(exam, p)}`;
-const numbered = (p: HeardPhase) => p === 'finish' || p === 'dialogues';
+const numbered = (p: HeardPhase) => p !== 'notes' && p !== 'debate';
 
 /** Where the recording is, in words. */
 const whereOf = (m: Hearing): string => { const p = placeOf(m); return p ? `Part ${[...new Set(m.course.things.map(t => t.phase))].indexOf(p.part) + 1}${p.n && p.of > 1 ? `, ${THING[p.part].toLowerCase()} ${p.n} of ${p.of}` : ''}` : ''; };
@@ -36,7 +36,7 @@ const whereOf = (m: Hearing): string => { const p = placeOf(m); return p ? `Part
 function doesOf(m: Hearing): string {
   const c = cueOf(m), p = placeOf(m); if (!c || !p) return '';
   if (c.is === 'wait') return c.why === 'read' ? 'time to read' : c.why === 'between' ? 'second time in' : c.why === 'check' ? 'time to check' : '';
-  return c.is === 'hear' ? (c.time === 1 ? 'first time' : 'second time') : '';
+  return c.is === 'hear' ? (m.course.plays < 2 ? 'playing' : c.time === 1 ? 'first time' : 'second time') : '';
 }
 /** For a screen reader, and only while nothing is to be heard. */
 function saysOf(m: Hearing, was: string): string {
@@ -63,10 +63,10 @@ function Sitting({ exam, course, player, on, way, onDone }: { exam: Exam; course
       <div ref={page} class="sitting">
         <div class="soundbar"><Icon name={m.held ? 'info' : c.is === 'wait' ? 'clock' : 'play'} size={22} /><p><b>{m.held ? 'Interrupted' : `${whereOf(m)}${does && ','}`}</b>{!m.held && does && <> <span class="count">{does}{time !== null && ` ${minutes(time)}`}</span></>}</p></div>
         <nav class="seg parts-nav" aria-label="Parts">{partsOf(exam).map((p, i) => <button key={p} type="button" aria-pressed={p === part} aria-label={`${partName(exam, p)}${p === plays ? ', playing now' : ''}${done(p) ? ', begun' : ''}`} onClick={() => setPart(p)}>{i + 1}{p === plays ? <Icon name="play" size={18} /> : done(p) && <Icon name="tick" size={18} />}</button>)}</nav>
-        <Title sub={TASK[part]}>{nameOf(exam, part)}</Title>
+        <Title sub={TASK[part] || aboutIt(open[0]!.item)}>{nameOf(exam, part)}</Title>
         {m.held && <p class="msg"><Icon name="info" size={20} /> <span>The sound was interrupted. It goes on from where it stopped. Choose “Go on” when you are ready.</span></p>}
         {open.map((t, i) => { const at = course.things.indexOf(t), current = c.of === at; return <section key={t.item.id} id={`thing-${at}`} class={`thing ${current ? 'now' : ''}`} aria-label={numbered(part) ? `${THING[part]} ${i + 1}` : nameOf(exam, part)}>
-          {numbered(part) && <h2>{THING[part]} {i + 1}{current && <span class="tag">Now</span>}</h2>}{t.item.context && <p>{t.item.context.text}</p>}
+          {numbered(part) && <h2>{THING[part]} {i + 1}{current && <span class="tag">Now</span>}</h2>}{t.item.context && course.plays > 1 && <p>{t.item.context.text}</p>}
           <Questions of={t.item} answers={answers} onAnswer={(id, v) => setAnswers(a => ({ ...a, [id]: v }))} /></section>; })}
         <p class="sr" role="status">{says.current}</p>
       </div>
@@ -79,7 +79,7 @@ function Sitting({ exam, course, player, on, way, onDone }: { exam: Exam; course
 /** What was interrupted, and what was heard before: both make the result say less. */
 function Notes({ m, before, known }: { m: Hearing; before: number; known: boolean }) {
   const all = m.course.things.length, notes = [
-    m.cuts > 0 && `The exam was interrupted ${m.cuts === 1 ? 'once' : `${m.cuts} times`}.${m.restarts ? ` ${m.restarts === 1 ? 'One recording' : `${m.restarts} recordings`} started again, so you heard part of ${m.restarts === 1 ? 'it' : 'them'} three times.` : ''}`,
+    m.cuts > 0 && `The exam was interrupted ${m.cuts === 1 ? 'once' : `${m.cuts} times`}.${m.restarts ? ` ${m.restarts === 1 ? 'One recording' : `${m.restarts} recordings`} started again, so you heard part of ${m.restarts === 1 ? 'it' : 'them'} ${m.course.plays > 1 ? 'three times' : 'twice'}.` : ''}`,
     m.silent.length > 0 && `${plural(m.silent.length, 'recording')} had no sound and ${m.silent.length === 1 ? 'is' : 'are'} not counted.`,
     before > 0 && `${before} of these ${all} recordings you had heard before in this app.`, known && KNOWN].filter(x => typeof x === 'string');
   return notes.length ? <section class="card"><h2>What to know about this result</h2><ul class="bullets">{notes.map(x => <li key={x}>{x}</li>)}</ul></section> : null;
@@ -87,7 +87,7 @@ function Notes({ m, before, known }: { m: Hearing; before: number; known: boolea
 
 interface Plan { set: string; course: Course; /** How many of its recordings were heard before. */ before: number; /** It was begun in this tab already. */ known: boolean }
 export function ListenMock({ exam }: { exam: Exam }) {
-  const name = mockName(exam, 'heard'), { minutes: real, parts } = exam.heard!, all = heardHere(exam), { player, on, sound } = useListener(exam), often = (id: string) => uses(store.state, exam, id);
+  const name = mockName(exam, 'heard'), { minutes: real, parts } = exam.heard!, once = isOnce(exam.heard!), all = heardHere(exam), { player, on, sound } = useListener(exam), often = (id: string) => uses(store.state, exam, id);
   const [plan, setPlan] = useState<Plan | null>(null), [stage, setStage] = useState<Heard | 'before' | 'check' | 'exam'>('before'), [saved, setSaved] = useState<HeardPhase[]>([]), [look, setLook] = useState<number | null>(null);
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'exam' || (!!back && Object.values(back.answers).some(x => x.trim())), way = useGuard(risk, 'practise');
   useUnload(risk);
@@ -116,16 +116,17 @@ export function ListenMock({ exam }: { exam: Exam }) {
       <Notes m={m} before={plan.before} known={plan.known} />
       {partsOf(exam).map((p, i) => { const own = things.filter(t => t.phase === p), [a, b] = scoreOf([p]); return <section key={p} class="card"><h2>{i + 1}. {nameOf(exam, p)}</h2>
         <p>{ended(p) ? <><b>{a} of {b} right.</b>{!saved.includes(p) && ' You gave no answer here, so this part is not in your progress.'}</> : 'You did not hear this part to the end, so it is not counted.'}</p><Each of={own} from={things.indexOf(own[0]!)} answers={answers} note={note} onOpen={j => { player.stop(); setLook(j); }} /></section>; })}
-      <section class="card"><h2>How the real test is marked</h2><p>{ABOUT[exam.id]?.marks}</p></section>
+      <section class="card"><h2>How the real test is marked</h2><p>{m.course.plays > 1 ? ABOUT[exam.id]?.marks : 'Each of the 40 answers gives one mark. From these comes a score from 0 to 9, in steps of a half.'}</p></section>
       <p class="soft">Your answers are only on this page. When you leave it, they are gone.</p>{question}</Session>;
   }
   return (
     <Frame page="practise">
       <Title sub={`All of the listening in one go. It takes about ${all} minutes.${all === real ? '' : ` The real one takes about ${real}.`}`} art={<Spot part="mock" />}>{name}</Title>
       <section class="card"><h2>What will happen</h2><ol class="how">{parts.map(({ phase: p }) => <li key={p}><b>{nameOf(exam, p)}, {takesOf(exam, p)} minutes.</b> {shortOf(exam, p)}</li>)}</ol>
-        <p>You hear everything two times. The recording leads: it tells you when to read, and it does not wait. So you cannot stop it, take more time, or hear anything a third time.</p>
-        <p>All four parts stay open until the end, so you can go back and change an answer. On the computer, the real test may close a part when its sound ends. We could not find out.</p></section>
-      <section class="card"><h2>Afterwards</h2><p>The app shows what was right, and why, with the words of every recording. {offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</p></section>
+        <p>You hear everything {once ? 'once' : 'two times'}. The recording leads: it tells you when to read, and it does not wait. So you cannot stop it, take more time, or hear anything {once ? 'again' : 'a third time'}.</p>
+        <p>All four parts stay open until the end, so you can go back and change an answer.{!once && ' On the computer, the real test may close a part when its sound ends. We could not find out.'}</p></section>
+      {once && <section class="card"><h2>What is different in the real test</h2><ul class="bullets"><li>The pauses here are those of the official practice recording. The real ones may differ.</li><li>There is no clock on the screen. Here the pauses are counted down.</li><li>You drag some answers to their place. Here you tap a letter.</li></ul></section>}
+      <section class="card"><h2>Afterwards</h2><p>The app shows what was right, and why, with the words of every recording. {once ? 'It counts your right answers, and gives no score.' : <>{offered(exam.id).provider} does not say how many right answers give a score of 60. So the app cannot tell you your score or your level.</>}</p></section>
       <section class="card"><h2>What you need</h2><ul class="bullets"><li>About {all} minutes without a break. If the page is hidden, the screen is locked or a call comes, the sound stops. You can then go on from there.</li><li>Headphones, or a quiet place. Set the volume with the buttons on your phone.</li><li>You need to hear for this. The words of the recordings come only afterwards.</li><li>Nothing else. The microphone is never used.</li></ul></section>
       <section class="card start"><h2>Next</h2><p>First we get the sounds ready. Your answers are only on this page. The app saves how many were right, which recordings you heard, and how long it took.</p><p class="row"><button type="button" class="btn main" onClick={choose}>Check the sound</button></p></section>
     </Frame>
