@@ -3,6 +3,7 @@
 import { join } from 'node:path';
 import { printer } from './print.mjs';
 import { launch, prepare, root, serve } from './serve.mjs';
+import { follow } from './still.mjs';
 
 const EXAM = 'languagecert-general', prints = printer(join(root, 'test/fixture/heard-pages.json'));
 const { server, base } = serve(), browser = await launch();
@@ -24,7 +25,7 @@ try {
   { const p = await open('practise/listen-mix'); await p.page.getByText('How it works').waitFor(); await p.shot('mix'); await p.context.close(); }
   const p = await open('practise/listen'), { page, tap, says, shot } = p; await page.getByText('What will happen').waitFor(); await shot('mock-1-before'); await tap('Check the sound'); await page.getByText('All recordings are ready.').waitFor(); await shot('mock-2-check');
   await page.evaluate(() => { const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { this.defaultPlaybackRate = this.playbackRate = 8; return play.call(this); }; });
-  await tap('Start the exam'); const bar = page.locator('.soundbar p'), on = async text => { for (let i = 0; i < 4000; i++) { const x = await bar.textContent({ timeout: 1000 }).catch(() => ''); if (text.test(x)) return; if (/time to|second time in|^Part \d(, \w+ \d of \d)?$/.test(x)) await page.clock.fastForward(1000); await page.waitForTimeout(25); } throw new Error(`never: ${text}`); };
+  await tap('Start the exam'); const on = follow(page, /time to|second time in|^Part \d(, \w+ \d of \d)?$/);
   await on(/time to read/); for (const n of [1, 2, 3, 4]) { await page.locator('.parts-nav button').nth(n - 1).click(); await shot(`mock-3-part-${n}`); for (const l of await page.locator('.one-of').all()) await l.locator('label').nth(1).click(); for (const g of await page.locator('.notepad input').all()) await g.fill('garden'); await shot(`mock-4-part-${n}-answered`); }
   await on(/^Part 1, conversation 2 of 7, first time/); await tap('What plays now'); await page.evaluate(() => scrollTo(0, 0)); await shot('mock-5-plays'); await on(/^Part 2/); await tap('End the exam'); await page.getByRole('dialog').waitFor(); await shot('mock-6-ask'); await tap('Go on');
   for (let i = 0; i < 4000 && await page.locator('.soundbar').count(); i++) { await page.clock.fastForward(1000); await page.waitForTimeout(40); }
