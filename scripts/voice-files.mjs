@@ -2,7 +2,7 @@
 //   node scripts/voice-files.mjs get [--packs <folder with files of a release>]     npm run people. Before each build: puts the pinned sounds in public/audio/people
 //   node scripts/voice-files.mjs pin --release voices-1                             after the workflow: checks every file of the release, and writes the pins into scripts/people/
 // For the workflow “Make voice files”, which also takes --only <exam>/<person>,… for a few people:
-//   node scripts/voice-files.mjs jobs --release voices-1                            whose sounds are not in a release yet, or not all of them as they are today
+//   node scripts/voice-files.mjs jobs --release voices-1                            whose sounds are not in a release yet, or not all of them as they are today. With --asked <file>, that file says release and only, if --release is empty
 //   node scripts/voice-files.mjs pack --release voices-1 --out <folder>             one file for each person and exam, from public/audio/people, with its pins
 //   node scripts/voice-files.mjs check --release voices-1 --out <folder> --to <new folder>   all of them together: puts what is complete and right in the new folder, for the release, with pins.json and heard.md, which also say who is missing
 //   node scripts/voice-files.mjs free --release voices-1                            fails if this release exists, or if GitHub does not say
@@ -13,8 +13,9 @@ import { clashes, otherUsual, ownFile, written } from './audio-lines.ts';
 import { download } from './download.ts';
 import { clipsOf, current, FOLDER, gaps, getPacks, isFree, oddPack, packed, pinsOf, put, RELEASE, RELEASED, roles, summary, unfit, unpacked } from './people.ts';
 
-const { positionals: [what], values: args } = parseArgs({ allowPositionals: true, options: { release: { type: 'string' }, out: { type: 'string' }, to: { type: 'string' }, only: { type: 'string' }, packs: { type: 'string' } } });
+const { positionals: [what], values: args } = parseArgs({ allowPositionals: true, options: { release: { type: 'string' }, out: { type: 'string' }, to: { type: 'string' }, only: { type: 'string' }, asked: { type: 'string' }, packs: { type: 'string' } } });
 const root = resolve(import.meta.dirname, '..'), people = join(root, FOLDER), read = (f) => JSON.parse(readFileSync(f, 'utf8')), begun = Date.now(), stop = (...why) => { console.error(why.join('\n')); process.exit(1); };
+if (args.asked && !args.release) { const { release, only } = read(resolve(root, args.asked)); Object.assign(args, { release, only }); } // a push has no form to fill in
 const all = roles(), only = args.only ? args.only.split(',') : null, unknown = only?.filter((n) => !all.some((r) => r.name === n)) ?? [], chosen = only ? all.filter((r) => only.includes(r.name)) : all;
 if (unknown.length) stop(`Nobody can be another examiner by the name of ${unknown.join(', ')}. The names are ${all.map((r) => r.name).join(', ')}`);
 if (what !== 'get' && !RELEASE.test(args.release ?? '')) stop('Give the name of the release: --release voices-1, or a higher number');
@@ -36,7 +37,7 @@ if (what === 'jobs') {
   const todo = chosen.filter((r) => !whole(r)), clash = todo.flatMap((r) => [...otherUsual(r.id, r.made), ...clashes(r.exam, r.made, r.person)].map((e) => `${r.name}: ${e}`));
   if (clash.length) stop(...clash);
   if (!todo.length) stop('Every sound of today is in a release already, so there is nothing to make');
-  const out = `names=${todo.map((r) => r.name).join(',')}\nmatrix=${JSON.stringify({ include: todo.map((r) => ({ exam: r.id, person: r.person.id })) })}\n`;
+  const out = `release=${args.release}\nnames=${todo.map((r) => r.name).join(',')}\nmatrix=${JSON.stringify({ include: todo.map((r) => ({ exam: r.id, person: r.person.id })) })}\n`;
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, out);
   console.log(`${todo.length} to make: ${todo.map((r) => r.name).join(', ')}`);
 } else if (what === 'pack') {

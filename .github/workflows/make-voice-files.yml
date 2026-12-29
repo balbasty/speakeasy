@@ -27,7 +27,7 @@ jobs:
     permissions:
       contents: read
     outputs:
-      release: ${{ steps.asked.outputs.release }}
+      release: ${{ steps.jobs.outputs.release }}
       names: ${{ steps.jobs.outputs.names }}
       matrix: ${{ steps.jobs.outputs.matrix }}
     steps:
@@ -37,24 +37,14 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-      - id: asked # what the form says, or the file after a push
-        run: |
-          if [ "$GITHUB_EVENT_NAME" = push ]; then
-            RELEASE=$(jq -er .release .github/voice-files.json)
-            ONLY=$(jq -r '.only // ""' .github/voice-files.json)
-          fi
-          printf 'release=%s\nonly=%s\n' "${RELEASE//$'\n'/}" "${ONLY//$'\n'/}" >> "$GITHUB_OUTPUT"
+      - id: jobs # it also refuses a name that is not that of a release, or of a person and an exam
+        run: node scripts/voice-files.mjs jobs --release="$RELEASE" --only="$ONLY" --asked=.github/voice-files.json # the file counts only after a push, when nobody has filled in the form
         env:
           RELEASE: ${{ inputs.release }}
           ONLY: ${{ inputs.only }}
-      - id: jobs # it also refuses a name that is not that of a release, or of a person and an exam
-        run: node scripts/voice-files.mjs jobs --release="$RELEASE" --only="$ONLY"
-        env:
-          RELEASE: ${{ steps.asked.outputs.release }}
-          ONLY: ${{ steps.asked.outputs.only }}
       - run: node scripts/voice-files.mjs free --release="$RELEASE" # it also fails if GitHub does not say
         env:
-          RELEASE: ${{ steps.asked.outputs.release }}
+          RELEASE: ${{ steps.jobs.outputs.release }}
           GH_TOKEN: ${{ github.token }}
       - run: node scripts/voice-models.mjs models # once for all, so that Hugging Face is not asked by every job
       - uses: actions/upload-artifact@v7
