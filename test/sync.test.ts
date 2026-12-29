@@ -383,8 +383,8 @@ describe('topics', () => {
       const was = titles(); box.full = true; expect(topics.takeBack(t('t6'))).toBe(false); expect(titles()).toEqual(was); expect(of(store.state).topic.title).toBe('t5');
     });
     it('take over those from when there was one exam, once', () => {
-      box.data.set('speakeasy:older-topics', JSON.stringify([t('a').topic, { title: 1 }, t('b').topic])); expect(olderTopics()).toEqual([t('a'), t('b')]); expect(keepTopics([t('b', 'ielts-ukvi')])).toBe(true);
-      expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a'), t('b')]); expect(box.data.has('speakeasy:older-topics')).toBe(false); dropTopic(t('b')); expect(olderTopics()).toEqual([t('b', 'ielts-ukvi'), t('a')]); // the same words for another exam are another topic
+      box.data.set('speakeasy:older-topics', JSON.stringify([t('a').topic, { title: 1 }, t('b').topic])); expect(olderTopics()).toEqual([t('a'), t('b')]); expect(keepTopics([t('b', 'tomorrows-exam')])).toBe(true);
+      expect(olderTopics()).toEqual([t('b', 'tomorrows-exam'), t('a'), t('b')]); expect(box.data.has('speakeasy:older-topics')).toBe(false); dropTopic(t('b')); expect(olderTopics()).toEqual([t('b', 'tomorrows-exam'), t('a')]); // the same words for another exam are another topic
     });
     it('stay when this version cannot read them, take no room, and are said to be there', () => {
       const newer = { exam: G7, topic: { title: 'Newer', points: [], at: 1, level: 'B2' } }; box.data.set(TOPICS_KEY, JSON.stringify([newer, t('a'), 7])); box.data.set('speakeasy:older-topics', JSON.stringify([{ title: 1 }]));
@@ -417,7 +417,7 @@ describe('dates that lie ahead', () => {
 });
 
 describe('several exams', () => {
-  const B = 'ielts-ukvi', later = (s: State): State => { const next = addFor(changeFor(s, B, 'Their topic', ['x']), B, { ...practice('r-1', 5000), phase: 'reading', score: [7, 10] }); return { ...changeDate(addFor(next, B, { ...practice('w-1', 6000), phase: 'constructor', words: 180 }), 'constructor', '2028-01-01'), exam: B, examAt: 9 }; };
+  const B = 'tomorrows-exam', later = (s: State): State => { const next = addFor(changeFor(s, B, 'Their topic', ['x']), B, { ...practice('r-1', 5000), phase: 'reading', score: [7, 10] }); return { ...changeDate(addFor(next, B, { ...practice('w-1', 6000), phase: 'constructor', words: 180 }), 'constructor', '2028-01-01'), exam: B, examAt: 9 }; };
   it('carries exams, parts, scores and words that this app cannot show, and writes them back whole', async () => {
     const c = new Cloud(), theirs = later(newState(1)); c.put(exportState(theirs)); const d = device(withPractice('mine')); await run(c, d);
     for (const s of [d.s, c.state]) { for (const id of [B, 'constructor']) expect(JSON.stringify(prepOf(s, id))).toBe(JSON.stringify(prepOf(theirs, id))); expect(s.exam).toBe(B); expect(of(s).practices.map(p => p.id)).toEqual(['mine']); }
@@ -464,12 +464,12 @@ describe('a device with version 4 beside one with the current version', { timeou
   it('leaves Drive as it is once the newer one has written, whatever came first, and nothing is lost when it is updated', async () => {
     const steps = ['old', 'new', 'old practises', 'new practises'] as const; let refused = 0;
     for (let code = 0; code < 4 ** 5; code++) {
-      const c = new Cloud(), old = new Old(), d = device(changeFor(newState(), 'ielts-ukvi', 'Mine', [])); let n = 0, wrote = false;
+      const c = new Cloud(), old = new Old(), d = device(changeFor(newState(), 'tomorrows-exam', 'Mine', [])); let n = 0, wrote = false;
       for (let i = 0, x = code; i < 5; i++, x = x >> 2) { const step = steps[x & 3]!;
-        if (step === 'old') { const was = old.refused; old.sync(c); if (wrote) expect(old.refused).toBe(was + 1); } else if (step === 'old practises') old.practise(); else if (step === 'new practises') d.s = addFor(d.s, 'ielts-ukvi', practice(`new-${++n}`, 2));
+        if (step === 'old') { const was = old.refused; old.sync(c); if (wrote) expect(old.refused).toBe(was + 1); } else if (step === 'old practises') old.practise(); else if (step === 'new practises') d.s = addFor(d.s, 'tomorrows-exam', practice(`new-${++n}`, 2));
         else { await run(c, d); wrote = c.all[0]!.includes('"v":5'); } }
       const updated = device(parseState(JSON.parse(JSON.stringify(old.s)))); updated.copies = [label]; await run(c, updated); await run(c, d); await run(c, updated); refused += old.refused;
-      expect(sharedText(updated.s)).toBe(sharedText(d.s)); expect(ids(d)).toEqual([...Array.from({ length: n }, (_, i) => `new-${i + 1}`), ...Array.from({ length: old.n }, (_, i) => `old-${i + 1}`)].sort()); expect([of(d.s).topic.title, prepOf(d.s, 'ielts-ukvi').topic.title]).toEqual(['Old', 'Mine']);
+      expect(sharedText(updated.s)).toBe(sharedText(d.s)); expect(ids(d)).toEqual([...Array.from({ length: n }, (_, i) => `new-${i + 1}`), ...Array.from({ length: old.n }, (_, i) => `old-${i + 1}`)].sort()); expect([of(d.s).topic.title, prepOf(d.s, 'tomorrows-exam').topic.title]).toEqual(['Old', 'Mine']);
     }
     expect(refused).toBeGreaterThan(300);
   });

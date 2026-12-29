@@ -48,7 +48,7 @@ describe('reading saved data', () => {
     const s = structuredClone(full) as any; s.settings.level = 1; expect(parseState(s)).toEqual(full); // the look belongs to a device
   });
   it('keeps what it does not know as an exam or a part, whole', () => {
-    const e = { practices: [practice('r', 5, { phase: 'reading', score: [7, 10] }), practice('w', 6, { phase: 'constructor', score: [0, 1], words: 250 })], topic: { title: 'T', points: ['p'], at: 5 }, examDate: '2028-01-01', dateAt: 6 }, s = { ...full, exam: 'constructor', exams: { constructor: e, 'gese-7': full.exams[G7], 'ielts-ukvi': e } } as unknown as State;
+    const e = { practices: [practice('r', 5, { phase: 'reading', score: [7, 10] }), practice('w', 6, { phase: 'constructor', score: [0, 1], words: 250 })], topic: { title: 'T', points: ['p'], at: 5 }, examDate: '2028-01-01', dateAt: 6 }, s = { ...full, exam: 'constructor', exams: { constructor: e, 'gese-7': full.exams[G7], 'tomorrows-exam': e } } as unknown as State;
     expect(JSON.stringify(parseState(JSON.parse(JSON.stringify(s))))).toBe(JSON.stringify(s)); expect(prepOf(newState(), 'constructor').practices).toEqual([]); expect(allPractices(s)).toHaveLength(5);
   });
   it('puts exams in order, and leaves out those with nothing in them', () => {

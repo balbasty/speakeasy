@@ -16,7 +16,7 @@ const some = <T>(r: () => number, ids: string[], make: (r: () => number, id: str
 const attempt = (r: () => number, words: string[], most = 3): Tried => ({ word: one(r, words), at: upTo(r, most), margin: one(r, [-1.5, 0, 2]), clear: r() < 0.7 });
 const heard = (r: () => number, most = 3, size = 4): Tries => joinTries({ forgotAt: upTo(r, 1), lists: [['long-ee', ['green', 'people']], ['h-start', ['house', 'help']]].filter(() => r() < 0.7).map(([id, words]) => ({ id: id as string, set: 1, tries: Array.from({ length: upTo(r, size) }, () => attempt(r, words as string[], most)) })) }, noTries());
 /** Exams of three kinds: the one of today, one that this app does not know, and one whose name every object has. */
-const EXAMS = [G7, 'ielts-ukvi', 'constructor'];
+const EXAMS = [G7, 'tomorrows-exam', 'constructor'];
 const prep = (r: () => number): Prep => ({ practices: some(r, ['a', 'b', 'c', 'd'], practice), topic: { title: one(r, ['', 'Bees', 'Boats']), points: r() < 0.5 ? [] : ['hives'], at: upTo(r, 1) }, examDate: one(r, [null, '2027-05-01', '2027-06-01']), dateAt: upTo(r, 1) });
 const random = (r: () => number): State => parseState({
   ...newState(upTo(r, 3)), updatedAt: upTo(r, 3), resetAt: upTo(r, 1), exam: one(r, [null, ...EXAMS]), examAt: upTo(r, 1), exams: Object.fromEntries(EXAMS.filter(() => r() < 0.6).map(id => [id, prep(r)])), general: some(r, KINDS.map(k => `${k}/x`), memory), tries: heard(r),
