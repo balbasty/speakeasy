@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 import { launch, layoutFaults, option, prepare, serve, until } from './serve.mjs';
 
-const { server, site, asked, base } = serve(), browser = await launch(), shots = option('--shots'), only = option('--only'), small = { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true };
+const { server, site, asked, ukvi, base } = serve(), browser = await launch(), shots = option('--shots'), only = option('--only'), small = { viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true };
 const VOICE = 'speakeasy:voice', EXAM = 'gese-5', OF = /\/audio\/people\/(\w+)\/gese-5\/([\w-]+)\.mp3/, USUAL = /\/audio\/gese-5\/([\w-]+)\.mp3/, SECOND = 'audio/people/callum/gese-5/';
 const done = [], problems = [];
 async function open(exam = EXAM, quiet = /(?!)/) {
@@ -24,7 +24,7 @@ const step = async (name, run) => { if (only && !name.includes(only)) return; co
 const whose = heard => [...new Set(heard.map(h => h.who))].sort(), people = () => asked.filter(a => a.startsWith('/audio/people/'));
 const shot = async (page, name) => { assert.deepEqual(await layoutFaults(page), [], name); if (!shots) return; mkdirSync(shots, { recursive: true }); await page.waitForTimeout(300); await page.screenshot({ path: `${shots}/${name}.png` }); };
 
-for (const exam of ['gese-7', 'ielts-ukvi']) await step(`an exam with one voice has no choice: ${exam}`, async () => {
+for (const exam of ['gese-7', ...(ukvi ? ['ielts-ukvi'] : [])]) await step(`an exam with one voice has no choice: ${exam}`, async () => {
   const p = await open(exam); await p.at('settings'); await p.page.getByRole('heading', { name: 'The examiner', exact: true }).waitFor(); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0);
   await p.page.evaluate(k => localStorage.setItem(k, 'callum'), VOICE); await p.page.reload(); await p.at('practise/conversation'); assert.equal(await p.page.getByRole('heading', { name: 'The examiner’s voice' }).count(), 0); await p.page.waitForTimeout(300); assert.deepEqual(people(), []); await p.context.close();
 });

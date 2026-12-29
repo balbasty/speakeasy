@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { CreditTabs } from '../ui/CreditTabs.tsx';
-import { OURS, SOURCE } from '../../credits.ts';
+import { OURS, SOURCE } from '../../ours.ts';
 import { Out, Title } from '../ui/bits.tsx';
 
 /** The list and the licence texts are long, so they load only when this page opens. */

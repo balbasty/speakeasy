@@ -1,7 +1,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { CREDITS, OURS, PLACES, SOURCE, TOOLS, type Credit, type Text } from '../src/credits.ts';
+import { CREDITS, PLACES, TOOLS, type Credit, type Text } from '../src/credits.ts';
 import { MODELS } from '../src/models.ts';
+import { OURS, SOURCE } from '../src/ours.ts';
 import { SOURCES as CHATS, VOICE } from '../src/trial-chat/models.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
