@@ -8,6 +8,8 @@ import { hereOf, inLetters, inList, mockName, mockTime, nameOf, shortOf, skillOf
 import { Player, type Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { Offer, SwitchedBack } from '../examiner/Offer.tsx';
+import { VoiceFold } from '../examiner/Voices.tsx';
+import { useCast } from '../examiner/voice.ts';
 import { useAnswers } from '../examiner/answers.ts';
 import { canListen, useWay } from '../examiner/choice.ts';
 import { listensIn } from '../examiner/mind.ts';
@@ -32,7 +34,7 @@ type Stage = 'before' | 'check' | 'exam' | 'review';
 export function MockExam({ exam }: { exam: Exam }) {
   const [stage, setStage] = useState<Stage>('before'), topic = useTopicPick(exam), [words, setWords] = useState(false), [plan, setPlan] = useState<Plan | null>(null);
   const [sound, setSound] = useState<Sound>('idle'), [saved, setSaved] = useState<Record<number, string>>({}), ref = useRef<Player | null>(null), on = useRef<{ sound: (s: Sound, at: number) => void; cut: () => void } | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut());
+  const player = ref.current ??= new Player(soundsOf(exam), (s, at) => { setSound(s); on.current?.sound(s, at); }, () => on.current?.cut()), cast = useCast(exam.id, player);
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
   /** A part that is finished is saved at once, as a practice of that part. */
   const keep = (m: Mock, at: number) => {
@@ -48,8 +50,8 @@ export function MockExam({ exam }: { exam: Exam }) {
   const to = (s: Stage) => { setStage(s); scrollTo(0, 0); };
 
   const { way: chosen } = useWay(), listens = chosen !== 'tap' && canListen(), { tried } = useAnswers(), match = listens && chosen === 'match' && !!exam.conversation, hears = match && tried;
-  if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={hereOf(exam) ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} onBack={() => { player.stop(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => (m.runs.some(r => spokenIn(r) > 0) ? to('review') : way.exit())} />;
+  if (stage === 'check' && plan) return <Check name={mockName(exam)} player={player} sound={sound} plan={plan} minutes={hereOf(exam) ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} onBack={() => { player.stop(); cast.again(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
+  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => { if (m.runs.some(r => spokenIn(r) > 0)) to('review'); else way.exit(); }} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} />;
 
   const { mock } = exam, others = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)], led = isLed(exam), card = exam.talk?.topics.some(t => t.card), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || (exam.conversation && !exam.conversation.neutral) ? 'that you asked something' : null; // null: every part goes on by itself
@@ -75,10 +77,11 @@ export function MockExam({ exam }: { exam: Exam }) {
         <li>Nothing else. Put lists of phrases away.</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the examiner says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the examiner’s words during the exam</span></label></li></ul></section>
+      <VoiceFold exam={exam.id} />
       <SwitchedBack />
       <Offer />
       <section class="card start"><h2>Next</h2><p>First we check the sound and the microphone.</p>
-        <p class="row"><button type="button" class="btn main" disabled={topic.none} onClick={() => { setPlan(planOf(exam, id => uses(store.state, exam, id), Math.random, topic.chosen.points)); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
+        <p class="row"><button type="button" class="btn main" disabled={topic.none} onClick={() => { cast.begin(); setPlan(planOf(exam, id => uses(store.state, exam, id), Math.random, topic.chosen.points)); setSaved({}); to('check'); }}>Check sound and microphone</button></p></section>
     </Frame>
   );
 }

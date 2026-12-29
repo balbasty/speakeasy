@@ -5,6 +5,8 @@ import { soundsOf } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
 import { NO_QUESTION, YOURS, answerTo, invites, ledNotes, newLead, nextLead, pointNow, type Lead } from '../lib/lead.ts';
 import { Offer, SwitchedBack, Which } from '../examiner/Offer.tsx';
+import { VoiceFold } from '../examiner/Voices.tsx';
+import { useCast } from '../examiner/voice.ts';
 import { inPractice } from '../examiner/answers.ts';
 import { canListen, device, opensAlone, useWay } from '../examiner/choice.ts';
 import { inOrder } from '../examiner/decide.ts';
@@ -29,14 +31,14 @@ type Stage = { is: 'setup' } | { is: 'talk'; record: boolean; hands: Hands | nul
 /** Setting up, talking and looking back, which work the same way for every part of the exam. */
 function useStages(exam: Exam, phase: Phase, about: () => string[]) {
   const [stage, setStage] = useState<Stage>({ is: 'setup' }), [sound, setSound] = useState<Sound>('idle'), ref = useRef<Player | null>(null), mind = useRef<Mind | null>(null);
-  const player = ref.current ??= new Player(soundsOf(exam), setSound);
+  const player = ref.current ??= new Player(soundsOf(exam), setSound), cast = useCast(exam.id, player);
   useEffect(() => () => { mind.current?.end(); ref.current?.close(); ref.current = null; }, []);
   const secs = (turns: Turn[]) => turns.flatMap(t => (t.who === 'you' ? [t.secs] : []));
   const exit = () => go('practise');
   return {
-    stage, sound, player, exit, again: () => { setStage({ is: 'setup' }); scrollTo(0, 0); },
+    stage, sound, player, exit, again: () => { cast.again(); setStage({ is: 'setup' }); scrollTo(0, 0); },
     /** From a tap, so that the browser lets the examiner speak. */
-    start(record: boolean, first: readonly Line[], task?: Task) { mind.current?.end(); mind.current = record && inPractice() && listensIn(exam, phase) ? new Mind(exam, phase, player, task) : null; const hands = record && opensAlone() ? new Hands(device().more) : null; if (first.length) void player.play(...first.map(l => l.id)); setStage({ is: 'talk', record, hands, mind: mind.current }); },
+    start(record: boolean, first: readonly Line[], task?: Task) { cast.begin(); mind.current?.end(); mind.current = record && inPractice() && listensIn(exam, phase) ? new Mind(exam, phase, player, task) : null; const hands = record && opensAlone() ? new Hands(device().more) : null; if (first.length) void player.play(...first.map(l => l.id)); setStage({ is: 'talk', record, hands, mind: mind.current }); },
     /** What is counted if the browser closes the page. */
     note(turns: Turn[]) { mind.current?.note(about(), secs(turns)); },
     done(turns: Turn[]) {
@@ -55,6 +57,7 @@ export function Setup({ exam, phase, onStart, blocked, steps, alone, children }:
       <Title sub={<>{shortOf(exam, phase)} Up to {asMinutes(minutesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{((listens && alone) || steps).map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
+      <VoiceFold exam={exam.id} />
       <SwitchedBack />
       <Offer />
       <section class="card start"><h2>Ready?</h2>

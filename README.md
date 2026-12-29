@@ -12,7 +12,7 @@ It is a static site. There is no server code, no cookies and no tracking. Record
 
 The app's Settings lead to both experimental pages. They share the app's colours, letters and basic parts (`src/app/base.css`) and its choice of light or dark. The code calls them the examiner trial and the chat trial. Their addresses and the names of what they save stay as they are, so that links and saved models go on working. Two older trials, `/trial` and `/trial-check`, are gone: `public/_redirects` leads their addresses to the app, and “Delete everything” still removes what they left on a device.
 
-The app contacts no other site, except Google if the learner turns on [sync](docs/GOOGLE_SYNC.md). The listening examiner contacts none. Only Free conversation may, to get its large models from Hugging Face.
+The app contacts no other site, except Google if the learner turns on [sync](docs/GOOGLE_SYNC.md). The listening examiner contacts none. Only Free conversation may, to get its large models and its voice from Hugging Face.
 
 ## Run
 
@@ -24,10 +24,11 @@ npm run dev        # work on the app. The experimental pages are at /trial-exami
 npm run validate   # checks the content and its sound files
 npm run typecheck
 npm test
-npm run build      # validates, gets the model files it can, then makes dist/
+npm run build      # validates, gets the model files and the other voices that it can, then makes dist/
 npm run preview    # serves dist/
 npm run test:e2e   # runs the built site in a browser
 npm run test:sizes # the same for phone, tablet and laptop at once, from one build
+npm run test:voices  # another person as the examiner, somebody new each time, without a connection, and after an update
 npm run test:sync  # Google Drive sync, against a made-up Google
 npm run test:examiner   # tries The listening examiner in dist/ with the real models and synthetic speech; takes several minutes
 npm run test:real -- --dist dist   # one part of GESE 7 with the real content, recordings and models; only the microphone is made up
@@ -43,6 +44,7 @@ npm run test:sounds -- --dist dist   # “Check my sounds” and “Check it” 
 - `src/app/lib/exams.ts` lists the exams that the app offers. What a new one needs is in docs/PLAN.md, under “Content format”.
 - `content/<exam>.json` is the content of an exam, such as `gese-7` or `ise-2`. `scripts/check-exam.ts` checks its format, and `scripts/check-content.ts` how much there is and how hard it is.
 - `public/audio/<exam>/<line id>.mp3` is the sound of each line the examiner says.
+- `scripts/people/<exam>-<person>.json` says what the sounds of another examiner must be. They are not in Git: the workflow **Make voice files** makes them and puts them in a release, and `npm run people` gets them. See “Other people as the examiner” in docs/CONTENT.md.
 - `content/general.json` is the general practice, checked by `scripts/check-general.ts`. Its sounds are in `public/audio/general/`.
 - Ids are permanent, because progress is stored against them.
 
@@ -59,13 +61,23 @@ After a release, the next opening still shows the stored version at once and fet
 
 The build also gets 442 MB of model files, in this order: from the live site, from the releases `models-1` (The listening examiner, 124 MB) and `models-2` (sound model, 318 MB) of this repository, and from Hugging Face (which refuses Cloudflare's builds with status 429). Every file is checked against its SHA-256. A place that refuses twice or does not work is not asked again, and the whole step ends after about 5 minutes. The sound model comes last, so it never keeps the others waiting.
 
+Then it gets the sounds of other people as the examiner, about 330 MB: from the release that `scripts/people/` names, and what that does not give from the live site, line by line. This step ends after 3 minutes. If somebody's sounds cannot be had, the site is published without that voice, and whoever has it stored keeps it for the next time.
+
 If a model cannot be had, the site is published without it. The end of the build log says so, and `/models/status.json` on the site says which models are there and why others are not. `/trial-examiner` offers only those. Everything else works as usual.
 
-GitHub only runs the checks (`.github/workflows/check.yml`). It publishes nothing.
+GitHub only runs the checks (`.github/workflows/check.yml`), and by hand the two workflows that make a release with files for the build. It does not publish the site.
 
 ## Credits
 
 `src/credits.ts` lists everything in the site that other people made. The page `#/credits` and `dist/third-party.txt` are both made from it. To add something, add one object there. Licence texts come from the packages, or from `licences/` when a package or model holds none. The build stops if it bundles a package that the list does not name. After an update of `@litert-lm/core`, run `node scripts/litert-notices.mjs`: its package names none of the many projects inside it.
+
+## Licences
+
+- **Our code** is under the GNU General Public License, version 3 only: see [LICENSE](LICENSE).
+- **Our texts** in `content/`, `test/understand/` and `docs/`, and **our recordings** in `public/audio/`, also those of other people as the examiner, are under [CC BY 4.0](licences/cc-by-4.0.txt). To credit us, write “Speakeasy”, link to https://github.com/balbasty/speakeasy, name the licence, and say whether you changed anything. The words of the app inside source files belong to the code.
+- **Not ours to give:** the names of the exams and of the organisations behind them, the pages that the `source` fields point to, what `docs/EXAMS.md`, `docs/ISE-2.md` and `docs/PLAN.md` quote from those organisations, and the licence notices in `docs/model-files.md` and `docs/model-files-2.md`.
+- **Recordings made with a voice by others** need the credit of that voice too. Those made with Piper voices name the Alba or VCTK recordings of the Centre for Speech Technology Research (CSTR), University of Edinburgh, under CC BY 4.0. See the credits in the app.
+- Models, fonts, libraries and everything else that others made keep their own terms, which `#/credits` and `dist/third-party.txt` show.
 
 ## Speech models
 
@@ -87,7 +99,11 @@ For the app there is a second, closed worker in `src/examiner/`, a single file u
 
 ## Large models of Free conversation
 
-`src/trial-chat/models.ts` fixes Gemma 4 E2B and E4B (2.0 and 3.0 GB) by revision, size and SHA-256. They come from Hugging Face, in 16 MiB parts that are checked before use and saved in the browser. After changing one, run `node scripts/chat-part-hashes.mjs` with the paths of both files.
+`src/trial-chat/models.ts` fixes Gemma 4 E2B and E4B (2.0 and 3.0 GB) by revision, size and SHA-256. They come from Hugging Face, in 16 MiB parts that are checked before use and saved in the browser. After changing one, run `node scripts/chat-part-hashes.mjs` with the path of the new file.
+
+Piper reads the replies, in a worker on the processor (`src/trial-chat/piper/`). Its voice is one file of 77 MB with 109 speakers, of whom `people.ts` offers six. It comes from Hugging Face by the same press as a large model, and is checked and saved in the same way. Until it is ready, or if it fails, a voice of the browser reads.
+
+Piper needs sounds, not letters. eSpeak NG gives them, as it did when the voices learned. `espeak.wasm` holds that part of it with its British rules, built by `node scripts/espeak/build.mjs <empty folder>` from the commit in `espeak-source.ts`, which is the one that Piper uses. We build it ourselves because we must be able to point to its exact source: the npm package `phonemizer` does not name the version it holds. After a change of the commit, build it again and commit the file with it. `test/piper-sounds.json` holds what Piper's own program makes of 170 texts, and the tests want the same.
 
 The engine is `@litert-lm/core`, at an exact version. The build serves it from `/engine/` in parts, and the worker joins and checks them. The worker is a classic one: in a module worker the engine needs `eval`, which the policy forbids. When you change the version, try the page on a real graphics chip. No test here can.
 

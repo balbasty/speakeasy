@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { followVoice } from './examiner/voice.ts';
 import { inUse, loadExam } from './lib/exams.ts';
 import { soundsFor } from './lib/offline.ts';
 import { Part, usePart } from './lib/part.ts';
@@ -24,6 +25,7 @@ export const isHome = ([page = 'home', a]: string[]) => page === 'home' && !a;
 function useContent(id: ExamId | null, first: Chosen): Exam | null | undefined {
   const [got, add] = useState<ReadonlyMap<ExamId, Exam | null>>(new Map(first.id ? [[first.id, first.exam]] : []));
   useEffect(() => { soundsFor(id); if (id && !got.has(id)) void loadExam(id).then(e => add(all => new Map(all).set(id, e))); }, [id]);
+  useEffect(() => followVoice(id), [id]);
   return id ? got.get(id) : null;
 }
 

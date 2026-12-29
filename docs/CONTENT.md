@@ -401,6 +401,50 @@ The 60 sounds of LanguageCert General's listening were made on 28 December 2026,
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
 The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 
+### Other people as the examiner
+
+A learner can choose who speaks as the examiner. The people are in `src/people.json`, and the first one is the usual voice of every exam that no `usualFor` names: George is the usual one of IELTS for UKVI. The usual person has the exam's own sounds, at the speed of `scripts/audio-<exam>.json`. `id` is used in folders and saved on devices, so it never changes.
+`engine` is `kokoro` or `piper`, `voice` the name of the voice, `speaker` the person in it if it has several, `credit` an entry in `src/credits.ts`, and `instead` gives other speakers another voice
+where they would sound like this person. The names are invented, because these are computer voices.
+
+[Piper](https://github.com/OHF-Voice/piper1-gpl) speaks with accents that Kokoro does not have. The program has the GPL 3 or later, and it is only used on our computer: the app has the finished sounds. The voices Alba and VCTK are
+CC BY 4.0, from the University of Edinburgh. Our recordings with them are CC BY 4.0 too, and name both. Piper needs a Python with `piper-tts` (1.5 or later) and a folder with `en_GB-alba-medium.onnx`, `en_GB-vctk-medium.onnx` and the `.onnx.json` of each, from
+[rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
+
+**These sounds are not in Git**, because there are more than 300 MB of them. A release of this repository has them, one file for each person and exam, and the build gets them from there. To add or change some:
+
+1. Change what you like: a line of an exam, a person in `src/people.json`, or `spoken`, `speeds` and `takes` in `scripts/people/<exam>-<person>.json`. Merge it. Until there is a new release, the usual voice says the lines that have changed. If that is more than one line in ten, the person is not offered for that exam.
+2. On GitHub: **Actions**, **Make voice files**, **Run workflow**, with the name of a new release: `voices-1`, then `voices-2` and so on. It makes only what no release has as it is today, one job for each person and exam. `only` limits it to a few, for a try. A release that exists is never changed. If some jobs fail, the release has the others, and `heard.md`, the summary of the run and `pin` say who is missing. Pin it, and then a run with the next name makes the rest. Without a merge: put the same two values in `.github/voice-files.json`, and push that to the branch that the workflow names under `push`. (**Re-run failed jobs** only helps if there is no release yet.)
+3. Read `heard.md` in the release, and listen to the lines in it.
+4. `node scripts/voice-files.mjs pin --release voices-1` gets the release, checks every byte, and writes `scripts/people/`. Commit that in a small change. Only then does the site offer these voices.
+
+A job runs `scripts/make-voice.mjs`: it makes the sounds, and Whisper small (English) writes down each new one. A line that is not heard as written is made again, up to eight times, also at another speed or without the last mark, and the best one stays. What is still not right is no error, but stands in `heard.md`. A sound that is silent, or less than half or more than twice as long as in the usual voice, gets eight more takes (three with Kokoro, at other speeds). If none is right, the line is left out: `without` in `scripts/people/<exam>-<person>.json` says why, the usual voice says it, and the next release tries again with new takes. The job only fails if that is more than one line in ten.
+Piper needs chance for each sound. It begins at a number that comes from the exam, the person, the line and the take, so the same line is the same sound again on the same kind of machine. `scripts/voices/` fixes every program and model that this needs.
+
+To make sounds on your own computer, for a try:
+
+```sh
+npm ci --ignore-scripts --prefix scripts/voices
+python3.11 -m venv ../voices && ../voices/bin/pip install --require-hashes -r scripts/voices/requirements.txt
+node scripts/voice-models.mjs ../voice-models
+node scripts/make-voice.mjs --exam gese-5 --person callum --models ../voice-models --tts scripts/voices --piper ../voices/bin/python
+```
+
+- The sounds go to `public/audio/people/<person>/<exam>/`, which Git ignores, and the hashes to `scripts/people/<exam>-<person>.json`. That file can also have `spoken` and `speeds`, as above, and `bitrate`, which is 40 kbps for these. `takes` says which try of Piper it was. `lines` belongs to the sounds: `make-audio.mjs` writes it, and `pin` takes it from the release. `pack` says where the sounds are and what each must be.
+  When `make-audio.mjs` changes a sound, it takes `pack` out, because the release no longer has what is here. It stops if a release has sounds that are not here: `npm run people` gets them. If your folder has other sounds than the pins say, it stays as it is and the checks tell you. Delete it to get the pinned ones.
+  At 32 kbps the MP3 encoder cuts off everything above 6 kHz, which "s" and "f" need. At 40 it cuts at 10 kHz, as at 48. The loudness is that of the exam.
+- Cloudflare refuses a site of more than 20,000 files, and then nothing at all is published. So the build stops adding people at 17,000: it counts everything else first, then lets people in by their place in `src/people.json`, and for each by the exam's place in `RULES`.
+  From the first who does not fit, everybody is left out, so each exam keeps some people, and the same ones each time. The build log says so in capitals. Today all of them fit, with about 15,600.
+- Only the lines of the examiner are made, and those whose voice `instead` changes. The build makes the choice appear where nine lines in ten have a sound of today. `npm run validate` says which do not, and stops if two people in a set would sound the same.
+- `make-audio.mjs` alone makes the sounds without listening. With `--only <id>` it makes one again, and also prints the sounds that Piper was asked to say. For another try of Piper, change the number in `takes`.
+- To say a line in other sounds, or to work on `scripts/piper-say.py`: these voices have one sign each for the vowels of "my", "town", "boy" and "day" (`phoneme_id_map`). Taken apart into two letters, "I" was heard
+  as "he", "kite" as "Kate", and "I've" lost its "v".
+- The usual voice of an exam in `scripts/audio-<exam>.json` must be that of its usual person, or the checks stop.
+
+Whisper small listened to all sounds of a first set for the six people in Grade 5 (29 December 2026). Their `spoken` and `speeds` come from it. A line that was not heard as written was made again, up to eight times, also at another speed or without the last mark, and the best one was kept.
+What is left is mostly spelling and words that sound the same (two, too). Two lines are a little less clear with several voices: "Tell me about a place you've visited recently" was heard as "you visited", and "with music on" as one word.
+No person has listened yet.
+
 ## General practice
 
 `content/general.json` is original too. A pair of words must differ in one sound only, in standard southern British English, and both words

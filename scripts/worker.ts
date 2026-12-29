@@ -1,14 +1,27 @@
 import { createHash } from 'node:crypto';
+import type { Known } from './audio-lines.ts';
 import { CHECK_CSP, ONLY } from './headers.ts';
 
 export const print = (bytes: string | Uint8Array) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 
 type Files = Record<string, Uint8Array>;
-/** Fills in the service worker's blanks: what to install, with the fingerprint of each file in `prints`, and the fingerprint of every sound file. `voices` holds the sounds of each exam, by its id. */
-export function worker(source: string, version: string, files: string[], voices: Record<string, Files>, more: Files = {}, prints: Record<string, string> = {}): string {
+/** What a person's sounds are called for the worker and the page: the exam and the person. */
+export const packName = (exam: string, person: string) => `${exam}/${person}`;
+const SHORT = 8; // letters of a fingerprint
+/**
+ * The sounds of one person for one exam, as short as possible, because everybody downloads the worker: a piece of each fingerprint, in the order of the exam's own sounds, and
+ * spaces for a sound that the person does not have. `usual`: the exam's sounds, `mine`: the person's, both by their line. `away`: the site does not have them this time, so nobody
+ * is offered them, but whoever has them stored keeps them.
+ */
+export function packOf(usual: string[], mine: Known, away = false): { size: number; prints: string; away?: true } {
+  const odd = Object.keys(mine).filter(id => !usual.includes(id)); if (odd.length) throw new Error(`${odd[0]} is not a sound of the exam`);
+  return { size: Object.values(mine).reduce((n, [size]) => n + size, 0), prints: usual.map(id => (mine[id] ? mine[id][1].slice(0, SHORT) : ' '.repeat(SHORT))).join(''), ...(away && { away }) };
+}
+/** Fills in the service worker's blanks: what to install, with the fingerprint of each file in `prints`, and the fingerprint of every sound file. `voices` holds the sounds of each exam, by its id, and `packs` those of other people, by `packName`. */
+export function worker(source: string, version: string, files: string[], voices: Record<string, Files>, more: Files = {}, prints: Record<string, string> = {}, packs: Record<string, ReturnType<typeof packOf>> = {}): string {
   const set = (x: Files) => ({ of: Object.fromEntries(Object.entries(x).map(([p, b]) => [p, print(b)])), size: Object.values(x).reduce((n, b) => n + b.length, 0) });
-  const blanks: Record<string, unknown> = { __FILES__: files, __PRINTS__: prints, __SETS__: { ...Object.fromEntries(Object.entries(voices).map(([id, x]) => [id, set(x)])), more: set(more) } };
-  return source.replace('__VERSION__', version).replace('__CHECK_POLICY__', JSON.stringify(CHECK_CSP + ONLY)).replace(/__(?:FILES|PRINTS|SETS)__/g, k => JSON.stringify(blanks[k]));
+  const blanks: Record<string, unknown> = { __FILES__: files, __PRINTS__: prints, __SETS__: { ...Object.fromEntries(Object.entries(voices).map(([id, x]) => [id, set(x)])), more: set(more) }, __PACKS__: packs };
+  return source.replace('__VERSION__', version).replace('__CHECK_POLICY__', JSON.stringify(CHECK_CSP + ONLY)).replace(/__(?:FILES|PRINTS|SETS|PACKS)__/g, k => JSON.stringify(blanks[k]));
 }
 
 interface Chunk { type: 'chunk'; isEntry: boolean; fileName: string; facadeModuleId: string | null; imports: string[]; dynamicImports: string[]; viteMetadata?: { importedCss: Set<string>; importedAssets: Set<string> } }

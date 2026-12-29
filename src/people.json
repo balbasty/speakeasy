@@ -1,0 +1,9 @@
+[
+  { "id": "emma", "label": "Emma", "accent": "a woman, standard British accent", "engine": "kokoro", "voice": "bf_emma", "speed": 0.8, "credit": "kokoro" },
+  { "id": "george", "label": "George", "accent": "a man, standard British accent", "engine": "kokoro", "voice": "bm_george", "speed": 0.9, "credit": "kokoro", "usualFor": ["ielts-ukvi"], "instead": { "bm_george": "bm_daniel" } },
+  { "id": "alba", "label": "Alba", "accent": "a woman, Scottish accent", "engine": "piper", "voice": "en_GB-alba-medium", "speed": 0.83, "credit": "alba" },
+  { "id": "callum", "label": "Callum", "accent": "a man, Edinburgh accent", "engine": "piper", "voice": "en_GB-vctk-medium", "speaker": "p252", "speed": 0.83, "credit": "vctk" },
+  { "id": "jack", "label": "Jack", "accent": "a man, Yorkshire accent", "engine": "piper", "voice": "en_GB-vctk-medium", "speaker": "p270", "speed": 0.83, "credit": "vctk", "instead": { "bm_lewis": "bm_george", "bm_george": "bm_lewis" } },
+  { "id": "megan", "label": "Megan", "accent": "a woman, Cardiff accent", "engine": "piper", "voice": "en_GB-vctk-medium", "speaker": "p253", "speed": 0.83, "credit": "vctk" },
+  { "id": "erin", "label": "Erin", "accent": "a woman, Belfast accent", "engine": "piper", "voice": "en_GB-vctk-medium", "speaker": "p293", "speed": 0.83, "credit": "vctk" }
+]

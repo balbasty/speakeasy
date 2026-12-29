@@ -12,11 +12,12 @@ import type { Subject } from './prompts.ts';
 import { ARMS, summarise } from './results.ts';
 import type { Arm, Comparison, Load, Turn } from './results.ts';
 import { Choose, Session } from './session.tsx';
+import type { Voice } from './voice.ts';
 
 export const nameOf = (a: Arm) => (a === 'prepared' ? 'Prepared lines' : SOURCES[a].name);
 const LETTERS = ['A', 'B', 'C'], REPLIES = 5, HOLD = 3000;
 
-interface Props { all: Subject[]; areas: readonly Area[]; small: Small; voice: string; /** How long loading took before, in milliseconds. */ usual: number; onOpen(running: boolean): void; onEnd(c: Comparison, loads: Load[]): void }
+interface Props { all: Subject[]; areas: readonly Area[]; small: Small; voice: Voice; /** How long loading took before, in milliseconds. */ usual: number; onOpen(running: boolean): void; onEnd(c: Comparison, loads: Load[]): void }
 type State = { is: 'off'; problem?: string } | { is: 'preparing' | 'talking'; block: number } | { is: 'over'; result: Comparison };
 
 /**
@@ -27,7 +28,7 @@ type State = { is: 'off'; problem?: string } | { is: 'preparing' | 'talking'; bl
 export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Props) {
   const [subject, setSubject] = useState(all[0]!);
   const [state, setState] = useState<State>({ is: 'off' });
-  const run = useRef({ id: 0, order: [] as Arm[], turns: [] as Turn[], loads: [] as Load[], slowest: 0, hold: HOLD, course: null as Course | null });
+  const run = useRef({ id: 0, order: [] as Arm[], turns: [] as Turn[], loads: [] as Load[], slowest: 0, hold: HOLD, lot: 0, course: null as Course | null });
   useEffect(() => () => { run.current.id++; }, []);
 
   async function prepare(block: number) {
@@ -44,7 +45,7 @@ export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Prop
       if (id === r.id) setState({ is: 'talking', block });
     } catch (e) { if (id === r.id) { end(); setState({ is: 'off', problem: `Examiner ${LETTERS[block]} could not be loaded, so the comparison has ended. ${describe(e)}` }); } }
   }
-  function start() { Object.assign(run.current, { id: run.current.id + 1, order: shuffled(ARMS), turns: [], loads: [], slowest: usual, hold: HOLD, course: null }); onOpen(true); void prepare(0); }
+  function start() { Object.assign(run.current, { id: run.current.id + 1, order: shuffled(ARMS), turns: [], loads: [], slowest: usual, hold: HOLD, lot: Math.random(), course: null }); onOpen(true); void prepare(0); }
   function end() { run.current.id++; run.current.course = null; setState({ is: 'off' }); onOpen(false); void stop(); }
   function blockEnd(block: number, turns: Turn[]) {
     const r = run.current;
@@ -70,7 +71,7 @@ export function Compare({ all, areas, small, voice, usual, onOpen, onEnd }: Prop
       {running && <h3>Examiner {LETTERS[block]} <span class="size">{block + 1} of {ARMS.length}</span></h3>}
       {state.is === 'preparing' && <><p role="status">Getting examiner {LETTERS[block]} ready. Please keep this tab open and in front…</p><progress aria-label={`Getting examiner ${LETTERS[block]} ready`} /></>}
       {state.is === 'talking' && run.current.course && (
-        <Session key={`${run.current.id}.${block}`} course={run.current.course} arm={run.current.order[block]!} hear={small.hear} voice={voice}
+        <Session key={`${run.current.id}.${block}`} course={run.current.course} arm={run.current.order[block]!} hear={small.hear} voice={voice} lot={run.current.lot}
           blind={{ hold: run.current.hold, most: REPLIES, before: run.current.turns.slice(0, REPLIES).map(t => t.you), onEnd: turns => blockEnd(block, turns) }} />
       )}
       {running && <button type="button" class="btn quiet" onClick={end}>Stop comparing</button>}

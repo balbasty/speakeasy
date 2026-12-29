@@ -2,16 +2,18 @@
   "name": "speakeasy",
   "private": true,
   "version": "0.1.0",
+  "license": "GPL-3.0-only",
   "type": "module",
   "imports": { "#content/*": "./content/*.json" },
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && npm run models && vite build",
+    "build": "npm run validate && npm run models && npm run people && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "node e2e/run.mjs",
     "test:hands": "node e2e/hands.mjs",
+    "test:voices": "node e2e/voices.mjs",
     "test:sizes": "node e2e/sizes.mjs",
     "test:examiner": "node e2e/examiner.mjs",
     "test:answers": "node e2e/answers.mjs",
@@ -22,6 +24,7 @@
     "test:sounds": "node e2e/sounds.mjs",
     "test:webkit": "node e2e/webkit.mjs",
     "models": "node scripts/model-files.mjs",
+    "people": "node scripts/voice-files.mjs get",
     "validate": "node scripts/validate.ts"
   },
   "engines": {

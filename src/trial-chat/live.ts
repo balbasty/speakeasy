@@ -4,10 +4,13 @@ import { SafeExaminer } from '../understand/examiner.ts';
 import { startModel } from '../understand/start.ts';
 import { describe } from '../errors.ts';
 import type { ChatEngine } from './engine.ts';
-import { SOURCES } from './models.ts';
+import { SOURCES, VOICE } from './models.ts';
 import type { Chat } from './models.ts';
 import { getMarker, loadSaved, saveAll, setMarker } from './results.ts';
 import type { Load, Step } from './results.ts';
+import { sleep } from './piper/player.ts';
+import { Piper } from './piper/start.ts';
+import type { Reader } from './piper/start.ts';
 import { startChat } from './start.ts';
 import { checkedParts, world } from './weights.ts';
 
@@ -61,6 +64,26 @@ export async function loadSmall(onProgress: (share: number) => void): Promise<Sm
   return { chooser: new SafeExaminer(own, 60_000), hear: async sound => { doing('hear'); try { return await own.write([sound]); } finally { doing(null); } } };
 }
 export async function stopSmall(): Promise<void> { const old = small; small = null; writeMarker(); await old?.stop(); }
+
+/** The voice: at most one, apart from the large model, so that either can fail alone. */
+let piper: Piper | null = null, voiceRun = 0, voiceEnding: Promise<unknown> = Promise.resolve();
+/** Downloads and checks the voice without starting it. If there is no room, nothing of it stays. */
+export async function downloadVoice(onBytes: (n: number) => void, signal: AbortSignal): Promise<void> { for await (const part of checkedParts(VOICE, await world(), { save: 'must', signal })) onBytes(part.length); }
+/** Gets the voice, from this device where it is saved, and starts it. Null if it was stopped or started again meanwhile. */
+export async function loadVoice(save: boolean, onProgress: (done: number | 'starting') => void): Promise<Reader | null> {
+  const ended = stopVoice(), mine = voiceRun;
+  await ended;
+  if (mine !== voiceRun) return null;
+  const own = piper = new Piper(save, done => { if (mine === voiceRun) onProgress(done); });
+  try { await own.ready; } catch (e) { if (mine !== voiceRun) return null; void stopVoice(); throw new Error(describe(e)); }
+  return mine === voiceRun ? own : null;
+}
+/** Settles when the memory has been given back. */
+export function stopVoice(): Promise<unknown> {
+  const old = piper;
+  voiceRun++; piper = null; sleep();
+  return voiceEnding = Promise.all([voiceEnding, old?.stop()]);
+}
 
 /** Closing the page is not a crash. */
 export function watchPage(): () => void {

@@ -1,0 +1,2 @@
+/** Where espeak.wasm comes from. It is under the GPL, so whoever gets it can also get exactly this source, with scripts/espeak/ that builds it. The commit is the one that Piper itself uses, whose voices learned from its sounds. */
+export const ESPEAK = { repo: 'https://github.com/espeak-ng/espeak-ng.git', commit: '724808c5a83f9ef95fdd0db886ba7ba537ff224a', version: '1.52.0.1', /** SHA-256 of the file. The same source and the same tools give the same file, byte for byte. */ made: '1e992c7508603b78660088e94527bef6dd4a5fccee9f019f69fae5f03bd8da57' };

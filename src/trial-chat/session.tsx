@@ -14,6 +14,7 @@ import { RATINGS, turnOf } from './results.ts';
 import type { Arm, Rating, Turn } from './results.ts';
 import { HELP } from '../safety/safety.ts';
 import { hush, speak } from './voice.ts';
+import type { Voice } from './voice.ts';
 
 const MOST = 60; // seconds of speech in one turn
 export const RATED: Record<Rating, string> = { good: 'Good', off: 'Slightly off', wrong: 'Wrong' };
@@ -36,10 +37,10 @@ export function Choose({ all, value, disabled, onPick }: { all: Subject[]; value
 
 type Stage = 'ready' | 'opening' | 'recording' | 'writing' | 'thinking' | 'rate' | 'over';
 export interface Blind { /** A reply is never shown sooner than this, in milliseconds. */ hold: number; /** How many replies to rate. */ most: number; /** What the reader said to an earlier examiner. */ before: string[]; onEnd(turns: Turn[]): void }
-interface Props { course: Course; arm: Arm; hear: Small['hear'] | null; voice: string; blind?: Blind; onTurn?(t: Turn): void; onBusy?(busy: boolean): void; onBroken?(problem: string): void }
+interface Props { course: Course; arm: Arm; hear: Small['hear'] | null; voice: Voice; /** Drawn once for the talk, from 0 to 1. It says who reads, if that is to be someone new each time. */ lot: number; blind?: Blind; onTurn?(t: Turn): void; onBusy?(busy: boolean): void; onBroken?(problem: string): void }
 
 /** One talk with one examiner. Everything said is shown as plain text. Give it a new `key` for each talk. */
-export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBroken }: Props) {
+export function Session({ course, arm, hear, voice, lot, blind, onTurn, onBusy, onBroken }: Props) {
   const [stage, setStage] = useState<Stage>('ready');
   const [log, setLog] = useState([{ you: false, text: firstLine(course.subject).text }]);
   const [words, setWords] = useState('');
@@ -48,9 +49,11 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
   const [level, setLevel] = useState(0);
   const [last, setLast] = useState<Outcome | null>(null);
   const [rated, setRated] = useState<Turn[]>([]);
+  const spoken = useRef(voice); // a turn may begin before the voice is ready and end after
+  spoken.current = voice;
   const waiting = useRef<Turn | null>(null), recording = useRef<Recording | null>(null), abort = useRef(new AbortController());
   const busy = stage !== 'ready' && stage !== 'rate' && stage !== 'over';
-  useEffect(() => { speak(firstLine(course.subject).text, voice); return () => { abort.current.abort(); hush(); }; }, []);
+  useEffect(() => { speak(firstLine(course.subject).text, voice, lot); return () => { abort.current.abort(); hush(); }; }, []);
   useEffect(() => { onBusy?.(busy); }, [busy]);
 
   async function send(raw: string, hearMs?: number) {
@@ -63,7 +66,7 @@ export function Session({ course, arm, hear, voice, blind, onTurn, onBusy, onBro
     setWords('');
     if (o.help) { setHelp(o.help); setStage('ready'); return; } // these words are kept nowhere, not even in the talk above
     setLog(all => [...all, { you: true, text: o.you || '…' }, { you: false, text: o.text }]);
-    speak(o.text, voice);
+    speak(o.text, spoken.current, lot);
     const t = turnOf(o, { arm, where: idOf(course.subject), spoken: hearMs !== undefined, ...(hearMs !== undefined && { hearMs }) })!;
     if (blind && o.by !== 'unkind') { waiting.current = t; setStage('rate'); } else { setLast(o); if (!blind) onTurn?.(t); setStage('ready'); }
     if (course.broken && !blind) onBroken?.(course.problem);

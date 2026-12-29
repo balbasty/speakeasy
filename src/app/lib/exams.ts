@@ -44,7 +44,7 @@ export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load()
 /** The list in the order of a chooser: by who gives the exam, and then by level, the easiest first. */
 export const byProvider = (all: readonly Offered[] = EXAMS): { provider: string; exams: Offered[] }[] => [...new Set(all.map(e => e.provider))].sort().map(provider => ({ provider, exams: all.filter(e => e.provider === provider).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) }));
 
-export const soundsOf = (exam: Exam) => `./audio/${exam.id}/`;
+export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 /** What a practice was about, in words, from the ids stored with it. Ids that no longer exist are left out. */
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];

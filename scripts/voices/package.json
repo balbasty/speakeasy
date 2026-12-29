@@ -1,0 +1,8 @@
+{
+  "name": "voices",
+  "private": true,
+  "description": "What makes the examiner's sounds, apart from the app: see docs/CONTENT.md",
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}
