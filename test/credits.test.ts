@@ -5,6 +5,9 @@ import { describe, expect, it } from 'vitest';
 import { licences, packageOf, packagesOf, thirdParty, uncredited } from '../scripts/credits.ts';
 import { reflow } from '../src/app/lib/reflow.ts';
 import { CREDITS, type Credit } from '../src/credits.ts';
+import type { Manifest } from '../scripts/audio-lines.ts';
+import { ALL } from '../src/app/lib/exams.ts';
+import { PEOPLE } from '../src/app/lib/people.ts';
 import { MODELS } from '../src/models.ts';
 import { SOURCES as CHATS } from '../src/trial-chat/models.ts';
 import { SOURCES } from '../src/understand/models.ts';
@@ -32,9 +35,13 @@ describe('the credits', () => {
   it('name every voice that speaks', () => {
     const exam = JSON.parse(read('scripts/audio-gese-7.json')) as { voice: string }, general = JSON.parse(read('scripts/audio-general.json')) as { voices: Record<string, string>; changes: Record<string, { voice?: string }> };
     for (const v of [exam.voice, ...Object.values(general.voices), ...Object.values(general.changes).flatMap(c => c.voice ?? [])]) expect(CREDITS.find(c => c.id === 'kokoro')!.use).toContain(v);
+    for (const { id } of ALL) { const m = JSON.parse(read(`scripts/audio-${id}.json`)) as Manifest; for (const v of [m.voice!, ...Object.values(m.voices ?? {}), ...Object.values(m.by ?? {}).flatMap(b => b.voice ?? []), ...Object.values(m.casts ?? {}).flat()]) expect(CREDITS.find(c => c.id === 'kokoro')!.use, id).toContain(v); }
+  });
+  it('name every person who can be the examiner, with the licence of the voice', () => {
+    for (const p of PEOPLE) { const c = CREDITS.find(x => x.id === p.credit)!; expect(c, p.id).toBeDefined(); expect(c.use).toContain(p.credit === 'kokoro' ? p.voice : p.label); if (p.speaker) expect(c.use).toContain(`${p.label} (${p.speaker})`); if (p.engine === 'piper') expect(`${c.licence} ${c.what}`).toMatch(/^CC BY 4\.0 .*Centre for Speech Technology Research \(CSTR\), University of Edinburgh/); }
   });
   it('have an address, a home and a real licence text each', () => {
-    const texts = licences(), sign: Record<string, RegExp> = { MIT: /Permission is hereby granted, free of charge/, 'Apache 2.0': /Apache License\s+Version 2\.0, January 2004/, 'SIL Open Font License 1.1': /SIL OPEN FONT LICENSE Version 1\.1/ };
+    const texts = licences(), sign: Record<string, RegExp> = { MIT: /Permission is hereby granted, free of charge/, 'Apache 2.0': /Apache License\s+Version 2\.0, January 2004/, 'SIL Open Font License 1.1': /SIL OPEN FONT LICENSE Version 1\.1/, 'CC BY 4.0': /Creative Commons Attribution 4\.0 International/ };
     expect(new Set([...CREDITS.map(c => c.id), 'tools']).size).toBe(CREDITS.length + 1);
     for (const c of CREDITS) { expect(c.id).toMatch(/^[a-z0-9-]+$/); expect(c.home).toMatch(/^https:/); expect(texts[c.id], c.id).toMatch(sign[c.licence]!); for (const t of c.texts) expect(!!t.from, t.file).toBe(t.file.startsWith('licences/')); }
     expect(texts.vite).not.toMatch(/jridgewell/);

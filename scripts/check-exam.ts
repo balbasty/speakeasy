@@ -342,8 +342,9 @@ export function checkExam(data: unknown): string[] {
 }
 
 /** Every line needs its own MP3, and every MP3 its line. `files` maps file names to what is in them. */
-export function checkAudio(exam: Exam, files: ReadonlyMap<string, Uint8Array>): string[] {
-  const errors: string[] = [], wanted = new Set(linesOf(exam).map(l => `${l.id}.mp3`));
+export const checkAudio = (exam: Exam, files: ReadonlyMap<string, Uint8Array>): string[] => checkSounds(linesOf(exam).map(l => l.id), files);
+export function checkSounds(ids: readonly string[], files: ReadonlyMap<string, Uint8Array>): string[] {
+  const errors: string[] = [], wanted = new Set(ids.map(id => `${id}.mp3`));
   for (const f of wanted) {
     const b = files.get(f);
     if (!b) errors.push(`audio ${f} is missing`);

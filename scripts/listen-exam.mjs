@@ -1,5 +1,5 @@
 // Listens to the examiner's lines of an exam: measures each clip, and a speech model writes down what it hears.
-//   node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out <file.jsonl> [--model onnx-community/moonshine-base-ONNX] [--only id,id]
+//   node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out <file.jsonl> [--model onnx-community/moonshine-base-ONNX] [--person callum] [--only id,id]
 // Of the listening with marked answers it also notes in `unheard` which answers, and which words that prove one, the model did not hear: a voice that says these badly makes a question unfair.
 // The folder holds the model as on Hugging Face. A second run goes on where the first stopped, and listens again to clips that have changed.
 import { execFileSync } from 'node:child_process';
@@ -9,13 +9,14 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { AutoModelForSpeechSeq2Seq, AutoProcessor, AutoTokenizer, env } from '@huggingface/transformers';
 import { linesOf } from '../src/app/lib/types.ts';
+import { ownFile } from './audio-lines.ts';
 import { heardWords, unheard } from './check-heard.ts';
 
-const { values: args } = parseArgs({ options: { exam: { type: 'string' }, models: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'onnx-community/moonshine-base-ONNX' }, only: { type: 'string' } } });
-const root = resolve(import.meta.dirname, '..'), manifest = JSON.parse(readFileSync(join(root, `scripts/audio-${args.exam}.json`), 'utf8')), only = args.only?.split(',');
+const { values: args } = parseArgs({ options: { exam: { type: 'string' }, models: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'onnx-community/moonshine-base-ONNX' }, only: { type: 'string' }, person: { type: 'string' } } });
+const root = resolve(import.meta.dirname, '..'), manifest = JSON.parse(readFileSync(join(root, args.person ? ownFile(args.exam, args.person) : `scripts/audio-${args.exam}.json`), 'utf8')), folder = join(root, 'public/audio', args.person ? `people/${args.person}` : '', args.exam), only = args.only?.split(',');
 const done = new Set(existsSync(args.out) ? readFileSync(args.out, 'utf8').trim().split('\n').filter(Boolean).map((l) => { const x = JSON.parse(l); return `${x.id} ${x.print}`; }) : []);
 const exam = JSON.parse(readFileSync(join(root, `content/${args.exam}.json`), 'utf8'));
-const clips = linesOf(exam).filter((l) => !manifest.beeps?.[l.id]).map((l) => ({ ...l, file: join(root, 'public/audio', args.exam, `${l.id}.mp3`) }))
+const clips = linesOf(exam).filter((l) => !manifest.beeps?.[l.id]).map((l) => ({ ...l, file: join(folder, `${l.id}.mp3`) }))
   .filter((c) => (!only || only.includes(c.id)) && existsSync(c.file)).map((c) => ({ ...c, print: createHash('sha256').update(readFileSync(c.file)).digest('hex').slice(0, 12) })).filter((c) => !done.has(`${c.id} ${c.print}`));
 
 env.localModelPath = resolve(args.models) + '/'; env.allowRemoteModels = false;

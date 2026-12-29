@@ -234,6 +234,34 @@ The 60 sounds of its listening were made on 28 December 2026, and two models lis
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
 The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 
+### Other people as the examiner
+
+A learner can choose who speaks as the examiner. The people are in `src/people.json`, and the first one is the usual voice. `id` is used in folders and saved on devices, so it never changes.
+`engine` is `kokoro` or `piper`, `voice` the name of the voice, `speaker` the person in it if it has several, `credit` an entry in `src/credits.ts`, and `instead` gives other speakers another voice
+where they would sound like this person. The names are invented, because these are computer voices.
+
+[Piper](https://github.com/OHF-Voice/piper1-gpl) speaks with accents that Kokoro does not have. The program has the GPL, and it is only used on our computer: the app has the finished sounds. The voices Alba and VCTK are
+CC BY 4.0, from the University of Edinburgh. Piper needs a Python with `piper-tts` (1.5 or later) and a folder with `en_GB-alba-medium.onnx`, `en_GB-vctk-medium.onnx` and the `.onnx.json` of each, from
+[rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices).
+
+```sh
+node scripts/make-audio.mjs --exam gese-5 --person callum --piper <python> --piper-voices <folder>
+node scripts/make-audio.mjs --exam gese-5 --person george --tts ../tts
+node scripts/listen-exam.mjs --exam gese-5 --person callum --models <folder> --out heard.jsonl
+```
+
+- The sounds go to `public/audio/people/<person>/<exam>/`, and the hashes to `scripts/people/<exam>-<person>.json`. That file can also have `spoken` and `speeds`, as above, and `bitrate`, which is 40 kbps for these.
+  At 32 kbps the MP3 encoder cuts off everything above 6 kHz, which "s" and "f" need. At 40 it cuts at 10 kHz, as at 48. The loudness is that of the exam.
+- Only the lines of the examiner are made, and those whose voice `instead` changes. The build makes the choice appear once there is a folder, and `npm run validate` stops if a sound is missing or old, or if two people in a set would sound the same.
+- A sound made with Piper is a little different each time. If a line is said badly, `--only <id>` makes it again, and also prints the sounds that it was asked to say.
+- To say a line in other sounds, or to work on `scripts/piper-say.py`: these voices have one sign each for the vowels of "my", "town", "boy" and "day" (`phoneme_id_map`). Taken apart into two letters, "I" was heard
+  as "he", "kite" as "Kate", and "I've" lost its "v".
+- For now only Grade 5 has other people.
+
+Whisper small listened to all sounds of the six people in Grade 5 (29 December 2026). A line that was not heard as written was made again, up to eight times, also at another speed or without the last mark, and the best one was kept.
+What is left is mostly spelling and words that sound the same (two, too). Two lines are a little less clear with several voices: "Tell me about a place you've visited recently" was heard as "you visited", and "with music on" as one word.
+No person has listened yet.
+
 ## General practice
 
 `content/general.json` is original too. A pair of words must differ in one sound only, in standard southern British English, and both words

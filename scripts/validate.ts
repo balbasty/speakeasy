@@ -1,9 +1,9 @@
 // Checks the content before every build. Usage: node scripts/validate.ts
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { READS, isHeard, linesOf, listensOf, phasesOf, type Exam } from '../src/app/lib/types.ts';
-import { beepClips, examClips, outdated, unready, type Manifest } from './audio-lines.ts';
+import { beepClips, clashes, examClips, outdated, ownFile, PEOPLE, personClips, unready, type Manifest, type Own } from './audio-lines.ts';
 import { spokenClips } from './general-clips.ts';
-import { RULES, checkAudio, checkExam } from './check-exam.ts';
+import { RULES, checkAudio, checkExam, checkSounds } from './check-exam.ts';
 import { checkContent, wordList } from './check-content.ts';
 import { clipsOf, type General } from '../src/app/general/types.ts';
 import { checkGeneral, checkGeneralAudio } from './check-general.ts';
@@ -29,10 +29,23 @@ const exams = EXAMS.map(name => {
   const made = read(`scripts/audio-${name}.json`) as Manifest, not = unready(exam, made); if (not.length) fail(not.map(e => `${name} audio ${e}`));
   for (const [f, b] of files) if (b.length < (made.beeps?.[f.replace(/\.mp3$/, '')] ? 1000 : 5000)) missing.push(`${name} audio ${f} is too short`);
   for (const id of outdated([...examClips(exam, made), ...beepClips(made)], made)) missing.push(`${name} audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`);
+  // Other people as the examiner, only where there are sounds of them. Then all of them must be there, and nobody else may sound the same.
+  const people = PEOPLE.slice(1).flatMap(p => {
+    const at = `public/audio/people/${p.id}/${name}`, its = ownFile(name, p.id); if (!existsSync(at) && !existsSync(its)) return [];
+    const own = existsSync(its) ? read(its) as Own : fail([`${its} is missing`]), clips = personClips(exam, made, p, own), sounds = new Map((existsSync(at) ? readdirSync(at) : []).map(f => [f, readFileSync(`${at}/${f}`)])), who = `${name} audio of ${p.label}:`;
+    missing.push(...checkSounds(clips.map(c => c.id), sounds).map(e => `${who} ${e}`), ...clashes(exam, made, p).map(e => `${who} ${e}`), ...outdated(clips, { ...own, speed: p.speed, loudness: made.loudness }).map(id => `${who} ${id}.mp3 was made from other words, or in another voice or speed. Make it again`));
+    for (const [f, b] of sounds) if (b.length < 2500) missing.push(`${who} ${f} is too short`);
+    return [`${p.label} (${([...sounds.values()].reduce((n, b) => n + b.length, 0) / 1e6).toFixed(1)} MB)`];
+  });
   if (missing.length) fail(missing);
+  if (people.length) console.log(`${exam.name} can also be heard with ${people.join(', ')}.`);
   console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.words ? `${READS.reduce((n, p) => n + (exam[p]?.papers.length ?? 0), 0)} reading papers, ` : ''}${exam.words && exam.sources ? `${exam.sources.tasks.length + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
 });
+// A folder that the build would leave aside, or the settings of sounds that nobody has.
+const PEOPLE_AUDIO = 'public/audio/people', has = (exam: string, person: string) => EXAMS.includes(exam) && PEOPLE.slice(1).some(p => p.id === person), dirs = (at: string) => (existsSync(at) ? readdirSync(at) : []);
+const strays = [...dirs(PEOPLE_AUDIO).flatMap(p => dirs(`${PEOPLE_AUDIO}/${p}`).filter(e => !has(e, p)).map(e => `${PEOPLE_AUDIO}/${p}/${e}`)), ...dirs('scripts/people').filter(f => !EXAMS.some(e => PEOPLE.slice(1).some(p => ownFile(e, p.id) === `scripts/people/${f}`))).map(f => `scripts/people/${f}`)];
+if (strays.length) fail(strays.map(s => `${s} belongs to nobody in src/people.json, or to no exam`));
 // Progress is stored by these ids, so two exams must not share one.
 const owners = new Map<string, string>(), shared: string[] = [];
 for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.words?.papers ?? []), ...(e.missing?.papers ?? []), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
