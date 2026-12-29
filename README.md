@@ -1,6 +1,6 @@
 # Speakeasy
 
-A free, unofficial web app for practising the tasks of official English speaking exams: Trinity GESE Grade 5 (B1), Grade 7 (B2) and ISE II (B2, all four skills), LanguageCert International ESOL SELT B1 (Speaking & Listening), LanguageCert General SELT (A2 to C1, practised at B2, all four skills), IELTS Life Skills B1 and IELTS for UKVI (General Training, only the speaking for now). It is not connected with any of them. The learner chooses one. [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
+A free, unofficial web app for practising the tasks of official English speaking exams: Trinity GESE Grade 5 (B1), Grade 7 (B2) and ISE II (B2, all four skills), LanguageCert International ESOL SELT B1 (Speaking & Listening), LanguageCert General SELT (A2 to C1, practised at B2, all four skills), IELTS Life Skills B1 and IELTS for UKVI (General Training, only the speaking and the writing for now). It is not connected with any of them. The learner chooses one. [docs/PLAN.md](docs/PLAN.md) holds the design, the principles and the content format.
 
 It is a static site. There is no server code, no cookies and no tracking. Recordings stay in memory on the device and are never saved, also when the optional check of sounds is on. Progress stays in the browser.
 

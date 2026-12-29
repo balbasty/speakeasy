@@ -4,11 +4,10 @@
   "level": "B2",
   "source": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking",
   "partly": {
-    "here": "speaking",
+    "here": "speaking and writing",
     "missing": [
       "listening",
-      "reading",
-      "writing"
+      "reading"
     ],
     "minutes": 165
   },
@@ -206,6 +205,22 @@
             "name": "Sounds and words: The last sound"
           }
         ]
+      }
+    ]
+  },
+  "paper": {
+    "minutes": 60,
+    "each": true,
+    "parts": [
+      {
+        "phase": "sources",
+        "minutes": 20,
+        "name": "Write a letter"
+      },
+      {
+        "phase": "writing",
+        "minutes": 40,
+        "name": "Write an essay"
       }
     ]
   },
@@ -2294,6 +2309,470 @@
       "I said how sure I was at least once, for example with \"probably\" or \"it might\".",
       "I used another word for something in the question at least once.",
       "I could understand every word of mine in the recording."
+    ]
+  },
+  "sources": {
+    "tasks": [
+      {
+        "id": "letter-sewing-machine",
+        "title": "Not back on Sunday",
+        "subject": "a borrowed sewing machine",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "A good friend has lent you a sewing machine. You promised to give it back this week, but you need to keep it a little longer. Write a letter to your friend.",
+        "cover": [
+          {
+            "point": "say what you have used the machine for",
+            "proof": "I've made curtains for both bedrooms"
+          },
+          {
+            "point": "explain why you cannot return it yet",
+            "proof": "I've broken the needle, and a small metal piece came off at the same time"
+          },
+          {
+            "point": "suggest when and how you will give it back",
+            "proof": "How about if I bring it over the Saturday after that?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Priya,\n\nI hope you had a lovely time at your sister's. I'm writing about your sewing machine, because I'm afraid you won't get it back on Sunday as I promised.\n\nIt's been so useful! I've made curtains for both bedrooms, and last week I even turned an old tablecloth into two cushions. They aren't perfect, but everybody who sees them thinks I bought them.\n\nThe problem is that I've broken the needle, and a small metal piece came off at the same time. It was my fault, because I tried to sew through some very thick material. I've already ordered the right parts, and the shop says they'll be here by next Thursday. Please don't worry: a friend who mends these machines will check that everything works properly.\n\nHow about if I bring it over the Saturday after that? I could come at about eleven, and then I'd like to take you out for lunch to say thank you. If you need a machine before then, just tell me and I'll find one for you.\n\nSorry again, and see you soon!\n\nLots of love,\nElena"
+      },
+      {
+        "id": "letter-old-town",
+        "title": "Moving to my old town",
+        "subject": "moving to a town",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "A good friend has found a job in a town where you used to live, and is going to move there next month. Write a letter to your friend.",
+        "cover": [
+          {
+            "point": "recommend a part of the town to live in",
+            "proof": "I'd look for a flat near the old harbour"
+          },
+          {
+            "point": "describe what you liked about living there",
+            "proof": "What I liked most was how easy it was to get to know people."
+          },
+          {
+            "point": "warn your friend about something",
+            "proof": "There's one thing you should be ready for, and that's the wind."
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Tomasz,\n\nCongratulations on the new job! I was so pleased when I read that you're moving to my old town, because I spent four very happy years there.\n\nIf I were you, I'd look for a flat near the old harbour. It's only ten minutes from the centre by bike, the rents aren't too high, and there's a good market on Fridays. The streets around the station are cheaper, but the trains start at five in the morning, so you wouldn't sleep much.\n\nWhat I liked most was how easy it was to get to know people. I joined a walking group in my first month, and some of its members are still close friends of mine. In summer we used to meet on the beach after work and stay until it got dark.\n\nThere's one thing you should be ready for, and that's the wind. It blows nearly all winter, and umbrellas are useless, so buy a proper coat before you go. Most restaurants close early, too.\n\nWould you like me to introduce you to some of my old friends? They'd be happy to show you around.\n\nAll the best,\nAmir"
+      },
+      {
+        "id": "letter-anniversary",
+        "title": "Fifty years together",
+        "subject": "a family party",
+        "genre": "letter",
+        "style": "personal",
+        "prompt": "Your grandparents will soon have been married for fifty years, and you are organising a party for them. Your favourite cousin lives abroad. Write a letter to your cousin.",
+        "cover": [
+          {
+            "point": "describe your plans for the party",
+            "proof": "It'll be on Saturday the 14th, in the garden of my parents' house."
+          },
+          {
+            "point": "explain why you would like your cousin to come",
+            "proof": "it would mean so much to them if you came"
+          },
+          {
+            "point": "ask your cousin to help you with something",
+            "proof": "Would you mind choosing about ten and sending me copies by the end of July?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Mei,\n\nHow are you? I've got some exciting news. Grandma and Grandad got married fifty years ago this September, so we're going to give them a party.\n\nIt'll be on Saturday the 14th, in the garden of my parents' house. We're expecting about forty guests, and everybody is going to bring a dish. After lunch, my brother's band will play the songs that the two of them used to dance to.\n\nI know it's a long journey, but it would mean so much to them if you came. They talk about you all the time, and Grandma still has one of your drawings on her kitchen wall. Besides, we cousins haven't all been in the same place since we were at school. You could stay with me for as long as you like.\n\nCould I also ask you for some help? I'm making a book of old family photographs, and I know your mum gave you a whole box of them. Would you mind choosing about ten and sending me copies by the end of July?\n\nLet me know soon if you can come. I'm already looking forward to seeing you!\n\nLove,\nJing"
+      },
+      {
+        "id": "letter-bathroom",
+        "title": "Two weeks of builders",
+        "subject": "a new bathroom",
+        "genre": "letter",
+        "style": "semi-formal",
+        "prompt": "You are going to have some work done in your flat, and it will be noisy. Your neighbour Mr Okafor lives below you, but you do not know him very well. Write a letter to Mr Okafor.",
+        "cover": [
+          {
+            "point": "explain what work will be done and when",
+            "proof": "On Monday 3 March, two builders are coming to replace my old bathroom."
+          },
+          {
+            "point": "say how you will try to keep the noise down",
+            "proof": "I have asked the builders not to start before nine and to finish by four"
+          },
+          {
+            "point": "ask Mr Okafor for something that the builders need",
+            "proof": "Would it be possible for them to come in for about ten minutes one day next week?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Mr Okafor,\n\nI live in the flat above yours, and I am writing to let you know about some work that will begin here soon.\n\nOn Monday 3 March, two builders are coming to replace my old bathroom. They will take out the bath, put in a shower and lay a new floor. If everything goes well, they should need about two weeks.\n\nI am afraid that the first few days will be quite loud. I am sorry about this, especially as you often work at home. To make this easier for you, I have asked the builders not to start before nine and to finish by four. They will not work at weekends, and I will clean the stairs myself every evening.\n\nThere is also something I would like to ask you. The builders have to look at the pipes above your bathroom ceiling. Would it be possible for them to come in for about ten minutes one day next week? Any time that suits you would be fine, and I would of course be there too.\n\nIf you have any questions, please knock on my door.\n\nYours sincerely,\nLucia Ferreira"
+      },
+      {
+        "id": "letter-missed-classes",
+        "title": "Three missed lessons",
+        "subject": "missing an evening course",
+        "genre": "letter",
+        "style": "semi-formal",
+        "prompt": "You are taking an evening course, and you have to hand in a project at the end. You will not be able to go to the next few classes. Write a letter to your teacher, Ms Lindqvist.",
+        "cover": [
+          {
+            "point": "explain why you will miss the classes",
+            "proof": "I have been asked to do the evening shift for her until the end of April"
+          },
+          {
+            "point": "say how you plan to keep up with the course",
+            "proof": "I will also do the exercises in the book on my days off"
+          },
+          {
+            "point": "ask a question about the final project",
+            "proof": "Could you tell me whether I could have a few more days for it?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Ms Lindqvist,\n\nI am a student in your web design class on Tuesday evenings. I am writing because I will have to miss the next three lessons.\n\nThe reason is a change at work. One of my colleagues at the hotel has had an operation, and I have been asked to do the evening shift for her until the end of April. I would have preferred another solution, but nobody else was free.\n\nI am enjoying the course very much, and I do not want to fall behind. Daniela, who sits next to me, has offered to send me her notes after every lesson. I will also do the exercises in the book on my days off, and I could show them to you when I come back.\n\nThere is one thing that I am not sure about. The project has to be finished by 10 May, which is only a week after my return. Could you tell me whether I could have a few more days for it? If not, I would be grateful for some advice on which parts to do first.\n\nThank you very much for your help.\n\nYours sincerely,\nSamuel Mensah"
+      },
+      {
+        "id": "letter-first-bus",
+        "title": "The first bus",
+        "subject": "a new bus timetable",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "The bus company in your area has a new timetable, and the times are a problem for you. Write a letter to the company.",
+        "cover": [
+          {
+            "point": "say which bus you take and why you need it",
+            "proof": "I have used this bus to get to the hospital for the last six years."
+          },
+          {
+            "point": "explain what problems the new times cause",
+            "proof": "This means that I arrive twenty minutes late"
+          },
+          {
+            "point": "suggest what the company could do",
+            "proof": "would it be possible to start earlier from Monday to Friday only?"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing about the new timetable for bus 14, which came into use at the start of this month.\n\nI have used this bus to get to the hospital for the last six years. I work there as a cleaner, and my shift begins at half past six in the morning. As I do not have a car, I depend on this service.\n\nUntil last month, the first bus left at 5.50, but now it does not leave until 6.25. This means that I arrive twenty minutes late, and I have often had to ask a neighbour for a lift. I am not the only person with this problem, because several nurses used to travel with me.\n\nI understand that it is expensive to run a bus for a small number of passengers. However, would it be possible to start earlier from Monday to Friday only? Another solution would be to change the route of bus 9, which passes near the hospital at 6.10, so that it stops there.\n\nI would be grateful if you could consider these suggestions, and I look forward to your reply.\n\nYours faithfully,\nNadia Rahman"
+      },
+      {
+        "id": "letter-theatre",
+        "title": "Help at the theatre",
+        "subject": "a theatre visit",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "You recently went to a theatre with an older relative. There was a problem when you arrived, and a member of staff was very helpful. Write a letter to the manager of the theatre, whose name you do not know.",
+        "cover": [
+          {
+            "point": "describe the problem",
+            "proof": "there was a notice on it saying that it was out of order"
+          },
+          {
+            "point": "explain how the member of staff helped you",
+            "proof": "He found two free seats on the ground floor"
+          },
+          {
+            "point": "suggest how the theatre could avoid such problems",
+            "proof": "you could send a short message to everybody who has booked seats upstairs"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI would like to thank one of your staff for his kindness when I came to your theatre with my grandmother on Friday 8 November.\n\nMy grandmother is eighty-four and cannot climb stairs. I had booked seats on the first floor because your website said that there was a lift. When we arrived, however, there was a notice on it saying that it was out of order, and the play was due to begin in fifteen minutes.\n\nA young man called Mateo, who was checking tickets, noticed us straight away. He found two free seats on the ground floor, brought my grandmother a glass of water and stayed with her while I hung up our coats. After the play, he even walked with her to the taxi. Thanks to him, she had a wonderful evening.\n\nMay I also make a suggestion? If the lift is not working, you could send a short message to everybody who has booked seats upstairs. They could then ask for help in advance.\n\nI hope that you will pass on our thanks to Mateo.\n\nYours faithfully,\nAisha Karimi"
+      },
+      {
+        "id": "letter-sports-centre",
+        "title": "Half a year too much",
+        "subject": "leaving a sports centre",
+        "genre": "letter",
+        "style": "formal",
+        "prompt": "You have paid for a whole year at a sports centre, but soon you will not be able to go there any more. You have never met the manager. Write a letter to the manager.",
+        "cover": [
+          {
+            "point": "give some details of your membership",
+            "proof": "I joined on 2 January and paid £360 for the year."
+          },
+          {
+            "point": "explain why you will have to stop",
+            "proof": "My company is closing its office here and has offered me a position in another city"
+          },
+          {
+            "point": "say what you would like the manager to do",
+            "proof": "I would like to ask you to return the other half of the fee"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I said early in the letter why I am writing.",
+          "I wrote about all three points and added some details.",
+          "My tone suits the person who will read the letter.",
+          "My greeting and my ending go together.",
+          "Each paragraph has one main idea.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing to ask whether I can end my membership of your sports centre early.\n\nI joined on 2 January and paid £360 for the year. My membership includes the swimming pool and all the evening classes.\n\nUnfortunately, I will not be able to use the centre after the end of June. My company is closing its office here and has offered me a position in another city, almost three hours away by train. I only heard about this last week, so I could not have known it when I joined.\n\nI have read your rules, but they do not say what happens when a member moves away. As I will have used only six months of my membership, I would like to ask you to return the other half of the fee. If this is not possible, perhaps my colleague Ivan Petrov could use the centre in my place until December. He would be very glad to do so.\n\nI have enjoyed my time at the centre, and your staff have always been friendly. Could you please let me know your decision before 15 June?\n\nYours faithfully,\nGrace Nakamura"
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "essay-practical-skills",
+        "title": "Bread and budgets",
+        "subject": "practical skills at school",
+        "genre": "essay",
+        "prompt": "Some people say that schools should teach practical skills, such as cooking and planning a budget, even if this leaves less time for other subjects. How far do you agree with them? Give reasons for your opinion, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I said clearly whether I agree.",
+          "I also wrote about what other people could say against my opinion.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Most people leave school with some knowledge of history and chemistry, but many of them have never cooked a proper meal or thought about how to save money. I believe that schools should teach such skills, as long as the lessons do not take up too much of the week.\n\nThe main reason is that everybody needs these skills. Not every pupil will use chemistry later, but all of them will have to eat and pay bills. A young person who can cook a few simple dishes will probably eat better and spend less. In the same way, somebody who understands what a loan really costs is less likely to get into debt. When I moved into my first flat, I knew very little about food or money, and I made several expensive mistakes.\n\nIt is sometimes said that parents should teach these things at home. However, some parents work long hours, and others never learned to cook or to save money. If schools do the job, every child has the same chance.\n\nI understand the worry about other subjects. Reading, maths and science are necessary for many careers, and no pupil should lose important lessons in them. Nevertheless, two hours a week would be enough for practical skills, and these can also support the rest of the timetable. Working out the cost of a meal is a good exercise in maths, for example, and baking bread shows pupils some real chemistry.\n\nIn conclusion, I largely agree with the statement. Practical lessons prepare young people for the life that they will actually lead, and with careful planning the other subjects need not suffer."
+      },
+      {
+        "id": "essay-closing-day",
+        "title": "One day with the doors shut",
+        "subject": "shop closing days",
+        "genre": "essay",
+        "prompt": "All shops should be closed on one day of the week, so that the people who work in them can rest. How far do you agree with this opinion? Give your reasons, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I said clearly whether I agree.",
+          "I also wrote about what other people could say against my opinion.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In some places shops are open every day, while in others they are all shut on Sundays. Although I can see why people like the idea of a quiet day, I do not think that every shop should have to close.\n\nMy first reason is that many customers need shops to be open at the weekend. People who work from Monday to Friday often have no other time to buy food or choose a pair of shoes. If everything were closed on Sunday, the shops would be terribly crowded on Saturday. Some things, such as medicine or milk for a baby, cannot wait until the next morning at all.\n\nIn addition, the rule would not suit all workers. As a student, I had a job in a bookshop every Sunday, and without it I could not have paid my rent. Small family shops might also lose money, because the weekend is often their best time.\n\nThose who support the idea say that shop workers need free time and want to see their families. This is certainly true, and it is a strong argument. However, it is possible to protect workers without closing every shop. Employees could have two free days a week, including at least one full weekend a month. Besides, nurses, bus drivers and waiters also work on Sundays, and nobody suggests that hospitals or restaurants should close.\n\nFor these reasons, I disagree with the statement. Everybody should have enough time to rest, but it does not have to be the same day for all. Fair working hours would do more for shop staff than a locked door."
+      },
+      {
+        "id": "essay-housework",
+        "title": "Whose turn is it?",
+        "subject": "children and housework",
+        "genre": "essay",
+        "prompt": "Some people think that children should have regular jobs to do at home. Others believe that children should use their time for school work and play. Discuss both views and say what you think. Give reasons and examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about both views.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In some families even small children lay the table or feed the cat, while in others the parents do everything. There are reasons for both, but in my view a little housework is good for every child.\n\nThose who are against it point out that children already have busy days. After six or seven hours at school they have homework, and perhaps a music lesson or football training as well. They also need time to play, because this is how they relax and learn to get on with others. Some parents add that it is quicker to do the work themselves than to ask three times and then wash the plates again.\n\nOn the other hand, many people feel that children should help because a home belongs to everybody who lives in it. Those who have to clean the bathroom will think twice before they leave it in a mess. Regular tasks also teach skills that are needed later. My brother and I took turns to cook on Saturdays from the age of twelve, and when we left home, we could look after ourselves without any trouble.\n\nI agree with this second view, provided that the jobs suit the age of the child and do not take long. Fifteen minutes a day is not too much, and it leaves plenty of time for homework and friends. It is also important that boys and girls do the same work, and that parents remember to say thank you.\n\nTo sum up, children do need time to study and to play, but this is not a reason to free them from all housework. A small job every day teaches them to be responsible, and it makes life easier for the whole family."
+      },
+      {
+        "id": "essay-one-employer",
+        "title": "Stay or go?",
+        "subject": "staying with one employer",
+        "genre": "essay",
+        "prompt": "Some people think that it is best to work for the same company for many years. Others believe that it is better to change jobs every few years. Discuss both views and say what you think. Give reasons and examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about both views.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "My grandfather spent forty years with one printing firm, while I have already had three employers. Both ways have their advantages, and I think that the right choice depends on how far somebody has come in their career.\n\nStaying with one company has clear benefits. People who have been there for a long time know how everything works and whom to ask when there is a problem. Their colleagues trust them, so they may be given more interesting tasks or more freedom. A steady job also makes it easier to plan other parts of life, such as buying a flat or starting a family.\n\nThose who prefer to move on, however, argue that people stop learning when they do the same thing for too long. A new workplace brings new methods, new colleagues and often a higher salary. I noticed this myself when I moved from a large hotel to a small one. Suddenly I had to deal with bookings, complaints and even the accounts, and I learned more in one year than in the four years before.\n\nIn my opinion, a change is usually the better choice at the beginning of a career, because young people need to find out what they are good at. Later, the advantages of staying become more important. Even then, nobody should stay only out of habit. If the work no longer offers anything new, it is probably time to leave.\n\nIn conclusion, both paths can lead to a good working life. I would advise young people to try several employers, and to stay when they find one where they can continue to develop."
+      },
+      {
+        "id": "essay-sleep",
+        "title": "Tired again",
+        "subject": "too little sleep",
+        "genre": "essay",
+        "prompt": "Many adults do not get enough sleep. What are the causes of this problem, and what can be done about it? Give reasons for your answer, and some examples from what you know.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about the causes and about the solutions.",
+          "My solutions go with the causes.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "Almost everybody I know complains about being tired. We all understand that sleep is important, yet many of us go to bed too late and get up too early. There are several reasons for this, but most of them can be changed.\n\nOne cause is the way we work. Some employees have long journeys or irregular hours, and others answer messages from their boss until late in the evening. By the time they have eaten and tidied up, there is hardly any free time left, so they stay up to enjoy a little of it. This is understandable, but they pay for it the next morning.\n\nAnother cause is what people do just before they go to bed. Many watch one more episode of a series or read the news on a bright screen. Instead of becoming calm, they are still wide awake at midnight. Coffee in the afternoon or a noisy bedroom can make things worse.\n\nEmployers can help with the first problem. They could agree that nobody has to answer messages after six o'clock, and where possible they could let staff choose when to start. A friend of mine now begins work at ten instead of eight, and she says that she feels like a different person. The second problem is mainly in our own hands. It helps to go to bed at the same time every day, to leave the phone in another room and to read a few pages of a book instead.\n\nIn short, people sleep too little because of both their work and their evening habits. Employers can make things easier, but each of us also has to decide that a good night is worth more than another hour in front of a screen."
+      },
+      {
+        "id": "essay-no-cash",
+        "title": "Cards only",
+        "subject": "shops without cash",
+        "genre": "essay",
+        "prompt": "In some places, shops and cafés no longer take cash, and customers have to pay by card or phone. Do you think that this has more advantages or more disadvantages? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I wrote about advantages and disadvantages.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "In the café next to my office, a small sign says \"Cards only\". More and more businesses are making the same decision. It has some practical benefits, but in my opinion the drawbacks are more serious.\n\nIt is easy to see why shop owners like the idea. Paying by card takes only a second, so queues move faster. Staff do not have to count coins at the end of the day, and there is no money in the shop for anybody to steal. Customers benefit too, because they do not need to look for a cash machine, and they can check later what they have spent.\n\nHowever, not everybody can pay in this way. Some older people have never used a card and find the machines confusing, and children who want to spend their pocket money often do not have one. Tourists may have to pay an extra charge each time. When a shop refuses cash, all these people are simply left out.\n\nThere are other drawbacks as well. Machines sometimes fail: last winter the power went off in our street, and the only shop that could sell us candles was the one that still accepted coins. In addition, many people find it harder to control their spending when they cannot see the money leaving their hands. For this reason, my neighbour puts a fixed amount in her purse every Monday.\n\nFor me, then, the disadvantages are greater. Cards are quick and safe, and most of us will continue to use them. Nevertheless, shops should accept cash as well, so that every customer has a choice and nobody goes home without bread because a machine is broken."
+      },
+      {
+        "id": "essay-family-meals",
+        "title": "Dinner at four different times",
+        "subject": "families eating separately",
+        "genre": "essay",
+        "prompt": "In many families, people eat at different times instead of having their meals together. Why is this happening, and do you think that it is a problem? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I answered both questions.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "When I was a child, dinner was at seven and everybody had to be there. In my sister's home today, four people often eat at four different times. There are several reasons for this change, and I think that it can become a problem if a family never sits down together.\n\nThe most important reason is that the members of a family have different timetables. Both parents may have jobs, and one of them perhaps works in the evening. The children have sports training or music lessons, which often take place exactly when dinner would be ready. It is hard to find an hour that suits everybody.\n\nPreparing food has also become much easier. With a freezer and a microwave, anybody can have a hot meal in five minutes, so there is no need to wait for the others. In some homes, people do not even eat the same things, for example because one of them is a vegetarian.\n\nIn my view, eating separately now and then does no harm. If it happens every day, though, something valuable is lost. For many families, the table is the only place where they really talk. Children learn there to listen, to tell a story and to wait for their turn, and parents notice when somebody is unusually quiet. Those who eat alone in front of a screen miss all this, and they often eat too fast as well.\n\nIn conclusion, busy lives and quick food have made shared meals less common. I do not think that families need to eat together every day, but they should choose two or three meals a week, even if it is only breakfast on Sunday, and keep that time free."
+      },
+      {
+        "id": "essay-patience",
+        "title": "Two minutes in a queue",
+        "subject": "patience",
+        "genre": "essay",
+        "prompt": "Many people today become impatient when they have to wait, even for a short time. Why do you think this is, and is patience still important in modern life? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "checklist": [
+          "I answered both questions.",
+          "I said clearly what I think myself.",
+          "I gave reasons and at least one example.",
+          "Each paragraph has one main idea.",
+          "I used linking words, but not in every sentence.",
+          "I used different words and checked the spelling.",
+          "I checked my verbs and their tenses.",
+          "I checked the full stops and the commas."
+        ],
+        "model": "The other day, a man in front of me at the baker's left the shop because he had been waiting for two minutes. Most of us have probably done something similar. I think that modern life has made us less patient, but also that we need patience as much as ever.\n\nThe main reason, in my opinion, is that so many things have become fast. We can watch a film the moment we think of it, and a parcel often arrives the day after we order it. When we get used to this, any delay feels like a mistake. A slow website annoys us, although our grandparents had to go to a library for the same information.\n\nAnother reason is that people try to fit too much into one day. If every hour is planned, five minutes in a queue can upset the whole timetable. Somebody who is free that afternoon will hardly notice the same five minutes.\n\nNevertheless, the most important things in life still take time. Nobody can learn the piano in a weekend, and a friendship needs years to grow. When I started to run, I could not see any progress for two months, and I nearly gave up. I am glad that I went on. Patience also matters in our contact with others. Children, older people and new colleagues all need somebody who lets them do things at their own speed.\n\nTo conclude, people find it difficult to wait because they are used to quick results and have very full days. Patience is still important, however, since it helps us to reach our goals and to treat each other kindly."
+      }
     ]
   }
 }
