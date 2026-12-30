@@ -95,9 +95,9 @@ function heard(i: Extract<Played, { recording: unknown }>, bad: Bad, within: (wh
   }
   for (const w of i.title.split(/\s+/).map(low)) if (w.length > 3 && hidden.includes(w)) bad(`the title gives “${w}” away`);
 }
-/** What a learner has to hear, and a speech model did not: see listen-exam.mjs. Every word of a sentence, the changed words, the answers, and the proof. */
+/** What a learner has to hear, and a speech model did not: see listen-exam.mjs. A model may write a word in its other spelling, or without its accent. Every word of a sentence, the changed words, the answers, and the proof. */
 export function unheardIn(i: Item | undefined, by: string): string[] {
-  if (!i || !isPlayed(i) || !isHeard(i)) return []; const all = heardWords(by), missing = (w: string) => !all.includes(heardWords(w));
+  if (!i || !isPlayed(i) || !isHeard(i)) return []; const plain = (s: string) => heardWords(s.normalize('NFD').replace(/\p{M}/gu, '')), all = plain(by), missing = (w: string) => ![w, ...othersFor(w)].some(x => all.includes(plain(x)));
   return [...new Set(i.kind === 'dictation' ? wordsOf(i.text).map(bareWord) : i.kind === 'spot' ? i.wrong.map(w => w.said) : i.kind === 'hear-gaps' ? i.gaps.map(g => g.answer) : i.options.flatMap(o => o.proof ?? []))].filter(missing);
 }
 
