@@ -5052,6 +5052,1281 @@
           }
         ]
       }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-street",
+      "title": "A tour of one street",
+      "level": "B1",
+      "ask": "Which statements about the guide's tour are true?",
+      "options": [
+        {
+          "text": "It takes longer than people expect.",
+          "why": "It takes an hour, as the ticket says, and she has never been late."
+        },
+        {
+          "text": "It is free for people who live nearby.",
+          "correct": true,
+          "why": "The people of this part of town do not pay, because they put up with the tours all year.",
+          "proof": "people from this part of town don't pay"
+        },
+        {
+          "text": "It includes a visit to a private home.",
+          "why": "The postman once took them into his kitchen, but they no longer go into any home."
+        },
+        {
+          "text": "It was planned with the help of shopkeepers.",
+          "why": "They offered their help, but she said no and asked a retired postman."
+        },
+        {
+          "text": "It is offered in the evening only.",
+          "why": "She is speaking in the morning, and there is another tour at nine tonight."
+        },
+        {
+          "text": "It ends at a different place each time.",
+          "correct": true,
+          "why": "The end is new every time. She never finishes where she has finished before.",
+          "proof": "The end is new every single time"
+        }
+      ],
+      "recording": {
+        "id": "ha-street",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Good morning, and welcome to Tanner Street. I've been showing visitors around here for nine years, and I only ever do this one street. We'll be walking for an hour, which is what it says on your ticket, and I'm proud to say that I've never been late. Some of you have noticed that people from this part of town don't pay. They put up with us all year, so I think it's only fair. When I planned the tour, several shopkeepers offered to help, as long as we stopped outside their windows. I said no, and asked a retired postman instead, who knew the story behind every door. In the early days, he even took us into his own kitchen, but he's ninety now, so we no longer go into anybody's home. If you enjoy this morning, do come back after dark. I give the same tour at nine tonight, and the street looks completely different. Well, almost the same tour. The end is new every single time, because I never finish where I've finished before. Last week it was the old stables, and the week before that, somebody's favourite bench by the canal. So if you've left your car somewhere, please make sure that you can find it again on your own."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-placement",
+      "title": "Six weeks in the office",
+      "level": "B2",
+      "ask": "What does the student say about his placement?",
+      "options": [
+        {
+          "text": "He had wanted to work somewhere else.",
+          "correct": true,
+          "why": "He had asked for the newspaper, but somebody else got that place.",
+          "proof": "I had asked for the newspaper"
+        },
+        {
+          "text": "He was given more responsibility than he expected.",
+          "why": "He checked street names for six weeks, just as they had promised."
+        },
+        {
+          "text": "He found the first week confusing.",
+          "why": "He had a plan for every hour of that week, and always knew where to go."
+        },
+        {
+          "text": "He got on well with the other staff.",
+          "correct": true,
+          "why": "They all ate together, and they still invite him to birthdays.",
+          "proof": "they still invite me when somebody has a birthday"
+        },
+        {
+          "text": "He would have liked more feedback on his work.",
+          "correct": true,
+          "why": "Nobody said whether his lists were any good, and he wanted to know.",
+          "proof": "nobody ever said whether they were any good"
+        },
+        {
+          "text": "He now plans to work in the same field.",
+          "why": "He is going to train as a teacher, as he always said."
+        }
+      ],
+      "recording": {
+        "id": "ha-placement",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Come in. So, how was your placement with the map publisher?"
+          },
+          {
+            "by": 1,
+            "text": "Better than I'd feared, to be honest. I had asked for the newspaper, you know, and when you told me that the place had gone to somebody else, I nearly said no to this one."
+          },
+          {
+            "by": 0,
+            "text": "I remember. And was it hard to find your way into the work?"
+          },
+          {
+            "by": 1,
+            "text": "Not at all. On the first day, they gave me a plan for the whole week, with a name beside every hour, so I always knew where to go. After that, I checked street names. That was what they'd promised me, and that was what I did, for six weeks."
+          },
+          {
+            "by": 0,
+            "text": "No chance to try anything bigger?"
+          },
+          {
+            "by": 1,
+            "text": "No, but I didn't expect it. What I enjoyed most was lunch. We all ate together, and they still invite me when somebody has a birthday."
+          },
+          {
+            "by": 0,
+            "text": "That's nice to hear. Is there anything that they should do differently?"
+          },
+          {
+            "by": 1,
+            "text": "Well, I handed in my lists every evening, and nobody ever said whether they were any good. I wanted to know, even if the answer was no."
+          },
+          {
+            "by": 0,
+            "text": "I'll pass that on. So, could you see yourself making maps one day?"
+          },
+          {
+            "by": 1,
+            "text": "I've thought about it, but no. I'm going to train as a teacher, as I always said. My pupils will just have very good maps."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-shop",
+      "title": "Eighty families and a counter",
+      "level": "B2",
+      "ask": "According to the speaker, what happened after the villagers took over the shop?",
+      "options": [
+        {
+          "text": "Some of the volunteers gave up.",
+          "why": "That happens elsewhere. Here, all thirty are still behind the counter."
+        },
+        {
+          "text": "It was able to lower its prices.",
+          "why": "He had expected this, but they could not lower them, and bread became dearer."
+        },
+        {
+          "text": "Older people began to meet there.",
+          "correct": true,
+          "why": "The pensioners sat at the table by the window every morning.",
+          "proof": "the pensioners of the village were sitting there every morning"
+        },
+        {
+          "text": "It made a profit in its first year.",
+          "why": "It took until the third year before there was anything left."
+        },
+        {
+          "text": "The opening hours became shorter.",
+          "why": "They added two hours in the evening."
+        },
+        {
+          "text": "A supermarket offered to buy it.",
+          "why": "People had been afraid of this, but no supermarket has shown any interest."
+        },
+        {
+          "text": "It began to sell food from local farms.",
+          "correct": true,
+          "why": "There were now eggs, cheese and vegetables from the fields around the village.",
+          "proof": "there were now eggs, cheese and vegetables from the fields around the village"
+        }
+      ],
+      "recording": {
+        "id": "ha-shop",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When the owner of our village shop retired, nobody wanted to take it on. So eighty families put some money together, and bought it themselves. I'd like to tell you what happened next, because I've studied a number of such shops, and this one surprised me. Most of them lose half of their volunteers within a year. Here, all thirty are still behind the counter, and they have even added two hours in the evening. I had also expected them to lower their prices. They couldn't, because a small shop pays more for everything that it buys. In fact, a loaf of bread went up by ten pence. And still, people came. One reason is that there were now eggs, cheese and vegetables from the fields around the village, which the old owner had never wanted. The other reason is a table. Somebody had left it by the window, with four old chairs, and soon the pensioners of the village were sitting there every morning over a cup of tea. Did the shop make money? Not at first. It took until the third year before there was anything left at the end. People had been afraid that one of the big supermarkets would try to buy the place, but so far, none of them has shown any interest."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-violin",
+      "title": "Starting at sixty-one",
+      "level": "B1",
+      "ask": "What does the man say about learning the violin?",
+      "options": [
+        {
+          "text": "He started because of his grandson.",
+          "why": "His grandson plays the drums, and thinks that he is mad."
+        },
+        {
+          "text": "He practises at the same time every day.",
+          "correct": true,
+          "why": "He plays at half past seven, straight after breakfast, every day.",
+          "proof": "Half past seven, straight after breakfast, every single day"
+        },
+        {
+          "text": "He has changed his teacher.",
+          "why": "His wife suggested it, but he has had the same teacher for four years."
+        },
+        {
+          "text": "He finds it hard to read music.",
+          "correct": true,
+          "why": "The dots on the page still look like insects to him.",
+          "proof": "those little black dots still look like insects to me"
+        },
+        {
+          "text": "He has played in front of other people.",
+          "correct": true,
+          "why": "He played for about twenty guests at a birthday.",
+          "proof": "I played two songs at my neighbour's birthday"
+        }
+      ],
+      "recording": {
+        "id": "ha-violin",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You took up the violin when you were sixty-one. Was that because of your grandson? I've heard that he's very musical."
+          },
+          {
+            "by": 1,
+            "text": "He is, but he plays the drums, and he thinks I'm mad. No, I was clearing out my mother's flat, and there it was, under the bed. I couldn't throw it away."
+          },
+          {
+            "by": 0,
+            "text": "And how do you find time to practise?"
+          },
+          {
+            "by": 1,
+            "text": "I don't find it, I keep it. Half past seven, straight after breakfast, every single day. If I waited until I felt like it, I'd never do it."
+          },
+          {
+            "by": 0,
+            "text": "What's the most difficult thing for you?"
+          },
+          {
+            "by": 1,
+            "text": "People always think it's the fingers, but they're fine. It's the page in front of me. My teacher plays something, and I can play it back to her, but those little black dots still look like insects to me."
+          },
+          {
+            "by": 0,
+            "text": "Has she never become angry with you?"
+          },
+          {
+            "by": 1,
+            "text": "Not once in four years. My wife said that I should try somebody stricter, but why would I?"
+          },
+          {
+            "by": 0,
+            "text": "And will we ever hear you on a stage?"
+          },
+          {
+            "by": 1,
+            "text": "Well, not on a stage. But in December, I played two songs at my neighbour's birthday, with about twenty guests in the room. Nobody left, and one of them even asked for more."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-hut",
+      "title": "Above the last road",
+      "level": "B2",
+      "ask": "What does the speaker say about the summer that she spent at the hut?",
+      "options": [
+        {
+          "text": "She was often short of water.",
+          "why": "She had been warned about this, but it rained so much that there was enough."
+        },
+        {
+          "text": "She had to cook more than she wanted.",
+          "correct": true,
+          "why": "She made soup for forty people every evening, and would happily have swapped.",
+          "proof": "I'd happily have swapped"
+        },
+        {
+          "text": "The guests were noisier than she expected.",
+          "why": "She was afraid of parties, but most guests were asleep by nine."
+        },
+        {
+          "text": "She wrote less than she had planned.",
+          "why": "She had hoped for five chapters, and wrote eight."
+        },
+        {
+          "text": "The weather was unusually bad.",
+          "correct": true,
+          "why": "It rained on fifty-one days, and the owner had never seen anything like it.",
+          "proof": "had never seen anything like it"
+        },
+        {
+          "text": "She would like to go back.",
+          "why": "She is glad that she did it, but once is enough."
+        }
+      ],
+      "recording": {
+        "id": "ha-hut",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Two years ago, I took a summer job in a mountain hut, three hours' walk above the last road. I imagined empty days, a little cleaning, and a lot of time for my book. Let me tell you how it really was. The owner had said that I would help in the kitchen now and then. But on the second day, the cook hurt his back, and from then on, I was the one who made soup for forty people every evening. I'm a writer, not a cook, and I'd happily have swapped. People had also warned me about the water, because in most years, the spring behind the hut runs dry in August. Well, not that summer. It rained on fifty-one days out of seventy, and the owner, who has been up there since he was a boy, had never seen anything like it. And the guests? I was afraid of parties, but they arrived wet and tired, and most of them were asleep by nine. That was the best part. Every night, there was complete silence, and I sat down at the big table with my notebook. I was hoping for five chapters, and I came home with eight. People often ask me whether I'm going back. I'm glad that I did it, but once is enough."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-all",
+      "id": "ha-games",
+      "title": "Rules without a referee",
+      "level": "B2",
+      "ask": "What did the researchers find out about the games at the six schools?",
+      "options": [
+        {
+          "text": "Children spent more time arguing than playing.",
+          "why": "There were some arguments, but they rarely lasted longer than a minute."
+        },
+        {
+          "text": "Older children taught them to younger ones.",
+          "correct": true,
+          "why": "The ten-year-olds explained them to the six-year-olds.",
+          "proof": "The ten-year-olds explained them to the six-year-olds"
+        },
+        {
+          "text": "The same game had different names.",
+          "correct": true,
+          "why": "One game was called Crocodile, Frozen Bridge or Postman.",
+          "proof": "what was called Crocodile at one school was Frozen Bridge at the next"
+        },
+        {
+          "text": "Many of them had come from television.",
+          "correct": true,
+          "why": "More than half had begun with a quiz or a cartoon that the children had seen.",
+          "proof": "more than half of them had begun with something that the children had seen on television"
+        },
+        {
+          "text": "Children stopped playing when teachers joined in.",
+          "why": "One teacher was afraid of this, but the children were delighted."
+        },
+        {
+          "text": "Girls and boys mostly played separately.",
+          "why": "They played together most of the time."
+        },
+        {
+          "text": "The rules depended on who was playing.",
+          "why": "The rules were the same for everybody, small or fast."
+        }
+      ],
+      "recording": {
+        "id": "ha-games",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "For one year, my colleagues and I watched children play at six primary schools. We stood in the rain with our notebooks, and this is what we learned. Nobody had been taught these games by an adult. The ten-year-olds explained them to the six-year-olds, and took their time over it. We counted forty-one games, or so we thought. Then we noticed that what was called Crocodile at one school was Frozen Bridge at the next, and Postman at a third. It was one game. In the end, there were only nineteen. We had believed that such games must be very old. A few were, but more than half of them had begun with something that the children had seen on television, usually a quiz or a cartoon. We also expected a lot of arguments. There were some, but they rarely lasted longer than a minute, because everybody wanted to go on. And here is what surprised the teachers most. The rules were the same for everybody. Small children got no extra chances, and fast ones got no extra tasks. Girls and boys played together most of the time. One teacher was afraid that she would spoil everything if she took part. She was wrong. The children were delighted, and told her exactly where to stand."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-talk",
+      "title": "Speaking without notes",
+      "level": "B1",
+      "ask": "What does the tutor tell the students to do first?",
+      "options": [
+        {
+          "text": "record themselves",
+          "correct": true,
+          "why": "They should talk for five minutes with the phone switched on, and then listen to it.",
+          "proof": "talk about your subject for five minutes, and then listen to it"
+        },
+        {
+          "text": "learn the opening by heart",
+          "why": "She asks them to stop doing this, because one lost word is enough to fail."
+        },
+        {
+          "text": "draw the talk as a picture",
+          "why": "This works well, but only later, when they know what they want to say."
+        },
+        {
+          "text": "explain it to a friend",
+          "why": "This comes at the very end, when they are almost ready."
+        }
+      ],
+      "recording": {
+        "id": "ho-talk",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Next week, each of you will speak for ten minutes, without any notes. I know that some of you are already learning your first sentences by heart. Please stop. If you forget one word, you're lost. Others draw the whole talk as a picture, and that can work very well, but only once you know what you want to say. So here's my advice. Before you do anything else, switch on your phone, talk about your subject for five minutes, and then listen to it. It'll be terrible, and that's fine. You'll hear at once which parts you really understand. Then you can draw your picture. And at the very end, when you're almost ready, find a friend who knows nothing about the subject, and try it out on them."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-lost",
+      "title": "Umbrellas, mostly",
+      "level": "B2",
+      "ask": "What surprised the speaker most about his work?",
+      "options": [
+        {
+          "text": "how few owners ever come back",
+          "why": "Two thirds of the umbrellas are never collected, but he got used to that within a week."
+        },
+        {
+          "text": "how honest most people are",
+          "why": "Most travellers are honest, but he never doubted it."
+        },
+        {
+          "text": "how strange some objects are",
+          "why": "His colleagues had told him such stories, so he was prepared."
+        },
+        {
+          "text": "how sad a small loss can be",
+          "correct": true,
+          "why": "He had not expected people to cry over a pencil case or a cup.",
+          "proof": "What I hadn't expected was a man who cried"
+        }
+      ],
+      "recording": {
+        "id": "ho-lost",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I've worked in the lost property office at the station for eleven years. Everybody asks me about the strange things. Yes, we've had a wedding cake, and a false leg, but my colleagues had told me such stories before I started, so I was prepared. People also like to hear that most travellers are honest, and they are, but I never doubted it. And of course, two thirds of the umbrellas are never collected. You get used to that within a week. What I hadn't expected was a man who cried in front of my desk because of a cheap plastic pencil case. It had been his daughter's, and she had moved abroad. Something like that happens almost every month, with a cup, or a hat that isn't worth a penny. Even now, I never know what to say."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-seeds",
+      "title": "A paper bag in a drawer",
+      "level": "B2",
+      "ask": "Why did the old seeds not grow at first?",
+      "options": [
+        {
+          "text": "They had been kept too warm.",
+          "why": "Other seeds from the same warm drawer grew without any trouble."
+        },
+        {
+          "text": "They had been picked too early.",
+          "why": "They cut one open, and it was perfect."
+        },
+        {
+          "text": "They needed more light.",
+          "correct": true,
+          "why": "The seeds on the window sill grew, because this plant wants to lie in the sun.",
+          "proof": "This plant simply wants to lie in the sun"
+        },
+        {
+          "text": "They needed a cold winter.",
+          "why": "They put some in the fridge for two months, and nothing happened."
+        }
+      ],
+      "recording": {
+        "id": "ho-seeds",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "In our museum, we found a paper bag with seeds, collected on this coast a hundred and ten years ago. We planted twenty of them, and nothing happened. My first idea was that the drawer had been too warm, since it stood beside a heater. But other seeds from the same drawer grew without any trouble. A colleague thought that ours had been picked before they were ripe, so we cut one open, and it was perfect. Then we put some in the fridge for two months, because many plants wait for a winter before they start. Again, nothing. In the end, it was the cleaner who helped us. She had dropped a few on the window sill, and a week later, they were green. We had covered ours with earth, as one usually does. This plant simply wants to lie in the sun."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-third",
+      "title": "The third person",
+      "level": "B1",
+      "ask": "What have the two students decided to do next?",
+      "options": [
+        {
+          "text": "write to the third student",
+          "why": "She has already told them that she is ill, and they will write to her when they have finished."
+        },
+        {
+          "text": "divide up the work again",
+          "correct": true,
+          "why": "They will each do half of her part, and write down who does what now.",
+          "proof": "Let's put down who does what now"
+        },
+        {
+          "text": "ask for more time",
+          "why": "She has already asked, and the tutor said no."
+        },
+        {
+          "text": "look for a new topic",
+          "why": "He suggests this, but she wants to keep the topic."
+        }
+      ],
+      "recording": {
+        "id": "ho-third",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Have you heard anything from the third person in our group?"
+          },
+          {
+            "by": 1,
+            "text": "Yes, this morning. She's ill, and she won't be back before the end of the month."
+          },
+          {
+            "by": 0,
+            "text": "Oh no. And our presentation's on the twentieth. Shall we ask for another week?"
+          },
+          {
+            "by": 1,
+            "text": "I already have. He said that if he did that for us, he'd have to do it for everybody."
+          },
+          {
+            "by": 0,
+            "text": "Then perhaps we should take something easier. We haven't written that much yet."
+          },
+          {
+            "by": 1,
+            "text": "But I've read three books about it! No, the topic's fine. Listen, her part was the history, wasn't it? I could take the first half of that, if you do the second."
+          },
+          {
+            "by": 0,
+            "text": "All right, but then I won't have time for the pictures."
+          },
+          {
+            "by": 1,
+            "text": "Fine, I'll do those. Have you got a pen? Let's put down who does what now, before we forget."
+          },
+          {
+            "by": 0,
+            "text": "OK. And we'll send her a card when it's all finished."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-trams",
+      "title": "A year without tickets",
+      "level": "B2",
+      "ask": "How had most of the new passengers travelled before the trams were free?",
+      "options": [
+        {
+          "text": "by bicycle",
+          "why": "The number of bicycles on the counting machines had hardly changed."
+        },
+        {
+          "text": "on foot",
+          "why": "Some used to walk, but only about one in ten."
+        },
+        {
+          "text": "by bus",
+          "correct": true,
+          "why": "The new passengers came from the buses, which run along the same streets.",
+          "proof": "had simply changed from one to the other"
+        },
+        {
+          "text": "by car",
+          "why": "The council had hoped for this, but the morning traffic was as bad as ever."
+        }
+      ],
+      "recording": {
+        "id": "ho-trams",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "For one year, the trams in our city cost nothing, while everything else stayed as it was. After twelve months, the number of passengers had risen by a third, and there were proud speeches. But who were these new passengers? The council had hoped that they were drivers who now left their cars at home. The morning traffic, however, was as bad as ever. Then somebody said that people had become lazy, and no longer walked. We asked four thousand passengers, and that was true for about one in ten. And the cyclists? We have machines that count them on the bridges, and those numbers had hardly moved. The answer was much simpler. In our city, buses and trams often run along the same streets. A bus ticket still cost two pounds, and most of these people had simply changed from one to the other."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-one",
+      "id": "ho-jokes",
+      "title": "A serious business",
+      "level": "B2",
+      "ask": "What does the translator usually do when a joke does not work in English?",
+      "options": [
+        {
+          "text": "He simply leaves it out.",
+          "why": "He thinks that this is not fair to the reader."
+        },
+        {
+          "text": "He explains it in a note.",
+          "why": "He did this when he was young, but nobody laughs at a joke that is explained."
+        },
+        {
+          "text": "He asks the author for another.",
+          "correct": true,
+          "why": "He calls the person who wrote the book, and nearly always gets a new line.",
+          "proof": "I pick up the phone. After all, the person who wrote the book is usually alive"
+        },
+        {
+          "text": "He puts one in somewhere else.",
+          "why": "Some colleagues do this, but he would feel like a thief."
+        }
+      ],
+      "recording": {
+        "id": "ho-jokes",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I translate funny books, and that's a serious business. Many jokes depend on one word with two meanings, and in English, that word may have only one. When I was young, I wrote little notes at the bottom of the page. But if you have to explain a joke, nobody laughs. Some colleagues cut the joke, and add one of their own a few pages later, so that the book is just as funny in the end. I understand that, but I would feel like a thief. And simply cutting it isn't fair to the reader, who has paid for all the jokes. So what do I do? I pick up the phone. After all, the person who wrote the book is usually alive, and has more ideas than I do. I say, I need something about a dog, in one line, by Friday. And I nearly always get it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-penguins",
+      "title": "Lunch at no fixed time",
+      "level": "B2",
+      "options": [
+        {
+          "text": "To make life more interesting for its penguins, a zoo gave up fixed hours for their meals. The birds were soon swimming much more, but the keepers found it hard to plan their own day. In the end, the zoo agreed on a compromise.",
+          "why": "The penguins did swim more, but the keepers liked the change. It was the visitors who complained."
+        },
+        {
+          "text": "The penguins at a zoo had a dull life, so they no longer got their fish at the same hours every day. They fought less over their food, but visitors complained that they often missed the feeding. The zoo has therefore chosen a compromise.",
+          "why": "The visitors did complain, but the birds fought over their fish as much as ever. What changed is that they swam more."
+        },
+        {
+          "text": "Because its penguins seemed bored, a zoo started to feed them at hours that changed from day to day. There were fewer fights over the fish, but it became difficult for the keepers to organise their work. A compromise has now been found.",
+          "why": "Two mistakes: the birds fought as much as ever, but swam more, and it was the visitors who were unhappy, not the keepers."
+        },
+        {
+          "text": "A zoo began to feed its penguins at different times each day, because their lives were rather dull. The birds spent more time in the water than before, but visitors were annoyed when they missed the feeding. The zoo has now found a compromise.",
+          "correct": true,
+          "why": "The birds spent twice as long in the water, and families who missed the feeding wrote angry letters.",
+          "proof": "they spent twice as long in the water"
+        }
+      ],
+      "recording": {
+        "id": "hs-penguins",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Penguins in zoos don't have a very exciting life. At our zoo, they were fed at eleven and at three. So last year, we started to feed them whenever we liked, sometimes twice in one hour, and sometimes not before the evening. We had two hopes. One was that there would be fewer fights over the fish, if nobody was waiting for it. Well, they still fight, exactly as they did before. The other hope was that they'd move more, and there we were right. After a month, they spent twice as long in the water. Now, a zoo is also a place where people work, and I was worried about our keepers, who had to change their plans every morning. But they told me that they liked it, because no two days were the same. The trouble came from the other side of the glass. Families had driven for two hours to see the penguins being fed, and then we couldn't tell them when it would happen, or whether it had happened already. We had more angry letters than ever before. So now there's a compromise. One meal is at three o'clock, for everybody to see, and the others are a surprise."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-sundays",
+      "title": "Market Street on foot",
+      "level": "B1",
+      "options": [
+        {
+          "text": "A shopping street belongs to people on foot on certain Sundays. This worried those who live in the street, but they were soon glad about it, and the days are popular. The council needs to save money, though, so there will be fewer of them.",
+          "why": "There will be fewer of these Sundays, but the people who live there had asked for them. It was the shopkeepers who were against it."
+        },
+        {
+          "text": "Some Sundays, there are no cars in a shopping street. The people who live there were against the plan at first, but today they enjoy these days as much as everybody else. As money is short, the council now ends them earlier in the evening.",
+          "why": "Two mistakes: the people in the flats had asked for these Sundays, and the Sundays do not end earlier, but take place less often."
+        },
+        {
+          "text": "On certain Sundays, a shopping street is closed to cars. The shopkeepers did not like the idea at first, but they have changed their minds, and the days are a success. Because the council has to save money, they now end earlier in the evening.",
+          "why": "The shopkeepers were against it, but the Sundays do not end earlier. There are fewer of them."
+        },
+        {
+          "text": "A town keeps the cars out of a shopping street on some Sundays. Its shopkeepers were against this in the beginning, but everybody likes it now. To save money, however, the town will let these Sundays take place less often from now on.",
+          "correct": true,
+          "why": "The shopkeepers signed a letter against the plan, and the Sundays now take place every second month.",
+          "proof": "we'll do it every second month"
+        }
+      ],
+      "recording": {
+        "id": "hs-sundays",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Once a month, on a Sunday, Market Street belongs to people on foot. The idea came from the people who live in the flats above the shops. They were tired of the traffic, and they had asked the council for years. When it finally said yes, we shopkeepers were furious. Who would come, we asked, if nobody could park outside? I own the bookshop on the corner, and I signed the letter against it myself. Well, we were wrong. On those Sundays, I sell twice as much as on a Saturday, and the others tell me the same. There's music, there are tables in the road, and nobody goes home before ten. But it isn't cheap. Somebody has to put up the signs, watch the corners and clean the street at night, and this year, the council has to save money. First, it wanted to send everybody home at six, so that the cleaners could finish earlier. We all said no to that, because the evenings are the best part. So we've agreed on something else. From March, we'll do it every second month, and on those days, we'll stay as late as before. It's a pity, but I can live with it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-phone",
+      "title": "A partner on the phone",
+      "level": "B2",
+      "options": [
+        {
+          "text": "Students and their partners abroad learn from each other in calls without a picture. They liked being free to choose the time of each call, but many pairs were soon using one language much more than the other. A small change should help with this.",
+          "why": "They did like choosing the time, but a bell made sure that both languages were used. The problem was the subjects."
+        },
+        {
+          "text": "For a language project, students talk to partners abroad on the phone, and not on video. They were glad that nobody could see them, but many pairs soon talked about the same few subjects again and again. There will be a small change this year.",
+          "why": "The subjects were always the same, but most students would have liked a picture. What they enjoyed was choosing the time."
+        },
+        {
+          "text": "Twice a week, students practise a language by phone with a partner in another country. What they liked was that they could decide when to call, but after a while, many pairs always had the same conversations. The project goes on, with a small change.",
+          "correct": true,
+          "why": "They could ring each other whenever it suited them, but after a month, they always talked about food, exams and the weather.",
+          "proof": "they could do it whenever it suited them"
+        },
+        {
+          "text": "To practise a language, students ring a partner abroad twice a week, without a picture. They liked it that nobody could see them, but after some time, many pairs spoke mainly in one of the two languages. The project will continue with a small change.",
+          "why": "Two mistakes: most students missed the picture, and the pairs did use both languages. The problem was that the subjects were always the same."
+        }
+      ],
+      "recording": {
+        "id": "hs-phone",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our students learn with partners abroad. Twice a week, they ring each other up, just to talk, for twenty minutes, ten in one language and ten in the other. We decided against video, because we thought that they would feel freer if nobody could see them searching for words. In fact, most of them told us that they'd have liked to see a face. What they really enjoyed about the calls was that they could do it whenever it suited them, on the bus, or in bed, or while the pasta was cooking. In other courses, they have to be in a room at nine. We'd also been afraid that each pair would soon choose the easier language, and forget about the other one. So there's a bell on both phones after ten minutes, and when we listened to some of the calls, we heard that everybody obeyed it. But we noticed something else. In the first week, they had talked about everything under the sun. By the fifth, it was food, exams and the weather, and then food, exams and the weather again. They'd simply run out of questions. So this year, each pair will get an envelope with a new question before every call."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-seaweed",
+      "title": "Fields under the waves",
+      "level": "B2",
+      "options": [
+        {
+          "text": "Some fishing families have started to grow seaweed, which gives them work in the winter months. The plants are little trouble, but the families had not known how difficult it would be to dry them. Farmers buy the harvest as food for their animals.",
+          "correct": true,
+          "why": "The seaweed was still wet after a week in a barn, and in the end, farmers bought it for their cows.",
+          "proof": "What nobody had warned us about was the drying"
+        },
+        {
+          "text": "To earn something in winter, a few fishing families grow seaweed on ropes. The plants need hardly any care, but there was a long argument with people who sail in the bay. The families sell what they grow to a factory, where it is made into soap.",
+          "why": "Two mistakes: the sailors had no problem with the ropes, and the soap company did not buy the seaweed. Farmers did."
+        },
+        {
+          "text": "In winter, when they can hardly go out to sea, some fishing families grow seaweed in their bay. It needs little care, but drying it was harder than they had expected. They now sell the harvest to a company that uses it to make soap.",
+          "why": "Drying was the hard part, but the soap company wanted more than they could grow. Farmers buy the seaweed for their cows."
+        },
+        {
+          "text": "A few fishing families grow seaweed in winter, when the sea is too rough for their boats. This is easy work, but the owners of sailing boats were against the ropes, and it took time to agree. The harvest is sold to farmers, who feed it to their animals.",
+          "why": "Farmers do buy the harvest, but there was no argument with the sailors. The hard part was drying the plants."
+        }
+      ],
+      "recording": {
+        "id": "hs-seaweed",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There's little to do for a fishing family in January, when the sea is too rough for small boats. So five families, mine among them, decided to grow seaweed. You hang young plants on long ropes in autumn, and by spring, they're two metres long. You don't water them, and you don't feed them. I had expected trouble with the sailing club, because our ropes take up a good part of the bay. But we invited them for a drink, and showed them a map, and that was that. What nobody had warned us about was the drying. A ton of wet seaweed is mostly water. We hung it up in a barn, and after a week, it was still wet, and the whole village could smell it. It took us two winters to get it right, with warm air from a bakery. Then we had to sell it. A company that makes soap was interested at first, but they wanted ten times as much as we could grow. In the end, it was a neighbour with sixty cows who tried a few bags. The animals love it, and now he and six other farmers take everything we have."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-signs",
+      "title": "Waiting for a bus",
+      "level": "B2",
+      "options": [
+        {
+          "text": "In a botanical garden, a class of ten-year-olds wrote new signs, since hardly anybody looked at the official ones. Young visitors liked them most of all. Some signs were hard to read, however, because of the handwriting, so there will be a change next time.",
+          "why": "The handwriting was the problem, but young visitors ran past the signs. It was the adults who stopped to read them."
+        },
+        {
+          "text": "Few visitors read the signs in a botanical garden, so ten-year-olds were invited to write some of their own. These were especially popular with adults, although the handwriting was often difficult to read. One thing will be different next time.",
+          "correct": true,
+          "why": "The parents and grandparents stood there and read, but many asked what the words said.",
+          "proof": "It was the parents and grandparents who stopped"
+        },
+        {
+          "text": "Because its own signs were hardly read, a botanical garden asked a school class to write new ones. Grown-up visitors in particular spent a lot of time in front of them, but some of what the children had written was wrong. Next time, this will be different.",
+          "why": "Adults did read them, but the facts had been checked by a scientist. The problem was the handwriting."
+        },
+        {
+          "text": "A school class wrote signs for the plants in a botanical garden, where few people had read the old ones. It was mainly other children who enjoyed them. There was one problem, as not all the facts were right, and the garden will change this next time.",
+          "why": "Two mistakes: it was the adults who read them, while children ran past, and the facts were right. The problem was the handwriting."
+        }
+      ],
+      "recording": {
+        "id": "hs-signs",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Beside every plant in our garden, there's a small sign with its Latin name, its family and its country, and hardly anybody reads it. So we asked a class of ten-year-olds to write signs of their own. Each child chose one plant, sat in front of it for a morning, and wrote three sentences. One of them says, this tree looks as if it's waiting for a bus. Of course, I was a little afraid of what they might tell our visitors. But one of our scientists went through the facts with them before they wrote anything down, and he found nothing to complain about afterwards. We had made these signs with other children in mind. We thought that they'd love to read something by somebody of their own age. Most of them ran straight past, to the pond. It was the parents and grandparents who stopped. Some of them read every single sign. And then they came to the desk, and asked us what this word was, or that one. We'd wanted to keep the children's own writing, you see, because it looked so charming. In spring, the next class is coming. They'll write by hand again, but we'll print the text below it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-summary",
+      "id": "hs-leaves",
+      "title": "Green corners",
+      "level": "B2",
+      "options": [
+        {
+          "text": "Do plants in an office change how people feel? A study at a large company found that they made workers less tired, above all in rooms with many small plants, and not so much in those with a few big ones. The plants have stayed after the study.",
+          "why": "People were less tired, but it was the few tall plants that helped most, and not the many small ones."
+        },
+        {
+          "text": "A company let researchers put plants into some of its offices. The people who worked there reported that they were less tired than before. Two or three big plants helped more than a large number of small ones, and the company has decided to keep them.",
+          "correct": true,
+          "why": "People were less tired in the afternoon, and the difference was twice as big in the rooms with two or three tall plants.",
+          "proof": "the difference was twice as big"
+        },
+        {
+          "text": "Researchers put plants into the offices of a large company, and asked people how they felt. Those with plants near them were calmer than the others. A few large plants had a greater effect than many small ones, and all of them are still in the offices.",
+          "why": "Large plants did have the greater effect, but people did not feel calmer. They felt less tired."
+        },
+        {
+          "text": "In a study at a company, some offices were given plants, and others were not. People who had plants around them said that they felt calmer. This was clearest where there were a lot of small ones, and the company has kept the plants after the study.",
+          "why": "Two mistakes: people felt less tired, but not calmer, and the effect was greater with a few large plants."
+        }
+      ],
+      "recording": {
+        "id": "hs-leaves",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Do plants make us feel better at work? We tried to find out in a large insurance company. Some of its offices got no plants at all. In others, we put a small one on every desk and every shelf, up to thirty in one room. And in a third group, there were just two or three, but as tall as a person. Every Friday, we asked everybody the same questions. The first was how calm they felt. We'd expected a clear answer there, but plants or no plants, people were as nervous as ever, above all at the end of the month. The second question was how tired they were in the afternoon, and here, something had changed. People with plants were less tired, and they still said so after half a year. Then we compared the rooms. I would have put my money on the thirty little ones, because you see them wherever you look. But in the rooms with the tall ones, the difference was twice as big. We don't know why. Perhaps it feels a little like sitting under a tree. The company has kept all of them, by the way, the small ones and the tall ones."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sum-heard",
+      "id": "sh-heat",
+      "title": "Warm at midnight",
+      "level": "B2",
+      "points": [
+        "Cities are warmer than the country, above all at night.",
+        "Dark, heavy materials take in heat by day and give it back at night.",
+        "There is less water to cool the air, less wind, and extra heat from cars and machines.",
+        "Hot nights are dangerous, above all for older people.",
+        "Trees, light roofs and open ground can help."
+      ],
+      "model": "Cities are warmer than the countryside, especially at night, because dark roads and buildings store the heat of the day. In addition, there is little water to cool the air, tall buildings slow the wind, and cars and machines produce heat. Hot nights are dangerous for older people, but trees, lighter roofs and open ground can reduce the problem.",
+      "recording": {
+        "id": "sh-heat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "If you leave a big city on a summer night and drive into the country, you'll notice that the air becomes cooler with every mile. The difference can be several degrees, and it's usually greatest after sunset. Why is that? First of all, cities are built of dark, heavy materials. Roads, walls and roofs take in the heat of the sun all day long, and give it back slowly during the night. Fields and woods have another advantage. Plants and wet ground lose water to the air, and this has a cooling effect, just like sweat on your skin. In a city, the rain runs straight into the drains, and there's little left that could cool anything. Tall buildings also slow down the wind, so that warm air stays where it is. And finally, cars, machines and air conditioning add some heat of their own. This matters, because hot nights are bad for our health, above all for older people, who can't recover from the heat of the day. The good news is that we know what helps. We can plant trees, make roofs lighter in colour, and leave more ground open to the rain. None of this is expensive, compared with a new hospital."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sum-heard",
+      "id": "sh-words",
+      "title": "Borrowed and never returned",
+      "level": "B2",
+      "points": [
+        "All languages take words from others, and English has taken very many.",
+        "One reason is that new things bring their names with them.",
+        "Another is that some languages are connected with power.",
+        "Borrowed words change their sound, and often their meaning.",
+        "This does no harm: grammar hardly changes, and the language becomes richer."
+      ],
+      "model": "Languages often take words from each other, and English has done so more than most. Some words arrive together with new things, while others are borrowed from a language that has power. They usually change their pronunciation, and sometimes their meaning. The speaker sees no danger in this, since grammar is hardly affected and the language becomes richer.",
+      "recording": {
+        "id": "sh-words",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We say that languages borrow words, but it's a strange kind of borrowing, because nobody ever gives them back. English has done it more than most. Window came from the Vikings, parliament from French, and shampoo from India. Why do languages do this? The simplest reason is that something new arrives, and brings its name with it. When people in Europe first drank coffee, they had no word for it, so they took one. But that can't be the whole story. After the French conquered England, English took over hundreds of words for things that it could already name. French was the language of power, and people wanted to sound important. Borrowed words don't stay as they were, though. They get a new pronunciation, and often a new meaning. In French, for example, a smoking isn't a habit, but a dinner jacket. In every century, somebody has complained that foreign words are ruining the language. I don't think that we need to worry. What languages borrow is mostly nouns, and hardly ever grammar. English has taken more than half of its words from other languages, and it's still English. If anything, all this borrowing has made it richer."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sum-heard",
+      "id": "sh-kitchen",
+      "title": "Twelve people, one sink",
+      "level": "B1",
+      "points": [
+        "Students complained about dirty shared kitchens, so three ideas were tried.",
+        "Nobody followed a list of rules for long.",
+        "With a cleaner, students left even more dirty things behind.",
+        "With one plate each and a name on it, the kitchen stayed clean and there were fewer arguments.",
+        "All the houses will now do this."
+      ],
+      "model": "Because shared student kitchens were always dirty, three ideas were tested. A list of rules was soon ignored, and a daily cleaner made students even more careless. The best idea was to give each student only one plate, bowl and cup with a name on them. The kitchen stayed clean, there were fewer arguments, and all houses will now do this.",
+      "recording": {
+        "id": "sh-kitchen",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "In our student houses, twelve people share one kitchen. And every year, we get the same complaints about dirty plates. So last autumn, we tried three different things in three houses, and I'd like to tell you what we found. In the first house, we put up a list of rules. It was a good list, but after two weeks, nobody looked at it any more, and the kitchen was as dirty as before. In the second house, we paid a cleaner to come every morning. You would expect that kitchen to be the cleanest, but it wasn't. The students knew that somebody would come, so they left even more behind, and by the evening, it looked terrible. In the third house, we did something very simple. We took most of the plates away. Each student got one plate, one bowl and one cup, with their name on the bottom. If you wanted to eat, you had to wash your own plate first. That kitchen stayed clean until the summer, and it cost us almost nothing. The students also told us that they argued less, because it was always clear whose plate was in the sink. This year, we're going to do the same in all our houses."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-islands",
+      "title": "More boats every summer",
+      "level": "B2",
+      "text": "For a small island, tourism can look like a gift. Visitors bring money, and they bring it to a place where there may be few other ways to earn a living. Fishing families can rent out rooms, restaurants can stay open for longer, and young people no longer have to leave in order to find work.\n\nThe trouble often begins with success. As more visitors arrive, more houses are bought as holiday homes, and prices rise until the people who grew up on the island can no longer afford to live there. Water is another problem. Many islands have little of it, and hotels with pools and gardens use a great deal in the very months when it hardly rains. The beaches and quiet villages that attracted the first visitors become crowded, so the island slowly loses what made it special.\n\nSome islands have decided not to wait until this happens. They allow only a certain number of ships or beds, or ask each visitor to pay a small charge that is spent on water and nature. Hotel owners sometimes complain that such rules are bad for business. In the long run, however, the opposite may be true. An island that protects its beaches, its water and its people still has something to offer in twenty years, while one that welcomes everybody today may find that nobody wants to come tomorrow.",
+      "points": [
+        "Tourism brings money and work to small islands.",
+        "Too many visitors raise house prices, use up water and spoil the place.",
+        "Some islands limit the number of visitors or ask them for a charge.",
+        "In the long run, such limits also protect tourism itself."
+      ],
+      "model": "Although tourism brings money and jobs to small islands, too many visitors push up house prices, use scarce water and spoil what made the place attractive, so limits on their number may in the long run be good for business as well as for the islanders."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-sleep",
+      "title": "The night before the exam",
+      "level": "B2",
+      "text": "Many students believe that the best way to prepare for an exam is to study for as long as possible, even if this means staying up all night. It feels like hard work, and hard work ought to be rewarded. Research on sleep suggests that the plan is a poor one.\n\nThe brain is far from inactive while we sleep. During the night, it seems to go over the experiences of the day again, and this makes new memories stronger. In many experiments, two groups learned the same material, for example a list of words. One group then slept, while the other stayed awake for the same number of hours. When both were tested, those who had slept usually remembered more, although they had not spent a single extra minute on the task.\n\nA night without sleep does harm in a second way. The next day, people find it harder to concentrate, make more mistakes and take in less that is new. What makes this worse is that they often do not notice how badly they are doing.\n\nThis does not mean that sleep can replace study, since the brain can only keep what it was given in the first place. But a student who works for three hours and then goes to bed is likely to do better than one who works for eight and sees the sun rise.",
+      "points": [
+        "Many students study all night before an exam.",
+        "Sleep makes new memories stronger.",
+        "People who have not slept concentrate badly and often do not notice it.",
+        "It is better to study for a shorter time and then sleep."
+      ],
+      "model": "Students who stay up all night before an exam make a mistake, because sleep strengthens what has just been learned, while a lack of it harms concentration, so a few hours of study followed by a good night's rest usually lead to better results."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-repair",
+      "title": "Bring your broken toaster",
+      "level": "B1",
+      "text": "On a Saturday morning, twenty people are waiting in a community centre. One has brought a lamp, another a pair of trousers, and a third an old radio that belonged to her father. They have come to a repair café, where volunteers help them to mend things that no longer work. It costs nothing, though most visitors leave a few coins in a box beside the coffee machine.\n\nThe first event of this kind took place in Amsterdam in 2009, and today there are thousands of them all over the world. The idea behind them is simple. We throw away many things that have only a small fault, partly because a new one is cheap, and partly because we have never learned how to repair anything. In a repair café, visitors do not just hand over their broken toaster and come back later. They sit down beside a volunteer, hold the tools and see how it is done.\n\nNot everything can be saved. Some products are glued together, so that nobody can open them, and spare parts can be hard to find. Even then, a visit is rarely a waste of time. Many of the volunteers are retired people with a lifetime of experience, who are glad that somebody still needs it. And many visitors say that what they enjoyed most was not the lamp that worked again, but the hour that they spent with a neighbour whom they had never met before.",
+      "points": [
+        "In repair cafés, volunteers help people to mend broken things, almost for free.",
+        "This means that less is thrown away.",
+        "Visitors learn how to repair things themselves.",
+        "People also meet, and older volunteers can share what they know."
+      ],
+      "model": "In repair cafés, which began in Amsterdam and now exist all over the world, volunteers show visitors how to mend broken things, and this not only reduces waste and teaches useful skills but also brings together neighbours who would otherwise never meet."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-time",
+      "title": "Ten minutes behind London",
+      "level": "B2",
+      "text": "Until the nineteenth century, every town in Britain had its own time. It was noon when the sun stood at its highest point, and because the sun reaches this point later in the west than in the east, clocks in Bristol were about ten minutes behind those in London. Nobody minded. A journey between the two cities took a whole day, and a traveller could simply put his watch right when he arrived.\n\nThe railways changed all that. Trains were so fast that such small differences began to matter. A timetable was almost impossible to read if each station on the line used a time of its own, and there was also the danger that two trains might be on the same track at the same moment. In 1840, one large railway company therefore began to use London time at all its stations, and others soon followed.\n\nThe towns were slower to change. For years, some of them kept local time for daily life and railway time for the station, and a few public clocks even had two minute hands. Some people were angry that a railway company should tell them when to have lunch. But it was too confusing to live with two times, and by the middle of the 1850s, nearly all public clocks showed London time. Parliament made it the legal time for the whole of Britain in 1880, long after most people had stopped thinking about it.",
+      "points": [
+        "Towns in Britain used to have their own local time.",
+        "Fast trains needed the same time everywhere, for timetables and for safety.",
+        "The railway companies began to use London time, and the towns followed slowly.",
+        "The law only came in 1880, when almost everybody already did so."
+      ],
+      "model": "British towns used to keep their own local time, but fast trains needed one time for safety and for clear timetables, so the railway companies introduced London time, which the towns gradually accepted and which became law only in 1880."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-farm",
+      "title": "Salad without a season",
+      "level": "B2",
+      "text": "In a windowless building at the edge of a city, lettuces grow on shelves that reach up to the ceiling. There is no soil and no sunlight. The roots hang in water that contains everything the plants need, and the light comes from lamps. Such vertical farms have attracted a great deal of money and attention, and it is easy to see why.\n\nCompared with a field, they need very little land, and because the water is used again and again, they need only a small part of the water as well. There are few insects, so chemicals against them are hardly necessary. Neither frost nor drought can destroy the harvest, and fresh salad can be sold all year round, a few streets away from where it was grown.\n\nThe weak point is energy. What the sun does for nothing in a field has to be done by thousands of lamps, and the electricity makes the vegetables expensive. If it is produced from coal or gas, it may also cancel out much of the advantage for the environment. Several companies had to close when the price of electricity went up.\n\nThere is a second limit. Leaves and herbs grow quickly and weigh little, so they are worth the effort. Wheat, rice and potatoes, which feed most of the world, need far more light for each kilo and are sold at low prices. For the time being, vertical farms can add something to ordinary fields, but they cannot take their place.",
+      "points": [
+        "Vertical farms grow plants indoors, on shelves, under lamps.",
+        "They save land, water and chemicals, and work all year round.",
+        "They need a lot of electricity, which makes them expensive.",
+        "They suit salad and herbs, but not wheat or rice, so they cannot replace fields."
+      ],
+      "model": "Vertical farms save land, water and chemicals and can produce fresh salad all year round, but since their lamps use a lot of expensive electricity and they are not suitable for basic foods such as wheat, they can only add to ordinary farming and not replace it."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-marsh",
+      "title": "Letting the sea back in",
+      "level": "B2",
+      "text": "For centuries, people who lived on flat coasts did their best to keep the sea out. They built walls, dried out the salt marshes behind them and turned these wet, muddy places into fields. Hardly anybody regretted it, since a marsh seemed to be of no use to anyone except birds.\n\nToday, engineers look at such places with different eyes. When a storm drives waves across a salt marsh, the plants slow them down, and the water that finally reaches the land has lost much of its force. A sea wall with a marsh in front of it can therefore be lower and cheaper, and is less likely to break. The plants also catch mud and sand from every tide, so that a healthy marsh can grow upwards as the sea level rises. A wall cannot do that. In addition, marshes store large amounts of carbon, and young fish find food and shelter in them.\n\nIn several places in Europe, old walls have now been opened on purpose, and the sea has been allowed to return to fields behind them. This is not always popular. Farmers whose families worked for generations to win the land do not like to see it under water, and the money that they are offered does not change how they feel. Those who plan such projects have learned that they must talk to local people early, and not only to scientists. Where this has been done, the first plants often appear within a few years.",
+      "points": [
+        "In the past, salt marshes were seen as useless and turned into fields.",
+        "They protect the coast from storms, and can grow with the sea level.",
+        "They also store carbon and are a home for fish.",
+        "Some fields are given back to the sea, and local people have to be asked early."
+      ],
+      "model": "Salt marshes, which were once dried out because they seemed useless, are now valued since they weaken storm waves, rise with the sea, store carbon and shelter fish, so some fields are being returned to the sea, although local people must be involved from the start."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-voices",
+      "title": "The voice of a foreign star",
+      "level": "B2",
+      "text": "In some countries, a famous American actor speaks with two voices: his own, which few people know, and that of a local actor who has spoken for him for thirty years. In others, viewers hear the original voice and read a translation at the bottom of the screen. Which of the two you are used to depends largely on where you grew up.\n\nThe difference has a lot to do with money. It is far more expensive to record a whole film again with new voices than to add some lines of text. In large countries such as Germany, France, Italy and Spain, enough people buy tickets to pay for this. In smaller ones, such as Denmark or Portugal, it was hardly ever worth it, except in films for young children. After some time, each system became a habit, and today most viewers find the other one strange.\n\nBoth have their price. With new voices, the audience can watch the faces and the action, but loses the sound of the original performance. With subtitles, that sound is kept, but the text must be short, so part of what is said is left out, and the eyes are busy at the bottom of the screen.\n\nSubtitles do have one effect that nobody planned. People who grow up with them hear foreign languages, above all English, for hours every week. Some researchers believe that this is one of the reasons why English is spoken so well in the north of Europe.",
+      "points": [
+        "Foreign films get new voices in some countries, and subtitles in others.",
+        "The main reason was money: only large countries could pay for new voices. Then it became a habit.",
+        "Each system has advantages and disadvantages.",
+        "Subtitles may help people to learn languages."
+      ],
+      "model": "Whether foreign films are given new voices or subtitles depended first on the size of a country's market and later on habit, and although both systems lose something of the original, subtitles may have the additional benefit of helping viewers to learn languages."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-count",
+      "title": "A million pairs of eyes",
+      "level": "B2",
+      "text": "Every winter, hundreds of thousands of people in Britain sit at a window for an hour and count the birds in their garden. They then send their numbers to an organisation that has collected such counts since 1979. Few of them are scientists, but together they produce something that no team of scientists could afford: a picture of the whole country, year after year.\n\nProjects of this kind are often called citizen science. Volunteers measure rainfall, photograph insects, or look at pictures from telescopes and decide what shape a galaxy has. For researchers, the advantage is clear. They get huge amounts of data from places that they could never visit themselves. The volunteers gain something too. Many say that they look at nature more carefully, and understand better how science works.\n\nThe obvious question is whether the results can be trusted. Beginners take one bird for another, and people prefer to report what is rare and exciting. Researchers know this, and plan for it. They give clear instructions, let several people judge the same picture, and compare a part of the results with the work of experts. When this is done well, the data of volunteers can be nearly as good as those of professionals.\n\nThere is one thing, however, that a project needs in order to survive. Volunteers want to know what became of their work. If they send in their numbers and never hear anything again, most of them soon find something else to do with their Sunday.",
+      "points": [
+        "Volunteers collect data for scientists.",
+        "Researchers get more data than they could collect themselves, and volunteers learn something.",
+        "Mistakes happen, but clear instructions and checks make the data reliable.",
+        "Volunteers stay only if they hear about the results."
+      ],
+      "model": "In citizen science, volunteers collect far more data than researchers could gather alone and learn something themselves, and their results can be reliable if they are given clear instructions and checked, but people will only continue if they are told what their work has achieved."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-timber",
+      "title": "Tall and made of wood",
+      "level": "B2",
+      "text": "For most of history, people built with wood because it was there. Then came steel and concrete, and for more than a hundred years, nobody thought of wood for anything taller than a family house. Now it is coming back. In several cities, there are wooden buildings with more than fifteen floors.\n\nWhat has made this possible is a new kind of material. Thin layers of wood are glued together, with each layer lying across the one below, and the result is a panel that is extremely strong and yet much lighter than concrete. The panels are cut in a factory, with holes for the windows, and put together on the site within a few weeks. This means less noise and fewer lorries. There is an advantage for the climate, too. The production of steel and cement releases a lot of carbon dioxide, while a tree takes it out of the air, and the carbon stays in the wood for as long as the building stands.\n\nMost people's first question is about fire. In fact, a thick piece of wood burns slowly. Its outside turns black and protects the inside, so engineers can calculate how long it will hold. Damp is a more serious enemy, and buildings must be planned with great care to keep water out.\n\nWood is no answer to everything, however. It only helps the climate if forests are managed well, and new trees are planted for those that are cut down.",
+      "points": [
+        "Tall buildings can now be made of wood again, thanks to strong new panels.",
+        "They are quick to build, and better for the climate than steel and concrete.",
+        "Fire is less of a problem than people think, but damp is a serious one.",
+        "The climate only benefits if forests are managed well."
+      ],
+      "model": "Thanks to strong new panels, even tall buildings can now be made of wood, which is quick to put together and better for the climate than steel or concrete, provided that they are protected from damp and that the forests are managed well."
+    },
+    {
+      "kind": "sum-text",
+      "id": "st-museum",
+      "title": "What the visitors never see",
+      "level": "B2",
+      "text": "If you walk through a large museum, you may think that you have seen its collection. In most cases, you have seen only a few per cent of it. The rest lies in drawers, boxes and cellars, often in another part of the city, and many of the objects have not been shown to the public for decades.\n\nThere are good reasons for this. There is simply not enough space, and a room in which everything was on show would tire its visitors and teach them little. Old paper and cloth are damaged by light, so they can only be shown for a few months at a time. Many things, such as thousands of similar beetles or pieces of broken pots, were never meant for the public. They were collected for research, and scientists still use them. New methods can find answers in them to questions that nobody had thought of when they were collected.\n\nStill, more and more people ask why a museum should keep things that nobody sees, particularly if it is paid for with public money. Some museums have found an interesting answer. They have opened their stores, so that visitors can walk between the shelves and watch the staff at work. Others lend objects to smaller museums, or put photographs of them on the internet. None of this makes the cellars any emptier, but it changes what they are. A hidden store looks like a secret, while an open one looks like a library.",
+      "points": [
+        "Museums show only a small part of what they own.",
+        "The reasons are a lack of space, damage by light, and use for research.",
+        "People ask whether this is right, since they pay for it.",
+        "Some museums open their stores, lend objects or show them online."
+      ],
+      "model": "Large museums show only a small part of their collections, because space is limited, light damages many objects and others are kept for research, but as the public increasingly asks for access, some have begun to open their stores, lend objects or present them online."
+    },
+    {
+      "kind": "essay",
+      "id": "es-games",
+      "title": "Three weeks in the spotlight",
+      "level": "B2",
+      "prompt": "Cities spend large amounts of public money on big sporting events, such as international championships. Some people say that this money is well spent, while others would rather use it for schools and hospitals. What is your opinion, and what are your reasons?",
+      "checklist": [
+        "My first paragraph names the question and shows my opinion.",
+        "I wrote about what a city can gain, not only about sport.",
+        "I wrote about what else the money could pay for.",
+        "I gave at least one example, such as a stadium that is used or empty today.",
+        "Each paragraph has one main idea.",
+        "My last paragraph does not bring in a new argument.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "When a city is chosen for an international championship, there is usually music in the streets. A few years later, however, many citizens ask what they have paid for. In my opinion, such events are only worth public money if most of what is built for them is needed anyway.\n\nThere are certainly good arguments in favour of these events. Visitors fill the hotels and restaurants, and the city becomes known all over the world. In addition, a fixed date can speed up projects that have been discussed for decades. A new railway line or a cleaner river will still be useful long after the last match has been played.\n\nOn the other hand, the costs are often much higher than expected, and the income is lower. Many of the visitors simply take the place of other tourists, who stay away because of the crowds. Moreover, a stadium for sixty thousand people is of little use to a town whose own team attracts five thousand. It has to be heated, repaired and guarded, and this money is then missing in schools and hospitals every single year.\n\nFor these reasons, I would neither refuse all big events nor accept them at any price. A city should first make a list of what its people really need. If a championship helps to pay for some of these things, and existing stadiums can be used, it may be a good idea. If not, it is wiser to watch the matches on television and to spend the money on something that lasts longer than three weeks."
+    },
+    {
+      "kind": "essay",
+      "id": "es-exams",
+      "title": "One day in June",
+      "level": "B2",
+      "prompt": "In some courses, the final mark depends on one long exam at the end of the year. In others, it depends on work that students hand in during the year. Which system do you think is better, and why?",
+      "checklist": [
+        "I wrote about both systems, and compared them.",
+        "It is clear which one I prefer, or how I would mix them.",
+        "I thought of fairness, stress and what students really learn.",
+        "I gave an example from my own school or university.",
+        "I used words such as “whereas” or “by contrast” to compare.",
+        "I did not use “I think” in every paragraph.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "Few things worry students more than the question of how their work will be marked. Some courses rely on one final exam, whereas others count essays and projects from the whole year. Although exams have their place, I believe that a mixture with more weight on work during the year is the best solution.\n\nThe strongest argument for a final exam is fairness. Everybody answers the same questions in the same room, and nobody can get help from a clever friend or a computer. Furthermore, an exam forces students to look at the subject as a whole. Before my history exam, I suddenly understood how topics from October and March belonged together.\n\nHowever, one day in June can also give a false picture. A student who has slept badly or has a cold may lose the reward for a year of effort. By contrast, work that is spread over the year shows what somebody can do under normal conditions. It also teaches skills that people need later, such as planning, finding sources and improving a first draft. In most jobs, nobody has to write down everything they know in three hours, without a book.\n\nTo sum up, both systems measure something different, and each has a weakness that the other one can balance. If two thirds of the mark came from work during the year and one third from a short exam, students would have to understand the whole subject, but would no longer lose everything on one bad day. That seems fairer to me than either system alone."
+    },
+    {
+      "kind": "essay",
+      "id": "es-facade",
+      "title": "Old walls, new city",
+      "level": "B2",
+      "prompt": "Many cities have old buildings that are expensive to repair. Some people want to protect all of them, while others think that modern buildings would serve the city better. Discuss both views and give your own opinion.",
+      "checklist": [
+        "I explained both views fairly before I gave my own.",
+        "I gave a reason why old buildings matter, and one why they can be a problem.",
+        "I named an example of a building, real or typical.",
+        "I said what should decide in a difficult case.",
+        "My paragraphs are linked, and each one follows from the last.",
+        "I looked for another word when I had used “building” too often.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "In the centre of my home town, there is an old post office with broken windows. For ten years, people have argued about whether it should be repaired or pulled down. Such arguments are common, and both sides usually have good reasons.\n\nThose who want to protect old buildings point out that they give a place its character. Without them, one city would look much like another. They also tell us how people lived and worked in the past, in a way that no book can. Besides, it often does less harm to the environment to repair a house than to replace it, since a new one needs large amounts of steel and concrete.\n\nOn the other side, there are people who have to live in these houses and pay for them. Old walls can be cold and damp, and stairs are a serious problem for anyone in a wheelchair. If the city needs homes, it is hard to explain why an empty factory should stand in the way of a hundred new flats. Not everything that is old is beautiful or important.\n\nI believe that the best answer often lies in the middle. A city should make a list of the buildings that really matter, and protect them strictly. The others may be changed, as long as somebody first checks whether they can be used in a new way. An old post office can become a library, or even a group of flats, without losing its face. Only when this is impossible, or far too expensive, should it make room for something new."
+    },
+    {
+      "kind": "essay",
+      "id": "es-village",
+      "title": "The last bus leaves at six",
+      "level": "B2",
+      "prompt": "In many countries, young people are leaving villages and small towns and moving to large cities. Why is this happening, and what could be done to make life in the country more attractive to them?",
+      "checklist": [
+        "I answered both questions: why, and what could be done.",
+        "Each solution fits one of the reasons that I named.",
+        "I thought of work, transport, homes and free time, and chose the most important.",
+        "I gave an example that shows what life in a village is like.",
+        "I used “could”, “should” or “would” for my suggestions.",
+        "I did not only list ideas, but explained them.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "In many villages, the school has closed, the shop is empty and the average age goes up every year. Young people leave, and few of them return. The reasons are not hard to find, and some of them could be changed.\n\nThe most important reason is work. Universities, large companies and hospitals are in the cities, so anyone who wants to study or to have a choice of jobs has to move. A second reason is transport. If the last bus leaves at six, a teenager without a car cannot go to the cinema, join a club or work in the evening. Finally, there is the fact that people follow their friends. Once half of a class has gone, the others feel lonely and pack their bags as well.\n\nWhat could be done about it? First of all, villages need fast internet, because many jobs can now be done from almost anywhere. A young designer might happily live beside a forest if she could send her work to customers in the city. In addition, small buses that people can order by phone would be cheaper than large ones that drive around empty. Councils could also offer old houses at a low price to anyone under thirty-five who is willing to repair them.\n\nIt would be wrong to stop young people from leaving, since many want to see something of the world, and they should. However, it ought to be possible to come back. If villages offer work, transport and a home, some of those who left at eighteen may well return at thirty, perhaps with children of their own."
+    },
+    {
+      "kind": "essay",
+      "id": "es-gap",
+      "title": "Between school and university",
+      "level": "B1",
+      "prompt": "Some students take a year off between school and university to work or to travel. Others begin their studies at once. Do you think that a year off is a good idea, and why?",
+      "checklist": [
+        "I gave my opinion at the beginning, and I still have it at the end.",
+        "I wrote about work or travel, and said what a student can learn from it.",
+        "I named one problem of a year off, for example the cost.",
+        "I gave an example of a person, a job or a journey.",
+        "I used linking words such as “for example”, “however” and “as a result”.",
+        "My sentences are not all of the same length.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "After twelve or thirteen years at school, many young people do not want to sit in a classroom again a few weeks later. Some of them take a year off. I think that this is a good idea for many students, but only if they have a plan.\n\nThe main advantage is that you learn things that no school can teach. My cousin, for example, worked in the kitchen of a hotel for eight months. She had to get up at five, solve problems quickly and deal with difficult guests. As a result, she was much more independent when she started her studies. A year off also gives you time to think. Many students choose the wrong subject at eighteen, and change it after two or three terms. This costs more time than a year of work.\n\nHowever, there are some disadvantages too. Long journeys are expensive, and not every family can pay for them. Besides, it is easy to waste the time. If you sleep until noon and wait for a good idea, the year will be over before you have done anything. Some people also find it hard to study again after a long break.\n\nFor this reason, I would advise students to decide on two or three things before the year begins. They could earn money for the first six months, and then use it to travel or to learn a language. A year off is not a long holiday. If it is used well, it can be the year in which a pupil becomes an adult, and that is worth waiting for."
+    },
+    {
+      "kind": "essay",
+      "id": "es-attend",
+      "title": "Empty seats in the front row",
+      "level": "B2",
+      "prompt": "At some universities, students must attend all their lectures and seminars, and may fail a course if they miss too many. Do you agree that attendance should be compulsory? Give reasons for your opinion.",
+      "checklist": [
+        "I said clearly how far I agree.",
+        "I thought about whether a lecture and a seminar are different.",
+        "I wrote about students who have a job or a family.",
+        "I answered at least one argument of the other side.",
+        "I used the passive or “it” where “you” would be too personal.",
+        "My reasons come from real life at a university.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "At many universities, a sheet of paper goes round at the beginning of each lecture, and everybody signs it. Those whose names are missing too often fail the course. Although I understand the idea behind this rule, I agree with it only in part.\n\nIt is true that students who come regularly usually get better results. A fixed timetable helps young people who live away from home for the first time and find it hard to organise their days. In a seminar, moreover, it is not only a private matter whether somebody attends. If half of the group stays at home, there is no real discussion, and those who have come lose something as well.\n\nLectures, however, are different. When two hundred people listen to one, nobody suffers if a seat stays empty. Some students learn faster from a book, and others have to work in the morning in order to pay their rent. They are adults, and should be able to decide for themselves how they learn best. It could even be argued that compulsory attendance hides a problem. If a lecture is empty without the rule, the university ought to ask why.\n\nI would therefore make attendance compulsory in seminars, in laboratories and wherever students need each other, but not in large lectures. Even then, there should be exceptions for people who are ill or have a child to look after. In the end, a university should measure what its students have understood, and not how many hours they have spent on a chair."
+    },
+    {
+      "kind": "essay",
+      "id": "es-retire",
+      "title": "Seventy and still at work",
+      "level": "B2",
+      "prompt": "People live longer than in the past, and some governments want them to work until a higher age before they receive a pension. Do you think that this is right? Discuss the advantages and disadvantages, and give your opinion.",
+      "checklist": [
+        "I wrote about at least one advantage and one disadvantage.",
+        "I thought about different jobs, such as an office and a building site.",
+        "I wrote about older people themselves, and about the young who pay for pensions.",
+        "I gave my opinion, with a reason, before the end.",
+        "I was careful with groups: “many older people”, not “all old people”.",
+        "I used words such as “although” or “despite” correctly.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "In many countries, people now live ten or fifteen years longer than their grandparents did. This is good news, but it also means that pensions have to be paid for much longer. Some governments therefore want people to retire later. I think that this can be right, but not for everybody at the same age.\n\nThe most obvious advantage is that the system remains possible to pay for. If there are fewer and fewer workers for each pensioner, the young have to pay more, and that is hardly fair to them. Furthermore, many people of sixty-five are healthy and enjoy what they do. Work gives them contact with others, and firms can profit from their experience. A company that loses all its older staff at once often discovers how much they knew.\n\nDespite these advantages, there is a serious problem. A teacher or an engineer may be able to work until seventy, whereas somebody who has carried bricks since the age of sixteen often has a bad back at fifty-five. If the age is raised for everyone, those with the hardest jobs suffer most, although they are often the ones who earn least. It can also be difficult to find a new job at sixty, and so a later pension may simply mean more years without work.\n\nIn my view, the number of years that a person has worked should count for more than their age. Those who started early could then stop early, while others could stay, perhaps for three days a week. This would be fairer than one birthday that is the same for all."
+    },
+    {
+      "kind": "essay",
+      "id": "es-news",
+      "title": "The world in thirty seconds",
+      "level": "B2",
+      "prompt": "Many young people now get most of their news from short videos on their phones, and rarely read a newspaper or watch a news programme. Is this a positive or a negative development? Give reasons for your answer, and examples.",
+      "checklist": [
+        "I answered the question: positive, negative, or partly both.",
+        "I wrote about what is good about short videos, and not only about their dangers.",
+        "I explained why it matters who has made a video.",
+        "I gave an example of a kind of news that does, or does not, fit into a short video.",
+        "I said what young people, schools or parents could do.",
+        "I did not write about phones in general.",
+        "I left time to check verbs, plurals and small words such as “the”."
+      ],
+      "model": "When my parents want to know what has happened in the world, they switch on the television at eight o'clock. My younger brother has heard it all by then, in videos that last thirty seconds. This development has some advantages, but on the whole, it worries me.\n\nTo be fair, short videos reach people who would never open a newspaper. They are free, easy to understand and often made by somebody of the same age. A good one can explain in simple words what a new law means for students. In addition, viewers can see pictures from places where no reporter has been yet. It is therefore wrong to say that young people take no interest in the world.\n\nThe disadvantages are more serious, however. First, it is often impossible to know who has made a video, and whether it is true. A newspaper that prints a lie can be asked to correct it, whereas a false video has been copied a thousand times before anybody checks it. Second, the phone shows us more of what we have already watched, so we hear few opinions that differ from our own. Finally, some questions do not fit into thirty seconds. Nobody can understand the causes of a war from one, however well it is made.\n\nFor these reasons, I see the development as mainly negative, but it would be useless to forbid it. Schools should teach pupils to ask who is speaking, and why. A short video can be a good beginning, as long as we do not mistake it for the whole story."
     }
   ]
 }
