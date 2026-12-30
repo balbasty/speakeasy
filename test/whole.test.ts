@@ -6,7 +6,7 @@ import { areaOf, planOf } from '../src/app/lib/mock.ts';
 import { chosenFor } from '../src/app/lib/paper.ts';
 import type { Practice } from '../src/app/lib/state.ts';
 import { inModule, linesOf, type Exam } from '../src/app/lib/types.ts';
-import { NOTE, avoiding, dropNote, inHours, legsOf, readNote, summaryOf, wholeTime, writeNote, type Note } from '../src/app/lib/whole.ts';
+import { NOTE, asModule, avoiding, dropNote, inHours, legsOf, moduleOf, readNote, summaryOf, wholeTime, writeNote, type Note } from '../src/app/lib/whole.ts';
 import { fixture, led, scripted, skilled, twofold, writer } from './fixture/content.ts';
 
 const content = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, general = content('languagecert-general'), ielts = content('ielts-ukvi');
@@ -18,6 +18,7 @@ describe('the skills of a whole exam', () => {
     for (const m of ['general', 'academic'] as const) for (const e of [ielts, twofold()]) expect(legsOf(inModule(e, m)).map(s => [s.skill, s.minutes, !!s.sitting?.academic])).toEqual([['listening', 30, false], ['reading', 60, m === 'academic'], ['writing', 60, m === 'academic'], ['speaking', 13, false]]);
     expect([general, ielts].map(e => wholeTime(legsOf(e)))).toEqual(['2 hours 25 minutes', '2 hours 45 minutes']); expect([0, 1, 60, 61, 142].map(inHours)).toEqual(['0 minutes', '1 minute', '1 hour', '1 hour 1 minute', '2 hours 22 minutes']);
   });
+  it('are those of the module that is chosen, whatever the page was opened with', () => { for (const e of [ielts, twofold()]) { const a = asModule(e, 'academic'); expect(a).toEqual(inModule(e, 'academic')); expect([moduleOf(e), moduleOf(a), moduleOf(asModule(a, 'general'))]).toEqual(['general', 'academic', 'general']); expect(legsOf(asModule(a, 'general'))).toEqual(legsOf(e)); expect(asModule(a, 'academic')).toBe(a); } expect(asModule(general, 'general')).toBe(general); });
   it('are none where the exam is taken in another way, or one skill is missing', () => {
     for (const e of [fixture(), led(), scripted(), skilled(), content('gese-7'), content('ise-2')]) expect(legsOf(e)).toEqual([]);
     for (const gone of ['listening', 'reading', 'writing'] as const) for (const e of [writer(), twofold()]) expect(legsOf(only(e, (['speaking', 'listening', 'reading', 'writing'] as const).filter(s => s !== gone), 142))).toEqual([]);
@@ -69,7 +70,7 @@ describe('the numbers at the end', () => {
   it('are those of the practices', () => { expect(of(all)).toEqual(['19 of 30 right', '22 of 30 right', 'Two texts: 164 words and 212 words', 'You spoke for 7 minutes, in four parts']); });
   it('say what is missing', () => {
     expect(of(all.filter(p => p.at < 110 && p.phase !== 'debate' || p.phase === 'writing' || p.phase === 'talk'))).toEqual(['14 of 24 right, in 3 of 4 parts', null, '1 of 2 texts: 212 words', 'You spoke for 1 minute 45 seconds, in 1 of 4 parts']); expect(of([])).toEqual([null, null, null, null]);
-    expect(of([P(120, 'sources'), P(121, 'writing', { words: 200 })])[2]).toBe('Two texts: by hand and 200 words'); expect(of([P(120, 'sources'), P(121, 'writing')])[2]).toBe('Two texts: by hand');
+    expect(of([P(120, 'sources'), P(121, 'writing', { words: 200 })])[2]).toBe('Two texts: by hand and 200 words'); expect(of([P(120, 'sources'), P(121, 'writing')])[2]).toBe('Two texts: by hand'); expect(of([P(120, 'sources', { words: 64 }), P(121, 'writing', { words: 64 })])[2]).toBe('Two texts: 64 words and 64 words');
   });
   it('leave out what was done before, and what this exam has not drawn, and take the last time of two', () => { expect(of([P(99, 'words', { score: [1, 11] }), P(105, 'missing', { score: [1, 6], about: ['another'] })])[1]).toBeNull(); expect(of([P(105, 'missing', { score: [1, 6] }), P(106, 'missing', { score: [4, 6] })])[1]).toBe('4 of 6 right, in 1 of 4 parts'); });
 });

@@ -7,7 +7,7 @@ import { spoken } from './next.ts';
 import type { Practice } from './state.ts';
 import { first as upper } from './skills.ts';
 import { PREFIX } from './store.ts';
-import { sittingsOf, type Exam, type ExamId, type Module, type Phase, type Sitting } from './types.ts';
+import { inModule, sittingsOf, type Exam, type ExamId, type Module, type Phase, type Sitting } from './types.ts';
 
 /**
  * A mock exam of all four skills: the three mock exams that there are, one after the other. Each keeps its own check, its clock, its saving and its result page. What is new
@@ -32,6 +32,9 @@ export function legsOf(e: Exam): Stop[] {
   if (!e.heard || all.length < 2) return [];
   return [{ skill: 'listening', minutes: e.heard.minutes, phases: e.heard.parts.map(p => p.phase) }, ...all, { skill: 'speaking', minutes: e.mock.minutes, phases: e.mock.parts.map(p => p.phase) }];
 }
+/** Which module the exam that a page was given is in, and the exam in another one: the page keeps what it was opened with, also when somebody chooses on it. */
+export const moduleOf = (e: Exam): Module => (sittingsOf(e).some(s => s.academic) ? 'academic' : 'general');
+export const asModule = (e: Exam, module: Module): Exam => (moduleOf(e) === module ? e : inModule(e, 'academic')); // it changes places, so it leads both ways
 /** Minutes in words that somebody plans with: 142 are “2 hours 22 minutes”. */
 export const inHours = (minutes: number): string => { const n = Math.round(minutes), h = Math.floor(n / 60), m = n % 60; return [h && `${h} ${h === 1 ? 'hour' : 'hours'}`, (m || !h) && `${m} ${m === 1 ? 'minute' : 'minutes'}`].filter(Boolean).join(' '); };
 /** How long all of it takes here, to five minutes. Long answers make the speaking a little longer: see `mockTime`. */
@@ -73,7 +76,7 @@ export function summaryOf(practices: readonly Practice[], stops: readonly Stop[]
     const done = phases.flatMap(phase => own.findLast(p => p.phase === phase) ?? []), n = done.length, some = n < phases.length ? `${n} of ${phases.length}` : inLetters(n), parts = n < phases.length || skill === 'speaking' ? `, in ${some} parts` : '';
     if (!n) return { skill, text: null };
     if (skill === 'speaking') return { skill, text: `You spoke for ${inWords(spoken(done))}${parts}` };
-    if (skill === 'writing') return { skill, text: `${n < phases.length ? some : upper(some)} texts: ${inList([...new Set(done.map(p => (p.words === undefined ? 'by hand' : `${p.words} words`)))])}` };
+    if (skill === 'writing') return { skill, text: `${n < phases.length ? some : upper(some)} texts: ${done.every(p => p.words === undefined) ? 'by hand' : inList(done.map(p => (p.words === undefined ? 'by hand' : `${p.words} words`)))}` };
     const [right, of] = done.reduce(([a, b], p) => [a + (p.score?.[0] ?? 0), b + (p.score?.[1] ?? 0)], [0, 0]); return { skill, text: `${right} of ${of} right${parts}` };
   });
 }
