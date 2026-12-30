@@ -376,17 +376,27 @@ The content is `content/pte-academic.json`. Its `bank` is one flat list of short
 | `sum-text` | 180 to 300 | 3 to 6 main `points`, and a `model` of one sentence with 25 to 75 words |
 | `essay` | 15 to 70, the question | a `checklist` of 5 to 8 lines, and a `model` of 200 to 300 words |
 | `sum-heard` | 140 to 260 | 3 to 6 main `points`, and a `model` of 50 to 70 words |
+| `intro` | 15 to 70, the question | a `prompt` |
+| `read-aloud` | 35 to 60 | a `text` |
+| `repeat` | 5 to 20 | a `recording` of one sentence |
+| `figure` | | one `figure`, 3 to 6 main `points`, and a `model` of 60 to 100 words |
+| `retell` | 160 to 240 | 3 to 6 main `points`, and a `model` of 60 to 100 words |
+| `short-answer` | 5 to 25, the question | 1 to 6 answers in `accept`. The page leaves out “a”, “an” and “the”, and answers in figures |
+| `discussion` | 320 to 420 | three people, not all of them women or men, 3 to 6 main `points`, and a `model` of 150 to 230 words |
+| `situation` | 35 to 60 | a `text`, which the `recording` reads word for word, and a `model` of 50 to 90 words |
 
 - The numbers of gaps and options are our choice: the official ones are not published.
 - A text has only one right order, and no spare word fits a gap. The checks cannot see that, so a second reader does every item without the key: `node scripts/try-order.ts` prints the texts as the learner gets them.
 - A title does not hold an answer of its item. Words of up to three letters, such as “on”, are allowed.
 - Write everything new. Never reword one of Pearson's examples.
-- What is heard once (`hear-…`, `spot`, `dictation`, `sum-heard`) has a `recording` with its own id, `speakers` and `turns`. The page and the recording agree word for word, but for what is meant to differ, and the check compares them.
+- A `figure` follows the rules of the figures of LanguageCert Academic and IELTS Academic (`scripts/check-charts.ts`). Its points and its model have only numbers that the figure shows, or sums and differences of two of them.
+- The people in a `discussion` say each other's names early, because the points use them.
+- What is heard once has a `recording` with its own id, `speakers` and `turns`. The page and the recording agree word for word, but for what is meant to differ, and the check compares them.
 - A word with a British and an American spelling needs the other one in `accept`. `scripts/spellings.ts` has the pairs: add one there when the check asks.
-- What is written is never marked. The learner ticks the points or the checklist, and then reads the model, so both must be true for any good text, not only for ours.
-- Long recordings are at 40 kbit/s: list them in `bitrates` of the settings. The whole exam stays under 20 MB. It has 14.6 MB.
+- What is written or spoken is never marked. The learner ticks the points or the checklist, and then reads the model, so both must be true for any good text, not only for ours.
+- Long recordings are at 40 kbit/s: list them in `bitrates` of the settings. `add-items.ts` does that for everything that is spoken to. The whole exam stays under 24 MB. It has 22.0 MB.
 
-Drafts of these may name the speakers `woman-1`, `woman-2`, `man-1` and `man-2` (`turns: [{ who, text }]`). One command puts all kinds of drafts into the content, with their voices, and another makes the sounds that are new or changed. The tone at the end of a `hear-end` comes from `end` in the settings.
+Drafts of these may name the speakers `woman-1`, `woman-2`, `man-1` and `man-2` (`turns: [{ who, text }]`). The draft of a `situation` may have `said: { who, text }` in place of a recording. One command puts all kinds of drafts into the content, with their voices, and another makes the sounds that are new or changed. The tone at the end of a `hear-end` comes from `end` in the settings.
 
 ```sh
 node scripts/add-items.ts <drafts.json>
@@ -525,8 +535,8 @@ What is still not heard as written is numbers, short forms and words that sound 
 For IELTS for UKVI two models listened to all 239 files (Moonshine base and Whisper small, 29 December 2026). The examiner has a voice of his own, `bm_george` at speed 0.88. Two lines were heard with another word (“other peoples”, “a child who is lost”), and were made again with `spoken` and `speeds`.
 What is still not heard as written is British spelling, numbers, one short form and “presents” (as “presence”). No person has listened yet, and no teacher has read the content.
 
-For PTE Academic two models listened to all 102 files (Moonshine base and Whisper small, 30 December 2026). Four British voices share the recordings about equally. Their speeds, 0.7 to 0.94, give most texts between 143 and 170 words a minute, and the sentences of the dictation between 129 and 179; the 21 long talks have between 147 and 167. Long words make that number
-smaller. One line was heard with a stray word before a sentence, and was made again at another speed. Each word that counts was heard by both models but one, “nearby”, which Moonshine wrote as two words. What is still not heard as written is spelling, numbers, short forms and words that sound the same, such as “ones” and “wands”. No person has listened yet, and no teacher has read the content.
+For PTE Academic two models listened to all 189 files (Moonshine base and Whisper small, 30 December 2026). Four British voices share the recordings about equally. Their speeds, 0.7 to 0.94, give most texts between 143 and 170 words a minute, and the sentences of the dictation between 129 and 179; the 21 talks of the listening and the writing have between 147 and 167, and those of the speaking 154 to 167. Single sentences have 109 to 203, because a long or a short word counts more in them. Long words make that number
+smaller. Two sentences were heard with a stray word before them, one had “bays” for “bees”, and “Hm” had a stray sound. They were made again with another speed or voice, and “Hmm” in `spoken`. Each word that counts was heard by both models but one, “nearby”, which Moonshine wrote as two words. What is still not heard as written is spelling, numbers, short forms and words that sound the same, such as “ones” and “wands”. No person has listened yet, and no teacher has read the content.
 
 The 32 sounds of the first set of its listening were made on 29 December 2026, and the same two models listened to all of them. The narrator is `bf_emma` at speed 0.9. The conversation has `bf_lily` and `bm_lewis`, the talk `bm_george`, the discussion `af_heart` (American) and `bm_lewis`, and the lecture `bf_isabella`. Their speeds, 0.78 to 0.9,
 bring them near the length of the official practice recording. “No band” was heard as “no ban”, and “minute left” had a sound after it, so `spoken` changes the punctuation of these two. Every answer was heard, but for the invented name Mellick, which is spelt out. The mock exam takes about 27 minutes. No person has listened yet.
