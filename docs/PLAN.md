@@ -192,7 +192,11 @@ Checked on 30 December 2026 in Pearson's [score guide](https://www.pearsonpte.co
 
 - A round has 3, 5 or 10 items, of one kind or a mix, those practised least first. A mistake comes back once at the end, and does not count then.
 - A round is one practice in the state, saved from the third checked item on and again after each one: `phase` is the kind or `mixed`, `about` the ids, `score` the points. The state stays version 5. Answers are never stored.
-- Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers” a wrong choice takes a point away, and an item never has less than 0.
+- What is heard once is a state of its own (`once.ts`): time to look, the sound, the end, or why there is none. It has a number for each time that the player was asked, so a late answer of the timer or the player changes nothing. All sounds of a round are fetched before it begins, and each tap on Start or Next opens the player for the sound that comes later by itself, because iPhones need a tap.
+- An interruption, such as a call or another app, stops the sound, and the item begins again from its time to look. It still counts once. An item without a sound can be left out, and does not count.
+- In a dictation, each word in the right order is one point, by the longest row of words that agree. A word in another place counts as wrong, and the page says that we do not know the rule of the test.
+- All three mixes are stored as `mixed`. The kinds of their items tell which one it was.
+- Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers” and “Find the wrong words” a wrong choice takes a point away, and an item never has less than 0.
 
 ## The exam: LanguageCert Academic SELT
 

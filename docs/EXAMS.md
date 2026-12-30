@@ -14,7 +14,7 @@ Until then they are marked "to check".
 7. PTE Home B1, then A1 and A2.
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
 9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **all four skills are in the app**. The listening has two sets, the reading has three papers for each part, and the writing eight tasks for each. No person has listened to its sounds yet, and no teacher has read its content.
-10. PTE Academic UKVI (one test for B1 to C2, practised at B2): the reading is in the app, as short rounds of 60 items of five kinds. Next come short listening, the rest of the listening, writing, speaking, and whole parts with a clock. No teacher has read its content yet.
+10. PTE Academic UKVI (one test for B1 to C2, practised at B2): the reading is in the app, as short rounds of 60 items of five kinds, and four of the eight kinds of listening, with 81 items. Next come the rest of the listening, writing, speaking, and whole parts with a clock. No teacher has read its content yet.
 11. C1 and C2 after that.
 
 ## Catalogue
