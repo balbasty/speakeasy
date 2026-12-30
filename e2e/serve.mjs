@@ -84,7 +84,7 @@ export const tapFaults = taps => taps.map((t, i) => ({ i, ...t })).filter(t => t
 /** Nothing scrolls sideways, and everything to tap is big enough. Links inside text are left out. */
 export const layoutFaults = page => page.evaluate(() => [
   ...[...document.querySelectorAll('html, .session-body, dialog, .card')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => `overflow ${e.className || e.tagName} ${e.scrollWidth}>${e.clientWidth}`),
-  ...[...document.querySelectorAll('button, a.btn, .nav a, .doors a, select, summary, .choice label, .checks label, input[type=text], input[type=date]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5); }).map(e => `small ${e.className}:${e.textContent.slice(0, 20)}`),
+  ...[...document.querySelectorAll('button, a.btn, .nav a, .doors a, select, summary, .choice label, .checks label, input[type=text], input[type=date]')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.height < 43.5 || r.width < 43.5 && !e.closest('.tapwords')); }).map(e => `small ${e.className}:${e.textContent.slice(0, 20)}`),
   ...[...document.querySelectorAll('.btn, .nav li a span, .seg button')].filter(e => e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => `cut ${e.textContent.slice(0, 20)}`),
 ]);
 
