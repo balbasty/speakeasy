@@ -1186,7 +1186,7 @@
         },
         "reply": {
           "id": "campus-exchange-reply",
-          "text": "Oh, I'd like that, but I've never taught anybody before. How would we do it?"
+          "text": "I'd love that, but I've never taught anybody before. How would we do it?"
         },
         "model": [
           "Hey, I've had an idea. I'm going to your country next summer, and I'd love to speak a little before I go. What if you helped me with your language, and I helped you with mine?",
@@ -1324,7 +1324,7 @@
         "title": "What an old beam can tell us",
         "text": {
           "id": "aloud-rings-text",
-          "text": "How can we find out when an old building was built if nobody wrote it down? Often the wood can tell us. In most climates, a tree adds one ring each year: a wide one when there has been enough rain, and a narrow one when it has been dry. Trees from the same region therefore share the same pattern, rather like a code. An astronomer in Arizona, who was actually interested in the sun, developed this method early in the twentieth century. By joining the patterns of living trees to those of much older wood, researchers can now name the very year when a tree was cut down."
+          "text": "How can we find out when an old building was built if nobody wrote it down? Often the wood can tell us. In most climates, a tree adds one ring each year: a wide one when there has been enough rain, and a narrow one when it has been dry. As a result, trees from the same region share the same pattern, rather like a code. An astronomer in Arizona, who was interested in the sun, developed this method early in the twentieth century. By joining the patterns of living trees to those of much older wood, researchers can now name the very year when a tree was cut down."
         },
         "main": "The text is about how wood can show us the age of a building. Trees from the same area have the same pattern of wide and narrow rings, so you can compare them. What I found most interesting is that the method comes from somebody who really wanted to study the sun.",
         "asks": [
@@ -1848,7 +1848,7 @@
             "electric bikes, river paths",
             "work and station = 70%",
             "forecast: slower, mostly electric",
-            "my view: old people, hills, price"
+            "my view: hills, safe paths, price"
           ]
         }
       },
@@ -2349,7 +2349,7 @@
                 ]
               },
               {
-                "name": "it helped them a lot",
+                "name": "of these, helped a lot",
                 "values": [
                   31,
                   35,
@@ -2382,7 +2382,7 @@
             "best: old questions 72%, aloud 69%",
             "opposite order!",
             "why: easy, feels safe",
-            "plan: first week, last week"
+            "my way: read once, close the book"
           ]
         }
       },
@@ -2493,7 +2493,7 @@
             "drill: 212 loans, 1 hour each",
             "cake tin £12: hardly borrowed",
             "so: expensive + rarely needed",
-            "forecast slower; room, repairs"
+            "forecast slower; one room, volunteers"
           ]
         }
       },
@@ -2566,7 +2566,7 @@
             "music down with age: 125 to 30",
             "radio up: 10 to 110",
             "podcasts: 25-44 most, 50",
-            "total: young 170, 45-64 140",
+            "step by step in between",
             "habit or age? future of radio"
           ]
         }
