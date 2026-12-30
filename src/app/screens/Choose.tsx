@@ -9,7 +9,8 @@ import { Icon, Out, Title, date } from '../ui/bits.tsx';
 import { Skills } from '../ui/Skills.tsx';
 
 export const WHICH = 'Which exam are you preparing for?';
-export const CHECKED = date(Date.parse(`${LIST.checked}T12:00`)); // noon, so that it is the same day everywhere
+const day = (d: string) => date(Date.parse(`${d}T12:00`));
+export const CHECKED = day(LIST.checked), RULES_READ = day(LIST.rules); // noon, so that it is the same day everywhere
 /** What the list on GOV.UK says about an exam, and no more: which exam somebody needs is not for the app to say. */
 export const listed = (e: Offered) => `${e.listed ? 'On' : e.awaited ? 'Not yet on' : 'Not on'} the GOV.UK list`;
 /** The same as a label on the page about the exam: a sign, words, and where they come from. */

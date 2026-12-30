@@ -19,7 +19,7 @@ export interface Offered {
   load: () => Promise<Exam>;
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
-export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-28' };
+export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-30', /** When the rules for visas and settling were read. */ rules: '2026-12-28' };
 const SPOKEN: readonly Skill[] = ['speaking', 'listening'];
 export const ALL: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: SPOKEN, minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },

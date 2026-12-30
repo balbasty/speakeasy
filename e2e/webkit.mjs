@@ -12,7 +12,7 @@ import { args, faint, judge, last } from './quiet.mjs';
 import { blank, option, root, serve, tapFaults, tapsNoted } from './serve.mjs';
 
 if (!option('--dist')) process.argv.push('--dist', 'dist');
-const { server, site, base, asked, out, reads, writes, ukvi, academic: lca } = serve(), fixture = existsSync(join(out, 'test/fixture')), study = readFileSync(join(out, 'privacy.html'), 'utf8').includes('Academic'), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
+const { server, site, base, asked, out, reads, writes, ukvi, pte, academic: lca } = serve(), fixture = existsSync(join(out, 'test/fixture')), study = readFileSync(join(out, 'privacy.html'), 'utf8').includes('Academic'), port = 7000 + process.pid % 2000, driver = spawn('WebKitWebDriver', [`--port=${port}`], { stdio: 'ignore' }), only = option('--only');
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const ask = async (method, path, body) => { const r = await fetch(`http://127.0.0.1:${port}/session${path}`, { method, body: body && JSON.stringify(body) }), { value } = await r.json(); if (!r.ok) throw new Error(JSON.stringify(value).slice(0, 500)); return value; };
 const clip = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', join(root, 'test/fixture/speech/question.mp3'), '-f', 's16le', '-ar', '48000', '-ac', '1', '-'], { maxBuffer: 1e8 }).toString('base64');
@@ -236,6 +236,16 @@ try {
     const kept = await p.js('return JSON.stringify([{ ...localStorage }, { ...sessionStorage }])'); assert.doesNotMatch(kept, /secret|speakeasy:whole/); assert.match(await p.js("return document.querySelector('.log').innerText"), /1 of 2 texts: 150 words/); await p.js('localStorage.clear(); sessionStorage.clear()');
   });
   // Everything once. The longest silence between two parts, one minute, goes by as it is.
+  if (pte) await step('PTE Academic: a round of texts to put in order', async p => {
+    await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('pte-academic')))}); sessionStorage.setItem('speakeasy:in', '1')`); await p.go('#/practise/quick/order'); await p.tap('3'); await p.tap('Start');
+    for (let n = 0; n < 3; n++) {
+      await p.until('a text', "document.querySelector('.order .moves') !== null"); const name = "document.activeElement.getAttribute('aria-label')";
+      // Up twice with the same button, which keeps the focus.
+      const pressed = await p.js("const b = [...document.querySelectorAll('.order > li')].at(-1).querySelector('button'); b.focus(); b.click(); return b.getAttribute('aria-label')"); await p.until('the new place', "/^Moved to place \\d of \\d\\.$/.test(document.querySelector('.sr[role=status]').textContent)"); assert.equal(await p.js(`return ${name}`), pressed);
+      await p.js("document.activeElement.click()"); await wait(100); assert.equal(await p.js(`return ${name}`), pressed); await p.tap('Check'); await p.until('the pairs', "document.querySelector('.item-head').innerText.includes('points')"); await p.until('the focus on the result', "document.activeElement.tagName === 'H1'", 5e3); if (n < 2) await p.tap('Next');
+    }
+    const [round] = (await p.js("return JSON.parse(localStorage.getItem('speakeasy:state'))")).exams['pte-academic'].practices; assert.deepEqual([round.phase, round.about.length], ['order', 3]);
+  });
   if (ukvi?.includes('listening')) await step('a listening that is heard once', async p => {
     const kept = async () => { const all = await p.js('return JSON.stringify([{ ...localStorage }, { ...sessionStorage }])'); assert.doesNotMatch(all, /garden|promise/); return all; }, open = async (page, h1) => { await p.go('terms'); await p.js(`sessionStorage.clear(); localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('ielts-ukvi')))})`); await p.js(`location.replace('${base}#/practise/${page}')`); await wait(1000); await p.until('the page', `document.querySelector('h1')?.textContent === '${h1}'`, 30e3); }, letters = "[...document.querySelectorAll('.pick-letter')].map(f => 'ABCDEFGH'[[...f.querySelectorAll('input')].findIndex(i => i.checked)] ?? '-').join('')";
     const bar = text => p.until(text, `document.querySelector('.soundbar')?.textContent.includes(${JSON.stringify(text)})`, 150e3), tap = async (n, l) => { await p.press(await p.js(`const e = document.querySelectorAll('.pick-letter')[${n}].querySelectorAll('label')['ABCDEFGH'.indexOf('${l}')]; e.scrollIntoView({ block: 'end' }); const r = e.getBoundingClientRect(); return [Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2)]`)); await wait(300); };

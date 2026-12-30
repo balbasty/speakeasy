@@ -4,7 +4,7 @@ import { inList } from '../lib/phases.ts';
 import { has, isHere, notHere, skillsOf } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Icon, Out, upper } from '../ui/bits.tsx';
-import { CHECKED, unlisted } from './Choose.tsx';
+import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
 
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
@@ -46,18 +46,18 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
   languagecert: <><p>The rules on GOV.UK ask for level <b>B1</b> in speaking and listening on most routes <b>if you apply before 26 March 2027</b>, and level <b>B2</b> if you apply on that day or later. The day of the application counts, not the day of the test. This exam is level B1.</p>
     <p>Some routes are different. For BN(O) settlement, the rules still say B1. Trinity, which also gives exams for settlement, says that people on the HM Armed Forces and Domestic Worker (private household) routes still need level B1 too.</p>
     <p>For citizenship, the guide on GOV.UK still says B1 or higher.</p>
-    <p>A test counts for two years before you apply. There are special rules for older tests on GOV.UK. We read all of this on {CHECKED}.</p>
+    <p>A test counts for two years before you apply. There are special rules for older tests on GOV.UK. We read all of this on {RULES_READ}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,
   general: <><p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your scores for reading and writing count too.</b></p>
     <p>LanguageCert’s own website presents this test for work visas, and for settlement it shows only its B1 test in speaking and listening. <b>Ask LanguageCert or UK Visas and Immigration before you book.</b></p>
-    <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
+    <p>A test counts for two years before you apply. We read all of this on {RULES_READ}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://selt.languagecert.org/">LanguageCert: which test for which visa</Out></p></>,
   academic: <><p>LanguageCert’s own website presents this test for the Student visa: level B1 for courses below degree level, and level B2 for a degree or higher. A university can ask for more, so <b>ask yours before you book</b>. The GOV.UK list does not say that the test is only for students.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your scores for reading and writing count too.</b> Ask LanguageCert or UK Visas and Immigration before you book.</p>
-    <p>A test counts for two years before you apply. We read the rules on {CHECKED}, and LanguageCert’s website on 30 December 2026.</p>
+    <p>A test counts for two years before you apply. We read the rules on {RULES_READ}, and LanguageCert’s website on 30 December 2026.</p>
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://selt.languagecert.org/academic-b1-c2-test">LanguageCert about this test</Out></p></>,
@@ -77,7 +77,7 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://www.pearsonpte.com/pte-academic-ukvi/">Pearson about this test</Out></p></>,
   ielts: <><p>Some routes are different. For settlement on the BN(O) and HM Armed Forces routes, the rules still say B1.</p>
-    <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
+    <p>A test counts for two years before you apply. We read all of this on {RULES_READ}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,
   skills: <><p>On the list, this exam is <b>“Integrated Skills in English II”</b>, level B2, with a pass in reading, listening, speaking and writing. It counts only as the version “Secure English Language Test for UKVI”, at an approved centre in the UK, and for two years before you apply.</p>
     <p>The rules on GOV.UK ask for level B2 in speaking and listening on most routes to settle from 26 March 2027. Many people therefore need only an exam in speaking and listening, which is shorter. This one tests reading and writing too, which some visas ask for.</p>

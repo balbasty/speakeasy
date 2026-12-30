@@ -7,7 +7,7 @@ import { Out, Title, upper } from '../ui/bits.tsx';
 import { ModuleChoice } from '../ui/ModuleChoice.tsx';
 import { ABOUT } from './abouts.tsx';
 import { BRIEF, Settlement } from './brief.tsx';
-import { CHECKED, Change, Label, ListLink, Says, unlisted } from './Choose.tsx';
+import { Change, Label, ListLink, RULES_READ, Says, unlisted } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
 export const List = ({ of }: { of: readonly string[] }) => <>{of.length > 0 && <ul class="bullets">{of.map(x => <li key={x}>{x}</li>)}</ul>}</>;
@@ -23,7 +23,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
   return (
     <>
       <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
-      {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
+      {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {RULES_READ}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
       <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} ${exam.heard && isOnce(exam.heard) ? `The ${hereOf(exam)} has ${inList([`${count(parts.length)} parts`, `the listening ${count(exam.heard.parts.length)}`, ...sittingsOf(exam).map(s => `the ${s.skill} ${count(s.parts.length)}`)])}.` : `The ${hereOf(exam)} has ${count(parts.length)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}`}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
         {exam.paper && !apart && <h3>Speaking and listening</h3>}{apart && <h3>Speaking</h3>}
