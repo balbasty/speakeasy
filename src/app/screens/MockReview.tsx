@@ -8,7 +8,9 @@ import { hereOf, nameOf } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
+import type { Leg } from '../lib/whole.ts';
 import { Icon, Out, Title, plural } from '../ui/bits.tsx';
+import { GoOn, Onward } from '../ui/Onward.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { ABOUT } from './abouts.tsx';
@@ -21,7 +23,7 @@ const YOURS = 'Your exam';
 interface Look { ticks: string[]; done: 'saved' | 'skipped' | null }
 
 /** After the exam: one page about all of it, and one for each part. No grade, no score. `saved` holds the practices that were counted, by part. */
-export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exam: Exam; mock: Mock; saved: Record<number, string>; words: boolean; recorded: boolean; way: Way }) {
+export function MockReview({ exam, mock: m, saved, words, recorded, way, leg }: { leg?: Leg; exam: Exam; mock: Mock; saved: Record<number, string>; words: boolean; recorded: boolean; way: Way }) {
   const [at, setAt] = useState(0), [looks, setLooks] = useState<Record<number, Look>>({}), { parts } = m.plan;
   const look = (i: number): Look => looks[i] ?? { ticks: [], done: null }, reached = (i: number) => m.runs[i]!.finished || m.runs[i]!.turns.length > 0, spoke = (i: number) => spokenIn(m.runs[i]!) > 0;
   const time = (i: number) => { const r = m.runs[i]!, secs = spokenIn(r); return `${secs ? `You spoke for ${inWords(secs)}` : 'You did not speak'}. The part took ${inWords(r.used / 1000)}${secs && r.used ? `, so you had ${Math.min(100, Math.round(secs * 1e5 / r.used))}% of the time` : ''}.`; };
@@ -48,8 +50,9 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way }: { exa
   ];
   const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, helpOf(exam, p.phase).checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
   return (
-    <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}<BackButton to="Practise" main={!waiting} onClick={way.exit} /></>}>
+    <Session title={YOURS} {...!leg && { back: 'Practise' }} onLeave={way.exit} scrollKey="all" actions={<>{waiting > 0 && <button type="button" class="btn main" onClick={() => setAt(waiting)}><span class="short">Look at {first(waiting)}</span></button>}{leg ? <GoOn leg={leg} main={!waiting} /> : <BackButton to="Practise" main={!waiting} onClick={way.exit} />}</>}>
       <Title sub={m.early ? 'You ended the exam early. Here is what you did.' : `${hereOf(exam) ? `You did all of the ${hereOf(exam)}` : 'You did the whole exam'}. Take your time to look back.`} art={<Spot part="mock" />}>{YOURS}</Title>
+      {leg && <Onward leg={leg} />}
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
         <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {nameOf(exam, p.phase)}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
           <small>{reached(i + 1) && <>{counted(i + 1)} {look(i + 1).done && <><Icon name="tick" size={18} /> Looked at</>}</>}</small></span>{reached(i + 1) && <Icon name="next" />}</button></li>)}</ul>
