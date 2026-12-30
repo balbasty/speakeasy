@@ -8,9 +8,9 @@ import { chosenFor } from '../src/app/lib/paper.ts';
 import { mockOf, nameOf } from '../src/app/lib/phases.ts';
 import { addPractice, newState, parseState, type Practice } from '../src/app/lib/state.ts';
 import { SECTIONS, STUDIES, differs, inModule, partsHere, phasesOf, sittingsOf, totalOf, type Exam } from '../src/app/lib/types.ts';
-import { complete, reader, twofold } from './fixture/content.ts';
+import { complete, reader, studied } from './fixture/content.ts';
 
-const e = twofold(), study = inModule(e, 'academic'), phases = (x: Exam) => partsHere(x).map(p => p.phase);
+const e = studied(), study = inModule(e, 'academic'), phases = (x: Exam) => partsHere(x).map(p => p.phase);
 const broken = (change: (x: any) => void) => { const x = structuredClone(e); change(x); return checkExam(x).join('\n'); };
 const P = (phase: string, at: number, about: string[] = []): Practice => ({ id: `p-${at}`, at, phase, about, secs: 60, turns: 0, ticked: [], missed: [], markedAt: 0 }) as Practice;
 

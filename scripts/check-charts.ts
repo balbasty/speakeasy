@@ -1,0 +1,68 @@
+import { numbersIn, numbersOf, type Figure } from '../src/app/lib/figures.ts';
+import { wordCount } from '../src/app/lib/paper.ts';
+import type { Exam } from '../src/app/lib/types.ts';
+import type { Tools } from './check-heard.ts';
+
+type Obj = Record<string, unknown>;
+type Range = readonly [least: number, most: number];
+/** How many labels, lines or parts one figure may have, and how long their names are. The drawings are made for these: src/app/ui/Figures.tsx. */
+const DATA: Record<'line' | 'bar', { across: Range; label: number; series: Range }> = { line: { across: [4, 8], label: 8, series: [1, 4] }, bar: { across: [2, 6], label: 22, series: [1, 3] } };
+const PARTS: Range = [3, 6], HEAD: Range = [2, 4], ROWS: Range = [3, 7], STEPS: Range = [5, 9], NAME = 22, STEP = 24, SAYS = 90, TITLE = 80, UNIT = 30, MANY = 1000, TASKS = 6;
+const WORDS: Range = [150, 210], PROMPT: Range = [10, 45], PARAGRAPHS: Range = [3, 5];
+const SHORT = /\b\w+(?:n't|'ve|'ll|'re|'m|'d)\b/, OPINION = /\b(?:I|my|me|we|our)\b/, NOTES = /(?:^|\n)\s*(?:[-*•#]|\d+[.)])\s/, ODD = /[“”‘’]|  |https?:|www\.|@|<|>/;
+
+/** Checks the form of the first writing task of IELTS Academic: docs/CONTENT.md. */
+export function chartFormat(e: Obj, { bad, obj, text, texts, list, exercise }: Tools) {
+  const label = (x: unknown, p: string, most: number) => { const t = text(x, p); if (t.length > most) bad(p, `has ${t.length} letters, but may have at most ${most}`); return t; };
+  const once = (xs: readonly string[], p: string) => { if (new Set(xs.map(x => x.toLowerCase())).size !== xs.length) bad(p, 'has the same name twice'); };
+  const value = (x: unknown, p: string) => { if (typeof x !== 'number' || !Number.isFinite(x) || x < 0 || x > 9_999_999 || Math.abs(x * 10 - Math.round(x * 10)) > 1e-9) bad(p, 'must be a number from 0, with at most one decimal'); return typeof x === 'number' ? x : 0; };
+  const figure = (x: unknown, p: string) => {
+    const type = x && typeof x === 'object' ? (x as Obj).type : undefined, title = (o: Obj) => { if (/[.;,]$/.test(label(o.title, `${p}.title`, TITLE))) bad(`${p}.title`, 'needs no full stop'); };
+    if (type === 'line' || type === 'bar') {
+      const rule = DATA[type], o = obj(x, p, ['type', 'title', 'unit', 'across', 'series']); title(o); label(o.unit, `${p}.unit`, UNIT); const across = list(o.across, `${p}.across`, ...rule.across, (y, q) => label(y, q, rule.label)); once(across, `${p}.across`);
+      const all = list(o.series, `${p}.series`, ...rule.series, (y, q) => { const s = obj(y, q, ['name', 'values']); list(s.values, `${q}.values`, across.length, across.length, value); return label(s.name, `${q}.name`, NAME); }); once(all, `${p}.series`);
+      if (o.unit === '%' && JSON.stringify(o.series).match(/\d+(?:\.\d+)?(?=[,\]])/g)?.some(n => Number(n) > 100)) bad(`${p}.series`, 'has more than 100%');
+    } else if (type === 'pie') {
+      const o = obj(x, p, ['type', 'title', 'unit', 'parts']); title(o); if (o.unit !== '%') bad(`${p}.unit`, 'must be “%”'); let sum = 0;
+      once(list(o.parts, `${p}.parts`, ...PARTS, (y, q) => { const s = obj(y, q, ['name', 'value']), n = value(s.value, `${q}.value`); sum += n; if (!n) bad(`${q}.value`, 'must be more than 0'); return label(s.name, `${q}.name`, NAME); }), `${p}.parts`); if (Math.abs(sum - 100) > 1e-6) bad(`${p}.parts`, `make ${Number(sum.toFixed(1))} together, but must make 100`);
+    } else if (type === 'table') {
+      const o = obj(x, p, ['type', 'title', 'head', 'rows']); title(o); const head = list(o.head, `${p}.head`, ...HEAD, (y, q) => label(y, q, NAME)); once(head, `${p}.head`);
+      once(list(o.rows, `${p}.rows`, ...ROWS, (y, q) => list(y, q, head.length, head.length, (z, r) => label(z, r, NAME))[0] ?? ''), `${p}.rows`);
+    } else if (type === 'steps') {
+      const o = obj(x, p, ['type', 'title', 'steps', ...('round' in (x as Obj) ? ['round'] : [])]); title(o); if (o.round !== undefined && o.round !== true) bad(`${p}.round`, 'must be true, or not be there');
+      once(list(o.steps, `${p}.steps`, ...STEPS, (y, q) => { const s = obj(y, q, ['name', 'text']); if (!/\.$/.test(label(s.text, `${q}.text`, SAYS))) bad(`${q}.text`, 'must end with a full stop'); return label(s.name, `${q}.name`, STEP); }), `${p}.steps`);
+    } else bad(`${p}.type`, 'must be “line”, “bar”, “pie”, “table” or “steps”');
+  };
+  list(obj(e.chart, 'chart', ['tasks']).tasks, 'chart.tasks', 1, MANY, (x, p) => {
+    const k = obj(x, p, ['id', 'title', 'subject', 'genre', 'prompt', 'figures', 'features', 'words', 'checklist', 'model']); exercise(k.id, `${p}.id`); if (!/^chart-/.test(String(k.id))) bad(`${p}.id`, 'must begin with “chart-”'); for (const f of ['title', 'subject', 'prompt']) text(k[f], `${p}.${f}`);
+    if (k.genre !== 'report') bad(`${p}.genre`, 'must be “report”'); if (JSON.stringify(k.words) !== '[150]') bad(`${p}.words`, 'must be [150]'); texts(k.checklist, `${p}.checklist`, 5, 8); const model = text(k.model, `${p}.model`); list(k.figures, `${p}.figures`, 1, 2, figure); const titles = (Array.isArray(k.figures) ? k.figures : []).map(f => String((f as Obj | null)?.title)); once(titles, `${p}.figures`);
+    const proofs = list(k.features, `${p}.features`, 3, 5, (y, q) => { const o = obj(y, q, ['point', 'proof']), proof = text(o.proof, `${q}.proof`); if (/[.;,]$/.test(text(o.point, `${q}.point`))) bad(`${q}.point`, 'needs no full stop or comma at its end'); if (!model.includes(proof)) bad(`${q}.proof`, 'is not in the model answer'); return proof; }); once(proofs, `${p}.features`);
+  });
+}
+
+const same = (a: number, b: number) => Math.abs(a - b) < 1e-6;
+/** Numbers in some words that the figures do not have, and that are no sum or difference of two of their values. */
+export function notShown(words: string, figures: readonly Figure[]): number[] {
+  const all = figures.map(numbersOf), values = all.flatMap(f => f.values), others = all.flatMap(f => f.others);
+  return numbersIn(words).filter(n => !others.some(x => same(x, n)) && !values.some((a, i) => same(a, n) || values.some((b, j) => j > i && (same(a + b, n) || same(Math.abs(a - b), n)))));
+}
+const runsOf = (t: string): string[] => { const w = t.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []; return w.slice(6).map((_, i) => w.slice(i, i + 7).join(' ')); };
+/** Lengths, numbers and variety. `few`: drafts, which need not be a whole set. */
+export function checkCharts(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, few = false) {
+  const tasks = exam.chart?.tasks; if (!tasks) return;
+  if (!few) { amount('chart.tasks', tasks.length, TASKS, 40); amount('chart.tasks, kinds of figures', new Set(tasks.flatMap(t => t.figures!.map(f => f.type))).size, 4, 5); }
+  const subjects = new Map([...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(t => [t.subject.toLowerCase(), t.id]));
+  for (const t of tasks) {
+    const key = t.subject.toLowerCase(), figures = t.figures!; if (subjects.has(key)) bad(t.id, `is about “${t.subject}”, like ${subjects.get(key)}`); subjects.set(key, t.id);
+    for (const [name, text, least, most] of [['title', t.title, 1, 6], ['subject', t.subject, 1, 4], ['prompt', t.prompt, ...PROMPT], ['model', t.model, ...WORDS]] as const) amount(`${t.id} ${name}, in words`, wordCount(text), least, most); if (/[.,;]$/.test(t.title)) bad(`${t.id} title`, 'needs no full stop');
+    if (t.prompt.includes('\n')) bad(`${t.id} prompt`, 'must be one paragraph'); if (/\d+ (?:to \d+ )?(?:words|minutes)/i.test(t.prompt)) bad(`${t.id} prompt`, 'says how many words to write, and the app does that');
+    amount(`${t.id} model, in paragraphs`, t.model.split('\n\n').length, ...PARAGRAPHS); if (NOTES.test(t.model)) bad(`${t.id} model`, 'has notes, a list or a heading, and the exam wants whole sentences');
+    for (const [what, wrong] of [['is a short form, and this text is formal', SHORT], ['sounds like an opinion, and this text has none', OPINION]] as const) { const x = wrong.exec(t.model); if (x) bad(`${t.id} model`, `“${x[0]}” ${what}`); }
+    const wrong = [...new Set(notShown(t.model, figures))]; if (wrong.length) bad(`${t.id} model`, `has ${wrong.join(', ')}, which the figures do not show and which is no sum or difference of two of their numbers`);
+    const asked = [...new Set(notShown(t.prompt, figures))]; if (asked.length) bad(`${t.id} prompt`, `has ${asked.join(', ')}, which the figures do not show`);
+    const runs = new Set([...runsOf(t.prompt), ...figures.flatMap(f => [f.title, ...(f.type === 'steps' ? f.steps.map(s => s.text) : [])]).flatMap(runsOf)]), copied = runsOf(t.model).find(r => runs.has(r)); if (copied) bad(`${t.id} model`, `copies “${copied}” from the task`);
+    for (const c of t.checklist) amount(`${t.id} “${c}”, in words`, wordCount(c), 3, 16); for (const { point, proof } of t.features!) { amount(`${t.id} “${point}”, in words`, wordCount(point), 3, 14); amount(`${t.id} “${proof}”, in words`, wordCount(proof), 4, 40); }
+    if (!/overview|whole picture|overall/i.test(t.features![0]!.point)) bad(`${t.id} features[0]`, 'must be the overview, and say so');
+    const odd = ODD.exec(JSON.stringify([t.title, t.subject, t.prompt, t.checklist, t.model, t.features, figures])); if (odd) bad(t.id, `has “${odd[0]}”. Use straight marks, one space and no addresses`);
+  }
+}

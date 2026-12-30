@@ -11,6 +11,7 @@ import { asMinutes, isRead, sittingsOf, type Exam, type PaperPhase, type Sitting
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Out, Title, plural, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { Figures } from '../ui/Figures.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { ABOUT } from './abouts.tsx';
@@ -59,11 +60,11 @@ function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; she
   const body = () => root.current?.closest('.session-body') ?? null, hold = () => { places.current[key] = body()?.scrollTop ?? 0; };
   useLayoutEffect(() => { body()?.scrollTo(0, places.current[key] ?? 0); }, [key]);
   const turn = (to: 'texts' | 'sheet') => { hold(); setSide(to); };
-  const open = (i: number) => { if (i === at) return; hold(); book(); setAt(i); setSide(sheets[i]!.texts.length ? 'texts' : 'sheet'); };
+  const open = (i: number) => { if (i === at) return; hold(); book(); setAt(i); setSide(sheets[i]!.texts.length || sheets[i]!.task?.figures ? 'texts' : 'sheet'); };
   const answer = (id: string, value: string) => setWork(w => ({ ...w, answers: { ...w.answers, [id]: value } }));
   const missing = sheets.flatMap(s => (s.paper ? ((n, of) => (n < of ? [`${nameAnd(exam, s.phase, ':')} ${plural(of - n, 'question')} without an answer`] : []))(answered(s.paper, work.answers), scoreOf(s.paper, {})[1]) : isDone(s, work) ? [] : [`${nameOf(exam, s.phase)}: ${hasWords(s, work) ? FEW : 'no text yet'}`]));
   const hand = () => (missing.length || !solo ? setAsks('hand') : finish(false)), stay = () => { setAsks(null); way.stay(); };
-  const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = goneOf(exam, reads), asked = paper ? scoreOf(paper, {})[1] : 0, both = texts.length > 0 && !ONE_SIDE.includes(phase), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
+  const reads = !!exam.paper?.each && sheets.every(s => s.paper), gone = goneOf(exam, reads), asked = paper ? scoreOf(paper, {})[1] : 0, shows = task?.figures, both = !!shows || (texts.length > 0 && !ONE_SIDE.includes(phase)), final = solo ? (paper ? 'Check my answers' : 'I have finished writing') : 'Hand in';
   return (
     <Session title={solo ? nameOf(exam, phase) : title} onLeave={() => setAsks('leave')} scrollKey="desk"
       aside={<p class={`timer ${left <= 300_000 ? 'low' : ''}`} role="timer" aria-label={left > 0 ? `Time left: ${inWords(Math.ceil(left / 60_000) * 60)}` : 'The time is up'}><span>{minutes(Math.abs(left))}</span> {left > 0 ? 'left' : 'over'}</p>}
@@ -71,12 +72,12 @@ function Desk({ exam, sheets, solo, title = '', way, onDone }: { exam: Exam; she
       <div ref={root} class={`desk ${both ? 'both' : phase === 'missing' ? 'gapped' : ''}`}>
         {!solo && <nav class="seg parts-nav" aria-label="Parts">{sheets.map((s, i) => <button key={s.phase} type="button" aria-pressed={i === at} aria-label={`Part ${i + 1}: ${isDone(s, work) ? `${nameAnd(exam, s.phase, ',')} begun` : nameOf(exam, s.phase)}`} onClick={() => open(i)}>{i + 1}{isDone(s, work) && <Icon name="tick" size={18} />}</button>)}</nav>}
         <Title key={at} sub={solo ? (left > 0 ? null : `The ${asMinutes(sheet.minutes)} minutes are over. Go on if you like: ${exam.paper?.each ? `this time is only ${adviceOf(exam, phase)}` : 'in the exam, this time is only advice'}.`) : `Part ${at + 1} of ${sheets.length}. Advice: ${asMinutes(sheet.minutes)} minutes. Used here: ${Math.floor((used({ ...work, used: spent.current })(sheet) + Math.max(0, now - last.current)) / 60_000)}.`}>{nameOf(exam, phase)}</Title>
-        {both && <div class="seg sides" role="group" aria-label="What to show"><button type="button" aria-pressed={side === 'texts'} onClick={() => turn('texts')}>{texts.length > 1 ? 'Texts' : 'Text'}</button><button type="button" aria-pressed={side === 'sheet'} onClick={() => turn('sheet')}>{paper ? 'Questions' : 'Write'}{paper && <small> {answered(paper, work.answers)} of {asked}</small>}</button></div>}
+        {both && <div class="seg sides" role="group" aria-label="What to show"><button type="button" aria-pressed={side === 'texts'} onClick={() => turn('texts')}>{shows ? 'Task' : texts.length > 1 ? 'Texts' : 'Text'}</button><button type="button" aria-pressed={side === 'sheet'} onClick={() => turn('sheet')}>{paper ? 'Questions' : 'Write'}{paper && <small> {answered(paper, work.answers)} of {asked}</small>}</button></div>}
         <div class="panes" key={`p${at}`}>
-          {both && <div class={`pane ${side === 'texts' ? '' : 'off'}`} role="region" aria-label={texts.length > 1 ? 'Texts' : 'Text'} tabIndex={0}>{task && <div class="narrow"><Prompt task={task} /></div>}<Texts of={texts} numbered={phase === 'reading'} /></div>}
+          {both && <div class={`pane ${side === 'texts' ? '' : 'off'}`} role="region" aria-label={shows ? 'Task' : texts.length > 1 ? 'Texts' : 'Text'} tabIndex={0}>{shows ? <><Prompt task={task} /><Figures of={shows} /></> : <>{task && <div class="narrow"><Prompt task={task} /></div>}<Texts of={texts} numbered={phase === 'reading'} /></>}</div>}
           <div class={`pane ${side === 'sheet' || !both ? '' : 'off'}`} role="region" aria-label={paper ? 'Questions' : 'Write'} tabIndex={both ? 0 : undefined}>
             {paper && <Sheet paper={paper} answers={work.answers} onAnswer={answer} />}
-            {task && <><Prompt task={task} /><Pad task={task} computer={!!exam.paper?.each} text={work.written[task.id] ?? ''} hand={!!work.hand[task.id]} onText={t => setWork(w => ({ ...w, written: { ...w.written, [task.id]: t } }))} onHand={on => setWork(w => ({ ...w, hand: { ...w.hand, [task.id]: on } }))} />
+            {task && <>{!shows && <Prompt task={task} />}<Pad task={task} computer={!!exam.paper?.each} text={work.written[task.id] ?? ''} hand={!!work.hand[task.id]} onText={t => setWork(w => ({ ...w, written: { ...w.written, [task.id]: t } }))} onHand={on => setWork(w => ({ ...w, hand: { ...w.hand, [task.id]: on } }))} />
               {solo && <section class="card"><details><summary>What a good text has</summary><ul class="bullets">{task.checklist.map(c => <li key={c}>{c}</li>)}</ul></details></section>}</>}
           </div>
         </div>
@@ -98,7 +99,7 @@ function PartBack({ exam, sheet: s, work, look, onLook, practice }: { exam: Exam
   useEffect(() => { if (look.open && !before.current) { compare.current?.scrollIntoView({ block: 'start' }); compare.current?.focus({ preventScroll: true }); } before.current = look.open; }, [look.open]);
   if (s.paper) return <Results paper={s.paper} answers={work.answers} numbered={s.phase === 'reading'} />;
   const task = s.task!;
-  return <><Prompt task={task} />
+  return <><Prompt task={task} />{task.figures && <Figures of={task.figures} />}
     <section class="card"><h2>1. Read your text again</h2><Mine task={task} text={work.written[task.id] ?? ''} hand={!!work.hand[task.id]} /></section>
     <section class="card"><h2>2. Check yourself</h2><p>{NO_GRADE}</p><p>Tick what is true for your text.</p><Checks list={task.checklist} ticks={look.ticks} disabled={look.open} onChange={ticks => { onLook({ ...look, ticks }); note(exam, practice, s.phase, ticks, []); }} /></section>
     {look.open && <section class="card"><h2 ref={compare} tabIndex={-1}>3. Compare</h2><WritingModel task={task} />{s.texts.length > 0 && <details><summary>Read the texts again</summary><Texts of={s.texts} /></details>}</section>}</>;
@@ -130,6 +131,7 @@ const STEPS: Record<PaperPhase, string[]> = {
   research: ['Read one long text about what several people have found.', 'Answer thirteen questions about it. For some, you choose a letter from a list.', 'Then the app shows which answers are right, and why.'],
   argued: ['Read one long text in which the writer argues for an opinion.', 'Answer fourteen questions about it. For some, you say if the writer would agree.', 'Then the app shows which answers are right, and why.'],
   sources: ['Read four short texts and the task.', 'Write your own text with ideas from them. Use your own words, and nothing that is not in the texts.', 'Then check your text with a list, and compare it with a model answer.'],
+  chart: ['Look at the graph, the table or the process. What is the most important information?', 'Write your report in whole sentences. Begin with the whole picture, and then give the details that matter. Do not give your opinion or reasons.', 'Then check your text with a list, and compare it with a model answer.'],
   writing: ['Read the task, and make a short plan.', 'Write your text. Leave a few minutes to read it again.', 'Then check your text with a list, and compare it with a model answer.'],
 };
 /** The same two parts, where the exam has other questions about them. */

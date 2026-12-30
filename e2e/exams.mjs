@@ -10,7 +10,7 @@ const prep = (s, exam) => s?.exams[exam] ?? { practices: [], topic: { title: '',
 const POINTS = ['why I started', 'my first <b>hive</b>', 'last summer', 'how long it takes', 'my plans'];
 
 export async function examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi }) {
-  const device = { viewport, hasTouch: phone, isMobile: phone }, UKVI = ukvi?.includes('reading') ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'; // Academic comes with the reading
+  const device = { viewport, hasTouch: phone, isMobile: phone }, UKVI = ukvi?.some(s => s === 'reading' || s === 'writing') ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'; // Academic comes with the reading and the writing
   const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor(), left = page => page.waitForFunction(() => location.hash !== '#/choose');
   await step(`${size}: the first visit asks which exam`, async () => {
     const p = await open({ ...device, exam: null }, NO_SOUND), { page } = p; await p.at('home'); await page.getByRole('heading', { name: WHICH }).waitFor(); await fits(page, 'first-visit', true);

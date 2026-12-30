@@ -70,7 +70,7 @@ type Uses = (id: string) => number;
 export function chosenFor(exam: Exam, uses: Uses, random: Chance = Math.random): Chosen {
   const one = <T extends { id: string }>(xs: readonly T[], n: (x: T) => number = x => uses(x.id)): T | undefined => leastUsed(xs, n, 1, random)[0];
   const source = one(exam.sources?.tasks ?? [], t => uses(t.id) + uses(t.set ?? ''));
-  return { words: one(exam.words?.papers ?? [])?.id, missing: one(exam.missing?.papers ?? [])?.id, reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id, ...Object.fromEntries([...SECTIONS, ...STUDIES].map(p => [p, one(exam[p]?.papers ?? [])?.id])) };
+  return { words: one(exam.words?.papers ?? [])?.id, missing: one(exam.missing?.papers ?? [])?.id, reading: one(exam.reading?.papers ?? [])?.id, texts: source?.set ?? one(exam.texts?.papers ?? [])?.id, sources: source?.id, writing: one(exam.writing?.tasks ?? [])?.id, chart: one(exam.chart?.tasks ?? [])?.id, ...Object.fromEntries([...SECTIONS, ...STUDIES].map(p => [p, one(exam[p]?.papers ?? [])?.id])) };
 }
 /** One part as it lies on the desk: questions about texts, or something to write, with or without texts. */
 export interface Sheet { phase: PaperPhase; minutes: number; paper?: ReadingPaper; task?: WritingTask; texts: Passage[] }

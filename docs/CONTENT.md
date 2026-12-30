@@ -179,6 +179,29 @@ node scripts/try-writing.ts --exam ielts-ukvi <file.json>
 - `model` is whole connected text at about B2, with no notes, lists or headings, because a text can lose points for them. A letter has no address and begins with “Dear”. Only a personal one can begin with “Hi” or “Hello”. A formal letter and an essay have no short forms, a personal letter has some, and a semi-formal one may. It never has seven words in a row from its own `prompt` or `cover`.
 - All texts are our own, and so are their subjects. Take none from the examples of IELTS. Use straight quotation marks and apostrophes, and no addresses, long numbers or real names of businesses.
 
+## The first writing task of IELTS Academic
+
+`chart` in `content/ielts-ukvi.json` is `{ "tasks": [...] }`: a graph, a chart, a table or a process to describe in a report. The essay is the same as in General Training. In `paper.academic` it adds `{ "phase": "chart", "minutes": 20 }` and `{ "phase": "writing", "minutes": 40, "name": "Write an essay" }` after the reading. This checks drafts:
+
+```sh
+node scripts/try-chart.ts <file.json> …
+```
+
+`test/fixture/charts.ts` is a complete made-up example, and `scripts/check-charts.ts` has every rule. A task is `{ id, title, subject, genre, prompt, figures, features, words, checklist, model }`. `id` begins with `chart-`, `genre` is “report” and `words` is `[150]`. There are at least 6 tasks with at least 4 of the 5 kinds of figures, and no `subject` is also that of a letter or an essay.
+
+- `figures`: one or two. The app draws them from the numbers, in `src/app/ui/Figures.tsx`, and puts the same numbers in a table. All of them are invented, and the page says so. Values are 0 or more, with at most one decimal.
+
+| Figure | Fields | Limits |
+| --- | --- | --- |
+| `line` | `title`, `unit`, `across`, `series: [{ name, values }]` | 4 to 8 labels of up to 8 letters, 1 to 4 lines |
+| `bar` | the same | 2 to 6 labels of up to 22 letters, 1 to 3 bars for each |
+| `pie` | `title`, `unit: "%"`, `parts: [{ name, value }]` | 3 to 6 parts that make 100 |
+| `table` | `title`, `head`, `rows` | 2 to 4 columns, 3 to 7 rows, up to 22 letters in a cell |
+| `steps` | `title`, `steps: [{ name, text }]`, `round?` | 5 to 9 steps. `round: true` where the last leads back to the first |
+
+- `features`: 3 to 5 `{ point, proof }`, what a good text says. The first is the overview, and names it. `proof` is copied from the model answer. The page shows them only afterwards.
+- `prompt`: one paragraph of 10 to 45 words. `model`: 150 to 210 words in 3 to 5 paragraphs, with no short forms, no “I” and no reasons. Each number in it stands in the figures, or is the sum or the difference of two of their values.
+
 ## The reading of IELTS for UKVI (General Training)
 
 Three sections go into `everyday`, `workplace` and `article` in `content/ielts-ukvi.json`, each `{ "papers": […] }` with the same number of papers. A mock exam takes one paper of each, in any combination, so no two papers may be about the same `subject`. New ones are written in files of their own, with one paper, one section or everything. This checks them, several files together:

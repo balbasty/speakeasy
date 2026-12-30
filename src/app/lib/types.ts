@@ -1,12 +1,13 @@
 /** The content format, as agreed in docs/PLAN.md. */
 import type { Skill } from '../../config.ts';
+import type { Figure } from './figures.ts';
 import { fillLines } from './fill.ts';
 /** An exam's id, such as “gese-7”. The exams that the app offers are listed in exams.ts, and nowhere else. */
 export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
 /** The kinds of parts that are done with a pen in the real exam: reading and writing. They have their own screens (screens/Paper.tsx), and no examiner. */
-export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS General Training. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, /** Those of IELTS Academic, each with one long text: it describes, it tells what others found, or it argues. */ STUDIES = ['factual', 'research', 'argued'] as const, PAPERS = [...READS, ...SECTIONS, ...STUDIES, 'sources', 'writing'] as const;
+export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS General Training. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, /** Those of IELTS Academic, each with one long text: it describes, it tells what others found, or it argues. */ STUDIES = ['factual', 'research', 'argued'] as const, PAPERS = [...READS, ...SECTIONS, ...STUDIES, 'sources', 'chart', 'writing'] as const;
 export type Section = (typeof SECTIONS)[number] | (typeof STUDIES)[number];
 export type ReadPhase = (typeof READS)[number] | Section;
 export type PaperPhase = (typeof PAPERS)[number];
@@ -138,9 +139,10 @@ export interface ReadingPaper { id: string; title: string; subject: string; text
 /**
  * Something to write. The app counts the words and does not mark them. `set`: the reading paper whose texts it uses, and `points`: the ideas in them.
  * `words`: without a `most`, the exam asks for “at least” so many. `style`: how the reader of a letter is spoken to. The app says it only afterwards, because in the exam the learner has to see it from the task.
+ * `figures`: what the learner describes, and `features`: what a good text says about it, first the whole picture, with the words of the model answer that do it. Shown only afterwards.
  * `given`: a short text of its own that it goes with, such as an advertisement. `cover`: what the learner has to write about, and the words of the model answer that do it.
  */
-export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most?: number]; style?: 'personal' | 'semi-formal' | 'formal'; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[] }
+export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most?: number]; style?: 'personal' | 'semi-formal' | 'formal'; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[]; figures?: Figure[]; features?: { point: string; proof: string }[] }
 
 interface Help { phrases: Phrase[]; checklist: string[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
@@ -199,7 +201,7 @@ export interface Exam {
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
   everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS General Training: two or three short texts, two about work, one long one
   factual?: { papers: ReadingPaper[] }; research?: { papers: ReadingPaper[] }; argued?: { papers: ReadingPaper[] }; // those of IELTS Academic
-  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper, or from a short text of its own; writing without texts
+  sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; chart?: { tasks: WritingTask[] }; // chart: a text about a graph, a table or a process, in IELTS Academic. writing from the texts of a paper, or from a short text of its own; writing without texts
 }
 /** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */
 export const isLed = (e: Exam): boolean => !!e.topic?.openers;
@@ -227,7 +229,7 @@ export const withExaminer = (e: Exam): readonly Skill[] => (bySkill(e) ? ['speak
 export const inSitting = ({ skill }: Sitting): readonly Skill[] => (skill === 'both' ? ['reading', 'writing'] : [skill]);
 export const sittingsOf = (e: Exam): Sitting[] => {
   if (!e.paper) return []; if (!e.paper.each) return [{ skill: 'both', minutes: e.paper.minutes, parts: e.paper.parts }];
-  return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(parts.some(p => (STUDIES as readonly string[]).includes(p.phase)) && { academic: true as const }) }] : []; });
+  return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(parts.some(p => ([...STUDIES, 'chart'] as readonly string[]).includes(p.phase)) && { academic: true as const }) }] : []; });
 };
 /** How long a part takes in this app, where our recordings are shorter or longer than those of the exam (`here`). */
 export const hereFor = (e: Exam, phase: Phase): number => e.heard?.parts.find(p => p.phase === phase)?.here ?? minutesOf(e, phase);
@@ -242,7 +244,7 @@ export const numberOf = (e: Exam, at: number): string => e.mock.parts[at]?.numbe
 export const asMinutes = (n: number): string => `${Math.floor(n) || ''}${n % 1 ? '½' : ''}` || '0';
 /** The checklist and the phrases of a part. */
 export function helpOf(e: Exam, phase: Phase): { checklist: string[]; phrases: Phrase[] } {
-  if (phase === 'sources' || phase === 'writing') return { checklist: [...new Set((e[phase]?.tasks ?? []).flatMap(t => t.checklist))], phrases: [] }; // each task has its own list
+  if (phase === 'sources' || phase === 'writing' || phase === 'chart') return { checklist: [...new Set((e[phase]?.tasks ?? []).flatMap(t => t.checklist))], phrases: [] }; // each task has its own list
   return isRead(phase) || isHeard(phase) ? { checklist: [], phrases: [] } : e[phase] ?? { checklist: [], phrases: [] };
 }
 const linesOfRecorded = (r: Recorded): Line[] => [r.text, ...(r.partner ? [r.partner] : []), ...r.questions.flatMap(q => [q.ask, ...(q.partner ? [q.partner] : [])])];

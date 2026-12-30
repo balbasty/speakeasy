@@ -31,7 +31,7 @@ export function skillsFrom(exams: readonly Exam[], said = ''): Table {
 export function only(e: Exam, skills: readonly Skill[] | undefined, whole: number): Exam {
   const has = skillsIn(e) ?? [], left = ALL.filter(s => skills?.includes(s)), gone = has.filter(s => !left.includes(s)); if (!skills || !gone.length) return e;
   const x: Exam = { ...e, partly: { here: listed(left), missing: ALL.filter(s => !left.includes(s)), minutes: whole } }, drop = (...fields: (keyof Exam)[]) => { for (const f of fields) delete x[f]; };
-  drop('whole'); if (gone.includes('listening')) drop('heard', ...HEARD, ...ONCE); if (gone.includes('reading')) drop(...READS, ...SECTIONS, ...STUDIES); if (gone.includes('writing')) drop('sources', 'writing');
+  drop('whole'); if (gone.includes('listening')) drop('heard', ...HEARD, ...ONCE); if (gone.includes('reading')) drop(...READS, ...SECTIONS, ...STUDIES); if (gone.includes('writing')) drop('sources', 'writing', 'chart');
   const parts = (e.paper?.parts ?? []).filter(p => x[p.phase]), { academic, ...plan } = e.paper ?? { parts: [] }, other = differs(e).filter(s => !gone.includes(s)).length ? academic!.filter(p => x[p.phase]) : [];
   if (parts.length) x.paper = { ...plan, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(other.length && { academic: other }) }; else drop('paper');
   return x;

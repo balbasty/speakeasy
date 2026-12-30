@@ -5,6 +5,7 @@ import { withLetters, withWriting } from './write.ts';
 import { withListening, type Twice } from './heard.ts';
 import { withOnce, type Single } from './once.ts';
 import { withStudies } from './academic.ts';
+import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
@@ -147,7 +148,9 @@ export const single = (): Single => withOnce(penned());
 /** The same with a reading: all four skills. */
 export const complete = () => withSections(single());
 /** The same with the reading of Academic. */
-export const twofold = () => withStudies(complete());
+export const studied = () => withStudies(complete());
+/** And with its writing too. */
+export const twofold = () => withCharts(studied());
 /** One with a card for the talk, and a discussion that goes on from it. */
 export const carded = (): Exam => ({
   id: 'ielts-ukvi', name: 'Fake exam with a card', level: 'B2', source: 'https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 165 }, apart: [['self-1', 'card-1'], ['self-2', 'card-2'], ['self-3', 'self-4']],

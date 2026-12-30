@@ -205,6 +205,8 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   research: <><path class="a-cream" d="M10 8H72V100H10Z" />{[[18, 38], [30, 46], [42, 36], [54, 28], [66, 24], [78, 24]].map(([y, w]) => <path key={y} class="a-deep" d={`M18 ${y}h${w}v4h-${w}Z`} />)}<path class="a-deep" d="M70 24h26v6h-4v22l20 40q2 8 -6 8H60q-8 0 -6 -8L74 52V30h-4Z" /><path class="a-cool" d="M69 72H97L107 92H59Z" /><circle class="a-light" cx="78" cy="82" r="4" /><circle class="a-light" cx="90" cy="86" r="3" /></>,
   // A page that speaks up
   argued: <><path class="a-cream" d="M12 8H70V100H12Z" />{[[18, 36], [30, 42], [66, 42], [78, 34], [88, 40]].map(([y, w]) => <path key={y} class="a-deep" d={`M20 ${y}h${w}v4h-${w}Z`} />)}<path class="a-light" d="M44 28H106Q112 28 112 34V60Q112 66 106 66H78L64 80V66H44Q38 66 38 60V34Q38 28 44 28Z" /><path class="a-deep" d="M71 33h8l-1.500 16h-5ZM71 53h8v7h-8Z" /></>,
+  // A page with lines that go up, and bars
+  chart: <><path class="a-cream" d="M12 10H108V98H12Z" /><path class="a-deep" d="M22 20h3v66h73v3H22Z" /><path class="a-cool" d="M34 62h11v24H34Z" /><path class="a-light" d="M52 48h11v38H52Z" /><path class="a-hot" d="M70 34h11v52H70Z" /><path class="a-deep" d="M34 50 58 34 76 22 96 18 97 22 78 26 60 38 36 54Z" /></>,
   // From several pages into one
   sources: <><path class="a-light" d="M10 14H44V46H10Z" /><path class="a-hot" d="M10 60H44V92H10Z" /><path class="a-deep" d="M16 22h20v4H16ZM16 32h14v4H16ZM16 68h20v4H16ZM16 78h14v4H16ZM48 28l12 14 -5 1 0 0 3 6 -5 2 -3 -6 -4 3ZM48 80l12 -14 -5 -1 3 -6 -5 -2 -3 6 -4 -3Z" /><path class="a-cream" d="M66 12H110V96H66Z" />{[[24, 30], [34, 32], [44, 24], [58, 32], [68, 28]].map(([y, w]) => <path key={y} class="a-deep" d={`M72 ${y}h${w}v4h-${w}Z`} />)}</>,
   // A page and a pen

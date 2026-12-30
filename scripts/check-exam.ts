@@ -5,6 +5,7 @@ import { onceFormat } from './check-once.ts';
 import { planFormat, readFormat } from './check-reading.ts';
 import { sectionFormat } from './check-sections.ts';
 import { listed } from './skills.ts';
+import { chartFormat } from './check-charts.ts';
 import { writeFormat } from './check-writing.ts';
 import { HEARD, ONCE, READS, SECTIONS, STUDIES, SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
@@ -45,7 +46,7 @@ export function checkExam(data: unknown): string[] {
     for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
     return x as Obj;
   };
-  const paragraphs = /^(?:topic\.model\.text|(?:enquiry|briefing|tutorial|lecture)\.items\[\d+\]\.questions\[\d+\]\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
+  const paragraphs = /^(?:topic\.model\.text|(?:enquiry|briefing|tutorial|lecture)\.items\[\d+\]\.questions\[\d+\]\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing|chart)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
     const line = paragraphs.test(p) ? x.replace(/\n\n?(?=\S)/g, ' ') : x;
@@ -70,10 +71,10 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const holds = (...fields: string[]) => !!data && typeof data === 'object' && fields.some(f => f in data), listens = !!(rules.heard ?? rules.once) && holds('heard'), READ = rules.read?.sections ? SECTIONS : READS, reads = !!rules.read && holds(...READ), studies = reads && !!rules.read?.sections && holds(...STUDIES), writes = !!rules.write && holds('sources', 'writing'); // each is optional, like `fill`, and in any order
+  const holds = (...fields: string[]) => !!data && typeof data === 'object' && fields.some(f => f in data), listens = !!(rules.heard ?? rules.once) && holds('heard'), READ = rules.read?.sections ? SECTIONS : READS, reads = !!rules.read && holds(...READ), studies = reads && !!rules.read?.sections && holds(...STUDIES), writes = !!rules.write && holds('sources', 'writing'), charts = writes && !!rules.read?.sections && holds('chart'); // each is optional, like `fill`, and in any order
   const here = ['speaking', ...(listens ? ['listening'] : []), ...(reads ? ['reading'] : []), ...(writes ? ['writing'] : [])], misses = !!rules.partly && here.length < 4, sum = [...(rules.partly?.minutes ?? []), ...[rules.heard, rules.once, rules.read, rules.write].map(r => r?.whole ?? 0)].reduce((a, b) => a + b, 0), odd = !!rules.partly && !misses && rules.partly.whole !== sum; // `odd`: the provider names another number of minutes than the parts make
  
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(misses ? ['partly'] : []), ...(odd ? ['whole'] : []), ...(rules.partly ? ['apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...(rules.once ? ONCE : HEARD)] : []), ...(reads || writes ? ['paper'] : []), ...(reads ? READ : []), ...(studies ? STUDIES : []), ...(writes ? ['sources', 'writing'] : []), ...rules.phases]);
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(misses ? ['partly'] : []), ...(odd ? ['whole'] : []), ...(rules.partly ? ['apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...(rules.once ? ONCE : HEARD)] : []), ...(reads || writes ? ['paper'] : []), ...(reads ? READ : []), ...(studies ? STUDIES : []), ...(writes ? ['sources', 'writing'] : []), ...(charts ? ['chart'] : []), ...rules.phases]);
   if (e.fill !== undefined) { // every line of it is optional
     const has = (o: unknown, names: string[]) => names.filter(n => !!o && typeof o === 'object' && n in o), f = obj(e.fill, 'fill', has(e.fill, ['again', 'goOn', 'sexual', 'insult', 'repeat']));
     for (const k of ['again', 'goOn'] as const) if (f[k] !== undefined) list(f[k], `fill.${k}`, 1, 6, (x, p) => { const o = obj(x, p, ['in', 'line']); list(o.in, `${p}.in`, 1, rules.phases.length, (y, q) => { if (!rules.phases.includes(y as Phase) || isPaper(y as Phase)) bad(q, 'must be a spoken part of this exam'); }); line(o.line, `${p}.line`); });
@@ -261,7 +262,7 @@ export function checkExam(data: unknown): string[] {
   });
 
   if (listens) { if (rules.once) onceFormat(e, tools(), rules.once); else heardFormat(e, tools(), rules.heard!); }
-  if (reads) (rules.read!.sections ? sectionFormat : readFormat)(e, tools()); if (writes) writeFormat(e, tools()); if (reads || writes) planFormat(e, tools(), reads ? rules.read : undefined, writes ? rules.write : undefined, rules.read?.sections, studies); if (studies) sectionFormat(e, tools(), STUDIES);
+  if (reads) (rules.read!.sections ? sectionFormat : readFormat)(e, tools()); if (writes) writeFormat(e, tools()); if (reads || writes) planFormat(e, tools(), reads ? rules.read : undefined, writes ? rules.write : undefined, rules.read?.sections, studies, charts); if (studies) sectionFormat(e, tools(), STUDIES); if (charts) chartFormat(e, tools());
 
   // Reading: each question has only one right answer, and the words of the text that show it.
   const several = new Map<unknown, Map<string, string>>(); // the texts of each paper with several, by letter
