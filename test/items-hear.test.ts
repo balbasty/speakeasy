@@ -69,6 +69,11 @@ describe('something heard once', () => {
     for (const o of [once.cut(playing), once.away(playing, 5), once.cut(asked), once.said(playing, 'missing')]) { expect(o.is).toBe('cut'); expect(once.ended(o, 1)).toBe(o); expect(once.said(o, 'playing')).toBe(o); expect(once.said(o, 'idle')).toBe(o); expect(once.ask(o)).toBe(o); expect(once.back(o, 9)).toBe(o); }
     const b = once.again(once.cut(playing), 100); expect(b).toMatchObject({ is: 'look', turn: 1 }); expect(once.lookLeft(b, 100)).toBe(7000); const second = once.said(once.ask(b), 'playing'); expect(second.turn).toBe(2); expect(once.ended(second, 1), 'the end of the first time comes late').toBe(second); expect(once.ended(second, 2).is).toBe('over'); expect(once.again(playing, 1)).toBe(playing);
   });
+  it('waits eight seconds for its beginning, and then for a tap', () => {
+    const o = once.waits(asked, 7900); expect(o.is).toBe('start'); const late = once.waits(o, 100); expect(late.is).toBe('blocked'); for (const s of ['playing', 'idle', 'missing'] as const) expect(once.said(late, s)).toBe(late); expect(once.ended(late, 1)).toBe(late); expect(once.saidOnce(late, 'playing')).toBe(late);
+    const next = once.ask(late); expect(next).toMatchObject({ is: 'start', turn: 2, waited: 0 }); expect(once.waits(next, 7900).is).toBe('start'); expect(once.ended(next, 1), 'the end of the first time comes late').toBe(next); for (const x of [start, playing, once.cut(asked)]) expect(once.waits(x, 99_999)).toBe(x);
+  });
+  it('wants a tap when it was stopped before it began', () => { expect(once.ended(asked, 1).is).toBe('blocked'); expect(once.ended(asked, 0)).toBe(asked); });
   it('is not over because the player is quiet', () => { expect(once.said(playing, 'idle')).toBe(playing); expect(once.said(asked, 'loading')).toBe(asked); expect(once.said(start, 'playing')).toBe(start); });
 });
 

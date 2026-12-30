@@ -72,6 +72,14 @@ export async function timedAt({ step, open, fits, size, viewport, phone, out }) 
     // A reload in the middle of a sound. The sounds come again, and that exercise does not.
     await p.context.setOffline(false); await p.hears(); await page.locator('.soundbar.playing').waitFor(); await p.again(); await tap('Go on'); await p.at(5); for (let n = 5; n <= HEAR; n++) await p.one({ right: n !== 6 }); await says('Your listening'); await page.getByText('It was interrupted 2 times.').waitFor(); const all = await rows(page); assert.equal(all.length, 8); assert.ok(all.every(r => r[1] !== 'Not counted'), JSON.stringify(all)); assert.equal(all[3][1], '0 of 1 points'); await fits(page, 'pt-end-listening', true); await p.clean(); await p.context.close();
   });
+  await step(`${size}: PTE Academic with a clock, a sound that does not begin`, async () => {
+    // Nobody waits for ever: after eight seconds there is a button, and the clock of the section goes on.
+    for (const [path, start, from] of [['listening', 'Start', 2], ['speaking-writing', 'Start without recording', 3]]) {
+      const p = await enter(`mock/${path}`), { page, tap } = p; await tap(start); for (let n = 1; n < from; n++) { await p.at(n); await p.one(); } await p.at(from); await page.locator('.soundbar.look').waitFor(); const cuts = (await p.noted()).cuts, left = path === 'listening' ? await p.left() : '';
+      await page.evaluate(() => { let never = 1; const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { return never-- > 0 ? new Promise(() => {}) : play.call(this); }; }); await p.hears(); await p.bar('Getting the sound'); await p.bar('No sound yet'); await fits(page, `pt-late-${path}`);
+      if (left) assert.notEqual(await p.left(), left); assert.equal((await p.noted()).cuts, cuts); await tap('Play the sound'); await p.one(); await p.at(from + 1); await p.context.close();
+    }
+  });
   await step(`${size}: PTE Academic with a clock, the speaking and writing without a microphone, and without an answer`, async () => {
     const p = await enter('mock/speaking-writing'), { page, tap, says } = p; await tap('Start without recording'); await p.at(1); await p.bar('Get ready'); await fits(page, 'pt-ready', true); await p.one({ ms: 900 }); await p.at(2);
     // The time to speak ends by itself, and the next one comes.

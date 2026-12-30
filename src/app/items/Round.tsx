@@ -96,7 +96,7 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
   const step = stepOf(g), done = checkedIn(g).length, begun = !!step && g.stage === 'do' && !step.again && emptyIn(step.item, g.answers) < emptyIn(step.item, {}), few = done > 0 && done < FEWEST, risk = g.stage !== 'end' && (begun || few);
   const way = useGuard(risk, 'practise'); useUnload(risk);
   // Each new thing on the screen takes the focus, so that a keyboard and a screen reader begin at its top.
-  useEffect(() => { top.current?.focus({ preventScroll: true }); }, [g.at, g.stage]);
+  useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); }, [g.at, g.stage]);
   useEffect(() => { const seen = () => set(x => (document.hidden ? away(x, Date.now()) : back(x, Date.now()))); document.addEventListener('visibilitychange', seen); return () => document.removeEventListener('visibilitychange', seen); }, []);
   const change = (more: Answers) => { setSure(false); set(x => answer(x, more)); };
   if (!step) return <Ending g={g} title={title} mixed={mixed} onAgain={onAgain} onExit={way.exit} />;
@@ -132,6 +132,7 @@ export function useOnce(item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, 
     return () => { document.removeEventListener('visibilitychange', seen); on.current = null; awake(); player.stop(); };
   }, []);
   useEffect(() => { if (o.is !== 'look') return; const timer = setInterval(() => { if (once.isDue(ref.current, Date.now())) play(); else setNow(Date.now()); }, 200); return () => clearInterval(timer); }, [o.is]);
+  useEffect(() => { if (o.is !== 'start') return; let was = Date.now(); const timer = setInterval(() => { const t = Date.now(), ms = t - was; was = t; if (document.hidden || ms > 1500 /* the device was asleep */) return; act(x => once.waits(x, ms)); if (ref.current.is === 'blocked') player.stop(); }, 500); return () => clearInterval(timer); }, [o.is]);
   return { o, left: once.lookLeft(o, now), play, again: () => act(once.again) };
 }
 /** A keyboard on the screen covers the page in some browsers, and does not make it smaller. So the page takes only the part that can be seen, and its button stays above the keys. Not when somebody has made the page larger with two fingers. */
