@@ -53,7 +53,35 @@
     "listening-number-4": 1,
     "listening-number-5": 1,
     "listening-number-6": 1,
-    "listening-number-7": 1
+    "listening-number-7": 1,
+    "next-ladder-heard": 1,
+    "next-hotel-party-heard": 1,
+    "next-driving-heard": 1,
+    "next-coffee-heard": 1,
+    "next-flat-heard": 1,
+    "next-guests-heard": 1,
+    "next-gym-heard": 1,
+    "pair-choir-heard": 1,
+    "pair-boots-heard": 1,
+    "pair-interviews-heard": 1,
+    "pair-speech-heard": 1,
+    "pair-cottage-heard": 1,
+    "notes-seaweed-heard": 1,
+    "views-cash-heard": 1,
+    "next-seat-heard": 1,
+    "next-airport-heard": 1,
+    "next-posters-heard": 1,
+    "next-lampshade-heard": 1,
+    "next-lunch-heard": 1,
+    "next-drums-heard": 1,
+    "next-article-heard": 1,
+    "pair-kitten-heard": 1,
+    "pair-washing-heard": 1,
+    "pair-parking-heard": 1,
+    "pair-football-heard": 1,
+    "pair-fence-heard": 1,
+    "notes-maze-heard": 1,
+    "views-homework-heard": 1
   },
   "casts": {
     "next-parcel-heard": [
@@ -165,6 +193,116 @@
     "views-lights-heard": [
       "bm_lewis",
       "bf_isabella"
+    ],
+    "next-ladder-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-hotel-party-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-driving-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "next-coffee-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "next-flat-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-guests-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-gym-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "pair-choir-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "pair-boots-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-interviews-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "pair-speech-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "pair-cottage-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "notes-seaweed-heard": [
+      "bf_alice"
+    ],
+    "views-cash-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-seat-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-airport-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-posters-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "next-lampshade-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "next-lunch-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-drums-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-article-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "pair-kitten-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "pair-washing-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "pair-parking-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "pair-football-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "pair-fence-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "notes-maze-heard": [
+      "bm_george"
+    ],
+    "views-homework-heard": [
+      "bf_isabella",
+      "bm_lewis"
     ]
   },
   "turnRest": 0.3,
@@ -196,7 +334,35 @@
     "notes-costumes-heard": 40,
     "notes-jigsaw-heard": 40,
     "views-phones-heard": 40,
-    "views-lights-heard": 40
+    "views-lights-heard": 40,
+    "next-ladder-heard": 40,
+    "next-hotel-party-heard": 40,
+    "next-driving-heard": 40,
+    "next-coffee-heard": 40,
+    "next-flat-heard": 40,
+    "next-guests-heard": 40,
+    "next-gym-heard": 40,
+    "pair-choir-heard": 40,
+    "pair-boots-heard": 40,
+    "pair-interviews-heard": 40,
+    "pair-speech-heard": 40,
+    "pair-cottage-heard": 40,
+    "notes-seaweed-heard": 40,
+    "views-cash-heard": 40,
+    "next-seat-heard": 40,
+    "next-airport-heard": 40,
+    "next-posters-heard": 40,
+    "next-lampshade-heard": 40,
+    "next-lunch-heard": 40,
+    "next-drums-heard": 40,
+    "next-article-heard": 40,
+    "pair-kitten-heard": 40,
+    "pair-washing-heard": 40,
+    "pair-parking-heard": 40,
+    "pair-football-heard": 40,
+    "pair-fence-heard": 40,
+    "notes-maze-heard": 40,
+    "views-homework-heard": 40
   },
   "beeps": {
     "beep": {
