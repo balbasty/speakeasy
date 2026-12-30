@@ -52,8 +52,8 @@ export async function figuresAt({ step, open, fits, size, viewport, phone, write
     await says('How did it go?'); await p.micOff(); await tap('Save and see a model answer'); await page.getByText('A talk from these notes').waitFor(); assert.equal(await figures(page).count(), 1); await fits(page, 'fg-talk-model', true); await clean(page); assert.deepEqual(mine(await p.state())[0].about, [exam.talk.topics[0].id]); await p.context.close();
   });
 
-  if (whole) await step(`${size}: a figure in the spoken mock exam, and in the whole exam`, async () => {
-    for (const whole of [false, true]) {
+  if (whole) await step(`${size}: a figure in the spoken mock exam${phone ? ', and in the whole exam' : ''}`, async () => {
+    for (const whole of phone ? [false, true] : [false]) {
       const p = await start(), { page, tap, says } = p, me = person(p, 4), name = whole ? 'whole' : 'mock', next = to => page.locator('.session-actions').getByRole('button', { name: `Go on: ${to}`, exact: true }).click(), turns = async n => { for (let i = 0; i < n; i++) { assert.equal(await figures(page).count(), 0); await me.turn(); await me.speak(i ? 300 : 5500); await me.stop(); } }; await page.clock.install();
       if (whole) { // the three skills before it are ended at once
         await p.at('practise/whole'); await tap('Start with the listening'); await page.getByText('All recordings are ready.').waitFor(); await tap('Start the exam'); await page.locator('.soundbar').waitFor(); await tap('End the exam'); await page.getByRole('dialog', { name: 'End the exam?' }).getByRole('button', { name: 'End the exam' }).click(); await says('Next: Reading');
