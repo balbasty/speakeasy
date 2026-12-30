@@ -55,15 +55,17 @@ const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 /** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
 export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], ...(exam.short && { short: exam.short }), parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
 /** `points`: those of the learner's topic. */
-const NEVER = 1e6; // more often than anything can have been practised
+export const NEVER = 1e6; // more often than anything can have been practised
+/** The area of a question about the learner. */
+export const areaOf = (exam: Exam, question: string): string | undefined => exam.personal?.areas.find(a => a.questions.some(q => q.id === question))?.id;
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
   // The subject of a talk belongs to the text that is heard before it.
   const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), pair = scriptOf(exam, 'recordings', uses, random, undefined, { shared: true }), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt, theme: pair?.pair?.theme };
   const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : p === 'recordings' ? pair : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
   // Two parts of one exam are not about the same thing, where the content says which go together badly. Each part is drawn after the ones before it.
-  const taken = new Set<string>(), areaOf = (id: string) => exam.personal?.areas.find(a => a.questions.some(q => q.id === id))?.id, clashes = (id: string) => exam.apart!.some(g => (g.includes(id) || g.includes(areaOf(id) ?? '')) && g.some(x => taken.has(x)));
-  const kept = (p: Phase) => { const s = isScripted(p) ? scriptOf(exam, p, id => uses(id) + (clashes(id) ? NEVER : 0), random, undefined, { full: true }) : null; for (const id of s?.ids ?? []) { taken.add(id); taken.add(areaOf(id) ?? id); } return s; };
+  const taken = new Set<string>(), area = (id: string) => areaOf(exam, id), clashes = (id: string) => exam.apart!.some(g => (g.includes(id) || g.includes(area(id) ?? '')) && g.some(x => taken.has(x)));
+  const kept = (p: Phase) => { const s = isScripted(p) ? scriptOf(exam, p, id => uses(id) + (clashes(id) ? NEVER : 0), random, undefined, { full: true }) : null; for (const id of s?.ids ?? []) { taken.add(id); taken.add(area(id) ?? id); } return s; };
   const lead = exam.topic ? newLead(exam.topic, points, random) : null, parts: Part[] = mock.parts.map((p, i) => ({ phase: p.phase, limit: p.minutes * 60_000, opening: p.opening.map(line), between: p.between ? line(p.between) : null, number: numberOf(exam, i), script: exam.apart ? kept(p.phase) : script(p.phase) }));
   // A discussion goes on from the card of the talk.
   const card = parts.find(p => p.phase === 'talk')?.script?.ids[0], subjects = exam.conversation?.areas ?? [], from = subjects.filter(a => a.after && a.after === card);
