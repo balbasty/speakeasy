@@ -76,7 +76,51 @@
     "wd-tutor": 0.87,
     "wd-walls": 0.86,
     "wd-weather": 0.86,
-    "wd-women": 0.86
+    "wd-women": 0.86,
+    "ha-street": 0.76,
+    "ha-placement": 0.84,
+    "ha-shop": 0.84,
+    "ha-violin": 0.84,
+    "ha-hut": 0.76,
+    "ha-games": 0.85,
+    "ho-talk": 0.76,
+    "ho-lost": 0.84,
+    "ho-seeds": 0.76,
+    "ho-third": 0.79,
+    "ho-trams": 0.81,
+    "ho-jokes": 0.8,
+    "hs-penguins": 0.76,
+    "hs-sundays": 0.84,
+    "hs-phone": 0.76,
+    "hs-seaweed": 0.79,
+    "hs-signs": 0.76,
+    "hs-leaves": 0.84,
+    "sh-heat": 0.76,
+    "sh-words": 0.85,
+    "sh-kitchen": 0.76
+  },
+  "bitrates": {
+    "ha-street": 40,
+    "ha-placement": 40,
+    "ha-shop": 40,
+    "ha-violin": 40,
+    "ha-hut": 40,
+    "ha-games": 40,
+    "ho-talk": 40,
+    "ho-lost": 40,
+    "ho-seeds": 40,
+    "ho-third": 40,
+    "ho-trams": 40,
+    "ho-jokes": 40,
+    "hs-penguins": 40,
+    "hs-sundays": 40,
+    "hs-phone": 40,
+    "hs-seaweed": 40,
+    "hs-signs": 40,
+    "hs-leaves": 40,
+    "sh-heat": 40,
+    "sh-words": 40,
+    "sh-kitchen": 40
   },
   "loudness": -18,
   "turnRest": 0.35,
@@ -332,9 +376,81 @@
     ],
     "hg-queue": [
       "bm_george"
+    ],
+    "ha-street": [
+      "bf_isabella"
+    ],
+    "ha-placement": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "ha-shop": [
+      "bm_lewis"
+    ],
+    "ha-violin": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "ha-hut": [
+      "bf_lily"
+    ],
+    "ha-games": [
+      "bm_george"
+    ],
+    "ho-talk": [
+      "bf_lily"
+    ],
+    "ho-lost": [
+      "bm_lewis"
+    ],
+    "ho-seeds": [
+      "bf_isabella"
+    ],
+    "ho-third": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "ho-trams": [
+      "bf_lily"
+    ],
+    "ho-jokes": [
+      "bm_george"
+    ],
+    "hs-penguins": [
+      "bf_lily"
+    ],
+    "hs-sundays": [
+      "bm_lewis"
+    ],
+    "hs-phone": [
+      "bf_isabella"
+    ],
+    "hs-seaweed": [
+      "bm_george"
+    ],
+    "hs-signs": [
+      "bf_lily"
+    ],
+    "hs-leaves": [
+      "bm_lewis"
+    ],
+    "sh-heat": [
+      "bf_isabella"
+    ],
+    "sh-words": [
+      "bm_george"
+    ],
+    "sh-kitchen": [
+      "bf_lily"
     ]
   },
   "lines": {
+    "ha-games": "feaac06d45647568",
+    "ha-hut": "798dbcd8ab7622b8",
+    "ha-placement": "0ace2859e1027c6d",
+    "ha-shop": "c99382d50c8de2fc",
+    "ha-street": "49f70b872345fc75",
+    "ha-violin": "cbc02c8f50a0949c",
     "he-market": "d283a21d6bcbebbb",
     "he-museum": "db36276ed216f1c4",
     "he-poster": "566e0a8f6d42c0c1",
@@ -348,6 +464,21 @@
     "hg-pond": "101b1b6e9838471d",
     "hg-queue": "5801d22cec5dedc7",
     "hg-rent": "0936caf131811b0a",
+    "ho-jokes": "95de0a4d4d0127e4",
+    "ho-lost": "16ca7c71c3f1ff17",
+    "ho-seeds": "f4e55aaaca19cd32",
+    "ho-talk": "d7a2a0bee6a903a9",
+    "ho-third": "f5469cca2f4cf1cc",
+    "ho-trams": "45499ea37feb4db6",
+    "hs-leaves": "0aa7c9e74f7bf1e3",
+    "hs-penguins": "38cdfe812ec762b0",
+    "hs-phone": "8271ff6a37e6668c",
+    "hs-seaweed": "277ac941b053f249",
+    "hs-signs": "5730420460ff8df8",
+    "hs-sundays": "653d6bc3c76abaeb",
+    "sh-heat": "b03d8ab156df1baf",
+    "sh-kitchen": "706350017f9f3236",
+    "sh-words": "7b0380626fb2fe95",
     "sp-ants": "6692875124b32646",
     "sp-costumes": "e418ed92d34624f1",
     "sp-dig": "de8a976c24277e5a",
