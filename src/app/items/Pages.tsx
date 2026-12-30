@@ -15,7 +15,7 @@ import { List } from '../screens/Exam.tsx';
 import type { Group } from '../screens/Practise.tsx';
 import type { Skill } from '../../config.ts';
 import { FOUR } from '../lib/skills.ts';
-import { KINDS, skillsOfBank, touchedIn } from './kinds.ts';
+import { KINDS, isTimed, sectionsHere, skillsOfBank, touchedIn } from './kinds.ts';
 import type { Played } from './mark.ts';
 import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, SECTIONS, mockNameOf, type Mock } from './names.ts';
 import { offeredIn } from './run.ts';
@@ -64,8 +64,8 @@ export function itemGroups(s: State, exam: Exam): Group[] {
   const heard = here.filter(k => KINDS[k].needs.sound).map(k => door(k)), read = here.filter(k => !KINDS[k].needs.sound).map(k => door(k)), written = writtenIn(bank).map(k => door(k)), spoken = spokenIn(bank).map(k => door(k)), all: Group[] = [
     { id: 'speaking', name: 'Speaking', skills: ['speaking'], about: 'The app does not mark what you say. It also works without a microphone.', doors: [...(spokenIn(bank).some(isBrief) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
     { id: 'reading', name: 'Reading', skills: ['reading'], about: 'No microphone and no sound.', doors: [door('read', ''), ...read] }, { id: 'listening', name: 'Listening', skills: ['listening'], about: 'No microphone. Use headphones.', doors: heard.length ? [door('heard', 'listening'), ...heard, door('both')] : [] }];
-  const { sections } = exam.course ?? { sections: [] }, timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(of), text, note: `About ${inHours(Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
-  if (sections.length) all.push({ id: 'mock', name: 'Mock exams', about: 'With the clocks of the test, and no hints.', doors: [timed('all', sections.reduce((n, x) => n + x.minutes, 0), 'All three parts, one after the other.'), ...sections.map(x => timed(x.id, x.minutes, `${x.blocks.reduce((n, b) => n + b.count, 0)} exercises. Afterwards you look back.`))] });
+  const sections = sectionsHere(exam), timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(of), text, note: `About ${inHours(Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
+  if (sections.length) all.push({ id: 'mock', name: 'Mock exams', about: 'With the clocks of the test, and no hints.', doors: [...(isTimed(exam, 'all') ? [timed('all', sections.reduce((n, x) => n + x.minutes, 0), 'All three parts, one after the other.')] : []), ...sections.map(x => timed(x.id, x.minutes, `${x.blocks.reduce((n, b) => n + b.count, 0)} exercises. Afterwards you look back.`))] });
   return all.filter(g => g.doors.length).map(g => ({ ...g, tight: true }));
 }
 

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { inWords, minutes } from '../lib/clock.ts';
 import { useOffline } from '../lib/offline.ts';
 import { wordCount } from '../lib/paper.ts';
-import { useGuard, useUnload } from '../lib/router.ts';
+import { go as goTo, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, prepOf } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import type { Exam } from '../lib/types.ts';
@@ -46,7 +46,7 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
   /** A note of another section, or of all of them, is not for this page. */
   const [noted] = useState(() => sit.readRun(exam, Date.now())), mine = noted && (of === 'all' ? noted.mode === 'test' : noted.mode === 'section' && ofItem(noted) === of) ? noted : null;
   const [s, setS] = useState(mine), ref = useRef(s), [stage, setStage] = useState<'before' | 'again' | 'mic' | 'sounds' | 'run'>(mine ? 'again' : 'before'), [problem, setProblem] = useState(''), next = useRef<Sit | null>(null), loaded = useRef(false), wrote = useRef(0);
-  const [answers, setAnswers] = useState<Answers>({}), given = useRef(answers), [kept, setKept] = useState<Kept>({ said: {}, texts: {}, shown: [] }), [late, setLate] = useState<SectionId[]>([]), [look, setLook] = useState<string | null>(null), [ending, setEnding] = useState(false), [now, setNow] = useState(Date.now);
+  const [answers, setAnswers] = useState<Answers>({}), given = useRef(answers), [kept, setKept] = useState<Kept>({ said: {}, texts: {}, shown: [] }), [late, setLate] = useState<SectionId[]>([]), [look, setLook] = useState<string | null>(null), [ending, setEnding] = useState<'end' | 'leave' | null>(null), broke = useRef(false), [now, setNow] = useState(Date.now);
   const item = s && stage === 'run' ? sit.itemOf(s) : null, going = stage === 'run' && (s?.is === 'item' || s?.is === 'held'), risk = stage === 'run' && (going || kept.shown.length > 0), way = useGuard(risk, 'practise'), { player } = hearing; useUnload(risk);
 
   const write = () => { const x = ref.current; if (!x || x.is === 'over') return; wrote.current = Date.now(); sit.writeRun(sit.noteOf(x, exam.id, wrote.current)); };
@@ -58,44 +58,50 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
   /** On to the next one, from a tap or because its time is over. Each tap gets the sound and the microphone ready for what comes later by itself. */
   const move = (at: number, got: Got | null, more?: Parameters<typeof shown>[1]) => {
     const x = ref.current; if (!x || x.is !== 'item' || x.at !== at) return; player.stop(); player.open(); hands.current?.wake();
-    if (got) shown(x.items[at]!, more); put(sit.done(settle(x, got), at, Date.now(), !document.hidden)); setNow(Date.now());
+    if (got) shown(x.items[at]!, more); put(sit.done(settle(x, got), at, Date.now(), !document.hidden)); if (ref.current!.is === 'held') onCut(); setNow(Date.now());
   };
-  const onCut = () => { if (ref.current) put(sit.cut(ref.current)); };
+  /** Something came between. While the page is hidden, that is one interruption, whatever it cuts. */
+  const onCut = () => { if (!ref.current || (document.hidden && broke.current)) return; broke.current = document.hidden; put(sit.cut(ref.current)); };
+  /** Somebody looks at the page again, so the exercise that waits can begin. */
+  const looks = () => { const x = ref.current; broke.current = false; if (x?.is === 'held') { put(sit.looks(x, Date.now())); setNow(Date.now()); } };
 
-  const start = (x: Sit) => { loaded.current = true; put(sit.begin(x, Date.now())); setNow(Date.now()); setStage('run'); setEnding(false); scrollTo(0, 0); }, sounds = (x: Sit) => { next.current = x; if (loaded.current || !soundsOf(x.items.slice(x.at)).length) start(x); else setStage('sounds'); };
+  const start = (x: Sit) => { if (!x.items.length) { quiet(); return goTo('practise'); } loaded.current = true; put(sit.begin(x, Date.now())); setNow(Date.now()); setStage('run'); setEnding(null); scrollTo(0, 0); }, sounds = (x: Sit) => { next.current = x; if (loaded.current || !soundsOf(x.items.slice(x.at)).length) start(x); else setStage('sounds'); };
+  /** Without the sounds that are not here. If they were all that was left of a section, there is a break. */
+  const heard = (x: Sit, here?: ReadonlySet<string>) => { const y = here ? sit.without(x, new Set(x.items.flatMap(i => ('recording' in i && !here.has(i.recording.id) ? [i.id] : []))), Date.now()) : x; if (y.is === 'break' && x.is !== 'break') { put(y); setStage('run'); } else start(y); };
   /** From a tap. */
   const go = async (x: Sit, record: boolean) => {
     next.current = x; mic.current = record; player.stop(); player.open(); setProblem(''); if (!record || !speaks(x)) { quiet(); return sounds(x); }
     if (!hands.current?.on) setStage('mic'); const no = await ask(); if (no) setProblem(no); else if (no === '') sounds(x);
   };
   const fresh = (record: boolean) => { const uses = usesIn(practices()); void go(sit.sit(exam, of === 'all' ? 'test' : 'section', of === 'all' ? sit.testOf(exam, uses) : sit.sectionOf(exam, of, uses), Date.now()), record); };
-  /** After an interruption, the exercise that was on the screen counts as shown and without an answer. */
-  const lost = (x: Sit): Sit => { const i = x.items[x.at]!, y = settle(x, isPlayed(i) ? { mark: markOf(i, {}), secs: 1 } : { secs: 0, words: 0 }); put(y); return sit.past(y, Date.now()); };
-  const goOn = (record: boolean) => { const x = ref.current!; if (x.is === 'break') return void go(x, record); const y = lost(x); if (y.is === 'ready') void go(y, record); else { put(y); setStage('run'); } };
-  const end = () => { const x = ref.current!; player.stop(); setEnding(false); put(sit.stop(stage === 'again' && x.is === 'ready' ? lost(x) : x, Date.now())); setStage('run'); };
+    const lost = (x: Sit): Sit => { const i = x.items[x.at]!, y = settle(x, sit.lostOf(i)); put(y); return sit.past(y, Date.now()); };
+  const goOn = (record: boolean) => { const x = ref.current!; if (x.is !== 'ready') return void go(x, record); const y = lost(x); if (y.is === 'ready') void go(y, record); else { put(y); setStage('run'); } };
+  const end = () => { const x = ref.current!; player.stop(); setEnding(null); put(sit.stop(stage === 'again' && x.is === 'ready' ? lost(x) : x, Date.now())); setStage('run'); };
 
-  useEffect(() => { if (!going) return; const awake = stayAwake(), looks = () => { if (!document.hidden && ref.current) { const x = sit.looks(ref.current, Date.now()); if (x !== ref.current) put(x); } }; looks(); document.addEventListener('visibilitychange', looks); return () => { document.removeEventListener('visibilitychange', looks); awake(); }; }, [going]);
+  useEffect(() => { if (!going) return; const awake = stayAwake(), seen = () => { if (!document.hidden) looks(); }; seen(); document.addEventListener('visibilitychange', seen); return () => { document.removeEventListener('visibilitychange', seen); awake(); }; }, [going]);
   const shared = !!s && going && sit.leftIn(s, now) !== null;
   // The clock of a section goes on while the page is hidden, as in the test.
   useEffect(() => {
     if (!going) return; const timer = setInterval(() => {
-      const t = Date.now(), x = ref.current!; if (t - wrote.current >= NOTE) write(); if (!shared) return; const i = sit.itemOf(x);
+      const t = Date.now(), x = ref.current!; if (t - wrote.current >= NOTE) write(); if (x.is === 'held' && !document.hidden) looks(); /* not every phone says that the page is there again */ if (!shared) return; const i = sit.itemOf(x);
       if (i && isPlayed(i) && sit.isUp(x, t)) { player.stop(); shown(i); setLate(l => [...l, sit.sectionOfItem(i)]); put(sit.up(settle(x, gotOf(i, x)), t)); } setNow(t);
     }, TICK); return () => clearInterval(timer);
   }, [going, shared]);
-  useEffect(() => write, []); // whoever leaves can come back
+  // Whoever leaves can come back. A phone can close a hidden page without another word, so the clock is written down as soon as it is hidden.
+  useEffect(() => { const away = () => { if (document.hidden) write(); }; document.addEventListener('visibilitychange', away); addEventListener('pagehide', write); return () => { document.removeEventListener('visibilitychange', away); removeEventListener('pagehide', write); write(); }; }, []);
 
   if (stage === 'before') return <Before exam={exam} of={of} name={name} other={!!noted && !mine} onStart={fresh} />;
   if (stage === 'mic') return <AskMic title={name} problem={problem} onLeave={() => { quiet(); setStage(s ? 'again' : 'before'); }} onWithout={() => void go(next.current!, false)} onRetry={() => void go(next.current!, true)} />;
-  if (stage === 'sounds') { const x = next.current!, ids = soundsOf(x.items.slice(x.at)); return <Getting title={name} ids={ids} alone={ids.length === x.items.length - x.at} player={player} onReady={here => start(here ? sit.without(x, new Set(x.items.flatMap(i => ('recording' in i && !here.has(i.recording.id) ? [i.id] : [])))) : x)} onExit={() => { quiet(); setStage(s ? 'again' : 'before'); }} />; }
+  if (stage === 'sounds') { const x = next.current!, ids = soundsOf(x.items.slice(x.at)); return <Getting title={name} ids={ids} alone={ids.length === x.items.length - x.at} player={player} onReady={here => heard(x, here)} onExit={() => { quiet(); setStage(s ? 'again' : 'before'); }} />; }
   if (!s) return null;
-  if (stage === 'again') return <Again s={s} name={name} onGo={goOn} onEnd={end} onLeave={way.exit} />;
+  const stay = () => { setEnding(null); way.stay(); }, leaves = way.asked || ending === 'leave', waits = stage === 'again' || !going;
+  const asks = (ending || way.asked) && <Dialog title="End the exam?" onClose={stay}><p>What you finished is counted. {waits ? 'If you end it here, the rest is not.' : 'The exercise that is open is not. The clock goes on while you decide.'}{leaves && ` If you leave the page, your answers, texts and recordings are deleted. For four hours, you can go on in this tab with the next ${waits ? 'part' : 'exercise'}.`}</p>
+    <p class="row"><button type="button" class="btn main" onClick={stay}>{waits ? 'Stay' : 'Go on'}</button><button type="button" class="btn" onClick={end}>End the exam</button>{leaves && <button type="button" class="btn" onClick={way.leave}>Leave the page</button>}</p></Dialog>;
+  if (stage === 'again') return <><Again s={s} name={name} onGo={goOn} onEnd={() => setEnding('end')} onLeave={way.exit} />{asks}</>;
 
-  const leave = () => setEnding(true), stay = () => { setEnding(false); way.stay(); };
+  const leave = () => setEnding('end');
   if (going) {
-    const question = (ending || way.asked) && <Dialog title="End the exam?" onClose={stay}><p>What you finished is counted. The exercise that is open is not. The clock goes on while you decide.{way.asked && ' If you leave the page, your answers, texts and recordings are deleted. For four hours, you can go on in this tab with the next exercise.'}</p>
-      <p class="row"><button type="button" class="btn main" onClick={stay}>Go on</button><button type="button" class="btn" onClick={end}>End the exam</button>{way.asked && <button type="button" class="btn" onClick={way.leave}>Leave the page</button>}</p></Dialog>;
-    if (!item) return <Session title={name} onLeave={leave} scrollKey="held" actions={null}><Title>The next exercise waits for you</Title>{question}</Session>;
+    if (!item) return <Session title={name} onLeave={leave} scrollKey="held" actions={<button type="button" class="btn main" onClick={() => { player.open(); hands.current?.wake(); looks(); }}>Go on</button>}><Title>The next exercise waits for you</Title>{asks}</Session>;
     const { at } = s, left = sit.leftIn(s, now), title = `Exercise ${at + 1} of\u00a0${s.items.length}`, place = { title, onLeave: leave, onCut };
     const aside = left !== null && <p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(Math.max(0, Math.ceil(left / 60_000)) * 60)}`}><span>{minutes(left)}</span> left</p>;
     const change = (more: Answers) => { given.current = { ...given.current, ...more }; setAnswers(given.current); };
@@ -104,17 +110,17 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
     return <>{isPlayed(item) ? (isHeard(item) ? <Listening key={at} item={item} hearing={hearing} {...sheet} /> : <Reading key={at} item={item} {...sheet} />)
       : isSpoken(item) ? (hasSound(item) ? <HeardFirst key={at} item={item} hearing={hearing} onPass={() => move(at, null)} {...speech} /> : <Speak key={at} item={item} {...speech} />)
       : isWritten(item) && (item.kind === 'sum-heard' ? <TalkFirst key={at} item={item} hearing={hearing} timed {...place} onDone={wrote_} /> : <Desk key={at} item={item} timed {...place} onDone={wrote_} />)}
-      {left !== null && <p class="sr" role="status">{left <= 60_000 && 'One minute left.'}</p>}{question}</>;
+      {left !== null && <p class="sr" role="status">{left <= 60_000 && 'One minute left.'}</p>}{asks}</>;
   }
 
   /* A section is over, or all of it. */
-  const parts = sit.partsOf(s.items), after = s.is === 'break' ? parts.find(p => p.from === s.at)! : null, here = parts.filter(p => !after || p.to === after.from), results = sit.resultsOf(practices(), s).filter(r => here.some(p => p.id === r.id)), question = way.asked && <LeaveQuestion title="Leave without looking back?" way={way}>Your answers, texts and recordings are only on this page. If you leave it, they are deleted. Your points stay.</LeaveQuestion>;
+  const parts = sit.partsOf(s.items), after = s.is === 'break' ? parts.find(p => p.from === s.at)! : null, here = parts.filter(p => !after || p.to === after.from), results = sit.resultsOf(practices(), s).filter(r => here.some(p => p.id === r.id)), question = after ? asks : way.asked && <LeaveQuestion title="Leave without looking back?" way={way}>Your answers, texts and recordings are only on this page. If you leave it, they are deleted. Your points stay.</LeaveQuestion>;
   const open = (id: string | null) => { player.stop(); setLook(id); }, seen = s.items.filter(i => kept.shown.includes(i.id)), at = seen.findIndex(i => i.id === look);
   if (at >= 0) return <><Session title="Your answers" back="Your results" onLeave={() => open(null)} scrollKey={look!} actions={<>{seen[at + 1] && <button type="button" class="btn main" onClick={() => open(seen[at + 1]!.id)}>Next</button>}<BackButton to="your results" main={!seen[at + 1]} onClick={() => open(null)} /></>}><LookBack key={look} item={seen[at]!} answers={answers} kept={kept} hearing={hearing} /></Session>{question}</>;
   const all = Math.max(1, Math.round((s.ended - s.since) / 60e3)), rest = Math.floor(s.rest / 60e3);
-  return <Session title={name} back="Practise" onLeave={way.exit} scrollKey={s.is === 'break' ? `break ${s.at}` : 'end'} actions={after ? <button type="button" class="btn main" onClick={() => void go(ref.current!, mic.current)}>Go on: {sectionName(after.id)}</button> : <BackButton to="Practise" main onClick={way.exit} />}>
-    <Title sub={after ? undefined : `${mine?.is === 'ready' ? '' : `It took ${inHours(all)}${rest ? `, with ${inHours(rest)} of breaks` : ''}.`}${s.cuts ? ` It was interrupted ${s.cuts === 1 ? 'once' : `${s.cuts} times`}.` : ''}`} art={<Spot part="mock" />}>{after ? `End of the ${low(here.at(-1)!.id)}` : of === 'all' ? 'Your whole exam' : `Your ${low(of)}`}</Title>
-    {after && <section class="card"><h2>Next: {sectionName(after.id)}</h2><p>You can take a break now. When you go on, the clock starts at once.</p><p class="row"><button type="button" class="btn quiet" onClick={end}>End the exam here</button></p></section>}
+  return <Session title={name} back="Practise" onLeave={after ? () => setEnding('leave') : way.exit} scrollKey={s.is === 'break' ? `break ${s.at}` : 'end'} actions={after ? <button type="button" class="btn main" onClick={() => void go(ref.current!, mic.current)}>Go on: {sectionName(after.id)}</button> : <BackButton to="Practise" main onClick={way.exit} />}>
+    <Title sub={after ? undefined : `${mine && mine.is !== 'break' ? '' : `It took ${inHours(all)}${rest ? `, with ${inHours(rest)} of breaks` : ''}.`}${s.cuts ? ` It was interrupted ${s.cuts === 1 ? 'once' : `${s.cuts} times`}.` : ''}`} art={<Spot part="mock" />}>{after ? `End of the ${low(here.at(-1)!.id)}` : of === 'all' ? 'Your whole exam' : `Your ${low(of)}`}</Title>
+    {after && <section class="card"><h2>Next: {sectionName(after.id)}</h2><p>You can take a break now. When you go on, the clock starts at once.</p><p class="row"><button type="button" class="btn quiet" onClick={() => setEnding('end')}>End the exam here</button></p></section>}
     {results.map(r => <section key={r.id} class="card"><h2>{sectionName(r.id)}</h2>{late.includes(r.id) && <p>The time was over.</p>}{r.lines.some(l => l.text) ? <ul class="log">{r.lines.map(l => <li key={l.kind}><b>{KINDS[l.kind].name}</b><span>{l.text ?? 'Not counted'}</span></li>)}</ul> : <p>Nothing was counted.</p>}{r.unseen > 0 && <p class="soft">{plural(r.unseen, 'exercise')} had no turn, and {r.unseen === 1 ? 'is' : 'are'} not counted.</p>}</section>)}
     {seen.length > 0 && <section class="card"><h2>Your answers</h2><p>{seen.some(isPlayed) && 'See what was right, and why. '}{seen.some(isSpoken) && 'Listen to yourself, and compare. '}{seen.some(isWritten) && 'Compare your text with a model. '}All this is only on this page, until you leave it.{mine && ' What you did before this page was opened again is gone.'}</p>
       {here.map(p => { const own = seen.filter(i => sit.sectionOfItem(i) === p.id); return own.length > 0 && <details key={p.id} open={here.length === 1}><summary>{sectionName(p.id)}</summary><ul class="topics">{own.map(i => <li key={i.id}><button type="button" onClick={() => open(i.id)}><span><b>{i.title}</b><span>{KINDS[i.kind].name}</span><small>{came(i, answers, kept)}</small></span><Icon name="next" /></button></li>)}</ul></details>; })}</section>}
@@ -168,10 +174,10 @@ function Before({ exam, of, name, other, onStart }: { exam: Exam; of: Mock; name
 }
 /** After a reload, or for somebody who comes back. */
 function Again({ s, name, onGo, onEnd, onLeave }: { s: Sit; name: string; onGo: (record: boolean) => void; onEnd: () => void; onLeave: () => void }) {
-  const cut = s.is === 'ready', id = ofItem(s), record = speaks(s, s.at + Number(cut)), last = cut && s.at === s.items.length - 1;
+  const cut = s.is === 'ready', broke = s.is !== 'break', id = ofItem(s), record = speaks(s, s.at + Number(cut)), last = cut && s.at === s.items.length - 1;
   return <Session title={name} onLeave={onLeave} scrollKey="again" actions={record && !last ? <><button type="button" class="btn main" onClick={() => onGo(true)}>Go on and record</button><button type="button" class="btn" onClick={() => onGo(false)}>Without recording</button></> : <button type="button" class="btn main" onClick={() => onGo(false)}>{last ? 'See your results' : 'Go on'}</button>}>
-    <Title art={<Spot part="mock" />}>{cut ? 'Your exam was interrupted' : `Next: ${sectionName(id)}`}</Title>
-    <section class="card">{cut ? <p>It stopped at exercise {s.at + 1} of {s.items.length}. That exercise is gone, and counts as one without an answer.{!last && ' You go on with the next one. The time that you were away is not counted.'}</p> : <p>When you go on, the clock starts at once.</p>}<p>Your points are saved. Your answers, texts and recordings are gone.</p>
+    <Title art={<Spot part="mock" />}>{broke ? 'Your exam was interrupted' : `Next: ${sectionName(id)}`}</Title>
+    <section class="card">{cut ? <p>It stopped at exercise {s.at + 1} of {s.items.length}. That exercise is gone, and counts as one without an answer.{!last && ' You go on with the next one. The time that you were away is not counted.'}</p> : broke ? <p>You finished exercise {s.at} of {s.items.length}, and you go on with the next one. The time that you were away is not counted.</p> : <p>When you go on, the clock starts at once.</p>}<p>Your points are saved. Your answers, texts and recordings are gone.</p>
       {!last && <p class="row"><button type="button" class="btn quiet" onClick={onEnd}>End the exam here</button></p>}</section>
   </Session>;
 }

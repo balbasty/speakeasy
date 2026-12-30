@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { checkItems } from '../scripts/check-items.ts';
 import { isPlayed, markOf } from '../src/app/items/mark.ts';
 import * as once from '../src/app/items/once.ts';
+import { isTimed } from '../src/app/items/kinds.ts';
 import { usesIn } from '../src/app/items/run.ts';
 import * as say from '../src/app/items/say.ts';
-import { RUN, begin, countIn, cut, done, dropRun, goingOn, isUp, isWhole, itemOf, leftIn, looks, noteOf, partsOf, past, practiceWith, readRun, resultsOf, sectionOf, sectionsHere, sit, stop, testOf, up, without, writeRun, type RunNote, type Sit } from '../src/app/items/sit.ts';
+import { RUN, begin, countIn, cut, done, dropRun, goingOn, isUp, itemOf, leftIn, looks, lostOf, noteOf, partsOf, past, practiceWith, readRun, resultsOf, sectionOf, sectionsHere, sit, stop, testOf, up, without, writeRun, type RunNote, type Sit } from '../src/app/items/sit.ts';
 import type { Item, Kind, SectionId } from '../src/app/items/types.ts';
 import { addPractice, newState, parseState, type Practice } from '../src/app/lib/state.ts';
 import type { Exam } from '../src/app/lib/types.ts';
@@ -22,7 +23,7 @@ describe('what a sitting holds', () => {
   it('is the test, in its order, and nothing comes twice', () => {
     for (const e of [real, exam]) {
       const all = testOf(e, none, chance(3)); expect(all).toHaveLength(67); /* the introduction, and 66 that count */ expect(new Set(all.map(i => i.id)).size).toBe(67); expect(partsOf(all).map(p => [p.id, p.to - p.from])).toEqual([['speaking-writing', 36], ['reading', 15], ['listening', 16]]);
-      expect(isWhole(e)).toBe(true); expect(sectionsHere(e).map(countIn)).toEqual([36, 15, 16]); for (const id of SECTIONS) expect(sectionOf(e, id, none, chance(4)).length).toBe(e.course!.sections.find(s => s.id === id)!.blocks.reduce((n, b) => n + b.count, 0));
+      expect(isTimed(e, 'all')).toBe(true); expect(sectionsHere(e).map(countIn)).toEqual([36, 15, 16]); for (const id of SECTIONS) expect(sectionOf(e, id, none, chance(4)).length).toBe(e.course!.sections.find(s => s.id === id)!.blocks.reduce((n, b) => n + b.count, 0));
     }
   });
   it('is another one the next time, as long as the content allows', () => {
@@ -31,7 +32,7 @@ describe('what a sitting holds', () => {
     expect([fresh(null), ...SECTIONS.map(fresh)]).toEqual([2, 2, 3, 2]);
   });
   it('begins with what was used least, also in rounds', () => { const bank = real.bank!, had = bank.filter(i => i.kind === 'discussion').slice(0, 2).map(i => i.id), uses = usesIn([{ id: 'x', at: T, phase: 'discussion', about: had, secs: 1, turns: 2, ticked: [], missed: [], markedAt: 0 }]); for (let n = 0; n < 20; n++) expect(testOf(real, uses, chance(n)).some(i => had.includes(i.id))).toBe(false); });
-  it('is not there without enough of a kind, or without a plan', () => { const less = { ...exam, bank: exam.bank.filter(i => i.kind !== 'order') }; expect(sectionsHere(less).map(s => s.id)).toEqual(['speaking-writing', 'listening']); expect(isWhole(less)).toBe(false); expect(sectionOf(less, 'reading', none)).toEqual([]); expect(sectionsHere(fixture())).toEqual([]); });
+  it('is not there without enough of a kind, or without a plan', () => { const less = { ...exam, bank: exam.bank.filter(i => i.kind !== 'order') }; expect(sectionsHere(less).map(s => s.id)).toEqual(['speaking-writing', 'listening']); expect(['all', ...SECTIONS].map(x => isTimed(less, x as SectionId))).toEqual([false, true, false, true]); expect(isTimed({ ...exam, course: undefined }, 'reading')).toBe(false); expect(begin(sit(less, 'section', sectionOf(less, 'reading', none), T), T)).toMatchObject({ is: 'over', items: [] }); expect(sectionOf(less, 'reading', none)).toEqual([]); expect(sectionsHere(fixture())).toEqual([]); });
   it('is checked with the content', () => {
     const says = (f: (s: NonNullable<Exam['course']>['sections']) => unknown) => { const e = structuredClone(exam) as Exam; f(e.course!.sections); return checkItems(e).join('\n'); }; expect(says(() => 0)).toBe(''); expect(checkItems(real)).toEqual([]);
     expect(says(s => { s[1]!.minutes = 40; })).toMatch(/course reading: 40 minutes are outside 23 to 30/); expect(says(s => { s[0]!.clock = 5; })).toMatch(/must be left out/); expect(says(s => { delete s[2]!.clock; })).toMatch(/listening: the clock must be whole minutes/); expect(says(s => { s[1]!.blocks.reverse(); })).toMatch(/the kinds must be gap-list, all-right/);
@@ -57,7 +58,12 @@ describe('the way through', () => {
     let s = done(begin(one('speaking-writing'), T), 0, T + MIN, false); expect([s.is, s.at]).toEqual(['held', 1]); expect(itemOf(s)).toBe(null); expect(done(s, 1, T)).toBe(s); expect(leftIn(s, T)).toBe(null); s = looks(s, T + 9 * MIN); expect([s.is, s.from]).toEqual(['item', T + 9 * MIN]); expect(looks(s, T)).toBe(s);
     const items = sectionOf(short, 'listening', none, chance(1)), held = done(begin(sit(short, 'section', items, T), T), 0, T, false); expect(leftIn(looks(held, T + 5 * MIN), T + 5 * MIN)).toBe(23 * MIN);
   });
-  it('goes on without what has no sound', () => { const s = without(sit(short, 'test', all, T), new Set(all.flatMap(i => ('recording' in i ? [i.id] : [])))); expect(partsOf(s.items).map(p => p.id)).toEqual(['speaking-writing', 'reading']); expect(s.items.some(i => i.kind === 'repeat')).toBe(false); expect(without(one('listening'), new Set(one('listening').items.map(i => i.id))).is).toBe('over'); });
+  it('goes on without what has no sound', () => { const s = without(sit(short, 'test', all, T), new Set(all.flatMap(i => ('recording' in i ? [i.id] : []))), T); expect(partsOf(s.items).map(p => p.id)).toEqual(['speaking-writing', 'reading']); expect(s.items.some(i => i.kind === 'repeat')).toBe(false); expect(without(one('listening'), new Set(one('listening').items.map(i => i.id)), T).is).toBe('over'); });
+  it('takes a break when no sound is left in a section, also after an interruption', () => {
+    const { from } = partsOf(all)[2]!, gone = (ids: Item[]) => new Set(ids.map(i => i.id)), mixed = [...all.slice(0, 3), ...all.slice(partsOf(all)[1]!.from)], x = past({ ...sit(short, 'test', mixed, T), at: 1 }, T); expect([x.is, x.at]).toEqual(['ready', 2]);
+    const y = without(x, gone([mixed[2]!]), T + MIN); expect([y.is, y.at, y.ended, y.pid]).toEqual(['break', 2, T + MIN, null]); expect(begin(y, T + 3 * MIN)).toMatchObject({ is: 'item', rest: 2 * MIN }); expect(readRun(short, T + MIN, () => ({ getItem: () => JSON.stringify(noteOf(y, 'pte-academic', T + MIN)), setItem: () => {}, removeItem: () => {} }))?.is).toBe('break');
+    expect(without(x, gone([mixed[3]!]), T).is).toBe('ready'); const b = { ...sit(short, 'test', all, T), at: from, is: 'break' as const, ended: T }; expect(without(b, gone(all.slice(from, from + 1)), T + MIN)).toMatchObject({ is: 'break', ended: T }); const i = begin(b, T); expect(without(i, gone(all), T)).toBe(i);
+  });
 });
 
 describe('when time is over in the middle of something', () => {
@@ -82,17 +88,20 @@ describe('the note', () => {
   const all = testOf(short, none, chance(1)), [, reading] = partsOf(all), disk = (text: string | null = null) => { const m = new Map(text === null ? [] : [[RUN, text]]); return () => ({ getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } }); };
   const s = at(sit(short, 'test', all, T), reading!.from + 1, T), note = noteOf(s, 'pte-academic', T + 5 * MIN), read = (n: unknown, now = T + 60 * MIN, e: Exam = short) => readRun(e, now, disk(JSON.stringify(n)));
   it('has numbers and ids only, and brings the clock back as it was', () => {
-    expect(Object.keys(note).sort()).toEqual(['at', 'block', 'cuts', 'ended', 'exam', 'ids', 'left', 'mode', 'rest', 'since']); expect(note.left).toEqual([0, 22 * MIN, 23 * MIN]); const d = disk(); writeRun(note, d); const x = readRun(short, T + 60 * MIN, d)!; expect([x.is, x.at, x.items.length]).toEqual(['ready', s.at, all.length]);
+    expect(Object.keys(note).sort()).toEqual(['at', 'block', 'cuts', 'ended', 'exam', 'held', 'ids', 'left', 'mode', 'rest', 'since']); expect(note.left).toEqual([0, 22 * MIN, 23 * MIN]); const d = disk(); writeRun(note, d); const x = readRun(short, T + 60 * MIN, d)!; expect([x.is, x.at, x.items.length]).toEqual(['ready', s.at, all.length]);
     const y = past(x, T + 60 * MIN); expect([y.is, y.at, y.cuts]).toEqual(['ready', s.at + 1, 1]); expect(leftIn(begin(y, T + 60 * MIN), T + 61 * MIN)).toBe(21 * MIN); dropRun(d); expect(readRun(short, T, d)).toBe(null);
   });
   it('is refused when it is not whole, too old, of another exam, or of something that is gone', () => {
     const bad: Partial<Record<keyof RunNote, unknown>>[] = [{ exam: 'gese-7' }, { mode: 'all' }, { since: T + 99 * MIN }, { since: '1' }, { since: 1.5 }, { ids: [] }, { ids: 'x' }, { ids: [...note.ids, note.ids[0]] }, { ids: [...note.ids.slice(1), 'gone-1'] }, { ids: note.ids.toReversed() }, { ids: note.ids.map(() => '<b>') }, { ids: Array.from({ length: 81 }, (_, i) => `a${i}`) }, { at: -1 }, { at: 99 }, { at: 1.5 }, { at: null },
-      { left: [0, 1] }, { left: [0, 28 * MIN, 0] }, { left: [1, 0, 0] }, { left: [0, -1, 0] }, { left: null }, { ended: T + 99 * MIN }, { ended: 5 }, { ended: T }, { rest: -1 }, { rest: 5 * 3600e3 }, { cuts: 1001 }, { cuts: 'x' }, { block: 5 }, { block: '../x' }, { block: undefined }, { mode: 'section' }];
+      { left: [0, 1] }, { left: [0, 28 * MIN, 0] }, { left: [1, 0, 0] }, { left: [0, -1, 0] }, { left: null }, { ended: T + 99 * MIN }, { ended: 5 }, { ended: T }, { rest: -1 }, { rest: 5 * 3600e3 }, { cuts: 1001 }, { cuts: 'x' }, { block: 5 }, { block: '../x' }, { block: undefined }, { held: 'x' }, { held: undefined }, { held: true, at: 0 }, { held: true, at: reading!.from }, { held: true, at: reading!.from, ended: T }, { mode: 'section' }];
     expect(read(note)).not.toBe(null); for (const b of bad) expect(read({ ...note, ...b }), JSON.stringify(b)).toBe(null);
     expect(read(note, T + 4 * 60 * MIN)).not.toBe(null); expect(read(note, T + 4 * 60 * MIN + 1)).toBe(null); expect(read(note, T + MIN, { ...short, bank: short.bank!.slice(9) })).toBe(null); for (const x of [null, 5, [], 'x', {}]) expect(read(x)).toBe(null); expect(readRun(short, T, disk('{'))).toBe(null); expect(readRun(short, T, () => { throw new Error('no storage'); })).toBe(null); expect(() => { writeRun(note, () => { throw new Error('no storage'); }); }).not.toThrow();
   });
   it('knows a break from an interruption', () => { const b = done(at(sit(short, 'test', all, T), reading!.from - 1), reading!.from - 1, T + MIN), x = read(noteOf(b, 'pte-academic', T + 9 * MIN))!; expect([x.is, x.at, x.ended]).toEqual(['break', reading!.from, T + MIN]); expect(past(x, T)).toBe(x); expect(begin(x, T + 11 * MIN).rest).toBe(10 * MIN); });
-  it('stays at the item that is done while the next one waits', () => { const h = done(at(sit(short, 'test', all, T), 2), 2, T, false); expect(h.is).toBe('held'); expect(noteOf(h, 'pte-academic', T).at).toBe(2); });
+  it('knows that nothing is lost while the next one waits', () => {
+    const h = cut(done(at(sit(short, 'test', all, T), 2), 2, T, false)), n = noteOf(h, 'pte-academic', T), x = read(n)!; expect([h.is, n.at, n.held, n.cuts]).toEqual(['held', 3, true, 1]); expect([x.is, x.at, x.cuts]).toEqual(['held', 3, 1]); expect(past(x, T)).toBe(x); // the interruption is counted already
+    const y = begin(x, T + MIN); expect([y.is, y.at, y.cuts, y.from]).toEqual(['item', 3, 1, T + MIN]); expect(noteOf(y, 'pte-academic', T).held).toBe(false);
+  });
   it('leads over the end of a section, and out of one that has no time left', () => {
     const last = at(sit(short, 'test', all, T), reading!.to - 1), x = past(read(noteOf(last, 'pte-academic', T + MIN))!, T + 2 * MIN); expect([x.is, x.at]).toEqual(['break', reading!.to]);
     const empty = past(read({ ...note, left: [0, 0, 0] })!, T + 60 * MIN); expect([empty.is, empty.at]).toEqual(['break', reading!.to]); const end = past(read(noteOf(at(sit(short, 'test', all, T), all.length - 1), 'pte-academic', T))!, T); expect(end.is).toBe('over');
@@ -100,6 +109,11 @@ describe('the note', () => {
 });
 
 describe('what is stored', () => {
+  /** After a reload nobody knows if there was a recording or a text: both were only in the memory of the page. To count it would say that somebody practised who perhaps did nothing. */
+  it('has nothing of a lost exercise that was spoken or written, and no points for one that the app marks', () => {
+    const kinds = new Set<Kind>(); for (const i of testOf(exam, none, chance(2))) { const p = practiceWith(null, i, lostOf(i), T); kinds.add(i.kind); if (isPlayed(i)) expect(p, i.kind).toMatchObject({ about: [i.id], score: [0, expect.any(Number)] }); else expect(p, i.kind).toBe(null); } expect(kinds.size).toBe(23);
+    for (const k of ['repeat', 'sum-text'] as const) { const [a, b] = testOf(exam, none, chance(2)).filter(i => i.kind === k), p = practiceWith(null, a!, { secs: 30, words: 30 }, T); expect(practiceWith(p, b!, lostOf(b!), T)).toBe(p); }
+  });
   const all = testOf(exam, none, chance(2)), item = (k: Kind, n = 0) => all.filter(i => i.kind === k)[n]!, mark = (points: number, of: number) => ({ points, of, right: points, wrong: 0 });
   it('is one practice for each kind, which grows', () => {
     const a = practiceWith(null, item('order'), { mark: mark(2, 4), secs: 0.2 }, T)!, b = practiceWith(a, item('order', 1), { mark: mark(1, 4), secs: 30.4 }, T + MIN)!; expect(b).toEqual({ ...a, about: [item('order').id, item('order', 1).id], secs: 31, score: [3, 8] }); expect(practiceWith(b, item('order', 1), { mark: mark(4, 4), secs: 9 }, T)).toBe(b); // the same item again, after a reload

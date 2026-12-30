@@ -1,5 +1,5 @@
 import type { Skill } from '../../config.ts'; // the type only: scripts/skills.ts reads this file, and src/config.ts must not run before scripts/switch.ts
-import { KIND_IDS, type Item, type Kind, type KindInfo, type SectionId, type Timing } from './types.ts';
+import { KIND_IDS, type Course, type Item, type Kind, type KindInfo, type Section, type SectionId, type Timing } from './types.ts';
 
 const kind = (name: string, official: string, section: SectionId, counts: readonly Skill[], tags: readonly Skill[], marked: KindInfo['marked'], clock: Timing, inTest: readonly [number, number], least: number, more: Partial<KindInfo> = {}): KindInfo => ({ name, official, section, counts, tags, marked, clock, inTest, least, needs: {}, ...more });
 const SHARED: Timing = { is: 'shared' }, own = (secs: number): Timing => ({ is: 'own', secs }), spoken = (prepare: number, speak: number): Timing => ({ is: 'spoken', prepare, speak });
@@ -40,3 +40,7 @@ const ALL = ['speaking', 'listening', 'reading', 'writing'] as const, ofSkill = 
 export function skillsOfBank(bank: readonly Item[]): Skill[] { const here = kindsIn(bank); return ALL.filter(s => ofSkill(s).every(k => here.includes(k))); }
 /** The skills that have something here, whether they are whole or not. */
 export function touchedIn(bank: readonly Item[]): Skill[] { const here = kindsIn(bank); return ALL.filter(s => ofSkill(s).some(k => here.includes(k))); }
+/** The sections of the test that can be done here: the bank holds enough of every kind. */
+export const sectionsHere = ({ course, bank = [] }: { course?: Course; bank?: readonly Item[] }): Section[] => (course?.sections ?? []).filter(s => s.blocks.length > 0 && s.blocks.every(b => bank.filter(i => i.kind === b.kind).length >= b.count));
+/** Whether a section can be done here, or all of the test. */
+export const isTimed = (e: { course?: Course; bank?: readonly Item[] }, of: SectionId | 'all'): boolean => { const here = sectionsHere(e); return of === 'all' ? here.length === 3 : here.some(s => s.id === of); };

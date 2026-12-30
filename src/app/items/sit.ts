@@ -4,11 +4,11 @@ import { PREFIX } from '../lib/store.ts';
 import { leastUsed, type Chance } from '../lib/talk.ts';
 import type { Exam, ExamId } from '../lib/types.ts';
 import { quietly } from '../../untrusted.ts';
-import { KINDS } from './kinds.ts';
-import type { Mark } from './mark.ts';
+import { KINDS, sectionsHere } from './kinds.ts';
+import { isPlayed, markOf, type Mark } from './mark.ts';
 import { isSpoken } from './say.ts';
 import { fewestOf, isWritten } from './text.ts';
-import { KIND_IDS, type Course, type Item, type Kind, type SectionId } from './types.ts';
+import { KIND_IDS, type Item, type Kind, type Section, type SectionId } from './types.ts';
 
 /**
  * A section of the test, or all of it, with the clocks of the test. It is plain data, and Test.tsx lets the page follow it. The sound (once.ts) and the microphone (say.ts) of the item on the screen
@@ -16,13 +16,9 @@ import { KIND_IDS, type Course, type Item, type Kind, type SectionId } from './t
  */
 
 /* ---------- What is in it ---------- */
-export type Section = Course['sections'][number];
+export { sectionsHere, type Section };
 const ORDER: readonly SectionId[] = ['speaking-writing', 'reading', 'listening'];
 export const sectionOfItem = (i: Item): SectionId => KINDS[i.kind].section;
-/** The sections that can be done here: the bank holds enough of every kind. */
-export const sectionsHere = (e: Exam): Section[] => (e.course?.sections ?? []).filter(s => s.blocks.every(b => (e.bank ?? []).filter(i => i.kind === b.kind).length >= b.count));
-/** Whether all of the test can be done. */
-export const isWhole = (e: Exam): boolean => sectionsHere(e).length === ORDER.length;
 /** The items of a section, in the order of the test, and of each kind those that were used least. */
 export const sectionOf = (e: Exam, id: SectionId, uses: (id: string) => number, random: Chance = Math.random): Item[] => sectionsHere(e).filter(s => s.id === id).flatMap(s => s.blocks.flatMap(b => leastUsed(e.bank!.filter(i => i.kind === b.kind), i => uses(i.id), b.count, random)));
 export const testOf = (e: Exam, uses: (id: string) => number, random: Chance = Math.random): Item[] => sectionsHere(e).flatMap(s => sectionOf(e, s.id, uses, random));
@@ -55,8 +51,8 @@ export const isUp = (s: Sit, now: number): boolean => leftIn(s, now) === 0;
 const stopped = (s: Sit, now: number): Sit => { const used = elapsed(s.clock, now), was = s.items[Math.min(s.at, s.items.length - 1)]; return used && was ? { ...s, clock: newClock(), left: s.left.map((ms, k) => (k === place(sectionOfItem(was)) ? Math.max(0, ms - used) : ms)) } : { ...s, clock: newClock() }; };
 /** The item comes on the screen. */
 const shows = (s: Sit, now: number): Sit => ({ ...s, is: 'item', from: now, ended: 0, clock: isShared(s.items[s.at]) ? goOn(s.clock, now) : pause(s.clock, now) });
-/** From a tap: the first item, the next one after an interruption, or the first of the next section after a break. */
-export const begin = (s: Sit, now: number): Sit => (s.is === 'ready' || s.is === 'break' ? shows({ ...s, rest: s.rest + (s.ended ? Math.max(0, now - s.ended) : 0) }, now) : s);
+/** From a tap: the first item, the next one after an interruption, or the first of the next section after a break. Where there is no item, it is over. */
+export const begin = (s: Sit, now: number): Sit => (!s.items[s.at] ? stop(s, now) : s.is === 'ready' || s.is === 'held' || s.is === 'break' ? shows({ ...s, rest: s.rest + (s.ended ? Math.max(0, now - s.ended) : 0) }, now) : s);
 /** To the item at the place `to`. A new section begins with a tap, so there is a break before it. */
 function onward(s: Sit, to: number, now: number, seen: boolean): Sit {
   const was = s.items[s.at]!, next = s.items[to], pid = next?.kind === was.kind ? s.pid : null;
@@ -72,35 +68,39 @@ export const up = (s: Sit, now: number): Sit => (isUp(s, now) ? onward(s, partsO
 export const cut = (s: Sit): Sit => ({ ...s, cuts: s.cuts + 1 });
 /** Somebody ends it here. The item on the screen is not counted. */
 export const stop = (s: Sit, now: number): Sit => (s.is === 'over' ? s : { ...stopped(s, now), is: 'over', pid: null, ended: s.ended || now });
-/** Without those that have no sound here. Only what is still to come can go. */
-export const without = (s: Sit, gone: ReadonlySet<string>): Sit => { const items = s.items.filter((i, k) => k < s.at || !gone.has(i.id)); return s.is !== 'ready' && s.is !== 'break' ? s : s.at < items.length ? { ...s, items } : { ...s, items, is: 'over', ended: s.ended || s.from }; };
+/** Without those that have no sound here. Only what is still to come can go. If nothing is left of the section, there is a break before the next one. */
+export function without(s: Sit, gone: ReadonlySet<string>, now: number): Sit {
+  if (s.is === 'item' || s.is === 'over') return s; const items = s.items.filter((i, k) => k < s.at || !gone.has(i.id)), was = items[s.at - 1], next = items[s.at];
+  if (!next) return { ...s, items, is: 'over', pid: null, ended: s.ended || now };
+  return s.is !== 'break' && was && sectionOfItem(was) !== sectionOfItem(next) ? { ...s, items, is: 'break', pid: null, ended: now } : { ...s, items };
+}
 
 /* ---------- The note ---------- */
 /**
  * How far somebody got, so that a reload does not end the test. In the memory of the tab only: “Delete everything” takes it, and nothing exports or syncs it. Numbers and ids, never an answer, a text or a sound.
  * `at`: the item on the screen, or the first of the next section after a break. `left`: the milliseconds of the clock of each section. `ended`: when the last section was over, or 0 while one is going on.
  * `rest`: the milliseconds of the breaks. `cuts`: how often something came between. `block`: the practice of the kind that is going on, so that it is continued and not doubled. What it has so far is in the practice itself.
+ * `held`: the item `at` was never on the screen, because it waits for somebody to look. So nothing is lost.
  */
-export interface RunNote { exam: ExamId; mode: Sit['mode']; since: number; ids: string[]; at: number; left: number[]; ended: number; rest: number; cuts: number; block: string | null }
+export interface RunNote { exam: ExamId; mode: Sit['mode']; since: number; ids: string[]; at: number; left: number[]; ended: number; rest: number; cuts: number; block: string | null; held: boolean }
 export const RUN = `${PREFIX}run`;
 export const OLDEST = 4 * 3600e3, IDS = 80;
 type Disk = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-/** While the next item waits for somebody to look, the note stays at the one before: that one is done, and the next was never seen. */
-export function noteOf(s: Sit, exam: ExamId, now: number): RunNote { const x = stopped(s, now); return { exam, mode: s.mode, since: s.since, ids: s.items.map(i => i.id), at: s.is === 'held' ? s.at - 1 : s.at, left: x.left.map(Math.round), ended: s.ended, rest: Math.round(s.rest), cuts: s.cuts, block: s.pid }; }
+export function noteOf(s: Sit, exam: ExamId, now: number): RunNote { const x = stopped(s, now); return { exam, mode: s.mode, since: s.since, ids: s.items.map(i => i.id), at: s.at, left: x.left.map(Math.round), ended: s.ended, rest: Math.round(s.rest), cuts: s.cuts, block: s.pid, held: s.is === 'held' }; }
 /** Where nothing can be saved, the test goes on, and only a reload begins again. */
 export const writeRun = (n: RunNote, disk: () => Disk = () => sessionStorage): void => { quietly(() => disk().setItem(RUN, JSON.stringify(n))); };
 export const dropRun = (disk: () => Disk = () => sessionStorage): void => { quietly(() => disk().removeItem(RUN)); };
 const count = (x: unknown, most: number): x is number => typeof x === 'number' && Number.isInteger(x) && x >= 0 && x <= most;
-/** What the note says, if it is one of this exam, whole, not too old, and of items that are still here. `is`: `ready` after an interruption, and `at` is then the item that was lost. */
+/** What the note says, if it is one of this exam, whole, not too old, and of items that are still here. `is`: `ready` after an interruption, and `at` is then the item that was lost. `held`: nothing was lost, and `at` is the next one. */
 export function readRun(e: Exam, now: number, disk: () => Disk = () => sessionStorage): Sit | null {
   const x = quietly(() => JSON.parse(disk().getItem(RUN) ?? 'null') as Partial<Record<keyof RunNote, unknown>> | null); if (!x || typeof x !== 'object' || x.exam !== e.id) return null;
-  const { mode, since, ids, at, left, ended, rest, cuts, block } = x, most = clocksOf(e);
+  const { mode, since, ids, at, left, ended, rest, cuts, block, held } = x, most = clocksOf(e);
   if ((mode !== 'section' && mode !== 'test') || !count(since, now) || now - since > OLDEST || !count(ended, now) || (ended && ended < since) || !count(rest, OLDEST) || !count(cuts, 1000)) return null;
   if (!Array.isArray(ids) || !ids.length || ids.length > IDS || new Set(ids).size !== ids.length || !ids.every(i => typeof i === 'string' && /^[\w-]{1,80}$/.test(i)) || !count(at, ids.length - 1)) return null;
-  if (!Array.isArray(left) || left.length !== most.length || !left.every((ms, k) => count(ms, most[k]!)) || (block !== null && (typeof block !== 'string' || !/^[\w-]{1,80}$/.test(block)))) return null;
+  if (!Array.isArray(left) || left.length !== most.length || !left.every((ms, k) => count(ms, most[k]!)) || (block !== null && (typeof block !== 'string' || !/^[\w-]{1,80}$/.test(block))) || typeof held !== 'boolean') return null;
   const by = new Map((e.bank ?? []).map(i => [i.id, i])), items = ids.flatMap(i => by.get(i as string) ?? []), order = items.map(i => KIND_IDS.indexOf(i.kind)), parts = partsOf(items);
-  if (items.length !== ids.length || order.some((k, n) => n > 0 && k < order[n - 1]!) || (mode === 'section' && parts.length > 1) || (ended && !parts.some(p => p.from === at && at > 0))) return null;
-  return { mode, items, at, is: ended ? 'break' : 'ready', from: now, left: left as number[], clock: newClock(), pid: block as string | null, since, ended, rest, cuts };
+  if (items.length !== ids.length || order.some((k, n) => n > 0 && k < order[n - 1]!) || (mode === 'section' && parts.length > 1) || (ended && !parts.some(p => p.from === at && at > 0)) || (held && (ended || parts.some(p => p.from === at)))) return null;
+  return { mode, items, at, is: ended ? 'break' : held ? 'held' : 'ready', from: now, left: left as number[], clock: newClock(), pid: block as string | null, since, ended, rest, cuts };
 }
 /** After an interruption: on with the item behind the one that was lost. Its section may be over with it, and also when its clock has nothing left. */
 export function past(s: Sit, now: number): Sit {
@@ -111,6 +111,8 @@ export function past(s: Sit, now: number): Sit {
 /* ---------- What is stored ---------- */
 /** What came of one item. `words`: null for a text on paper. */
 export interface Got { mark?: Mark; secs: number; words?: number | null }
+/** What came of the item that an interruption took away. One that the app marks was shown, and counts as one without an answer. What was said or written is gone, and nobody knows if there was anything: so it is not counted. */
+export const lostOf = (i: Item): Got => (isPlayed(i) ? { mark: markOf(i, {}), secs: 1 } : { secs: 0, words: 0 });
 /**
  * One practice for each kind of a section, saved again after every item under the same id, with at least one more second. An item of which nothing can be counted changes nothing: nobody spoke, or there is no text.
  * Unlike a round it counts from the first item on, because the test has only one or two of many kinds.
