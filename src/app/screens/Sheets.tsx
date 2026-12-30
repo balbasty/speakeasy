@@ -16,7 +16,7 @@ const woven = (text: string, put: (n: number) => ComponentChildren): ComponentCh
   const sign = signOf(String(all[i + 1])); return sign ? <span key={x} class="closed">{put(x)}{sign}</span> : put(x);
 });
 /** `put`: what stands in each gap. `field`: that is something to tap or to fill, and not a word of the text. */
-const Paragraphs = ({ text, put, field }: { text: string; put?: ((n: number) => ComponentChildren) | undefined; field?: boolean }) => <>{piecesOf(text).map(({ heading, text: p }, i) => { const words = <p key={i} class="lines">{!put ? p : field ? woven(p, put) : cutAt(p).map(x => (typeof x === 'number' ? put(x) : x))}</p>; return heading ? <Fragment key={i}><h3>{heading}</h3>{words}</Fragment> : words; })}</>;
+export const Paragraphs = ({ text, put, field }: { text: string; put?: ((n: number) => ComponentChildren) | undefined; field?: boolean }) => <>{piecesOf(text).map(({ heading, text: p }, i) => { const words = <p key={i} class="lines">{!put ? p : field ? woven(p, put) : cutAt(p).map(x => (typeof x === 'number' ? put(x) : x))}</p>; return heading ? <Fragment key={i}><h3>{heading}</h3>{words}</Fragment> : words; })}</>;
 /** A picture with figures, as tables: everybody can read them, and a screen reader too. Shares of a whole get a bar as well. */
 const Facts = ({ of }: { of: NonNullable<Passage['facts']> }) => <><p class="soft">{of.source}</p>{of.sections.map(s => { const bars = s.rows.length > 1 && s.rows.every(r => /^\d{1,3}%$/.test(r.value)); return (
   <table key={s.heading} class="facts"><caption>{s.heading}</caption><tbody>{s.rows.map(r => <tr key={r.label}><th scope="row">{r.label}{bars && <i style={{ width: r.value }} />}</th><td>{r.value}</td></tr>)}</tbody></table>); })}</>;
@@ -62,7 +62,7 @@ const Marking = ({ of: { ask, mark } }: { of: Kind<'swap'>['items'][number] }) =
 const swapped = ({ ask, mark }: Kind<'swap'>['items'][number], word: string) => ask.split(mark).join(/^\p{Lu}/u.test(mark) ? upper(word) : word);
 
 /** A text with a few gaps, and below it the choices for each. A gap in the text shows the word that was chosen, and leads to its choices. */
-function Filling({ q, text, answers, onAnswer }: { q: Kind<'fill'>; text: Passage; answers: Answers; onAnswer: OnAnswer }) {
+export function Filling({ q, text, answers, onAnswer }: { q: Kind<'fill'>; text: Passage; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null);
   const open = (i: number) => { const at = box.current?.querySelectorAll('fieldset')[i]; at?.scrollIntoView({ block: 'center' }); at?.querySelector<HTMLInputElement>('input:checked, input')?.focus({ preventScroll: true }); };
   return <div ref={box}>{text.title && <h3>{text.title}</h3>}<div class="filling"><Paragraphs text={text.text ?? ''} field put={n => { const i = q.items.findIndex(x => x.n === n), word = q.items[i] ? chosen(q.items[i], answers[q.items[i].id] ?? '') : ''; return <button key={n} type="button" class="hole" aria-label={`Gap ${n}: ${word || 'empty'}. Go to its choices`} onClick={() => open(i)}><small>{n}</small> {word}</button>; }} /></div>

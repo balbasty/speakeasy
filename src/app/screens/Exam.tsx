@@ -1,4 +1,5 @@
 import { Fragment } from 'preact';
+import { ItemExam } from '../items/Pages.tsx';
 import { levelOf, offered } from '../lib/exams.ts';
 import { hereOf, inLetters as count, inList, lengthOf, nameAnd, nameOf, skillOf, timeOf, writes } from '../lib/phases.ts';
 import { bySkill, differs, isOnce, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
@@ -9,10 +10,11 @@ import { BRIEF, Settlement } from './brief.tsx';
 import { CHECKED, Change, Label, ListLink, Says, unlisted } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
-const List = ({ of }: { of: readonly string[] }) => <>{of.length > 0 && <ul class="bullets">{of.map(x => <li key={x}>{x}</li>)}</ul>}</>;
+export const List = ({ of }: { of: readonly string[] }) => <>{of.length > 0 && <ul class="bullets">{of.map(x => <li key={x}>{x}</li>)}</ul>}</>;
 /** How long the parts of one sitting are, beside each other. */
 const Lengths = ({ exam, parts }: { exam: Exam; parts: readonly { phase: Phase; minutes: number }[] }) => <ol class={`minutes ${parts.length > 3 ? 'rows' : ''}`} style={parts.length > 3 ? undefined : { gridTemplateColumns: parts.map(p => `minmax(min-content, ${p.minutes}fr)`).join(' ') }} aria-label={`The ${count(parts.length)} parts`}>{parts.map(p => <li key={p.phase} class={`part-${p.phase}`}><i style={parts.length > 3 ? { width: `${100 * p.minutes / Math.max(...parts.map(x => x.minutes))}%` } : undefined} /><b>{nameOf(exam, p.phase)}</b><span>{timeOf(exam, p.phase)} min</span></li>)}</ol>;
 export function ExamPage({ exam }: { exam: Exam | null }) {
+  if (exam?.bank) return <ItemExam exam={exam} />;
   const about = exam && ABOUT[exam.id], brief = exam && BRIEF[exam.id];
   if (!exam || !about || !brief) return <><Title>About the exam</Title><NoExam /></>;
   const of = offered(exam.id), { provider } = of, { parts } = exam.mock, areas = exam.conversation?.areas.some(a => a.after) ? [] : exam.conversation?.areas ?? []; // the subjects of a discussion are ours, and no list of the exam

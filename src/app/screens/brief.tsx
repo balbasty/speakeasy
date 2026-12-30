@@ -9,7 +9,7 @@ import { CHECKED, unlisted } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
@@ -34,6 +34,8 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ielts-ukvi': { how: UKVI, settlement: 'ukvi', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</>, first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
+  'pte-academic': { how: 'No examiner: you work at a computer in a test centre, and you speak into a microphone. Other people in the room speak at the same time.', settlement: 'pte', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Pearson presents this test for work and study visas. Ask before you book.</>, first: <><Here of="pte-academic" />
+    <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
 };
 const SETTLE = 'If you want to settle in the UK';
@@ -67,6 +69,13 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://ielts.org/take-a-test/test-types/ielts-tests-for-uk-visas-and-immigration">IELTS about its tests for UK visas</Out></p></>,
+  pte: <><p>Pearson presents this test for work and study visas. For settlement, family visas and citizenship it presents another one, PTE Home, which goes up to level B1. A university or an employer can ask for more than the visa does, so <b>ask yours before you book</b>.</p>
+    <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
+    <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your scores for reading and writing count too.</b> Ask Pearson or UK Visas and Immigration before you book.</p>
+    <p>A test counts for two years before you apply. We read all of this on 30 December 2026.</p>
+    <p>The Home Office plans a new test in place of today’s. We found no date.</p>
+    <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
+    <p><Out href="https://www.pearsonpte.com/pte-academic-ukvi/">Pearson about this test</Out></p></>,
   ielts: <><p>Some routes are different. For settlement on the BN(O) and HM Armed Forces routes, the rules still say B1.</p>
     <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p></>,

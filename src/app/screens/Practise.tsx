@@ -4,6 +4,7 @@ import { dueOf } from '../general/choose.ts';
 import { GENERAL, QUIET, generalNote, isGeneral, known, quietNote } from '../general/pages.tsx';
 import { MIXED } from '../general/names.ts';
 import { MIX, WHOLE, hereOf, inLetters, legsOf, mockName, mockOf, mockTime, nameOf, shortOf, skillOf, takesOf, wholeOf } from '../lib/phases.ts';
+import { itemGroups } from '../items/Pages.tsx';
 import { doneIn } from '../lib/next.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
@@ -17,7 +18,7 @@ import { Now } from './Choose.tsx';
 import { NoExam } from './NoExam.tsx';
 
 /** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
-interface Group { id: string; name: string; skills?: readonly Skill[]; // shown in place of the name
+export interface Group { id: string; name: string; skills?: readonly Skill[]; // shown in place of the name
   choice?: string; // the skill, where General Training and Academic are not the same
   about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
 const door = (s: State, exam: Exam, p: Phase, number: string): Group['doors'][number] => {
@@ -31,10 +32,10 @@ const MIX_DOOR: Group['doors'][number] = { path: 'listen-mix', name: MIX.name, t
 /** Not where everything is heard once. */
 const mixIn = (exam: Exam): Group['doors'] => (exam.heard && !isOnce(exam.heard) ? [MIX_DOOR] : []);
 const groups = (s: State, exam: Exam | null): Group[] => [
-  ...(exam ? [{ id: 'exam', name: bySkill(exam) ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', skills: exam.heard || exam.paper ? withExaminer(exam) : undefined, about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
+  ...(exam?.bank ? itemGroups(s, exam) : exam ? [{ id: 'exam', name: bySkill(exam) ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', skills: exam.heard || exam.paper ? withExaminer(exam) : undefined, about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
   ...(exam?.heard ? [{ id: 'heard', name: 'Listening', skills: HEARS, about: 'No microphone. Use headphones.', doors: [...mixIn(exam), ...exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1)))] }] : []),
   ...(exam ? sittingsOf(exam).map(x => ({ id: x.skill === 'both' ? 'paper' : x.skill, name: upper(skillOf(x)), skills: inSitting(x), about: x.skill === 'both' ? 'No microphone. In the real exam this is on paper, so write by hand now and then.' : `No microphone and no sound.${x.skill === 'writing' && differs(exam).join() === 'reading' ? ` ${LETTER_ONLY}` : ''}`, ...(differs(exam).some(d => d === x.skill) && { choice: skillOf(x) }), doors: x.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1))) })) : []),
-  ...(exam ? [{ id: 'mock', name: legsOf(exam).length ? 'Mock exams' : bySkill(exam) ? (exam.paper ? 'Each skill in one go' : 'The speaking and the listening in one go') : hereOf(exam) ? wholeOf(exam) : 'The whole exam', about: legsOf(exam).length ? 'No pause and no hints.' : bySkill(exam) ? `${upper(inLetters(1 + Number(!!exam.heard) + sittingsOf(exam).length))} mock exams, each with no pause and no hints.` : exam.paper ? 'The real exam has two sittings. Here are both, with no pause and no hints.' : 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: mockName(exam), text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `${upper(mockTime(exam))} minutes.`, art: <Spot part="mock" /> },
+  ...(exam && !exam.bank ? [{ id: 'mock', name: legsOf(exam).length ? 'Mock exams' : bySkill(exam) ? (exam.paper ? 'Each skill in one go' : 'The speaking and the listening in one go') : hereOf(exam) ? wholeOf(exam) : 'The whole exam', about: legsOf(exam).length ? 'No pause and no hints.' : bySkill(exam) ? `${upper(inLetters(1 + Number(!!exam.heard) + sittingsOf(exam).length))} mock exams, each with no pause and no hints.` : exam.paper ? 'The real exam has two sittings. Here are both, with no pause and no hints.' : 'All the parts in one go, with no pause and no hints.', doors: [{ path: 'mock', name: mockName(exam), text: 'From the examiner’s hello to the goodbye. Afterwards you look back, part by part.', note: `${upper(mockTime(exam))} minutes.`, art: <Spot part="mock" /> },
     ...(exam.heard ? [{ path: 'listen', name: mockName(exam, 'heard'), text: 'All four parts. Afterwards you see what was right, and why.', note: `About ${heardHere(exam)} minutes.`, art: <Spot part="mock" /> }] : []),
     ...sittingsOf(exam).map(x => ({ ...mockOf(exam, x), text: x.skill === 'reading' ? `All ${inLetters(x.parts.length)} parts. Afterwards you see what was right, and why.` : x.skill === 'writing' ? 'Both texts. Afterwards you check them with a list, and compare them with a model answer.' : 'All four tasks. Afterwards the app marks the reading, and you look at your texts yourself.', note: `${x.minutes} minutes.`, art: <Spot part="mock" /> })),
     ...(legsOf(exam).length ? [{ path: 'whole', name: WHOLE, text: 'Listening, reading, writing and speaking, one after the other.', note: `About ${wholeTime(legsOf(exam))}.`, art: <Spot part="mock" /> }] : [])] }] : []),

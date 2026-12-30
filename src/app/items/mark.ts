@@ -38,5 +38,5 @@ export function markOf(i: Played, a: Answers): Mark {
   if (i.kind === 'order') { const { points, of, right, wrong } = pairsOf(orderIn(i, a)); return { points, of, right, wrong }; }
   const m = minusOf(chosenIn(i, a), i.options.map(o => !!o.correct)); return i.kind === 'one-right' ? { points: m.right, of: 1, right: m.right, wrong: 1 - m.right } : m;
 }
-/** How many gaps are empty, or 1 for a question without an answer. A text always has an order. */
-export const emptyIn = (i: Played, a: Answers): number => (i.kind === 'order' ? 0 : i.kind === 'gap-list' || i.kind === 'gap-bank' ? givenIn(i, a).filter(w => !w).length : a[i.id] ? 0 : 1);
+/** How many gaps are empty, or 1 for a question without an answer and for a text that is as it was. */
+export const emptyIn = (i: Played, a: Answers): number => (i.kind === 'gap-list' || i.kind === 'gap-bank' ? givenIn(i, a).filter(w => !w).length : a[i.id] ? 0 : 1);

@@ -2,10 +2,15 @@ import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
+import { KINDS } from './items/kinds.ts';
+import { PLAYED } from './items/mark.ts';
+import { QUICK } from './items/names.ts';
+import { offeredIn, type Filter } from './items/run.ts';
+import type { Kind } from './items/types.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
 import { MIX, WHOLE, legsOf, mockName, mockOf, nameOf } from './lib/phases.ts';
-import { academicIn, allFour, anyHas, has } from './lib/skills.ts';
+import { academicIn, allFour, anyHas, has, isIn } from './lib/skills.ts';
 import { Part, usePart } from './lib/part.ts';
 import { SECTIONS, STUDIES, isOnce, PHASES, partsHere, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
 import { ChoosePage } from './screens/Choose.tsx';
@@ -46,8 +51,11 @@ const sitting = new Part(() => import('./screens/ListenMock.tsx'));
 function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); return L ? <L.ListenMock exam={exam} /> : <Frame page="practise"><Coming part={sitting} /></Frame>; }
 const whole = new Part(() => import('./screens/Whole.tsx'));
 function OnWhole({ exam }: { exam: Exam }) { const L = usePart(whole); return L ? <L.WholeExam exam={exam} /> : <Frame page="practise"><Coming part={whole} /></Frame>; }
+/** Rounds of short items. */
+const items = new Part(() => import('./items/Round.tsx'));
+function OnItems({ exam, of }: { exam: Exam; of: Kind | Filter }) { const L = usePart(items); return L ? <L.ItemRounds exam={exam} of={of} /> : <Frame page="practise"><Coming part={items} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = ['mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
+const OWN = [...(isIn('pte-academic') ? ['quick', ...PLAYED.map(k => `quick/${k}`)] : []), 'mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -64,7 +72,8 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'quiet' && !b) return { title: QUIET.name, view: () => <QuietPage /> };
   if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
-  if (a === 'mock' && !b && exam) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
+  if (a === 'quick' && exam?.bank) { const kind = offeredIn(exam.bank).find(k => k === b); return b && !kind ? null : { title: kind ? KINDS[kind].name : QUICK.name, view: () => <OnItems exam={exam} of={kind ?? 'all'} /> }; }
+  if (a === 'mock' && !b && exam && !exam.bank) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
   const own = a === 'paper' && exam && sittingsOf(exam).find(x => mockOf(exam, x).path === [a, b].filter(Boolean).join('/')); if (own) return { title: mockOf(exam, own).name, view: () => <OnPaper exam={exam} of={own} /> };
   if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };
   if (a === 'whole' && !b && exam && legsOf(exam).length) return { title: WHOLE, view: () => <OnWhole exam={exam} /> };
@@ -76,7 +85,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
 }
 
 /** An old link, or one for another exam: this exam does not have the part. */
-const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {partsHere(exam).map(p => p.phase).map(p => nameOf(exam, p)).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
+const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part.{!exam.bank && ` Its parts are: ${partsHere(exam).map(p => nameOf(exam, p.phase)).join(', ')}.`}</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
 
 /** Parts that only the reading of one of the LanguageCert SELT exams for several levels has, or that of IELTS. In a build without it, their addresses lead nowhere. */
 const LATER: readonly string[] = [...(has('languagecert-general', 'reading') || has('languagecert-academic', 'reading') ? [] : ['words', 'missing']), ...(has('ielts-ukvi', 'reading') ? [] : SECTIONS), ...(academicIn('ielts-ukvi').includes('reading') ? [] : STUDIES), ...(academicIn('ielts-ukvi').includes('writing') ? [] : ['chart'])];

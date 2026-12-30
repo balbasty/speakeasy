@@ -1,8 +1,8 @@
-import { elapsed, newClock, run as goOn, type Clock } from '../lib/clock.ts';
+import { elapsed, newClock, pause, run as goOn, type Clock } from '../lib/clock.ts';
 import type { Practice } from '../lib/state.ts';
 import { leastUsed, type Chance } from '../lib/talk.ts';
 import { KINDS, kindsIn } from './kinds.ts';
-import { isPlayed, markOf, type Answers, type Mark, type Played } from './mark.ts';
+import { PLAYED, isPlayed, markOf, type Answers, type Mark, type Played } from './mark.ts';
 import { KIND_IDS, MIXED, type Item, type Kind } from './types.ts';
 
 /** A round: some items, one after the other, and only forwards. `again`: a mistake of this round, shown once more and not counted. */
@@ -13,9 +13,11 @@ export interface Going { run: Run; at: number; stage: 'do' | 'why' | 'end'; answ
 export type Filter = 'all' | 'no-sound' | 'no-speaking';
 export const FEWEST = 3, MOST = 10;
 
+/** The kinds that somebody can practise. */
+export const offeredIn = (bank: readonly Item[]): Played['kind'][] => PLAYED.filter(k => kindsIn(bank).includes(k));
 /** What a round can take from: one kind, or all kinds that a filter leaves. Only kinds that the bank holds enough of. */
 export function poolOf(bank: readonly Item[], of: Kind | Filter): Played[] {
-  const kinds = kindsIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic));
+  const kinds = offeredIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic));
   return bank.filter(isPlayed).filter(i => kinds.includes(i.kind));
 }
 /** The items used least. A mix goes in the order of the test. */
@@ -40,6 +42,10 @@ export function next(g: Going, now: number): Going {
   const answers = step.again ? Object.fromEntries(Object.entries(g.answers).filter(([k]) => k !== step.item.id && !k.startsWith(`${step.item.id}.`))) : g.answers; // it begins empty
   return { ...g, at, stage: 'do', answers, clock: goOn(newClock(), now) };
 }
+/** The mistakes that would still come back are left. */
+export const finish = (g: Going): Going => ({ ...g, stage: 'end' });
+/** The time that somebody looks at something else is not counted. */
+export const away = (g: Going, now: number): Going => ({ ...g, clock: pause(g.clock, now) }), back = (g: Going, now: number): Going => ({ ...g, clock: goOn(g.clock, now) });
 /** The items that count so far, in their order. */
 export const checkedIn = (g: Going): Played[] => g.run.steps.flatMap(s => (!s.again && g.marks[s.item.id] ? [s.item] : []));
 export const pointsIn = (marks: readonly Mark[]): [number, number] => marks.reduce<[number, number]>(([a, b], m) => [a + m.points, b + m.of], [0, 0]);
