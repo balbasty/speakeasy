@@ -209,6 +209,6 @@ export function Mine({ task, text, hand }: { task: WritingTask; text: string; ha
 /** Why a letter is written as it is. */
 const STYLE: Record<NonNullable<WritingTask['style']>, string> = { personal: 'This letter is personal, because you know the reader well.', 'semi-formal': 'This letter is semi-formal, because you know the reader, but not as a friend.', formal: 'This letter is formal, because you do not know the reader.' };
 export const WritingModel = ({ task }: { task: WritingTask }) => <div class="model"><h3>A model answer</h3><p class="soft">{wordCount(task.model)} words. There are many other good answers.{task.style && ` ${STYLE[task.style]}`}</p><Paragraphs text={task.model} />
-  {task.cover && <><h4>The three points</h4><ul class="bullets">{task.cover.map(c => <li key={c.point}>{upper(c.point)}: “{c.proof}”</li>)}</ul></>}
+  {task.cover && <><h4>The {inLetters(task.cover.length)} points</h4><ul class="bullets">{task.cover.map(c => <li key={c.point}>{upper(c.point)}: “{c.proof}”</li>)}</ul></>}
   {task.features && <><h4>The most important information</h4><ul class="bullets">{task.features.map(f => <li key={f.point}>{upper(f.point)}: “{f.proof}”</li>)}</ul></>}
   {task.points && <><h4>Ideas in the texts</h4><p>A good answer uses several of these, in its own words. It does not need all.</p><ul class="bullets">{task.points.map(p => <li key={p.point}>{p.point} <small>(Text {p.from})</small></li>)}</ul></>}</div>;

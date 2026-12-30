@@ -7,7 +7,8 @@ import { GRACE, elapsed } from '../src/app/lib/clock.ts';
 import { again, aloud, answer, begin, end, enough, goOn, heard, left, linesIn, mostSecs, opening, partOf, planOf, planOne, sounds, speaking, spoken, spokenIn, stop, tick, tooLate, turnLeft, type Cue, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { asMinutes, linesOf, numberOf, phasesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 import { PICTURES } from '../src/app/ui/pictures.ts';
-import { scripted } from './fixture/content.ts';
+import { scripted, writer } from './fixture/content.ts';
+import { withFigures } from './fixture/figures.ts';
 
 const exam = scripted(), real = JSON.parse(readFileSync(new URL('../content/languagecert-b1.json', import.meta.url), 'utf8')) as Exam, MIN = 60_000, none = () => 0;
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
@@ -100,6 +101,15 @@ describe('the short talk', () => {
   });
   it('can begin sooner in an exercise', () => { const x = new Play(one('talk')); expect(enough(x.m, x.t, x.r)).toBe(x.m); x.listen().wait(4000); x.m = enough(x.m, x.t, x.r); expect(ids(x.m)).toEqual(['talk-begin']); });
   it('never comes after a text that it does not belong to', () => { for (let i = 0; i < 30; i++) { const p = plan(real, i).parts.map(x => x.script); expect(p[4]!.surprise!.after).toBe(p[3]!.hearing!.id); } });
+});
+
+describe('a talk about a figure', () => {
+  const general = writer(), e = withFigures(general), of = (x: Exam) => scriptOf(x, 'talk', none, chance(1))!;
+  it('has a minute for notes and two for the talk, and says the subject once', () => {
+    const { moves, surprise } = of(e), { prompt, asks } = surprise!, { notes, begin, thanks } = e.talk!; expect(surprise!.figures!.length).toBeGreaterThan(0);
+    expect(moves.map(m => m.lines)).toEqual([[prompt, notes], [begin], [thanks, asks![0]], [asks![1]], [asks![2]]]); expect([moves[0]!.secs, moves[1]!.most]).toEqual([60, 120]);
+  });
+  it('leaves General as it is: the subject twice, and half a minute', () => { const { moves, surprise } = of(general); expect(moves[0]!.lines).toEqual([surprise!.prompt, general.talk!.notes, surprise!.prompt]); expect(moves[0]!.secs).toBe(NOTES); });
 });
 
 describe('an interruption or an early end', () => {

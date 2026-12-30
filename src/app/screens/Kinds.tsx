@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
 import type { Move, Script } from '../lib/script.ts';
-import { talkOf } from '../lib/script.ts';
+import { NOTES, talkOf } from '../lib/script.ts';
 import { inLetters, inMinutes } from '../lib/phases.ts';
 import { WHO, type Card as TopicCard, type Exam, type Heard, type Line, type Phase, type Who } from '../lib/types.ts';
 import { Icon, upper } from '../ui/bits.tsx';
+import { Figures } from '../ui/Figures.tsx';
 import { Picture } from '../ui/Picture.tsx';
 import { ReadBack } from './ReadBack.tsx';
 import type { Turn } from './Talk.tsx';
@@ -42,6 +43,7 @@ export function OnTable({ s, move, said, notes, onNotes, onTell, subject, soon }
   if (s.chat) return <>{onTell && <><Points all={s.chat.replies.map(r => ({ name: r.about, line: r.line }))} said={said} onTell={onTell} /><p class="row"><button type="button" class="btn" onClick={() => onTell(null)}>{s.chat.asks || s.phase === 'discuss' ? 'Something else' : 'Something else, or I only answered'}</button></p></>}{s.chat.asks && <Jotter notes={notes} onNotes={onNotes} />}</>;
   if (s.pair) return <><section class="card notes"><h2>What is each one about?</h2><ul class="bullets">{s.pair.choices.map(c => <li key={c}>{c}</li>)}</ul></section><Jotter notes={notes} onNotes={onNotes} /></>;
   if (s.surprise?.card) return !move || move.then === 'wait' || move.most ? <><Card of={s.surprise.card} /><Jotter notes={notes} onNotes={onNotes} /></> : null; // the examiner takes both back before the two questions
+  if (s.surprise?.figures) return <><Figures of={s.surprise.figures} /><Jotter notes={notes} onNotes={onNotes} /></>; // both stay to the end of the part, also while the examiner asks about them
   if (s.passage) return soon ? null : <section class="card notes passage" aria-label="The text"><p>{s.passage.text.text}</p></section>;
   if (s.recording && !said.includes(s.recording.again.id)) return null; // the first time is only for listening
   if (!s.hearing && !s.surprise && !s.recording) return null;
@@ -70,7 +72,7 @@ export function ScriptModel({ s, said }: { s: Script; said: readonly string[] })
   if (s.hearing) return <div class="model"><h3>{s.hearing.title}</h3><p>Here is where the text gives each answer.</p><dl class="phrases">{s.hearing.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>;
   if (s.pair) return <div class="model"><h3>{s.pair.title}</h3><p>Here is where the recordings give each answer.</p>{s.pair.recordings.map((r, i) => <div key={i}><h4>{NTH[i]} recording</h4><dl class="phrases">{r.questions.map(q => <div key={q.ask.id}><dt>{q.ask.text}</dt><dd>“{q.quote}”</dd></div>)}</dl></div>)}</div>;
   if (s.recording) return <div class="model"><h3>{s.recording.title}</h3><p class="sayline examiner"><b>Examiner:</b> {s.recording.again.text}</p><p class="sayline you"><b>You:</b> {s.recording.model}</p><details><summary>Where the recording says it</summary><dl class="phrases">{s.recording.points.flatMap(g => g.items).map(i => <div key={i.point}><dt>{i.point}</dt><dd>“{i.proof}”</dd></div>)}</dl></details></div>;
-  if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3>{s.surprise.card && <Card of={s.surprise.card} />}<h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
+  if (s.surprise) return <div class="model"><h3>{s.surprise.title}</h3>{s.surprise.card && <Card of={s.surprise.card} />}{s.surprise.figures && <Figures of={s.surprise.figures} />}<h4>Notes</h4><ul class="bullets">{s.surprise.model.notes.map(n => <li key={n}>{n}</li>)}</ul><h4>A talk from these notes</h4><p>{s.surprise.model.text}</p></div>;
   return null;
 }
 
@@ -95,7 +97,7 @@ export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) 
     any: () => 'Surprise me', choose: 'Choose a text', of: e => (e.listening?.texts ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   talk: {
-    steps: e => e.partner ? ['The examiner gives you a subject.', 'You have one minute for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', `Your partner, ${e.partner.name}, asks you three questions. Answer them in full sentences.`] : e.talk?.topics.some(t => t.card) ? ['You get a card with a subject: three things to say, and one to explain. It stays on the screen while you talk.', 'You have one minute for notes, on paper or on the screen.', 'Talk for one to two minutes. If you stop early, the examiner asks you once to go on. After two minutes, the examiner stops you.', 'Answer two short questions about it.'] : [`The examiner gives you a subject.${e.listening ? ' In the exam, it belongs to the text that you have just heard.' : ''}`, 'You have 30 seconds for notes.', `Talk for up to ${inMinutes(talkOf(e))}. Then the examiner stops you.`, e.listening ? 'Answer one or more questions about it.' : 'Answer three questions about it.'],
+    steps: e => e.partner ? ['The examiner gives you a subject.', 'You have one minute for notes.', 'Talk for up to one and a half minutes. Then the examiner stops you.', `Your partner, ${e.partner.name}, asks you three questions. Answer them in full sentences.`] : e.talk?.topics.some(t => t.card) ? ['You get a card with a subject: three things to say, and one to explain. It stays on the screen while you talk.', 'You have one minute for notes, on paper or on the screen.', 'Talk for one to two minutes. If you stop early, the examiner asks you once to go on. After two minutes, the examiner stops you.', 'Answer two short questions about it.'] : e.talk?.topics.some(t => t.figures) ? ['You see a figure, such as a graph or a table, and the examiner says what it is about. It stays on the screen to the end.', `You have ${inMinutes(e.talk.prepare ?? NOTES)} for notes, on paper or on the screen.`, `Talk about the figure for up to ${inMinutes(talkOf(e))}. Then the examiner stops you.`, 'Answer three questions about it.'] : [`The examiner gives you a subject.${e.listening ? ' In the exam, it belongs to the text that you have just heard.' : ''}`, 'You have 30 seconds for notes.', `Talk for up to ${inMinutes(talkOf(e))}. Then the examiner stops you.`, e.listening ? 'Answer one or more questions about it.' : 'Answer three questions about it.'],
     any: () => 'Surprise me', choose: 'Choose a subject', of: e => (e.talk?.topics ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   aloud: {
