@@ -23,7 +23,7 @@ export const KINDS: Record<Kind, KindInfo> = {
   order: kind('Put the text in order', 'Reorder Paragraph', 'reading', R, R, 'exact', SHARED, [2, 3], 3),
   'gap-bank': kind('Fill the gaps from a list of words', 'Fill in the Blanks (Drag and Drop)', 'reading', R, R, 'exact', SHARED, [4, 5], 5),
   'one-right': kind('Choose one answer', 'Multiple Choice, Single Answer', 'reading', R, R, 'exact', SHARED, [2, 3], 3),
-  'sum-heard': kind('Sum up a talk in writing', 'Summarize Spoken Text', 'listening', LW, LW, 'length', own(600), [1, 1], 2, HEARD),
+  'sum-heard': kind('Sum up a talk in writing', 'Summarize Spoken Text', 'listening', LW, LW, 'length', own(600), [1, 1], 2, { ...HEARD, look: 7 }),
   'hear-all': kind('Listen and choose all the right answers', 'Multiple Choice, Multiple Answers', 'listening', L, L, 'exact', SHARED, [2, 3], 3, { ...HEARD, ...MINUS, look: 7 }),
   'hear-gaps': kind('Write the missing words', 'Fill in the Blanks (Type In)', 'listening', L, L, 'exact', SHARED, [2, 3], 3, { ...HEARD, look: 7 }),
   'hear-summary': kind('Choose the best summary', 'Highlight Correct Summary', 'listening', LR, L, 'exact', SHARED, [2, 3], 3, { ...HEARD, look: 10 }),
@@ -35,7 +35,8 @@ export const KINDS: Record<Kind, KindInfo> = {
 
 /** The kinds that a bank holds enough of, in the order of the test. */
 export const kindsIn = (bank: readonly Item[]): Kind[] => KIND_IDS.filter(k => bank.filter(i => i.kind === k).length >= KINDS[k].least);
+const ALL = ['speaking', 'listening', 'reading', 'writing'] as const, ofSkill = (s: Skill) => KIND_IDS.filter(k => KINDS[k].tags.includes(s));
 /** The skills that are here: every kind that belongs to one must be. */
-export function skillsOfBank(bank: readonly Item[]): Skill[] {
-  const here = kindsIn(bank); return (['speaking', 'listening', 'reading', 'writing'] as const).filter(s => KIND_IDS.every(k => !KINDS[k].tags.includes(s) || here.includes(k)));
-}
+export function skillsOfBank(bank: readonly Item[]): Skill[] { const here = kindsIn(bank); return ALL.filter(s => ofSkill(s).every(k => here.includes(k))); }
+/** The skills that have something here, whether they are whole or not. */
+export function touchedIn(bank: readonly Item[]): Skill[] { const here = kindsIn(bank); return ALL.filter(s => ofSkill(s).some(k => here.includes(k))); }

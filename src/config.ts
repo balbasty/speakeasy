@@ -28,6 +28,10 @@ declare const __SKILLS__: Readonly<Record<string, readonly Skill[]>> | undefined
  */
 export const SKILLS: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __SKILLS__ === 'object' ? __SKILLS__ : undefined) ?? {};
 
+declare const __PARTLY__: Readonly<Record<string, readonly Skill[]>> | undefined;
+/** The skills of which the app has something, but not all. They are not in SKILLS. */
+export const PARTLY: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __PARTLY__ === 'object' ? __PARTLY__ : undefined) ?? {};
+
 declare const __ACADEMIC__: Readonly<Record<string, readonly Skill[]>> | undefined;
 /** The same for Academic, of an exam that comes as General Training and as Academic: the skills that are not the same there, and that the app has. */
 export const ACADEMIC: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __ACADEMIC__ === 'object' ? __ACADEMIC__ : undefined) ?? {};

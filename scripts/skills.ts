@@ -1,4 +1,4 @@
-import { skillsOfBank } from '../src/app/items/kinds.ts';
+import { skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
 import { HEARD, ONCE, READS, SECTIONS, STUDIES, differs, sittingsOf, type Exam } from '../src/app/lib/types.ts';
 import type { Skill } from '../src/config.ts'; // the type only: src/config.ts must not run before scripts/switch.ts
 
@@ -13,6 +13,9 @@ export function skillsIn(e: Exam): Skill[] | null {
   if (!e.partly && !e.heard && !e.paper?.each) return null;
   const own = sittingsOf(e).map(s => s.skill); return ALL.filter(s => s === 'speaking' || (s === 'listening' ? !!e.heard : own.includes(s as 'reading')));
 }
+
+/** The skills of which an exam has something, but not all: see PARTLY in src/config.ts. */
+export const partlyFrom = (exams: readonly Exam[], table: Table): Table => Object.fromEntries(exams.flatMap(e => { const has = e.bank && table[e.id], some = has ? touchedIn(e.bank!).filter(s => !has.includes(s)) : []; return some.length ? [[e.id, some]] : []; }));
 
 /** The table of what Academic has, for `ACADEMIC` in src/config.ts. An exam without it is not in the table. */
 export const academicFrom = (exams: readonly Exam[]): Table => Object.fromEntries(exams.flatMap(e => { const has = differs(e); return has.length ? [[e.id, has]] : []; }));

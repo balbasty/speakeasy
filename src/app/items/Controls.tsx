@@ -4,7 +4,7 @@ import type { Choosing } from '../lib/types.ts';
 import { GAP_MAX } from '../lib/paper.ts';
 import { Icon, plain } from '../ui/bits.tsx';
 import { Filling, Paragraphs, onEnter } from '../screens/Sheets.tsx';
-import { SENTENCE_MAX, bareWord, chosenIn, gapId, givenIn, letterOf, orderIn, tap, tapped, wordsOf, type Answers } from './mark.ts';
+import { SENTENCE_MAX, askOf, bareWord, chosenIn, gapId, givenIn, isMany, letterOf, orderIn, tap, tapped, wordsOf, type Answers, type Asked } from './mark.ts';
 import type { ItemOf } from './types.ts';
 
 /** What the learner does with an item. Every control works with taps and with the keyboard alone: nothing is dragged. */
@@ -49,10 +49,10 @@ export function Lists({ item, answers, onAnswer }: Props<ItemOf<'gap-list'>>) {
   return <section class="card"><Filling q={{ type: 'fill', items }} text={{ text: item.text }} answers={letters} onAnswer={(id, letter) => onAnswer({ [id]: items.find(i => i.id === id)!.options['abcd'.indexOf(letter)] ?? '' })} /></section>;
 }
 /** A question about a text, with one right answer or with several. How many there are is not told, because the test does not tell it either. */
-export function Ticks({ item, answers, onAnswer }: Props<ItemOf<'all-right' | 'one-right' | 'hear-end'>>) {
-  const several = item.kind === 'all-right', chosen = chosenIn(item, answers), toggle = (k: number) => onAnswer({ [item.id]: chosen.map((c, i) => (i === k ? !several || !c : several && c) ? letterOf(i) : '').join('') });
+export function Ticks({ item, answers, onAnswer }: Props<Asked>) {
+  const several = isMany(item), chosen = chosenIn(item, answers), toggle = (k: number) => onAnswer({ [item.id]: chosen.map((c, i) => (i === k ? !several || !c : several && c) ? letterOf(i) : '').join('') });
   return <>{'text' in item && <section class="card"><Paragraphs text={item.text} /></section>}
-    <section class="card"><fieldset class="choice one-of"><legend>{'ask' in item ? item.ask : 'What comes at the end?'}</legend>{item.options.map((o, k) => <label key={k}><input type={several ? 'checkbox' : 'radio'} name={item.id} checked={chosen[k]} onChange={() => toggle(k)} /> <span>{o.text}</span></label>)}</fieldset></section></>;
+    <section class="card"><fieldset class="choice one-of"><legend>{askOf(item)}</legend>{item.options.map((o, k) => <label key={k}><input type={several ? 'checkbox' : 'radio'} name={item.id} checked={chosen[k]} onChange={() => toggle(k)} /> <span>{o.text}</span></label>)}</fieldset></section></>;
 }
 
 /** A text with a field in each gap. Enter goes to the next one. */

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { offered } from '../lib/exams.ts';
 import { inList } from '../lib/phases.ts';
-import { has, isHere, notHere, skillsOf } from '../lib/skills.ts';
+import { has, isHere, notHere, partlyOf, skillsOf } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Icon, Out, upper } from '../ui/bits.tsx';
 import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
@@ -14,7 +14,7 @@ interface Brief {
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
 /** What the app has of an exam that is taken skill by skill. */
-const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of))}</b>{notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
+const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of), partlyOf(of))}</b>{notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
 /** Where each skill of LanguageCert General happens. */
 const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
 const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';
@@ -34,7 +34,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ielts-ukvi': { how: UKVI, settlement: 'ukvi', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</>, first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
-  'pte-academic': { how: 'No examiner: you work at a computer in a test centre, and you speak into a microphone. Other people in the room speak at the same time.', settlement: 'pte', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Pearson presents this test for work and study visas. Ask before you book.</>, first: <>{has('pte-academic', 'listening') ? <Here of="pte-academic" /> : <p><b>This app has the reading of this exam, and a part of the listening.</b> Speaking and writing are not here yet. The real exam tests all four skills.</p>}
+  'pte-academic': { how: 'No examiner: you work at a computer in a test centre, and you speak into a microphone. Other people in the room speak at the same time.', settlement: 'pte', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Pearson presents this test for work and study visas. Ask before you book.</>, first: <><Here of="pte-academic" />
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
 };

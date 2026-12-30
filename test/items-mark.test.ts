@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { checkItems } from '../scripts/check-items.ts';
-import { skillsFrom, skillsIn } from '../scripts/skills.ts';
-import { KINDS, kindsIn, skillsOfBank } from '../src/app/items/kinds.ts';
-import { PLAYED, gapsMark, markOf, minusOf, pairsOf, sumIn, type Answers, type Played } from '../src/app/items/mark.ts';
+import { partlyFrom, skillsFrom, skillsIn } from '../scripts/skills.ts';
+import { KINDS, kindsIn, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
+import { WRITTEN } from '../src/app/items/text.ts';
+import { isHere, notHere } from '../src/app/lib/skills.ts';
+import { PLAYED, isPlayed, gapsMark, markOf, minusOf, pairsOf, sumIn, type Answers, type Played } from '../src/app/items/mark.ts';
 import { answer, begin, check, checkedIn, next, poolOf, practiceOfRun, roundOf, stepOf, usesIn, type Going } from '../src/app/items/run.ts';
 import { KIND_IDS, MIXED, READ_KINDS, type Item, type ItemOf } from '../src/app/items/types.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
@@ -42,7 +44,7 @@ describe('a round', () => {
     expect(roundOf(bank, 'all', 99, none).steps).toHaveLength(10); expect(roundOf(bank, 'order', 1, none).steps).toHaveLength(3);
   });
   it('goes through a mix in the order of the test', () => { const r = roundOf(bank, 'all', 10, none), at = r.steps.map(s => PLAYED.indexOf(s.item.kind)); expect(r.phase).toBe(MIXED); expect(at).toEqual([...at].sort((a, b) => a - b)); });
-  it('offers only kinds with enough items', () => { const few = bank.filter(i => i.kind !== 'gap-bank' || i.id === 'gb-001'); expect(poolOf(few, 'gap-bank')).toEqual([]); expect(poolOf(few, 'all').some(i => i.kind === 'gap-bank')).toBe(false); expect(poolOf(bank, 'no-sound').map(i => i.kind)).toEqual(bank.flatMap(i => (READ_KINDS.some(k => k === i.kind) ? [i.kind] : []))); expect(new Set(poolOf(bank, 'sound').map(i => i.kind))).toEqual(new Set(['hear-gaps', 'hear-end', 'spot', 'dictation'])); expect(poolOf(bank, 'no-speaking')).toHaveLength(bank.length); expect(begin(roundOf([], 'all', 5, none), 0).stage).toBe('end'); });
+  it('offers only kinds with enough items', () => { const few = bank.filter(i => i.kind !== 'gap-bank' || i.id === 'gb-001'); expect(poolOf(few, 'gap-bank')).toEqual([]); expect(poolOf(few, 'all').some(i => i.kind === 'gap-bank')).toBe(false); expect(poolOf(bank, 'no-sound').map(i => i.kind)).toEqual(bank.flatMap(i => (READ_KINDS.some(k => k === i.kind) ? [i.kind] : []))); expect(new Set(poolOf(bank, 'sound').map(i => i.kind))).toEqual(new Set(['hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'])); /* and nothing to write in any mix */ expect(poolOf(bank, 'no-speaking')).toEqual(bank.filter(isPlayed)); expect(poolOf(bank, 'essay')).toEqual([]); expect(begin(roundOf([], 'all', 5, none), 0).stage).toBe('end'); });
   it('goes only forwards, and brings a mistake back once, which does not count', () => {
     const run = roundOf(bank, 'one-right', 3, none), bad = run.steps[1]!.item, g = begin(run, 0); expect(next(g, 1)).toBe(g);
     let x = play(g, i => i !== bad, 3); expect(x.run.steps).toHaveLength(4); x = next(x, 0); expect(stepOf(x)).toEqual({ item: bad, again: true }); expect(x.answers[bad.id]).toBeUndefined();
@@ -72,10 +74,15 @@ describe('what is stored', () => {
 
 describe('the skills of a bank', () => {
   const { bank } = banked(), without = (kind: string, left: number): Item[] => { let n = 0; return bank.filter(i => i.kind !== kind || n++ < left); };
-  it('are here when each of their kinds has enough items', () => { expect(skillsOfBank(bank)).toEqual(['reading']); expect(kindsIn(bank)).toEqual([...PLAYED]); for (const k of READ_KINDS) { expect(skillsOfBank(without(k, KINDS[k].least)), k).toEqual(['reading']); expect(skillsOfBank(without(k, KINDS[k].least - 1)), k).toEqual([]); } expect(skillsOfBank([])).toEqual([]); });
+  it('are here when each of their kinds has enough items', () => { const all = ['listening', 'reading', 'writing']; expect(skillsOfBank(bank)).toEqual(all); expect(kindsIn(bank)).toEqual(KIND_IDS.filter(k => [...PLAYED, ...WRITTEN].some(x => x === k))); for (const k of kindsIn(bank)) { expect(skillsOfBank(without(k, KINDS[k].least)), k).toEqual(all); expect(skillsOfBank(without(k, KINDS[k].least - 1)), k).toEqual(all.filter(s => !KINDS[k].tags.some(t => t === s))); } expect(skillsOfBank([])).toEqual([]); });
+  it('are said to be there in part, if only some of their kinds are', () => {
+    const table = (b: Item[]) => { const e = { ...banked(), bank: b }; return partlyFrom([e], skillsFrom([e])); }; expect(table(bank)).toEqual({}); expect(table(without('sum-heard', 0))).toEqual({ [P]: ['listening', 'writing'] }); expect(table(bank.filter(i => i.kind === 'dictation'))).toEqual({ [P]: ['listening'] }); expect(table([])).toEqual({});
+    expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(bank)).toEqual(['listening', 'reading', 'writing']);
+    expect(notHere(['reading'], ['listening'])).toBe('Listening is not complete yet. Speaking and writing are not here yet.'); expect(notHere(['reading'])).toBe('Speaking, listening and writing are not here yet.'); expect(isHere(['listening', 'reading', 'writing'])).toBe('This app has the listening, the reading and the writing of this exam. Speaking is not here yet.');
+  });
   it('stand in the table, also when there is none yet, and the table of the other exams is as it was', () => {
     expect(skillsIn({ ...banked(), bank: [] })).toEqual([]); expect(skillsFrom([{ ...banked(), bank: [] }])).toEqual({ [P]: [] }); expect(skillsFrom([banked()], `${P}:reading`)).toEqual({ [P]: ['reading'] }); expect(skillsFrom([banked()], `${P}:`)).toEqual({}); expect(() => skillsFrom([banked()], `${P}:speaking`)).toThrow('It must be an exam');
-    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: ['reading'] });
+    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: ['listening', 'reading', 'writing'] });
   });
 });
 
@@ -84,7 +91,7 @@ describe('the check of the items', () => {
   it('takes the examples, and the invented bank', () => { for (const i of EXAMPLES) expect(says(i), i.id).toBe(''); expect(checkItems(banked())).toEqual([]); });
   it('knows the rest of the file', () => { expect(checkItems({ ...banked(), level: 'C1', heard: {} }).join('\n')).toMatch(/“level” must be "B2"\nunknown field “heard”/); expect(checkItems(null).join()).toContain('must be a list'); expect(says()).toContain('must be a list of items'); });
   it.each<[string, string]>([
-    ['an unknown kind', says({ ...of('order'), kind: 'essay' })], ['cannot be used yet', says(null)], ['“links” is missing', spoil('order', i => delete (i as Partial<typeof i>).links)], ['unknown field “lnks”', spoil('order', i => Object.assign(i, { lnks: [] }))],
+    ['an unknown kind', says({ ...of('order'), kind: 'intro' })], ['cannot be used yet', says(null)], ['“links” is missing', spoil('order', i => delete (i as Partial<typeof i>).links)], ['unknown field “lnks”', spoil('order', i => Object.assign(i, { lnks: [] }))],
     ['needs lower-case letters', spoil('order', i => { i.id = 'OR_1'; })], ['letters in the id', spoil('order', i => { i.id = 'a'.repeat(17); })], ['letters in the title', spoil('order', i => { i.title = 'x'.repeat(41); })], ['the level must be', spoil('order', i => { i.level = 'C1' as never; })], ['stray spaces', spoil('order', i => { i.title = 'A  <b>'; })],
     ['words in the text', spoil('gap-list', i => { i.text = 'Too [1] short [2] for [3] this.'; })], ['it must have 1 to 3', spoil('gap-list', i => { i.text = i.text.replace('[2]', '[4]'); })], ['it must have 1 to 3', spoil('gap-list', i => { i.text = i.text.replace('[1]', '[x]').replace('[2]', '[1]').replace('[x]', '[2]'); })],
     ['options for gap 1: 3', spoil('gap-list', i => { i.gaps[0]!.options.splice(0, 1); delete i.gaps[0]!.not.looked; })], ['two options for gap 1', spoil('gap-list', i => { i.gaps[0]!.options[0] = 'thought'; delete i.gaps[0]!.not.looked; })], ['is no option of gap', spoil('gap-list', i => { i.gaps[0]!.answer = 'seen'; i.gaps[0]!.not.regarded = 'A reason that is long enough.'; })],

@@ -26,6 +26,7 @@ export type Item = Base & (
   /** `parts`: in the right order. `links[i]`: why part i+2 follows part i+1. `start`: the order on the screen, as places in `parts`, counted from 0. */
   | { kind: 'order'; parts: string[]; links: string[]; start: number[] }
   | Asked<'all-right' | 'one-right', { text: string; ask: string }>
+  | Asked<'hear-all' | 'hear-one', { ask: string } & Sound> | Asked<'hear-summary', Sound>
   /** The end is missing, and a tone stands in its place: scripts/audio-lines.ts puts it there. */
   | Asked<'hear-end', Sound>
   | ({ kind: 'hear-gaps'; text: string; gaps: { answer: string; accept?: string[] }[] } & Sound)
@@ -33,13 +34,13 @@ export type Item = Base & (
   | ({ kind: 'spot'; text: string; wrong: { at: number; said: string }[] } & Sound)
   /** `accept`: other spellings that count, by the word in small letters. */
   | ({ kind: 'dictation'; text: string; accept?: Record<string, string[]> } & Sound)
+  /** Something to write, which nobody marks. `points`: what matters most in the text or the talk. */
+  | { kind: 'sum-text'; text: string; points: string[]; model: string } | { kind: 'essay'; prompt: string; checklist: string[]; model: string } | ({ kind: 'sum-heard'; points: string[]; model: string } & Sound)
   // Drafts, for what is not here yet: nothing plays them, and scripts/check-items.ts refuses them.
-  | Asked<'hear-all' | 'hear-one' | 'hear-summary', { ask?: string } & Sound>
   | ({ kind: 'repeat' } & Sound) | ({ kind: 'short-answer'; accept: string[] } & Sound)
-  | ({ kind: 'retell' | 'discussion' | 'sum-heard'; points: string[]; model: string } & Sound)
+  | ({ kind: 'retell' | 'discussion'; points: string[]; model: string } & Sound)
   | { kind: 'situation'; text: string; said: Line; model: string } | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }
-  | { kind: 'figure'; figure: Figure; points: string[]; model: string }
-  | { kind: 'sum-text'; text: string; points: string[]; model: string } | { kind: 'essay'; prompt: string; checklist: string[]; model: string });
+  | { kind: 'figure'; figure: Figure; points: string[]; model: string });
 export type ItemOf<K extends Kind> = Extract<Item, { kind: K }>;
 
 /** How the time of a kind runs with the clock on. `shared`: the clock of its section. `own`: seconds for each item. `spoken`: seconds to prepare and to speak. */

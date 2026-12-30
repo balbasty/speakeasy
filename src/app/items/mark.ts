@@ -24,8 +24,13 @@ export function minusOf(chosen: readonly boolean[], correct: readonly boolean[])
 export const sumIn = (m: Mark, minus: boolean): string => (minus && m.wrong ? `${m.right} right, ${m.wrong} wrong: ${m.points} of ${m.of}` : `${m.points} of ${m.of}`);
 
 /** The kinds that can be played and marked. */
-export const PLAYED = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right', 'hear-gaps', 'hear-end', 'spot', 'dictation'] as const satisfies readonly Kind[];
+export const PLAYED = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right', 'hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'] as const satisfies readonly Kind[];
 export type Played = ItemOf<(typeof PLAYED)[number]>;
+/** Those with options to choose from. */
+export type Asked = Extract<Played, { options: unknown }>;
+/** Whether more than one option is right. */
+export const isMany = (i: Asked): boolean => i.kind === 'all-right' || i.kind === 'hear-all';
+export const askOf = (i: Asked): string => ('ask' in i ? i.ask : i.kind === 'hear-summary' ? 'Which summary fits the recording?' : 'What comes at the end?');
 /** Those with something to hear. */
 export type Heard = Extract<Played, { recording: unknown }>;
 export const isHeard = (i: Played): i is Heard => 'recording' in i;
@@ -36,7 +41,7 @@ export const gapId = (i: Item, n: number): string => `${i.id}.${n}`;
 export const givenIn = (i: ItemOf<'gap-list' | 'gap-bank' | 'hear-gaps'>, a: Answers): string[] => i.gaps.map((_, k) => a[gapId(i, k + 1)] ?? '');
 /** The order that the learner made, or that of the beginning. */
 export const orderIn = (i: ItemOf<'order'>, a: Answers): number[] => (a[i.id] ? [...a[i.id]!].map(Number) : i.start);
-export const chosenIn = (i: ItemOf<'all-right' | 'one-right' | 'hear-end'>, a: Answers): boolean[] => i.options.map((_, k) => (a[i.id] ?? '').includes(letterOf(k)));
+export const chosenIn = (i: Asked, a: Answers): boolean[] => i.options.map((_, k) => (a[i.id] ?? '').includes(letterOf(k)));
 /** What each typed word is worth. A nearly right one counts nothing: see `typedAs`. */
 export const typedIn = (i: ItemOf<'hear-gaps'>, a: Answers): Typed[] => givenIn(i, a).map((t, k) => typedAs(t.slice(0, GAP_MAX), [i.gaps[k]!.answer, ...(i.gaps[k]!.accept ?? [])]));
 /** The words of a text as somebody taps them: what stands between two spaces. */
@@ -83,7 +88,7 @@ export function markOf(i: Played, a: Answers): Mark {
   if (i.kind === 'spot') { const mine = tapped(i, a), wrong = i.wrong.map(w => w.at); return minusOf(wordsOf(i.text).map((_, k) => mine.includes(k)), wordsOf(i.text).map((_, k) => wrong.includes(k))); }
   if (i.kind === 'gap-list' || i.kind === 'gap-bank') return gapsMark(i.gaps.map(g => g.answer), givenIn(i, a));
   if (i.kind === 'order') { const { points, of, right, wrong } = pairsOf(orderIn(i, a)); return { points, of, right, wrong }; }
-  const m = minusOf(chosenIn(i, a), i.options.map(o => !!o.correct)); return i.kind !== 'all-right' ? { points: m.right, of: 1, right: m.right, wrong: 1 - m.right } : m;
+  const m = minusOf(chosenIn(i, a), i.options.map(o => !!o.correct)); return !isMany(i) ? { points: m.right, of: 1, right: m.right, wrong: 1 - m.right } : m;
 }
 /** How many gaps are empty, or 1 for anything else without an answer and for a text that is as it was. */
 export const emptyIn = (i: Played, a: Answers): number => ('gaps' in i ? givenIn(i, a).filter(w => !w.trim()).length : a[i.id]?.trim() ? 0 : 1);

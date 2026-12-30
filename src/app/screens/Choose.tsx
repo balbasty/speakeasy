@@ -1,7 +1,7 @@
 import { EXAMS, LIST, byProvider, offered, type Offered } from '../lib/exams.ts';
 import { parentOf } from '../lib/parent.ts';
 import { cameFrom, up } from '../lib/router.ts';
-import { academicIn, missing } from '../lib/skills.ts';
+import { academicIn, missing, partlyOf } from '../lib/skills.ts';
 import { chooseExam, preparing } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import type { ExamId } from '../lib/types.ts';
@@ -24,7 +24,7 @@ export const Says = ({ of }: { of: Offered }) => of.awaited && <p><Out href={of.
 /** The tags that only some exams need. An exam that is on the list has none for it: the line below the list says it once for all of them. */
 export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)])];
 /** An exam in tags. It is also read inside a button, so it holds no block. */
-export const Facts = ({ of }: { of: Offered }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} /></span>;
+export const Facts = ({ of }: { of: Offered }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} partly={partlyOf(of.id)} /></span>;
 
 /** Every exam that the app offers, by who gives it and then by level. Made for a long list. Nothing is chosen beforehand, and one tap is enough. */
 export function Chooser({ after, all = EXAMS }: { after: () => void; all?: readonly Offered[] }) {

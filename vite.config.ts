@@ -4,8 +4,8 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
-import { ACADEMIC, REAL } from './scripts/switch.ts'; // before src/config.ts
-import { COMING, academicFrom, only, skillsFrom, withSkills, type Table } from './scripts/skills.ts';
+import { ACADEMIC, PARTLY, REAL } from './scripts/switch.ts'; // before src/config.ts
+import { COMING, academicFrom, only, partlyFrom, skillsFrom, withSkills, type Table } from './scripts/skills.ts';
 import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withAcademic, withAnswers, withCheck, withListening } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
@@ -259,12 +259,12 @@ export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   /** What the app has of each exam, from the content itself: see src/config.ts. */
   const said = process.env['SKILLS']; if ((said || process.env['PACKS_AWAY']) && !fake) throw new Error('SKILLS and PACKS_AWAY are only for a build with the invented content');
-  const skills = fake ? skillsFrom(Object.keys(FAKE).filter(id => ALL.some(e => e.id === id) || said?.includes(`${id}:`)).map(id => FAKE[id]!()), said) : REAL, academic = fake ? academicFrom(Object.keys(skills).map(id => only(FAKE[id]!(), skills[id], 0))) : ACADEMIC, people = packs(fake);
+  const skills = fake ? skillsFrom(Object.keys(FAKE).filter(id => ALL.some(e => e.id === id) || said?.includes(`${id}:`)).map(id => FAKE[id]!()), said) : REAL, academic = fake ? academicFrom(Object.keys(skills).map(id => only(FAKE[id]!(), skills[id], 0))) : ACADEMIC, partly = fake ? partlyFrom(Object.keys(skills).map(id => FAKE[id]!()), skills) : PARTLY, people = packs(fake);
   return {
     base: './',
     plugins: [credits(), site(skills, academic, people), offline(fake, skills, people)],
     resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : COMING.filter(id => !Object.hasOwn(REAL, id)).map(id => ({ find: `#content/${id}`, replacement: path('./content/gese-5.json') })) /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
-    define: { __PACKS__: JSON.stringify(offers(people, fake)), __SKILLS__: JSON.stringify(skills), __ACADEMIC__: JSON.stringify(academic), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
+    define: { __PACKS__: JSON.stringify(offers(people, fake)), __SKILLS__: JSON.stringify(skills), __ACADEMIC__: JSON.stringify(academic), __PARTLY__: JSON.stringify(partly), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },
     test: { include: ['test/**/*.test.ts'], testTimeout: 60_000 }, // the build machine of Cloudflare can be several times slower than ours

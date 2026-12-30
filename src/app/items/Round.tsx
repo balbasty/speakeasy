@@ -17,7 +17,7 @@ import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { Bank, Lists, Order, Sentence, Spots, Ticks, Write } from './Controls.tsx';
 import { KINDS } from './kinds.ts';
-import { bareWord, chosenIn, dictationOf, emptyIn, gapId, givenIn, isHeard, markOf, orderIn, pairsOf, sumIn, tapped, typedIn, wordsOf, type Answers, type Heard, type Played, type WordState } from './mark.ts';
+import { askOf, bareWord, chosenIn, dictationOf, emptyIn, gapId, givenIn, isHeard, isMany, markOf, orderIn, pairsOf, sumIn, tapped, typedIn, wordsOf, type Answers, type Asked, type Heard, type Played, type WordState } from './mark.ts';
 import { BOTH_MIX, HEARD_MIX, QUICK } from './names.ts';
 import * as once from './once.ts';
 import type { Once } from './once.ts';
@@ -37,6 +37,9 @@ const DO: Record<Played['kind'], string> = {
   'hear-end': 'Listen, and choose the words that are missing at the end.',
   spot: 'A few words are not the same as in the recording. Tap them. A wrong tap takes a point away.',
   dictation: 'Listen, and write the sentence.',
+  'hear-all': 'Listen, and choose all the right answers. A wrong answer takes a point away.',
+  'hear-one': 'Listen, and choose the best answer.',
+  'hear-summary': 'Listen, and choose the summary that is right in every point.',
 };
 const HOW: Record<Played['kind'], string[]> = {
   'gap-list': ['You read a short text with gaps. Under it, each gap has four words.', 'Often one small word beside the gap decides, such as “of” or “as”.', 'Each right word is one point.'],
@@ -47,6 +50,9 @@ const HOW: Record<Played['kind'], string[]> = {
   'hear-gaps': ['You get a few seconds for the text. Then somebody reads it aloud, once.', 'Write the missing words while you listen, or afterwards.', 'Each right word is one point. A wrong letter makes a word wrong.'],
   'hear-end': ['You hear somebody talk, once. A tone stands in place of the last words.', 'Choose the words that fit there. The rest of the talk tells you which.', 'The right answer is one point, and a wrong one takes nothing away. So always choose one.'],
   spot: ['You get a few seconds for the text. Then you hear it, once, and a few words are different.', 'Tap each word that is not the same as in the recording. A second tap takes it back.', 'Each right tap is one point. Each wrong one takes a point away, but you never have less than 0. So do not guess.'],
+  'hear-all': ['You get a few seconds for the question. Then you hear somebody talk, once.', 'More than one answer is right, and nobody tells you how many. Choose while you listen, or afterwards.', 'Each right answer is one point. Each wrong one takes a point away, but you never have less than 0. So do not guess.'],
+  'hear-one': ['You get a few seconds for the question. Then you hear somebody talk, once.', 'One answer is right, and it is one point. A wrong answer takes nothing away. So always choose one.'],
+  'hear-summary': ['You get a few seconds to look at four summaries. Then you hear somebody talk, once.', 'Three summaries say something that is not so. Listen for what differs between them.', 'The right one is one point. A wrong one takes nothing away. So always choose one.'],
   dictation: ['You hear one sentence, once. Write it while you listen, or afterwards.', 'Each word in its right place is one point. A wrong letter makes a word wrong.', 'A word too many takes nothing away. Capital letters and full stops do not matter.'],
 };
 const COMES_BACK = 'A mistake comes back once, at the end of the round. That time it does not count.', NUMBERS = [FEWEST, 5, MOST] as const;
@@ -54,7 +60,7 @@ const COMES_BACK = 'A mistake comes back once, at the end of the round. That tim
 export function ItemRounds({ exam, of }: { exam: Exam; of: Kind | Filter }) {
   const bank = exam.bank!, kind = offeredIn(bank).find(k => k === of) ?? null, mix = of === 'sound' ? HEARD_MIX : of === 'no-speaking' ? BOTH_MIX : QUICK, name = kind ? KINDS[kind].name : mix.name, sound = kind ? !!KINDS[kind].needs.sound : of !== 'no-sound', [n, setN] = useState<number>(5), [run, setRun] = useState<Run | null>(null), [ready, setReady] = useState<Going | null>(null), count = useRef(0), hearing = useListener(exam);
   const start = () => { const r = roundOf(bank, of, n, usesIn(prepOf(store.state, exam.id).practices)); count.current++; hearing.player.stop(); hearing.player.open(); setRun(r); setReady(r.steps.some(s => isHeard(s.item)) ? null : begin(r, Date.now())); };
-  if (run && !ready) return <Getting key={count.current} title={name} run={run} player={hearing.player} onReady={r => setReady(begin(r, Date.now()))} onExit={() => setRun(null)} />;
+  if (run && !ready) return <Getting key={count.current} title={name} player={hearing.player} ids={soundsIn(run)} alone={run.steps.every(s => isHeard(s.item))} onReady={here => { const r = here ? { ...run, steps: run.steps.filter(({ item }) => !isHeard(item) || here.has(item.recording.id)) } : run; setReady(begin(r, Date.now())); }} onExit={() => setRun(null)} />;
   if (ready) return <Round key={count.current} exam={exam} title={name} mixed={!kind} first={ready} hearing={hearing} onAgain={start} />;
   const info = kind && KINDS[kind], [least, most] = info?.inTest ?? [0, 0];
   return <Frame page="practise">
@@ -70,19 +76,20 @@ export function ItemRounds({ exam, of }: { exam: Exam; of: Kind | Filter }) {
 /** What was not done yet, as a question before the check. */
 const emptyWords = (i: Played, n: number): string => (i.kind === 'dictation' ? 'You have not written anything.' : i.kind === 'spot' ? 'You have not chosen any words.' : 'gaps' in i ? `${n} ${n === 1 ? 'gap is' : 'gaps are'} empty.` : i.kind === 'order' ? 'You have not moved anything.' : 'You have not chosen anything.');
 
-/** The sounds of a round come before it begins, so that nobody waits in the middle of an exercise. */
-function Getting({ title, run, player, onReady, onExit }: { title: string; run: Run; player: Player; onReady: (r: Run) => void; onExit: () => void }) {
-  const ids = run.steps.flatMap(({ item }) => (isHeard(item) ? [item.recording.id] : [])), [tried, setTried] = useState(0), [lost, setLost] = useState<number | null>(null), live = useRef(true);
-  const get = () => { setTried(0); setLost(null); void player.load(ids, n => { if (live.current) setTried(n); }).then(n => { if (!live.current) return; if (n) setLost(n); else onReady(run); }); };
+const soundsIn = (r: Run): string[] => r.steps.flatMap(({ item }) => (isHeard(item) ? [item.recording.id] : []));
+/** The sounds come before the exercises, so that nobody waits in the middle of one. `onReady`: with those that are here, if somebody goes on without the others. `alone`: nothing is left without them. */
+export function Getting({ title, ids, alone = false, player, onReady, onExit }: { title: string; ids: readonly string[]; alone?: boolean; player: Player; onReady: (here?: ReadonlySet<string>) => void; onExit: () => void }) {
+  const [tried, setTried] = useState(0), [lost, setLost] = useState<number | null>(null), live = useRef(true);
+  const get = () => { setTried(0); setLost(null); void player.load(ids, n => { if (live.current) setTried(n); }).then(n => { if (!live.current) return; if (n) setLost(n); else onReady(); }); };
   useEffect(() => { get(); return () => { live.current = false; }; }, []);
-  const rest = async () => { const here = new Set(await player.have(ids)); if (live.current) onReady({ ...run, steps: run.steps.filter(({ item }) => !isHeard(item) || here.has(item.recording.id)) }); }, some = lost !== null && lost < run.steps.length;
+  const rest = async () => { const here = new Set(await player.have(ids)); if (live.current) onReady(here); }, some = lost !== null && (lost < ids.length || !alone);
   return <Session title={title} onLeave={onExit} scrollKey="get" actions={lost === null ? null : <><button type="button" class="btn main" onClick={() => { player.open(); get(); }}>Try again</button>{some && <button type="button" class="btn" onClick={() => { player.open(); void rest(); }}>Go on without {lost === 1 ? 'it' : 'them'}</button>}</>}>
-    {lost === null ? <><Title>Getting the sounds ready</Title><p role="status">{tried} of {ids.length}</p><progress value={tried} max={ids.length} aria-label="Sounds" /></>
-      : <><Title>{lost === ids.length ? 'The sounds are not here' : `${plural(lost, 'sound')} ${lost === 1 ? 'is' : 'are'} missing`}</Title><p role="alert">Check your connection, and try again.</p></>}
+    {lost === null ? <><Title>{ids.length > 1 ? 'Getting the sounds ready' : 'Getting the sound ready'}</Title><p role="status">{tried} of {ids.length}</p><progress value={tried} max={ids.length} aria-label="Sounds" /></>
+      : <><Title>{lost === ids.length ? (lost > 1 ? 'The sounds are not here' : 'The sound is not here') : `${plural(lost, 'sound')} ${lost === 1 ? 'is' : 'are'} missing`}</Title><p role="alert">Check your connection, and try again.</p></>}
   </Session>;
 }
 
-type Hearing = ReturnType<typeof useListener>;
+export type Hearing = ReturnType<typeof useListener>;
 function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; title: string; mixed: boolean; first: Going; hearing: Hearing; onAgain: () => void }) {
   const [g, set] = useState(first), [sure, setSure] = useState(false), [leaving, setLeaving] = useState(false), saved = useRef<Practice | null>(null), top = useRef<HTMLHeadingElement>(null);
   const step = stepOf(g), done = checkedIn(g).length, begun = !!step && g.stage === 'do' && !step.again && emptyIn(step.item, g.answers) < emptyIn(step.item, {}), few = done > 0 && done < FEWEST, risk = g.stage !== 'end' && (begun || few);
@@ -112,7 +119,7 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
 
 /* ---------- Something heard once ---------- */
 /** Lets the player follow the state in once.ts. Nothing else starts or stops the sound here, and what comes too late finds another state or another turn. */
-function useOnce(item: Heard, { player, on }: { player: Player; on: Ears }) {
+export function useOnce(item: Heard | ItemOf<'sum-heard'>, { player, on }: { player: Player; on: Ears }) {
   const secs = item.look ?? KINDS[item.kind].look ?? 0, [o, set] = useState(() => once.look(secs * 1000, Date.now())), ref = useRef(o), [now, setNow] = useState(Date.now);
   const act = (f: (o: Once, now: number) => Once): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
   /** Called by the timer, or by the tap itself: a browser that wants a tap must see it. */
@@ -126,7 +133,7 @@ function useOnce(item: Heard, { player, on }: { player: Player; on: Ears }) {
   return { o, left: once.lookLeft(o, now), play, again: () => act(once.again) };
 }
 /** A keyboard on the screen covers the page in some browsers, and does not make it smaller. So the page takes only the part that can be seen, and its button stays above the keys. Not when somebody has made the page larger with two fingers. */
-function useSeen() {
+export function useSeen() {
   useEffect(() => {
     const v = window.visualViewport, { style } = document.documentElement; if (!v) return;
     const fit = () => { const keys = v.scale < 1.05 && innerHeight - v.height > 100; for (const [name, px] of [['--seen', v.height], ['--seen-top', v.offsetTop]] as const) if (keys) style.setProperty(name, `${Math.round(px)}px`); else style.removeProperty(name); };
@@ -135,14 +142,16 @@ function useSeen() {
   }, []);
 }
 const NOW: Record<Once['is'], [IconName, string]> = { look: ['clock', 'Time to look'], start: ['clock', 'Getting the sound'], playing: ['play', 'You hear this once'], over: ['tick', 'The recording is over'], blocked: ['info', 'No sound yet'], missing: ['info', 'No sound'], cut: ['info', 'Interrupted'] };
+/** What the sound is doing. `soon`: what is said while there is time to look. */
+export const Bar = ({ o, left, soon }: { o: Once; left: number | null; soon?: string | false }) => <div class={`soundbar once ${o.is}`}><Icon name={NOW[o.is][0]} size={22} /><p><b>{soon && o.is === 'look' ? soon : NOW[o.is][1]}</b>{left !== null && <span class="count"> {minutes(left)}</span>}</p></div>;
 function Hear({ item, title, aside, top, asking, sure, hearing, onLeave, onCheck, onAnew, onPass, children }: { item: Heard; title: string; aside: ComponentChildren; top: { current: HTMLHeadingElement | null }; asking: ComponentChildren; sure: boolean; hearing: Hearing; onLeave: () => void; onCheck: () => void; onAnew: () => void; onPass: () => void; children: ComponentChildren }) {
-  const { o, left, play, again } = useOnce(item, hearing), [icon, what] = NOW[o.is], secs = (item.look ?? KINDS[item.kind].look ?? 0), sentence = item.kind === 'dictation'; useSeen();
+  const { o, left, play, again } = useOnce(item, hearing), secs = (item.look ?? KINDS[item.kind].look ?? 0), sentence = item.kind === 'dictation'; useSeen();
   const soon = () => { play(); if (sentence) document.getElementById('sentence')?.focus(); };
   // One button, so that the focus stays on it when it changes. While the sound plays there is nothing to press.
   const main = o.is === 'look' ? <button key="main" type="button" class="btn main" onClick={soon}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { hearing.player.open(); onAnew(); again(); }}>Start this exercise again</button>
     : o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled={o.is !== 'over'} onClick={() => { if (o.is === 'over') onCheck(); }}>{sure ? 'Check anyway' : 'Check'}</button>;
   return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="hear" actions={<>{o.is === 'over' && asking}{main}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={onPass}>Go on without it</button>}</>}>
-    <div class="soundbar once"><Icon name={icon} size={22} /><p><b>{sentence && o.is === 'look' ? 'The sentence starts in' : what}</b>{left !== null && <span class="count"> {minutes(left)}</span>}</p></div>
+    <Bar o={o} left={left} soon={sentence && 'The sentence starts in'} />
     <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>
     {o.is === 'blocked' ? <p class="msg" role="alert"><Icon name="info" size={20} /> <span>Your browser wants a tap before it plays a sound.</span></p> : o.is === 'missing' ? <p class="msg" role="alert"><Icon name="info" size={20} /> <span>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</span></p>
       : o.is === 'cut' && <p class="msg" role="alert"><Icon name="info" size={20} /> <span>The sound was interrupted. Start this exercise again: it still counts once.</span></p>}
@@ -151,7 +160,7 @@ function Hear({ item, title, aside, top, asking, sure, hearing, onLeave, onCheck
   </Session>;
 }
 /** The sound as often as somebody likes, and its words, if they do not stand on the page already. `marks`: the words that decide. */
-function Replay({ of: r, marks = [], tone = false, words = true, hearing: { player, sound } }: { of: Recording; marks?: readonly string[]; tone?: boolean; words?: boolean; hearing: Hearing }) {
+export function Replay({ of: r, marks = [], tone = false, words = true, hearing: { player, sound } }: { of: Recording; marks?: readonly string[]; tone?: boolean; words?: boolean; hearing: Hearing }) {
   const on = sound === 'playing' || sound === 'loading', many = r.speakers.length > 1;
   const said = (t: string): ComponentChildren => { let from = 0; const out: ComponentChildren[] = []; for (const [at, m] of marks.flatMap(m => (t.includes(m) ? [[t.indexOf(m), m] as const] : [])).sort((a, b) => a[0] - b[0])) if (at >= from) { out.push(t.slice(from, at), <mark>{m}</mark>); from = at + m.length; } return <>{out}{t.slice(from)}</>; };
   return <section class="card"><h2>Listen again</h2><p class="row"><button type="button" class="btn" onClick={() => { if (on) player.stop(); else void player.play(r.id); }}><Icon name={on ? 'close' : 'play'} size={20} /> {on ? 'Stop' : 'Play'}</button></p>{sound === 'missing' && <p role="alert">This sound is not here. Check your connection, and try again.</p>}{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}
@@ -169,12 +178,12 @@ function Why({ item, answers, top, again, back, hearing }: { item: Played; answe
   const m = markOf(item, answers);
   return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{m.points === m.of ? 'All right' : m.points ? 'Partly right' : 'Not right'}</h1><p><b>{item.title}.</b> {sumIn(m, !!KINDS[item.kind].minus)} {m.of === 1 ? 'point' : 'points'}{again ? ', not counted this time' : ''}.{back && ' This one comes back at the end of the round.'}</p></header>
     {item.kind === 'order' ? <Pairs item={item} answers={answers} /> : item.kind === 'gap-list' || item.kind === 'gap-bank' ? <Gaps item={item} answers={answers} /> : item.kind === 'hear-gaps' ? <Written item={item} answers={answers} /> : item.kind === 'spot' ? <Spotted item={item} answers={answers} /> : item.kind === 'dictation' ? <Dictated item={item} answers={answers} /> : <Chosen item={item} answers={answers} />}
-    {isHeard(item) && <Replay of={item.recording} hearing={hearing} words={item.kind !== 'dictation' && item.kind !== 'spot'} tone={item.kind === 'hear-end'} marks={item.kind === 'hear-gaps' ? item.gaps.map(g => g.answer) : item.kind === 'hear-end' ? item.options.flatMap(o => o.proof ?? []) : []} />}</>;
+    {isHeard(item) && <Replay of={item.recording} hearing={hearing} words={item.kind !== 'dictation' && item.kind !== 'spot'} tone={item.kind === 'hear-end'} marks={item.kind === 'hear-gaps' ? item.gaps.map(g => g.answer) : 'options' in item ? item.options.flatMap(o => o.proof ?? []) : []} />}</>;
 }
 /** Each answer that could be chosen: whether it is right, whether it was chosen, and why. */
-function Chosen({ item, answers }: { item: ItemOf<'all-right' | 'one-right' | 'hear-end'>; answers: Answers }) {
+function Chosen({ item, answers }: { item: Asked; answers: Answers }) {
   const chosen = chosenIn(item, answers);
-  return <><section class="card"><h2>{'ask' in item ? item.ask : 'What comes at the end?'}</h2><ol class="results">{item.options.map((o, k) => { const mine = chosen[k]!, yes = !!o.correct; return <Line key={k} right={mine === yes} head={o.text} says={yes ? (mine ? <><b>Right.</b> You chose it.</> : <><b>This is {item.kind === 'all-right' ? 'a' : 'the'} right answer.</b> You did not choose it.</>) : mine ? <><b>Not right.</b> You chose it.</> : 'Not right, and you did not choose it.'}><p>{o.why}</p>{o.proof && <p>{'text' in item ? 'The text' : 'The recording'}: “{o.proof}”</p>}</Line>; })}</ol></section>
+  return <><section class="card"><h2>{askOf(item)}</h2><ol class="results">{item.options.map((o, k) => { const mine = chosen[k]!, yes = !!o.correct; return <Line key={k} right={mine === yes} head={o.text} says={yes ? (mine ? <><b>Right.</b> You chose it.</> : <><b>This is {isMany(item) ? 'a' : 'the'} right answer.</b> You did not choose it.</>) : mine ? <><b>Not right.</b> You chose it.</> : 'Not right, and you did not choose it.'}><p>{o.why}</p>{o.proof && <p>{'text' in item ? 'The text' : 'The recording'}: “{o.proof}”</p>}</Line>; })}</ol></section>
     {'text' in item && <section class="card flat"><details><summary>Read the text again</summary><Paragraphs text={item.text} /></details></section>}</>;
 }
 function Gaps({ item, answers }: { item: ItemOf<'gap-list' | 'gap-bank'>; answers: Answers }) {

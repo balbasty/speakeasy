@@ -188,24 +188,24 @@ export const Results = ({ paper, answers, numbered }: { paper: ReadingPaper; ans
 const longIn = ({ words: [least, most], about }: WritingTask) => (most ? `${least} to ${most}` : `${about ? 'about' : 'at least'} ${least}`), NEAR = 0.12;
 export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {longIn(task)} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
   {task.cover && <><p>{task.given ? 'Write about:' : `In your ${task.genre}:`}</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
-const Length = ({ text, task }: { text: string; task: WritingTask }) => { const { words: [least, most], about } = task, n = wordCount(text), over = most ? n - most : 0, fine = about ? Math.abs(n - least) <= least * NEAR : n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most || about ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${longIn(task)}.`}</span></p>; };
-/** `computer`: the real exam is typed. */
-export function Pad({ task, computer, text, hand, onText, onHand }: { task: WritingTask; computer: boolean; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
+export const Length = ({ text, task }: { text: string; task: WritingTask }) => { const { words: [least, most], about } = task, n = wordCount(text), over = most ? n - most : 0, fine = about ? Math.abs(n - least) <= least * NEAR : n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most || about ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${longIn(task)}.`}</span></p>; };
+/** `computer`: the real exam is typed. `more`: what else there is to say about the length. `clock`: there is one. */
+export function Pad({ task, computer, clock = true, text, hand, more, onText, onHand }: { task: WritingTask; computer: boolean; clock?: boolean; more?: ComponentChildren; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
   return <section class="card pad"><h2>Your text</h2>
     <ul class="checks"><li><label><input type="checkbox" checked={hand} onChange={e => onHand(e.currentTarget.checked)} /> <span>I write by hand, on paper{!computer && ', as in the real exam'}</span></label></li></ul>
-    {hand ? <p>Write on paper, and count the words there. The clock goes on here. Afterwards you see the checklist and a model answer.</p>
-      : <><Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" ref={plain} spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
+    {hand ? <p>Write on paper, and count the words there. {clock && 'The clock goes on here. '}Afterwards you see the checklist and a model answer.</p>
+      : <><Length text={text} task={task} />{more}<label class="field"><span class="sr">Your text</span><textarea rows={12} maxLength={TEXT_MAX} value={text} aria-describedby="length" autocomplete="off" ref={plain} spellcheck={false} onInput={e => onText(e.currentTarget.value)} /></label>
         <p class="soft">{computer ? 'The app counts every word, also those of a title. It does not check or correct your spelling, so read your text again at the end.' : 'Titles and addresses do not count in the real exam. The app counts everything. It does not check your spelling: in the exam, you have to do that yourself.'}</p></>}
     <p class="soft">Your text is only on this page. It is not saved and not sent. It is lost when you leave.</p></section>;
 }
 
 /** The learner's own text, with a way to take it along. */
-export function Mine({ task, text, hand }: { task: WritingTask; text: string; hand: boolean }) {
+export function Mine({ task, text, hand, more }: { task: WritingTask; text: string; hand: boolean; more?: ComponentChildren }) {
   const [copied, setCopied] = useState(''), field = useRef<HTMLTextAreaElement>(null);
   const copy = async () => { try { await navigator.clipboard.writeText(text); setCopied('Copied. You can paste it into another app.'); } catch { field.current?.select(); setCopied('Your browser did not copy it. The text is marked now, so you can copy it yourself.'); } };
   const paper = hand && <p>You wrote on paper. Take it, and compare it with the list.</p>;
   if (!text.trim()) return paper || <p>You did not write anything here.</p>;
-  return <>{paper}{hand && <p>You also typed this:</p>}<Length text={text} task={task} /><label class="field"><span class="sr">Your text</span><textarea ref={field} rows={12} readOnly value={text} spellcheck={false} /></label>
+  return <>{paper}{hand && <p>You also typed this:</p>}<Length text={text} task={task} />{more}<label class="field"><span class="sr">Your text</span><textarea ref={field} rows={12} readOnly value={text} spellcheck={false} /></label>
     <p class="row"><button type="button" class="btn" onClick={() => void copy()}>Copy my text</button></p><p class="soft" role="status">{copied}</p></>;
 }
 /** Why a letter is written as it is. */
