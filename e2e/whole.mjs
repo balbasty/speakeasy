@@ -47,7 +47,7 @@ export async function wholeAt({ step, open, fits, size, viewport, phone }) {
     }
   });
   await step(`${size}: all four skills, from the start to the end`, async () => {
-    const p = await enter(GENERAL), { page, tap, says, me, text } = p; assert.match(await text(), /It takes about 2 hours 25 minutes\.[\s\S]*Listening, 35 minutes\.[\s\S]*Reading, 50 minutes\.[\s\S]*Writing, 45 minutes\.[\s\S]*Speaking, 12 minutes\./); assert.doesNotMatch(await text(), NOT); assert.equal(await page.getByRole('group', { name: /^Which/ }).count(), 0); await fits(page, 'wh-before', true);
+    const p = await enter(GENERAL), { page, tap, says, me, text } = p; assert.match(await text(), /We could not find out if the real test has breaks/); assert.match(await text(), /It takes about 2 hours 25 minutes\.[\s\S]*Listening, 35 minutes\.[\s\S]*Reading, 50 minutes\.[\s\S]*Writing, 45 minutes\.[\s\S]*Speaking, 12 minutes\./); assert.doesNotMatch(await text(), NOT); assert.equal(await page.getByRole('group', { name: /^Which/ }).count(), 0); await fits(page, 'wh-before', true);
     await tap('Start with the listening'); await says('Check the sound'); await p.ready();
     // Back asks first, and the exam goes on.
     await page.goBack(); await page.getByRole('dialog', { name: 'End the exam?' }).waitFor(); await tap('Go on'); await p.on(/^Part 1/); await page.locator('.parts-nav button').nth(2).click(); await page.getByRole('textbox').first().fill(SECRET); await page.locator('.parts-nav button').first().click(); for (const x of await page.locator('.one-of').all()) await x.locator('label').first().click();
@@ -67,7 +67,7 @@ export async function wholeAt({ step, open, fits, size, viewport, phone }) {
   });
 
   await step(`${size}: all four skills, Academic, with skills skipped, ended early or not recorded`, async () => {
-    const p = await enter(IELTS, { module: 'Academic' }), { page, tap, says, me, text } = p, own = page.getByRole('group', { name: 'Which reading and writing' }); await own.waitFor(); assert.match(await text(), /2 hours 45 minutes/); assert.equal(await own.getByRole('button', { name: 'Academic' }).getAttribute('aria-pressed'), 'true'); await fits(page, 'wh-ielts-before', true);
+    const p = await enter(IELTS, { module: 'Academic' }), { page, tap, says, me, text } = p, own = page.getByRole('group', { name: 'Which reading and writing' }); await own.waitFor(); assert.match(await text(), /2 hours 45 minutes/); assert.match(await text(), /As far as we know/);  assert.equal(await own.getByRole('button', { name: 'Academic' }).getAttribute('aria-pressed'), 'true'); await fits(page, 'wh-ielts-before', true);
     // The choice counts here too, both ways.
     await own.getByRole('button', { name: 'General Training' }).click(); await own.getByRole('button', { name: 'Academic' }).click();
     // Back from the check leads to the card, and a skill can be left out.

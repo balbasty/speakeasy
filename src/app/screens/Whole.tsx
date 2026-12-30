@@ -13,6 +13,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { ModuleChoice } from '../ui/ModuleChoice.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
+import { ABOUT } from './abouts.tsx';
 import { ListenMock } from './ListenMock.tsx';
 import { MockExam } from './Mock.tsx';
 import { PaperMock } from './Paper.tsx';
@@ -61,6 +62,7 @@ function Before({ exam, onStart }: { exam: Exam; onStart: () => void }) {
       {differs(exam).length > 0 && <section class="card"><h2>Your module</h2><ModuleChoice skill="reading and writing" /></section>}
       <section class="card"><h2>What will happen</h2><ol class="how">{stops.map(s => <li key={s.skill}><b>{upper(s.skill)}, {minutes(s)}.</b></li>)}</ol>
         <p>After each skill you see your results. You can look at them, take a break, or go on at once. When you go on, your answers, texts and recordings are deleted. The numbers stay.</p></section>
+      <section class="card"><h2>In the real test</h2><p>{ABOUT[exam.id]?.breaks}</p></section>
       <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and headphones if you have them.</li><li>A microphone for the speaking. You can also do it without recording.</li><li>A full battery, or a charger.</li>
         {stored !== 'done' && stored !== 'none' && <li>A connection until the speaking begins. Or <a href="#/settings">store the sounds in Settings</a> first.</li>}
         <li>Keep this page open. If you close it, you begin again from the start.</li></ul></section>
