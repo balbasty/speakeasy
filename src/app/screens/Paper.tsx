@@ -8,9 +8,11 @@ import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, keyOf, mark } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { asMinutes, isRead, sittingsOf, type Exam, type PaperPhase, type Sitting, type WritingTask } from '../lib/types.ts';
+import type { Leg } from '../lib/whole.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Out, Title, plural, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { GoOn, Onward } from '../ui/Onward.tsx';
 import { Figures } from '../ui/Figures.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -173,13 +175,15 @@ export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }
 }
 const Guide = ({ exam, writing }: { exam: Exam; writing: boolean }) => { const about = ABOUT[exam.id], guide = (writing && about?.pen?.guide) || about?.guide; return <Out href={guide?.url ?? exam.source}>{guide?.name ?? `${offered(exam.id).provider}’s exam guide`}</Out>; };
 
-/** All the parts of one sitting. The learner shares out the time, as in the real exam. */
-export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sitting }) {
-  const { name } = mockOf(exam, plan), reads = plan.skill === 'reading', writes = plan.skill === 'writing', gone = goneOf(exam, reads), [sheets, setSheets] = useState<OnDesk[]>([]), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>('before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
+/** All the parts of one sitting. The learner shares out the time, as in the real exam. `leg`: it is one skill of a whole exam, so it begins at once, and something comes after it. */
+export function PaperMock({ exam, sitting: plan, leg }: { exam: Exam; sitting: Sitting; leg?: Leg }) {
+  const draw = () => { const chosen = chosenFor(exam, leg?.often ?? (id => uses(store.state, exam, id))); return plan.parts.flatMap(p => sheetOf(exam, p.phase, chosen[p.phase]) ?? []); };
+  const { name } = mockOf(exam, plan), reads = plan.skill === 'reading', writes = plan.skill === 'writing', gone = goneOf(exam, reads), [sheets, setSheets] = useState<OnDesk[]>(() => (leg ? draw() : [])), [stage, setStage] = useState<{ work: Work; ids: Partial<Record<PaperPhase, string>>; early: boolean } | 'before' | 'desk'>(leg ? 'desk' : 'before'), [at, setAt] = useState<number | null>(null), [looks, setLooks] = useState<Record<number, Look>>({});
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'desk' || (!!back && (Object.values(back.work.written).some(t => t.trim()) || Object.keys(back.work.answers).length > 0)), way = useGuard(risk, 'practise');
   useUnload(risk);
+  useEffect(() => leg?.drawn(sheets.map(s => (s.paper ?? s.task)!.id)), []);
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>{gone}</LeaveQuestion>;
-  if (stage === 'desk') return <Desk exam={exam} sheets={sheets} solo={false} title={upper(skillOf(plan))} way={way} onDone={(work, early) => setStage({ work, early, ids: keep(exam, sheets, work) })} />;
+  if (stage === 'desk') return <Desk exam={exam} sheets={sheets} solo={false} title={upper(skillOf(plan))} way={way} onDone={(work, early) => { setStage({ work, early, ids: keep(exam, sheets, work) }); leg?.over(); }} />;
   const YOURS = 'Your exam';
   if (back && at !== null) {
     const s = sheets[at]!, look = looks[at] ?? { ticks: [], open: false }, set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
@@ -191,8 +195,9 @@ export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sittin
   }
   if (back) {
     const marks = sheets.flatMap(s => (s.paper ? [scoreOf(s.paper, back.work.answers)] : [])), total = (i: 0 | 1) => marks.reduce((n, m) => n + m[i], 0);
-    return <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<><button type="button" class="btn main" onClick={() => setAt(0)}><span class="short">Look at {nameOf(exam, sheets[0]!.phase)}</span></button><BackButton to="Practise" onClick={way.exit} /></>}>
+    return <Session title={YOURS} {...!leg && { back: 'Practise' }} onLeave={way.exit} scrollKey="all" actions={leg ? <GoOn leg={leg} /> : <><button type="button" class="btn main" onClick={() => setAt(0)}><span class="short">Look at {nameOf(exam, sheets[0]!.phase)}</span></button><BackButton to="Practise" onClick={way.exit} /></>}>
       <Title sub={back.early ? 'You handed in your work. Take your time to look back.' : 'The time is up, and your work was handed in. Take your time to look back.'} art={<Spot part="mock" />}>{reads ? `${total(0)} of ${total(1)} right` : YOURS}</Title>
+      {leg && <Onward leg={leg} />}
       {reads && <section class="card"><h2>What this says</h2><p>{noPass(exam)}</p></section>}
       <section class="card"><h2>Part by part</h2><ul class="topics">{sheets.map((s, i) => <li key={s.phase}><button type="button" onClick={() => setAt(i)}><span><b>{i + 1}. {nameOf(exam, s.phase)}</b><span>{figures(s, back.work)} {took(s, back.work)}</span><small>{back.ids[s.phase] ? '' : hasWords(s, back.work) ? `Your text has ${FEW}, so this part is not counted.` : 'Nothing was done here, so this part is not counted.'}{looks[i]?.open && <><Icon name="tick" size={18} /> Looked at</>}</small></span><Icon name="next" /></button></li>)}</ul></section>
       {!reads && <>{!writes && <section class="card"><h2>Reading: {total(0)} of {total(1)} right</h2><p>{noPass(exam)}</p></section>}
@@ -201,7 +206,7 @@ export function PaperMock({ exam, sitting: plan }: { exam: Exam; sitting: Sittin
       <p class="soft">{gone}</p>{question}
     </Session>;
   }
-  const begin = () => { const chosen = chosenFor(exam, id => uses(store.state, exam, id)); setSheets(plan.parts.flatMap(p => sheetOf(exam, p.phase, chosen[p.phase]) ?? [])); setLooks({}); setStage('desk'); };
+  const begin = () => { setSheets(draw()); setLooks({}); setStage('desk'); };
   return (
     <Frame page="practise">
       <Title sub={<>All of the {skillOf(plan)} in one go. It takes {inWords(plan.minutes * 60)}.</>} art={<Spot part="mock" />}>{name}</Title>
