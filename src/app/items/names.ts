@@ -1,7 +1,7 @@
 /** The little that the home page needs of an exam of many short items. */
 export const QUICK = { name: 'Reading mix', short: 'Short reading exercises, one after the other. It starts with what you have practised least.' };
 /** The mixes with sound. */
-export const HEARD_MIX = { name: 'Listening mix', short: 'Short recordings of every kind. You hear each one once.' }, BOTH_MIX = { name: 'Reading and listening mix', short: 'Everything without speaking.' };
+export const HEARD_MIX = { name: 'Listening mix', short: 'Short recordings of every kind. You hear each one once.' }, BOTH_MIX = { name: 'Reading and listening mix', short: 'Read, or listen, and answer.' };
 /** The mix with the microphone: only what is short. */
 export const SAID_MIX = { name: 'Speaking mix', short: 'Read aloud, repeat and answer.' };
 /** The sections of PTE Academic. `minutes`: the official span. */
