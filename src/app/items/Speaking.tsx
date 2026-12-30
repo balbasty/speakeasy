@@ -127,7 +127,7 @@ export function Heard({ item, hearing, onPass, ...rest }: Omit<Speaking, 'item'>
   </Session>;
 }
 export const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" role="alert"><Icon name="info" size={20} /> <span>{children}</span></p>;
-function Head({ item, focus = true }: { item: Spoken; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>; }
+function Head({ item, focus = true }: { item: Spoken; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>; }
 /** What stays on the page while somebody gets ready and speaks. */
 const Matter = ({ item }: { item: Spoken }) => (item.kind === 'intro' ? <section class="card"><p>{item.prompt}</p></section> : item.kind === 'read-aloud' ? <section class="card reading"><Paragraphs text={item.text} /></section> : item.kind === 'situation' ? <section class="card"><Paragraphs text={item.text} /></section> : item.kind === 'figure' ? <Figures of={[item.figure]} /> : null);
 
@@ -186,7 +186,8 @@ function After({ item, said, alone, again, last, hearing, title, aside, onLeave,
 /** Without `onRedo` it is a look back at the test: there the model is folded, and the recording stays as long as the page. */
 export function Compare({ item, said, open, again = false, hearing, onTick, onRedo }: { item: Spoken; said: Said; open: boolean; again?: boolean; hearing: Hearing; onTick?: (ticks: string[]) => void; onRedo?: () => void }) {
   const { player, sound } = hearing, [mine, setMine] = useState(false), [ticks, setTicks] = useState<string[]>([]), top = useRef<HTMLHeadingElement>(null), model = useRef<HTMLHeadingElement>(null), points = pointsOf(item), on = sound === 'playing' || sound === 'loading', yours = mine && on;
-  useEffect(() => { top.current?.focus({ preventScroll: true }); return () => player.stop(); }, []); useEffect(() => { if (open && 'model' in item) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
+  useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); return () => player.stop(); }, []); // at once: after the next paint it would take the focus from a quick key, and stop the sound of the next exercise
+  useEffect(() => { if (open && 'model' in item) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
   const listen = () => { if (yours) player.stop(); else { setMine(true); void player.play(said.take!.blob); } };
   return <>
     <header class="item-head"><h1 ref={top} tabIndex={-1}>{said.take ? 'Listen to yourself' : said.secs ? 'Compare' : 'Nothing was recorded'}</h1><p><b>{asSentence(item.title)}</b> {said.secs > 0 && `You spoke for ${inWords(Math.max(1, said.secs))}.`}{again && ' Not counted this time.'}</p></header>

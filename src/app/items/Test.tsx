@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { inWords, minutes } from '../lib/clock.ts';
 import { useOffline } from '../lib/offline.ts';
 import { wordCount } from '../lib/paper.ts';
@@ -131,7 +131,7 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
 /** What came of an exercise, in a few words. */
 const came = (i: Item, answers: Answers, kept: Kept): string => { if (isPlayed(i)) return `${sumIn(markOf(i, answers), !!KINDS[i.kind].minus)} points`; const d = kept.texts[i.id], x = kept.said[i.id]; return d ? (d.hand ? 'By hand' : plural(wordCount(d.text), 'word')) : x?.secs ? inWords(Math.max(1, x.secs)) : 'Nothing was recorded'; };
 function LookBack({ item, answers, kept, hearing }: { item: Item; answers: Answers; kept: Kept; hearing: Hearing }) {
-  const top = useRef<HTMLHeadingElement>(null); useEffect(() => { top.current?.focus({ preventScroll: true }); return () => hearing.player.stop(); }, []);
+  const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); return () => hearing.player.stop(); }, []); // at once, and not after the next paint
   return isPlayed(item) ? <Why item={item} answers={answers} top={top} hearing={hearing} /> : isSpoken(item) ? <Compare item={item} said={kept.said[item.id]!} open={false} hearing={hearing} /> : isWritten(item) ? <WrittenBack item={item} done={kept.texts[item.id]!} hearing={hearing} /> : null;
 }
 
@@ -139,7 +139,7 @@ function LookBack({ item, answers, kept, hearing }: { item: Item; answers: Answe
 interface Sheet<I> { item: I; title: string; aside: ComponentChildren; answers: Answers; onAnswer: (more: Answers) => void; onNext: (skip?: boolean) => void; onLeave: () => void }
 /** One more question before somebody goes on without an answer, as in the test. */
 function useNext({ item, answers, onAnswer, onNext }: Sheet<Played>) {
-  const [sure, setSure] = useState(false), empty = emptyIn(item, answers), top = useRef<HTMLHeadingElement>(null); useEffect(() => { top.current?.focus({ preventScroll: true }); }, []); useSeen();
+  const [sure, setSure] = useState(false), empty = emptyIn(item, answers), top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); }, []); useSeen();
   return { control: <Control item={item} answers={answers} onAnswer={more => { setSure(false); onAnswer(more); }} />, head: <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>,
     asking: <p class="ask-first" role="status">{sure && `${emptyWords(item, empty)} Go on anyway?`}</p>, text: sure ? 'Go on anyway' : 'Next', press: () => (empty && !sure ? setSure(true) : onNext()) };
 }
