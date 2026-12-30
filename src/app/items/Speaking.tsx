@@ -134,33 +134,34 @@ const NOW: Record<Speech['is'], [IconName, string]> = { prepare: ['clock', 'Get 
 /** The time to get ready, and the time to speak. The words change each time, so nobody needs a tone or a colour. */
 export function Speak({ item, heard = false, timed, mic, hands, title, aside, onCut, onLeave, onDone }: Speaking & { heard?: boolean }) {
   const { prepare, speak } = timesOf(item.kind), secs = timed ? speak : null;
-  const [s, set] = useState(() => { const x = say.ready(timed ? prepare : null, Date.now()); return timed || !heard ? x : say.holdOn(x); }), ref = useRef(s), [now, setNow] = useState(Date.now), [problem, setProblem] = useState(''), taking = useRef<Taking | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), from = useRef(0), finished = useRef(false);
+  const [s, set] = useState(() => { const x = say.ready(timed ? prepare : null, Date.now()); return timed || !heard ? x : say.holdOn(x); }), ref = useRef(s), [now, setNow] = useState(Date.now), [problem, setProblem] = useState(''), taking = useRef<Taking | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), finished = useRef(false);
   const act = (f: (s: Speech, now: number) => Speech): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
   const done = (x: Said) => { if (finished.current) return; finished.current = true; onDone(x); };
-  /** Without a recording. The seconds are those between the two taps, or until the time is over. */
-  const aloud = () => { const was = Math.min((Date.now() - from.current) / 1000, secs ?? ownMost(item.kind)); if (act(say.over)) done({ take: null, secs: was }); };
+  /** Without a recording. The seconds are those between the two taps, or until the time is over, while the page could be seen. */
+  const aloud = () => { const was = say.spokenFor(ref.current, secs ?? ownMost(item.kind), Date.now()); if (act(say.over)) done({ take: null, secs: was }); };
   /** `alone`: nobody has tapped, so there is a moment between the sound and the microphone. */
   async function start(alone: boolean) {
     if (alone && mic.current && !hands?.on) { act(say.holdOn); return; } // here the microphone needs a tap
     if (!act(say.open)) return; const { turn } = ref.current; setProblem('');
-    if (!mic.current) { from.current = Date.now(); act((x, t) => say.speaks(x, turn, secs, t)); return; }
+    if (!mic.current) { act((x, t) => say.speaks(x, turn, secs, t)); if (document.hidden) act(say.unseen); return; }
+    const renewed = !alone && !!hands?.renews(); // after a lock or a call. The tap opens the microphone as it always did, and then the next one can come by itself again
     const mine = stop.current = new AbortController(), level = (l: number) => { if (meter.current) meter.current.value = l; }, most = secs ?? ownMost(item.kind);
     try {
       if (alone && heard) await new Promise(r => setTimeout(r, OPENS)); if (mine.signal.aborted) return;
       const r = hands?.on ? await hands.turn({ kind: 'answer', begun: true, most }, mine.signal, level, () => {}) : await recordTurn(most, mine.signal, level); if (mine.signal.aborted) return;
-      if (!r) { act(say.holdOn); setProblem(CUT.hidden!); return; }
+      if (!r) { act(say.holdOn); setProblem(CUT.hidden!); return; } if (renewed) hands!.back(); else if (alone) hands?.opened();
       taking.current = r; act((x, t) => say.speaks(x, turn, secs, t)); const take = await r.done; taking.current = null; if (mine.signal.aborted) return;
       if (hands?.asks) hands.on = false; // the browser asks each time, so the rest goes on with taps
       act(say.over); done(take && take.secs > 0 && !take.silent ? { take, secs: take.secs, ...(take.cut && CUT[take.cut] && { cut: CUT[take.cut]! }) } : { take: null, secs: 0, cut: (take?.cut && CUT[take.cut]) || SILENT });
     } catch (e) {
       if (mine.signal.aborted) return; const what = e instanceof MicError ? e.problem : 'busy'; act(say.holdOn);
-      if (what === 'busy') { hands?.fail(); setProblem(`${MIC.busy} Tap to try again.`); } else { mic.current = false; setProblem(`${MIC[what]} You can speak without recording.`); }
+      if (what === 'busy') { if (hands?.on) hands.fail(); setProblem(`${MIC.busy} Tap to try again.`); } else { mic.current = false; setProblem(`${MIC[what]} You can speak without recording.`); }
     }
   }
   const latest = useRef(start); latest.current = start;
   useLayoutEffect(() => {
     const awake = stayAwake(), timer = setInterval(() => { const t = Date.now(); if (say.isDue(ref.current, t)) { if (ref.current.is === 'prepare' && onCut && document.hidden) { if (act(say.lapse)) done({ take: null, secs: 0, cut: CUT.hidden! }); } else if (ref.current.is === 'prepare') void latest.current(true); else if (!taking.current) aloud(); /* a recording ends by itself */ } setNow(t); }, 200);
-    const seen = () => { if (onCut) return; if (!document.hidden) return void act(say.back); act(say.away); if (ref.current.is === 'speaking' && !taking.current) aloud(); };
+    const seen = () => { if (onCut) return void act(document.hidden ? say.unseen : say.seen); if (!document.hidden) return void act(say.back); act(say.away); if (ref.current.is === 'speaking' && !taking.current) aloud(); };
     if (timed && !prepare) void start(true); if (document.hidden) seen(); document.addEventListener('visibilitychange', seen);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); stop.current?.abort(); awake(); };
   }, []);

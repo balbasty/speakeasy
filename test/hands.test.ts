@@ -34,6 +34,11 @@ describe('the microphone of a part', () => {
     h.on = false; h.renew(); expect([h.on, h.asks]).toEqual([true, false]); expect(await open(3000)).toBe(true);
     h.fail(); h.renew(); expect(h.on, 'a microphone that did not open').toBe(false);
   });
+  it('can open by itself again when a tap has worked, but not when that fails twice in a row, or when the browser asks each time', async () => {
+    const h = new Hands(false); expect(h.renews(), 'nothing has failed').toBe(false); await turn(h, []); h.fail(); expect(h.renews()).toBe(true); expect(h.on, 'the tap has not worked yet').toBe(false); expect(h.renews(), 'another tap').toBe(true); h.back(); expect(h.on).toBe(true); const n = Sound.all.length; await turn(h, []); expect(turns.at(-1)!.audio).toBe(Sound.all[n - 1]); expect(Sound.all).toHaveLength(n);
+    h.opened(); h.fail(); expect(h.renews(), 'a second call, much later').toBe(true); h.back(); h.fail(); expect(h.renews()).toBe(false); expect(h.on).toBe(false);
+    const asks = new Hands(false); for (const ms of [0, 3000, 3000]) { slow = ms; const t = turn(asks, []); await vi.advanceTimersByTimeAsync(ms); await t; } asks.on = false; asks.fail(); expect(asks.renews()).toBe(false);
+  });
   it('keeps the patience of a part for a turn that is taken back from the next part', () => { const h = new Hands(false); h.wait(); h.wait(); const before = h.slower; h.renew(); expect(h.slower).toBe(0); h.wait(before); expect(h.slower).toBe(3000); });
   it('gives a new sound context when the page was hidden while the browser asked', async () => { slow = 3000; const h = new Hands(false), t = turn(h, []); await vi.advanceTimersByTimeAsync(1000); h.sleep(); await vi.advanceTimersByTimeAsync(2000); await t; expect(turns[0]!.audio).toBe(Sound.all[1]); expect(Sound.all.map(a => a.state)).toEqual(['closed', 'running']); });
   it('keeps one sound context, and gets it back at a tap', async () => {

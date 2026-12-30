@@ -19,6 +19,8 @@ export class Hands {
   /** Off after “Tap instead”, or when the microphone did not open by itself. The rest of the part then goes on with taps. */
   on = true;
   private failed = false;
+  /** How often in a row it did not open by itself. */
+  private fails = 0;
   /** The end of a turn cannot be found in this room. The microphone still opens by itself. */
   noisy = false;
   private slow = 0;
@@ -38,7 +40,13 @@ export class Hands {
   /** Lets go of the sound context: the part is over, or something has stopped it. The microphone is off by then, and the processor of the last turn gets a moment to end (see recorder.ts). */
   sleep(): void { const a = this.audio; this.audio = null; if (a) setTimeout(() => { if (a.state !== 'closed') void a.close(); }, 500); }
   /** The microphone does not open by itself here: the learner taps until the end. */
-  fail(): void { this.on = false; this.failed = true; }
+  fail(): void { this.on = false; this.failed = true; this.fails++; }
+  /** Only where nobody talks to an examiner. From a tap, after a lock or a call: a new sound context, for when the tap has opened the microphone (`back`). */
+  renews(): boolean { if (this.on || !this.failed || this.asks || this.fails > 1) return false; this.sleep(); this.audio = new AudioContext(); this.audio.resume().catch(() => { /* the next turn sees that */ }); return true; }
+  /** The tap has worked, so the next one may open by itself again. If that fails too, it goes on with taps. */
+  back(): void { this.on = true; this.failed = false; }
+  /** It has opened by itself, so what failed before is forgotten. */
+  opened(): void { this.fails = 0; }
   /** The browser may ask for permission each time: then the rest of this part goes on with taps. */
   get asks(): boolean { return this.slow > 1; }
   /** A new part of an exam begins. */
