@@ -96,14 +96,14 @@ function Why({ item, answers, top, again, back }: { item: Played; answers: Answe
 /** Each answer that could be chosen: whether it is right, whether it was chosen, and why. */
 function Chosen({ item, answers }: { item: ItemOf<'all-right' | 'one-right'>; answers: Answers }) {
   const chosen = chosenIn(item, answers);
-  return <><section class="card"><h2>{item.ask}</h2><ol class="results">{item.options.map((o, k) => { const mine = chosen[k]!, yes = !!o.correct; return <Line key={k} right={mine === yes} head={o.text} says={yes ? (mine ? <><b>Right.</b> You chose it.</> : <><b>This is a right answer.</b> You did not choose it.</>) : mine ? <><b>Not right.</b> You chose it.</> : 'Not a right answer, and you did not choose it.'}><p>{o.why}</p>{o.proof && <p>The text: “{o.proof}”</p>}</Line>; })}</ol></section>
+  return <><section class="card"><h2>{item.ask}</h2><ol class="results">{item.options.map((o, k) => { const mine = chosen[k]!, yes = !!o.correct; return <Line key={k} right={mine === yes} head={o.text} says={yes ? (mine ? <><b>Right.</b> You chose it.</> : <><b>This is {item.kind === 'one-right' ? 'the' : 'a'} right answer.</b> You did not choose it.</>) : mine ? <><b>Not right.</b> You chose it.</> : 'Not right, and you did not choose it.'}><p>{o.why}</p>{o.proof && <p>The text: “{o.proof}”</p>}</Line>; })}</ol></section>
     <section class="card flat"><details><summary>Read the text again</summary><Paragraphs text={item.text} /></details></section></>;
 }
 function Gaps({ item, answers }: { item: ItemOf<'gap-list' | 'gap-bank'>; answers: Answers }) {
   return <><section class="card flat"><h2 class="sr">Your answers</h2><ol class="results">{item.gaps.map((gap, k) => {
     const mine = answers[gapId(item, k + 1)] ?? '', right = mine === gap.answer, not = 'not' in gap ? gap.not : null, others = not ? Object.entries(not).filter(([w]) => right || w !== mine) : [];
     const against = mine && !right ? not?.[mine] ?? (item.kind === 'gap-bank' ? item.spares.find(s => s.word === mine)?.why : undefined) : undefined;
-    return <Line key={k} right={right} head={<><b>{k + 1}.</b> {around(item.text, k + 1).join('…').replace(/\[\d+\]/g, '…')}</>} says={right ? <><b>Right.</b> “{mine}”</> : <><b>{mine ? 'Not right.' : 'No answer.'}</b> {mine && <>You: “{mine}”. </>}Answer: <b>“{gap.answer}”</b>.</>}
+    return <Line key={k} right={right} head={<><b>{k + 1}.</b> {around(item.text, k + 1).join('…').replace('….', '…')}</>} says={right ? <><b>Right.</b> “{mine}”</> : <><b>{mine ? 'Not right.' : 'No answer.'}</b> {mine && <>You: “{mine}”. </>}Answer: <b>“{gap.answer}”</b>.</>}
       more={others.length > 0 && (right ? <Others of={others} /> : <details><summary>The other words</summary><Others of={others} /></details>)}>{against && <p>“{mine}”: {against}</p>}<p>{against && `“${gap.answer}”: `}{gap.why}</p></Line>; })}</ol>
     {item.kind === 'gap-bank' && <details><summary>The words that are left over</summary><Others of={item.spares.map(s => [s.word, s.why])} /></details>}</section>
     <section class="card flat"><details><summary>Read the whole text</summary><Paragraphs text={item.text} put={n => <b key={n} class="put">{item.gaps[n - 1]!.answer}</b>} /></details></section></>;
@@ -113,7 +113,7 @@ const Others = ({ of }: { of: [string, string][] }) => <ul class="bullets">{of.m
 /** The order of the learner, with the pairs that stand together. If something is wrong, the right order follows, and each pair that was missed has its reason. */
 function Pairs({ item, answers }: { item: ItemOf<'order'>; answers: Answers }) {
   const shown = orderIn(item, answers), { pairs } = pairsOf(shown), whole = pairs.every(Boolean), stood = new Set(shown.slice(1).flatMap((p, i) => (pairs[i] ? [p] : [])));
-  const right = <ol class="order">{item.parts.map((text, i) => <li key={i}><p>{text}</p>{i < item.links.length && (whole || !stood.has(i + 1)) && <p class="because">{item.links[i]}</p>}</li>)}</ol>;
+  const right = <ol class="order">{item.parts.map((text, i) => <li key={i}><p>{text}</p>{i > 0 && (whole || !stood.has(i)) && <p class="because">{item.links[i - 1]}</p>}</li>)}</ol>;
   return whole ? right : <><h2>Your order</h2><ol class="order">{shown.map((p, i) => <li key={p}><p>{item.parts[p]}</p>{pairs[i] && <p class="join">Right pair with the next part</p>}</li>)}</ol><h2>The right order</h2>{right}</>;
 }
 
