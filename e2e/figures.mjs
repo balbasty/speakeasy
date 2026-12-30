@@ -29,6 +29,10 @@ export async function figuresAt({ step, open, fits, size, viewport, phone, write
     await one.locator('summary').focus(); await one.page().keyboard.press('Enter'); const table = one.getByRole('table', { name: f.title }); assert.equal(await table.getByRole('rowheader', { name: /\(forecast\)$/ }).count(), later, `${at}: the table says what is a forecast`);
     if (f.events) { const [e] = f.events; await one.getByRole('listitem').filter({ hasText: `${f.across[e.at] ?? `Between ${f.across[Math.floor(e.at)]} and ${f.across[Math.ceil(e.at)]}`}: ${e.text}` }).waitFor(); }
     const close = await one.locator('.above').evaluateAll(all => { const r = all.map(e => e.getBoundingClientRect()); return r.flatMap((a, i) => (i && a.left < r[i - 1].right - 1 ? [Math.round(r[i - 1].right - a.left)] : [])); }); assert.deepEqual(close, [], `${at}: the numbers are apart`);
+    if (later && f.events) { // what is still to come stands after “Now”: below it in bars, and on its right in lines
+      const mid = e => e.boundingBox().then(b => (f.type === 'line' ? b.x + b.width / 2 : b.y + b.height / 2)), now = await mid(one.locator('.chart li.now, .chart b.now')), marks = await one.locator('.chart .event').all();
+      for (const [i, e] of f.events.entries()) if (f.type === 'bar' || e.at !== f.from - 1) assert.equal(await mid(marks[i]) > now, e.at > f.from - 1, `${at}: event ${i + 1} is on the right side of “Now”`);
+    }
   };
 
   await step(`${size}: a report on a figure with a forecast, events and a text`, async () => {

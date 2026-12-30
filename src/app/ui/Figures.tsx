@@ -37,7 +37,7 @@ function Lines({ of }: { of: Of<'line'> }) {
 function Bars({ of }: { of: Of<'bar'> }) {
   const top = Math.max(...of.series.flatMap(s => s.values)) || 1, several = of.series.length > 1, dated = of.from !== undefined, noted = (at: number) => of.events?.flatMap((e, i) => (e.at === at ? [<Event key={i} n={i + 1} />] : []));
   return <div class="chart" aria-hidden="true">{(several || dated) && <ul class="keys">{several && of.series.map((s, i) => <li key={s.name}><Swatch slot={i} /> {s.name}</li>)}{dated && <li><span class="swatch ahead" /> Forecast</li>}</ul>}
-    <ul class="bars">{of.across.map((a, k) => <Fragment key={a}>{!!noted(k - 0.5)?.length && <li class="between">{noted(k - 0.5)}</li>}{of.from === k && <li class="now">Now</li>}<li><b>{a}{noted(k)}</b><div>{of.series.map((s, i) => <span key={s.name} class={isAhead(of, k) ? `bar ahead slot-${i}${s.values[k] ? '' : ' none'}` : 'bar'} style={{ '--share': s.values[k]! / top }}><i><Area slot={i} /></i><span>{sayAs(s.values[k]!)}</span></span>)}</div></li></Fragment>)}</ul></div>;
+    <ul class="bars">{of.across.map((a, k) => <Fragment key={a}>{of.from === k && <li class="now">Now</li>}{!!noted(k - 0.5)?.length && <li class="between">{noted(k - 0.5)}</li>}<li><b>{a}{noted(k)}</b><div>{of.series.map((s, i) => <span key={s.name} class={isAhead(of, k) ? `bar ahead slot-${i}${s.values[k] ? '' : ' none'}` : 'bar'} style={{ '--share': s.values[k]! / top }}><i><Area slot={i} /></i><span>{sayAs(s.values[k]!)}</span></span>)}</div></li></Fragment>)}</ul></div>;
 }
 function Pie({ of }: { of: Of<'pie'> }) {
   const id = useId(), at = (share: number) => { const a = 2 * Math.PI * share / 100; return `${(50 + 48 * Math.sin(a)).toFixed(3)} ${(50 - 48 * Math.cos(a)).toFixed(3)}`; }; let from = 0;
