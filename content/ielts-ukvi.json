@@ -1,6 +1,6 @@
 {
   "id": "ielts-ukvi",
-  "name": "IELTS General Training (for UKVI)",
+  "name": "IELTS General Training or Academic (for UKVI)",
   "level": "B2",
   "source": "https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking",
   "whole": 165,
@@ -226,6 +226,20 @@
         "phase": "writing",
         "minutes": 40,
         "name": "Write an essay"
+      }
+    ],
+    "academic": [
+      {
+        "phase": "factual",
+        "minutes": 20
+      },
+      {
+        "phase": "research",
+        "minutes": 20
+      },
+      {
+        "phase": "argued",
+        "minutes": 20
       }
     ]
   },
@@ -7765,6 +7779,1888 @@
                   "d": "The old number is 14a, but the text does not say what the new one would look like."
                 },
                 "proof": "It would cost nothing, and the form had only four pages."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "factual": {
+    "papers": [
+      {
+        "id": "factual-rope",
+        "title": "Walking backwards",
+        "subject": "rope-making by hand",
+        "texts": [
+          {
+            "title": "Walking backwards",
+            "text": "On a working morning Hester Orme walks about nine kilometres without leaving the building, and covers half of that distance backwards. Her workplace, outside the small harbour town of Thornsea, is a wooden shed scarcely wider than a corridor and 180 metres from end to end. Its proportions puzzle visitors until somebody tells them what goes on inside. Orme makes rope in the traditional manner, and a rope made in this way can never be longer than the building it is made in.\n\nFor centuries that simple fact gave Europe some of its strangest architecture. The finest example to survive in Britain is the ropery of the former naval dockyard at Chatham, in Kent, which dates from around 1790 and runs for roughly 346 metres. Sailing ships needed enormous lengths of rope, and short ones could not simply be put together. They can be spliced, that is, joined by weaving their ends into one another, but the join is thicker than the rope and may stick in a pulley. The dockyard had previously spun its yarn in one timber building and turned the yarn into rope in another. The new ropery was built of brick, to lessen the danger of fire, and did both jobs under a single roof. In later years a bicycle was used to get from one end to the other.\n\nOrme's raw material is hemp, which arrives in bales of tangled fibre. She begins by pulling handfuls of it across a hatchel, a board set with steel spikes, which removes the dirt and lays the long fibres side by side. The short ones left behind in the spikes are not thrown away. They go to a neighbour who restores wooden boats and presses them into the gaps between the planks.\n\nThen comes the walking. Orme winds a bundle of combed hemp around her waist, fixes a few fibres to a hook on a turning wheel, and moves slowly away from it, letting out more fibre with one hand while the twist runs towards her along the thread. In the other hand she holds a piece of woollen cloth, which saves her skin and smooths the yarn. Learners, she says, all make the same mistake: they look at their fingers. \"Wherever you look, it gets thick. I look at the window at the far end, and think about lunch.\"\n\nA single yarn is weak and, if it is let go, promptly unwinds. The remedy is opposition. Yarns are twisted in one direction, a number of them are then twisted together in the other direction to form a strand, and finally three strands are laid together in the first direction again. Each layer tries to undo itself, and by doing so tightens the next. During the last stage a grooved wooden cone, called a top, is placed between the strands and travels along the shed as the rope closes behind it. How firm the rope becomes depends on how hard the strands are held back, and Orme controls this in the crudest way imaginable. The far ends are attached to a sledge, and if she wants a harder rope, she puts more bricks on it.\n\nTwisting uses up length. In 2010 two Danish physicists, Jakob Bohr and Kasper Olsen, made public a study of the geometry of ropes and concluded that one made of three strands, twisted as far as it will go, measures 68 per cent of the strands that went into it. Neither the material nor the thickness makes any difference. Orme had not heard of this when I mentioned it. She took down the notebook that the previous owner had left her and pointed to a line in pencil: \"Three paces of strand, two of rope.\"\n\nCustomers have changed more than methods. Modern ships use synthetic ropes, which are lighter and do not rot, and sailors now account for fewer than one in ten of Orme's orders. Her steadiest customers are theatres that still raise their painted scenery by hand and want a rope that hardly stretches. The largest single order last year came from a zoo.\n\nOne of her habits she has borrowed from the navy. The royal dockyards used to lay a coloured yarn into their ropes, so that a stolen piece could be recognised however short it had been cut. Each yard had a colour of its own. Orme does not expect to be robbed, but every rope that leaves her shed contains one coloured yarn too. It was blue last year and is orange this year, and she has never used a colour twice. When a worn rope is sent back to be replaced, a glance at the cut end tells her its age, and she writes down how long it has lasted. The results go into the same notebook, under the line in pencil."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "factual-rope-q1",
+                "n": 1,
+                "text": "When Orme makes rope, she walks as far backwards as she does forwards.",
+                "answer": "true",
+                "why": "She walks about nine kilometres on a working morning, and half of that distance is backwards.",
+                "proof": "covers half of that distance backwards"
+              },
+              {
+                "id": "factual-rope-q2",
+                "n": 2,
+                "text": "Orme's shed is more than half as long as the ropery at Chatham.",
+                "answer": "true",
+                "why": "The shed is 180 metres long, and the ropery about 346. Half of 346 is 173.",
+                "proof": "which dates from around 1790 and runs for roughly 346 metres"
+              },
+              {
+                "id": "factual-rope-q3",
+                "n": 3,
+                "text": "The new ropery at Chatham needed fewer workers than the two old buildings.",
+                "answer": "not given",
+                "why": "The text says that the new building did both jobs under one roof. It does not say how many people worked there, before or after.",
+                "proof": "did both jobs under a single roof"
+              },
+              {
+                "id": "factual-rope-q4",
+                "n": 4,
+                "text": "Orme knew about the work of Bohr and Olsen before the writer spoke to her.",
+                "answer": "false",
+                "why": "She heard of the study from the writer. What she did know was the rule in the notebook, which gives nearly the same result.",
+                "proof": "Orme had not heard of this when I mentioned it."
+              },
+              {
+                "id": "factual-rope-q5",
+                "n": 5,
+                "text": "Orme learned to make rope from the previous owner of the shed.",
+                "answer": "not given",
+                "why": "The previous owner left her a notebook. The text does not say who taught her.",
+                "proof": "the notebook that the previous owner had left her"
+              },
+              {
+                "id": "factual-rope-q6",
+                "n": 6,
+                "text": "Orme keeps her own results apart from what the previous owner wrote.",
+                "answer": "false",
+                "why": "She writes them into the same notebook, below the line that was already there.",
+                "proof": "The results go into the same notebook, under the line in pencil."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "notes",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Making a rope by hand",
+                "text": "Length of the shed: [7] metres\nShort fibres are given to a [8]\nThe spinner's hand is protected by [9]\nFor a firmer rope, [10] are added to the sledge",
+                "items": [
+                  {
+                    "id": "factual-rope-q7",
+                    "n": 7,
+                    "sentence": "Length of the shed: ___ metres",
+                    "answer": "180",
+                    "accept": [
+                      "180",
+                      "one hundred and eighty",
+                      "a hundred and eighty",
+                      "one hundred eighty"
+                    ],
+                    "why": "The shed in Thornsea is 180 metres long. The other number, 346, is the length of the ropery at Chatham.",
+                    "proof": "a wooden shed scarcely wider than a corridor and 180 metres from end to end"
+                  },
+                  {
+                    "id": "factual-rope-q8",
+                    "n": 8,
+                    "sentence": "Short fibres are given to a ___",
+                    "answer": "neighbour",
+                    "accept": [
+                      "neighbour",
+                      "neighbor"
+                    ],
+                    "why": "A neighbour uses the short fibres to fill the gaps between the planks of wooden boats.",
+                    "proof": "They go to a neighbour who restores wooden boats"
+                  },
+                  {
+                    "id": "factual-rope-q9",
+                    "n": 9,
+                    "sentence": "The spinner's hand is protected by ___",
+                    "answer": "woollen cloth",
+                    "accept": [
+                      "woollen cloth",
+                      "cloth",
+                      "woolen cloth"
+                    ],
+                    "why": "Orme holds a piece of woollen cloth, so the thread does not hurt her hand.",
+                    "proof": "she holds a piece of woollen cloth, which saves her skin"
+                  },
+                  {
+                    "id": "factual-rope-q10",
+                    "n": 10,
+                    "sentence": "For a firmer rope, ___ are added to the sledge",
+                    "answer": "bricks",
+                    "accept": [
+                      "bricks",
+                      "more bricks"
+                    ],
+                    "why": "With more bricks on it, the sledge holds the strands back harder, and the rope becomes harder too.",
+                    "proof": "if she wants a harder rope, she puts more bricks on it"
+                  }
+                ]
+              },
+              {
+                "heading": "Orders and records",
+                "text": "Largest order last year: from a [11]\nColour of this year's yarn: [12]\nFor a rope's age, Orme looks at the place where it was [13]",
+                "items": [
+                  {
+                    "id": "factual-rope-q11",
+                    "n": 11,
+                    "sentence": "Largest order last year: from a ___",
+                    "answer": "zoo",
+                    "accept": [
+                      "zoo"
+                    ],
+                    "why": "Theatres order regularly, but the largest order came from a zoo.",
+                    "proof": "The largest single order last year came from a zoo."
+                  },
+                  {
+                    "id": "factual-rope-q12",
+                    "n": 12,
+                    "sentence": "Colour of this year's yarn: ___",
+                    "answer": "orange",
+                    "accept": [
+                      "orange"
+                    ],
+                    "why": "The yarn is orange this year. Blue was the colour of last year.",
+                    "proof": "It was blue last year and is orange this year"
+                  },
+                  {
+                    "id": "factual-rope-q13",
+                    "n": 13,
+                    "sentence": "For a rope's age, Orme looks at the place where it was ___",
+                    "answer": "cut",
+                    "accept": [
+                      "cut"
+                    ],
+                    "why": "Where the rope was cut, she can see the coloured yarn inside. Its colour tells her in which year she made the rope.",
+                    "proof": "a glance at the cut end tells her its age"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "factual-harbour",
+        "title": "A tide every nineteen minutes",
+        "subject": "a model of a harbour",
+        "texts": [
+          {
+            "title": "A tide every nineteen minutes",
+            "text": "At Wexcombe the tide comes in twice a day, as it does everywhere else on this coast. In a former bus garage forty kilometres inland it comes in every nineteen minutes. The garage contains Wexcombe harbour: its two stone piers, its sandbanks, its fish market and eleven kilometres of coast, all made of concrete and very little of it higher than a person's knee. The engineer Nadia Crane, who is in charge of it, walks about in rubber boots. The pumps run day and night, and in ten days the model goes through more tides than the real harbour does in a year.\n\nIt was built because the town wants to make one of the piers longer. Sand has begun to settle in the inner harbour, and at low tide the smallest boats now lie on their sides in the mud. A longer pier would change the currents that bring the sand, for better or for worse, and a pier that has been built in the wrong place cannot be corrected, or only at enormous cost. In the garage it can be moved before lunch, by two people with a trolley.\n\nThe method is older than it looks. In 1885 Osborne Reynolds, a professor of engineering in Manchester, made a model of the mouth of the river Mersey, near Liverpool. He covered its floor with sand and imitated the tide with a tray that moved up and down on a hinge. After a while the water had carved channels in the sand, and they closely resembled those on the charts. What made this possible was the right speed. Of all the tides that he tried, only those that lasted about 40 seconds behaved like the ones in the river.\n\nVisitors to the garage usually ask why the hills are so steep. If everything were made four hundred times smaller, the harbour would be only two centimetres deep, and water as shallow as that is held back by the floor and hardly behaves like a sea. Crane's model is therefore four hundred times smaller than Wexcombe in length and width, but only a hundred times smaller in height. Engineers call this distortion, and are not ashamed of it. Time has to shrink as well. The tide is a very long wave, and the speed of such a wave depends on the depth of the water. Where the depth is a hundred times smaller, the tide moves ten times more slowly, but it has only a four-hundredth of the distance to cover, so that everything happens in a fortieth of the time. Crane has stopped wearing a watch at work. It only confused her.\n\nTo make the currents visible, her team scatters small paper discs on the water and photographs them from the ceiling. During the second or so that this takes, each disc leaves a streak on the picture, and the longer the streak, the faster the water. The discs are the waste from hole punches, and a primary school collects them for her. The depth is measured with fine steel needles, which are lowered until they touch the surface.\n\nBefore a model can say anything about the future, it has to show that it knows the past. Crane chose a night in November 2009, when a storm had pushed the sea unusually high and the harbour master had kept good records, and she let the same thing happen in the garage. At the fish market the water rose four millimetres higher than it should have done, which in Wexcombe would have been forty centimetres. The floor, it turned out, was too smooth. For three weeks the team glued gravel to it by hand, after which the storm behaved.\n\nMost work of this kind is now done on computers, and Crane has a computer model of Wexcombe too. She plays the two off against each other. If fifty positions for the pier have to be compared, the computer is far quicker. Where the water swirls around a corner, the calculation becomes long and costly, and the concrete does it for nothing.\n\nThe garage has one more advantage, which nobody had planned. When the project was explained on a screen in the town hall, eight people came. When the garage was opened to the public, half the fishing fleet came, stood in the harbour and argued. One man pointed to a corner behind the market. In an east wind, he said, the water there went round the other way. Crane looked it up that evening. He was right: the gravel in that corner was too thick, and some of it had to be taken off again."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "factual-harbour-q1",
+                "n": 1,
+                "text": "Crane works in a building close to the sea.",
+                "answer": "false",
+                "why": "The garage is forty kilometres from the coast. The sea that comes in there is made by pumps.",
+                "proof": "In a former bus garage forty kilometres inland it comes in every nineteen minutes."
+              },
+              {
+                "id": "factual-harbour-q2",
+                "n": 2,
+                "text": "The owners of small boats asked the town for a longer pier.",
+                "answer": "not given",
+                "why": "The town wants a longer pier because sand has begun to settle in the harbour. The text does not say that the owners of the boats asked for it.",
+                "proof": "the town wants to make one of the piers longer"
+              },
+              {
+                "id": "factual-harbour-q3",
+                "n": 3,
+                "text": "There are times when some of the boats in the harbour do not float.",
+                "answer": "true",
+                "why": "At low tide the smallest boats lie in the mud, because there is more sand in the harbour than before.",
+                "proof": "at low tide the smallest boats now lie on their sides in the mud"
+              },
+              {
+                "id": "factual-harbour-q4",
+                "n": 4,
+                "text": "In the garage, a watch was of no help to Crane.",
+                "answer": "true",
+                "why": "Everything in the model happens forty times faster than in the real harbour. A watch only confused her, so she does not wear one there.",
+                "proof": "Crane has stopped wearing a watch at work. It only confused her."
+              },
+              {
+                "id": "factual-harbour-q5",
+                "n": 5,
+                "text": "When Crane first tried out the storm, the water at the fish market did not rise high enough.",
+                "answer": "false",
+                "why": "It rose too high. The floor was too smooth, and so it did not hold the water back as much as the real one does.",
+                "proof": "the water rose four millimetres higher than it should have done"
+              },
+              {
+                "id": "factual-harbour-q6",
+                "n": 6,
+                "text": "The new position of the pier has now been decided.",
+                "answer": "not given",
+                "why": "The text says how positions can be compared, but not whether the town has already chosen one.",
+                "proof": "If fifty positions for the pier have to be compared, the computer is far quicker."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "table",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Work with the model",
+                "text": "What is done | How\nMoving the pier | with a [7]\nShowing the currents | with discs of [8]\nFinding the depth | with needles of [9]\nTesting the model | with a storm from the year [10]",
+                "items": [
+                  {
+                    "id": "factual-harbour-q7",
+                    "n": 7,
+                    "sentence": "Moving the pier: with a ___",
+                    "answer": "trolley",
+                    "accept": [
+                      "trolley"
+                    ],
+                    "why": "The model of the pier is so small that two people can move it with a trolley.",
+                    "proof": "by two people with a trolley"
+                  },
+                  {
+                    "id": "factual-harbour-q8",
+                    "n": 8,
+                    "sentence": "Showing the currents: with discs of ___",
+                    "answer": "paper",
+                    "accept": [
+                      "paper"
+                    ],
+                    "why": "Small paper discs float on the water. In a photograph they become streaks, which show how fast the water moves.",
+                    "proof": "her team scatters small paper discs on the water"
+                  },
+                  {
+                    "id": "factual-harbour-q9",
+                    "n": 9,
+                    "sentence": "Finding the depth: with needles of ___",
+                    "answer": "steel",
+                    "accept": [
+                      "steel"
+                    ],
+                    "why": "The needles are made of steel. They are lowered until they touch the water.",
+                    "proof": "The depth is measured with fine steel needles"
+                  },
+                  {
+                    "id": "factual-harbour-q10",
+                    "n": 10,
+                    "sentence": "Testing the model: with a storm from the year ___",
+                    "answer": "2009",
+                    "accept": [
+                      "2009",
+                      "two thousand and nine",
+                      "two thousand nine"
+                    ],
+                    "why": "For a night in 2009, the harbour master had written down what the water did. So Crane could compare it with the model.",
+                    "proof": "Crane chose a night in November 2009"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "factual-harbour-q11",
+                    "n": 11,
+                    "sentence": "The team corrected the floor of the model by adding ___.",
+                    "answer": "gravel",
+                    "accept": [
+                      "gravel"
+                    ],
+                    "why": "The floor was too smooth, so the team glued gravel to it.",
+                    "proof": "For three weeks the team glued gravel to it by hand"
+                  },
+                  {
+                    "id": "factual-harbour-q12",
+                    "n": 12,
+                    "sentence": "The event in the town hall was attended by ___ people.",
+                    "answer": "eight",
+                    "accept": [
+                      "eight",
+                      "8"
+                    ],
+                    "why": "Eight people came when the project was shown on a screen. Many more came to the garage.",
+                    "proof": "on a screen in the town hall, eight people came"
+                  },
+                  {
+                    "id": "factual-harbour-q13",
+                    "n": 13,
+                    "sentence": "One visitor knew how the water moves when the wind comes from the ___.",
+                    "answer": "east",
+                    "accept": [
+                      "east"
+                    ],
+                    "why": "The man explained what happens in an east wind. It is the only wind that the text names.",
+                    "proof": "In an east wind, he said, the water there went round the other way."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "factual-library",
+        "title": "The right order",
+        "subject": "moving a library",
+        "texts": [
+          {
+            "title": "The right order",
+            "text": "When the town of Marrowby decided to move its library to a new building four streets down the hill, the council asked three removal firms what it would cost. The cheapest offer came from a company that usually moved offices. It proposed to put the books into boxes, drive them down the hill and put them on the shelves. Edith Sallow, the deputy librarian, asked in what order. There was a silence. A library of 240,000 books, she explained, is not a quantity but a sequence, and a book that stands in the wrong place is, for all practical purposes, a book that is not there.\n\nSallow was given the job herself. She began fourteen months before the move, with a tape measure. The number of books was of little interest to her. What she needed was their thickness. With two volunteers she measured what stood on every shelf in the old building and arrived at 6.8 kilometres. The new building had room for eight. That sounds generous, but librarians do not like a shelf to be more than about 85 per cent full, since new books arrive in the middle of the alphabet and not at the end.\n\nThe real difficulty lay in the cellar. For sixty years the tallest books had been kept there, with numbers of their own, and in the new building they were to stand among the rest. It was therefore impossible to fill the first box from the first shelf. The first new shelf had to be fed from two places at once. Sallow solved the problem on paper. Every new shelf was represented by a strip of coloured card, on which she wrote which centimetres of which old shelf belonged there. The strips soon covered the walls of her office, and later those of her kitchen. For most of that year, she says, nobody at home was allowed to open a window.\n\nBoxes were given up at an early stage. A box has to be packed, closed, carried, found and opened, and in the meantime the books inside it have fallen over. A bread factory lent the library forty-six of the tall trolleys in which it moves its loaves, on condition that they came back clean. Each took about four metres of books, which stood upright and in the right order, and was wrapped in plastic against the rain.\n\nThe move began on a Monday in September and was meant to take eleven days. The first two were a disaster. Trolleys arrived faster than they could be emptied, and by noon on Tuesday a queue of them stood on the pavement. Sallow's answer was to send half of the packers home. Those who remained were told to fill a trolley only when an empty one came back up the hill. As soon as nothing had to wait, everything moved, and the last books came down on the ninth day.\n\nSallow had insisted that the library should not close altogether. Anybody who needed a certain book could ask for it, and a student on a bicycle fetched it from whichever building it was in. There were ninety-four such requests. Ninety-three of them were met within the hour. The other concerned a guide to keeping bees, which at the time was in neither building, but on a trolley halfway down the hill.\n\nTo move everything, one also has to look at everything. Behind the shelves lay sixty-one books that had been listed as lost, one of them since 1958, together with much that readers had once used as bookmarks: bus tickets, a dried fern, and a slice of something that Sallow prefers not to describe. The opposite case was more common. About 1,100 books that should have been on the shelves were not. Sallow does not believe that they were stolen. People forget to bring books back, she says, just as they forget umbrellas, and after a year or two they are too embarrassed to do it. The following spring, for one month, the library asked no questions and charged nothing, and 380 of them came home.\n\nBut in September, on the evening before the official opening, all this still lay ahead. From the catalogue, without the books that were on loan or known to be missing, Sallow took two hundred titles at random and went to look for them. Every one was in its place except the last. She searched for it until ten o'clock, first on the shelves to the left and right, then on those above and below. It was on her own desk. She had been reading it."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "factual-library-q1",
+                "n": 1,
+                "text": "The new building stands on higher ground than the old one.",
+                "answer": "false",
+                "why": "The new building is down the hill, and the full trolleys went down to it.",
+                "proof": "a new building four streets down the hill"
+              },
+              {
+                "id": "factual-library-q2",
+                "n": 2,
+                "text": "According to Sallow's measurements, the books would fill less than nine tenths of the new shelves.",
+                "answer": "true",
+                "why": "There were 6.8 kilometres of books and room for eight. That is 85 per cent.",
+                "proof": "arrived at 6.8 kilometres. The new building had room for eight."
+              },
+              {
+                "id": "factual-library-q3",
+                "n": 3,
+                "text": "Some of the tall books had been damaged in the cellar.",
+                "answer": "not given",
+                "why": "The text says that they had stood there for sixty years with numbers of their own. It does not say what condition they were in.",
+                "proof": "For sixty years the tallest books had been kept there"
+              },
+              {
+                "id": "factual-library-q4",
+                "n": 4,
+                "text": "The work went faster after some of the helpers had been sent away.",
+                "answer": "true",
+                "why": "With fewer packers, no trolley had to wait any more. The move was finished two days early.",
+                "proof": "Sallow's answer was to send half of the packers home."
+              },
+              {
+                "id": "factual-library-q5",
+                "n": 5,
+                "text": "The move took longer than had been planned.",
+                "answer": "false",
+                "why": "The plan was eleven days, and everything was in the new building after nine.",
+                "proof": "the last books came down on the ninth day"
+              },
+              {
+                "id": "factual-library-q6",
+                "n": 6,
+                "text": "The books that were found behind the shelves can now be borrowed again.",
+                "answer": "not given",
+                "why": "The text says that sixty-one books were found there, but not what was done with them.",
+                "proof": "Behind the shelves lay sixty-one books that had been listed as lost"
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "notes",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "How the move was planned",
+                "text": "Books on the old shelves: [7] kilometres\nPlan for each new shelf: written on a strip of [8]\nTrolleys: from a factory that makes [9]\nTime allowed for the move: [10] days",
+                "items": [
+                  {
+                    "id": "factual-library-q7",
+                    "n": 7,
+                    "sentence": "Books on the old shelves: ___ kilometres",
+                    "answer": "6.8",
+                    "accept": [
+                      "6.8"
+                    ],
+                    "why": "Sallow measured how thick the books were, and the result for the old building was 6.8 kilometres. Eight kilometres is the room in the new one.",
+                    "proof": "every shelf in the old building and arrived at 6.8 kilometres"
+                  },
+                  {
+                    "id": "factual-library-q8",
+                    "n": 8,
+                    "sentence": "Plan for each new shelf: written on a strip of ___",
+                    "answer": "card",
+                    "accept": [
+                      "card"
+                    ],
+                    "why": "For every new shelf there was a strip of coloured card, which said where its books came from.",
+                    "proof": "represented by a strip of coloured card"
+                  },
+                  {
+                    "id": "factual-library-q9",
+                    "n": 9,
+                    "sentence": "Trolleys: from a factory that makes ___",
+                    "answer": "bread",
+                    "accept": [
+                      "bread",
+                      "loaves"
+                    ],
+                    "why": "The trolleys belonged to a bread factory, which uses them for its loaves.",
+                    "proof": "A bread factory lent the library forty-six of the tall trolleys"
+                  },
+                  {
+                    "id": "factual-library-q10",
+                    "n": 10,
+                    "sentence": "Time allowed for the move: ___ days",
+                    "answer": "eleven",
+                    "accept": [
+                      "eleven",
+                      "11"
+                    ],
+                    "why": "The plan was eleven days. In fact, the last books came on the ninth day.",
+                    "proof": "was meant to take eleven days"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "answers",
+            "limit": {
+              "words": 2
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "factual-library-q11",
+                    "n": 11,
+                    "sentence": "What was the subject of the book that a reader had to wait for? ___",
+                    "answer": "bees",
+                    "accept": [
+                      "bees",
+                      "keeping bees",
+                      "beekeeping",
+                      "bee keeping"
+                    ],
+                    "why": "All the other books came within the hour. The guide to keeping bees was on a trolley on the hill, between the two buildings.",
+                    "proof": "The other concerned a guide to keeping bees"
+                  },
+                  {
+                    "id": "factual-library-q12",
+                    "n": 12,
+                    "sentence": "Which plant had been used as a bookmark? ___",
+                    "answer": "fern",
+                    "accept": [
+                      "fern"
+                    ],
+                    "why": "Among the old bookmarks was a dried fern.",
+                    "proof": "bus tickets, a dried fern, and a slice of something"
+                  },
+                  {
+                    "id": "factual-library-q13",
+                    "n": 13,
+                    "sentence": "On what did Sallow finally find the book that she was looking for? ___",
+                    "answer": "desk",
+                    "accept": [
+                      "desk",
+                      "her desk",
+                      "own desk"
+                    ],
+                    "why": "The book was on her own desk, because she had been reading it.",
+                    "proof": "It was on her own desk."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "research": {
+    "papers": [
+      {
+        "id": "research-estimates",
+        "title": "The ones that were not counted",
+        "subject": "estimating numbers that nobody can count",
+        "texts": [
+          {
+            "title": "The ones that were not counted",
+            "text": "A census asks the members of every household to report themselves. Fish return no forms. Yet the people who manage fisheries, protect birds or plan hospitals must regularly put a number to a population that nobody has ever seen gathered in one place. It would be natural to suppose that the way to a better number is to work harder at it, with more boats, more volunteers and longer days. The practice that has grown up over the past two centuries rests on a less obvious principle. It is often wiser to count a little and to think hard about what has been missed.\n\nOne of the first to do so was interested in human beings. In 1802 the mathematician Pierre-Simon Laplace estimated the population of France without counting the French. Births were registered throughout the country, and in a sample of communities where the inhabitants had also been counted, there was one birth a year for every 28 people or so. Multiplying the nation's births accordingly gave him more than 28 million. Others before him had done similar sums. What they had not done was to turn round and ask, as Laplace did, how probable it was that the answer was wrong by half a million or more. The total has long since lost its interest. The question has not.\n\nA related piece of reasoning works for creatures that keep no registers. Suppose that forty fish are netted in a lake, marked and put back. A week later fifty are netted, and eight of them turn out to carry a mark. Marked fish, then, make up 16 per cent of the catch. If they make up the same share of the lake, our forty are 16 per cent of everything in it, and the lake holds 250. Nobody has seen 250 fish. In both catches together, no more than 82 different ones have been in anybody's hands. The Danish zoologist C. G. Johannes Petersen marked plaice in the 1890s, and an American, Frederick Lincoln, later applied the same logic to ducks that had been ringed. The method commonly bears both their names.\n\nSo far this is school arithmetic. It rests, however, on two assumptions. Nothing may come or go, be born or die between the two catches, and a marked animal must be as likely to be caught as any other. The first can be managed by not waiting too long. The second is harder, because animals learn. A mouse that has found cheese in a trap may well be back the next night. It appears too often in the second catch, and the population seems smaller than it is. A mouse that has had a fright stays away, and the population seems larger. If marks fall off, the result is the same as if their owners had been frightened. Worst of all, nothing in the answer betrays any of this. A bad 250 looks exactly like a good one.\n\nWhere they can, researchers have therefore stopped handling animals and let nature do the marking. The stripes of a tiger or the ragged edge of a whale's tail identifies its owner as well as any ring, and an automatic camera offers no cheese and seldom a fright. But cameras bring troubles of their own. The same animal, photographed once from the left and once from the right, may be entered as two. When observers were asked to sort pictures of snow leopards whose identity was already known, they turned one animal into two often enough for the estimate to come out too high. Every slip of this kind adds to the world a leopard that was never born.\n\nThe logic is not confined to things with fur and fins. Imagine that two proofreaders go through the same manuscript separately. The first finds thirty errors, the second twenty-four, and eighteen are on both lists. The second reader has thus spotted eighteen of the thirty errors known from the first, or 60 per cent. If that is her usual rate, her twenty-four are 60 per cent of all there are, which makes forty. Thirty-six have been found, so four are still waiting, and the publisher has learned something about mistakes on which nobody has yet laid eyes. The usual warning applies. A misspelt name leaps out at both readers while a wrong date slips past both, and in that case there are more than four.\n\nIt is tempting to describe all this as a march towards ever more accurate answers. People who do such work for a living tend to describe it differently: what has grown, they say, is chiefly their knowledge of what to distrust. A manager who is told that a lake holds 250 fish goes home content. One who is told that it probably holds between 170 and 380 may well feel cheated. But the second has been told everything the first was told, and something more besides.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which heading is right for each paragraph? There is no question about paragraph G.",
+            "once": true,
+            "options": [
+              {
+                "letter": "i",
+                "text": "A camera that sees more than people can"
+              },
+              {
+                "letter": "ii",
+                "text": "The first attempt to count a whole nation"
+              },
+              {
+                "letter": "iii",
+                "text": "A total drawn from the few that come back"
+              },
+              {
+                "letter": "iv",
+                "text": "Why greater effort is not the answer"
+              },
+              {
+                "letter": "v",
+                "text": "More on paper than in reality"
+              },
+              {
+                "letter": "vi",
+                "text": "A sum that is too hard for beginners"
+              },
+              {
+                "letter": "vii",
+                "text": "What escaped two pairs of eyes"
+              },
+              {
+                "letter": "viii",
+                "text": "A question that outlived its answer"
+              },
+              {
+                "letter": "ix",
+                "text": "How experience spoils a calculation"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-estimates-q14",
+                "n": 14,
+                "text": "Paragraph A",
+                "answer": "iv",
+                "why": "You might think that more boats and people give a better number. The text says that it is often wiser to count less and to think about what is missing.",
+                "proof": "It is often wiser to count a little and to think hard about what has been missed."
+              },
+              {
+                "id": "research-estimates-q15",
+                "n": 15,
+                "text": "Paragraph B",
+                "answer": "viii",
+                "why": "Nobody needs Laplace's total any more. But people still ask what he asked about it: how likely is it that the answer is badly wrong?",
+                "proof": "The total has long since lost its interest. The question has not."
+              },
+              {
+                "id": "research-estimates-q16",
+                "n": 16,
+                "text": "Paragraph C",
+                "answer": "iii",
+                "why": "Eight marked fish came back in the second catch, and the whole total of 250 is worked out from them.",
+                "proof": "eight of them turn out to carry a mark"
+              },
+              {
+                "id": "research-estimates-q17",
+                "n": 17,
+                "text": "Paragraph D",
+                "answer": "ix",
+                "why": "Mice remember a trap as good or bad, so they come back too often or not at all. Then the result is wrong.",
+                "proof": "The second is harder, because animals learn."
+              },
+              {
+                "id": "research-estimates-q18",
+                "n": 18,
+                "text": "Paragraph E",
+                "answer": "v",
+                "why": "If two pictures of one animal are entered as two animals, the records have more leopards than there really are.",
+                "proof": "Every slip of this kind adds to the world a leopard that was never born."
+              },
+              {
+                "id": "research-estimates-q19",
+                "n": 19,
+                "text": "Paragraph F",
+                "answer": "vii",
+                "why": "The two readers both missed four errors, and the method shows this although nobody has seen them.",
+                "proof": "the publisher has learned something about mistakes on which nobody has yet laid eyes"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "i",
+                "why": "Paragraph E is about cameras, but it says that people make mistakes with the pictures, and not that a camera sees more."
+              },
+              {
+                "letter": "ii",
+                "why": "Laplace did not try to count the nation. He made an estimate from a sample, and others had done similar sums before him."
+              },
+              {
+                "letter": "vi",
+                "why": "Paragraph D says the opposite: the sum itself is only school arithmetic."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "table",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Two examples from the text",
+                "text": "What is counted | First | Second | Result\nFish | [20] are marked | [21] per cent have a mark | 250 in the lake\nMistakes in a text | The first reader finds [22] | 18 of them are found again | [23] not found by anybody",
+                "items": [
+                  {
+                    "id": "research-estimates-q20",
+                    "n": 20,
+                    "sentence": "Fish, first: ___ are marked",
+                    "answer": "forty",
+                    "accept": [
+                      "forty",
+                      "40"
+                    ],
+                    "why": "Forty fish are caught, marked and put back into the lake.",
+                    "proof": "Suppose that forty fish are netted in a lake"
+                  },
+                  {
+                    "id": "research-estimates-q21",
+                    "n": 21,
+                    "sentence": "Fish, second: ___ per cent have a mark",
+                    "answer": "16",
+                    "accept": [
+                      "16",
+                      "sixteen"
+                    ],
+                    "why": "Eight of the fifty fish in the second catch carry a mark. That is 16 per cent.",
+                    "proof": "Marked fish, then, make up 16 per cent of the catch."
+                  },
+                  {
+                    "id": "research-estimates-q22",
+                    "n": 22,
+                    "sentence": "Mistakes in a text, first: The first reader finds ___",
+                    "answer": "thirty",
+                    "accept": [
+                      "thirty",
+                      "30"
+                    ],
+                    "why": "The first reader finds thirty errors. The second finds twenty-four, and eighteen of these are the same.",
+                    "proof": "The first finds thirty errors"
+                  },
+                  {
+                    "id": "research-estimates-q23",
+                    "n": 23,
+                    "sentence": "Mistakes in a text, result: ___ not found by anybody",
+                    "answer": "four",
+                    "accept": [
+                      "four",
+                      "4"
+                    ],
+                    "why": "There are probably forty errors, and 36 have been found. So four are left.",
+                    "proof": "Thirty-six have been found, so four are still waiting"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "ask": "How does each sentence end?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "was known before the work began"
+              },
+              {
+                "letter": "B",
+                "text": "was worked out in a way that others had used"
+              },
+              {
+                "letter": "C",
+                "text": "was later shown to be too high"
+              },
+              {
+                "letter": "D",
+                "text": "was decided by several people together"
+              },
+              {
+                "letter": "E",
+                "text": "can leave somebody feeling badly informed"
+              },
+              {
+                "letter": "F",
+                "text": "was checked again some years later"
+              },
+              {
+                "letter": "G",
+                "text": "comes from two methods that were compared"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-estimates-q24",
+                "n": 24,
+                "text": "The total that Laplace gave for France ___",
+                "answer": "B",
+                "why": "Other people had made the same kind of estimate before him. New was only that he asked how wrong it could be.",
+                "proof": "Others before him had done similar sums."
+              },
+              {
+                "id": "research-estimates-q25",
+                "n": 25,
+                "text": "The identity of the snow leopards in the pictures ___",
+                "answer": "A",
+                "why": "The researchers knew which animal was in each picture. So they could see where the observers made mistakes.",
+                "proof": "pictures of snow leopards whose identity was already known"
+              },
+              {
+                "id": "research-estimates-q26",
+                "n": 26,
+                "text": "An answer that consists of two numbers ___",
+                "answer": "E",
+                "why": "The manager who hears \"between 170 and 380\" may think that this is not a proper answer, although it says more than one number does.",
+                "proof": "One who is told that it probably holds between 170 and 380 may well feel cheated."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "C",
+                "why": "It was the estimate of the leopards that came out too high. About the total of Laplace, the text says only that it no longer interests anybody."
+              },
+              {
+                "letter": "D",
+                "why": "Several people sorted the pictures of the leopards, but they did not decide which animal was which. That was already known."
+              },
+              {
+                "letter": "F",
+                "why": "The text does not speak of a later check, neither of the total for France nor of the pictures."
+              },
+              {
+                "letter": "G",
+                "why": "The two numbers are the lowest and the highest that are likely. They come from the same method."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research-return",
+        "title": "The way back",
+        "subject": "why the way home seems shorter",
+        "texts": [
+          {
+            "title": "The way back",
+            "text": "Almost everybody has noticed it. The way to the airport, to a cousin's wedding or to a new dentist seems to go on for ever, and the way home, which is exactly as long, is over before one has got used to it. For years few people examined the matter, because the explanation looked too obvious to need examining. On the way back we recognise the petrol station and the crooked bridge, and what we recognise goes by faster. This is a sensible theory, and it has the merit that it can be proved wrong. Somebody who comes home by a road that they have never seen should not have the feeling at all.\n\nIn 2011 the psychologist Niels van de Ven and two colleagues reported what happens in such a case. They had questioned people who cycled together to a fair. Some rode back the way they had come. Others were sent home by a different road of the same length, on which there was nothing to recognise. If the theory was right, the second group should have found the two journeys equally long. They did not. Both groups had the same feeling that the return had been shorter. The petrol station, it seems, is not needed.\n\nWhat does, then? The same team had also questioned sixty-nine people on a day's outing by bus. Those for whom the outward journey had been longer than they expected were the ones for whom the return went most quickly. Van de Ven's explanation is that we set out as optimists. The journey drags, we are disappointed, and for the way back we expect no better, so that the same number of minutes comes as a pleasant surprise. One further result speaks for him. When people had been told beforehand that the trip would seem long, the feeling disappeared.\n\nNot everybody looks for the answer in our hopes. Priya Raghubir and two other researchers, who published their work in the same year, look for it in the way we picture places. Around our homes we know every corner, and an area full of landmarks takes up more room in the mind than an empty one. Home, on this view, is not a point but a whole region, and we may feel that we are there as soon as we cross its border. The dentist's surgery is only a door, and we have not arrived until we are standing in front of it. They found that the return also seemed shorter when it led to some other place that people knew well, and present their idea as one possible cause among several.\n\nA third team asked something that the others had passed over: when does the return become short? In 2015 the Japanese researcher Ryosuke Ozawa and his colleagues showed twenty men films of a walk, each of which lasted about 26 minutes. Some saw the way there and the way back, others two walks that both led away. As they watched, they had to give a sign whenever they thought that three minutes had passed. The signs showed no difference between out and back. It was only when the films were over, and the men were asked how long each had felt, that the return was judged to be shorter. In this experiment, at least, the effect was not something that happened on the road. It was something that the men did to the road afterwards.\n\nWhere the professionals stop, amateurs go on. Leonard Tibbs, a retired surveyor, spent a year writing down after every walk how long he believed it had taken, before he allowed himself to look at his watch. On walks that were new to him, his figures for the way home were on average eleven minutes too low, while those for the way out were nearly right. On the walk to his daughter's house, which he has made some six hundred times, he was right almost to the minute, out and back. So far he agrees with van de Ven, since nobody has hopes or fears about such a walk. But his notebook also shows that on rainy days it was the way home that seemed longer. Tibbs has no idea why, and is rather pleased about it.\n\nThese accounts do not exclude one another. We may be disappointed on the way out, believe that we are home before we are, and tidy up our memories in the evening. Nor are they quite without use. A railway that promises fifty minutes and needs forty-five will have contented passengers, while one that promises forty will not, although both sets of people have sat in the same train. The rest of us can apparently have a shorter journey at any time by expecting a long one. I have tried this. It works, but it is not much of a way to begin a holiday.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              },
+              {
+                "letter": "G"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-return-q14",
+                "n": 14,
+                "text": "an observation for which nobody has a reason",
+                "answer": "F",
+                "why": "On rainy days, the way home seemed longer to Tibbs, and not shorter. He does not know why.",
+                "proof": "But his notebook also shows that on rainy days it was the way home that seemed longer."
+              },
+              {
+                "id": "research-return-q15",
+                "n": 15,
+                "text": "why hardly anybody had studied the question",
+                "answer": "A",
+                "why": "People believed that they already knew the answer: we recognise things on the way back.",
+                "proof": "because the explanation looked too obvious to need examining"
+              },
+              {
+                "id": "research-return-q16",
+                "n": 16,
+                "text": "a test in which there was nothing familiar to see on the way back",
+                "answer": "B",
+                "why": "Some of the cyclists were sent home by a road that they did not know, to see whether the feeling would be gone.",
+                "proof": "Others were sent home by a different road of the same length"
+              },
+              {
+                "id": "research-return-q17",
+                "n": 17,
+                "text": "advice that the writer has followed",
+                "answer": "G",
+                "why": "The writer tried to expect a long journey. It worked, but it was not a nice way to start a holiday.",
+                "proof": "I have tried this."
+              },
+              {
+                "id": "research-return-q18",
+                "n": 18,
+                "text": "a difference in size that exists only in people's heads",
+                "answer": "D",
+                "why": "A place that we know well seems larger to us than one that we do not know.",
+                "proof": "an area full of landmarks takes up more room in the mind than an empty one"
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "ask": "Who found or suggested this?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "Van de Ven and his colleagues"
+              },
+              {
+                "letter": "B",
+                "text": "Raghubir and her colleagues"
+              },
+              {
+                "letter": "C",
+                "text": "Ozawa and his colleagues"
+              },
+              {
+                "letter": "D",
+                "text": "Leonard Tibbs"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-return-q19",
+                "n": 19,
+                "text": "Somebody who often makes a journey can judge its length correctly.",
+                "answer": "D",
+                "why": "Tibbs has made the walk to his daughter's house about six hundred times, and his figures for it were right in both directions.",
+                "proof": "he was right almost to the minute, out and back"
+              },
+              {
+                "id": "research-return-q20",
+                "n": 20,
+                "text": "The effect is not limited to journeys that end at home.",
+                "answer": "B",
+                "why": "Raghubir and her colleagues found it with other places too, if people knew them well.",
+                "proof": "They found that the return also seemed shorter when it led to some other place that people knew well"
+              },
+              {
+                "id": "research-return-q21",
+                "n": 21,
+                "text": "The effect can be prevented by something that people hear.",
+                "answer": "A",
+                "why": "When people were told that the trip would seem long, they did not find the way back shorter.",
+                "proof": "When people had been told beforehand that the trip would seem long, the feeling disappeared."
+              },
+              {
+                "id": "research-return-q22",
+                "n": 22,
+                "text": "During the journey, people do not notice that the return is shorter.",
+                "answer": "C",
+                "why": "While they watched the films, the men gave their signs at the same times for both. The difference came later, when they looked back.",
+                "proof": "The signs showed no difference between out and back."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "research-return-q23",
+                    "n": 23,
+                    "sentence": "The people on bicycles were on their way to a ___.",
+                    "answer": "fair",
+                    "accept": [
+                      "fair"
+                    ],
+                    "why": "They cycled to a fair together, and went home by two different roads.",
+                    "proof": "people who cycled together to a fair"
+                  },
+                  {
+                    "id": "research-return-q24",
+                    "n": 24,
+                    "sentence": "For the study of a bus trip, ___ people were questioned.",
+                    "answer": "sixty-nine",
+                    "accept": [
+                      "sixty-nine",
+                      "69"
+                    ],
+                    "why": "The team asked sixty-nine people who were on a day's outing by bus.",
+                    "proof": "questioned sixty-nine people on a day's outing by bus"
+                  },
+                  {
+                    "id": "research-return-q25",
+                    "n": 25,
+                    "sentence": "It took about ___ minutes to watch one of the films.",
+                    "answer": "26",
+                    "accept": [
+                      "26",
+                      "twenty-six"
+                    ],
+                    "why": "Each film lasted about 26 minutes. The three minutes are what the men had to guess while they watched.",
+                    "proof": "each of which lasted about 26 minutes"
+                  },
+                  {
+                    "id": "research-return-q26",
+                    "n": 26,
+                    "sentence": "On average, Tibbs believed that the way home from a new walk was ___ minutes shorter than it was.",
+                    "answer": "eleven",
+                    "accept": [
+                      "eleven",
+                      "11"
+                    ],
+                    "why": "His figures for the way home were eleven minutes too low, on average.",
+                    "proof": "his figures for the way home were on average eleven minutes too low"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "research-goodbye",
+        "title": "Well, I must let you go",
+        "subject": "how conversations end",
+        "texts": [
+          {
+            "title": "Well, I must let you go",
+            "text": "At twenty to eleven one evening last winter, I told a friend on the telephone that I really must let her go. We said goodbye at a quarter past. She was not surprised, and neither of us had been dishonest, although it can hardly be claimed that I had let her go. To begin a conversation takes one word. To end it, as anybody knows who has stood in a doorway with a coat on, is a piece of work, which two people have to carry out together. A small number of researchers have spent the past fifty years finding out how it is done, and lately also how well.\n\nThe first were the American sociologists Emanuel Schegloff and Harvey Sacks. In a paper of 1973, which drew on recordings of telephone calls, they pointed out that a conversation does not simply end but has to be brought to a close. The difficulty lies in a rule that all of us follow without having learned it: when one person has finished, it is the other's turn. How, then, can two people arrange that after a certain sentence nobody has a turn any more, and that the silence is not taken for rudeness? The solution is a very small word. One of them says \"well\", or \"OK\", and adds nothing. The other can now bring up whatever has not been mentioned yet. If the other also says nothing but \"OK\", the matter is settled, and the goodbyes can follow.\n\nThey can, but they need not. Graham Button, who studied telephone calls in the 1980s, was interested in what happens between that first \"OK\" and the last word. He found that people climb out of an ending again quite regularly, and that they do so in a limited number of ways. They come back to an arrangement, or to something that was said earlier. They ask what else is new. They say thank you once more. Any of these can lead to further talk, and then the ending must be begun again from the first \"well\". My friend and I had probably been through this three or four times by a quarter past eleven.\n\nA telephone hides the feet. In 2013 Mathias Broth and Lorenza Mondada published a study of video recordings in which people talked while they were on the move together. In such groups, an ending can start before anybody has mentioned it. Somebody begins to walk. If the rest come along, the subject is finished, and if they stay where they are, the walker has to slow down or turn round. A step, in other words, does the same job as \"well\". It makes a proposal, and it leaves room for a refusal.\n\nAll this sounds like a masterpiece of cooperation. In 2021 Adam Mastroianni and three colleagues published figures that do not. In a laboratory, they had put strangers together in pairs and allowed them to talk for up to 45 minutes. Afterwards each person said in private at what point they would have liked to stop. In only about two per cent of the pairs had the conversation ended when both of them wanted. One might suppose that polite people had been held fast by talkative ones, but that was not all. In almost half of the pairs, both would have liked to finish earlier, and in about one pair in ten both would have been glad to go on. People also had a poor idea of what the other had wanted. Nobody had said anything, perhaps because nobody wished to be impolite.\n\nMust one of the two pictures be wrong? Ines Caldwell does not think so. She trains the volunteers of a telephone service that gives advice to gardeners, and has listened to some three thousand calls. Her callers, she says, end them beautifully, with every \"well\" in its proper place, only they do it ten minutes after they have received their answer. \"They are like guests who dance perfectly and leave the party at the wrong time.\" She used to teach her volunteers to guide a caller gently towards the end. Since she read about the strangers in the laboratory, she has taught them something that sounds much less friendly, which is to say at the very beginning how much time there is. She had hoped that this would make the calls shorter, but it has not. What has changed is their order. The question that really troubles people used to come last, when somebody already had a hand on the receiver, and began with the words \"by the way\". It now comes first. The rest of the time is spent on roses, and at the end of it, Caldwell reports, both sides say \"well\" at almost the same moment.",
+            "lettered": true
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which heading is right for each paragraph?",
+            "once": true,
+            "options": [
+              {
+                "letter": "i",
+                "text": "Several ways back in"
+              },
+              {
+                "letter": "ii",
+                "text": "Important things first"
+              },
+              {
+                "letter": "iii",
+                "text": "When the others do not follow"
+              },
+              {
+                "letter": "iv",
+                "text": "Two people who agree to add nothing"
+              },
+              {
+                "letter": "v",
+                "text": "How the habits of two countries differ"
+              },
+              {
+                "letter": "vi",
+                "text": "Wishes that remained unknown"
+              },
+              {
+                "letter": "vii",
+                "text": "Why friends need more time than strangers"
+              },
+              {
+                "letter": "viii",
+                "text": "A promise that took some time"
+              },
+              {
+                "letter": "ix",
+                "text": "People who never stop"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-goodbye-q14",
+                "n": 14,
+                "text": "Paragraph A",
+                "answer": "viii",
+                "why": "The writer promised to let the friend go, but they said goodbye only 35 minutes later.",
+                "proof": "although it can hardly be claimed that I had let her go"
+              },
+              {
+                "id": "research-goodbye-q15",
+                "n": 15,
+                "text": "Paragraph B",
+                "answer": "iv",
+                "why": "Both people say \"well\" or \"OK\", and neither brings up anything new. Only then is the conversation over.",
+                "proof": "If the other also says nothing but \"OK\", the matter is settled"
+              },
+              {
+                "id": "research-goodbye-q16",
+                "n": 16,
+                "text": "Paragraph C",
+                "answer": "i",
+                "why": "People can leave an ending again, for example by saying thank you or by speaking about an arrangement.",
+                "proof": "people climb out of an ending again quite regularly"
+              },
+              {
+                "id": "research-goodbye-q17",
+                "n": 17,
+                "text": "Paragraph D",
+                "answer": "iii",
+                "why": "If somebody walks away and the rest stay, the person has to slow down or turn round. So walking away is only a proposal.",
+                "proof": "and if they stay where they are, the walker has to slow down or turn round"
+              },
+              {
+                "id": "research-goodbye-q18",
+                "n": 18,
+                "text": "Paragraph E",
+                "answer": "vi",
+                "why": "People did not know what the other person wanted, and nobody told them. So hardly any conversation ended at the right time for both.",
+                "proof": "People also had a poor idea of what the other had wanted."
+              },
+              {
+                "id": "research-goodbye-q19",
+                "n": 19,
+                "text": "Paragraph F",
+                "answer": "ii",
+                "why": "Since the volunteers say how much time there is, callers begin with the question that really troubles them.",
+                "proof": "What has changed is their order."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "v",
+                "why": "Paragraph B names American researchers, but the text does not compare the habits of any countries."
+              },
+              {
+                "letter": "vii",
+                "why": "The writer talks to a friend, and the pairs in the study were strangers. But the text never compares how long friends and strangers talk."
+              },
+              {
+                "letter": "ix",
+                "why": "Paragraph E mentions talkative people, but says that they were not the only problem."
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "ask": "Who found or suggested this?",
+            "options": [
+              {
+                "letter": "A",
+                "text": "Broth and Mondada"
+              },
+              {
+                "letter": "B",
+                "text": "Graham Button"
+              },
+              {
+                "letter": "C",
+                "text": "Ines Caldwell"
+              },
+              {
+                "letter": "D",
+                "text": "Mastroianni and his colleagues"
+              },
+              {
+                "letter": "E",
+                "text": "Schegloff and Sacks"
+              }
+            ],
+            "items": [
+              {
+                "id": "research-goodbye-q20",
+                "n": 20,
+                "text": "Both people in a conversation may be sorry that it is over.",
+                "answer": "D",
+                "why": "In about one pair in ten, both people would have liked to talk for longer.",
+                "proof": "in about one pair in ten both would have been glad to go on"
+              },
+              {
+                "id": "research-goodbye-q21",
+                "n": 21,
+                "text": "There is something that we all do although nobody has taught it to us.",
+                "answer": "E",
+                "why": "They describe a rule: when one person has finished, it is the other's turn. We follow it without having learned it.",
+                "proof": "a rule that all of us follow without having learned it"
+              },
+              {
+                "id": "research-goodbye-q22",
+                "n": 22,
+                "text": "An attempt to save time had a different result.",
+                "answer": "C",
+                "why": "Caldwell hoped that the calls would become shorter. They did not, but now the most important question comes first.",
+                "proof": "She had hoped that this would make the calls shorter, but it has not."
+              },
+              {
+                "id": "research-goodbye-q23",
+                "n": 23,
+                "text": "The same conversation may have to be closed more than once.",
+                "answer": "B",
+                "why": "People often come back to something before the last word, and then the ending has to start again.",
+                "proof": "then the ending must be begun again from the first \"well\""
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "summary",
+            "limit": {
+              "words": 1
+            },
+            "groups": [
+              {
+                "heading": "Advice by telephone",
+                "text": "Ines Caldwell works with volunteers who give advice to [24]. Her callers know very well how a conversation is ended, she says, and she compares them with guests who [25] well. The volunteers have now changed the way in which they begin a call. When the main question has been answered, what remains of a call is often about [26].",
+                "items": [
+                  {
+                    "id": "research-goodbye-q24",
+                    "n": 24,
+                    "sentence": "Ines Caldwell works with volunteers who give advice to ___.",
+                    "answer": "gardeners",
+                    "accept": [
+                      "gardeners"
+                    ],
+                    "why": "The volunteers of the service give advice to gardeners on the telephone.",
+                    "proof": "a telephone service that gives advice to gardeners"
+                  },
+                  {
+                    "id": "research-goodbye-q25",
+                    "n": 25,
+                    "sentence": "Her callers know very well how a conversation is ended, she says, and she compares them with guests who ___ well.",
+                    "answer": "dance",
+                    "accept": [
+                      "dance"
+                    ],
+                    "why": "She compares the callers with guests who dance perfectly but go home at the wrong time.",
+                    "proof": "They are like guests who dance perfectly"
+                  },
+                  {
+                    "id": "research-goodbye-q26",
+                    "n": 26,
+                    "sentence": "When the main question has been answered, what remains of a call is often about ___.",
+                    "answer": "roses",
+                    "accept": [
+                      "roses"
+                    ],
+                    "why": "The question that troubles people comes first now, and after that they talk about roses.",
+                    "proof": "The rest of the time is spent on roses"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "argued": {
+    "papers": [
+      {
+        "id": "argued-stars",
+        "title": "You will like this if",
+        "subject": "star ratings and what they leave out",
+        "texts": [
+          {
+            "title": "You will like this if",
+            "text": "The café at the end of my road has 4.6 stars. So has the dentist above it, the park across the street, the company that sold me my armchair, and the film that I gave up on last night while sitting in it. I do not doubt that all five are good. I doubt that they are good to the same degree, and in the case of the park I am not sure what a degree would be.\n\nThe habit is older than the screen. In 1820 the English traveller Mariana Starke brought out a guide to Europe in which she put exclamation marks beside the works of art, and the more there were, the greater the masterpiece. John Murray's handbooks for travellers turned the marks into stars, and Karl Baedeker's made the stars famous. It is easy to smile at Miss Starke, counting out her admiration in front of a painting. But her scheme had something that its descendants have lost. Readers knew whose marks they were. If you found that she thought too highly of one painter, you could allow for it when you came to the next. A figure made by four thousand strangers cannot be allowed for in this way, because there is nobody there to disagree with.\n\nWhat does lie behind such a figure? Not, as we like to think, the opinion of customers in general. People write when they are enchanted or enraged. The merely contented, who found that the kettle boiled water, get on with their lives. When three researchers looked at product reviews on Amazon, they found the scores heaped up at the two ends, with by far the larger heap at the top and rather little in between. They then had a group of people rate a product whether they felt like it or not. This time there was one heap, and it was in the middle. The average on the website, in other words, was not a summary of what people thought. It was chiefly a summary of who had bothered.\n\nAn average also forgets its reasons. Imagine two hotels with three stars each. The first has received nothing but threes, being clean, quiet, dull and close to a motorway. The second has received as many fives as ones, because it stands in a farmyard, and half of its guests were delighted by the cockerels that woke them at dawn. The first hotel can be suggested to anybody without much risk and without much joy. The second ought to be warmly pressed upon some people and firmly kept from others, and it is only the words, never the number, that can tell them which they are.\n\nThe defenders of the star reply that it saves time, and so it does. Nobody wants an essay on a light bulb. Where a thing has one job, and either does it or does not, a score will serve perfectly well, and I look at them myself before I buy one. My quarrel is with the spread of the score to things that have no single job: a novel, a teacher, a walk in the hills. Here the number does not shorten a judgement. It takes the place of one.\n\nNor does the damage end with the reader, for those who are measured soon learn what the measure likes. A friend of mine, whom I shall call Teresa, runs a small restaurant, and for years the best thing on her menu was a bitter green soup. The people who loved it told her so, often and at length. But now and then somebody who had expected something milder gave it a single star, and by Teresa's reckoning it takes seven fives to lift one such score back to an average of 4.5. The soup has gone. In its place there is one made of tomatoes, to which nobody has ever objected. Her average has gone up by a fifth of a star. My own visits have gone down by rather more.\n\nI do not propose to abolish the star, which would be hopeless. I propose that every score be followed by one sentence, and that the sentence begin with the words \"You will like this if\". It is harder to write than it looks. It obliges you to picture somebody who is not yourself. It cannot be completed by anybody who is simply cross. And nobody can take the average of it, which seems to me to be the best thing about it.\n\nThere has been one small trial. A bookseller I know has put such sentences on cards beneath forty of her titles. Her customers, she reports, now stand in front of the shelf for longer, ask more questions, and quite often put the book back and choose a different one. The number of books sold is precisely what it was. She considers the experiment a triumph, and I am inclined to give it five exclamation marks."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "views": true,
+            "items": [
+              {
+                "id": "argued-stars-q27",
+                "n": 27,
+                "text": "The park and the café in the writer's street are both good.",
+                "answer": "yes",
+                "why": "The writer believes that all five things with 4.6 stars are good, but not that they are equally good.",
+                "proof": "I do not doubt that all five are good."
+              },
+              {
+                "id": "argued-stars-q28",
+                "n": 28,
+                "text": "Starke was a good judge of paintings.",
+                "answer": "not given",
+                "why": "The writer says that her readers could learn to know her taste. Whether her taste was good is left open.",
+                "proof": "If you found that she thought too highly of one painter"
+              },
+              {
+                "id": "argued-stars-q29",
+                "n": 29,
+                "text": "People are mistaken when they say that stars save time.",
+                "answer": "no",
+                "why": "The writer agrees with them about this, and says that nobody wants to read a long text about a light bulb.",
+                "proof": "The defenders of the star reply that it saves time, and so it does."
+              },
+              {
+                "id": "argued-stars-q30",
+                "n": 30,
+                "text": "The number of stars can be a sufficient reason to choose a product.",
+                "answer": "yes",
+                "why": "For a thing with one job, such as a light bulb, the writer thinks that a score is enough.",
+                "proof": "a score will serve perfectly well, and I look at them myself before I buy one"
+              },
+              {
+                "id": "argued-stars-q31",
+                "n": 31,
+                "text": "Teresa took the green soup off her menu without knowing that some guests loved it.",
+                "answer": "no",
+                "why": "She did know, because these guests had often told her. She took it off because of the single stars.",
+                "proof": "The people who loved it told her so, often and at length."
+              },
+              {
+                "id": "argued-stars-q32",
+                "n": 32,
+                "text": "Most customers would be willing to write the sentence that the writer suggests.",
+                "answer": "not given",
+                "why": "The writer says that the sentence is hard to write, but not how many people would do it.",
+                "proof": "It is harder to write than it looks."
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "argued-stars-q33",
+                "n": 33,
+                "ask": "Why does the writer mention four thousand strangers?",
+                "options": [
+                  "To show how quickly ratings have spread since 1820",
+                  "To suggest that some of the ratings are invented",
+                  "To explain why nobody can correct for their taste",
+                  "To compare them with the readers of guidebooks"
+                ],
+                "answer": "c",
+                "why": "If one person gives the marks, you can learn what that person likes too much. With thousands of unknown people, that is impossible.",
+                "not": {
+                  "a": "The writer says that the habit is old, but the strangers are not there to show how quickly it spread.",
+                  "b": "The writer does not say that any ratings are invented.",
+                  "d": "The strangers give ratings, so they are compared with Starke, who gave marks, and not with her readers."
+                },
+                "proof": "there is nobody there to disagree with"
+              },
+              {
+                "id": "argued-stars-q34",
+                "n": 34,
+                "ask": "In what way do the two hotels differ?",
+                "options": [
+                  "One of them is closer to the middle of a town.",
+                  "One of them can be suggested to more people.",
+                  "One of them has had reviews from more guests.",
+                  "One of them has improved since it was reviewed."
+                ],
+                "answer": "b",
+                "why": "The quiet hotel can be suggested to anybody. The one in the farmyard is right for some people and wrong for others.",
+                "not": {
+                  "a": "One is close to a motorway and the other stands in a farmyard. The text does not mention a town.",
+                  "c": "The text says which scores the hotels received, but not how many guests wrote.",
+                  "d": "The text does not say that either hotel has changed."
+                },
+                "proof": "The first hotel can be suggested to anybody without much risk"
+              },
+              {
+                "id": "argued-stars-q35",
+                "n": 35,
+                "ask": "What does the writer say about the tomato soup?",
+                "options": [
+                  "It is ordered more often than the green one was.",
+                  "It costs less to make than the green one did.",
+                  "It was suggested to Teresa by one of her guests.",
+                  "It has not received any complaints so far."
+                ],
+                "answer": "d",
+                "why": "Nobody has objected to it. That is why the average has gone up, although the writer liked the green soup better.",
+                "not": {
+                  "a": "The text says that the average is higher, but not that more people order the soup.",
+                  "b": "The text does not say what the soups cost.",
+                  "c": "Guests told Teresa that they loved the green soup. The text does not say who thought of the new one."
+                },
+                "proof": "to which nobody has ever objected"
+              },
+              {
+                "id": "argued-stars-q36",
+                "n": 36,
+                "ask": "What effect did the cards have in the bookshop?",
+                "options": [
+                  "The shop sold exactly as many books as before.",
+                  "The titles with cards sold better than others.",
+                  "People spent less time in front of the shelf.",
+                  "People asked to write cards of their own."
+                ],
+                "answer": "a",
+                "why": "The number of books sold stayed the same. But people chose differently, and the bookseller was happy with that.",
+                "not": {
+                  "b": "The sales were the same as before. The text does not say that the titles with cards sold better.",
+                  "c": "They stood there for longer than before.",
+                  "d": "They asked more questions, but the text does not say that they wanted to write a card."
+                },
+                "proof": "The number of books sold is precisely what it was."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "summary",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Behind the average",
+                "text": "Many people never write a review. The writer gives the example of somebody who bought a [37], got what was expected and wrote nothing. The reasons behind a score are hidden, too: in the writer's example, some guests were pleased to be woken by [38], and others were not. One bad score also has a great effect. The owner of a restaurant believes that it takes [39] top scores to bring her average back to where it was. So the writer proposes a sentence for every score. Something similar has been tried with [40] books.",
+                "items": [
+                  {
+                    "id": "argued-stars-q37",
+                    "n": 37,
+                    "sentence": "The writer gives the example of somebody who bought a ___, got what was expected and wrote nothing.",
+                    "answer": "kettle",
+                    "accept": [
+                      "kettle"
+                    ],
+                    "why": "Somebody whose kettle boils water is contented, and does not write about it.",
+                    "proof": "The merely contented, who found that the kettle boiled water, get on with their lives."
+                  },
+                  {
+                    "id": "argued-stars-q38",
+                    "n": 38,
+                    "sentence": "The reasons behind a score are hidden, too: in the writer's example, some guests were pleased to be woken by ___, and others were not.",
+                    "answer": "cockerels",
+                    "accept": [
+                      "cockerels"
+                    ],
+                    "why": "Half of the guests loved the cockerels, and the other half gave the hotel one star.",
+                    "proof": "delighted by the cockerels that woke them at dawn"
+                  },
+                  {
+                    "id": "argued-stars-q39",
+                    "n": 39,
+                    "sentence": "The owner of a restaurant believes that it takes ___ top scores to bring her average back to where it was.",
+                    "answer": "seven",
+                    "accept": [
+                      "seven",
+                      "7"
+                    ],
+                    "why": "Teresa has worked out that one star and seven fives together give an average of 4.5.",
+                    "proof": "it takes seven fives to lift one such score back to an average of 4.5"
+                  },
+                  {
+                    "id": "argued-stars-q40",
+                    "n": 40,
+                    "sentence": "Something similar has been tried with ___ books.",
+                    "answer": "forty",
+                    "accept": [
+                      "forty",
+                      "40"
+                    ],
+                    "why": "The bookseller has put cards under forty of her titles.",
+                    "proof": "such sentences on cards beneath forty of her titles"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "argued-labels",
+        "title": "Nobody knows",
+        "subject": "what museum labels should admit",
+        "texts": [
+          {
+            "title": "Nobody knows",
+            "text": "The museum in the town where I grew up owns a hollow bronze object about as big as an orange. It has twelve flat sides with a round hole in each of them, and a little knob at every corner. More than a hundred of these Roman dodecahedra, as they are called, have been dug up in Europe, and no Roman writer mentions a single one. What they were for has been debated ever since. The label in our museum says: \"Object, probably used in ceremonies.\" I have nothing against the object. My subject is the label.\n\nPeople who work in museums will recognise the word. Ceremonies are where the trade puts things that it does not understand. The label is not a lie, for somebody may well have carried the thing about on special days. But it is an answer, and an answer tells the reader that it is time to move on. One wet afternoon I sat down opposite the case and watched thirty-one visitors. They gave it, on average, nine seconds, and for six of these they were looking at the label.\n\nI took my figures to the curator, whom I shall call Philippa. She did not dispute them, and she did not defend the ceremonies either. Her fear was for everything else in the building. If a museum confesses that it knows nothing about one object, she asked, why should anybody believe what it says about the other four thousand? I have turned this over for some time, and I think that she had it the wrong way round. We have all met the man who has an answer to every question, and we do not believe him any the more for it. A garage once told me that it had no idea what was wrong with my car. I have never taken the car anywhere else.\n\nThere is, I admit, a way to overdo it. Some museums are now so anxious to be fair that they list every theory in letters of the same size and leave the choice to us. That is not honesty either. In the case of the bronze, the theory that it held a candle is supported by a little wax, which was found in at least one of them. The theory that it was a tool for knitting gloves is supported chiefly by the pleasure that people take in it. An expert who knows this and does not say so is keeping something back, just as surely as one who writes \"ceremonies\". What I should like to read is which guess the museum likes best, and how much money it would put on it.\n\nI also admit that ignorance is not popular. Philippa let me try out a new label for three months. It began with the words \"Nobody knows what this was for\", and I was sure that children, at least, would be delighted. The first school class to see it was outraged. Several pupils demanded to speak to somebody who did know, and their teacher complained, politely and in writing.\n\nBut the children came back, and they were not the only ones. I sat down on my old chair again and found that the average had risen to forty seconds. They did not spend this time on the label, which was as short as the old one. They walked round the case, bent their knees and tried to see through the holes. A box for suggestions filled up twice. Most of what it contained was useless, as one would expect. But a woman who had worked with pipes all her life wrote that the knobs, on our example, were worn on one side and not on the other. Philippa had handled that object for nineteen years. She had not noticed.\n\nI do not ask for every label to be rewritten. A teapot is a teapot, and nobody is helped by doubts about it. Nor do I think, as some of my friends do, that the experts should step aside and hand the labels over to the public. It took an expert to see that the woman's remark was worth more than the others in the box. My proposal is smaller. In every room let there be one object about which the museum says plainly what it does not know. That would cost no more than the card it is written on. The hard part is to find somebody who will sign it.\n\nThe three months are over, and the ceremonies have not returned. But my label has gone as well. The new one gives the metal, the size, and the field in which the object was found. Underneath, in Philippa's own handwriting, it says: \"Worn on one side. Why?\" It is better than mine, and I have told her so."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "views": true,
+            "items": [
+              {
+                "id": "argued-labels-q27",
+                "n": 27,
+                "text": "The explanation on the museum's old label cannot be right.",
+                "answer": "no",
+                "why": "The writer says that the object may well have been used on special days. The problem is that the label sounds like a complete answer.",
+                "proof": "for somebody may well have carried the thing about on special days"
+              },
+              {
+                "id": "argued-labels-q28",
+                "n": 28,
+                "text": "Visitors look at most of the things in the museum too quickly.",
+                "answer": "not given",
+                "why": "The writer measured the time for one object only, and says nothing about the rest of the museum.",
+                "proof": "They gave it, on average, nine seconds"
+              },
+              {
+                "id": "argued-labels-q29",
+                "n": 29,
+                "text": "A museum should say which explanation it thinks is the best one.",
+                "answer": "yes",
+                "why": "The writer wants to know the museum's favourite guess, and also how sure the museum is.",
+                "proof": "What I should like to read is which guess the museum likes best"
+              },
+              {
+                "id": "argued-labels-q30",
+                "n": 30,
+                "text": "The children reacted to the new label as the writer had thought they would.",
+                "answer": "no",
+                "why": "The writer had expected them to be delighted, but they were outraged.",
+                "proof": "I was sure that children, at least, would be delighted"
+              },
+              {
+                "id": "argued-labels-q31",
+                "n": 31,
+                "text": "The museum should put out a box for suggestions again.",
+                "answer": "not given",
+                "why": "The writer says what was in the box, but not whether there should be another one.",
+                "proof": "A box for suggestions filled up twice."
+              },
+              {
+                "id": "argued-labels-q32",
+                "n": 32,
+                "text": "The public should not be put in charge of museum labels.",
+                "answer": "yes",
+                "why": "Some friends of the writer would like this. The writer disagrees, because an expert was needed to see which suggestion was important.",
+                "proof": "that the experts should step aside and hand the labels over to the public"
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "argued-labels-q33",
+                "n": 33,
+                "ask": "Which of the writer's points did Philippa accept at once?",
+                "options": [
+                  "The old label had to be replaced.",
+                  "The visitors had been timed correctly.",
+                  "The object had been used in ceremonies.",
+                  "The museum had to admit its doubts."
+                ],
+                "answer": "b",
+                "why": "Philippa accepted the figures. What worried her was that people would no longer believe the other labels.",
+                "not": {
+                  "a": "Philippa did not defend the old label, but she did not say either that it had to go.",
+                  "c": "Neither of them believed that the label gave a good explanation.",
+                  "d": "This is what the writer wanted. Philippa was afraid of it."
+                },
+                "proof": "She did not dispute them, and she did not defend the ceremonies either."
+              },
+              {
+                "id": "argued-labels-q34",
+                "n": 34,
+                "ask": "What does the writer dislike about museums that list every theory?",
+                "options": [
+                  "Visitors need too long to read the label.",
+                  "Most of the theories are out of date.",
+                  "The visitors are not asked for their own.",
+                  "The experts do not say all that they know."
+                ],
+                "answer": "d",
+                "why": "Experts know that some theories have more support than others. If all of them look the same on the label, this knowledge is kept back.",
+                "not": {
+                  "a": "The writer does not speak of the time that it takes to read them.",
+                  "b": "The writer says that some theories have little support, but not that they are old.",
+                  "c": "The writer does not criticise this. The text says that such museums leave the choice to the visitors."
+                },
+                "proof": "An expert who knows this and does not say so is keeping something back"
+              },
+              {
+                "id": "argued-labels-q35",
+                "n": 35,
+                "ask": "What did one of the suggestions in the box point out?",
+                "options": [
+                  "Certain parts of the object show more wear than others.",
+                  "Certain holes in the object are larger than others.",
+                  "Certain sides of the object were made of another metal.",
+                  "Certain knobs of the object had been added later."
+                ],
+                "answer": "a",
+                "why": "The woman saw that the knobs are worn on one side and not on the other.",
+                "not": {
+                  "b": "Visitors tried to see through the holes, but the text does not say that somebody compared their size.",
+                  "c": "The metal is on the new label, but nobody says that the object has two kinds.",
+                  "d": "Her remark was about the knobs, but she wrote that they were worn, and not that they were added."
+                },
+                "proof": "the knobs, on our example, were worn on one side and not on the other"
+              },
+              {
+                "id": "argued-labels-q36",
+                "n": 36,
+                "ask": "What can visitors learn from the label that is there now?",
+                "options": [
+                  "Who gave the object to the museum",
+                  "How old the object is thought to be",
+                  "Where the object had been discovered",
+                  "What the object was probably used for"
+                ],
+                "answer": "c",
+                "why": "The label gives the metal, the size and the field in which the object was found.",
+                "not": {
+                  "a": "The text does not say how the museum got the object.",
+                  "b": "The age is not among the things that the label gives.",
+                  "d": "The label gives no explanation any more. It only asks a question."
+                },
+                "proof": "the size, and the field in which the object was found"
+              }
+            ]
+          },
+          {
+            "type": "match",
+            "ask": "How does each sentence end?",
+            "once": true,
+            "options": [
+              {
+                "letter": "A",
+                "text": "met with anger at first"
+              },
+              {
+                "letter": "B",
+                "text": "has some evidence in its favour"
+              },
+              {
+                "letter": "C",
+                "text": "is liked more than it deserves"
+              },
+              {
+                "letter": "D",
+                "text": "is not needed for every object"
+              },
+              {
+                "letter": "E",
+                "text": "cost more than had been expected"
+              },
+              {
+                "letter": "F",
+                "text": "was of little use for the most part"
+              },
+              {
+                "letter": "G",
+                "text": "is now copied by other museums"
+              }
+            ],
+            "items": [
+              {
+                "id": "argued-labels-q37",
+                "n": 37,
+                "text": "The theory that the object held a candle ___",
+                "answer": "B",
+                "why": "Wax was found in at least one of these objects. That is a sign that there may have been candles in them.",
+                "proof": "the theory that it held a candle is supported by a little wax"
+              },
+              {
+                "id": "argued-labels-q38",
+                "n": 38,
+                "text": "The label that the writer tried out ___",
+                "answer": "A",
+                "why": "The first school class was outraged, because the pupils wanted an answer.",
+                "proof": "The first school class to see it was outraged."
+              },
+              {
+                "id": "argued-labels-q39",
+                "n": 39,
+                "text": "What the visitors put into the box ___",
+                "answer": "F",
+                "why": "Most suggestions did not help. One of them did, because it said something new about the object.",
+                "proof": "Most of what it contained was useless"
+              },
+              {
+                "id": "argued-labels-q40",
+                "n": 40,
+                "text": "In the writer's proposal for the future, an admission of doubt ___",
+                "answer": "D",
+                "why": "Everybody knows what a teapot is for. The writer wants only one such label in each room.",
+                "proof": "A teapot is a teapot, and nobody is helped by doubts about it."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "C",
+                "why": "This is what the writer thinks of the theory about gloves, and not of the one about a candle."
+              },
+              {
+                "letter": "E",
+                "why": "The writer says that such a label costs no more than the card. The text does not speak of any costs that were a surprise."
+              },
+              {
+                "letter": "G",
+                "why": "Other museums are mentioned only because some of them list every theory. The text does not say that they copy anything."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "argued-instructions",
+        "title": "The fourth picture",
+        "subject": "who should write instructions",
+        "texts": [
+          {
+            "title": "The fourth picture",
+            "text": "The instructions that came with my shower consist of eleven pictures. In the fourth, a hand is holding a part that does not appear in the third. It cost me an afternoon to find out where it comes from. Now that the shower is up, I look at the fourth picture and cannot see what the difficulty was. If one afternoon can do this to me, I should like to know what twenty years have done to the person who drew it.\n\nThe usual complaint is that such people are careless, and the usual remedy is to send them on a course. I think better of them. What they suffer from is not a lack of skill but a surplus. In a well-known experiment of 1990, Elizabeth Newton asked students to tap the rhythm of famous songs on a table. They expected that listeners would recognise about half of the tunes. The listeners recognised fewer than three in a hundred. There was nothing wrong with the tapping. The students heard the music in their heads, and could not imagine what it was like not to hear it.\n\nNor does it help much to warn them. Pamela Hinds asked people how long a beginner would need for certain tasks, such as using a new telephone or building a model out of toy bricks. In one case the experts said thirteen minutes, and the beginners took more than thirty. Exercises that were meant to improve the experts' guesses had little success. The best guesses came neither from the experts nor from the beginners, but from the people in between, who had some practice but not much. Most of what I have to say follows from that result.\n\nIt would be easy to conclude that beginners should write the instructions. They should not. A beginner knows what is confusing but not yet what is true, and will pass on every detour as though it were the road. The right person is the one who managed it for the first time yesterday, and who still remembers both the wall and the door in it. This condition does not last. I give it two weeks. After that one is an expert like the others, and begins one's sentences with \"simply\".\n\nI have seen this put into practice once. As a student I was the night porter of a youth hostel with an old boiler, and beside the boiler hung a sheet of instructions by the man who had installed it. Every word of it was correct, and nobody could light the boiler with it. Then a new manager, Ruben Oakes, made a rule. Whoever had learned it last had to write the sheet again, by hand, and take down the old one. In one respect the sheets got worse, for they grew longer every time. One had a drawing of a cat on it, for reasons that I never discovered. The man who had installed the boiler still read each of them and put right what was false, but he was forbidden to shorten anything. Oakes had been used to about five telephone calls a week in the middle of the night. After that winter there was one a month.\n\nThere are limits, of course. I do not want to fly in a machine whose engine was put together with the help of a letter from somebody who had understood it yesterday. Where a mistake cannot be repaired, let the experts hold the pen. But let a newcomer sit beside them, with the right to interrupt, and let nobody leave the table until all of them are tired.\n\nA more serious objection is that people are ashamed of what they did not understand, and will leave it out. It is the best one I know, and Oakes had met it before I thought of it. He never asked us to explain the boiler. He asked us to write to the next porter, whom none of us would ever see. We told that person things about ourselves and the boiler that we should never have told Oakes, and he, who read all of it, never said a word.\n\nI have now written four pages about the shower for whoever lives here after me. They begin with the part in the fourth picture. My sister, who puts up showers for a living, has read them, and says that she has never felt so insulted by a piece of paper. I have decided not to change a line."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "views": true,
+            "items": [
+              {
+                "id": "argued-instructions-q27",
+                "n": 27,
+                "text": "Instructions in words are better than instructions in pictures.",
+                "answer": "not given",
+                "why": "The shower came with pictures, and the hostel had sheets with words. The writer finds fault with both, but does not say which kind is better.",
+                "proof": "The instructions that came with my shower consist of eleven pictures."
+              },
+              {
+                "id": "argued-instructions-q28",
+                "n": 28,
+                "text": "Somebody who is still learning a task is the best one to describe it.",
+                "answer": "no",
+                "why": "The writer thinks that such people know what is confusing, but not what is right. The best person has just learned it.",
+                "proof": "It would be easy to conclude that beginners should write the instructions. They should not."
+              },
+              {
+                "id": "argued-instructions-q29",
+                "n": 29,
+                "text": "It does not take long until somebody has become too experienced to explain a thing well.",
+                "answer": "yes",
+                "why": "The writer believes that this happens after about two weeks.",
+                "proof": "This condition does not last. I give it two weeks."
+              },
+              {
+                "id": "argued-instructions-q30",
+                "n": 30,
+                "text": "The oldest of the sheets contained mistakes.",
+                "answer": "no",
+                "why": "Everything on it was correct, but it did not help people who did not already know the boiler.",
+                "proof": "Every word of it was correct, and nobody could light the boiler with it."
+              },
+              {
+                "id": "argued-instructions-q31",
+                "n": 31,
+                "text": "For some machines, the instructions ought to be written by an expert.",
+                "answer": "yes",
+                "why": "If a mistake cannot be repaired, as with the engine of a plane, the writer wants an expert to write them. The newcomer should only ask questions.",
+                "proof": "Where a mistake cannot be repaired, let the experts hold the pen."
+              },
+              {
+                "id": "argued-instructions-q32",
+                "n": 32,
+                "text": "What Oakes did would also work in a large company.",
+                "answer": "not given",
+                "why": "The writer has seen it in one youth hostel, and does not say whether it would work in a larger place.",
+                "proof": "He asked us to write to the next porter, whom none of us would ever see."
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "argued-instructions-q33",
+                "n": 33,
+                "ask": "What does the writer say about the students in Newton's experiment?",
+                "options": [
+                  "They did the tapping properly.",
+                  "They chose songs that few people knew.",
+                  "They did not agree about the rhythm.",
+                  "They were not told what it was for."
+                ],
+                "answer": "a",
+                "why": "There was nothing wrong with the tapping. The students only forgot that nobody else could hear the music in their heads.",
+                "not": {
+                  "b": "The songs were famous.",
+                  "c": "The text does not say that they had different ideas about the rhythm.",
+                  "d": "The text does not say what the students were told."
+                },
+                "proof": "There was nothing wrong with the tapping."
+              },
+              {
+                "id": "argued-instructions-q34",
+                "n": 34,
+                "ask": "What did the writer see as a disadvantage of the new sheets in the hostel?",
+                "options": [
+                  "Some were hard to read at night.",
+                  "Some were never checked by an expert.",
+                  "Some had jokes about the manager.",
+                  "Each of them was longer than the last."
+                ],
+                "answer": "d",
+                "why": "The sheets grew every time, and nobody was allowed to make them shorter.",
+                "not": {
+                  "a": "They were written by hand, but the text does not say that they were hard to read.",
+                  "b": "The man who had installed the boiler read each of them and corrected it.",
+                  "c": "One had a drawing of a cat, but the text does not mention any jokes about Oakes."
+                },
+                "proof": "In one respect the sheets got worse, for they grew longer every time."
+              },
+              {
+                "id": "argued-instructions-q35",
+                "n": 35,
+                "ask": "What did Oakes do with the things that the porters wrote?",
+                "options": [
+                  "He took out the most personal parts.",
+                  "He read them all and made no remark.",
+                  "He told the next porter about them.",
+                  "He kept them until they had left."
+                ],
+                "answer": "b",
+                "why": "Oakes read everything, also the personal things. But he never spoke to the porters about it.",
+                "not": {
+                  "a": "The porters did write about themselves, but the text does not say that Oakes took anything out.",
+                  "c": "The porters wrote for the next one, but the text does not say that Oakes told anybody about it.",
+                  "d": "The text does not say how long he kept them."
+                },
+                "proof": "who read all of it, never said a word"
+              },
+              {
+                "id": "argued-instructions-q36",
+                "n": 36,
+                "ask": "What does the writer say about the sister?",
+                "options": [
+                  "She helped the writer to put up the shower.",
+                  "She is going to live in the writer's home.",
+                  "She does this kind of work for money.",
+                  "She has asked for a shorter text."
+                ],
+                "answer": "c",
+                "why": "She puts up showers for a living, so she is an expert. That is why such detailed instructions seem silly to her.",
+                "not": {
+                  "a": "The text does not say that anybody helped the writer.",
+                  "b": "The pages are for the next person who lives there. The text does not say that this will be the sister.",
+                  "d": "She said that she felt insulted. The text does not say that she asked for a change."
+                },
+                "proof": "who puts up showers for a living"
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "summary",
+            "limit": {
+              "words": 1,
+              "number": true
+            },
+            "groups": [
+              {
+                "heading": "Writing for the next person",
+                "text": "Somebody who is only beginning to learn a task may describe a [37] as if it were the right way. In a youth hostel, the sheet about the [38] was written again and again, by one porter after another. One of these sheets even had a picture of a [39]. The manager was soon called only once a month at night, and not about [40] times a week.",
+                "items": [
+                  {
+                    "id": "argued-instructions-q37",
+                    "n": 37,
+                    "sentence": "Somebody who is only beginning to learn a task may describe a ___ as if it were the right way.",
+                    "answer": "detour",
+                    "accept": [
+                      "detour"
+                    ],
+                    "why": "Beginners do not know yet which way is the shortest. So they also describe every detour that they made.",
+                    "proof": "will pass on every detour as though it were the road"
+                  },
+                  {
+                    "id": "argued-instructions-q38",
+                    "n": 38,
+                    "sentence": "In a youth hostel, the sheet about the ___ was written again and again, by one porter after another.",
+                    "answer": "boiler",
+                    "accept": [
+                      "boiler"
+                    ],
+                    "why": "The sheet explained how to light the old boiler of the hostel.",
+                    "proof": "beside the boiler hung a sheet of instructions"
+                  },
+                  {
+                    "id": "argued-instructions-q39",
+                    "n": 39,
+                    "sentence": "One of these sheets even had a picture of a ___.",
+                    "answer": "cat",
+                    "accept": [
+                      "cat"
+                    ],
+                    "why": "Somebody had drawn a cat on one of the sheets. The writer never found out why.",
+                    "proof": "One had a drawing of a cat on it"
+                  },
+                  {
+                    "id": "argued-instructions-q40",
+                    "n": 40,
+                    "sentence": "The manager was soon called only once a month at night, and not about ___ times a week.",
+                    "answer": "five",
+                    "accept": [
+                      "five",
+                      "5"
+                    ],
+                    "why": "He used to get about five calls a week. Later there was only one a month.",
+                    "proof": "about five telephone calls a week in the middle of the night"
+                  }
+                ]
               }
             ]
           }
