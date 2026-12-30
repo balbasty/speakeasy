@@ -97,7 +97,153 @@
     "hs-leaves": 0.84,
     "sh-heat": 0.76,
     "sh-words": 0.85,
-    "sh-kitchen": 0.76
+    "sh-kitchen": 0.76,
+    "rp-card": 0.79,
+    "rp-expected": 0.82,
+    "rp-coats": 0.76,
+    "rp-almost": 0.84,
+    "rp-fast": 0.79,
+    "rp-printer": 0.82,
+    "rp-notes": 0.76,
+    "rp-return": 0.84,
+    "rp-noon": 0.82,
+    "rp-office": 0.82,
+    "rp-numbers": 0.76,
+    "rp-sign": 0.84,
+    "rp-chapter": 0.79,
+    "rp-firstyear": 0.82,
+    "rp-window": 0.76,
+    "rp-draw": 0.84,
+    "rp-end": 0.79,
+    "rp-trade": 0.82,
+    "rp-openday": 0.76,
+    "rp-march": 0.84,
+    "rp-years": 0.79,
+    "rp-list": 0.82,
+    "rp-author": 0.76,
+    "rp-garden": 0.84,
+    "rp-stop": 0.79,
+    "rp-move": 0.82,
+    "rp-word": 0.76,
+    "rp-gym": 0.84,
+    "rp-crowd": 0.79,
+    "rp-pairs": 0.82,
+    "rp-sample": 0.76,
+    "rp-talk": 0.84,
+    "rp-stories": 0.79,
+    "rp-surprise": 0.82,
+    "rp-lend": 0.76,
+    "rp-bridge": 0.84,
+    "rp-silent": 0.79,
+    "rp-rooms": 0.82,
+    "rp-journey": 0.76,
+    "rp-brain": 0.84,
+    "sa-meal": 0.79,
+    "sa-teeth": 0.82,
+    "sa-season": 0.76,
+    "sa-sides": 0.84,
+    "sa-ice": 0.79,
+    "sa-cut": 0.82,
+    "sa-weight": 0.76,
+    "sa-wet": 0.84,
+    "sa-fly": 0.79,
+    "sa-operate": 0.82,
+    "sa-price": 0.76,
+    "sa-hive": 0.76,
+    "sa-day": 0.79,
+    "sa-hot": 0.82,
+    "sa-pump": 0.76,
+    "sa-half": 0.84,
+    "sa-hours": 0.79,
+    "sa-camera": 0.82,
+    "sa-stars": 0.76,
+    "sa-shoes": 0.84,
+    "sa-post": 0.79,
+    "sa-ears": 0.82,
+    "sa-metal": 0.76,
+    "sa-hens": 0.84,
+    "sa-light": 0.79,
+    "sa-lock": 0.82,
+    "sa-cook": 0.76,
+    "sa-hundred": 0.84,
+    "sa-sick": 0.79,
+    "sa-write": 0.82,
+    "si-missed": 0.82,
+    "si-shift": 0.76,
+    "si-advice": 0.79,
+    "si-noise": 0.84,
+    "si-camera": 0.79,
+    "si-slides": 0.82,
+    "si-leave": 0.76,
+    "si-praise": 0.84,
+    "rt-paths": 0.79,
+    "rt-sand": 0.82,
+    "rt-stairs": 0.76,
+    "rt-play": 0.84,
+    "rt-thanks": 0.79,
+    "ds-phones:1": 0.79,
+    "ds-phones:2": 0.82,
+    "ds-phones:3": 0.79,
+    "ds-phones:4": 0.82,
+    "ds-phones:5": 0.76,
+    "ds-phones:6": 0.79,
+    "ds-phones:7": 0.76,
+    "ds-phones:8": 0.82,
+    "ds-phones:9": 0.76,
+    "ds-phones:10": 0.82,
+    "ds-phones:11": 0.79,
+    "ds-phones:12": 0.76,
+    "ds-phones:13": 0.82,
+    "ds-phones:14": 0.79,
+    "ds-money:1": 0.79,
+    "ds-money:2": 0.84,
+    "ds-money:3": 0.79,
+    "ds-money:4": 0.84,
+    "ds-money:5": 0.79,
+    "ds-money:6": 0.82,
+    "ds-money:7": 0.84,
+    "ds-money:8": 0.82,
+    "ds-money:9": 0.79,
+    "ds-money:10": 0.82,
+    "ds-money:11": 0.79,
+    "ds-money:12": 0.82,
+    "ds-money:13": 0.84,
+    "ds-money:14": 0.82,
+    "ds-money:15": 0.84,
+    "ds-money:16": 0.79,
+    "ds-money:17": 0.82,
+    "ds-method:1": 0.82,
+    "ds-method:2": 0.79,
+    "ds-method:3": 0.82,
+    "ds-method:4": 0.79,
+    "ds-method:5": 0.84,
+    "ds-method:6": 0.82,
+    "ds-method:7": 0.84,
+    "ds-method:8": 0.79,
+    "ds-method:9": 0.84,
+    "ds-method:10": 0.82,
+    "ds-method:11": 0.84,
+    "ds-method:12": 0.79,
+    "ds-method:13": 0.82,
+    "ds-method:14": 0.84,
+    "ds-method:15": 0.79,
+    "ds-paper:1": 0.82,
+    "ds-paper:2": 0.79,
+    "ds-paper:3": 0.82,
+    "ds-paper:4": 0.79,
+    "ds-paper:5": 0.82,
+    "ds-paper:6": 0.76,
+    "ds-paper:7": 0.82,
+    "ds-paper:8": 0.76,
+    "ds-paper:9": 0.79,
+    "ds-paper:10": 0.76,
+    "ds-paper:11": 0.82,
+    "ds-paper:12": 0.79,
+    "ds-paper:13": 0.82,
+    "ds-paper:14": 0.79,
+    "ds-paper:15": 0.76,
+    "ds-paper:16": 0.79,
+    "ds-paper:17": 0.82
   },
   "bitrates": {
     "ha-street": 40,
@@ -120,7 +266,94 @@
     "hs-leaves": 40,
     "sh-heat": 40,
     "sh-words": 40,
-    "sh-kitchen": 40
+    "sh-kitchen": 40,
+    "rp-card": 40,
+    "rp-expected": 40,
+    "rp-coats": 40,
+    "rp-almost": 40,
+    "rp-fast": 40,
+    "rp-printer": 40,
+    "rp-notes": 40,
+    "rp-return": 40,
+    "rp-noon": 40,
+    "rp-office": 40,
+    "rp-numbers": 40,
+    "rp-sign": 40,
+    "rp-chapter": 40,
+    "rp-firstyear": 40,
+    "rp-window": 40,
+    "rp-draw": 40,
+    "rp-end": 40,
+    "rp-trade": 40,
+    "rp-openday": 40,
+    "rp-march": 40,
+    "rp-years": 40,
+    "rp-list": 40,
+    "rp-author": 40,
+    "rp-garden": 40,
+    "rp-stop": 40,
+    "rp-move": 40,
+    "rp-word": 40,
+    "rp-gym": 40,
+    "rp-crowd": 40,
+    "rp-pairs": 40,
+    "rp-sample": 40,
+    "rp-talk": 40,
+    "rp-stories": 40,
+    "rp-surprise": 40,
+    "rp-lend": 40,
+    "rp-bridge": 40,
+    "rp-silent": 40,
+    "rp-rooms": 40,
+    "rp-journey": 40,
+    "rp-brain": 40,
+    "sa-meal": 40,
+    "sa-teeth": 40,
+    "sa-season": 40,
+    "sa-sides": 40,
+    "sa-ice": 40,
+    "sa-cut": 40,
+    "sa-weight": 40,
+    "sa-wet": 40,
+    "sa-fly": 40,
+    "sa-operate": 40,
+    "sa-price": 40,
+    "sa-hive": 40,
+    "sa-day": 40,
+    "sa-hot": 40,
+    "sa-pump": 40,
+    "sa-half": 40,
+    "sa-hours": 40,
+    "sa-camera": 40,
+    "sa-stars": 40,
+    "sa-shoes": 40,
+    "sa-post": 40,
+    "sa-ears": 40,
+    "sa-metal": 40,
+    "sa-hens": 40,
+    "sa-light": 40,
+    "sa-lock": 40,
+    "sa-cook": 40,
+    "sa-hundred": 40,
+    "sa-sick": 40,
+    "sa-write": 40,
+    "si-missed": 40,
+    "si-shift": 40,
+    "si-advice": 40,
+    "si-noise": 40,
+    "si-camera": 40,
+    "si-slides": 40,
+    "si-leave": 40,
+    "si-praise": 40,
+    "rt-paths": 40,
+    "rt-sand": 40,
+    "rt-stairs": 40,
+    "rt-play": 40,
+    "rt-thanks": 40,
+    "ds-phones": 40,
+    "ds-money": 40,
+    "ds-method": 40,
+    "ds-paper": 40
   },
   "loudness": -18,
   "turnRest": 0.35,
@@ -130,6 +363,10 @@
     "secs": 0.7,
     "loud": 0.35,
     "rest": 0.12
+  },
+  "spoken": {
+    "ds-phones:8": "Hmm, And what about my words?",
+    "ds-paper:11": "Hmm, So the news could go online, every day, and the paper would have only the good things. But then we don't need it every month."
   },
   "casts": {
     "wd-moved": [
@@ -442,9 +679,282 @@
     ],
     "sh-kitchen": [
       "bf_lily"
+    ],
+    "rp-card": [
+      "bf_lily"
+    ],
+    "rp-expected": [
+      "bm_george"
+    ],
+    "rp-coats": [
+      "bf_isabella"
+    ],
+    "rp-almost": [
+      "bm_lewis"
+    ],
+    "rp-fast": [
+      "bf_lily"
+    ],
+    "rp-printer": [
+      "bm_george"
+    ],
+    "rp-notes": [
+      "bf_isabella"
+    ],
+    "rp-return": [
+      "bm_lewis"
+    ],
+    "rp-noon": [
+      "bm_george"
+    ],
+    "rp-office": [
+      "bm_george"
+    ],
+    "rp-numbers": [
+      "bf_isabella"
+    ],
+    "rp-sign": [
+      "bm_lewis"
+    ],
+    "rp-chapter": [
+      "bf_lily"
+    ],
+    "rp-firstyear": [
+      "bm_george"
+    ],
+    "rp-window": [
+      "bf_isabella"
+    ],
+    "rp-draw": [
+      "bm_lewis"
+    ],
+    "rp-end": [
+      "bf_lily"
+    ],
+    "rp-trade": [
+      "bm_george"
+    ],
+    "rp-openday": [
+      "bf_isabella"
+    ],
+    "rp-march": [
+      "bm_lewis"
+    ],
+    "rp-years": [
+      "bf_lily"
+    ],
+    "rp-list": [
+      "bm_george"
+    ],
+    "rp-author": [
+      "bf_isabella"
+    ],
+    "rp-garden": [
+      "bm_lewis"
+    ],
+    "rp-stop": [
+      "bf_lily"
+    ],
+    "rp-move": [
+      "bm_george"
+    ],
+    "rp-word": [
+      "bf_isabella"
+    ],
+    "rp-gym": [
+      "bm_lewis"
+    ],
+    "rp-crowd": [
+      "bf_lily"
+    ],
+    "rp-pairs": [
+      "bm_george"
+    ],
+    "rp-sample": [
+      "bf_isabella"
+    ],
+    "rp-talk": [
+      "bm_lewis"
+    ],
+    "rp-stories": [
+      "bf_lily"
+    ],
+    "rp-surprise": [
+      "bm_george"
+    ],
+    "rp-lend": [
+      "bf_isabella"
+    ],
+    "rp-bridge": [
+      "bm_lewis"
+    ],
+    "rp-silent": [
+      "bf_lily"
+    ],
+    "rp-rooms": [
+      "bm_george"
+    ],
+    "rp-journey": [
+      "bf_isabella"
+    ],
+    "rp-brain": [
+      "bm_lewis"
+    ],
+    "sa-meal": [
+      "bf_lily"
+    ],
+    "sa-teeth": [
+      "bm_george"
+    ],
+    "sa-season": [
+      "bf_isabella"
+    ],
+    "sa-sides": [
+      "bm_lewis"
+    ],
+    "sa-ice": [
+      "bf_lily"
+    ],
+    "sa-cut": [
+      "bm_george"
+    ],
+    "sa-weight": [
+      "bf_isabella"
+    ],
+    "sa-wet": [
+      "bm_lewis"
+    ],
+    "sa-fly": [
+      "bf_lily"
+    ],
+    "sa-operate": [
+      "bm_george"
+    ],
+    "sa-price": [
+      "bf_isabella"
+    ],
+    "sa-hive": [
+      "bf_isabella"
+    ],
+    "sa-day": [
+      "bf_lily"
+    ],
+    "sa-hot": [
+      "bm_george"
+    ],
+    "sa-pump": [
+      "bf_isabella"
+    ],
+    "sa-half": [
+      "bm_lewis"
+    ],
+    "sa-hours": [
+      "bf_lily"
+    ],
+    "sa-camera": [
+      "bm_george"
+    ],
+    "sa-stars": [
+      "bf_isabella"
+    ],
+    "sa-shoes": [
+      "bm_lewis"
+    ],
+    "sa-post": [
+      "bf_lily"
+    ],
+    "sa-ears": [
+      "bm_george"
+    ],
+    "sa-metal": [
+      "bf_isabella"
+    ],
+    "sa-hens": [
+      "bm_lewis"
+    ],
+    "sa-light": [
+      "bf_lily"
+    ],
+    "sa-lock": [
+      "bm_george"
+    ],
+    "sa-cook": [
+      "bf_isabella"
+    ],
+    "sa-hundred": [
+      "bm_lewis"
+    ],
+    "sa-sick": [
+      "bf_lily"
+    ],
+    "sa-write": [
+      "bm_george"
+    ],
+    "si-missed": [
+      "bm_george"
+    ],
+    "si-shift": [
+      "bf_isabella"
+    ],
+    "si-advice": [
+      "bf_lily"
+    ],
+    "si-noise": [
+      "bm_lewis"
+    ],
+    "si-camera": [
+      "bf_lily"
+    ],
+    "si-slides": [
+      "bm_george"
+    ],
+    "si-leave": [
+      "bf_isabella"
+    ],
+    "si-praise": [
+      "bm_lewis"
+    ],
+    "rt-paths": [
+      "bf_lily"
+    ],
+    "rt-sand": [
+      "bm_george"
+    ],
+    "rt-stairs": [
+      "bf_isabella"
+    ],
+    "rt-play": [
+      "bm_lewis"
+    ],
+    "rt-thanks": [
+      "bf_lily"
+    ],
+    "ds-phones": [
+      "bf_lily",
+      "bm_george",
+      "bf_isabella"
+    ],
+    "ds-money": [
+      "bf_lily",
+      "bm_lewis",
+      "bm_george"
+    ],
+    "ds-method": [
+      "bm_george",
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "ds-paper": [
+      "bm_george",
+      "bf_lily",
+      "bf_isabella"
     ]
   },
   "lines": {
+    "ds-method": "4e3a639559a4b70f",
+    "ds-money": "f0986553a1d6d413",
+    "ds-paper": "78e354002b109d28",
+    "ds-phones": "8201eafa14753bd6",
     "ha-games": "feaac06d45647568",
     "ha-hut": "798dbcd8ab7622b8",
     "ha-placement": "0ace2859e1027c6d",
@@ -476,9 +986,92 @@
     "hs-seaweed": "277ac941b053f249",
     "hs-signs": "5730420460ff8df8",
     "hs-sundays": "653d6bc3c76abaeb",
+    "rp-almost": "3ffe949f58878752",
+    "rp-author": "37ebcd4f90527c85",
+    "rp-brain": "ba0410a894f4340b",
+    "rp-bridge": "d3fba25e325c383b",
+    "rp-card": "5784fac6fb0e637c",
+    "rp-chapter": "d57c4fefa706c42f",
+    "rp-coats": "f6935368e6492f8f",
+    "rp-crowd": "303f24a9757e32d3",
+    "rp-draw": "f0e55545cee073b5",
+    "rp-end": "577c7bb33c7f6e78",
+    "rp-expected": "7b99a69b5ac7644c",
+    "rp-fast": "dcf7657191a5b93c",
+    "rp-firstyear": "e9168e0766117309",
+    "rp-garden": "8f1f4fd0a8935b73",
+    "rp-gym": "3e3a0fe76678eebb",
+    "rp-journey": "2878d837f20ffdbd",
+    "rp-lend": "d717de03061629a0",
+    "rp-list": "ea8e996c8e79cf0e",
+    "rp-march": "c1ea471a5d999290",
+    "rp-move": "6ece15c886a2550c",
+    "rp-noon": "3e2d2de87f40cea4",
+    "rp-notes": "597dace3bd79d311",
+    "rp-numbers": "0fadc19f189fdeaa",
+    "rp-office": "22ecb802e2f5f74a",
+    "rp-openday": "528267afd723ce91",
+    "rp-pairs": "01364685db387b7d",
+    "rp-printer": "297d438100765fe4",
+    "rp-return": "06d09f55e73de911",
+    "rp-rooms": "746ac84c97c7650f",
+    "rp-sample": "2bbb78ee6497bc9a",
+    "rp-sign": "0e917c13be296bdc",
+    "rp-silent": "60f6758235ce9d64",
+    "rp-stop": "9931143ac66618e4",
+    "rp-stories": "9b3064fdadcef013",
+    "rp-surprise": "578c4b047c1d8aee",
+    "rp-talk": "0047d759218cb56a",
+    "rp-trade": "1a211f398cf2040d",
+    "rp-window": "df1f9cc1250e6b47",
+    "rp-word": "bb0e832b5411369f",
+    "rp-years": "d8446d28892e7e74",
+    "rt-paths": "50060a25a34d38f9",
+    "rt-play": "563582f1467e194c",
+    "rt-sand": "834a67768dea8e6a",
+    "rt-stairs": "60871281bcb5a93a",
+    "rt-thanks": "2a973bdb99c78d61",
+    "sa-camera": "401384c96bee5e03",
+    "sa-cook": "c8410235a3da91d0",
+    "sa-cut": "ea09e761b1d8b13a",
+    "sa-day": "d6e7d49a573019f2",
+    "sa-ears": "189ab12772c013f0",
+    "sa-fly": "90086f911daa3dcd",
+    "sa-half": "14778940fbd1ab90",
+    "sa-hens": "edfa7ae84a6c04f9",
+    "sa-hive": "a19e0e0e386174d6",
+    "sa-hot": "aeffcb525768cdb2",
+    "sa-hours": "6aaa87f1dc73c2dd",
+    "sa-hundred": "f5d696be0122f786",
+    "sa-ice": "10a814352644535a",
+    "sa-light": "58a1a12c51ca1219",
+    "sa-lock": "2f4f240fd4695742",
+    "sa-meal": "2d6f7b37f0084dde",
+    "sa-metal": "575a146e37545b45",
+    "sa-operate": "3249975ded00d4c9",
+    "sa-post": "702d4f28123ee61c",
+    "sa-price": "cfa94c3b49c8220b",
+    "sa-pump": "894051f7f5644273",
+    "sa-season": "3bb4262a225b4c57",
+    "sa-shoes": "ac1048d705b9da58",
+    "sa-sick": "c39737e6b2bf000f",
+    "sa-sides": "030f9398357b83b0",
+    "sa-stars": "49114035594580f6",
+    "sa-teeth": "74c846892c898b25",
+    "sa-weight": "e6c0e6262d29e2c5",
+    "sa-wet": "b9e95948731ea11b",
+    "sa-write": "bf72c8fd90007554",
     "sh-heat": "b03d8ab156df1baf",
     "sh-kitchen": "706350017f9f3236",
     "sh-words": "7b0380626fb2fe95",
+    "si-advice": "6daec141341f6357",
+    "si-camera": "4633d6e5ec53ba89",
+    "si-leave": "8bd47afc3e8c6c90",
+    "si-missed": "d175a99e76542222",
+    "si-noise": "991d00dbc67a9b5f",
+    "si-praise": "36bf32b82c9286c5",
+    "si-shift": "857cb093ebc5c1fa",
+    "si-slides": "87bc250fe5da344f",
     "sp-ants": "6692875124b32646",
     "sp-costumes": "e418ed92d34624f1",
     "sp-dig": "de8a976c24277e5a",
