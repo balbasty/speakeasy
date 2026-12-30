@@ -50,7 +50,7 @@ describe('what is stored', () => {
 });
 
 describe('the check of what is spoken', () => {
-  const says = (i: unknown) => checkItems({ ...banked(), bank: [i] }).join('\n'), spoil = <K extends Spoken['kind']>(kind: K, f: (i: ItemOf<K>) => unknown) => { const i = first(kind); f(i); return says(i); };
+  const says = (i: unknown) => checkItems({ ...banked(), course: undefined, bank: [i] }).join('\n'), spoil = <K extends Spoken['kind']>(kind: K, f: (i: ItemOf<K>) => unknown) => { const i = first(kind); f(i); return says(i); };
   it('takes them as they are', () => { for (const k of SPOKEN) expect(says(first(k)), k).toBe(''); });
   it.each<[string, string]>([
     ['“accept” is missing', spoil('short-answer', i => delete (i as Partial<typeof i>).accept)], ['unknown field “model”', spoil('repeat', i => Object.assign(i, { model: 'x' }))], ['the title gives “correct” away', spoil('short-answer', i => { i.title = 'Correct it'; })], ['two answers', spoil('short-answer', i => { i.accept = ['egg', 'Egg']; })],

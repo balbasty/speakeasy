@@ -3,6 +3,7 @@ import { GeneralProgress } from '../general/pages.tsx';
 import { inWords } from '../lib/clock.ts';
 import { aboutNames, levelOf, offered } from '../lib/exams.ts';
 import { inLetters, inList } from '../lib/phases.ts';
+import { inHours } from '../lib/whole.ts';
 import { prepOf, type State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
 import type { Exam } from '../lib/types.ts';
@@ -16,7 +17,7 @@ import type { Skill } from '../../config.ts';
 import { FOUR } from '../lib/skills.ts';
 import { KINDS, skillsOfBank, touchedIn } from './kinds.ts';
 import type { Played } from './mark.ts';
-import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, SECTIONS } from './names.ts';
+import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, SECTIONS, mockNameOf, type Mock } from './names.ts';
 import { offeredIn } from './run.ts';
 import { isBrief, spokenIn, type Spoken } from './say.ts';
 import { writtenIn, type Written } from './text.ts';
@@ -63,6 +64,8 @@ export function itemGroups(s: State, exam: Exam): Group[] {
   const heard = here.filter(k => KINDS[k].needs.sound).map(k => door(k)), read = here.filter(k => !KINDS[k].needs.sound).map(k => door(k)), written = writtenIn(bank).map(k => door(k)), spoken = spokenIn(bank).map(k => door(k)), all: Group[] = [
     { id: 'speaking', name: 'Speaking', skills: ['speaking'], about: 'The app does not mark what you say. It also works without a microphone.', doors: [...(spokenIn(bank).some(isBrief) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
     { id: 'reading', name: 'Reading', skills: ['reading'], about: 'No microphone and no sound.', doors: [door('read', ''), ...read] }, { id: 'listening', name: 'Listening', skills: ['listening'], about: 'No microphone. Use headphones.', doors: heard.length ? [door('heard', 'listening'), ...heard, door('both')] : [] }];
+  const { sections } = exam.course ?? { sections: [] }, timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(of), text, note: `About ${inHours(Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
+  if (sections.length) all.push({ id: 'mock', name: 'Mock exams', about: 'With the clocks of the test, and no hints.', doors: [timed('all', sections.reduce((n, x) => n + x.minutes, 0), 'All three parts, one after the other.'), ...sections.map(x => timed(x.id, x.minutes, `${x.blocks.reduce((n, b) => n + b.count, 0)} exercises. Afterwards you look back.`))] });
   return all.filter(g => g.doors.length).map(g => ({ ...g, tight: true }));
 }
 
@@ -85,7 +88,7 @@ const missingFrom = (whole: readonly Skill[]): Skill[] => FOUR.filter(s => !whol
 const span = ([a, b]: readonly [number, number]) => (a === b ? String(a) : `${a} to ${b}`);
 export function ItemExam({ exam }: { exam: Exam }) {
   const of = offered(exam.id), brief = BRIEF[exam.id], here = [...offeredIn(exam.bank!), ...writtenIn(exam.bank!), ...spokenIn(exam.bank!)], heard = here.some(k => KINDS[k].needs.sound), whole = skillsOfBank(exam.bank!), some = touchedIn(exam.bank!).filter(x => !whole.includes(x)), none = missingFrom(whole).filter(x => !some.includes(x)), named = (of: readonly Skill[], and = 'and') => inList(of.map(x => `the ${x}`)).replace(' and ', ` ${and} `);
-  const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : []), 'no whole test with a clock'];
+  const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : [])];
   const kinds = (all: readonly Kind[]) => <ul class="bullets">{all.map(k => <li key={k}>{KINDS[k].name}: {KINDS[k].inTest[1] === 1 ? 'once' : `${span(KINDS[k].inTest)} times`}{!here.some(x => x === k) && ', not in this app yet'}</li>)}</ul>;
   return <>
     <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
@@ -102,7 +105,7 @@ export function ItemExam({ exam }: { exam: Exam }) {
       {kinds(HEAR_KINDS)}</section>
     <section class="card"><h2>Marking</h2><p>A computer marks the test. For some answers, people look at the content too. You get a score from 10 to 90 for each skill, and one for the whole test, which is not the average of the four.</p>
       <p>Pearson does not publish how points become a score. So this app counts only your points in a round, and it does not mark what you say or write. It cannot tell you your score, your level or if you will pass.</p></section>
-    <section class="card"><h2>What this app does not do</h2><List of={['It is not connected with Pearson, and Pearson has not checked it. All texts, questions and figures here are invented for this app.', 'No teacher has checked the exercises. They can be easier or harder than in the real test.', `It has ${lacks.length > 1 ? `${lacks.slice(0, -1).join(', ')}, and ${lacks.at(-1)}` : lacks[0]}.`, ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
+    <section class="card"><h2>What this app does not do</h2><List of={['It is not connected with Pearson, and Pearson has not checked it. All texts, questions and figures here are invented for this app.', 'No teacher has checked the exercises. They can be easier or harder than in the real test.', ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : []), 'In a mock exam, the number of exercises and some of the clocks are our choice. Its first page says which.', ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
     <section class="card"><h2>Source</h2><p>This page is our own short summary, from Pearson’s score guide of October 2026. If something differs, the guide is right.</p><p><Out href={exam.source}>{of.provider} about this test</Out></p></section>
     <Settlement of={exam.id} />
   </>;

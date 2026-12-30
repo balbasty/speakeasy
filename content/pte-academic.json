@@ -11,6 +11,16 @@
     "end": [],
     "parts": []
   },
+  "course": {
+    "sections": [
+      { "id": "speaking-writing", "minutes": 76, "blocks": [
+        { "kind": "intro", "count": 1 }, { "kind": "read-aloud", "count": 6 }, { "kind": "repeat", "count": 10 }, { "kind": "figure", "count": 5 }, { "kind": "retell", "count": 2 }, { "kind": "short-answer", "count": 5 }, { "kind": "discussion", "count": 2 }, { "kind": "situation", "count": 2 }, { "kind": "sum-text", "count": 2 }, { "kind": "essay", "count": 1 } ] },
+      { "id": "reading", "minutes": 27, "clock": 27, "blocks": [
+        { "kind": "gap-list", "count": 5 }, { "kind": "all-right", "count": 2 }, { "kind": "order", "count": 2 }, { "kind": "gap-bank", "count": 4 }, { "kind": "one-right", "count": 2 } ] },
+      { "id": "listening", "minutes": 35, "clock": 23, "blocks": [
+        { "kind": "sum-heard", "count": 1 }, { "kind": "hear-all", "count": 2 }, { "kind": "hear-gaps", "count": 2 }, { "kind": "hear-summary", "count": 2 }, { "kind": "hear-one", "count": 2 }, { "kind": "hear-end", "count": 2 }, { "kind": "spot", "count": 2 }, { "kind": "dictation", "count": 3 } ] }
+    ]
+  },
   "bank": [
     {
       "kind": "gap-list",

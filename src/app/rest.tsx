@@ -4,7 +4,7 @@ import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
 import { KINDS } from './items/kinds.ts';
 import { PLAYED } from './items/mark.ts';
-import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX } from './items/names.ts';
+import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, SECTIONS as TIMED, mockNameOf, type Mock } from './items/names.ts';
 import { SPOKEN, isBrief, spokenIn, type Spoken } from './items/say.ts';
 import { WRITTEN, writtenIn, type Written } from './items/text.ts';
 import { offeredIn, type Filter } from './items/run.ts';
@@ -60,8 +60,10 @@ function OnText({ exam, of }: { exam: Exam; of: Written['kind'] }) { const L = u
 const speaking = new Part(() => import('./items/Speaking.tsx'));
 function OnSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 'speaking' }) { const L = usePart(speaking); return L ? <L.ItemSpeaking exam={exam} of={of} /> : <Frame page="practise"><Coming part={speaking} /></Frame>; }
 function OnItems({ exam, of }: { exam: Exam; of: Kind | Filter }) { const L = usePart(items); return L ? <L.ItemRounds exam={exam} of={of} /> : <Frame page="practise"><Coming part={items} /></Frame>; }
+const tests = new Part(() => import('./items/Test.tsx'));
+function OnTest({ exam, of }: { exam: Exam; of: Mock }) { const L = usePart(tests); return L ? <L.ItemTest exam={exam} of={of} /> : <Frame page="practise"><Coming part={tests} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = [...(isIn('pte-academic') ? ['quick', 'quick/listening', 'quick/both', 'quick/speaking', ...[...PLAYED, ...WRITTEN, ...SPOKEN].map(k => `quick/${k}`)] : []), 'mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
+const OWN = [...(isIn('pte-academic') ? ['quick', 'quick/listening', 'quick/both', 'quick/speaking', ...[...PLAYED, ...WRITTEN, ...SPOKEN].map(k => `quick/${k}`), ...TIMED.map(x => `mock/${x.id}`)] : []), 'mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -81,6 +83,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   const text = a === 'quick' && exam?.bank && writtenIn(exam.bank).find(k => k === b); if (text) return { title: KINDS[text].name, view: () => <OnText key={text} exam={exam} of={text} /> };
   const say = a === 'quick' && exam?.bank && spokenIn(exam.bank).find(k => k === b || (b === 'speaking' && isBrief(k))); if (say) return { title: b === 'speaking' ? SAID_MIX.name : KINDS[say].name, view: () => <OnSpeaking key={b} exam={exam} of={b === 'speaking' ? 'speaking' : say} /> };
   if (a === 'quick' && exam?.bank) { const here = offeredIn(exam.bank), kind = here.find(k => k === b), [of, title]: [Kind | Filter, string] = kind ? [kind, KINDS[kind].name] : b === 'listening' ? ['sound', HEARD_MIX.name] : b === 'both' ? ['no-speaking', BOTH_MIX.name] : ['no-sound', QUICK.name]; return b && !kind && !(of !== 'no-sound' && here.some(k => KINDS[k].needs.sound)) ? null : { title, view: () => <OnItems exam={exam} of={of} /> }; }
+  if (a === 'mock' && exam?.course) { const of: Mock | undefined = b ? TIMED.find(x => x.id === b)?.id : 'all'; return of ? { title: mockNameOf(of), view: () => <OnTest key={of} exam={exam} of={of} /> } : null; }
   if (a === 'mock' && !b && exam && !exam.bank) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
   const own = a === 'paper' && exam && sittingsOf(exam).find(x => mockOf(exam, x).path === [a, b].filter(Boolean).join('/')); if (own) return { title: mockOf(exam, own).name, view: () => <OnPaper exam={exam} of={own} /> };
   if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };

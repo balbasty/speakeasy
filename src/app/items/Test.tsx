@@ -1,0 +1,177 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { inWords, minutes } from '../lib/clock.ts';
+import { useOffline } from '../lib/offline.ts';
+import { wordCount } from '../lib/paper.ts';
+import { useGuard, useUnload } from '../lib/router.ts';
+import { addPractice, prepOf } from '../lib/state.ts';
+import { store } from '../lib/store.ts';
+import type { Exam } from '../lib/types.ts';
+import { stayAwake } from '../lib/wake.ts';
+import { inHours } from '../lib/whole.ts';
+import { useListener } from '../screens/Listen.tsx';
+import { LeaveQuestion } from '../screens/MockTalk.tsx';
+import { CUT } from '../screens/Talk.tsx';
+import { Dialog, Icon, Title, plural } from '../ui/bits.tsx';
+import { Frame } from '../ui/Frame.tsx';
+import { Spot } from '../ui/Scenes.tsx';
+import { BackButton, Session } from '../ui/Session.tsx';
+import { KINDS } from './kinds.ts';
+import { emptyIn, isHeard, isPlayed, markOf, sumIn, type Answers, type Heard, type Played } from './mark.ts';
+import { SECTIONS, mockNameOf, sectionName, type Mock } from './names.ts';
+import { Bar, Control, DO, Getting, Why, emptyWords, useOnce, useSeen, type Hearing } from './Round.tsx';
+import { usesIn } from './run.ts';
+import { hasSound, isSpoken } from './say.ts';
+import * as sit from './sit.ts';
+import type { Got, Sit } from './sit.ts';
+import { AskMic, Compare, Heard as HeardFirst, Says, Speak, useMic, type Said } from './Speaking.tsx';
+import { isWritten } from './text.ts';
+import type { Item, SectionId } from './types.ts';
+import { Desk, Heard as TalkFirst, WrittenBack, type Handed } from './Writing.tsx';
+
+/**
+ * A section of the test, or all three, with the clocks of the test: one exercise after the other, only forwards, and nothing is marked before the end. How far somebody got is in sit.ts. Here is what the page shows,
+ * and what stays in its memory: answers, texts and recordings. Only numbers are saved, and a note in this tab so that a reload costs one exercise.
+ */
+const TICK = 500, NOTE = 15_000; // milliseconds: how often the page looks at the clock, and writes it down
+const low = (id: SectionId) => sectionName(id).toLowerCase(), ofItem = (s: Sit) => sit.sectionOfItem(s.items[Math.min(s.at, s.items.length - 1)]!);
+/** Whether the section that is next, or going on, has something to say. */
+const speaks = (s: Sit, from = s.at) => s.items.slice(from).some(isSpoken);
+const soundsOf = (items: readonly Item[]) => items.flatMap(i => ('recording' in i ? [i.recording.id] : []));
+/** What stays on this page, by the id of the exercise. */
+interface Kept { said: Record<string, Said>; texts: Record<string, Handed>; shown: string[] }
+
+export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
+  const name = mockNameOf(of), hearing = useListener(exam), { hands, quiet, ask } = useMic(), mic = useRef(true), practices = () => prepOf(store.state, exam.id).practices;
+  /** A note of another section, or of all of them, is not for this page. */
+  const [noted] = useState(() => sit.readRun(exam, Date.now())), mine = noted && (of === 'all' ? noted.mode === 'test' : noted.mode === 'section' && ofItem(noted) === of) ? noted : null;
+  const [s, setS] = useState(mine), ref = useRef(s), [stage, setStage] = useState<'before' | 'again' | 'mic' | 'sounds' | 'run'>(mine ? 'again' : 'before'), [problem, setProblem] = useState(''), next = useRef<Sit | null>(null), loaded = useRef(false), wrote = useRef(0);
+  const [answers, setAnswers] = useState<Answers>({}), given = useRef(answers), [kept, setKept] = useState<Kept>({ said: {}, texts: {}, shown: [] }), [late, setLate] = useState<SectionId[]>([]), [look, setLook] = useState<string | null>(null), [ending, setEnding] = useState(false), [now, setNow] = useState(Date.now);
+  const item = s && stage === 'run' ? sit.itemOf(s) : null, going = stage === 'run' && (s?.is === 'item' || s?.is === 'held'), risk = stage === 'run' && (going || kept.shown.length > 0), way = useGuard(risk, 'practise'), { player } = hearing; useUnload(risk);
+
+  const write = () => { const x = ref.current; if (!x || x.is === 'over') return; wrote.current = Date.now(); sit.writeRun(sit.noteOf(x, exam.id, wrote.current)); };
+  const put = (x: Sit) => { ref.current = x; setS(x); if (x.is === 'over') sit.dropRun(); else write(); if (x.is === 'break' || x.is === 'over') quiet(); };
+  /** What came of the exercise on the screen goes into the practice of its kind. */
+  const settle = (x: Sit, got: Got | null): Sit => { const i = x.items[x.at]!, before = sit.goingOn(practices(), x), p = got && sit.practiceWith(before, i, got, Date.now()); if (!p || p === before) return x; store.update(y => addPractice(y, exam.id, p)); return { ...x, pid: p.id }; };
+  const gotOf = (i: Played, x: Sit): Got => ({ mark: markOf(i, given.current), secs: (Date.now() - x.from) / 1000 });
+  const shown = (i: Item, more: Partial<Pick<Kept, 'said' | 'texts'>> = {}) => setKept(k => ({ said: { ...k.said, ...more.said }, texts: { ...k.texts, ...more.texts }, shown: [...k.shown, i.id] }));
+  /** On to the next one, from a tap or because its time is over. Each tap gets the sound and the microphone ready for what comes later by itself. */
+  const move = (at: number, got: Got | null, more?: Parameters<typeof shown>[1]) => {
+    const x = ref.current; if (!x || x.is !== 'item' || x.at !== at) return; player.stop(); player.open(); hands.current?.wake();
+    if (got) shown(x.items[at]!, more); put(sit.done(settle(x, got), at, Date.now(), !document.hidden)); setNow(Date.now());
+  };
+  const onCut = () => { if (ref.current) put(sit.cut(ref.current)); };
+
+  const start = (x: Sit) => { loaded.current = true; put(sit.begin(x, Date.now())); setNow(Date.now()); setStage('run'); setEnding(false); scrollTo(0, 0); }, sounds = (x: Sit) => { next.current = x; if (loaded.current || !soundsOf(x.items.slice(x.at)).length) start(x); else setStage('sounds'); };
+  /** From a tap. */
+  const go = async (x: Sit, record: boolean) => {
+    next.current = x; mic.current = record; player.stop(); player.open(); setProblem(''); if (!record || !speaks(x)) { quiet(); return sounds(x); }
+    if (!hands.current?.on) setStage('mic'); const no = await ask(); if (no) setProblem(no); else if (no === '') sounds(x);
+  };
+  const fresh = (record: boolean) => { const uses = usesIn(practices()); void go(sit.sit(exam, of === 'all' ? 'test' : 'section', of === 'all' ? sit.testOf(exam, uses) : sit.sectionOf(exam, of, uses), Date.now()), record); };
+  /** After an interruption, the exercise that was on the screen counts as shown and without an answer. */
+  const lost = (x: Sit): Sit => { const i = x.items[x.at]!, y = settle(x, isPlayed(i) ? { mark: markOf(i, {}), secs: 1 } : { secs: 0, words: 0 }); put(y); return sit.past(y, Date.now()); };
+  const goOn = (record: boolean) => { const x = ref.current!; if (x.is === 'break') return void go(x, record); const y = lost(x); if (y.is === 'ready') void go(y, record); else { put(y); setStage('run'); } };
+  const end = () => { const x = ref.current!; player.stop(); setEnding(false); put(sit.stop(stage === 'again' && x.is === 'ready' ? lost(x) : x, Date.now())); setStage('run'); };
+
+  useEffect(() => { if (!going) return; const awake = stayAwake(), looks = () => { if (!document.hidden && ref.current) { const x = sit.looks(ref.current, Date.now()); if (x !== ref.current) put(x); } }; looks(); document.addEventListener('visibilitychange', looks); return () => { document.removeEventListener('visibilitychange', looks); awake(); }; }, [going]);
+  const shared = !!s && going && sit.leftIn(s, now) !== null;
+  // The clock of a section goes on while the page is hidden, as in the test.
+  useEffect(() => {
+    if (!going) return; const timer = setInterval(() => {
+      const t = Date.now(), x = ref.current!; if (t - wrote.current >= NOTE) write(); if (!shared) return; const i = sit.itemOf(x);
+      if (i && isPlayed(i) && sit.isUp(x, t)) { player.stop(); shown(i); setLate(l => [...l, sit.sectionOfItem(i)]); put(sit.up(settle(x, gotOf(i, x)), t)); } setNow(t);
+    }, TICK); return () => clearInterval(timer);
+  }, [going, shared]);
+  useEffect(() => write, []); // whoever leaves can come back
+
+  if (stage === 'before') return <Before exam={exam} of={of} name={name} other={!!noted && !mine} onStart={fresh} />;
+  if (stage === 'mic') return <AskMic title={name} problem={problem} onLeave={() => { quiet(); setStage(s ? 'again' : 'before'); }} onWithout={() => void go(next.current!, false)} onRetry={() => void go(next.current!, true)} />;
+  if (stage === 'sounds') { const x = next.current!, ids = soundsOf(x.items.slice(x.at)); return <Getting title={name} ids={ids} alone={ids.length === x.items.length - x.at} player={player} onReady={here => start(here ? sit.without(x, new Set(x.items.flatMap(i => ('recording' in i && !here.has(i.recording.id) ? [i.id] : [])))) : x)} onExit={() => { quiet(); setStage(s ? 'again' : 'before'); }} />; }
+  if (!s) return null;
+  if (stage === 'again') return <Again s={s} name={name} onGo={goOn} onEnd={end} onLeave={way.exit} />;
+
+  const leave = () => setEnding(true), stay = () => { setEnding(false); way.stay(); };
+  if (going) {
+    const question = (ending || way.asked) && <Dialog title="End the exam?" onClose={stay}><p>What you finished is counted. The exercise that is open is not. The clock goes on while you decide.{way.asked && ' If you leave the page, your answers, texts and recordings are deleted. For four hours, you can go on in this tab with the next exercise.'}</p>
+      <p class="row"><button type="button" class="btn main" onClick={stay}>Go on</button><button type="button" class="btn" onClick={end}>End the exam</button>{way.asked && <button type="button" class="btn" onClick={way.leave}>Leave the page</button>}</p></Dialog>;
+    if (!item) return <Session title={name} onLeave={leave} scrollKey="held" actions={null}><Title>The next exercise waits for you</Title>{question}</Session>;
+    const { at } = s, left = sit.leftIn(s, now), title = `Exercise ${at + 1} of\u00a0${s.items.length}`, place = { title, onLeave: leave, onCut };
+    const aside = left !== null && <p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(Math.max(0, Math.ceil(left / 60_000)) * 60)}`}><span>{minutes(left)}</span> left</p>;
+    const change = (more: Answers) => { given.current = { ...given.current, ...more }; setAnswers(given.current); };
+    const talked = (x: Said) => { if (x.cut && Object.values(CUT).includes(x.cut)) onCut(); move(at, { secs: x.secs }, { said: { [item.id]: x } }); }, wrote_ = (d: Handed) => move(at, { secs: d.ms / 1000, words: d.hand ? null : wordCount(d.text) }, { texts: { [item.id]: d } });
+    const sheet = { ...place, aside, answers, onAnswer: change, onNext: (skip?: boolean) => move(at, skip ? null : gotOf(item as Played, ref.current!)) }, speech = { ...place, aside: null, timed: true, mic, hands: hands.current, onDone: talked };
+    return <>{isPlayed(item) ? (isHeard(item) ? <Listening key={at} item={item} hearing={hearing} {...sheet} /> : <Reading key={at} item={item} {...sheet} />)
+      : isSpoken(item) ? (hasSound(item) ? <HeardFirst key={at} item={item} hearing={hearing} onPass={() => move(at, null)} {...speech} /> : <Speak key={at} item={item} {...speech} />)
+      : isWritten(item) && (item.kind === 'sum-heard' ? <TalkFirst key={at} item={item} hearing={hearing} timed {...place} onDone={wrote_} /> : <Desk key={at} item={item} timed {...place} onDone={wrote_} />)}
+      {left !== null && <p class="sr" role="status">{left <= 60_000 && 'One minute left.'}</p>}{question}</>;
+  }
+
+  /* A section is over, or all of it. */
+  const parts = sit.partsOf(s.items), after = s.is === 'break' ? parts.find(p => p.from === s.at)! : null, here = parts.filter(p => !after || p.to === after.from), results = sit.resultsOf(practices(), s).filter(r => here.some(p => p.id === r.id)), question = way.asked && <LeaveQuestion title="Leave without looking back?" way={way}>Your answers, texts and recordings are only on this page. If you leave it, they are deleted. Your points stay.</LeaveQuestion>;
+  const open = (id: string | null) => { player.stop(); setLook(id); }, seen = s.items.filter(i => kept.shown.includes(i.id)), at = seen.findIndex(i => i.id === look);
+  if (at >= 0) return <><Session title="Your answers" back="Your results" onLeave={() => open(null)} scrollKey={look!} actions={<>{seen[at + 1] && <button type="button" class="btn main" onClick={() => open(seen[at + 1]!.id)}>Next</button>}<BackButton to="your results" main={!seen[at + 1]} onClick={() => open(null)} /></>}><LookBack key={look} item={seen[at]!} answers={answers} kept={kept} hearing={hearing} /></Session>{question}</>;
+  const all = Math.max(1, Math.round((s.ended - s.since) / 60e3)), rest = Math.floor(s.rest / 60e3);
+  return <Session title={name} back="Practise" onLeave={way.exit} scrollKey={s.is === 'break' ? `break ${s.at}` : 'end'} actions={after ? <button type="button" class="btn main" onClick={() => void go(ref.current!, mic.current)}>Go on: {sectionName(after.id)}</button> : <BackButton to="Practise" main onClick={way.exit} />}>
+    <Title sub={after ? undefined : `${mine?.is === 'ready' ? '' : `It took ${inHours(all)}${rest ? `, with ${inHours(rest)} of breaks` : ''}.`}${s.cuts ? ` It was interrupted ${s.cuts === 1 ? 'once' : `${s.cuts} times`}.` : ''}`} art={<Spot part="mock" />}>{after ? `End of the ${low(here.at(-1)!.id)}` : of === 'all' ? 'Your whole exam' : `Your ${low(of)}`}</Title>
+    {after && <section class="card"><h2>Next: {sectionName(after.id)}</h2><p>You can take a break now. When you go on, the clock starts at once.</p><p class="row"><button type="button" class="btn quiet" onClick={end}>End the exam here</button></p></section>}
+    {results.map(r => <section key={r.id} class="card"><h2>{sectionName(r.id)}</h2>{late.includes(r.id) && <p>The time was over.</p>}{r.lines.some(l => l.text) ? <ul class="log">{r.lines.map(l => <li key={l.kind}><b>{KINDS[l.kind].name}</b><span>{l.text ?? 'Not counted'}</span></li>)}</ul> : <p>Nothing was counted.</p>}{r.unseen > 0 && <p class="soft">{plural(r.unseen, 'exercise')} had no turn, and {r.unseen === 1 ? 'is' : 'are'} not counted.</p>}</section>)}
+    {seen.length > 0 && <section class="card"><h2>Your answers</h2><p>{seen.some(isPlayed) && 'See what was right, and why. '}{seen.some(isSpoken) && 'Listen to yourself, and compare. '}{seen.some(isWritten) && 'Compare your text with a model. '}All this is only on this page, until you leave it.{mine && ' What you did before this page was opened again is gone.'}</p>
+      {here.map(p => { const own = seen.filter(i => sit.sectionOfItem(i) === p.id); return own.length > 0 && <details key={p.id} open={here.length === 1}><summary>{sectionName(p.id)}</summary><ul class="topics">{own.map(i => <li key={i.id}><button type="button" onClick={() => open(i.id)}><span><b>{i.title}</b><span>{KINDS[i.kind].name}</span><small>{came(i, answers, kept)}</small></span><Icon name="next" /></button></li>)}</ul></details>; })}</section>}
+    {!after && <section class="card"><h2>What this says</h2><p>These are your points here. The app did not mark what you said or wrote, and it cannot tell you a PTE score or a level.</p><p><a class="onward" href="#/progress">See your progress</a></p></section>}{question}
+  </Session>;
+}
+
+/** What came of an exercise, in a few words. */
+const came = (i: Item, answers: Answers, kept: Kept): string => { if (isPlayed(i)) return `${sumIn(markOf(i, answers), !!KINDS[i.kind].minus)} points`; const d = kept.texts[i.id], x = kept.said[i.id]; return d ? (d.hand ? 'By hand' : plural(wordCount(d.text), 'word')) : x?.secs ? inWords(Math.max(1, x.secs)) : 'Nothing was recorded'; };
+function LookBack({ item, answers, kept, hearing }: { item: Item; answers: Answers; kept: Kept; hearing: Hearing }) {
+  const top = useRef<HTMLHeadingElement>(null); useEffect(() => { top.current?.focus({ preventScroll: true }); return () => hearing.player.stop(); }, []);
+  return isPlayed(item) ? <Why item={item} answers={answers} top={top} hearing={hearing} /> : isSpoken(item) ? <Compare item={item} said={kept.said[item.id]!} open={false} hearing={hearing} /> : isWritten(item) ? <WrittenBack item={item} done={kept.texts[item.id]!} hearing={hearing} /> : null;
+}
+
+/* ---------- Exercises with a clock for all of them ---------- */
+interface Sheet<I> { item: I; title: string; aside: ComponentChildren; answers: Answers; onAnswer: (more: Answers) => void; onNext: (skip?: boolean) => void; onLeave: () => void }
+/** One more question before somebody goes on without an answer, as in the test. */
+function useNext({ item, answers, onAnswer, onNext }: Sheet<Played>) {
+  const [sure, setSure] = useState(false), empty = emptyIn(item, answers), top = useRef<HTMLHeadingElement>(null); useEffect(() => { top.current?.focus({ preventScroll: true }); }, []); useSeen();
+  return { control: <Control item={item} answers={answers} onAnswer={more => { setSure(false); onAnswer(more); }} />, head: <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>,
+    asking: <p class="ask-first" role="status">{sure && `${emptyWords(item, empty)} Go on anyway?`}</p>, text: sure ? 'Go on anyway' : 'Next', press: () => (empty && !sure ? setSure(true) : onNext()) };
+}
+function Reading(p: Sheet<Played>) { const { control, head, asking, text, press } = useNext(p); return <Session title={p.title} aside={p.aside} onLeave={p.onLeave} scrollKey="do" actions={<>{asking}<button type="button" class="btn main" onClick={press}>{text}</button></>}>{head}{control}</Session>; }
+/** The sound begins by itself. While it plays there is nothing to press. */
+function Listening({ hearing, onCut, ...p }: Sheet<Heard> & { hearing: Hearing; onCut: () => void }) {
+  const { control, head, asking, text, press } = useNext(p), { o, left, play } = useOnce(p.item, hearing, onCut), over = o.is === 'over';
+  return <Session title={p.title} aside={p.aside} onLeave={p.onLeave} scrollKey="do" actions={<>{over && asking}{o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled={!over} onClick={() => { if (over) press(); }}>{text}</button>}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={() => p.onNext(true)}>Go on without it</button>}</>}>
+    <Bar o={o} left={left} soon="The sound starts in" />{head}{o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' && <Says>This sound is not here. If you go on without it, this exercise is not counted.</Says>}
+    {control}<p class="sr" role="status">{over ? 'The recording is over.' : ''}</p>
+  </Session>;
+}
+
+/* ---------- Before it begins ---------- */
+/** Which clocks are ours, in one sentence for each. */
+const OURS: Record<SectionId, (s: sit.Section) => string> = {
+  'speaking-writing': () => 'The times to speak and to write are those of the test.',
+  reading: s => `One clock runs for the whole part. Its ${s.clock} minutes are our choice: the test gives ${SECTIONS[1].minutes}.`,
+  listening: s => `The first text has 10 minutes, as in the test. One clock of ${s.clock} minutes for all the rest is our choice, because we could not find out how the test does it.`,
+};
+function Before({ exam, of, name, other, onStart }: { exam: Exam; of: Mock; name: string; other: boolean; onStart: (record: boolean) => void }) {
+  const parts = sit.sectionsHere(exam).filter(s => of === 'all' || s.id === of), all = of === 'all', says = parts.some(s => s.id === 'speaking-writing'), heard = parts.some(s => s.id !== 'reading'), stored = useOffline().state, long = parts.reduce((n, s) => n + s.minutes, 0), n = parts.reduce((k, s) => k + sit.countIn(s), 0);
+  return <Frame page="practise">
+    <Title sub={`${n} exercises, one after the other. It takes about ${inHours(Math.round(long / 5) * 5)}.`} art={<Spot part="mock" />}>{name}</Title>
+    <section class="card"><h2>What will happen</h2>{all ? <ol class="how">{parts.map(s => <li key={s.id}><b>{sectionName(s.id)}, about {s.minutes} minutes.</b> {OURS[s.id](s)}</li>)}</ol> : <p>{OURS[parts[0]!.id](parts[0]!)}</p>}
+      <p>As in the test, you cannot go back to an exercise{heard && ', and you hear every recording once'}. {says && 'The sounds and the microphone start by themselves. '}{of === 'speaking-writing' ? 'At the end you listen to yourself, and compare.' : `You see what was right, and why, at the end${all ? ' of each part' : ''}.`}</p>{all && <p>The real test has no break. Here you can take one between two parts.</p>}</section>
+    <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place{heard && ', and sound: headphones are best'}.</li>{says && <li>A microphone. You can also do it without recording.</li>}{long > 40 && <li>A full battery, or a charger.</li>}{heard && stored !== 'done' && stored !== 'none' && <li>A connection until the sounds are ready.</li>}<li>Keep this page open. If something closes it, you lose one exercise and can go on for four hours.</li></ul></section>
+    <section class="card start"><h2>Ready?</h2>{other && <p><b>You have another mock exam that is not finished.</b> If you start here, you cannot go on with it.</p>}
+      <div class="row">{says ? <><button type="button" class="btn main" onClick={() => onStart(true)}>Start and record</button><button type="button" class="btn" onClick={() => onStart(false)}>Start without recording</button></> : <button type="button" class="btn main" onClick={() => onStart(false)}>Start</button>}</div>
+      <p class="soft">Your answers{says && ', texts and recordings'}{!says && heard && ' and your text'} are only on this page until you leave it. The app saves your points and times.</p></section>
+  </Frame>;
+}
+/** After a reload, or for somebody who comes back. */
+function Again({ s, name, onGo, onEnd, onLeave }: { s: Sit; name: string; onGo: (record: boolean) => void; onEnd: () => void; onLeave: () => void }) {
+  const cut = s.is === 'ready', id = ofItem(s), record = speaks(s, s.at + Number(cut)), last = cut && s.at === s.items.length - 1;
+  return <Session title={name} onLeave={onLeave} scrollKey="again" actions={record && !last ? <><button type="button" class="btn main" onClick={() => onGo(true)}>Go on and record</button><button type="button" class="btn" onClick={() => onGo(false)}>Without recording</button></> : <button type="button" class="btn main" onClick={() => onGo(false)}>{last ? 'See your results' : 'Go on'}</button>}>
+    <Title art={<Spot part="mock" />}>{cut ? 'Your exam was interrupted' : `Next: ${sectionName(id)}`}</Title>
+    <section class="card">{cut ? <p>It stopped at exercise {s.at + 1} of {s.items.length}. That exercise is gone, and counts as one without an answer.{!last && ' You go on with the next one. The time that you were away is not counted.'}</p> : <p>When you go on, the clock starts at once.</p>}<p>Your points are saved. Your answers, texts and recordings are gone.</p>
+      {!last && <p class="row"><button type="button" class="btn quiet" onClick={onEnd}>End the exam here</button></p>}</section>
+  </Session>;
+}

@@ -28,7 +28,7 @@ import type { ItemOf, Kind } from './types.ts';
 /** Rounds of short items: one on the screen at a time, then what was right and why. The answers stay in the memory of this page. */
 
 /** What to do, above an item. */
-const DO: Record<Played['kind'], string> = {
+export const DO: Record<Played['kind'], string> = {
   'gap-list': 'Choose the word that fits each gap.',
   'gap-bank': 'Put a word into each gap. Some words are left over.',
   order: 'Put the parts in the right order.',
@@ -75,7 +75,7 @@ export function ItemRounds({ exam, of }: { exam: Exam; of: Kind | Filter }) {
 }
 
 /** What was not done yet, as a question before the check. */
-const emptyWords = (i: Played, n: number): string => (i.kind === 'dictation' ? 'You have not written anything.' : i.kind === 'spot' ? 'You have not chosen any words.' : 'gaps' in i ? `${n} ${n === 1 ? 'gap is' : 'gaps are'} empty.` : i.kind === 'order' ? 'You have not moved anything.' : 'You have not chosen anything.');
+export const emptyWords = (i: Played, n: number): string => (i.kind === 'dictation' ? 'You have not written anything.' : i.kind === 'spot' ? 'You have not chosen any words.' : 'gaps' in i ? `${n} ${n === 1 ? 'gap is' : 'gaps are'} empty.` : i.kind === 'order' ? 'You have not moved anything.' : 'You have not chosen anything.');
 
 const soundsIn = (r: Run): string[] => r.steps.flatMap(({ item }) => (isHeard(item) ? [item.recording.id] : []));
 /** The sounds come before the exercises, so that nobody waits in the middle of one. `onReady`: with those that are here, if somebody goes on without the others. `alone`: nothing is left without them. */
@@ -119,15 +119,16 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
 }
 
 /* ---------- Something heard once ---------- */
-/** Lets the player follow the state in once.ts. Nothing else starts or stops the sound here, and what comes too late finds another state or another turn. */
-export function useOnce(item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, on }: { player: Player; on: Ears }) {
+/** Lets the player follow the state in once.ts. Nothing else starts or stops the sound here, and what comes too late finds another state or another turn. `onCut`: this is the test, where nothing is heard again and nothing waits, and this hears of a sound that was cut. */
+export function useOnce(item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, on }: { player: Player; on: Ears }, onCut?: () => void) {
   const secs = item.look ?? KINDS[item.kind].look ?? 0, [o, set] = useState(() => once.look(secs * 1000, Date.now())), ref = useRef(o), [now, setNow] = useState(Date.now);
   const act = (f: (o: Once, now: number) => Once): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
   /** Called by the timer, or by the tap itself: a browser that wants a tap must see it. */
   const play = () => { if (!act(once.ask)) return; const { turn } = ref.current; void player.play(item.recording.id).then(() => act(x => once.ended(x, turn))); };
-  const stopped = () => { if (act(once.cut)) player.stop(); }, seen = () => { if (!document.hidden) act(once.back); else { const was = ref.current; act(once.away); if (was.is === 'start' || was.is === 'playing') player.stop(); } };
+  const heard = (f: (o: Once) => Once) => { const was = ref.current; if (!act(f)) return false; if (was.is === 'playing' && ref.current.is === 'over') onCut?.(); return true; };
+  const stopped = () => { if (onCut ? heard(once.lost) : act(once.cut)) player.stop(); }, seen = () => { if (onCut) return; if (!document.hidden) act(once.back); else { const was = ref.current; act(once.away); if (was.is === 'start' || was.is === 'playing') player.stop(); } };
   useLayoutEffect(() => {
-    on.current = { sound: s => act(x => once.said(x, s)), cut: stopped }; if (document.hidden) seen(); document.addEventListener('visibilitychange', seen); const awake = stayAwake();
+    on.current = { sound: s => { if (onCut) heard(x => once.saidOnce(x, s)); else act(x => once.said(x, s)); }, cut: stopped }; if (document.hidden) seen(); document.addEventListener('visibilitychange', seen); const awake = stayAwake();
     return () => { document.removeEventListener('visibilitychange', seen); on.current = null; awake(); player.stop(); };
   }, []);
   useEffect(() => { if (o.is !== 'look') return; const timer = setInterval(() => { if (once.isDue(ref.current, Date.now())) play(); else setNow(Date.now()); }, 200); return () => clearInterval(timer); }, [o.is]);
@@ -170,14 +171,14 @@ export function Replay({ of: r, marks = [], tone = false, words = true, hearing:
     {words && <details><summary>Read what was said</summary><div class="transcript">{r.turns.map((t, i) => <p key={i}>{many && <b>{nameIn(r, t.by)}: </b>}{said(t.text)}{tone && i === r.turns.length - 1 && ' …'}</p>)}</div></details>}</section>;
 }
 
-function Control({ item, ...rest }: { item: Played; answers: Answers; onAnswer: (more: Answers) => void }) {
+export function Control({ item, ...rest }: { item: Played; answers: Answers; onAnswer: (more: Answers) => void }) {
   return item.kind === 'order' ? <Order item={item} {...rest} /> : item.kind === 'gap-bank' ? <Bank item={item} {...rest} /> : item.kind === 'gap-list' ? <Lists item={item} {...rest} /> : item.kind === 'hear-gaps' ? <Write item={item} {...rest} /> : item.kind === 'spot' ? <Spots item={item} {...rest} /> : item.kind === 'dictation' ? <Sentence item={item} {...rest} /> : <Ticks item={item} {...rest} />;
 }
 
 /* ---------- Afterwards ---------- */
 /** Right or wrong in words and with a sign. Why something is wrong is there at once, and the rest is folded. */
 const Line = ({ right, head, says, children, more }: { right: boolean; head: ComponentChildren; says: ComponentChildren; children?: ComponentChildren; more?: ComponentChildren }) => <li class={right ? 'right' : 'wrong'}><p>{head}</p><p class="msg"><Icon name={right ? 'tick' : 'close'} size={20} /> <span>{says}</span></p>{right && !children && !more ? null : right ? <details><summary>Why</summary>{children}{more}</details> : <>{children}{more}</>}</li>;
-function Why({ item, answers, top, again, back, hearing }: { item: Played; answers: Answers; top: { current: HTMLHeadingElement | null }; again: boolean; back: boolean; hearing: Hearing }) {
+export function Why({ item, answers, top, again = false, back = false, hearing }: { item: Played; answers: Answers; top: { current: HTMLHeadingElement | null }; again?: boolean; back?: boolean; hearing: Hearing }) {
   const m = markOf(item, answers);
   return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{m.points === m.of ? 'All right' : m.points ? 'Partly right' : 'Not right'}</h1><p><b>{asSentence(item.title)}</b> {sumIn(m, !!KINDS[item.kind].minus)} {m.of === 1 ? 'point' : 'points'}{again ? ', not counted this time' : ''}.{back && ' This one comes back at the end of the round.'}</p></header>
     {item.kind === 'order' ? <Pairs item={item} answers={answers} /> : item.kind === 'gap-list' || item.kind === 'gap-bank' ? <Gaps item={item} answers={answers} /> : item.kind === 'hear-gaps' ? <Written item={item} answers={answers} /> : item.kind === 'spot' ? <Spotted item={item} answers={answers} /> : item.kind === 'dictation' ? <Dictated item={item} answers={answers} /> : <Chosen item={item} answers={answers} />}

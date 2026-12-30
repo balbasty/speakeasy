@@ -29,3 +29,8 @@ export const cut = (o: Once): Once => (o.is === 'start' || o.is === 'playing' ? 
 export const again = (o: Once, now: number): Once => (o.is === 'cut' ? look(o.ms, now, o.turn) : o);
 export const away = (o: Once, now: number): Once => (o.is === 'look' ? { ...o, clock: pause(o.clock, now) } : cut(o));
 export const back = (o: Once, now: number): Once => (o.is === 'look' ? { ...o, clock: run(o.clock, now) } : o);
+
+/* In the test nothing is heard a second time, and its clocks go on while the page is hidden. */
+/** What was cut counts as heard. If nothing had been heard yet, a tap can start it. */
+export const lost = (o: Once): Once => (o.is === 'playing' || o.is === 'cut' ? { ...o, is: 'over' } : o.is === 'start' ? { ...o, is: 'blocked' } : o);
+export const saidOnce = (o: Once, s: Sound): Once => { const x = said(o, s); return x.is === 'cut' ? lost(x) : x; };

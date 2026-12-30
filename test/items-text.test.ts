@@ -39,7 +39,7 @@ describe('a text', () => {
 });
 
 describe('the check of these items', () => {
-  const says = (i: unknown) => checkItems({ ...banked(), bank: [i] }).join('\n'), spoil = <T,>(kind: Kind, f: (i: T) => unknown) => { const i = first(kind); f(i as T); return says(i); };
+  const says = (i: unknown) => checkItems({ ...banked(), course: undefined, bank: [i] }).join('\n'), spoil = <T,>(kind: Kind, f: (i: T) => unknown) => { const i = first(kind); f(i as T); return says(i); };
   type Any = { text: string; prompt: string; model: string; points: string[]; checklist: string[]; options: { text: string; correct?: true; proof?: string }[]; recording: { id: string; turns: { text: string }[] }; [f: string]: unknown };
   it('takes them as they are', () => { for (const k of ['hear-all', 'hear-one', 'hear-summary', ...WRITTEN] as const) expect(says(first(k)), k).toBe(''); });
   it.each<[string, string]>([

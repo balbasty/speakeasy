@@ -51,23 +51,33 @@ const HOW: Record<Spoken['kind'], string[]> = {
 const HARD = 'In the test, three seconds of silence can end the recording. Here they never do, so you can stop and think.', JUDGE = 'The app does not mark what you say.';
 const NUMBERS = [3, 5, 10] as const;
 /** What came of the time to speak. `take`: null without a recording. In memory only, and only until the next exercise. */
-interface Said { take: Take | null; secs: number; cut?: string }
+export interface Said { take: Take | null; secs: number; cut?: string }
+
+/** The microphone of a page, asked for in the tap on Start. `ask`: what went wrong, or nothing if it is ready, or null if somebody has left meanwhile. */
+export function useMic() {
+  const hands = useRef<Hands | null>(null), asking = useRef<AbortController | null>(null), quiet = () => { asking.current?.abort(); hands.current?.sleep(); hands.current = null; }; useEffect(() => quiet, []);
+  const ask = async (): Promise<string | null> => {
+    if (hands.current?.on) { hands.current.wake(); return ''; } // it has worked before
+    quiet(); const h = hands.current = new Hands(false), mine = asking.current = new AbortController(); h.noisy = true; // `noisy`: the app never ends a turn because of silence
+    try { await h.turn({ kind: 'answer', begun: true, most: 1 }, mine.signal, () => {}, () => {}); if (mine.signal.aborted) return null; mine.abort(); return ''; } catch (e) { if (mine.signal.aborted) return null; quiet(); return MIC[e instanceof MicError ? e.problem : 'busy']; }
+  };
+  return { hands, quiet, ask };
+}
+/** While the browser asks, and when there is no microphone. */
+export const AskMic = ({ title, problem, onLeave, onWithout, onRetry }: { title: string; problem: string; onLeave: () => void; onWithout: () => void; onRetry: () => void }) => <Session title={title} onLeave={onLeave} scrollKey="mic" actions={problem ? <><button type="button" class="btn main" onClick={onWithout}>Go on without recording</button><button type="button" class="btn" onClick={onRetry}>Try again</button></> : null}>
+  {problem ? <><Title key="no">No microphone</Title><p role="alert">{problem}</p><p>You can do every exercise without recording: speak aloud, and compare from memory.</p></> : <><Title key="ask">Starting the microphone</Title><p role="status">Your browser may ask to use it.</p></>}</Session>;
 
 export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 'speaking' }) {
   const s = useStore(), kind = of === 'speaking' ? null : of, info = kind && KINDS[kind], long = !!kind && !isBrief(kind), bank = exam.bank!, all = bank.filter(isSpoken).filter(i => i.kind === kind), uses = usesIn(prepOf(s, exam.id).practices), name = info?.name ?? SAID_MIX.name, { prepare, speak } = kind ? timesOf(kind) : { prepare: 0, speak: 0 };
-  const [pick, setPick] = useState('any'), [n, setN] = useState<number>(5), [timed, setTimed] = useState(true), [turns, setTurns] = useState<Turn[] | null>(null), [stage, setStage] = useState<'setup' | 'mic' | 'sounds' | 'round'>('setup'), [record, setRecord] = useState(true), [problem, setProblem] = useState(''), count = useRef(0), hearing = useListener(exam), hands = useRef<Hands | null>(null), asking = useRef<AbortController | null>(null);
-  const quiet = () => { asking.current?.abort(); hands.current?.sleep(); hands.current = null; }; useEffect(() => quiet, []);
+  const [pick, setPick] = useState('any'), [n, setN] = useState<number>(5), [timed, setTimed] = useState(true), [turns, setTurns] = useState<Turn[] | null>(null), [stage, setStage] = useState<'setup' | 'mic' | 'sounds' | 'round'>('setup'), [record, setRecord] = useState(true), [problem, setProblem] = useState(''), count = useRef(0), hearing = useListener(exam), { hands, quiet, ask } = useMic();
   const sounds = (ts: readonly Turn[]) => ts.flatMap(t => (hasSound(t.item) ? [t.item.recording.id] : [])), ahead = (ts: readonly Turn[]) => setStage(sounds(ts).length ? 'sounds' : 'round'), exit = () => { quiet(); go('practise'); };
   /** From a tap. The browser asks for the microphone now, and not when somebody has just heard a sentence. */
   const begin = async (mic: boolean, ts = turnsOf(bank, of, n, uses, pick === 'any' ? undefined : pick)) => {
-    count.current++; hearing.player.stop(); hearing.player.open(); setTurns(ts); setRecord(mic); setProblem(''); if (mic && hands.current?.on) { hands.current.wake(); return ahead(ts); } // it has worked before
-    quiet(); if (!mic) return ahead(ts);
-    const h = hands.current = new Hands(false), mine = asking.current = new AbortController(); h.noisy = true; setStage('mic'); // `noisy`: the app never ends a turn because of silence
-    try { await h.turn({ kind: 'answer', begun: true, most: 1 }, mine.signal, () => {}, () => {}); if (mine.signal.aborted) return; mine.abort(); ahead(ts); } catch (e) { if (mine.signal.aborted) return; quiet(); setProblem(MIC[e instanceof MicError ? e.problem : 'busy']); }
+    count.current++; hearing.player.stop(); hearing.player.open(); setTurns(ts); setRecord(mic); setProblem(''); if (!mic) { quiet(); return ahead(ts); }
+    if (!hands.current?.on) setStage('mic'); const no = await ask(); if (no) setProblem(no); else if (no === '') ahead(ts);
   };
   const again = () => { setPick('any'); void begin(record, turnsOf(bank, of, n, uses)); };
-  if (stage === 'mic') return <Session title={name} onLeave={() => { quiet(); setStage('setup'); }} scrollKey="mic" actions={problem ? <><button type="button" class="btn main" onClick={() => void begin(false, turns!)}>Go on without recording</button><button type="button" class="btn" onClick={() => void begin(true, turns!)}>Try again</button></> : null}>
-    {problem ? <><Title key="no">No microphone</Title><p role="alert">{problem}</p><p>You can do every exercise without recording: speak aloud, and compare from memory.</p></> : <><Title key="ask">Starting the microphone</Title><p role="status">Your browser may ask to use it.</p></>}</Session>;
+  if (stage === 'mic') return <AskMic title={name} problem={problem} onLeave={() => { quiet(); setStage('setup'); }} onWithout={() => void begin(false, turns!)} onRetry={() => void begin(true, turns!)} />;
   if (stage === 'sounds') return <Getting key={count.current} title={name} ids={sounds(turns!)} alone={turns!.every(t => hasSound(t.item))} player={hearing.player} onReady={here => { if (here) setTurns(turns!.filter(t => !hasSound(t.item) || here.has(t.item.recording.id))); setStage('round'); }} onExit={() => { quiet(); setStage('setup'); }} />;
   if (stage === 'round') return <Round key={count.current} exam={exam} phase={kind ?? MIXED} title={name} first={turns!} timed={timed} record={record} hands={hands.current} hearing={hearing} onAgain={again} onExit={exit} />;
   const [least, most] = info?.inTest ?? [0, 0];
@@ -103,25 +113,26 @@ function Round({ exam, phase, title, first, timed, record, hands, hearing, onAga
 }
 
 interface Place { title: string; aside: ComponentChildren; onLeave: () => void }
-interface Speaking extends Place { item: Spoken; timed: boolean; mic: { current: boolean }; hands: Hands | null; onDone: (x: Said) => void }
+/** `onCut`: this is the test. Nothing begins sooner, nothing waits, and nothing is heard again. It hears of a sound that something has cut. */
+interface Speaking extends Place { item: Spoken; timed: boolean; mic: { current: boolean }; hands: Hands | null; onCut?: () => void; onDone: (x: Said) => void }
 /** The sound comes first, once, and then the time to get ready. */
-function Heard({ item, hearing, onPass, ...rest }: Omit<Speaking, 'item'> & { item: SpokenTo; hearing: Hearing; onPass: () => void }) {
-  const { o, left, play, again } = useOnce(item, hearing); if (o.is === 'over') return <Speak item={item} heard {...rest} />;
-  const main = o.is === 'look' ? <button key="main" type="button" class="btn main" onClick={play}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { hearing.player.open(); rest.hands?.wake(); again(); }}>Start this exercise again</button> : o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled>Listen</button>;
+export function Heard({ item, hearing, onPass, ...rest }: Omit<Speaking, 'item'> & { item: SpokenTo; hearing: Hearing; onPass: () => void }) {
+  const { o, left, play, again } = useOnce(item, hearing, rest.onCut); if (o.is === 'over') return <Speak item={item} heard {...rest} />;
+  const main = o.is === 'look' && !rest.onCut ? <button key="main" type="button" class="btn main" onClick={play}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { hearing.player.open(); rest.hands?.wake(); again(); }}>Start this exercise again</button> : o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled>Listen</button>;
   return <Session title={rest.title} onLeave={rest.onLeave} aside={rest.aside} scrollKey="do" actions={<>{main}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={onPass}>Go on without it</button>}</>}>
     <Bar o={o} left={left} soon="The sound starts in" /><Head item={item} />
     {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again: it still counts once.</Says>}
     <Matter item={item} /><p class="sr" role="status">{o.is === 'look' && `The sound starts in ${item.look ?? KINDS[item.kind].look} seconds.`}</p>
   </Session>;
 }
-const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" role="alert"><Icon name="info" size={20} /> <span>{children}</span></p>;
+export const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" role="alert"><Icon name="info" size={20} /> <span>{children}</span></p>;
 function Head({ item, focus = true }: { item: Spoken; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{item.title}</h1><p>{DO[item.kind]}</p></header>; }
 /** What stays on the page while somebody gets ready and speaks. */
 const Matter = ({ item }: { item: Spoken }) => (item.kind === 'intro' ? <section class="card"><p>{item.prompt}</p></section> : item.kind === 'read-aloud' ? <section class="card reading"><Paragraphs text={item.text} /></section> : item.kind === 'situation' ? <section class="card"><Paragraphs text={item.text} /></section> : item.kind === 'figure' ? <Figures of={[item.figure]} /> : null);
 
 const NOW: Record<Speech['is'], [IconName, string]> = { prepare: ['clock', 'Get ready'], wait: ['info', 'Your turn'], opening: ['clock', 'Starting the microphone'], speaking: ['practise', 'Speak now'], over: ['tick', 'Finished'] };
 /** The time to get ready, and the time to speak. The words change each time, so nobody needs a tone or a colour. */
-function Speak({ item, heard = false, timed, mic, hands, title, aside, onLeave, onDone }: Speaking & { heard?: boolean }) {
+export function Speak({ item, heard = false, timed, mic, hands, title, aside, onCut, onLeave, onDone }: Speaking & { heard?: boolean }) {
   const { prepare, speak } = timesOf(item.kind), secs = timed ? speak : null;
   const [s, set] = useState(() => { const x = say.ready(timed ? prepare : null, Date.now()); return timed || !heard ? x : say.holdOn(x); }), ref = useRef(s), [now, setNow] = useState(Date.now), [problem, setProblem] = useState(''), taking = useRef<Taking | null>(null), stop = useRef<AbortController | null>(null), meter = useRef<HTMLMeterElement>(null), from = useRef(0), finished = useRef(false);
   const act = (f: (s: Speech, now: number) => Speech): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
@@ -148,13 +159,13 @@ function Speak({ item, heard = false, timed, mic, hands, title, aside, onLeave, 
   }
   const latest = useRef(start); latest.current = start;
   useLayoutEffect(() => {
-    const awake = stayAwake(), timer = setInterval(() => { const t = Date.now(); if (say.isDue(ref.current, t)) { if (ref.current.is === 'prepare') void latest.current(true); else if (!taking.current) aloud(); /* a recording ends by itself */ } setNow(t); }, 200);
-    const seen = () => { if (!document.hidden) return void act(say.back); act(say.away); if (ref.current.is === 'speaking' && !taking.current) aloud(); };
+    const awake = stayAwake(), timer = setInterval(() => { const t = Date.now(); if (say.isDue(ref.current, t)) { if (ref.current.is === 'prepare' && onCut && document.hidden) { if (act(say.lapse)) done({ take: null, secs: 0, cut: CUT.hidden! }); } else if (ref.current.is === 'prepare') void latest.current(true); else if (!taking.current) aloud(); /* a recording ends by itself */ } setNow(t); }, 200);
+    const seen = () => { if (onCut) return; if (!document.hidden) return void act(say.back); act(say.away); if (ref.current.is === 'speaking' && !taking.current) aloud(); };
     if (timed && !prepare) void start(true); if (document.hidden) seen(); document.addEventListener('visibilitychange', seen);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); stop.current?.abort(); awake(); };
   }, []);
   const left = say.leftOf(s, now), rec = mic.current, [icon, what] = NOW[s.is];
-  const main = s.is === 'speaking' ? <button key="main" type="button" class="btn main" onClick={() => (taking.current ? taking.current.stop() : aloud())}>{rec ? 'Stop' : 'I have finished'}</button> : s.is === 'opening' || s.is === 'over' ? <button key="main" type="button" class="btn main" aria-disabled>{rec ? 'Starting…' : 'Speak'}</button> : <button key="main" type="button" class="btn main" onClick={() => void start(false)}>{rec ? 'Record' : 'Speak'}{s.is === 'prepare' && timed && ' now'}</button>;
+  const main = s.is === 'speaking' ? <button key="main" type="button" class="btn main" onClick={() => (taking.current ? taking.current.stop() : aloud())}>{onCut ? 'Next' : rec ? 'Stop' : 'I have finished'}</button> : s.is === 'opening' || s.is === 'over' || (onCut && s.is === 'prepare') ? <button key="main" type="button" class="btn main" aria-disabled>{onCut ? 'Next' : rec ? 'Starting…' : 'Speak'}</button> : <button key="main" type="button" class="btn main" onClick={() => void start(false)}>{rec ? 'Record' : 'Speak'}{s.is === 'prepare' && timed && ' now'}</button>;
   return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="do" actions={<>{main}{s.is === 'wait' && rec && !!problem && <button type="button" class="btn quiet" onClick={() => { mic.current = false; void start(false); }}>Without recording</button>}</>}>
     <div class={`soundbar once saying ${s.is}`}><Icon name={icon} size={22} /><p><b>{s.is === 'opening' && !rec ? NOW.speaking[1] : what}</b>{left !== null && <span class="count"> {minutes(left)}</span>}{s.is === 'speaking' && rec && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}</p></div>
     <Head item={item} focus={!heard} />{problem && <Says>{problem}</Says>}<Matter item={item} />
@@ -165,22 +176,28 @@ function Speak({ item, heard = false, timed, mic, hands, title, aside, onLeave, 
 /* ---------- Afterwards ---------- */
 /** The recording, the original, and what it can be compared with. The model comes when somebody asks for it. */
 function After({ item, said, alone, again, last, hearing, title, aside, onLeave, onTick, onRedo, onNext, onAnswered, onAgain, onExit }: Place & { item: Spoken; said: Said; alone: boolean; again: boolean; last: boolean; hearing: Hearing; onTick: (ticks: string[]) => void; onRedo: () => void; onNext: () => void; onAnswered: (yes: boolean) => void; onAgain: () => void; onExit: () => void }) {
-  const { player, sound } = hearing, [mine, setMine] = useState(false), [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(!('model' in item)), top = useRef<HTMLHeadingElement>(null), model = useRef<HTMLHeadingElement>(null), points = pointsOf(item), on = sound === 'playing' || sound === 'loading', yours = mine && on;
-  useEffect(() => { top.current?.focus({ preventScroll: true }); return () => player.stop(); }, []); useEffect(() => { if (open && 'model' in item) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
-  const listen = () => { if (yours) player.stop(); else { setMine(true); void player.play(said.take!.blob); } }, end = last ? (again || !alone ? 'End the round' : '') : 'Next';
+  const [open, setOpen] = useState(!('model' in item)), end = last ? (again || !alone ? 'End the round' : '') : 'Next';
   const actions = item.kind === 'short-answer' ? <><button type="button" class="btn even" onClick={() => onAnswered(false)}>Not yet</button><button type="button" class="btn even" onClick={() => onAnswered(true)}>I had it</button></>
     : !open ? <button type="button" class="btn main" onClick={() => setOpen(true)}>Show an example</button> : alone ? <><button type="button" class="btn main" onClick={item.kind === 'intro' ? onRedo : onAgain}>{item.kind === 'intro' ? 'Do it again' : 'Another one'}</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={onNext}>{end}</button>;
-  return <Session title={title} {...(alone && open && { back: 'Practise' })} onLeave={alone && open ? onExit : onLeave} aside={aside} scrollKey="after" actions={actions}>
+  return <Session title={title} {...(alone && open && { back: 'Practise' })} onLeave={alone && open ? onExit : onLeave} aside={aside} scrollKey="after" actions={actions}><Compare item={item} said={said} open={open} again={again} hearing={hearing} onTick={onTick} onRedo={onRedo} /></Session>;
+}
+/** Without `onRedo` it is a look back at the test: there the model is folded, and the recording stays as long as the page. */
+export function Compare({ item, said, open, again = false, hearing, onTick, onRedo }: { item: Spoken; said: Said; open: boolean; again?: boolean; hearing: Hearing; onTick?: (ticks: string[]) => void; onRedo?: () => void }) {
+  const { player, sound } = hearing, [mine, setMine] = useState(false), [ticks, setTicks] = useState<string[]>([]), top = useRef<HTMLHeadingElement>(null), model = useRef<HTMLHeadingElement>(null), points = pointsOf(item), on = sound === 'playing' || sound === 'loading', yours = mine && on;
+  useEffect(() => { top.current?.focus({ preventScroll: true }); return () => player.stop(); }, []); useEffect(() => { if (open && 'model' in item) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
+  const listen = () => { if (yours) player.stop(); else { setMine(true); void player.play(said.take!.blob); } };
+  return <>
     <header class="item-head"><h1 ref={top} tabIndex={-1}>{said.take ? 'Listen to yourself' : said.secs ? 'Compare' : 'Nothing was recorded'}</h1><p><b>{asSentence(item.title)}</b> {said.secs > 0 && `You spoke for ${inWords(Math.max(1, said.secs))}.`}{again && ' Not counted this time.'}</p></header>
     {said.cut && <Says>{said.cut}</Says>}
-    <section class="card" aria-label="Your turn">{item.kind === 'short-answer' && <Answers item={item} />}{!said.take && said.secs > 0 && <p>There is no recording. Compare from memory.</p>}
-      <div class="row">{said.take && <button type="button" class="btn" data-now={yours} onClick={listen}><Icon name={yours ? 'close' : 'play'} size={20} /> {yours ? 'Stop' : 'Your recording'}</button>}{item.kind !== 'intro' && <button type="button" class="btn quiet" onClick={onRedo}>Do it again</button>}</div>{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}{said.take && <p class="soft">It is deleted when you go on or leave.</p>}</section>
+    {(onRedo || said.secs > 0 || item.kind === 'short-answer') && <section class="card" aria-label="Your turn">{item.kind === 'short-answer' && <Answers item={item} />}{!said.take && said.secs > 0 && <p>There is no recording. Compare from memory.</p>}
+      <div class="row">{said.take && <button type="button" class="btn" data-now={yours} onClick={listen}><Icon name={yours ? 'close' : 'play'} size={20} /> {yours ? 'Stop' : 'Your recording'}</button>}{item.kind !== 'intro' && onRedo && <button type="button" class="btn quiet" onClick={onRedo}>Do it again</button>}</div>{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}{said.take && onRedo && <p class="soft">It is deleted when you go on or leave.</p>}</section>}
     {item.kind === 'repeat' && <section class="card"><h2>The sentence</h2><p class="heard-sentence">{item.recording.turns[0]!.text}</p></section>}
     {hasSound(item) && <div onClickCapture={() => setMine(false)}><Replay of={item.recording} hearing={yours ? { ...hearing, sound: 'idle' } : hearing} words={item.kind === 'retell' || item.kind === 'discussion'} /></div>}
-    {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick(ts); }} /></section>}
+    {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick?.(ts); }} /></section>}
     {open && 'model' in item && <section class="card"><h2 ref={model} tabIndex={-1}>An example</h2><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></section>}
+    {!onRedo && 'model' in item && <section class="card flat"><details><summary>Show an example</summary><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></details></section>}
     <Matter item={item} />{!hasSound(item) || item.kind !== 'short-answer' ? <p class="soft">{JUDGE} Only you, or a person who listens, can say how good it was.</p> : null}
-  </Session>;
+  </>;
 }
 /** “An apple” is as right as “apple”, and the page says so once. */
 const Answers = ({ item }: { item: Extract<Spoken, { kind: 'short-answer' }> }) => { const [first, ...more] = answersOf(item); return <><p>{item.recording.turns[0]!.text}</p><p class="heard-sentence"><b>{first}</b></p>{more.length > 0 && <p>Also right: {more.join(', ')}.</p>}<p class="soft">“A”, “an” or “the” before it does not matter.</p></>; };

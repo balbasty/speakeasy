@@ -49,5 +49,7 @@ export const open = (s: Speech): Speech => (s.is === 'prepare' || s.is === 'wait
 /** Now the learner speaks, for `secs`, or for as long as it takes. */
 export const speaks = (s: Speech, turn: number, secs: number | null, now: number): Speech => (s.is === 'opening' && s.turn === turn ? { ...s, is: 'speaking', ms: secs === null ? null : secs * 1000, clock: goOn(newClock(), now) } : s);
 export const over = (s: Speech): Speech => (s.is === 'speaking' ? { ...s, is: 'over' } : s);
+/** In the test the time runs out while the page is hidden too. Nobody can speak then, so this one is over. */
+export const lapse = (s: Speech): Speech => (s.is === 'prepare' ? { ...s, is: 'over' } : s);
 /** While the page is hidden, the time to get ready stands still. Speaking ends: the recorder has let go of the microphone by then. */
 export const away = (s: Speech, now: number): Speech => (s.is === 'prepare' ? { ...s, clock: pause(s.clock, now) } : s), back = (s: Speech, now: number): Speech => (s.is === 'prepare' ? { ...s, clock: goOn(s.clock, now) } : s);

@@ -33,14 +33,15 @@ const HOW: Record<Written['kind'], string[]> = {
 const DO: Record<'sum-text' | 'sum-heard', string> = { 'sum-text': 'Sum up the text in one sentence of 5 to 75 words.', 'sum-heard': 'Sum up the talk in 50 to 70 words, for somebody who did not hear it.' };
 const unmarked = (k: Written['kind']) => `The app does not mark your text. It looks only at the length${k === 'sum-text' ? ', and if it seems to be one sentence' : ''}. Only you, or a person who reads it, can say how good it is.`;
 /** What somebody has written, and how it came to its end. In memory only. */
-interface Done { text: string; notes: string; hand: boolean; ms: number; over: boolean; practice: boolean }
+export interface Handed { text: string; notes: string; hand: boolean; ms: number; over: boolean }
+interface Done extends Handed { practice: boolean }
 
 export function ItemWriting({ exam, of }: { exam: Exam; of: Written['kind'] }) {
   const s = useStore(), info = KINDS[of], all = exam.bank!.filter((i): i is Written => isWritten(i) && i.kind === of), uses = usesIn(prepOf(s, exam.id).practices), time = asMinutes(secsOf(of) / 60);
   const [pick, setPick] = useState('any'), [timed, setTimed] = useState(true), [item, setItem] = useState<Written | null>(null), [stage, setStage] = useState<Done | 'setup' | 'sound' | 'desk'>('setup'), [leaving, setLeaving] = useState(false), hearing = useListener(exam), wrote = typeof stage === 'object' && !!(stage.text + stage.notes).trim(), risk = stage === 'desk' || wrote, way = useGuard(risk, 'practise'); useUnload(risk);
   const start = () => { const x = all.find(i => i.id === pick) ?? leastUsed(all, i => uses(i.id), 1)[0]!; setItem(x); hearing.player.stop(); if (x.kind === 'sum-heard') { hearing.player.open(); setStage('sound'); } else setStage('desk'); }, again = () => { hearing.player.stop(); setPick('any'); setStage('setup'); scrollTo(0, 0); }, exit = () => (risk ? way.exit() : go('practise'));
   const question = (leaving || way.asked) && <LeaveQuestion title="Leave this page?" way={{ ...way, stay: () => { setLeaving(false); way.stay(); } }}>{typeof stage === 'object' ? 'Your text is only on this page. If you leave it, the text is gone. You can copy it first.' : 'What you write is only on this page. If you leave it, it is gone, and this exercise is not counted.'}</LeaveQuestion>;
-  const done = (d: Omit<Done, 'practice'>) => { const p = practiceOfText(item!, d.hand ? null : wordCount(d.text), d.ms); if (p) store.update(x => addPractice(x, exam.id, p)); setLeaving(false); setStage({ ...d, practice: !!p }); };
+  const done = (d: Handed) => { const p = practiceOfText(item!, d.hand ? null : wordCount(d.text), d.ms); if (p) store.update(x => addPractice(x, exam.id, p)); setLeaving(false); setStage({ ...d, practice: !!p }); };
   if (stage === 'sound') return <Getting title={info.name} ids={item?.kind === 'sum-heard' ? [item.recording.id] : []} alone player={hearing.player} onReady={() => setStage('desk')} onExit={() => setStage('setup')} />;
   if (stage === 'desk') return <>{item!.kind === 'sum-heard' ? <Heard item={item!} timed={timed} hearing={hearing} onLeave={() => setLeaving(true)} onDone={done} /> : <Desk item={item!} timed={timed} onLeave={() => setLeaving(true)} onDone={done} />}{question}</>;
   if (typeof stage === 'object') return <><Afterwards item={item!} done={stage} hearing={hearing} onAgain={again} onExit={exit} />{question}</>;
@@ -62,16 +63,18 @@ function OneSentence({ text }: { text: string }) {
   return <p class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span>{count > 1 ? `This looks like ${count === 2 ? 'two sentences' : 'more than two sentences'}. Check it.` : closed ? 'This looks like one sentence.' : 'There is no full stop at the end.'}</span></p>;
 }
 
+/** `title`: this is the test, and what the page says above it. Then the sound cannot be started by hand, and `onCut` hears of one that something has cut. */
+interface ToWrite { timed: boolean; title?: string; onCut?: () => void; onLeave: () => void; onDone: (d: Handed) => void }
 /** The talk comes first. The clock begins when it is over. */
-function Heard({ item, hearing, ...rest }: { item: ItemOf<'sum-heard'>; timed: boolean; hearing: Hearing; onLeave: () => void; onDone: (d: Omit<Done, 'practice'>) => void }) {
-  const once = useOnce(item, hearing); return <Desk item={item} sound={{ ...once, retry: () => { hearing.player.open(); once.again(); } }} {...rest} />;
+export function Heard({ item, hearing, ...rest }: ToWrite & { item: ItemOf<'sum-heard'>; hearing: Hearing }) {
+  const once = useOnce(item, hearing, rest.onCut); return <Desk item={item} sound={{ ...once, retry: () => { hearing.player.open(); once.again(); } }} {...rest} />;
 }
 type Sounding = ReturnType<typeof useOnce> & { retry: () => void };
 /**
  * The place to write. With the clock of the test, the time is the real one and goes on when the page is hidden, because somebody may write on paper with the screen off, and at its end the text is
  * taken as it is. In one's own time, only the time with the page open is noted.
  */
-function Desk({ item, timed, sound, onLeave, onDone }: { item: Written; timed: boolean; sound?: Sounding; onLeave: () => void; onDone: (d: Omit<Done, 'practice'>) => void }) {
+export function Desk({ item, timed, title, sound, onLeave, onDone }: ToWrite & { item: Written; sound?: Sounding }) {
   const [work, setWork] = useState({ text: '', notes: '', hand: false }), [side, setSide] = useState<'text' | 'pad'>('text'), [now, setNow] = useState(Date.now), [sure, setSure] = useState(false), clock = useRef<Clock>(newClock()), latest = useRef(work), over = useRef(false), root = useRef<HTMLDivElement>(null), places = useRef({ text: 0, pad: 0 }); latest.current = work; useSeen();
   const o = sound?.o, writes = !o || o.is === 'over', limit = secsOf(item.kind) * 1000, left = limit - elapsed(clock.current, now), kind = item.kind;
   const finish = (late: boolean) => { if (over.current) return; over.current = true; onDone({ ...latest.current, ms: timed ? Math.min(limit, elapsed(clock.current, Date.now())) : elapsed(clock.current, Date.now()), over: late }); };
@@ -83,11 +86,11 @@ function Desk({ item, timed, sound, onLeave, onDone }: { item: Written; timed: b
   const body = () => root.current?.closest('.session-body'), turn = (to: 'text' | 'pad') => { places.current[side] = body()?.scrollTop ?? 0; setSide(to); };
   useLayoutEffect(() => { if (kind === 'sum-text') body()?.scrollTo(0, places.current[side]); }, [side]);
   const change = (more: Partial<typeof work>) => { setSure(false); setWork(w => ({ ...w, ...more })); }, n = wordCount(work.text), few = !work.hand && n < fewestOf(kind), hand = () => (few && !sure ? setSure(true) : finish(false));
-  const pad = <Pad task={taskOf(item)} computer clock={timed} text={work.text} hand={work.hand} more={kind === 'sum-text' && <OneSentence text={work.text} />} onText={text => change({ text })} onHand={x => change({ hand: x })} />;
-  const actions = writes ? <><p class="ask-first" role="status">{sure && `${n ? `You have written only ${plural(n, 'word')}, so it will not be counted.` : 'You have not written anything.'} Finish anyway?`}</p><button key="main" type="button" class="btn main" onClick={hand}>{sure ? 'Finish anyway' : 'I have finished writing'}</button></>
-    : o!.is === 'look' ? <button key="main" type="button" class="btn main" onClick={sound!.play}>Play it now</button> : o!.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={sound!.retry}>Start the talk again</button> : o!.is === 'blocked' || o!.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={sound!.play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled>I have finished writing</button>;
+  const pad = <Pad task={taskOf(item)} computer clock={timed} text={work.text} hand={work.hand} more={kind === 'sum-text' && !title && <OneSentence text={work.text} />} onText={text => change({ text })} onHand={x => change({ hand: x })} />;
+  const actions = writes ? <><p class="ask-first" role="status">{sure && `${n ? `You have written only ${plural(n, 'word')}, so it will not be counted.` : 'You have not written anything.'} ${title ? 'Go on' : 'Finish'} anyway?`}</p><button key="main" type="button" class="btn main" onClick={hand}>{sure ? (title ? 'Go on anyway' : 'Finish anyway') : title ? 'Next' : 'I have finished writing'}</button></>
+    : o!.is === 'look' && !title ? <button key="main" type="button" class="btn main" onClick={sound!.play}>Play it now</button> : o!.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={sound!.retry}>Start the talk again</button> : o!.is === 'blocked' || o!.is === 'missing' ? <><button key="main" type="button" class="btn main" onClick={sound!.play}>Play the sound</button>{title && o!.is === 'missing' && <button type="button" class="btn quiet" onClick={() => finish(false)}>Go on without it</button>}</> : <button key="main" type="button" class="btn main" aria-disabled>{title ? 'Next' : 'I have finished writing'}</button>;
   const minute = asMinutes(limit / 60_000);
-  return <Session title={KINDS[kind].name} onLeave={onLeave} scrollKey="desk" actions={actions} aside={timed && writes && <p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(Math.max(0, Math.ceil(left / 60_000)) * 60)}`}><span>{minutes(left)}</span> left</p>}>
+  return <Session title={title ?? KINDS[kind].name} onLeave={onLeave} scrollKey="desk" actions={actions} aside={timed && writes && <p class={`timer ${left <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(Math.max(0, Math.ceil(left / 60_000)) * 60)}`}><span>{minutes(left)}</span> left</p>}>
     <div ref={root} class={`desk penned ${kind === 'sum-text' ? 'both' : ''}`}>
       {sound && <Bar o={sound.o} left={sound.left} soon="The talk starts in" />}
       <Title sub={item.kind === 'essay' ? undefined : DO[item.kind]}>{item.title}</Title>
@@ -104,18 +107,26 @@ const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" r
 
 /** The own text beside what it can be checked with. The model comes when somebody asks for it, so that nobody reads it first. */
 function Afterwards({ item, done, hearing, onAgain, onExit }: { item: Written; done: Done; hearing: Hearing; onAgain: () => void; onExit: () => void }) {
-  const [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), model = useRef<HTMLHeadingElement>(null), task = taskOf(item), essay = item.kind === 'essay', n = wordCount(done.text), what = item.kind === 'sum-heard' ? 'talk' : 'text';
+  const [open, setOpen] = useState(false), model = useRef<HTMLHeadingElement>(null), n = wordCount(done.text);
   useEffect(() => { if (open) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
   return <Session title={KINDS[item.kind].name} back="Practise" onLeave={onExit} scrollKey="after" actions={open ? <><button type="button" class="btn main" onClick={onAgain}>Write another</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={() => setOpen(true)}>Show the model text</button>}>
     <Title sub={<><b>{asSentence(item.title)}</b> It took {inWords(Math.max(1, Math.round(done.ms / 1000)))}.{!done.practice && ` ${n ? `Your text has only ${plural(n, 'word')}` : 'There was no text'}, so this is not counted.`}</>}>{done.over ? 'The time is over' : 'Look at your text'}</Title>
     {done.over && <p>In the test, your text would be handed in now. {done.text.trim() ? 'Here it is, as you left it.' : 'With “My own time” there is no clock.'}</p>}
-    {item.kind === 'essay' && <section class="card"><h2>The question</h2><p>{item.prompt}</p></section>}
-    <div class="side-by-side penned">
-      <section class="card"><h2>Your text</h2><Mine task={task} text={done.text} hand={done.hand} more={item.kind === 'sum-text' && <OneSentence text={done.text} />} />{done.notes.trim() && <details><summary>Your notes</summary><p class="lines">{done.notes}</p></details>}</section>
-      <section class="card"><h2>{essay ? 'Check yourself' : `The main points of the ${what}`}</h2><p>{essay ? 'Tick what is true for your text.' : 'Tick each one that is in your text. Your words can be different.'}</p><Checks list={listOf(item)} ticks={ticks} disabled={false} onChange={setTicks} /><p class="soft">{unmarked(item.kind)}</p></section>
-    </div>
-    {open && <section class="card"><h2 ref={model} tabIndex={-1}>Compare</h2><WritingModel task={task} /></section>}
-    {item.kind === 'sum-text' && <section class="card flat"><details><summary>Read the text again</summary><Paragraphs text={item.text} /></details></section>}
-    {item.kind === 'sum-heard' && <Replay of={item.recording} hearing={hearing} />}
+    <Beside item={item} done={done} />
+    {open && <section class="card"><h2 ref={model} tabIndex={-1}>Compare</h2><WritingModel task={taskOf(item)} /></section>}
+    <Source item={item} hearing={hearing} />
   </Session>;
 }
+/** The own text, and what it can be checked with. */
+function Beside({ item, done }: { item: Written; done: Handed }) {
+  const [ticks, setTicks] = useState<string[]>([]), essay = item.kind === 'essay', what = item.kind === 'sum-heard' ? 'talk' : 'text';
+  return <>{item.kind === 'essay' && <section class="card"><h2>The question</h2><p>{item.prompt}</p></section>}
+    <div class="side-by-side penned">
+      <section class="card"><h2>Your text</h2><Mine task={taskOf(item)} text={done.text} hand={done.hand} more={item.kind === 'sum-text' && <OneSentence text={done.text} />} />{done.notes.trim() && <details><summary>Your notes</summary><p class="lines">{done.notes}</p></details>}</section>
+      <section class="card"><h2>{essay ? 'Check yourself' : `The main points of the ${what}`}</h2><p>{essay ? 'Tick what is true for your text.' : 'Tick each one that is in your text. Your words can be different.'}</p><Checks list={listOf(item)} ticks={ticks} disabled={false} onChange={setTicks} /><p class="soft">{unmarked(item.kind)}</p></section>
+    </div></>;
+}
+const Source = ({ item, hearing }: { item: Written; hearing: Hearing }) => (item.kind === 'sum-text' ? <section class="card flat"><details><summary>Read the text again</summary><Paragraphs text={item.text} /></details></section> : item.kind === 'sum-heard' ? <Replay of={item.recording} hearing={hearing} /> : null);
+/** A look back at a text of the test. The model is folded, so that nobody reads it first. */
+export const WrittenBack = ({ item, done, hearing }: { item: Written; done: Handed; hearing: Hearing }) => <><Title sub={`It took ${inWords(Math.max(1, Math.round(done.ms / 1000)))}.${done.over ? ' Then the time was over.' : ''}`}>{item.title}</Title>
+  <Beside item={item} done={done} /><section class="card flat"><details><summary>Show the model text</summary><WritingModel task={taskOf(item)} /></details></section><Source item={item} hearing={hearing} /></>;

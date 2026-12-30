@@ -82,7 +82,7 @@ describe('a round with recordings', () => {
 });
 
 describe('the check of the items with a recording', () => {
-  const says = (i: unknown) => checkItems({ ...banked(), bank: [i] }).join('\n'), spoil = <K extends Played['kind']>(kind: K, f: (i: ItemOf<K>) => unknown) => { const i = of(kind); f(i); return says(i); }, both = (f: (t: string) => string) => (i: ItemOf<'dictation'>) => { i.text = i.recording.turns[0]!.text = f(i.text); };
+  const says = (i: unknown) => checkItems({ ...banked(), course: undefined, bank: [i] }).join('\n'), spoil = <K extends Played['kind']>(kind: K, f: (i: ItemOf<K>) => unknown) => { const i = of(kind); f(i); return says(i); }, both = (f: (t: string) => string) => (i: ItemOf<'dictation'>) => { i.text = i.recording.turns[0]!.text = f(i.text); };
   it.each<[string, string]>([
     ['“recording” is missing', spoil('dictation', i => delete (i as Partial<typeof i>).recording)], ['unknown field “who”', spoil('spot', i => Object.assign(i.recording.turns[0]!, { who: 'x' }))], ['by is not one of the speakers', spoil('spot', i => { i.recording.turns[0]!.by = 1; })], ['must have the id of its item', spoil('spot', i => { i.recording.id = 'sp-002'; })], ['must be “f” or “m”', spoil('spot', i => { i.recording.speakers[0]!.sex = 'x' as never; })],
     ['nobody can say them', spoil('dictation', both(t => t.replace('Our', '2')))], ['is not what is said', spoil('dictation', i => { i.text = i.text.replace('lights', 'light'); })], ['words: 14', spoil('dictation', both(t => t.replace('on.', 'on in all of the rooms.')))], ['also spelled “neighbors”', spoil('dictation', i => { delete i.accept; })], ['also spelled “neighbours”', spoil('dictation', both(t => t.replace('neighbours', 'neighbors')))],

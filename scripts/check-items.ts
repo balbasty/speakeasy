@@ -3,7 +3,7 @@ import { PLAYED, bareWord, isHeard, isMany, isPlayed, markOf, pairsOf, wordsOf, 
 import { MOST } from '../src/app/items/run.ts';
 import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
-import type { Item } from '../src/app/items/types.ts';
+import { KIND_IDS, type Course, type Item, type SectionId } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
 import { figuresForm, fromFigures } from './check-charts.ts';
 import { heardWords, saidIn } from './check-heard.ts';
@@ -164,13 +164,25 @@ function together(all: readonly (Checked)[], bad: Bad): void {
 }
 
 /** The problems of such an exam, or none. */
+/** The sections of the test: each kind in its section, once, in the order of the test, as often as the test has it, and with enough items. All minutes are inside the official span. */
+const SPANS: Record<SectionId, [number, number]> = { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] };
+function courseFits(x: unknown, bank: readonly Item[], bad: Bad): void {
+  const parts = (x as Course | undefined)?.sections, ids = Object.keys(SPANS) as SectionId[]; if (x === undefined) return;
+  if (!Array.isArray(parts) || parts.map(s => s?.id).join() !== ids.join()) return bad(`“course” must have the sections ${ids.join(', ')}`);
+  for (const s of parts) {
+    const [least, most] = SPANS[s.id], kinds = KIND_IDS.filter(k => KINDS[k].section === s.id), shared = kinds.some(k => KINDS[k].clock.is === 'shared'); if (!(s.minutes >= least && s.minutes <= most)) bad(`course ${s.id}: ${s.minutes} minutes are outside ${least} to ${most}`);
+    if (shared ? !Number.isInteger(s.clock) || s.clock! < 1 || s.clock! > s.minutes : s.clock !== undefined) bad(`course ${s.id}: the clock must be ${shared ? 'whole minutes, and no more than the section' : 'left out'}`);
+    if (!Array.isArray(s.blocks) || s.blocks.map(b => b?.kind).join() !== kinds.join()) { bad(`course ${s.id}: the kinds must be ${kinds.join(', ')}`); continue; }
+    for (const { kind, count } of s.blocks) { const [a, b] = KINDS[kind].inTest, has = bank.filter(i => i.kind === kind).length; if (!Number.isInteger(count) || count < a || count > b) bad(`course ${kind}: ${count} is not ${a} to ${b}, as in the test`); if (has < count) bad(`course ${kind}: the bank has only ${has}`); }
+  }
+}
 export function checkItems(data: unknown): string[] {
   const errors: string[] = [], e = (typeof data === 'object' && data ? data : {}) as Obj, bank = Array.isArray(e.bank) ? e.bank as unknown[] : null;
   for (const [f, is] of Object.entries(FIXED)) if (JSON.stringify(e[f]) !== JSON.stringify(is)) errors.push(`“${f}” must be ${JSON.stringify(is)}`);
-  for (const f of Object.keys(e)) if (f !== 'bank' && !Object.hasOwn(FIXED, f)) errors.push(`unknown field “${f}”`);
+  for (const f of Object.keys(e)) if (f !== 'bank' && f !== 'course' && !Object.hasOwn(FIXED, f)) errors.push(`unknown field “${f}”`);
   if (!bank?.length) return [...errors, '“bank” must be a list of items'];
   const good = bank.filter((x, k): x is Checked => { const at = `${String((x as Obj | null)?.id ?? `bank[${k}]`)}: `, bad: Bad = what => { errors.push(at + what); }; if (!shaped(x, bad)) return false; one(x, bad); return true; });
-  together(good, what => { errors.push(what); });
+  together(good, what => { errors.push(what); }); courseFits(e.course, good, what => { errors.push(what); });
   return errors;
 }
 /** What the bank holds, for the log of the build. */

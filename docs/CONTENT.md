@@ -357,7 +357,7 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 ## PTE Academic UKVI
 
-The content is `content/pte-academic.json`. Its `bank` is one flat list of short items, and everything else in the file always stays the same. `EXAMPLES` in `test/fixture/bank.ts` has one item of each kind, and `src/app/items/types.ts` has the types. Ids are permanent, short, and used nowhere else in the app.
+The content is `content/pte-academic.json`. Its `bank` is one flat list of short items. `course` names the three sections of the mock exam: how many exercises of each kind (the least that the test has, or near it), how long it takes here (`minutes`), and the one clock that exercises without a time of their own share (`clock`). The check compares both with the test. Everything else in the file always stays the same. `EXAMPLES` in `test/fixture/bank.ts` has one item of each kind, and `src/app/items/types.ts` has the types. Ids are permanent, short, and used nowhere else in the app.
 
 | `kind` | Text, in words | Shape |
 |---|---|---|

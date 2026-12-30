@@ -1,4 +1,4 @@
-import type { Item, ItemOf } from '../../src/app/items/types.ts';
+import type { Course, Item, ItemOf, Kind } from '../../src/app/items/types.ts';
 import type { Exam } from '../../src/app/lib/types.ts';
 
 /** One item of each kind, as the design has them. */
@@ -91,8 +91,14 @@ const drawn = (n: number): Item => ({ kind: 'figure', id: `fg-9${pad(n)}`, title
 const told = (n: number): Item => { const id = `rt-9${pad(n)}`; return { kind: 'retell', id, title: `Fake story ${n}`, level: 'B2', points, model, recording: recording(id, talk(n)) }; };
 const three = (n: number): Item => { const id = `ds-9${pad(n)}`; return { kind: 'discussion', id, title: `Fake discussion ${n}`, level: 'B2', points, model: `${times(4, () => fake).join(' ')}\n\n${times(4, () => fake).join(' ')}`, recording: { id, speakers: [{ sex: 'f' }, { sex: 'm' }, { sex: 'f' }], turns: times(6, k => ({ by: (k - 1) % 3, text: times(3, () => fake).join(' ') })) } }; };
 const scene = (n: number): Item => { const id = `si-9${pad(n)}`, text = `${fake} ${fake} What do you say?`; return { kind: 'situation', id, title: `Fake situation ${n}`, level: 'B1', text, model, recording: recording(id, text) }; };
+/** The same sections as in the real content, and a short test for the browser. */
+const blocks = (of: Partial<Record<Kind, number>>) => Object.entries(of).map(([kind, count]) => ({ kind: kind as Kind, count }));
+export const COURSE: Course = { sections: [{ id: 'speaking-writing', minutes: 76, blocks: blocks({ intro: 1, 'read-aloud': 6, repeat: 10, figure: 5, retell: 2, 'short-answer': 5, discussion: 2, situation: 2, 'sum-text': 2, essay: 1 }) },
+  { id: 'reading', minutes: 27, clock: 27, blocks: blocks({ 'gap-list': 5, 'all-right': 2, order: 2, 'gap-bank': 4, 'one-right': 2 }) }, { id: 'listening', minutes: 35, clock: 23, blocks: blocks({ 'sum-heard': 1, 'hear-all': 2, 'hear-gaps': 2, 'hear-summary': 2, 'hear-one': 2, 'hear-end': 2, spot: 2, dictation: 3 }) }] };
+export const SHORT: Course = { sections: [{ id: 'speaking-writing', minutes: 76, blocks: blocks({ intro: 1, 'read-aloud': 1, repeat: 2, figure: 1, retell: 1, 'short-answer': 1, discussion: 1, situation: 1, 'sum-text': 1, essay: 1 }) },
+  { id: 'reading', minutes: 27, clock: 27, blocks: blocks({ 'gap-list': 1, 'all-right': 1, order: 1, 'gap-bank': 1, 'one-right': 1 }) }, { id: 'listening', minutes: 35, clock: 23, blocks: blocks({ 'sum-heard': 1, 'hear-all': 1, 'hear-gaps': 1, 'hear-summary': 1, 'hear-one': 1, 'hear-end': 1, spot: 1, dictation: 2 }) }] };
 /** An exam of many short items, with enough of each kind. */
-export const banked = (): Exam & Required<Pick<Exam, 'bank'>> => ({ id: 'pte-academic', name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/', greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] },
+export const banked = (): Exam & Required<Pick<Exam, 'bank'>> => ({ id: 'pte-academic', name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/', greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] }, course: COURSE,
   bank: [...EXAMPLES, ...times(9, list), ...times(9, words), ...times(9, order), ...times(9, n => choice('all-right', n)), ...times(9, n => choice('one-right', n)), ...times(9, missing), ...times(9, end), ...times(9, changed), ...times(9, sentence),
     ...times(10, n => asked('hear-all', n)), ...times(10, n => asked('hear-one', n)), ...times(10, n => asked('hear-summary', n)), ...times(3, oneLine), ...times(3, long), ...times(3, spokenTalk),
     myself(), ...times(10, aloud), ...times(12, same), ...times(10, short), ...times(6, drawn), ...times(3, told), ...times(3, three), ...times(3, scene)] });

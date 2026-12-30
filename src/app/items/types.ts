@@ -54,5 +54,5 @@ export interface KindInfo {
   marked: 'exact' | 'length' | 'self'; minus?: true; // `minus`: a wrong choice takes a point away
   clock: Timing; look?: number; inTest: readonly [number, number]; least: number; // `least`: items that the bank must hold before the kind is offered
 }
-/** The sections of the whole test. `minutes`: ours, inside the official span. */
-export interface Course { sections: { id: SectionId; name: string; minutes: number; blocks: { kind: Kind; count: number }[] }[] }
+/** The sections of the whole test, with how many items of each kind. All minutes are ours, inside the official span. `minutes`: how long it takes here. `clock`: the one clock of all items without a time of their own. */
+export interface Course { sections: { id: SectionId; minutes: number; clock?: number; blocks: { kind: Kind; count: number }[] }[] }
