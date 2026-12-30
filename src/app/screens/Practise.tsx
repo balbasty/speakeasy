@@ -20,6 +20,7 @@ import { NoExam } from './NoExam.tsx';
 /** One kind of practice and its exercises. The page is a list of these, so another kind only needs an entry in `groups`. */
 export interface Group { id: string; name: string; skills?: readonly Skill[]; // shown in place of the name
   choice?: string; // the skill, where General Training and Academic are not the same
+  tight?: true; // many exercises, with a line for each
   about: string; doors: { path: string; name: string; text: string; note: string; art: ComponentChildren }[] }
 const door = (s: State, exam: Exam, p: Phase, number: string): Group['doors'][number] => {
   const last = doneIn(s, exam.id, exam).findLast(x => x.phase === p);
@@ -54,7 +55,7 @@ export function Practise({ exam }: { exam: Exam | null }) {
       <Title sub={exam ? null : 'Speak aloud, or listen and read.'}>Practise</Title>
       {exam ? <p class="now-for"><Now id={exam.id} /></p> : <NoExam />}
       {all.map(g => <section key={g.id} class="group" aria-labelledby={`g-${g.id}`}><h2 id={`g-${g.id}`}>{g.skills ? <Skills of={g.skills} /> : g.name}</h2><p class="soft">{g.about}</p>{g.choice && <ModuleChoice skill={g.choice} />}
-        <ul class="doors">{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p><p class="soft">{d.note}</p></div><Icon name="next" /></a></li>)}</ul></section>)}
+        <ul class={g.tight ? 'doors tight' : 'doors'}>{g.doors.map(d => <li key={d.path}><a class="card" href={`#/practise/${d.path}`}>{d.art}<div><h3>{d.name}</h3><p>{d.text}</p>{d.note && <p class="soft">{d.note}</p>}</div><Icon name="next" /></a></li>)}</ul></section>)}
       {exam && <p class="soft">All exercises here are invented for this app. No teacher has checked them.</p>}
       <p><a class="onward" href="#/exam">About the exam <Icon name="next" size={18} /></a></p>
     </>

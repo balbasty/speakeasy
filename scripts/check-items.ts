@@ -1,9 +1,11 @@
 import { KINDS } from '../src/app/items/kinds.ts';
 import { PLAYED, bareWord, isHeard, isMany, isPlayed, markOf, pairsOf, wordsOf, type Played } from '../src/app/items/mark.ts';
 import { MOST } from '../src/app/items/run.ts';
+import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
 import type { Item } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
+import { figuresForm, fromFigures } from './check-charts.ts';
 import { heardWords, saidIn } from './check-heard.ts';
 import { isDoubtful, othersFor } from './spellings.ts';
 
@@ -13,12 +15,17 @@ export const BANKED: readonly string[] = ['pte-academic'];
 const FIXED = { id: 'pte-academic', name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/', greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] } };
 /** From so many on, the whole bank is looked at too: whether the place, the length or the first word of an answer gives it away. */
 const ENOUGH = 8, SHARE = 0.15;
+/** Every kind that the app has: marked, written or spoken. */
+type Checked = Played | Written | Spoken;
+const ALL = [...PLAYED, ...WRITTEN, ...SPOKEN];
+/** The fields of what is spoken, beside those of every item. */
+const SAID: Record<Spoken['kind'], string[]> = { intro: ['prompt'], 'read-aloud': ['text'], repeat: ['recording'], figure: ['figure', 'points', 'model'], retell: ['recording', 'points', 'model'], 'short-answer': ['recording', 'accept'], discussion: ['recording', 'points', 'model'], situation: ['text', 'recording', 'model'] };
 type Obj = Record<string, unknown>;
 type Bad = (what: string) => void;
 const wordsIn = (s: string): number => s.replace(/\[\d+\]/g, 'x').split(/\s+/).filter(Boolean).length, isText = (x: unknown): x is string => typeof x === 'string';
 
 /** Whether the item has the fields of its kind, each of the right type. Nothing else can be checked before that. */
-function shaped(x: unknown, bad: Bad): x is Played | Written {
+function shaped(x: unknown, bad: Bad): x is Checked {
   let ok = true; const no = (what: string) => { ok = false; bad(what); };
   const obj = (o: unknown, at: string, must: string[], may: string[] = []): Obj => {
     if (typeof o !== 'object' || !o || Array.isArray(o)) { no(`${at}must be an object`); return {}; }
@@ -29,11 +36,16 @@ function shaped(x: unknown, bad: Bad): x is Played | Written {
   const text = (s: unknown, at: string) => { if (!isText(s) || !s.trim()) return no(`${at} must be text`); for (const l of s.split('\n\n')) if (l !== l.trim() || /[\u0000-\u001f\u007f<>"]| {2}/.test(l)) no(`${at} has stray spaces, line breaks or symbols`); };
   const list = (l: unknown, at: string, each: (y: unknown, at: string) => void) => { if (!Array.isArray(l)) return no(`${at} must be a list`); l.forEach((y, i) => each(y, `${at}[${i}]`)); };
   const kind = (x as Obj | null)?.kind, base = ['kind', 'id', 'title', 'level'];
-  if (![...PLAYED, ...WRITTEN].some(k => k === kind)) { no(`the kind “${String(kind)}” cannot be used yet`); return false; }
-  const o = obj(x, '', [...base, ...(kind === 'order' ? ['parts', 'links', 'start'] : kind === 'gap-list' ? ['text', 'gaps'] : kind === 'gap-bank' ? ['text', 'gaps', 'spares'] : kind === 'hear-gaps' ? ['text', 'gaps', 'recording'] : kind === 'spot' ? ['text', 'wrong', 'recording'] : kind === 'dictation' ? ['text', 'recording'] : kind === 'hear-end' || kind === 'hear-summary' ? ['options', 'recording'] : kind === 'hear-all' || kind === 'hear-one' ? ['ask', 'options', 'recording'] : kind === 'sum-text' ? ['text', 'points', 'model'] : kind === 'sum-heard' ? ['points', 'model', 'recording'] : kind === 'essay' ? ['prompt', 'checklist', 'model'] : ['text', 'ask', 'options'])], typeof x === 'object' && x && 'recording' in x ? ['look', ...(kind === 'dictation' ? ['accept'] : [])] : []);
+  if (!ALL.some(k => k === kind)) { no(`the kind “${String(kind)}” does not exist`); return false; }
+  const o = obj(x, '', [...base, ...(SPOKEN.some(k => k === kind) ? SAID[kind as Spoken['kind']] : kind === 'order' ? ['parts', 'links', 'start'] : kind === 'gap-list' ? ['text', 'gaps'] : kind === 'gap-bank' ? ['text', 'gaps', 'spares'] : kind === 'hear-gaps' ? ['text', 'gaps', 'recording'] : kind === 'spot' ? ['text', 'wrong', 'recording'] : kind === 'dictation' ? ['text', 'recording'] : kind === 'hear-end' || kind === 'hear-summary' ? ['options', 'recording'] : kind === 'hear-all' || kind === 'hear-one' ? ['ask', 'options', 'recording'] : kind === 'sum-text' ? ['text', 'points', 'model'] : kind === 'sum-heard' ? ['points', 'model', 'recording'] : kind === 'essay' ? ['prompt', 'checklist', 'model'] : ['text', 'ask', 'options'])], typeof x === 'object' && x && 'recording' in x ? ['look', ...(kind === 'dictation' ? ['accept'] : [])] : []);
   const number = (n: unknown, at: string) => { if (!Number.isInteger(n) || (n as number) < 0) no(`${at} must be a whole number`); };
   text(o.id, 'id'); text(o.title, 'title'); for (const f of ['text', 'ask', 'prompt', 'model']) if (f in o) text(o[f], f); for (const f of ['points', 'checklist']) if (f in o) list(o[f], f, text);
-  if (kind === 'order') { list(o.parts, 'parts', text); list(o.links, 'links', text); list(o.start, 'start', (n, at) => { if (!Number.isInteger(n)) no(`${at} must be a whole number`); }); }
+  if (kind === 'short-answer') list(o.accept, 'accept', text);
+  else if (kind === 'figure') { // by the same rules as the figures of LanguageCert Academic and IELTS Academic
+    const wrong = (p: string, what: string) => { no(`${p} ${what}`); }, form = figuresForm({ bad: wrong, obj: (y, p, fields) => obj(y, `${p}: `, fields), text: (y, p) => { text(y, p); return isText(y) ? y : ''; }, list: (y, p, least, most, read) => { if (!Array.isArray(y)) { no(`${p} must be a list`); return []; } if (y.length < least || y.length > most) no(`${p}: ${y.length}, but it must be ${least} to ${most}`); return y.map((z, k) => read(z, `${p}[${k}]`)); } });
+    form.figures([o.figure], 'figure');
+  }
+  else if (kind === 'order') { list(o.parts, 'parts', text); list(o.links, 'links', text); list(o.start, 'start', (n, at) => { if (!Number.isInteger(n)) no(`${at} must be a whole number`); }); }
   else if (kind === 'gap-list') list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['options', 'answer', 'why', 'not']); list(y.options, `${at}.options`, text); text(y.answer, `${at}.answer`); text(y.why, `${at}.why`); for (const [k, v] of Object.entries(obj(y.not, `${at}.not: `, Array.isArray(y.options) ? y.options.filter(w => w !== y.answer).map(String) : []))) text(v, `${at}.not.${k}`); });
   else if (kind === 'gap-bank') { list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['answer', 'why']); text(y.answer, `${at}.answer`); text(y.why, `${at}.why`); }); list(o.spares, 'spares', (g, at) => { const y = obj(g, `${at}: `, ['word', 'why']); text(y.word, `${at}.word`); text(y.why, `${at}.why`); }); }
   else if (kind === 'hear-gaps') list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['answer'], ['accept']); text(y.answer, `${at}.answer`); if ('accept' in y) list(y.accept, `${at}.accept`, text); });
@@ -49,11 +61,12 @@ function shaped(x: unknown, bad: Bad): x is Played | Written {
 }
 
 /** One item, by the rules of its kind. */
-function one(i: Played | Written, bad: Bad): void {
+function one(i: Checked, bad: Bad): void {
   const within = (what: string, n: number, least: number, most: number) => { if (n < least || n > most) bad(`${what}: ${n}, but it must be ${least === most ? least : `${least} to ${most}`}`); };
   const why = (w: string, at: string) => within(`letters in ${at}`, w.length, 15, 160), different = (all: readonly string[], what: string) => { if (new Set(all.map(w => w.toLowerCase())).size < all.length) bad(`two ${what} are the same`); };
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.id)) bad('the id needs lower-case letters, digits and single hyphens'); within('letters in the id', i.id.length, 2, 16); within('letters in the title', i.title.length, 2, 40); if (!['B1', 'B2'].includes(i.level)) bad('the level must be B1 or B2');
   if (isWritten(i)) return written(i, bad, within, different);
+  if (isSpoken(i)) return spoken(i, bad, within, different);
   if (isHeard(i)) return heard(i, bad, within, why, different);
   if (i.kind === 'gap-list' || i.kind === 'gap-bank') {
     const answers = i.gaps.map(g => g.answer), found = cutAt(i.text).filter(x => typeof x === 'number'), title = i.title.toLowerCase().split(/[^\p{L}']+/u);
@@ -75,10 +88,25 @@ function one(i: Played | Written, bad: Bad): void {
 
 type Within = (what: string, n: number, least: number, most: number) => void;
 /** What every recording needs. */
-function recorded(i: Extract<Played | Written, { recording: unknown }>, bad: Bad, within: Within): void {
+function recorded(i: Extract<Checked, { recording: unknown }>, bad: Bad, within: Within): void {
   const { recording: r } = i, said = saidIn(r);
   if (r.id !== i.id) bad('the recording must have the id of its item'); if (/\d|[[\]]/.test(said)) bad('the recording has figures or brackets, and nobody can say them'); if (i.look !== undefined) within('seconds to look', i.look, 3, 30);
-  if (new Set(r.turns.map(t => t.by)).size < r.speakers.length) bad('one of the speakers says nothing'); if (r.turns.some((t, k) => k && t.by === r.turns[k - 1]!.by)) bad('two turns in a row have the same speaker'); if (r.speakers.length > 2 || (r.speakers.length === 2 && r.speakers[0]!.sex === r.speakers[1]!.sex)) bad('two people who talk must be a woman and a man, so that they can be told apart');
+  if (new Set(r.turns.map(t => t.by)).size < r.speakers.length) bad('one of the speakers says nothing'); if (r.turns.some((t, k) => k && t.by === r.turns[k - 1]!.by)) bad('two turns in a row have the same speaker'); if (i.kind === 'discussion') { if (r.speakers.length !== 3 || new Set(r.speakers.map(s => s.sex)).size < 2) bad('a discussion needs three people, and not all of them women or men'); }
+  else if (r.speakers.length > 2 || (r.speakers.length === 2 && r.speakers[0]!.sex === r.speakers[1]!.sex)) bad('two people who talk must be a woman and a man, so that they can be told apart');
+}
+/** Something to say. Only a person can judge it, so the points and the model must be there, and right. Lengths: those of the test, or our choice where nobody gives them. */
+function spoken(i: Spoken, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
+  const points = pointsOf(i), said = hasSound(i) ? saidIn(i.recording) : ''; if (hasSound(i)) { recorded(i, bad, within); within('words in the recording', wordsIn(said), ...({ repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] } as Record<Spoken['kind'], [number, number]>)[i.kind]); if (!/[.?!]$/.test(said)) bad('the last sentence has no end'); }
+  if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation') && i.recording.speakers.length !== 1) bad('one person speaks here');
+  if ('points' in i) { within('main points', points.length, 3, 6); different(points, 'main points'); for (const p of points) if (!/^\p{Lu}.*\.$/u.test(p)) bad(`“${p}” needs a capital letter and a full stop`); }
+  if ('model' in i) within('words in the model', wordsIn(i.model.replace(/\n\n/g, ' ')), ...({ figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] } as Record<Spoken['kind'], [number, number]>)[i.kind]);
+  if (i.kind === 'read-aloud') within('words in the text', wordsIn(i.text), 35, 60); if (i.kind === 'intro') within('words in the question', wordsIn(i.prompt), 15, 70);
+  if (i.kind === 'situation' && said !== i.text.replace(/\n\n/g, ' ')) bad('the text is not what is said');
+  if (i.kind === 'figure') fromFigures('', { prompt: '', model: `${i.model} ${i.points.join(' ')}` }, [i.figure], (p, what) => { bad(`${p.trim()} ${what}`); });
+  if (i.kind === 'short-answer') {
+    within('answers', i.accept.length, 1, 6); different(i.accept, 'answers'); const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
+    for (const a of answersOf(i)) if (plain(i.title).includes(plain(a))) bad(`the title gives “${a}” away`); // a question may name it: “a library or a hospital?”
+  }
 }
 /** Something to write. The model must do what the test asks for, and the learner sees how long the others are. */
 function written(i: Written, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
@@ -121,7 +149,7 @@ export function unheardIn(i: Item | undefined, by: string): string[] {
 }
 
 /** What only the bank as a whole shows. */
-function together(all: readonly (Played | Written)[], bad: Bad): void {
+function together(all: readonly (Checked)[], bad: Bad): void {
   const bank = all.filter(isPlayed);
   const places = (what: string, all: number[]) => { if (all.length >= ENOUGH) for (let k = 0; k < 4; k++) { const n = all.filter(x => x === k).length; if (n / all.length < SHARE) bad(`${what}: the answer stands in place ${k + 1} only ${n} times of ${all.length}, and it must be at least ${Math.ceil(all.length * SHARE)}`); } };
   places('gap-list', bank.flatMap(i => (i.kind === 'gap-list' ? i.gaps.map(g => g.options.indexOf(g.answer)) : []))); places('one-right', bank.flatMap(i => (i.kind === 'one-right' ? [i.options.findIndex(o => o.correct)] : []))); places('hear-one and hear-summary', bank.flatMap(i => (i.kind === 'hear-one' || i.kind === 'hear-summary' ? [i.options.findIndex(o => o.correct)] : [])));
@@ -141,9 +169,9 @@ export function checkItems(data: unknown): string[] {
   for (const [f, is] of Object.entries(FIXED)) if (JSON.stringify(e[f]) !== JSON.stringify(is)) errors.push(`“${f}” must be ${JSON.stringify(is)}`);
   for (const f of Object.keys(e)) if (f !== 'bank' && !Object.hasOwn(FIXED, f)) errors.push(`unknown field “${f}”`);
   if (!bank?.length) return [...errors, '“bank” must be a list of items'];
-  const good = bank.filter((x, k): x is Played | Written => { const at = `${String((x as Obj | null)?.id ?? `bank[${k}]`)}: `, bad: Bad = what => { errors.push(at + what); }; if (!shaped(x, bad)) return false; one(x, bad); return true; });
+  const good = bank.filter((x, k): x is Checked => { const at = `${String((x as Obj | null)?.id ?? `bank[${k}]`)}: `, bad: Bad = what => { errors.push(at + what); }; if (!shaped(x, bad)) return false; one(x, bad); return true; });
   together(good, what => { errors.push(what); });
   return errors;
 }
 /** What the bank holds, for the log of the build. */
-export const holdsOf = (bank: readonly Item[]): string => [...PLAYED, ...WRITTEN].map(k => `${bank.filter(i => i.kind === k).length} of “${KINDS[k].name}”`).join(', ');
+export const holdsOf = (bank: readonly Item[]): string => ALL.map(k => `${bank.filter(i => i.kind === k).length} of “${KINDS[k].name}”`).join(', ');

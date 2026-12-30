@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import { checkItems } from '../scripts/check-items.ts';
 import { partlyFrom, skillsFrom, skillsIn } from '../scripts/skills.ts';
 import { KINDS, kindsIn, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
-import { WRITTEN } from '../src/app/items/text.ts';
 import { isHere, notHere } from '../src/app/lib/skills.ts';
 import { PLAYED, isPlayed, gapsMark, markOf, minusOf, pairsOf, sumIn, type Answers, type Played } from '../src/app/items/mark.ts';
 import { answer, begin, check, checkedIn, next, poolOf, practiceOfRun, roundOf, stepOf, usesIn, type Going } from '../src/app/items/run.ts';
@@ -74,15 +73,15 @@ describe('what is stored', () => {
 
 describe('the skills of a bank', () => {
   const { bank } = banked(), without = (kind: string, left: number): Item[] => { let n = 0; return bank.filter(i => i.kind !== kind || n++ < left); };
-  it('are here when each of their kinds has enough items', () => { const all = ['listening', 'reading', 'writing']; expect(skillsOfBank(bank)).toEqual(all); expect(kindsIn(bank)).toEqual(KIND_IDS.filter(k => [...PLAYED, ...WRITTEN].some(x => x === k))); for (const k of kindsIn(bank)) { expect(skillsOfBank(without(k, KINDS[k].least)), k).toEqual(all); expect(skillsOfBank(without(k, KINDS[k].least - 1)), k).toEqual(all.filter(s => !KINDS[k].tags.some(t => t === s))); } expect(skillsOfBank([])).toEqual([]); });
+  it('are here when each of their kinds has enough items', () => { const all = ['speaking', 'listening', 'reading', 'writing']; expect(skillsOfBank(bank)).toEqual(all); expect(kindsIn(bank)).toEqual(KIND_IDS); for (const k of kindsIn(bank)) { expect(skillsOfBank(without(k, KINDS[k].least)), k).toEqual(all); expect(skillsOfBank(without(k, KINDS[k].least - 1)), k).toEqual(all.filter(s => !KINDS[k].tags.some(t => t === s))); } expect(skillsOfBank([])).toEqual([]); });
   it('are said to be there in part, if only some of their kinds are', () => {
-    const table = (b: Item[]) => { const e = { ...banked(), bank: b }; return partlyFrom([e], skillsFrom([e])); }; expect(table(bank)).toEqual({}); expect(table(without('sum-heard', 0))).toEqual({ [P]: ['listening', 'writing'] }); expect(table(bank.filter(i => i.kind === 'dictation'))).toEqual({ [P]: ['listening'] }); expect(table([])).toEqual({});
-    expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(bank)).toEqual(['listening', 'reading', 'writing']);
+    const table = (b: Item[]) => { const e = { ...banked(), bank: b }; return partlyFrom([e], skillsFrom([e])); }; expect(table(bank)).toEqual({}); expect(table(without('sum-heard', 0))).toEqual({ [P]: ['listening', 'writing'] }); expect(table(without('repeat', 3))).toEqual({ [P]: ['speaking'] }); expect(table(without('intro', 0)), 'it does not count').toEqual({}); expect(table(bank.filter(i => i.kind === 'dictation'))).toEqual({ [P]: ['listening'] }); expect(table([])).toEqual({});
+    expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:speaking+reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(bank)).toEqual(['speaking', 'listening', 'reading', 'writing']);
     expect(notHere(['reading'], ['listening'])).toBe('Listening is not complete yet. Speaking and writing are not here yet.'); expect(notHere(['reading'])).toBe('Speaking, listening and writing are not here yet.'); expect(isHere(['listening', 'reading', 'writing'])).toBe('This app has the listening, the reading and the writing of this exam. Speaking is not here yet.');
   });
   it('stand in the table, also when there is none yet, and the table of the other exams is as it was', () => {
-    expect(skillsIn({ ...banked(), bank: [] })).toEqual([]); expect(skillsFrom([{ ...banked(), bank: [] }])).toEqual({ [P]: [] }); expect(skillsFrom([banked()], `${P}:reading`)).toEqual({ [P]: ['reading'] }); expect(skillsFrom([banked()], `${P}:`)).toEqual({}); expect(() => skillsFrom([banked()], `${P}:speaking`)).toThrow('It must be an exam');
-    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: ['listening', 'reading', 'writing'] });
+    expect(skillsIn({ ...banked(), bank: [] })).toEqual([]); expect(skillsFrom([{ ...banked(), bank: [] }])).toEqual({ [P]: [] }); expect(skillsFrom([banked()], `${P}:speaking+reading`)).toEqual({ [P]: ['speaking', 'reading'] }); expect(() => skillsFrom([banked()], `${P}:reading`)).toThrow('It must be an exam'); expect(skillsFrom([banked()], `${P}:`)).toEqual({}); expect(skillsFrom([banked()], `${P}:speaking`)).toEqual({ [P]: ['speaking'] });
+    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: four });
   });
 });
 
@@ -91,7 +90,7 @@ describe('the check of the items', () => {
   it('takes the examples, and the invented bank', () => { for (const i of EXAMPLES) expect(says(i), i.id).toBe(''); expect(checkItems(banked())).toEqual([]); });
   it('knows the rest of the file', () => { expect(checkItems({ ...banked(), level: 'C1', heard: {} }).join('\n')).toMatch(/“level” must be "B2"\nunknown field “heard”/); expect(checkItems(null).join()).toContain('must be a list'); expect(says()).toContain('must be a list of items'); });
   it.each<[string, string]>([
-    ['an unknown kind', says({ ...of('order'), kind: 'intro' })], ['cannot be used yet', says(null)], ['“links” is missing', spoil('order', i => delete (i as Partial<typeof i>).links)], ['unknown field “lnks”', spoil('order', i => Object.assign(i, { lnks: [] }))],
+    ['an unknown kind', says({ ...of('order'), kind: 'riddle' })], ['does not exist', says(null)], ['“links” is missing', spoil('order', i => delete (i as Partial<typeof i>).links)], ['unknown field “lnks”', spoil('order', i => Object.assign(i, { lnks: [] }))],
     ['needs lower-case letters', spoil('order', i => { i.id = 'OR_1'; })], ['letters in the id', spoil('order', i => { i.id = 'a'.repeat(17); })], ['letters in the title', spoil('order', i => { i.title = 'x'.repeat(41); })], ['the level must be', spoil('order', i => { i.level = 'C1' as never; })], ['stray spaces', spoil('order', i => { i.title = 'A  <b>'; })],
     ['words in the text', spoil('gap-list', i => { i.text = 'Too [1] short [2] for [3] this.'; })], ['it must have 1 to 3', spoil('gap-list', i => { i.text = i.text.replace('[2]', '[4]'); })], ['it must have 1 to 3', spoil('gap-list', i => { i.text = i.text.replace('[1]', '[x]').replace('[2]', '[1]').replace('[x]', '[2]'); })],
     ['options for gap 1: 3', spoil('gap-list', i => { i.gaps[0]!.options.splice(0, 1); delete i.gaps[0]!.not.looked; })], ['two options for gap 1', spoil('gap-list', i => { i.gaps[0]!.options[0] = 'thought'; delete i.gaps[0]!.not.looked; })], ['is no option of gap', spoil('gap-list', i => { i.gaps[0]!.answer = 'seen'; i.gaps[0]!.not.regarded = 'A reason that is long enough.'; })],
@@ -100,7 +99,7 @@ describe('the check of the items', () => {
     ['two parts together', spoil('order', i => { i.start = [2, 3, 1, 0]; })], ['each place from 0 to 3 once', spoil('order', i => { i.start = [2, 0, 2, 1]; })], ['links: 2', spoil('order', i => { i.links.pop(); })], ['sentences in part 1: 3', spoil('order', i => { i.parts[0] = 'One came. Two left. Three stayed.'; })],
     ['right options: 1', spoil('all-right', i => { delete i.options[0]!.correct; })], ['needs its proof', spoil('all-right', i => { delete i.options[0]!.proof; })], ['word for word', spoil('all-right', i => { i.options[0]!.proof = 'fewer people voted'.toUpperCase(); })], ['about the other options', spoil('all-right', i => { i.options[1]!.text = 'All of the above.'; })], ['can only be true', spoil('all-right', i => { i.options[1]!.correct = false as never; })],
     ['right options: 2', spoil('one-right', i => { i.options[0]!.correct = true; i.options[0]!.proof = 'the journey itself'; })], ['options: 3', spoil('one-right', i => { i.options.pop(); })], ['used twice', says(of('order'), { ...of('order'), title: 'Another' })], ['the same title', says(of('order'), { ...of('order'), id: 'or-002' })],
-  ].map(([a, b]) => [a === 'an unknown kind' ? 'cannot be used yet' : a!, b!] as [string, string]))('says: %s', (what, found) => { expect(found).toContain(what); });
+  ].map(([a, b]) => [a === 'an unknown kind' ? 'does not exist' : a!, b!] as [string, string]))('says: %s', (what, found) => { expect(found).toContain(what); });
   it('looks at the bank as a whole', () => {
     const { bank } = banked(), all = (f: (i: Item) => Item) => says(...bank.map(i => f(structuredClone(i)))), first = <T>(xs: T[], good: (x: T) => boolean) => [...xs.filter(good), ...xs.filter(x => !good(x))];
     expect(all(i => (i.kind === 'gap-list' ? { ...i, gaps: i.gaps.map(g => ({ ...g, options: first(g.options, o => o === g.answer) })) } : i))).toContain('gap-list: the answer stands in place 2 only 0 times'); expect(all(i => (i.kind === 'one-right' ? { ...i, options: first(i.options, o => !!o.correct) } : i))).toContain('one-right: the answer stands in place 2');

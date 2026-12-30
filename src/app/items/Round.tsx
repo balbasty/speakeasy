@@ -11,7 +11,7 @@ import { stayAwake } from '../lib/wake.ts';
 import { useListener, type Ears } from '../screens/Listen.tsx';
 import { LeaveQuestion } from '../screens/MockTalk.tsx';
 import { Paragraphs } from '../screens/Sheets.tsx';
-import { Icon, Title, plural, type IconName } from '../ui/bits.tsx';
+import { Icon, Title, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -22,6 +22,7 @@ import { BOTH_MIX, HEARD_MIX, QUICK } from './names.ts';
 import * as once from './once.ts';
 import type { Once } from './once.ts';
 import { FEWEST, MOST, answer, anew, away, back, begin, check, checkedIn, finish, next, offeredIn, pass, pointsIn, practiceOfRun, roundOf, stepOf, usesIn, type Filter, type Going, type Run } from './run.ts';
+import type { SpokenTo } from './say.ts';
 import type { ItemOf, Kind } from './types.ts';
 
 /** Rounds of short items: one on the screen at a time, then what was right and why. The answers stay in the memory of this page. */
@@ -119,7 +120,7 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
 
 /* ---------- Something heard once ---------- */
 /** Lets the player follow the state in once.ts. Nothing else starts or stops the sound here, and what comes too late finds another state or another turn. */
-export function useOnce(item: Heard | ItemOf<'sum-heard'>, { player, on }: { player: Player; on: Ears }) {
+export function useOnce(item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, on }: { player: Player; on: Ears }) {
   const secs = item.look ?? KINDS[item.kind].look ?? 0, [o, set] = useState(() => once.look(secs * 1000, Date.now())), ref = useRef(o), [now, setNow] = useState(Date.now);
   const act = (f: (o: Once, now: number) => Once): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
   /** Called by the timer, or by the tap itself: a browser that wants a tap must see it. */
@@ -159,12 +160,14 @@ function Hear({ item, title, aside, top, asking, sure, hearing, onLeave, onCheck
     <p class="sr" role="status">{o.is === 'look' ? `The sound starts in ${secs} seconds.` : o.is === 'over' ? 'The recording is over.' : ''}</p>
   </Session>;
 }
+/** “Woman”, or “First woman” where there are two. */
+const nameIn = ({ speakers }: Recording, by: number): string => { const { sex } = speakers[by]!, same = speakers.flatMap((s, i) => (s.sex === sex ? [i] : [])), who = sex === 'f' ? 'woman' : 'man'; return same.length > 1 ? `${['First', 'Second', 'Third'][same.indexOf(by)]} ${who}` : upper(who); };
 /** The sound as often as somebody likes, and its words, if they do not stand on the page already. `marks`: the words that decide. */
 export function Replay({ of: r, marks = [], tone = false, words = true, hearing: { player, sound } }: { of: Recording; marks?: readonly string[]; tone?: boolean; words?: boolean; hearing: Hearing }) {
   const on = sound === 'playing' || sound === 'loading', many = r.speakers.length > 1;
   const said = (t: string): ComponentChildren => { let from = 0; const out: ComponentChildren[] = []; for (const [at, m] of marks.flatMap(m => (t.includes(m) ? [[t.indexOf(m), m] as const] : [])).sort((a, b) => a[0] - b[0])) if (at >= from) { out.push(t.slice(from, at), <mark>{m}</mark>); from = at + m.length; } return <>{out}{t.slice(from)}</>; };
   return <section class="card"><h2>Listen again</h2><p class="row"><button type="button" class="btn" onClick={() => { if (on) player.stop(); else void player.play(r.id); }}><Icon name={on ? 'close' : 'play'} size={20} /> {on ? 'Stop' : 'Play'}</button></p>{sound === 'missing' && <p role="alert">This sound is not here. Check your connection, and try again.</p>}{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}
-    {words && <details><summary>Read what was said</summary><div class="transcript">{r.turns.map((t, i) => <p key={i}>{many && <b>{r.speakers[t.by]!.sex === 'f' ? 'Woman' : 'Man'}: </b>}{said(t.text)}{tone && i === r.turns.length - 1 && ' …'}</p>)}</div></details>}</section>;
+    {words && <details><summary>Read what was said</summary><div class="transcript">{r.turns.map((t, i) => <p key={i}>{many && <b>{nameIn(r, t.by)}: </b>}{said(t.text)}{tone && i === r.turns.length - 1 && ' …'}</p>)}</div></details>}</section>;
 }
 
 function Control({ item, ...rest }: { item: Played; answers: Answers; onAnswer: (more: Answers) => void }) {

@@ -7,8 +7,7 @@ import { skillsIn } from '../scripts/skills.ts';
 import { worker } from '../scripts/worker.ts';
 import { ALL, EXAMS, LIST, aboutNames, byProvider, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
-import { PLAYED } from '../src/app/items/mark.ts';
-import { WRITTEN } from '../src/app/items/text.ts';
+import { KIND_IDS } from '../src/app/items/types.ts';
 import { FOUR, academicIn, isIn, missing, skillsOf } from '../src/app/lib/skills.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
@@ -88,7 +87,7 @@ describe('choosing an exam', () => {
     expect(all).not.toMatch(/you would pass|ready for the test|for now\b|your PTE score is/i); expect(read('../public/terms.html')).toContain('Pearson');
   });
   it.runIf(PTE)('has a name, a colour and a picture for each kind of item, and only the real ones in the content', () => {
-    const css = read('../src/app/styles.css'), bank = JSON.parse(read('../content/pte-academic.json')) as { bank: { id: string }[] }; expect([...PLAYED, ...WRITTEN, 'mixed'].filter(k => !css.includes(`.part-${k} { --part: var(`))).toEqual([]);
+    const css = read('../src/app/styles.css'), bank = JSON.parse(read('../content/pte-academic.json')) as { bank: { id: string }[] }; expect([...KIND_IDS, 'mixed'].filter(k => !css.includes(`.part-${k} { --part: var(`))).toEqual([]);
     const made = new Set(banked().bank.map(i => i.id)); expect(bank.bank.filter(i => made.has(i.id))).toEqual([]);
   });
   it.runIf(LCA)('claims no more about LanguageCert Academic than is known', () => {

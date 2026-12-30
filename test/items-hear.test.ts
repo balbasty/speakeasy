@@ -96,9 +96,9 @@ describe('the check of the items with a recording', () => {
 });
 
 describe('the sounds of the items', () => {
-  const exam = banked(), casts = Object.fromEntries(exam.bank.flatMap(i => ('recording' in i ? [[i.id, i.recording.speakers.map(s => `b${s.sex}_x`)]] : []))), made = { ...SETTINGS, casts };
+  const exam = banked(), casts = Object.fromEntries(exam.bank.flatMap(i => ('recording' in i ? [[i.id, i.recording.speakers.map((s, k) => `b${s.sex}_${k}`)]] : []))), made = { ...SETTINGS, casts };
   it('are one for each recording, and only an item without its end has the tone', () => {
-    const clips = examClips(exam, made); expect(clips.map(c => c.id)).toEqual(linesOf(exam).map(l => l.id)); expect(clips).toHaveLength(73); expect(clips.filter(c => c.end).every(c => c.id.startsWith('he-'))).toBe(true); expect(clips.filter(c => c.end)).toHaveLength(10); expect(unready(exam, made)).toEqual([]);
+    const clips = examClips(exam, made); expect(clips.map(c => c.id)).toEqual(linesOf(exam).map(l => l.id)); expect(clips).toHaveLength(104); expect(clips.filter(c => c.end).every(c => c.id.startsWith('he-'))).toBe(true); expect(clips.filter(c => c.end)).toHaveLength(10); expect(unready(exam, made)).toEqual([]);
     expect(unready(exam, { ...made, end: undefined } as never)[0]).toContain('no tone'); expect(unready(exam, { ...made, casts: { ...casts, 'wd-001': [] } })).toEqual(['wd-001 has 1 speakers and 0 voices in `casts`']);
     const lines = Object.fromEntries(clips.map(c => [c.id, hashOf(c, made)])), later = { ...made, lines, end: { ...made.end!, hz: 600 } }; expect(outdated(examClips(exam, later), later).every(id => id.startsWith('he-'))).toBe(true); expect(outdated(clips, { ...made, lines })).toEqual([]);
   });

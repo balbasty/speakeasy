@@ -1,6 +1,6 @@
 import type { Skill } from '../../config.ts';
 import type { Figure } from '../lib/figures.ts';
-import type { Line, Recording } from '../lib/types.ts';
+import type { Recording } from '../lib/types.ts';
 
 /** An exam of many short items, such as PTE Academic: its content is one flat list, `bank`, and each item names its kind. What there is to know about a kind is in kinds.ts, and skills are only labels there. */
 export const READ_KINDS = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right'] as const; // in the order of the test, as all three lists are
@@ -36,10 +36,11 @@ export type Item = Base & (
   | ({ kind: 'dictation'; text: string; accept?: Record<string, string[]> } & Sound)
   /** Something to write, which nobody marks. `points`: what matters most in the text or the talk. */
   | { kind: 'sum-text'; text: string; points: string[]; model: string } | { kind: 'essay'; prompt: string; checklist: string[]; model: string } | ({ kind: 'sum-heard'; points: string[]; model: string } & Sound)
-  // Drafts, for what is not here yet: nothing plays them, and scripts/check-items.ts refuses them.
+  /** Something to say, which nobody marks either. `accept`: the answers, without “a” or “the”. In a `situation` the recording reads the text. */
   | ({ kind: 'repeat' } & Sound) | ({ kind: 'short-answer'; accept: string[] } & Sound)
-  | ({ kind: 'retell' | 'discussion'; points: string[]; model: string } & Sound)
-  | { kind: 'situation'; text: string; said: Line; model: string } | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }
+  | ({ kind: 'retell'; points: string[]; model: string } & Sound)
+  | ({ kind: 'discussion'; points: string[]; model: string } & Sound)
+  | ({ kind: 'situation'; text: string; model: string } & Sound) | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }
   | { kind: 'figure'; figure: Figure; points: string[]; model: string });
 export type ItemOf<K extends Kind> = Extract<Item, { kind: K }>;
 

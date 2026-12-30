@@ -12,7 +12,7 @@ import { checkGeneral, checkGeneralAudio } from './check-general.ts';
 import { checkExamples } from './check-examples.ts';
 import { COMING } from './skills.ts';
 
-const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20, MORE: Record<string, number> = { 'languagecert-general': 24, 'languagecert-academic': 21 }; // MB of sound for one exam. LanguageCert General has four sets of listening
+const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20, MORE: Record<string, number> = { 'languagecert-general': 24, 'languagecert-academic': 21, 'pte-academic': 24 }; // MB of sound for one exam. LanguageCert General has four sets of listening, and PTE Academic a sound for most of its items
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };
 const read = (file: string): unknown => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return fail([`${file} cannot be read: ${(e as Error).message}`]); } };
 
