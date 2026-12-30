@@ -2519,7 +2519,7 @@
               "id": "next-parcel-q1",
               "n": 1,
               "options": [
-                "Sure, I'll fetch the parcel at six.",
+                "Sure, I'll collect the parcel from you at six.",
                 "No, nothing's come for you yet.",
                 "Of course. I'll be at home tonight."
               ],
@@ -2998,7 +2998,7 @@
               "options": [
                 "No, she's far too modest for that.",
                 "No, I did the slides on my own.",
-                "I know, she said she'd told you."
+                "Yes, she told me you'd helped with the slides."
               ],
               "answer": "a",
               "why": "Emma did a lot of the work and did not tell anybody. He explains why: she does not like to praise herself.",
@@ -3422,10 +3422,10 @@
               "options": [
                 "Yes, I'd love a coffee, please.",
                 "No, it's been fine since Friday.",
-                "I did. They'll send a man at two."
+                "I did. They're sending somebody at two."
               ],
               "answer": "c",
-              "why": "Now she wants to know if anybody has done something about the machine. He has: a man is coming at two.",
+              "why": "Now she wants to know if anybody has done something about the machine. He has: somebody is coming at two.",
               "not": {
                 "a": "This answers her first question. Her last one is about the company.",
                 "b": "She has just said that it has not worked since Friday."
@@ -3474,7 +3474,7 @@
               "n": 5,
               "options": [
                 "Would your wife like to see it too?",
-                "I'm so sorry, it went this morning.",
+                "Oh dear. I'm so sorry, it went this morning.",
                 "What a pity it wasn't big enough."
               ],
               "answer": "b",
@@ -3670,7 +3670,7 @@
             },
             {
               "by": 1,
-              "text": "What, for a lift to the airport? It's only ten minutes."
+              "text": "What, for a lift to the airport? It's only half an hour."
             },
             {
               "by": 0,
@@ -3723,7 +3723,7 @@
             },
             {
               "by": 1,
-              "text": "Only half of them. The rest will take an hour."
+              "text": "Only half of them. The rest will take until five."
             },
             {
               "by": 0,
@@ -3939,7 +3939,7 @@
             },
             {
               "by": 0,
-              "text": "Poor you. Could you finish it by Monday instead?"
+              "text": "Poor you. Do you need more time? Could you finish it by Monday?"
             }
           ]
         },
@@ -3952,15 +3952,15 @@
               "options": [
                 "Yes, it's nearly finished already.",
                 "Just about, if I work on Sunday.",
-                "No, I'm afraid it has to be Thursday."
+                "No, I'm afraid you can't have more time."
               ],
               "answer": "b",
               "why": "She gives him more time. He will need the weekend, but then it is possible.",
               "not": {
                 "a": "He has hardly begun, which means that almost everything is still to do.",
-                "c": "Thursday was the old date, and it is too early for him."
+                "c": "She is the one who gives him more time, and he is the one who needs it."
               },
-              "proof": "Could you finish it by Monday instead?",
+              "proof": "Could you finish it by Monday?",
               "focus": "answer an offer"
             }
           ]
@@ -4433,7 +4433,7 @@
               "ask": "What is the woman unhappy about?",
               "options": [
                 "the wording of the letter",
-                "the length of the journey",
+                "the time the bus takes",
                 "the walk to another stop"
               ],
               "answer": "c",
@@ -4448,7 +4448,7 @@
             {
               "id": "pair-bus-q17",
               "n": 17,
-              "ask": "What does the man advise her to do?",
+              "ask": "What does the man think she should do in the end?",
               "options": [
                 "send in a complaint",
                 "go to the public meeting",
@@ -4632,7 +4632,7 @@
               "n": 10,
               "ask": "What is the woman concerned about?",
               "options": [
-                "the length of both jacket sleeves",
+                "how short the sleeves look",
                 "the fit of the shoulders",
                 "the state of the lining"
               ],
@@ -4752,7 +4752,7 @@
               "options": [
                 "send it on Mondays, not Fridays",
                 "cut it down to two pages",
-                "change the whole first page"
+                "put something else at the start"
               ],
               "answer": "c",
               "why": "The first thing that people see is a long letter from the boss. He would put the quiz there instead.",
@@ -5000,7 +5000,7 @@
             },
             {
               "by": 0,
-              "text": "Ha! Fair enough. And Tom's in it too, isn't he? So he hasn't talked you into it?"
+              "text": "Well, fair enough. And Tom's in it too, isn't he? So he hasn't talked you into it?"
             },
             {
               "by": 1,
@@ -5208,7 +5208,7 @@
             },
             {
               "by": 0,
-              "text": "She's in a meeting until four. And I can't give Owen the good news before she's said yes. But I don't like to keep Sandra waiting, when we've made up our minds. I'll do that straight away."
+              "text": "She's in a meeting until four. And I can't give Owen the good news before she's said yes. But I don't like to keep Sandra waiting, when we've made up our minds. I'll ring her straight away."
             },
             {
               "by": 1,
@@ -5243,7 +5243,7 @@
               "ask": "What will the man do first?",
               "options": [
                 "tell Owen the good news",
-                "give Sandra a call",
+                "tell Sandra the bad news",
                 "talk to the manager"
               ],
               "answer": "b",
@@ -5252,7 +5252,7 @@
                 "a": "He can only do that when the manager has said yes.",
                 "c": "The manager is in a meeting until four, so he has to wait for that."
               },
-              "proof": "But I don't like to keep Sandra waiting, when we've made up our minds. I'll do that straight away.",
+              "proof": "But I don't like to keep Sandra waiting, when we've made up our minds. I'll ring her straight away.",
               "focus": "what happens next"
             }
           ]
@@ -5288,7 +5288,7 @@
             },
             {
               "by": 0,
-              "text": "Ha! That was our pond. I got the blame for it, and Mum sent me to my room! But leave out the police car. The bride's parents will be in the front row."
+              "text": "Ha! That was our pond. I got the blame for it, and Mum sent me to my room! But leave out the police car. The bride's parents will be at the top table."
             },
             {
               "by": 1,
@@ -5336,7 +5336,7 @@
               "options": [
                 "that the speech is too long",
                 "that so many people will come",
-                "that he will forget his lines"
+                "that he will forget his words"
               ],
               "answer": "c",
               "why": "At his cousin's wedding he stood up and could not say one word. He is afraid that it will happen again.",
@@ -5352,7 +5352,7 @@
       },
       {
         "id": "pair-cottage",
-        "title": "A week at Brook Cottage",
+        "title": "A week at Brook Cottages",
         "subject": "a holiday cottage",
         "level": "C1",
         "context": {
@@ -5372,7 +5372,7 @@
           "turns": [
             {
               "by": 0,
-              "text": "Brook Cottage, good morning."
+              "text": "Brook Cottages, good morning."
             },
             {
               "by": 1,
@@ -5580,7 +5580,7 @@
             },
             {
               "by": 0,
-              "text": "No, no, these go on for twenty. And I thought that there'd be a sock in the pump, but that's fine too. What did you have in there?"
+              "text": "No, no, a good one can go on for twenty. And I thought that there'd be a sock in the pump, but that's fine too. What did you have in there?"
             },
             {
               "by": 1,
@@ -5620,7 +5620,7 @@
               "why": "She had put in curtains, towels and a coat together, and the motor could not turn all that.",
               "not": {
                 "b": "The man expected to find a sock, but there was nothing in the pump.",
-                "c": "It is twelve years old, but machines like this one go on for twenty."
+                "c": "It is twelve years old, but a good one can go on for twenty."
               },
               "proof": "The motor can't turn all that.",
               "focus": "reason"
@@ -5705,8 +5705,8 @@
               "ask": "What is the cause of the problem, in the woman's opinion?",
               "options": [
                 "the size of the new building",
-                "the staff who live nearby",
-                "the large number of visitors"
+                "the staff who live round the corner",
+                "the customers who park there"
               ],
               "answer": "c",
               "why": "Customers leave their cars there and go shopping, and nobody checks.",
@@ -5780,7 +5780,7 @@
             },
             {
               "by": 1,
-              "text": "I'd love to help, but our car's at the garage until the end of the month. Have you asked Mia's mum? And those biscuits were hers too, by the way, not mine. I can't bake to save my life."
+              "text": "I'd love to help, but the car's at the garage until the end of the month. Have you asked Nina's mum? And those biscuits were hers too, by the way, not mine. I can't bake to save my life."
             },
             {
               "by": 0,
@@ -5800,9 +5800,9 @@
               "n": 14,
               "ask": "Who is the man?",
               "options": [
-                "the father of a player",
-                "the coach of the team",
-                "the referee of the match"
+                "Ella's father",
+                "the team's coach",
+                "the match referee"
               ],
               "answer": "b",
               "why": "He decides where the girls play, and he organises the next match.",
@@ -5826,7 +5826,7 @@
               "why": "She takes the bag of muddy shirts home and will wash them with her own things.",
               "not": {
                 "a": "She would love to, but her car is at the garage.",
-                "b": "The biscuits came from Mia's mum. The woman can't bake."
+                "b": "The biscuits came from Nina's mum. The woman can't bake."
               },
               "proof": "Oh, give them to me.",
               "focus": "what happens next"
@@ -5872,7 +5872,7 @@
             },
             {
               "by": 0,
-              "text": "It was, and that's what you told us on the phone. But I can't see any form. Oh dear. I'm afraid that it never got to my desk. We moved offices that week, and, well, you're not the first."
+              "text": "It was, and that's what you told us on the phone. But I can't see any form. Oh dear. I'm afraid that it never got to my desk. We moved offices last month, and, well, you're not the first."
             },
             {
               "by": 1,
@@ -5905,7 +5905,7 @@
                 "He gave the wrong date."
               ],
               "answer": "b",
-              "why": "The company moved to other offices that week, and his form never reached the woman's desk.",
+              "why": "The company moved to other offices at that time, and his form never reached the woman's desk.",
               "not": {
                 "a": "She says that the photos couldn't be clearer: they are very clear.",
                 "c": "He was not sure about the date, but the twelfth was right."
@@ -6266,7 +6266,7 @@
                 {
                   "id": "notes-jigsaw-q23",
                   "n": 23,
-                  "sentence": "Fewest hours a big puzzle should take: ___",
+                  "sentence": "Shortest time a big puzzle should take, in hours: ___",
                   "answer": "seven",
                   "accept": [
                     "seven",
@@ -6551,7 +6551,7 @@
                 {
                   "id": "notes-maze-q18",
                   "n": 18,
-                  "sentence": "The first owner got rich from: ___",
+                  "sentence": "Mr Vane got rich from: ___",
                   "answer": "umbrellas",
                   "accept": [
                     "umbrellas",
@@ -6879,7 +6879,7 @@
               "options": [
                 "It raised its prices because of the bags.",
                 "Its staff do not like the bags.",
-                "It has fewer visitors than before."
+                "It is getting fewer bookings than before."
               ],
               "answer": "c",
               "why": "Her cousin works there and showed her the figures: bookings are down by a third.",
@@ -6895,7 +6895,7 @@
               "n": 29,
               "ask": "What effect have phones had on the man's uncle?",
               "options": [
-                "He no longer tries new songs.",
+                "He no longer tries out new songs.",
                 "He has moved to smaller places.",
                 "He plays on fewer nights."
               ],
@@ -6915,7 +6915,7 @@
               "options": [
                 "where people should stand to film",
                 "when filming should be allowed",
-                "who should be in charge of the phones"
+                "who should tell people to stop filming"
               ],
               "answer": "b",
               "why": "They both like the idea that people can use their phones for the first song, and then put them away.",
@@ -7166,7 +7166,7 @@
               "ask": "What do the speakers disagree about?",
               "options": [
                 "when the switching off should begin",
-                "which streets should stay bright",
+                "which streets should stay lit",
                 "what kind of new lamps to get"
               ],
               "answer": "a",
@@ -7199,7 +7199,7 @@
           "turns": [
             {
               "by": 0,
-              "text": "You'll never guess what happened to me at Fenton's on Saturday."
+              "text": "You'll never guess what happened to me at Fenton's on Thursday."
             },
             {
               "by": 1,
@@ -7507,7 +7507,7 @@
             },
             {
               "by": 1,
-              "text": "Er, no. She's got her nose in that tablet from tea until bath time. It used to be twenty minutes."
+              "text": "Er, no. She sits there with her tablet from tea until bath time. It used to be twenty minutes."
             },
             {
               "by": 0,
@@ -7535,7 +7535,7 @@
             },
             {
               "by": 0,
-              "text": "It was not! My father finished it for me the night before, and we got four out of ten."
+              "text": "It was not! My father finished it for me the night before it was due, and we got four out of ten."
             },
             {
               "by": 1,
@@ -7634,12 +7634,12 @@
                 "She does maths out of a book."
               ],
               "answer": "a",
-              "why": "She has her nose in her tablet from tea until bath time. Before, it was twenty minutes.",
+              "why": "She sits with her tablet from tea until bath time. Before, it was twenty minutes.",
               "not": {
                 "b": "She came into the kitchen once. There was flour on the ceiling, and that was the end of it.",
                 "c": "The man bought a book, but \"Don't ask\" means that nothing came of it."
               },
-              "proof": "She's got her nose in that tablet from tea until bath time.",
+              "proof": "She sits there with her tablet from tea until bath time.",
               "focus": "cause and effect"
             },
             {
