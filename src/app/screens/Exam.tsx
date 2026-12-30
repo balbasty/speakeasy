@@ -1,8 +1,9 @@
 import { Fragment } from 'preact';
 import { levelOf, offered } from '../lib/exams.ts';
 import { hereOf, inLetters as count, inList, lengthOf, nameAnd, nameOf, skillOf, timeOf, writes } from '../lib/phases.ts';
-import { bySkill, isOnce, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
+import { bySkill, differs, isOnce, numberOf, sittingsOf, type Exam, type Phase } from '../lib/types.ts';
 import { Out, Title, upper } from '../ui/bits.tsx';
+import { ModuleChoice } from '../ui/ModuleChoice.tsx';
 import { ABOUT } from './abouts.tsx';
 import { BRIEF, Settlement } from './brief.tsx';
 import { CHECKED, Change, Label, ListLink, Says, unlisted } from './Choose.tsx';
@@ -27,7 +28,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
         <Lengths exam={exam} parts={parts} />
         {parts.map((p, i) => <Part key={p.phase} number={numberOf(exam, i)} phase={p.phase} />)}
         {exam.heard && <><h3>Listening</h3><p>{isOnce(exam.heard) ? '40 questions, and you hear everything once.' : '30 questions, and you hear everything twice.'}</p><Lengths exam={exam} parts={exam.heard.parts} />{exam.heard.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</>}
-        {sittingsOf(exam).map(x => <Fragment key={x.skill}><h3>{upper(skillOf(x))}</h3>{x.skill === 'reading' && <p>{exam.everyday ? 40 : 30} questions in {x.minutes} minutes. There is one clock for all of it. The {exam.everyday && 'number of questions and the '}minutes for each part are {exam.everyday ? 'our own choice' : 'our advice'}.</p>}{x.skill === 'writing' && <p>Two texts in {x.minutes} minutes. There is one clock for both. The minutes for each part are {about.pen?.advice ?? 'our advice'}.</p>}<Lengths exam={exam} parts={x.parts} />{x.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</Fragment>)}</section>
+        {sittingsOf(exam).map(x => <Fragment key={x.skill}><h3>{upper(skillOf(x))}</h3>{differs(exam).some(d => d === x.skill) && <ModuleChoice skill={skillOf(x)} />}{x.skill === 'reading' && <p>{exam.everyday ? 40 : 30} questions in {x.minutes} minutes. There is one clock for all of it. The {exam.everyday && 'number of questions and the '}minutes for each part are {exam.everyday ? 'our own choice' : 'our advice'}.</p>}{x.skill === 'writing' && <p>Two texts in {x.minutes} minutes. There is one clock for both. The minutes for each part are {about.pen?.advice ?? 'our advice'}.</p>}<Lengths exam={exam} parts={x.parts} />{x.parts.map((p, i) => <Part key={p.phase} number={String(i + 1)} phase={p.phase} />)}</Fragment>)}</section>
       {areas.length > 0 && <section class="card"><h2>The {count(areas.length)} subject areas</h2><List of={areas.map(a => a.title)} /></section>}
       <section class="card"><h2>What to show</h2>
         <h3>Things to do in English</h3><List of={about.functions} />

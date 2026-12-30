@@ -1,16 +1,16 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
-import { withListening } from '../scripts/check-parts.ts';
+import { withAcademic, withListening } from '../scripts/check-parts.ts';
 import { skillsIn } from '../scripts/skills.ts';
 import { worker } from '../scripts/worker.ts';
 import { ALL, EXAMS, LIST, aboutNames, byProvider, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
-import { FOUR, missing, skillsOf } from '../src/app/lib/skills.ts';
+import { FOUR, academicIn, missing, skillsOf } from '../src/app/lib/skills.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
 import { SIGNS } from '../src/app/lib/topic.ts';
-import { HEARD, ONCE, READS, SECTIONS, isRead, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
+import { HEARD, ONCE, READS, SECTIONS, STUDIES, isRead, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { BRIEF } from '../src/app/screens/brief.tsx';
 import { flags, listed, unlisted } from '../src/app/screens/Choose.tsx';
@@ -26,9 +26,9 @@ describe('the exams that the app offers', () => {
   it.each(EXAMS)('has all that $id needs', ({ id, level, provider, minutes }) => {
     const e = JSON.parse(read(`../content/${id}.json`)) as Exam, syllabus = SYLLABUS[id]!, about = ABOUT[id]!, voice = new Set(readdirSync(new URL(`../public/audio/${id}/`, import.meta.url)));
     expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(BRIEF[id]!.settlement).toBeTruthy();
-    expect(minutes).toBe(e.partly?.minutes ?? totalOf(e)); expect(`${e.name} `).toMatch(new RegExp(`^${provider} ${offered(id).name.replace(/[()]/g, '\\$&')} `)); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
+    expect(minutes).toBe(e.partly?.minutes ?? totalOf(e)); expect(`${e.name} `).toMatch(new RegExp(`^${provider} ${(e.paper?.academic ? offered(id).name : offered(id).name.replace(' or Academic', '')).replace(/[()]/g, '\\$&')} `)); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
-    expect(Object.keys(about.parts).filter(p => (e.heard || ![...HEARD, ...ONCE].includes(p as never)) && (phasesOf(e).some(isRead) || ![...READS, ...SECTIONS].includes(p as never)) && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
+    expect(Object.keys(about.parts).filter(p => (e.heard || ![...HEARD, ...ONCE].includes(p as never)) && (phasesOf(e).some(isRead) || ![...READS, ...SECTIONS, ...STUDIES].includes(p as never)) && (e.paper?.academic || !(STUDIES as readonly string[]).includes(p)) && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
     const areas = (e.conversation?.areas ?? []).filter(a => !a.after); expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });
@@ -57,11 +57,11 @@ describe('choosing an exam', () => {
   it('from a long list, goes by who gives the exam and then by level', () => {
     const one = (id: string, provider: string, level: Offered['level']): Offered => ({ ...EXAMS[0]!, id, provider, level }), all = [one('a', 'Zed', 'C1'), one('b', 'Trinity', 'B2'), one('c', 'Alpha', 'B1'), one('d', 'Trinity', 'A1'), one('e', 'Alpha', 'B1')];
     expect(byProvider(all).map(g => [g.provider, g.exams.map(e => e.id)])).toEqual([['Alpha', ['c', 'e']], ['Trinity', ['d', 'b']], ['Zed', ['a']]]);
-    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? ['General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT']], ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
+    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? [academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT']], ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
   });
   it('has a tag only for what is unusual: a skill that is missing, or not on the list of GOV.UK', () => {
     const on = offered('gese-5'), off = offered('gese-7'); expect([flags(on, []), flags(on, ['reading']), flags(off, []), flags(off, ['reading'])]).toEqual([[], ['Incomplete'], ['Not yet on the GOV.UK list'], ['Incomplete', 'Not yet on the GOV.UK list']]);
-    for (const e of EXAMS) { expect(flags(e).some(f => f.includes('GOV.UK')), e.id).toBe(!e.listed); expect(flags(e).includes('Incomplete'), e.id).toBe(missing(e.id).length > 0); expect(e.skills).toEqual(FOUR.filter(s => e.skills.includes(s))); }
+    for (const e of EXAMS) { expect(flags(e).some(f => f.includes('GOV.UK')), e.id).toBe(!e.listed); expect(flags(e).includes('Incomplete'), e.id).toBe(missing(e.id).length > 0 || academicIn(e.id).length === 1); expect(e.skills).toEqual(FOUR.filter(s => e.skills.includes(s))); }
     expect(missing('x', { x: ['speaking', 'writing'] })).toEqual(['listening', 'reading']); expect(missing('x', { x: FOUR })).toEqual([]); expect(missing('gese-5')).toEqual([]);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
@@ -73,7 +73,7 @@ describe('choosing an exam', () => {
   });
   it.runIf(UKVI)('claims no more about IELTS for UKVI than is known', () => {
     const o = offered('ielts-ukvi'), about = JSON.stringify(ABOUT['ielts-ukvi']), page = read('../src/app/screens/brief.tsx'), own = page.slice(page.indexOf("'ielts-ukvi': {"), page.indexOf("'ise-2': {")) + page.slice(page.indexOf('  ukvi: <>'), page.indexOf('  ielts: <>'));
-    expect(o.scores).toBe('For B2 you need 5.5 in each skill.'); expect(own).toContain('The speaking is the same in both.'); expect(levelOf(o)).toBe('levels B1 to C2');
+    expect(o.scores).toBe('For B2 you need 5.5 in each skill.'); expect(own).toContain('The speaking and the listening are the same in both.'); expect(levelOf(o)).toBe('levels B1 to C2');
     expect(about).toContain('This one asks prepared questions.'); expect(about).toContain('unofficial'); expect(own).toContain('We found no date.'); expect(own).toContain('We do not know if your scores for reading and writing count too.'); expect(own).toContain('ask them before you book');
     expect(about + own).not.toMatch(/\bbands?\b|you will pass|ready for|you need (?:General|Academic)/i);
   });
@@ -126,4 +126,5 @@ describe('the voices in the service worker', () => {
 describe('the listening with marked answers, in the notices', () => {
   const page = readFileSync(new URL('../public/privacy.html', import.meta.url), 'utf8');
   it('is there only when the content has it', () => { const on = withListening(page, true), off = withListening(page, false); expect(on).toContain('What you choose or type is never saved.'); expect(on).not.toContain('data-listening'); expect(off).not.toMatch(/listening with questions|listening mock/); expect(() => withListening('<p>For listening</p>', false)).toThrow(/speaks of/); });
+  it('names the choice of Academic only when the app has it', () => { expect(withAcademic(page, true)).toContain('If you practise the Academic version of IELTS'); expect(withAcademic(page, true)).not.toContain('data-academic'); expect(withAcademic(page, false)).not.toContain('Academic'); });
 });

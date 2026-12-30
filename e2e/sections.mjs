@@ -1,14 +1,17 @@
 // The reading of IELTS for UKVI: its three sections on their own, with every kind of question, and the mock exam of 60 minutes. Called by e2e/run.mjs.
 import assert from 'node:assert/strict';
 import { gapsOf } from '../src/app/lib/paper.ts';
-import { complete } from '../test/fixture/content.ts';
+import { differs } from '../src/app/lib/types.ts';
+import { twofold } from '../test/fixture/content.ts';
 import { layoutFaults } from './serve.mjs';
 
-const EXAM = 'ielts-ukvi', MIN = 60_000, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">', NOT = /undefined|NaN|\d ?%|\bbands?\b|you passed|you pass|LanguageCert|score of 60|\[\d/i;
-const PARTS = [['everyday', 'Everyday texts', 14], ['workplace', 'Texts about work', 13], ['article', 'One long text', 13]], exam = complete();
-const itemsOf = q => (q.type === 'gaps' ? gapsOf(q) : q.items);
-export async function sectionsAt({ step, site, open, fits, size, viewport, phone, hears, pens }) {
-  const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [], both = viewport.width >= 960;
+export const EXAM = 'ielts-ukvi', MIN = 60_000, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">', NOT = /undefined|NaN|\d ?%|\bbands?\b|you passed|you pass|LanguageCert|score of 60|\[\d/i;
+const PARTS = [['everyday', 'Everyday texts', 14], ['workplace', 'Texts about work', 13], ['article', 'One long text', 13]], exam = twofold();
+export const itemsOf = q => (q.type === 'gaps' ? gapsOf(q) : q.items);
+export const mine = s => s?.exams[EXAM]?.practices ?? [];
+/** What the steps of both modules do with a paper. */
+export function onPapers(viewport) {
+  const both = viewport.width >= 960;
   /** Nothing that was chosen or typed is anywhere in the browser, and none of it was read as HTML. */
   const clean = async page => { assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, document.cookie, (await indexedDB.databases?.()) ?? []])), /secret|garden|not given|-q\d|Fake/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text'); };
   const show = async (page, name) => { if (!both) await page.locator('.sides').getByRole('button', { name }).click(); };
@@ -21,13 +24,17 @@ export async function sectionsAt({ step, site, open, fits, size, viewport, phone
   const paperOn = async (page, part) => { const text = await page.locator('.panes').textContent(); return exam[part].papers.find(p => text.includes(p.texts[0].title)); };
   /** Opens one paper of a section. */
   const begin = async (p, part, set) => { await p.at('practise'); await p.at(`practise/${part}`); await p.page.getByText('Choose what to read').click(); await p.page.locator('.choice label', { hasText: exam[part].papers[set].title }).click(); await p.tap('Start'); await p.page.locator('.desk').waitFor(); return exam[part].papers[set]; };
+  return { both, clean, show, row, gap, answer, paperOn, begin };
+}
+export async function sectionsAt({ step, site, open, fits, size, viewport, phone, hears, pens }) {
+  const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, { both, clean, show, row, gap, answer, paperOn, begin } = onPapers(viewport);
 
   await step(`${size}: IELTS reading, the pages`, async () => {
     const p = await open(device), { page, says } = p, text = () => page.locator('main').innerText();
     await p.at('practise'); await page.getByRole('heading', { name: 'Reading', exact: true }).waitFor(); for (const [i, [, name]] of PARTS.entries()) assert.equal(await page.getByRole('link', { name: `${i + 1}. ${name}` }).count(), 1); await page.getByText('All three parts. Afterwards you see what was right, and why.').waitFor();
     // The tag for an exam with a part that is missing goes by itself.
-    const all = hears && pens; for (const r of ['home', 'exam', 'choose', 'practise', 'practise/mock']) { await p.at(r); await page.locator('h1').first().waitFor(); const t = await text(); if (r !== 'choose') assert.doesNotMatch(t, NOT, r); if (all) assert.doesNotMatch(t, /Incomplete|not here yet/, r); await fits(page, `se-${r.replaceAll('/', '-')}`, true); }
-    await p.at('exam'); const about = await text(); for (const says of [/40 questions in 60 minutes\./, /The number of questions and the minutes for each part are our own choice\./, ...(hears ? [/the reading three/, /The other skills are on a computer\./] : []), /right answers in (?:the listening and )?the reading/, ...(all ? [/exercises for all four skills/, /The whole exam takes 165 minutes\./] : [])]) assert.match(about, says);
+    const all = hears && pens && differs(exam).length === 2; for (const r of ['home', 'exam', 'choose', 'practise', 'practise/mock']) { await p.at(r); await page.locator('h1').first().waitFor(); const t = await text(); if (r !== 'choose') assert.doesNotMatch(t, NOT, r); if (all) assert.doesNotMatch(t, /Incomplete|not here yet/, r); await fits(page, `se-${r.replaceAll('/', '-')}`, true); }
+    await p.at('exam'); const about = await text(); for (const says of [/40 questions in 60 minutes\./, /The number of questions and the minutes for each part are our own choice\./, ...(hears ? [/the reading three/, /The other skills are on a computer\./] : []), /right answers in (?:the listening and )?the reading/, ...(hears && pens ? [/exercises for all four skills/, /The whole exam takes 165 minutes\./] : [])]) assert.match(about, says);
     for (const [part, name] of PARTS) { await p.at(`practise/${part}`); await says(name); const t = await text(); assert.match(t, /one clock for all three parts, so the 20 minutes here are our advice/); assert.match(t, /The app saves only how many answers were right\./); assert.doesNotMatch(t, NOT); await fits(page, `se-${part}-start`, true); }
     for (const r of ['words', 'missing']) { await p.at(`practise/${r}`); await page.getByText('does not have this part').waitFor(); } await p.context.close();
   });

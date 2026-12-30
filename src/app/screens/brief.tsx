@@ -48,7 +48,7 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://selt.languagecert.org/">LanguageCert: which test for which visa</Out></p></>,
-  ukvi: <><p>There are two versions, General Training and Academic. The speaking is the same in both. IELTS says that UK Visas and Immigration accepts both. A university, an employer or a professional body may want one of them, so <b>ask them before you book</b>.</p>
+  ukvi: <><p>There are two versions, General Training and Academic. The speaking and the listening are the same in both. IELTS says that UK Visas and Immigration accepts both. A university, an employer or a professional body may want one of them, so <b>ask them before you book</b>.</p>
     <p>For a visa it must be “IELTS for UKVI”, at an approved centre.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>This test has four skills. <b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</p>

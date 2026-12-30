@@ -20,6 +20,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
   everyday: { name: 'Everyday texts' }, workplace: { name: 'Texts about work' }, article: { name: 'One long text' },
+  factual: { name: 'Academic text with facts' }, research: { name: 'Academic text about research' }, argued: { name: 'Academic text with an opinion' },
   sources: { name: 'Writing from texts' },
   writing: { name: 'Writing' },
 };
@@ -38,7 +39,7 @@ export const wholeOf = (e: Exam): string => (hereOf(e) ? `All of the ${hereOf(e)
 export const mockName = (exam: Exam, paper: boolean | 'heard' | 'reading' | 'writing' = false) => (hereOf(exam) ? `Mock exam: ${paper === 'heard' ? 'listening' : typeof paper === 'string' ? paper : hereOf(exam)}` : exam.paper ? `${MOCK}: ${paper ? 'reading and writing' : 'speaking and listening'}` : MOCK);
 /** The sittings without an examiner and without sound: what each is called, and where its mock exam lies. */
 export const skillOf = ({ skill }: Sitting): string => (skill === 'both' ? 'reading and writing' : skill);
-export const mockOf = (e: Exam, s: Sitting): { name: string; path: string } => (s.skill === 'both' ? { name: mockName(e, true), path: 'paper' } : { name: mockName(e, s.skill), path: `paper/${s.skill}` });
+export const mockOf = (e: Exam, s: Sitting): { name: string; path: string } => (s.skill === 'both' ? { name: mockName(e, true), path: 'paper' } : { name: s.academic ? `Mock exam: Academic ${s.skill}` : mockName(e, s.skill), path: `paper/${s.skill}` });
 /** What the learner does on paper, such as “reading and writing”. */
 export const onPaperIn = (e: Exam, word: 'and' | 'or'): string => [...new Set(sittingsOf(e).flatMap(s => (s.skill === 'both' ? ['reading', 'writing'] : [s.skill])))].join(` ${word} `);
 /** Whether there is something to write. */
@@ -87,6 +88,9 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   everyday: () => 'You read two or three short texts, such as notices and advertisements, and answer fourteen questions.',
   workplace: () => 'You read two texts that people need at work, and answer thirteen questions.',
   article: () => 'You read one long text about something of general interest, and answer thirteen questions.',
+  factual: () => 'You read one long text that describes something or tells how it works, and answer thirteen questions.',
+  research: () => 'You read one long text about what several people have found, and answer thirteen questions.',
+  argued: () => 'You read one long text in which the writer argues for an opinion, and answer fourteen questions.',
   sources: e => e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
   writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };

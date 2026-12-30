@@ -11,4 +11,5 @@ function withPart(html: string, mark: string, on: boolean, name: string, words: 
 export const withCheck = (html: string, on: boolean) => withPart(html, 'data-check', on, 'the check of sounds', /check my sounds|forget my sounds/i);
 /** The listening with marked answers. A notice of it would be ahead of the app where the content has none. */
 export const withListening = (html: string, on: boolean) => withPart(html, 'data-listening', on, 'the listening with marked answers', /for (reading, )?listening/i);
+export const withAcademic = (html: string, on: boolean) => withPart(html, 'data-academic', on, 'IELTS Academic', /Academic/);
 export const withAnswers = (html: string, on: boolean) => withPart(html, 'data-answers', on, 'the examiner that answers', /answers what you ask/i);

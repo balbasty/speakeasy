@@ -28,6 +28,10 @@ declare const __SKILLS__: Readonly<Record<string, readonly Skill[]>> | undefined
  */
 export const SKILLS: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __SKILLS__ === 'object' ? __SKILLS__ : undefined) ?? {};
 
+declare const __ACADEMIC__: Readonly<Record<string, readonly Skill[]>> | undefined;
+/** The same for Academic, of an exam that comes as General Training and as Academic: the skills that are not the same there, and that the app has. */
+export const ACADEMIC: Readonly<Partial<Record<string, readonly Skill[]>>> = (typeof __ACADEMIC__ === 'object' ? __ACADEMIC__ : undefined) ?? {};
+
 declare const __SOUND_CHECK__: boolean | undefined;
 /**
  * Whether the app has the check of sounds, “Check my sounds”. When it is off, nothing offers it, nothing of it is downloaded or started, and learners say

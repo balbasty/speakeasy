@@ -1,4 +1,4 @@
-import { HEARD, ONCE, READS, SECTIONS, sittingsOf, type Exam } from '../src/app/lib/types.ts';
+import { HEARD, ONCE, READS, SECTIONS, STUDIES, differs, sittingsOf, type Exam } from '../src/app/lib/types.ts';
 import type { Skill } from '../src/config.ts'; // the type only: src/config.ts must not run before scripts/switch.ts
 
 const ALL: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'];
@@ -9,6 +9,9 @@ export function skillsIn(e: Exam): Skill[] | null {
   if (!e.partly && !e.heard && !e.paper?.each) return null;
   const own = sittingsOf(e).map(s => s.skill); return ALL.filter(s => s === 'speaking' || (s === 'listening' ? !!e.heard : own.includes(s as 'reading')));
 }
+
+/** The table of what Academic has, for `ACADEMIC` in src/config.ts. An exam without it is not in the table. */
+export const academicFrom = (exams: readonly Exam[]): Table => Object.fromEntries(exams.flatMap(e => { const has = differs(e); return has.length ? [[e.id, has]] : []; }));
 
 /**
  * The table of src/config.ts, from the content. `said` is for tests with the invented content, to build the app as it was before a skill came:
@@ -28,8 +31,9 @@ export function skillsFrom(exams: readonly Exam[], said = ''): Table {
 export function only(e: Exam, skills: readonly Skill[] | undefined, whole: number): Exam {
   const has = skillsIn(e) ?? [], left = ALL.filter(s => skills?.includes(s)), gone = has.filter(s => !left.includes(s)); if (!skills || !gone.length) return e;
   const x: Exam = { ...e, partly: { here: listed(left), missing: ALL.filter(s => !left.includes(s)), minutes: whole } }, drop = (...fields: (keyof Exam)[]) => { for (const f of fields) delete x[f]; };
-  drop('whole'); if (gone.includes('listening')) drop('heard', ...HEARD, ...ONCE); if (gone.includes('reading')) drop(...READS, ...SECTIONS); if (gone.includes('writing')) drop('sources', 'writing');
-  const parts = (e.paper?.parts ?? []).filter(p => x[p.phase]); if (parts.length) x.paper = { ...e.paper!, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts }; else drop('paper');
+  drop('whole'); if (gone.includes('listening')) drop('heard', ...HEARD, ...ONCE); if (gone.includes('reading')) drop(...READS, ...SECTIONS, ...STUDIES); if (gone.includes('writing')) drop('sources', 'writing');
+  const parts = (e.paper?.parts ?? []).filter(p => x[p.phase]), { academic, ...plan } = e.paper ?? { parts: [] }, other = differs(e).filter(s => !gone.includes(s)).length ? academic!.filter(p => x[p.phase]) : [];
+  if (parts.length) x.paper = { ...plan, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(other.length && { academic: other }) }; else drop('paper');
   return x;
 }
 /** “a, b and c” */

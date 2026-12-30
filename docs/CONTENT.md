@@ -210,6 +210,20 @@ A paper is `{ id, title, subject, texts, questions }`. Learners see `title` in a
 | `gaps` | `as`, `limit`, `groups: [{ heading?, text?, items: [{ …, sentence, accept }] }]` | in the order of the text. `limit` is `{ words: 1, 2 or 3, number? }`, and the app writes the instruction from it. `answer` stands in `proof`, and `accept` begins with it. See below |
 | `choose` | `items: [{ …, ask, options, not }]` | at least 3 questions in the order of the text, with four options, `a` to `d`. `not` says why each of the others is wrong |
 
+### Academic
+
+The reading of Academic has sections of its own, `factual`, `research` and `argued`, in the same file and with the same kinds of questions. They are checked in the same way and with the same script. The plan of the exam names them apart: `"academic": [{ "phase": "factual", "minutes": 20 }, { "phase": "research", "minutes": 20 }, { "phase": "argued", "minutes": 20 }]` in `paper`, beside `parts`, which stays General Training. The learner chooses on Practise, and `inModule` in `src/app/lib/types.ts` gives the pages the exam with the parts of that choice. Without `academic` in the content, the app has no choice and says nothing of it. When it comes, `name` must say “IELTS General Training or Academic (for UKVI)”.
+
+| Section | Questions | Its text | Always has |
+| --- | --- | --- | --- |
+| `factual` | 1 to 13 | describes something, tells its history or explains how it works | `agree` and `gaps` |
+| `research` | 14 to 26 | tells what several people or studies have found | `match` |
+| `argued` | 27 to 40 | the writer argues for an opinion | `agree` with `views`, and `choose` |
+
+Each has one text of 720 to 915 words with its title, for readers who do not know the subject, so any three have 2,160 to 2,745. IELTS says 2,150 to 2,750. The shares, the minutes and the order of the three kinds of text are ours. No two papers have the same `subject`, also not one of each module. `test/fixture/academic.ts` is a complete made-up example.
+
+### The kinds of questions
+
 **The kinds of `match`:**
 
 - headings: the options have the letters i, ii, iii and so on, with `once`, and each `text` of an item is “Paragraph A”, “Paragraph B” in their order.

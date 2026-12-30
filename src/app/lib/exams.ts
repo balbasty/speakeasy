@@ -1,7 +1,7 @@
 import type { Skill } from '../../config.ts';
-import { FOUR, skillsOf } from './skills.ts';
+import { FOUR, academicIn, skillsOf } from './skills.ts';
 import { preparing, type State } from './state.ts';
-import { LEVELS, SECTIONS, listensOf, type Exam, type ExamId, type Level } from './types.ts';
+import { LEVELS, SECTIONS, STUDIES, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
 /** The exams that the app offers. Each has its content in a file of its own, which is loaded only when it is needed and is stored with the app. */
 export interface Offered {
@@ -27,7 +27,7 @@ export const ALL: readonly Offered[] = [
   { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1', level: 'B1', skills: SPOKEN, minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
   { id: 'ise-2', provider: 'Trinity', name: 'ISE II', level: 'B2', skills: FOUR, minutes: 140, listed: true, load: () => import('#content/ise-2').then(m => m.default as Exam) },
   { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 142, listed: true, load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
-  ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
+  ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: SPOKEN, minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
@@ -49,6 +49,6 @@ export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...SECTIONS.flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES].flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }

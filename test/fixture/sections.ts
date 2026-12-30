@@ -3,18 +3,20 @@ import type { Choosing, Exam, Passage, Questions, ReadingPaper, Verdict } from '
 /** A made-up reading like that of IELTS for UKVI, for tests: two papers of each section with every kind of question, in the amounts and the balance that scripts/check-sections.ts asks for. */
 type Of<T extends Questions['type']> = Extract<Questions, { type: T }>;
 type Gap = Of<'gaps'>['groups'][number]['items'][number];
-const times = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i + 1));
+export const times = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i + 1));
 const FRUIT = ['lemon', 'melon', 'grape', 'peach', 'berry', 'mango'], THING = [['garden', 'window', 'ladder', 'fifteen', 'basket', 'candle', 'blanket', 'saddle', 'ribbon', 'lantern', 'pepper', 'marble', 'copper'], ['kitchen', 'mirror', 'hammer', 'sixteen', 'bucket', 'pencil', 'pillow', 'bridle', 'button', 'torch', 'ginger', 'granite', 'silver']];
-const VERDICT: Record<string, Verdict> = { t: 'true', f: 'false', y: 'yes', n: 'no', x: 'not given' }, ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
+const VERDICT: Record<string, Verdict> = { t: 'true', f: 'false', y: 'yes', n: 'no', x: 'not given' };
+export const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 /** Which answers are right: as often as each other, and never in a long row. */
 const RIGHT = [{ facts: 'tfxtxf', which: '2313', ends: 'DAC', work: 'bdac', heads: 'v ii vii iv', choose: 'cab', views: '', where: '', who: 'BAB' }, { facts: 'xtfxft', which: '3121', ends: 'BDA', work: 'dacb', heads: '', choose: 'bdca', views: 'ynxyx', where: 'CAEC', who: '' }];
 const count = (t: string) => t.split(/\s+/).length;
 /** Makes a text longer, a sentence at a time, until it has enough words. */
-const filled = (t: string, least: number) => { while (count(t) < least) t += ' So we go on, bit by bit.'; return t; };
-const clue = (n: number) => `The clue for ${n} is here.`, why = (n: number) => `Fake reason for ${n}.`, talk = `There was talk of ${FRUIT.join(', ')}.`;
+export const filled = (t: string, least: number) => { while (count(t) < least) t += ' So we go on, bit by bit.'; return t; };
+const clue = (n: number) => `The clue for ${n} is here.`, why = (n: number) => `Fake reason for ${n}.`;
+export const talk = `There was talk of ${FRUIT.join(', ')}.`;
 
 /** The questions of one paper. What the text has to say for each of them goes into `said`, by the number of the question. */
-function asker(id: string, set: number) {
+export function asker(id: string, set: number) {
   const said = new Map<number, string>(), base = (n: number, proof = clue(n)) => { said.set(n, proof); return { id: `${id}-q${n}`, n, why: why(n), proof }; };
   const gap = (n: number, k: number, sentence: string): Gap => { const answer = THING[set - 1]![k]!; return { ...base(n, `At point ${n} there is a ${answer} on the wall.`), sentence, answer, accept: [answer, ...({ fifteen: ['15'], sixteen: ['16'] }[answer] ?? [])] }; };
   return { said, gap,

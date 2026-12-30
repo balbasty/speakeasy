@@ -6,8 +6,8 @@ export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
 /** The kinds of parts that are done with a pen in the real exam: reading and writing. They have their own screens (screens/Paper.tsx), and no examiner. */
-export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, PAPERS = [...READS, ...SECTIONS, 'sources', 'writing'] as const;
-export type Section = (typeof SECTIONS)[number];
+export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS General Training. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, /** Those of IELTS Academic, each with one long text: it describes, it tells what others found, or it argues. */ STUDIES = ['factual', 'research', 'argued'] as const, PAPERS = [...READS, ...SECTIONS, ...STUDIES, 'sources', 'writing'] as const;
+export type Section = (typeof SECTIONS)[number] | (typeof STUDIES)[number];
 export type ReadPhase = (typeof READS)[number] | Section;
 export type PaperPhase = (typeof PAPERS)[number];
 /** The parts of a listening with marked answers, which goes by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. In `HEARD` everything is heard twice, and in `ONCE` once. */
@@ -19,7 +19,7 @@ export type HeardPhase = TwicePhase | OncePhase;
 export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
-export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS] as readonly string[]).includes(p);
+export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS, ...STUDIES] as readonly string[]).includes(p);
 export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE] as readonly string[]).includes(p);
 /** A part where the learner speaks. Only its time is speaking time. */
 export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
@@ -148,8 +148,11 @@ export interface MockPlan {
   minutes: number; start: string[]; end: string[]; // minutes: all of it, with the greeting and the goodbye
   parts: { phase: Phase; minutes: number; opening: string[]; between?: string; number?: string; name?: string; next: Next[]; short?: string }[]; // short: what happens in the part, where the usual words do not fit. between: said when the subject changes. number, name: what the exam calls the part, where that is not its place in the list, or the name of its kind
 }
-/** The reading and writing of an exam, without an examiner, apart from the spoken sitting. Minutes: all of it, and the advice for each part. `each`: the reading and the writing are two sittings, each with a clock of its own. */
-export interface PaperPlan { minutes: number; each?: true; parts: { phase: PaperPhase; minutes: number; name?: string }[] }
+/** The reading and writing of an exam, without an examiner, apart from the spoken sitting. Minutes: all of it, and the advice for each part. `each`: the reading and the writing are two sittings, each with a clock of its own.
+ * `academic`: the test comes as General Training, which is `parts`, and as Academic. These are the sittings of Academic, only those that are not the same: see `inModule`. */
+export interface PaperPlan { minutes: number; each?: true; parts: PaperPart[]; academic?: PaperPart[] }
+export interface PaperPart { phase: PaperPhase; minutes: number; name?: string }
+export type Module = 'general' | 'academic';
 /** An exercise for whoever did not tick `item`. `go` is its address in the app, and `name` how it is called. */
 export interface Next { item: string; go: string; name: string }
 /** A line for the parts that are named. Lines for the same part are said in their order. */
@@ -194,26 +197,37 @@ export interface Exam {
   enquiry?: { items: Stretch[] }; briefing?: { items: Stretch[] }; tutorial?: { items: Stretch[] }; lecture?: { items: Stretch[] }; // the same, heard once: two people about something everyday, one person about it, two about their studies, one about a subject
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] }; // sentences and a text with choices of words; a text without some of its sentences
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
-  everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS: two or three short texts, two about work, one long one
+  everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS General Training: two or three short texts, two about work, one long one
+  factual?: { papers: ReadingPaper[] }; research?: { papers: ReadingPaper[] }; argued?: { papers: ReadingPaper[] }; // those of IELTS Academic
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; // writing from the texts of a paper, or from a short text of its own; writing without texts
 }
 /** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */
 export const isLed = (e: Exam): boolean => !!e.topic?.openers;
 /** How many points a topic must have for this exam. 0: as many as the learner likes. */
 export const pointsOf = (e: Exam | null): number => e?.topic?.openers?.length ?? 0;
-/** The parts of an exam, in its own order: those with the examiner, then those with recordings, then those on paper. */
-export const partsOf = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
+/** The parts of an exam, in its own order: those with the examiner, then those with recordings, then those on paper. `partsOf` has those of both modules, where there are two, and `partsHere` only those of the one in `inModule`. */
+export const partsHere = (e: Exam): { phase: Phase; minutes: number; name?: string }[] => [...e.mock.parts, ...(e.heard?.parts ?? []), ...(e.paper?.parts ?? [])];
+export function partsOf(e: Exam): { phase: Phase; minutes: number; name?: string }[] { const here = partsHere(e); return [...here, ...(e.paper?.academic ?? []).filter(p => !here.some(x => x.phase === p.phase))]; }
+const isReading = (p: PaperPart) => isRead(p.phase);
+/** Which skills are not the same in both modules. */
+export const differs = (e: Exam): ('reading' | 'writing')[] => (['reading', 'writing'] as const).filter(skill => e.paper?.academic?.some(p => isReading(p) === (skill === 'reading')));
+/** The exam as somebody takes it who has chosen a module: `paper.parts` are the sittings of that one, and `paper.academic` holds the others, so that nothing that was practised is lost from sight. */
+export function inModule(e: Exam, module: Module): Exam {
+  const { paper } = e, other = paper?.academic; if (!other || module === 'general') return e;
+  const swaps = differs(e), own = (p: PaperPart) => swaps.includes(isReading(p) ? 'reading' : 'writing'), of = (reading: boolean) => (swaps.includes(reading ? 'reading' : 'writing') ? other : paper.parts).filter(p => isReading(p) === reading);
+  return { ...e, paper: { ...paper, parts: [...of(true), ...of(false)], academic: paper.parts.filter(own) } };
+}
 export const phasesOf = (e: Exam): Phase[] => partsOf(e).map(p => p.phase);
 /** Whether the app has several skills of an exam, each with a sitting and a mock exam of its own. The first is the speaking. */
 export const bySkill = (e: Exam): boolean => !!e.heard || !!e.paper?.each;
 /** The sittings with reading and writing. `minutes`: the clock of each. */
-export interface Sitting { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPlan['parts'] }
+export interface Sitting { skill: 'reading' | 'writing' | 'both'; minutes: number; parts: PaperPart[]; academic?: true }
 /** Which skills a sitting holds, and the meeting with an examiner. */
 export const withExaminer = (e: Exam): readonly Skill[] => (bySkill(e) ? ['speaking'] : ['speaking', 'listening']);
 export const inSitting = ({ skill }: Sitting): readonly Skill[] => (skill === 'both' ? ['reading', 'writing'] : [skill]);
 export const sittingsOf = (e: Exam): Sitting[] => {
   if (!e.paper) return []; if (!e.paper.each) return [{ skill: 'both', minutes: e.paper.minutes, parts: e.paper.parts }];
-  return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts }] : []; });
+  return (['reading', 'writing'] as const).flatMap(skill => { const parts = e.paper!.parts.filter(p => isRead(p.phase) === (skill === 'reading')); return parts.length ? [{ skill, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(parts.some(p => (STUDIES as readonly string[]).includes(p.phase)) && { academic: true as const }) }] : []; });
 };
 /** How long a part takes in this app, where our recordings are shorter or longer than those of the exam (`here`). */
 export const hereFor = (e: Exam, phase: Phase): number => e.heard?.parts.find(p => p.phase === phase)?.here ?? minutesOf(e, phase);

@@ -1,5 +1,5 @@
 import { keyOf, hasTopic, prepOf, type Practice, type State, type Topic } from './state.ts';
-import { PHASES, helpOf, isHeard, isPaper, isSpoken, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
+import { PHASES, helpOf, isHeard, isPaper, isSpoken, partsHere, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
 
 /** A practice of a part that the screens can show. */
 export type Shown = Practice & { phase: Phase };
@@ -15,7 +15,7 @@ export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
   const done = doneIn(s, exam.id, exam);
   if (exam.topic && !done.length && !isPrepared(prepOf(s, exam.id).topic, exam)) return 'prepare';
   const last = (p: Phase) => Math.max(0, ...done.filter(x => x.phase === p).map(x => x.at));
-  return phasesOf(exam).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
+  return partsHere(exam).map(p => p.phase).toSorted((a, b) => last(a) - last(b))[0]!; // keeps the order of the exam when two are equal
 }
 /** Seconds of speaking. The time of a practice on paper, or with recordings, is something else: see `onPaper` and `withSound`. */
 export const spoken = (ps: readonly Practice[]) => ps.reduce((t, p) => t + (isSpoken(p.phase as Phase) ? p.secs : 0), 0);

@@ -1,12 +1,13 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { followVoice } from './examiner/voice.ts';
 import { inUse, loadExam } from './lib/exams.ts';
 import { soundsFor } from './lib/offline.ts';
 import { Part, usePart } from './lib/part.ts';
 import { noteHistory, useRoute } from './lib/router.ts';
 import { applyLook, followDevice } from './lib/look.ts';
+import { useModule } from './lib/module.ts';
 import { useStore } from './lib/store.ts';
-import type { Exam, ExamId } from './lib/types.ts';
+import { inModule, type Exam, type ExamId } from './lib/types.ts';
 import { firstPlace } from './lib/update.ts';
 import type { Chosen } from './rest.tsx';
 import { Home } from './screens/Home.tsx';
@@ -26,7 +27,8 @@ function useContent(id: ExamId | null, first: Chosen): Exam | null | undefined {
   const [got, add] = useState<ReadonlyMap<ExamId, Exam | null>>(new Map(first.id ? [[first.id, first.exam]] : []));
   useEffect(() => { soundsFor(id); if (id && !got.has(id)) void loadExam(id).then(e => add(all => new Map(all).set(id, e))); }, [id]);
   useEffect(() => followVoice(id), [id]);
-  return id ? got.get(id) : null;
+  const exam = id ? got.get(id) : null, module = useModule();
+  return useMemo(() => exam && inModule(exam, module), [exam, module]);
 }
 
 /** `first` is the content of the exam that was chosen when the page was opened. */

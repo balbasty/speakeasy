@@ -1,9 +1,11 @@
-import { SKILLS, type Skill } from '../../config.ts';
+import { ACADEMIC, SKILLS, type Skill } from '../../config.ts';
 import { inList } from './phases.ts';
 
 /** What the app says about an exam of which it has only some skills, in any order: see SKILLS in config.ts. `have`: those that are here. */
 export const FOUR: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'], first = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 export const skillsOf = (id: string): readonly Skill[] => SKILLS[id] ?? [];
+/** In which skills the app has Academic of an exam, beside General Training. Only the reading and the writing are not the same in both. */
+export const academicIn = (id: string): readonly Skill[] => ACADEMIC[id] ?? [];
 export const has = (id: string, skill: Skill): boolean => skillsOf(id).includes(skill);
 /** Whether any exam has it as a sitting of its own. */
 export const anyHas = (skill: Skill): boolean => Object.keys(SKILLS).some(id => has(id, skill));

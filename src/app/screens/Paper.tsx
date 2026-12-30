@@ -126,6 +126,9 @@ const STEPS: Record<PaperPhase, string[]> = {
   everyday: ['Read two or three short texts, such as notices and advertisements.', 'Answer fourteen questions about them.', 'Then the app shows which answers are right, and why.'],
   workplace: ['Read two texts that people need at work.', 'Answer thirteen questions about them.', 'Then the app shows which answers are right, and why.'],
   article: ['Read one long text about something of general interest.', 'Answer thirteen questions about it.', 'Then the app shows which answers are right, and why.'],
+  factual: ['Read one long text that describes something or tells how it works.', 'Answer thirteen questions about it. For some, you type words from the text.', 'Then the app shows which answers are right, and why.'],
+  research: ['Read one long text about what several people have found.', 'Answer thirteen questions about it. For some, you choose a letter from a list.', 'Then the app shows which answers are right, and why.'],
+  argued: ['Read one long text in which the writer argues for an opinion.', 'Answer fourteen questions about it. For some, you say if the writer would agree.', 'Then the app shows which answers are right, and why.'],
   sources: ['Read four short texts and the task.', 'Write your own text with ideas from them. Use your own words, and nothing that is not in the texts.', 'Then check your text with a list, and compare it with a model answer.'],
   writing: ['Read the task, and make a short plan.', 'Write your text. Leave a few minutes to read it again.', 'Then check your text with a list, and compare it with a model answer.'],
 };

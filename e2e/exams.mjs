@@ -1,5 +1,7 @@
 // Choosing an exam, and the one where the examiner leads the topic: called by e2e/run.mjs.
 import assert from 'node:assert/strict';
+import { differs } from '../src/app/lib/types.ts';
+import { twofold } from '../test/fixture/content.ts';
 import { person } from './mock.mjs';
 
 const KEY = 'speakeasy:state', WHICH = 'Which exam are you preparing for?', MIN = 60_000;
@@ -8,13 +10,13 @@ const prep = (s, exam) => s?.exams[exam] ?? { practices: [], topic: { title: '',
 const POINTS = ['why I started', 'my first <b>hive</b>', 'last summer', 'how long it takes', 'my plans'];
 
 export async function examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi }) {
-  const device = { viewport, hasTouch: phone, isMobile: phone };
+  const device = { viewport, hasTouch: phone, isMobile: phone }, UKVI = ukvi?.includes('reading') ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'; // Academic comes with the reading
   const row = (page, name) => page.getByRole('button', { name: new RegExp(name) }), chosen = (page, name) => page.getByText(`Practise for ${name}`).waitFor(), left = page => page.waitForFunction(() => location.hash !== '#/choose');
   await step(`${size}: the first visit asks which exam`, async () => {
     const p = await open({ ...device, exam: null }, NO_SOUND), { page } = p; await p.at('home'); await page.getByRole('heading', { name: WHICH }).waitFor(); await fits(page, 'first-visit', true);
     // Each row is a name and tags. Only the unusual has a tag of its own: a skill that is missing, or an exam that is not on the list of GOV.UK.
     const skills = (...some) => { const have = some.filter(Boolean), all = ['speaking', 'listening', 'reading', 'writing'], tags = all.map(x => `${x[0].toUpperCase()}${x.slice(1)}${have.includes(x) ? '' : ' (not here yet)'}`).join(' '); return `${have.length < 4 ? 'Incomplete ' : ''}${tags}`; }, text = await page.locator('main').innerText();
-    assert.deepEqual(await page.locator('.choose .topics button').evaluateAll(all => all.map(b => b.textContent.replace(/\s+/g, ' ').trim())), ['Life Skills B1 B1 22 min Speaking Listening', ...(ukvi ? [`General Training (for UKVI) B1 to C2 165 min ${skills(...ukvi)}`] : []), 'International ESOL SELT B1 B1 13 min Speaking Listening', `General SELT A2 to C1 142 min ${skills('speaking', heard && 'listening', reads && 'reading', writes && 'writing')}`,
+    assert.deepEqual(await page.locator('.choose .topics button').evaluateAll(all => all.map(b => b.textContent.replace(/\s+/g, ' ').trim())), ['Life Skills B1 B1 22 min Speaking Listening', ...(ukvi ? [`${UKVI} B1 to C2 165 min ${ukvi.length === 4 && differs(twofold()).length < 2 ? 'Incomplete ' : ''}${skills(...ukvi)}`] : []), 'International ESOL SELT B1 B1 13 min Speaking Listening', `General SELT A2 to C1 142 min ${skills('speaking', heard && 'listening', reads && 'reading', writes && 'writing')}`,
       'GESE Grade 5 B1 10 min Speaking Listening', 'ISE II B2 140 min Speaking Listening Reading Writing', 'GESE Grade 7 B2 15 min Not yet on the GOV.UK list Speaking Listening']); assert.deepEqual(await page.locator('.choose h3').allInnerTexts(), ['IELTS', 'LanguageCert', 'Trinity']);
     assert.match(text, /If no tag says otherwise, the exam was on the GOV\.UK list of approved tests on 28 December 2026\. This app cannot say which exam or level you need, so check on GOV\.UK before you book\./); assert.doesNotMatch(text, /for now|One test for|you need \d/); assert.equal(/UKVI/.test(text), !!ukvi);
     assert.equal(await page.locator('.choose [aria-pressed=true], .choose input, .mine').count(), 0, 'nothing is preselected'); assert.equal(await page.getByRole('link', { name: /list of approved tests on GOV.UK/ }).getAttribute('href'), 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt');
@@ -27,7 +29,7 @@ export async function examsAt({ step, open, fits, size, viewport, phone, heard, 
   });
   await step(`${size}: whether an exam is on the approved list, on its page, and in the settings only if it is not`, async () => {
     // The page has the name from the content, in full, because people book by it. The settings have the short one.
-    for (const [exam, name, is] of [['gese-5', 'GESE Grade 5', true], ['languagecert-b1', 'International ESOL SELT B1', true], ['ielts-life-b1', 'Life Skills B1', true], ['languagecert-general', 'General SELT', true], ['ise-2', 'ISE II', true], ...(ukvi ? [['ielts-ukvi', 'General Training (for UKVI)', true]] : []), ['gese-7', 'GESE Grade 7', false]]) {
+    for (const [exam, name, is] of [['gese-5', 'GESE Grade 5', true], ['languagecert-b1', 'International ESOL SELT B1', true], ['ielts-life-b1', 'Life Skills B1', true], ['languagecert-general', 'General SELT', true], ['ise-2', 'ISE II', true], ...(ukvi ? [['ielts-ukvi', UKVI, true]] : []), ['gese-7', 'GESE Grade 7', false]]) {
       const p = await open({ ...device, exam }, NO_SOUND), { page } = p, label = page.locator('main .listed'), says = async r => { assert.equal(await page.getByText('Trinity offers it for settlement applications').count(), is ? 0 : 1); await fits(page, `listed-${r}-${exam}`, true); };
       await p.at('settings'); await page.locator('main').getByText(name).first().waitFor(); assert.equal(await page.locator('main').getByText('Not yet on the GOV.UK list', { exact: true }).count(), is ? 0 : 1); assert.equal(await label.count(), 0); await says('settings');
       await p.at('exam'); await page.locator('.title').getByText(/^Fake exam .*, levels? /).waitFor(); assert.match(await label.innerText(), is ? /^\s*On the GOV\.UK list\s+Checked on 28 December 2026$/ : /^\s*Not yet on the GOV\.UK list\s+Checked on 28 December 2026$/); assert.equal(await label.locator('.icon').count(), 1); assert.equal(await label.locator('.tag').evaluate(e => getComputedStyle(e).backgroundColor), 'rgba(0, 0, 0, 0)', 'dark words on no colour of their own'); await says('exam');
