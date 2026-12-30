@@ -195,8 +195,11 @@ Checked on 30 December 2026 in Pearson's [score guide](https://www.pearsonpte.co
 - What is heard once is a state of its own (`once.ts`): time to look, the sound, the end, or why there is none. It has a number for each time that the player was asked, so a late answer of the timer or the player changes nothing. All sounds of a round are fetched before it begins, and each tap on Start or Next opens the player for the sound that comes later by itself, because iPhones need a tap.
 - An interruption, such as a call or another app, stops the sound, and the item begins again from its time to look. It still counts once. An item without a sound can be left out, and does not count.
 - In a dictation, each word in the right order is one point, by the longest row of words that agree. A word in another place counts as wrong, and the page says that we do not know the rule of the test.
+- What is written has its own page (`Writing.tsx`, with its rules in `text.ts`), one text at a time: the clock of the test or one's own time, then the text beside its main points or a checklist, then a model. Nobody marks it. The app looks at the length, and says how many sentences a summary seems to have. With the clock of the test, the time goes on when the page is hidden, and at its end the text is taken as it is.
+- A text is one practice, saved when it is handed in: the kind, one id, the seconds and the number of words, without points. A text with hardly any words is not saved. The text itself is only in the memory of the page. No mix has something to write.
+- The tag of a skill that is here only in part says so to a screen reader (`PARTLY` in `src/config.ts`).
 - All three mixes are stored as `mixed`. The kinds of their items tell which one it was.
-- Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers” and “Find the wrong words” a wrong choice takes a point away, and an item never has less than 0.
+- Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers”, “Listen and choose all the right answers” and “Find the wrong words” a wrong choice takes a point away, and an item never has less than 0.
 
 ## The exam: LanguageCert Academic SELT
 
