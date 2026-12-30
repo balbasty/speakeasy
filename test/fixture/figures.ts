@@ -2,7 +2,7 @@ import type { Figure } from '../../src/app/lib/figures.ts';
 import type { Exam, Surprise, WritingTask } from '../../src/app/lib/types.ts';
 
 /** Made-up figures with a forecast and with events, for a report with reasons and for a talk: small ones, and as large as the rules allow. */
-const line: Figure = { type: 'line', title: 'Fake letters sent from one fake town', unit: 'fake letters a year', across: ['2005', '2010', '2015', '2020', '2025', '2030', '2035'], from: 5, events: [{ at: 1, text: 'The fake post office closes' }, { at: 2.5, text: 'Fake stamps cost twice as much' }],
+const line: Figure = { type: 'line', title: 'Fake letters sent from one fake town', unit: 'fake letters a year', across: ['2005', '2010', '2015', '2020', '2025', '2030', '2035'], from: 5, events: [{ at: 1, text: 'The fake post office closes' }, { at: 2.5, text: 'Fake stamps cost twice as much' }, { at: 4.5, text: 'A new fake town is ready' }],
   series: [{ name: 'by hand', values: [900, 820, 610, 400, 310, 240, 200] }, { name: 'printed', values: [300, 450, 700, 880, 760, 700, 650] }] };
 const bar: Figure = { type: 'bar', title: 'Fake seats in one fake library', unit: '%', across: ['2015', '2020', '2025', '2030', '2035'], from: 3, events: [{ at: 0.5, text: 'A fake café opens on the ground floor' }, { at: 2, text: 'The library stays open at night' }],
   series: [{ name: 'taken in the morning', values: [20, 35, 40, 55, 60] }, { name: 'taken at night', values: [0, 5, 30, 45, 0] }] };
