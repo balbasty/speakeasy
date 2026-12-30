@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { checkCharts, notShown } from '../scripts/check-charts.ts';
+import { checkCharts, figuresForm, fromFigures, notShown } from '../scripts/check-charts.ts';
 import { checkExam } from '../scripts/check-exam.ts';
 import { academicFrom, only } from '../scripts/skills.ts';
-import { numbersIn, sayAs, ticksFor, type Figure } from '../src/app/lib/figures.ts';
+import { isAhead, numbersIn, sayAs, ticksFor, whenOf, type Figure } from '../src/app/lib/figures.ts';
 import { chosenFor, noWork, practiceOn, sheetOf } from '../src/app/lib/paper.ts';
 import { mockOf } from '../src/app/lib/phases.ts';
 import { differs, helpOf, inModule, partsHere, phasesOf, sittingsOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { asTable } from '../src/app/ui/Figures.tsx';
 import { complete, studied, twofold } from './fixture/content.ts';
+import { FIGURES } from './fixture/figures.ts';
 
 const e = twofold(), study = inModule(e, 'academic'), figure = (t: Figure['type']) => e.chart!.tasks.flatMap(x => x.figures!).find(f => f.type === t)!;
 const form = (change: (tasks: any[]) => void) => { const x: any = structuredClone(e); change(x.chart.tasks); return checkExam(x).join('\n'); };
@@ -33,6 +34,27 @@ describe('the drawings', () => {
   it('have round steps from nothing to a little more than the most', () => { expect([60, 100, 2900, 0.7, 7].map(ticksFor)).toEqual([[0, 20, 40, 60], [0, 20, 40, 60, 80, 100], [0, 1000, 2000, 3000], [0, 0.2, 0.4, 0.6, 0.8], [0, 2, 4, 6, 8]]); for (let n = 0.1; n < 5e6; n *= 1.7) { const t = ticksFor(n); expect(t.at(-1)! >= n && t.length > 2 && t.length < 8, String(n)).toBe(true); } expect(ticksFor(0)).toEqual([0, 1]); });
   it('write numbers as people do', () => { expect([sayAs(1250), sayAs(1234567.5), sayAs(12.5, '%'), sayAs(999)]).toEqual(['1,250', '1,234,567.5', '12.5%', '999']); expect(numbersIn('1,250 in 2005, and 12.5%, not 3, 4')).toEqual([1250, 2005, 12.5, 3, 4]); });
   it('have every figure in a table too', () => { for (const t of ['line', 'bar', 'pie'] as const) { const f = figure(t) as Extract<Figure, { type: 'line' | 'bar' | 'pie' }>, { head, rows } = asTable(f); expect(rows.every(r => r.length === head.length)).toBe(true); expect(rows.length).toBe(f.type === 'pie' ? f.parts.length : f.across.length); } expect(asTable(figure('line') as never).rows[0]).toEqual(['2005', '20%', '60%']); });
+});
+
+describe('a figure with a forecast and with events', () => {
+  /** What the form of a report with these figures is refused for. */
+  const faults = (figures: unknown) => form(t => { t[0].figures = figures; }).replace(/.*is not in the model.*\n?/g, ''), change = (which: number, f: (x: any) => void) => { const x: any = structuredClone(FIGURES[which]![0]); f(x); return faults([x]); };
+  it('has the right form, also when it is as large as it may be', () => { for (const figures of FIGURES) expect(faults(figures)).toBe(''); });
+  it.each<[string, number, (f: any) => void, string]>([
+    ['a forecast from the first label', 0, f => { f.from = 0; }, 'from: must be a whole number from 2 to 5'], ['a line with only one point before it', 0, f => { f.from = 1; }, 'from 2 to 5'], ['a forecast from the last label', 0, f => { f.from = 6; }, 'from 2 to 5'], ['a forecast from half a label', 0, f => { f.from = 2.5; }, 'whole number'], ['words for it', 0, f => { f.from = '2030'; }, 'whole number'],
+    ['bars from the first label', 4, f => { f.from = 0; }, 'from 1 to 1'], ['bars from the last label', 4, f => { f.from = 2; }, 'from 1 to 1'], ['two bars', 4, f => { f.across.pop(); f.series[0].values.pop(); }, 'too few labels'],
+    ['an event before the first label', 0, f => { f.events[0].at = -0.5; }, 'events[0].at: must be the index'], ['one after the last', 0, f => { f.events[1].at = 6.5; }, 'events[1].at: must be the index'], ['one in no place', 0, f => { f.events[0].at = 1.2; }, 'the half between two'], ['one without a place', 0, f => { delete f.events[0].at; }, 'at'], ['two in the same place', 0, f => { f.events[1].at = 1.5; }, 'at least 1 after'], ['events in the wrong order', 0, f => { f.events.reverse(); }, 'at least 1 after'],
+    ['no events in the list', 0, f => { f.events = []; }, 'events'], ['a full stop', 0, f => { f.events[0].text += '.'; }, 'no full stop'], ['a long text', 0, f => { f.events[0].text = 'x'.repeat(71); }, 'at most 70'], ['one more thing', 0, f => { f.now = 3; }, 'now'],
+  ])('is refused with %s', (_, which, f, says) => { expect(change(which, f)).toContain(says); });
+  it('has no forecast or events in other kinds', () => { expect(faults([{ ...FIGURES[0]![1]!, from: 1 }])).toContain('from'); });
+  it('says in the table what is a forecast', () => { expect(asTable(FIGURES[1]![0] as never).rows.map(r => r[0])).toEqual(['2015', '2020', '2025', '2030 (forecast)', '2035 (forecast)']); expect([4, 5, 6].map(k => isAhead(FIGURES[0]![0] as never, k))).toEqual([false, true, true]); expect(isAhead({}, 0)).toBe(false); });
+  it('says when an event was', () => { expect([whenOf(['2015', '2020'], 1), whenOf(['2015', '2020'], 0.5)]).toEqual(['2020', 'between 2015 and 2020']); });
+  it('gives the checks of reports and talks one form and one rule for numbers', () => {
+    const out: string[] = [], bad = (p: string, what: string) => { out.push(`${p}: ${what}`); }, tools = { bad, obj: (x: any) => x, text: String, list: (x: any, p: string, least: number, most: number, f: any) => { if (x.length < least || x.length > most) bad(p, 'length'); return x.map((y: any, i: number) => f(y, `${p}[${i}]`)); } } as never, { figures, features } = figuresForm(tools);
+    figures(FIGURES[0], 'talk'); figures([FIGURES[1]![0], FIGURES[1]![0]], 'twice'); features([1, 2, 3].map(n => ({ point: `p${n}`, proof: `word ${n}` })), 'features', 'word 1 word 2 word 3'); expect(out).toEqual(['twice: has the same name twice']); out.length = 0;
+    const f = structuredClone(FIGURES[0]!); (f[0] as { events: { text: string }[] }).events[0]!.text = 'The fake post office closes in 2011 for ever'; fromFigures('talk-1', { prompt: 'About fake letters.', model: 'I think it may be because of 2011. We had 900.' }, f, bad); expect(out).toEqual([]);
+    fromFigures('talk-1', { prompt: 'All 7.', model: 'It was 901, and the fake post office closes in 2011.' }, f, bad); expect(out.join()).toMatch(/model: has 901.*prompt: has 7.*copies “the fake post office closes in 2011”/s);
+  });
 });
 
 describe('Academic with its writing', () => {

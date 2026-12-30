@@ -71,7 +71,7 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
     return { phase, ids: [h.id], hearing: h, moves: [{ lines: [h.intro, read], then: 'wait', secs: READ }, { lines: [first, h.text], then: 'go' }, { lines: [again, h.text], then: 'go' }, { ...say(questions, q!.ask), must: ANSWER }, ...rest.map(x => ({ ...say(x.ask), must: ANSWER }))] };
   }
   if (phase === 'talk' && exam.talk) {
-    const { topics, notes, begin, thanks, longer, stop, more = [] } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics), twice = t.asks && !t.card ? [t.prompt] : [], [before, then] = exam.partner ? [[], twice] : [twice, []]; // the subject is said again: with a partner before the talk, otherwise before the time for notes. A card says it all the time
+    const { topics, notes, begin, thanks, longer, stop, more = [] } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics), twice = t.asks && !t.card && !t.figures ? [t.prompt] : [], [before, then] = exam.partner ? [[], twice] : [twice, []]; // the subject is said again: with a partner before the talk, otherwise before the time for notes. A card or a figure says it all the time
     return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, ...(also ? [also] : []), notes, ...before], then: 'wait', secs: exam.talk.prepare ?? NOTES }, { ...say(begin, ...then), most: talkOf(exam), ...(longer && { longer }), ...(stop && { stop }) }, ...(t.asks ?? []).map((l, i) => ({ ...say(...(i ? [] : [thanks]), l), must: REPLY })), ...(t.followUp ? [say(thanks, t.followUp)] : []), ...shuffled(more, random).map(l => say(l))] };
   }
   if (phase === 'aloud' && exam.aloud) {

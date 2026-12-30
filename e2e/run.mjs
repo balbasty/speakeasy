@@ -20,6 +20,7 @@ import { sectionsAt } from './sections.mjs';
 import { partnerAt } from './partner.mjs';
 import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
+import { figuresAt } from './figures.mjs';
 import { wholeAt } from './whole.mjs';
 import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until, wordFaults } from './serve.mjs';
 
@@ -353,6 +354,7 @@ for (const [size, width, height] of SIZES) {
   await skillsAt({ step, open, fits, size, viewport, phone });
   if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads, writes });
   await readAt({ step, open, fits, size, viewport, phone, reads, writes });
+  await figuresAt({ step, open, fits, size, viewport, phone, writes, whole: writes && heard && reads });
   if (writes && heard && ['listening', 'reading', 'writing'].every(x => ukvi?.includes(x))) await wholeAt({ step, open, fits, size, viewport, phone });
   if (reads) await writeAt({ step, open, fits, size, viewport, phone, writes });
   await mockAt({ step, open, fits, size, viewport, phone });

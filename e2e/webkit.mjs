@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { APP_CSP, EXAMINER_CSP } from '../scripts/headers.ts';
 import { breaks } from './breaks.mjs';
+import { INVENTED } from './figures.mjs';
 import { args, faint, judge, last } from './quiet.mjs';
 import { blank, option, root, serve, tapFaults, tapsNoted } from './serve.mjs';
 
@@ -181,6 +182,20 @@ try {
       await p.js("document.querySelector('button[aria-label=Leave], .session button')?.click()"); await p.until('the question', "!!document.querySelector('dialog')", 5e3); await p.js("[...document.querySelectorAll('dialog button')].find(b => b.textContent === 'Leave').click()"); await p.until('Practise again', "document.querySelector('h1')?.textContent === 'Practise'", 10e3);
     }
     assert.ok(kinds.size >= 4, [...kinds].join()); await p.js('localStorage.clear()');
+  });
+  // No exam has figures with a forecast yet: an invented one takes the place of General, see e2e/figures.mjs. The address of the file is a new one, so that nothing kept from before answers for it.
+  if (fixture && writes) await step('a figure with a forecast and events, in a report and in a talk', async p => {
+    const { swap } = site; site.swap = (f, body) => (/languagecert-general-[\w-]+\.js$/.test(f) ? INVENTED : swap?.(f, body) ?? body);
+    try {
+      await p.go('terms'); await p.js("navigator.serviceWorker?.getRegistrations().then(all => all.forEach(r => r.unregister())); caches.keys().then(all => all.forEach(k => caches.delete(k)))"); await wait(500); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank('languagecert-general')))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Practise'", 30e3);
+      const seen = () => p.js("const size = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, all = s => [...document.querySelectorAll('.figures ' + s)]; return [all('.field-of > svg, .dot svg, .swatch, .line-key svg, .event').filter(e => !size(e)).length, document.documentElement.scrollWidth > innerWidth, all('.now').length > 0, all('.mark.ahead, .bar.ahead').length > 0]");
+      for (const i of [1, 2, 3, 4, 5]) {
+        await p.js("location.hash = '#/practise/sources'"); await p.until('the tasks', "document.querySelectorAll('.choice input').length > 1", 10e3); await p.js(`document.querySelectorAll('.choice input')[${i}].click()`); await p.click('Start'); await p.until('the drawing', "!!document.querySelector('.figures')", 10e3); assert.deepEqual(await seen(), [0, false, true, true], `report ${i}`);
+        await p.js("document.querySelector('button[aria-label=Leave]').click()"); await p.until('the question', "!!document.querySelector('dialog')", 5e3); await p.js("[...document.querySelectorAll('dialog button')].find(b => b.textContent === 'Leave').click()"); await p.until('Practise again', "document.querySelector('h1')?.textContent === 'Practise'", 10e3);
+      }
+      await p.js("location.hash = '#/practise/talk'"); await p.until('the talks', "document.querySelectorAll('.choice input').length > 1", 10e3); await p.click('Start without recording'); await p.until('the notes', "document.querySelector('h1')?.textContent === 'Make your notes'", 30e3); assert.deepEqual(await seen(), [0, false, true, true]); await p.click('I am ready'); await p.until('the talk', "document.querySelector('h1')?.textContent === 'Your turn: give your talk'", 30e3); await p.click('Start speaking'); await p.until('the clock', "/left to talk$/.test(document.querySelector('.timer')?.textContent)", 10e3); assert.deepEqual(await seen(), [0, false, true, true]);
+      await p.js('localStorage.clear()');
+    } finally { site.swap = swap; }
   });
   for (const [exam, min, given] of [...(writes ? [['languagecert-general', 45, '']] : []), ...(ukvi?.includes('writing') ? [['ielts-ukvi', 60, '!']] : [])]) await step(`a mock exam of the writing${given && ', a letter and an essay'}`, async p => { // `given`: whether a short text goes with the first task
     await p.go('terms'); await p.js(`localStorage.setItem('speakeasy:state', ${JSON.stringify(JSON.stringify(blank(exam)))})`); await p.size(480, 800); await p.js(`location.replace('${base}#/practise/paper/writing')`); await wait(1000); await p.until('the page', "document.querySelector('h1')?.textContent === 'Mock exam: writing'", 30e3); await p.js('const now = Date.now.bind(Date); window.add = 0; Date.now = () => now() + window.add;'); await p.click('Start the exam');

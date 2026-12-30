@@ -236,7 +236,7 @@ export function MockTalk({ exam, run, mock: m, sound, words, way, form, solo = f
   const turn = step === 'examiner' || thinks ? 'examiner' : step === 'ready' || step === 'opening' || step === 'speaking' ? 'you' : 'wait', playing = step === 'examiner' && sound === 'playing', by = step === 'examiner' ? m.says.lines[run.line]?.by : undefined;
   const said = m.runs[m.at]?.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])) ?? [], stopped = m.stops.at(-1);
   return (
-    <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
+    <Session title={part ? `${part.number && `${part.number}. `}${nameOf(exam, part.phase)}` : over ? 'Goodbye' : 'Greeting'} onLeave={() => (over ? close() : setLeaving(true))} actions={actions} scrollKey={script?.surprise?.figures && step !== 'stopped' && step !== 'over' ? `${m.at} figure` : script && (step === 'examiner' || step === 'wait') ? `${m.at} listen` : `${m.at} ${step}`}
       aside={part && <p class={`timer ${own <= 60_000 ? 'low' : ''}`} role="timer" aria-label={`Time left: ${inWords(own / 1000)}`}><span>{minutes(own)}</span> {step === 'wait' ? waitOf(script!, m.words).left : turned !== null ? (move?.reads ? 'left to read' : 'left to talk') : 'left'}</p>}>
       <div class="scene"><Table turn={by ? 'wait' : turn} talking={!by && (playing || yours)} /></div>
       <div class="side">
