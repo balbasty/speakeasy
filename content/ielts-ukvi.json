@@ -240,6 +240,15 @@
       {
         "phase": "argued",
         "minutes": 20
+      },
+      {
+        "phase": "chart",
+        "minutes": 20
+      },
+      {
+        "phase": "writing",
+        "minutes": 40,
+        "name": "Write an essay"
       }
     ]
   },
@@ -9665,6 +9674,687 @@
             ]
           }
         ]
+      }
+    ]
+  },
+  "chart": {
+    "tasks": [
+      {
+        "id": "chart-to-work",
+        "title": "The way to work",
+        "subject": "travel to work",
+        "genre": "report",
+        "prompt": "The line graph shows how the people of one town travelled to work between 1995 and 2020. Describe the most important information, and compare the figures where it is useful.",
+        "figures": [
+          {
+            "type": "line",
+            "title": "Three main ways of travelling to work in one town",
+            "unit": "%",
+            "across": [
+              "1995",
+              "2000",
+              "2005",
+              "2010",
+              "2015",
+              "2020"
+            ],
+            "series": [
+              {
+                "name": "car",
+                "values": [
+                  48,
+                  55,
+                  61,
+                  60,
+                  52,
+                  44
+                ]
+              },
+              {
+                "name": "bus",
+                "values": [
+                  34,
+                  29,
+                  22,
+                  18,
+                  19,
+                  21
+                ]
+              },
+              {
+                "name": "bicycle",
+                "values": [
+                  6,
+                  5,
+                  6,
+                  11,
+                  18,
+                  24
+                ]
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: cars stayed first, bicycles gained and buses lost",
+            "proof": "Overall, the car remained the most common choice throughout the period"
+          },
+          {
+            "point": "the rise and fall of the car",
+            "proof": "reached a peak of 61% in 2005"
+          },
+          {
+            "point": "how the bus lost passengers and recovered a little",
+            "proof": "fell from 34% to 18% by 2010"
+          },
+          {
+            "point": "how the bicycle overtook the bus",
+            "proof": "it was used by 24% of the people and had overtaken the bus"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The line graph gives information about the ways in which the inhabitants of a town went to work over a period of 25 years.\n\nOverall, the car remained the most common choice throughout the period, although its share was slightly smaller at the end than at the beginning. The bicycle became far more popular, while the bus lost much of its importance.\n\nIn 1995, almost half of the people (48%) drove to work. This share grew steadily and reached a peak of 61% in 2005. It hardly changed in the next five years, but then declined quickly to 44% in 2020.\n\nThe figures for the bus moved in the opposite direction. Its share fell from 34% to 18% by 2010, and then recovered a little to 21%.\n\nThe greatest change can be seen in the figures for the bicycle. Until 2005, only about one person in twenty cycled to work. After that, the share rose by around 6 percentage points every five years. In 2020, it was used by 24% of the people and had overtaken the bus as the second most common way of getting to work."
+      },
+      {
+        "id": "chart-seaside",
+        "title": "A year by the sea",
+        "subject": "seaside visitors",
+        "genre": "report",
+        "prompt": "The line graph shows how many people visited three attractions in a seaside town in the course of one year. Describe the main features, and make comparisons where they are helpful.",
+        "figures": [
+          {
+            "type": "line",
+            "title": "Monthly visitors to three attractions in one seaside town",
+            "unit": "visitors",
+            "across": [
+              "Jan",
+              "March",
+              "May",
+              "July",
+              "Sept",
+              "Nov"
+            ],
+            "series": [
+              {
+                "name": "castle",
+                "values": [
+                  2000,
+                  6000,
+                  14000,
+                  22000,
+                  13000,
+                  3000
+                ]
+              },
+              {
+                "name": "aquarium",
+                "values": [
+                  9000,
+                  10000,
+                  11000,
+                  17000,
+                  10000,
+                  12000
+                ]
+              },
+              {
+                "name": "tram museum",
+                "values": [
+                  1000,
+                  3000,
+                  5000,
+                  4000,
+                  6000,
+                  2000
+                ]
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: summer was busiest, and the castle varied most",
+            "proof": "Overall, the castle and the aquarium were busiest in July"
+          },
+          {
+            "point": "the steep rise and fall at the castle",
+            "proof": "climbed to a peak of 22,000 in July"
+          },
+          {
+            "point": "how steady the aquarium was",
+            "proof": "between 9,000 and 12,000 people in every other month"
+          },
+          {
+            "point": "the museum, which was lowest and had its best month later",
+            "proof": "had the lowest figure in every month"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The line graph compares the numbers of people who went to a castle, an aquarium and a tram museum in a town on the coast, from January to November.\n\nOverall, the castle and the aquarium were busiest in July, while the tram museum attracted far fewer people and had no clear summer season. The numbers for the castle varied much more than those for the other two.\n\nAt the beginning of the year, the castle had only 2,000 visitors a month. The figure then rose sharply and climbed to a peak of 22,000 in July, before it dropped to 13,000 in September and just 3,000 in November.\n\nThe aquarium was much less dependent on the season. Apart from July, when 17,000 people came, it received between 9,000 and 12,000 people in every other month shown. It was the most popular of the three in January, March and November, whereas the castle led from May to September.\n\nThe tram museum had the lowest figure in every month. In contrast to the other places, its best month was September, with 6,000 visitors, and its number actually fell slightly between May and July."
+      },
+      {
+        "id": "chart-repairs",
+        "title": "Brought in and repaired",
+        "subject": "a repair workshop",
+        "genre": "report",
+        "prompt": "The bar chart shows what people brought to a free repair workshop in one year, and how many of these items could be repaired. Report the main features and compare them where it is useful.",
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Items brought to a free repair workshop in one year",
+            "unit": "items",
+            "across": [
+              "lamps",
+              "clothes",
+              "bicycles",
+              "toasters",
+              "radios"
+            ],
+            "series": [
+              {
+                "name": "brought in",
+                "values": [
+                  120,
+                  210,
+                  160,
+                  140,
+                  60
+                ]
+              },
+              {
+                "name": "repaired",
+                "values": [
+                  95,
+                  200,
+                  145,
+                  50,
+                  25
+                ]
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: most clothes, bicycles and lamps were repaired, most toasters and radios not",
+            "proof": "Overall, most lamps, clothes and bicycles were repaired successfully"
+          },
+          {
+            "point": "clothes were the largest group and the most successful",
+            "proof": "of which 200 were repaired"
+          },
+          {
+            "point": "toasters and radios were difficult",
+            "proof": "only 50 of the 140 toasters could be repaired"
+          },
+          {
+            "point": "toasters against lamps",
+            "proof": "people brought in more toasters than lamps"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The bar chart gives information about five kinds of things that were taken to a workshop where repairs were free. It shows how many of each kind arrived in a year and how many could be mended.\n\nOverall, most lamps, clothes and bicycles were repaired successfully, whereas the majority of the toasters and radios were not. Clothes were both the largest group and the one with the best results.\n\nPeople came with 210 pieces of clothing, of which 200 were repaired. Bicycles were in second place in both respects, as 145 out of 160 were repaired. The result for lamps was also good, with 95 successful repairs and only 25 failures.\n\nThe picture is very different for the remaining two groups. Although people brought in more toasters than lamps, only 50 of the 140 toasters could be repaired, which was the poorest result of all. Radios formed the smallest group, with 60 items. Fewer than half of these, 25 in total, could be repaired."
+      },
+      {
+        "id": "chart-hotel-water",
+        "title": "Water in one hotel",
+        "subject": "water in a hotel",
+        "genre": "report",
+        "prompt": "The two pie charts show what the water in one hotel was used for in 2010 and in 2022. Describe the most important changes, and compare the two years.",
+        "figures": [
+          {
+            "type": "pie",
+            "title": "Use of water in one hotel in 2010",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "guest rooms",
+                "value": 38
+              },
+              {
+                "name": "laundry",
+                "value": 24
+              },
+              {
+                "name": "kitchen",
+                "value": 14
+              },
+              {
+                "name": "swimming pool",
+                "value": 9
+              },
+              {
+                "name": "garden",
+                "value": 15
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Use of water in one hotel in 2022",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "guest rooms",
+                "value": 47
+              },
+              {
+                "name": "laundry",
+                "value": 16
+              },
+              {
+                "name": "kitchen",
+                "value": 18
+              },
+              {
+                "name": "swimming pool",
+                "value": 14
+              },
+              {
+                "name": "garden",
+                "value": 5
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: rooms first in both years, laundry and garden down",
+            "proof": "Overall, the guest rooms accounted for the largest share in both years"
+          },
+          {
+            "point": "guest rooms came close to half",
+            "proof": "this share rose to 47%"
+          },
+          {
+            "point": "laundry lost its second place to the kitchen",
+            "proof": "the kitchen was in second place, with 18%"
+          },
+          {
+            "point": "the garden fell most sharply",
+            "proof": "the share of the garden shrank from 15% to only 5%"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The pie charts compare how the water in a hotel was divided between five uses in 2010 and 2022. They show shares, not total amounts.\n\nOverall, the guest rooms accounted for the largest share in both years, and this share became larger. The parts used for the laundry and the garden decreased, while those of the kitchen and the swimming pool increased.\n\nIn 2010, 38% of the water was used in the guest rooms. Over the next twelve years, this share rose to 47%, so that the rooms needed almost as much as all the other areas together.\n\nIn the first year, the laundry came second and used almost a quarter of the water (24%). By 2022, its share had fallen to 16%. As a result, the kitchen was in second place, with 18%, although it had gained only 4 percentage points.\n\nThere were also clear changes in the other two areas. The share of the swimming pool rose from 9% to 14%. In contrast, the share of the garden shrank from 15% to only 5%. This was the largest change of all, and left the garden last."
+      },
+      {
+        "id": "chart-islands",
+        "title": "Five islands",
+        "subject": "five islands",
+        "genre": "report",
+        "prompt": "The table gives information about five islands that belong to the same group. Summarise the information by choosing the main features, and compare the islands where it is useful.",
+        "figures": [
+          {
+            "type": "table",
+            "title": "Five islands of one group",
+            "head": [
+              "Island",
+              "Area in km²",
+              "Residents",
+              "Visitors a year"
+            ],
+            "rows": [
+              [
+                "Torsay",
+                "84",
+                "3,200",
+                "41,000"
+              ],
+              [
+                "Hollin",
+                "52",
+                "5,600",
+                "28,000"
+              ],
+              [
+                "Great Merrick",
+                "31",
+                "900",
+                "67,000"
+              ],
+              [
+                "Little Merrick",
+                "6",
+                "40",
+                "15,000"
+              ],
+              [
+                "Skerrow",
+                "19",
+                "1,100",
+                "2,000"
+              ]
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: size, residents and visitors do not go together",
+            "proof": "Overall, the largest island is neither the one with the most residents nor the one with the most visitors"
+          },
+          {
+            "point": "Hollin has the most residents, though it is not the largest",
+            "proof": "Hollin is home to 5,600 people"
+          },
+          {
+            "point": "Great Merrick is by far the most popular",
+            "proof": "receives 67,000 visitors a year"
+          },
+          {
+            "point": "Little Merrick and Skerrow are opposite cases",
+            "proof": "Skerrow, which has 1,100 residents, attracts just 2,000 visitors"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The table compares five islands in terms of their area, the number of people who live there and the number of visitors that they receive every year.\n\nOverall, the largest island is neither the one with the most residents nor the one with the most visitors. It is also clear that every island has more visitors than residents, although the difference is small on Skerrow.\n\nTorsay, with an area of 84 square kilometres, is much larger than the others, but it comes second in population, with 3,200 residents. Hollin is home to 5,600 people, although it is 32 square kilometres smaller.\n\nThe most popular island is Great Merrick. It covers only 31 square kilometres and has a population of 900, but it receives 67,000 visitors a year. This is 26,000 more than Torsay, which is in second place.\n\nThe two smallest islands are very different from each other. Little Merrick has an area of 6 square kilometres and only 40 residents, and yet 15,000 people go there every year. Skerrow, which has 1,100 residents, attracts just 2,000 visitors, the lowest figure in the table."
+      },
+      {
+        "id": "chart-parcels",
+        "title": "Parcels that came back",
+        "subject": "returned parcels",
+        "genre": "report",
+        "prompt": "The bar chart shows how many parcels were sent back to an online clothes shop in five years, and the pie chart shows the reasons that customers gave in 2022. Describe the main information in both charts.",
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Parcels sent back to one online clothes shop",
+            "unit": "parcels",
+            "across": [
+              "2018",
+              "2019",
+              "2020",
+              "2021",
+              "2022"
+            ],
+            "series": [
+              {
+                "name": "parcels",
+                "values": [
+                  12000,
+                  15000,
+                  29000,
+                  34000,
+                  26000
+                ]
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Reasons for sending a parcel back in 2022",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "wrong size",
+                "value": 46
+              },
+              {
+                "name": "looked different",
+                "value": 23
+              },
+              {
+                "name": "arrived too late",
+                "value": 8
+              },
+              {
+                "name": "damaged",
+                "value": 6
+              },
+              {
+                "name": "no longer wanted",
+                "value": 17
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: returns more than doubled, and size was the main reason in 2022",
+            "proof": "Overall, the number of returned parcels more than doubled"
+          },
+          {
+            "point": "the jump in 2020 and the peak in 2021",
+            "proof": "almost doubled in 2020, when it reached 29,000"
+          },
+          {
+            "point": "the fall in the last year",
+            "proof": "before it fell to 26,000 in 2022"
+          },
+          {
+            "point": "size was twice as common as the next reason",
+            "proof": "exactly twice as common as the second reason"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I described both charts, and said what connects them.",
+          "I put the most important changes or differences first.",
+          "I compared figures and did not only list them.",
+          "I checked every number against the figures.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The first chart shows how many parcels customers returned to an internet clothes shop between 2018 and 2022. The second one shows why they did so in the last of these years.\n\nOverall, the number of returned parcels more than doubled during the period, in spite of a fall at the end. The most common reason in 2022 was that the clothes did not fit.\n\nIn 2018, 12,000 parcels came back, and the number rose to 15,000 in the following year. The figure almost doubled in 2020, when it reached 29,000. It continued to rise to a peak of 34,000 in 2021, before it fell to 26,000 in 2022.\n\nIn that year, the wrong size was the reason for 46% of the returns. This was exactly twice as common as the second reason, which was that the product looked different (23%). In a further 17% of cases, the customers no longer wanted what they had ordered. Late arrival and damage played a much smaller part, with only 8% and 6% respectively."
+      },
+      {
+        "id": "chart-pencils",
+        "title": "How a pencil is made",
+        "subject": "making pencils",
+        "genre": "report",
+        "prompt": "The diagram shows how wooden pencils are made in a factory. Describe the process from the beginning to the end, and say what happens at each stage.",
+        "figures": [
+          {
+            "type": "steps",
+            "title": "From a block of wood to a pencil",
+            "steps": [
+              {
+                "name": "Cutting",
+                "text": "Blocks of wood into thin, flat boards."
+              },
+              {
+                "name": "Making grooves",
+                "text": "Several long, narrow lines in each board, by machine."
+              },
+              {
+                "name": "Adding the lead",
+                "text": "Thin sticks of graphite and clay, one for each groove."
+              },
+              {
+                "name": "Closing",
+                "text": "Glue, and a second board with grooves on top."
+              },
+              {
+                "name": "Pressing",
+                "text": "Both boards under pressure until the glue is dry."
+              },
+              {
+                "name": "Dividing",
+                "text": "Shape of the pencils cut by machine, then single pencils."
+              },
+              {
+                "name": "Painting",
+                "text": "Several coats of paint."
+              },
+              {
+                "name": "Finishing",
+                "text": "Name of the maker on each pencil, then a sharp point."
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: eight stages, with many pencils made at once",
+            "proof": "Overall, there are eight stages, and several pencils are produced at the same time"
+          },
+          {
+            "point": "how the boards are prepared",
+            "proof": "long lines are cut into the surface of these boards"
+          },
+          {
+            "point": "how the lead gets inside the wood",
+            "proof": "the lead is enclosed between two layers of wood"
+          },
+          {
+            "point": "how single pencils appear only late",
+            "proof": "It is only at the sixth stage that single pencils can be seen"
+          },
+          {
+            "point": "how the pencils are finished",
+            "proof": "the maker's name is added to each pencil, and it is sharpened"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I described every stage in the right order.",
+          "I used words that show the order, such as \"after that\" and \"finally\".",
+          "I used the passive where it does not matter who does the work.",
+          "I checked that no stage is missing.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The diagram illustrates the way in which pencils are manufactured from wood, graphite and clay.\n\nOverall, there are eight stages, and several pencils are produced at the same time. The wood is prepared first, then the lead is put inside it, and at the end the pencils are separated and decorated.\n\nAt the first stage, wooden blocks are cut into thin boards. After that, long lines are cut into the surface of these boards by a machine. These grooves are then filled with sticks that consist of graphite and clay. Once this has been done, another board, which has the same grooves, is glued onto the first, so that the lead is enclosed between two layers of wood. The boards have to be kept under pressure while the glue dries.\n\nIt is only at the sixth stage that single pencils can be seen. A machine gives them their shape and cuts them apart. Next, they are painted more than once. Finally, the maker's name is added to each pencil, and it is sharpened, after which it is ready for use."
+      },
+      {
+        "id": "chart-milk-bottles",
+        "title": "The journey of a milk bottle",
+        "subject": "milk bottles",
+        "genre": "report",
+        "prompt": "The diagram shows how one dairy uses the same glass bottles for milk again and again. Describe the process, and say what happens at each stage.",
+        "figures": [
+          {
+            "type": "steps",
+            "title": "How glass bottles are used again by one dairy",
+            "steps": [
+              {
+                "name": "Filling",
+                "text": "Clean bottles, fresh milk, new tops."
+              },
+              {
+                "name": "Delivery",
+                "text": "Full bottles to the customers, early in the morning."
+              },
+              {
+                "name": "At home",
+                "text": "Milk used, empty bottles rinsed with cold water."
+              },
+              {
+                "name": "Collection",
+                "text": "Empty bottles picked up by the driver with the next delivery."
+              },
+              {
+                "name": "Checking",
+                "text": "Cracked bottles out, then melted to make new glass."
+              },
+              {
+                "name": "Washing",
+                "text": "All other bottles in very hot water, at the dairy."
+              }
+            ],
+            "round": true
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: a cycle of six stages",
+            "proof": "Overall, the process is a cycle of six stages"
+          },
+          {
+            "point": "what the customers do",
+            "proof": "the bottles are emptied and rinsed by the customers"
+          },
+          {
+            "point": "how delivery and collection are combined",
+            "proof": "so that the same journey serves two purposes"
+          },
+          {
+            "point": "what happens to bottles that are not good enough",
+            "proof": "any glass with a crack is removed"
+          },
+          {
+            "point": "how the last stage leads back to the first",
+            "proof": "they can be filled with fresh milk, and the whole process starts again"
+          }
+        ],
+        "words": [
+          150
+        ],
+        "checklist": [
+          "I began by saying in my own words what the figures show.",
+          "I gave an overview of the whole picture early in my text.",
+          "I described every stage in the right order.",
+          "I used words that show the order, such as \"after that\" and \"finally\".",
+          "I said that the last stage leads back to the first.",
+          "I checked that no stage is missing.",
+          "I gave no opinion, and no reasons that the figures do not show.",
+          "I wrote at least 150 words in whole sentences."
+        ],
+        "model": "The diagram explains how glass milk bottles are used several times by a dairy.\n\nOverall, the process is a cycle of six stages, which begins and ends at the dairy. The same bottles go round again and again, and only those that are cracked leave the cycle.\n\nFirst, bottles that have already been cleaned are filled with milk at the dairy and closed. They are then transported to the homes of the customers in the early morning. At the third stage, the bottles are emptied and rinsed by the customers, who use cold water for this.\n\nThe empty bottles are not taken back by the customers themselves. Instead, they are collected by the driver who brings the next delivery, so that the same journey serves two purposes.\n\nAfter this, the bottles are inspected, and any glass with a crack is removed. It is not thrown away but melted, and new glass is made from it. The bottles that have passed the inspection are washed at a high temperature. Finally, they can be filled with fresh milk, and the whole process starts again."
       }
     ]
   }
