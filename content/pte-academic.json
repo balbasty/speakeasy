@@ -2819,6 +2819,2239 @@
           "why": "It starts with the times of the ferry. There is no news until lunch."
         }
       ]
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-moved",
+      "title": "A little more time",
+      "level": "B1",
+      "text": "The deadline for the essay has been moved to next Friday.",
+      "recording": {
+        "id": "wd-moved",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The deadline for the essay has been moved to next Friday."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-shelf",
+      "title": "Not to be borrowed",
+      "level": "B1",
+      "text": "All the books on this shelf must stay in the building.",
+      "recording": {
+        "id": "wd-shelf",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "All the books on this shelf must stay in the building."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-miss",
+      "title": "If you were absent",
+      "level": "B1",
+      "text": "Students who miss a seminar should ask somebody for their notes.",
+      "recording": {
+        "id": "wd-miss",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Students who miss a seminar should ask somebody for their notes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-source",
+      "title": "Too little research",
+      "level": "B2",
+      "text": "Most of the answers were based on a single source.",
+      "recording": {
+        "id": "wd-source",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Most of the answers were based on a single source."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-slides",
+      "title": "A polite request",
+      "level": "B1",
+      "text": "Could you send me all the slides from yesterday's lecture?",
+      "recording": {
+        "id": "wd-slides",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Could you send me all the slides from yesterday's lecture?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-repeat",
+      "title": "Again and again",
+      "level": "B1",
+      "text": "The experiment was repeated several times with the same result.",
+      "recording": {
+        "id": "wd-repeat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The experiment was repeated several times with the same result."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-quiet",
+      "title": "Too much noise",
+      "level": "B1",
+      "text": "There is a shortage of quiet places to work on campus.",
+      "recording": {
+        "id": "wd-quiet",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There is a shortage of quiet places to work on campus."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-purpose",
+      "title": "What they did not know",
+      "level": "B2",
+      "text": "None of the participants had been told the real purpose.",
+      "recording": {
+        "id": "wd-purpose",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "None of the participants had been told the real purpose."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-novel",
+      "title": "An early start",
+      "level": "B1",
+      "text": "Her first novel was written while she was still a student.",
+      "recording": {
+        "id": "wd-novel",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Her first novel was written while she was still a student."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-phones",
+      "title": "No calls",
+      "level": "B1",
+      "text": "Please switch off your phones before the exam begins.",
+      "recording": {
+        "id": "wd-phones",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Please switch off your phones before the exam begins."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-labs",
+      "title": "New walls",
+      "level": "B2",
+      "text": "The older laboratories are being replaced by a modern research centre.",
+      "accept": {
+        "centre": [
+          "center"
+        ]
+      },
+      "recording": {
+        "id": "wd-labs",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The older laboratories are being replaced by a modern research centre."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-harder",
+      "title": "The difficult part",
+      "level": "B2",
+      "text": "It is often harder to ask a good question than to answer one.",
+      "recording": {
+        "id": "wd-harder",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It is often harder to ask a good question than to answer one."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-doubled",
+      "title": "Far more interest",
+      "level": "B2",
+      "text": "The number of applications has doubled over the last decade.",
+      "recording": {
+        "id": "wd-doubled",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The number of applications has doubled over the last decade."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-card",
+      "title": "Gone missing",
+      "level": "B1",
+      "text": "If you lose your card, report it to the office at once.",
+      "recording": {
+        "id": "wd-card",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "If you lose your card, report it to the office at once."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-theories",
+      "title": "Still unsolved",
+      "level": "B2",
+      "text": "Both theories explain the facts, but neither is complete.",
+      "recording": {
+        "id": "wd-theories",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Both theories explain the facts, but neither is complete."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-report",
+      "title": "A forgotten paper",
+      "level": "B2",
+      "text": "We were surprised by how few people had read the report.",
+      "recording": {
+        "id": "wd-report",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We were surprised by how few people had read the report."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-tickets",
+      "title": "Where to pay",
+      "level": "B1",
+      "text": "Tickets for the concert are sold at the student union.",
+      "recording": {
+        "id": "wd-tickets",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Tickets for the concert are sold at the student union."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-farmers",
+      "title": "Fields in a dry country",
+      "level": "B2",
+      "text": "In those days, farmers depended on the river for water.",
+      "recording": {
+        "id": "wd-farmers",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "In those days, farmers depended on the river for water."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-survey",
+      "title": "Slowly but surely",
+      "level": "B2",
+      "text": "What the survey shows is a gradual change in public opinion.",
+      "recording": {
+        "id": "wd-survey",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "What the survey shows is a gradual change in public opinion."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-terms",
+      "title": "Something to take home",
+      "level": "B1",
+      "text": "You will be given a list of useful terms at the end.",
+      "recording": {
+        "id": "wd-terms",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You will be given a list of useful terms at the end."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-crisis",
+      "title": "No single explanation",
+      "level": "B2",
+      "text": "Economists disagree about the causes of the crisis.",
+      "recording": {
+        "id": "wd-crisis",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Economists disagree about the causes of the crisis."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-tours",
+      "title": "Come and look around",
+      "level": "B1",
+      "text": "The museum offers free guided tours to groups of students.",
+      "recording": {
+        "id": "wd-tours",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The museum offers free guided tours to groups of students."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-argument",
+      "title": "Nearly convinced",
+      "level": "B2",
+      "text": "Her argument would be stronger with a few more examples.",
+      "recording": {
+        "id": "wd-argument",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Her argument would be stronger with a few more examples."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-lake",
+      "title": "A wet holiday",
+      "level": "B2",
+      "text": "He spent the whole summer collecting samples from the lake.",
+      "recording": {
+        "id": "wd-lake",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "He spent the whole summer collecting samples from the lake."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-results",
+      "title": "Wait for news",
+      "level": "B1",
+      "text": "As soon as the results are published, we will let you know.",
+      "recording": {
+        "id": "wd-results",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "As soon as the results are published, we will let you know."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-access",
+      "title": "An unfair advantage",
+      "level": "B1",
+      "text": "Not every student has access to a fast computer at home.",
+      "recording": {
+        "id": "wd-access",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Not every student has access to a fast computer at home."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-evidence",
+      "title": "A weak piece",
+      "level": "B2",
+      "text": "The article was criticised for its lack of evidence.",
+      "accept": {
+        "criticised": [
+          "criticized"
+        ]
+      },
+      "recording": {
+        "id": "wd-evidence",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The article was criticised for its lack of evidence."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-debate",
+      "title": "A place for arguments",
+      "level": "B1",
+      "text": "Anyone who wants to join the debating team should sign up today.",
+      "recording": {
+        "id": "wd-debate",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Anyone who wants to join the debating team should sign up today."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-languages",
+      "title": "Never the same for long",
+      "level": "B2",
+      "text": "Languages change because the people who speak them change.",
+      "recording": {
+        "id": "wd-languages",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Languages change because the people who speak them change."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-late",
+      "title": "A small favour",
+      "level": "B2",
+      "text": "I was wondering whether I could hand in my project a day late.",
+      "recording": {
+        "id": "wd-late",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I was wondering whether I could hand in my project a day late."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-roof",
+      "title": "Use the side door",
+      "level": "B1",
+      "text": "The main entrance is closed while the roof is being repaired.",
+      "recording": {
+        "id": "wd-roof",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The main entrance is closed while the roof is being repaired."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-fruit",
+      "title": "Straight from the market",
+      "level": "B1",
+      "text": "Fresh fruit and vegetables are delivered to the kitchen every morning.",
+      "recording": {
+        "id": "wd-fruit",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Fresh fruit and vegetables are delivered to the kitchen every morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-photos",
+      "title": "Kept in a box",
+      "level": "B1",
+      "text": "Some of these photographs have never been shown in public before.",
+      "recording": {
+        "id": "wd-photos",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Some of these photographs have never been shown in public before."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-count",
+      "title": "Small numbers",
+      "level": "B2",
+      "text": "His research focuses on the way children learn to count.",
+      "recording": {
+        "id": "wd-count",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "His research focuses on the way children learn to count."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-check",
+      "title": "An empty classroom",
+      "level": "B1",
+      "text": "You should have checked the timetable before you left.",
+      "recording": {
+        "id": "wd-check",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You should have checked the timetable before you left."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-practise",
+      "title": "Losing your fear",
+      "level": "B1",
+      "text": "The more you practise, the easier it becomes to speak freely.",
+      "accept": {
+        "practise": [
+          "practice"
+        ]
+      },
+      "recording": {
+        "id": "wd-practise",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The more you practise, the easier it becomes to speak freely."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-program",
+      "title": "Run by the young",
+      "level": "B1",
+      "text": "The programme was organised by students from several departments.",
+      "accept": {
+        "programme": [
+          "program"
+        ],
+        "organised": [
+          "organized"
+        ]
+      },
+      "recording": {
+        "id": "wd-program",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The programme was organised by students from several departments."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-summary",
+      "title": "Keep it brief",
+      "level": "B1",
+      "text": "A summary should be shorter than the text it describes.",
+      "recording": {
+        "id": "wd-summary",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "A summary should be shorter than the text it describes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-houses",
+      "title": "What has survived",
+      "level": "B2",
+      "text": "Few of the houses built in that period are still standing.",
+      "recording": {
+        "id": "wd-houses",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Few of the houses built in that period are still standing."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-helpers",
+      "title": "Can you spare an hour?",
+      "level": "B1",
+      "text": "Volunteers are needed to help new students find their way around.",
+      "recording": {
+        "id": "wd-helpers",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Volunteers are needed to help new students find their way around."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-eggs",
+      "title": "An odd family",
+      "level": "B2",
+      "text": "Unlike most other mammals, these animals lay eggs.",
+      "recording": {
+        "id": "wd-eggs",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Unlike most other mammals, these animals lay eggs."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-sorry",
+      "title": "A wrong date",
+      "level": "B1",
+      "text": "The professor apologised for the mistake in the handout.",
+      "accept": {
+        "apologised": [
+          "apologized"
+        ]
+      },
+      "recording": {
+        "id": "wd-sorry",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The professor apologised for the mistake in the handout."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-method",
+      "title": "Good on paper",
+      "level": "B2",
+      "text": "The method is simple in theory, but it rarely works.",
+      "recording": {
+        "id": "wd-method",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The method is simple in theory, but it rarely works."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-modules",
+      "title": "Time to choose",
+      "level": "B1",
+      "text": "Have you decided which modules you are going to take next year?",
+      "recording": {
+        "id": "wd-modules",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Have you decided which modules you are going to take next year?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-sugar",
+      "title": "Still a sweet tooth",
+      "level": "B2",
+      "text": "Taxes on sugar have had little effect on people's eating habits.",
+      "recording": {
+        "id": "wd-sugar",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Taxes on sugar have had little effect on people's eating habits."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-speaker",
+      "title": "Running out of time",
+      "level": "B1",
+      "text": "The speaker kept looking at the clock throughout her talk.",
+      "recording": {
+        "id": "wd-speaker",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The speaker kept looking at the clock throughout her talk."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-prices",
+      "title": "Too expensive to stay",
+      "level": "B2",
+      "text": "Prices rose sharply, and many families were forced to move.",
+      "recording": {
+        "id": "wd-prices",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Prices rose sharply, and many families were forced to move."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-chapter",
+      "title": "Before the car",
+      "level": "B2",
+      "text": "This chapter deals with the early history of public transport.",
+      "recording": {
+        "id": "wd-chapter",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "This chapter deals with the early history of public transport."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-decision",
+      "title": "Don't ask me",
+      "level": "B2",
+      "text": "Nobody seems to know who was responsible for the decision.",
+      "recording": {
+        "id": "wd-decision",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Nobody seems to know who was responsible for the decision."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-fees",
+      "title": "How to settle the bill",
+      "level": "B1",
+      "text": "Fees can be paid online or at any bank in the city.",
+      "recording": {
+        "id": "wd-fees",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Fees can be paid online or at any bank in the city."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-support",
+      "title": "Not alone",
+      "level": "B2",
+      "text": "Without the support of all her colleagues, she would have given up.",
+      "recording": {
+        "id": "wd-support",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Without the support of all her colleagues, she would have given up."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-tank",
+      "title": "Warm enough?",
+      "level": "B1",
+      "text": "The temperature of the water is measured every hour.",
+      "recording": {
+        "id": "wd-tank",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The temperature of the water is measured every hour."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-walls",
+      "title": "Safe inside",
+      "level": "B2",
+      "text": "Ancient cities were often surrounded by high walls.",
+      "recording": {
+        "id": "wd-walls",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Ancient cities were often surrounded by high walls."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-tutor",
+      "title": "Good advice",
+      "level": "B1",
+      "text": "My tutor suggested that I should start with a shorter text.",
+      "recording": {
+        "id": "wd-tutor",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My tutor suggested that I should start with a shorter text."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-theatre",
+      "title": "A cheap night out",
+      "level": "B1",
+      "text": "Both the cinema and the theatre offer reduced prices for students.",
+      "accept": {
+        "theatre": [
+          "theater"
+        ]
+      },
+      "recording": {
+        "id": "wd-theatre",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Both the cinema and the theatre offer reduced prices for students."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-metal",
+      "title": "Hidden in a window",
+      "level": "B2",
+      "text": "Scientists have found traces of the metal in old glass.",
+      "recording": {
+        "id": "wd-metal",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Scientists have found traces of the metal in old glass."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-women",
+      "title": "A long wait outside",
+      "level": "B2",
+      "text": "It wasn't until the last century that women could study here.",
+      "recording": {
+        "id": "wd-women",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It wasn't until the last century that women could study here."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-leaves",
+      "title": "Green or yellow",
+      "level": "B2",
+      "text": "The colour of the leaves depends on the amount of light.",
+      "accept": {
+        "colour": [
+          "color"
+        ]
+      },
+      "recording": {
+        "id": "wd-leaves",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The colour of the leaves depends on the amount of light."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-group",
+      "title": "More than your own voice",
+      "level": "B1",
+      "text": "Group work teaches you to listen as well as to speak.",
+      "recording": {
+        "id": "wd-group",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Group work teaches you to listen as well as to speak."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "dictation",
+      "id": "wd-weather",
+      "title": "Rain again",
+      "level": "B1",
+      "text": "Unless the weather improves, the trip will have to be cancelled.",
+      "accept": {
+        "cancelled": [
+          "canceled"
+        ]
+      },
+      "recording": {
+        "id": "wd-weather",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Unless the weather improves, the trip will have to be cancelled."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-costumes",
+      "title": "Under the stage",
+      "level": "B1",
+      "text": "Most people who visit our theatre never see the room below the stage. That is a pity, because about three thousand costumes are kept there, and some are more than a century old. Each one has a small card with the name of the actor who wore it last. The real enemy is not time, but light, so the lamps are only switched on when somebody is working. We used to wash the finer pieces by hand. Now we simply brush them and let them rest. Students may borrow a few of the simpler hats, as long as they bring them back within a week.",
+      "wrong": [
+        {
+          "at": 9,
+          "said": "space"
+        },
+        {
+          "at": 48,
+          "said": "first"
+        },
+        {
+          "at": 56,
+          "said": "heat"
+        },
+        {
+          "at": 73,
+          "said": "older"
+        },
+        {
+          "at": 94,
+          "said": "coats"
+        }
+      ],
+      "recording": {
+        "id": "sp-costumes",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Most people who visit our theatre never see the space below the stage. That is a pity, because about three thousand costumes are kept there, and some are more than a century old. Each one has a small card with the name of the actor who wore it first. The real enemy is not time, but heat, so the lamps are only switched on when somebody is working. We used to wash the older pieces by hand. Now we simply brush them and let them rest. Students may borrow a few of the simpler coats, as long as they bring them back within a week."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-river",
+      "title": "After high water",
+      "level": "B2",
+      "text": "The path along the river has been flooded three times this winter, and each time the council has repaired it in the same way. Our group thinks that this is a mistake. The bank is getting steeper every year, and no amount of gravel will change that. What we support is a new path, about fifty metres away, on ground that belongs to a local farmer. It would be narrower, of course, and walkers would lose part of the shade. But it would cost less within ten years, and the old path could slowly become a home for birds.",
+      "wrong": [
+        {
+          "at": 22,
+          "said": "usual"
+        },
+        {
+          "at": 49,
+          "said": "suggest"
+        },
+        {
+          "at": 57,
+          "said": "inland"
+        },
+        {
+          "at": 65,
+          "said": "school"
+        },
+        {
+          "at": 69,
+          "said": "longer"
+        },
+        {
+          "at": 79,
+          "said": "view"
+        }
+      ],
+      "recording": {
+        "id": "sp-river",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The path along the river has been flooded three times this winter, and each time the council has repaired it in the usual way. Our group thinks that this is a mistake. The bank is getting steeper every year, and no amount of gravel will change that. What we suggest is a new path, about fifty metres inland, on ground that belongs to a local school. It would be longer, of course, and walkers would lose part of the view. But it would cost less within ten years, and the old path could slowly become a home for birds."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-notes",
+      "title": "Pen or keyboard",
+      "level": "B2",
+      "text": "In this study, eighty students watched the same talk. Half of them took notes by hand, and the others used a laptop. The second group wrote slightly more, but they often copied whole passages without thinking about them. A week later, everybody took a short test. In the questions about facts, there was no difference. When students had to explain an idea, however, those who had used a pen did better. The writers believe that slow notes force us to choose what matters. I should add that nobody was allowed to see their notes again before the test, which is hardly how most students work.",
+      "wrong": [
+        {
+          "at": 5,
+          "said": "attended"
+        },
+        {
+          "at": 26,
+          "said": "far"
+        },
+        {
+          "at": 73,
+          "said": "argue"
+        },
+        {
+          "at": 91,
+          "said": "read"
+        },
+        {
+          "at": 102,
+          "said": "real"
+        }
+      ],
+      "recording": {
+        "id": "sp-notes",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "In this study, eighty students attended the same talk. Half of them took notes by hand, and the others used a laptop. The second group wrote far more, but they often copied whole passages without thinking about them. A week later, everybody took a short test. In the questions about facts, there was no difference. When students had to explain an idea, however, those who had used a pen did better. The writers argue that slow notes force us to choose what matters. I should add that nobody was allowed to read their notes again before the test, which is hardly how real students work."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-plates",
+      "title": "Lunch on trial",
+      "level": "B1",
+      "text": "Last term, the canteen tried something very cheap. It replaced its large plates with smaller ones, and said little about it to anybody. The cooks served exactly the same meals at the same price. After six weeks, the amount of food in the bins had dropped by almost a third. Some people did come back for more soup, but fewer than the staff had feared. The manager was surprised, although she pointed out that the weather had also changed during that time. She now wants to repeat the experiment in the autumn, and to ask guests what they think.",
+      "wrong": [
+        {
+          "at": 7,
+          "said": "simple"
+        },
+        {
+          "at": 35,
+          "said": "five"
+        },
+        {
+          "at": 45,
+          "said": "fallen"
+        },
+        {
+          "at": 68,
+          "said": "pleased"
+        },
+        {
+          "at": 75,
+          "said": "menu"
+        },
+        {
+          "at": 91,
+          "said": "spring"
+        },
+        {
+          "at": 95,
+          "said": "students"
+        }
+      ],
+      "recording": {
+        "id": "sp-plates",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last term, the canteen tried something very simple. It replaced its large plates with smaller ones, and said little about it to anybody. The cooks served exactly the same meals at the same price. After five weeks, the amount of food in the bins had fallen by almost a third. Some people did come back for more soup, but fewer than the staff had feared. The manager was pleased, although she pointed out that the menu had also changed during that time. She now wants to repeat the experiment in the spring, and to ask students what they think."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-dig",
+      "title": "Four summers on a hill",
+      "level": "B2",
+      "text": "When we started to dig on this hill, we expected to find a fort. Instead, we found the remains of a workshop, with a stone floor and two large ovens. Somebody had thrown hundreds of broken cups into a hole behind the wall, and for us that was the greatest possible news. The shape of the pieces tells us that most were made locally, but a few must have travelled a long way, perhaps by boat. We still cannot say why the place was deserted. There are no signs of fire, and the last people who worked here took their tools with them.",
+      "wrong": [
+        {
+          "at": 13,
+          "said": "farm"
+        },
+        {
+          "at": 21,
+          "said": "kitchen"
+        },
+        {
+          "at": 49,
+          "said": "best"
+        },
+        {
+          "at": 63,
+          "said": "nearby"
+        },
+        {
+          "at": 75,
+          "said": "cart"
+        },
+        {
+          "at": 84,
+          "said": "abandoned"
+        }
+      ],
+      "recording": {
+        "id": "sp-dig",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When we started to dig on this hill, we expected to find a farm. Instead, we found the remains of a kitchen, with a stone floor and two large ovens. Somebody had thrown hundreds of broken cups into a hole behind the wall, and for us that was the best possible news. The shape of the pieces tells us that most were made nearby, but a few must have travelled a long way, perhaps by cart. We still cannot say why the place was abandoned. There are no signs of fire, and the last people who worked here took their tools with them."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-mentor",
+      "title": "Somebody to ask",
+      "level": "B1",
+      "text": "Every new student at this college gets a mentor, who is a student in the second or final year. Your mentor isn't a teacher, and won't help you with your homework. The idea is that you have somebody to ask about the little things, such as where to buy a bicycle or how to join a club. You will meet for the first time on Monday, in the small garden behind the library. After that, it's up to you how often you see each other. Most pairs meet once a fortnight, and some are still close many years later.",
+      "wrong": [
+        {
+          "at": 17,
+          "said": "third"
+        },
+        {
+          "at": 42,
+          "said": "silly"
+        },
+        {
+          "at": 50,
+          "said": "blanket"
+        },
+        {
+          "at": 65,
+          "said": "Thursday"
+        },
+        {
+          "at": 69,
+          "said": "café"
+        },
+        {
+          "at": 87,
+          "said": "talk"
+        }
+      ],
+      "recording": {
+        "id": "sp-mentor",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Every new student at this college gets a mentor, who is a student in the second or third year. Your mentor isn't a teacher, and won't help you with your homework. The idea is that you have somebody to ask about the silly things, such as where to buy a blanket or how to join a club. You will meet for the first time on Thursday, in the small café behind the library. After that, it's up to you how often you see each other. Most pairs talk once a fortnight, and some are still close many years later."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-ants",
+      "title": "A short cut",
+      "level": "B2",
+      "text": "We gave the ants two paths from their nest to a dish of honey. One was short, and the other was twice as long. At first, they used both equally. Ants leave a weak smell behind them as they walk, and those on the short path came back sooner, so their smell grew stronger. Within hours, nearly all the ants were using it. Then we removed the short path. What happened next surprised us. A few ants went on waiting at that end for the rest of the day, while the others simply went back.",
+      "wrong": [
+        {
+          "at": 29,
+          "said": "freely"
+        },
+        {
+          "at": 55,
+          "said": "minutes"
+        },
+        {
+          "at": 65,
+          "said": "blocked"
+        },
+        {
+          "at": 72,
+          "said": "puzzled"
+        },
+        {
+          "at": 79,
+          "said": "searching"
+        },
+        {
+          "at": 93,
+          "said": "turned"
+        }
+      ],
+      "recording": {
+        "id": "sp-ants",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We gave the ants two paths from their nest to a dish of honey. One was short, and the other was twice as long. At first, they used both freely. Ants leave a weak smell behind them as they walk, and those on the short path came back sooner, so their smell grew stronger. Within minutes, nearly all the ants were using it. Then we blocked the short path. What happened next puzzled us. A few ants went on searching at that end for the rest of the day, while the others simply turned back."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "spot",
+      "id": "sp-ferry",
+      "title": "A week on the other side",
+      "level": "B2",
+      "text": "There are only about twenty children on the island, so the bigger ones go to school on the mainland. They leave on Sunday afternoon and stay with a family until Friday. I spoke to five of them for my research. I had expected them to talk about the crossing, which can be very rough. In fact, they hardly noticed it. What they found strange was having two different homes. One girl told me that she even had two accents, one for each side of the water. And all of them said that they felt more confident than their friends. Their parents were not always so happy.",
+      "wrong": [
+        {
+          "at": 11,
+          "said": "older"
+        },
+        {
+          "at": 23,
+          "said": "evening"
+        },
+        {
+          "at": 58,
+          "said": "mentioned"
+        },
+        {
+          "at": 95,
+          "said": "independent"
+        },
+        {
+          "at": 100,
+          "said": "teachers"
+        }
+      ],
+      "recording": {
+        "id": "sp-ferry",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There are only about twenty children on the island, so the older ones go to school on the mainland. They leave on Sunday evening and stay with a family until Friday. I spoke to five of them for my research. I had expected them to talk about the crossing, which can be very rough. In fact, they hardly mentioned it. What they found strange was having two different homes. One girl told me that she even had two accents, one for each side of the water. And all of them said that they felt more independent than their friends. Their teachers were not always so happy."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-end",
+      "id": "he-room",
+      "title": "What students told us",
+      "level": "B1",
+      "options": [
+        {
+          "text": "the entrance",
+          "correct": true,
+          "why": "This is the complaint that is left: people cannot find the way in.",
+          "proof": "hardly anybody can find the way in"
+        },
+        {
+          "text": "the lighting",
+          "why": "This was a problem, but it was put right in June."
+        },
+        {
+          "text": "the furniture",
+          "why": "It is old, but people told her that they were fond of it."
+        },
+        {
+          "text": "the heating",
+          "why": "It is noisy, but nothing can happen there before the report next year."
+        }
+      ],
+      "recording": {
+        "id": "he-room",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last spring, we asked students what they thought of the old reading room. We expected complaints about the furniture, which is older than most of us, but people told us that they were fond of it. The lighting was poor, they said, and that was put right in June. Then there is the heating. It makes a terrible noise, and I know that many of you would like to see it go. Unfortunately, nothing can happen there until the engineers have finished their report next year. That leaves one complaint that came up again and again. From the street, hardly anybody can find the way in. So this autumn, we are going to start with"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-end",
+      "id": "he-poster",
+      "title": "Ready for the printer?",
+      "level": "B2",
+      "options": [
+        {
+          "text": "cut the second half",
+          "why": "He thinks that it may be too long, but she enjoyed it."
+        },
+        {
+          "text": "change the order",
+          "why": "She says that the parts are in the right order."
+        },
+        {
+          "text": "add a new example",
+          "correct": true,
+          "why": "He shows only one town, a rich one, and there is still space for another.",
+          "proof": "then you only show us one"
+        },
+        {
+          "text": "check the figures",
+          "why": "She went through them this morning, and they are correct."
+        }
+      ],
+      "recording": {
+        "id": "he-poster",
+        "speakers": [
+          {
+            "sex": "m"
+          },
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I've brought my poster for the conference. I think the second half may be too long."
+          },
+          {
+            "by": 1,
+            "text": "No, I enjoyed the second half. And you've put the parts in the right order, which isn't easy."
+          },
+          {
+            "by": 0,
+            "text": "What about the figures? I was up half the night with them."
+          },
+          {
+            "by": 1,
+            "text": "I went through them this morning, and they're correct. But look here. You say that your method works for all kinds of towns, and then you only show us one, a rich one by the sea. Somebody in the audience will notice that."
+          },
+          {
+            "by": 0,
+            "text": "I see. So what should I do?"
+          },
+          {
+            "by": 1,
+            "text": "Well, there's still some space under the map. Before you print it, I would"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-end",
+      "id": "he-museum",
+      "title": "Why they turned left",
+      "level": "B2",
+      "options": [
+        {
+          "text": "the light",
+          "why": "They covered the window on that side, and nothing changed."
+        },
+        {
+          "text": "the floor",
+          "why": "They put the same carpet on both sides, and people still turned left."
+        },
+        {
+          "text": "the smell",
+          "why": "Visitors did the same when the café was closed."
+        },
+        {
+          "text": "the music",
+          "correct": true,
+          "why": "When no songs came from the left, half of the visitors went to the right.",
+          "proof": "no songs came out of it"
+        }
+      ],
+      "recording": {
+        "id": "he-museum",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "A small museum asked us why almost all its visitors turned left after the first room. The director was sure that it was the light, because there is a large window on that side. So we covered it for a week, and nothing changed. Next, we looked at the floor, which is wood on the left and cold stone on the right. We put the same carpet on both sides, and people still turned left. Even the smell of the café, which some of them mentioned, made no difference. They did the same when it was closed. But one morning, a loudspeaker on the left failed, and no songs came out of it. That day, half of the visitors went to the right. What guided them, in other words, was"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-end",
+      "id": "he-trip",
+      "title": "Thursday's field trip",
+      "level": "B1",
+      "options": [
+        {
+          "text": "come an hour earlier",
+          "why": "The driver takes children to school first, so he cannot come earlier."
+        },
+        {
+          "text": "take the coast road",
+          "correct": true,
+          "why": "The bridge in the valley is closed, so they will go along the cliffs.",
+          "proof": "along the cliffs"
+        },
+        {
+          "text": "wait at the station",
+          "why": "Nobody is coming by train. They will all get on here."
+        }
+      ],
+      "recording": {
+        "id": "he-trip",
+        "speakers": [
+          {
+            "sex": "f"
+          },
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Did you speak to the bus company about our field trip?"
+          },
+          {
+            "by": 1,
+            "text": "I did. They can't come any earlier than eight, because the driver takes children to school first."
+          },
+          {
+            "by": 0,
+            "text": "That's a pity, but never mind. Is everybody getting on here, or are some people coming by train?"
+          },
+          {
+            "by": 1,
+            "text": "No, they'll all be here. What worries me is the bridge in the valley. It's closed for repairs from Wednesday, and nobody knows for how long."
+          },
+          {
+            "by": 0,
+            "text": "Then we can't go that way. But we could drive along the cliffs. It's slower, but it isn't closed."
+          },
+          {
+            "by": 1,
+            "text": "And the view is better. All right. I'll call the driver back, and ask him to"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-end",
+      "id": "he-market",
+      "title": "Across from the supermarket",
+      "level": "B2",
+      "options": [
+        {
+          "text": "her advice",
+          "why": "Nobody wanted tips about cooking, and she never gives any."
+        },
+        {
+          "text": "her jokes",
+          "why": "The speaker says that she is not funny."
+        },
+        {
+          "text": "her patience",
+          "why": "If you take too long, she simply turns to the next person."
+        },
+        {
+          "text": "her honesty",
+          "why": "She calls her tomatoes fresh when they may be four days old."
+        },
+        {
+          "text": "her memory",
+          "correct": true,
+          "why": "She remembers what each customer bought, and even whose son will not eat carrots.",
+          "proof": "she knows what every customer bought last week"
+        }
+      ],
+      "recording": {
+        "id": "he-market",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "On a street corner in our town, a woman sells vegetables from a small stall. She charges more than the supermarket across the road, and still people come. My students asked them why. Nobody wanted tips about cooking, and she never gives any. She isn't funny, and if you take too long to choose, she simply turns to the next person. You can't even trust everything that she says. The tomatoes that she calls fresh may be four days old. But she knows what every customer bought last week, and which of them has a son who won't eat carrots. Nobody in the supermarket could tell you that. So what brings people back to her stall, it seems, is"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-lab",
+      "title": "Before you touch anything",
+      "level": "B1",
+      "text": "Welcome to the teaching laboratory. Before we begin, there are a few rules, and I would like you to take them seriously. Long hair must be tied back, and all [1] should be left in the lockers outside. If you break something, please don't try to pick it up with your hands. The [2] box by the door has everything that you need. The most common accident here has nothing to do with chemicals. It happens when somebody leaves a [3] in the wrong place, and somebody else falls over it. At the end, each group has to hand in its [4] and clean its [5]. Only then may you go to lunch.",
+      "gaps": [
+        {
+          "answer": "jewellery",
+          "accept": [
+            "jewelry"
+          ]
+        },
+        {
+          "answer": "striped"
+        },
+        {
+          "answer": "stool"
+        },
+        {
+          "answer": "notebook"
+        },
+        {
+          "answer": "sink"
+        }
+      ],
+      "recording": {
+        "id": "hg-lab",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Welcome to the teaching laboratory. Before we begin, there are a few rules, and I would like you to take them seriously. Long hair must be tied back, and all jewellery should be left in the lockers outside. If you break something, please don't try to pick it up with your hands. The striped box by the door has everything that you need. The most common accident here has nothing to do with chemicals. It happens when somebody leaves a stool in the wrong place, and somebody else falls over it. At the end, each group has to hand in its notebook and clean its sink. Only then may you go to lunch."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-maps",
+      "title": "Folded in the pocket",
+      "level": "B2",
+      "text": "Why do some people still buy paper maps, when every phone has a better one? I put this question to walkers in a small [1] near the mountains. Hardly anyone spoke about batteries, which [2] me. What they liked about paper was its [3]. On a large sheet, you can see where you could have gone, and not only where you are going. A screen gives you the [4], one woman said, but a map shows you the [5]. Several of them had also kept their old maps, with notes along the edges, as a kind of [6].",
+      "gaps": [
+        {
+          "answer": "bookshop"
+        },
+        {
+          "answer": "disappointed"
+        },
+        {
+          "answer": "freedom"
+        },
+        {
+          "answer": "solution"
+        },
+        {
+          "answer": "alternatives"
+        },
+        {
+          "answer": "autobiography"
+        }
+      ],
+      "recording": {
+        "id": "hg-maps",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Why do some people still buy paper maps, when every phone has a better one? I put this question to walkers in a small bookshop near the mountains. Hardly anyone spoke about batteries, which disappointed me. What they liked about paper was its freedom. On a large sheet, you can see where you could have gone, and not only where you are going. A screen gives you the solution, one woman said, but a map shows you the alternatives. Several of them had also kept their old maps, with notes along the edges, as a kind of autobiography."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-pond",
+      "title": "Behind the car park",
+      "level": "B2",
+      "text": "Nobody planned the pond behind the car park. It appeared when builders left a hole, and nobody filled it. For years, the university saw it as a [1]. Then a student in her second year, who had only gone there to [2], began to write down the insects that she saw. Her list soon had more than sixty names. Today, the pond is used for teaching by three departments, including [3]. It has not been made prettier. There is no fence and no [4], and the only rule is that nothing may be [5]. The student, by the way, now works for a [6], but she still comes back every summer to check her figures.",
+      "gaps": [
+        {
+          "answer": "nuisance"
+        },
+        {
+          "answer": "sleep"
+        },
+        {
+          "answer": "architecture"
+        },
+        {
+          "answer": "path"
+        },
+        {
+          "answer": "moved"
+        },
+        {
+          "answer": "brewery"
+        }
+      ],
+      "recording": {
+        "id": "hg-pond",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Nobody planned the pond behind the car park. It appeared when builders left a hole, and nobody filled it. For years, the university saw it as a nuisance. Then a student in her second year, who had only gone there to sleep, began to write down the insects that she saw. Her list soon had more than sixty names. Today, the pond is used for teaching by three departments, including architecture. It has not been made prettier. There is no fence and no path, and the only rule is that nothing may be moved. The student, by the way, now works for a brewery, but she still comes back every summer to check her figures."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-harbour",
+      "title": "Words from the harbour",
+      "level": "B2",
+      "text": "When I started to record the language of this coast, I was looking for old words. I sat in kitchens with a microphone, and asked people about fishing, the weather and [1]. They were very [2], and gave me the words that they thought a [3] would want. The best ones came afterwards, at the [4]. There, people stopped thinking about language, and began to talk about each other. So I learned to put my things away early, and to stay for another coffee. I carried a pencil in my pocket, and wrote everything down on the [5].",
+      "gaps": [
+        {
+          "answer": "marriage"
+        },
+        {
+          "answer": "patient"
+        },
+        {
+          "answer": "journalist"
+        },
+        {
+          "answer": "gate"
+        },
+        {
+          "answer": "steps"
+        }
+      ],
+      "recording": {
+        "id": "hg-harbour",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When I started to record the language of this coast, I was looking for old words. I sat in kitchens with a microphone, and asked people about fishing, the weather and marriage. They were very patient, and gave me the words that they thought a journalist would want. The best ones came afterwards, at the gate. There, people stopped thinking about language, and began to talk about each other. So I learned to put my things away early, and to stay for another coffee. I carried a pencil in my pocket, and wrote everything down on the steps."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-clothes",
+      "title": "Worn before",
+      "level": "B2",
+      "text": "Selling used clothes sounds like an easy business, because the goods cost almost nothing. The difficulty is that no two things are the same. Each one has to be checked, photographed and given a price, and a single [1] can take ten minutes. A shop with new clothes does this work once, and then sells a thousand copies. In my study, the companies that survived were not the [2], but they had all made this process [3]. One of them had even stopped writing [4]. Its customers didn't seem to [5].",
+      "gaps": [
+        {
+          "answer": "blouse"
+        },
+        {
+          "answer": "friendliest"
+        },
+        {
+          "answer": "simpler"
+        },
+        {
+          "answer": "labels"
+        },
+        {
+          "answer": "care"
+        }
+      ],
+      "recording": {
+        "id": "hg-clothes",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Selling used clothes sounds like an easy business, because the goods cost almost nothing. The difficulty is that no two things are the same. Each one has to be checked, photographed and given a price, and a single blouse can take ten minutes. A shop with new clothes does this work once, and then sells a thousand copies. In my study, the companies that survived were not the friendliest, but they had all made this process simpler. One of them had even stopped writing labels. Its customers didn't seem to care."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-rent",
+      "title": "A place of your own",
+      "level": "B1",
+      "text": "If you're looking for a room in the city, start early, and look in more than one part of town. Always go and see a place yourself, if possible in the [1], when you can hear the people next door. Ask what the last [2] paid for heating. Smell the [3], and try the [4] more than once. If something is broken, take a photograph and send it to the [5] on the same day. And please bring your contract to our office before you sign it. It costs you nothing, and we have seen everything.",
+      "gaps": [
+        {
+          "answer": "afternoon"
+        },
+        {
+          "answer": "student"
+        },
+        {
+          "answer": "mattress"
+        },
+        {
+          "answer": "locks"
+        },
+        {
+          "answer": "insurer"
+        }
+      ],
+      "recording": {
+        "id": "hg-rent",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "If you're looking for a room in the city, start early, and look in more than one part of town. Always go and see a place yourself, if possible in the afternoon, when you can hear the people next door. Ask what the last student paid for heating. Smell the mattress, and try the locks more than once. If something is broken, take a photograph and send it to the insurer on the same day. And please bring your contract to our office before you sign it. It costs you nothing, and we have seen everything."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-bridge",
+      "title": "Nothing but paper",
+      "level": "B1",
+      "text": "Our first project every year is a bridge that is made only of paper and glue. It has to cross a gap of one metre, and carry a [1]. Most groups spend days on the design, and then build the whole thing in a hurry. The best group that I remember did the opposite. They built a bridge on the first morning, and broke it before [2]. Then they built another, and another. By Friday, they had eleven [3] and one excellent bridge, which now hangs in our [4]. When I asked them for their secret, they said that it was [5]. So break things early.",
+      "gaps": [
+        {
+          "answer": "melon"
+        },
+        {
+          "answer": "noon"
+        },
+        {
+          "answer": "models"
+        },
+        {
+          "answer": "canteen"
+        },
+        {
+          "answer": "fear"
+        }
+      ],
+      "recording": {
+        "id": "hg-bridge",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our first project every year is a bridge that is made only of paper and glue. It has to cross a gap of one metre, and carry a melon. Most groups spend days on the design, and then build the whole thing in a hurry. The best group that I remember did the opposite. They built a bridge on the first morning, and broke it before noon. Then they built another, and another. By Friday, they had eleven models and one excellent bridge, which now hangs in our canteen. When I asked them for their secret, they said that it was fear. So break things early."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "hear-gaps",
+      "id": "hg-queue",
+      "title": "How much longer?",
+      "level": "B2",
+      "text": "People don't hate waiting as much as they hate not knowing how long it will take. That is the usual theory, at least. We tested it in a busy [1]. On some days, a screen gave everybody a waiting time. On other days, it showed a film about [2]. The visitors who knew the time were calmer at first, but they were also more [3]. If the screen was wrong by even two minutes, they [4]. The others had nothing to compare. Our advice is therefore rather [5]. If your figures aren't [6], show people the film.",
+      "gaps": [
+        {
+          "answer": "bakery"
+        },
+        {
+          "answer": "gardening"
+        },
+        {
+          "answer": "demanding"
+        },
+        {
+          "answer": "left"
+        },
+        {
+          "answer": "cynical"
+        },
+        {
+          "answer": "exact"
+        }
+      ],
+      "recording": {
+        "id": "hg-queue",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "People don't hate waiting as much as they hate not knowing how long it will take. That is the usual theory, at least. We tested it in a busy bakery. On some days, a screen gave everybody a waiting time. On other days, it showed a film about gardening. The visitors who knew the time were calmer at first, but they were also more demanding. If the screen was wrong by even two minutes, they left. The others had nothing to compare. Our advice is therefore rather cynical. If your figures aren't exact, show people the film."
+          }
+        ]
+      }
     }
   ]
 }
