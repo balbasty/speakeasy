@@ -4,6 +4,8 @@ import { inList } from './phases.ts';
 /** What the app says about an exam of which it has only some skills, in any order: see SKILLS in config.ts. `have`: those that are here. */
 export const FOUR: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'], first = (s: string) => s.slice(0, 1).toUpperCase() + s.slice(1);
 export const skillsOf = (id: string): readonly Skill[] => SKILLS[id] ?? [];
+/** Whether the app has anything of an exam that comes skill by skill. One of many short items can be here before any of its skills is whole. */
+export const isIn = (id: string): boolean => Object.hasOwn(SKILLS, id);
 /** In which skills the app has Academic of an exam, beside General Training. Only the reading and the writing are not the same in both. */
 export const academicIn = (id: string): readonly Skill[] => ACADEMIC[id] ?? [];
 export const has = (id: string, skill: Skill): boolean => skillsOf(id).includes(skill);

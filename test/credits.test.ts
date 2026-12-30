@@ -6,7 +6,8 @@ import { licences, packageOf, packagesOf, thirdParty, uncredited } from '../scri
 import { reflow } from '../src/app/lib/reflow.ts';
 import { CREDITS, type Credit } from '../src/credits.ts';
 import type { Manifest } from '../scripts/audio-lines.ts';
-import { ALL } from '../src/app/lib/exams.ts';
+import { ALL as OFFERED } from '../src/app/lib/exams.ts';
+import { BANKED } from '../scripts/check-items.ts';
 import { PEOPLE } from '../src/app/lib/people.ts';
 import { MODELS } from '../src/models.ts';
 import { OURS } from '../src/ours.ts';
@@ -14,6 +15,8 @@ import { SOURCES as CHATS, VOICE } from '../src/trial-chat/models.ts';
 import { PEOPLE as READERS } from '../src/trial-chat/piper/people.ts';
 import { SOURCES } from '../src/understand/models.ts';
 
+/** Those with an examiner, who has a voice. */
+const ALL = OFFERED.filter(e => !BANKED.includes(e.id));
 const root = fileURLToPath(new URL('..', import.meta.url)), read = (f: string) => readFileSync(`${root}/${f}`, 'utf8');
 const words = (t: string) => t.split(/\s+/).filter(Boolean);
 

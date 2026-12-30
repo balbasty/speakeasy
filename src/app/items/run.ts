@@ -1,0 +1,61 @@
+import { elapsed, newClock, run as goOn, type Clock } from '../lib/clock.ts';
+import type { Practice } from '../lib/state.ts';
+import { leastUsed, type Chance } from '../lib/talk.ts';
+import { KINDS, kindsIn } from './kinds.ts';
+import { isPlayed, markOf, type Answers, type Mark, type Played } from './mark.ts';
+import { KIND_IDS, MIXED, type Item, type Kind } from './types.ts';
+
+/** A round: some items, one after the other, and only forwards. `again`: a mistake of this round, shown once more and not counted. */
+export interface Step { item: Played; again?: true }
+export interface Run { phase: Kind | typeof MIXED; steps: readonly Step[] }
+/** Where a round has got to. In memory only. `ms`: how long each item took, until it was checked. */
+export interface Going { run: Run; at: number; stage: 'do' | 'why' | 'end'; answers: Answers; marks: Readonly<Record<string, Mark>>; ms: Readonly<Record<string, number>>; clock: Clock }
+export type Filter = 'all' | 'no-sound' | 'no-speaking';
+export const FEWEST = 3, MOST = 10;
+
+/** What a round can take from: one kind, or all kinds that a filter leaves. Only kinds that the bank holds enough of. */
+export function poolOf(bank: readonly Item[], of: Kind | Filter): Played[] {
+  const kinds = kindsIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic));
+  return bank.filter(isPlayed).filter(i => kinds.includes(i.kind));
+}
+/** The items used least. A mix goes in the order of the test. */
+export function roundOf(bank: readonly Item[], of: Kind | Filter, n: number, uses: (id: string) => number, random: Chance = Math.random): Run {
+  const items = leastUsed(poolOf(bank, of), i => uses(i.id), Math.min(MOST, Math.max(FEWEST, n)), random), one = (KIND_IDS as readonly string[]).includes(of);
+  return { phase: one ? of as Kind : MIXED, steps: (one ? items : items.sort((a, b) => KIND_IDS.indexOf(a.kind) - KIND_IDS.indexOf(b.kind))).map(item => ({ item })) };
+}
+
+export const begin = (run: Run, now: number): Going => ({ run, at: 0, stage: run.steps.length ? 'do' : 'end', answers: {}, marks: {}, ms: {}, clock: goOn(newClock(), now) });
+export const stepOf = (g: Going): Step | null => (g.stage === 'end' ? null : g.run.steps[g.at] ?? null);
+export const answer = (g: Going, more: Answers): Going => (g.stage === 'do' ? { ...g, answers: { ...g.answers, ...more } } : g);
+/** Marks the item. The first time counts, and a mistake comes back at the end of the round, once. */
+export function check(g: Going, now: number): Going {
+  const step = stepOf(g); if (!step || g.stage !== 'do') return g;
+  const { item, again } = step, mark = markOf(item, g.answers); if (again) return { ...g, stage: 'why' };
+  return { ...g, stage: 'why', marks: { ...g.marks, [item.id]: mark }, ms: { ...g.ms, [item.id]: elapsed(g.clock, now) }, run: mark.points < mark.of ? { ...g.run, steps: [...g.run.steps, { item, again: true }] } : g.run };
+}
+/** The only way to move: there is no way back. */
+export function next(g: Going, now: number): Going {
+  if (g.stage !== 'why') return g;
+  const at = g.at + 1, step = g.run.steps[at]; if (!step) return { ...g, stage: 'end' };
+  const answers = step.again ? Object.fromEntries(Object.entries(g.answers).filter(([k]) => k !== step.item.id && !k.startsWith(`${step.item.id}.`))) : g.answers; // it begins empty
+  return { ...g, at, stage: 'do', answers, clock: goOn(newClock(), now) };
+}
+/** The items that count so far, in their order. */
+export const checkedIn = (g: Going): Played[] => g.run.steps.flatMap(s => (!s.again && g.marks[s.item.id] ? [s.item] : []));
+export const pointsIn = (marks: readonly Mark[]): [number, number] => marks.reduce<[number, number]>(([a, b], m) => [a + m.points, b + m.of], [0, 0]);
+
+/**
+ * What is stored of a round, or null for one that is too short: every exam shares the room for practices, so many tiny rounds must not push out the others.
+ * It is saved again after each item under the same id, with at least one more second, so that leaving early loses nothing and two devices agree.
+ */
+export function practiceOfRun(g: Going, before: Practice | null = null, now = Date.now()): Practice | null {
+  const done = checkedIn(g); if (done.length < FEWEST) return null;
+  const score = pointsIn(done.map(i => g.marks[i.id]!)), ms = done.reduce((n, i) => n + (g.ms[i.id] ?? 0), 0);
+  return { id: before?.id ?? crypto.randomUUID(), at: before?.at ?? now, phase: g.run.phase, about: done.map(i => i.id), secs: Math.min(4 * 3600, Math.max((before?.secs ?? 0) + 1, Math.round(ms / 1000))), turns: 0, ticked: [], missed: [], markedAt: 0, ...(score[1] > 0 && { score }) };
+}
+const KNOWN = new Set<string>([...KIND_IDS, MIXED]);
+/** How often each item was practised. What an app of a newer version has stored is passed over. */
+export function usesIn(practices: readonly Practice[]): (id: string) => number {
+  const n = new Map<string, number>(); for (const p of practices) if (KNOWN.has(p.phase)) for (const id of p.about) n.set(id, (n.get(id) ?? 0) + 1);
+  return id => n.get(id) ?? 0;
+}

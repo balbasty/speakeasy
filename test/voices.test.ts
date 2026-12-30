@@ -4,11 +4,14 @@ import { clashes, examClips, hashOf, isPiper, othersOf, otherUsual, PEOPLE as SP
 import { packOf, print, worker } from '../scripts/worker.ts';
 import { deleteEverything } from '../src/app/lib/store.ts';
 import { ANY, canCome, choiceFor, drawnFor, folderOf, peopleFor, saveVoice, savedVoice, VOICE_KEY, voicesOf, type Offers } from '../src/app/examiner/voice.ts';
-import { ALL } from '../src/app/lib/exams.ts';
+import { ALL as OFFERED } from '../src/app/lib/exams.ts';
+import { BANKED } from '../scripts/check-items.ts';
 import { PEOPLE, usualOf } from '../src/app/lib/people.ts';
 import { Player } from '../src/app/lib/player.ts';
 import { heardLinesOf, linesOf, type Exam } from '../src/app/lib/types.ts';
 
+/** Those with an examiner, who has a voice. */
+const ALL = OFFERED.filter(e => !BANKED.includes(e.id));
 const read = (f: string) => JSON.parse(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')) as unknown, exam = (id: string) => read(`content/${id}.json`) as Exam, manifest = (id: string) => read(`scripts/audio-${id}.json`) as Manifest;
 const person = (id: string) => PEOPLE.find(p => p.id === id)!;
 /** A place to keep things, as the browser has it. */

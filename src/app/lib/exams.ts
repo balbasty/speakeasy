@@ -1,5 +1,5 @@
 import type { Skill } from '../../config.ts';
-import { FOUR, academicIn, skillsOf } from './skills.ts';
+import { FOUR, academicIn, isIn, skillsOf } from './skills.ts';
 import { preparing, type State } from './state.ts';
 import { LEVELS, SECTIONS, STUDIES, listensOf, type Exam, type ExamId, type Level } from './types.ts';
 
@@ -29,6 +29,7 @@ export const ALL: readonly Offered[] = [
   { id: 'languagecert-general', provider: 'LanguageCert', name: 'General SELT', level: 'B2', levels: 'A2 to C1', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 142, listed: true, load: () => import('#content/languagecert-general').then(m => m.default as unknown as Exam) },
   ...(skillsOf('languagecert-academic').length ? [{ id: 'languagecert-academic', provider: 'LanguageCert', name: 'Academic SELT', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 154, listed: true, load: () => import('#content/languagecert-academic').then(m => m.default as Exam) } satisfies Offered] : []),
   ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
+  ...(isIn('pte-academic') ? [{ id: 'pte-academic', provider: 'Pearson', name: 'PTE Academic UKVI', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 59 or more in each skill.', skills: FOUR, minutes: 120, listed: true, hidden: true, load: () => import('#content/pte-academic').then(m => m.default as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: SPOKEN, minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];
@@ -50,6 +51,6 @@ export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES].flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? []), ...(exam.chart?.tasks ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES].flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? []), ...(exam.chart?.tasks ?? []), ...(exam.bank ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }

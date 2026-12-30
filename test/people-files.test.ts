@@ -7,8 +7,11 @@ import { hashOf, outdated, personClips, seedOf, written, type Own } from '../scr
 import { clipsOf, current, enough, fitting, gaps, getPacks, holds, isFree, LIMIT, oddPack, packed, pinsOf, RELEASED, roles, SITE, soundsIn, summary, unfit, unpacked, type Pin, type Role } from '../scripts/people.ts';
 import { asHeard, far, fine, inOrder, setWay, strange, wayOf, ways } from '../scripts/takes.ts';
 import { download, type Host } from '../scripts/download.ts';
-import { ALL } from '../src/app/lib/exams.ts';
+import { ALL as OFFERED } from '../src/app/lib/exams.ts';
+import { BANKED } from '../scripts/check-items.ts';
 
+/** Those with an examiner, who has a voice. */
+const ALL = OFFERED.filter(e => !BANKED.includes(e.id));
 let dir = ''; const root = () => join(dir, 'people');
 beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'people-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));

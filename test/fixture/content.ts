@@ -8,6 +8,7 @@ import { withStudies } from './academic.ts';
 import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
 import { withFigures } from './scholar.ts';
+import { banked } from './bank.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -169,4 +170,4 @@ export const carded = (): Exam => ({
   conversation: { subjects: 1, neutral: line('no-opinion'), phrases: phrases('conversation'), checklist: checklist('conversation'), areas: times(4, i => ({ id: `discuss-${i}`, title: `Fake discussion ${i}`, after: `card-${i}`, questions: times(2, j => ({ id: `discuss-${i}-${j}`, title: `Fake theme ${i}.${j}`, intro: line(`discuss-${i}-${j}-intro`), ask: line(`discuss-${i}-${j}-ask`), followUps: times(2, k => line(`discuss-${i}-${j}-follow-${k}`)), model: model(`theme ${i}.${j}`) })) })) },
 });
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked };

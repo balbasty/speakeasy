@@ -1,13 +1,15 @@
+import { skillsOfBank } from '../src/app/items/kinds.ts';
 import { HEARD, ONCE, READS, SECTIONS, STUDIES, differs, sittingsOf, type Exam } from '../src/app/lib/types.ts';
 import type { Skill } from '../src/config.ts'; // the type only: src/config.ts must not run before scripts/switch.ts
 
 const ALL: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'];
 export type Table = Record<string, readonly Skill[]>;
 /** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
-export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic'];
+export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic', 'pte-academic'];
 
-/** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. */
+/** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. One of many short items can be here before any skill of it is whole: then none. */
 export function skillsIn(e: Exam): Skill[] | null {
+  if (e.bank) return skillsOfBank(e.bank);
   if (!e.partly && !e.heard && !e.paper?.each) return null;
   const own = sittingsOf(e).map(s => s.skill); return ALL.filter(s => s === 'speaking' || (s === 'listening' ? !!e.heard : own.includes(s as 'reading')));
 }
@@ -23,7 +25,7 @@ export function skillsFrom(exams: readonly Exam[], said = ''): Table {
   const table: Table = Object.fromEntries(exams.flatMap(e => { const has = skillsIn(e); return has ? [[e.id, has]] : []; }));
   for (const one of said.split(',').filter(Boolean)) {
     const [id = '', list = ''] = one.split(':'), named = list.split('+').filter(Boolean), had = table[id];
-    if (!had || !one.includes(':') || named.some(s => !had.includes(s as Skill)) || (named.length && !named.includes('speaking'))) throw new Error(`SKILLS has “${one}”. It must be an exam that is taken skill by skill, a colon, and skills that it has, with the speaking: ${Object.entries(table).map(([k, v]) => `${k}:${v.join('+')}`).join(',')}`);
+    if (!had || !one.includes(':') || named.some(s => !had.includes(s as Skill)) || (named.length && had.includes('speaking') && !named.includes('speaking'))) throw new Error(`SKILLS has “${one}”. It must be an exam that is taken skill by skill, a colon, and skills that it has, with the speaking if it has that: ${Object.entries(table).map(([k, v]) => `${k}:${v.join('+')}`).join(',')}`);
     if (named.length) table[id] = had.filter(s => named.includes(s)); else delete table[id];
   }
   return table;
@@ -48,11 +50,11 @@ function idsIn(x: unknown, all = new Set<string>()): Set<string> {
 export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 
 /** What each exam is called in the description of the site and in the terms. */
-const NAMES: Record<string, string> = { 'languagecert-general': 'LanguageCert General SELT', 'languagecert-academic': 'LanguageCert Academic SELT', 'ielts-ukvi': 'IELTS for UKVI' };
+const NAMES: Record<string, string> = { 'languagecert-general': 'LanguageCert General SELT', 'languagecert-academic': 'LanguageCert Academic SELT', 'ielts-ukvi': 'IELTS for UKVI', 'pte-academic': 'PTE Academic UKVI' };
 /** Fills the places of a page that are marked with the id of such an exam, as in `{ielts-ukvi}`: “, IELTS for UKVI (…)”, with what the app has of it. Without the exam, nothing stands there. */
 export function withSkills(html: string, table: Table): string {
   for (const [id, name] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);
   const out = html.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => { const own = NAMES[id], has = table[id]; if (!own) throw new Error(`There is a place for “${id}”, which is no such exam`); return has ? `, ${own} (${amount(has)})` : ''; });
   return out;
 }
-const amount = (has: readonly Skill[]): string => (has.length === ALL.length ? 'all four skills' : has.length > 1 ? `only ${listed(has)}` : `only the ${listed(has)}`);
+const amount = (has: readonly Skill[]): string => (has.length === ALL.length ? 'all four skills' : has.length > 1 ? `only ${listed(has)}` : !has.length ? 'only a few exercises' : `only the ${listed(has)}`);

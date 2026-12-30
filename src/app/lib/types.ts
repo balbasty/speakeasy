@@ -2,6 +2,7 @@
 import type { Skill } from '../../config.ts';
 import type { Figure } from './figures.ts';
 import { fillLines } from './fill.ts';
+import type { Course, Item } from '../items/types.ts';
 /** An exam's id, such as “gese-7”. The exams that the app offers are listed in exams.ts, and nowhere else. */
 export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
@@ -206,6 +207,7 @@ export interface Exam {
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
   everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS General Training: two or three short texts, two about work, one long one
   factual?: { papers: ReadingPaper[] }; research?: { papers: ReadingPaper[] }; argued?: { papers: ReadingPaper[] }; // those of IELTS Academic
+  bank?: Item[]; course?: Course; // an exam of many short items has these and no parts, so `mock` is empty: every page that is for all exams asks for `bank` first. See items/types.ts
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; chart?: { tasks: WritingTask[] }; // chart: a text about a graph, a table or a process, in IELTS Academic. writing from the texts of a paper, or from a short text of its own; writing without texts
 }
 /** Whether the examiner leads the topic and names the subjects, and the learner must ask a question in each part. */

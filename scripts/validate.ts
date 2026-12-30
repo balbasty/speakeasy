@@ -6,6 +6,7 @@ import { clipsOf as clipsBy, current, enough, FOLDER, holds, oddPack, roles, sou
 import { spokenClips } from './general-clips.ts';
 import { RULES, checkAudio, checkExam, checkSounds } from './check-exam.ts';
 import { checkContent, wordList } from './check-content.ts';
+import { BANKED, checkItems, holdsOf } from './check-items.ts';
 import { clipsOf, type General } from '../src/app/general/types.ts';
 import { checkGeneral, checkGeneralAudio } from './check-general.ts';
 import { checkExamples } from './check-examples.ts';
@@ -15,7 +16,7 @@ const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };
 const read = (file: string): unknown => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return fail([`${file} cannot be read: ${(e as Error).message}`]); } };
 
-const unknown = readdirSync('content').filter(f => f.endsWith('.json') && ![...EXAMS.map(e => `${e}.json`), 'general.json'].includes(f));
+const unknown = readdirSync('content').filter(f => f.endsWith('.json') && ![...EXAMS, ...BANKED, 'general'].map(e => `${e}.json`).includes(f));
 if (unknown.length) fail(unknown.map(f => `content/${f} is not an exam this app knows`));
 const exams = EXAMS.map(name => {
   const file = `content/${name}.json`, data = existsSync(file) ? read(file) : fail([`${file} is missing`]), errors = checkExam(data);
@@ -50,13 +51,18 @@ const exams = EXAMS.map(name => {
   console.log(`${exam.name}: ${exam.interactive ? `${exam.interactive.tasks.length} interactive tasks, ` : ''}${exam.roleplay ? `${exam.roleplay.plays.length} role plays, ${exam.decide?.tasks.length ?? 0} decisions, ${exam.listening?.texts.length ?? 0} texts to hear, ${exam.talk?.topics.length ?? 0} talks, ` : ''}${exam.aloud ? `${exam.aloud.passages.length} texts to read aloud, ` : ''}${exam.heard ? `${exam.heard.sets.length} ${exam.heard.sets.length === 1 ? 'set' : 'sets'} of marked listening with ${listensOf(exam).length} recordings, ` : ''}${exam.words || exam.everyday ? `${[...READS, ...SECTIONS, ...STUDIES].reduce((n, p) => n + (exam[p]?.papers.length ?? 0), 0)} reading papers, ` : ''}${exam.paper?.each && exam.sources ? `${exam.sources.tasks.length + (exam.writing?.tasks.length ?? 0) + (exam.chart?.tasks.length ?? 0)} texts to write, ` : ''}${exam.talk?.topics.some(t => t.card) ? `${exam.talk.topics.length} cards with a talk and a discussion, ` : ''}${exam.report ? `${exam.report.recordings.length} recordings to report on, ${(exam.reading?.papers.length ?? 0) + (exam.texts?.papers.length ?? 0)} papers to read, ${(exam.sources?.tasks.length ?? 0) + (exam.writing?.tasks.length ?? 0)} texts to write, ` : ''}${exam.partner ? `${exam.personal?.together?.length ?? 0} subjects for two, ${exam.talk?.topics.length ?? 0} talks, ${exam.ask?.talks.length ?? 0} talks by the partner, ${exam.recordings?.pairs.length ?? 0} pairs of recordings, ${exam.decide?.tasks.length ?? 0} plans, ${exam.discuss?.talks.length ?? 0} discussions, ` : ''}${[...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? [])].reduce((n, a) => n + a.questions.length, 0)} questions, ${linesOf(exam).length} lines, all with sound (${size.toFixed(1)} MB).`);
   return exam;
 });
+// An exam of many short items has rules of its own.
+const banks = BANKED.filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)).map(name => {
+  const data = read(`content/${name}.json`), errors = checkItems(data); if (errors.length) fail(errors.map(e => `${name} ${e}`));
+  const exam = data as Exam; console.log(`${exam.name}: ${holdsOf(exam.bank!)}.`); return exam;
+});
 // A folder that the build would leave aside, or the settings of sounds that nobody has.
 const has = (exam: string, person: string) => EXAMS.includes(exam) && othersOf(exam).some(p => p.id === person), dirs = (at: string) => (existsSync(at) ? readdirSync(at) : []);
 const strays = [...dirs(FOLDER).flatMap(p => dirs(`${FOLDER}/${p}`).filter(e => !has(e, p)).map(e => `${FOLDER}/${p}/${e}`)), ...dirs('scripts/people').filter(f => !EXAMS.some(e => othersOf(e).some(p => ownFile(e, p.id) === `scripts/people/${f}`))).map(f => `scripts/people/${f}`)];
 if (strays.length) fail(strays.map(s => `${s} belongs to nobody in src/people.json who can be another examiner, or to no exam`));
 // Progress is stored by these ids, so two exams must not share one.
 const owners = new Map<string, string>(), shared: string[] = [];
-for (const e of exams) for (const id of [...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.words?.papers ?? []), ...(e.missing?.papers ?? []), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES].flatMap(p => e[p]?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? []), ...(e.chart?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
+for (const e of [...exams, ...banks]) for (const id of [...(e.bank ?? []).map(i => i.id), ...(e.interactive?.tasks ?? []).map(t => t.id), ...[...(e.conversation?.areas ?? []), ...(e.personal?.areas ?? [])].flatMap(a => [a.id, ...a.questions.map(q => q.id)]), ...[...(e.roleplay?.plays ?? []), ...(e.decide?.tasks ?? []), ...(e.listening?.texts ?? []), ...(e.talk?.topics ?? []), ...(e.aloud?.passages ?? []), ...(e.report?.recordings ?? []), ...(e.personal?.together ?? []), ...(e.ask?.talks ?? []), ...(e.recordings?.pairs ?? []), ...(e.discuss?.talks ?? []), ...listensOf(e), ...(e.words?.papers ?? []), ...(e.missing?.papers ?? []), ...(e.reading?.papers ?? []), ...(e.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES].flatMap(p => e[p]?.papers ?? []), ...(e.sources?.tasks ?? []), ...(e.writing?.tasks ?? []), ...(e.chart?.tasks ?? [])].map(x => x.id)]) { if (owners.has(id)) shared.push(`“${id}” is in ${owners.get(id)} and in ${e.id}`); owners.set(id, e.id); }
 if (shared.length) fail(shared);
 
 const more = read(GENERAL), wrong = checkGeneral(more);
