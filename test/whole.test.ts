@@ -27,7 +27,7 @@ describe('the skills of a whole exam', () => {
   });
 });
 
-describe('what the app says about the breaks of the real test', () => { it('is there for every exam that has all four skills', () => { for (const e of [general, ielts]) expect(ABOUT[e.id]?.breaks).toMatch(/\.$/); expect(ABOUT[general.id]?.breaks).toMatch(/^We could not find out/); }); });
+describe('what the app says about the breaks of the real test', () => { it('is there for every exam that has all four skills', () => { for (const e of [general, ielts]) expect(ABOUT[e.id]?.breaks).toMatch(/\.$/); expect(ABOUT[general.id]?.breaks).toMatch(/within 14 days\. We do not know which comes first\.$/); }); });
 
 describe('what the skills draw together', () => {
   /** A whole exam as it is drawn, one skill after the other. */
