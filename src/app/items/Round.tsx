@@ -11,7 +11,7 @@ import { stayAwake } from '../lib/wake.ts';
 import { useListener, type Ears } from '../screens/Listen.tsx';
 import { LeaveQuestion } from '../screens/MockTalk.tsx';
 import { Paragraphs } from '../screens/Sheets.tsx';
-import { Icon, Title, plural, upper, type IconName } from '../ui/bits.tsx';
+import { asSentence, Icon, Title, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -179,7 +179,7 @@ function Control({ item, ...rest }: { item: Played; answers: Answers; onAnswer: 
 const Line = ({ right, head, says, children, more }: { right: boolean; head: ComponentChildren; says: ComponentChildren; children?: ComponentChildren; more?: ComponentChildren }) => <li class={right ? 'right' : 'wrong'}><p>{head}</p><p class="msg"><Icon name={right ? 'tick' : 'close'} size={20} /> <span>{says}</span></p>{right && !children && !more ? null : right ? <details><summary>Why</summary>{children}{more}</details> : <>{children}{more}</>}</li>;
 function Why({ item, answers, top, again, back, hearing }: { item: Played; answers: Answers; top: { current: HTMLHeadingElement | null }; again: boolean; back: boolean; hearing: Hearing }) {
   const m = markOf(item, answers);
-  return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{m.points === m.of ? 'All right' : m.points ? 'Partly right' : 'Not right'}</h1><p><b>{item.title}.</b> {sumIn(m, !!KINDS[item.kind].minus)} {m.of === 1 ? 'point' : 'points'}{again ? ', not counted this time' : ''}.{back && ' This one comes back at the end of the round.'}</p></header>
+  return <><header class="item-head"><h1 ref={top} tabIndex={-1}>{m.points === m.of ? 'All right' : m.points ? 'Partly right' : 'Not right'}</h1><p><b>{asSentence(item.title)}</b> {sumIn(m, !!KINDS[item.kind].minus)} {m.of === 1 ? 'point' : 'points'}{again ? ', not counted this time' : ''}.{back && ' This one comes back at the end of the round.'}</p></header>
     {item.kind === 'order' ? <Pairs item={item} answers={answers} /> : item.kind === 'gap-list' || item.kind === 'gap-bank' ? <Gaps item={item} answers={answers} /> : item.kind === 'hear-gaps' ? <Written item={item} answers={answers} /> : item.kind === 'spot' ? <Spotted item={item} answers={answers} /> : item.kind === 'dictation' ? <Dictated item={item} answers={answers} /> : <Chosen item={item} answers={answers} />}
     {isHeard(item) && <Replay of={item.recording} hearing={hearing} words={item.kind !== 'dictation' && item.kind !== 'spot'} tone={item.kind === 'hear-end'} marks={item.kind === 'hear-gaps' ? item.gaps.map(g => g.answer) : 'options' in item ? item.options.flatMap(o => o.proof ?? []) : []} />}</>;
 }

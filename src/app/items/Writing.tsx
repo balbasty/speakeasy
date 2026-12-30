@@ -13,7 +13,7 @@ import { LeaveQuestion } from '../screens/MockTalk.tsx';
 import { Choice } from '../screens/Practice.tsx';
 import { Checks } from '../screens/Review.tsx';
 import { Mine, Pad, Paragraphs, WritingModel } from '../screens/Sheets.tsx';
-import { Icon, Title, plain, plural } from '../ui/bits.tsx';
+import { asSentence, Icon, Title, plain, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -107,7 +107,7 @@ function Afterwards({ item, done, hearing, onAgain, onExit }: { item: Written; d
   const [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), model = useRef<HTMLHeadingElement>(null), task = taskOf(item), essay = item.kind === 'essay', n = wordCount(done.text), what = item.kind === 'sum-heard' ? 'talk' : 'text';
   useEffect(() => { if (open) { model.current?.scrollIntoView({ block: 'start' }); model.current?.focus({ preventScroll: true }); } }, [open]);
   return <Session title={KINDS[item.kind].name} back="Practise" onLeave={onExit} scrollKey="after" actions={open ? <><button type="button" class="btn main" onClick={onAgain}>Write another</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={() => setOpen(true)}>Show the model text</button>}>
-    <Title sub={<><b>{item.title}.</b> It took {inWords(Math.max(1, Math.round(done.ms / 1000)))}.{!done.practice && ` ${n ? `Your text has only ${plural(n, 'word')}` : 'There was no text'}, so this is not counted.`}</>}>{done.over ? 'The time is over' : 'Look at your text'}</Title>
+    <Title sub={<><b>{asSentence(item.title)}</b> It took {inWords(Math.max(1, Math.round(done.ms / 1000)))}.{!done.practice && ` ${n ? `Your text has only ${plural(n, 'word')}` : 'There was no text'}, so this is not counted.`}</>}>{done.over ? 'The time is over' : 'Look at your text'}</Title>
     {done.over && <p>In the test, your text would be handed in now. {done.text.trim() ? 'Here it is, as you left it.' : 'With “My own time” there is no clock.'}</p>}
     {item.kind === 'essay' && <section class="card"><h2>The question</h2><p>{item.prompt}</p></section>}
     <div class="side-by-side penned">

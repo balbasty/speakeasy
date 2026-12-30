@@ -12,7 +12,7 @@ import { addPractice, type Practice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { blocksOf, hereFor, isOnce, type Block, type Exam, type HeardPhase, type Recording, type Speaker, type ToHear } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
-import { Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
+import { asSentence, Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -143,7 +143,7 @@ function Exercise({ exam, title, course, player, on, replay, way, onSave, onRisk
   const next = () => { player.stop(); act(onward); }, single = final && !many;
   if (checked) return (
     <Session title={title} {...(single && { back: 'Practise' })} onLeave={onExit} scrollKey={`marked ${at}`} actions={single ? <><button type="button" class="btn main" onClick={onAgain}>Practise again</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={next}>{final ? 'See how it went' : `Next ${THING[course.things[at + 1]!.phase].toLowerCase()}`}</button>}>
-      <Title key={`marked ${at}`} sub={<>{many ? `${name}: ${item.title}. ` : `${item.title}. `}{uncounted(m, item, answers)}</>} {...(single && { art: <Spot part={phase} /> })}>{inWordsOf(heardScore(item, answers), isTried(item, answers))}</Title>
+      <Title key={`marked ${at}`} sub={<>{many ? `${name}: ${asSentence(item.title)} ` : `${asSentence(item.title)} `}{uncounted(m, item, answers)}</>} {...(single && { art: <Spot part={phase} /> })}>{inWordsOf(heardScore(item, answers), isTried(item, answers))}</Title>
       <Marked of={item} answers={answers} replay={replay} onReplay={() => { if (replay === 'playing' || replay === 'loading') player.stop(); else void player.play(item.recording.id); }} />
       {single && <section class="card"><Honest exam={exam} /></section>}
     </Session>
@@ -202,7 +202,7 @@ export const Each = ({ of, from, answers, note, onOpen }: { of: readonly Thing[]
 export function OneThing({ of: { item }, answers, note, player, sound, scrollKey, onBack }: { of: Thing; answers: Answers; note: string | null; player: Player; sound: Sound; scrollKey: string; onBack: () => void }) {
   const back = () => { player.stop(); onBack(); }, YOURS = 'Your answers';
   return <Session title={YOURS} back={YOURS} onLeave={back} scrollKey={scrollKey} actions={<BackButton to="your answers" main onClick={back} />}>
-    <Title key={scrollKey} sub={<>{item.title}. {note}</>}>{inWordsOf(heardScore(item, answers), isTried(item, answers))}</Title>
+    <Title key={scrollKey} sub={<>{asSentence(item.title)} {note}</>}>{inWordsOf(heardScore(item, answers), isTried(item, answers))}</Title>
     <Marked of={item} answers={answers} replay={sound} onReplay={() => { if (sound === 'playing' || sound === 'loading') player.stop(); else void player.play(item.recording.id); }} /></Session>;
 }
 

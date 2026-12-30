@@ -15,7 +15,7 @@ import { Choice } from '../screens/Practice.tsx';
 import { Checks } from '../screens/Review.tsx';
 import { Paragraphs } from '../screens/Sheets.tsx';
 import { CUT, MIC, SILENT } from '../screens/Talk.tsx';
-import { Icon, Title, plural, type IconName } from '../ui/bits.tsx';
+import { asSentence, Icon, Title, plural, type IconName } from '../ui/bits.tsx';
 import { Figures } from '../ui/Figures.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -171,7 +171,7 @@ function After({ item, said, alone, again, last, hearing, title, aside, onLeave,
   const actions = item.kind === 'short-answer' ? <><button type="button" class="btn even" onClick={() => onAnswered(false)}>Not yet</button><button type="button" class="btn even" onClick={() => onAnswered(true)}>I had it</button></>
     : !open ? <button type="button" class="btn main" onClick={() => setOpen(true)}>Show an example</button> : alone ? <><button type="button" class="btn main" onClick={item.kind === 'intro' ? onRedo : onAgain}>{item.kind === 'intro' ? 'Do it again' : 'Another one'}</button><BackButton to="Practise" onClick={onExit} /></> : <button type="button" class="btn main" onClick={onNext}>{end}</button>;
   return <Session title={title} {...(alone && open && { back: 'Practise' })} onLeave={alone && open ? onExit : onLeave} aside={aside} scrollKey="after" actions={actions}>
-    <header class="item-head"><h1 ref={top} tabIndex={-1}>{said.take ? 'Listen to yourself' : said.secs ? 'Compare' : 'Nothing was recorded'}</h1><p><b>{item.title}.</b> {said.secs > 0 && `You spoke for ${inWords(Math.max(1, said.secs))}.`}{again && ' Not counted this time.'}</p></header>
+    <header class="item-head"><h1 ref={top} tabIndex={-1}>{said.take ? 'Listen to yourself' : said.secs ? 'Compare' : 'Nothing was recorded'}</h1><p><b>{asSentence(item.title)}</b> {said.secs > 0 && `You spoke for ${inWords(Math.max(1, said.secs))}.`}{again && ' Not counted this time.'}</p></header>
     {said.cut && <Says>{said.cut}</Says>}
     <section class="card" aria-label="Your turn">{item.kind === 'short-answer' && <Answers item={item} />}{!said.take && said.secs > 0 && <p>There is no recording. Compare from memory.</p>}
       <div class="row">{said.take && <button type="button" class="btn" data-now={yours} onClick={listen}><Icon name={yours ? 'close' : 'play'} size={20} /> {yours ? 'Stop' : 'Your recording'}</button>}{item.kind !== 'intro' && <button type="button" class="btn quiet" onClick={onRedo}>Do it again</button>}</div>{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}{said.take && <p class="soft">It is deleted when you go on or leave.</p>}</section>
