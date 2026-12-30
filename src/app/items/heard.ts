@@ -46,7 +46,7 @@ export function compared(text: string, heard: string): Compared {
   const lost: Lost[] = [], more: string[] = [], glued = (ws: readonly Word[]) => ws.map(w => w.is).join(''); let k = 0, m = 0; // from where on nothing has been put side by side
   const gap = (toK: number, toM: number) => {
     const other = mine.slice(m, toM), gone = core(keys.slice(k, toK).filter(w => w.small || !other.some(o => same(o, w)))); // “for” is “four”
-    if (gone.length) { const word = glued(gone); if (!(word.length > 3 && glued(other).includes(word)) && word !== glued(core(other))) lost.push({ text: said(gone), heard: said(core(other)) }); return; } // “to day” is “today”
+    if (gone.length) { const word = glued(gone); if (!(word.length > 3 && glued(other).includes(word)) && word !== glued(core(other))) { const left = other.filter(o => !keys.slice(k, toK).some(w => same(w, o))), big = core(left); lost.push({ text: said(gone), heard: said(big.length ? big : left) }); } return; } // “to day” is “today”
     const near = keys.slice(Math.max(0, k - 1), toK + 1), extra = core(other.filter(w => !near.some(n => same(n, w)))); if (extra.length) more.push(said(extra)); // whoever says a word twice has added nothing
   };
   for (let i = 0, j = 0; i < ks.length && j < ms.length;) {
