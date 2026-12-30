@@ -76,7 +76,7 @@ const span = ([a, b]: readonly [number, number]) => (a === b ? String(a) : `${a}
 export function ItemExam({ exam }: { exam: Exam }) {
   const of = offered(exam.id), brief = BRIEF[exam.id], here = [...offeredIn(exam.bank!), ...writtenIn(exam.bank!)], heard = here.some(k => KINDS[k].needs.sound), whole = skillsOfBank(exam.bank!), some = touchedIn(exam.bank!).filter(x => !whole.includes(x)), none = missingFrom(whole).filter(x => !some.includes(x)), named = (of: readonly Skill[], and = 'and') => inList(of.map(x => `the ${x}`)).replace(' and ', ` ${and} `);
   const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : []), 'no whole test with a clock'];
-  const kinds = (all: readonly Kind[]) => <ul class="bullets">{all.map(k => <li key={k}>{KINDS[k].name}: {span(KINDS[k].inTest)} {KINDS[k].inTest[1] === 1 ? 'time' : 'times'}{!here.some(x => x === k) && ', not in this app yet'}</li>)}</ul>;
+  const kinds = (all: readonly Kind[]) => <ul class="bullets">{all.map(k => <li key={k}>{KINDS[k].name}: {KINDS[k].inTest[1] === 1 ? 'once' : `${span(KINDS[k].inTest)} times`}{!here.some(x => x === k) && ', not in this app yet'}</li>)}</ul>;
   return <>
     <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
     {brief?.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
