@@ -8,7 +8,7 @@ import { ESPEAK } from './trial-chat/piper/espeak-source.ts';
  */
 export const PLACES = {
   everywhere: 'In the app, and on the pages “The listening examiner” and “Free conversation”.', app: 'In the app.',
-  trials: EXAMINER_ANSWERS ? 'On the pages “The listening examiner” and “Free conversation”, and in the app if you choose “The examiner answers what you ask”.' : 'Only on the pages “The listening examiner” and “Free conversation”, not in the app.', chat: 'Only on the page “Free conversation”, not in the app.',
+  trials: EXAMINER_ANSWERS ? 'On the pages “The listening examiner” and “Free conversation”, and in the app if you choose “The examiner answers what you ask” or ask what the app heard.' : 'Only on the pages “The listening examiner” and “Free conversation”, not in the app.', chat: 'Only on the page “Free conversation”, not in the app.',
 } as const;
 /** `file`: in node_modules, or in licences/ if the package holds no copy. `until`: where the part that concerns us ends. `from`: the page a file in licences/ was copied from. */
 export interface Text { file: string; title?: string; from?: string; until?: string }

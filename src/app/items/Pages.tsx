@@ -5,6 +5,7 @@ import { aboutNames, levelOf, offered } from '../lib/exams.ts';
 import { inLetters, inList } from '../lib/phases.ts';
 import { inHours } from '../lib/whole.ts';
 import { prepOf, type State } from '../lib/state.ts';
+import { possible } from '../examiner/answers.ts';
 import { useStore } from '../lib/store.ts';
 import type { Exam } from '../lib/types.ts';
 import { Out, Title, date, plural } from '../ui/bits.tsx';
@@ -105,7 +106,7 @@ export function ItemExam({ exam }: { exam: Exam }) {
       {kinds(HEAR_KINDS)}</section>
     <section class="card"><h2>Marking</h2><p>A computer marks the test. For some answers, people look at the content too. You get a score from 10 to 90 for each skill, and one for the whole test, which is not the average of the four.</p>
       <p>Pearson does not publish how points become a score. So this app counts only your points in a round, and it does not mark what you say or write. It cannot tell you your score, your level or if you will pass.</p></section>
-    <section class="card"><h2>What this app does not do</h2><List of={['It is not connected with Pearson, and Pearson has not checked it. All texts, questions and figures here are invented for this app.', 'No teacher has checked the exercises. They can be easier or harder than in the real test.', ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : []), 'In a mock exam, the number of exercises and some of the clocks are our choice. Its first page says which.', ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
+    <section class="card"><h2>What this app does not do</h2><List of={['It is not connected with Pearson, and Pearson has not checked it. All texts, questions and figures here are invented for this app.', 'No teacher has checked the exercises. They can be easier or harder than in the real test.', ...(spokenIn(exam.bank ?? []).length && possible() ? ['It cannot judge how you speak. It can show what it heard in a recording, but that is experimental and often wrong.'] : []), ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : []), 'In a mock exam, the number of exercises and some of the clocks are our choice. Its first page says which.', ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
     <section class="card"><h2>Source</h2><p>This page is our own short summary, from Pearson’s score guide of October 2026. If something differs, the guide is right.</p><p><Out href={exam.source}>{of.provider} about this test</Out></p></section>
     <Settlement of={exam.id} />
   </>;

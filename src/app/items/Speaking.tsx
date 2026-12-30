@@ -20,6 +20,7 @@ import { Figures } from '../ui/Figures.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
+import { HeardIt } from './HeardIt.tsx';
 import { KINDS } from './kinds.ts';
 import { SAID_MIX } from './names.ts';
 import { Bar, Getting, Replay, useOnce, type Hearing } from './Round.tsx';
@@ -193,6 +194,7 @@ export function Compare({ item, said, open, again = false, hearing, onTick, onRe
     {(onRedo || said.secs > 0 || item.kind === 'short-answer') && <section class="card" aria-label="Your turn">{item.kind === 'short-answer' && <Answers item={item} />}{!said.take && said.secs > 0 && <p>There is no recording. Compare from memory.</p>}
       <div class="row">{said.take && <button type="button" class="btn" data-now={yours} onClick={listen}><Icon name={yours ? 'close' : 'play'} size={20} /> {yours ? 'Stop' : 'Your recording'}</button>}{item.kind !== 'intro' && onRedo && <button type="button" class="btn quiet" onClick={onRedo}>Do it again</button>}</div>{sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}{said.take && onRedo && <p class="soft">It is deleted when you go on or leave.</p>}</section>}
     {item.kind === 'repeat' && <section class="card"><h2>The sentence</h2><p class="heard-sentence">{item.recording.turns[0]!.text}</p></section>}
+    {said.take && <HeardIt item={item} wav={said.take.blob} />}
     {hasSound(item) && <div onClickCapture={() => setMine(false)}><Replay of={item.recording} hearing={yours ? { ...hearing, sound: 'idle' } : hearing} words={item.kind === 'retell' || item.kind === 'discussion'} /></div>}
     {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick?.(ts); }} /></section>}
     {open && 'model' in item && <section class="card"><h2 ref={model} tabIndex={-1}>An example</h2><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></section>}
