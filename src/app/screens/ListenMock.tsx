@@ -11,8 +11,10 @@ import { addPractice } from '../lib/state.ts';
 import { PREFIX, store } from '../lib/store.ts';
 import { heardHere, isOnce, type Exam, type HeardPhase, type ToHear } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
+import { WHOLE, type Leg } from '../lib/whole.ts';
 import { Dialog, Icon, Title, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
+import { GoOn, Onward } from '../ui/Onward.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { ABOUT } from './abouts.tsx';
@@ -86,13 +88,16 @@ function Notes({ m, before, known }: { m: Hearing; before: number; known: boolea
 }
 
 interface Plan { set: string; course: Course; /** How many of its recordings were heard before. */ before: number; /** It was begun in this tab already. */ known: boolean }
-export function ListenMock({ exam }: { exam: Exam }) {
+/** `leg`: it is one skill of a whole exam, so it begins with the check of the sound, and something comes after it. */
+export function ListenMock({ exam, leg }: { exam: Exam; leg?: Leg }) {
   const name = mockName(exam, 'heard'), { minutes: real, parts } = exam.heard!, once = isOnce(exam.heard!), all = heardHere(exam), { player, on, sound } = useListener(exam), often = (id: string) => uses(store.state, exam, id);
-  const [plan, setPlan] = useState<Plan | null>(null), [stage, setStage] = useState<Heard | 'before' | 'check' | 'exam'>('before'), [saved, setSaved] = useState<HeardPhase[]>([]), [look, setLook] = useState<number | null>(null);
+  const draw = (): Plan => { const known = begun(), set = pickSet(exam, leg?.often ?? often, known, Math.random); return { set, course: courseOf(exam, set), before: inSet(exam, set).filter(t => often(t.item.id)).length, known: known.includes(set) }; };
+  const [plan, setPlan] = useState<Plan | null>(() => (leg ? draw() : null)), [stage, setStage] = useState<Heard | 'before' | 'check' | 'exam'>(leg ? 'check' : 'before'), [saved, setSaved] = useState<HeardPhase[]>([]), [look, setLook] = useState<number | null>(null);
   const back = typeof stage === 'object' ? stage : null, risk = stage === 'exam' || (!!back && Object.values(back.answers).some(x => x.trim())), way = useGuard(risk, 'practise');
   useUnload(risk);
   const to = (s: 'before' | 'check' | 'exam') => { setStage(s); scrollTo(0, 0); };
-  const choose = () => { const known = begun(), set = pickSet(exam, often, known, Math.random); setPlan({ set, course: courseOf(exam, set), before: inSet(exam, set).filter(t => often(t.item.id)).length, known: known.includes(set) }); to('check'); };
+  const choose = () => { setPlan(draw()); to('check'); };
+  useEffect(() => { if (plan) leg?.drawn(plan.course.things.map(t => t.item.id)); }, []);
   /** All of it is saved at the end, because answers can change until then: a practice for each part that was heard to its end. */
   const finish = (h: Heard) => {
     on.current = null; player.stop(); const now = Date.now(), over = partsHeard(h.m), kept: HeardPhase[] = [];
@@ -101,17 +106,18 @@ export function ListenMock({ exam }: { exam: Exam }) {
       const x = items.some(y => isTried(y, h.answers)) ? practiceHeard(p, items, h.answers, timeIn(h.m, p, now), null, now - over.length + 1 + i) : null; // a moment for each part, so that a list by time keeps the order of the exam
       if (x) { store.update(s => addPractice(s, exam.id, x)); kept.push(p); }
     });
-    setSaved(kept); setStage(h);
+    setSaved(kept); setStage(h); leg?.over();
   };
-  if (stage === 'check' && plan) return <Check exam={exam} plan={plan} player={player} sound={sound} onBack={() => { player.stop(); to('before'); }} onStart={() => { player.stop(); noteBegun(plan.set); to('exam'); }} />;
+  if (stage === 'check' && plan) return <Check exam={exam} plan={plan} player={player} sound={sound} back={leg ? WHOLE : name} onBack={() => { player.stop(); if (leg) leg.back(); else to('before'); }} onStart={() => { player.stop(); noteBegun(plan.set); to('exam'); }} />;
   if (stage === 'exam' && plan) return <Sitting exam={exam} course={plan.course} player={player} on={on} way={way} onDone={finish} />;
   const question = way.asked && <LeaveQuestion title="Leave your exam?" way={way}>Your answers are only on this page. If you leave it, they are gone. What was counted stays in your progress.</LeaveQuestion>;
   if (back && plan) {
     const { m, answers } = back, { things } = m.course, over = partsHeard(m), YOURS = 'Your exam', ended = (p: HeardPhase) => over.includes(p), note = (x: ToHear) => (m.silent.includes(x.id) ? 'There was no sound, so this is not counted.' : null);
     if (look !== null) return <><OneThing of={things[look]!} answers={answers} note={note(things[look]!.item)} player={player} sound={sound} scrollKey={`look ${look}`} onBack={() => setLook(null)} />{question}</>;
     const scoreOf = (ps: readonly HeardPhase[]) => things.filter(t => ps.includes(t.phase) && !m.silent.includes(t.item.id)).map(t => heardScore(t.item, answers)).reduce(([a, b], [x, y]) => [a + x, b + y], [0, 0]), [right, of] = scoreOf(over);
-    return <Session title={YOURS} back="Practise" onLeave={way.exit} scrollKey="all" actions={<BackButton to="Practise" main onClick={way.exit} />}>
+    return <Session title={YOURS} {...!leg && { back: 'Practise' }} onLeave={way.exit} scrollKey="all" actions={leg ? <GoOn leg={leg} /> : <BackButton to="Practise" main onClick={way.exit} />}>
       <Title sub={back.early ? `You ended the exam early. ${over.length ? `Only ${over.length === 1 ? 'the part' : `the ${inLetters(over.length)} parts`} that you heard to the end ${over.length === 1 ? 'counts' : 'count'}.` : 'No part was heard to its end, so nothing is counted.'}` : 'You did all of the listening. Take your time to look back.'} art={<Spot part="mock" />}>{of ? `${right} of ${of} right` : YOURS}</Title>
+      {leg && <Onward leg={leg} />}
       <section class="card"><h2>What this says</h2><Honest exam={exam} /></section>
       <Notes m={m} before={plan.before} known={plan.known} />
       {partsOf(exam).map((p, i) => { const own = things.filter(t => t.phase === p), [a, b] = scoreOf([p]); return <section key={p} class="card"><h2>{i + 1}. {nameOf(exam, p)}</h2>
@@ -134,12 +140,12 @@ export function ListenMock({ exam }: { exam: Exam }) {
 }
 
 /** Before the start every sound is loaded. Without all of them the exam cannot begin, because it could not go on by itself. */
-function Check({ exam, plan, player, sound, onBack, onStart }: { exam: Exam; plan: Plan; player: Player; sound: Sound; onBack: () => void; onStart: () => void }) {
+function Check({ exam, plan, player, sound, back, onBack, onStart }: { back: string; exam: Exam; plan: Plan; player: Player; sound: Sound; onBack: () => void; onStart: () => void }) {
   const sounds = soundsIn(plan.course), [tried, setTried] = useState(0), [lost, setLost] = useState<number | null>(null), [played, setPlayed] = useState(false), name = mockName(exam, 'heard'), here = useRef(true);
   const load = () => { setLost(null); setTried(0); void player.load(sounds, n => { if (here.current) setTried(n); }).then(n => { if (here.current) setLost(n); }); };
   useEffect(() => { load(); return () => { here.current = false; }; }, []);
   return (
-    <Session title={name} back={name} onLeave={onBack} scrollKey="check" actions={<button type="button" class="btn main" disabled={lost !== 0} onClick={onStart}>Start the exam</button>}>
+    <Session title={name} back={back} onLeave={onBack} scrollKey="check" actions={<button type="button" class="btn main" disabled={lost !== 0} onClick={onStart}>Start the exam</button>}>
       <Title sub="Do this in the place where you will sit.">Check the sound</Title>
       <div class="ready-list">
         <section class="card"><h2>1. The recordings{lost === 0 && <Icon name="tick" />}</h2>
