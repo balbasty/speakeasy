@@ -30,7 +30,7 @@ const texts = (p: ReadingPaper): ReadingPaper => ({ ...p, texts: p.texts.map(t =
 const FRUIT = ['lemon', 'melon', 'grape', 'peach', 'berry', 'mango'], RIGHT = ['dacbda', 'cdabcd'];
 /** Four answers for each question. */
 const long = (p: ReadingPaper, k: number): ReadingPaper => ({ ...p, texts: p.texts.map(t => ({ ...t, text: t.text!.split('\n\n').map(x => filled(x, 112)).join('\n\n') })), questions: [{ type: 'choose', items: one(p, 'choose').items.map((i, n): Choosing => {
-  const answer = RIGHT[k]![n]!; return { ...i, answer, options: [...'abcd'].map((l, at) => (l === answer ? `Tick ${['these', 'this one here', 'this'][i.n % 3]} for number ${i.n}` : `Fake ${FRUIT[(i.n + at) % 6]} for number ${i.n}`)), not: Object.fromEntries([...'abcd'].filter(l => l !== answer).map(l => [l, `Fake reason why ${l} is wrong in ${i.n}.`])) };
+  const answer = RIGHT[k]![n]!; return { ...i, answer, why: `Fake reason why ${answer} is right in ${i.n}.`, options: [...'abcd'].map((l, at) => (l === answer ? `Tick ${['these', 'this one here', 'this'][i.n % 3]} for number ${i.n}` : `Fake ${FRUIT[(i.n + at) % 6]} for number ${i.n}`)), not: Object.fromEntries([...'abcd'].filter(l => l !== answer).map(l => [l, `Fake reason why ${l} is wrong in ${i.n}.`])) };
 }) }] });
 
 /* ---------- Writing ---------- */

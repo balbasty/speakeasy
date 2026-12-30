@@ -54,9 +54,9 @@ export function notShown(words: string, figures: readonly Figure[]): number[] {
   return numbersIn(words).filter(n => !others.some(x => same(x, n)) && !values.some((a, i) => same(a, n) || values.some((b, j) => j > i && (same(a + b, n) || same(Math.abs(a - b), n)))));
 }
 const runsOf = (t: string): string[] => { const w = t.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []; return w.slice(6).map((_, i) => w.slice(i, i + 7).join(' ')); };
-/** What a text about figures may say: only their numbers, and no seven words in a row of the task or the figures. `prompt`: what the task or the examiner says. */
-export function fromFigures(id: string, { prompt, model }: { prompt: string; model: string }, figures: readonly Figure[], bad: (p: string, what: string) => void) {
-  const wrong = [...new Set(notShown(model, figures))]; if (wrong.length) bad(`${id} model`, `has ${wrong.join(', ')}, which the figures do not show and which is no sum or difference of two of their numbers`);
+/** What a text about figures may say: only their numbers, and no seven words in a row of the task or the figures. `prompt`: what the task or the examiner says. `given`: a short text beside the figures, whose numbers count too. */
+export function fromFigures(id: string, { prompt, model, given }: { prompt: string; model: string; given?: { text: string } }, figures: readonly Figure[], bad: (p: string, what: string) => void) {
+  const read = numbersIn(given?.text ?? ''), wrong = [...new Set(notShown(model, figures))].filter(n => !read.includes(n)); if (wrong.length) bad(`${id} model`, `has ${wrong.join(', ')}, which the figures do not show and which is no sum or difference of two of their numbers`);
   const asked = [...new Set(notShown(prompt, figures))]; if (asked.length) bad(`${id} prompt`, `has ${asked.join(', ')}, which the figures do not show`);
   const runs = new Set([...runsOf(prompt), ...figures.flatMap(f => [f.title, ...(f.type === 'steps' ? f.steps.map(s => s.text) : [])]).flatMap(runsOf)]), copied = runsOf(model).find(r => runs.has(r)); if (copied) bad(`${id} model`, `copies “${copied}” from the task`);
 }
