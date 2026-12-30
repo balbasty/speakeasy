@@ -2367,7 +2367,7 @@
           "pair-washing",
           "pair-parking",
           "pair-football",
-          "pair-fence"
+          "pair-wall"
         ],
         "notes": "notes-maze",
         "debate": "views-homework"
@@ -2519,14 +2519,14 @@
               "id": "next-parcel-q1",
               "n": 1,
               "options": [
-                "Sure, I'll bring it to your work.",
-                "Sorry, I've no idea where it is.",
+                "Sure, I'll fetch the parcel at six.",
+                "No, nothing's come for you yet.",
                 "Of course. I'll be at home tonight."
               ],
               "answer": "c",
               "why": "She asks him to keep the parcel until six. He agrees, and he will be there when she comes.",
               "not": {
-                "a": "She wants him to keep the parcel until she comes home. She does not want it at work.",
+                "a": "He has already got the parcel. She is the one who will fetch it.",
                 "b": "He has just said that the parcel is in his hall."
               },
               "proof": "Could you hang on to it until six?",
@@ -2573,14 +2573,14 @@
               "n": 2,
               "options": [
                 "We'll change it by Friday, free of charge.",
-                "Yes, this one's dark enough, I think.",
-                "That's all right, we can keep the frame."
+                "Then you've ordered the wrong frame, I'm afraid.",
+                "I see. I'll order a light one for you."
               ],
               "answer": "a",
               "why": "He asks what the shop will do, and he needs the frame for Saturday. She promises the right one before then.",
               "not": {
-                "b": "She has just agreed that this is the wrong frame.",
-                "c": "This answers somebody who does not want the frame any more. He still needs one for Saturday."
+                "b": "It is the shop's mistake. She has just said that he is right.",
+                "c": "He ordered the dark frame, and that is the one he wants."
               },
               "proof": "So what happens now? I need it for Saturday.",
               "focus": "answer a complaint"
@@ -2625,15 +2625,15 @@
               "id": "next-sister-q3",
               "n": 3,
               "options": [
-                "Oh, I'm sorry. You'll miss your sister.",
+                "Oh dear, you'll miss your sister.",
                 "How lovely! You must be really pleased.",
-                "Good for her! When does she fly to Canada?"
+                "How exciting! Will you visit her in Canada?"
               ],
               "answer": "b",
               "why": "Her sister is coming to live near her, for a job she has dreamed of. That is good news.",
               "not": {
                 "a": "This answers somebody whose sister is going away. This sister is coming back.",
-                "c": "The sister lives in Canada now. She is coming from there, not going there."
+                "c": "The sister lives in Canada now, but she is leaving it to live round the corner."
               },
               "proof": "My sister's moving back here in March.",
               "focus": "react to news"
@@ -2678,15 +2678,15 @@
               "id": "next-call-q4",
               "n": 4,
               "options": [
-                "Fine, five o'clock works for me too.",
+                "There's no need, five suits me perfectly.",
                 "Yes, that would really help me out.",
-                "Good idea, the later train's much quieter."
+                "Yes, the later the better on Friday."
               ],
               "answer": "b",
               "why": "At five she would miss her train at quarter past. A call in the morning solves her problem.",
               "not": {
-                "a": "He suggests the morning. And five o'clock does not work for her, because of her train.",
-                "c": "He wants to change the time of the call. Nobody has said anything about another train."
+                "a": "Five o'clock does not suit her, because her train is at quarter past.",
+                "c": "He suggests the morning, and that is earlier. A later call would make her miss her train."
               },
               "proof": "Why don't we ask them to do it in the morning?",
               "focus": "answer a suggestion"
@@ -2733,13 +2733,13 @@
               "options": [
                 "If you're quick, you should just make it.",
                 "What a pity. You've missed it by minutes.",
-                "No, the island's just five minutes away."
+                "Don't worry, this is the right pier."
               ],
               "answer": "a",
               "why": "He still has five minutes to get to the next pier. She thinks that this is enough if he hurries.",
               "not": {
                 "b": "The boat leaves in five minutes. It has not gone yet.",
-                "c": "This answers somebody who asks how far the island is. The five minutes are the time before the boat leaves."
+                "c": "She has just told him that the boat goes from the next pier."
               },
               "proof": "it leaves in five minutes!",
               "focus": "answer a worry"
@@ -2837,14 +2837,14 @@
               "id": "next-piano-q7",
               "n": 7,
               "options": [
-                "Don't worry, two days is plenty.",
+                "That's fine, you've given enough notice.",
                 "Just this once, we'll let it go.",
-                "Good, then I'll see you tomorrow."
+                "Yes, tomorrow at four is still free."
               ],
               "answer": "b",
               "why": "He has cancelled too late and expects to pay. \"We'll let it go\" means that he does not have to, this time.",
               "not": {
-                "a": "The lesson is tomorrow, so he has not given two days' notice.",
+                "a": "She wants two days' notice, and the lesson is tomorrow. So it is not enough.",
                 "c": "He is phoning to say that he cannot come tomorrow."
               },
               "proof": "so I expect I'll still be charged",
@@ -2892,13 +2892,13 @@
               "options": [
                 "Great, I'll see you on Saturday, then.",
                 "Lovely, you can count me in for that.",
-                "Don't worry, I can babysit that night."
+                "Thanks, my cousin would love to babysit."
               ],
               "answer": "b",
               "why": "She cannot go this Saturday, but there is another band next week. \"Count me in\" means that she wants to come.",
               "not": {
                 "a": "She has just said that she cannot go out on Saturday. She is babysitting.",
-                "c": "This answers somebody who needs a babysitter. He is telling her about another evening out."
+                "c": "Her cousin needs a babysitter, and she is the one who does it."
               },
               "proof": "They've got another band next week.",
               "focus": "answer an invitation"
@@ -2943,15 +2943,15 @@
               "id": "next-sandwich-q2",
               "n": 2,
               "options": [
-                "I'm sorry, we've run out of sandwiches.",
-                "Good idea, it's lovely outside today.",
+                "Of course, do take it outside into the sun.",
+                "Yes, the sandwiches here are very good.",
                 "I'm sorry, but rules are rules."
               ],
               "answer": "c",
               "why": "Eating is not allowed, and he asks her to make an exception. She politely says no.",
               "not": {
-                "a": "He has a sandwich already. He wants to know if he can eat it here.",
-                "b": "\"It's pouring\" means that it is raining hard, and he does not want to go out."
+                "a": "\"It's pouring\" means that it is raining hard, and he does not want to go out.",
+                "b": "He has a sandwich already. He wants to know if he can eat it here."
               },
               "proof": "Even if it's only a sandwich?",
               "focus": "refuse a request"
@@ -2998,13 +2998,13 @@
               "options": [
                 "No, she's far too modest for that.",
                 "No, I did the slides on my own.",
-                "I know, she never stops talking."
+                "I know, she said she'd told you."
               ],
               "answer": "a",
               "why": "Emma did a lot of the work and did not tell anybody. He explains why: she does not like to praise herself.",
               "not": {
                 "b": "He has just said that Emma did all the slides.",
-                "c": "It is the opposite: Emma did not say a word about it."
+                "c": "Emma did not say a word to the woman about it."
               },
               "proof": "She never said a word to me about it.",
               "focus": "talk about somebody else"
@@ -3049,15 +3049,15 @@
               "id": "next-battery-q4",
               "n": 4,
               "options": [
-                "Then I'd keep the screen like that.",
-                "Good, so it lasts past lunchtime now.",
+                "Then turn the screen down a little.",
+                "Then it was the screen after all.",
                 "Then it's probably time for a new battery."
               ],
               "answer": "c",
               "why": "Her first idea did not help, so she has another one.",
               "not": {
-                "a": "This would be good advice if it had helped, but it made no difference.",
-                "b": "Nothing has changed. The phone still goes dead by lunchtime."
+                "a": "He did that weeks ago, and it made no difference.",
+                "b": "With the screen turned down, the phone still goes dead. So it is not the screen."
               },
               "proof": "It made no difference at all.",
               "focus": "give advice"
@@ -3155,12 +3155,12 @@
               "id": "next-manager-q6",
               "n": 6,
               "options": [
-                "I'm giving it time, but I'm not hopeful.",
-                "Thanks, I'm settling in quite well myself.",
-                "The manager starts on Monday, so we'll see."
+                "Worse. Half the team want to leave.",
+                "I'm fine, thanks. I've settled in well.",
+                "The manager? She starts on Monday."
               ],
               "answer": "a",
-              "why": "\"Let's just say\" is a polite way to say that she is not happy. He understands that, and she says a little more.",
+              "why": "\"Let's just say\" is a polite way to say that something is wrong. He understands that, and now she says how bad it is.",
               "not": {
                 "b": "This answers somebody who asks about her. He is asking about the new manager.",
                 "c": "The manager is there already. The woman has seen how she does things."
@@ -3226,7 +3226,7 @@
       },
       {
         "id": "next-ladder",
-        "title": "A long ladder",
+        "title": "One more day",
         "subject": "a ladder",
         "level": "B1",
         "recording": {
@@ -3242,15 +3242,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Hi. Have you still got that long ladder of yours?"
+              "text": "About that ladder of yours. I know I promised it back by Sunday."
             },
             {
               "by": 1,
-              "text": "I have, but my brother's using it until Sunday."
+              "text": "You did. My brother wants to borrow it."
             },
             {
               "by": 0,
-              "text": "Oh, that's fine. I'm not painting before Monday."
+              "text": "Could he wait one more day? I'm nearly done."
             }
           ]
         },
@@ -3261,26 +3261,26 @@
               "id": "next-ladder-q1",
               "n": 1,
               "options": [
-                "Sorry, it isn't long enough for that.",
-                "Great, I'll bring it round on Sunday night.",
-                "Can't you wait until Monday, then?"
+                "Sorry, my brother's got it this week.",
+                "Great, I'll come for it on Sunday, then.",
+                "I expect so. Let's say Monday evening."
               ],
-              "answer": "b",
-              "why": "He does not need the ladder before Monday, and her brother has it until Sunday. So Sunday night is a good time for both.",
+              "answer": "c",
+              "why": "He would like to keep the ladder for one day more than they agreed. She gives him until Monday.",
               "not": {
-                "a": "He knows the ladder already, and asks for the long one. Nobody says that it is too short.",
-                "c": "He has just said that he will not start before Monday. So he can wait."
+                "a": "Her brother has not got the ladder yet. The man is still using it.",
+                "b": "Sunday is the old plan. He is asking for one more day."
               },
-              "proof": "I'm not painting before Monday.",
-              "focus": "make an arrangement"
+              "proof": "Could he wait one more day?",
+              "focus": "answer a request"
             }
           ]
         }
       },
       {
         "id": "next-hotel-party",
-        "title": "A noisy night",
-        "subject": "a hotel room",
+        "title": "The morning after",
+        "subject": "a night in a hotel",
         "level": "B2",
         "recording": {
           "id": "next-hotel-party-heard",
@@ -3295,15 +3295,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Hello, reception? Our room is lovely, but there's a party going on next door."
+              "text": "We hardly slept. There was a party next door until three!"
             },
             {
               "by": 1,
-              "text": "I do apologise. I'll ring them straight away."
+              "text": "I'm sorry. We did offer you another room."
             },
             {
               "by": 0,
-              "text": "You said that an hour ago. It's midnight!"
+              "text": "In the middle of the night! And now you want the full price?"
             }
           ]
         },
@@ -3314,17 +3314,17 @@
               "id": "next-hotel-party-q2",
               "n": 2,
               "options": [
-                "Then I'll go up there myself right now.",
-                "I'm so glad you like the room.",
-                "Sorry, the next party starts at midnight."
+                "No, I'll take something off the bill.",
+                "No, but I'll ask them to stop the party.",
+                "No, but I can offer you a quieter room."
               ],
               "answer": "a",
-              "why": "She wants the noise to stop, and a phone call did not help. So he promises to do more.",
+              "why": "She had a bad night, and she does not think that she should pay for all of it. He agrees to a lower price.",
               "not": {
-                "b": "She does like the room, but that is not why she is phoning.",
-                "c": "The party has been going on for more than an hour. It is midnight now."
+                "b": "The party was last night. It finished at three.",
+                "c": "He offered that in the night. Now she is leaving, and she is talking about the price."
               },
-              "proof": "You said that an hour ago. It's midnight!",
+              "proof": "And now you want the full price?",
               "focus": "answer a complaint"
             }
           ]
@@ -3332,7 +3332,7 @@
       },
       {
         "id": "next-driving",
-        "title": "A driving test",
+        "title": "Not a word",
         "subject": "a driving test",
         "level": "B2",
         "recording": {
@@ -3348,15 +3348,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Guess who's just passed his driving test. My dad!"
+              "text": "Dad had his driving test this morning."
             },
             {
               "by": 1,
-              "text": "Really? I thought he'd given up."
+              "text": "Oh, yes! He was so sure that he'd pass."
             },
             {
               "by": 0,
-              "text": "So did we. He's been practising in secret since the spring."
+              "text": "So were we. Now he won't even talk about it."
             }
           ]
         },
@@ -3367,17 +3367,17 @@
               "id": "next-driving-q3",
               "n": 3,
               "options": [
-                "What a pity he's given up driving.",
-                "Then a little more practice might help.",
-                "Well, he certainly kept that quiet!"
+                "Good for him! I knew he'd pass.",
+                "What a pity! Will he try again?",
+                "How brave of him! When's the test?"
               ],
-              "answer": "c",
-              "why": "Her father learned to drive and told nobody. To keep something quiet means to say nothing about it.",
+              "answer": "b",
+              "why": "Her father does not want to talk about the test, because he did not pass. That is bad news.",
               "not": {
-                "a": "The family thought so, but it was not true. He went on in secret.",
-                "b": "He does not need more practice, because he has passed the test."
+                "a": "\"So were we\" and his silence show that it went badly.",
+                "c": "The test was this morning, so it is over."
               },
-              "proof": "He's been practising in secret since the spring.",
+              "proof": "Now he won't even talk about it.",
               "focus": "react to news"
             }
           ]
@@ -3385,7 +3385,7 @@
       },
       {
         "id": "next-coffee",
-        "title": "Across the road",
+        "title": "No coffee since Friday",
         "subject": "a broken machine",
         "level": "B1",
         "recording": {
@@ -3401,15 +3401,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "The coffee machine's broken again, so I'm going across the road."
+              "text": "Shall I get you a coffee from over the road?"
             },
             {
               "by": 1,
-              "text": "Already? They only mended it on Friday."
+              "text": "Why? Is our machine broken again?"
             },
             {
               "by": 0,
-              "text": "I know. Can I get you anything while I'm there?"
+              "text": "It's been broken since Friday! Did nobody ring the company?"
             }
           ]
         },
@@ -3420,25 +3420,25 @@
               "id": "next-coffee-q4",
               "n": 4,
               "options": [
-                "No, I haven't mended it yet.",
-                "Yes, the machine was fine on Friday.",
-                "A white coffee would be lovely, thanks."
+                "Yes, I'd love a coffee, please.",
+                "No, it's been fine since Friday.",
+                "I did. They'll send a man at two."
               ],
               "answer": "c",
-              "why": "She is going to a place that sells coffee, and offers to bring him something. He says what he would like.",
+              "why": "Now she wants to know if anybody has done something about the machine. He has: a man is coming at two.",
               "not": {
-                "a": "She does not ask him about the machine. Other people mended it on Friday.",
-                "b": "This is about the machine. Her question is what she can buy for him."
+                "a": "This answers her first question. Her last one is about the company.",
+                "b": "She has just said that it has not worked since Friday."
               },
-              "proof": "Can I get you anything while I'm there?",
-              "focus": "answer an offer"
+              "proof": "Did nobody ring the company?",
+              "focus": "answer a reproach"
             }
           ]
         }
       },
       {
         "id": "next-flat",
-        "title": "A flat to see",
+        "title": "The flat in Orchard Road",
         "subject": "a flat to rent",
         "level": "B2",
         "recording": {
@@ -3454,15 +3454,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Hello. I'm ringing about the flat in Orchard Road. Is it still free?"
+              "text": "Hello. We came to look at the flat in Orchard Road yesterday."
             },
             {
               "by": 1,
-              "text": "It is, but somebody's coming to see it at four."
+              "text": "Oh, yes, you and your wife. Was it big enough for you?"
             },
             {
               "by": 0,
-              "text": "Is there any chance I could get in first?"
+              "text": "It's perfect. We'd love to take it!"
             }
           ]
         },
@@ -3473,25 +3473,25 @@
               "id": "next-flat-q5",
               "n": 5,
               "options": [
-                "Well, can you be there by three?",
-                "That's fine, four o'clock suits me too.",
-                "I'm afraid somebody took it at four."
+                "Would your wife like to see it too?",
+                "I'm so sorry, it went this morning.",
+                "What a pity it wasn't big enough."
               ],
-              "answer": "a",
-              "why": "He would like to see the flat before the other person, who is coming at four. So she offers an earlier time.",
+              "answer": "b",
+              "why": "They want the flat, but somebody else was faster.",
               "not": {
-                "b": "Four is when the other person is coming. He wants to be there earlier.",
-                "c": "The flat is still free, and four o'clock has not come yet."
+                "a": "His wife was there yesterday, and she has seen it.",
+                "c": "He says that the flat is perfect for them."
               },
-              "proof": "Is there any chance I could get in first?",
-              "focus": "answer a request"
+              "proof": "It's perfect. We'd love to take it!",
+              "focus": "give bad news"
             }
           ]
         }
       },
       {
         "id": "next-guests",
-        "title": "Late at night",
+        "title": "Time to go?",
         "subject": "the end of an evening",
         "level": "C1",
         "recording": {
@@ -3507,15 +3507,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "That was delicious. And I haven't even told you about Portugal!"
+              "text": "That was delicious, but I'd better get my coat."
             },
             {
               "by": 1,
-              "text": "I'd love to hear it. It's just, I'm up at five tomorrow."
+              "text": "Don't you dare! There's a whole cake in the kitchen."
             },
             {
               "by": 0,
-              "text": "Oh, look at the time! You should have said."
+              "text": "But haven't you got work in the morning?"
             }
           ]
         },
@@ -3526,18 +3526,18 @@
               "id": "next-guests-q6",
               "n": 6,
               "options": [
-                "Fine, I'll see you at five tomorrow.",
-                "Not at all, it's been a lovely evening.",
-                "Well, I enjoyed your story about Portugal."
+                "Not until ten. Sit down again.",
+                "Yes, so I'll get my coat too.",
+                "Yes, a small piece of cake, please."
               ],
-              "answer": "b",
-              "why": "He tells her politely that it is late for him. She feels bad about it, and he is kind to her.",
+              "answer": "a",
+              "why": "\"Don't you dare\" means that he does not want her to leave. He need not get up early, so she can stay.",
               "not": {
-                "a": "At five he has to get up. They have not agreed to meet.",
-                "c": "She has not told him the story yet."
+                "b": "He is at home. She is the guest, and she is the one who needs a coat.",
+                "c": "The cake is his, and he is offering it to her."
               },
-              "proof": "It's just, I'm up at five tomorrow.",
-              "focus": "answer an apology"
+              "proof": "Don't you dare! There's a whole cake in the kitchen.",
+              "focus": "ask somebody to stay"
             }
           ]
         }
@@ -3560,15 +3560,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "I'd like to leave the gym, please, from next month."
+              "text": "I'd like to leave the gym on Friday, please."
             },
             {
               "by": 1,
-              "text": "Oh, what a shame. What if I offered you three months at half price?"
+              "text": "What a shame! We could give you three months at half price."
             },
             {
               "by": 0,
-              "text": "That's what you said last year."
+              "text": "Half price? Oh, go on, then. You've twisted my arm."
             }
           ]
         },
@@ -3579,25 +3579,25 @@
               "id": "next-gym-q7",
               "n": 7,
               "options": [
-                "Lovely, so that's three more months.",
-                "Sorry, we stopped that offer last year.",
-                "Fair enough, I'll find you the form."
+                "No problem, so you leave on Friday.",
+                "Wonderful. I'm so glad you're staying.",
+                "I'm afraid it has to be the full price."
               ],
-              "answer": "c",
-              "why": "She made the same offer last year, and he is not interested this time. She accepts that he is leaving.",
+              "answer": "b",
+              "why": "\"You've twisted my arm\" means that she has made him change his mind. He accepts the offer.",
               "not": {
-                "a": "He has not said yes. He has heard this offer before, and he still wants to leave.",
-                "b": "She has just made him this offer, so it has not stopped."
+                "a": "That is what he wanted first, but the lower price has changed his mind.",
+                "c": "She has just offered him half price herself."
               },
-              "proof": "That's what you said last year.",
-              "focus": "accept a refusal"
+              "proof": "Oh, go on, then. You've twisted my arm.",
+              "focus": "react to a change of mind"
             }
           ]
         }
       },
       {
         "id": "next-seat",
-        "title": "The seat by the window",
+        "title": "Is this seat free?",
         "subject": "a seat on a train",
         "level": "B1",
         "recording": {
@@ -3613,15 +3613,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Excuse me, I think you're in my seat."
+              "text": "Excuse me, is this seat free?"
             },
             {
               "by": 1,
-              "text": "Am I? My ticket says twenty-two."
+              "text": "Yes, it is. But the window won't shut, I'm afraid."
             },
             {
               "by": 0,
-              "text": "This is twenty-one. Twenty-two's the one by the window."
+              "text": "I don't mind some fresh air. Is all this yours?"
             }
           ]
         },
@@ -3632,18 +3632,18 @@
               "id": "next-seat-q1",
               "n": 1,
               "options": [
-                "Good, so this one's my seat, then.",
-                "So it is. I'll get out of your way.",
-                "Thanks, but I've already got a ticket."
+                "Thank you, I'll shut the window.",
+                "Oh, sorry, I'll move my bags.",
+                "Of course, you can have my seat."
               ],
               "answer": "b",
-              "why": "She has sat down in the wrong place. She sees that he is right, and she moves.",
+              "why": "Her things are on the free seat. He asks if they are hers, because he would like to sit down.",
               "not": {
-                "a": "Her seat is twenty-two, by the window. She is sitting in twenty-one.",
-                "c": "He is not selling tickets. He wants to sit down in his own seat."
+                "a": "The window won't shut, and he does not mind.",
+                "c": "The seat beside her is free, so she does not have to give him hers."
               },
-              "proof": "This is twenty-one.",
-              "focus": "correct a mistake"
+              "proof": "Is all this yours?",
+              "focus": "react to a polite hint"
             }
           ]
         }
@@ -3666,15 +3666,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Thanks again for driving me to the airport last week."
+              "text": "I still have to thank you for last Friday."
             },
             {
               "by": 1,
-              "text": "It was no trouble. How was the trip?"
+              "text": "What, for a lift to the airport? It's only ten minutes."
             },
             {
               "by": 0,
-              "text": "Wonderful. And this is for you. It's only some chocolate."
+              "text": "A taxi would have cost me forty pounds!"
             }
           ]
         },
@@ -3685,17 +3685,17 @@
               "id": "next-airport-q2",
               "n": 2,
               "options": [
-                "Sure, I can take you to the airport.",
-                "Thanks, I had a wonderful trip as well.",
-                "That's kind, but you needn't have bothered."
+                "Well, any time. How was the holiday?",
+                "Well, take a taxi. It's much quicker.",
+                "Well, I can drive you there on Friday."
               ],
-              "answer": "c",
-              "why": "She gives him a small present because he helped her. He thanks her and says politely that it was not necessary.",
+              "answer": "a",
+              "why": "He took her to the airport last Friday, and she is back now. He would do it again.",
               "not": {
-                "a": "He has already done that. She is back from her trip now.",
-                "b": "He did not travel. He only drove her to the airport."
+                "b": "She did not need a taxi, because he drove her. That was last week.",
+                "c": "This is about a trip that is still to come. Hers was last Friday."
               },
-              "proof": "And this is for you.",
+              "proof": "I still have to thank you for last Friday.",
               "focus": "answer thanks"
             }
           ]
@@ -3703,7 +3703,7 @@
       },
       {
         "id": "next-posters",
-        "title": "No more ink",
+        "title": "Half of the posters",
         "subject": "posters",
         "level": "B1",
         "recording": {
@@ -3719,15 +3719,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "Did you manage to print those posters?"
+              "text": "Have you printed those posters? The meeting's at three."
             },
             {
               "by": 1,
-              "text": "Only half of them. Then we ran out of ink."
+              "text": "Only half of them. The rest will take an hour."
             },
             {
               "by": 0,
-              "text": "Oh no. I need them all by three o'clock!"
+              "text": "Oh, half is plenty for today. Bring me those."
             }
           ]
         },
@@ -3738,18 +3738,18 @@
               "id": "next-posters-q3",
               "n": 3,
               "options": [
-                "I know, Kim's gone to buy some more.",
-                "Fine, I'll print the rest tomorrow, then.",
-                "Great, I think the posters look lovely."
+                "Sorry, I haven't printed any yet.",
+                "Fine, they'll all be ready at three.",
+                "Right, so I'll finish the job tomorrow."
               ],
-              "answer": "a",
-              "why": "She needs the posters today, and there is no ink. Kim has gone to get some, so there is still a chance.",
+              "answer": "c",
+              "why": "She needs only half of the posters today. So the others can wait.",
               "not": {
-                "b": "Tomorrow is too late. She needs them by three o'clock.",
-                "c": "She has not got all the posters yet, and she is worried about that."
+                "a": "Half of them are ready already.",
+                "b": "She does not want to wait for all of them. She wants half of them now."
               },
-              "proof": "I need them all by three o'clock!",
-              "focus": "answer a worry"
+              "proof": "Oh, half is plenty for today.",
+              "focus": "answer an instruction"
             }
           ]
         }
@@ -3772,15 +3772,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "That box looks heavy. Let me take one end."
+              "text": "That box looks heavy."
             },
             {
               "by": 1,
-              "text": "Thanks, but it's mostly air. It's just a lampshade."
+              "text": "It is! My brother was going to help me, but his train's late."
             },
             {
               "by": 0,
-              "text": "Are you sure? It's four floors up."
+              "text": "Well, I'm going up to the third floor too."
             }
           ]
         },
@@ -3791,18 +3791,18 @@
               "id": "next-lampshade-q4",
               "n": 4,
               "options": [
-                "Honestly, I'm fine. Could you get the door?",
-                "Thanks, it's far too heavy for me.",
-                "No, I'm not sure which floor it's on."
+                "Thanks, but it's not at all heavy.",
+                "Oh, please. Could you take that end?",
+                "It's all right, my brother's just here."
               ],
-              "answer": "a",
-              "why": "The box is big, but there is hardly anything in it. She can carry it, and only needs somebody to open the door.",
+              "answer": "b",
+              "why": "He does not say it directly, but he is offering to help. She can't carry the box alone, so she is glad.",
               "not": {
-                "b": "\"It's mostly air\" means that the box is light.",
-                "c": "He asks if she is sure that she needs no help. He does not ask about the floor."
+                "a": "She has just said that the box is heavy.",
+                "c": "Her brother is on a late train, so he is not there."
               },
-              "proof": "Thanks, but it's mostly air.",
-              "focus": "refuse an offer"
+              "proof": "Well, I'm going up to the third floor too.",
+              "focus": "accept an offer"
             }
           ]
         }
@@ -3825,15 +3825,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "How about the new Thai place for the team lunch?"
+              "text": "So, the team lunch. The Thai place on Friday?"
             },
             {
               "by": 1,
-              "text": "The food's lovely, but you can't hear yourself speak in there."
+              "text": "The food's great. But have you seen the new menu?"
             },
             {
               "by": 0,
-              "text": "They've got a few tables outside, in the garden."
+              "text": "Oh! Twenty-eight pounds, just for some noodles?"
             }
           ]
         },
@@ -3844,18 +3844,18 @@
               "id": "next-lunch-q5",
               "n": 5,
               "options": [
-                "Really? I didn't hear them speak.",
-                "What a pity, I was hoping for Thai food.",
-                "Good thinking. Let's see if one's free."
+                "Good, then I'll book the Thai place.",
+                "I know, the food's not very good.",
+                "Yes. Let's find something cheaper."
               ],
               "answer": "c",
-              "why": "He likes the food, but not the noise. At a table in the garden it is quieter, so he agrees.",
+              "why": "The Thai place has become expensive, and she is surprised. So he would like to go somewhere else.",
               "not": {
-                "a": "\"You can't hear yourself speak\" means that a place is very noisy. It is not about somebody he heard.",
-                "b": "She has not given up the idea. They can still go to the Thai place and sit outside."
+                "a": "He tells her about the menu because he does not want to go there now.",
+                "b": "He has just said that the food is great. It is the price that is the problem."
               },
-              "proof": "They've got a few tables outside, in the garden.",
-              "focus": "answer a suggestion"
+              "proof": "Twenty-eight pounds, just for some noodles?",
+              "focus": "answer a doubt"
             }
           ]
         }
@@ -3878,15 +3878,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "I gather you're learning the drums."
+              "text": "Somebody in your house is learning the drums."
             },
             {
               "by": 1,
-              "text": "Oh dear. Can you hear me through the wall?"
+              "text": "Oh dear, that's my daughter. Is it too loud for you?"
             },
             {
               "by": 0,
-              "text": "Well, I could sing you the whole of that song by now."
+              "text": "Loud? My wife and I were dancing to it last night!"
             }
           ]
         },
@@ -3897,25 +3897,25 @@
               "id": "next-drums-q6",
               "n": 6,
               "options": [
-                "Thank you, it's my favourite song as well.",
-                "I'm so sorry. I'll keep it down from now on.",
-                "Really? I didn't know you played the drums."
+                "What a relief! She'll be so pleased.",
+                "I'm so sorry. She'll stop the drums at once.",
+                "You're right, those people are too loud."
               ],
-              "answer": "b",
-              "why": "He knows the song by heart because he has to hear it so often. It is a friendly way to complain, and she understands.",
+              "answer": "a",
+              "why": "She was afraid that he would complain. But he and his wife enjoy the music.",
               "not": {
-                "a": "He does not say that he likes the song. He has heard it far too often.",
-                "c": "She is the one who plays the drums. He only hears them."
+                "b": "He is not complaining. He and his wife danced to the music.",
+                "c": "The noise comes from her own house, and he does not find it too loud."
               },
-              "proof": "I could sing you the whole of that song by now",
-              "focus": "answer a hidden complaint"
+              "proof": "My wife and I were dancing to it last night!",
+              "focus": "react to a surprise"
             }
           ]
         }
       },
       {
         "id": "next-article",
-        "title": "A new deadline",
+        "title": "A new date",
         "subject": "a deadline",
         "level": "C1",
         "recording": {
@@ -3931,15 +3931,15 @@
           "turns": [
             {
               "by": 0,
-              "text": "I'm afraid I'll need that article by Thursday."
+              "text": "How's that article? It's due on Thursday."
             },
             {
               "by": 1,
-              "text": "Thursday? You told me I had until Monday!"
+              "text": "I've been off sick, so I've hardly begun. I'm really sorry."
             },
             {
               "by": 0,
-              "text": "I know, I know. If there was any other way, I'd take it."
+              "text": "Poor you. Could you finish it by Monday instead?"
             }
           ]
         },
@@ -3950,18 +3950,18 @@
               "id": "next-article-q7",
               "n": 7,
               "options": [
-                "All right, but you owe me one.",
-                "Thanks, Monday suits me much better.",
-                "No, I couldn't find the article."
+                "Yes, it's nearly finished already.",
+                "Just about, if I work on Sunday.",
+                "No, I'm afraid it has to be Thursday."
               ],
-              "answer": "a",
-              "why": "She has no choice, and she feels bad about it. He will do it, but he expects a favour in return: \"you owe me one\".",
+              "answer": "b",
+              "why": "She gives him more time. He will need the weekend, but then it is possible.",
               "not": {
-                "b": "Monday was the old date. Now she needs the article by Thursday.",
-                "c": "He has to write the article. Nobody is looking for it."
+                "a": "He has hardly begun, which means that almost everything is still to do.",
+                "c": "Thursday was the old date, and it is too early for him."
               },
-              "proof": "If there was any other way, I'd take it.",
-              "focus": "agree unwillingly"
+              "proof": "Could you finish it by Monday instead?",
+              "focus": "answer an offer"
             }
           ]
         }
@@ -4055,14 +4055,14 @@
               "ask": "What does the woman offer to do?",
               "options": [
                 "go to the pool with him",
-                "teach him to use his legs",
+                "drive him to lessons on Sundays",
                 "lend him some equipment"
               ],
               "answer": "c",
               "why": "He needs a foam board. She has one at home, and she will bring it to him tonight.",
               "not": {
                 "a": "She would like to, but she works on Sundays.",
-                "b": "He says that his legs go down, but she does not offer to teach him anything."
+                "b": "He could practise on Sundays, but that is when she works. She does not offer to drive him."
               },
               "proof": "I'll drop it round tonight.",
               "focus": "what happens next"
@@ -4154,9 +4154,9 @@
               "n": 11,
               "ask": "What does the woman decide to do?",
               "options": [
-                "pay for some help with the tree",
+                "let the garden centre keep it",
                 "take the tree home again",
-                "buy a plant that is tougher"
+                "buy a tougher plant"
               ],
               "answer": "a",
               "why": "The garden centre can keep the tree until the spring, for twenty pounds. She says yes to that.",
@@ -4432,9 +4432,9 @@
               "n": 16,
               "ask": "What is the woman unhappy about?",
               "options": [
-                "how little the letter explained",
-                "how long the bus will take",
-                "how far she will have to walk"
+                "the wording of the letter",
+                "the length of the journey",
+                "the walk to another stop"
               ],
               "answer": "c",
               "why": "Without the stop at Mill Lane, she needs twenty minutes on foot from the next one.",
@@ -4450,9 +4450,9 @@
               "n": 17,
               "ask": "What does the man advise her to do?",
               "options": [
-                "write to the people responsible",
-                "speak at the public meeting",
-                "use a different bus route"
+                "send in a complaint",
+                "go to the public meeting",
+                "take the number nineteen"
               ],
               "answer": "a",
               "why": "She should put her problem on paper and send it to those who plan the routes.",
@@ -4532,9 +4532,9 @@
               "n": 8,
               "ask": "Why did the woman at work give the sofa away?",
               "options": [
-                "Her place is too small for it.",
-                "She is getting a different one.",
-                "She did not like the colour."
+                "Her place was too small for it.",
+                "She had already ordered another.",
+                "She was tired of its colour."
               ],
               "answer": "b",
               "why": "A new sofa is coming, so she wanted the old one out by the weekend.",
@@ -4632,9 +4632,9 @@
               "n": 10,
               "ask": "What is the woman concerned about?",
               "options": [
-                "the short sleeves of the jacket",
+                "the length of both jacket sleeves",
                 "the fit of the shoulders",
-                "the material on the inside"
+                "the state of the lining"
               ],
               "answer": "c",
               "why": "The lining is the cloth inside a jacket, and it is coming apart. She has to put a new one in.",
@@ -4650,9 +4650,9 @@
               "n": 11,
               "ask": "What does the woman ask the man to do?",
               "options": [
-                "pay before the work is finished",
-                "visit her again before it is ready",
-                "choose the cloth for the lining"
+                "pay some of the money now",
+                "come back before the wedding",
+                "choose cloth for the new lining"
               ],
               "answer": "b",
               "why": "He has to come next Thursday and put the jacket on, before she sews the sleeves.",
@@ -4748,11 +4748,11 @@
             {
               "id": "pair-newsletter-q13",
               "n": 13,
-              "ask": "What does the man suggest?",
+              "ask": "What does the man suggest that she should do?",
               "options": [
-                "sending it out on Mondays",
-                "cutting it down to two pages",
-                "beginning with something more fun"
+                "send it on Mondays, not Fridays",
+                "cut it down to two pages",
+                "change the whole first page"
               ],
               "answer": "c",
               "why": "The first thing that people see is a long letter from the boss. He would put the quiz there instead.",
@@ -4928,15 +4928,15 @@
               "n": 16,
               "ask": "Why are the tiles late?",
               "options": [
-                "They were taken to another place.",
-                "The factory was slow to make them.",
-                "The lorry had trouble on the road."
+                "They went to the wrong address.",
+                "The factory sent them late.",
+                "The lorry had broken down."
               ],
               "answer": "a",
               "why": "Somebody mixed up two labels, and the lorry took the tiles to a hotel.",
               "not": {
                 "b": "They left the factory on time.",
-                "c": "The man asks if the lorry broke down, but it arrived on Monday, at the wrong address."
+                "c": "The man asks if the lorry broke down, but it arrived on Monday, at the wrong place."
               },
               "proof": "it went to a hotel",
               "focus": "reason"
@@ -4984,39 +4984,39 @@
           "turns": [
             {
               "by": 0,
-              "text": "Somebody's in a good mood. You've been singing since you got here!"
+              "text": "You've been humming that song since you got here!"
             },
             {
               "by": 1,
-              "text": "Sorry! I've joined a choir, and I can't get this song out of my head. It's on Wednesdays, above the post office."
+              "text": "Sorry! I've joined a choir. Wednesday evenings, above the post office."
             },
             {
               "by": 0,
-              "text": "You? But you've always said you couldn't sing."
+              "text": "You? Oh, I know. It's what your doctor said, isn't it? That you should have a hobby."
             },
             {
               "by": 1,
-              "text": "I still can't, really. It's not that sort of choir. Nobody listens to you on your own, and they don't try to teach you anything."
+              "text": "He meant running! No, it's my voice. When it's somebody's birthday and I start on the song, people leave the room. I'd just like to sound a bit less awful."
             },
             {
               "by": 0,
-              "text": "So how did you end up there? Did your wife talk you into it?"
+              "text": "Ha! Fair enough. And Tom's in it too, isn't he? So he hasn't talked you into it?"
             },
             {
               "by": 1,
-              "text": "She laughed when I told her! No, it's since I started working from home. Some days I didn't speak to a soul. And now there are twenty of us, and we go for a meal afterwards."
+              "text": "I didn't even know he was there until I walked in. You should come along yourself, you know."
             },
             {
               "by": 0,
-              "text": "It does sound fun. And is there a concert?"
+              "text": "Me, in a choir? No, thank you. I can't stand up in front of people."
             },
             {
               "by": 1,
-              "text": "In June, at the station. Come and listen! They still need somebody to sell the tickets, too."
+              "text": "Then come to the concert. It's on the ninth of June."
             },
             {
               "by": 0,
-              "text": "Not me, I'm hopeless with money. And I'm away in June. But I could come along next Wednesday and sit at the back. You never know, I might even join in."
+              "text": "I'm in Spain in June. But I tell you what, you'll need somebody to sell the tickets before that. I could do those at work, if you like."
             }
           ]
         },
@@ -5028,35 +5028,35 @@
               "n": 8,
               "ask": "Why did the man join the choir?",
               "options": [
-                "to get better at singing",
-                "to please his wife",
-                "to meet other people"
+                "He wanted to sing better.",
+                "A friend talked him into it.",
+                "His doctor told him to."
               ],
-              "answer": "c",
-              "why": "He works from home now, and some days he did not speak to anybody. In the choir there are twenty people, and they eat together.",
+              "answer": "a",
+              "why": "He thinks that his voice sounds awful, and he would like to change that.",
               "not": {
-                "a": "He says that he still can't sing, and that nobody there tries to teach him.",
-                "b": "The woman asks if it was his wife's idea, but his wife laughed when he told her."
+                "b": "Tom is in the choir too, but the man did not know that before he went.",
+                "c": "His doctor wanted him to have a hobby, but he was thinking of running."
               },
-              "proof": "Some days I didn't speak to a soul.",
+              "proof": "I'd just like to sound a bit less awful.",
               "focus": "reason"
             },
             {
               "id": "pair-choir-q9",
               "n": 9,
-              "ask": "What does the woman want to do?",
+              "ask": "What does the woman offer to do?",
               "options": [
                 "go to the concert in June",
-                "spend an evening with the group",
-                "help to sell the tickets"
+                "help with the tickets",
+                "join the choir herself"
               ],
               "answer": "b",
-              "why": "She would like to come next Wednesday, sit at the back and perhaps sing.",
+              "why": "She could sell tickets to the people that she works with.",
               "not": {
-                "a": "She will be away in June.",
-                "c": "The man says that they need somebody for this, but she does not want to do it."
+                "a": "She will be in Spain in June.",
+                "c": "The man thinks that she should, but she does not want to stand up in front of people."
               },
-              "proof": "I could come along next Wednesday and sit at the back.",
+              "proof": "you'll need somebody to sell the tickets before that. I could do those at work",
               "focus": "what happens next"
             }
           ]
@@ -5064,7 +5064,7 @@
       },
       {
         "id": "pair-boots",
-        "title": "Wet feet",
+        "title": "Back to the shop",
         "subject": "walking boots",
         "level": "B2",
         "context": {
@@ -5084,39 +5084,39 @@
           "turns": [
             {
               "by": 0,
-              "text": "Hello. I bought these walking boots here a month ago, and I'm afraid I'd like my money back."
+              "text": "Hello. I bought these walking boots here two weeks ago, and I'd like to bring them back."
             },
             {
               "by": 1,
-              "text": "I'm sorry to hear that. Are they hurting you? That often gets better with time."
+              "text": "Oh dear. Did they let the water in? We've had that with this kind."
             },
             {
               "by": 0,
-              "text": "No, they fit like a glove. But I was up in the hills on Sunday, and after an hour my socks were soaking. And the label says they keep the rain out!"
+              "text": "No, I walked through a river in them, and my socks were dry. But an hour later I could hardly stand. I had to take them off and sit on a rock."
             },
             {
               "by": 1,
-              "text": "May I see? Well, the stitching's all right. Have you been cleaning them with anything?"
+              "text": "I see. They do look a bit old already, for two weeks."
             },
             {
               "by": 0,
-              "text": "Just soap, the same as my other shoes."
+              "text": "That's just mud, it comes off. They look fine, it's my poor toes that don't."
             },
             {
               "by": 1,
-              "text": "Ah. That'll be it, I'm afraid. Soap takes the wax off. So I can't give you a refund. I could let you have a new pair at twenty per cent off, though."
+              "text": "Well, we could stretch them for you. It takes a day or two."
             },
             {
               "by": 0,
-              "text": "But I like this pair! And I'm going walking again on Friday."
+              "text": "Somebody did that with my last pair, and it made no difference at all."
             },
             {
               "by": 1,
-              "text": "Then leave them here tonight. I'll put some fresh wax on, and you can pick them up tomorrow. I won't charge you for that."
+              "text": "Then what about the next size up? No, wait, we've sold out. And I haven't got anything else like these. Have you still got the receipt? Then I'll put the ninety pounds back on your card."
             },
             {
               "by": 0,
-              "text": "Would you do that? Oh, thank you."
+              "text": "Thank you. Yes, here it is."
             }
           ]
         },
@@ -5128,17 +5128,17 @@
               "n": 10,
               "ask": "What is wrong with the boots?",
               "options": [
-                "They let water in.",
-                "They are hurting her feet.",
-                "Their stitching is coming apart."
+                "They let the water in.",
+                "They look old already.",
+                "They hurt her feet."
               ],
-              "answer": "a",
-              "why": "It was raining in the hills, and her socks were soaking, which means very wet.",
+              "answer": "c",
+              "why": "After an hour she could hardly stand, and it is her toes that suffer.",
               "not": {
-                "b": "The man asks about this, but she says that they fit like a glove.",
-                "c": "The man looks at the stitching, and it is all right."
+                "a": "The man asks about this, but her socks were dry, even in a river.",
+                "b": "The man thinks so, but it is only mud, and it comes off."
               },
-              "proof": "after an hour my socks were soaking",
+              "proof": "it's my poor toes that don't",
               "focus": "detail"
             },
             {
@@ -5146,17 +5146,17 @@
               "n": 11,
               "ask": "What is going to happen?",
               "options": [
-                "The woman will get her money back.",
-                "The man will work on the boots.",
-                "The woman will buy a cheaper pair."
+                "The woman will get a refund.",
+                "The shop will stretch the boots.",
+                "The woman will try another size."
               ],
-              "answer": "b",
-              "why": "He will put fresh wax on the boots, so that they keep the rain out again.",
+              "answer": "a",
+              "why": "The man will put the ninety pounds back on her card.",
               "not": {
-                "a": "She asks for that first, but he can't give her a refund, because she used soap.",
-                "c": "He offers her a new pair at a lower price, but she likes the pair that she has."
+                "b": "The man offers this, but it did not help with her last pair.",
+                "c": "The shop has sold out of the next size."
               },
-              "proof": "I'll put some fresh wax on, and you can pick them up tomorrow.",
+              "proof": "Then I'll put the ninety pounds back on your card.",
               "focus": "what happens next"
             }
           ]
@@ -5184,39 +5184,35 @@
           "turns": [
             {
               "by": 0,
-              "text": "So, that was the last one. Who would you take?"
+              "text": "So, that was the last one. Sandra or Owen?"
             },
             {
               "by": 1,
-              "text": "For me it's between Sandra and Owen. Sandra's got the experience, of course. Ten years in hotels! And she answered my questions before I'd even finished them."
+              "text": "Sandra, I'd say. She was so friendly. Though she wants quite a lot of money."
             },
             {
               "by": 0,
-              "text": "Exactly. She talked over you, twice. I kept thinking, what's she going to do with an angry guest?"
+              "text": "So does Owen. They both asked for the same."
             },
             {
               "by": 1,
-              "text": "Oh. I hadn't looked at it like that. And Owen? He was so nervous. His hands were shaking!"
+              "text": "True. And would she really drive for an hour, twice a day?"
             },
             {
               "by": 0,
-              "text": "They were, but he listened. And when he didn't know something, he just said so."
+              "text": "I do, and I've never been late. No, that's not what bothers me about her. She's never stood behind a hotel desk in her life. She'd have to start from nothing."
             },
             {
               "by": 1,
-              "text": "True. But will he cope on a busy morning? An interview doesn't tell you that."
+              "text": "Well, there is that. And Owen's done it for six years. All right, you win. Owen it is. Shall we go up and tell the manager?"
             },
             {
               "by": 0,
-              "text": "No, it doesn't. So let's ask him in for a day and put him on the front desk."
+              "text": "She's in a meeting until four. And I can't give Owen the good news before she's said yes. But I don't like to keep Sandra waiting, when we've made up our minds. I'll do that straight away."
             },
             {
               "by": 1,
-              "text": "I like that. Shall I ring him now?"
-            },
-            {
-              "by": 0,
-              "text": "Not yet. We'd have to pay him for it, so I'll need a yes from the boss. I'll go up and see her after lunch."
+              "text": "Oh, poor thing. Be nice to her."
             }
           ]
         },
@@ -5228,17 +5224,17 @@
               "n": 12,
               "ask": "What does the man have against Sandra?",
               "options": [
-                "She has too little experience.",
-                "She was nervous during the interview.",
-                "She is not a good listener."
+                "She wants too much money.",
+                "She lives an hour away.",
+                "She has too little experience."
               ],
               "answer": "c",
-              "why": "To talk over somebody means to speak before they have finished. She did that twice.",
+              "why": "She has never worked behind a hotel desk, so she would have to learn everything.",
               "not": {
-                "a": "She has worked in hotels for ten years. The woman likes that about her.",
-                "b": "It was Owen who was nervous. His hands were shaking."
+                "a": "The woman mentions the money, but he says that Owen asked for the same.",
+                "b": "He drives for an hour himself, and it does not bother him."
               },
-              "proof": "She talked over you, twice.",
+              "proof": "She's never stood behind a hotel desk in her life.",
               "focus": "opinion"
             },
             {
@@ -5246,17 +5242,17 @@
               "n": 13,
               "ask": "What will the man do first?",
               "options": [
-                "get permission from the manager",
-                "phone Owen about a day's work",
-                "watch Owen on the front desk"
+                "tell Owen the good news",
+                "give Sandra a call",
+                "talk to the manager"
               ],
-              "answer": "a",
-              "why": "They would have to pay Owen for the day, so the boss has to say yes first.",
+              "answer": "b",
+              "why": "He does not want Sandra to wait, so he will tell her now that she has not got the job.",
               "not": {
-                "b": "The woman offers to ring him, but the man says \"Not yet\".",
-                "c": "They both want to do that, but it can only happen later, when the boss has said yes."
+                "a": "He can only do that when the manager has said yes.",
+                "c": "The manager is in a meeting until four, so he has to wait for that."
               },
-              "proof": "I'll need a yes from the boss",
+              "proof": "But I don't like to keep Sandra waiting, when we've made up our minds. I'll do that straight away.",
               "focus": "what happens next"
             }
           ]
@@ -5288,31 +5284,27 @@
             },
             {
               "by": 1,
-              "text": "Nearly there. \"Daniel and I met when we were four, and he pushed me into a pond.\" What do you think?"
+              "text": "Nearly there. Listen. \"Daniel and I met when we were four, and he pushed me into a pond.\" What do you think?"
             },
             {
               "by": 0,
-              "text": "Ha! His mum will love that. But please leave out the police car."
+              "text": "Ha! That was our pond. I got the blame for it, and Mum sent me to my room! But leave out the police car. The bride's parents will be in the front row."
             },
             {
               "by": 1,
-              "text": "That's the best bit! His sister told me I had to put it in."
+              "text": "All right, no police car. It's four minutes now, so it's not too long, is it?"
             },
             {
               "by": 0,
-              "text": "Not with my grandmother in the front row! And I don't want to be crying with laughter in all the photos. Not in that dress. How long is it, anyway?"
+              "text": "No, that's just right. So what's the matter? You look terrible. Is it all those people? A hundred and fifty, he says."
             },
             {
               "by": 1,
-              "text": "All right, no police car. And it's four minutes, I've timed it. No, the speech is fine. But I teach thirty teenagers every day and I never turn a hair, and now I can't sleep. A hundred and fifty faces, all looking at me!"
+              "text": "I teach, remember? I'm used to that. No, I did this once before, for my cousin. I stood up, I opened my mouth, and there was nothing there. Not one word. I just stood there like a fish."
             },
             {
               "by": 0,
-              "text": "Poor you. What if you forget your words? You could write them down."
-            },
-            {
-              "by": 1,
-              "text": "I've known them by heart since Sunday. It isn't that. Just promise me that you'll all laugh at the pond."
+              "text": "Oh, you poor thing! Then put it on a card, and I'll sit where you can see me."
             }
           ]
         },
@@ -5328,31 +5320,31 @@
                 "Daniel's mother",
                 "Daniel's bride"
               ],
-              "answer": "c",
-              "why": "It is her wedding: her own grandmother will be there, and she will be in all the photos, in a special dress.",
+              "answer": "a",
+              "why": "She and Daniel had the same pond and the same mum when they were small.",
               "not": {
-                "a": "Daniel's sister is another person. She wants the story about the police car in the speech.",
-                "b": "Daniel's mother is another person. The woman thinks that she will love the story about the pond."
+                "b": "\"Mum\" is another person, who sent the woman to her room.",
+                "c": "The woman knew Daniel as a child, and she speaks of the bride as somebody else."
               },
-              "proof": "And I don't want to be crying with laughter in all the photos. Not in that dress.",
+              "proof": "I got the blame for it, and Mum sent me to my room!",
               "focus": "relationship"
             },
             {
               "id": "pair-speech-q15",
               "n": 15,
-              "ask": "What is the man nervous about?",
+              "ask": "What is the man worried about?",
               "options": [
-                "the length of his speech",
-                "the size of the audience",
-                "the words he has to learn"
+                "that the speech is too long",
+                "that so many people will come",
+                "that he will forget his lines"
               ],
-              "answer": "b",
-              "why": "He is used to thirty teenagers, but a hundred and fifty people will look at him, and now he can't sleep.",
+              "answer": "c",
+              "why": "At his cousin's wedding he stood up and could not say one word. He is afraid that it will happen again.",
               "not": {
-                "a": "It takes four minutes, and he says that the speech is fine.",
-                "c": "He has known the words by heart since Sunday."
+                "a": "It takes four minutes, and the woman says that this is just right.",
+                "b": "He is a teacher, and he is used to speaking to many people."
               },
-              "proof": "A hundred and fifty faces, all looking at me!",
+              "proof": "I opened my mouth, and there was nothing there",
               "focus": "feeling"
             }
           ]
@@ -5384,35 +5376,35 @@
             },
             {
               "by": 1,
-              "text": "Oh, hello, it's Helen Nolan. We got in last night. First of all, it's a beautiful house. The kitchen's spotless, and the bread was a lovely touch."
+              "text": "Oh, hello, it's Helen Nolan. We've been here since Saturday. It's a beautiful house."
             },
             {
               "by": 0,
-              "text": "I'm so pleased. And you found it all right, in the dark?"
+              "text": "I'm so pleased. It isn't the church bells, is it? Some people say that they wake them up."
             },
             {
               "by": 1,
-              "text": "Yes, your map was perfect. No, it's the shower. There's plenty of hot water downstairs, but upstairs it's freezing. My husband's been looking for a switch."
+              "text": "We haven't heard them once. And the shower's lovely, there's plenty of hot water. No, it's my husband's back. He's been sleeping on the sofa since Sunday, because it's like lying on a bag of stones up there."
             },
             {
               "by": 0,
-              "text": "Ah. There isn't one, I'm afraid. It's the pump. It's done this before. I can get somebody to you on Thursday."
+              "text": "Oh dear. I could bring you a new mattress on Thursday."
             },
             {
               "by": 1,
-              "text": "Thursday? We leave on Friday!"
+              "text": "We leave on Friday! It's hardly worth it for one night."
             },
             {
               "by": 0,
-              "text": "I know, I'm sorry. I could give you some of your money back. Or there's my other house, by the church. You could move there today."
+              "text": "Then there's my other house, down by the church. You could move there today."
             },
             {
               "by": 1,
-              "text": "And pack everything again, with three children? No, thank you. And it isn't the money, honestly. But you're only next door. If we could just pop round to yours for a shower in the evenings, we'd manage."
+              "text": "And pack everything again, with three children? No, thank you. I just think that we shouldn't have to pay for a bedroom that we can't use."
             },
             {
               "by": 0,
-              "text": "Of course you can. I'll leave the back door open."
+              "text": "No, that's only fair. Let me look at the figures, and I'll ring you back."
             }
           ]
         },
@@ -5424,35 +5416,35 @@
               "n": 16,
               "ask": "What is the woman unhappy with?",
               "options": [
-                "the temperature of the water",
-                "the state of the kitchen downstairs",
-                "the directions to the house"
+                "the church bells at night",
+                "the bed in one of the rooms",
+                "the water in the shower"
               ],
-              "answer": "a",
-              "why": "Upstairs the water is freezing, so nobody can have a shower.",
+              "answer": "b",
+              "why": "\"Like lying on a bag of stones\" means that the bed is very hard. So her husband sleeps on the sofa.",
               "not": {
-                "b": "She says that the kitchen is spotless, which means perfectly clean.",
-                "c": "She found the house without trouble. She says that the map was perfect."
+                "a": "The man asks about the bells, but she has not heard them once.",
+                "c": "She likes the shower, and there is plenty of hot water."
               },
-              "proof": "There's plenty of hot water downstairs, but upstairs it's freezing.",
+              "proof": "it's like lying on a bag of stones up there",
               "focus": "gist"
             },
             {
               "id": "pair-cottage-q17",
               "n": 17,
-              "ask": "What does the woman ask for?",
+              "ask": "What does the woman want?",
               "options": [
-                "some of her money back",
-                "a different place to wash",
-                "a different house to stay in"
+                "a lower price",
+                "another house",
+                "a new mattress"
               ],
-              "answer": "b",
-              "why": "She asks if her family can come to the man's house next door and have a shower there.",
+              "answer": "a",
+              "why": "They can't use one of the bedrooms, and she does not want to pay for it.",
               "not": {
-                "a": "The man offers this, but she says that it isn't the money.",
-                "c": "The man has another house by the church, but she does not want to pack everything again."
+                "b": "The man offers this, but she does not want to pack everything again.",
+                "c": "The man could bring one on Thursday, but they leave on Friday."
               },
-              "proof": "If we could just pop round to yours for a shower in the evenings, we'd manage.",
+              "proof": "I just think that we shouldn't have to pay for a bedroom that we can't use.",
               "focus": "request"
             }
           ]
@@ -5484,35 +5476,35 @@
             },
             {
               "by": 1,
-              "text": "Oh, just look at them! I came for a black one, like my old cat. And my son would love the ginger one, the one that's climbing up your trousers."
+              "text": "A quiet one, please. I'm out a lot, and it's only a small flat."
             },
             {
               "by": 0,
-              "text": "He's trouble, that one. What about her, the little grey one, behind the chair?"
+              "text": "Then have the grey one, behind the chair. He sleeps all day."
             },
             {
               "by": 1,
-              "text": "Is she ill?"
+              "text": "He's sweet. My son would like a playful one, though."
             },
             {
               "by": 0,
-              "text": "No, the vet's seen them all, and they're fine. She's just not very brave. She waits until the others have finished eating, and then she comes out."
+              "text": "Then try the black one. He'll run after a ball for hours."
             },
             {
               "by": 1,
-              "text": "Oh, bless her. That's just how I was as a little girl. No, I'm not looking at the others any more. It has to be her."
+              "text": "And who's that on the curtain? Oh, just look at her! I've never seen a cat that orange. She's like a jar of marmalade!"
             },
             {
               "by": 0,
-              "text": "I was hoping you'd say that. She has to stay with her mother for one more week. I'll bring her round on Saturday."
+              "text": "She's trouble, I warn you. And she doesn't care for balls."
             },
             {
               "by": 1,
-              "text": "Lovely. I'll get her a basket. And some food. What does she like?"
+              "text": "Never mind. She's beautiful. It has to be her. Shall I come for her on Saturday? I'll bring a basket."
             },
             {
               "by": 0,
-              "text": "No, no, you'll get all that from me. But do shut every window before I come. They're quick, at that age."
+              "text": "No, no, I'll bring her round, and I've got a basket for you. But could you ring the vet before that? It's time for her second injection, and they need your name."
             }
           ]
         },
@@ -5524,17 +5516,17 @@
               "n": 8,
               "ask": "What does the woman like about the kitten she chooses?",
               "options": [
-                "its shy character",
-                "its black colour",
-                "its climbing skills"
+                "its quiet nature",
+                "its playful ways",
+                "its unusual colour"
               ],
-              "answer": "a",
-              "why": "The grey kitten hides behind a chair and waits for the others. The woman was like that as a girl, and so she wants this one.",
+              "answer": "c",
+              "why": "She has never seen a cat that orange, and she thinks that the kitten is beautiful.",
               "not": {
-                "b": "She came for a black one, but the kitten that she takes is grey.",
-                "c": "It is the ginger one that climbs. Her son would love that one, but she does not take it."
+                "a": "She wanted a quiet kitten at first, but it is the grey one that sleeps all day.",
+                "b": "It is the black one that likes to play. The one she takes doesn't care for balls."
               },
-              "proof": "That's just how I was as a little girl.",
+              "proof": "I've never seen a cat that orange.",
               "focus": "opinion"
             },
             {
@@ -5542,17 +5534,17 @@
               "n": 9,
               "ask": "What does the man ask the woman to do?",
               "options": [
-                "get some food for the kitten",
-                "buy a basket for the kitten",
-                "keep her windows closed"
+                "phone the vet about it",
+                "bring a basket for it",
+                "come for it on Saturday"
               ],
-              "answer": "c",
-              "why": "Young cats are quick, so she must shut every window before he brings the kitten.",
+              "answer": "a",
+              "why": "The kitten needs its second injection, and the vet wants to know the woman's name.",
               "not": {
-                "a": "She wants to do that, but he will give her the food.",
-                "b": "She offers to get a basket, but that comes from him too."
+                "b": "She offers to bring one, but the man has got a basket for her.",
+                "c": "She offers to come, but the man will bring the kitten to her."
               },
-              "proof": "But do shut every window before I come.",
+              "proof": "But could you ring the vet before that?",
               "focus": "request"
             }
           ]
@@ -5584,31 +5576,31 @@
             },
             {
               "by": 1,
-              "text": "Last night, with all my towels inside. There was a terrible bang. I expect I'd filled it too full."
+              "text": "Last night. There was a terrible bang. Is it just too old? I've had it for twelve years."
             },
             {
               "by": 0,
-              "text": "No, no, it can take more than that. And it's not too old, either. These go on for fifteen years. This was your trouble. Look what I found in the pump."
+              "text": "No, no, these go on for twenty. And I thought that there'd be a sock in the pump, but that's fine too. What did you have in there?"
             },
             {
               "by": 1,
-              "text": "A sock! That's my grandson's. He's only two months old."
+              "text": "Well, the curtains. And all our towels. Oh, and my son's winter coat."
             },
             {
               "by": 0,
-              "text": "They're so tiny, they go straight through the little holes. The pump's finished, I'm afraid. I haven't got one with me, but I could fit one on Wednesday. It'd be eighty pounds."
+              "text": "In one go? There you are, then. The motor can't turn all that. It gets hot, and then it burns out. I can repair it, but that's two hundred and ten pounds."
             },
             {
               "by": 1,
-              "text": "Eighty! My sister says I should just get a new machine. She'd even pay for half of it."
+              "text": "Goodness! I could get one in the sale for not much more than that."
             },
             {
               "by": 0,
-              "text": "I'd tell you if it was time for that. It isn't. You won't find another one as good as this."
+              "text": "You could, and I wouldn't blame you."
             },
             {
               "by": 1,
-              "text": "Oh, well. Then I'll see you on Wednesday. I can take the towels to my sister's."
+              "text": "My sister keeps offering me hers, but it's older than this one! No, I'll go into town on Saturday and see what they've got. Thank you for being honest."
             }
           ]
         },
@@ -5620,17 +5612,17 @@
               "n": 10,
               "ask": "Why did the washing machine stop?",
               "options": [
-                "It was too full of towels.",
-                "Something was blocking it.",
-                "It was over fifteen years old."
+                "There was too much in it.",
+                "A sock was stuck in the pump.",
+                "It was over twelve years old."
               ],
-              "answer": "b",
-              "why": "A baby's sock had got into the pump.",
+              "answer": "a",
+              "why": "She had put in curtains, towels and a coat together, and the motor could not turn all that.",
               "not": {
-                "a": "She thinks so, but he says that the machine can take more than that.",
-                "c": "He says that it is not too old. Machines like this one last for fifteen years."
+                "b": "The man expected to find a sock, but there was nothing in the pump.",
+                "c": "It is twelve years old, but machines like this one go on for twenty."
               },
-              "proof": "Look what I found in the pump.",
+              "proof": "The motor can't turn all that.",
               "focus": "reason"
             },
             {
@@ -5638,17 +5630,17 @@
               "n": 11,
               "ask": "What does the woman decide to do?",
               "options": [
-                "buy a new machine",
-                "borrow money from her sister",
-                "have this one repaired"
+                "have this one repaired",
+                "buy a brand-new one",
+                "take her sister's"
               ],
-              "answer": "c",
-              "why": "He will come back on Wednesday with a new pump, and she agrees to that.",
+              "answer": "b",
+              "why": "She will go into town on Saturday to look at the machines in the sale.",
               "not": {
-                "a": "That is her sister's advice. The man tells her that she won't find a better one.",
-                "b": "Her sister would pay for half of a new machine, but the woman does not buy one."
+                "a": "That would cost two hundred and ten pounds, and a new one is not much more.",
+                "c": "Her sister offers hers, but it is even older."
               },
-              "proof": "Then I'll see you on Wednesday.",
+              "proof": "I'll go into town on Saturday and see what they've got",
               "focus": "what happens next"
             }
           ]
@@ -5676,35 +5668,31 @@
           "turns": [
             {
               "by": 0,
-              "text": "Twenty-five minutes! That's how long I went round and round this morning, looking for a space."
+              "text": "Twenty-five minutes! That's how long I drove round this morning, looking for a space."
             },
             {
               "by": 1,
-              "text": "I know. It's been hopeless since they put the new building on half of the car park."
+              "text": "I know. It's that new building. They should never have put it there."
             },
             {
               "by": 0,
-              "text": "Well, we needed the building. And I don't mind the visitors, they've got to go somewhere. But half the people in this office live just round the corner! They could be here in five minutes on foot."
+              "text": "Oh, that only took six spaces. It isn't that."
             },
             {
               "by": 1,
-              "text": "So what would you do? Make us all pay?"
+              "text": "And then there are people like Paul, who live round the corner and still come by car."
             },
             {
               "by": 0,
-              "text": "No, that's hard on people who don't earn much. But if you live that close, you shouldn't get a parking pass. It's as simple as that."
+              "text": "Paul's got a bad leg! No, have you seen how many customers leave their cars here? They come in for ten minutes, and then they go shopping in town. All day! Nobody ever checks."
             },
             {
               "by": 1,
-              "text": "Good luck with that! I stopped bringing mine last month. Priya picks me up at the bridge at eight, and I buy her a coffee."
+              "text": "That's true. Well, I come in with Priya now. She picks me up at eight. Shall I ask if she's got room for one more?"
             },
             {
               "by": 0,
-              "text": "At the bridge? That's two streets from my house. Has she got room for one more?"
-            },
-            {
-              "by": 1,
-              "text": "I should think so. I'll ask her at lunch."
+              "text": "That's kind, but I have to drop my son off at school first. And it's too far to walk. No, the garage over the road has got spaces for forty pounds a month. It's a lot, but I've had enough. I'm going there at lunch."
             }
           ]
         },
@@ -5714,37 +5702,37 @@
             {
               "id": "pair-parking-q12",
               "n": 12,
-              "ask": "Who does the woman blame for the parking problem?",
+              "ask": "What is the cause of the problem, in the woman's opinion?",
               "options": [
+                "the size of the new building",
                 "the staff who live nearby",
-                "the visitors to the office",
-                "the people in the new building"
+                "the large number of visitors"
               ],
-              "answer": "a",
-              "why": "Many people in the office live so close that they could walk, but they still come by car.",
+              "answer": "c",
+              "why": "Customers leave their cars there and go shopping, and nobody checks.",
               "not": {
-                "b": "She does not mind the visitors, because they have to park somewhere.",
-                "c": "The new building took half of the car park, but she says that it was needed."
+                "a": "The man blames the building, but she says that it only took six spaces.",
+                "b": "The man thinks of people like Paul, but she says that Paul has a bad leg."
               },
-              "proof": "But half the people in this office live just round the corner!",
+              "proof": "have you seen how many customers leave their cars here?",
               "focus": "opinion"
             },
             {
               "id": "pair-parking-q13",
               "n": 13,
-              "ask": "What would the woman like to do from now on?",
+              "ask": "What is the woman going to do?",
               "options": [
-                "pay for a parking space",
-                "share a colleague's car",
-                "walk to the office"
+                "pay to park somewhere else",
+                "share a car with Priya",
+                "walk to work from now on"
               ],
-              "answer": "b",
-              "why": "Priya already takes the man in her car, and the woman asks if there is room for her too.",
+              "answer": "a",
+              "why": "The garage over the road has spaces for forty pounds a month, and she is going there at lunch.",
               "not": {
-                "a": "The man asks about paying, but she thinks that it is hard on people who don't earn much.",
-                "c": "She thinks that others should come on foot. She does not say that about herself."
+                "b": "The man could ask Priya, but the woman has to take her son to school first.",
+                "c": "She says that it is too far to walk."
               },
-              "proof": "Has she got room for one more?",
+              "proof": "It's a lot, but I've had enough. I'm going there at lunch.",
               "focus": "what happens next"
             }
           ]
@@ -5772,39 +5760,35 @@
           "turns": [
             {
               "by": 0,
-              "text": "Five nil! Were they very upset?"
+              "text": "Five nil! Oh, well. The referee was kind to us, or it would have been eight."
             },
             {
               "by": 1,
-              "text": "For about two minutes. Then somebody found the biscuits. Ella played well, though. She's only been in goal since March, and she shouts at everybody. That's just what we need."
+              "text": "Is Ella very upset?"
             },
             {
               "by": 0,
-              "text": "She does that to me at breakfast. She gets it from my wife."
+              "text": "She was, for two minutes. Then somebody found the biscuits. She did well, though. I've moved her into goal, because she shouts at everybody."
             },
             {
               "by": 1,
-              "text": "Ha! Well, keep giving her whatever she has for breakfast."
+              "text": "Ha! Her father says the same. You should hear them both at breakfast!"
             },
             {
               "by": 0,
-              "text": "I will. Listen, I've been looking at new shirts. My brother knows somebody who'd do them for half the price."
+              "text": "Now, about next Sunday. We're at Welby, and the minibus only takes nine of the girls."
             },
             {
               "by": 1,
-              "text": "Oh, that's kind, but we've got the money for the shirts. No, what bothers me is next Sunday. We're playing at Welby, and the minibus takes nine. There are fourteen of us!"
+              "text": "I'd love to help, but our car's at the garage until the end of the month. Have you asked Mia's mum? And those biscuits were hers too, by the way, not mine. I can't bake to save my life."
             },
             {
               "by": 0,
-              "text": "Ah. Have you asked the other families?"
+              "text": "I'll ring her. Then there's just this bag of muddy shirts. I had them last week, and my machine's still not the same."
             },
             {
               "by": 1,
-              "text": "I'm asking you, first of all!"
-            },
-            {
-              "by": 0,
-              "text": "Well, I can take four, if they don't mind sitting on crumbs. And I'll ring round for the last one."
+              "text": "Oh, give them to me. I've got plenty to do tonight as it is, so a few more won't matter."
             }
           ]
         },
@@ -5817,50 +5801,50 @@
               "ask": "Who is the man?",
               "options": [
                 "the father of a player",
-                "the brother of a player",
-                "the driver of the minibus"
+                "the coach of the team",
+                "the referee of the match"
               ],
-              "answer": "a",
-              "why": "Ella plays in goal. He sees her at breakfast, and says that she gets her shouting from his wife. So he is her father.",
+              "answer": "b",
+              "why": "He decides where the girls play, and he organises the next match.",
               "not": {
-                "b": "The man has a brother himself, who knows somebody who makes shirts. Ella is not his sister.",
-                "c": "He will take four girls in his own car. The minibus is something else."
+                "a": "Ella's father is another person. He has breakfast with Ella and the woman.",
+                "c": "He says that the referee was kind to his team, so that is somebody else."
               },
-              "proof": "She gets it from my wife.",
+              "proof": "I've moved her into goal",
               "focus": "relationship"
             },
             {
               "id": "pair-football-q15",
               "n": 15,
-              "ask": "What does the woman need?",
+              "ask": "What does the woman offer to do?",
               "options": [
-                "money for some new shirts",
-                "a better player in goal",
-                "more transport for a match"
+                "drive some of the girls",
+                "bake some more biscuits",
+                "wash the team's clothes"
               ],
               "answer": "c",
-              "why": "Fourteen girls have to go to Welby, and the minibus has room for nine.",
+              "why": "She takes the bag of muddy shirts home and will wash them with her own things.",
               "not": {
-                "a": "They have already got the money for the shirts.",
-                "b": "She is happy with Ella in goal. Ella is just what the team needs."
+                "a": "She would love to, but her car is at the garage.",
+                "b": "The biscuits came from Mia's mum. The woman can't bake."
               },
-              "proof": "We're playing at Welby, and the minibus takes nine.",
-              "focus": "request"
+              "proof": "Oh, give them to me.",
+              "focus": "what happens next"
             }
           ]
         }
       },
       {
-        "id": "pair-fence",
-        "title": "The fence and the storm",
+        "id": "pair-wall",
+        "title": "The wall and the storm",
         "subject": "an insurance claim",
         "level": "C1",
         "context": {
-          "id": "pair-fence-context",
+          "id": "pair-wall-context",
           "text": "You hear a man phoning an insurance company."
         },
         "recording": {
-          "id": "pair-fence-heard",
+          "id": "pair-wall-heard",
           "speakers": [
             {
               "sex": "f"
@@ -5876,35 +5860,35 @@
             },
             {
               "by": 1,
-              "text": "Good morning. I wrote to you three weeks ago about my garden fence. It came down in the storm, and I haven't heard a thing."
+              "text": "Good morning. My garden wall came down in the storm. I sent you a form three weeks ago, and I haven't heard a thing."
             },
             {
               "by": 0,
-              "text": "Let me have a look. Yes, here's your letter, Mr Hale, and the photos couldn't be clearer. But you've written the fourteenth. The storm was on the twelfth."
+              "text": "Let me have a look. Mr Hale. Yes, I've got your photos here, and they couldn't be clearer."
             },
             {
               "by": 1,
-              "text": "Was it? I was away that week, you see. I only found it when I got home."
+              "text": "I wasn't quite sure about the date. Was the storm on the twelfth?"
             },
             {
               "by": 0,
-              "text": "Ah, that explains it. You see, nobody here could make sense of that, so it's just been lying on a desk."
+              "text": "It was, and that's what you told us on the phone. But I can't see any form. Oh dear. I'm afraid that it never got to my desk. We moved offices that week, and, well, you're not the first."
             },
             {
               "by": 1,
-              "text": "Well, my neighbour saw it go. It nearly hit her!"
+              "text": "Oh, no. So I've got to do it all again?"
             },
             {
               "by": 0,
-              "text": "Did she? Then could she write and tell us that? Two lines would do. You won't have to fill in the form again."
+              "text": "No, no, I can fill it in for you now, while we talk."
             },
             {
               "by": 1,
-              "text": "I'm sure she'd be glad to. And can I have it mended? The dog keeps getting out."
+              "text": "Thank you. My neighbour saw the wall go. Shall I ask her to write you a letter?"
             },
             {
               "by": 0,
-              "text": "Of course. You can hang on to the bill, we don't need to see that. As soon as I've heard from her, I'll send you the money."
+              "text": "There's no need for that. Just have it mended. And when you've paid the builder, send me his bill."
             }
           ]
         },
@@ -5912,39 +5896,39 @@
           "type": "choose",
           "items": [
             {
-              "id": "pair-fence-q16",
+              "id": "pair-wall-q16",
               "n": 16,
               "ask": "Why has the man had to wait so long?",
               "options": [
-                "His letter was lost.",
-                "He gave the wrong day.",
-                "His photos were not clear."
+                "His photos were not clear.",
+                "His papers had got lost.",
+                "He gave the wrong date."
               ],
               "answer": "b",
-              "why": "He wrote that it happened on the fourteenth, but the storm was on the twelfth. So nobody knew what to do with his letter.",
+              "why": "The company moved to other offices that week, and his form never reached the woman's desk.",
               "not": {
-                "a": "The woman has his letter in front of her.",
-                "c": "She says that the photos couldn't be clearer: they are very clear."
+                "a": "She says that the photos couldn't be clearer: they are very clear.",
+                "c": "He was not sure about the date, but the twelfth was right."
               },
-              "proof": "But you've written the fourteenth. The storm was on the twelfth.",
+              "proof": "I'm afraid that it never got to my desk.",
               "focus": "reason"
             },
             {
-              "id": "pair-fence-q17",
+              "id": "pair-wall-q17",
               "n": 17,
-              "ask": "What does the company still need?",
+              "ask": "What does the woman ask the man for?",
               "options": [
-                "the bill for the repair",
-                "the same form once more",
-                "some words from a witness"
+                "another copy of the form",
+                "a letter from his neighbour",
+                "a bill for the repair"
               ],
               "answer": "c",
-              "why": "His neighbour saw the fence come down. The company would like her to write two lines about it.",
+              "why": "He should have the wall mended and then send the builder's bill.",
               "not": {
-                "a": "He can keep the bill. The company does not need to see it.",
-                "b": "He does not have to fill in the form again."
+                "a": "She fills in the form for him while they talk.",
+                "b": "He offers to ask his neighbour, but the woman says that there is no need for that."
               },
-              "proof": "Then could she write and tell us that?",
+              "proof": "And when you've paid the builder, send me his bill.",
               "focus": "request"
             }
           ]
@@ -6342,11 +6326,11 @@
             },
             {
               "by": 0,
-              "text": "I grew up in a city, a long way from the coast. Nine years ago my husband and I came here on holiday, and we fell in love with the bay. Our friends told us to open a café, and the bank suggested a small hotel. What we really wanted was a campsite. We'd even bought the tents! But the land was much too wet, and so we started looking at the sea instead."
+              "text": "I grew up in a city, a long way from the coast. Nine years ago my husband and I came here on holiday, and we fell in love with the bay. Our friends said we should open a café, and the bank suggested a small hotel. What we really wanted was a campsite. We'd even bought the tents! But the land was much too wet, and so we started looking at the sea instead."
             },
             {
               "by": 0,
-              "text": "So how does it work? In autumn we take plants that are no bigger than your fingernail, and we fix them to something long that hangs in the water. Most farms use rope. Ours kept breaking, so we tried old fishing nets, and they were worse. Then one day I looked out at the garden, and there was the answer. We've grown everything on washing line ever since. It's strong, and any supermarket sells it."
+              "text": "So how does it work? In autumn we take plants that are no bigger than your fingernail, and we fix them to something long that hangs in the water. Most farms use rope. Ours kept breaking, so we tried old fishing nets, and they were worse. Then one day I looked out at the garden, and there was the answer. We've grown everything on washing line ever since. It's strong, and you can get it in most supermarkets."
             },
             {
               "by": 0,
@@ -6423,7 +6407,8 @@
                     "60",
                     "sixty metres",
                     "60 metres",
-                    "60 m"
+                    "60 m",
+                    "60m"
                   ],
                   "decoys": [
                     "forty"
@@ -6440,9 +6425,7 @@
                     "speedboats",
                     "speed boats",
                     "speedboat",
-                    "speed boat",
-                    "boats",
-                    "fast boats"
+                    "speed boat"
                   ],
                   "decoys": [
                     "storms",
@@ -6461,7 +6444,9 @@
                     "bakery",
                     "local bakery",
                     "in the bakery",
-                    "at the bakery"
+                    "at the bakery",
+                    "bakers",
+                    "baker's shop"
                   ],
                   "decoys": [
                     "barn",
@@ -6553,7 +6538,7 @@
             },
             {
               "by": 0,
-              "text": "So, when should you come? In sunshine it's pretty, but it's crowded. Snow is lovely for photographs, but then you can see where everybody else has walked, and that's cheating. If you want to enjoy it properly, wait for fog. You can't see the next corner, there isn't a sound, and you'd think that the place went on for ever. Thank you for listening. And if you do come, please don't ask me the way."
+              "text": "So, when should you come? In sunshine it's pretty, but it's crowded. Snow is lovely for photographs, but then you can see where everybody else has walked, and that's cheating. If you want to enjoy it properly, wait for fog. You can't see the next corner, and there isn't a sound. I can't see your balloon, either, so bring a sandwich. Thank you for listening. And if you do come, please don't ask me the way."
             }
           ]
         },
@@ -6624,8 +6609,8 @@
                   "accept": [
                     "balloon",
                     "balloons",
-                    "balloon on string",
-                    "balloon and string"
+                    "red balloon",
+                    "balloon on string"
                   ],
                   "decoys": [
                     "whistle",
@@ -6677,7 +6662,8 @@
                     "foggy weather",
                     "in fog",
                     "foggy days",
-                    "foggy day"
+                    "foggy day",
+                    "thick fog"
                   ],
                   "decoys": [
                     "sunshine",
@@ -6909,15 +6895,15 @@
               "n": 29,
               "ask": "What effect have phones had on the man's uncle?",
               "options": [
-                "He keeps to music that he knows.",
-                "He now plays in small places.",
-                "He plays for a shorter time."
+                "He no longer tries new songs.",
+                "He has moved to smaller places.",
+                "He plays on fewer nights."
               ],
               "answer": "a",
               "why": "He is afraid that a mistake would be seen by everybody. So he plays the same twelve songs and nothing new.",
               "not": {
                 "b": "He does play in small places, but he always has. The phones are not the reason.",
-                "c": "It was the band on Friday that stopped early. Nobody says this about the uncle."
+                "c": "He still plays every night, but it is the same twelve songs."
               },
               "proof": "he's stopped trying out new songs",
               "focus": "cause and effect"
@@ -7090,7 +7076,7 @@
               "ask": "How did the man react when he first heard about the plan?",
               "options": [
                 "He complained to the council.",
-                "He was pleased about the money.",
+                "He thought it would save money.",
                 "He was against it."
               ],
               "answer": "c",
@@ -7107,14 +7093,14 @@
               "n": 26,
               "ask": "What does the woman find difficult about walking home at night?",
               "options": [
-                "the condition of the ground",
-                "the lack of other people",
+                "the state of the pavement",
+                "the people from the last train",
                 "the distance from the bus stop"
               ],
               "answer": "a",
               "why": "The pavement is full of holes, and she has fallen over twice.",
               "not": {
-                "b": "The man supposes this, but she says that there are other people about.",
+                "b": "She only mentions them to show that other people are about at that time. They do not worry her.",
                 "c": "The way from the bus stop is only five minutes."
               },
               "proof": "The trouble is the pavement. It's full of holes.",
@@ -7125,9 +7111,9 @@
               "n": 27,
               "ask": "What does the woman think was wrong with the trial?",
               "options": [
-                "It did not last long enough.",
-                "It was done in an unsuitable place.",
-                "It did not ask people's opinion."
+                "It lasted less than a year.",
+                "The place was too small.",
+                "The people were not asked."
               ],
               "answer": "b",
               "why": "Ellerford is a village with one road. She thinks that you cannot compare it with their town.",
@@ -7217,115 +7203,115 @@
             },
             {
               "by": 1,
-              "text": "The greengrocer's? Go on. What did you do?"
+              "text": "The greengrocer's? Go on, what have you done?"
             },
             {
               "by": 0,
-              "text": "I had two big bags of vegetables, and a twenty-pound note in my hand. And the girl just pointed at a sign. \"Cards only.\" I had to put everything back."
+              "text": "I had two big bags of vegetables, and a twenty-pound note in my hand. And the girl just pointed at a sign. \"Cards only,\" it said, in big red letters."
             },
             {
               "by": 1,
-              "text": "Oh, how embarrassing! Was there anybody behind you?"
+              "text": "Oh, how embarrassing! Did you have to leave it all there?"
             },
             {
               "by": 0,
-              "text": "About ten people, but they couldn't have been nicer. One man even offered to pay. No, what got me was that I've been going there for fifteen years, and there wasn't a word about it the week before."
+              "text": "I very nearly did. The woman behind me offered to pay, which was sweet, but I couldn't let her do that. And then, right at the bottom of my coat pocket, there was my own card. But I did feel a fool."
             },
             {
               "by": 1,
-              "text": "Well, no, that's not right. But I can see why she did it. I had a chat with Mrs Fenton. She used to sit there till nine every night, counting coins."
+              "text": "Well, I can see why they did it. I had a chat with Mrs Fenton about it."
             },
             {
               "by": 0,
-              "text": "I thought it was because of the burglary."
+              "text": "Let me guess. She's tired of counting coins every night."
             },
             {
               "by": 1,
-              "text": "That was the shoe shop. No, she wants her evenings back. And it certainly isn't quicker for us. You should see the queue now!"
+              "text": "No, she rather liked that. She did it with the radio on."
             },
             {
               "by": 0,
-              "text": "There won't be a queue for long. My neighbour goes to the market now."
+              "text": "The bank, then. I expect that they charge her for it."
             },
             {
               "by": 1,
-              "text": "One neighbour! Hardly anybody pays with notes these days."
+              "text": "Not a penny. No, somebody broke in, back in March. They got in through the kitchen, and they emptied the till. She hasn't slept properly since."
             },
             {
               "by": 0,
-              "text": "Is that so? You know the cash machine by the station? I met the man who fills it, and I asked him how business was. He comes twice a week now. It used to be once."
+              "text": "Oh, the poor woman. I didn't know that. But she's paying for it now. My niece works there on Saturdays, and they keep a list. It's twenty or thirty people fewer, every single day."
             },
             {
               "by": 1,
-              "text": "Really? I wouldn't have thought that."
+              "text": "Really? So where do they all go?"
             },
             {
               "by": 0,
-              "text": "So somebody's still using the stuff. I bet it's young people, too. And if you ask me, the banks are behind all this."
+              "text": "To the market, I suppose. The market must be doing very well out of it, with all those extra people. And I bet there's a longer queue at the cash machine, too."
             },
             {
               "by": 1,
-              "text": "Now you're just guessing. I'll tell you who I do worry about, though, and that's my mother."
+              "text": "Now you're just guessing. I'll tell you who I do worry about, though, and that's my mother. She won't use anything but notes."
             },
             {
               "by": 0,
-              "text": "Why, can't she use a card?"
+              "text": "Ah, so that she can see what she's spending. I'm the same. You can't waste money that you haven't got."
             },
             {
               "by": 1,
-              "text": "Oh, she can! She does her shopping on her phone faster than I do. But she's got an envelope for food, one for the bus and one for presents. And when it's empty, she stops. With a card, she says, she'd be broke by the tenth."
+              "text": "Mum? She's never counted a penny in her life!"
             },
             {
               "by": 0,
-              "text": "Sensible woman. But isn't she afraid that somebody will steal it?"
+              "text": "Or doesn't she trust the bank?"
             },
             {
               "by": 1,
-              "text": "Not her. She lost her purse in March, and she just laughed."
+              "text": "She worked in one for thirty years! No, it's those little machines. She can never remember her number, so she gets it wrong three times, and then she's nearly crying."
             },
             {
               "by": 0,
-              "text": "And what about when the machines stop working? Remember that storm in January?"
+              "text": "I'm not surprised. And what about when the machines stop working? Remember that storm in January?"
             },
             {
               "by": 1,
-              "text": "Do I! I was in the café by the library. No lights, no till, and the rain coming in under the door."
+              "text": "Do I! I was in the café by the library, with my sister. No lights, no till, nothing."
             },
             {
               "by": 0,
-              "text": "So they had to close."
+              "text": "So you got a free lunch."
             },
             {
               "by": 1,
-              "text": "No, that's the funny thing. They stayed open, and they gave it all away, soup, cakes, everything. \"Pay us next week.\" And people did! But half the town had never been in there before, and now you can't get a table."
+              "text": "I wish! They sent us all out into the rain, with the soup still on the table. And it was seven days before they opened the door again."
             },
             {
               "by": 0,
-              "text": "That's a lovely story. But Mrs Fenton isn't going to give me free carrots. No, I'd make it a law. If you've got a shop, you take cash."
+              "text": "Oh dear. Still, I expect that people felt sorry for them. It must have been full after that."
             },
             {
               "by": 1,
-              "text": "Oh, come on. It's her shop! She could do one day a week. Tuesdays, perhaps, when it's quiet."
+              "text": "Not that I noticed. You can always get a table."
             },
             {
               "by": 0,
-              "text": "I'm not planning my life around Tuesdays! What about a little book? You take your vegetables, she writes it down, and at the end of the month you bring her the money, cash or card."
+              "text": "Well, there should be a law. If you've got a shop, you have to take cash."
             },
             {
               "by": 1,
-              "text": "Like my grandmother's village shop! Yes, why not? She knows us all by name, anyway."
+              "text": "Oh, come on. It's her shop! What about a little book? She writes it all down, and people pay later, at the end of the month."
             },
             {
               "by": 0,
-              "text": "And she'd only have to count coins once a month."
+              "text": "No, no. I'd forget what I owed her, and so would she. But couldn't she take cash once a week? Saturdays, for example, when my niece is there. Then she wouldn't be alone with the money."
             },
             {
               "by": 1,
-              "text": "Do you know, I think she'd say yes to that. Shall we go and ask her?"
+              "text": "Saturdays. Yes, that makes sense, and your niece is good with people. I'm at work on the other days, anyway. Shall we go and ask her?"
             },
             {
               "by": 0,
-              "text": "Come on, then. But bring your card, just in case she doesn't."
+              "text": "Come on, then. But bring your card, just in case she says no."
             }
           ]
         },
@@ -7335,37 +7321,37 @@
             {
               "id": "views-cash-q25",
               "n": 25,
-              "ask": "What annoyed the man at Fenton's?",
+              "ask": "What happened with the man's vegetables?",
               "options": [
-                "He had not been told about the change.",
-                "He had to queue behind ten people.",
-                "The people behind him were angry."
+                "He had to leave them there.",
+                "The woman behind him paid.",
+                "He paid with his own card."
               ],
-              "answer": "a",
-              "why": "He has gone there for fifteen years, but nobody said anything about it the week before.",
+              "answer": "c",
+              "why": "He had no other money that the shop would take, but then he found his card in his coat.",
               "not": {
-                "b": "The ten people were behind him, not in front.",
-                "c": "The people behind him were very nice, and one man offered to pay."
+                "a": "He very nearly did, but then he found a way to pay.",
+                "b": "She offered to do that, but he couldn't let her."
               },
-              "proof": "there wasn't a word about it the week before",
-              "focus": "attitude"
+              "proof": "right at the bottom of my coat pocket, there was my own card",
+              "focus": "detail"
             },
             {
               "id": "views-cash-q26",
               "n": 26,
               "ask": "Why did Mrs Fenton stop taking cash?",
               "options": [
-                "to make the queue quicker",
-                "to be safe from burglary",
-                "to finish work earlier"
+                "She was afraid of thieves.",
+                "Her bank charged her for it.",
+                "She was tired of counting it."
               ],
-              "answer": "c",
-              "why": "She used to count coins till nine every night, and she wants her evenings back.",
+              "answer": "a",
+              "why": "Somebody broke into the shop in March and took everything out of the till.",
               "not": {
-                "a": "The woman says that it is not quicker at all. There is a long queue now.",
-                "b": "The man thinks so, but the burglary was at the shoe shop."
+                "b": "The man expects so, but the bank does not take a penny for it.",
+                "c": "The man guesses this, but she rather liked counting the coins."
               },
-              "proof": "No, she wants her evenings back.",
+              "proof": "No, somebody broke in, back in March.",
               "focus": "reason"
             },
             {
@@ -7373,53 +7359,53 @@
               "n": 27,
               "ask": "What does the man know for certain?",
               "options": [
-                "The banks are behind the change.",
-                "The cash machine is filled more often.",
-                "Young people still use notes."
+                "The market is selling more.",
+                "Fenton's is losing customers.",
+                "The cash machine is busier."
               ],
               "answer": "b",
-              "why": "The man who fills the machine told him: it was once a week, and now it is twice.",
+              "why": "His niece works at the shop, and they keep a list: twenty or thirty people fewer every day.",
               "not": {
-                "a": "He says \"if you ask me\". That is what he believes, but he has no proof.",
-                "c": "He says \"I bet it's young people\". He does not know who takes the money out."
+                "a": "He says \"I suppose\" and \"must be\". Nobody has told him this.",
+                "c": "He says \"I bet\". He has not looked."
               },
-              "proof": "He comes twice a week now. It used to be once.",
+              "proof": "It's twenty or thirty people fewer, every single day.",
               "focus": "fact and opinion"
             },
             {
               "id": "views-cash-q28",
               "n": 28,
-              "ask": "Why does the woman's mother prefer cash?",
+              "ask": "Why does the woman's mother use cash?",
               "options": [
-                "It helps her to limit her spending.",
-                "It is easier for her than a card.",
-                "It cannot be stolen like a card."
+                "It helps her to spend less money.",
+                "She does not trust the bank.",
+                "Cards are too difficult for her."
               ],
-              "answer": "a",
-              "why": "She puts the money for each thing in an envelope, and stops when it is empty. With a card she would soon have nothing left.",
+              "answer": "c",
+              "why": "She can't remember her number when she has to put it into the machine.",
               "not": {
-                "b": "Cards are no problem for her. She shops on her phone faster than her daughter does.",
-                "c": "The man asks if she is afraid of that, but she is not. She even laughed when she lost her purse."
+                "a": "The man thinks so, because he is like that himself. But her mother has never counted a penny.",
+                "b": "She worked in a bank for thirty years."
               },
-              "proof": "And when it's empty, she stops.",
-              "focus": "cause and effect"
+              "proof": "She can never remember her number",
+              "focus": "reason"
             },
             {
               "id": "views-cash-q29",
               "n": 29,
-              "ask": "What was the result of the storm for the café?",
+              "ask": "What did the storm mean for the café?",
               "options": [
-                "It had to close for a week.",
-                "It had to throw food away.",
-                "It has more customers now."
+                "It was closed for a week.",
+                "It gave its lunches away.",
+                "It was full of people afterwards."
               ],
-              "answer": "c",
-              "why": "Many people came in for the first time that day. Now the café is so full that you can't get a table.",
+              "answer": "a",
+              "why": "It was seven days before the café opened its door again.",
               "not": {
-                "a": "The man supposes that they had to close, but they stayed open.",
-                "b": "They gave the food away. They did not throw it out, and people paid for it later."
+                "b": "The man thinks that she had a free lunch, but they had to leave their soup and go.",
+                "c": "The man expects that, but the woman can always get a table there."
               },
-              "proof": "half the town had never been in there before, and now you can't get a table",
+              "proof": "it was seven days before they opened the door again",
               "focus": "cause and effect"
             },
             {
@@ -7427,17 +7413,17 @@
               "n": 30,
               "ask": "What do the two speakers agree about?",
               "options": [
-                "how regular customers could pay",
-                "what the law should say about cash",
-                "which day would be best for cash"
+                "whether shops should have to take cash",
+                "which day would be best for cash",
+                "how people could pay at a later time"
               ],
-              "answer": "a",
-              "why": "They both like his idea: she writes everything down in a book, and people pay once a month.",
+              "answer": "b",
+              "why": "He suggests Saturdays, and she says that this makes sense. She works on the other days.",
               "not": {
-                "b": "The man would like a law, but the woman thinks that Mrs Fenton should decide about her own shop.",
-                "c": "The woman suggests Tuesdays, but the man does not want to plan his life around that."
+                "a": "He would like a law, but she thinks that it is Mrs Fenton's shop.",
+                "c": "She thinks of a little book, but he says that everybody would forget what they owed."
               },
-              "proof": "Do you know, I think she'd say yes to that.",
+              "proof": "Saturdays. Yes, that makes sense, and your niece is good with people.",
               "focus": "both speakers"
             }
           ]
@@ -7461,115 +7447,123 @@
           "turns": [
             {
               "by": 0,
-              "text": "Have you seen the message from school? No more homework until Easter!"
+              "text": "What did you make of that message from school, the week before last? No more homework until Easter!"
             },
             {
               "by": 1,
-              "text": "I have. My daughter danced round the breakfast table."
+              "text": "My daughter danced round the breakfast table."
             },
             {
               "by": 0,
-              "text": "Mine didn't. He looked at me and said, \"But what will I do after tea?\" He meant it!"
+              "text": "Mine didn't. He looked at me and said, \"But what will I do after tea?\" And he's got a point. He'll be climbing the walls by the end of the month, and I'm the one who has to live with it."
             },
             {
               "by": 1,
-              "text": "Ha! He'll think of something. But I bet you were pleased. All those tears over his spelling! An hour for ten little words!"
+              "text": "Oh, he'll think of something. I'd be more worried about his spelling."
             },
             {
               "by": 0,
-              "text": "I was, for about a minute. He spells quite well now, actually. But then I thought, hang on. That sheet of paper was all I ever saw of his day. Now I won't have a clue what they're teaching him."
+              "text": "He spells better than I do! No, that's fine."
             },
             {
               "by": 1,
-              "text": "You could ask him."
+              "text": "But don't you want to know what he's learning? That sheet of paper was all I ever saw of her day."
             },
             {
               "by": 0,
-              "text": "I do! \"What did you do today?\" \"Nothing.\" Every single day."
+              "text": "Mrs Lowe sends us a list every Monday, with all of that. Haven't you seen it? It tells you everything."
             },
             {
               "by": 1,
-              "text": "Mine says \"stuff\". So why are they doing it, do you know? My wife thinks that the teachers are fed up with marking it all."
+              "text": "Ah. My wife must get that. So why are they doing it, do you know? I suppose the teachers are fed up with marking it all."
             },
             {
               "by": 0,
-              "text": "No, the children marked it themselves, in class. I asked Mrs Lowe at the gate. It's because of the ones who come in with an empty page and feel awful. Their parents work in the evening, or they don't speak much English, so there's nobody they can ask."
+              "text": "They've never marked it. The children do that themselves, in class."
             },
             {
               "by": 1,
-              "text": "Ah. I hadn't thought of that. Well, that's a good reason."
+              "text": "Or is it for the children who get no help with it?"
             },
             {
               "by": 0,
-              "text": "It is. But does it work? That's what I'd like to know."
+              "text": "There's a club for those, on Wednesdays. No, I asked Mrs Lowe at the gate. A whole group of mums and dads had written to her. Too many tears at the kitchen table."
             },
             {
               "by": 1,
-              "text": "There's a school in Dunford that did it two years ago. It was in the paper last week, with all the figures. Their test results are exactly what they were before."
+              "text": "Well, I wasn't one of them. But does it work? There's a school in Dunford that did it two years ago, and my friend teaches there. They asked every family to write down when the light goes out. It used to be nine o'clock, and now it's half past eight."
             },
             {
               "by": 0,
-              "text": "So it did no harm. But it did no good, either."
+              "text": "Well, that's something. And their results?"
             },
             {
               "by": 1,
-              "text": "Well, I'm sure the children sleep better. And I expect they read more, too."
+              "text": "They haven't looked at those yet. But they must be better, mustn't they, if nobody's tired? And I expect they're all reading a lot more books."
             },
             {
               "by": 0,
-              "text": "You expect! Mine would just sit in front of a screen until bedtime."
+              "text": "You expect! Is your daughter reading more?"
             },
             {
               "by": 1,
-              "text": "So did mine, the first evening. Then she got bored and followed me into the kitchen. And now she's in there with me every night. She weighs the flour, she cuts up the carrots, she tells me what half of three hundred is. I haven't done so much maths for years!"
+              "text": "Er, no. She's got her nose in that tablet from tea until bath time. It used to be twenty minutes."
             },
             {
               "by": 0,
-              "text": "So it's homework after all!"
+              "text": "Oh dear. I thought she'd be in the kitchen with you. You love cooking."
             },
             {
               "by": 1,
-              "text": "Sh! Don't tell her that."
+              "text": "She came in once, the week before last. There was flour on the ceiling."
             },
             {
               "by": 0,
-              "text": "I must say, I hated homework too, at that age. But there was one thing. We had to find out about the big flood in our town, so I went and knocked at every old person's door in our street. One of them still had a shoe that had come in through his window! I talked to them for weeks. I've never forgotten it."
+              "text": "And weren't you going to do some maths with her?"
             },
             {
               "by": 1,
-              "text": "But that's a project. Nobody cries over a project."
+              "text": "I was. I even bought the book. Don't ask."
             },
             {
               "by": 0,
-              "text": "Exactly. So that's what I'd keep. One project a month, and nothing else."
+              "text": "Well, I can't say that I blame her. I couldn't stand homework, either. We once had to find out about the big flood in our town. I knocked at every door in our street, in the rain, and nobody would talk to me. I've never been so miserable!"
             },
             {
               "by": 1,
-              "text": "Once a month? Yes, I could live with that. Then they'd have time to do it properly. But no marks, please."
+              "text": "But I'm sure it was useful, in the end."
             },
             {
               "by": 0,
-              "text": "Oh, I'd give them marks! Mine won't lift a finger without one."
+              "text": "It was not! My father finished it for me the night before, and we got four out of ten."
             },
             {
               "by": 1,
-              "text": "Then it's the wrong project. No, no marks. And what about the ones with nobody to ask?"
+              "text": "Poor man! But a project isn't a bad idea, if they can choose it themselves. One a month, perhaps."
             },
             {
               "by": 0,
-              "text": "They could do it in class, with a teacher."
+              "text": "One a month? One a year is plenty! And no marks, please. Four out of ten! I can still see it."
             },
             {
               "by": 1,
-              "text": "Then it's just another lesson! No, let them stay on in the library, after school. I finish early on Fridays, so I'd sit with them."
+              "text": "No, no marks. You're right about that. And they could do it in the library, after school. I'd sit with them on Fridays."
             },
             {
               "by": 0,
-              "text": "You would. But you won't find many parents who can. We'll never agree on that. Come on, let's write to Mrs Lowe about the monthly project, at least."
+              "text": "You would. But who else has got the time? No, it should be in class, with a teacher."
             },
             {
               "by": 1,
-              "text": "Fine. You write it, and I'll check your spelling."
+              "text": "Then it's just another lesson!"
+            },
+            {
+              "by": 0,
+              "text": "Well, we'll never agree on that. Come on, let's write to Mrs Lowe about the marks, at least."
+            },
+            {
+              "by": 1,
+              "text": "Fine. You write it, and your son can check the spelling."
             }
           ]
         },
@@ -7581,17 +7575,17 @@
               "n": 25,
               "ask": "What worries the woman about the change?",
               "options": [
-                "Her son will be bored every evening.",
-                "She will lose touch with his lessons.",
-                "His spelling will get worse again."
+                "Her son will be bored in the evenings.",
+                "His spelling will get worse.",
+                "She won't see what he learns."
               ],
-              "answer": "b",
-              "why": "The sheet of paper showed her what he was learning. Now she won't have a clue, which means that she will know nothing about it.",
+              "answer": "a",
+              "why": "\"Climbing the walls\" means that he will have nothing to do and get difficult. She will have to live with it.",
               "not": {
-                "a": "Her son asks what he will do after tea, but that is not what bothers her.",
-                "c": "He cried over his spelling in the past, but she says that he spells quite well now."
+                "b": "The man would worry about that, but her son spells better than she does.",
+                "c": "That matters to the man. She gets a list from Mrs Lowe every Monday."
               },
-              "proof": "Now I won't have a clue what they're teaching him.",
+              "proof": "He'll be climbing the walls by the end of the month",
               "focus": "attitude"
             },
             {
@@ -7599,35 +7593,35 @@
               "n": 26,
               "ask": "Why has the school stopped homework?",
               "options": [
-                "Some pupils had no support with it.",
-                "The teachers were fed up with marking.",
-                "The parents complained about the work."
+                "Some children got no help.",
+                "Some parents had complained.",
+                "Marking it took too long."
               ],
-              "answer": "a",
-              "why": "Some children have nobody who can help them in the evening. They came in with an empty page and felt awful.",
+              "answer": "b",
+              "why": "A whole group of mums and dads had written to Mrs Lowe, because there were too many tears.",
               "not": {
-                "b": "The man's wife thinks so, but the children marked it themselves.",
-                "c": "Some parents work in the evening. Nobody says that they complained."
+                "a": "The man thinks of them, but there is a club for them on Wednesdays.",
+                "c": "The man supposes this, but the children mark their homework themselves."
               },
-              "proof": "there's nobody they can ask",
+              "proof": "A whole group of mums and dads had written to her.",
               "focus": "reason"
             },
             {
               "id": "views-homework-q27",
               "n": 27,
-              "ask": "What does the man know for certain about the school in Dunford?",
+              "ask": "What does the man know for certain about the children in Dunford?",
               "options": [
-                "The children sleep better now.",
-                "The children read more now.",
-                "The results are the same as before."
+                "They read more books.",
+                "They get better results.",
+                "They go to bed earlier."
               ],
               "answer": "c",
-              "why": "The figures were in the newspaper: the results are exactly what they were before.",
+              "why": "The families wrote down when the light goes out: half past eight now, and not nine o'clock.",
               "not": {
-                "a": "He says \"I'm sure\", but he only believes it. It was not in the paper.",
-                "b": "He says \"I expect\". That is a guess, and the woman does not believe it."
+                "a": "He says \"I expect\". That is only a guess.",
+                "b": "The school has not looked at the results yet. He only thinks that they must be better."
               },
-              "proof": "Their test results are exactly what they were before.",
+              "proof": "It used to be nine o'clock, and now it's half past eight.",
               "focus": "fact and opinion"
             },
             {
@@ -7635,17 +7629,17 @@
               "n": 28,
               "ask": "What has changed for the man's daughter?",
               "options": [
-                "She spends her evenings at a screen.",
-                "She helps her father to cook.",
-                "She does maths with her mother."
+                "She spends longer at a screen.",
+                "She helps him with the cooking.",
+                "She does maths out of a book."
               ],
-              "answer": "b",
-              "why": "She got bored and followed him into the kitchen. Now she weighs the flour for him every night.",
+              "answer": "a",
+              "why": "She has her nose in her tablet from tea until bath time. Before, it was twenty minutes.",
               "not": {
-                "a": "She did that on the first evening, but then she got bored.",
-                "c": "She does do some maths, but it is with her father, when they weigh things in the kitchen."
+                "b": "She came into the kitchen once. There was flour on the ceiling, and that was the end of it.",
+                "c": "The man bought a book, but \"Don't ask\" means that nothing came of it."
               },
-              "proof": "And now she's in there with me every night. She weighs the flour",
+              "proof": "She's got her nose in that tablet from tea until bath time.",
               "focus": "cause and effect"
             },
             {
@@ -7653,17 +7647,17 @@
               "n": 29,
               "ask": "Why does the woman talk about the flood?",
               "options": [
-                "to show that some tasks are worthwhile",
-                "to explain why she hated homework",
-                "to show that children worked harder then"
+                "to show how useful homework can be",
+                "to show how her father helped her",
+                "to explain why she disliked homework"
               ],
-              "answer": "a",
-              "why": "She hated homework, but she has never forgotten this one task. So she would like to keep projects.",
+              "answer": "c",
+              "why": "It is an example of homework that made her miserable. She couldn't stand it.",
               "not": {
-                "b": "She did hate homework, but the flood is the one thing that she liked.",
-                "c": "She says nothing about how hard children worked in the past."
+                "a": "The man is sure that it was useful, but she says that it was not.",
+                "b": "Her father did finish it for her, but she only says that later, and it was no real help."
               },
-              "proof": "I've never forgotten it.",
+              "proof": "I couldn't stand homework, either.",
               "focus": "purpose"
             },
             {
@@ -7671,17 +7665,17 @@
               "n": 30,
               "ask": "What do the two speakers agree about?",
               "options": [
-                "whether projects should get marks",
-                "how many projects there should be",
-                "where projects should be done"
+                "how often to have a project",
+                "whether there should be marks",
+                "where to work on a project"
               ],
               "answer": "b",
-              "why": "She would like one project a month, and he could live with that. They are going to write to Mrs Lowe about it.",
+              "why": "She does not want any marks, and he says that she is right about that. They will write to Mrs Lowe about it.",
               "not": {
-                "a": "She would give marks, and he does not want any.",
-                "c": "She wants them to be done in class, and he wants the library after school. \"We'll never agree on that.\""
+                "a": "He would like one a month, and she thinks that one a year is plenty.",
+                "c": "He thinks of the library, and she would like it to be in class. \"We'll never agree on that.\""
               },
-              "proof": "Once a month? Yes, I could live with that.",
+              "proof": "No, no marks. You're right about that.",
               "focus": "both speakers"
             }
           ]

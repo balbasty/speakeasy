@@ -79,9 +79,9 @@
     "pair-washing-heard": 1,
     "pair-parking-heard": 1,
     "pair-football-heard": 1,
-    "pair-fence-heard": 1,
     "notes-maze-heard": 1,
-    "views-homework-heard": 1
+    "views-homework-heard": 1,
+    "pair-wall-heard": 1
   },
   "casts": {
     "next-parcel-heard": [
@@ -293,16 +293,16 @@
       "bm_lewis",
       "bf_lily"
     ],
-    "pair-fence-heard": [
-      "bf_isabella",
-      "bm_george"
-    ],
     "notes-maze-heard": [
       "bm_george"
     ],
     "views-homework-heard": [
       "bf_isabella",
       "bm_lewis"
+    ],
+    "pair-wall-heard": [
+      "bf_isabella",
+      "bm_george"
     ]
   },
   "turnRest": 0.3,
@@ -360,9 +360,9 @@
     "pair-washing-heard": 40,
     "pair-parking-heard": 40,
     "pair-football-heard": 40,
-    "pair-fence-heard": 40,
     "notes-maze-heard": 40,
-    "views-homework-heard": 40
+    "views-homework-heard": 40,
+    "pair-wall-heard": 40
   },
   "beeps": {
     "beep": {
