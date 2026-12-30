@@ -121,6 +121,22 @@
     [
       "free-suitcase",
       "speech-wrongway"
+    ],
+    [
+      "pair-washing",
+      "aloud-cafe"
+    ],
+    [
+      "pair-washing",
+      "ask-repair"
+    ],
+    [
+      "views-cash",
+      "speech-shops"
+    ],
+    [
+      "next-guests",
+      "ask-guests"
     ]
   ],
   "greeting": [
