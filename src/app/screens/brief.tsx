@@ -9,7 +9,7 @@ import { CHECKED, unlisted } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'ukvi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
@@ -28,6 +28,8 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
   'languagecert-general': { how: HOW, settlement: 'general', doubt: <><b>We do not know if your scores for reading and writing count too.</b> For settlement, LanguageCert’s website shows only its B1 test. Ask before you book.</>, first: <><Here of="languagecert-general" />
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
+  'languagecert-academic': { how: 'One examiner, on a screen. You are at a test centre.', settlement: 'academic', doubt: <><b>We do not know if your scores for reading and writing count too.</b> LanguageCert’s website presents this exam for the Student visa. Ask before you book.</>, first: <><Here of="languagecert-academic" />
+    <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ielts-ukvi': { how: UKVI, settlement: 'ukvi', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</>, first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
@@ -48,6 +50,13 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>A test counts for two years before you apply. We read all of this on {CHECKED}.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://selt.languagecert.org/">LanguageCert: which test for which visa</Out></p></>,
+  academic: <><p>LanguageCert’s own website presents this test for the Student visa: level B1 for courses below degree level, and level B2 for a degree or higher. A university can ask for more, so <b>ask yours before you book</b>. The GOV.UK list does not say that the test is only for students.</p>
+    <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
+    <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your scores for reading and writing count too.</b> Ask LanguageCert or UK Visas and Immigration before you book.</p>
+    <p>A test counts for two years before you apply. We read the rules on {CHECKED}, and LanguageCert’s website on 30 December 2026.</p>
+    <p>The Home Office plans a new test in place of today’s. We found no date.</p>
+    <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
+    <p><Out href="https://selt.languagecert.org/academic-b1-c2-test">LanguageCert about this test</Out></p></>,
   ukvi: <><p>There are two versions, General Training and Academic. The speaking and the listening are the same in both. IELTS says that UK Visas and Immigration accepts both. A university, an employer or a professional body may want one of them, so <b>ask them before you book</b>.</p>
     <p>For a visa it must be “IELTS for UKVI”, at an approved centre.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>

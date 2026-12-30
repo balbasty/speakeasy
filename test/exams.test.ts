@@ -17,7 +17,7 @@ import { flags, listed, unlisted } from '../src/app/screens/Choose.tsx';
 import { DOES } from '../src/app/screens/Models.tsx';
 import { fixture, led, scripted, short, skilled } from './fixture/content.ts';
 
-const UKVI = skillsOf('ielts-ukvi').length > 0;
+const UKVI = skillsOf('ielts-ukvi').length > 0, LCA = skillsOf('languagecert-academic').length > 0;
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 describe('the exams that the app offers', () => {
@@ -57,7 +57,7 @@ describe('choosing an exam', () => {
   it('from a long list, goes by who gives the exam and then by level', () => {
     const one = (id: string, provider: string, level: Offered['level']): Offered => ({ ...EXAMS[0]!, id, provider, level }), all = [one('a', 'Zed', 'C1'), one('b', 'Trinity', 'B2'), one('c', 'Alpha', 'B1'), one('d', 'Trinity', 'A1'), one('e', 'Alpha', 'B1')];
     expect(byProvider(all).map(g => [g.provider, g.exams.map(e => e.id)])).toEqual([['Alpha', ['c', 'e']], ['Trinity', ['d', 'b']], ['Zed', ['a']]]);
-    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? [academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT']], ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
+    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? [academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT', ...(LCA ? ['Academic SELT'] : [])]], ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
   });
   it('has a tag only for what is unusual: a skill that is missing, or not on the list of GOV.UK', () => {
     const on = offered('gese-5'), off = offered('gese-7'); expect([flags(on, []), flags(on, ['reading']), flags(off, []), flags(off, ['reading'])]).toEqual([[], ['Incomplete'], ['Not yet on the GOV.UK list'], ['Incomplete', 'Not yet on the GOV.UK list']]);
@@ -65,7 +65,7 @@ describe('choosing an exam', () => {
     expect(missing('x', { x: ['speaking', 'writing'] })).toEqual(['listening', 'reading']); expect(missing('x', { x: FOUR })).toEqual([]); expect(missing('gese-5')).toEqual([]);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
-  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(UKVI ? ['ielts-ukvi'] : [])]); });
+  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(LCA ? ['languagecert-academic'] : []), ...(UKVI ? ['ielts-ukvi'] : [])]); });
   it('says on Home too what the short text about settling may not leave out', () => { const doubts = EXAMS.filter(e => BRIEF[e.id]!.doubt).map(e => e.id); expect(doubts).toEqual(EXAMS.filter(e => e.skills.length === 4).map(e => e.id)); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
     for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.scores); expect(e.partly?.missing ?? [], o.id).toEqual(missing(o.id)); expect(o.minutes, o.id).toBe(e.partly?.minutes ?? totalOf(e)); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); } }
@@ -77,8 +77,13 @@ describe('choosing an exam', () => {
     expect(about).toContain('This one asks prepared questions.'); expect(about).toContain('unofficial'); expect(own).toContain('We found no date.'); expect(own).toContain('We do not know if your scores for reading and writing count too.'); expect(own).toContain('ask them before you book');
     expect(about + own).not.toMatch(/\bbands?\b|you will pass|ready for|you need (?:General|Academic)/i);
   });
+  it.runIf(LCA)('claims no more about LanguageCert Academic than is known', () => {
+    const o = offered('languagecert-academic'), about = JSON.stringify(ABOUT[o.id]), page = read('../src/app/screens/brief.tsx'), own = page.slice(page.indexOf("'languagecert-academic': {"), page.indexOf("'ielts-ukvi': {")) + page.slice(page.indexOf('  academic: <>'), page.indexOf('  ukvi: <>'));
+    expect([o.scores, levelOf(o), o.minutes]).toEqual(['For B2 you need 60 or more in each skill.', 'levels B1 to C2', 154]); expect(about).toContain('says 30 seconds to look at the text. All six'); expect(about).toContain('We do not know which comes first.');
+    for (const said of ['does not say that the test is only for students', 'does not know if your scores for reading and writing count too', 'We found no date.', 'before you book']) expect(own).toContain(said); expect(about + own).not.toMatch(/you will pass|ready for|you need (?:this|Academic)/i);
+  });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ...(UKVI ? [['ielts-ukvi', true]] : []), ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ...(LCA ? [['languagecert-academic', true]] : []), ...(UKVI ? [['ielts-ukvi', true]] : []), ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-28'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 28 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });

@@ -48,7 +48,7 @@ function idsIn(x: unknown, all = new Set<string>()): Set<string> {
 export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 
 /** What each exam is called in the description of the site and in the terms, and what stands there where the app has only the speaking. */
-const NAMES: Record<string, [name: string, alone: string]> = { 'languagecert-general': ['LanguageCert General SELT', 'only the speaking for now'], 'ielts-ukvi': ['IELTS for UKVI', 'only the speaking part'] };
+const NAMES: Record<string, [name: string, alone: string]> = { 'languagecert-general': ['LanguageCert General SELT', 'only the speaking for now'], 'languagecert-academic': ['LanguageCert Academic SELT', 'only the speaking'], 'ielts-ukvi': ['IELTS for UKVI', 'only the speaking part'] };
 /** Fills the places of a page that are marked with the id of such an exam, as in `{ielts-ukvi}`: “, IELTS for UKVI (…)”, with what the app has of it. Without the exam, nothing stands there. */
 export function withSkills(html: string, table: Table): string {
   for (const [id, [name]] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);

@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-six: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills), and IELTS Life Skills B1. First audience: French speakers. It prepares for an exam; it is not
+eight: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, only the speaking), IELTS Life Skills B1, and IELTS for UKVI (all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -180,6 +180,18 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
   After it there are four questions: what the text is mainly about, then three for an opinion. With long answers the whole takes up to 15 minutes, and the app says so. Two parts of one mock exam are never about the same thing (`apart`).
 - LanguageCert's own website shows this test for work visas, and for settlement only its B1 test (read on 28 December 2026). The page about the exam says so, and advises asking LanguageCert or UKVI before booking.
 
+## The exam: LanguageCert Academic SELT
+
+Checked on 30 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/academic-b1-c2-test), in its
+[handbook](https://selt.languagecert.org/-/media/selt-site/faqs-documents/practice-material-languagecert-selt/languagecert-academic-selt/languagecert-academic-qualification-handbook.pdf) (version 9.0, 15 September 2025), in its practice tests, and on GOV.UK.
+
+- One test for B1 to C2, in four skills and 154 minutes. **The app has the speaking, 14 minutes.** The other skills are missing (`partly`), so the list says “Incomplete”.
+- Speaking: the four parts of General, set in student life, 3, 2, 4 and 5 minutes. The text to read aloud is academic. The talk is about a figure on the screen: one minute for notes, up to two minutes to talk, then three questions. The figure stays until the end.
+- Twenty seconds to look at the text: the six practice tests say so, and the examiner in them too. LanguageCert's page says 30, and the app mentions it.
+- The scores go from 0 to 100, and the whole exam has their average: 40 is B1, 60 is B2, 75 is C1, 90 is C2. The speaking has the five criteria of General. The app gives no score.
+- **Who it is for:** on both lists of approved tests, with 60 in each skill for B2. LanguageCert presents it for the Student visa. GOV.UK does not say that it is only for students. Whether the scores for reading and writing count for settlement was not found, as for General, so the app says that it does not know.
+- Choices of ours: everything is written for about B2, there are always five questions, and never a third role play. After the reading aloud there are the main point and three more questions, one more than in the practice tests. All figures and their places are invented.
+
 ## The exam: IELTS for UKVI
 
 Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.org/take-a-test/test-types/ielts-general-training-test/ielts-general-training-format-speaking), its
@@ -202,7 +214,7 @@ Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.o
 - **What the app does not say:** a band, a level, that somebody will pass or is ready, that our questions are as hard as the real ones, or which version or test somebody needs. It says that one skill can be taken again only at some centres.
 - **Settlement:** on both lists, with 5.5 in each of the four skills for B2 (4.0 for B1, 7.0 for C1, 8.5 for C2). The rules ask for B2 in speaking and listening from 26 March 2027. Whether low scores in reading and writing matter was not found, and the page says that we do not know.
 - The Home Office plans a new test in place of today's, and the IELTS partners have said that they will not offer to run it. No date was found.
-- `SKILLS` in `config.ts` says which skills the app has of this exam and of LanguageCert General. The build makes it from the content (`scripts/skills.ts`), in any order. Without the content of an exam, nothing in the app, the terms or the description names it. `SKILLS=ielts-ukvi:speaking npx vite build --mode fixture` makes a build with less, and `SKILLS=ielts-ukvi:` one without the exam.
+- `SKILLS` in `config.ts` says which skills the app has of this exam and of the two four-skills tests of LanguageCert. The build makes it from the content (`scripts/skills.ts`), in any order. Without the content of an exam, nothing in the app, the terms or the description names it. `SKILLS=ielts-ukvi:speaking npx vite build --mode fixture` makes a build with less, and `SKILLS=ielts-ukvi:` one without the exam.
 
 ## The exam: Trinity ISE II
 

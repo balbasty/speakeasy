@@ -44,7 +44,7 @@ describe('what the app says of them', () => {
     [['speaking', 'writing'], 'This app has the speaking and the writing of this exam. Listening and reading are not here yet.', 'only the speaking and the writing for now'],
   ])('%j', (skills, whole, site) => { expect(isHere(skills)).toBe(whole); expect(withSkills(`a{${G}}{ielts-ukvi} and b`, { [G]: skills })).toBe(`a, LanguageCert General SELT (${site}) and b`); });
   it('stands in a marked place of the description and of the terms', () => {
-    for (const f of ['index.html', 'public/terms.html']) { expect(page(f)).toContain(`{${G}}{ielts-ukvi}`); expect(withSkills(page(f), {})).not.toMatch(/General SELT|IELTS for UKVI|\{[a-z-]+\}/); expect(withSkills(page(f), { 'ielts-ukvi': ['speaking'] })).toContain('B1, IELTS for UKVI ('); }
+    for (const f of ['index.html', 'public/terms.html']) { expect(page(f)).toContain(`{${G}}{languagecert-academic}{ielts-ukvi}`); expect(withSkills(page(f), {})).not.toMatch(/(General|Academic) SELT|IELTS for UKVI|\{[a-z-]+\}/); expect(withSkills(page(f), { 'ielts-ukvi': ['speaking'] })).toContain('B1, IELTS for UKVI ('); expect(withSkills(page(f), { 'languagecert-academic': ['speaking'] })).toContain('B1, LanguageCert Academic SELT (only the speaking) and IELTS'); }
     expect(() => withSkills('LanguageCert General SELT', {})).toThrow('outside its marked place'); expect(() => withSkills('{gese-9}', {})).toThrow('no such exam');
   });
   it('knows if one of them is here with all four skills', () => { expect(allFour({})).toBe(false); expect(allFour({ a: ['speaking', 'listening', 'reading'], b: ['speaking'] })).toBe(false); expect(allFour({ a: ['speaking'], b: ['writing', 'reading', 'listening', 'speaking'] })).toBe(true); });

@@ -13,7 +13,8 @@ Until then they are marked "to check".
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home B1, then A1 and A2.
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
-9. C1 and C2 after that.
+9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **the speaking is in the app.** Reading, writing and listening come next, in any order. No person has listened to its sounds yet, and no teacher has read its content.
+10. C1 and C2 after that.
 
 ## Catalogue
 
@@ -32,14 +33,14 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Prepared topic | `topic` | GESE 4 and up, ISE | yes |
 | Learner leads with questions | `interactive` | GESE 7 and up, ISE II | yes |
 | Conversation on a subject | `conversation` | GESE, ISE, IELTS (a discussion that goes on from the talk) | yes |
-| Short questions about yourself | `personal` | LanguageCert B1 and General, IELTS Life Skills (then the two ask each other), IELTS (several about each subject) | yes |
-| Role play | `roleplay` | LanguageCert B1 and General | yes |
+| Short questions about yourself | `personal` | LanguageCert, IELTS Life Skills (then the two ask each other), IELTS (several about each subject) | yes |
+| Role play | `roleplay` | LanguageCert | yes |
 | Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner | yes; the app's examiner or partner has fixed lines, said openly |
 | Listen twice, answer aloud | `listening` | LanguageCert | yes; the learner compares the answers |
 | Listen twice, choose or write the answer | `finish`, `dialogues`, `notes`, `debate` | LanguageCert General | yes; the app marks it, because every question has a right answer |
 | Listen twice, make notes, report aloud | `report` | ISE II | yes; the learner compares the points |
-| Read a short text aloud, then answer | `aloud` | LanguageCert General | yes; the learner and an example one after the other, no score |
-| Short talk on a surprise subject | `talk` | LanguageCert B1 and General, IELTS Life Skills, IELTS (from a card) | yes |
+| Read a short text aloud, then answer | `aloud` | LanguageCert General and Academic | yes; the learner and an example one after the other, no score |
+| Short talk on a surprise subject | `talk` | LanguageCert B1 and General, IELTS Life Skills, IELTS (from a card), LanguageCert Academic (from a figure) | yes |
 | Hear the partner's talk, then ask about it | `ask` | IELTS Life Skills | yes; the partner has fixed lines |
 | Two short recordings, with choices and details | `recordings` | IELTS Life Skills | yes; the learner compares the answers |
 | Discuss something with a partner | `discuss` | IELTS Life Skills | yes; the partner has fixed lines |
