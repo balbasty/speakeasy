@@ -43,12 +43,12 @@ const HOW: Record<Spoken['kind'], string[]> = {
   'read-aloud': ['Read the text for yourself first. Where do you want to pause?', 'Then read it aloud, clearly and without hurry.', 'Afterwards you can listen to yourself, and read along.'],
   repeat: ['You hear one sentence, once.', 'Say it again at once, word for word.', 'Afterwards you hear both, and see the words.'],
   figure: ['Look at the figure. What is the most important thing? Choose two or three details.', 'Then describe it.', 'Afterwards you check the main points, and compare what you said with a model. All numbers are invented.'],
-  retell: ['You hear a talk of about a minute and a half, once. Take notes on paper.', 'Then say what it was about.', 'Afterwards you check the main points, and compare what you said with a model.'],
+  retell: ['You hear a talk of about a minute and a half, once. Take notes on paper: that is closest to the board that you get in the test.', 'Then say what it was about.', 'Afterwards you check the main points, and compare what you said with a model.'],
   'short-answer': ['You hear one question, once.', 'Answer at once. One word or two are enough.', 'Then you see the answer, and say if you had it.'],
-  discussion: ['You hear three people, once, for about two and a half minutes. Take notes on paper: who says what?', 'Then sum up the discussion.', 'Afterwards you check the main points, and compare what you said with a model.'],
+  discussion: ['You hear three people, once, for about two and a half minutes. Take notes on paper, as on the board that you get in the test: who says what?', 'Then sum up the discussion.', 'Afterwards you check the main points, and compare what you said with a model.'],
   situation: ['You read about a situation, and hear the same words once.', 'Then speak as you would to that person.', 'Afterwards you compare what you said with an example.'],
 };
-const HARD = 'In the test, three seconds of silence end the recording. Here they do not, so you can stop and think.', JUDGE = 'The app does not mark what you say.';
+const HARD = 'In the test, three seconds of silence can end the recording. Here they never do, so you can stop and think.', JUDGE = 'The app does not mark what you say.';
 const NUMBERS = [3, 5, 10] as const;
 /** What came of the time to speak. `take`: null without a recording. In memory only, and only until the next exercise. */
 interface Said { take: Take | null; secs: number; cut?: string }
@@ -78,7 +78,7 @@ export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 's
     {long && all.length > 1 && <section class="card"><h2>What it is about</h2><Choice label="Practise with" value={pick} folded="Choose a subject" onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the test' }, ...all.map(i => ({ value: i.id, name: i.title, more: uses(i.id) ? 'Practised before.' : '' }))]} /></section>}
     <section class="card start"><h2>Ready?</h2>{!long && <div class="how-many"><p id="how-many">How many exercises?</p><div class="seg" role="group" aria-labelledby="how-many">{NUMBERS.map(x => <button key={x} type="button" aria-pressed={x === n} onClick={() => setN(x)}>{x}</button>)}</div></div>}
       <div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>As in the test</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div>
-        <p class="soft">{!timed ? 'There is no clock. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} to speak. The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
+        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} to speak. The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
       <div class="row"><button type="button" class="btn main" onClick={() => void begin(true)}>Start and record</button><button type="button" class="btn" onClick={() => void begin(false)}>Start without recording</button></div>
       <p class="soft">{(kind ? KINDS[kind].needs.sound : true) && 'You need sound: headphones are best. '}The microphone is on only while you speak. A recording is only on this page. It is deleted when you go on or leave.</p></section>
   </Frame>;

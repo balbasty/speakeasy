@@ -20,7 +20,7 @@ async function solve(page, right = true) {
   else if (i.kind === 'order') {
     // One press at a time, as a person would: each part goes up to its place.
     const now = async () => Promise.all((await page.locator('.order > li > p').allInnerTexts()).map(async t => i.parts.indexOf(t)));
-    for (let to = 0; to < (right ? i.parts.length : 2); to++) for (let at = (await now()).indexOf(to); at > to; at--) await page.locator('.order > li').nth(at).getByRole('button', { name: /^Move up/ }).click();
+    for (let to = 0; to < (right ? i.parts.length : 1); to++) for (let at = (await now()).indexOf(to); at > to; at--) await page.locator('.order > li').nth(at).getByRole('button', { name: /^Move up/ }).click();
   } else for (const [k, o] of i.options.entries()) if (right ? o.correct : k === i.options.findIndex(x => !x.correct)) await page.locator('.one-of label').nth(k).click();
   return i;
 }

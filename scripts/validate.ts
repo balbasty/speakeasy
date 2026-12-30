@@ -57,7 +57,7 @@ const banks = BANKED.filter(e => !COMING.includes(e) || existsSync(`content/${e}
   const exam = data as Exam, folder = `public/audio/${name}`, list = `scripts/audio-${name}.json`, files = new Map((existsSync(folder) ? readdirSync(folder) : []).map(f => [f, readFileSync(`${folder}/${f}`)])), size = [...files.values()].reduce((n, b) => n + b.length, 0) / 1e6;
   if (linesOf(exam).length) {
     const made = read(list) as Manifest, not = [...unready(exam, made).map(e => `audio ${e}`), ...checkAudio(exam, files)]; if (not.length) fail(not.map(e => `${name} ${e}`));
-    for (const [f, b] of files) if (b.length < 5000) not.push(`audio ${f} is too short`); if (size > LIMIT) not.push(`audio is ${size.toFixed(1)} MB, and the limit is ${LIMIT}`);
+    for (const [f, b] of files) if (b.length < 5000) not.push(`audio ${f} is too short`); if (size > (MORE[name] ?? LIMIT)) not.push(`audio is ${size.toFixed(1)} MB, and the limit is ${MORE[name] ?? LIMIT}`);
     not.push(...outdated(examClips(exam, made), made).map(id => `audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`)); if (not.length) fail(not.map(e => `${name} ${e}`));
   }
   console.log(`${exam.name}: ${holdsOf(exam.bank!)}${files.size ? `, with ${files.size} sounds of ${size.toFixed(1)} MB` : ''}.`); return exam;
