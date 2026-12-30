@@ -357,7 +357,7 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 ## LanguageCert Academic
 
-The content is `content/languagecert-academic.json`. `partly` names the skills that it does not have yet. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
+The content is `content/languagecert-academic.json`. It has all four skills, so it has no `partly`. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
 
 Drafts are files of their own, with any of the parts named, also only one of them. What only a whole set or exam can show, such as the numbers in a set, the letters over all papers and the pairs in `apart`, is checked later, by `npm run validate`.
 
@@ -493,12 +493,17 @@ The 22 sounds of its second set were made on the same day and heard by the same 
 
 The 200 lines of LanguageCert Academic's speaking were made on 30 December 2026, with the settings of General: speed 0.8, and 0.7 for the texts to read aloud. The same two models listened to all of them. Two lines had a sound too many at the start of a sentence (“Oh”, “Trees”), and got other words.
 
+The 60 sounds of its listening, two sets, were made on the same day. The narrator is the examiner's voice. The conversations have changing pairs of a woman (`bf_lily`, `bf_isabella`) and a man (`bm_george`, `bm_lewis`). In the discussions `bm_lewis` leads, and the others are `bf_lily` and `bm_george`. The talks have `bf_alice` and `bm_george`.
+Each part has its own speed in `speeds`: 0.77 to 0.95 for the first part, 0.8 to 0.84 for the conversations (149 to 162 words a minute), 0.7 and 0.78 for the talks, and 0.74 for the discussions (136 to 141). A voice at the same speed does not always talk equally fast, so measure words a minute.
+The same two models listened to all of them. A few words that both heard wrongly were changed, such as “I'd imagined” and “Somebody's stood”, and so were turns with a stray sound before their first word. What is left is numbers, short forms and spelling. The mock exam takes about 42 minutes. No person has listened yet.
+All sounds of this exam are 20.9 MB, so its limit in `scripts/validate.ts` is 21 MB.
+
 The 60 sounds of LanguageCert General's listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
 The mock exam takes 29½ to 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
 
 The 38 sounds of sets C and D were made on 30 December 2026, with the same voices and speeds, and the same two models listened to all of them. The talks have `bf_alice` and `bm_george`. Four recordings got other words (“Ha!” was heard as “half”, “Mia's mum” as “me as mum”), and one line has no last full stop. Every answer and every `proof` was then heard by at least one model, but for numbers written in figures and short forms.
-All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for the others. No person has listened yet.
+All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for most others. No person has listened yet.
 
 ### Other people as the examiner
 
