@@ -1,16 +1,23 @@
-// Checks a set for the listening of IELTS for UKVI before it is in the content, and before it has any sound. Usage: node scripts/try-listening.ts [--exam ielts-ukvi] <file.json>
-// The file has { "heard": …, "enquiry": { "items": […] }, "briefing": …, "tutorial": …, "lecture": … }. See docs/CONTENT.md.
+// Checks a set for the listening of IELTS for UKVI or of LanguageCert Academic before it is in the content, and before it has any sound. Usage: node scripts/try-listening.ts [--exam ielts-ukvi|languagecert-academic] <file.json>
+// The file has { "heard": …, "enquiry": { "items": […] }, "briefing": …, "tutorial": …, "lecture": … }. For LanguageCert Academic, it has any of "finish", "dialogues", "notes" and "debate", and "heard" once there is a whole set. See docs/CONTENT.md.
 import { readFileSync } from 'node:fs';
 import { wordCount } from '../src/app/lib/paper.ts';
-import { ONCE, blocksOf, type Exam } from '../src/app/lib/types.ts';
-import { saidIn } from './check-heard.ts';
+import { HEARD, ONCE, blocksOf, type Exam } from '../src/app/lib/types.ts';
+import { ALONE, alone, strange } from './alone.ts';
+import { checkHeard, saidIn } from './check-heard.ts';
 import { RULES, checkExam } from './check-exam.ts';
 import { checkOnce } from './check-once.ts';
 import { listed, skillsIn } from './skills.ts';
 
-const args = process.argv.slice(2), at = args.indexOf('--exam'), id = at < 0 ? 'ielts-ukvi' : args.splice(at, 2)[1] ?? '', file = args[0], known = Object.entries(RULES).flatMap(([k, r]) => (r.once ? [k] : []));
+const args = process.argv.slice(2), at = args.indexOf('--exam'), id = at < 0 ? 'ielts-ukvi' : args.splice(at, 2)[1] ?? '', file = args[0], known = [...Object.entries(RULES).flatMap(([k, r]) => (r.once ? [k] : [])), ...ALONE];
 if (!file || !known.includes(id)) { console.error(`Usage: node scripts/try-listening.ts [--exam ${known.join('|')}] <file.json>`); process.exit(1); }
-const read = (f: string | URL) => JSON.parse(readFileSync(f, 'utf8')) as Exam, { partly, ...exam } = read(new URL(`../content/${id}.json`, import.meta.url)), mine = read(file);
+const read = (f: string | URL) => JSON.parse(readFileSync(f, 'utf8')) as Exam;
+if (ALONE.includes(id)) {
+  const mine = read(file), { errors, stopped } = alone(id, mine, checkHeard), all = [...strange(mine, ['heard', ...HEARD], 'listening'), ...errors], items = HEARD.flatMap(p => mine[p]?.items ?? []); if (!items.length) all.push('There are no recordings');
+  if (!all.length) for (const x of items) console.log(`${x.id}: ${wordCount(saidIn(x.recording))} words, ${x.recording.turns.length} turns`);
+  console.log(all.length ? `${all.join('\n')}\n\n${all.length} problems.${stopped}` : `No problems.${mine.heard ? '' : ' There is no “heard” yet, so the numbers of the questions and the balance of a whole set were not checked.'} A person must still read every question, and answer it from the page alone and from the words.`); process.exit(all.length ? 1 : 0);
+}
+const { partly, ...exam } = read(new URL(`../content/${id}.json`, import.meta.url)), mine = read(file);
 const here = skillsIn({ ...exam, ...(partly && { partly }), heard: mine.heard ?? {} } as Exam)!, missing = (partly?.missing ?? []).filter(s => s !== 'listening');
 const whole = { ...exam, ...(missing.length && { partly: { ...partly, here: listed(here), missing } }), ...mine } as Exam, errors = checkExam(whole);
 // All of it at once, also what only a whole set can show. If the form is too far from right, the second half stops where it cannot go on.

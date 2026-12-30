@@ -1,6 +1,6 @@
 // Makes the audio for an exam, or for the general practice: one MP3 per line, and only for lines that changed.
 // Needs a separate folder with kokoro-js installed, and ffmpeg. See docs/CONTENT.md.
-//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|ielts-life-b1|ielts-ukvi|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
+//   node scripts/make-audio.mjs --tts <folder> [--exam gese-7|gese-5|languagecert-b1|languagecert-general|languagecert-academic|ielts-life-b1|ielts-ukvi|ise-2|general] [--limit 60] [--only id,id] [--jobs 2] [--dry]
 //   node scripts/make-audio.mjs --exam gese-5 --person callum --piper <python with piper-tts> --piper-voices <folder>   Another person of src/people.json as the examiner. One with a voice of Kokoro needs --tts, and some need both. make-voice.mjs does this and listens too.
 //   --models <folder>   The model of Kokoro as scripts/voice-models.mjs gets it. Without it, kokoro-js gets the newest from Hugging Face.
 //   node scripts/make-audio.mjs --tts <folder> --trial <file.json>   A trial outside the repository: the file has the settings of a manifest, and `recordings`. The sounds go beside it.
