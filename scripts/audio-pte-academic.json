@@ -1,0 +1,420 @@
+{
+  "speed": 0.78,
+  "speeds": {
+    "he-market": 0.8,
+    "he-museum": 0.86,
+    "he-trip": 0.78,
+    "hg-bridge": 0.75,
+    "hg-clothes": 0.86,
+    "hg-harbour": 0.87,
+    "hg-lab": 0.77,
+    "hg-maps": 0.87,
+    "hg-pond": 0.75,
+    "hg-queue": 0.87,
+    "hg-rent": 0.79,
+    "sp-ferry": 0.8,
+    "sp-mentor": 0.81,
+    "sp-notes": 0.79,
+    "sp-plates": 0.91,
+    "sp-river": 0.83,
+    "wd-access": 0.87,
+    "wd-argument": 0.77,
+    "wd-card": 0.81,
+    "wd-chapter": 0.86,
+    "wd-check": 0.77,
+    "wd-count": 0.87,
+    "wd-crisis": 0.86,
+    "wd-debate": 0.86,
+    "wd-decision": 0.86,
+    "wd-doubled": 0.86,
+    "wd-eggs": 0.86,
+    "wd-evidence": 0.77,
+    "wd-farmers": 0.87,
+    "wd-fees": 0.87,
+    "wd-fruit": 0.86,
+    "wd-group": 0.77,
+    "wd-harder": 0.77,
+    "wd-helpers": 0.86,
+    "wd-houses": 0.77,
+    "wd-labs": 0.77,
+    "wd-lake": 0.86,
+    "wd-languages": 0.86,
+    "wd-late": 0.87,
+    "wd-leaves": 0.87,
+    "wd-metal": 0.86,
+    "wd-method": 0.77,
+    "wd-miss": 0.77,
+    "wd-modules": 0.8,
+    "wd-moved": 0.8,
+    "wd-novel": 0.8,
+    "wd-phones": 0.87,
+    "wd-photos": 0.86,
+    "wd-practise": 0.86,
+    "wd-prices": 0.77,
+    "wd-program": 0.86,
+    "wd-purpose": 0.86,
+    "wd-quiet": 0.77,
+    "wd-repeat": 0.87,
+    "wd-report": 0.86,
+    "wd-results": 0.7,
+    "wd-roof": 0.77,
+    "wd-shelf": 0.78,
+    "wd-slides": 0.86,
+    "wd-sorry": 0.94,
+    "wd-source": 0.86,
+    "wd-speaker": 0.87,
+    "wd-sugar": 0.86,
+    "wd-summary": 0.87,
+    "wd-support": 0.77,
+    "wd-survey": 0.77,
+    "wd-tank": 0.86,
+    "wd-terms": 0.7,
+    "wd-theatre": 0.77,
+    "wd-theories": 0.77,
+    "wd-tickets": 0.86,
+    "wd-tours": 0.87,
+    "wd-tutor": 0.87,
+    "wd-walls": 0.86,
+    "wd-weather": 0.86,
+    "wd-women": 0.86
+  },
+  "loudness": -18,
+  "turnRest": 0.35,
+  "lead": 0.4,
+  "end": {
+    "hz": 520,
+    "secs": 0.7,
+    "loud": 0.35,
+    "rest": 0.12
+  },
+  "casts": {
+    "wd-moved": [
+      "bf_lily"
+    ],
+    "wd-shelf": [
+      "bm_george"
+    ],
+    "wd-miss": [
+      "bf_isabella"
+    ],
+    "wd-source": [
+      "bm_lewis"
+    ],
+    "wd-slides": [
+      "bf_lily"
+    ],
+    "wd-repeat": [
+      "bm_george"
+    ],
+    "wd-quiet": [
+      "bf_isabella"
+    ],
+    "wd-purpose": [
+      "bm_lewis"
+    ],
+    "wd-novel": [
+      "bf_lily"
+    ],
+    "wd-phones": [
+      "bm_george"
+    ],
+    "wd-labs": [
+      "bf_isabella"
+    ],
+    "wd-harder": [
+      "bm_lewis"
+    ],
+    "wd-doubled": [
+      "bf_lily"
+    ],
+    "wd-card": [
+      "bm_george"
+    ],
+    "wd-theories": [
+      "bf_isabella"
+    ],
+    "wd-report": [
+      "bm_lewis"
+    ],
+    "wd-tickets": [
+      "bf_lily"
+    ],
+    "wd-farmers": [
+      "bm_george"
+    ],
+    "wd-survey": [
+      "bf_isabella"
+    ],
+    "wd-terms": [
+      "bm_lewis"
+    ],
+    "wd-crisis": [
+      "bf_lily"
+    ],
+    "wd-tours": [
+      "bm_george"
+    ],
+    "wd-argument": [
+      "bf_isabella"
+    ],
+    "wd-lake": [
+      "bm_lewis"
+    ],
+    "wd-results": [
+      "bf_lily"
+    ],
+    "wd-access": [
+      "bm_george"
+    ],
+    "wd-evidence": [
+      "bf_isabella"
+    ],
+    "wd-debate": [
+      "bm_lewis"
+    ],
+    "wd-languages": [
+      "bf_lily"
+    ],
+    "wd-late": [
+      "bm_george"
+    ],
+    "wd-roof": [
+      "bf_isabella"
+    ],
+    "wd-fruit": [
+      "bm_lewis"
+    ],
+    "wd-photos": [
+      "bf_lily"
+    ],
+    "wd-count": [
+      "bm_george"
+    ],
+    "wd-check": [
+      "bf_isabella"
+    ],
+    "wd-practise": [
+      "bm_lewis"
+    ],
+    "wd-program": [
+      "bf_lily"
+    ],
+    "wd-summary": [
+      "bm_george"
+    ],
+    "wd-houses": [
+      "bf_isabella"
+    ],
+    "wd-helpers": [
+      "bm_lewis"
+    ],
+    "wd-eggs": [
+      "bf_lily"
+    ],
+    "wd-sorry": [
+      "bm_george"
+    ],
+    "wd-method": [
+      "bf_isabella"
+    ],
+    "wd-modules": [
+      "bm_lewis"
+    ],
+    "wd-sugar": [
+      "bf_lily"
+    ],
+    "wd-speaker": [
+      "bm_george"
+    ],
+    "wd-prices": [
+      "bf_isabella"
+    ],
+    "wd-chapter": [
+      "bm_lewis"
+    ],
+    "wd-decision": [
+      "bf_lily"
+    ],
+    "wd-fees": [
+      "bm_george"
+    ],
+    "wd-support": [
+      "bf_isabella"
+    ],
+    "wd-tank": [
+      "bm_lewis"
+    ],
+    "wd-walls": [
+      "bf_lily"
+    ],
+    "wd-tutor": [
+      "bm_george"
+    ],
+    "wd-theatre": [
+      "bf_isabella"
+    ],
+    "wd-metal": [
+      "bm_lewis"
+    ],
+    "wd-women": [
+      "bf_lily"
+    ],
+    "wd-leaves": [
+      "bm_george"
+    ],
+    "wd-group": [
+      "bf_isabella"
+    ],
+    "wd-weather": [
+      "bm_lewis"
+    ],
+    "sp-costumes": [
+      "bf_isabella"
+    ],
+    "sp-river": [
+      "bm_george"
+    ],
+    "sp-notes": [
+      "bf_lily"
+    ],
+    "sp-plates": [
+      "bm_lewis"
+    ],
+    "sp-dig": [
+      "bf_isabella"
+    ],
+    "sp-mentor": [
+      "bm_george"
+    ],
+    "sp-ants": [
+      "bf_lily"
+    ],
+    "sp-ferry": [
+      "bm_lewis"
+    ],
+    "he-room": [
+      "bf_isabella"
+    ],
+    "he-poster": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "he-museum": [
+      "bm_lewis"
+    ],
+    "he-trip": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "he-market": [
+      "bf_lily"
+    ],
+    "hg-lab": [
+      "bf_lily"
+    ],
+    "hg-maps": [
+      "bm_lewis"
+    ],
+    "hg-pond": [
+      "bf_isabella"
+    ],
+    "hg-harbour": [
+      "bm_george"
+    ],
+    "hg-clothes": [
+      "bf_lily"
+    ],
+    "hg-rent": [
+      "bm_lewis"
+    ],
+    "hg-bridge": [
+      "bf_isabella"
+    ],
+    "hg-queue": [
+      "bm_george"
+    ]
+  },
+  "lines": {
+    "he-market": "d283a21d6bcbebbb",
+    "he-museum": "db36276ed216f1c4",
+    "he-poster": "566e0a8f6d42c0c1",
+    "he-room": "fb223e7aa7da4b26",
+    "he-trip": "60a955049316a0a5",
+    "hg-bridge": "b22b8e6e3f61596e",
+    "hg-clothes": "8bead79ad409dc5d",
+    "hg-harbour": "bdea67957933780b",
+    "hg-lab": "3028a10eec1e9cfa",
+    "hg-maps": "57311d54c4286251",
+    "hg-pond": "101b1b6e9838471d",
+    "hg-queue": "5801d22cec5dedc7",
+    "hg-rent": "0936caf131811b0a",
+    "sp-ants": "6692875124b32646",
+    "sp-costumes": "e418ed92d34624f1",
+    "sp-dig": "de8a976c24277e5a",
+    "sp-ferry": "56fa97ad7930f308",
+    "sp-mentor": "9311a305876d0a97",
+    "sp-notes": "1f201e8ea218ab9d",
+    "sp-plates": "d399190c3165dc68",
+    "sp-river": "8fe176d123b3572a",
+    "wd-access": "7ee794a0070c50a2",
+    "wd-argument": "b9c5d6151297a54c",
+    "wd-card": "4e6475d834abb44d",
+    "wd-chapter": "ba38c34cf04d1e9f",
+    "wd-check": "f5f92abed0abe522",
+    "wd-count": "94b38560b917ad40",
+    "wd-crisis": "df482291d9db5caa",
+    "wd-debate": "2792ae7524f426d3",
+    "wd-decision": "7d992e4c5228559d",
+    "wd-doubled": "76923ad9692f7480",
+    "wd-eggs": "e156d43337d66e7f",
+    "wd-evidence": "360570af7e704ebb",
+    "wd-farmers": "2695cf35dfaac72c",
+    "wd-fees": "8b8d746fcd55ba79",
+    "wd-fruit": "b43554bacbeaf3cd",
+    "wd-group": "4fa2e9340dc34bd7",
+    "wd-harder": "e50c4d6b1e38c954",
+    "wd-helpers": "2170ef3752b8dc03",
+    "wd-houses": "679164f348628620",
+    "wd-labs": "a43a54a87b6878ed",
+    "wd-lake": "ad837a299826eabb",
+    "wd-languages": "8947da0405dabad4",
+    "wd-late": "e25f8da1b8f40d6b",
+    "wd-leaves": "2d05749ad0c5b90e",
+    "wd-metal": "e7b44f7946a89bb4",
+    "wd-method": "8bf1b89b44fd976c",
+    "wd-miss": "c603f5fb94631ba8",
+    "wd-modules": "8cc26688f61081d4",
+    "wd-moved": "28774feca6c2ed9e",
+    "wd-novel": "ca7d13e1533c56cd",
+    "wd-phones": "570e0d8ea158cef5",
+    "wd-photos": "a5738789d8e2105f",
+    "wd-practise": "6f600184a8ade1a3",
+    "wd-prices": "1d7db54424c35463",
+    "wd-program": "c822b5a7192e7f1b",
+    "wd-purpose": "01ac980828c3dacf",
+    "wd-quiet": "deed2288e3abbda9",
+    "wd-repeat": "0b53651396c7ce09",
+    "wd-report": "6e87dc6c84ee35af",
+    "wd-results": "0a6924c0eccc6b4d",
+    "wd-roof": "9682545ee3308a38",
+    "wd-shelf": "95aa882dcc45e541",
+    "wd-slides": "e5b15439b30edc48",
+    "wd-sorry": "27b6933281b15719",
+    "wd-source": "99b216f22c22e0a0",
+    "wd-speaker": "d96a2968cf3a7121",
+    "wd-sugar": "fd1342d27b59c8cf",
+    "wd-summary": "3d39cc80b2bc6cb3",
+    "wd-support": "a66274b21579b31b",
+    "wd-survey": "01faf6794d442db5",
+    "wd-tank": "162d286592329edb",
+    "wd-terms": "507f05e3ea2eb589",
+    "wd-theatre": "4a66563730a6c9ff",
+    "wd-theories": "a9736384dbde52d8",
+    "wd-tickets": "419056469f2b9910",
+    "wd-tours": "b5382c5b1b9dba32",
+    "wd-tutor": "a89ad3b48b1cd6eb",
+    "wd-walls": "25110582b6c2c103",
+    "wd-weather": "d1e2cb55ac79b4d6",
+    "wd-women": "957be20e9a32143a"
+  }
+}
