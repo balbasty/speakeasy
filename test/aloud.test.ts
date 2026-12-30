@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkContent } from '../scripts/check-content.ts';
+import { only } from '../scripts/skills.ts';
 import { checkExam } from '../scripts/check-exam.ts';
 import { answer, aloud as said, begin, heard, kindOf, linesIn, mostSecs, opening, planOf, planOne, sounds, speaking, spoken, tick, turnLeft, type Mock, type Plan } from '../src/app/lib/mock.ts';
 import { inLetters, inList, inMinutes, lengthOf, mockName, mockTime, shortOf, wholeOf } from '../src/app/lib/phases.ts';
@@ -102,7 +103,7 @@ describe('LanguageCert General, speaking', () => {
       const random = chance(seed), done = new Map<string, number>(), ids = planOf(real, id => { if (!done.has(id)) done.set(id, seed % 3 ? Math.floor(random() * 40) : 0); return done.get(id)!; }, chance(seed + 7000)).parts.flatMap(p => p.script!.ids), all = new Set([...ids, ...ids.map(areaOf)]); expect(ids).toHaveLength(9);
       for (const g of real.apart!) { const both = g.filter(x => all.has(x)); expect(both.length, both.join(' and ')).toBeLessThanOrEqual(1); for (const x of both) met.add(x); }
     }
-    for (const x of real.apart!.flat()) expect(met.has(x), `${x} still comes`).toBe(true);
+    for (const x of only(real, ['speaking'], 142).apart!.flat()) expect(met.has(x), `${x} still comes`).toBe(true);
     const apart = { ...real }; delete apart.apart; let clash = 0; for (let seed = 1; seed <= 300; seed++) { const ids = planOf(apart, none, chance(seed)).parts.flatMap(p => p.script!.ids), all = new Set([...ids, ...ids.map(areaOf)]); if (real.apart!.some(g => g.filter(x => all.has(x)).length > 1)) clash++; } expect(clash).toBeGreaterThan(30); // without the list they do meet
   });
   it('says the same times on its page as in its content', () => {
@@ -116,7 +117,7 @@ describe('LanguageCert General, speaking', () => {
   const all = (change: (x: Exam) => void) => { const x = structuredClone(real); change(x); const errors = checkExam(x); return (errors.length ? errors : checkContent(x)).join('\n'); }; // in the order of validate.ts
   it('passes its checks', () => { expect(all(() => {})).toBe(''); });
   /** As before it had a writing, whether the content has one now or not. */
-  const less = (x: Exam) => { delete x.sources; delete x.writing; x.paper!.minutes = 50; x.paper!.parts.splice(4); x.partly = { here: 'speaking, listening and reading', missing: ['writing'], minutes: 142 }; return x; };
+  const less = (x: Exam) => { delete x.sources; delete x.writing; x.paper!.minutes = 50; x.paper!.parts.splice(4); x.apart = x.apart!.filter(g => !g.some(id => /^(answer|free)-/.test(id))); x.partly = { here: 'speaking, listening and reading', missing: ['writing'], minutes: 142 }; return x; };
   it('passes them without a writing too', () => { expect(all(less)).toBe(''); });
   it.each<[string, (x: Exam) => void, string]>([
     ['says no longer that something is missing', x => { delete less(x).partly; }, 'partly'], ['other minutes for the whole exam', x => { less(x).partly!.minutes = 13; }, 'partly.minutes'], ['another skill than the one it has', x => { less(x).partly!.here = 'listening'; }, 'partly.here'], ['speaking as a skill that is missing', x => { less(x).partly!.missing = ['speaking']; }, 'partly.missing'],

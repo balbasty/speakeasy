@@ -34,7 +34,13 @@ export function only(e: Exam, skills: readonly Skill[] | undefined, whole: numbe
   drop('whole'); if (gone.includes('listening')) drop('heard', ...HEARD, ...ONCE); if (gone.includes('reading')) drop(...READS, ...SECTIONS, ...STUDIES); if (gone.includes('writing')) drop('sources', 'writing', 'chart');
   const parts = (e.paper?.parts ?? []).filter(p => x[p.phase]), { academic, ...plan } = e.paper ?? { parts: [] }, other = differs(e).filter(s => !gone.includes(s)).length ? academic!.filter(p => x[p.phase]) : [];
   if (parts.length) x.paper = { ...plan, minutes: parts.reduce((n, p) => n + p.minutes, 0), parts, ...(other.length && { academic: other }) }; else drop('paper');
+  if (e.apart) { const here = idsIn({ ...x, apart: [] }); x.apart = e.apart.map(g => g.filter(id => here.has(id))).filter(g => g.length > 1); } // what is alike with something that is gone
   return x;
+}
+/** Every id in the content. */
+function idsIn(x: unknown, all = new Set<string>()): Set<string> {
+  if (typeof x === 'object' && x) { if ('id' in x && typeof x.id === 'string') all.add(x.id); for (const v of Object.values(x)) idsIn(v, all); }
+  return all;
 }
 /** “a, b and c” */
 export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());

@@ -48,4 +48,5 @@ describe('what the app says of them', () => {
     expect(() => withSkills('LanguageCert General SELT', {})).toThrow('outside its marked place'); expect(() => withSkills('{gese-9}', {})).toThrow('no such exam');
   });
   it('knows if one of them is here with all four skills', () => { expect(allFour({})).toBe(false); expect(allFour({ a: ['speaking', 'listening', 'reading'], b: ['speaking'] })).toBe(false); expect(allFour({ a: ['speaking'], b: ['writing', 'reading', 'listening', 'speaking'] })).toBe(true); });
+  it('leaves no pair behind of which only one is here', () => { const e = writer(), [a, b] = [e.talk!.topics[0]!.id, e.writing!.tasks[0]!.id], x = { ...e, apart: [...e.apart!, [a, b], [a, b, e.reading!.papers[0]!.id]] }; expect(only(x, ['speaking', 'listening'], 142).apart).toEqual(e.apart); expect(only(x, ['speaking', 'reading'], 142).apart).toEqual([...e.apart!, [a, e.reading!.papers[0]!.id]]); });
 });

@@ -89,6 +89,38 @@
     [
       "ask-area-4",
       "speech-newplace"
+    ],
+    [
+      "pair-jacket",
+      "aloud-cafe"
+    ],
+    [
+      "pair-jacket",
+      "ask-repair"
+    ],
+    [
+      "pair-lemon",
+      "aloud-garden"
+    ],
+    [
+      "pair-lemon",
+      "answer-garden"
+    ],
+    [
+      "reading-chess",
+      "aloud-letters"
+    ],
+    [
+      "reading-housesitter",
+      "role-keys"
+    ],
+    [
+      "free-spare-room",
+      "ask-guests"
+    ],
+    [
+      "free-suitcase",
+      "speech-wrongway"
     ]
   ],
   "greeting": [
