@@ -10,14 +10,15 @@ export interface Step { item: Played; again?: true }
 export interface Run { phase: Kind | typeof MIXED; steps: readonly Step[] }
 /** Where a round has got to. In memory only. `ms`: how long each item took, until it was checked. */
 export interface Going { run: Run; at: number; stage: 'do' | 'why' | 'end'; answers: Answers; marks: Readonly<Record<string, Mark>>; ms: Readonly<Record<string, number>>; clock: Clock }
-export type Filter = 'all' | 'no-sound' | 'no-speaking';
+/** `sound`: only what is heard, without speaking. */
+export type Filter = 'all' | 'no-sound' | 'no-speaking' | 'sound';
 export const FEWEST = 3, MOST = 10;
 
 /** The kinds that somebody can practise. */
 export const offeredIn = (bank: readonly Item[]): Played['kind'][] => PLAYED.filter(k => kindsIn(bank).includes(k));
 /** What a round can take from: one kind, or all kinds that a filter leaves. Only kinds that the bank holds enough of. */
 export function poolOf(bank: readonly Item[], of: Kind | Filter): Played[] {
-  const kinds = offeredIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic));
+  const kinds = offeredIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic) || (of === 'sound' && !!KINDS[k].needs.sound && !KINDS[k].needs.mic));
   return bank.filter(isPlayed).filter(i => kinds.includes(i.kind));
 }
 /** The items used least. A mix goes in the order of the test. */
@@ -36,10 +37,15 @@ export function check(g: Going, now: number): Going {
   return { ...g, stage: 'why', marks: { ...g.marks, [item.id]: mark }, ms: { ...g.ms, [item.id]: elapsed(g.clock, now) }, run: mark.points < mark.of ? { ...g.run, steps: [...g.run.steps, { item, again: true }] } : g.run };
 }
 /** The only way to move: there is no way back. */
-export function next(g: Going, now: number): Going {
-  if (g.stage !== 'why') return g;
+export const next = (g: Going, now: number): Going => (g.stage === 'why' ? onward(g, now) : g);
+/** Leaves an item without a check, because its sound is not here. It is not counted, and it does not come back. */
+export const pass = (g: Going, now: number): Going => (g.stage === 'do' ? onward(g, now) : g);
+/** From the beginning, because something came between. The time goes on. */
+export const anew = (g: Going): Going => { const step = stepOf(g); return step && g.stage === 'do' ? { ...g, answers: without(g.answers, step.item) } : g; };
+const without = (a: Answers, { id }: Item): Answers => Object.fromEntries(Object.entries(a).filter(([k]) => k !== id && !k.startsWith(`${id}.`)));
+function onward(g: Going, now: number): Going {
   const at = g.at + 1, step = g.run.steps[at]; if (!step) return { ...g, stage: 'end' };
-  const answers = step.again ? Object.fromEntries(Object.entries(g.answers).filter(([k]) => k !== step.item.id && !k.startsWith(`${step.item.id}.`))) : g.answers; // it begins empty
+  const answers = step.again ? without(g.answers, step.item) : g.answers; // it begins empty
   return { ...g, at, stage: 'do', answers, clock: goOn(newClock(), now) };
 }
 /** The mistakes that would still come back are left. */

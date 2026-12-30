@@ -4,7 +4,7 @@ import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
 import { KINDS } from './items/kinds.ts';
 import { PLAYED } from './items/mark.ts';
-import { QUICK } from './items/names.ts';
+import { BOTH_MIX, HEARD_MIX, QUICK } from './items/names.ts';
 import { offeredIn, type Filter } from './items/run.ts';
 import type { Kind } from './items/types.ts';
 import { recover } from './examiner/answers.ts';
@@ -55,7 +55,7 @@ function OnWhole({ exam }: { exam: Exam }) { const L = usePart(whole); return L 
 const items = new Part(() => import('./items/Round.tsx'));
 function OnItems({ exam, of }: { exam: Exam; of: Kind | Filter }) { const L = usePart(items); return L ? <L.ItemRounds exam={exam} of={of} /> : <Frame page="practise"><Coming part={items} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = [...(isIn('pte-academic') ? ['quick', ...PLAYED.map(k => `quick/${k}`)] : []), 'mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
+const OWN = [...(isIn('pte-academic') ? ['quick', 'quick/listening', 'quick/both', ...PLAYED.map(k => `quick/${k}`)] : []), 'mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },
@@ -72,7 +72,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'quiet' && !b) return { title: QUIET.name, view: () => <QuietPage /> };
   if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
-  if (a === 'quick' && exam?.bank) { const kind = offeredIn(exam.bank).find(k => k === b); return b && !kind ? null : { title: kind ? KINDS[kind].name : QUICK.name, view: () => <OnItems exam={exam} of={kind ?? 'all'} /> }; }
+  if (a === 'quick' && exam?.bank) { const here = offeredIn(exam.bank), kind = here.find(k => k === b), [of, title]: [Kind | Filter, string] = kind ? [kind, KINDS[kind].name] : b === 'listening' ? ['sound', HEARD_MIX.name] : b === 'both' ? ['no-speaking', BOTH_MIX.name] : ['no-sound', QUICK.name]; return b && !kind && !(of !== 'no-sound' && here.some(k => KINDS[k].needs.sound)) ? null : { title, view: () => <OnItems exam={exam} of={of} /> }; }
   if (a === 'mock' && !b && exam && !exam.bank) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };
   const own = a === 'paper' && exam && sittingsOf(exam).find(x => mockOf(exam, x).path === [a, b].filter(Boolean).join('/')); if (own) return { title: mockOf(exam, own).name, view: () => <OnPaper exam={exam} of={own} /> };
   if (a === 'listen' && !b && exam?.heard) return { title: mockName(exam, 'heard'), view: () => <OnSitting exam={exam} /> };

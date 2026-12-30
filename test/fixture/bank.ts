@@ -39,7 +39,29 @@ export const EXAMPLES: Item[] = [
       { "text": "There may be another reason for the result.", "correct": true, "why": "Healthy people may choose to walk, so health could be the cause and not the result.", "proof": "the journey itself may not be the cause" },
       { "text": "Too few people took part.", "why": "4,000 people took part, and the writers do not say that this is few." },
       { "text": "The drivers had longer journeys.", "why": "The result held “even when the journey was short”." } ] },
+  { "kind": "hear-gaps", "id": "hg-001", "title": "The night market", "level": "B1",
+    "text": "The market in our street opens only at night, when the shops have closed. It began ten years ago with one woman who sold [1] from a small table. Today there are more than sixty stands, and people come from other towns to eat there. The council wanted to move it to a car park, but the shop owners said no: their own [2] sell more on market days. The one problem that is left is the [3]. In summer people sit outside until midnight, and the families above the shops cannot [4].",
+    "gaps": [{ "answer": "soup" }, { "answer": "bakeries" }, { "answer": "noise" }, { "answer": "sleep" }],
+    "recording": { "id": "hg-001", "speakers": [{ "sex": "f" }], "turns": [{ "by": 0, "text": "The market in our street opens only at night, when the shops have closed. It began ten years ago with one woman who sold soup from a small table. Today there are more than sixty stands, and people come from other towns to eat there. The council wanted to move it to a car park, but the shop owners said no: their own bakeries sell more on market days. The one problem that is left is the noise. In summer people sit outside until midnight, and the families above the shops cannot sleep." }] } },
+  { "kind": "hear-end", "id": "he-001", "title": "Before the trip", "level": "B1",
+    "options": [
+      { "text": "a warm coat", "correct": true, "why": "It gets cold on the boat after dark, so that is what they still need.", "proof": "it gets very cold after dark" },
+      { "text": "a packed lunch", "why": "There is food on the boat, and it is paid for." },
+      { "text": "a train ticket", "why": "Everybody travels to the harbour by bus." } ],
+    "recording": { "id": "he-001", "speakers": [{ "sex": "f" }, { "sex": "m" }], "turns": [
+      { "by": 0, "text": "So the bus leaves from the college at noon on Saturday, and it takes us to the harbour." },
+      { "by": 1, "text": "Good. Do we have to bring something to eat?" },
+      { "by": 0, "text": "No, dinner on the boat is paid for. But we stay out on the water until ten, and it gets very cold after dark. So please tell everybody to bring" }] } },
+  { "kind": "spot", "id": "sp-001", "title": "A school for clowns", "level": "B2",
+    "text": "The school in the old station takes only twelve students a year. They learn to fall, to juggle and to say nothing for an hour. Most of them had another job before: there is a nurse, a lawyer and a retired pilot. The course is cheap, but it is not easy. Half of the students leave before the summer.",
+    "wrong": [{ "at": 8, "said": "twenty" }, { "at": 37, "said": "baker" }, { "at": 50, "said": "short" }, { "at": 58, "said": "winter" }],
+    "recording": { "id": "sp-001", "speakers": [{ "sex": "m" }], "turns": [{ "by": 0, "text": "" }] } },
+  { "kind": "dictation", "id": "wd-001", "title": "After the show", "level": "B1", "text": "Our neighbours don't clap until the lights are on.", "accept": { "neighbours": ["neighbors"] },
+    "recording": { "id": "wd-001", "speakers": [{ "sex": "f" }], "turns": [{ "by": 0, "text": "Our neighbours don't clap until the lights are on." }] } },
 ];
+/** The text of a `spot` with its other words, as somebody says it. */
+const saidFor = (text: string, wrong: { at: number; said: string }[]): string => text.split(' ').map((w, k) => { const x = wrong.find(y => y.at === k); return x ? w.replace(/[\p{L}']+/u, x.said) : w; }).join(' ');
+for (const i of EXAMPLES) if (i.kind === 'spot') i.recording.turns[0]!.text = saidFor(i.text, i.wrong);
 const times = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i + 1)), pad = (n: number) => String(n).padStart(3, '0'), WHY = 'A made-up reason for tests.';
 const fake = 'This made-up text is only here for the tests of the app, and nobody should learn anything from it at all.';
 /** Obviously invented items, in the same form. The right word of a gap, and the right option, begin with “right”. */
@@ -47,6 +69,11 @@ const list = (n: number): ItemOf<'gap-list'> => ({ kind: 'gap-list', id: `gl-9${
 const words = (n: number): ItemOf<'gap-bank'> => ({ kind: 'gap-bank', id: `gb-9${pad(n)}`, title: `Fake words ${n}`, level: 'B1', text: `${fake} The first gap is [1] here. The second gap is [2] here. The third gap is [3] here, and then it ends.`, gaps: times(3, g => ({ answer: `right${g}`, why: WHY })), spares: ['another', 'spare'].map(word => ({ word, why: WHY })) });
 const order = (n: number): ItemOf<'order'> => ({ kind: 'order', id: `or-9${pad(n)}`, title: `Fake order ${n}`, level: 'B2', parts: times(5, i => `This is part ${i} of the made-up text ${n}, and it has a few more words so that it is long enough.`), links: times(4, i => `A made-up reason for link ${i}.`), start: [4, 2, 0, 3, 1] });
 const choice = (kind: 'all-right' | 'one-right', n: number): Item => ({ kind, id: `${kind === 'all-right' ? 'ar' : 'on'}-9${pad(n)}`, title: `Fake ${kind === 'all-right' ? 'choices' : 'choice'} ${n}`, level: 'B2', text: times(kind === 'all-right' ? 4 : 2, () => fake).join(' '), ask: 'Which of these is right?', options: times(kind === 'all-right' ? 5 : 4, i => ((kind === 'all-right' ? [1, 3, 4].slice(n % 2) : [1 + (n % 4)]).includes(i) ? { text: `right option ${i}`, correct: true, why: WHY, proof: 'only here for the tests' } : { text: `wrong option ${i}`, why: WHY })) });
+const recording = (id: string, text: string) => ({ id, speakers: [{ sex: 'f' as const }], turns: [{ by: 0, text }] });
+const missing = (n: number): ItemOf<'hear-gaps'> => { const text = `${fake} The first is [1] here. ${fake} The second is [2] here. The third is [3] here, and the last one is [4]. That is all that there is to hear.`, words = ['rightone', 'righttwo', 'rightthree', 'rightfour'], id = `hg-9${pad(n)}`; return { kind: 'hear-gaps', id, title: `Fake missing ${n}`, level: 'B1', text, gaps: words.map(answer => ({ answer })), recording: recording(id, text.replace(/\[(\d)\]/g, (_, k: string) => words[Number(k) - 1]!)) }; };
+const end = (n: number): ItemOf<'hear-end'> => { const id = `he-9${pad(n)}`; return { kind: 'hear-end', id, title: `Fake ending ${n}`, level: 'B2', options: times(4, i => (i === 1 + (n % 4) ? { text: `right words ${i}`, correct: true, why: WHY, proof: 'only here for the tests' } : { text: `wrong words ${i}`, why: WHY })), recording: recording(id, `${fake} ${fake} And so the last thing that we all need is`) }; };
+const changed = (n: number): ItemOf<'spot'> => { const id = `sp-9${pad(n)}`, text = `${fake} ${fake}`, wrong = [[2, 'first'], [7, 'there'], [13, 'thing'], [30, 'last']].map(([at, said]) => ({ at: at as number, said: said as string })); return { kind: 'spot', id, title: `Fake changes ${n}`, level: 'B1', text, wrong, recording: recording(id, saidFor(text, wrong)) }; };
+const sentence = (n: number): ItemOf<'dictation'> => { const id = `wd-9${pad(n)}`, text = `This sentence is only here for the tests ${'again and again'.split(' ').slice(0, n % 4).join(' ')}`.trim() + '.'; return { kind: 'dictation', id, title: `Fake dictation ${n}`, level: 'B1', text, recording: recording(id, text) }; };
 /** An exam of many short items, with enough of each kind. */
 export const banked = (): Exam & Required<Pick<Exam, 'bank'>> => ({ id: 'pte-academic', name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/', greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] },
-  bank: [...EXAMPLES, ...times(9, list), ...times(9, words), ...times(9, order), ...times(9, n => choice('all-right', n)), ...times(9, n => choice('one-right', n))] });
+  bank: [...EXAMPLES, ...times(9, list), ...times(9, words), ...times(9, order), ...times(9, n => choice('all-right', n)), ...times(9, n => choice('one-right', n)), ...times(9, missing), ...times(9, end), ...times(9, changed), ...times(9, sentence)] });

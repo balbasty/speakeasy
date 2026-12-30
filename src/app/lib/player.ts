@@ -109,12 +109,14 @@ export class Player {
     }
     return f;
   }
+  /** Takes the tap of the learner, for a sound that comes later by itself: after a few seconds the tap would no longer count. */
+  open(): void { if (!this.played) this.audio.load(); }
   /** Plays these one after the other: lines by their id, and recordings, which are let go as soon as they have been heard. */
   async play(...list: (string | Blob)[]): Promise<void> {
     const mine = ++this.turn;
     this.sounding = false; this.audio.pause(); this.ended?.(); // what was playing before lets go of its recording
     // Safari lets this element play later without a tap only if a tap has started or loaded it. The first sound may be missing, and then nothing would start it. So the tap loads it, still empty.
-    if (!this.played) this.audio.load();
+    this.open();
     for (const [at, x] of list.entries()) {
       const say = (s: Sound) => { if (mine === this.turn) this.onChange(s, at); };
       say('loading');

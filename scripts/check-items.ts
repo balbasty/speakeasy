@@ -1,8 +1,10 @@
 import { KINDS } from '../src/app/items/kinds.ts';
-import { PLAYED, isPlayed, markOf, pairsOf, type Played } from '../src/app/items/mark.ts';
+import { PLAYED, bareWord, isHeard, isPlayed, markOf, pairsOf, wordsOf, type Played } from '../src/app/items/mark.ts';
 import { MOST } from '../src/app/items/run.ts';
 import type { Item } from '../src/app/items/types.ts';
-import { cutAt } from '../src/app/lib/paper.ts';
+import { cutAt, inGaps } from '../src/app/lib/paper.ts';
+import { heardWords, saidIn } from './check-heard.ts';
+import { isDoubtful, othersFor } from './spellings.ts';
 
 /** Checks an exam of many short items. How many gaps and options an item has is our choice: Pearson does not say it. */
 export const BANKED: readonly string[] = ['pte-academic'];
@@ -27,12 +29,21 @@ function shaped(x: unknown, bad: Bad): x is Played {
   const list = (l: unknown, at: string, each: (y: unknown, at: string) => void) => { if (!Array.isArray(l)) return no(`${at} must be a list`); l.forEach((y, i) => each(y, `${at}[${i}]`)); };
   const kind = (x as Obj | null)?.kind, base = ['kind', 'id', 'title', 'level'];
   if (!(PLAYED as readonly unknown[]).includes(kind)) { no(`the kind “${String(kind)}” cannot be used yet`); return false; }
-  const o = obj(x, '', [...base, ...(kind === 'order' ? ['parts', 'links', 'start'] : kind === 'gap-list' ? ['text', 'gaps'] : kind === 'gap-bank' ? ['text', 'gaps', 'spares'] : ['text', 'ask', 'options'])]);
-  text(o.id, 'id'); text(o.title, 'title'); if (kind !== 'order') text(o.text, 'text');
+  const o = obj(x, '', [...base, ...(kind === 'order' ? ['parts', 'links', 'start'] : kind === 'gap-list' ? ['text', 'gaps'] : kind === 'gap-bank' ? ['text', 'gaps', 'spares'] : kind === 'hear-gaps' ? ['text', 'gaps', 'recording'] : kind === 'spot' ? ['text', 'wrong', 'recording'] : kind === 'dictation' ? ['text', 'recording'] : kind === 'hear-end' ? ['options', 'recording'] : ['text', 'ask', 'options'])], ['hear-gaps', 'spot', 'dictation', 'hear-end'].includes(String(kind)) ? ['look', ...(kind === 'dictation' ? ['accept'] : [])] : []);
+  const number = (n: unknown, at: string) => { if (!Number.isInteger(n) || (n as number) < 0) no(`${at} must be a whole number`); };
+  text(o.id, 'id'); text(o.title, 'title'); if (kind !== 'order' && kind !== 'hear-end') text(o.text, 'text');
   if (kind === 'order') { list(o.parts, 'parts', text); list(o.links, 'links', text); list(o.start, 'start', (n, at) => { if (!Number.isInteger(n)) no(`${at} must be a whole number`); }); }
   else if (kind === 'gap-list') list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['options', 'answer', 'why', 'not']); list(y.options, `${at}.options`, text); text(y.answer, `${at}.answer`); text(y.why, `${at}.why`); for (const [k, v] of Object.entries(obj(y.not, `${at}.not: `, Array.isArray(y.options) ? y.options.filter(w => w !== y.answer).map(String) : []))) text(v, `${at}.not.${k}`); });
   else if (kind === 'gap-bank') { list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['answer', 'why']); text(y.answer, `${at}.answer`); text(y.why, `${at}.why`); }); list(o.spares, 'spares', (g, at) => { const y = obj(g, `${at}: `, ['word', 'why']); text(y.word, `${at}.word`); text(y.why, `${at}.why`); }); }
-  else { text(o.ask, 'ask'); list(o.options, 'options', (g, at) => { const y = obj(g, `${at}: `, ['text', 'why'], ['correct', 'proof']); text(y.text, `${at}.text`); text(y.why, `${at}.why`); if ('correct' in y && y.correct !== true) no(`${at}.correct can only be true. Leave it out for a wrong one`); if ('proof' in y) text(y.proof, `${at}.proof`); }); }
+  else if (kind === 'hear-gaps') list(o.gaps, 'gaps', (g, at) => { const y = obj(g, `${at}: `, ['answer'], ['accept']); text(y.answer, `${at}.answer`); if ('accept' in y) list(y.accept, `${at}.accept`, text); });
+  else if (kind === 'spot') list(o.wrong, 'wrong', (g, at) => { const y = obj(g, `${at}: `, ['at', 'said']); number(y.at, `${at}.at`); text(y.said, `${at}.said`); });
+  else if (kind === 'dictation') { if ('accept' in o) { const y = o.accept; if (typeof y !== 'object' || !y || Array.isArray(y)) no('accept must be an object'); else for (const [w, l] of Object.entries(y)) list(l, `accept.${w}`, text); } }
+  else { if (kind !== 'hear-end') text(o.ask, 'ask'); list(o.options, 'options', (g, at) => { const y = obj(g, `${at}: `, ['text', 'why'], ['correct', 'proof']); text(y.text, `${at}.text`); text(y.why, `${at}.why`); if ('correct' in y && y.correct !== true) no(`${at}.correct can only be true. Leave it out for a wrong one`); if ('proof' in y) text(y.proof, `${at}.proof`); }); }
+  if ('recording' in o) {
+    const r = obj(o.recording, 'recording: ', ['id', 'speakers', 'turns']); text(r.id, 'recording.id'); if ('look' in o) number(o.look, 'look');
+    list(r.speakers, 'speakers', (g, at) => { const y = obj(g, `${at}: `, ['sex']); if (y.sex !== 'f' && y.sex !== 'm') no(`${at}.sex must be “f” or “m”`); });
+    list(r.turns, 'turns', (g, at) => { const y = obj(g, `${at}: `, ['by', 'text']); number(y.by, `${at}.by`); if (Array.isArray(r.speakers) && Number(y.by) >= r.speakers.length) no(`${at}.by is not one of the speakers`); text(y.text, `${at}.text`); });
+  }
   return ok;
 }
 
@@ -41,6 +52,7 @@ function one(i: Played, bad: Bad): void {
   const within = (what: string, n: number, least: number, most: number) => { if (n < least || n > most) bad(`${what}: ${n}, but it must be ${least === most ? least : `${least} to ${most}`}`); };
   const why = (w: string, at: string) => within(`letters in ${at}`, w.length, 15, 160), different = (all: readonly string[], what: string) => { if (new Set(all.map(w => w.toLowerCase())).size < all.length) bad(`two ${what} are the same`); };
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.id)) bad('the id needs lower-case letters, digits and single hyphens'); within('letters in the id', i.id.length, 2, 16); within('letters in the title', i.title.length, 2, 40); if (!['B1', 'B2'].includes(i.level)) bad('the level must be B1 or B2');
+  if (isHeard(i)) return heard(i, bad, within, why, different);
   if (i.kind === 'gap-list' || i.kind === 'gap-bank') {
     const answers = i.gaps.map(g => g.answer), found = cutAt(i.text).filter(x => typeof x === 'number'), title = i.title.toLowerCase().split(/[^\p{L}']+/u);
     within('words in the text', wordsIn(i.text), ...(i.kind === 'gap-list' ? [50, 200] : [40, 80]) as [number, number]); within('gaps', i.gaps.length, 3, i.kind === 'gap-list' ? 6 : 5);
@@ -57,6 +69,36 @@ function one(i: Played, bad: Bad): void {
     const many = i.kind === 'all-right', right = i.options.filter(o => o.correct); within('words in the text', wordsIn(i.text), ...(many ? [70, 300] : [40, 110]) as [number, number]); within('options', i.options.length, ...(many ? [5, 7] : [4, 4]) as [number, number]); within('right options', right.length, ...(many ? [2, 3] : [1, 1]) as [number, number]); different(i.options.map(o => o.text), 'options');
     i.options.forEach((o, k) => { why(o.why, `the reason of option ${k + 1}`); if (/\b(all|none|both) of (the above|these|them)\b/i.test(o.text)) bad(`option ${k + 1} is about the other options`); if (o.correct && !o.proof) bad(`option ${k + 1} is right, so it needs its proof`); if (o.proof && !i.text.includes(o.proof)) bad(`the proof of option ${k + 1} is not in the text, word for word`); });
   }
+}
+
+/** Something heard once. The page and the recording must agree word for word, but for what is meant to differ: nobody hears it twice. */
+function heard(i: Extract<Played, { recording: unknown }>, bad: Bad, within: (what: string, n: number, least: number, most: number) => void, why: (w: string, at: string) => void, different: (all: readonly string[], what: string) => void): void {
+  const { recording: r } = i, said = saidIn(r), all = wordsOf(said), low = (w: string) => bareWord(w).toLowerCase(), both = (words: readonly string[], w: string) => { for (const o of othersFor(low(w))) if (!words.includes(o)) bad(`“${low(w)}” is also spelled “${o}”. Put it in \`accept\``); }, hidden: string[] = [];
+  if (r.id !== i.id) bad('the recording must have the id of its item'); if (/\d|[[\]]/.test(said)) bad('the recording has figures or brackets, and nobody can say them'); if (i.look !== undefined) within('seconds to look', i.look, 3, 30);
+  if (new Set(r.turns.map(t => t.by)).size < r.speakers.length) bad('one of the speakers says nothing'); if (r.turns.some((t, k) => k && t.by === r.turns[k - 1]!.by)) bad('two turns in a row have the same speaker'); if (r.speakers.length > 2 || (r.speakers.length === 2 && r.speakers[0]!.sex === r.speakers[1]!.sex)) bad('two people who talk must be a woman and a man, so that they can be told apart');
+  if (i.kind === 'dictation') {
+    const words = wordsOf(i.text), keys = words.map(low); hidden.push(...keys); within('words', words.length, 7, 13); if (said !== i.text) bad('the text is not what is said'); if (!/^\p{Lu}.*[.?]$/u.test(i.text)) bad('the text needs a capital letter and a full stop');
+    for (const w of keys) { if (!/^[a-z]+('[a-z]+)?$/.test(w)) bad(`“${w}” is not a plain word`); if (heardWords('2 3 4 5 6 7 8 9 10 11 12 20 30 40 50 100 1000').split(' ').includes(w) && w !== 'one' && w !== '') bad(`“${w}” is a number, which some people write in figures`); both(i.accept?.[w] ?? [], w); if (isDoubtful(w) && !i.accept?.[w]) bad(`is “${w}” spelled in two ways? Say so in scripts/spellings.ts`); }
+    for (const [w, more] of Object.entries(i.accept ?? {})) { if (!keys.includes(w)) bad(`\`accept\` has “${w}”, which is not in the sentence`); if (!more.length || more.includes(w) || more.some(x => !/^[a-z]+$/.test(x))) bad(`\`accept\` for “${w}” needs other spellings in small letters`); }
+  } else if (i.kind === 'spot') {
+    const shown = wordsOf(i.text), places = i.wrong.map(w => w.at); within('words in the text', shown.length, 40, 110); within('wrong words', places.length, 4, 7); if (places.some((p, k) => k && p < places[k - 1]! + 2)) bad('the wrong words must be in their order, and never side by side');
+    if (shown.map((w, k) => (w === all[k] ? -1 : k)).filter(k => k >= 0).join() !== places.join() || shown.length !== all.length) bad('the text and the recording differ in other places than `wrong` says');
+    for (const { at, said: s } of i.wrong) { const w = shown[at]; if (!w) { bad(`there is no word ${at}`); continue; } if (low(w) === s.toLowerCase() || othersFor(low(w)).includes(s)) bad(`“${s}” is the same word as in the text`); if (w.replace(bareWord(w), s) !== all[at]) bad(`the recording has “${all[at]}” at ${at}, and not “${s}”`); hidden.push(low(w), s.toLowerCase()); }
+  } else if (i.kind === 'hear-gaps') {
+    const found = cutAt(i.text).filter(x => typeof x === 'number'); within('words in the recording', all.length, 70, 140); within('gaps', i.gaps.length, 4, 6); if (found.join() !== i.gaps.map((_, k) => k + 1).join()) return bad(`the text has the gaps ${found.join(', ') || 'none'}, but it must have 1 to ${i.gaps.length}, in this order`);
+    if (inGaps(i.text, n => i.gaps[n - 1]!.answer) !== said) bad('the text with its answers is not what is said'); different(i.gaps.map(g => g.answer), 'answers');
+    for (const g of i.gaps) { if (!/^[a-z]+$/.test(g.answer)) bad(`“${g.answer}” is not one plain word`); const n = all.filter(w => low(w) === g.answer).length; if (n !== 1) bad(`“${g.answer}” is said ${n} times, so the gap is not the only place for it`); both(g.accept ?? [], g.answer); hidden.push(g.answer); }
+  } else {
+    const right = i.options.filter(o => o.correct); within('words in the recording', all.length, 45, 165); within('options', i.options.length, 3, 5); within('right options', right.length, 1, 1); different(i.options.map(o => o.text), 'options'); hidden.push(...i.options.flatMap(o => wordsOf(o.text).map(low)));
+    if (/[.!?]$/.test(said)) bad('the last sentence is whole, so nothing is missing'); for (const o of right) if (said.toLowerCase().includes(o.text.toLowerCase())) bad(`“${o.text}” is said, and it must be left out`);
+    i.options.forEach((o, k) => { why(o.why, `the reason of option ${k + 1}`); if (!!o.proof !== !!o.correct) bad(`option ${k + 1}: the right one needs a proof, and only that one`); if (o.proof && !r.turns.some(t => t.text.includes(o.proof!))) bad(`the proof of option ${k + 1} is not in the recording, word for word`); });
+  }
+  for (const w of i.title.split(/\s+/).map(low)) if (w.length > 3 && hidden.includes(w)) bad(`the title gives “${w}” away`);
+}
+/** What a learner has to hear, and a speech model did not: see listen-exam.mjs. Every word of a sentence, the changed words, the answers, and the proof. */
+export function unheardIn(i: Item | undefined, by: string): string[] {
+  if (!i || !isPlayed(i) || !isHeard(i)) return []; const all = heardWords(by), missing = (w: string) => !all.includes(heardWords(w));
+  return [...new Set(i.kind === 'dictation' ? wordsOf(i.text).map(bareWord) : i.kind === 'spot' ? i.wrong.map(w => w.said) : i.kind === 'hear-gaps' ? i.gaps.map(g => g.answer) : i.options.flatMap(o => o.proof ?? []))].filter(missing);
 }
 
 /** What only the bank as a whole shows. */

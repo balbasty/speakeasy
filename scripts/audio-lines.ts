@@ -2,29 +2,32 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import type { Person } from '../src/app/lib/people.ts';
 import { usualAmong } from '../src/app/lib/usual.ts';
-import { heardLinesOf, isOnce, linesOf, listensOf, type Exam, type Line } from '../src/app/lib/types.ts';
+import { heardLinesOf, isOnce, linesOf, listensOf, recordingsOf, type Exam, type Line } from '../src/app/lib/types.ts';
 
 /** `scripts/audio-<exam>.json`: how the sounds are made, and in `lines` what each of them was made from.
  * For recordings with several voices: `casts` has the voice of each speaker, `turnRest` the seconds between two turns (`turnRests` for one recording), `cutRest` those after a turn that ends with a dash, `lead` the silence at the start.
- * `bitrates`: for one sound. `beeps`: plain tones. */
+ * `bitrates`: for one sound. `beeps`: plain tones. `end`: the tone in place of the words that are missing at the end of a recording, `rest` seconds after them. `loud`: of a tone that is quieter than usual, from 0 to 1. */
 export interface Manifest {
   voice?: string; speed: number; loudness: number; bitrate?: number; spoken?: Record<string, string>; voices?: Record<string, string>; speeds?: Record<string, number>; by?: Record<string, { voice?: string; speed?: number }>;
-  casts?: Record<string, string[]>; turnRest?: number; turnRests?: Record<string, number>; cutRest?: number; lead?: number; bitrates?: Record<string, number>; beeps?: Record<string, Tone>; lines: Record<string, string>;
+  casts?: Record<string, string[]>; turnRest?: number; turnRests?: Record<string, number>; cutRest?: number; lead?: number; bitrates?: Record<string, number>; beeps?: Record<string, Tone>; end?: End; lines: Record<string, string>;
 }
-export interface Tone { hz: number; secs: number }
+export interface Tone { hz: number; secs: number; loud?: number }
+export interface End extends Tone { rest: number }
 export interface Part { input: string; voice: string; speed: number }
-export interface Clip { id: string; input?: string; phonemes?: string; voice?: string | undefined; speed: number; stretch?: number; /** Which try this is: see `seedOf`. */ take?: number; bitrate?: number; parts?: Part[]; rests?: number[]; lead?: number; tone?: Tone }
+export interface Clip { id: string; input?: string; phonemes?: string; voice?: string | undefined; speed: number; stretch?: number; /** Which try this is: see `seedOf`. */ take?: number; bitrate?: number; parts?: Part[]; rests?: number[]; lead?: number; tone?: Tone; end?: End }
 /** One sound with one or more voices. `by`: which speaker, counted from 0. */
 export interface Recording { id: string; turns: { by: number; text: string }[] }
 
 const bitrateOf = (id: string, m: Manifest) => (m.bitrates?.[id] === undefined ? {} : { bitrate: m.bitrates[id] });
 /** Each line of an exam: what to say, in which voice and how fast. A recording has its turns, and a beep is no line: see beepClips. */
 export const examClips = (exam: Exam, m: Manifest): Clip[] =>
-  linesOf(exam).filter(l => !m.beeps?.[l.id]).map((l: Line) => (l.turns ? joinedClip({ id: l.id, turns: l.turns }, m) : { id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...bitrateOf(l.id, m) }));
+  linesOf(exam).filter(l => !m.beeps?.[l.id]).map((l: Line) => (l.turns ? { ...joinedClip({ id: l.id, turns: l.turns }, m), ...(m.end && cutShort(exam).has(l.id) && { end: m.end }) } : { id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...bitrateOf(l.id, m) }));
+/** The recordings whose last words are missing. */
+const cutShort = (exam: Exam) => new Set((exam.bank ?? []).flatMap(i => (i.kind === 'hear-end' ? [i.recording.id] : [])));
 /** What the settings lack for the listening: a voice for each speaker, of the right kind, and a tone. The second letter of a voice says if it is a woman or a man. */
 export function unready(exam: Exam, m: Manifest): string[] {
-  const { heard } = exam; if (!heard) return [];
-  return [...(isOnce(heard) || m.beeps?.[heard.lines.beep.id] ? [] : [`${heard.lines.beep.id} is not in \`beeps\`, so it would be spoken`]), ...listensOf(exam).flatMap(({ recording: { id, speakers } }) => { const cast = m.casts?.[id] ?? [];
+  const { heard } = exam;
+  return [...(cutShort(exam).size && !m.end ? ['has no tone for the recordings without an end: `end`'] : []), ...(!heard || isOnce(heard) || m.beeps?.[heard.lines.beep.id] ? [] : [`${heard.lines.beep.id} is not in \`beeps\`, so it would be spoken`]), ...[...(heard ? listensOf(exam) : []).map(x => x.recording), ...recordingsOf(exam)].flatMap(({ id, speakers }) => { const cast = m.casts?.[id] ?? [];
     return cast.length !== speakers.length ? [`${id} has ${speakers.length} speakers and ${cast.length} voices in \`casts\``] : [...speakers.flatMap((s, i) => (cast[i]![1] === s.sex ? [] : [`${id} has ${cast[i]} for a ${s.sex === 'f' ? 'woman' : 'man'}`])), ...(new Set(cast).size < cast.length ? [`${id} has the same voice twice`] : [])]; })];
 }
 /** A recording: its turns, one after the other. `spoken` and `speeds` may name one turn: “<id>:2” is the second. */
@@ -40,7 +43,7 @@ export function joinedClip({ id, turns }: Recording, m: Manifest): Clip {
 export const beepClips = (m: Manifest): Clip[] => Object.entries(m.beeps ?? {}).map(([id, tone]) => ({ id, speed: 1, tone, ...bitrateOf(id, m) }));
 /** Everything that a sound depends on. */
 export function hashOf(c: Clip, { loudness, bitrate: usual = 48 }: Pick<Manifest, 'loudness' | 'bitrate'>): string {
-  const bitrate = c.bitrate ?? usual, made = c.parts ? ['turns', c.parts.map((p) => [p.voice, p.speed, p.input]), c.rests, c.lead, loudness, bitrate]
+  const bitrate = c.bitrate ?? usual, made = c.parts ? ['turns', c.parts.map((p) => [p.voice, p.speed, p.input]), c.rests, c.lead, loudness, bitrate, ...(c.end ? [c.end] : [])]
     : c.tone ? ['tone', c.tone.hz, c.tone.secs, loudness, bitrate]
     : [c.voice, c.speed, loudness, c.phonemes ?? c.input, ...(bitrate === 48 ? [] : [bitrate]), ...(c.stretch ? [c.stretch] : []), ...(c.take ? [`take ${c.take}`] : [])];
   return createHash('sha256').update(JSON.stringify(made)).digest('hex').slice(0, 16);

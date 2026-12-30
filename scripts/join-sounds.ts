@@ -44,7 +44,7 @@ export function evened(turns: readonly { voice: string; sound: Float32Array }[],
 }
 
 /** A plain tone. It comes and goes in 10 ms, because a tone that is cut off clicks. */
-export function toneOf({ hz, secs }: { hz: number; secs: number }, rate: number): Float32Array {
+export function toneOf({ hz, secs, loud = 1 }: { hz: number; secs: number; loud?: number }, rate: number): Float32Array {
   const length = Math.round(secs * rate), soft = rate / 100;
-  return Float32Array.from({ length }, (_, i) => 0.3 * Math.sin((2 * Math.PI * hz * i) / rate) * Math.min(1, i / soft, (length - 1 - i) / soft));
+  return Float32Array.from({ length }, (_, i) => 0.3 * loud * Math.sin((2 * Math.PI * hz * i) / rate) * Math.min(1, i / soft, (length - 1 - i) / soft));
 }

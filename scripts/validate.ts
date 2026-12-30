@@ -54,7 +54,13 @@ const exams = EXAMS.map(name => {
 // An exam of many short items has rules of its own.
 const banks = BANKED.filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)).map(name => {
   const data = read(`content/${name}.json`), errors = checkItems(data); if (errors.length) fail(errors.map(e => `${name} ${e}`));
-  const exam = data as Exam; console.log(`${exam.name}: ${holdsOf(exam.bank!)}.`); return exam;
+  const exam = data as Exam, folder = `public/audio/${name}`, list = `scripts/audio-${name}.json`, files = new Map((existsSync(folder) ? readdirSync(folder) : []).map(f => [f, readFileSync(`${folder}/${f}`)])), size = [...files.values()].reduce((n, b) => n + b.length, 0) / 1e6;
+  if (linesOf(exam).length) {
+    const made = read(list) as Manifest, not = [...unready(exam, made).map(e => `audio ${e}`), ...checkAudio(exam, files)]; if (not.length) fail(not.map(e => `${name} ${e}`));
+    for (const [f, b] of files) if (b.length < 5000) not.push(`audio ${f} is too short`); if (size > LIMIT) not.push(`audio is ${size.toFixed(1)} MB, and the limit is ${LIMIT}`);
+    not.push(...outdated(examClips(exam, made), made).map(id => `audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`)); if (not.length) fail(not.map(e => `${name} ${e}`));
+  }
+  console.log(`${exam.name}: ${holdsOf(exam.bank!)}${files.size ? `, with ${files.size} sounds of ${size.toFixed(1)} MB` : ''}.`); return exam;
 });
 // A folder that the build would leave aside, or the settings of sounds that nobody has.
 const has = (exam: string, person: string) => EXAMS.includes(exam) && othersOf(exam).some(p => p.id === person), dirs = (at: string) => (existsSync(at) ? readdirSync(at) : []);

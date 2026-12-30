@@ -26,11 +26,15 @@ export type Item = Base & (
   /** `parts`: in the right order. `links[i]`: why part i+2 follows part i+1. `start`: the order on the screen, as places in `parts`, counted from 0. */
   | { kind: 'order'; parts: string[]; links: string[]; start: number[] }
   | Asked<'all-right' | 'one-right', { text: string; ask: string }>
-  // Drafts, for the skills that are not here yet: nothing plays them, and scripts/check-items.ts refuses them.
-  | Asked<'hear-all' | 'hear-one' | 'hear-summary' | 'hear-end', { ask?: string } & Sound>
+  /** The end is missing, and a tone stands in its place: scripts/audio-lines.ts puts it there. */
+  | Asked<'hear-end', Sound>
   | ({ kind: 'hear-gaps'; text: string; gaps: { answer: string; accept?: string[] }[] } & Sound)
-  | ({ kind: 'spot'; text: string; wrong: { at: number; said: string }[] } & Sound) // `at`: the place of the changed word, counted from 0
+  /** `text` is what the page shows, and `at` the place of a word that was changed, counted from 0. The recording has `said` there. */
+  | ({ kind: 'spot'; text: string; wrong: { at: number; said: string }[] } & Sound)
+  /** `accept`: other spellings that count, by the word in small letters. */
   | ({ kind: 'dictation'; text: string; accept?: Record<string, string[]> } & Sound)
+  // Drafts, for what is not here yet: nothing plays them, and scripts/check-items.ts refuses them.
+  | Asked<'hear-all' | 'hear-one' | 'hear-summary', { ask?: string } & Sound>
   | ({ kind: 'repeat' } & Sound) | ({ kind: 'short-answer'; accept: string[] } & Sound)
   | ({ kind: 'retell' | 'discussion' | 'sum-heard'; points: string[]; model: string } & Sound)
   | { kind: 'situation'; text: string; said: Line; model: string } | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }

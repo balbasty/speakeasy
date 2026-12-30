@@ -66,13 +66,13 @@ function YourExam({ id }: { id: ExamId | null }) {
 }
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
 function OfflineSection({ exam }: { exam: ExamId | null }) {
-  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined;
+  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined, own = exam === 'pte-academic'; // that one has no examiner
   return (
     <section class="card offline"><h2>Offline</h2>
       {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : exam === null ? <p>The app works without a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
         : s.state === 'done' ? <p class="msg"><Icon name="tick" size={20} /> <span>Everything for the exam exercises is stored on this device. You can practise without a connection.</span></p>
-        : s.state === 'busy' ? <><p>Storing the examiner’s voice: {s.have} of {s.total}</p><progress value={s.have} max={s.total} aria-label="Sounds stored" /></>
-        : <><p>The app works without a connection. The examiner’s voice is not all stored yet: {s.have} of {s.total}. Without it, you read the words.</p><p class="row"><button type="button" class="btn" onClick={download}>Store all sounds</button></p></>}
+        : s.state === 'busy' ? <><p>{own ? 'Storing the sounds' : 'Storing the examiner’s voice'}: {s.have} of {s.total}</p><progress value={s.have} max={s.total} aria-label="Sounds stored" /></>
+        : <><p>The app works without a connection. {own ? <>Not all sounds are stored yet: {s.have} of {s.total}.</> : <>The examiner’s voice is not all stored yet: {s.have} of {s.total}. Without it, you read the words.</>}</p><p class="row"><button type="button" class="btn" onClick={download}>Store all sounds</button></p></>}
       <Message m={why ? { bad: true, text: why } : null} />
       {s.state !== 'none' && <div class="more"><h3>General practice</h3><Download /></div>}
     </section>

@@ -145,7 +145,8 @@ export function Doorstep() {
 }
 
 /* ---------- One small picture for each kind of exercise. Its colour stands for that part everywhere. ---------- */
-type Pictured = Phase | 'gap-list' | 'gap-bank' | 'order' | 'all-right' | 'one-right' | 'mock' | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review' | 'mix';
+type Pictured = Phase | 'gap-list' | 'gap-bank' | 'order' | 'all-right' | 'one-right' | 'hear-gaps' | 'hear-end' | 'spot' | 'dictation' | 'mock' | 'quiet' | 'sounds' | 'sentences' | 'phrases' | 'review' | 'mix';
+const HEARD = <>{[[20, 10], [29, 20], [38, 30], [47, 16], [56, 26], [65, 34], [74, 18], [83, 28], [92, 12]].map(([x, h]) => <path key={x} class={h! > 24 ? 'a-hot' : 'a-deep'} d={`M${x} ${24 - h! / 2}h5v${h}h-5Z`} />)}</>;
 const SPOT: Record<Pictured, ComponentChildren> = {
   topic: <><path class="a-hot" d="M70 26l38 6 -9 60 -38 -6Z" /><path class="a-cream" d="M22 18H74V92H22Z" /><path class="a-deep" d="M30 30H60V35H30Z" />{[46, 58, 70].map(y => <path key={y} class="a-deep" d={`M30 ${y}h6v5h-6ZM41 ${y + 1}h${y === 58 ? 19 : 25}v3h-${y === 58 ? 19 : 25}Z`} />)}<path class="a-cool" d="M84 88L104 42l7 3 -20 46 -8 6Z" /><path class="a-deep" d="M84 88l7 3 -8 6Z" /></>,
   interactive: <><path class="a-cream" d="M16 20H72Q78 20 78 26V54Q78 60 72 60H40L28 72V60H16Q10 60 10 54V26Q10 20 16 20Z" />{[[22, 12], [32, 24], [42, 16], [52, 26], [62, 12]].map(([x, h]) => <path key={x} class="a-deep" d={`M${x} ${40 - h! / 2}h5v${h}h-5Z`} />)}<path class="a-deep" d="M62 52H104Q110 52 110 58V84Q110 90 104 90H98V101L87 90H62Q56 90 56 84V58Q56 52 62 52Z" /><path class="s-ask" d="M77 66q0 -6 6.500 -6t6.500 6q0 4 -6.500 6v4" /><path class="a-light" d="M81 80h5v5h-5Z" /></>,
@@ -219,6 +220,11 @@ const SPOT: Record<Pictured, ComponentChildren> = {
   // A page and a list, with several ticks or with one
   'all-right': <><path class="a-cream" d="M12 10H108V98H12Z" />{[20, 46, 72].map((y, i) => <g key={y}><path class={i === 1 ? 'a-light' : 'a-cool'} d={`M22 ${y}h18v18h-18Z`} />{i !== 1 && <path class="a-cream" d={`M25 ${y + 9}l3 -3 3 3 6 -7 3 3 -9 10Z`} />}<path class="a-deep" d={`M50 ${y + 3}h${[46, 36, 42][i]}v4h-${[46, 36, 42][i]}ZM50 ${y + 11}h${[30, 24, 34][i]}v4h-${[30, 24, 34][i]}Z`} /></g>)}</>,
   'one-right': <><path class="a-cream" d="M12 10H108V98H12Z" />{[29, 54, 79].map((y, i) => <g key={y}><circle class={i === 1 ? 'a-hot' : 'a-metal'} cx="31" cy={y} r="9" />{i === 1 && <circle class="a-cream" cx="31" cy={y} r="4" />}<path class="a-deep" d={`M50 ${y - 6}h${[42, 46, 36][i]}v4h-${[42, 46, 36][i]}ZM50 ${y + 2}h${[26, 34, 30][i]}v4h-${[26, 34, 30][i]}Z`} /></g>)}</>,
+  // A sound, and below it a text with gaps, one without an end, one with a word that differs, and a line that is being written
+  'hear-gaps': <>{HEARD}<path class="a-cream" d="M12 46H108V98H12Z" /><path class="a-deep" d="M22 56h28v5h-28ZM86 56h12v5h-12ZM22 72h14v5h-14ZM74 72h24v5h-24ZM22 87h50v5h-50Z" /><path class="a-light" d="M54 51h28v14h-28Z" /><path class="a-hot" d="M41 67h28v14h-28Z" /></>,
+  'hear-end': <>{HEARD}<path class="a-cream" d="M12 46H108V98H12Z" /><path class="a-deep" d="M22 58h76v5h-76ZM22 70h60v5h-60ZM22 82h26v5h-26Z" /><path class="a-hot" d="M54 77h44v15h-44Z" /><path class="a-cream" d="M62 82h6v5h-6ZM73 82h6v5h-6ZM84 82h6v5h-6Z" /></>,
+  spot: <>{HEARD}<path class="a-cream" d="M12 46H108V98H12Z" /><path class="a-deep" d="M22 56h20v5h-20ZM48 56h50v5h-50ZM22 70h34v5h-34ZM88 70h10v5h-10ZM22 84h52v5h-52Z" /><path class="a-light" d="M60 65h24v15h-24Z" /><path class="a-deep" d="M64 70h16v5h-16Z" /><path class="a-hot" d="M58 80h28v4h-28Z" /></>,
+  dictation: <>{HEARD}<path class="a-cream" d="M12 46H108V98H12Z" /><path class="a-deep" d="M22 58h66v4h-66ZM22 84h76v3h-76Z" /><path class="a-deep" opacity=".35" d="M22 71h76v3h-76Z" /><path class="a-cool" d="M58 78L92 50l8 9 -34 28 -11 3Z" /><path class="a-deep" d="M58 78l8 9 -11 3Z" /></>,
   // A clock with a slice for each part
   mock: <><circle class="a-deep" cx="60" cy="54" r="42" /><path class="a-light" d="M60 54V20A34 34 0 0 1 86.600 75.200Z" /><path class="a-hot" d="M60 54L86.600 75.200A34 34 0 0 1 33.400 75.200Z" /><path class="a-cool" d="M60 54L33.400 75.200A34 34 0 0 1 60 20Z" /><circle class="a-cream" cx="60" cy="54" r="15" /><path class="a-deep" d="M58 34h4v18l9 6 -2.500 3.500 -10.500 -6.500Z" /></>,
   // Two bottles that are almost the same

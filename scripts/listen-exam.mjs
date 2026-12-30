@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { linesOf } from '../src/app/lib/types.ts';
 import { ownFile } from './audio-lines.ts';
 import { heardWords, unheard } from './check-heard.ts';
+import { unheardIn } from './check-items.ts';
 import { ears } from './ears.mjs';
 
 const { values: args } = parseArgs({ options: { exam: { type: 'string' }, models: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'onnx-community/moonshine-base-ONNX' }, only: { type: 'string' }, person: { type: 'string' } } });
@@ -22,7 +23,7 @@ const listen = await ears(args.models, args.model);
 let odd = 0, lost = 0;
 for (const c of clips) {
   const { heard, secs, before, after, pause } = await listen(c.file);
-  const same = heardWords(heard) === heardWords(manifest.spoken?.[c.id] ?? c.text), missing = unheard(exam, c.id, heard);
+  const same = heardWords(heard) === heardWords(manifest.spoken?.[c.id] ?? c.text), missing = exam.bank ? unheardIn(exam.bank.find((i) => i.recording?.id === c.id), heard) : unheard(exam, c.id, heard);
   if (!same) odd++;
   if (missing.length) { lost++; console.log(`${c.id}: the model did not hear ${missing.map((x) => `“${x}”`).join(', ')}`); }
   appendFileSync(args.out, JSON.stringify({ id: c.id, print: c.print, text: c.text, heard, same, ...(c.turns && { unheard: missing }), secs: +secs.toFixed(2), wordsPerSecond: +(c.text.split(' ').length / secs).toFixed(2), before, after, pause }) + '\n');

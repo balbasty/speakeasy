@@ -30,6 +30,10 @@ beforeEach(() => {
 });
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+describe('a sound that comes later by itself', () => {
+  it('takes the tap before it, and only while nothing has been heard', async () => { const p = player(); p.open(); expect(audio().loads).toBe(1); const over = p.play('a'); await pass(100); expect(said).toEqual(['loading', 'playing']); p.open(); expect(audio().loads).toBe(2); expect(audio().paused).toBe(false); audio().end(); await over; p.open(); expect(audio().loads).toBe(2); });
+});
+
 describe('a good sound that is refused', () => {
   it.each([1, 2, 3, 4, 5, 6])('is heard once, after %i refusals', async n => { Fake.answers = Array(n).fill('NotSupportedError'); const p = player(), over = p.play('a'); await pass(4000); expect(said).toEqual(['loading', 'playing']); expect(heard()).toEqual([{ src: 'blob:1', at: 0 }]); audio().end(); await over; expect(said.at(-1)).toBe('idle'); expect(cuts).toBe(0); });
   it('is missing in the end, and the lines after it are not played', async () => { Fake.answers = Array(9).fill('NotSupportedError'); const over = player().play('a', 'b'); await pass(3700); await over; expect(said).toEqual(['loading', 'missing']); expect(audio().plays.length).toBe(7); await pass(20_000); expect(cuts).toBe(0); });
