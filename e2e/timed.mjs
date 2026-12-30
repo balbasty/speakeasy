@@ -1,12 +1,15 @@
 // PTE Academic: its sections and the whole test, with the clocks of the test. The invented content has a short one. Called by e2e/run.mjs.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SHORT, banked } from '../test/fixture/bank.ts';
 import { solve } from './items.mjs';
 
-const EXAM = 'pte-academic', NONE = /(?!)/, MIN = 60_000, BANK = banked().bank, SECRET = 'zebrafish <b>x</b>', NOT = /undefined|NaN|\[object|for now|\d ?%|you pass|PTE score of/;
+const EXAM = 'pte-academic', NONE = /POLICY script-src wasm-eval/ /* the page tries that it cannot run an engine itself */, MIN = 60_000, BANK = banked().bank, SECRET = 'zebrafish <b>x</b>', NOT = /undefined|NaN|\[object|for now|\d ?%|you pass|PTE score of/;
 const [SAY, READ, HEAR] = SHORT.sections.map(s => s.blocks.reduce((n, b) => n + b.count, 0)), ALL = SAY + READ + HEAR;
 
-export async function timedAt({ step, open, fits, size, viewport, phone }) {
+export async function timedAt({ step, open, fits, size, viewport, phone, out }) {
+  const WHOLE = JSON.parse(readFileSync(join(out, 'models/status.json'), 'utf8')).available.includes('moonshine-tiny');
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM };
   const enter = async (path, { before = async () => {}, quiet = NONE, ...more } = {}) => {
     const p = await open({ ...device, ...more }, quiet), { page, tap, says } = p; await page.clock.install(); await before(p);
@@ -107,7 +110,11 @@ export async function timedAt({ step, open, fits, size, viewport, phone }) {
     const p = await enter('mock'), { page, tap, says } = p; await tap('Start and record'); await p.at(1); await p.clean();
     for (let n = 1; n <= SAY; n++) { await p.at(n); const kind = await p.one({ ms: 1300 }); assert.ok(await page.evaluate(() => window.mics.every(m => m.readyState === 'ended')), kind); }
     await says('End of the speaking and writing'); await p.micOff(); await page.getByRole('heading', { name: 'Next: Reading' }).waitFor(); await fits(page, 'pt-break', true); await tap('End the exam here'); const ask = page.getByRole('dialog', { name: 'End the exam?' }); await ask.waitFor(); assert.equal(await ask.getByRole('button', { name: 'Leave the page' }).count(), 0); await fits(page, 'pt-break-end'); await ask.getByRole('button', { name: 'Stay' }).click(); await page.locator('header, .session-head').getByRole('button', { name: 'Practise' }).first().click(); await ask.getByRole('button', { name: 'Leave the page' }).waitFor(); await fits(page, 'pt-break-leave'); await ask.getByRole('button', { name: 'Stay' }).click(); await says('End of the speaking and writing'); await page.goBack(); await ask.getByRole('button', { name: 'Leave the page' }).waitFor(); await ask.getByRole('button', { name: 'Stay' }).click(); await ask.waitFor({ state: 'detached' }); await p.clean(); const all = await rows(page); assert.equal(all.length, 10); assert.ok(all.every(r => r[1] !== 'Not counted'), JSON.stringify(all));
-    const list = page.locator('main .topics button'); assert.equal(await list.count(), SAY); await list.nth(1).click(); await says('Listen to yourself'); await tap('Your recording'); await page.getByRole('button', { name: 'Stop', exact: true }).waitFor(); await fits(page, 'pt-look-aloud', true); await page.locator('.session-actions').getByRole('button', { name: 'Back to your results' }).click();
+    const list = page.locator('main .topics button'); assert.equal(await list.count(), SAY); await list.nth(1).click(); await says('Listen to yourself'); await tap('Your recording'); await page.getByRole('button', { name: 'Stop', exact: true }).waitFor(); await fits(page, 'pt-look-aloud', true);
+    // What the app hears: one recording at a time, and only while its page is open. The real model, and what it makes of the browser's beeps is its own affair.
+    if (WHOLE) { const card = page.locator('.heard-it'), ask = () => card.getByRole('button', { name: /^(Check|Show)/ }).click(); await page.evaluate(() => { const W = Worker; window.live = window.most = 0; window.Worker = class extends W { constructor(...a) { super(...a); window.most = Math.max(window.most, ++window.live); } terminate() { window.live--; super.terminate(); } }; }); await ask(); await card.getByRole('button', { name: /^Download/ }).click(); await card.getByRole('button', { name: /^(Check|Show)/ }).waitFor({ timeout: 90_000 }); await ask(); await card.locator('.soft, .msg').first().waitFor({ timeout: 90_000 }); await fits(page, 'pt-look-heard', true);
+      await page.locator('.session-actions').getByRole('button', { name: 'Next', exact: true }).click(); const again = card.getByRole('button', { name: /^(Check|Show)/ }); await again.waitFor(); await again.click(); await page.waitForFunction(() => window.live === 1); await page.locator('.session-actions').getByRole('button', { name: 'Back to your results' }).click(); await page.waitForFunction(() => window.live === 0); assert.equal(await page.evaluate(() => window.most), 1); await list.nth(1).click(); await says('Listen to yourself'); }
+    await page.locator('.session-actions').getByRole('button', { name: 'Back to your results' }).click();
     await page.clock.fastForward(6 * MIN); await tap('Go on: Reading'); await p.at(SAY + 1); assert.match(await p.left(), /^(27:00|26:5\d)$/); for (let n = 1; n <= READ; n++) await p.one(); await says('End of the reading');
     // Whoever comes back in the break is asked, and goes on with the next part.
     page.once('dialog', d => void d.accept()); await page.reload(); await says('Next: Listening'); await fits(page, 'pt-next'); await page.goto(page.url().replace(/#.*/, '#/practise/mock/reading')); await page.getByText('You have another mock exam that is not finished.').waitFor(); await fits(page, 'pt-other', true); await page.goto(page.url().replace(/#.*/, '#/practise/mock')); await says('Next: Listening'); await tap('Go on');

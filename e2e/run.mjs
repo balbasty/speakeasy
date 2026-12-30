@@ -7,6 +7,7 @@ import { STUDIES } from '../src/app/lib/types.ts';
 import { generalAt, generalOnce } from './general.mjs';
 import { itemsAt } from './items.mjs';
 import { timedAt } from './timed.mjs';
+import { earAt } from './ear.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { listenAt } from './listen.mjs';
 import { scholarListenAt } from './scholar-listen.mjs';
@@ -347,7 +348,7 @@ for (const [size, width, height] of SIZES) {
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
   await examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi, academic, pte });
-  if (pte) { await itemsAt({ step, open, fits, size, viewport, phone }); await timedAt({ step, open, fits, size, viewport, phone }); }
+  if (pte) { await itemsAt({ step, open, fits, size, viewport, phone }); await timedAt({ step, open, fits, size, viewport, phone, out }); await earAt({ step, open, fits, size, viewport, phone, site, asked, out }); }
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone, heard, reads, writes });
