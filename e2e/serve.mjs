@@ -88,6 +88,18 @@ export const layoutFaults = page => page.evaluate(() => [
   ...[...document.querySelectorAll('.btn, .nav li a span, .seg button')].filter(e => e.getBoundingClientRect().width && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline').map(e => `cut ${e.textContent.slice(0, 20)}`),
 ]);
 
+/** Words that are broken in two because their place is too narrow, and full stops that stand alone below the gap they belong to. */
+export const wordFaults = page => page.evaluate(() => {
+  const faults = [], all = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange(), boxes = (n, from, to) => { range.setStart(n, from); range.setEnd(n, to); return [...range.getClientRects()].filter(r => r.width); };
+  for (let n; (n = all.nextNode());) {
+    const e = n.parentElement; if (e.closest('.sr, .heads, script, style, svg, .entrance') || !e.checkVisibility()) continue;
+    for (const w of n.data.matchAll(/[\p{L}\p{N}’']+/gu)) { const tops = boxes(n, w.index, w.index + w[0].length).map(r => r.top); if (Math.max(...tops) - Math.min(...tops) > 3) faults.push(`broken ${w[0]}`); }
+    const [sign] = /^[.,;:!?)]+/.exec(n.data) ?? [], before = n.previousSibling?.classList?.contains('sr') ? n.previousSibling.previousSibling : n.previousSibling; if (!sign || before?.nodeType !== 1) continue;
+    const [s] = boxes(n, 0, sign.length), b = [...before.getClientRects()].at(-1); if (s && b && (s.top + s.bottom) / 2 > b.bottom) faults.push(`alone ${sign} after ${before.textContent || before.tagName}`);
+  }
+  return faults;
+});
+
 /** Waits until an asynchronous question is answered with yes. Playwright's `waitForFunction` does not wait for one: a promise counts as a yes. */
 export async function until(page, ask, arg, ms = 30000) {
   for (const end = Date.now() + ms; ;) { if (await page.evaluate(ask, arg)) return; if (Date.now() > end) throw new Error(`Waited in vain for ${ask}`); await page.waitForTimeout(100); }

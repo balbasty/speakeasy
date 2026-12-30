@@ -8,8 +8,15 @@ import { PlanMap } from '../ui/PlanMap.tsx';
 
 /** What lies on the desk in the reading and writing parts, and how it looks afterwards. All of it is shown as text, also what the learner typed. */
 
-/** `put`: what stands in the gaps, where a text has some. */
-const Paragraphs = ({ text, put }: { text: string; put?: ((n: number) => ComponentChildren) | undefined }) => <>{piecesOf(text).map(({ heading, text: p }, i) => { const words = <p key={i} class="lines">{put ? cutAt(p).map(x => (typeof x === 'number' ? put(x) : x)) : p}</p>; return heading ? <Fragment key={i}><h3>{heading}</h3>{words}</Fragment> : words; })}</>;
+/** The comma or the full stop with which a text goes on after a gap. */
+const signOf = (text: string): string => /^[.,;:!?)]+/.exec(text)?.[0] ?? '';
+/** A text with something in its gaps. A sign stays with the gap before it, so that it never stands alone on the next line. */
+const woven = (text: string, put: (n: number) => ComponentChildren): ComponentChildren => cutAt(text).map((x, i, all) => {
+  if (typeof x === 'string') return i ? x.slice(signOf(x).length) : x;
+  const sign = signOf(String(all[i + 1])); return sign ? <span key={x} class="closed">{put(x)}{sign}</span> : put(x);
+});
+/** `put`: what stands in each gap. `field`: that is something to tap or to fill, and not a word of the text. */
+const Paragraphs = ({ text, put, field }: { text: string; put?: ((n: number) => ComponentChildren) | undefined; field?: boolean }) => <>{piecesOf(text).map(({ heading, text: p }, i) => { const words = <p key={i} class="lines">{!put ? p : field ? woven(p, put) : cutAt(p).map(x => (typeof x === 'number' ? put(x) : x))}</p>; return heading ? <Fragment key={i}><h3>{heading}</h3>{words}</Fragment> : words; })}</>;
 /** A picture with figures, as tables: everybody can read them, and a screen reader too. Shares of a whole get a bar as well. */
 const Facts = ({ of }: { of: NonNullable<Passage['facts']> }) => <><p class="soft">{of.source}</p>{of.sections.map(s => { const bars = s.rows.length > 1 && s.rows.every(r => /^\d{1,3}%$/.test(r.value)); return (
   <table key={s.heading} class="facts"><caption>{s.heading}</caption><tbody>{s.rows.map(r => <tr key={r.label}><th scope="row">{r.label}{bars && <i style={{ width: r.value }} />}</th><td>{r.value}</td></tr>)}</tbody></table>); })}</>;
@@ -58,7 +65,7 @@ const swapped = ({ ask, mark }: Kind<'swap'>['items'][number], word: string) => 
 function Filling({ q, text, answers, onAnswer }: { q: Kind<'fill'>; text: Passage; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null);
   const open = (i: number) => { const at = box.current?.querySelectorAll('fieldset')[i]; at?.scrollIntoView({ block: 'center' }); at?.querySelector<HTMLInputElement>('input:checked, input')?.focus({ preventScroll: true }); };
-  return <div ref={box}>{text.title && <h3>{text.title}</h3>}<div class="filling"><Paragraphs text={text.text ?? ''} put={n => { const i = q.items.findIndex(x => x.n === n), word = q.items[i] ? chosen(q.items[i], answers[q.items[i].id] ?? '') : ''; return <button key={n} type="button" class="hole" aria-label={`Gap ${n}: ${word || 'empty'}. Go to its choices`} onClick={() => open(i)}><small>{n}</small> {word}</button>; }} /></div>
+  return <div ref={box}>{text.title && <h3>{text.title}</h3>}<div class="filling"><Paragraphs text={text.text ?? ''} field put={n => { const i = q.items.findIndex(x => x.n === n), word = q.items[i] ? chosen(q.items[i], answers[q.items[i].id] ?? '') : ''; return <button key={n} type="button" class="hole" aria-label={`Gap ${n}: ${word || 'empty'}. Go to its choices`} onClick={() => open(i)}><small>{n}</small> {word}</button>; }} /></div>
     {q.items.map(i => { const [a, b] = around(text.text ?? '', i.n); return <Choices key={i.id} of={i} shown={<>{a}<span aria-hidden="true">_____</span><span class="sr">gap</span>{b}</>} now={answers[i.id] ?? ''} onAnswer={onAnswer} />; })}</div>;
 }
 
@@ -106,7 +113,7 @@ export const onEnter = (box: { current: HTMLElement | null }) => (e: KeyboardEve
 /** Notes, a form or a table, line by line, with the gaps inside the lines. `as`: a summary is running text, and a table has cells. On a narrow page, each row of it is a list with the names of the columns. */
 function Lines({ q, answers, onAnswer }: { q: Kind<'gaps'>; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null), next = onEnter(box);
-  const filled = (g: Kind<'gaps'>['groups'][number], l: string) => cutAt(l).map(x => { const i = g.items.find(y => y.n === x); if (!i) return x; const [before = '', after = ''] = i.sentence.split('___');
+  const filled = (g: Kind<'gaps'>['groups'][number], l: string) => woven(l, n => { const i = g.items.find(y => y.n === n); if (!i) return n; const [before = '', after = ''] = i.sentence.split('___');
     return <span key={i.id} class="note-gap"><b aria-hidden="true">{i.n}</b><input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before.replace(/:\s*$/, '')} (gap)${after}`} autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={plain} onKeyDown={next} onInput={e => onAnswer(i.id, e.currentTarget.value)} /></span>; });
   if (q.as === 'table') { const [g] = q.groups, [head = [], ...rows] = g!.text!.split('\n').map(r => r.split(' | ')); return <div class="gap-table" ref={box}>{g!.heading && <h3 id={`t${g!.items[0]!.id}`}>{g!.heading}</h3>}<div role="table" aria-labelledby={g!.heading ? `t${g!.items[0]!.id}` : undefined} aria-label={g!.heading ? undefined : 'Table'} style={{ '--cols': head.length }}>
     <div role="row" class="heads">{head.map((h, k) => <span key={k} role="columnheader">{h}</span>)}</div>{rows.map((r, j) => <div key={j} role="row">{r.map((c, k) => <div key={k} role={k ? 'cell' : 'rowheader'}>{k > 0 && <small aria-hidden="true">{head[k]}</small>}<span>{filled(g!, c)}</span></div>)}</div>)}</div></div>; }
@@ -129,7 +136,8 @@ function Asked({ q, text, answers, onAnswer }: { q: Exclude<Questions, { type: '
   if (q.type === 'fill') return <Filling q={q} text={text!} answers={answers} onAnswer={onAnswer} />;
   if (q.type === 'choose') return <>{q.items.map(i => <Choices key={i.id} of={i} ask="Which is right?" now={answers[i.id] ?? ''} onAnswer={onAnswer} />)}</>;
   if (q.limit) return <Lines q={q} answers={answers} onAnswer={onAnswer} />;
-  return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {before}<input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" ref={plain} spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after}</p>; })}</div>)}</>;
+  return <>{q.groups.map((g, k) => <div key={k}>{g.heading && <h3>{g.heading}</h3>}{g.items.map(i => { const [before, after] = i.sentence.split('___'); return <p key={i.id} class="gapline">{i.n}. {woven(i.sentence.replace('___', `[${i.n}]`), () =>
+    <input key={i.n} type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before} (gap) ${after}`} autocomplete="off" autocapitalize="off" ref={plain} spellcheck={false} onInput={e => onAnswer(i.id, e.currentTarget.value)} />)}</p>; })}</div>)}</>;
 }
 /** What stands above one kind of question: the text that it is about, where there are several, and what to do. */
 const Top = ({ q, children }: { q: Questions; children?: ComponentChildren }) => { const [a, b] = numbers(q); return <>{'from' in q && q.from && <p class="who">Text {q.from}</p>}<h2>Questions {a} to {b}</h2>{children}{q.type === 'match' && <p>{q.ask}</p>}<p>{HEAD[q.type](q)}</p></>; };

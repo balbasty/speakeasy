@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHECK_CSP, headersFor } from '../scripts/headers.ts';
+import { STUDIES } from '../src/app/lib/types.ts';
 import { generalAt, generalOnce } from './general.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { listenAt } from './listen.mjs';
@@ -19,7 +20,7 @@ import { sectionsAt } from './sections.mjs';
 import { partnerAt } from './partner.mjs';
 import { scriptedAt } from './scripted.mjs';
 import { skillsAt } from './skills.mjs';
-import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until } from './serve.mjs';
+import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until, wordFaults } from './serve.mjs';
 
 const { server, site, asked, out, checks, heard, reads, writes, ukvi, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
@@ -79,6 +80,21 @@ for (const [size, width, height] of SIZES) {
     for (const t of ['Large', 'Larger']) { await p.at('settings'); await p.tap(t); for (const r of ['home', 'settings', 'practise/interactive', 'progress', 'my-topic']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `${size} ${r} ${t}`); } }
     if (phone) { await p.page.setViewportSize({ width: 360, height: 640 }); for (const r of ['home', 'settings', 'exam', 'practise/conversation']) { await p.at(r); assert.deepEqual(await layoutFaults(p.page), [], `360 ${r}`); } }
     await p.context.close();
+  });
+
+  if (phone) await step(`${size}: no word is broken, and no full stop stands alone`, async () => {
+    const DESKS = { 'languagecert-general': reads ? ['words', 'missing', 'texts', 'reading'] : [], 'ielts-ukvi': ukvi?.includes('reading') ? ['everyday', 'workplace', 'article', 'factual', 'research', 'argued'] : [], 'ise-2': ['reading', 'texts', 'sources', 'writing'] };
+    for (const exam of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1', 'ielts-life-b1', 'languagecert-general', ...(ukvi ? ['ielts-ukvi'] : [])]) {
+      const p = await open({ viewport, hasTouch: true, isMobile: true, exam }, NO_SOUND), { page, tap } = p, sound = async (name, at) => { assert.deepEqual(await wordFaults(page), [], `${exam} ${at} ${name}`); assert.deepEqual(await layoutFaults(page), [], `${exam} ${at} ${name}`); }; let study = false;
+      for (const text of ['Normal', 'Large', 'Larger']) { await page.setViewportSize(viewport); await p.at('settings'); await tap(text); for (const w of [320, 360, 375, 390]) { await page.setViewportSize({ width: w, height: 640 }); for (const r of ['home', 'practise', 'exam', 'choose']) { await p.at(r); await page.locator(r === 'home' ? '.card' : r === 'practise' ? '.doors' : 'h2, .topics').first().waitFor(); await sound(r, `${text} ${w}`); } } }
+      await page.setViewportSize({ width: 320, height: 568 });
+      for (const part of DESKS[exam] ?? []) {
+        if (exam === 'ielts-ukvi' && study !== STUDIES.includes(part)) { await p.at('practise'); study = STUDIES.includes(part); const choice = page.getByRole('group', { name: 'Which reading' }).getByRole('button', { name: study ? 'Academic' : 'General Training' }); if (!await choice.count()) break; await choice.click(); }
+        await p.at(`practise/${part}`); await tap('Start'); await page.locator('.desk').waitFor(); await sound(part, 'the text'); const other = page.locator('.sides button').last(); if (await other.count()) { await other.click(); await sound(part, 'the questions'); }
+        await tap('Leave'); await page.locator('dialog').getByRole('button', { name: 'Leave' }).click(); await page.locator('.desk').waitFor({ state: 'detached' });
+      }
+      await p.context.close();
+    }
   });
 
   // An address opened again takes a new entry in the browser's history, without a word to the page. A link to the page itself may do the same.

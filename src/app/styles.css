@@ -262,7 +262,10 @@ audio { display: block; width: 100%; margin-top: .4rem; }
   .session-top { padding: .5rem 1.5rem .5rem .75rem; }
   .session-actions > div { padding: .9rem 1.5rem; }
 }
-@media (max-width: 22.4rem) { .nav li a { font-size: 12px; } th { overflow-wrap: anywhere; } .doors a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; } .minutes { font-size: .9rem; } }
+@media (max-width: 22.4rem) { .nav li a { font-size: 12px; } th { overflow-wrap: anywhere; } .minutes { font-size: .9rem; } }
+/* Where the words of a door have little room, its picture is smaller, and then above them. rem is the size that somebody has chosen for the text. */
+.doors > li { container-type: inline-size; } @media (max-width: 47.9rem) { .doors > li { margin: .8rem 0; } .doors > li > a { margin: 0; } @container (max-width: 19.5rem) { .doors a { grid-template-columns: 4.5rem minmax(0, 1fr) auto; } } @container (max-width: 17.6rem) { .doors a { grid-template: 5rem 1fr / minmax(0, 1fr) auto; padding: 0; gap: 0; } .doors .spot { grid-column: 1 / -1; min-height: 0; } .doors a > div { padding: .85rem 0 1rem 1rem; } .doors .icon { margin: 0 .7rem 0 .4rem; } } }
+.modules button { min-width: min-content; }
 @media (max-height: 30rem) { .back { min-height: 44px; } .session-top { padding-block: 0; } .session-actions > div { padding-block: .35rem; } .session-body > main { padding-top: .5rem; } }
 /* A phone on its side: the room on the left, the words on the right */
 @media (max-height: 30rem) and (min-width: 34rem) {
@@ -356,6 +359,8 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .facts { width: 100%; margin: 1.1rem 0 0; } .facts caption { text-align: left; font-weight: 600; padding-bottom: .3rem; } .facts th { font-weight: 400; padding-left: 0; } .facts td { text-align: right; font-weight: 600; white-space: normal; } .facts th i { position: static; display: block; height: .5rem; margin: .3rem 0 0; background: var(--part, var(--hot)); }
 .options { list-style: none; margin: .75rem 0; padding: 0; } .options li { padding: .3rem 0; } .options b, .checks label b { margin-right: .35rem; }
 .letters { border: 0; border-top: 1.5px solid var(--line); margin: 0; padding: .9rem 0; min-width: 0; } .letters legend { float: left; width: 100%; padding: 0; } .letters > div { clear: both; display: flex; gap: .25rem; padding-top: .5rem; } .letters label { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; cursor: pointer; font-weight: 600; }
+/* A gap and the full stop after it. */
+.closed { white-space: nowrap; } .closed > * { white-space: normal; } .closed > .note-gap { max-width: calc(100% - .7em); } .gapline .closed > input[type=text] { max-width: calc(100% - 1.4em); }
 .gapline { line-height: 2.2; } .gapline input[type=text] { display: inline-block; width: 11.5rem; max-width: 100%; min-height: 2.75rem; padding: .25rem .6rem; margin: 0 .3rem; line-height: 1.5; }
 .given { margin-top: 1rem; padding: .9rem 1rem; background: var(--sunk); border-radius: 6px; } .given h3 { margin: 0 0 .4rem; } .given p:last-child { margin-bottom: 0; }
 .pad textarea { min-height: 40dvh; resize: vertical; line-height: 1.6; } .count { font-variant-numeric: tabular-nums; }
