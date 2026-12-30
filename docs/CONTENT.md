@@ -350,6 +350,46 @@ node scripts/try-speaking.ts <file.json>
 
 No subject, card or question is one of IELTS's own, and no wording is copied from its cards, its sample answers or its criteria. The checklists are in our words.
 
+## LanguageCert Academic
+
+The content will be `content/languagecert-academic.json`. Until that file is there, the exam appears nowhere in the app. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
+
+Drafts are files of their own, with any of the parts named, also only one of them. What only a whole set or exam can show, such as the numbers in a set, the letters over all papers and the pairs in `apart`, is checked later, by `npm run validate`.
+
+```sh
+node scripts/try-listening.ts --exam languagecert-academic <file.json>   # finish, dialogues, notes, debate, and heard for whole sets
+node scripts/try-reading.ts --exam languagecert-academic <file.json> …   # words, missing, texts, reading
+node scripts/try-writing.ts --exam languagecert-academic <file.json>     # sources, writing
+node scripts/try-speaking.ts --exam languagecert-academic <file.json>    # personal, roleplay, aloud, talk, or the whole file with its id
+```
+
+| Part | Amount | Words | Different from General |
+| --- | --- | --- | --- |
+| `finish` | 7 in a set | 28 to 38 | |
+| `dialogues` | 5 in a set | 150 to 215, in 5 to 11 turns | |
+| `notes` | 1 in a set | 590 to 640 | whole sentences, and lines without a gap |
+| `debate` | 1 in a set | 640 to 750, in 17 to 24 turns | three speakers |
+| `words` | 1 text | 150 to 180 with its title | |
+| `missing` | 1 text | 440 to 510 with its title and the six right sentences | eight sentences, A to H, and two are left over |
+| `texts` | 4 texts | 140 to 170 each, 600 to 650 together | |
+| `reading` | 1 text | 650 to 750 with its title | four `options`, `a` to `d` |
+| `sources` | at least 8 | `[150, 200]`, `model` the same | a report on a figure |
+| `writing` | at least 8 | `[250]`, `model` 240 to 280 | a formal essay |
+| `personal` | 10 subjects with 4 questions | `model` 35 to 65 | each question names its subject: “Now, libraries.” |
+| `roleplay` | 12 that the examiner starts, 12 that the learner starts | each turn of `model` 20 to 50 | with a tutor, a classmate, a librarian |
+| `aloud` | 12 | `text` 95 to 110, answers 30 to 60 | an academic text |
+| `talk` | 12 | `model` 200 to 250 | a figure on the screen, and a minute for notes |
+
+- **Minutes.** `heard`: 40, as 5, 14, 10 and 11. `paper`: 100, with 10, 12, 12 and 16 for the reading, 20 for `sources` (“Report on figures”) and 30 for `writing` (“Essay”). `mock`: 14, as 3, 2, 4 and 5. The exam names those of the speaking and the 50 for each paper. The rest is measured or our advice.
+- **`notes`.** The group has `text` too: the page as the learner sees it, one sentence in each line (`\n`), each with its full stop. A line with a gap is the `sentence` of its question with the number in place of the gap: `The first trial was held in a [18].` for `The first trial was held in a ___.` They keep the order of the questions. At least one line has no gap, and none of those has an answer in it.
+- **`debate`.** One speaker leads the talk and has `as`, such as “presenter” or “tutor”. The other two are a woman and a man without `as`, and the questions call them “the woman” and “the man”. All three speak, and nobody has two turns in a row. In `casts` each has another voice.
+- **`missing`.** `unused` is a list of two `{ letter, why }`. Each of them is in at least one `not`, and neither is the longest or the shortest sentence. Try all eight sentences in all six gaps.
+- **`sources`.** `genre` is `report`. A task has `figures`, `features`, `cover` and, if you like, `given`, a short news text or some quotations.
+  `figures` and `features` have the format of [IELTS Academic](#the-first-writing-task-of-ielts-academic). The first feature is the overview, and says so. `cover` has two or three points of 3 to 14 words, such as the main change, likely reasons, and whether a forecast is likely.
+  `prompt` has 15 to 60 words: who the learner is and who reads the report. It names neither the points nor the number of words, because the app shows both. `model` has 3 to 6 paragraphs with no short forms. Reasons and opinions are welcome where a point asks for them, but every number in it, and in `prompt`, stands in the figures, or is the sum or the difference of two of their values. A number of `given` counts too in the `model`.
+- **`writing`.** `genre` is `essay`, and `about` is `true`: the exam asks for about 250 words, and the app calls 220 to 280 right. `prompt` has 15 to 70 words: a statement or two views, and the request for an own opinion. `model` has 4 to 6 paragraphs with no short forms.
+- **`talk`.** `prepare` is 60, and the text of `notes` says “one minute” or “sixty seconds”. Each subject has `figures`, one or two, as in `sources`. `prompt` says what the figure shows and asks for a talk about it. Of the three `asks`, the first is about the most striking point, and the others go on to reasons, opinions or the future. The figure stays on the screen. `model.text` has its numbers in figures (“45%”), and they follow the rule of `sources`: the check cannot read numbers in words.
+
 ## Example questions
 
 `content/understand/<exam>.json` holds things learners may say, for the optional models that choose the examiner's reply.
