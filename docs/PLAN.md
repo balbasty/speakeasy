@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-nine: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, skill by skill), IELTS Life Skills B1, IELTS for UKVI (all four skills), and PTE Academic UKVI by Pearson (B1 to C2, skill by skill). First audience: French speakers. It prepares for an exam; it is not
+nine: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), and PTE Academic UKVI by Pearson (B1 to C2, skill by skill). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -199,8 +199,9 @@ Checked on 30 December 2026 in Pearson's [score guide](https://www.pearsonpte.co
 Checked on 30 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/academic-b1-c2-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/faqs-documents/practice-material-languagecert-selt/languagecert-academic-selt/languagecert-academic-qualification-handbook.pdf) (version 9.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for B1 to C2, in four skills and 154 minutes. The skills come one by one. `partly` in the content names those that are missing, and the list says “Incomplete” until there are none.
+- One test for B1 to C2, in four skills and 154 minutes. **The app has all four skills.**
 - Speaking: the four parts of General, set in student life, 3, 2, 4 and 5 minutes. The text to read aloud is academic. The talk is about a figure on the screen: one minute for notes, up to two minutes to talk, then three questions. The figure stays until the end.
+- **The listening**, about 40 minutes for 30 questions, everything heard twice: the parts of General, set in student life. The notes are whole sentences, and some lines have no gap. The discussion has three people, one of whom leads it. There are two sets. Ours take about 42 minutes, and `here` in the content says so.
 - **The reading**, 50 minutes for 30 questions with one clock: six words to replace and a text with five gaps; a text with six missing sentences and eight to choose from; seven questions about four texts; one long text with six questions and four answers each. There are three papers for each part.
   LanguageCert's page names three choices for the words to replace. The handbook and the practice tests have four, and so have we.
 - **The writing**, 50 minutes for two texts: a report of 150 to 200 words on a figure, and a formal essay of about 250 words. They count 40% and 60%. There are eight tasks for each. The report may give reasons and look ahead, which the reports of IELTS Academic must not do. The handbook also allows an argument or an article in part 1, but all six practice tests have a report.
@@ -282,7 +283,7 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
 
 ### A mock exam of all four skills
 
-`/practise/whole`, only for an exam with four skills that each have a mock exam of their own: LanguageCert General SELT, both modules of IELTS for UKVI, and LanguageCert Academic SELT once it has its listening. It is listening, reading, writing and speaking, one after the other. Practise has a door to it and Home a button.
+`/practise/whole`, only for an exam with four skills that each have a mock exam of their own: LanguageCert General SELT, both modules of IELTS for UKVI, and LanguageCert Academic SELT. It is listening, reading, writing and speaking, one after the other. Practise has a door to it and Home a button.
 
 - **The same mock exams:** `src/app/screens/Whole.tsx` opens them with a `Leg` (`src/app/lib/whole.ts`): how to draw, what to say when one is over, and what comes next. Without it they are as before. Each keeps its own check, its clock, its saving and its result page.
 - **Breaks:** the result page of each skill. Nobody has to look at it, and nothing limits it. The last page says how long the breaks were.

@@ -15,7 +15,192 @@
     "aloud-lift-text": 0.7,
     "aloud-cateyes-text": 0.7,
     "aloud-mould-text": 0.7,
-    "aloud-ice-text": 0.7
+    "aloud-ice-text": 0.7,
+    "campus-number-1": 1,
+    "campus-number-2": 1,
+    "campus-number-3": 1,
+    "campus-number-4": 1,
+    "campus-number-5": 1,
+    "campus-number-6": 1,
+    "campus-number-7": 1,
+    "line-extension-heard": 0.84,
+    "line-room-heard": 0.84,
+    "line-fine-heard": 0.84,
+    "line-poster-heard": 0.84,
+    "line-references-heard": 0.84,
+    "line-roles-heard": 0.84,
+    "line-partner-heard": 0.84,
+    "line-clash-heard": 0.95,
+    "line-meeting-heard": 0.84,
+    "line-card-heard": 0.78,
+    "line-moon-heard": 0.77,
+    "line-textbook-heard": 0.84,
+    "line-survey-heard": 0.84,
+    "line-hall-heard": 0.84,
+    "duo-module-heard": 0.82,
+    "duo-podcast-heard": 0.8,
+    "duo-interviews-heard": 0.8,
+    "duo-maps-heard": 0.8,
+    "duo-group-heard": 0.8,
+    "duo-shelves-heard": 0.8,
+    "duo-microscope-heard": 0.8,
+    "duo-fund-heard": 0.8,
+    "duo-comments-heard": 0.8,
+    "duo-norway-heard": 0.84,
+    "panel-island-heard": 0.74,
+    "panel-recordings-heard": 0.74,
+    "lecture-paper-heard": 0.7,
+    "lecture-pitch-heard": 0.78
+  },
+  "casts": {
+    "line-extension-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "line-room-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "line-fine-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "line-poster-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "line-references-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "line-roles-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "line-partner-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "duo-module-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "duo-podcast-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "duo-interviews-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "duo-maps-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "duo-group-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "lecture-paper-heard": [
+      "bf_alice"
+    ],
+    "panel-island-heard": [
+      "bm_lewis",
+      "bf_lily",
+      "bm_george"
+    ],
+    "line-clash-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "line-meeting-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "line-card-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "line-moon-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "line-textbook-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "line-survey-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "line-hall-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "duo-shelves-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "duo-microscope-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "duo-fund-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "duo-comments-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "duo-norway-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "lecture-pitch-heard": [
+      "bm_george"
+    ],
+    "panel-recordings-heard": [
+      "bm_lewis",
+      "bf_lily",
+      "bm_george"
+    ]
+  },
+  "bitrates": {
+    "line-extension-heard": 40,
+    "line-room-heard": 40,
+    "line-fine-heard": 40,
+    "line-poster-heard": 40,
+    "line-references-heard": 40,
+    "line-roles-heard": 40,
+    "line-partner-heard": 40,
+    "duo-module-heard": 40,
+    "duo-podcast-heard": 40,
+    "duo-interviews-heard": 40,
+    "duo-maps-heard": 40,
+    "duo-group-heard": 40,
+    "lecture-paper-heard": 40,
+    "panel-island-heard": 40,
+    "line-clash-heard": 40,
+    "line-meeting-heard": 40,
+    "line-card-heard": 40,
+    "line-moon-heard": 40,
+    "line-textbook-heard": 40,
+    "line-survey-heard": 40,
+    "line-hall-heard": 40,
+    "duo-shelves-heard": 40,
+    "duo-microscope-heard": 40,
+    "duo-fund-heard": 40,
+    "duo-comments-heard": 40,
+    "duo-norway-heard": 40,
+    "lecture-pitch-heard": 40,
+    "panel-recordings-heard": 40
+  },
+  "beeps": {
+    "campus-beep": {
+      "hz": 880,
+      "secs": 0.6
+    }
   },
   "lines": {
     "aloud-barcode-1": "fa59ec6436d2c9b8",
@@ -74,6 +259,7 @@
     "ask-name": "fea3b961075da898",
     "campus-app-reply": "931504c1058bf474",
     "campus-app-scene": "4f8230074e60de93",
+    "campus-beep": "f2b1de2daa2374d1",
     "campus-book-reply": "477b49ad27f686c8",
     "campus-book-scene": "13c68d03b84574c5",
     "campus-books-reply": "e26fc0e827f53e8e",
@@ -110,6 +296,27 @@
     "campus-mark-scene": "458a6a9257a89d7b",
     "campus-move-reply": "3beb953379e58023",
     "campus-move-scene": "72374e2ec5c1ee29",
+    "campus-number-1": "e76cbac2de8e15b2",
+    "campus-number-2": "45e6417b5915c784",
+    "campus-number-3": "8f67fbefa52b23fe",
+    "campus-number-4": "8a8fafbea3f7ea0c",
+    "campus-number-5": "035c5948a38a6d68",
+    "campus-number-6": "c55d55aa6948366d",
+    "campus-number-7": "870c87dc27eca1ce",
+    "campus-part-1": "7d46e5e24d31d56b",
+    "campus-part-1-end": "2e3edacfab2e8cb3",
+    "campus-part-1-rules": "551265704dc4f2ea",
+    "campus-part-2": "59ad4ba2eeb90c0d",
+    "campus-part-2-end": "ecc2c8b55f648a0b",
+    "campus-part-2-rules": "1e046b40aa0e20fe",
+    "campus-part-3": "423838942f1eb21a",
+    "campus-part-3-end": "6e9ce5d866172bd0",
+    "campus-part-3-rules": "e40d0ca6402e4837",
+    "campus-part-3-time": "69eca5afeb822389",
+    "campus-part-4": "48f7fdb92e09b0a8",
+    "campus-part-4-end": "d4fca6f4668fedda",
+    "campus-part-4-rules": "ec1c20e5a798e981",
+    "campus-part-4-time": "05615f4bdb50369f",
     "campus-piano-reply": "f8bbf3bb3c6d199f",
     "campus-piano-scene": "1c9670a9e045ce5e",
     "campus-presentation-reply": "7da0bdd3bb3e0c19",
@@ -120,6 +327,26 @@
     "campus-topic-scene": "fe7c15aa66211b7a",
     "campus-visitors-reply": "96266f2dd86e94ee",
     "campus-visitors-scene": "932083a03207f942",
+    "duo-comments-context": "8775635cc3e98b46",
+    "duo-comments-heard": "d232e98131278a09",
+    "duo-fund-context": "d87a1e02ecfdca27",
+    "duo-fund-heard": "2f75f396c931689d",
+    "duo-group-context": "a09cb1f810d1f5a1",
+    "duo-group-heard": "1273d5765f8c1c26",
+    "duo-interviews-context": "5597ff65b2676a8a",
+    "duo-interviews-heard": "d2a119b6dbc8f8db",
+    "duo-maps-context": "0935a0bd19fbe697",
+    "duo-maps-heard": "6e6f0f709172516b",
+    "duo-microscope-context": "01b123b31ce37a9e",
+    "duo-microscope-heard": "237bf7d2b6271260",
+    "duo-module-context": "b1c25c7bc584f2d0",
+    "duo-module-heard": "22920a451fd1cc1d",
+    "duo-norway-context": "e323a6037aefd243",
+    "duo-norway-heard": "a6397814fd8947f5",
+    "duo-podcast-context": "7c5b3d05088cc0c8",
+    "duo-podcast-heard": "35b7c06c94615ac6",
+    "duo-shelves-context": "158ffaa96c4ff4a8",
+    "duo-shelves-heard": "2c902622ea22e5c2",
     "end": "6c9c99aa0f0f9602",
     "figure-bikes-1": "55330ae774e5d6a5",
     "figure-bikes-2": "62a644b031430235",
@@ -171,6 +398,24 @@
     "figure-trains-prompt": "8a8e3fe6ae78a3e9",
     "goodbye": "388e15aef4aa1dd7",
     "hello": "315426ebff0842cc",
+    "lecture-paper-heard": "a79e80531f3b729e",
+    "lecture-pitch-heard": "085c920540fe7de9",
+    "line-card-heard": "94375bb79930526d",
+    "line-clash-heard": "7e25f2f313a27ce8",
+    "line-extension-heard": "5b7d688c4676d6e6",
+    "line-fine-heard": "017c9372c9d109ce",
+    "line-hall-heard": "311622a06db99e4a",
+    "line-meeting-heard": "5f4c80b8d3b6e90a",
+    "line-moon-heard": "f255f2fa00e0d459",
+    "line-partner-heard": "6e82a11bbd466da1",
+    "line-poster-heard": "4a99e79070c5ed69",
+    "line-references-heard": "17778ead5eed7a40",
+    "line-roles-heard": "87cf9ace8306c154",
+    "line-room-heard": "b8b9fd5da8f0aff5",
+    "line-survey-heard": "fba5569a21ca6869",
+    "line-textbook-heard": "a4da0b274bd5c8b2",
+    "panel-island-heard": "ae2395ef4aca6f3d",
+    "panel-recordings-heard": "3a1b86cf94fc9eb6",
     "role-second": "03000573ed5e8fd2",
     "study-colours-1-ask": "632e619ae12979cf",
     "study-colours-2-ask": "a316812675c87a06",

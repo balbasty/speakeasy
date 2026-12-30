@@ -8,6 +8,7 @@ import { generalAt, generalOnce } from './general.mjs';
 import { itemsAt } from './items.mjs';
 import { mockAt, mockOnce } from './mock.mjs';
 import { listenAt } from './listen.mjs';
+import { scholarListenAt } from './scholar-listen.mjs';
 import { readAt } from './read.mjs';
 import { writeAt } from './write.mjs';
 import { mixAt } from './mix.mjs';
@@ -357,6 +358,7 @@ for (const [size, width, height] of SIZES) {
   if (ukvi?.includes('reading')) await academicAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing') });
   await skillsAt({ step, open, fits, size, viewport, phone });
   if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads, writes });
+  if (academic?.includes('listening')) await scholarListenAt({ step, open, fits, size, viewport, phone });
   await readAt({ step, open, fits, size, viewport, phone, reads, writes });
   await figuresAt({ step, open, fits, size, viewport, phone, writes, whole: writes && heard && reads });
   if (writes && heard && ['listening', 'reading', 'writing'].every(x => ukvi?.includes(x))) await wholeAt({ step, open, fits, size, viewport, phone });

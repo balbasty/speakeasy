@@ -3,13 +3,6 @@
   "name": "LanguageCert Academic SELT",
   "level": "B2",
   "source": "https://selt.languagecert.org/academic-b1-c2-test",
-  "partly": {
-    "here": "speaking, reading and writing",
-    "missing": [
-      "listening"
-    ],
-    "minutes": 154
-  },
   "apart": [
     [
       "aloud-birdcount",
@@ -258,6 +251,66 @@
     [
       "report-evening",
       "figure-online"
+    ],
+    [
+      "lecture-pitch",
+      "aloud-glass"
+    ],
+    [
+      "duo-podcast",
+      "figure-listening"
+    ],
+    [
+      "duo-comments",
+      "campus-mark"
+    ],
+    [
+      "duo-group",
+      "campus-group"
+    ],
+    [
+      "duo-shelves",
+      "campus-job"
+    ],
+    [
+      "duo-module",
+      "campus-change"
+    ],
+    [
+      "duo-maps",
+      "figure-graduates"
+    ],
+    [
+      "line-textbook",
+      "campus-book"
+    ],
+    [
+      "line-textbook",
+      "campus-books"
+    ],
+    [
+      "panel-recordings",
+      "figure-online"
+    ],
+    [
+      "panel-recordings",
+      "aloud-watched"
+    ],
+    [
+      "report-jobs",
+      "duo-shelves"
+    ],
+    [
+      "report-early",
+      "panel-recordings"
+    ],
+    [
+      "view-other-subject",
+      "duo-module"
+    ],
+    [
+      "missing-map",
+      "duo-maps"
     ]
   ],
   "greeting": [
@@ -3066,6 +3119,2834 @@
       "I talked for more than one minute, without a long pause.",
       "I joined my ideas with words such as \"although\", \"however\" or \"that's why\".",
       "I gave full answers to the questions after the talk."
+    ]
+  },
+  "heard": {
+    "minutes": 40,
+    "parts": [
+      {
+        "phase": "finish",
+        "minutes": 5,
+        "here": 6
+      },
+      {
+        "phase": "dialogues",
+        "minutes": 14,
+        "here": 15
+      },
+      {
+        "phase": "notes",
+        "minutes": 10
+      },
+      {
+        "phase": "debate",
+        "minutes": 11
+      }
+    ],
+    "sets": [
+      {
+        "id": "campus-listening-a",
+        "finish": [
+          "line-extension",
+          "line-room",
+          "line-fine",
+          "line-poster",
+          "line-references",
+          "line-roles",
+          "line-partner"
+        ],
+        "dialogues": [
+          "duo-module",
+          "duo-podcast",
+          "duo-interviews",
+          "duo-maps",
+          "duo-group"
+        ],
+        "notes": "lecture-paper",
+        "debate": "panel-island"
+      },
+      {
+        "id": "campus-listening-b",
+        "finish": [
+          "line-clash",
+          "line-meeting",
+          "line-card",
+          "line-moon",
+          "line-textbook",
+          "line-survey",
+          "line-hall"
+        ],
+        "dialogues": [
+          "duo-shelves",
+          "duo-microscope",
+          "duo-fund",
+          "duo-comments",
+          "duo-norway"
+        ],
+        "notes": "lecture-pitch",
+        "debate": "panel-recordings"
+      }
+    ],
+    "lines": {
+      "titles": [
+        {
+          "id": "campus-part-1",
+          "text": "Listening, part one."
+        },
+        {
+          "id": "campus-part-2",
+          "text": "Listening, part two."
+        },
+        {
+          "id": "campus-part-3",
+          "text": "Listening, part three."
+        },
+        {
+          "id": "campus-part-4",
+          "text": "Listening, part four."
+        }
+      ],
+      "rules": [
+        [
+          {
+            "id": "campus-part-1-rules",
+            "text": "In this part there are seven short conversations. Each one stops before the last line. Choose the line that comes next. You'll hear everything twice."
+          }
+        ],
+        [
+          {
+            "id": "campus-part-2-rules",
+            "text": "In this part there are five conversations, with two questions for each. There's some time to read the questions first. You'll hear everything twice."
+          }
+        ],
+        [
+          {
+            "id": "campus-part-3-rules",
+            "text": "In this part one person gives a talk. Complete the notes with one to three words in each gap. You'll hear the talk twice."
+          },
+          {
+            "id": "campus-part-3-time",
+            "text": "You've got thirty seconds to read the notes."
+          }
+        ],
+        [
+          {
+            "id": "campus-part-4-rules",
+            "text": "In this part three people have a discussion. One of them leads it, and the others are a woman and a man. Choose the best answer to each of the six questions. You'll hear the discussion twice."
+          },
+          {
+            "id": "campus-part-4-time",
+            "text": "You've got one minute to read the questions."
+          }
+        ]
+      ],
+      "numbers": [
+        {
+          "id": "campus-number-1",
+          "text": "Conversation One."
+        },
+        {
+          "id": "campus-number-2",
+          "text": "Conversation Two."
+        },
+        {
+          "id": "campus-number-3",
+          "text": "Conversation Three."
+        },
+        {
+          "id": "campus-number-4",
+          "text": "Conversation Four."
+        },
+        {
+          "id": "campus-number-5",
+          "text": "Conversation Five."
+        },
+        {
+          "id": "campus-number-6",
+          "text": "Conversation Six."
+        },
+        {
+          "id": "campus-number-7",
+          "text": "Conversation Seven."
+        }
+      ],
+      "ends": [
+        {
+          "id": "campus-part-1-end",
+          "text": "That was part one."
+        },
+        {
+          "id": "campus-part-2-end",
+          "text": "That was part two."
+        },
+        {
+          "id": "campus-part-3-end",
+          "text": "That was part three."
+        },
+        {
+          "id": "campus-part-4-end",
+          "text": "That was part four, and the end of the listening."
+        }
+      ],
+      "beep": {
+        "id": "campus-beep",
+        "text": "Beep."
+      }
+    }
+  },
+  "finish": {
+    "items": [
+      {
+        "id": "line-extension",
+        "title": "A few more days",
+        "subject": "an essay that will be late",
+        "level": "B1",
+        "recording": {
+          "id": "line-extension-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Dr Hill, could I have another week for my essay, please? I've been ill since Sunday."
+            },
+            {
+              "by": 1,
+              "text": "I'm sorry to hear that. Have you filled in the form?"
+            },
+            {
+              "by": 0,
+              "text": "No, I didn't know that there was one."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-extension-q1",
+              "n": 1,
+              "options": [
+                "Good, so you've got another week.",
+                "Then do that today, and we'll see.",
+                "Then I'll look for the form today."
+              ],
+              "answer": "b",
+              "why": "She needs to fill in a form before he can say yes. He tells her to do that.",
+              "not": {
+                "a": "That would be right if she had filled in the form already.",
+                "c": "There is no form to look for yet, because she did not know about it."
+              },
+              "proof": "No, I didn't know that there was one.",
+              "focus": "answer a request"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-room",
+        "title": "Ten past two",
+        "subject": "a room that is taken",
+        "level": "B2",
+        "recording": {
+          "id": "line-room-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hi. I booked room twelve for our group, at two o'clock."
+            },
+            {
+              "by": 1,
+              "text": "Room twelve, yes. But I think the group before you is still in there."
+            },
+            {
+              "by": 0,
+              "text": "Well, it's ten past now, and we've only got an hour."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-room-q2",
+              "n": 2,
+              "options": [
+                "Sorry, nobody has booked that room.",
+                "You're early. Your hour starts at two.",
+                "Sorry, I'll go and ask them to leave now."
+              ],
+              "answer": "c",
+              "why": "It is his turn, and the other group is still in the room. So she will send them out.",
+              "not": {
+                "a": "He booked the room, and she can see that.",
+                "b": "It is ten past two, so he is not early."
+              },
+              "proof": "the group before you is still in there",
+              "focus": "solve a problem"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-fine",
+        "title": "Six pounds",
+        "subject": "a library fine",
+        "level": "B2",
+        "recording": {
+          "id": "line-fine-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I've had an email. Do I really owe you for a dictionary?"
+            },
+            {
+              "by": 1,
+              "text": "I'm afraid so. It isn't on the shelf, and nobody can find it."
+            },
+            {
+              "by": 0,
+              "text": "But I returned it before the holidays! Why am I being charged?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-fine-q3",
+              "n": 3,
+              "options": [
+                "Because it's still on the shelf.",
+                "Because our computer says you've still got it.",
+                "Because the holidays were over by then."
+              ],
+              "answer": "b",
+              "why": "The library can't find the dictionary, so for them it has not come back.",
+              "not": {
+                "a": "He says that it isn't on the shelf.",
+                "c": "She returned it before the holidays, not after them."
+              },
+              "proof": "It isn't on the shelf, and nobody can find it.",
+              "focus": "give a reason"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-poster",
+        "title": "Too dark",
+        "subject": "printing a poster",
+        "level": "B1",
+        "recording": {
+          "id": "line-poster-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello. The name is Jack Brown. I'd like my poster."
+            },
+            {
+              "by": 1,
+              "text": "Here. Oh dear, one side is very dark."
+            },
+            {
+              "by": 0,
+              "text": "Could you print it again? I can't wait for it now, my bus goes in five minutes."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-poster-q4",
+              "n": 4,
+              "options": [
+                "Yes, if you tell me your name.",
+                "Yes, you can pick it up tomorrow.",
+                "Yes, if you can wait for ten minutes."
+              ],
+              "answer": "b",
+              "why": "He needs a new poster, but he has to leave now. So he can come back for it.",
+              "not": {
+                "a": "He has told her his name already.",
+                "c": "His bus goes in five minutes, so he can't wait."
+              },
+              "proof": "I can't wait for it now, my bus goes in five minutes.",
+              "focus": "say when"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-references",
+        "title": "Not in brackets",
+        "subject": "references in an essay",
+        "level": "C1",
+        "recording": {
+          "id": "line-references-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Thanks for doing my references. But you've put them all in brackets, and I need them at the bottom of the page."
+            },
+            {
+              "by": 1,
+              "text": "Sorry, that's how my department likes them."
+            },
+            {
+              "by": 0,
+              "text": "Mine takes marks off for it."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-references-q5",
+              "n": 5,
+              "options": [
+                "Then let's move them all, one by one.",
+                "Then your department will be pleased.",
+                "Then I'd better put them in brackets."
+              ],
+              "answer": "a",
+              "why": "Her department does not accept brackets, so the references have to go to the bottom of the page.",
+              "not": {
+                "b": "Her department takes marks off for brackets, so it will not be pleased.",
+                "c": "They are in brackets now, and that is the problem."
+              },
+              "proof": "Mine takes marks off for it.",
+              "focus": "react to a problem"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-roles",
+        "title": "Who does what",
+        "subject": "jobs in a seminar",
+        "level": "B2",
+        "recording": {
+          "id": "line-roles-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So in Thursday's seminar, I'll take notes, and you'll do the book summary."
+            },
+            {
+              "by": 1,
+              "text": "I've written it already. But who's leading?"
+            },
+            {
+              "by": 0,
+              "text": "It'll have to be Tom or me, and I can't do two things. What do you think?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-roles-q6",
+              "n": 6,
+              "options": [
+                "Well, I think Tom should lead the discussion.",
+                "Well, I think Tom led it very well.",
+                "Well, I think Tom should do the summary."
+              ],
+              "answer": "a",
+              "why": "It must be one of the two, and the man is taking the notes. So it has to be Tom.",
+              "not": {
+                "b": "The seminar is on Thursday, so nobody has led it yet.",
+                "c": "The summary is her own job, and she has written it already."
+              },
+              "proof": "It'll have to be Tom or me, and I can't do two things.",
+              "focus": "give an opinion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-partner",
+        "title": "Two for an experiment",
+        "subject": "a partner in the laboratory",
+        "level": "B1",
+        "recording": {
+          "id": "line-partner-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Have you got a partner for this experiment?"
+            },
+            {
+              "by": 1,
+              "text": "Yes, Anna. She isn't here yet, but she's often a few minutes late."
+            },
+            {
+              "by": 0,
+              "text": "I met her at the bus stop. She's ill, and she's going home."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-partner-q7",
+              "n": 7,
+              "options": [
+                "Oh! So she'll be here in a minute, then?",
+                "Oh! So Anna's got another partner, then?",
+                "Oh! Do you want to work with me, then?"
+              ],
+              "answer": "c",
+              "why": "Anna is not coming, so he has no partner. The woman is looking for one too.",
+              "not": {
+                "a": "She will not come at all. She is going home.",
+                "b": "Anna is ill. Nobody says that she is working with somebody else."
+              },
+              "proof": "She's ill, and she's going home.",
+              "focus": "react to news"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-clash",
+        "title": "Tuesdays at ten",
+        "subject": "two classes at the same time",
+        "level": "B2",
+        "recording": {
+          "id": "line-clash-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "My history seminar and my Spanish class are both on Tuesdays at ten this term."
+            },
+            {
+              "by": 1,
+              "text": "Oh no! Can't you join another seminar group?"
+            },
+            {
+              "by": 0,
+              "text": "I've asked. The others are full, and there's only one Spanish class."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-clash-q1",
+              "n": 1,
+              "options": [
+                "So your Spanish class is on Fridays now?",
+                "So you're in a different group now?",
+                "So you'll have to give one of them up."
+              ],
+              "answer": "c",
+              "why": "Both are at the same time, and he can't change either of them.",
+              "not": {
+                "a": "There is only one Spanish class, and it is on Tuesdays.",
+                "b": "The other groups are full, so he can't change."
+              },
+              "proof": "The others are full, and there's only one Spanish class.",
+              "focus": "react to a problem"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-meeting",
+        "title": "Three or four",
+        "subject": "an appointment with a professor",
+        "level": "B1",
+        "recording": {
+          "id": "line-meeting-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Professor Green? I'm here for our meeting. It's three o'clock."
+            },
+            {
+              "by": 1,
+              "text": "Three? I've written down four, and there's a student with me now."
+            },
+            {
+              "by": 0,
+              "text": "Oh, I'm sorry. Shall I wait outside?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-meeting-q2",
+              "n": 2,
+              "options": [
+                "No, come in. The student's just left.",
+                "No, get a coffee and come back later.",
+                "No, sit down. The professor won't be long."
+              ],
+              "answer": "b",
+              "why": "He has another student with him, and he expected her an hour later.",
+              "not": {
+                "a": "The student is still with him.",
+                "c": "He is the professor himself."
+              },
+              "proof": "I've written down four, and there's a student with me now.",
+              "focus": "answer an offer"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-card",
+        "title": "With a blue cover",
+        "subject": "a lost student card",
+        "level": "B1",
+        "recording": {
+          "id": "line-card-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I think I left my student card upstairs, on one of the desks."
+            },
+            {
+              "by": 1,
+              "text": "Is it this one, with the blue cover? Somebody's just brought it down."
+            },
+            {
+              "by": 0,
+              "text": "That's it! I thought I'd have to buy a new one."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-card-q3",
+              "n": 3,
+              "options": [
+                "You're lucky. They're fifteen pounds.",
+                "I'm sorry. Try the desks upstairs.",
+                "I'm sorry. Your card isn't here."
+              ],
+              "answer": "a",
+              "why": "He has his card back, so he does not have to pay for a new one.",
+              "not": {
+                "b": "He does not need to look upstairs, because somebody has brought it down.",
+                "c": "His card is there. It is the one with the blue cover."
+              },
+              "proof": "That's it! I thought I'd have to buy a new one.",
+              "focus": "react to good news"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-moon",
+        "title": "In bed with the moon",
+        "subject": "a podcast about the moon",
+        "level": "B2",
+        "recording": {
+          "id": "line-moon-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Did you like that podcast I sent you, about the moon?"
+            },
+            {
+              "by": 1,
+              "text": "It's on my list for tonight. I had an essay to finish."
+            },
+            {
+              "by": 0,
+              "text": "But it's only five minutes long! So you haven't heard the bit about the tides?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-moon-q4",
+              "n": 4,
+              "options": [
+                "No, I haven't started it yet.",
+                "No, I was asleep in five minutes.",
+                "No, I didn't know you'd sent one."
+              ],
+              "answer": "a",
+              "why": "The podcast is on his list for tonight, so he has not heard any of it.",
+              "not": {
+                "b": "He has not tried to listen to it yet. He was busy with an essay.",
+                "c": "He knows about the podcast. It is on his list."
+              },
+              "proof": "It's on my list for tonight.",
+              "focus": "explain"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-textbook",
+        "title": "Two hours away",
+        "subject": "a borrowed textbook",
+        "level": "B2",
+        "recording": {
+          "id": "line-textbook-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Have you got my chemistry textbook? My sister wants it."
+            },
+            {
+              "by": 1,
+              "text": "Yes, it's at my parents' house. I'm going there tomorrow, to study for the exam."
+            },
+            {
+              "by": 0,
+              "text": "That's fine, she's in no hurry. How much longer would you like it?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-textbook-q5",
+              "n": 5,
+              "options": [
+                "Just leave it at my parents' house.",
+                "Just until Monday, if that's all right.",
+                "Just for today. Your sister's waiting."
+              ],
+              "answer": "b",
+              "why": "He asks how long she would like to keep the book, and she needs it for her exam.",
+              "not": {
+                "a": "He asks how long she needs the book, not where to leave it.",
+                "c": "She is going to study with the book tomorrow, and his sister is in no hurry."
+              },
+              "proof": "How much longer would you like it?",
+              "focus": "say how long"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-survey",
+        "title": "Outside the canteen",
+        "subject": "answers for a survey",
+        "level": "C1",
+        "recording": {
+          "id": "line-survey-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "How did your survey go? You wanted five hundred answers, didn't you?"
+            },
+            {
+              "by": 1,
+              "text": "I did. I stood outside the canteen until Friday, and I got two hundred."
+            },
+            {
+              "by": 0,
+              "text": "Oh! But you still got the best mark in the class?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-survey-q6",
+              "n": 6,
+              "options": [
+                "Yes, so it'll be a rather small survey.",
+                "Yes, so the canteen's closed until then.",
+                "Yes, so two hundred people were enough."
+              ],
+              "answer": "c",
+              "why": "He got a very good mark with two hundred answers, so he did not need five hundred.",
+              "not": {
+                "a": "The survey is over, and he has his mark already.",
+                "b": "The canteen was open. He stood outside it to meet people."
+              },
+              "proof": "But you still got the best mark in the class?",
+              "focus": "draw a conclusion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "line-hall",
+        "title": "A note on the door",
+        "subject": "a lecture in another place",
+        "level": "B2",
+        "recording": {
+          "id": "line-hall-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Excuse me, isn't this the economics lecture?"
+            },
+            {
+              "by": 1,
+              "text": "They've moved it to the big hall, over the road. There's a note on the door."
+            },
+            {
+              "by": 0,
+              "text": "I saw that. But I thought it was for next week!"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "line-hall-q7",
+              "n": 7,
+              "options": [
+                "No, it's off. The big hall is closed.",
+                "No, it's here. Come in and shut the door.",
+                "No, it's for today. You'd better hurry."
+              ],
+              "answer": "c",
+              "why": "The lecture is in the big hall today, so he is in the wrong place.",
+              "not": {
+                "a": "The lecture will take place, but in the big hall.",
+                "b": "The lecture is not here. It is over the road."
+              },
+              "proof": "They've moved it to the big hall, over the road.",
+              "focus": "correct a mistake"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "dialogues": {
+    "items": [
+      {
+        "id": "duo-module",
+        "title": "Music for a film",
+        "subject": "an extra course",
+        "level": "B1",
+        "context": {
+          "id": "duo-module-context",
+          "text": "You hear two students talking about an extra course."
+        },
+        "recording": {
+          "id": "duo-module-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Have you chosen your extra course yet? The list closes tonight."
+            },
+            {
+              "by": 1,
+              "text": "I have. I'm doing film music."
+            },
+            {
+              "by": 0,
+              "text": "Film music? You can't even play the piano! Oh, is it because of Professor Lane? Everyone says she's wonderful."
+            },
+            {
+              "by": 1,
+              "text": "She's away this year, so it's somebody that I've never heard of. No, I just looked at my timetable. It's on Wednesday afternoons, and I'm free then."
+            },
+            {
+              "by": 0,
+              "text": "And do you have to write anything?"
+            },
+            {
+              "by": 1,
+              "text": "Not any more. Last year it was three essays. And before that, everyone had to work in a group, and one person did it all. No, now it's just two hours in the big hall, in June. They play you some music, and you answer questions about it."
+            },
+            {
+              "by": 0,
+              "text": "That sounds easier than mine. I've put down law, and I don't know why. There's so much to read!"
+            },
+            {
+              "by": 1,
+              "text": "Well, change it. Come and do this one with me."
+            },
+            {
+              "by": 0,
+              "text": "I can't. My department has a list of its own, and music isn't on it. But I tell you what, I could test you before June."
+            },
+            {
+              "by": 1,
+              "text": "You? You don't know anything about music!"
+            },
+            {
+              "by": 0,
+              "text": "No. But I can press a button."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-module-q8",
+              "n": 8,
+              "ask": "Why did the man choose film music?",
+              "options": [
+                "He can play the piano.",
+                "It fits into his week.",
+                "He likes the professor."
+              ],
+              "answer": "b",
+              "why": "It is on Wednesday afternoons, when he has nothing else.",
+              "not": {
+                "a": "The woman says that he can't play the piano.",
+                "c": "Professor Lane is away this year, and he does not know the new teacher."
+              },
+              "proof": "I just looked at my timetable. It's on Wednesday afternoons, and I'm free then.",
+              "focus": "reason"
+            },
+            {
+              "id": "duo-module-q9",
+              "n": 9,
+              "ask": "What will the man have to do for his marks?",
+              "options": [
+                "work in a group",
+                "write some essays",
+                "take an exam"
+              ],
+              "answer": "c",
+              "why": "\"Two hours in the big hall, in June\", with questions to answer: that is an exam.",
+              "not": {
+                "a": "That was some years ago.",
+                "b": "They had to write three essays last year, but not any more."
+              },
+              "proof": "now it's just two hours in the big hall, in June",
+              "focus": "detail"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-podcast",
+        "title": "Only ninety",
+        "subject": "a student podcast",
+        "level": "B2",
+        "context": {
+          "id": "duo-podcast-context",
+          "text": "You hear two students talking about a podcast that they make."
+        },
+        "recording": {
+          "id": "duo-podcast-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Have you seen the numbers for our last programme? Ninety people listened to it."
+            },
+            {
+              "by": 1,
+              "text": "Ninety? We had three hundred in October! What went wrong? Was it too long?"
+            },
+            {
+              "by": 0,
+              "text": "Twenty minutes, the same as usual. And it wasn't the subject either. I had some very nice emails about it. No, look at the date. We put it out on the last day of term, when everyone was on a train home."
+            },
+            {
+              "by": 1,
+              "text": "Of course. Well, we won't do that again. So who's in the next one? Is it still the head gardener at the university?"
+            },
+            {
+              "by": 0,
+              "text": "He'd love to do it, but he's in hospital until March. So I thought of the night porters. They must have some stories!"
+            },
+            {
+              "by": 1,
+              "text": "I'm sure they have, but I've asked them already. They aren't allowed to talk about their work."
+            },
+            {
+              "by": 0,
+              "text": "What a pity. Then how about the worst meal you've ever made? My flatmate tried to boil some eggs last week, and the whole building had to go outside."
+            },
+            {
+              "by": 1,
+              "text": "Now that is good! I know two or three more people like that. Will he talk to us?"
+            },
+            {
+              "by": 0,
+              "text": "He'd love to. He's rather proud of it."
+            },
+            {
+              "by": 1,
+              "text": "Great. And I'll find us a better microphone. In that last one you sounded as if you were under water."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-podcast-q10",
+              "n": 10,
+              "ask": "Why did so few people listen to the last programme?",
+              "options": [
+                "It had a dull subject.",
+                "It came out at a bad time.",
+                "It was longer than usual."
+              ],
+              "answer": "b",
+              "why": "It came out on the last day of term, when the students were travelling home.",
+              "not": {
+                "a": "People sent nice emails about the subject.",
+                "c": "It took twenty minutes, like the others."
+              },
+              "proof": "We put it out on the last day of term, when everyone was on a train home.",
+              "focus": "reason"
+            },
+            {
+              "id": "duo-podcast-q11",
+              "n": 11,
+              "ask": "Who will the next programme be about?",
+              "options": [
+                "the university's head gardener",
+                "students who cook badly",
+                "some of the night staff"
+              ],
+              "answer": "b",
+              "why": "They will talk to the man's flatmate and to two or three others who can't cook.",
+              "not": {
+                "a": "He is in hospital until March.",
+                "c": "The night porters aren't allowed to talk about their work."
+              },
+              "proof": "Then how about the worst meal you've ever made?",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-interviews",
+        "title": "Twelve drivers",
+        "subject": "interviews for a dissertation",
+        "level": "C1",
+        "context": {
+          "id": "duo-interviews-context",
+          "text": "You hear a student talking to her supervisor about her interviews."
+        },
+        "recording": {
+          "id": "duo-interviews-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I've done them all, Dr Price! Twelve interviews with retired bus drivers."
+            },
+            {
+              "by": 1,
+              "text": "Splendid. I was afraid that they might not want to talk to you."
+            },
+            {
+              "by": 0,
+              "text": "Oh, they talked! Two hours, some of them. That's rather the trouble. I've been typing it all out, and after three weeks I've finished four."
+            },
+            {
+              "by": 1,
+              "text": "Can't a computer do that these days?"
+            },
+            {
+              "by": 0,
+              "text": "I tried it. But they've got strong accents, so it wrote complete nonsense. I'm fine with them, I grew up there."
+            },
+            {
+              "by": 1,
+              "text": "Well, nobody needs every word. Just type out the parts that you're going to quote."
+            },
+            {
+              "by": 0,
+              "text": "Really? I thought the whole lot had to go at the back."
+            },
+            {
+              "by": 1,
+              "text": "Two hundred pages? The examiners won't thank you for that."
+            },
+            {
+              "by": 0,
+              "text": "What a relief! And is twelve enough? My friends have all got twenty or more."
+            },
+            {
+              "by": 1,
+              "text": "Twelve is plenty. But they all did the same job, so they'll all have the same view of it. Who was sitting behind them on the bus?"
+            },
+            {
+              "by": 0,
+              "text": "Oh, I see. Well, my grandmother took the number nine for forty years!"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-interviews-q12",
+              "n": 12,
+              "ask": "What problem does the woman have with her interviews?",
+              "options": [
+                "The work is taking her too long.",
+                "The accents are too strong for her.",
+                "Some drivers were afraid to talk."
+              ],
+              "answer": "a",
+              "why": "She has been typing for three weeks, and only four of the twelve are finished.",
+              "not": {
+                "b": "The computer could not understand them. She grew up there, so she can.",
+                "c": "He was afraid of that, but the drivers talked for up to two hours."
+              },
+              "proof": "after three weeks I've finished four",
+              "focus": "problem"
+            },
+            {
+              "id": "duo-interviews-q13",
+              "n": 13,
+              "ask": "What does the supervisor suggest?",
+              "options": [
+                "finding a few more drivers",
+                "putting the interviews at the back",
+                "talking to some passengers"
+              ],
+              "answer": "c",
+              "why": "\"Who was sitting behind them on the bus?\" means the passengers. They will see it in another way.",
+              "not": {
+                "a": "He says that twelve drivers are plenty.",
+                "b": "She thought that she had to do that, but he says that the examiners won't thank her."
+              },
+              "proof": "Who was sitting behind them on the bus?",
+              "focus": "suggestion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-maps",
+        "title": "A month with the map makers",
+        "subject": "a work placement",
+        "level": "B2",
+        "context": {
+          "id": "duo-maps-context",
+          "text": "You hear two students talking about a work placement."
+        },
+        "recording": {
+          "id": "duo-maps-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "You're back! How was your month with the map company?"
+            },
+            {
+              "by": 1,
+              "text": "Brilliant. And exhausting! Before I went, I thought that I'd be drawing maps all day."
+            },
+            {
+              "by": 0,
+              "text": "And they had you making the tea."
+            },
+            {
+              "by": 1,
+              "text": "Not once! No, they gave me a car and a list of two hundred bridges. I had to drive round the country and see if they were really there."
+            },
+            {
+              "by": 0,
+              "text": "On your own? Wasn't that lonely?"
+            },
+            {
+              "by": 1,
+              "text": "I thought it would be. But the farmers kept asking me in for cake. The computer was worse. It lost a day of my notes, so I had to do eleven bridges twice."
+            },
+            {
+              "by": 0,
+              "text": "So are you going to work for them when you finish here?"
+            },
+            {
+              "by": 1,
+              "text": "They did ask. But those farmers lose a bit more of their land every winter, and I'd like to do something about that. So I wrote to the organisation that looks after the rivers. They were very nice, but they said that I don't know enough about water yet. So I'm staying here for one more year, to do a second degree, and then I'll ask them again."
+            },
+            {
+              "by": 0,
+              "text": "Another year of exams! And what did the map company say?"
+            },
+            {
+              "by": 1,
+              "text": "They sent me a cake."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-maps-q14",
+              "n": 14,
+              "ask": "What did the woman spend most of her time doing?",
+              "options": [
+                "helping out in the company's kitchen",
+                "visiting a lot of bridges",
+                "drawing maps of the country"
+              ],
+              "answer": "b",
+              "why": "She had a list of two hundred bridges, and went to see if they were really there.",
+              "not": {
+                "a": "The man thinks that she made the tea, but she says \"Not once!\"",
+                "c": "She had imagined that, but it was not her job."
+              },
+              "proof": "they gave me a car and a list of two hundred bridges",
+              "focus": "detail"
+            },
+            {
+              "id": "duo-maps-q15",
+              "n": 15,
+              "ask": "What is the woman going to do when she finishes her course?",
+              "options": [
+                "join a different organisation",
+                "study for a master's degree",
+                "go back to the company"
+              ],
+              "answer": "b",
+              "why": "She does not know enough about water yet, so she is staying at the university for a second degree.",
+              "not": {
+                "a": "She wrote to one, but they said that she does not know enough yet.",
+                "c": "They asked her, but she has another plan."
+              },
+              "proof": "I'm staying here for one more year, to do a second degree",
+              "focus": "plan"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-group",
+        "title": "Pizza first",
+        "subject": "a study group",
+        "level": "B2",
+        "context": {
+          "id": "duo-group-context",
+          "text": "You hear two students talking about a study group."
+        },
+        "recording": {
+          "id": "duo-group-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Are you coming on Thursday? We're doing question six."
+            },
+            {
+              "by": 1,
+              "text": "I'm not sure. To be honest, I missed the last two on purpose."
+            },
+            {
+              "by": 0,
+              "text": "I did wonder. Is it Martin? I know that he talks a lot."
+            },
+            {
+              "by": 1,
+              "text": "I like Martin! He makes me laugh. No, it's just that we never start. It's all pizza and football, and then somebody opens a book at nine o'clock."
+            },
+            {
+              "by": 0,
+              "text": "That's true. And I suppose you've got to catch the last bus."
+            },
+            {
+              "by": 1,
+              "text": "Oh, I've got my bike now, so I can stay as late as I like."
+            },
+            {
+              "by": 0,
+              "text": "Well, what if we meet in the library, and not in my kitchen? Nobody can bring a pizza in there."
+            },
+            {
+              "by": 1,
+              "text": "You can't talk in there either. No, your kitchen's fine. But there's always football on a Thursday. Couldn't we do it on a Monday?"
+            },
+            {
+              "by": 0,
+              "text": "Monday! Yes, nobody's got anything better to do on a Monday. I'll tell the others. And could you bring your notes from the last lecture? I couldn't read mine."
+            },
+            {
+              "by": 1,
+              "text": "Sorry, I was at the dentist's. We'll have to take Martin's."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-group-q16",
+              "n": 16,
+              "ask": "Why did the man stay away from the group?",
+              "options": [
+                "He has a bus to catch.",
+                "One member talks too much.",
+                "They waste too much time."
+              ],
+              "answer": "c",
+              "why": "The others eat and talk about football, and nobody opens a book before nine.",
+              "not": {
+                "a": "He has a bike now, so he can stay late.",
+                "b": "He likes Martin, who makes him laugh."
+              },
+              "proof": "it's just that we never start",
+              "focus": "reason"
+            },
+            {
+              "id": "duo-group-q17",
+              "n": 17,
+              "ask": "What are the students going to change?",
+              "options": [
+                "when they meet",
+                "where they meet",
+                "how they take notes"
+              ],
+              "answer": "a",
+              "why": "They will meet on Mondays, because there is always football on a Thursday.",
+              "not": {
+                "b": "She thinks of the library, but he says that they can't talk in there.",
+                "c": "They need Martin's notes this time, but they do not talk about a new way to take notes."
+              },
+              "proof": "Couldn't we do it on a Monday?",
+              "focus": "decision"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-shelves",
+        "title": "Ten kilometres a night",
+        "subject": "a job in the library",
+        "level": "B1",
+        "context": {
+          "id": "duo-shelves-context",
+          "text": "You hear two students talking about a job in the library."
+        },
+        "recording": {
+          "id": "duo-shelves-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I hear that you're working at the library now. Do you get to sit at the front desk?"
+            },
+            {
+              "by": 1,
+              "text": "No, that's Rosa. I walk about ten kilometres an evening! People leave their books all over the building, and I put them back."
+            },
+            {
+              "by": 0,
+              "text": "Can't a machine do that?"
+            },
+            {
+              "by": 1,
+              "text": "They've got one for the new books. It gets them ready, so nobody has to do that any more. But it can't climb the stairs."
+            },
+            {
+              "by": 0,
+              "text": "And is the money good?"
+            },
+            {
+              "by": 1,
+              "text": "It's all right. It's the same as I got at the café, to be honest. And my shift still ends at eleven, so I'm never in bed before one. But in the café I had that coffee machine in my ears all evening, and forty people shouting over it. Here the loudest thing is Rosa eating an apple."
+            },
+            {
+              "by": 0,
+              "text": "I could do with something like that. Are they looking for anyone else?"
+            },
+            {
+              "by": 1,
+              "text": "Not until Easter. But the sports centre wants somebody for Saturdays. There was a poster in the window this morning."
+            },
+            {
+              "by": 0,
+              "text": "Was there a phone number?"
+            },
+            {
+              "by": 1,
+              "text": "No, you've got to go in and ask for Mr Grant. I'd go today, if I were you."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-shelves-q8",
+              "n": 8,
+              "ask": "What does the man do at the library?",
+              "options": [
+                "He tidies the shelves.",
+                "He sits at the desk.",
+                "He prepares new books."
+              ],
+              "answer": "a",
+              "why": "People leave their books everywhere, and he puts them back.",
+              "not": {
+                "b": "That is Rosa's job.",
+                "c": "A machine gets the new books ready."
+              },
+              "proof": "People leave their books all over the building, and I put them back.",
+              "focus": "detail"
+            },
+            {
+              "id": "duo-shelves-q9",
+              "n": 9,
+              "ask": "Why does he like this job better than his last one?",
+              "options": [
+                "The money is better.",
+                "The shift ends earlier.",
+                "The place is quieter."
+              ],
+              "answer": "c",
+              "why": "In the café there was a noisy machine, and people were shouting. In the library he hears almost nothing.",
+              "not": {
+                "a": "He gets the same money.",
+                "b": "His shift ends at eleven, as it did in the café."
+              },
+              "proof": "Here the loudest thing is Rosa eating an apple.",
+              "focus": "comparison"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-microscope",
+        "title": "It goes dark",
+        "subject": "a broken microscope",
+        "level": "B2",
+        "context": {
+          "id": "duo-microscope-context",
+          "text": "You hear a student talking to a technician about a microscope."
+        },
+        "recording": {
+          "id": "duo-microscope-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Excuse me, are you the technician? There's something wrong with the microscope in room four. After a minute or so, everything goes dark."
+            },
+            {
+              "by": 1,
+              "text": "Not again! It's probably the bulb. They don't last very long."
+            },
+            {
+              "by": 0,
+              "text": "I've put a new one in. It made no difference."
+            },
+            {
+              "by": 1,
+              "text": "Then it's getting too hot. Did you leave the cover on? People do that, and it switches itself off."
+            },
+            {
+              "by": 0,
+              "text": "No, I took the cover off."
+            },
+            {
+              "by": 1,
+              "text": "Let me have a look. Ah! Somebody has stood a chair on this cable. Look, it's nearly cut in two."
+            },
+            {
+              "by": 0,
+              "text": "Oh, yes! Can you mend it?"
+            },
+            {
+              "by": 1,
+              "text": "I'll have to order a new one. That takes about three days."
+            },
+            {
+              "by": 0,
+              "text": "But I've got to hand in my drawings tomorrow! Could I use the microscope in the teaching lab?"
+            },
+            {
+              "by": 1,
+              "text": "They've got classes in there until six. I'll tell you what, though. There's an old one in my office, and I'm going to lunch now. You can sit at my desk until two. But don't bring any coffee in!"
+            },
+            {
+              "by": 0,
+              "text": "You've saved my life. Can I bring you a sandwich?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-microscope-q10",
+              "n": 10,
+              "ask": "What is wrong with the microscope?",
+              "options": [
+                "Its bulb is too old.",
+                "Its cover gets too hot.",
+                "Its wire is damaged."
+              ],
+              "answer": "c",
+              "why": "Somebody put a chair on the cable, and it is nearly cut in two.",
+              "not": {
+                "a": "The man has put a new bulb in, but it made no difference.",
+                "b": "She asks if the cover was on, because the microscope can get too hot. But he took it off."
+              },
+              "proof": "Somebody has stood a chair on this cable.",
+              "focus": "problem"
+            },
+            {
+              "id": "duo-microscope-q11",
+              "n": 11,
+              "ask": "How will the man finish his drawings?",
+              "options": [
+                "He will wait for three days.",
+                "He will work in the woman's office.",
+                "He will go to the teaching lab."
+              ],
+              "answer": "b",
+              "why": "She has an old microscope in her office, and he can sit at her desk while she is at lunch.",
+              "not": {
+                "a": "That takes three days, and he needs his drawings tomorrow.",
+                "c": "There are classes in there until six."
+              },
+              "proof": "You can sit at my desk until two.",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-fund",
+        "title": "The first line",
+        "subject": "money for a conference",
+        "level": "C1",
+        "context": {
+          "id": "duo-fund-context",
+          "text": "You hear a student asking for money to go to a conference."
+        },
+        "recording": {
+          "id": "duo-fund-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "I've come to ask for some money. There's a conference in Paris in May, and they've asked me to give a talk."
+            },
+            {
+              "by": 1,
+              "text": "Congratulations! But I'm afraid the fund's only for students in their second year or above."
+            },
+            {
+              "by": 0,
+              "text": "I am in my second year. I just look young! But the website says that the closing date was yesterday."
+            },
+            {
+              "by": 1,
+              "text": "Oh, that website! It's the end of the month now. What worries me is this letter from the organisers. It says that they'd be delighted to see you there. It doesn't say that you're speaking, and we can't pay for people who only want to listen."
+            },
+            {
+              "by": 0,
+              "text": "Oh dear. I'll get them to write another one."
+            },
+            {
+              "by": 1,
+              "text": "Do. And we only ever pay half, so where's the rest coming from?"
+            },
+            {
+              "by": 0,
+              "text": "I was going to ask my department."
+            },
+            {
+              "by": 1,
+              "text": "I'm afraid they've got nothing left before August."
+            },
+            {
+              "by": 0,
+              "text": "Well, I could help on the door, and then I wouldn't have to pay to get in."
+            },
+            {
+              "by": 1,
+              "text": "Speakers don't have to pay anyway. No, it's the flight on your form that makes it so expensive. There's a night bus from here, you know, all the way to the middle of Paris. You could sleep on it, and it costs a quarter of that."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-fund-q12",
+              "n": 12,
+              "ask": "What is the problem with the woman's application?",
+              "options": [
+                "She missed the closing date.",
+                "She is in the wrong year.",
+                "Her letter leaves something out."
+              ],
+              "answer": "c",
+              "why": "The letter does not say that she is going to give a talk.",
+              "not": {
+                "a": "The website is wrong. She has until the end of the month.",
+                "b": "The fund is for students from the second year on, and she is in her second year."
+              },
+              "proof": "It doesn't say that you're speaking",
+              "focus": "problem"
+            },
+            {
+              "id": "duo-fund-q13",
+              "n": 13,
+              "ask": "What does the man advise the woman to do?",
+              "options": [
+                "offer to help at the event",
+                "travel to the conference by coach",
+                "ask her department for the rest"
+              ],
+              "answer": "b",
+              "why": "The flight is expensive. A night bus goes all the way to Paris for a quarter of the price.",
+              "not": {
+                "a": "That is the woman's idea, but speakers don't have to pay to get in anyway.",
+                "c": "The woman was going to do that, but her department has nothing left before August."
+              },
+              "proof": "There's a night bus from here, you know, all the way to the middle of Paris.",
+              "focus": "suggestion"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-comments",
+        "title": "Nine pages",
+        "subject": "comments on an essay",
+        "level": "B2",
+        "context": {
+          "id": "duo-comments-context",
+          "text": "You hear two students talking about the comments on an essay."
+        },
+        "recording": {
+          "id": "duo-comments-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            },
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "You look cheerful! Did you get your essay back?"
+            },
+            {
+              "by": 1,
+              "text": "I did. Sixty-four, and that's from Dr Stone, who never gives anyone more than seventy."
+            },
+            {
+              "by": 0,
+              "text": "Not bad! What did he say about it?"
+            },
+            {
+              "by": 1,
+              "text": "There was nothing about my English, so that's a first. And he said that my opinion was perfectly clear, right from page one. But I had tried to show it with a football match, and with something that my uncle told me. He's crossed them both out. \"Is that the best you could find?\" That's what he wrote."
+            },
+            {
+              "by": 0,
+              "text": "Oh dear! So what are you going to do about the next one?"
+            },
+            {
+              "by": 1,
+              "text": "Well, I always begin with the books, and then I've got forty pages of notes and no idea what I need. So this time I'm going to write the last paragraph first. Then I'll know what to look for."
+            },
+            {
+              "by": 0,
+              "text": "That's clever. And there's always the writing centre, if you get stuck."
+            },
+            {
+              "by": 1,
+              "text": "I went there in the autumn. They were lovely, but you wait three weeks."
+            },
+            {
+              "by": 0,
+              "text": "Shall I read it, then? I'd like to see if it works."
+            },
+            {
+              "by": 1,
+              "text": "Would you? But you've got to be honest with me."
+            },
+            {
+              "by": 0,
+              "text": "All right. But you won't like it!"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-comments-q14",
+              "n": 14,
+              "ask": "What did the tutor say about the woman's essay?",
+              "options": [
+                "Her examples were not good.",
+                "Her opinion was not clear.",
+                "Her English was not correct."
+              ],
+              "answer": "a",
+              "why": "She used a football match and a story of her uncle's to show what she meant. He crossed both out.",
+              "not": {
+                "b": "He said that her opinion was perfectly clear.",
+                "c": "He said nothing about her English this time."
+              },
+              "proof": "Is that the best you could find?",
+              "focus": "opinion"
+            },
+            {
+              "id": "duo-comments-q15",
+              "n": 15,
+              "ask": "How is the woman going to start her next essay?",
+              "options": [
+                "by going to the writing centre",
+                "by making notes from books",
+                "by writing the end of it"
+              ],
+              "answer": "c",
+              "why": "She is going to write the last paragraph first, so that she knows where she is going.",
+              "not": {
+                "a": "The man speaks of the centre, but she would have to wait three weeks.",
+                "b": "She has always done that, and then she had forty pages and no plan."
+              },
+              "proof": "this time I'm going to write the last paragraph first",
+              "focus": "plan"
+            }
+          ]
+        }
+      },
+      {
+        "id": "duo-norway",
+        "title": "Off to Norway",
+        "subject": "a term in another country",
+        "level": "B2",
+        "context": {
+          "id": "duo-norway-context",
+          "text": "You hear two students talking about a term in another country."
+        },
+        "recording": {
+          "id": "duo-norway-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "So, are you going to Norway or not?"
+            },
+            {
+              "by": 1,
+              "text": "I'm going! I signed everything yesterday."
+            },
+            {
+              "by": 0,
+              "text": "How exciting! I'd be worried about the language, though."
+            },
+            {
+              "by": 1,
+              "text": "Oh, the lectures are all in English. No, what kept me awake was my room here. I thought I'd have to go on paying for it, and that's a thousand pounds. But I've just found somebody to take it."
+            },
+            {
+              "by": 0,
+              "text": "Well done! And what does Emma think about it? She'll miss you."
+            },
+            {
+              "by": 1,
+              "text": "She's coming over twice. She bought the tickets before I'd even signed!"
+            },
+            {
+              "by": 0,
+              "text": "So why Norway? You had five countries to choose from. Is it the skiing?"
+            },
+            {
+              "by": 1,
+              "text": "With my knees? No. And Emma thinks it's the boats! There's a workshop where you learn to build one, the old way, without any machines."
+            },
+            {
+              "by": 0,
+              "text": "You? You can't even put up a shelf!"
+            },
+            {
+              "by": 1,
+              "text": "That's what I told her. No, it's for my dissertation. They've got four hundred letters there, from sailors to their families, and nobody's ever read them all."
+            },
+            {
+              "by": 0,
+              "text": "So you're going all that way to sit in a room full of old paper?"
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "duo-norway-q16",
+              "n": 16,
+              "ask": "What was the man most worried about?",
+              "options": [
+                "the cost of his room",
+                "the language of the lectures",
+                "being away from Emma"
+              ],
+              "answer": "a",
+              "why": "He thought that he would have to pay a thousand pounds for a room that he was not using.",
+              "not": {
+                "b": "The woman would worry about that, but the lectures are in English.",
+                "c": "Emma has already bought her tickets, and is coming twice."
+              },
+              "proof": "what kept me awake was my room here",
+              "focus": "feeling"
+            },
+            {
+              "id": "duo-norway-q17",
+              "n": 17,
+              "ask": "Why did the man choose Norway?",
+              "options": [
+                "to learn a skill",
+                "to go skiing",
+                "to use the archives"
+              ],
+              "answer": "c",
+              "why": "For his dissertation he wants to read four hundred old letters that are kept there.",
+              "not": {
+                "a": "Emma thinks that he is going there to learn to build boats, but he can't even put up a shelf.",
+                "b": "The woman asks about the skiing, but he has bad knees."
+              },
+              "proof": "They've got four hundred letters there, from sailors to their families, and nobody's ever read them all.",
+              "focus": "reason"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "notes": {
+    "items": [
+      {
+        "id": "lecture-paper",
+        "title": "The shape of a page",
+        "subject": "paper sizes",
+        "level": "B2",
+        "recording": {
+          "id": "lecture-paper-heard",
+          "speakers": [
+            {
+              "sex": "f"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Good morning, everyone. Before I start, would you all pick up the sheet of paper in front of you? Now fold it in half. What you've got is smaller, of course, but it has the same shape as before. Fold it again, and the shape still hasn't changed. That doesn't happen with a square, or with most other sheets. There's only one shape that does it, and today I'd like to tell you where it came from."
+            },
+            {
+              "by": 0,
+              "text": "The story begins in Germany, in October 1786. A professor of physics there had been thinking about this shape, and he wanted to tell somebody. You might expect a book, or an article. In fact he put it in a letter to a colleague. He said that he'd worked out the perfect shape for a sheet of paper. But then he'd looked at the ordinary sheet on his own desk, and it had that shape already! Some paper maker had got there before him."
+            },
+            {
+              "by": 0,
+              "text": "Twelve years later the same shape turned up in France, this time in a law. It had nothing to do with schools, or with books. This law was about a tax. If you needed paper for a contract, for example, you had to pay the state, and a big sheet cost you more than a small one. So the sizes had to be fixed, and some of them were almost the same as ours. But the idea was soon forgotten."
+            },
+            {
+              "by": 0,
+              "text": "Then, in 1911, another German tried. He was a chemist, and a famous one, and he wanted the whole world to use one set of sizes, for posters, for books, for everything. You'd expect him to begin with the page of a book. But his smallest sheet was no bigger than a fingernail. It was only one centimetre wide, and each size was double the one before. It was a neat idea, but it never really caught on."
+            },
+            {
+              "by": 0,
+              "text": "However, he'd had an assistant, a young engineer, and this man didn't give up. He turned the plan round. He started with the largest sheet, not the smallest, and he gave it an area of one square metre. Cut that in half, and in half again, and after four cuts you've got the sheet in front of you. In August 1922 his sizes became the German standard."
+            },
+            {
+              "by": 0,
+              "text": "There's something rather nice about that. Ordinary paper weighs eighty grams for each square metre. Sixteen of our sheets make one of the big ones, so a single sheet weighs only five grams. If you're posting something long, you don't have to weigh it. You just count the sheets, and add a little for the envelope."
+            },
+            {
+              "by": 0,
+              "text": "From Germany the new sizes began to travel. People often tell me that Switzerland must have been next, or perhaps the Netherlands. In fact it was Belgium, in 1924. The Netherlands followed a year later, and Norway the year after that. In 1975 they became an international standard, and today most of the world uses them. The big exceptions are the United States and Canada, where the usual sheet is a little shorter and a little wider."
+            },
+            {
+              "by": 0,
+              "text": "So does any of this matter to you? Well, think of the last time you put two pages side by side on one sheet. With most shapes, you'd get an empty strip along the edge, or you'd lose the end of every line. With this one, it all fits, because two small pages together have the same shape as one. So I don't think of our professor when I'm reading, or when I'm marking your essays. I think of him when I'm standing at the photocopier. Now, take out your pencils, and let's see if we can find that shape for ourselves."
+            }
+          ]
+        },
+        "questions": {
+          "type": "gaps",
+          "groups": [
+            {
+              "heading": "Where our paper sizes come from",
+              "text": "The shape stays the same when you fold the sheet.\nIn 1786 a professor described this shape in a [18].\nThe French law with similar sizes was about a [19].\nThe smallest sheet of the plan of 1911 was only one [20] wide.\nThe largest sheet of the new system has an area of one [21].\nOne ordinary sheet weighs [22] grams.\nThe first country to follow Germany was [23].\nThe United States and Canada use other sizes.\nThe speaker thinks of the professor when she uses the [24].",
+              "items": [
+                {
+                  "id": "lecture-paper-q18",
+                  "n": 18,
+                  "sentence": "In 1786 a professor described this shape in a ___.",
+                  "answer": "letter",
+                  "accept": [
+                    "letter",
+                    "letter to colleague",
+                    "private letter",
+                    "letters"
+                  ],
+                  "decoys": [
+                    "book",
+                    "article"
+                  ],
+                  "why": "You might expect a book or an article, but he wrote about it to a colleague.",
+                  "proof": "In fact he put it in a letter to a colleague."
+                },
+                {
+                  "id": "lecture-paper-q19",
+                  "n": 19,
+                  "sentence": "The French law with similar sizes was about a ___.",
+                  "answer": "tax",
+                  "accept": [
+                    "tax",
+                    "paper tax",
+                    "tax on paper",
+                    "new tax",
+                    "taxes"
+                  ],
+                  "decoys": [
+                    "schools",
+                    "books"
+                  ],
+                  "why": "People had to pay the state when they needed paper for a contract. That is a tax.",
+                  "proof": "This law was about a tax."
+                },
+                {
+                  "id": "lecture-paper-q20",
+                  "n": 20,
+                  "sentence": "The smallest sheet of the plan of 1911 was only one ___ wide.",
+                  "answer": "centimetre",
+                  "accept": [
+                    "centimetre",
+                    "centimeter",
+                    "cm",
+                    "one centimetre",
+                    "1 centimetre",
+                    "one cm",
+                    "1 cm"
+                  ],
+                  "decoys": [
+                    "page"
+                  ],
+                  "why": "He began with something very small. It was only one centimetre wide.",
+                  "proof": "It was only one centimetre wide"
+                },
+                {
+                  "id": "lecture-paper-q21",
+                  "n": 21,
+                  "sentence": "The largest sheet of the new system has an area of one ___.",
+                  "answer": "square metre",
+                  "accept": [
+                    "square metre",
+                    "square meter",
+                    "one square metre",
+                    "1 square metre",
+                    "sq metre",
+                    "sq m",
+                    "metre squared",
+                    "square metres",
+                    "m²"
+                  ],
+                  "decoys": [
+                    "centimetre"
+                  ],
+                  "why": "The plan of 1911 began with one centimetre. The engineer began with a big sheet of one square metre.",
+                  "proof": "he gave it an area of one square metre"
+                },
+                {
+                  "id": "lecture-paper-q22",
+                  "n": 22,
+                  "sentence": "One ordinary sheet weighs ___ grams.",
+                  "answer": "five",
+                  "accept": [
+                    "five",
+                    "5",
+                    "five grams",
+                    "5 grams",
+                    "5 g",
+                    "5g",
+                    "only five",
+                    "only 5"
+                  ],
+                  "decoys": [
+                    "eighty",
+                    "sixteen"
+                  ],
+                  "why": "Eighty grams is the weight of a square metre. It takes sixteen sheets to make that, so each has five grams.",
+                  "proof": "a single sheet weighs only five grams"
+                },
+                {
+                  "id": "lecture-paper-q23",
+                  "n": 23,
+                  "sentence": "The first country to follow Germany was ___.",
+                  "answer": "Belgium",
+                  "accept": [
+                    "Belgium"
+                  ],
+                  "decoys": [
+                    "Switzerland",
+                    "Netherlands",
+                    "Norway"
+                  ],
+                  "why": "People think of Switzerland or the Netherlands, but Belgium was next, in 1924.",
+                  "proof": "In fact it was Belgium, in 1924."
+                },
+                {
+                  "id": "lecture-paper-q24",
+                  "n": 24,
+                  "sentence": "The speaker thinks of the professor when she uses the ___.",
+                  "answer": "photocopier",
+                  "accept": [
+                    "photocopier",
+                    "photocopiers",
+                    "photo copier",
+                    "copier",
+                    "photocopy machine",
+                    "photocopying machine",
+                    "copy machine",
+                    "copying machine"
+                  ],
+                  "decoys": [
+                    "pencils"
+                  ],
+                  "why": "She does not think of him when she writes letters or marks essays, but when she makes copies.",
+                  "proof": "I think of him when I'm standing at the photocopier."
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "lecture-pitch",
+        "title": "Slower than anything",
+        "subject": "a very slow experiment",
+        "level": "B2",
+        "recording": {
+          "id": "lecture-pitch-heard",
+          "speakers": [
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello, and welcome back to the podcast for people who are too busy to read. Last week we talked about the fastest things on earth. Today I've got something slow for you. It began in 1927, and by 2014 it had only happened nine times."
+            },
+            {
+              "by": 0,
+              "text": "We're at a university in Australia. A physics professor there wanted to show his students that things aren't always what they seem. So he took a lump of pitch. That's a black material that people once used to keep water out of boats. If you hit it with a hammer, it breaks into pieces. But the professor told his students that it was really a liquid, and that he could prove it, if they had enough time."
+            },
+            {
+              "by": 0,
+              "text": "So he heated the pitch, and he poured it into something made of glass. You're probably thinking of a bottle, or a jar. It was a funnel, the kind of thing that you might have in your kitchen, but with the bottom closed. Then he left it to settle. He didn't give it a day, and he didn't give it a month. He gave it three years. In 1930 he finally cut the bottom open, put a beaker underneath, and waited for the first drop to fall. That took another eight years."
+            },
+            {
+              "by": 0,
+              "text": "After that, people more or less forgot about it. Then, in 1961, a young physicist came to work there, and somebody showed him this very strange object. It wasn't in the laboratory any more, and it wasn't in a museum either. It was in a cupboard. He thought that everybody ought to see it, but nobody else was interested, and it took him years to change their minds. In the end they gave it a glass case, and they stood it in the entrance hall."
+            },
+            {
+              "by": 0,
+              "text": "And now comes the sad part. This man looked after the experiment for fifty-two years, and in all that time he never once saw a drop fall. Once, he missed it by a day. Then, in 1988, he knew that it was going to happen very soon. He hadn't gone home, and he hadn't gone to give a lecture. He'd just gone to get a drink. When he came back five minutes later, it was over."
+            },
+            {
+              "by": 0,
+              "text": "So the next time, in the year 2000, he had a camera ready. Nothing could go wrong! He could go home, he could even go to bed, and the camera would see it all for him. Well, the drop fell, and there was no film. The camera hadn't recorded anything."
+            },
+            {
+              "by": 0,
+              "text": "In the end somebody did film a falling drop, in July 2013. It wasn't in Australia, and it wasn't in America either. It was in Ireland, where a university had an experiment of the same kind. It had been standing on a shelf there for years. Our man died just a few weeks later, and he'd never seen one of his own."
+            },
+            {
+              "by": 0,
+              "text": "And then came number nine, in April 2014. Somebody else was in charge by now. The new drop had come down so slowly that it was resting on the old ones, and so he decided to change the beaker. Very carefully, he lifted the glass cover. The cover was fine, and so was the beaker. But the wooden base wasn't quite steady. It moved, just a little, and the drop broke off. At least this time the cameras were working."
+            },
+            {
+              "by": 0,
+              "text": "So why do I like this story so much? I think it's because nobody in it was in a hurry. The professor started something that he couldn't finish, and he knew it. If you've got an essay to write, and you'd rather not begin, you can watch the pitch on the internet, day and night. Just don't leave the room."
+            }
+          ]
+        },
+        "questions": {
+          "type": "gaps",
+          "groups": [
+            {
+              "heading": "The pitch experiment",
+              "text": "Pitch looks solid, but it is really a liquid.\nThe professor poured the hot pitch into a glass [18].\nHe left the pitch to settle for [19] years.\nIn 1961 the experiment stood in a [20].\nLater it stood in a glass case in the [21].\nIn 1988 the physicist missed a drop because he wanted a [22].\nIn 2000 there was a camera, but it did not record the drop.\nThe first film of a falling drop was made in [23].\nThe ninth drop broke off when the [24] moved.",
+              "items": [
+                {
+                  "id": "lecture-pitch-q18",
+                  "n": 18,
+                  "sentence": "The professor poured the hot pitch into a glass ___.",
+                  "answer": "funnel",
+                  "accept": [
+                    "funnel",
+                    "glass funnel",
+                    "kitchen funnel"
+                  ],
+                  "decoys": [
+                    "bottle",
+                    "jar"
+                  ],
+                  "why": "He says that you might think of a bottle or a jar, but it was a funnel.",
+                  "proof": "It was a funnel"
+                },
+                {
+                  "id": "lecture-pitch-q19",
+                  "n": 19,
+                  "sentence": "He left the pitch to settle for ___ years.",
+                  "answer": "three",
+                  "accept": [
+                    "three",
+                    "3",
+                    "three years",
+                    "3 years"
+                  ],
+                  "decoys": [
+                    "eight"
+                  ],
+                  "why": "He gave it three years. The first drop took another eight.",
+                  "proof": "He gave it three years."
+                },
+                {
+                  "id": "lecture-pitch-q20",
+                  "n": 20,
+                  "sentence": "In 1961 the experiment stood in a ___.",
+                  "answer": "cupboard",
+                  "accept": [
+                    "cupboard",
+                    "cup board",
+                    "cupboards",
+                    "closet"
+                  ],
+                  "decoys": [
+                    "laboratory",
+                    "museum"
+                  ],
+                  "why": "It was not in the laboratory, and not in a museum, but in a cupboard.",
+                  "proof": "It was in a cupboard."
+                },
+                {
+                  "id": "lecture-pitch-q21",
+                  "n": 21,
+                  "sentence": "Later it stood in a glass case in the ___.",
+                  "answer": "entrance hall",
+                  "accept": [
+                    "entrance hall",
+                    "entrance",
+                    "entry hall",
+                    "hall",
+                    "main entrance",
+                    "main entrance hall",
+                    "foyer",
+                    "lobby"
+                  ],
+                  "decoys": [
+                    "laboratory"
+                  ],
+                  "why": "They gave it a glass case, and put it in the entrance hall, where everybody could see it.",
+                  "proof": "they stood it in the entrance hall"
+                },
+                {
+                  "id": "lecture-pitch-q22",
+                  "n": 22,
+                  "sentence": "In 1988 the physicist missed a drop because he wanted a ___.",
+                  "answer": "drink",
+                  "accept": [
+                    "drink",
+                    "quick drink",
+                    "drinks"
+                  ],
+                  "decoys": [
+                    "camera"
+                  ],
+                  "why": "He had not gone home or to a lecture. He had gone to get a drink.",
+                  "proof": "He'd just gone to get a drink."
+                },
+                {
+                  "id": "lecture-pitch-q23",
+                  "n": 23,
+                  "sentence": "The first film of a falling drop was made in ___.",
+                  "answer": "Ireland",
+                  "accept": [
+                    "Ireland",
+                    "Republic of Ireland",
+                    "university in Ireland",
+                    "Irish university"
+                  ],
+                  "decoys": [
+                    "Australia",
+                    "America"
+                  ],
+                  "why": "He says that it was not in Australia, and not in America. The university was in Ireland.",
+                  "proof": "It was in Ireland"
+                },
+                {
+                  "id": "lecture-pitch-q24",
+                  "n": 24,
+                  "sentence": "The ninth drop broke off when the ___ moved.",
+                  "answer": "wooden base",
+                  "accept": [
+                    "wooden base",
+                    "base",
+                    "wood base",
+                    "base of wood"
+                  ],
+                  "decoys": [
+                    "beaker",
+                    "glass cover"
+                  ],
+                  "why": "The cover and the beaker were fine, but the wooden base was not steady.",
+                  "proof": "But the wooden base wasn't quite steady."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "debate": {
+    "items": [
+      {
+        "id": "panel-island",
+        "title": "The day on the island",
+        "subject": "a field trip that went wrong",
+        "level": "B2",
+        "recording": {
+          "id": "panel-island-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "tutor"
+            },
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Come in, Kate. Come in, Ben. So, your day on the island. I'm sorry that it didn't go as we'd planned. I've read both of your reports, and I could swear that you'd been to two different places! Let's start with the morning. You were supposed to be over there by half past nine."
+            },
+            {
+              "by": 1,
+              "text": "And it was eleven. I'm afraid I'd brought the wrong timetable for the boats."
+            },
+            {
+              "by": 2,
+              "text": "You had, Kate, but that made no difference. There's a boat every half hour. No, it was the minibus. It simply wouldn't start. We stood in that car park until ten o'clock, and then the university sent us another one."
+            },
+            {
+              "by": 0,
+              "text": "Oh, I see. The man who runs the boats told me something about fog."
+            },
+            {
+              "by": 2,
+              "text": "That was on the way home. In the morning you could see for miles."
+            },
+            {
+              "by": 0,
+              "text": "Right. But even so, you'd planned forty measurements of the beach, and I can only find seventeen. Ben, in your report you say that you ran out of time."
+            },
+            {
+              "by": 2,
+              "text": "That's what I wrote, yes. I didn't think you'd believe the real reason. We had five hours, and we did all forty! But it was pouring down the whole afternoon, and we'd written everything in pencil, in an ordinary notebook. When we opened it on the boat, half of the pages had stuck together."
+            },
+            {
+              "by": 1,
+              "text": "And we weren't very well organised either, Ben. At one point there were three people holding the same stick."
+            },
+            {
+              "by": 2,
+              "text": "For five minutes, Kate! After that, everybody had a job, and everybody did it."
+            },
+            {
+              "by": 0,
+              "text": "Kate, you're very hard on the whole day in your report. Was there nothing good about it at all?"
+            },
+            {
+              "by": 1,
+              "text": "Oh, there was. I mean, the measurements are all right, what there is of them. And we met a sweet old man, the kindest person on the island, who gave us all a cup of tea. But do you know what I've got on my wall now? Ben's photo of the garden gate. It's right at the edge of the cliff, and there's no garden behind it any more. Just the sky. I look at it every day."
+            },
+            {
+              "by": 2,
+              "text": "I've got nine more like that, if you want them."
+            },
+            {
+              "by": 0,
+              "text": "It's wonderful. And you put it on page one, Kate, which is just where I want the best thing in a report. I don't mind reading about minibuses and bad weather either. That's what happens on a field trip. But I do wish you'd read it through before you sent it! I found eleven words with a letter missing, and one of them was \"island\"."
+            },
+            {
+              "by": 1,
+              "text": "Oh no! I finished it at two in the morning."
+            },
+            {
+              "by": 0,
+              "text": "I thought so. Now, you've got three weeks until the final version. What are you going to do about the gaps?"
+            },
+            {
+              "by": 1,
+              "text": "I'd like to go back. We know how to do it now. One good day, and we'd have the rest."
+            },
+            {
+              "by": 2,
+              "text": "And who's going to pay for it? It was two hundred and forty pounds last time."
+            },
+            {
+              "by": 0,
+              "text": "You could always write a shorter report, about the seventeen that you've got."
+            },
+            {
+              "by": 2,
+              "text": "Then there's hardly anything left. But there was a group there last year, wasn't there? They measured the same beach. Why don't we put their numbers beside our own?"
+            },
+            {
+              "by": 1,
+              "text": "But that was before the winter storms, Ben. It isn't even the same shape now. Oh! But then we can show what the storms did! Yes, that's much better than getting wet again."
+            },
+            {
+              "by": 0,
+              "text": "I like that. I haven't got last year's report here, though. It's in the department office. You'll have to sign for it, and they close at noon. So, who's doing what? I'd like to hear it now, please, from both of you."
+            },
+            {
+              "by": 1,
+              "text": "I'll draw a new map at the weekend, because Ben's maps look like fried eggs. Ben, you're seeing the other students at lunch, so you can tell them. And it's ten to twelve now, so I'd better run down to that office."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "panel-island-q25",
+              "n": 25,
+              "ask": "Why did the group get to the island late?",
+              "options": [
+                "Their minibus broke down.",
+                "Their boat was delayed by fog.",
+                "They read the wrong timetable."
+              ],
+              "answer": "a",
+              "why": "The minibus would not start, and they stood in the car park until ten.",
+              "not": {
+                "b": "The fog came later, on the way home.",
+                "c": "The woman had brought the wrong one, but there is a boat every half hour, so it made no difference."
+              },
+              "proof": "it was the minibus. It simply wouldn't start.",
+              "focus": "reason"
+            },
+            {
+              "id": "panel-island-q26",
+              "n": 26,
+              "ask": "What does the man blame for the missing measurements?",
+              "options": [
+                "lack of time",
+                "poor organisation",
+                "heavy rain"
+              ],
+              "answer": "c",
+              "why": "It was pouring down, and the pages of the notebook stuck together. So they lost more than half of the numbers.",
+              "not": {
+                "a": "He wrote that in his report, but they had five hours, and did all forty.",
+                "b": "The woman says this. He answers that it was only for five minutes."
+              },
+              "proof": "it was pouring down the whole afternoon",
+              "focus": "opinion"
+            },
+            {
+              "id": "panel-island-q27",
+              "n": 27,
+              "ask": "What did the woman like best about the day?",
+              "options": [
+                "some of the measurements they made",
+                "a person they met on the island",
+                "a photograph that Ben took"
+              ],
+              "answer": "c",
+              "why": "She has Ben's photo of the garden gate on her wall, and looks at it every day.",
+              "not": {
+                "a": "She says only that they are all right.",
+                "b": "She calls the old man sweet, but then she says \"But\" and speaks of the photo."
+              },
+              "proof": "But do you know what I've got on my wall now? Ben's photo of the garden gate.",
+              "focus": "feeling"
+            },
+            {
+              "id": "panel-island-q28",
+              "n": 28,
+              "ask": "What does the tutor criticise in the woman's report?",
+              "options": [
+                "It has a lot of spelling mistakes.",
+                "It talks about weather and minibuses.",
+                "The best part comes too late."
+              ],
+              "answer": "a",
+              "why": "He found eleven words with a letter missing.",
+              "not": {
+                "b": "He does not mind reading about these. They happen on a field trip.",
+                "c": "The best thing is on page one, just where he wants it."
+              },
+              "proof": "I found eleven words with a letter missing",
+              "focus": "opinion"
+            },
+            {
+              "id": "panel-island-q29",
+              "n": 29,
+              "ask": "How do the students decide to complete their work?",
+              "options": [
+                "by making the report shorter",
+                "by going back for another day",
+                "by using another group's results"
+              ],
+              "answer": "c",
+              "why": "They will put the numbers of last year's group next to their own, and show what the storms did.",
+              "not": {
+                "a": "The tutor suggests it, but the man says that there would be hardly anything left.",
+                "b": "The woman would like to go back, but the man asks who will pay. Then she likes his idea better."
+              },
+              "proof": "Why don't we put their numbers beside our own?",
+              "focus": "agreement"
+            },
+            {
+              "id": "panel-island-q30",
+              "n": 30,
+              "ask": "What is the woman going to do next?",
+              "options": [
+                "pick up an old report",
+                "talk to the other students",
+                "draw a map of the island"
+              ],
+              "answer": "a",
+              "why": "Last year's report is in the department office, which closes at noon. It is ten to twelve, so she goes there now.",
+              "not": {
+                "b": "The man will see them at lunch, so he can do that.",
+                "c": "She will do that at the weekend."
+              },
+              "proof": "it's ten to twelve now, so I'd better run down to that office",
+              "focus": "what happens next"
+            }
+          ]
+        }
+      },
+      {
+        "id": "panel-recordings",
+        "title": "On camera",
+        "subject": "recordings of lectures",
+        "level": "B2",
+        "recording": {
+          "id": "panel-recordings-heard",
+          "speakers": [
+            {
+              "sex": "m",
+              "as": "presenter"
+            },
+            {
+              "sex": "f"
+            },
+            {
+              "sex": "m"
+            }
+          ],
+          "turns": [
+            {
+              "by": 0,
+              "text": "Hello, and welcome to Campus Talk. From September, the university wants to record every single lecture, and put it on a website where students can watch it whenever they like. Is that a good idea? With me are Helen Shaw, who teaches history, and Adam Cole, one of her students. Adam, do you watch the recordings when you've missed a lecture?"
+            },
+            {
+              "by": 2,
+              "text": "I hardly ever miss one, so no. I'd rather be there, with my friends."
+            },
+            {
+              "by": 0,
+              "text": "And if there's a part that's difficult?"
+            },
+            {
+              "by": 2,
+              "text": "Then I ask Helen. It's much quicker! No, the only time that I really needed the recordings was in May. I watched thirty hours in two weeks, and I remembered nearly all of it when I sat down in the big hall and opened the question paper."
+            },
+            {
+              "by": 0,
+              "text": "Now, Helen, your department's been recording lectures since January. And you weren't keen on the idea, were you?"
+            },
+            {
+              "by": 1,
+              "text": "No, I wasn't. I was sure that the students would all stay in bed. Well, it didn't happen. I counted, and we've lost about four people out of ninety."
+            },
+            {
+              "by": 0,
+              "text": "So that's good news. What's the trouble, then? Is it that you can't speak so freely?"
+            },
+            {
+              "by": 1,
+              "text": "Not at all! I tell the same terrible jokes as before. No, I made the mistake of watching one of the films. I had no idea that I was waving my arms about like that! And my hair! I looked as if I'd been pulled out of a river. Now I think about it all the time."
+            },
+            {
+              "by": 2,
+              "text": "It's worse for us, you know. Before January, people asked questions all the time. Now nobody does, because our voices are on there as well."
+            },
+            {
+              "by": 1,
+              "text": "But they aren't, Adam! I'm the only one with a microphone. When you ask something, there's just a silence."
+            },
+            {
+              "by": 2,
+              "text": "Really? When I watched them, I thought nobody had asked anything! Somebody ought to tell everyone else in my year. So who actually watches all these films, apart from the students?"
+            },
+            {
+              "by": 1,
+              "text": "I wish I knew. I've asked the university twice, and they won't tell me."
+            },
+            {
+              "by": 0,
+              "text": "Now, we've had an email from a listener called Maria. She works nights in a hospital, and she says that she couldn't study here at all without the recordings. Helen, what would you say to her?"
+            },
+            {
+              "by": 1,
+              "text": "That she should have them, of course. Nobody would argue with that. But I'd leave it to each lecturer. If you're happy with it, you do it, and if you hate it, you don't."
+            },
+            {
+              "by": 2,
+              "text": "Then Maria gets two subjects out of five, Helen, and how does that help her? No, it's got to be every lecture, or it's no use."
+            },
+            {
+              "by": 0,
+              "text": "Well, I can see that the two of you won't agree on that today. And how long should the university keep the recordings? Ten years? For ever?"
+            },
+            {
+              "by": 1,
+              "text": "A year, and then they should go, because lectures change."
+            },
+            {
+              "by": 2,
+              "text": "Yes, a year's plenty. But can I say one more thing? They're not very good! The sound's fine, I can hear every word. And there's no delay, they're ready the same evening. But when Helen writes something on the board, all I can see is the back of her head."
+            },
+            {
+              "by": 1,
+              "text": "Oh dear! Nobody's ever told me that."
+            },
+            {
+              "by": 0,
+              "text": "And what about next term, Helen? Have you got any plans for your own lectures?"
+            },
+            {
+              "by": 1,
+              "text": "I have, actually. I did think about switching the camera off early, ten minutes before the end, as a present for the people who come. But that isn't fair to Maria. And some lecturers put the film out a week before, and then they use the hour for questions. That's very clever, but I'd need a whole summer to get it ready. No, I'm going to do what a friend of mine does. She gives the talk a second time, on her own, just for the camera, with nobody else there. And if she doesn't like it, she does it again."
+            },
+            {
+              "by": 2,
+              "text": "And you'll have time to do your hair!"
+            },
+            {
+              "by": 0,
+              "text": "Helen, Adam, thank you both. And yes, this programme has been recorded, so you can hear it again whenever you like."
+            }
+          ]
+        },
+        "questions": {
+          "type": "choose",
+          "items": [
+            {
+              "id": "panel-recordings-q25",
+              "n": 25,
+              "ask": "What does the man use the recordings for?",
+              "options": [
+                "to prepare for an exam",
+                "to replace lectures he missed",
+                "to go over a difficult part"
+              ],
+              "answer": "a",
+              "why": "He needed them in May. He watched thirty hours, and then he sat down in the big hall with his paper: that is an exam.",
+              "not": {
+                "b": "He hardly ever misses a lecture.",
+                "c": "When a part is difficult, he asks the lecturer. That is quicker."
+              },
+              "proof": "I remembered nearly all of it when I sat down in the big hall and opened the question paper",
+              "focus": "detail"
+            },
+            {
+              "id": "panel-recordings-q26",
+              "n": 26,
+              "ask": "What does the woman dislike about being recorded?",
+              "options": [
+                "She speaks less freely.",
+                "She looks bad on screen.",
+                "She has fewer students."
+              ],
+              "answer": "b",
+              "why": "She watched one of the films, and did not like her arms or her hair.",
+              "not": {
+                "a": "She tells the same jokes as before.",
+                "c": "She was afraid of that, but only about four of ninety people stay away."
+              },
+              "proof": "I looked as if I'd been pulled out of a river.",
+              "focus": "feeling"
+            },
+            {
+              "id": "panel-recordings-q27",
+              "n": 27,
+              "ask": "What does the man find out during the programme?",
+              "options": [
+                "whose voices can be heard",
+                "who watches the films",
+                "why nobody asks questions"
+              ],
+              "answer": "a",
+              "why": "He thought that the students can be heard too, but only the woman has a microphone.",
+              "not": {
+                "b": "He asks about that, but the woman does not know.",
+                "c": "He knows that already: he tells the others the reason."
+              },
+              "proof": "I'm the only one with a microphone.",
+              "focus": "new information"
+            },
+            {
+              "id": "panel-recordings-q28",
+              "n": 28,
+              "ask": "What do the man and the woman disagree about?",
+              "options": [
+                "whether Maria should have recordings",
+                "which lectures should be recorded",
+                "how long universities should keep recordings"
+              ],
+              "answer": "b",
+              "why": "She would leave it to each lecturer, and he wants every lecture.",
+              "not": {
+                "a": "The woman says that Maria should have them, and the man wants to help her too.",
+                "c": "They both say a year."
+              },
+              "proof": "No, it's got to be every lecture, or it's no use.",
+              "focus": "disagreement"
+            },
+            {
+              "id": "panel-recordings-q29",
+              "n": 29,
+              "ask": "What would the man like to improve?",
+              "options": [
+                "the picture",
+                "the sound",
+                "the delay"
+              ],
+              "answer": "a",
+              "why": "When the woman writes on the board, he sees only the back of her head.",
+              "not": {
+                "b": "He says that the sound is fine.",
+                "c": "He says that there is no delay. They are ready the same evening."
+              },
+              "proof": "all I can see is the back of her head",
+              "focus": "opinion"
+            },
+            {
+              "id": "panel-recordings-q30",
+              "n": 30,
+              "ask": "What is the woman going to do next term?",
+              "options": [
+                "put the films out early",
+                "record in an empty room",
+                "stop the camera early"
+              ],
+              "answer": "b",
+              "why": "She will do what her friend does: give the talk a second time, for the camera, with nobody else there.",
+              "not": {
+                "a": "She calls that clever, but it would take her a whole summer.",
+                "c": "She did think about it, but it would not be fair to Maria."
+              },
+              "proof": "just for the camera, with nobody else there",
+              "focus": "plan"
+            }
+          ]
+        }
+      }
     ]
   },
   "words": {
