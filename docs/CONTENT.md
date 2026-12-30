@@ -357,7 +357,7 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 ## LanguageCert Academic
 
-The content will be `content/languagecert-academic.json`. Until that file is there, the exam appears nowhere in the app. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
+The content is `content/languagecert-academic.json`. So far it has the speaking only (`partly`). It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
 
 Drafts are files of their own, with any of the parts named, also only one of them. What only a whole set or exam can show, such as the numbers in a set, the letters over all papers and the pairs in `apart`, is checked later, by `npm run validate`.
 

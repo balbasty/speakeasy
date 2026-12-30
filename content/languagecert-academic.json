@@ -1,0 +1,2927 @@
+{
+  "id": "languagecert-academic",
+  "name": "LanguageCert Academic SELT",
+  "level": "B2",
+  "source": "https://selt.languagecert.org/academic-b1-c2-test",
+  "partly": {
+    "here": "speaking",
+    "missing": [
+      "listening",
+      "reading",
+      "writing"
+    ],
+    "minutes": 154
+  },
+  "apart": [
+    [
+      "aloud-birdcount",
+      "figure-butterflies"
+    ],
+    [
+      "aloud-birdcount",
+      "study-nature"
+    ],
+    [
+      "aloud-honeybird",
+      "study-nature"
+    ],
+    [
+      "figure-butterflies",
+      "study-nature"
+    ],
+    [
+      "aloud-mould",
+      "figure-trains"
+    ],
+    [
+      "campus-door",
+      "figure-bikes"
+    ],
+    [
+      "aloud-cateyes",
+      "figure-trains"
+    ],
+    [
+      "campus-giving-up",
+      "figure-online"
+    ],
+    [
+      "campus-canteen",
+      "study-food"
+    ],
+    [
+      "campus-cheese",
+      "study-food"
+    ],
+    [
+      "campus-fridge",
+      "study-food"
+    ],
+    [
+      "aloud-blue",
+      "study-colours-1"
+    ],
+    [
+      "aloud-whistle",
+      "study-words"
+    ],
+    [
+      "campus-exchange",
+      "study-words"
+    ],
+    [
+      "campus-exchange",
+      "aloud-whistle"
+    ],
+    [
+      "study-notes-4",
+      "figure-revision"
+    ],
+    [
+      "study-learn",
+      "figure-revision"
+    ],
+    [
+      "study-learn",
+      "figure-online"
+    ],
+    [
+      "study-past-4",
+      "figure-museum"
+    ],
+    [
+      "aloud-rings",
+      "study-past-3"
+    ],
+    [
+      "campus-books",
+      "figure-borrow"
+    ],
+    [
+      "campus-book",
+      "figure-borrow"
+    ],
+    [
+      "aloud-lift",
+      "figure-graduates"
+    ],
+    [
+      "campus-move",
+      "figure-graduates"
+    ],
+    [
+      "campus-move",
+      "aloud-lift"
+    ],
+    [
+      "aloud-ice",
+      "study-nature-4"
+    ],
+    [
+      "aloud-watched",
+      "study-habits-3"
+    ],
+    [
+      "aloud-honeybird",
+      "figure-butterflies"
+    ],
+    [
+      "aloud-barcode",
+      "figure-borrow"
+    ],
+    [
+      "campus-app",
+      "study-future-3"
+    ],
+    [
+      "aloud-barcode",
+      "study-future-3"
+    ],
+    [
+      "campus-school",
+      "figure-museum"
+    ],
+    [
+      "study-numbers-4",
+      "figure-sports"
+    ],
+    [
+      "aloud-watched",
+      "figure-listening"
+    ]
+  ],
+  "greeting": [
+    {
+      "id": "hello",
+      "text": "Hello, and welcome to your speaking test. I'm your examiner today. There are four parts, and I'll tell you when each one begins."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-roleplay",
+      "text": "Thank you. Now, part two. We'll do two role plays about life as a student. I'll describe the situation, and you answer as if it were real."
+    },
+    {
+      "id": "to-aloud",
+      "text": "Thank you. Now, part three. I'm going to show you a short text. You'll read it aloud, and then I'll ask you about it."
+    },
+    {
+      "id": "to-talk",
+      "text": "Thank you. Now, part four. I'm going to show you some information, and you'll talk about it for up to two minutes."
+    },
+    {
+      "id": "end",
+      "text": "That's the end of the speaking test. Thank you very much."
+    },
+    {
+      "id": "goodbye",
+      "text": "I enjoyed talking to you. Goodbye, and all the best with your studies."
+    }
+  ],
+  "mock": {
+    "minutes": 14,
+    "start": [],
+    "end": [
+      "end",
+      "goodbye"
+    ],
+    "parts": [
+      {
+        "phase": "personal",
+        "minutes": 3,
+        "opening": [
+          "hello"
+        ],
+        "next": [
+          {
+            "item": "I spelled my name slowly and clearly, letter by letter.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          },
+          {
+            "item": "I gave a reason or an example each time.",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I talked about the past or about something imagined at least once, not only about today.",
+            "go": "practise/sounds/ed",
+            "name": "Sounds and words: The past with -ed"
+          },
+          {
+            "item": "When I didn't understand, I asked the examiner to say it in another way.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          }
+        ]
+      },
+      {
+        "phase": "roleplay",
+        "minutes": 2,
+        "opening": [
+          "to-roleplay"
+        ],
+        "next": [
+          {
+            "item": "I was friendly with a classmate, and more polite with a tutor or somebody I didn't know.",
+            "go": "practise/sentences/requests",
+            "name": "Short sentences: Asking politely"
+          },
+          {
+            "item": "I gave a reason or a detail, not only \"yes\" or \"no\".",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I answered the second question too, and suggested something.",
+            "go": "practise/phrases/suggesting",
+            "name": "Useful phrases: Making suggestions"
+          }
+        ]
+      },
+      {
+        "phase": "aloud",
+        "minutes": 4,
+        "opening": [
+          "to-aloud"
+        ],
+        "next": [
+          {
+            "item": "I read clearly and not too fast.",
+            "go": "practise/sentences/longer",
+            "name": "Short sentences: Longer sentences"
+          },
+          {
+            "item": "I made a short stop at each full stop, and a very short one at a comma.",
+            "go": "practise/sentences/longer",
+            "name": "Short sentences: Longer sentences"
+          },
+          {
+            "item": "I said the important words a little stronger than the others.",
+            "go": "practise/sentences/weak-words",
+            "name": "Short sentences: Short, quiet words"
+          },
+          {
+            "item": "I gave full answers to the other questions, with my own opinion.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          }
+        ]
+      },
+      {
+        "phase": "talk",
+        "minutes": 5,
+        "opening": [
+          "to-talk"
+        ],
+        "next": [
+          {
+            "item": "I compared two numbers, or said how something changed.",
+            "go": "practise/sentences/contrast",
+            "name": "Short sentences: Showing a difference"
+          },
+          {
+            "item": "I talked for more than one minute, without a long pause.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "I joined my ideas with words such as \"although\", \"however\" or \"that's why\".",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "I gave full answers to the questions after the talk.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          }
+        ],
+        "name": "Talk about a figure"
+      }
+    ]
+  },
+  "personal": {
+    "opening": [
+      {
+        "id": "ask-name",
+        "text": "First, could you tell me your full name, please, and spell your family name for me?"
+      },
+      {
+        "id": "ask-from",
+        "text": "Thank you. Which country are you from?"
+      }
+    ],
+    "subjects": 5,
+    "areas": [
+      {
+        "id": "study-learn",
+        "title": "Learning something new",
+        "questions": [
+          {
+            "id": "study-learn-1",
+            "ask": {
+              "id": "study-learn-1-ask",
+              "text": "Now, learning something new. What have you learned recently, and how did you do it?"
+            },
+            "model": "I've just learned to ride a horse, at the age of thirty. I had six lessons with a very patient woman, and I fell off twice. Videos didn't help me at all, because a horse doesn't do what it does on the screen. I had to feel it."
+          },
+          {
+            "id": "study-learn-2",
+            "ask": {
+              "id": "study-learn-2-ask",
+              "text": "Let's talk about mistakes. Do you learn more from your mistakes or from your successes?"
+            },
+            "model": "I'd say from my mistakes, as long as somebody explains them to me. I once gave a talk with the wrong slides, and since then I've checked everything the evening before. When something goes well, I'm just happy, and I never ask myself why."
+          },
+          {
+            "id": "study-learn-3",
+            "ask": {
+              "id": "study-learn-3-ask",
+              "text": "Now, school subjects. Which subject would you like to study again, and why?"
+            },
+            "model": "I'd choose history. At school we only had to remember dates, so I found it terribly dull. These days I read about how ordinary people lived, and I wish I'd asked my teacher more questions. I'd also be a better student now than I was at fourteen."
+          },
+          {
+            "id": "study-learn-4",
+            "ask": {
+              "id": "study-learn-4-ask",
+              "text": "Now, practice. How do you make yourself go on when something is boring to practise?"
+            },
+            "model": "I do it for ten minutes, at the same time every day, and then I'm allowed to stop. That's how I learned to type. If I'd waited until I felt like it, I'd still be looking for the letters. A bit of music in the background helps too."
+          }
+        ]
+      },
+      {
+        "id": "study-notes",
+        "title": "Writing things down",
+        "questions": [
+          {
+            "id": "study-notes-1",
+            "ask": {
+              "id": "study-notes-1-ask",
+              "text": "Now, writing things down. What do you write by hand, and what do you type?"
+            },
+            "model": "I type almost everything, but I still write my shopping lists by hand, on the back of old envelopes. When I plan something difficult, I need paper as well, because I like to draw arrows. A screen feels too tidy for ideas that aren't finished yet."
+          },
+          {
+            "id": "study-notes-2",
+            "ask": {
+              "id": "study-notes-2-ask",
+              "text": "Let's talk about lists. Do you like making lists, or can you do without them?"
+            },
+            "model": "I couldn't live without them. I even write down things that I've already done, just because it feels good to cross them out. My brother laughs at me, but he's the one who comes home from the supermarket without the milk."
+          },
+          {
+            "id": "study-notes-3",
+            "ask": {
+              "id": "study-notes-3-ask",
+              "text": "Now, spelling. How important is it to spell every word correctly?"
+            },
+            "model": "It depends on who's going to read it. If I send my friend a message, a mistake doesn't matter. But if a company writes to me and spells my name wrong, I start to wonder what else they do carelessly. So I always check a letter twice."
+          },
+          {
+            "id": "study-notes-4",
+            "ask": {
+              "id": "study-notes-4-ask",
+              "text": "Now, your memory. What do you do when you have to remember something important?"
+            },
+            "model": "I tell somebody about it. If I say aloud that I have an appointment on Tuesday, I hardly ever forget it. I also put things in front of the door, so that I nearly fall over them in the morning. It isn't elegant, but it works."
+          }
+        ]
+      },
+      {
+        "id": "study-numbers",
+        "title": "Numbers",
+        "questions": [
+          {
+            "id": "study-numbers-1",
+            "ask": {
+              "id": "study-numbers-1-ask",
+              "text": "Now, numbers. Were you good at maths when you were at school?"
+            },
+            "model": "I was quite good until we got to letters. I could add and multiply faster than anybody in my class, but as soon as there was an x, I was lost. Later a friend explained it to me with apples, and suddenly it wasn't difficult any more."
+          },
+          {
+            "id": "study-numbers-2",
+            "ask": {
+              "id": "study-numbers-2-ask",
+              "text": "Let's talk about the numbers we use every day. When do you still work something out in your head?"
+            },
+            "model": "Mostly at the market, because I want to know the price before the seller tells me. I also do it when I run, to see how many minutes are left. For anything with more than two steps, I have to admit that I use my phone."
+          },
+          {
+            "id": "study-numbers-3",
+            "ask": {
+              "id": "study-numbers-3-ask",
+              "text": "Now, lucky numbers. Do you believe that a number can bring luck?"
+            },
+            "model": "No, not really, although I always choose seven when I have to pick one. My grandmother wouldn't live on the thirteenth floor, and nobody could change her mind. I think numbers like that just make us feel that we have some control over things."
+          },
+          {
+            "id": "study-numbers-4",
+            "ask": {
+              "id": "study-numbers-4-ask",
+              "text": "Now, counting steps and hours. Is it useful to measure what you do every day?"
+            },
+            "model": "It was useful at first. I counted my steps for a month, and I noticed that I hardly moved on Wednesdays. After that, it only made me nervous, so I gave it up. I think a number should tell you something new, and not give you orders."
+          }
+        ]
+      },
+      {
+        "id": "study-food",
+        "title": "Eating during the day",
+        "questions": [
+          {
+            "id": "study-food-1",
+            "ask": {
+              "id": "study-food-1-ask",
+              "text": "Now, eating during the day. Which meal is the most important one for you?"
+            },
+            "model": "Lunch, definitely. In the morning I only have coffee, so by noon I'm really hungry. I try to eat with other people, because then I take a proper break. If I eat at my desk, I can't even remember what it tasted like."
+          },
+          {
+            "id": "study-food-2",
+            "ask": {
+              "id": "study-food-2-ask",
+              "text": "Let's talk about cooking. How did you learn to cook, or why have you never learned it?"
+            },
+            "model": "I learned it from my father, who cooked every Sunday while my mother was at work. He never measured anything, so I still can't follow a recipe. When I moved out, I phoned him almost every evening to ask how long the rice needed."
+          },
+          {
+            "id": "study-food-3",
+            "ask": {
+              "id": "study-food-3-ask",
+              "text": "Now, places to eat. What makes you go back to a café or a canteen?"
+            },
+            "model": "It isn't really the food. I go back when somebody remembers what I like, and when I can sit there for an hour with one cup of tea. Near my old college there was a terrible café with wonderful armchairs. We went there every day."
+          },
+          {
+            "id": "study-food-4",
+            "ask": {
+              "id": "study-food-4-ask",
+              "text": "Now, new dishes. Do you like to try food that you don't know?"
+            },
+            "model": "Yes, I'll try anything once. In Japan I ate something for breakfast that I still can't describe, and I liked it. I'm more careful when I invite guests, though. If you try a new recipe on them, you should always have some bread and cheese in the house."
+          }
+        ]
+      },
+      {
+        "id": "study-words",
+        "title": "Words",
+        "questions": [
+          {
+            "id": "study-words-1",
+            "ask": {
+              "id": "study-words-1-ask",
+              "text": "Now, words. Is there a word in any language that you especially like?"
+            },
+            "model": "I love the English word 'umbrella', because it sounds much more exciting than the thing itself. In my own language we've got a word for the last piece of bread that nobody dares to take. I've never found one like that in English, and I miss it."
+          },
+          {
+            "id": "study-words-2",
+            "ask": {
+              "id": "study-words-2-ask",
+              "text": "Let's talk about the way people speak. Can you hear where somebody in your country comes from?"
+            },
+            "model": "Yes, usually after one sentence. People from the north sing a little, and people in the capital speak very fast. I used to hide my own accent when I was a student. Now I'm proud of it, and it gets stronger every time I phone my mother."
+          },
+          {
+            "id": "study-words-3",
+            "ask": {
+              "id": "study-words-3-ask",
+              "text": "Now, jokes. Is it difficult to be funny in a foreign language?"
+            },
+            "model": "It's one of the hardest things. By the time I've found the right words, everybody's already talking about something else. The odd thing is that people do laugh, but mostly when I'm being serious. If I could tell one good joke in English, I'd be very happy."
+          },
+          {
+            "id": "study-words-4",
+            "ask": {
+              "id": "study-words-4-ask",
+              "text": "Now, silence. How do you feel when nobody says anything for a while?"
+            },
+            "model": "With old friends it's lovely. We can sit in a car for an hour and just look out of the window. With people I hardly know, I get nervous and start talking about the weather. I wish I could learn to wait a bit longer."
+          }
+        ]
+      },
+      {
+        "id": "study-colours",
+        "title": "Colours and pictures",
+        "questions": [
+          {
+            "id": "study-colours-1",
+            "ask": {
+              "id": "study-colours-1-ask",
+              "text": "Now, colours. Which colours do you like to have around you?"
+            },
+            "model": "I like dark green and yellow, which is probably because our kitchen looked like that when I was small. My room is quite white, since I'm not allowed to paint it. So I bought two yellow chairs, and they've changed the whole place."
+          },
+          {
+            "id": "study-colours-2",
+            "ask": {
+              "id": "study-colours-2-ask",
+              "text": "Let's talk about drawing. Did you enjoy drawing as a child, and do you still do it?"
+            },
+            "model": "As a child I drew horses on everything, even on my homework. I stopped at about twelve, when I noticed that other people were better than me. That's a pity, really. If nobody had compared us, I might still be drawing today."
+          },
+          {
+            "id": "study-colours-3",
+            "ask": {
+              "id": "study-colours-3-ask",
+              "text": "Now, photographs. What do you do with all the photos on your phone?"
+            },
+            "model": "To be honest, nothing. There are about nine thousand of them, and half of them show my lunch. Once a year I choose twenty good ones and have them printed for my parents. They look at those much more often than I look at the rest."
+          },
+          {
+            "id": "study-colours-4",
+            "ask": {
+              "id": "study-colours-4-ask",
+              "text": "Now, pictures on the wall. How do you choose what to put up in your room?"
+            },
+            "model": "I only put up things that have a story. There's a map of the island where I learned to swim, and a poster that I found in the rain. I've never bought a picture just because it matched the sofa. That would feel like living in a hotel."
+          }
+        ]
+      },
+      {
+        "id": "study-nature",
+        "title": "Plants and animals",
+        "questions": [
+          {
+            "id": "study-nature-1",
+            "ask": {
+              "id": "study-nature-1-ask",
+              "text": "Now, plants. Can you keep a plant alive, and what's your secret?"
+            },
+            "model": "I can now, but it took me years. I used to give them far too much water, because I felt sorry for them. Then a gardener told me to put my finger in the earth first. If it's still wet, I walk away, and that's the whole secret."
+          },
+          {
+            "id": "study-nature-2",
+            "ask": {
+              "id": "study-nature-2-ask",
+              "text": "Let's talk about animals in the city. Which ones do you see where you live?"
+            },
+            "model": "Mostly pigeons, but at night there's a fox that walks down our street as if it owned the place. The first time I saw it, I thought it was a dog. Some neighbours complain, because it opens the rubbish bags. I like it, as long as it stays outside."
+          },
+          {
+            "id": "study-nature-3",
+            "ask": {
+              "id": "study-nature-3-ask",
+              "text": "Now, being outdoors. How much time do you spend outside in a normal week?"
+            },
+            "model": "Less than I'd like. In a normal week it's just the way to the bus and a walk on Sunday. While I'm studying for something, it can be even less. When I notice that I'm getting grumpy, I take my book to the park, even in winter."
+          },
+          {
+            "id": "study-nature-4",
+            "ask": {
+              "id": "study-nature-4-ask",
+              "text": "Now, protecting nature. What can one person do, in your opinion?"
+            },
+            "model": "One person can do more than people think, if others see it. My aunt stopped cutting the grass in front of her house, and two years later half of the street had done the same. On the other hand, some things are too big for us, and we need good laws."
+          }
+        ]
+      },
+      {
+        "id": "study-habits",
+        "title": "Habits",
+        "questions": [
+          {
+            "id": "study-habits-1",
+            "ask": {
+              "id": "study-habits-1-ask",
+              "text": "Now, habits. What do you do every morning without thinking about it?"
+            },
+            "model": "I open the window before I do anything else, even when it's snowing. Then I make tea and forget to drink it. I didn't know that I did this until a friend stayed with me for a week. She found six cold cups in four different rooms."
+          },
+          {
+            "id": "study-habits-2",
+            "ask": {
+              "id": "study-habits-2-ask",
+              "text": "Let's talk about changing a habit. Have you ever tried to give one up?"
+            },
+            "model": "I tried to stop looking at my phone in bed. It only worked when I bought an old alarm clock and left the phone in the kitchen. For the first few nights I felt as if I'd lost an arm. Now I read, and I fall asleep much faster."
+          },
+          {
+            "id": "study-habits-3",
+            "ask": {
+              "id": "study-habits-3-ask",
+              "text": "Now, working hours. When do you work best, early in the day or late?"
+            },
+            "model": "I work best between ten and midnight, when nobody writes to me. The world is usually organised for people who get up early, so that can be a problem. If I have to think clearly at eight o'clock, I need a cold shower and two coffees."
+          },
+          {
+            "id": "study-habits-4",
+            "ask": {
+              "id": "study-habits-4-ask",
+              "text": "Now, untidiness. Can you work in an untidy room?"
+            },
+            "model": "I can, but only if it's my own mess. I know exactly which pile my notes are in. When I share a table with somebody else, their things drive me mad within an hour. I know that isn't fair, so I try not to say anything."
+          }
+        ]
+      },
+      {
+        "id": "study-past",
+        "title": "The past",
+        "questions": [
+          {
+            "id": "study-past-1",
+            "ask": {
+              "id": "study-past-1-ask",
+              "text": "Now, the past. If you could visit any time in history, which one would you choose?"
+            },
+            "model": "I'd like to spend one day in my own town a hundred years ago. I wouldn't need kings or battles. I'd just walk down my street, smell the horses and look into the shops. But I'd want to be back in the evening, because I love hot water."
+          },
+          {
+            "id": "study-past-2",
+            "ask": {
+              "id": "study-past-2-ask",
+              "text": "Let's talk about family stories. What do you know about your family when it was younger?"
+            },
+            "model": "I know that my grandparents met on a boat, because she was seasick and he had a lemon. I heard that story every Christmas, and it got a bit longer each time. I regret that I never recorded it. Now we all remember it differently."
+          },
+          {
+            "id": "study-past-3",
+            "ask": {
+              "id": "study-past-3-ask",
+              "text": "Now, old objects. Is it important to keep old things, or do they just take up space?"
+            },
+            "model": "I'd keep a few, but not everything. When my uncle moved, we found forty years of electricity bills and only one love letter. I took the letter, of course. An old object is worth keeping if somebody can still say whose it was."
+          },
+          {
+            "id": "study-past-4",
+            "ask": {
+              "id": "study-past-4-ask",
+              "text": "Now, museums. How would you make a visit more interesting for young people?"
+            },
+            "model": "I'd let them touch things. When I was ten, I was allowed to put on a real helmet, and I still remember how heavy it was. I'd also show fewer objects. After fifty glass boxes, nobody can look any more, and that isn't only true for children."
+          }
+        ]
+      },
+      {
+        "id": "study-future",
+        "title": "Plans and the future",
+        "questions": [
+          {
+            "id": "study-future-1",
+            "ask": {
+              "id": "study-future-1-ask",
+              "text": "Now, the future. What are you looking forward to at the moment?"
+            },
+            "model": "I'm looking forward to the spring, because my sister's coming to visit me for the first time. I've already planned far too much. By the time she arrives, I'll have made a list of thirty places, and in the end we'll probably just sit in the park and talk."
+          },
+          {
+            "id": "study-future-2",
+            "ask": {
+              "id": "study-future-2-ask",
+              "text": "Let's talk about long plans. Do you know what you want to be doing in five years?"
+            },
+            "model": "Not exactly, but I've got a direction. I'd like to work with maps, either for a city or for people who walk in the mountains. Five years ago I wanted something completely different, so I leave some space. If a better idea comes along, I'd like to be able to follow it."
+          },
+          {
+            "id": "study-future-3",
+            "ask": {
+              "id": "study-future-3-ask",
+              "text": "Now, machines and computers. What would you never want a machine to do for you?"
+            },
+            "model": "I'd never let a machine write to my friends for me. If somebody sends me kind words, I want to know that they really looked for them. On the other hand, it can do my ironing whenever it likes. I'd even thank it."
+          },
+          {
+            "id": "study-future-4",
+            "ask": {
+              "id": "study-future-4-ask",
+              "text": "Now, imagine that you had a free year. What would you do with it?"
+            },
+            "model": "I'd walk through a whole country from one end to the other, probably in the autumn, when it isn't too hot. After that, I'd need the winter to rest and write about it. If there was still some time left, I'd learn how to build a boat."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "My family name is Marchetti. That's M, A, R, C, H, E, double T, I.",
+        "use": "to spell your name"
+      },
+      {
+        "text": "I come from..., but I've been living here for...",
+        "use": "to say where you are from"
+      },
+      {
+        "text": "It depends on what you mean by...",
+        "use": "when there is more than one answer"
+      },
+      {
+        "text": "I'd say that...",
+        "use": "to give your opinion"
+      },
+      {
+        "text": "To be honest, ...",
+        "use": "to say what you really think"
+      },
+      {
+        "text": "I used to..., but these days I...",
+        "use": "to say what has changed"
+      },
+      {
+        "text": "The main reason is that...",
+        "use": "to say why"
+      },
+      {
+        "text": "A good example is...",
+        "use": "to give an example"
+      },
+      {
+        "text": "That's something I've never thought about.",
+        "use": "to gain some time"
+      },
+      {
+        "text": "Sorry, could you say that in another way?",
+        "use": "when you didn't understand"
+      },
+      {
+        "text": "If I had the choice, I'd...",
+        "use": "to talk about something that is not real"
+      }
+    ],
+    "checklist": [
+      "I spelled my name slowly and clearly, letter by letter.",
+      "I answered each question in two or three sentences.",
+      "I gave a reason or an example each time.",
+      "I talked about the past or about something imagined at least once, not only about today.",
+      "I used different words, and not only \"good\", \"nice\" or \"interesting\".",
+      "When I didn't understand, I asked the examiner to say it in another way."
+    ]
+  },
+  "roleplay": {
+    "second": {
+      "id": "role-second",
+      "text": "Thank you. And now the second situation."
+    },
+    "whole": true,
+    "plays": [
+      {
+        "id": "campus-move",
+        "title": "A bigger room",
+        "with": "an accommodation officer",
+        "starts": "examiner",
+        "task": "Say if you want to move, and why or why not.",
+        "scene": {
+          "id": "campus-move-scene",
+          "text": "I work in the accommodation office. I'll speak first. Good morning. A bigger room is free from next week, but it's half an hour from the campus. Would you like to move?"
+        },
+        "reply": {
+          "id": "campus-move-reply",
+          "text": "I can keep it free until tomorrow. What else would you like to know about it before you decide?"
+        },
+        "model": [
+          "Thank you for thinking of me. I'd love more space, but I've got classes at eight, so I'd have to get up before six. Is there really nothing closer to the campus?",
+          "I'd like to know who else lives there, and if there's a bus late in the evening. And would it be possible to see the room this afternoon? Then I could tell you today."
+        ]
+      },
+      {
+        "id": "campus-lost-essay",
+        "title": "A black screen",
+        "with": "a classmate",
+        "starts": "examiner",
+        "task": "Help a classmate, and say what you would do.",
+        "scene": {
+          "id": "campus-lost-essay-scene",
+          "text": "I'm a classmate of yours. I'll speak first. Oh no, my laptop has just gone black, and the only copy of my essay is on it. What would you do if you were me?"
+        },
+        "reply": {
+          "id": "campus-lost-essay-reply",
+          "text": "Thanks, I'll see what I can do. And how do you make sure that this never happens to you?"
+        },
+        "model": [
+          "Don't touch it any more! I'd take it straight to the computer help desk, because they saved all my photos last year. And I'd write to our tutor now, before it's too late.",
+          "I send everything to myself by email at the end of the day. It isn't very clever, but it's saved me twice. If you like, I'll show you how to do it automatically."
+        ]
+      },
+      {
+        "id": "campus-visitors",
+        "title": "A day for visitors",
+        "with": "somebody from your university",
+        "starts": "examiner",
+        "task": "Say if you would like to help, and ask about it.",
+        "scene": {
+          "id": "campus-visitors-scene",
+          "text": "I organise the day when future students can visit the university. I'll speak first. Hello, we're looking for students who can show people around. Would you like to help us?"
+        },
+        "reply": {
+          "id": "campus-visitors-reply",
+          "text": "All right. If you had only ten minutes with a group, what would you show them, and why?"
+        },
+        "model": [
+          "Yes, I'd be happy to. When I came here for the first time, I got lost twice, so I know how they'll feel. How many people would there be in a group?",
+          "I'd take them to the library first, because the view from the top floor is amazing. After that, I'd show them the café, since that's where you really meet people. Everything else is on the website."
+        ]
+      },
+      {
+        "id": "campus-presentation",
+        "title": "After your presentation",
+        "with": "your tutor",
+        "starts": "examiner",
+        "task": "Say how you felt, and explain it.",
+        "scene": {
+          "id": "campus-presentation-scene",
+          "text": "I'm your tutor. I'll speak first. Come in. I wanted to talk about your presentation last week. It was interesting, but you spoke rather fast. How did you feel about it?"
+        },
+        "reply": {
+          "id": "campus-presentation-reply",
+          "text": "I understand. So what would you like to do differently next time?"
+        },
+        "model": [
+          "To be honest, I was so nervous that I just wanted to get to the end. I'd practised it at home, and there it took fifteen minutes. In the seminar I'd finished after nine.",
+          "I'd like to use fewer slides and stop after each one, so that people can ask something. It might also help if I practised in front of two or three friends. Could I show you my notes beforehand?"
+        ]
+      },
+      {
+        "id": "campus-first-day",
+        "title": "Somebody new in the lecture hall",
+        "with": "a student you do not know",
+        "starts": "examiner",
+        "task": "Be friendly, and say what the course is like.",
+        "scene": {
+          "id": "campus-first-day-scene",
+          "text": "We're in a lecture hall, and we don't know each other. I'll speak first. Excuse me, is this seat free? It's my very first day here. What's this course like?"
+        },
+        "reply": {
+          "id": "campus-first-day-reply",
+          "text": "Thanks for telling me. I don't know anybody here yet. How did you get to know people?"
+        },
+        "model": [
+          "Yes, of course, sit down. It's hard work, but it's fun, because the professor tells a lot of stories. The only problem is the reading, so don't leave it until the weekend, as I did.",
+          "I just talked to whoever was sitting next to me, exactly as you're doing now. Some of us have lunch together after this class. Why don't you come with us? We always need somebody who remembers the names."
+        ]
+      },
+      {
+        "id": "campus-app",
+        "title": "One more app",
+        "with": "somebody from the computer centre",
+        "starts": "examiner",
+        "task": "Say what an app for students should do.",
+        "scene": {
+          "id": "campus-app-scene",
+          "text": "I work at the computer centre. I'll speak first. Hello, have you got a minute? We're planning an app for all our students. What should it be able to do?"
+        },
+        "reply": {
+          "id": "campus-app-reply",
+          "text": "I'll write that down. Many students say that they've got too many apps already. How could we get them to use this one?"
+        },
+        "model": [
+          "It should tell me at once when a class has moved to another room, because last week I waited in front of an empty one for twenty minutes. A map of the buildings would be useful too.",
+          "It would have to replace something, and not just be one more thing. If it had my timetable, my library card and my bus ticket in one place, I'd open it ten times a day."
+        ]
+      },
+      {
+        "id": "campus-topic",
+        "title": "Friday at the latest",
+        "with": "your tutor",
+        "starts": "examiner",
+        "task": "Name some ideas, and say why they interest you.",
+        "scene": {
+          "id": "campus-topic-scene",
+          "text": "I'm your tutor. I'll speak first. Good morning. You need to choose a subject for your project by Friday at the latest. Have you got any ideas yet?"
+        },
+        "reply": {
+          "id": "campus-topic-reply",
+          "text": "I see. And which part of it do you think will be the most difficult?"
+        },
+        "model": [
+          "I've got two, and that's my problem. I'd like to write about old street markets, or about how people learn to swim. The first one interests me more, but I'm not sure if there's enough to read.",
+          "Probably finding people who'll talk to me, because I'm quite shy. I'd need at least ten interviews before the end of March. Could you perhaps give me the name of somebody who knows the market well?"
+        ]
+      },
+      {
+        "id": "campus-canteen",
+        "title": "A day without meat",
+        "with": "the manager of the canteen",
+        "starts": "examiner",
+        "task": "Give your opinion, with reasons.",
+        "scene": {
+          "id": "campus-canteen-scene",
+          "text": "I'm the manager of the canteen, and I stop you at the door. I'll speak first. Excuse me, we'd like to have one day a week without meat. How would you feel about that?"
+        },
+        "reply": {
+          "id": "campus-canteen-reply",
+          "text": "Thank you. What could we cook on that day so that nearly everybody would be happy?"
+        },
+        "model": [
+          "I wouldn't mind at all, because I hardly eat meat anyway. But some of my friends would probably be annoyed, especially if nobody told them why. It might be better to start with one day a month.",
+          "I'd choose something that people already love, such as pizza or a good curry. You could also let students send in recipes from home, and cook the best one each week. I'd certainly come for that."
+        ]
+      },
+      {
+        "id": "campus-cheese",
+        "title": "The missing cheese",
+        "with": "your flatmate",
+        "starts": "examiner",
+        "task": "Say what you know, and stay friendly.",
+        "scene": {
+          "id": "campus-cheese-scene",
+          "text": "I'm your flatmate. I'll speak first. It's happened again! Somebody's eaten my cheese, and it was the third time this month. Do you know anything about it?"
+        },
+        "reply": {
+          "id": "campus-cheese-reply",
+          "text": "All right. I just don't want us to fight about it. How can we make sure that it doesn't happen again?"
+        },
+        "model": [
+          "Oh dear, I'm afraid that was me. I came home at midnight, and there was nothing else in the fridge. I meant to buy you a new one this morning, but the shop was still closed.",
+          "How about if each of us had one shelf with a name on it? And we could put a few things in the middle that everybody pays for, like milk and eggs. I'll buy the first round."
+        ]
+      },
+      {
+        "id": "campus-giving-up",
+        "title": "Is this the right course?",
+        "with": "a classmate",
+        "starts": "examiner",
+        "task": "Listen to a classmate, and give your opinion.",
+        "scene": {
+          "id": "campus-giving-up-scene",
+          "text": "I'm a classmate and a good friend of yours. I'll speak first. Can I tell you something? I'm thinking of leaving this course, because I find it so hard. What do you think?"
+        },
+        "reply": {
+          "id": "campus-giving-up-reply",
+          "text": "I'll think about that. If you were me, who would you talk to first?"
+        },
+        "model": [
+          "I'm sorry to hear that. I think everybody finds this term hard, and I nearly gave up in October too. Is it really the course, or are you just very tired at the moment?",
+          "I'd talk to Doctor Bell, because she listens, and she won't try to push you. After that, you'll know what your choices are. If you want, I'll come along and wait outside the door."
+        ]
+      },
+      {
+        "id": "campus-film",
+        "title": "A film about student life",
+        "with": "a student with a camera",
+        "starts": "examiner",
+        "task": "Say what surprised you, and why.",
+        "scene": {
+          "id": "campus-film-scene",
+          "text": "I'm making a short film about student life, and I stop you outside the library. I'll speak first. Hello, may I ask you something? What has surprised you most about studying here?"
+        },
+        "reply": {
+          "id": "campus-film-reply",
+          "text": "I see, thank you. And what advice would you give to somebody who starts next year?"
+        },
+        "model": [
+          "I was surprised that we call the professors by their first names. Where I come from, you'd stand up when they enter the room. It took me a month to get used to it, but now I like it.",
+          "I'd tell them to say yes to everything in the first two weeks, even to things that sound silly. That's when people are still looking for friends. And I'd tell them to buy a really good raincoat."
+        ]
+      },
+      {
+        "id": "campus-school",
+        "title": "A visit to a school",
+        "with": "your tutor",
+        "starts": "examiner",
+        "task": "Say if you would like to do it, and why.",
+        "scene": {
+          "id": "campus-school-scene",
+          "text": "I'm your tutor. I'll speak first. A primary school has asked for a student who could talk to a class of ten-year-olds about our subject. Would you like to do it?"
+        },
+        "reply": {
+          "id": "campus-school-reply",
+          "text": "I understand. How could somebody make our subject interesting for children of that age?"
+        },
+        "model": [
+          "I'd love to try, although I've never stood in front of children before. I've got a little brother of that age, so I know that they ask difficult questions. How long would I have to talk?",
+          "I wouldn't talk for long at all. I'd bring three strange objects and let them guess what they're for. Children remember what they've held in their hands, and I think that's true for us as well."
+        ]
+      },
+      {
+        "id": "campus-book",
+        "title": "Everybody needs the same book",
+        "with": "a librarian",
+        "starts": "you",
+        "task": "Explain what you need, and ask for help.",
+        "scene": {
+          "id": "campus-book-scene",
+          "text": "I work in the university library. You need a book by Monday, but somebody else has borrowed it. You start."
+        },
+        "reply": {
+          "id": "campus-book-reply",
+          "text": "I'm afraid it won't be back before the end of next week. What would help you in the meantime?"
+        },
+        "model": [
+          "Excuse me, could you help me? I need this book for a seminar on Monday, but it's been borrowed. Is there another copy somewhere, or could you ask the person to bring it back sooner?",
+          "If I could get at least the third chapter, I'd be fine. Is there an older edition that I could look at here, or could you find the same chapter online? I'd be really grateful."
+        ]
+      },
+      {
+        "id": "campus-mark",
+        "title": "Lower than expected",
+        "with": "your tutor",
+        "starts": "you",
+        "task": "Ask politely for an explanation.",
+        "scene": {
+          "id": "campus-mark-scene",
+          "text": "I'm your tutor. You've got a lower mark for your essay than you'd expected, and you don't understand why. You start."
+        },
+        "reply": {
+          "id": "campus-mark-reply",
+          "text": "Your ideas were good, but I found it hard to follow them. What was the most difficult thing for you when you wrote it?"
+        },
+        "model": [
+          "Good morning. I wanted to ask you about my essay, if you've got a moment. I worked on it for three weeks, so I was a bit disappointed. Could you tell me what was missing?",
+          "I think it was the order. I had so many notes that I put them all in, because I didn't want to lose anything. Would it help if I sent you a plan before I write the next one?"
+        ]
+      },
+      {
+        "id": "campus-group",
+        "title": "Three out of four",
+        "with": "a classmate",
+        "starts": "you",
+        "task": "Say sorry, explain, and suggest what to do.",
+        "scene": {
+          "id": "campus-group-scene",
+          "text": "We're classmates, and we're doing a project in a group of four. The other three of us have finished, but you haven't even begun your part. You start."
+        },
+        "reply": {
+          "id": "campus-group-reply",
+          "text": "Well, we have to hand it in on Thursday, and the others are getting nervous. How are we going to manage that?"
+        },
+        "model": [
+          "Listen, I owe you an apology. I haven't started my part yet, and I should have told you a week ago. My cousin's wedding took much more time than I'd thought. I feel really bad about it.",
+          "I'll write it tonight and tomorrow, and I'll send it to everybody by Wednesday at noon. If somebody could read it through that afternoon, we'd still have one evening left. And I'll do all the printing, of course."
+        ]
+      },
+      {
+        "id": "campus-fridge",
+        "title": "Warm milk",
+        "with": "an accommodation officer",
+        "starts": "you",
+        "task": "Explain the problem, and ask for something.",
+        "scene": {
+          "id": "campus-fridge-scene",
+          "text": "I work in the accommodation office. The fridge in your student house stopped working two days ago. You start."
+        },
+        "reply": {
+          "id": "campus-fridge-reply",
+          "text": "I can send somebody on Friday, but not earlier. How will you all manage until then?"
+        },
+        "model": [
+          "Hello, I'm calling about the fridge in Park House. It hasn't been cold since Monday, and there are eight of us who use it. We've already had to throw away a lot of food. Could somebody come today?",
+          "It won't be easy, because it's so warm this week. We could buy fresh food every day, but that's expensive. Haven't you got a small one that we could borrow until Friday? We'd come and collect it."
+        ]
+      },
+      {
+        "id": "campus-job",
+        "title": "Three evenings a week",
+        "with": "the manager of a café",
+        "starts": "you",
+        "task": "Ask about a job, and say why you would be good at it.",
+        "scene": {
+          "id": "campus-job-scene",
+          "text": "I'm the manager of the university café. You're looking for a job for a few hours a week. You start."
+        },
+        "reply": {
+          "id": "campus-job-reply",
+          "text": "We mostly need people at lunchtime, when it's really busy. How would that fit in with your classes?"
+        },
+        "model": [
+          "Good afternoon. I saw the notice on your door, and I'd like to know more about the job. I worked in my uncle's restaurant for two summers, so I can carry four plates without dropping them.",
+          "On Mondays and Wednesdays I'm free from twelve, so that would be perfect. On the other days I've got lectures until three. Could I work on two days now, and do more when the holidays begin?"
+        ]
+      },
+      {
+        "id": "campus-change",
+        "title": "The other course",
+        "with": "somebody from the course office",
+        "starts": "you",
+        "task": "Say what you want to change, and why.",
+        "scene": {
+          "id": "campus-change-scene",
+          "text": "I work in the course office. You've started one course, but now you'd like to change to a different one. You start."
+        },
+        "reply": {
+          "id": "campus-change-reply",
+          "text": "I see. The thing is that the other course began three weeks ago. How would you catch up?"
+        },
+        "model": [
+          "Good morning. I'm in my first year of economics, but I've realised that it isn't right for me. I went to a lecture on geography with a friend, and I loved it. Is it too late to change?",
+          "I've already borrowed the notes from my friend, and I've read the first two chapters. I could work through the rest at weekends. Would it help if I spoke to the professor myself?"
+        ]
+      },
+      {
+        "id": "campus-interview",
+        "title": "A question for the professor",
+        "with": "a professor",
+        "starts": "you",
+        "task": "Ask for an interview, and say what it is for.",
+        "scene": {
+          "id": "campus-interview-scene",
+          "text": "I'm a professor at your university. You write for the student magazine, and you'd like to interview me. You start."
+        },
+        "reply": {
+          "id": "campus-interview-reply",
+          "text": "Well, I'm rather busy this month. What exactly would you like to ask me?"
+        },
+        "model": [
+          "Excuse me, Professor, I hope I'm not disturbing you. I write for the student magazine, and we'd love to have an interview with you. It would only take twenty minutes, whenever it suits you.",
+          "We don't want to ask about your books, because people can read those. We'd like to know what kind of student you were, and what you got wrong. I could send you the questions first, if you prefer."
+        ]
+      },
+      {
+        "id": "campus-piano",
+        "title": "Just for an hour",
+        "with": "somebody from the music department",
+        "starts": "you",
+        "task": "Ask if you may use a piano, and explain why.",
+        "scene": {
+          "id": "campus-piano-scene",
+          "text": "I look after the pianos in the music department. You don't study music, but you'd love to play there now and then. You start."
+        },
+        "reply": {
+          "id": "campus-piano-reply",
+          "text": "Our own students use the pianos until six o'clock. When would you like to come, and what would you like to play?"
+        },
+        "model": [
+          "Hello, I've got a slightly unusual question. I study biology, but I've played the piano since I was six, and I haven't got one here. Would there be any chance of using yours from time to time?",
+          "Any evening after six would be wonderful, even if it's only for an hour. I play mostly slow, quiet pieces, so I wouldn't disturb anybody. And I promise that I'd close the windows and turn off the lights."
+        ]
+      },
+      {
+        "id": "campus-books",
+        "title": "Books with notes",
+        "with": "a student from the year above",
+        "starts": "you",
+        "task": "Ask about the books, and about the course.",
+        "scene": {
+          "id": "campus-books-scene",
+          "text": "I finished your course last year. You'd like to buy my old textbooks, but first you want to know more about them. You start."
+        },
+        "reply": {
+          "id": "campus-books-reply",
+          "text": "You can have all five of them. I've written notes on nearly every page, though. Would that bother you, or would it help?"
+        },
+        "model": [
+          "Hi, somebody told me that you're selling your books from last year. I'm interested, but I don't want to buy anything that I won't need. Which of them did you really use?",
+          "It would help, as long as I can still read what's underneath! You passed the exam, so your notes are probably better than mine. Could I have a quick look at one before I decide?"
+        ]
+      },
+      {
+        "id": "campus-door",
+        "title": "Where is my bicycle?",
+        "with": "a caretaker",
+        "starts": "you",
+        "task": "Explain what happened, and ask for your bicycle.",
+        "scene": {
+          "id": "campus-door-scene",
+          "text": "I'm a caretaker at your college. I've taken your bicycle away, because you'd left it in front of the main entrance. You start."
+        },
+        "reply": {
+          "id": "campus-door-reply",
+          "text": "Yes, it's in my office. Somebody nearly fell over it this morning. What will you do to make sure that this doesn't happen again?"
+        },
+        "model": [
+          "Good morning. I think you might have my bicycle, a blue one with a basket. I left it by the door because I was late for an exam. I know I shouldn't have done that, and I'm sorry.",
+          "I'll put it behind the building from now on, even if I'm late. I hadn't thought about people who can't see it in the dark. If there were a sign, though, it might help the others as well."
+        ]
+      },
+      {
+        "id": "campus-exchange",
+        "title": "An hour of each",
+        "with": "a classmate from another country",
+        "starts": "you",
+        "task": "Suggest that you help each other with your languages.",
+        "scene": {
+          "id": "campus-exchange-scene",
+          "text": "I'm a classmate from another country. You'd like to learn my language, and you could help me with yours. You start."
+        },
+        "reply": {
+          "id": "campus-exchange-reply",
+          "text": "Oh, I'd like that, but I've never taught anybody before. How would we do it?"
+        },
+        "model": [
+          "Hey, I've had an idea. I'm going to your country next summer, and I'd love to speak a little before I go. What if you helped me with your language, and I helped you with mine?",
+          "It doesn't have to be like a lesson. We could cook together once a week, and speak your language until the food's ready and mine while we eat. If it doesn't work, at least we'll have had dinner."
+        ]
+      },
+      {
+        "id": "campus-first-week",
+        "title": "The first week of term",
+        "with": "your tutor",
+        "starts": "you",
+        "task": "Say that you will be away, and find a solution.",
+        "scene": {
+          "id": "campus-first-week-scene",
+          "text": "I'm your tutor. You'll have to miss the whole first week of next term. You start."
+        },
+        "reply": {
+          "id": "campus-first-week-reply",
+          "text": "That's a pity, because we choose the groups in that week. What could you do so that you don't miss too much?"
+        },
+        "model": [
+          "Excuse me, have you got a minute? I wanted to tell you as early as possible that I can't be here in the first week of January. My sister's getting married in Brazil, and I really have to be there.",
+          "I could ask a friend to choose a group for me, and I'd read everything on the plane. Would it be possible to join the first seminar online? There'll be a computer in the hotel."
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Have you got a moment?",
+        "use": "to begin politely"
+      },
+      {
+        "text": "I wanted to ask you about...",
+        "use": "to say why you came"
+      },
+      {
+        "text": "I should have told you earlier.",
+        "use": "to say sorry for something that you forgot to do"
+      },
+      {
+        "text": "I was hoping that you could...",
+        "use": "to ask politely for something"
+      },
+      {
+        "text": "Would it be possible to...?",
+        "use": "to ask if something can be done"
+      },
+      {
+        "text": "I see your point, but...",
+        "use": "to say politely that you do not agree"
+      },
+      {
+        "text": "The trouble is that...",
+        "use": "to explain a problem"
+      },
+      {
+        "text": "How about if we...?",
+        "use": "to suggest something"
+      },
+      {
+        "text": "If you like, I could...",
+        "use": "to offer help"
+      },
+      {
+        "text": "I'll make sure that...",
+        "use": "to promise something"
+      },
+      {
+        "text": "That would be a great help.",
+        "use": "to accept an offer"
+      }
+    ],
+    "checklist": [
+      "I spoke to the person in the situation, not to an examiner.",
+      "I was friendly with a classmate, and more polite with a tutor or somebody I didn't know.",
+      "I did what the situation asked for, such as explaining, asking or saying sorry.",
+      "I gave a reason or a detail, not only \"yes\" or \"no\".",
+      "I answered the second question too, and suggested something.",
+      "When I had to start, I began by myself, with \"Hello\" or \"Excuse me\"."
+    ]
+  },
+  "aloud": {
+    "prepare": 20,
+    "look": {
+      "id": "aloud-look",
+      "text": "Here's the text. You've got twenty seconds to look at it."
+    },
+    "begin": {
+      "id": "aloud-begin",
+      "text": "Please read the text aloud now."
+    },
+    "thanks": {
+      "id": "aloud-thanks",
+      "text": "Thank you. Now I have some questions for you."
+    },
+    "main": {
+      "id": "aloud-main",
+      "text": "First, what is the main message of this text?"
+    },
+    "passages": [
+      {
+        "id": "aloud-barcode",
+        "title": "The first beep",
+        "text": {
+          "id": "aloud-barcode-text",
+          "text": "The black and white lines on almost everything we buy have a long history. In the late nineteen forties, a young American engineer was looking for a way to give products a code that a machine could read. As he later explained, the answer came to him on a beach, when his fingers left lines of different widths in the sand. However, the idea was ahead of its time, because computers were still huge and expensive. Not until 1974 did a shop in Ohio scan its first product: a packet of chewing gum. Since then, the simple beep has changed how shops order, store and sell their goods."
+        },
+        "main": "It's about the lines on products that a machine can read. An engineer had the idea on a beach, but it took about twenty-five years before a shop could use it. I think the main point is that a good idea sometimes has to wait for the right technology.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-barcode-1",
+              "text": "Why do some good ideas need such a long time to succeed?"
+            },
+            "model": "I think an idea often needs other things around it. This one needed small, cheap computers, and they didn't exist yet. People also don't like to change what works. If shops are doing well, why should they spend money on something that nobody has tried?"
+          },
+          {
+            "ask": {
+              "id": "aloud-barcode-2",
+              "text": "How do you think people will pay in shops in the future?"
+            },
+            "model": "Probably without stopping at all. You'll just put things in your bag and walk out, and the money will leave your account. It sounds practical, but I'd find it a little frightening. I'd have no idea how much I was spending until the end of the month."
+          },
+          {
+            "ask": {
+              "id": "aloud-barcode-3",
+              "text": "What do people lose when machines take over everyday jobs?"
+            },
+            "model": "They lose small conversations. The man in my corner shop knows that I like dark bread, and he asks how my exams went. A machine is faster, but it's never been pleased to see me. For somebody who lives alone, those two minutes can matter a lot."
+          }
+        ]
+      },
+      {
+        "id": "aloud-rings",
+        "title": "What an old beam can tell us",
+        "text": {
+          "id": "aloud-rings-text",
+          "text": "How can we find out when an old building was built if nobody wrote it down? Often the wood can tell us. In most climates, a tree adds one ring each year: a wide one when there has been enough rain, and a narrow one when it has been dry. Trees from the same region therefore share the same pattern, rather like a code. An astronomer in Arizona, who was actually interested in the sun, developed this method early in the twentieth century. By joining the patterns of living trees to those of much older wood, researchers can now name the very year when a tree was cut down."
+        },
+        "main": "The text is about how wood can show us the age of a building. Trees from the same area have the same pattern of wide and narrow rings, so you can compare them. What I found most interesting is that the method comes from somebody who really wanted to study the sun.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-rings-1",
+              "text": "Why do people want to know how old a building is?"
+            },
+            "model": "I suppose we like to feel that we're part of something longer. When I heard that my old school was built three hundred years ago, I looked at the stairs quite differently. It's also useful, because you can't repair a building properly if you don't know when it was made."
+          },
+          {
+            "ask": {
+              "id": "aloud-rings-2",
+              "text": "Should old buildings be protected, even if that makes new homes more expensive?"
+            },
+            "model": "I'd protect some of them, but not all. If a city only keeps its old houses, young families can't find anywhere to live. Perhaps the answer is to keep the outside and change the inside. We did that with a factory in my town, and now eighty people live there."
+          },
+          {
+            "ask": {
+              "id": "aloud-rings-3",
+              "text": "Can you think of a time when somebody found something by accident?"
+            },
+            "model": "Yes, my neighbour did. He wanted to plant a tree and found an old well under his garden. He'd lived there for twenty years without knowing about it. I think that happens in science too, but only to people who are curious enough to stop and look."
+          }
+        ]
+      },
+      {
+        "id": "aloud-blue",
+        "title": "A blue that nobody was looking for",
+        "text": {
+          "id": "aloud-blue-text",
+          "text": "In 2009, a chemist and his students at a university in Oregon were trying to find new materials for computers. They mixed several metals and heated them in an extremely hot oven. What came out was useless for electronics, but it was a deep blue that nobody had seen before. New blues are rare, and many older ones fade or contain something harmful. This one, by contrast, is stable and reflects heat, which means that it could help to keep buildings cool. The discovery reminds us that a failed experiment may be a success that nobody has recognised yet."
+        },
+        "main": "It's about a new blue colour that was discovered by accident. Some researchers wanted to make something for computers, but they got a colour that doesn't fade and keeps heat away. The main message is that you should look carefully at your mistakes, because they might be useful.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-blue-1",
+              "text": "How can colours change the way we feel in a room?"
+            },
+            "model": "I notice it a lot. We once had an office with orange walls, and by the afternoon everybody had a headache. When they painted it light green, people became calmer. On the other hand, a white room makes me feel as if I'm not allowed to touch anything."
+          },
+          {
+            "ask": {
+              "id": "aloud-blue-2",
+              "text": "Should governments pay for research that has no clear use?"
+            },
+            "model": "Yes, at least for some of it. If researchers have to promise a result before they start, they'll only do what's safe. Nobody could have planned this colour. But I understand that people want to know what happens to their money, so the results should be free for everybody."
+          },
+          {
+            "ask": {
+              "id": "aloud-blue-3",
+              "text": "What's the best way to react when something goes wrong?"
+            },
+            "model": "First, I'd take a break, because I make the worst decisions when I'm angry. Then I'd ask what exactly happened, and not who did it. When my bread doesn't rise, I call it a flat bread and serve it anyway. Nobody's ever complained."
+          }
+        ]
+      },
+      {
+        "id": "aloud-whistle",
+        "title": "A language without words",
+        "text": {
+          "id": "aloud-whistle-text",
+          "text": "La Gomera, one of the Canary Islands, is a place of steep mountains and deep valleys. A farmer may be able to see a neighbour on the opposite side, although it would take hours to walk there. For centuries, the islanders have solved this problem by whistling. They do not simply send signals. They turn Spanish itself into high and low notes, so any sentence can be whistled and understood several kilometres away. When roads and telephones arrived, the custom almost disappeared. The islanders, however, were not willing to lose it. Since 1999, children on the island have learned to whistle at school, and today thousands of people understand it."
+        },
+        "main": "The text is about an island where people can whistle a whole language. It was useful in the mountains, because a whistle travels further than a voice. When telephones came, people nearly stopped using it, but now children learn it at school. So it shows that you can save a custom.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-whistle-1",
+              "text": "What is lost when a language or a custom disappears?"
+            },
+            "model": "You lose a way of looking at the world. My grandmother has about ten words for different kinds of snow, and I know only two of them. When she speaks, she sees more than I do. You can write the words in a book, but then nobody laughs or argues in them any more."
+          },
+          {
+            "ask": {
+              "id": "aloud-whistle-2",
+              "text": "Who should decide what children learn at school?"
+            },
+            "model": "I don't think one group should decide alone. Teachers know what works, parents know their children, and the government has to be fair to all regions. I'd also ask people who left school a few years ago. They know exactly what they've never needed, and what they miss."
+          },
+          {
+            "ask": {
+              "id": "aloud-whistle-3",
+              "text": "Do people today find it harder to talk to their neighbours than in the past?"
+            },
+            "model": "In a way, yes. We've got more ways to reach each other, but we don't need each other so much. My parents had to borrow a ladder from next door. I order one, and it comes the same day. It's easier, but I've only spoken to two of my neighbours."
+          }
+        ]
+      },
+      {
+        "id": "aloud-honeybird",
+        "title": "The bird that asks for help",
+        "text": {
+          "id": "aloud-honeybird-text",
+          "text": "Wild animals usually avoid people, but one small African bird does the opposite. The honeyguide knows where the bees' nests are, yet it cannot open them safely by itself. So it calls loudly to people and leads them from tree to tree. The people take the honey and leave the wax, which the bird likes to eat. In northern Mozambique, honey hunters call the bird with a special sound that they learned from their fathers. When researchers tested this sound in 2016, they found that it made success far more likely. Nobody has trained the birds. Both sides seem to have learned that working together is worth the effort."
+        },
+        "main": "It's about a bird in Africa that works together with people. The bird knows where the honey is, and people can open the nest, so both of them get something. The point is that people and wild animals can understand each other, even though nobody trained the birds.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-honeybird-1",
+              "text": "What can people learn from animals, in your opinion?"
+            },
+            "model": "I think we can learn patience from them. I once watched a heron stand in the water for forty minutes without moving, and then it caught its fish. I couldn't do that without looking at my phone. Animals also take only what they need, and most of us find that hard."
+          },
+          {
+            "ask": {
+              "id": "aloud-honeybird-2",
+              "text": "Why do some people work well together while others can't?"
+            },
+            "model": "It works when everybody gets something out of it, as in this text. In my last group project, one person did it all, and in the end she was angry. If we'd talked at the start about who's good at what, it would have been a different story."
+          },
+          {
+            "ask": {
+              "id": "aloud-honeybird-3",
+              "text": "Should people be allowed to keep wild animals in their homes?"
+            },
+            "model": "No, I don't think so. A wild animal needs space, and most flats are too small even for a dog. People buy something sweet and tiny, and a year later they don't know what to do with it. I'd make an exception for somebody who looks after injured animals."
+          }
+        ]
+      },
+      {
+        "id": "aloud-glass",
+        "title": "Do old windows flow?",
+        "text": {
+          "id": "aloud-glass-text",
+          "text": "Visitors to old cathedrals are sometimes told a surprising story. Glass, says the guide, is really a very slow liquid, and that is why ancient windows are thicker at the bottom than at the top. It is a lovely idea, but it is wrong. At normal temperatures, glass would not visibly move in millions of years. The true reason lies in the way it was made. Workers spun hot glass into a large, flat disc that was never equally thick everywhere. When it was cut into pieces, builders often put the heavier side at the bottom. The story survives because it sounds scientific, and because hardly anybody asks for proof."
+        },
+        "main": "The text explains why old windows are often thicker at the bottom. Many people believe that the glass has slowly moved down, but in fact it was made like that. The writer's main point is that we shouldn't believe a story only because it sounds good.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-glass-1",
+              "text": "Why do false stories spread so easily?"
+            },
+            "model": "I think it's because they're short and surprising. The truth usually needs three sentences and a drawing. I've told the one about the glass myself, at a dinner, and everybody loved it. Nobody asked me where I'd heard it. Next time, I'll have to be more careful."
+          },
+          {
+            "ask": {
+              "id": "aloud-glass-2",
+              "text": "How can you find out if something you hear or read is true?"
+            },
+            "model": "I look for a second source that doesn't just repeat the first one. I also ask myself who'd be happy if I believed it. If I still can't decide, I ask somebody who works in that field. It takes ten minutes, and I've already saved myself some embarrassing moments."
+          },
+          {
+            "ask": {
+              "id": "aloud-glass-3",
+              "text": "What should you do when somebody you respect says something wrong?"
+            },
+            "model": "It depends on where we are. In front of other people I'd rather ask a question, such as: are you sure about that? Later I'd tell them what I've read. My old teacher once thanked me for that, and it made me respect her even more."
+          }
+        ]
+      },
+      {
+        "id": "aloud-birdcount",
+        "title": "Counting instead of hunting",
+        "text": {
+          "id": "aloud-birdcount-text",
+          "text": "In the nineteenth century, some Americans had an unusual custom at Christmas. Two teams went into the countryside, and the winner was the side that brought home more dead birds and animals. In 1900, a bird expert suggested a gentler competition: people should count the birds and leave them alone. Only twenty-seven people took part in that first winter. Today tens of thousands go out every year, in many different countries, and most of them have no scientific training. Their lists are valuable because they have been kept for so long. Researchers use them to see which birds are becoming rare, and which ones are moving to new areas."
+        },
+        "main": "It's about a custom that changed. People in America used to shoot birds at Christmas, and then somebody had the idea of counting them instead. Now thousands of ordinary people take part every year, and their numbers are useful for science. I think that's the main point.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-birdcount-1",
+              "text": "What makes people give their free time to a project like this?"
+            },
+            "model": "I think they like to be part of something big. If I count six sparrows in my garden, it means nothing. But if fifty thousand people do it, we suddenly know something new. Besides, it's a good reason to go for a walk with friends on a cold day."
+          },
+          {
+            "ask": {
+              "id": "aloud-birdcount-2",
+              "text": "Is it easy to change an old custom? Why, or why not?"
+            },
+            "model": "It isn't easy if you only tell people to stop. This man was clever, because he gave them something else to do at the same time of year. My family stopped having fireworks when my cousin suggested a night walk with lamps. Nobody wants to go back now."
+          },
+          {
+            "ask": {
+              "id": "aloud-birdcount-3",
+              "text": "Can people without any training help scientists, or is that a risk?"
+            },
+            "model": "They can help a lot if the task is simple and clear. Of course they make mistakes, and I'd probably mix up half of the birds. But when there are enough people, one wrong answer doesn't matter so much. The scientists still have to check whatever looks strange."
+          }
+        ]
+      },
+      {
+        "id": "aloud-watched",
+        "title": "Working under the lights",
+        "text": {
+          "id": "aloud-watched-text",
+          "text": "In the nineteen twenties, researchers visited a large factory near Chicago to find out whether better lighting would make people work faster. According to the story that students still learn, output went up when the lights became brighter, and it went up again when they were turned down. The workers, it was said, had simply enjoyed the attention. The experiment became famous, and people said that being watched changes our behaviour. Many years later, however, two economists looked at the original numbers again. The picture was much less clear than the textbooks had claimed. A good story, it seems, can live longer than the facts behind it."
+        },
+        "main": "It's about an experiment in a factory. People believed that the workers got faster because somebody was watching them, and not because of the light. But when the numbers were checked again, they didn't really show that. The message is that even famous studies should be tested a second time.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-watched-1",
+              "text": "Do you work better or worse when somebody is watching you?"
+            },
+            "model": "Definitely worse. When my boss used to stand behind me, I couldn't even type my own name. But if I know that somebody's going to look at my work the next day, I try harder. So I need the attention, just not at that very moment."
+          },
+          {
+            "ask": {
+              "id": "aloud-watched-2",
+              "text": "What helps people most to do their work well?"
+            },
+            "model": "A quiet place helps, and so does good light. But I think the most important thing is that somebody notices. In my first summer job, the manager came round every Friday and thanked us for one particular thing. I'd have done almost anything for that woman."
+          },
+          {
+            "ask": {
+              "id": "aloud-watched-3",
+              "text": "Should companies be allowed to watch their employees with cameras?"
+            },
+            "model": "Only where there's a real danger, for example beside a big machine. In an office I'd find it insulting. If you don't trust people, a camera won't change that. They'd only learn to look busy, and that's more tiring than working."
+          }
+        ]
+      },
+      {
+        "id": "aloud-lift",
+        "title": "How the lift turned houses upside down",
+        "text": {
+          "id": "aloud-lift-text",
+          "text": "In Paris in the middle of the nineteenth century, the best flats were just above the shops. Rich families lived there, because they only had to climb one set of stairs. The rooms became smaller towards the top, and right under the roof slept the servants. Then came the lift. At an exhibition in New York in the eighteen fifties, an engineer stood on a platform, had the rope cut, and did not fall. As people slowly learned to trust the new machine, the order was reversed. The top floor, once the least popular, became the place with the light, the view and the highest price."
+        },
+        "main": "The text is about how lifts changed our cities. Before there were lifts, rich people lived near the ground and servants lived at the top. After somebody had shown that a lift was safe, it was the other way round. So one invention can change what people think is valuable.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-lift-1",
+              "text": "What do you like or dislike about tall buildings?"
+            },
+            "model": "I like them best from the inside, when I can see the whole city at night. From the street, they often make me feel small, and it's always windy beside them. I also wonder what happens when the lift breaks down and you've just bought a sofa."
+          },
+          {
+            "ask": {
+              "id": "aloud-lift-2",
+              "text": "How can a city stay a place where everybody can afford to live?"
+            },
+            "model": "I think a city has to build more homes, and some of them shouldn't be sold to the person who pays the most. In my city, one flat in four in each new building has a low rent. It isn't perfect, but at least the nurses can live near the hospital."
+          },
+          {
+            "ask": {
+              "id": "aloud-lift-3",
+              "text": "Which invention has changed your own life most?"
+            },
+            "model": "It might sound boring, but I'd say the washing machine. My great-grandmother needed a whole day for the washing, and I need five minutes. If I had to do it by hand, I'd never have had the time to study. We only notice such things when they stop working."
+          }
+        ]
+      },
+      {
+        "id": "aloud-cateyes",
+        "title": "Eyes in the road",
+        "text": {
+          "id": "aloud-cateyes-text",
+          "text": "On a dark, wet night, few things are more useful to a driver than small lights in the middle of the road. Each one is a piece of glass, set in rubber, that sends the light of the car straight back to the driver. The inventor was a road builder from Yorkshire called Percy Shaw, who protected his idea in 1934. Some say that he had seen the eyes of a cat shining in the fog. Others say that tram lines had shown him the way home. He told several versions himself. When street lamps had to stay dark in the early nineteen forties, his small invention proved its worth."
+        },
+        "main": "It's about the small lights in the middle of the road. They're made of glass, and they send back the light of the cars. A man from Yorkshire invented them, but nobody's quite sure how he got the idea. For me, the main point is that something very simple can keep people safe.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-cateyes-1",
+              "text": "What makes roads dangerous, apart from bad weather?"
+            },
+            "model": "People do, mostly. They're tired, or they look at a message for just two seconds. Near my home there's a straight road where nobody thinks there's any danger, and that's exactly where the accidents happen. A few curves would probably make everybody more careful."
+          },
+          {
+            "ask": {
+              "id": "aloud-cateyes-2",
+              "text": "Should the speed limit in towns be lower?"
+            },
+            "model": "I'd say yes, at least near schools and homes. When my street became slower, we could suddenly hear the birds, and children began to cross it alone. The journey only takes a minute longer. On the big roads around a town, though, I wouldn't change anything."
+          },
+          {
+            "ask": {
+              "id": "aloud-cateyes-3",
+              "text": "Which simple object would you find it hard to live without?"
+            },
+            "model": "My pocket knife. I use it for apples, parcels and loose screws, and once I even repaired my glasses with it. It's nearly as old as I am, and it's never needed an update. I'm always sad when I have to leave it at home because I'm flying."
+          }
+        ]
+      },
+      {
+        "id": "aloud-mould",
+        "title": "A planner without a brain",
+        "text": {
+          "id": "aloud-mould-text",
+          "text": "Can something without a brain solve a problem that keeps engineers busy for years? In 2010, researchers in Japan carried out an unusual test. They took a slime mould, a living thing with a single cell, and placed it on a small map of the area around Tokyo. Where the cities would be, they put pieces of oat, which the mould likes to eat. At first it spread in all directions. After about a day, however, only the most useful connections were left. They formed a network that was surprisingly similar to the real railway, and about as efficient. It had simply kept what worked and given up the rest."
+        },
+        "main": "It's about an experiment with a very simple living thing. Researchers put food on a map in the places where the cities are, and it built connections that looked like the real railway. The main idea is that you can find a good solution without a plan, just by keeping what works.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-mould-1",
+              "text": "Do you prefer to plan everything, or to try things out?"
+            },
+            "model": "I'm more like the slime mould, I'm afraid. I start in all directions and stop when something doesn't work. For a birthday party that's fine. But when I moved to another country, I made a list, because I couldn't afford to try things out with my papers."
+          },
+          {
+            "ask": {
+              "id": "aloud-mould-2",
+              "text": "How could public transport be improved where you live?"
+            },
+            "model": "The trains are good, but they all go to the centre. If I want to visit a friend in the next suburb, I have to go in and come out again. A simple bus around the outside would save me forty minutes. I'd also like one ticket for everything."
+          },
+          {
+            "ask": {
+              "id": "aloud-mould-3",
+              "text": "Who should pay for railways: the passengers or everybody?"
+            },
+            "model": "I think everybody should pay a part, because we all profit from them. If more people take the train, the roads are emptier for those who have to drive. But if it cost nothing at all, I'm not sure people would treat it with respect. So a small price seems fair to me."
+          }
+        ]
+      },
+      {
+        "id": "aloud-ice",
+        "title": "Old air",
+        "text": {
+          "id": "aloud-ice-text",
+          "text": "Some of the oldest air on Earth is not in the sky, but deep in the ice of Antarctica. When snow falls there, it does not melt. Each year adds a new layer, and under the weight of many layers, the snow slowly turns into ice. Tiny bubbles of air are trapped inside. By drilling over three kilometres down, scientists have brought up ice that is about eight hundred thousand years old. When it is crushed in a laboratory, the air escapes and can be measured. In this way, we can compare the air we breathe today with the air of a world that no modern human being ever saw."
+        },
+        "main": "The text is about very old air in the ice of Antarctica. Snow turns into ice and closes in small bubbles, and scientists drill deep down to get them. They can then compare the old air with ours. I think the main point is that the ice is like an archive of the climate.",
+        "asks": [
+          {
+            "ask": {
+              "id": "aloud-ice-1",
+              "text": "Would you like to work for a few months in a very cold and lonely place?"
+            },
+            "model": "I'd love to see it, but I doubt that I could stay. The cold wouldn't be the problem, because you can dress for it. I'd miss fresh vegetables and new faces. If they let me go for three weeks in their summer, I'd pack my bag tomorrow."
+          },
+          {
+            "ask": {
+              "id": "aloud-ice-2",
+              "text": "Why do people sometimes not believe what scientists tell them?"
+            },
+            "model": "Often it's because the news isn't what they want to hear. If somebody told me that my favourite food was bad for me, I'd look for a different expert too. And scientists don't always explain things well. They say 'probably', and people think that means 'we don't know'."
+          },
+          {
+            "ask": {
+              "id": "aloud-ice-3",
+              "text": "What could people your age do about climate change?"
+            },
+            "model": "We can travel by train, eat less meat and so on, and I try to do that. But I also think we should make a bit of noise, because the big decisions aren't made in our kitchens. My cousin talked to her town council about bus lines, and they listened."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "The text explains how...",
+        "use": "to say what it is about"
+      },
+      {
+        "text": "The writer's main point is that...",
+        "use": "to say what matters most in it"
+      },
+      {
+        "text": "In other words, ...",
+        "use": "to say it in a simpler way"
+      },
+      {
+        "text": "Sorry, let me read that again.",
+        "use": "when you read a word wrongly"
+      },
+      {
+        "text": "In my opinion, ...",
+        "use": "to give your opinion"
+      },
+      {
+        "text": "I suppose it's because...",
+        "use": "to give a reason when you are not sure"
+      },
+      {
+        "text": "In my own experience, ...",
+        "use": "to give an example of your own"
+      },
+      {
+        "text": "On the one hand, ... On the other hand, ...",
+        "use": "to show two sides"
+      },
+      {
+        "text": "That's hard to say, but...",
+        "use": "to gain some time"
+      },
+      {
+        "text": "I agree with that up to a point.",
+        "use": "to agree, but not completely"
+      },
+      {
+        "text": "It would be better if...",
+        "use": "to say what should change"
+      }
+    ],
+    "checklist": [
+      "I used the 20 seconds to look for long sentences and difficult words.",
+      "I read clearly and not too fast.",
+      "I made a short stop at each full stop, and a very short one at a comma.",
+      "I said the important words a little stronger than the others.",
+      "I went on calmly after a mistake.",
+      "I said in my own words what the text is mainly about.",
+      "I gave full answers to the other questions, with my own opinion."
+    ]
+  },
+  "talk": {
+    "prepare": 60,
+    "most": 120,
+    "notes": {
+      "id": "talk-notes",
+      "text": "You've got one minute to look at it and to write down a few ideas."
+    },
+    "begin": {
+      "id": "talk-begin",
+      "text": "Please begin your talk now."
+    },
+    "thanks": {
+      "id": "talk-thanks",
+      "text": "Thank you. Now I have some questions about it."
+    },
+    "topics": [
+      {
+        "id": "figure-bikes",
+        "title": "Hire bikes in one town",
+        "prompt": {
+          "id": "figure-bikes-prompt",
+          "text": "Your topic is hire bikes in one town. You can see how many rides people took, what is expected, and what the bikes were used for. Please tell me about it."
+        },
+        "figures": [
+          {
+            "type": "line",
+            "title": "Rides on the hire bikes of one town",
+            "unit": "thousand rides a year",
+            "across": [
+              "2018",
+              "2020",
+              "2022",
+              "2024",
+              "2026",
+              "2028",
+              "2030"
+            ],
+            "series": [
+              {
+                "name": "all bikes",
+                "values": [
+                  40,
+                  55,
+                  90,
+                  150,
+                  165,
+                  190,
+                  205
+                ]
+              },
+              {
+                "name": "electric bikes",
+                "values": [
+                  0,
+                  0,
+                  20,
+                  75,
+                  100,
+                  140,
+                  165
+                ]
+              }
+            ],
+            "from": 5,
+            "events": [
+              {
+                "at": 1.5,
+                "text": "The first electric bikes arrive"
+              },
+              {
+                "at": 3,
+                "text": "Cycle paths open beside the river"
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "What people used the bikes for in 2026",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "to get to work",
+                "value": 40
+              },
+              {
+                "name": "to reach the station",
+                "value": 30
+              },
+              {
+                "name": "for fun",
+                "value": 18
+              },
+              {
+                "name": "to go shopping",
+                "value": 12
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-bikes-1",
+            "text": "What do you find most striking about the hire bikes in this town?"
+          },
+          {
+            "id": "figure-bikes-2",
+            "text": "Why might some people never use a hire bike, even if there's one outside their door?"
+          },
+          {
+            "id": "figure-bikes-3",
+            "text": "Do you think people will still own bikes in twenty years, or will they only hire them?"
+          }
+        ],
+        "model": {
+          "text": "I'm going to talk about how people in one town use bikes that they can hire. The first thing you notice is how much has changed. In 2018, there were only 40 thousand rides a year. By 2026, there were 165 thousand, which is about four times as many. The biggest step came between 2022 and 2024, when the number went up by 60 thousand. That was also when the paths along the river were opened, so I suppose people felt safer. The other reason is probably the electric bike. It arrived after 2020, and now 100 thousand rides a year are electric. If you've got hills in your town, that makes all the difference. Now let me come to the second figure. People don't mainly use these bikes for fun. 40% of the rides are to work and 30% are to the station, so together that's 70%. For me, this shows that the bikes have become a normal part of the traffic. As for the future, the town expects 205 thousand rides in 2030, and 165 thousand of them would be electric. I think that's realistic, because the line already gets a little flatter. However, somebody has to repair all those bikes, and they mustn't become too expensive. To sum up, a good idea needed two things to succeed: a motor and a safe path.",
+          "notes": [
+            "2018-2026: 40 to 165 thousand, four times",
+            "electric bikes, river paths",
+            "work and station = 70%",
+            "forecast: slower, mostly electric",
+            "my view: old people, hills, price"
+          ]
+        }
+      },
+      {
+        "id": "figure-museum",
+        "title": "Who goes to the museum?",
+        "prompt": {
+          "id": "figure-museum-prompt",
+          "text": "Now, your topic is the visitors of a small museum. The two charts show how old they were in two different years. Please talk about what has changed, and why."
+        },
+        "figures": [
+          {
+            "type": "pie",
+            "title": "Visitors to one small museum in 2015, by age",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "under 18",
+                "value": 38
+              },
+              {
+                "name": "18 to 30",
+                "value": 9
+              },
+              {
+                "name": "31 to 60",
+                "value": 21
+              },
+              {
+                "name": "over 60",
+                "value": 32
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Visitors to the same museum in 2025, by age",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "under 18",
+                "value": 22
+              },
+              {
+                "name": "18 to 30",
+                "value": 27
+              },
+              {
+                "name": "31 to 60",
+                "value": 23
+              },
+              {
+                "name": "over 60",
+                "value": 28
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-museum-1",
+            "text": "Which of these changes surprises you most?"
+          },
+          {
+            "id": "figure-museum-2",
+            "text": "What do young adults expect from a museum today, in your opinion?"
+          },
+          {
+            "id": "figure-museum-3",
+            "text": "Should a museum try to be fun, or is it more important that people learn something?"
+          }
+        ],
+        "model": {
+          "text": "These two charts show the visitors to a small museum, first in 2015 and then ten years later. Let me start with the older one. In 2015, the largest group was under 18, with 38%, and the second largest was over 60, with 32%. So the typical visitor was either a child or a grandparent. People between 18 and 30 hardly came at all: they were only 9%. In 2025, the picture is quite different. The young adults have become three times as important, and they now make up 27%. At the same time, the children have fallen from 38% to 22%. The people in the middle have hardly changed, and the oldest group is only a little smaller. What could be the reasons? The charts don't tell us, so I can only guess. Perhaps the museum now opens in the evening, with music and drinks, and that brings in students. The schools, on the other hand, may have less money for trips. We should also be careful, because these are percentages and not numbers. It's possible that just as many children come as before, but that there are more visitors altogether. If I were the director, I'd be pleased about the students, but I'd also phone the schools. After all, people who came as children are more likely to come back later. All in all, the museum has found a new public, and it shouldn't forget the old one.",
+          "notes": [
+            "2015: children 38%, over 60 32%",
+            "2025: 18 to 30 three times as many",
+            "middle group hardly changed",
+            "why: evenings, fewer school classes?",
+            "percentages, not numbers"
+          ]
+        }
+      },
+      {
+        "id": "figure-trains",
+        "title": "Trains on time",
+        "prompt": {
+          "id": "figure-trains-prompt",
+          "text": "In this talk, your topic is one railway line. The figures show how many of its trains arrived on time, and why others were late. Please explain what you see."
+        },
+        "figures": [
+          {
+            "type": "line",
+            "title": "Trains on one railway line that arrived on time",
+            "unit": "%",
+            "across": [
+              "2019",
+              "2020",
+              "2021",
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026"
+            ],
+            "series": [
+              {
+                "name": "trains on time",
+                "values": [
+                  91,
+                  93,
+                  90,
+                  84,
+                  76,
+                  74,
+                  83,
+                  88
+                ]
+              }
+            ],
+            "events": [
+              {
+                "at": 3,
+                "text": "Repairs to a long tunnel begin"
+              },
+              {
+                "at": 6,
+                "text": "New trains replace the oldest ones"
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Why trains on this line were late in 2026",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "signals and tracks",
+                "value": 38
+              },
+              {
+                "name": "no driver",
+                "value": 27
+              },
+              {
+                "name": "other trains",
+                "value": 20
+              },
+              {
+                "name": "bad weather",
+                "value": 15
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-trains-1",
+            "text": "What is the most important point in the figures about the trains?"
+          },
+          {
+            "id": "figure-trains-2",
+            "text": "How does it change people's lives when they can't trust their trains?"
+          },
+          {
+            "id": "figure-trains-3",
+            "text": "What should a railway company do for passengers whose train is late?"
+          }
+        ],
+        "model": {
+          "text": "My topic is how often the trains on one line are on time. Basically, it's a story with a good beginning, a bad middle and quite a hopeful end. From 2019 to 2021, at least 90% of the trains arrived when they should. Then things went wrong. In 2022, work on a tunnel began, and in 2024 only 74% were still on time. That means one train in four was late. If you use the line twice a day, you'd be late every second day, so I imagine that many people went back to their cars. Since 2025, new trains have helped, and the number has climbed to 88%. It's still 5% below the best year, but the direction is right. The second chart tells us why trains are late today, and I found it surprising. Most people would blame the weather, but it causes only 15% of the problems. Signals and tracks are the main reason, with 38%. In 27% of the cases, there simply wasn't a driver. In my opinion, that's the easiest thing to change, because you can train people, and you can offer them better hours. A new signal system probably takes years. If both things were done, I'm fairly sure that the line could get above 90% again. What I'd like to know, and what the figures don't show, is how late the trains were. Two minutes don't matter to me, but forty do.",
+          "notes": [
+            "2019-21: over 90%, 2024: 74%",
+            "tunnel, then new trains",
+            "2026: 88%, not quite as before",
+            "late: signals 38%, no driver 27%",
+            "weather only 15%"
+          ]
+        }
+      },
+      {
+        "id": "figure-sports",
+        "title": "In a team or alone",
+        "prompt": {
+          "id": "figure-sports-prompt",
+          "text": "Your topic is sport at different ages. The chart shows how people in one city do sport, and the table shows why some have left their team. Tell me what you notice."
+        },
+        "figures": [
+          {
+            "type": "bar",
+            "title": "How people in one city do sport, by age",
+            "unit": "%",
+            "across": [
+              "16 to 24",
+              "25 to 44",
+              "45 to 64",
+              "65 and over"
+            ],
+            "series": [
+              {
+                "name": "in a team",
+                "values": [
+                  46,
+                  24,
+                  11,
+                  6
+                ]
+              },
+              {
+                "name": "alone",
+                "values": [
+                  31,
+                  47,
+                  41,
+                  27
+                ]
+              },
+              {
+                "name": "not at all",
+                "values": [
+                  23,
+                  29,
+                  48,
+                  67
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Why people left their team",
+            "head": [
+              "Reason",
+              "Answers"
+            ],
+            "rows": [
+              [
+                "no time for training",
+                "41%"
+              ],
+              [
+                "the team was too far",
+                "24%"
+              ],
+              [
+                "an injury",
+                "20%"
+              ],
+              [
+                "too much competition",
+                "15%"
+              ]
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-sports-1",
+            "text": "What is the clearest difference between the age groups?"
+          },
+          {
+            "id": "figure-sports-2",
+            "text": "What could make adults go back to a sport that they gave up?"
+          },
+          {
+            "id": "figure-sports-3",
+            "text": "Is sport at school a good preparation for later life?"
+          }
+        ],
+        "model": {
+          "text": "I'd like to talk about how sport changes when people get older. The chart compares four age groups in one city. Among the youngest, nearly half, or 46%, play in a team. In the next group it's only 24%, and after 65 it's just 6%. So team sport is something that most people leave behind quite early. What's interesting is that they don't all stop moving. Between 25 and 44, more people do sport alone than in any other group, namely 47%. I suppose they go running or swimming, because they can do that whenever they like. After 45, however, almost half do nothing at all, and among the oldest it's 67%. The table helps us to understand why. The most common reason for leaving a team is time: 41% couldn't come to training any more. That makes sense, because this is when people get jobs and children. For 24%, the team was simply too far away, perhaps because they had moved. Only 15% were tired of the competition, so most of them probably still liked the game itself. That's the hopeful part, in my view. If a club offered training at lunchtime, or just around the corner, I think quite a few would come back. My uncle's football group is a good example. They meet on Sunday mornings, nobody counts the goals, and the oldest player is 71. Well, that isn't in the figures, of course, but it shows what's possible.",
+          "notes": [
+            "16-24: team 46%, 65+: 6%",
+            "alone: most at 25-44",
+            "half stop at 45",
+            "no time 41%, too far 24%",
+            "idea: later, nearer, less serious"
+          ]
+        }
+      },
+      {
+        "id": "figure-online",
+        "title": "Who gets to the end?",
+        "prompt": {
+          "id": "figure-online-prompt",
+          "text": "Your topic is free courses on the internet. The figures show how many people finish them, and why others stop. Please tell me about them."
+        },
+        "figures": [
+          {
+            "type": "bar",
+            "title": "People who finished a free online course, by its length",
+            "unit": "%",
+            "across": [
+              "2 weeks",
+              "4 weeks",
+              "8 weeks",
+              "12 weeks"
+            ],
+            "series": [
+              {
+                "name": "studying alone",
+                "values": [
+                  52,
+                  38,
+                  17,
+                  9
+                ]
+              },
+              {
+                "name": "in a study group",
+                "values": [
+                  71,
+                  64,
+                  49,
+                  40
+                ]
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Why people stopped before the end",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "no time",
+                "value": 44
+              },
+              {
+                "name": "learned enough",
+                "value": 23
+              },
+              {
+                "name": "boring",
+                "value": 19
+              },
+              {
+                "name": "too difficult",
+                "value": 14
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-online-1",
+            "text": "What can the people who make these courses learn from the figures?"
+          },
+          {
+            "id": "figure-online-2",
+            "text": "Would you rather take a course online or in a classroom, and why?"
+          },
+          {
+            "id": "figure-online-3",
+            "text": "Will employers one day take online courses as seriously as a university degree?"
+          }
+        ],
+        "model": {
+          "text": "Today I'm going to talk about free online courses, and about how few people get to the end of them. The bar chart shows two things. First, the longer a course is, the fewer people finish it. Of those who study alone, 52% complete a course of 2 weeks, but only 9% manage 12 weeks. Second, it makes a huge difference if you belong to a study group. In the shortest courses, the group is ahead by 19%. In the longest ones, 40% finish in a group, and that's more than four times as many as alone. I'm not surprised. If somebody's waiting for you on Tuesday evening, you do your homework. We should be careful, though. Maybe the people who join a group are simply more serious from the start. The other chart shows why people give up. For 44% the problem is time, and only 14% say that it was too difficult. What I like best is that 23% stopped because they had learned enough. That isn't a failure at all. If I want to know how to repair a tap, I don't need the history of water. So what would I suggest? I'd cut long courses into parts of 2 weeks, and I'd put everybody into a small group on the first day. I'm sure that not all of them would stay, but a lot more would. In short, people don't need easier courses. They need shorter ones, and company.",
+          "notes": [
+            "longer = fewer finish: 52% to 9%",
+            "group helps, most in long courses",
+            "12 weeks: 40% against 9%",
+            "23% learned enough: no failure",
+            "short parts, small groups"
+          ]
+        }
+      },
+      {
+        "id": "figure-plots",
+        "title": "Waiting for a garden",
+        "prompt": {
+          "id": "figure-plots-prompt",
+          "text": "Now, your topic is the small gardens that one city offers to its people. You see the number of gardens, the number of people who want one, and their reasons. Please talk about this information."
+        },
+        "figures": [
+          {
+            "type": "line",
+            "title": "Small gardens in one city",
+            "unit": "gardens or people",
+            "across": [
+              "2014",
+              "2017",
+              "2020",
+              "2023",
+              "2026",
+              "2029",
+              "2032"
+            ],
+            "series": [
+              {
+                "name": "gardens",
+                "values": [
+                  300,
+                  310,
+                  310,
+                  330,
+                  340,
+                  420,
+                  460
+                ]
+              },
+              {
+                "name": "people waiting",
+                "values": [
+                  60,
+                  90,
+                  240,
+                  410,
+                  520,
+                  470,
+                  380
+                ]
+              }
+            ],
+            "from": 5
+          },
+          {
+            "type": "table",
+            "title": "What people on the list want most",
+            "head": [
+              "Reason",
+              "Answers"
+            ],
+            "rows": [
+              [
+                "fresh vegetables",
+                "36%"
+              ],
+              [
+                "time outside",
+                "33%"
+              ],
+              [
+                "to meet other people",
+                "19%"
+              ],
+              [
+                "to save money",
+                "12%"
+              ]
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-plots-1",
+            "text": "What is the main problem that these figures show?"
+          },
+          {
+            "id": "figure-plots-2",
+            "text": "Should a city use empty land for gardens or for new homes?"
+          },
+          {
+            "id": "figure-plots-3",
+            "text": "What can children learn from growing vegetables?"
+          }
+        ],
+        "model": {
+          "text": "The information I've got here is about small gardens that people can rent from their city. In 2014, there were 300 gardens and only 60 people on the waiting list. So if you wanted one, you just had to be a bit patient. Since then, the number of gardens has hardly moved. It was 340 in 2026. The list, however, has exploded, above all after 2017. In 2020 it had 240 names, and in 2026 it had 520. In other words, there are now more people waiting than gardens, and I imagine that some of them will wait for years. Why do so many people want one? According to the table, 36% are interested in fresh vegetables, and 33% just want to be outside. Money doesn't seem to be very important, because only 12% mention it. I think a lot of people live in flats without a balcony, and they noticed how much they missed the earth under their feet. What about the future? The city plans 460 gardens by 2032. Even so, 380 people would still be on the list, which is far more than at the start. So the plan helps, but it doesn't solve the problem. If I could decide, I'd divide some of the large gardens in two, because beginners often take on too much. I'd also use flat roofs. Overall, the figures tell me that people in cities are hungry, and not only for tomatoes.",
+          "notes": [
+            "gardens: 300 to 340, nearly flat",
+            "waiting: 60 to 520, since 2017",
+            "vegetables 36%, outside 33%",
+            "forecast: 460 gardens, 380 waiting",
+            "roofs, half gardens"
+          ]
+        }
+      },
+      {
+        "id": "figure-revision",
+        "title": "Before the exam",
+        "prompt": {
+          "id": "figure-revision-prompt",
+          "text": "Your topic is how students prepare for exams. The chart shows what they do, and what helps them. Please describe it, and say what you think."
+        },
+        "figures": [
+          {
+            "type": "bar",
+            "title": "How students at one college prepared for an exam",
+            "unit": "%",
+            "across": [
+              "reading notes again",
+              "watching videos",
+              "old exam questions",
+              "cards with questions",
+              "explaining it aloud"
+            ],
+            "series": [
+              {
+                "name": "did this",
+                "values": [
+                  84,
+                  61,
+                  46,
+                  33,
+                  28
+                ]
+              },
+              {
+                "name": "it helped them a lot",
+                "values": [
+                  31,
+                  35,
+                  72,
+                  66,
+                  69
+                ]
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-revision-1",
+            "text": "What is the most surprising thing in this chart about students?"
+          },
+          {
+            "id": "figure-revision-2",
+            "text": "Why do people go on doing something that doesn't help them very much?"
+          },
+          {
+            "id": "figure-revision-3",
+            "text": "If there were no exams at all, would students learn more or less?"
+          }
+        ],
+        "model": {
+          "text": "My topic is something that all of us know, namely the days before an exam. The chart shows five ways to prepare, how many students at one college used them, and how many of those said that it had really helped. At first sight, the two groups of bars look almost like opposites. By far the most popular way is to read your notes again: 84% did that. But only 31% found it very useful. It's similar with videos, which 61% watched and only 35% recommend. On the other side, there are three ways that work much better. Old exam questions helped 72% of those who tried them, and explaining the subject aloud helped 69%. Yet just 28% did that. So why do people choose what doesn't work? I think it's because reading feels safe. You recognise everything, so you believe that you know it. When you have to answer a question, you find out how little you remember, and that isn't pleasant. I speak from experience, because I've coloured whole books in yellow and forgotten them a week later. Of course, this is only what the students said themselves. We don't know their results. Still, the message seems clear to me. I'd read my notes once, and then I'd close the book and ask myself questions. And if there's nobody to explain it to, I'd talk to my plants. They're very patient, and they never interrupt.",
+          "notes": [
+            "most popular: notes 84%, helps 31%",
+            "best: old questions 72%, aloud 69%",
+            "opposite order!",
+            "why: easy, feels safe",
+            "plan: first week, last week"
+          ]
+        }
+      },
+      {
+        "id": "figure-borrow",
+        "title": "A library of things",
+        "prompt": {
+          "id": "figure-borrow-prompt",
+          "text": "Your topic is a library that lends things instead of books. The figures show what people borrow, and how many members there are. Please tell me what you find interesting."
+        },
+        "figures": [
+          {
+            "type": "table",
+            "title": "Six things that people can borrow",
+            "head": [
+              "Thing",
+              "Price in a shop",
+              "Loans in 2025",
+              "Hours used each time"
+            ],
+            "rows": [
+              [
+                "drill",
+                "£70",
+                "212",
+                "1"
+              ],
+              [
+                "ladder",
+                "£95",
+                "148",
+                "3"
+              ],
+              [
+                "projector",
+                "£260",
+                "131",
+                "4"
+              ],
+              [
+                "tent",
+                "£140",
+                "96",
+                "60"
+              ],
+              [
+                "sewing machine",
+                "£180",
+                "74",
+                "5"
+              ],
+              [
+                "cake tin",
+                "£12",
+                "18",
+                "2"
+              ]
+            ]
+          },
+          {
+            "type": "line",
+            "title": "Members of the library of things",
+            "unit": "people",
+            "across": [
+              "2021",
+              "2022",
+              "2023",
+              "2024",
+              "2025",
+              "2026",
+              "2027"
+            ],
+            "series": [
+              {
+                "name": "members",
+                "values": [
+                  120,
+                  260,
+                  430,
+                  640,
+                  810,
+                  930,
+                  1010
+                ]
+              }
+            ],
+            "from": 5
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-borrow-1",
+            "text": "Which number in the table tells us most about why people borrow things?"
+          },
+          {
+            "id": "figure-borrow-2",
+            "text": "What would you never borrow from somebody, and why?"
+          },
+          {
+            "id": "figure-borrow-3",
+            "text": "Would the world be better if people owned fewer things?"
+          }
+        ],
+        "model": {
+          "text": "Imagine that you want to put up one shelf. You need a drill for an hour, and it costs £70. That's exactly the situation in which a library of things makes sense, and my figures are about such a place. Let's look at the table first. The drill was borrowed 212 times in 2025, more often than anything else, and people used it for just 1 hour each time. The ladder comes next, with 148 loans. The most expensive thing is the projector, which costs £260 in a shop, and it went out 131 times. At the other end of the list we find the cake tin. It only costs £12, so most people simply buy one. I'd say the rule is quite clear: people borrow what's expensive, large, or needed for a very short time. The tent is a bit different, because people keep it for about 60 hours, probably from Friday to Sunday. Now to the members. The library started with 120 people in 2021, and four years later it had 810. The forecast says 1,010 for 2027, so it should go on growing, but more slowly. That seems natural to me, because the most interested neighbours have already joined. There may also be a limit to what one room and a few volunteers can do. Personally, I love the idea. My flat's full of things that I've used once. If I'd borrowed them, I'd have more money, more space, and probably more friends.",
+          "notes": [
+            "members 120 to 810 in four years",
+            "drill: 212 loans, 1 hour each",
+            "cake tin £12: hardly borrowed",
+            "so: expensive + rarely needed",
+            "forecast slower; room, repairs"
+          ]
+        }
+      },
+      {
+        "id": "figure-listening",
+        "title": "What people listen to",
+        "prompt": {
+          "id": "figure-listening-prompt",
+          "text": "In your talk, the topic is what people listen to. The chart compares music, podcasts and radio in four age groups. Please tell me what it shows, and what you make of it."
+        },
+        "figures": [
+          {
+            "type": "bar",
+            "title": "What people in one city listen to each day, by age",
+            "unit": "minutes a day",
+            "across": [
+              "15 to 24",
+              "25 to 44",
+              "45 to 64",
+              "65 and over"
+            ],
+            "series": [
+              {
+                "name": "music",
+                "values": [
+                  125,
+                  80,
+                  45,
+                  30
+                ]
+              },
+              {
+                "name": "podcasts",
+                "values": [
+                  35,
+                  50,
+                  20,
+                  5
+                ]
+              },
+              {
+                "name": "radio",
+                "values": [
+                  10,
+                  30,
+                  75,
+                  110
+                ]
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-listening-1",
+            "text": "What is the biggest difference between young and old in this chart?"
+          },
+          {
+            "id": "figure-listening-2",
+            "text": "Does background music help people to work, or does it disturb them?"
+          },
+          {
+            "id": "figure-listening-3",
+            "text": "What will happen to radio when today's young people are older?"
+          }
+        ],
+        "model": {
+          "text": "This chart is about the things that fill people's ears, and I find it fascinating, because it's almost a picture of two different worlds. Let me begin with the youngest group. They listen to music for 125 minutes a day, but to the radio for only 10. With the oldest group it's the other way round: 110 minutes of radio and just 30 minutes of music. In between, you can see step by step how one goes down and the other goes up. Podcasts are different. They're most popular between 25 and 44, with 50 minutes, and after 65 hardly anybody bothers with them. I can think of a simple reason. People of that age often travel to work, and a podcast fills the time perfectly. What does this mean for the future? There are two possibilities. Either people turn to the radio when they get older, because they like a voice in the kitchen. Or it's a habit from their youth, and then the radio will slowly lose its listeners. I tend to believe the second one. My grandfather has listened to the same station since he was twenty, while I don't even own a radio. On the other hand, in a storm or when the electricity fails, a radio with a battery is worth a lot. So I hope that it survives. To finish, one thing is the same for everybody: it seems that nobody really likes silence.",
+          "notes": [
+            "music down with age: 125 to 30",
+            "radio up: 10 to 110",
+            "podcasts: 25-44 most, 50",
+            "total: young 170, 45-64 140",
+            "habit or age? future of radio"
+          ]
+        }
+      },
+      {
+        "id": "figure-butterflies",
+        "title": "Long grass",
+        "prompt": {
+          "id": "figure-butterflies-prompt",
+          "text": "Your topic is a city park where some of the grass isn't cut any more. You can see how many butterflies were counted, and what visitors think about the change. Please present these figures."
+        },
+        "figures": [
+          {
+            "type": "line",
+            "title": "Butterflies counted in one city park every July",
+            "unit": "butterflies",
+            "across": [
+              "2018",
+              "2019",
+              "2020",
+              "2021",
+              "2022",
+              "2023",
+              "2024",
+              "2025"
+            ],
+            "series": [
+              {
+                "name": "butterflies",
+                "values": [
+                  90,
+                  76,
+                  70,
+                  58,
+                  105,
+                  160,
+                  130,
+                  215
+                ]
+              }
+            ],
+            "events": [
+              {
+                "at": 3.5,
+                "text": "Half of the grass is left to grow"
+              },
+              {
+                "at": 6,
+                "text": "A cold and wet summer"
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "What visitors say about the long grass",
+            "head": [
+              "Answer",
+              "2022",
+              "2025"
+            ],
+            "rows": [
+              [
+                "I like it",
+                "34%",
+                "65%"
+              ],
+              [
+                "I do not mind",
+                "24%",
+                "20%"
+              ],
+              [
+                "It looks untidy",
+                "42%",
+                "15%"
+              ]
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-butterflies-1",
+            "text": "What do you think is the main message of the figures about the park?"
+          },
+          {
+            "id": "figure-butterflies-2",
+            "text": "Why do some people like nature only when it looks tidy?"
+          },
+          {
+            "id": "figure-butterflies-3",
+            "text": "Who should decide how a public park looks?"
+          }
+        ],
+        "model": {
+          "text": "I'd like to present a small experiment in a city park. Every July, somebody counts the butterflies there. Until 2021, the news was bad. The number fell from 90 to 58 within three years. After that, the gardeners stopped cutting half of the grass, and the result is impressive. In the first summer, there were 105 butterflies, and by 2025 there were 215. That's more than twice as many as at the beginning. There was one step back in 2024, when only 130 were counted, but that summer was cold and wet, so I wouldn't worry too much. Just as interesting is what the visitors think. In the first year, 42% complained that the park looked untidy, and only 34% liked it. Three years later, 65% are happy with it, and the number of people who find it untidy has dropped to 15%. I can see two reasons for that. Firstly, people get used to things. Secondly, they can now see the flowers and the butterflies for themselves, and that's stronger than any argument. Can we be sure that the long grass is the cause? Not completely, because it's just one park, and there may be other reasons. But I'd say the chances are good. If other parks wanted to copy the idea, I'd advise them to start with one corner, to cut a path through it, and to put up a sign. When people know why something looks wild, they're usually much kinder about it.",
+          "notes": [
+            "2018-2021: 90 down to 58",
+            "grass left: 215 in 2025",
+            "2024 lower: weather",
+            "like it: 34% to 65%",
+            "signs, paths, start small"
+          ]
+        }
+      },
+      {
+        "id": "figure-power",
+        "title": "A day in a village",
+        "prompt": {
+          "id": "figure-power-prompt",
+          "text": "Your topic is electricity in one village. You can see when it's used on a weekday and on a Sunday, and what for. Please talk about the differences and what might be behind them."
+        },
+        "figures": [
+          {
+            "type": "line",
+            "title": "Electricity used in one village, by time of day",
+            "unit": "kilowatts",
+            "across": [
+              "00:00",
+              "03:00",
+              "06:00",
+              "09:00",
+              "12:00",
+              "15:00",
+              "18:00",
+              "21:00"
+            ],
+            "series": [
+              {
+                "name": "weekday",
+                "values": [
+                  90,
+                  60,
+                  150,
+                  220,
+                  170,
+                  180,
+                  340,
+                  250
+                ]
+              },
+              {
+                "name": "Sunday",
+                "values": [
+                  120,
+                  75,
+                  80,
+                  160,
+                  290,
+                  220,
+                  270,
+                  240
+                ]
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "What homes in the village use electricity for",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "hot water",
+                "value": 31
+              },
+              {
+                "name": "cooking",
+                "value": 24
+              },
+              {
+                "name": "fridges and freezers",
+                "value": 19
+              },
+              {
+                "name": "washing and drying",
+                "value": 16
+              },
+              {
+                "name": "lights and screens",
+                "value": 10
+              }
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-power-1",
+            "text": "At what time of day do you see the most important difference, and why?"
+          },
+          {
+            "id": "figure-power-2",
+            "text": "How could people be persuaded to use less electricity in the evening?"
+          },
+          {
+            "id": "figure-power-3",
+            "text": "Would you change your daily life if electricity was cheaper at night?"
+          }
+        ],
+        "model": {
+          "text": "My figures show one day in the life of a village, or rather two: a weekday and a Sunday. You can almost guess what people are doing. At 3 in the morning, nearly everybody's asleep, and only about 60 or 75 kilowatts are needed. On a weekday, the line starts to climb early. At 6 it's already at 150, while on Sunday it's just 80, because people stay in bed. The highest point of the whole chart is on a weekday at 18:00, with 340 kilowatts. That's when people come home, turn on the oven and take a shower, all at the same moment. On Sunday, by contrast, the top is at midday, with 290, so I suppose families still have a big lunch together. The second chart explains this quite well. Hot water and cooking make up 55% of what homes use. Lights and screens need only 10%, although that's what we always tell our children to turn off. What follows from this? A village has to have enough power for its busiest hour, even if it lasts only a short time. It would therefore help if some things happened later. Nobody wants to eat at midnight, but a washing machine doesn't mind. If electricity cost less at night, I'd certainly set mine to start at 3. Of course, that's easier in a house than in a flat with thin walls. My conclusion is that we needn't all use less. We should just not do everything at once.",
+          "notes": [
+            "weekday top: 18:00, 340",
+            "Sunday: lunch, 290, late start",
+            "hot water 31%, cooking 24%",
+            "lights only 10%",
+            "wash at night? price"
+          ]
+        }
+      },
+      {
+        "id": "figure-graduates",
+        "title": "One year later",
+        "prompt": {
+          "id": "figure-graduates-prompt",
+          "text": "Your topic is where people live after they have finished college. You can compare two years, and see what mattered to people. Please tell me what has changed, and what you think of it."
+        },
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Where people lived one year after they left one college",
+            "unit": "%",
+            "across": [
+              "the same town",
+              "the same region",
+              "the capital",
+              "another country"
+            ],
+            "series": [
+              {
+                "name": "in 2005",
+                "values": [
+                  19,
+                  34,
+                  38,
+                  9
+                ]
+              },
+              {
+                "name": "in 2025",
+                "values": [
+                  36,
+                  31,
+                  17,
+                  16
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "What mattered most to them in 2025",
+            "head": [
+              "Reason",
+              "Answers"
+            ],
+            "rows": [
+              [
+                "cheaper homes",
+                "35%"
+              ],
+              [
+                "a good job",
+                "29%"
+              ],
+              [
+                "friends and family",
+                "25%"
+              ],
+              [
+                "something new",
+                "11%"
+              ]
+            ]
+          }
+        ],
+        "asks": [
+          {
+            "id": "figure-graduates-1",
+            "text": "What is the most striking change between the two years?"
+          },
+          {
+            "id": "figure-graduates-2",
+            "text": "What can a small town do to keep its young people?"
+          },
+          {
+            "id": "figure-graduates-3",
+            "text": "Is it important to live in another place for some time, or can people learn as much at home?"
+          }
+        ],
+        "model": {
+          "text": "I'm going to compare where people from one college went after their studies, first in 2005 and then twenty years later. The biggest surprise is the capital. In 2005, 38% moved there, so it was clearly the favourite. By 2025, it was only 17%, which is less than half. The winner is the town where the college is. It used to keep 19% of its students, and now it keeps 36%. The region around it has hardly changed. The number of people who go to another country, on the other hand, has risen from 9% to 16%. So there are two trends at once: more people stay very close, and more people go very far. Why is that? The table gives us some answers. The most common reason is cheaper homes, with 35%, and that comes even before a good job, with 29%. I think that would have been different in the past. These days, many jobs can be done from anywhere, at least on some days. So why should you pay a fortune for a tiny room in a big city? Only 11% wanted something new, and I find that a bit sad. When you're young, you should be curious, shouldn't you? For the town, however, this is a great chance. It gets educated people who like the place already. But if everybody stays, homes there will become expensive too. So my advice to the town would be simple: start building now, before the problem arrives.",
+          "notes": [
+            "capital: 38% to 17%",
+            "same town: 19% to 36%",
+            "abroad 9% to 16%",
+            "homes 35%, job 29%",
+            "work from home? town must be ready"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "text": "The figure shows...",
+        "use": "to say what you see"
+      },
+      {
+        "text": "What strikes me first is that...",
+        "use": "for the most important point"
+      },
+      {
+        "text": "The number went up from... to...",
+        "use": "to say how something changed"
+      },
+      {
+        "text": "..., compared with...",
+        "use": "to compare two numbers"
+      },
+      {
+        "text": "By far the most common answer is...",
+        "use": "for the largest number"
+      },
+      {
+        "text": "Nearly half of them...",
+        "use": "to say a number in a simpler way"
+      },
+      {
+        "text": "One possible reason is that...",
+        "use": "to explain it"
+      },
+      {
+        "text": "The figures don't tell us..., but I imagine...",
+        "use": "to say what you can only guess"
+      },
+      {
+        "text": "If this goes on, ...",
+        "use": "to talk about the future"
+      },
+      {
+        "text": "Let me come to the second figure.",
+        "use": "to go on to the next point"
+      },
+      {
+        "text": "So, to sum up, ...",
+        "use": "to finish"
+      }
+    ],
+    "checklist": [
+      "I used the minute to choose two or three points, and wrote only a few words.",
+      "I said at the start what the figure shows.",
+      "I talked about what matters most, and did not read out every number.",
+      "I compared two numbers, or said how something changed.",
+      "I gave a possible reason, or said what I think of it.",
+      "I talked for more than one minute, without a long pause.",
+      "I joined my ideas with words such as \"although\", \"however\" or \"that's why\".",
+      "I gave full answers to the questions after the talk."
+    ]
+  }
+}
