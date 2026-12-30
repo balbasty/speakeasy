@@ -16,8 +16,9 @@ export class Part<T extends object> {
 }
 /** What the part holds, or null until it is there. Asks for it if it is `wanted`. */
 export function usePart<T extends object>(part: Part<T>, wanted = true): T | null {
-  const [, redraw] = useState(0);
-  useEffect(() => part.subscribe(() => redraw(n => n + 1)), []);
+  const [, redraw] = useState(0), { now, failed } = part;
+  // It may have come after this was drawn and before anybody listened, for example when somebody goes on while the page still loads.
+  useEffect(() => { if (part.now !== now || part.failed !== failed) redraw(n => n + 1); return part.subscribe(() => redraw(n => n + 1)); }, []);
   useEffect(() => { if (wanted && !part.now) void part.load(); }, [wanted]);
   return part.now;
 }
