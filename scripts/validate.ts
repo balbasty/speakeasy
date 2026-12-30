@@ -12,7 +12,7 @@ import { checkExamples } from './check-examples.ts';
 
 /** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
 const COMING = ['ielts-ukvi'];
-const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20; // MB of sound for one exam
+const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20, MORE: Record<string, number> = { 'languagecert-general': 24 }; // MB of sound for one exam. LanguageCert General has four sets of listening
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };
 const read = (file: string): unknown => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return fail([`${file} cannot be read: ${(e as Error).message}`]); } };
 
@@ -28,7 +28,7 @@ const exams = EXAMS.map(name => {
   if (exam.interactive && (name === 'gese-7' || existsSync(examples))) odd.push(...checkExamples(read(examples), exam));
   if (odd.length) fail(odd);
   const files = new Map((existsSync(folder) ? readdirSync(folder) : []).map(f => [f, readFileSync(`${folder}/${f}`)])), missing = checkAudio(exam, files).map(e => `${name} ${e}`), size = [...files.values()].reduce((n, b) => n + b.length, 0) / 1e6;
-  if (size > LIMIT) missing.push(`${name} audio is ${size.toFixed(1)} MB, and the limit is ${LIMIT}`);
+  const limit = MORE[name] ?? LIMIT; if (size > limit) missing.push(`${name} audio is ${size.toFixed(1)} MB, and the limit is ${limit}`);
   const made = read(`scripts/audio-${name}.json`) as Manifest, not = unready(exam, made); if (not.length) fail(not.map(e => `${name} audio ${e}`));
   for (const [f, b] of files) if (b.length < (made.beeps?.[f.replace(/\.mp3$/, '')] ? 1000 : 5000)) missing.push(`${name} audio ${f} is too short`);
   for (const id of outdated([...examClips(exam, made), ...beepClips(made)], made)) missing.push(`${name} audio ${id}.mp3 was made from other words, or in another voice or speed. Make it again`);

@@ -4,7 +4,8 @@
   "loudness": -18,
   "spoken": {
     "listening-2-end": "That was part two",
-    "listening-number-6": "Conversation Six"
+    "listening-number-6": "Conversation Six",
+    "pair-washing-context": "You hear a man talking to a woman about her washing machine"
   },
   "speeds": {
     "aloud-bakery-text": 0.7,
@@ -53,7 +54,35 @@
     "listening-number-4": 1,
     "listening-number-5": 1,
     "listening-number-6": 1,
-    "listening-number-7": 1
+    "listening-number-7": 1,
+    "next-ladder-heard": 1,
+    "next-hotel-party-heard": 1,
+    "next-driving-heard": 1,
+    "next-coffee-heard": 1,
+    "next-flat-heard": 1,
+    "next-guests-heard": 1,
+    "next-gym-heard": 1,
+    "pair-choir-heard": 1,
+    "pair-boots-heard": 1,
+    "pair-interviews-heard": 1,
+    "pair-speech-heard": 1,
+    "pair-cottage-heard": 1,
+    "notes-seaweed-heard": 1,
+    "views-cash-heard": 1,
+    "next-seat-heard": 1,
+    "next-airport-heard": 1,
+    "next-posters-heard": 1,
+    "next-lampshade-heard": 1,
+    "next-lunch-heard": 1,
+    "next-drums-heard": 1,
+    "next-article-heard": 1,
+    "pair-kitten-heard": 1,
+    "pair-washing-heard": 1,
+    "pair-parking-heard": 1,
+    "pair-football-heard": 1,
+    "notes-maze-heard": 1,
+    "views-homework-heard": 1,
+    "pair-wall-heard": 1
   },
   "casts": {
     "next-parcel-heard": [
@@ -165,6 +194,116 @@
     "views-lights-heard": [
       "bm_lewis",
       "bf_isabella"
+    ],
+    "next-ladder-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-hotel-party-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-driving-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "next-coffee-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "next-flat-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-guests-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-gym-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "pair-choir-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "pair-boots-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "pair-interviews-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "pair-speech-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "pair-cottage-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "notes-seaweed-heard": [
+      "bf_alice"
+    ],
+    "views-cash-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-seat-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "next-airport-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "next-posters-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "next-lampshade-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "next-lunch-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "next-drums-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "next-article-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "pair-kitten-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "pair-washing-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "pair-parking-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "pair-football-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "notes-maze-heard": [
+      "bm_george"
+    ],
+    "views-homework-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "pair-wall-heard": [
+      "bf_isabella",
+      "bm_george"
     ]
   },
   "turnRest": 0.3,
@@ -196,7 +335,35 @@
     "notes-costumes-heard": 40,
     "notes-jigsaw-heard": 40,
     "views-phones-heard": 40,
-    "views-lights-heard": 40
+    "views-lights-heard": 40,
+    "next-ladder-heard": 40,
+    "next-hotel-party-heard": 40,
+    "next-driving-heard": 40,
+    "next-coffee-heard": 40,
+    "next-flat-heard": 40,
+    "next-guests-heard": 40,
+    "next-gym-heard": 40,
+    "pair-choir-heard": 40,
+    "pair-boots-heard": 40,
+    "pair-interviews-heard": 40,
+    "pair-speech-heard": 40,
+    "pair-cottage-heard": 40,
+    "notes-seaweed-heard": 40,
+    "views-cash-heard": 40,
+    "next-seat-heard": 40,
+    "next-airport-heard": 40,
+    "next-posters-heard": 40,
+    "next-lampshade-heard": 40,
+    "next-lunch-heard": 40,
+    "next-drums-heard": 40,
+    "next-article-heard": 40,
+    "pair-kitten-heard": 40,
+    "pair-washing-heard": 40,
+    "pair-parking-heard": 40,
+    "pair-football-heard": 40,
+    "notes-maze-heard": 40,
+    "views-homework-heard": 40,
+    "pair-wall-heard": 40
   },
   "beeps": {
     "beep": {
@@ -324,15 +491,29 @@
     "listening-number-5": "035c5948a38a6d68",
     "listening-number-6": "a751c77077383649",
     "listening-number-7": "870c87dc27eca1ce",
+    "next-airport-heard": "0bc3c558dd2391f5",
+    "next-article-heard": "bccf3a763312c74e",
     "next-battery-heard": "3cd56a65199afaee",
     "next-boat-heard": "b26eedfa9861f191",
     "next-call-heard": "d0f26bff1c0e7dd1",
+    "next-coffee-heard": "c7960530e7615c7b",
+    "next-driving-heard": "bb2b0c4337c97945",
+    "next-drums-heard": "92e8aa8a8c93576b",
+    "next-flat-heard": "56861bee0819b11a",
     "next-frame-heard": "3825bd0679263c77",
+    "next-guests-heard": "50b20a50118d70c7",
+    "next-gym-heard": "1fbf1d37c69487ce",
+    "next-hotel-party-heard": "86dd4f0b4d0afecb",
+    "next-ladder-heard": "d6fa51d3ad49b58f",
+    "next-lampshade-heard": "05aa0c12fcd02c30",
+    "next-lunch-heard": "0230bb552f99d0ac",
     "next-manager-heard": "e3bbf630a4c2fc15",
     "next-parcel-heard": "38d25b735778e67f",
     "next-piano-heard": "c38b0b9a47d9a653",
+    "next-posters-heard": "98ebb82d27f1f770",
     "next-report-heard": "51ee0ef290852f29",
     "next-sandwich-heard": "f138a62119aa18a1",
+    "next-seat-heard": "b6c5617072ff08fd",
     "next-sister-heard": "f952febedf7531f4",
     "next-slides-heard": "4f9f795474ac0b88",
     "next-tide-heard": "f21c36b5ec2ddc3f",
@@ -340,26 +521,48 @@
     "next-wrong-day-heard": "33d44ab1efc3e797",
     "notes-costumes-heard": "d485e043cabc057c",
     "notes-jigsaw-heard": "576631aef60fa66e",
+    "notes-maze-heard": "bb14e2b3456ac24d",
+    "notes-seaweed-heard": "45a8d0669790d0da",
+    "pair-boots-context": "76dae39276a7e2a1",
+    "pair-boots-heard": "2d65a49d4728e740",
     "pair-bus-context": "c97213064ee3df30",
     "pair-bus-heard": "b1058337c742624a",
     "pair-cake-context": "81a30a0ed519abe9",
     "pair-cake-heard": "47410949209d55d9",
+    "pair-choir-context": "37a8c4a6590d5c36",
+    "pair-choir-heard": "eb11d26b2ebde8b7",
+    "pair-cottage-context": "b73b64b2e49c72f7",
+    "pair-cottage-heard": "e5c9959a0f00ec7c",
     "pair-fair-context": "14c97755f7269854",
     "pair-fair-heard": "c7a8543abc89ab6f",
+    "pair-football-context": "7003910b3e7edf0e",
+    "pair-football-heard": "69c6c4064f39dc06",
+    "pair-interviews-context": "561889a3785f9c59",
+    "pair-interviews-heard": "b07fd075486e3704",
     "pair-jacket-context": "85cd72c1b96264d0",
     "pair-jacket-heard": "03b1318eac8f6ea1",
+    "pair-kitten-context": "6dea682e85095977",
+    "pair-kitten-heard": "1ab2eec31406489a",
     "pair-lemon-context": "4ec08563e528afe2",
     "pair-lemon-heard": "00ac38b2faa039da",
     "pair-newsletter-context": "213eb585e8caf3aa",
     "pair-newsletter-heard": "dbc8ec91aa81343d",
+    "pair-parking-context": "5c85ba94acd1bb5e",
+    "pair-parking-heard": "adb563c5a6dd5157",
     "pair-photos-context": "feec66cbd42855de",
     "pair-photos-heard": "0e6448729406449f",
     "pair-sofa-context": "3c7e9eab237e7133",
     "pair-sofa-heard": "dbe56b2709ce69c7",
+    "pair-speech-context": "1f38a4abe9ccd4c2",
+    "pair-speech-heard": "dac7b540b78da673",
     "pair-swimming-context": "5131926a7a2fadf8",
     "pair-swimming-heard": "b0d416fb66387823",
     "pair-tiles-context": "3adfe12ef6c4d689",
     "pair-tiles-heard": "c27855753fc18436",
+    "pair-wall-context": "bca2f04d5a1195a2",
+    "pair-wall-heard": "ba9281b8f93cf232",
+    "pair-washing-context": "7e93a884b16feaa7",
+    "pair-washing-heard": "8b41e31c3a31066a",
     "role-bicycle-reply": "5b0e3fc4d7b92350",
     "role-bicycle-scene": "1a6f38e24c2f054e",
     "role-bill-reply": "222cb39dd8c7c144",
@@ -479,6 +682,8 @@
     "to-aloud": "5a5d054759458672",
     "to-roleplay": "17989103e30550b9",
     "to-talk": "887397524184d726",
+    "views-cash-heard": "22a91da52f51f557",
+    "views-homework-heard": "63757995d70ffc85",
     "views-lights-heard": "d31354f602d00815",
     "views-phones-heard": "93b1073ebde7e815"
   }

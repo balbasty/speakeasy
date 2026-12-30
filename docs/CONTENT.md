@@ -49,7 +49,7 @@ It cannot tell whether a line is natural or an answer is really B1. Read everyth
 
 ## The listening with marked answers (LanguageCert General)
 
-LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading and the writing, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
+LanguageCert General has four sets. `test/fixture/heard.ts` is a complete made-up example, `src/app/lib/types.ts` has the types, and `scripts/check-heard.ts` has every rule below. An exam has all of `finish`, `dialogues`, `notes`, `debate` and `heard`, or none of them. Without the reading and the writing, `partly` is then `{ here: 'speaking and listening', missing: ['reading', 'writing'], … }`.
 
 - Each of the four parts is `{ items: Listen[] }`: `id`, `title`, `subject`, `level` (B1, B2 or C1), `recording` and `questions`. Only `dialogues` have a `context`, a line that begins with “You hear”.
 - `recording`: `{ id, speakers: [{ sex, as? }], turns: [{ by, text }] }`. The id is the name of one sound file, so it has no folder and is used nowhere else. `by` counts from 0. `as` is what the transcript calls the person, in place of “Man” or “Woman”. Two speakers are always a woman and a man, and take turns.
@@ -67,6 +67,8 @@ LanguageCert General has two sets. `test/fixture/heard.ts` is a complete made-up
 `heard` is `{ minutes: 35, parts, sets, lines }`, with 5, 12, 8 and 9 minutes for the parts, as in the exam. `here` is how long our own recordings of a part take, with their pauses, where that is not the same: the practice pages say this time. A set is `{ id, finish: [7 ids], dialogues: [5 ids], notes: id, debate: id }`; every item is in exactly one set, and a set never has one subject twice. `lines` are what the narrator says: `titles` (4), `rules` (1 to 3 lines for each part; the third says “thirty seconds”, the fourth “one minute”), `numbers` (“Conversation One.” to “Seven.”), `ends` (4) and `beep`, which is a tone and not speech. The app adds all pauses itself (`PAUSES` in `src/app/lib/listen.ts`), so no recording has silence at its start or end.
 
 So that nobody can answer without listening, the check also looks at how long the choices are (the longest at most 1.6 times the shortest, or one word more), how often the right one is the longest or the shortest (at most 40% of a set), the letters (each 6 to 9 times in a set, never four in a row, 30% to 37% over all sets), words such as “always”, and whether wrong choices use words that are heard, at least one of them more than the right one.
+
+A check cannot see everything, so other language models also answer each set twice: without the recordings, and with the transcripts. Luck gives about 8 of the 23 choices. Without the recordings the readers first found 19 to 21 in sets C and D, and 14 in A and B. After new choices, and new conversations in C and D, they found 8 to 14; with the transcripts, 30 of 30 in all four sets (30 December 2026). A few choices were changed a little after that. What helped: three choices that would each be right after another, equally likely recording, and a right one that is often the plain one.
 
 ## The reading (LanguageCert General)
 
@@ -437,7 +439,10 @@ The 22 sounds of its second set were made on the same day and heard by the same 
 
 The 60 sounds of LanguageCert General's listening were made on 28 December 2026, and two models listened to all of them (Moonshine base and Whisper small). The conversations and discussions have the voices `bf_lily` and `bm_george`, and some `bf_isabella` and `bm_lewis`; the owner listened to these pairs and chose them. The two talks have `bf_alice` and `bm_george`, and may be made again.
 At speed 0.8 the narrator said a small “a” before “Conversation One”, so these seven lines have speed 1. Two lines have no last full stop, because a sound was heard after it. Every answer and every `proof` was heard by at least one model, but for spelling (license, root) and the invented name Ellerford. “Hall” is heard as “hole”: this is how these voices say it.
-The mock exam takes 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
+The mock exam takes 29½ to 30½ minutes, 11½ of them for Part 2, and the exam says about 35. The mix takes a little under 5 minutes of sound and pauses, the longer one 10 or 12.
+
+The 38 sounds of sets C and D were made on 30 December 2026, with the same voices and speeds, and the same two models listened to all of them. The talks have `bf_alice` and `bm_george`. Four recordings got other words (“Ha!” was heard as “half”, “Mia's mum” as “me as mum”), and one line has no last full stop. Every answer and every `proof` was then heard by at least one model, but for numbers written in figures and short forms.
+All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for the others. No person has listened yet.
 
 ### Other people as the examiner
 
