@@ -6,7 +6,7 @@ import { useGuard } from '../lib/router.ts';
 import { prepOf } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { differs, type Exam } from '../lib/types.ts';
-import { WHOLE, asModule, avoiding, inHours, legsOf, moduleOf, summaryOf, wholeTime, type Leg, type Note, type Stop } from '../lib/whole.ts';
+import { WHOLE, asModule, avoiding, dropNote, inHours, legsOf, moduleOf, readNote, summaryOf, wholeTime, writeNote, type Leg, type Note, type Stop } from '../lib/whole.ts';
 import { Title, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { ModuleChoice } from '../ui/ModuleChoice.tsx';
@@ -18,7 +18,7 @@ import { PaperMock } from './Paper.tsx';
 
 /**
  * All four skills, one after the other: the mock exams of the skills, with a way from one to the next. Their result pages are the breaks. What this page knows is in the note
- * of lib/whole.ts.
+ * of lib/whole.ts, so that a reload costs only the skill that was going on.
  */
 const minutes = (s: Stop) => `${s.minutes} minutes`;
 const cutIn = (n: Note) => n.ended === 0; // the note says that a skill is going on, but this page has just been opened
@@ -26,9 +26,9 @@ const cutIn = (n: Note) => n.ended === 0; // the note says that a skill is going
 export function WholeExam({ exam: given }: { exam: Exam }) {
   const module = useModule(), here = useMemo(() => asModule(given, module), [given, module]);
   /** While it goes on it stays as it began, whatever is chosen in another tab. */
-  const [exam, setExam] = useState(here), [note, setNote] = useState<Note | null>(null), now = useRef(note);
+  const [exam, setExam] = useState(here), [note, setNote] = useState(() => readNote(here.id, moduleOf(here), Date.now())), now = useRef(note);
   const [stage, setStage] = useState<'before' | 'next' | 'end' | number>(() => (!note ? 'before' : note.at < legsOf(here).length ? 'next' : 'end'));
-  const stops = legsOf(exam), put = (n: Note) => { now.current = n; setNote(n); }, to = (s: typeof stage) => { setStage(s); scrollTo(0, 0); };
+  const stops = legsOf(exam), put = (n: Note) => { now.current = n; setNote(n); writeNote(n); }, to = (s: typeof stage) => { setStage(s); scrollTo(0, 0); if (s === 'end') dropNote(); };
   const open = (at: number) => (at < stops.length ? to(at) : to('end'));
   /** Begins the skill `at`, after a break, or after somebody was interrupted. */
   const begin = (at: number) => { const n = now.current!, t = Date.now(); if (at < stops.length) put({ ...n, at, ended: 0, rest: n.rest + (cutIn(n) ? 0 : t - n.ended) }); open(at); };
