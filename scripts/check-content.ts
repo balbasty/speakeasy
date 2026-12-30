@@ -29,7 +29,7 @@ export const PLANS: Record<ExamId, Plan> = {
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */
 const PRIVATE = /\b(visas?|passports?|immigra\w*|citizen\w*|refugees?|salar\w*|wages?|rent|debts?|afford|ill|illness\w*|disease\w*|doctors?|hospitals?|medicines?|pregnan\w*|divorce\w*|died|death|god|church\w*|mosques?|temples?|religio\w*|pray\w*|politic\w*|elections?|votes?|voted|voting|government\w*|police|wars?|earn\w*)\b/i;
 
-/** A discussion about society may name these. It is still not about the learner's own life. */
+/** A discussion about society may name these, and so may the questions after a talk about figures or a text about a subject of study. They are still not about the learner's own life. */
 const PUBLIC = /\b(governments?|salar\w*|wages?|rent|afford|earn\w*|hospitals?|doctors?|police)\b/gi;
 
 /** What the examiner says, and the partner. A recording with marked answers has rules of its own: see check-heard.ts. */
@@ -104,7 +104,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
   const walk = (x: unknown, p: string) => { if (typeof x === 'string') { if (/[’‘“”]/.test(x)) bad(p, 'has curly quotes'); } else if (x && typeof x === 'object') for (const [k, v] of Object.entries(x)) walk(v, p ? `${p}.${k}` : k); };
   walk({ ...exam, mock: null }, ''); // the names in the mock exam are the app's own
 
-  const society = new Set(exam.talk?.topics.some(t => t.card) ? conversation?.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps])).map(l => l.id) : []);
+  const topics = exam.talk?.topics ?? [], society = new Set([...(topics.some(t => t.card) ? conversation?.areas.flatMap(a => a.questions.flatMap(q => [q.ask, ...q.followUps])) ?? [] : []), ...(topics.some(t => t.figures) ? [...topics.flatMap(t => t.asks ?? []), ...(exam.aloud?.passages.flatMap(t => t.asks.map(q => q.ask)) ?? [])] : [])].map(l => l.id));
   if (known || hereOf(exam)) for (const l of lines) { const found = PRIVATE.exec(society.has(l.id) ? l.text.replace(PUBLIC, '') : l.text); if (found) bad(l.id, `is too personal: “${found[0]}”`); }
   if (known) {
     const texts: [string, string, ReadonlySet<string>][] = [...lines.map(l => [l.id, l.text, new Set<string>()] as [string, string, ReadonlySet<string>]), ...(topic ? [['topic.model', topic.model.text, new Set<string>()] as [string, string, ReadonlySet<string>]] : [])];

@@ -45,6 +45,15 @@ describe('the checks of LanguageCert Academic', () => {
   });
 });
 
+describe('the questions of LanguageCert Academic', () => {
+  const found = (change: (x: Exam) => void) => { const x = structuredClone(e); change(x); return checkContent(x).filter(p => p.includes('too personal')).join(); }, rent = 'Should the government lower the rent?';
+  it('may be about society after a figure or a text', () => { expect(found(x => { x.talk!.topics[0]!.asks![0]!.text = rent; x.aloud!.passages[0]!.asks[0]!.ask.text = rent; })).toBe(''); expect(found(x => { x.talk!.topics[0]!.asks![0]!.text = 'Are you ill?'; })).toContain('too personal'); });
+  it('may not in the rest, nor in another exam', () => {
+    for (const change of [x => { x.personal!.areas[0]!.questions[0]!.ask.text = rent; }, x => { x.roleplay!.plays[0]!.scene.text = rent; }, x => { x.talk!.topics[0]!.prompt.text = rent; }] as ((x: Exam) => void)[]) expect(found(change)).toContain('too personal');
+    const x = structuredClone(g); x.talk!.topics[0]!.asks![0]!.text = rent; expect(checkContent(x).join()).toContain('too personal');
+  });
+});
+
 describe('LanguageCert General', () => {
   it('still passes', () => { expect(said(() => {}, g)).toBe(''); });
   it.each<[string, (x: Exam) => void, string]>([
