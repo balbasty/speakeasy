@@ -45,7 +45,7 @@ function one(i: Played, bad: Bad): void {
     const answers = i.gaps.map(g => g.answer), found = cutAt(i.text).filter(x => typeof x === 'number'), title = i.title.toLowerCase().split(/[^\p{L}']+/u);
     within('words in the text', wordsIn(i.text), ...(i.kind === 'gap-list' ? [50, 200] : [40, 80]) as [number, number]); within('gaps', i.gaps.length, 3, i.kind === 'gap-list' ? 6 : 5);
     if (found.join() !== i.gaps.map((_, k) => k + 1).join()) bad(`the text has the gaps ${found.join(', ') || 'none'}, but it must have 1 to ${i.gaps.length}, in this order`); different(answers, 'answers');
-    for (const a of answers) if (title.includes(a.toLowerCase())) bad(`the title gives “${a}” away`);
+    for (const a of answers) if (a.length > 3 && title.includes(a.toLowerCase())) /* “on” or “for” in a title gives nothing away */ bad(`the title gives “${a}” away`);
     i.gaps.forEach((g, k) => why(g.why, `the reason for gap ${k + 1}`));
     if (i.kind === 'gap-list') i.gaps.forEach((g, k) => { within(`options for gap ${k + 1}`, g.options.length, 4, 4); different(g.options, `options for gap ${k + 1}`); if (!g.options.includes(g.answer)) bad(`“${g.answer}” is no option of gap ${k + 1}`); for (const [w, r] of Object.entries(g.not)) why(r, `the reason against “${w}”`); });
     else { const all = [...answers, ...i.spares.map(s => s.word)]; within('spare words', i.spares.length, 2, 3); different(all, 'words'); for (const w of all) if (/\s/.test(w)) bad(`“${w}” is more than one word`); for (const s of i.spares) why(s.why, `the reason against “${s.word}”`); }

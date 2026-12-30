@@ -1,0 +1,2824 @@
+{
+  "id": "pte-academic",
+  "name": "PTE Academic UKVI",
+  "level": "B2",
+  "source": "https://www.pearsonpte.com/pte-academic-ukvi/",
+  "greeting": [],
+  "closing": [],
+  "mock": {
+    "minutes": 0,
+    "start": [],
+    "end": [],
+    "parts": []
+  },
+  "bank": [
+    {
+      "kind": "gap-list",
+      "id": "gl-lloyd",
+      "title": "News with your coffee",
+      "level": "B2",
+      "text": "In the 1680s, a man called Edward Lloyd opened a coffee house near the Thames in London. It was one of many, but its position close to the river [1] it popular with captains, merchants and shipowners. Lloyd soon noticed that his guests were [2] in one thing above all: news. Which ships had arrived? Which were late? Reports on departures, arrivals and cargoes could be had there every day, and in 1696 he went a step [3] and printed a news-sheet of his own. [4], anyone who wanted to insure a ship knew where to go. At Lloyd's tables, merchants found people who were willing to [5] part of the risk in return for a payment. Lloyd himself sold no insurance. He provided the room, the news and the coffee. Yet the market that grew up around him still carries his name today.",
+      "gaps": [
+        {
+          "options": [
+            "let",
+            "put",
+            "made",
+            "did"
+          ],
+          "answer": "made",
+          "why": "“Make” + object + adjective: the position made it popular.",
+          "not": {
+            "let": "“Let” is followed by a verb: “let it become popular”.",
+            "did": "“Do” cannot be followed by an object and an adjective.",
+            "put": "“Put” needs a place: “put it on the map”."
+          }
+        },
+        {
+          "options": [
+            "keen",
+            "interested",
+            "attracted",
+            "curious"
+          ],
+          "answer": "interested",
+          "why": "We are interested in something.",
+          "not": {
+            "keen": "It needs “on”: “keen on news”.",
+            "curious": "It needs “about”: “curious about news”.",
+            "attracted": "It needs “to”: “attracted to news”."
+          }
+        },
+        {
+          "options": [
+            "longer",
+            "deeper",
+            "wider",
+            "further"
+          ],
+          "answer": "further",
+          "why": "To go a step further is to do more than before.",
+          "not": {
+            "longer": "“Longer” is about time or length. The phrase is “a step further”.",
+            "deeper": "We go deeper into a subject, but “a step deeper” does not lead to a new action.",
+            "wider": "A step can be wide, but the phrase for doing more is “a step further”."
+          }
+        },
+        {
+          "options": [
+            "Even so",
+            "By contrast",
+            "Otherwise",
+            "As a result"
+          ],
+          "answer": "As a result",
+          "why": "People knew where to go because all the news came together there.",
+          "not": {
+            "By contrast": "This needs two things that are different.",
+            "Even so": "This means “in spite of that”, but the news is the reason.",
+            "Otherwise": "This means “if not”, and would say that they knew the place only without the news."
+          }
+        },
+        {
+          "options": [
+            "take on",
+            "take in",
+            "take off",
+            "take after"
+          ],
+          "answer": "take on",
+          "why": "To take on a risk is to accept it.",
+          "not": {
+            "take off": "This means “remove”, or “leave the ground”.",
+            "take after": "This means “be like a parent”.",
+            "take in": "This means “understand” or “give somebody a home”."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-container",
+      "title": "Fifty-eight metal boxes",
+      "level": "B2",
+      "text": "For centuries, loading a ship was slow, heavy work. Sacks, barrels and boxes of every size had to be carried on board one [1] one, and the ship lay in port until it was done. In April 1956, an old oil tanker called the Ideal X left Newark, near New York, with a new kind of load: 58 metal boxes, each of [2] could be lifted straight from a lorry onto the deck. Malcom McLean, who had made his money in road transport, had [3] that much of the cost of shipping lay in the loading, not in the journey. The figures that are usually given are striking. Loading loose goods cost almost six dollars a ton, [4] the new method brought this down to about sixteen cents. The idea still took years to catch [5], because ports needed new cranes, and everyone had to agree on a common size.",
+      "gaps": [
+        {
+          "options": [
+            "at",
+            "to",
+            "for",
+            "by"
+          ],
+          "answer": "by",
+          "why": "“One by one” means one after the other.",
+          "not": {
+            "for": "“One for one” is used for an exchange.",
+            "to": "“One to one” means one person with one other person.",
+            "at": "We say “one at a time”, but not “one at one”."
+          }
+        },
+        {
+          "options": [
+            "that",
+            "which",
+            "what",
+            "them"
+          ],
+          "answer": "which",
+          "why": "“Each of which” joins the second part of the sentence to “58 metal boxes”.",
+          "not": {
+            "them": "“Each of them could” would begin a new sentence, and a comma cannot join two sentences.",
+            "that": "“That” cannot follow a preposition such as “of”.",
+            "what": "“What” cannot refer back to “boxes”."
+          }
+        },
+        {
+          "options": [
+            "convinced",
+            "informed",
+            "reminded",
+            "realised"
+          ],
+          "answer": "realised",
+          "why": "You realise that something is true, with no person in between.",
+          "not": {
+            "reminded": "You remind somebody: “reminded them that”.",
+            "convinced": "You convince somebody: “convinced them that”.",
+            "informed": "You inform somebody: “informed them that”."
+          }
+        },
+        {
+          "options": [
+            "whereas",
+            "unless",
+            "whether",
+            "despite"
+          ],
+          "answer": "whereas",
+          "why": "“Whereas” sets two different facts side by side: six dollars and sixteen cents.",
+          "not": {
+            "despite": "“Despite” is followed by a noun, not by a sentence.",
+            "unless": "“Unless” means “if not”, and there is no condition here.",
+            "whether": "“Whether” introduces a question or a choice."
+          }
+        },
+        {
+          "options": [
+            "at",
+            "out",
+            "off",
+            "on"
+          ],
+          "answer": "on",
+          "why": "An idea that catches on becomes popular.",
+          "not": {
+            "off": "There is no verb “catch off” for ideas.",
+            "out": "To catch somebody out is to show that they are wrong.",
+            "at": "To catch at something is to try to take hold of it."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-dust",
+      "title": "A forest fed by a desert",
+      "level": "B2",
+      "text": "The Amazon rainforest is one of the greenest places on Earth, yet the soil beneath it is surprisingly poor. Heavy rain is constantly washing [1] phosphorus, a substance that plants cannot do [2]. Some of what is lost comes back from an unlikely source: the Sahara. Every year, the wind lifts enormous quantities of dust from the desert, some of it from the bed of an ancient lake in Chad, and carries it across the Atlantic. From seven years of satellite measurements, researchers have estimated that some 20,000 tonnes of phosphorus reach the Amazon in this way every year. That is [3] a tiny fraction of the dust itself, but it roughly [4] the amount that rain and floods remove. The researchers are careful not to claim too much, since the quantity of dust [5] considerably from one year to the next. Still, it is a striking thought that a forest should depend, in part, on a desert.",
+      "gaps": [
+        {
+          "options": [
+            "through",
+            "up",
+            "over",
+            "away"
+          ],
+          "answer": "away",
+          "why": "To wash something away is to carry it off with water.",
+          "not": {
+            "up": "To wash up is to clean the dishes.",
+            "over": "Water can wash over something, but then it does not take it along.",
+            "through": "“Through” needs the thing that the water passes: “through the soil”."
+          }
+        },
+        {
+          "options": [
+            "beyond",
+            "without",
+            "against",
+            "for"
+          ],
+          "answer": "without",
+          "why": "What you cannot do without, you need.",
+          "not": {
+            "against": "“Do against” is not used in this way.",
+            "for": "“Do for” does not mean “need”.",
+            "beyond": "“Do beyond” is not an English phrase."
+          }
+        },
+        {
+          "options": [
+            "nearly",
+            "hardly",
+            "only",
+            "even"
+          ],
+          "answer": "only",
+          "why": "“Only a tiny fraction” stresses how small it is.",
+          "not": {
+            "hardly": "“Hardly a tiny fraction” would mean that it is not small at all.",
+            "even": "“Even” would mean that this is surprisingly much.",
+            "nearly": "“Nearly” would mean that it is still less than tiny, and so says nothing."
+          }
+        },
+        {
+          "options": [
+            "matches",
+            "corresponds",
+            "agrees",
+            "competes"
+          ],
+          "answer": "matches",
+          "why": "The two amounts are about equal: one matches the other, with no preposition.",
+          "not": {
+            "agrees": "It needs “with”: “agrees with the amount”.",
+            "corresponds": "It needs “to”: “corresponds to the amount”.",
+            "competes": "It needs “with”, and amounts do not compete."
+          }
+        },
+        {
+          "options": [
+            "varies",
+            "substitutes",
+            "divides",
+            "contrasts"
+          ],
+          "answer": "varies",
+          "why": "A quantity that varies is not the same every time.",
+          "not": {
+            "contrasts": "“Contrast” needs two things: one contrasts with the other.",
+            "divides": "A quantity divides into parts, not from year to year.",
+            "substitutes": "To substitute is to put one thing in the place of another."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-walk",
+      "title": "Coats on for the meeting",
+      "level": "B1",
+      "text": "At Harrow and Finch, a small design company, some meetings no longer need a room. Two colleagues who want to talk about a project put on their coats and go [1] a walk. The idea came from Leila Osman, who runs the company. She had noticed that people spoke more [2] when they were not looking at each other across a table. There are a few simple rules. Nobody brings a laptop, and a walk never lasts [3] than half an hour. When the two get back, they write down what they have agreed [4]. Not everything can be discussed outside, of course. [5] a meeting has more than three people, the ones at the back hear very little, so larger groups still sit down together.",
+      "gaps": [
+        {
+          "options": [
+            "by",
+            "to",
+            "at",
+            "for"
+          ],
+          "answer": "for",
+          "why": "We go for a walk, a swim or a drive.",
+          "not": {
+            "to": "You go to a place, but a walk is something that you do.",
+            "by": "You go by bus or by car, but “by a walk” is not English.",
+            "at": "“Go at” is not used for something that you do in your free time."
+          }
+        },
+        {
+          "options": [
+            "opened",
+            "openness",
+            "openly",
+            "open"
+          ],
+          "answer": "openly",
+          "why": "The word describes how they spoke, so it is an adverb.",
+          "not": {
+            "open": "This is an adjective. After “spoke” we need an adverb.",
+            "opened": "This is a verb form, and it cannot describe how somebody speaks.",
+            "openness": "This is a noun, and it cannot describe how somebody speaks."
+          }
+        },
+        {
+          "options": [
+            "longer",
+            "longest",
+            "length",
+            "long"
+          ],
+          "answer": "longer",
+          "why": "“Than” follows a comparative.",
+          "not": {
+            "long": "With “than”, we need “longer”.",
+            "longest": "“The longest” is not followed by “than”.",
+            "length": "This is a noun, and “lasts” needs “long” or “longer”."
+          }
+        },
+        {
+          "options": [
+            "on",
+            "of",
+            "at",
+            "for"
+          ],
+          "answer": "on",
+          "why": "People agree on a plan or a decision.",
+          "not": {
+            "at": "“Agree at” is not used for a decision.",
+            "for": "“Agree for” is not used for a decision.",
+            "of": "“Agree of” is not English."
+          }
+        },
+        {
+          "options": [
+            "Although",
+            "If",
+            "Unless",
+            "Until"
+          ],
+          "answer": "If",
+          "why": "This is a condition: with more than three people, some cannot hear.",
+          "not": {
+            "Unless": "This means “if not”, so only small groups would have the problem.",
+            "Although": "This would make it a surprise that the people at the back hear little.",
+            "Until": "This would mean that the problem stops when a fourth person comes."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-mistake",
+      "title": "One mistake in every lecture",
+      "level": "B2",
+      "text": "Dr Ines Albrecht teaches chemistry to first-year students, and in every lecture she makes one mistake [1] purpose. It may be a wrong number, a missing unit or a graph that points the wrong way. She announces this at the beginning, and [2] finds the mistake first chooses the music for the next break. The habit began by accident. One morning she had written a formula incorrectly, and for twenty minutes nobody said a word. Several students admitted later that they had seen the error but had [3] that they themselves must be wrong. Now they check everything, and since they know that there is something to find, they are far less [4] to speak up. A colleague warned her that some people might remember the wrong version. For this reason, she never leaves the room [5] correcting it, in large red letters, on the board.",
+      "gaps": [
+        {
+          "options": [
+            "on",
+            "by",
+            "for",
+            "with"
+          ],
+          "answer": "on",
+          "why": "“On purpose” means that you want to do it.",
+          "not": {
+            "by": "We say “by accident” or “by mistake”, but “on purpose”.",
+            "with": "“With a purpose” has an article and means “with an aim”.",
+            "for": "We say “for this purpose”, but “on purpose”."
+          }
+        },
+        {
+          "options": [
+            "whoever",
+            "those",
+            "anybody",
+            "whatever"
+          ],
+          "answer": "whoever",
+          "why": "“Whoever finds it” means “the person who finds it”, and can be the subject.",
+          "not": {
+            "whatever": "“Whatever” is for things, and a thing cannot choose music.",
+            "anybody": "“Anybody” would need “who”: “anybody who finds”.",
+            "those": "“Those” would need “who” and a plural verb."
+          }
+        },
+        {
+          "options": [
+            "refused",
+            "wondered",
+            "doubted",
+            "assumed"
+          ],
+          "answer": "assumed",
+          "why": "To assume is to believe something without checking.",
+          "not": {
+            "doubted": "This is the opposite: they did not doubt it, they believed it.",
+            "wondered": "After “wonder” comes “if” or “why”, for a question.",
+            "refused": "After “refuse” comes “to” and a verb."
+          }
+        },
+        {
+          "options": [
+            "likely",
+            "willing",
+            "able",
+            "afraid"
+          ],
+          "answer": "afraid",
+          "why": "They speak up now, so they are less afraid to do so.",
+          "not": {
+            "likely": "This would say that they speak up less, although they know that there is a mistake.",
+            "willing": "This would say that they do not want to speak, but the trick has helped.",
+            "able": "Nothing has taken away their ability to speak."
+          }
+        },
+        {
+          "options": [
+            "without",
+            "despite",
+            "instead of",
+            "by"
+          ],
+          "answer": "without",
+          "why": "“Never without correcting it” means that she always corrects it.",
+          "not": {
+            "despite": "“Despite” means “although she corrects it”, and that gives no sense here.",
+            "instead of": "This would mean that she should leave and not correct it.",
+            "by": "This would say that correcting it is her way of leaving a room."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-birds",
+      "title": "Singing above the traffic",
+      "level": "B2",
+      "text": "A city is a noisy place for a bird. The noise of traffic is mostly low, and so the lowest notes of a song are easily [1] by it. In 2003, two researchers published a study of great tits in the Dutch city of Leiden. They recorded 32 males, each in its own territory, and [2] the songs with the level of noise nearby. [3] the street, the higher the lowest notes of the song. The birds in quiet areas, [4], went on using the deeper notes. This matters because a male sings to attract a partner and to keep rivals away, and he can do [5] only if he is heard.",
+      "gaps": [
+        {
+          "options": [
+            "put out",
+            "sold out",
+            "worn out",
+            "drowned out"
+          ],
+          "answer": "drowned out",
+          "why": "A sound is drowned out by a louder one.",
+          "not": {
+            "put out": "We put out a fire or a light, but not a sound.",
+            "sold out": "Tickets are sold out when none are left.",
+            "worn out": "Shoes or tired people are worn out."
+          }
+        },
+        {
+          "options": [
+            "contained",
+            "completed",
+            "competed",
+            "compared"
+          ],
+          "answer": "compared",
+          "why": "You compare one thing with another.",
+          "not": {
+            "contained": "“Contain” means “have inside”, and is not followed by “with”.",
+            "competed": "You compete with somebody, and the verb has no object.",
+            "completed": "To complete is to finish, and the noise does not finish the songs."
+          }
+        },
+        {
+          "options": [
+            "The louder",
+            "As loud as",
+            "The loudest",
+            "Louder"
+          ],
+          "answer": "The louder",
+          "why": "“The louder ..., the higher ...”: two things change together.",
+          "not": {
+            "The loudest": "The pattern needs two comparatives, as in “the higher”.",
+            "Louder": "The pattern needs “the” in both halves.",
+            "As loud as": "This compares two equal things, and does not go with “the higher”."
+          }
+        },
+        {
+          "options": [
+            "in spite of this",
+            "on the other hand",
+            "in that case",
+            "in addition"
+          ],
+          "answer": "on the other hand",
+          "why": "The birds in quiet areas are the other side of the comparison.",
+          "not": {
+            "in addition": "This adds something in the same direction, but here comes the opposite.",
+            "in spite of this": "The quiet birds are no surprise after the sentence before. They fit the rule.",
+            "in that case": "This needs a condition before it, such as “the street may be loud”."
+          }
+        },
+        {
+          "options": [
+            "so",
+            "like",
+            "as",
+            "such"
+          ],
+          "answer": "so",
+          "why": "“Do so” stands for the verbs before it: attract a partner and keep rivals away.",
+          "not": {
+            "such": "“Such” comes before a noun: “such things”.",
+            "as": "“As” cannot stand for a verb.",
+            "like": "We say “do it like this”, but “do like” cannot stand alone."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-recipes",
+      "title": "Butter the size of an egg",
+      "level": "B2",
+      "text": "Old recipes can be frustrating to read. They tell the cook to bake a cake 'until done', or to add butter 'the size of an egg', and they take it for [1] that everyone knows what a hot oven feels like. To a modern reader this looks careless. [2], it tells us who the books were written for: people who had learned by standing next to someone else, and who needed a reminder [3] than a lesson. Exact measures became more important as this kind of teaching [4]. Someone who has never seen a sauce made has no [5] but to trust the numbers. What is left out of a text, then, can say as much as what is in it. Historians of everyday life have learned to look at the gaps, and to ask what was so obvious that nobody thought it worth mentioning.",
+      "gaps": [
+        {
+          "options": [
+            "granted",
+            "real",
+            "sure",
+            "given"
+          ],
+          "answer": "granted",
+          "why": "To take something for granted is to think that it needs no explanation.",
+          "not": {
+            "given": "“Given” can be a noun, “a given”, but the phrase is “take for granted”.",
+            "sure": "“For sure” goes with “know”: “know for sure”.",
+            "real": "“For real” is informal and means “not as a game”."
+          }
+        },
+        {
+          "options": [
+            "Otherwise",
+            "Likewise",
+            "In fact",
+            "For instance"
+          ],
+          "answer": "In fact",
+          "why": "“In fact” corrects the impression that the books are careless.",
+          "not": {
+            "Likewise": "This means “in the same way”, but the two sentences disagree.",
+            "Otherwise": "This means “if not”, and there is no condition.",
+            "For instance": "The sentence is not an example of carelessness."
+          }
+        },
+        {
+          "options": [
+            "else",
+            "rather",
+            "instead",
+            "other"
+          ],
+          "answer": "rather",
+          "why": "“A reminder rather than a lesson” means the first and not the second.",
+          "not": {
+            "other": "“Other than” means “except”, and a reminder is no exception to a lesson.",
+            "instead": "“Instead” is followed by “of”.",
+            "else": "“Else” follows words such as “something” or “nobody”."
+          }
+        },
+        {
+          "options": [
+            "lowered",
+            "declined",
+            "reduced",
+            "shortened"
+          ],
+          "answer": "declined",
+          "why": "To decline is to become less common, and the verb has no object.",
+          "not": {
+            "lowered": "This needs an object: somebody lowers something.",
+            "shortened": "Days or skirts are shortened, but a way of teaching grows rare.",
+            "reduced": "This needs an object: “reduced the teaching”."
+          }
+        },
+        {
+          "options": [
+            "chance",
+            "reason",
+            "choice",
+            "need"
+          ],
+          "answer": "choice",
+          "why": "“Have no choice but to” means that there is no other way.",
+          "not": {
+            "reason": "“No reason to” has no “but”, and would mean that numbers are useless.",
+            "need": "“No need to” has no “but”, and would mean the opposite.",
+            "chance": "We say “no chance to do” or “of doing”, without “but”."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-concrete",
+      "title": "Walls that repair themselves",
+      "level": "B2",
+      "text": "Many modern concrete structures need repairs within decades, [1] some Roman harbours and buildings have stood for about two thousand years. What is their secret? Part of the answer may lie in small white lumps of lime. For a long time, they were seen as a sign of careless mixing. In 2023, however, a team of researchers put [2] a different explanation. The Romans, they argued, mixed their materials at a very high temperature, and this left the lumps behind. When a crack forms, it tends to run through them. Water then dissolves some of the lime, which hardens again and [3] the gap. To test the idea, the team made blocks of concrete by this method, broke them and let water run through. Within two weeks the cracks had closed [4], and no more water came through. A block that had been made without the hot lime [5] to leak.",
+      "gaps": [
+        {
+          "options": [
+            "whereas",
+            "because",
+            "so that",
+            "unless"
+          ],
+          "answer": "whereas",
+          "why": "“Whereas” compares two facts: decades for one, two thousand years for the other.",
+          "not": {
+            "because": "The age of Roman buildings is not the reason for modern repairs.",
+            "unless": "This means “if not”, and there is no condition.",
+            "so that": "This introduces an aim, and nobody repairs modern walls for this aim."
+          }
+        },
+        {
+          "options": [
+            "away",
+            "through",
+            "off",
+            "forward"
+          ],
+          "answer": "forward",
+          "why": "To put forward an explanation is to suggest it.",
+          "not": {
+            "away": "To put something away is to put it back in its place.",
+            "off": "To put something off is to do it later.",
+            "through": "To put somebody through is to connect a phone call."
+          }
+        },
+        {
+          "options": [
+            "feeds",
+            "fills",
+            "fulfils",
+            "folds"
+          ],
+          "answer": "fills",
+          "why": "A material fills a gap, and then the gap is closed.",
+          "not": {
+            "fulfils": "We fulfil a wish, a promise or a duty.",
+            "feeds": "We feed people and animals.",
+            "folds": "We fold paper or clothes."
+          }
+        },
+        {
+          "options": [
+            "completing",
+            "completion",
+            "completely",
+            "complete"
+          ],
+          "answer": "completely",
+          "why": "It says how the cracks had closed, so we need an adverb.",
+          "not": {
+            "complete": "This is an adjective or a verb, and cannot say how something closes.",
+            "completing": "This verb form would need an object: completing what?",
+            "completion": "This is a noun, and cannot say how something closes."
+          }
+        },
+        {
+          "options": [
+            "kept",
+            "continued",
+            "remained",
+            "stayed"
+          ],
+          "answer": "continued",
+          "why": "“Continue” can be followed by “to” and a verb: the block went on leaking.",
+          "not": {
+            "kept": "“Keep” is followed by the form with “-ing”: “kept leaking”.",
+            "stayed": "“Stay” is followed by an adjective: “stayed wet”.",
+            "remained": "“Remain” is followed by an adjective: “remained wet”."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-swap",
+      "title": "Five things in, five things out",
+      "level": "B1",
+      "text": "Once a month, the community centre in Alder Cross is full of clothes that nobody has to pay [1]. The rules of the evening are easy. You bring up to five things that you no longer wear, and you may take the same [2] home with you. Everything must be clean and in good [3]. Helpers hang the clothes up by size, and at seven o'clock the doors open. When it started, only a dozen people came. [4] then, the evening has become so popular that it had to move to a larger hall. Many guests say that the clothes are not the main reason for coming. They enjoy hearing the story behind a coat, and later they like to see [5] wearing it again.",
+      "gaps": [
+        {
+          "options": [
+            "by",
+            "with",
+            "for",
+            "of"
+          ],
+          "answer": "for",
+          "why": "You pay for the things that you buy.",
+          "not": {
+            "of": "“Pay of” is not English.",
+            "with": "You pay with money or a card, not with the clothes.",
+            "by": "You pay by card, but for the clothes."
+          }
+        },
+        {
+          "options": [
+            "price",
+            "number",
+            "sum",
+            "much"
+          ],
+          "answer": "number",
+          "why": "Five things in, five things out: the number is the same.",
+          "not": {
+            "much": "“Much” cannot follow “the same” without a noun.",
+            "sum": "A sum is an amount of money.",
+            "price": "Nobody pays, so there is no price to take home."
+          }
+        },
+        {
+          "options": [
+            "health",
+            "situation",
+            "condition",
+            "position"
+          ],
+          "answer": "condition",
+          "why": "Clothes in good condition have no holes and look nearly new.",
+          "not": {
+            "health": "“In good health” is said of people and animals.",
+            "situation": "A situation is what is happening around somebody.",
+            "position": "“Position” is the place where something is."
+          }
+        },
+        {
+          "options": [
+            "Until",
+            "Since",
+            "For",
+            "Before"
+          ],
+          "answer": "Since",
+          "why": "“Since then” goes with “has become”: from that time until now.",
+          "not": {
+            "Until": "“Until then” means “before that time”, and goes with the past.",
+            "Before": "“Before then” cannot go with “has become”.",
+            "For": "“For” goes with a length of time: “for three years”."
+          }
+        },
+        {
+          "options": [
+            "someone",
+            "something",
+            "nobody",
+            "somewhere"
+          ],
+          "answer": "someone",
+          "why": "One coat is worn by one person, and we do not know who.",
+          "not": {
+            "something": "A thing cannot wear a coat.",
+            "nobody": "They enjoy the story of the coat, so they want it to be worn.",
+            "somewhere": "This is a place, and we need a person."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-feedback",
+      "title": "The mark comes later",
+      "level": "B2",
+      "text": "When students get an essay back, most of them look at the mark first, and many look at nothing [1]. This is a pity, because the comments are the only part that can help with the next essay. Some teachers have tried a simple trick. They return the work with comments only. The mark [2] a few days later. Others ask students to write one sentence that says what they will do [3] next time. Such small changes cost little, but they turn feedback [4] a conversation. The comments have to be useful too, of course. 'Be clearer' helps nobody [5] it also says which sentence was unclear, and why.",
+      "gaps": [
+        {
+          "options": [
+            "rest",
+            "another",
+            "else",
+            "other"
+          ],
+          "answer": "else",
+          "why": "“Nothing else” means “no other thing”.",
+          "not": {
+            "other": "“Other” stands before a noun: “no other part”.",
+            "another": "“Another” stands before a noun: “another part”.",
+            "rest": "“Rest” is a noun and needs “the”: “not at the rest”."
+          }
+        },
+        {
+          "options": [
+            "having followed",
+            "follow",
+            "follows",
+            "to follow"
+          ],
+          "answer": "follows",
+          "why": "The sentence needs a verb in the present, like “return” in the one before.",
+          "not": {
+            "to follow": "“The mark to follow” is not a complete sentence.",
+            "follow": "“The mark” is singular, so the verb needs an “s”.",
+            "having followed": "This would need another verb after it."
+          }
+        },
+        {
+          "options": [
+            "indifferent",
+            "differing",
+            "difference",
+            "differently"
+          ],
+          "answer": "differently",
+          "why": "It says how they will do something, so we need an adverb.",
+          "not": {
+            "difference": "We “make a difference”, and it needs an article.",
+            "differing": "“Do differing” is not English.",
+            "indifferent": "This means “not interested”, and is an adjective."
+          }
+        },
+        {
+          "options": [
+            "for",
+            "over",
+            "into",
+            "onto"
+          ],
+          "answer": "into",
+          "why": "To turn one thing into another is to change it.",
+          "not": {
+            "onto": "“Turn onto” is for roads: “turn onto the main road”.",
+            "over": "To turn something over is to show its other side.",
+            "for": "“Turn for” does not mean “change”."
+          }
+        },
+        {
+          "options": [
+            "because",
+            "although",
+            "unless",
+            "so that"
+          ],
+          "answer": "unless",
+          "why": "“Unless” means “if not”: the comment helps only if it names the sentence.",
+          "not": {
+            "although": "This would mean that the comment names the sentence, but “Be clearer” does not.",
+            "because": "Naming the sentence is no reason why a comment should not help.",
+            "so that": "This introduces an aim, and nobody wants a comment to be useless."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-beavers",
+      "title": "Builders in the stream",
+      "level": "B2",
+      "text": "Few animals change a landscape as much as the beaver. By building dams across small streams, it creates ponds in [1] it can swim and hide. The effects reach far beyond its own home. Water that used to rush down the valley now spreads out and [2] slowly into the ground. In dry months, the land around a dam therefore stays wet for longer, to the benefit of plants, insects and frogs. Not everyone is [3] by this. A pond in the wrong place can flood a field or a road, and a farmer may lose part of a harvest [4] a single night. Where people and beavers live side by side, it is best if somebody keeps [5] eye on the dams.",
+      "gaps": [
+        {
+          "options": [
+            "that",
+            "where",
+            "which",
+            "them"
+          ],
+          "answer": "which",
+          "why": "“In which” means “where”: the beaver swims in the ponds.",
+          "not": {
+            "where": "“Where” already means “in which”, so it cannot follow “in”.",
+            "that": "“That” cannot follow a preposition such as “in”.",
+            "them": "“In them it can swim” would be a new sentence."
+          }
+        },
+        {
+          "options": [
+            "grows",
+            "climbs",
+            "sinks",
+            "drives"
+          ],
+          "answer": "sinks",
+          "why": "Water sinks into the ground when the soil slowly takes it in.",
+          "not": {
+            "climbs": "Water moves down into the ground, not up.",
+            "drives": "Water does not drive, unless it drives a wheel.",
+            "grows": "Plants grow, but water does not grow into the ground."
+          }
+        },
+        {
+          "options": [
+            "delight",
+            "delighted",
+            "delights",
+            "delightful"
+          ],
+          "answer": "delighted",
+          "why": "People are delighted by something that pleases them.",
+          "not": {
+            "delightful": "Something that pleases others is delightful.",
+            "delight": "After “is”, a feeling needs an adjective, and “delight” is a noun or a verb.",
+            "delights": "“Is delights” has two verbs for one subject."
+          }
+        },
+        {
+          "options": [
+            "between",
+            "in",
+            "at",
+            "since"
+          ],
+          "answer": "in",
+          "why": "“In a single night” says how little time it takes.",
+          "not": {
+            "at": "We say “at night”, but not “at a single night”.",
+            "since": "“Since” needs a starting point: “since Monday”.",
+            "between": "“Between” needs two times: “between six and eight”."
+          }
+        },
+        {
+          "options": [
+            "the",
+            "some",
+            "its",
+            "an"
+          ],
+          "answer": "an",
+          "why": "“Keep an eye on something” means “watch it carefully”. The phrase always has “an”.",
+          "not": {
+            "the": "The phrase has a fixed article: “an eye”.",
+            "its": "“Somebody” is a person, so “its” is wrong, and the phrase has “an”.",
+            "some": "“Some” does not go before one eye."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-crossword",
+      "title": "A puzzle for the Fun page",
+      "level": "B1",
+      "text": "Just before Christmas 1913, a New York newspaper printed something new on its 'Fun' page. Arthur Wynne, an editor who had been born in Liverpool, had drawn a puzzle in the [1] of a diamond, and he asked readers to fill it [2] with the right words. He called it a 'Word-Cross'. A few weeks later, the two parts of the name were printed in the wrong [3], and nobody changed them back. Some serious newspapers showed little [4] in the game for years. Their readers thought differently. In the 1920s, a book of crosswords was a huge success, and today many people [5] their day with one.",
+      "gaps": [
+        {
+          "options": [
+            "size",
+            "line",
+            "shape",
+            "kind"
+          ],
+          "answer": "shape",
+          "why": "A diamond is a shape, like a circle or a square.",
+          "not": {
+            "size": "We say “the size of a diamond”, and that would be tiny.",
+            "kind": "“A kind of diamond” has no “in the”.",
+            "line": "A diamond has four lines, and “in the line of” means something else."
+          }
+        },
+        {
+          "options": [
+            "off",
+            "over",
+            "on",
+            "in"
+          ],
+          "answer": "in",
+          "why": "You fill in a puzzle or a form by writing in the empty places.",
+          "not": {
+            "on": "“Fill on” is not English.",
+            "off": "“Fill off” is not English.",
+            "over": "“Fill over” is not English."
+          }
+        },
+        {
+          "options": [
+            "order",
+            "date",
+            "size",
+            "turn"
+          ],
+          "answer": "order",
+          "why": "The order says what comes first and what comes second.",
+          "not": {
+            "turn": "It is your turn when you may play. Words have an order.",
+            "date": "A date is a day. The two words had no date.",
+            "size": "The words had changed places. They were not too large or too small."
+          }
+        },
+        {
+          "options": [
+            "interested",
+            "interests",
+            "interesting",
+            "interest"
+          ],
+          "answer": "interest",
+          "why": "You show interest in something.",
+          "not": {
+            "interesting": "“Little” needs a noun after it here: “little interest”.",
+            "interested": "You are interested, but you show interest.",
+            "interests": "“Little” does not go with a plural."
+          }
+        },
+        {
+          "options": [
+            "go",
+            "start",
+            "come",
+            "arrive"
+          ],
+          "answer": "start",
+          "why": "You start your day with something that you do in the morning.",
+          "not": {
+            "go": "“Go their day” is not English.",
+            "come": "“Come their day” is not English.",
+            "arrive": "You arrive at a place, and the verb has no object."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-smalltalk",
+      "title": "Five minutes before we start",
+      "level": "B2",
+      "text": "Researchers at Tarn Business School wanted to know what happens in the five minutes before a meeting starts. They sat in on sixty meetings, some of them online, and [1] notes on who spoke to whom, and about what. The topics were hardly [2]: the weather, lunch, somebody's new bicycle. But groups that had chatted beforehand were quicker to [3] a decision, and their quieter members spoke more often. Online, this early chat almost disappeared, because most people joined at the very last minute. One team solved the problem by opening its calls ten minutes early. [4] had to come, but within a month nearly everyone did. The researchers do not claim that small talk makes people work better. It may be the other way [5]: perhaps teams that already work well together simply have more to say to each other.",
+      "gaps": [
+        {
+          "options": [
+            "took",
+            "did",
+            "put",
+            "held"
+          ],
+          "answer": "took",
+          "why": "We take notes when we write down what we hear.",
+          "not": {
+            "did": "We do homework or research, but we take notes.",
+            "put": "“Put notes” needs a place: “put notes on the wall”.",
+            "held": "We hold a meeting, but we take notes."
+          }
+        },
+        {
+          "options": [
+            "surprisingly",
+            "surprise",
+            "surprising",
+            "surprised"
+          ],
+          "answer": "surprising",
+          "why": "The topics surprise nobody. They are the cause, so we need “-ing”.",
+          "not": {
+            "surprised": "People are surprised, but topics are surprising.",
+            "surprise": "After “were hardly” we need an adjective here.",
+            "surprisingly": "After “were” we need an adjective, not an adverb."
+          }
+        },
+        {
+          "options": [
+            "arrive",
+            "reach",
+            "come",
+            "succeed"
+          ],
+          "answer": "reach",
+          "why": "To reach a decision is to come to one, with no preposition.",
+          "not": {
+            "arrive": "It needs “at”: “arrive at a decision”.",
+            "come": "It needs “to”: “come to a decision”.",
+            "succeed": "It needs “in” and “-ing”: “succeed in deciding”."
+          }
+        },
+        {
+          "options": [
+            "Anybody",
+            "Everybody",
+            "Whoever",
+            "Nobody"
+          ],
+          "answer": "Nobody",
+          "why": "“But” shows a contrast: there was no duty, and still nearly everyone came.",
+          "not": {
+            "Everybody": "If everybody had to come, it would be no surprise that they did.",
+            "Anybody": "“Anybody” cannot be the subject of “had to” here.",
+            "Whoever": "“Whoever had to come” is only half a sentence."
+          }
+        },
+        {
+          "options": [
+            "round",
+            "out",
+            "over",
+            "along"
+          ],
+          "answer": "round",
+          "why": "“The other way round” means that cause and result change places.",
+          "not": {
+            "over": "“The other way over” is not a phrase.",
+            "along": "“The other way along” would be a direction in a street.",
+            "out": "“The other way out” would be a second exit."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-average",
+      "title": "Nobody is average",
+      "level": "B2",
+      "text": "Around 1950, the United States Air Force measured more than four thousand pilots in great detail. A young researcher, Gilbert Daniels, used the figures to ask a simple question: how many of these men were average? He picked ten measurements, such as height, and counted as average anyone who came [1] to the middle on all ten. Most people [2] have expected a few hundred. The answer was none. A man of average height might have long legs, and another might have average legs but broad shoulders. The mistake is a tempting one. An average [3] up a group in a single figure, and that is often useful. It does not follow, [4], that this figure describes any member of the group. A shoe shop that sold only the average size would have few happy customers. The same applies to a teacher who plans lessons for an average student [5] nobody has ever met.",
+      "gaps": [
+        {
+          "options": [
+            "nearby",
+            "close",
+            "closed",
+            "beside"
+          ],
+          "answer": "close",
+          "why": "To come close to something is to be nearly there.",
+          "not": {
+            "nearby": "“Nearby” is not followed by “to”.",
+            "beside": "“Beside” is not followed by “to”.",
+            "closed": "“Closed” means “shut”."
+          }
+        },
+        {
+          "options": [
+            "will",
+            "would",
+            "can",
+            "shall"
+          ],
+          "answer": "would",
+          "why": "“Would have expected” is about a guess that nobody was asked to make.",
+          "not": {
+            "will": "“Will have expected” would be a guess about real people who had been asked.",
+            "shall": "“Shall” is for offers and rules, mostly with “I” or “we”.",
+            "can": "“Can have” is not used in a positive statement."
+          }
+        },
+        {
+          "options": [
+            "turns",
+            "gives",
+            "sums",
+            "brings"
+          ],
+          "answer": "sums",
+          "why": "To sum up is to say the main thing in short.",
+          "not": {
+            "gives": "To give up is to stop trying.",
+            "brings": "To bring up is to look after a child, or to mention something.",
+            "turns": "To turn up is to arrive, or to make a sound louder."
+          }
+        },
+        {
+          "options": [
+            "similarly",
+            "for example",
+            "however",
+            "moreover"
+          ],
+          "answer": "however",
+          "why": "The average is useful, and now comes the limit: a contrast.",
+          "not": {
+            "moreover": "This adds a point in the same direction, but here comes a limit.",
+            "for example": "The sentence is a new thought, not an example.",
+            "similarly": "This would need two things that are alike."
+          }
+        },
+        {
+          "options": [
+            "whom",
+            "what",
+            "which",
+            "whose"
+          ],
+          "answer": "whom",
+          "why": "“Whom” is the object of “met”: nobody has met this student.",
+          "not": {
+            "whose": "“Whose” needs a noun after it: “whose name”.",
+            "which": "“Which” is for things, and a student is a person.",
+            "what": "“What” cannot refer back to a noun."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-baker",
+      "title": "What her hands know",
+      "level": "B2",
+      "text": "Ask an experienced baker how she knows that the dough is ready, and she may find it hard to [1] you an answer. Her hands know, but she has never had to put it into [2]. Skills of this kind are difficult to write down, and so companies often lose them when older workers retire. Manuals rarely help, because they describe what should happen, and not what to do when it does not. A better way is to let a beginner work [3] the expert for some time. It looks expensive, since two people are doing one job. [4] in the first weeks, the pair will probably be slower. But the beginner sees the small corrections that nobody would think of mentioning, and the expert, who is [5] questions all day, often discovers how much she knows.",
+      "gaps": [
+        {
+          "options": [
+            "say",
+            "give",
+            "reply",
+            "explain"
+          ],
+          "answer": "give",
+          "why": "You give somebody an answer.",
+          "not": {
+            "say": "You say something to somebody. “Say you” is not possible.",
+            "explain": "You explain something to somebody. “Explain you” is not possible.",
+            "reply": "You reply to somebody, and the verb does not take “an answer”."
+          }
+        },
+        {
+          "options": [
+            "letters",
+            "words",
+            "sounds",
+            "voices"
+          ],
+          "answer": "words",
+          "why": "To put something into words is to express it.",
+          "not": {
+            "letters": "Letters are the signs of the alphabet. The phrase is “into words”.",
+            "voices": "We use a voice, but the phrase is “put into words”.",
+            "sounds": "A sound is not an explanation. The phrase is “into words”."
+          }
+        },
+        {
+          "options": [
+            "among",
+            "along",
+            "between",
+            "alongside"
+          ],
+          "answer": "alongside",
+          "why": "To work alongside somebody is to work next to them.",
+          "not": {
+            "along": "“Along” goes with a line, such as a river or a street.",
+            "among": "“Among” needs a group, and there is one expert.",
+            "between": "“Between” needs two people or things."
+          }
+        },
+        {
+          "options": [
+            "Despite",
+            "Whereas",
+            "Especially",
+            "Unless"
+          ],
+          "answer": "Especially",
+          "why": "“Especially” picks out the time when it is most true.",
+          "not": {
+            "Unless": "“Unless” needs a sentence with a verb after it.",
+            "Whereas": "“Whereas” needs a sentence with a verb after it.",
+            "Despite": "“Despite” cannot be followed by “in”."
+          }
+        },
+        {
+          "options": [
+            "told",
+            "spoken",
+            "asked",
+            "said"
+          ],
+          "answer": "asked",
+          "why": "Somebody asks her questions, so she is asked them.",
+          "not": {
+            "told": "We tell a story or the truth, but we ask questions.",
+            "said": "A person cannot be “said questions”.",
+            "spoken": "We speak a language, but we ask questions."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-list",
+      "id": "gl-moths",
+      "title": "Orange light for the moths",
+      "level": "B2",
+      "text": "Three years ago, the town of Velsing replaced its old street lamps. The new ones use less electricity, but the council had a second aim in [1]. Moths are drawn to white light and may circle it until they are exhausted. The town therefore chose lamps with a warmer, orange light, and asked a local nature club to count the insects around them. [2] summer, members of the club spent forty nights under the lamps with a white sheet and a notebook. They counted about a third fewer moths than around the old lamps, [3] suggests that more of them were feeding in the gardens instead. Residents had mixed [4] at first, as some found the streets too dark. Now the lamps grow brighter when somebody walks past, and complaints have become [5].",
+      "gaps": [
+        {
+          "options": [
+            "brain",
+            "mind",
+            "head",
+            "thought"
+          ],
+          "answer": "mind",
+          "why": "To have an aim in mind is to be thinking of it.",
+          "not": {
+            "head": "We have an idea in our head, with a word before “head”.",
+            "brain": "The phrase is “in mind”. The brain is part of the body.",
+            "thought": "“In thought” means “thinking quietly”: “deep in thought”."
+          }
+        },
+        {
+          "options": [
+            "Whole",
+            "Both",
+            "Several",
+            "Each"
+          ],
+          "answer": "Each",
+          "why": "“Each summer” means every one of them.",
+          "not": {
+            "Several": "“Several” needs a plural: “several summers”.",
+            "Whole": "“Whole” needs an article: “the whole summer”.",
+            "Both": "“Both” needs a plural: “both summers”."
+          }
+        },
+        {
+          "options": [
+            "that",
+            "it",
+            "what",
+            "which"
+          ],
+          "answer": "which",
+          "why": "“Which” refers to the whole fact before it, after a comma.",
+          "not": {
+            "that": "“That” cannot follow a comma in this way.",
+            "what": "“What” cannot refer back to a fact.",
+            "it": "“It suggests” would be a new sentence, and a comma cannot join the two."
+          }
+        },
+        {
+          "options": [
+            "feelings",
+            "sights",
+            "minds",
+            "tempers"
+          ],
+          "answer": "feelings",
+          "why": "People with mixed feelings like some things and dislike others.",
+          "not": {
+            "minds": "We say “in two minds”, but not “mixed minds”.",
+            "sights": "Sights are things that we see.",
+            "tempers": "A temper is how easily somebody gets angry. “Mixed tempers” is not a phrase."
+          }
+        },
+        {
+          "options": [
+            "rare",
+            "rarely",
+            "hardly",
+            "seldom"
+          ],
+          "answer": "rare",
+          "why": "After “become” we need an adjective: there are few complaints now.",
+          "not": {
+            "rarely": "This is an adverb. After “become” we need an adjective.",
+            "hardly": "This is an adverb and means “almost not”.",
+            "seldom": "This is an adverb and means “not often”."
+          }
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-snow",
+      "title": "After the snow",
+      "level": "B2",
+      "text": "After a fresh fall of snow, a street can be unusually [1]. This is not only because there is less [2]. New snow is full of tiny spaces that are filled with air, and these [3] sound instead of sending it back. The effect does not last. Once the surface has melted and [4] again, it becomes hard, and sounds carry further than before.",
+      "gaps": [
+        {
+          "answer": "quiet",
+          "why": "The rest of the text explains why we hear so little."
+        },
+        {
+          "answer": "traffic",
+          "why": "“Less” goes with a noun that has no plural here. Fewer cars mean less noise."
+        },
+        {
+          "answer": "absorb",
+          "why": "To absorb sound is to take it in, the opposite of sending it back."
+        },
+        {
+          "answer": "frozen",
+          "why": "Snow melts, freezes again and becomes hard. After “has” we need the third form."
+        }
+      ],
+      "spares": [
+        {
+          "word": "silence",
+          "why": "This is a noun, so it cannot follow “unusually”. Less silence would make the street louder."
+        },
+        {
+          "word": "reflect",
+          "why": "To reflect sound is to send it back, and the text says “instead of”."
+        },
+        {
+          "word": "heated",
+          "why": "Heat would melt the snow again and not make it hard."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-interview",
+      "title": "The same questions for everyone",
+      "level": "B2",
+      "text": "Many managers trust their first impression of a person too much. In an ordinary interview, each candidate is asked different questions, so the answers are hard to [1]. It is fairer to ask everyone the same questions in the same [2], and to give points for each answer. This may feel a little [3], but it [4] the risk that the job goes to whoever is best at making conversation.",
+      "gaps": [
+        {
+          "answer": "compare",
+          "why": "Answers to different questions cannot be put side by side."
+        },
+        {
+          "answer": "way",
+          "why": "“In the same way” means “with no difference”."
+        },
+        {
+          "answer": "stiff",
+          "why": "A stiff conversation is not relaxed. “But” shows that this is the weak side of the method."
+        },
+        {
+          "answer": "reduces",
+          "why": "“But” promises an advantage: the risk becomes smaller."
+        }
+      ],
+      "spares": [
+        {
+          "word": "raises",
+          "why": "A higher risk would be no advantage, and “but” needs one."
+        },
+        {
+          "word": "cheerful",
+          "why": "A cheerful interview would be no weak side, so “but” would make no sense."
+        },
+        {
+          "word": "turn",
+          "why": "We say “in turn”, but not “in the same turn”. Answers are not hard to turn."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-compost",
+      "title": "Dark earth from the kitchen",
+      "level": "B1",
+      "text": "You do not need a large garden to make compost. Put fruit and vegetable [1] in a box with some dry leaves, and keep it slightly [2]. After a few [3], worms and other tiny creatures will have turned everything into dark earth. If the box starts to [4], there is usually too much fresh food in it. Adding some paper or more leaves will help.",
+      "gaps": [
+        {
+          "answer": "peel",
+          "why": "Peel is the skin of fruit and vegetables, and most people throw it away."
+        },
+        {
+          "answer": "damp",
+          "why": "“Slightly” goes with an adjective. Something damp is a little wet."
+        },
+        {
+          "answer": "months",
+          "why": "“After a few” needs a plural, and here it is a length of time."
+        },
+        {
+          "answer": "smell",
+          "why": "“Starts to” needs a verb. Too much fresh food gives a bad smell."
+        }
+      ],
+      "spares": [
+        {
+          "word": "metres",
+          "why": "“After a few metres” is about distance, but worms need time."
+        },
+        {
+          "word": "rain",
+          "why": "“Rain” is a noun or a verb, and “slightly” needs an adjective here."
+        },
+        {
+          "word": "taste",
+          "why": "Nobody eats from the box, so nobody can say how it tastes."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-choir",
+      "title": "A choir for people who cannot sing",
+      "level": "B1",
+      "text": "The Low Voices is a choir for people who believe that they cannot sing. Nobody has to pass a [1], and nobody needs to read music. The group meets on Thursdays and [2] the songs by listening. At first, most new members are too [3] to open their mouths. By the third week, they have usually [4] that nobody is listening to them, because everyone is busy with their own part.",
+      "gaps": [
+        {
+          "answer": "test",
+          "why": "You pass a test when you are good enough."
+        },
+        {
+          "answer": "learns",
+          "why": "They do not read music, so they learn by listening."
+        },
+        {
+          "answer": "shy",
+          "why": "Shy people are afraid that others will hear them."
+        },
+        {
+          "answer": "noticed",
+          "why": "“Have” needs the third form of a verb: they have seen it for themselves."
+        }
+      ],
+      "spares": [
+        {
+          "word": "loud",
+          "why": "Loud singers do open their mouths, so “too loud to” makes no sense."
+        },
+        {
+          "word": "teaches",
+          "why": "A teacher sings and does not learn songs by listening. The group is there to learn."
+        },
+        {
+          "word": "lesson",
+          "why": "You have a lesson, but you pass a test."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-abstract",
+      "title": "The first thing that you read",
+      "level": "B2",
+      "text": "The abstract is the short text at the beginning of a research paper. Most readers never get any further, so it has to make [1] on its own. A good one says what the question was, how it was studied and what the [2] showed. It does not [3] anything back for later. That is why experienced authors usually write it [4], although it comes first.",
+      "gaps": [
+        {
+          "answer": "sense",
+          "why": "A text that makes sense can be understood."
+        },
+        {
+          "answer": "results",
+          "why": "The results are what the study found, and they show something."
+        },
+        {
+          "answer": "keep",
+          "why": "To keep something back is not to tell it. An abstract tells everything."
+        },
+        {
+          "answer": "last",
+          "why": "“Although it comes first” needs its opposite: they write it last."
+        }
+      ],
+      "spares": [
+        {
+          "word": "early",
+          "why": "Writing it early would fit its place at the beginning, but “although” needs a contrast."
+        },
+        {
+          "word": "aims",
+          "why": "Aims are what you want to do. They show nothing yet."
+        },
+        {
+          "word": "alone",
+          "why": "“On its own” already says this, and “although” needs the opposite of “first”."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-tidemill",
+      "title": "A mill that waited for the sea",
+      "level": "B2",
+      "text": "A tide mill used the sea instead of a river. As the tide came in, it pushed open a gate and filled a pond. When the tide turned, the water in the pond pressed against the gate and [1] it. The miller then had to [2] until the level outside had dropped, and could let the pond [3] past the wheel. Since the tides come later every day, he often had to get [4] in the middle of the night.",
+      "gaps": [
+        {
+          "answer": "closed",
+          "why": "The tide had pushed the gate open. Now the water presses from the other side and shuts it."
+        },
+        {
+          "answer": "wait",
+          "why": "“Until” tells us that nothing could be done before the water outside was low."
+        },
+        {
+          "answer": "empty",
+          "why": "To empty is to become empty: the water runs out past the wheel."
+        },
+        {
+          "answer": "up",
+          "why": "To get up is to leave your bed."
+        }
+      ],
+      "spares": [
+        {
+          "word": "opened",
+          "why": "The gate was open already, because the tide had pushed it open."
+        },
+        {
+          "word": "fill",
+          "why": "The pond is full already, and now the water must run out."
+        },
+        {
+          "word": "asleep",
+          "why": "We fall asleep, but we do not “get asleep”."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-placebo",
+      "title": "A pill with nothing in it",
+      "level": "B2",
+      "text": "A placebo is a pill with no active ingredient. It was long assumed that it could only work if patients were [1] into believing that it was real. In 2010, a study cast [2] on this. Patients with a bowel complaint were given pills that were openly [3] 'placebo', and they reported greater [4] than those who had received nothing. The study was small and short, however, and feeling better is not the same as a [5].",
+      "gaps": [
+        {
+          "answer": "misled",
+          "why": "To mislead somebody into believing something is to make them believe what is not true."
+        },
+        {
+          "answer": "doubt",
+          "why": "To cast doubt on an idea is to make it less certain."
+        },
+        {
+          "answer": "labelled",
+          "why": "The word was printed on the bottle, like the name on any label."
+        },
+        {
+          "answer": "relief",
+          "why": "Relief is what you feel when a pain becomes weaker."
+        },
+        {
+          "answer": "cure",
+          "why": "A cure ends the illness itself. Relief only makes you feel better."
+        }
+      ],
+      "spares": [
+        {
+          "word": "explained",
+          "why": "We explain something to somebody. A pill cannot be “explained placebo”."
+        },
+        {
+          "word": "warned",
+          "why": "You warn somebody about a danger, not into a belief."
+        },
+        {
+          "word": "confident",
+          "why": "This is an adjective, and “greater” needs a noun here."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-fog",
+      "title": "Water from the air",
+      "level": "B2",
+      "text": "On some dry coasts, it hardly ever rains, but thick [1] rolls in from the sea. People there hang large nets between poles. Tiny drops of water are [2] in the mesh, grow heavier and run [3] into a pipe below. The nets need no motor, only a brush now and then to keep them clean. On a good day, a single one can [4] several hundred litres.",
+      "gaps": [
+        {
+          "answer": "fog",
+          "why": "Fog is a cloud near the ground. It can be thick, and it brings tiny drops."
+        },
+        {
+          "answer": "caught",
+          "why": "The net holds the drops, as it would hold fish."
+        },
+        {
+          "answer": "down",
+          "why": "The pipe is below, so the water runs down."
+        },
+        {
+          "answer": "collect",
+          "why": "To collect water is to bring it together in one place."
+        }
+      ],
+      "spares": [
+        {
+          "word": "sunshine",
+          "why": "Sunshine cannot be thick, and it brings no water."
+        },
+        {
+          "word": "dried",
+          "why": "Dry drops would be gone, but these grow heavier."
+        },
+        {
+          "word": "up",
+          "why": "Water does not run up into a pipe that is below."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-driver",
+      "title": "More than a lift to the shops",
+      "level": "B1",
+      "text": "Every Saturday, twenty volunteers drive old people in Northbeck to the shops. The service is free, but passengers may put some money [1] a box to help with the cost of petrol. Ella Marsh, who is 82, says that the [2] is the best part of her week. She could easily [3] her food online, but a computer never asks how she is. Some drivers stay for a cup of tea, and a few have become good [4].",
+      "gaps": [
+        {
+          "answer": "into",
+          "why": "You put money into a box: from outside to inside."
+        },
+        {
+          "answer": "journey",
+          "why": "She enjoys the time in the car, with somebody to talk to."
+        },
+        {
+          "answer": "order",
+          "why": "To order food online is to ask for it on the internet."
+        },
+        {
+          "answer": "friends",
+          "why": "“A few” is plural, and people become good friends."
+        }
+      ],
+      "spares": [
+        {
+          "word": "from",
+          "why": "You take money from a box, but here somebody gives it."
+        },
+        {
+          "word": "eat",
+          "why": "Food can be ordered online, but not eaten there."
+        },
+        {
+          "word": "strangers",
+          "why": "A stranger is somebody whom you do not know. Tea makes friends."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-password",
+      "title": "Four ordinary words",
+      "level": "B2",
+      "text": "People are often told to use passwords full of numbers and signs. These are hard to remember, so they end [1] on a piece of paper or are used for ten different accounts. In fact, [2] matters more than strange signs. Four ordinary words that have nothing to do with each other are [3] for a person to remember, but would take a computer a very long time to [4].",
+      "gaps": [
+        {
+          "answer": "up",
+          "why": "To end up somewhere is to be there in the end, without a plan."
+        },
+        {
+          "answer": "length",
+          "why": "Four words are long, and that makes the password strong."
+        },
+        {
+          "answer": "easy",
+          "why": "“But” shows a contrast between the person and the computer."
+        },
+        {
+          "answer": "guess",
+          "why": "The computer tries one password after another until it is right."
+        }
+      ],
+      "spares": [
+        {
+          "word": "out",
+          "why": "“End out” is not English. The verb is “end up”."
+        },
+        {
+          "word": "width",
+          "why": "A password can be long or short, but it is never wide."
+        },
+        {
+          "word": "impossible",
+          "why": "“But” needs a contrast, so it must be simple for a person."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-crossing",
+      "title": "A bridge for bears",
+      "level": "B2",
+      "text": "When a busy road cuts a forest in two, some countries build bridges for animals. Grass and bushes are planted on them, so that they look like [1] of the forest. Even so, many animals do not at first [2] them enough to cross. In one Canadian park, elk walked across while the builders were still at [3], but bears and wolves needed up to five years to [4] used to the new route.",
+      "gaps": [
+        {
+          "answer": "part",
+          "why": "“Part of” needs no article: the bridge seems to belong to the forest."
+        },
+        {
+          "answer": "trust",
+          "why": "The bridge looks right, but animals are careful. They cross when they believe that it is safe."
+        },
+        {
+          "answer": "work",
+          "why": "Builders who are at work have not finished yet."
+        },
+        {
+          "answer": "get",
+          "why": "To get used to something is to find it normal after some time."
+        }
+      ],
+      "spares": [
+        {
+          "word": "piece",
+          "why": "“Piece” needs an article: “a piece of the forest”."
+        },
+        {
+          "word": "avoid",
+          "why": "An animal that avoids the bridge does not cross it, so “avoid enough to cross” makes no sense."
+        },
+        {
+          "word": "make",
+          "why": "“Make used to” is not English. The phrase is “get used to”."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-memory",
+      "title": "What people remember wrongly",
+      "level": "B2",
+      "text": "Historians who record people's memories are sometimes told that memory cannot be relied [1]. They do not [2] it. Dates get mixed up, and stories improve with every telling. But they are not after a list of dates. What somebody remembers wrongly, and why, can be as [3] as a document that has every detail [4]. An official report may tell you when a factory closed. It takes a former worker to tell you what the silence [5] like.",
+      "gaps": [
+        {
+          "answer": "upon",
+          "why": "“Rely upon” means the same as “rely on”."
+        },
+        {
+          "answer": "deny",
+          "why": "They accept that memory makes mistakes, as the next sentence shows."
+        },
+        {
+          "answer": "revealing",
+          "why": "Something revealing shows us what we did not know."
+        },
+        {
+          "answer": "right",
+          "why": "To have a detail right is to give it correctly."
+        },
+        {
+          "answer": "felt",
+          "why": "After “what the silence” we need a verb in the past: what it felt like."
+        }
+      ],
+      "spares": [
+        {
+          "word": "by",
+          "why": "The verb is “rely on” or “rely upon”."
+        },
+        {
+          "word": "agree",
+          "why": "You agree with an opinion. “Agree it” is not possible here."
+        },
+        {
+          "word": "correctly",
+          "why": "“Has every detail” needs an adjective after it here, not an adverb."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-planning",
+      "title": "Ready by Friday?",
+      "level": "B2",
+      "text": "Nearly everyone thinks that a task will take less time than it really does. We picture everything going [1], and forget the days when someone is ill or a file goes missing. One remedy is to look [2] instead of forward. How long did the last three reports take you? If the honest answer is two weeks, there is no good [3] to promise the next one by Friday. It may be annoying, but experience is more [4] than hope.",
+      "gaps": [
+        {
+          "answer": "smoothly",
+          "why": "When something goes smoothly, there are no problems."
+        },
+        {
+          "answer": "back",
+          "why": "“Instead of forward” needs the opposite: look at the past."
+        },
+        {
+          "answer": "reason",
+          "why": "A good reason to do something is a fact that speaks for it."
+        },
+        {
+          "answer": "reliable",
+          "why": "You can trust experience more than hope."
+        }
+      ],
+      "spares": [
+        {
+          "word": "badly",
+          "why": "We forget the problems, so we do not picture things going badly."
+        },
+        {
+          "word": "sense",
+          "why": "We say “there is no sense in promising”, without “good” and “to”."
+        },
+        {
+          "word": "dangerous",
+          "why": "Experience helps here, so it is not dangerous."
+        }
+      ]
+    },
+    {
+      "kind": "gap-bank",
+      "id": "gb-machine",
+      "title": "When the machine is not sure",
+      "level": "B2",
+      "text": "A navigation app is [1] often right that drivers stop asking themselves whether it could be wrong. The better a system works, the less [2] we pay to it, and the less prepared we are on the rare [3] when it fails. Designers face an awkward choice. Should a machine hide its doubts, or should it tell us how [4] it is? A short sentence like 'I may be mistaken' can keep a driver [5].",
+      "gaps": [
+        {
+          "answer": "so",
+          "why": "“So often right that”: “so” stands before an adverb, and “that” gives the result."
+        },
+        {
+          "answer": "attention",
+          "why": "We pay attention to something when we watch or listen carefully."
+        },
+        {
+          "answer": "occasions",
+          "why": "“On the rare occasions when” means “the few times when”."
+        },
+        {
+          "answer": "certain",
+          "why": "A machine without doubts is certain. The sentence is about its doubts."
+        },
+        {
+          "answer": "alert",
+          "why": "An alert driver is awake and ready to act."
+        }
+      ],
+      "spares": [
+        {
+          "word": "such",
+          "why": "“Such” stands before a noun: “such a good app that”."
+        },
+        {
+          "word": "interest",
+          "why": "We take an interest in something, but we pay attention to it."
+        },
+        {
+          "word": "asleep",
+          "why": "The sentence should wake the driver up, not send anybody to sleep."
+        }
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-matches",
+      "title": "Fire on a stick",
+      "level": "B2",
+      "parts": [
+        "John Walker, a chemist in the English town of Stockton, was trying to make a mixture that would burn easily.",
+        "One day in 1826, a lump of this mixture dried on the stick with which he had stirred it.",
+        "According to the usual story, he tried to scrape the lump off on the floor by his fireplace, and it burst into flames.",
+        "Such a handy way of making fire was clearly worth money, and within a year or so he was selling boxes of the sticks in his shop.",
+        "He never patented them, however, and a man in London was soon selling matches of the same kind."
+      ],
+      "links": [
+        "“This mixture” is the one that Walker was trying to make.",
+        "“The lump” is the one that dried on the stick.",
+        "“Such a handy way of making fire” is what the flames had shown him.",
+        "“Them” are the sticks that he was selling, and “however” sets this against the money that he could have made."
+      ],
+      "start": [
+        4,
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-otters",
+      "title": "The animal that saved a forest",
+      "level": "B2",
+      "parts": [
+        "Along parts of the Pacific coast, sea otters were once hunted for their fur until hardly any were left.",
+        "With the otters gone, the sea urchins that they used to eat could multiply undisturbed.",
+        "These small, spiny animals feed on kelp, a giant seaweed, and in many places they ate until the sea floor was almost bare.",
+        "The loss of these underwater forests was bad news for the many fish that had sheltered in them.",
+        "Where the otters were later brought back, the whole chain ran the other way, and the kelp began to grow again."
+      ],
+      "links": [
+        "“With the otters gone” repeats the end of the part before.",
+        "“These small, spiny animals” are the sea urchins.",
+        "“These underwater forests” are the kelp that was eaten.",
+        "“The whole chain” is everything that has been told so far, and “brought back” needs their loss before it."
+      ],
+      "start": [
+        3,
+        1,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-glove",
+      "title": "One red glove",
+      "level": "B1",
+      "parts": [
+        "On her way to work one January morning, Mira found a single red glove on the pavement.",
+        "She hung it on a fence nearby, where its owner would be able to see it.",
+        "When she passed the fence again in the evening, the glove had gone, but a bar of chocolate was hanging in its place.",
+        "A note tied to it said, 'Thank you for saving my left hand.'",
+        "Since that day, Mira has picked up every glove that she finds, although there has been no more chocolate."
+      ],
+      "links": [
+        "“She” is Mira, and “it” is the glove.",
+        "“The fence again” needs the fence of the part before.",
+        "The note is tied to the chocolate, so “it” is the bar.",
+        "“That day” is the whole story, and “no more chocolate” needs the first bar."
+      ],
+      "start": [
+        3,
+        2,
+        0,
+        4,
+        1
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-cards",
+      "title": "Ideas on the floor",
+      "level": "B1",
+      "parts": [
+        "Before he starts an essay, Jonas writes each of his ideas on a small card.",
+        "He then spreads the cards on the floor and moves them around until their order makes sense.",
+        "At this point, two or three of them usually turn out to have no place, so he puts these aside.",
+        "He does not throw them away, though, because a card that does not fit today may be just right another time.",
+        "That other time does come: two of his best essays began with a card that had once been left over."
+      ],
+      "links": [
+        "“The cards” are the ones that he has just written.",
+        "“This point” is the moment when the order makes sense, and “them” are the cards on the floor.",
+        "“Though” gives the other side of “puts these aside”: they are not lost.",
+        "“That other time” takes up the words “another time” from the part before."
+      ],
+      "start": [
+        4,
+        3,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-ducks",
+      "title": "Ducks across the ocean",
+      "level": "B2",
+      "parts": [
+        "In January 1992, a storm in the Pacific washed a container full of plastic bath toys off a ship.",
+        "It broke open, and nearly 29,000 ducks, frogs, turtles and beavers floated away.",
+        "Later that year, the first of them were found on beaches in Alaska.",
+        "News of these finds reached two scientists who were studying ocean currents, and they asked people on the coast to report any others.",
+        "With the dates and places that they collected in this way, the two could check how well their computer model predicted the path of floating objects."
+      ],
+      "links": [
+        "“It” is the container.",
+        "“The first of them” are the first of the 29,000 toys.",
+        "“These finds” are the toys on the beaches.",
+        "“In this way” means through the reports, and “the two” are the scientists."
+      ],
+      "start": [
+        0,
+        3,
+        1,
+        4,
+        2
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-braille",
+      "title": "Small enough for a finger",
+      "level": "B2",
+      "parts": [
+        "In the 1820s, a French officer offered a school for the blind in Paris a system of raised dots which, it is said, soldiers were meant to read in the dark.",
+        "One of the pupils there, Louis Braille, liked the idea but found a serious fault in it.",
+        "This was the size of the signs: with up to twelve dots, they were too large to be felt with one touch of a finger.",
+        "He therefore cut the number to six, and gave every letter a pattern of its own.",
+        "In this shorter form, the system could be read quickly, and it is still in use all over the world."
+      ],
+      "links": [
+        "“There” is the school, and “the idea” is the system of dots.",
+        "“This” is the fault that Braille found.",
+        "“Therefore” gives the answer to the problem of twelve dots.",
+        "“This shorter form” is the system with six dots."
+      ],
+      "start": [
+        3,
+        1,
+        0,
+        4,
+        2
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-signs",
+      "title": "The word that nobody knew",
+      "level": "B2",
+      "parts": [
+        "Visitors to Eastmere Hospital lost their way so often that the staff began to keep a list of the places they asked for.",
+        "At the top of it stood the eye department, although there were eleven signs that pointed to it.",
+        "All eleven, it turned out, used the medical name, 'Ophthalmology', which few visitors knew.",
+        "The hospital replaced them with signs that simply said 'Eyes'.",
+        "Within a month of this change, the department had disappeared from the list, and the staff began to think about the other names on it."
+      ],
+      "links": [
+        "“At the top of it” means at the top of the list.",
+        "“All eleven” are the signs of the part before.",
+        "“Them” are the signs with the difficult name.",
+        "“This change” is the new word on the signs."
+      ],
+      "start": [
+        2,
+        4,
+        3,
+        1,
+        0
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-reef",
+      "title": "Calling the fish back",
+      "level": "B2",
+      "parts": [
+        "A healthy coral reef is a noisy place, full of the clicks and grunts of shrimps and fish.",
+        "Young fish that are out at sea use this noise to find a home.",
+        "When a reef is badly damaged, however, it grows quiet, and so fewer of these young fish come to it.",
+        "To see whether they could be called back, researchers placed loudspeakers among dead corals and played recordings of a living reef for 40 days.",
+        "Twice as many fish settled there as in similar places without the sound."
+      ],
+      "links": [
+        "“This noise” is the clicks and grunts.",
+        "“However” sets the quiet reef against the noise, and “these young fish” have been named before.",
+        "“They” are the fish that no longer come, and “called back” needs their absence before it.",
+        "“There” is the place with the loudspeakers, and “the sound” is the recording."
+      ],
+      "start": [
+        2,
+        4,
+        1,
+        3,
+        0
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-nice",
+      "title": "A word on the way up",
+      "level": "B2",
+      "parts": [
+        "If somebody had called you 'nice' in the Middle Ages, you would have had every right to be offended.",
+        "The word goes back to the Latin 'nescius', 'not knowing', and at that time it meant 'foolish'.",
+        "From this low point it rose, over the centuries, to 'careful' and 'precise', a sense that survives in 'a nice distinction'.",
+        "Only at the end of this long climb, in the eighteenth century, did it come to mean 'pleasant'.",
+        "That last success may have ruined it, for it is now used so freely, for anything from soup to weather, that it says next to nothing."
+      ],
+      "links": [
+        "“At that time” is the Middle Ages, and “foolish” explains why you would be offended.",
+        "“This low point” is the meaning “foolish”.",
+        "“This long climb” is the way up from “foolish” to “precise”.",
+        "“That last success” is the meaning “pleasant”."
+      ],
+      "start": [
+        0,
+        2,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-tomatoes",
+      "title": "Two parking spaces",
+      "level": "B1",
+      "parts": [
+        "The children of Brookside School wanted a garden, but the school had only a flat roof and a car park.",
+        "Since nobody was allowed on the roof, they asked the teachers to give up two parking spaces.",
+        "The teachers agreed, on one condition: the first tomatoes had to be for them.",
+        "This promise was kept in July, when a large bowl of tomatoes stood in the staff room.",
+        "They tasted so good that the teachers offered two more spaces the very next day."
+      ],
+      "links": [
+        "“The roof” has been named before, and “they” are the children.",
+        "The teachers agree to what the children have asked for.",
+        "“This promise” is that the first tomatoes are for the teachers.",
+        "“They” are the tomatoes in the bowl, and “two more” needs the first two."
+      ],
+      "start": [
+        4,
+        3,
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-helium",
+      "title": "Found in the sun first",
+      "level": "B2",
+      "parts": [
+        "During a total eclipse in 1868, astronomers who were studying the light at the edge of the sun noticed a bright yellow line in it.",
+        "The line was close to those that sodium produces, but did not quite match them.",
+        "From this small difference, the Englishman Norman Lockyer concluded that it must come from an element unknown on Earth, and it was named helium, after the Greek word for the sun.",
+        "Many chemists were not prepared to believe in something that nobody had ever held in a laboratory.",
+        "Their doubts lasted until 1895, when William Ramsay found the gas locked up in a mineral."
+      ],
+      "links": [
+        "“The line” is the yellow one that was seen during the eclipse.",
+        "“This small difference” is that the line did not quite match.",
+        "“Something that nobody had ever held” is the new element, helium.",
+        "“Their doubts” are those of the chemists."
+      ],
+      "start": [
+        4,
+        0,
+        3,
+        2,
+        1
+      ]
+    },
+    {
+      "kind": "order",
+      "id": "or-robot",
+      "title": "Would you like a book?",
+      "level": "B2",
+      "parts": [
+        "When the library in Tarnwick bought a small robot to carry returned books, it was programmed to stop whenever somebody stood in its way.",
+        "The children discovered this within an hour, and spent the afternoon jumping in front of it.",
+        "To put an end to their game, the engineers offered to make the robot less careful, but the librarian had a better idea.",
+        "She taught it to ask 'Would you like a book?' each time it was stopped.",
+        "Hardly anyone can say no to such a question, so the robot is now slower than ever, but the children read twice as much."
+      ],
+      "links": [
+        "“This” is that the robot stops when somebody stands in its way.",
+        "“Their game” is that of the children who jump in front of it.",
+        "“She” is the librarian, and this is her better idea.",
+        "“Such a question” is the one that the robot has learned."
+      ],
+      "start": [
+        2,
+        0,
+        4,
+        3,
+        1
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-replay",
+      "title": "Four minutes of physics",
+      "level": "B2",
+      "text": "Marlow College records its lectures, and can see which passages students play again. In one physics lecture, two hundred students had returned to the same four minutes. The college sent the lecturer, Petra Lindqvist, a list of such passages, and hoped that she would explain this one again the following week. She did not. She was also asked whether it should be cut, or whether she wanted the names of the two hundred. She said no to both. But in June, the passage came up in the exam. She now looks at the list every spring, before she writes the questions.",
+      "ask": "What does Petra Lindqvist use the list of passages for?",
+      "options": [
+        {
+          "text": "to choose questions for the exam",
+          "correct": true,
+          "why": "She looks at the list every spring, before she writes the questions.",
+          "proof": "She now looks at the list every spring, before she writes the questions"
+        },
+        {
+          "text": "to plan the start of a lecture",
+          "why": "The college hoped for this, but she did not explain the passage again."
+        },
+        {
+          "text": "to decide what should be cut",
+          "why": "She was asked about this, and said no."
+        },
+        {
+          "text": "to find students who need help",
+          "why": "She did not want the names of the students."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-clock",
+      "title": "Seven minutes",
+      "level": "B1",
+      "text": "For eleven years, the clock on Dunmarrow town hall was seven minutes fast. Everybody was used to it. Last spring, a new mayor had it repaired, and the local paper wrote about it for days. In the week after that, half of the town came late to work. 'They still have the old time in their heads,' said the mayor. The baker, who starts work at four, knew better. In the morning, people in the town do not look at the clock. They are in bed, and they get up when they hear its bell. The workers had taken the bell down, and it was still in the cellar.",
+      "ask": "Why did many people come late after the clock was repaired?",
+      "options": [
+        {
+          "text": "They were still used to the old time.",
+          "why": "The mayor thought so, but the baker knew better."
+        },
+        {
+          "text": "They had not heard about the repair.",
+          "why": "The local paper wrote about it for days."
+        },
+        {
+          "text": "They thought that the clock was slow.",
+          "why": "They did not look at the clock in the morning. They listened for the bell."
+        },
+        {
+          "text": "They were waiting for the usual bell.",
+          "correct": true,
+          "why": "They get up when they hear the bell, but it was in the cellar.",
+          "proof": "they get up when they hear its bell"
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-orchestra",
+      "title": "The piece without a name",
+      "level": "B2",
+      "text": "At every concert, the Lindmar Orchestra plays one piece that is not in the programme, and nobody is told what it is. A critic has praised the conductor, Mara Voss, for teaching people to listen without prejudice. She finds this flattering, but the truth is simpler. Among eighty players, somebody always falls ill at the last minute. So she waits to see who has come, and picks something that they can play well, often less than an hour before the concert. By then, the programme has long been printed. The piece is nearly always by a famous composer. Whether people discuss it, she has never asked.",
+      "ask": "Why is one piece at each concert not in the programme?",
+      "options": [
+        {
+          "text": "It is chosen shortly before the concert.",
+          "correct": true,
+          "why": "She waits to see who has come. By then, the programme has been printed.",
+          "proof": "often less than an hour before the concert"
+        },
+        {
+          "text": "It is meant to make people listen freely.",
+          "why": "A critic praised Voss for this, but she says that the truth is simpler."
+        },
+        {
+          "text": "It is often by a little-known composer.",
+          "why": "The piece is nearly always by a famous composer."
+        },
+        {
+          "text": "It is supposed to give people a subject.",
+          "why": "Voss has never asked whether people discuss it."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-fireflies",
+      "title": "Lights in the wood",
+      "level": "B2",
+      "text": "The woods above Sorrel Lake glow with fireflies for six weeks each summer. The owners sell tickets only for the two weeks when the fireflies are at their peak, and then the visitors come in thousands. Their torches disturb the insects. The owners have offered to let in fewer people, or to charge more. The biologist Ravi Menon, who counts them, thinks little of either idea, since both would keep out the families from the village. Nor would he forbid torches on paths where somebody breaks a leg every year. The same crowd, he argues, would do far less harm if it were spread over all six weeks.",
+      "ask": "What would Ravi Menon like the owners of the wood to do?",
+      "options": [
+        {
+          "text": "let in fewer visitors each evening",
+          "why": "The owners offered this, but he thinks little of the idea."
+        },
+        {
+          "text": "sell the tickets at a higher price",
+          "why": "The owners offered this too. He says that it would keep out village families."
+        },
+        {
+          "text": "open the wood for a longer season",
+          "correct": true,
+          "why": "The same crowd would do less harm over six weeks than over two.",
+          "proof": "if it were spread over all six weeks"
+        },
+        {
+          "text": "ask visitors to leave their torches",
+          "why": "He would not forbid torches, because people break their legs on the paths."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-desks",
+      "title": "My desk, your desk",
+      "level": "B2",
+      "text": "When the insurance firm Halden gave up fixed desks, a researcher recorded who sat where. After three weeks, most employees had settled at 'their' desk again. She had expected that those who joined the firm after the change would go on moving, since they had never had a desk of their own. But they were the most settled of all. They did not know whose place was whose, so they arrived at half past seven, an hour before anybody else, and took the row beside the kitchen. The managers were at the other end of the building. Working from home was allowed only from the second year.",
+      "ask": "What did the researcher find out about the newest employees?",
+      "options": [
+        {
+          "text": "They sat closer to the managers.",
+          "why": "The managers were at the other end of the building."
+        },
+        {
+          "text": "They came in before their colleagues.",
+          "correct": true,
+          "why": "They arrived an hour before anybody else.",
+          "proof": "an hour before anybody else"
+        },
+        {
+          "text": "They changed desks more frequently.",
+          "why": "The researcher had expected this, but they were the most settled of all."
+        },
+        {
+          "text": "They worked from home more often.",
+          "why": "This was allowed only from the second year."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-letters",
+      "title": "Two ways to spell one word",
+      "level": "B2",
+      "text": "In her letters, the merchant's wife Anna Thorne spells the word 'receive' in two ways. Earlier editors put this down to a lack of schooling, although her schooling was rather good. Others hoped to learn how she pronounced her words. The historian Paul Okoro disagrees with both. Anna used to call out to whoever was nearest: how do you write this? She then put down what she was told. Her sister's own letters spell the word one way, her husband's another, and Anna's show both. Each letter has its date, but none mentions who else was in the house. To learn that, Okoro looks at the spelling.",
+      "ask": "What do the spellings tell Paul Okoro about Anna Thorne?",
+      "options": [
+        {
+          "text": "how she pronounced her words",
+          "why": "Others hoped for this, but the spellings came from other people."
+        },
+        {
+          "text": "which people were with her",
+          "correct": true,
+          "why": "She wrote what the nearest person told her. Her sister and her husband each had their own spelling.",
+          "proof": "To learn that, Okoro looks at the spelling"
+        },
+        {
+          "text": "how well she had been taught",
+          "why": "Earlier editors thought so, but her schooling was rather good."
+        },
+        {
+          "text": "when each letter was written",
+          "why": "Each letter has its date, so he does not need the spelling for this."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-spoon",
+      "title": "The heavy spoon",
+      "level": "B2",
+      "text": "At Kelmore University, 120 people were given a bowl of the same yoghurt. Half of them ate it with a light spoon, and half with a heavy one. The team, led by Hana Sato, had expected higher marks for the taste in the second group, but there was no difference. Nor was there any in the time that people took. About as many asked for more in one group as in the other. But the washing-up brought a surprise. After the heavy spoons, twice as much yoghurt was left in the bowls. Sato's explanation is simple. The heavy spoon was too thick to reach the bottom edge of the bowl.",
+      "ask": "What was different about the people with the heavy spoon?",
+      "options": [
+        {
+          "text": "They gave the yoghurt better marks.",
+          "why": "Sato had expected this, but there was no difference."
+        },
+        {
+          "text": "They took more time over their food.",
+          "why": "There was no difference in the time either."
+        },
+        {
+          "text": "They left more yoghurt in their bowls.",
+          "correct": true,
+          "why": "There was twice as much, because the spoon did not reach the edge.",
+          "proof": "twice as much yoghurt was left in the bowls"
+        },
+        {
+          "text": "They asked for more yoghurt afterwards.",
+          "why": "About as many people asked for more in one group as in the other."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-mower",
+      "title": "A box in the hall",
+      "level": "B1",
+      "text": "Our neighbours have a robot that cuts their grass. My father always laughed at it. He likes the work, and has had plenty of time since he retired. His back is fine, too. So we were surprised when he came home with a robot in May. Only my little sister was not surprised. In April, she had seen him nearly cut a frog in two. She cried until he gave her his word that he would never use his old mower again. The robot stops when something moves in front of it. My father sits beside it now, and tells it which corners it has missed.",
+      "ask": "Why did the father buy a robot to cut the grass?",
+      "options": [
+        {
+          "text": "He wanted to have more free time.",
+          "why": "He has had plenty of time since he retired, and he likes the work."
+        },
+        {
+          "text": "He had made somebody a promise.",
+          "correct": true,
+          "why": "He gave her his word that he would never use his old mower again.",
+          "proof": "he gave her his word"
+        },
+        {
+          "text": "He had liked the one next door.",
+          "why": "He always laughed at the robot of the neighbours."
+        },
+        {
+          "text": "He had problems with his back.",
+          "why": "The text says that his back is fine."
+        }
+      ]
+    },
+    {
+      "kind": "one-right",
+      "id": "on-elms",
+      "title": "Forty trees",
+      "level": "B1",
+      "text": "Morley Street in Morvale has forty trees, all of them limes. Fifty years ago, there were forty limes here too, but each of them belonged to the family in the house behind it. People decided for themselves when to cut a branch, and one man painted his tree white. The trees were smaller than today's. Then a storm brought them all down in a single night. The town paid for new ones, on condition that they would be its own. They are well looked after, says Mrs Hale, who has lived there since 1970. But in the old days, she used to give hers a birthday party.",
+      "ask": "What do we learn about the trees of fifty years ago?",
+      "options": [
+        {
+          "text": "They were taller than the trees of today.",
+          "why": "The text says that they were smaller."
+        },
+        {
+          "text": "They were of several different kinds.",
+          "why": "They were all limes, as they are today."
+        },
+        {
+          "text": "They were cut down to make more room.",
+          "why": "A storm brought them down in a single night."
+        },
+        {
+          "text": "They were owned by several families.",
+          "correct": true,
+          "why": "Each tree belonged to the family in the house behind it.",
+          "proof": "each of them belonged to the family in the house behind it"
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-benches",
+      "title": "Nine benches",
+      "level": "B2",
+      "text": "A bench costs less than almost anything else that a town can put in a street, and causes more quarrels. In Pennerby, where I live, the council removed nine of them from the main square in 2019. It said that the repairs had become too expensive. In the year before, however, as a reporter found out, the town had spent nothing on its benches at all. What had really happened was that two shopkeepers had written to the council, and asked for them to go. They did not like the teenagers who sat there in the evenings.\n\nI had expected an outcry from the old people of the town, who used to rest there on their way home. There was none. They simply stopped coming, and when I asked one of them why she had not complained, she said that she had not wanted to be a nuisance. It was the teenagers who did something. They sat down on the steps of the library, wrote a letter of four sentences asking for the benches back, and collected nine hundred signatures for it in a month.\n\nLast year, the benches came back. They are no longer in front of the shops, but on the north side of the square, beside the church. I thought that this was a mistake, since there is little sun. I was wrong. In the old days, I hardly ever saw more than half of them in use. Now I have to be there before ten if I want a seat, and in the evening I have no chance.",
+      "ask": "According to the writer, which statements about the benches in Pennerby are true?",
+      "options": [
+        {
+          "text": "They were removed because repairs cost too much.",
+          "why": "The council said so, but it had spent nothing on the benches."
+        },
+        {
+          "text": "Old people complained when they were removed.",
+          "why": "There was no outcry. The old people simply stopped coming."
+        },
+        {
+          "text": "Shopkeepers had asked the council to remove them.",
+          "correct": true,
+          "why": "Two shopkeepers had written to the council, because of the teenagers.",
+          "proof": "two shopkeepers had written to the council, and asked for them to go"
+        },
+        {
+          "text": "Teenagers did something to get them back.",
+          "correct": true,
+          "why": "They wrote a letter and collected nine hundred signatures.",
+          "proof": "It was the teenagers who did something"
+        },
+        {
+          "text": "They now stand in another part of the square.",
+          "correct": true,
+          "why": "They used to be in front of the shops, and are now on the north side.",
+          "proof": "on the north side of the square, beside the church"
+        },
+        {
+          "text": "They are used less than they were in the past.",
+          "why": "They used to be half empty. Now the writer has to come early to find a seat."
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-bats",
+      "title": "Guests in the church",
+      "level": "B2",
+      "text": "The bats moved into the church at Little Cawley in the 1970s, and by law they may not be driven out. For the people who clean the building, they are above all a nuisance. In 2015, a biologist, Keira Lund, was asked whether she could find the animals another home.\n\nShe began by looking for the one that they had. Everybody had told her that it was under the roof, but there was not a single bat there. They lived behind a large painted board on the north wall, where the heating pipe runs. When the board was taken down, people feared for the painting, which is four hundred years old. There was not a mark on it. Lund then had a small room built against the outside of the same wall, with an opening that only a bat could use. By the end of the second summer, the animals had all moved into it, and the board was back in its place.\n\nThe village had hoped that the story would bring visitors. In the first week, folding chairs were put out in the evening, so that people could watch the bats leave. But they leave an hour after sunset, when it is too dark to see them, and the chairs have been in the cellar ever since.\n\nLund still comes every August to count the animals. In 2015 there were 410 of them, and last year there were 260. The room is warm and dry, and she has found no signs of an illness. She does not know the reason for the fall, and says so to anyone who asks.",
+      "ask": "Which statements about the bats of Little Cawley are true?",
+      "options": [
+        {
+          "text": "They live in a room that was built for them.",
+          "correct": true,
+          "why": "The room is on the outside of the north wall, and they all moved into it.",
+          "proof": "the animals had all moved into it"
+        },
+        {
+          "text": "They were found in the space under the roof.",
+          "why": "Everybody had said so, but there was not a single bat there."
+        },
+        {
+          "text": "There are fewer of them than there were in 2015.",
+          "correct": true,
+          "why": "Lund counted 410 in 2015, and 260 last year.",
+          "proof": "last year there were 260"
+        },
+        {
+          "text": "Visitors come to watch them in the evenings.",
+          "why": "It is too dark to see them, and the chairs are in the cellar."
+        },
+        {
+          "text": "They did some damage to an old painting.",
+          "why": "People feared this, but there was not a mark on it."
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-wreck",
+      "title": "The wreck of the Margareta",
+      "level": "B2",
+      "text": "When the wreck of the Margareta was found in 1998, there was talk of treasure. The ship had gone down in the autumn of 1671, and letters by her owner spoke of silver. A newspaper offered to pay for the divers. They brought up 14,000 yellow bricks, and the newspaper changed its mind before it had paid a penny. In the end, the money came from a university.\n\nShips often carried bricks or stones low down to keep them steady, and at first the archaeologist Tomas Reuter expected nothing more. But the Margareta had a load of stones for that purpose, below the bricks. In a town archive 900 kilometres away, his student Liv Dahl came across the accounts for a church tower. In the spring of 1671, the builders had paid for 14,000 yellow bricks from abroad. They never arrived.\n\nThe owner's letters are in the same archive, and Reuter has read them very closely. In four of them, written to four different merchants, the owner explains why he cannot pay them yet. In each, he mentions the silver that his ship will bring. Reuter draws his conclusion from this: the silver was a story for people who were losing their patience. Dahl is not convinced. A man in his position, she says, would hardly have named a port, a date and a weight if there had been nothing at all. The divers have been through only half of the ship so far, and she would like them to go back.",
+      "ask": "Which statements does the text support?",
+      "options": [
+        {
+          "text": "The bricks were on board to keep the ship steady.",
+          "why": "Reuter expected this at first, but there was a load of stones for that purpose."
+        },
+        {
+          "text": "The owner of the ship had debts when he wrote the letters.",
+          "correct": true,
+          "why": "He explains to four merchants why he cannot pay them yet.",
+          "proof": "the owner explains why he cannot pay them yet"
+        },
+        {
+          "text": "A newspaper paid for some of the work of the divers.",
+          "why": "It offered to pay, but changed its mind. The money came from a university."
+        },
+        {
+          "text": "Reuter and Dahl have different opinions about the silver.",
+          "correct": true,
+          "why": "Reuter calls it a story, and Dahl is not convinced.",
+          "proof": "Dahl is not convinced"
+        },
+        {
+          "text": "The divers have completed their search of the ship.",
+          "why": "They have been through only half of it so far."
+        },
+        {
+          "text": "The bricks had been bought for the tower of a church.",
+          "correct": true,
+          "why": "The accounts show that the builders had paid for 14,000 yellow bricks.",
+          "proof": "the builders had paid for 14,000 yellow bricks"
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-points",
+      "title": "A hundred points to share",
+      "level": "B2",
+      "text": "Students complain about group work for one reason above all: four people get the same mark, although two of them did the work. At Ferrow College, the lecturer Bram Visser tried to put this right. For one term, he asked every student to divide a hundred points among the members of the group, in secret, according to how much each had done. The marks were changed accordingly.\n\nHe had been warned that everybody would simply give everybody the same. Hardly anyone did. The numbers went up and down so wildly that he could make no sense of them, until he read the essays in which the students described their term. In several groups, two of the four had come to an agreement early on. 'I gave her forty, and she gave me forty,' one of them wrote. 'It seemed safer.'\n\nIn the second term, Visser dropped the points, and there was one mark for the whole group again. This time, he changed something else. Until then, students had been free to find their own partners. Now he put the groups together himself, in the order in which people came through the door on the first morning. A colleague suggested that each group should also write down in the first week who would do what. Visser liked the idea, but left it for another year, because he wanted to change only one thing at a time.\n\nAt the end of the term, he counted the complaints in the essays. There were exactly as many as before. But most of them, he says with some pride, were now about him.",
+      "ask": "What does the text say about Visser's two terms?",
+      "options": [
+        {
+          "text": "In the first term, most students shared out their points equally.",
+          "why": "Visser had been warned of this, but hardly anyone did it."
+        },
+        {
+          "text": "In the first term, some students made a deal about their points.",
+          "correct": true,
+          "why": "Two of the four had agreed to give each other forty points.",
+          "proof": "two of the four had come to an agreement early on"
+        },
+        {
+          "text": "In the second term, the groups planned their tasks in writing.",
+          "why": "A colleague suggested this, but Visser left it for another year."
+        },
+        {
+          "text": "In the second term, the lecturer decided who worked together.",
+          "correct": true,
+          "why": "He put the groups together himself, in the order in which people arrived.",
+          "proof": "Now he put the groups together himself"
+        },
+        {
+          "text": "In the second term, the members of a group got different marks.",
+          "why": "There was one mark for the whole group again."
+        },
+        {
+          "text": "In the second term, the students wrote down fewer complaints.",
+          "why": "There were exactly as many as before, but on another subject."
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-silence",
+      "title": "Forty interviews",
+      "level": "B2",
+      "text": "A researcher who had recorded forty interviews used to spend months typing them. Today a program does the work in an afternoon, and there is much talk of what has been lost. While the fingers were busy, it is said, the mind began to ask questions. The linguist Noor Haddad, who typed for twelve years, does not remember it that way. Her mind, she writes in a recent essay, was on her back, which hurt.\n\nShe is no friend of the programs either. In a test of her own, they made nineteen mistakes on a page where a trained typist made four. Her advice is therefore old-fashioned: give the work to people who have learned it, and pay them properly. The money is there, she says, as long as it is not spent on a new program every year.\n\nOn other points, too, she disagrees with most of her colleagues. They want a transcript to show every pause, because eleven seconds of silence before a 'Yes' may mean something. Haddad had the pauses marked for years, and never found a use for them. The speaker may have been looking for his glasses. They want each quotation to be checked against the recording. With a good typist, she replies, this is a waste of an afternoon. And they want to do the first three interviews of each project with their own hands, to get a feeling for the material. She gets hers by reading.\n\nHer last point has caused the most trouble. Someone who has talked about his life for three hours, she writes, does not expect his voice to be kept for ever. Five years after the end of a project, the recordings should go.",
+      "ask": "Which of these opinions does Noor Haddad hold?",
+      "options": [
+        {
+          "text": "The programs are less accurate than people who type for a living.",
+          "correct": true,
+          "why": "In her test, they made nineteen mistakes where a trained typist made four.",
+          "proof": "they made nineteen mistakes on a page where a trained typist made four"
+        },
+        {
+          "text": "The work of typing helps researchers to think about their material.",
+          "why": "Others say so. Her own mind was on her back, which hurt."
+        },
+        {
+          "text": "The pauses in an interview should be marked in the written text.",
+          "why": "Her colleagues want this, but she never found a use for them."
+        },
+        {
+          "text": "The recordings should be given to trained people to be typed.",
+          "correct": true,
+          "why": "She advises researchers to give the work to people who have learned it.",
+          "proof": "give the work to people who have learned it"
+        },
+        {
+          "text": "The quoted sentences should be compared with the recording.",
+          "why": "Her colleagues want this. She calls it a waste of an afternoon."
+        },
+        {
+          "text": "The first few interviews should be typed by the researchers.",
+          "why": "Her colleagues want to do this, but she gets her feeling for the material by reading."
+        },
+        {
+          "text": "The recordings should be deleted some years after a project.",
+          "correct": true,
+          "why": "She thinks that they should go after five years.",
+          "proof": "Five years after the end of a project, the recordings should go"
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-holes",
+      "title": "Three rows of holes",
+      "level": "B2",
+      "text": "For ninety years, a flat piece of oak with three rows of holes lay in a cupboard of the town hall in Brennick, listed as a candle holder. A carpenter who repaired the cupboard in 2012 thought that it was for drying spoons. The historian Ilse Kampen, who happened to be working in the next room, asked to see it. She had read about such boards, and knew at once that it was a game.\n\nFinding the rules was harder. She had set her hopes on the records of the town court, where people often quarrelled about games, but these had been lost in a fire. A few old drawings show boards of the same kind, lying on a table with nobody near them. What helped her was a long letter written by a priest in 1580. He was angry that the young men of the town lost a week's wages at the board in a single evening, and to show his bishop how foolish it was, he described the game from the first throw to the last.\n\nWhen Kampen tried out his rules at the local school, each game was over in four minutes, and the player who began nearly always won. The pupils enjoyed themselves, but asked where the rest of it was. Then a girl of twelve had an idea: the second player should throw twice at the start. At once, the games became longer, and nobody could tell who would win. There is no evidence for this rule. Kampen prints it in her book all the same, with the girl's name beside it. The priest, she says, may have forgotten something. He was very angry.",
+      "ask": "What do we learn about the game and its rules?",
+      "options": [
+        {
+          "text": "A carpenter saw that the piece of wood was part of a game.",
+          "why": "He thought that it was for drying spoons. The historian knew what it was."
+        },
+        {
+          "text": "Records of the town court contained some of the rules.",
+          "why": "Kampen had hoped for this, but the records had been lost in a fire."
+        },
+        {
+          "text": "A pupil at a school thought of a rule that is in the book.",
+          "correct": true,
+          "why": "A girl of twelve had the idea, and Kampen prints it with her name.",
+          "proof": "Then a girl of twelve had an idea"
+        },
+        {
+          "text": "Young men in the town used to play the game for money.",
+          "correct": true,
+          "why": "The priest was angry that they lost a week's wages.",
+          "proof": "lost a week's wages at the board in a single evening"
+        },
+        {
+          "text": "Drawings of the time showed people with such a board.",
+          "why": "They show boards on a table, with nobody near them."
+        },
+        {
+          "text": "The pupils at a school found that the game was too slow.",
+          "why": "Each game was over in four minutes, and they asked for more."
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-fridays",
+      "title": "Closed on Fridays",
+      "level": "B2",
+      "text": "The printing firm Oda and Sons has closed on Fridays since March last year, for the same pay. Visitors who want to know how it is done usually ask first how much less the firm prints now. They are surprised by the answer. It prints exactly as much in a week as it did before, says the owner, Kenji Oda, and he can show them the figures.\n\nThis has its price. From Monday to Thursday, work starts at seven instead of eight, and it ends an hour later too. The breaks are the same as before, but the quiet hours have gone. It was in those hours that the young printers used to learn the trade from the older ones, over a cup of tea or a broken machine. For a time, nobody taught them anything. So Oda took on one more printer, a woman of sixty who had just retired from another firm. She does not print. She goes from one beginner to the next, and has no other duties.\n\nNot everything has turned out as he had hoped. He had been told that a firm with a free Friday could choose from dozens of people for every job. When he looked for a driver this spring, three people applied, as many as the last time. And a weekly newspaper and a theatre, which both need their printing done on a Friday, have taken their business to somebody else. Would he go back to five days? Oda shakes his head. On Fridays, he comes in alone and works on an old press in the cellar. His wife believes that he is at his desk.",
+      "ask": "What has changed at Oda and Sons since the firm began to close on Fridays?",
+      "options": [
+        {
+          "text": "The staff work longer hours on the other days.",
+          "correct": true,
+          "why": "Work starts an hour earlier and ends an hour later.",
+          "proof": "work starts at seven instead of eight, and it ends an hour later too"
+        },
+        {
+          "text": "More people apply when there is a job to fill.",
+          "why": "Oda had been told so, but three people applied, as many as the last time."
+        },
+        {
+          "text": "The firm has lost some of the customers it had.",
+          "correct": true,
+          "why": "A weekly newspaper and a theatre have gone to another firm.",
+          "proof": "have taken their business to somebody else"
+        },
+        {
+          "text": "The firm prints a smaller amount in each week.",
+          "why": "It prints exactly as much as it did before."
+        },
+        {
+          "text": "The firm has employed somebody to teach the trade.",
+          "correct": true,
+          "why": "The new printer goes from one beginner to the next.",
+          "proof": "So Oda took on one more printer"
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-smell",
+      "title": "Sixteen bottles",
+      "level": "B2",
+      "text": "The psychologist Edda Lorentz wanted to know what people who have grown up in the same house make of the same things. She invited forty pairs of brothers and sisters, and gave them sixteen photographs and sixteen small bottles to smell. What does this remind you of, she asked them, and she let them talk.\n\nOver the photographs, they soon agreed. One would mention a red kitchen chair, the other the uncle who had fallen off it, and so it went on. Each picture kept them busy for four minutes on average. A bottle was finished in less than two, but in a different mood. Floor polish was the hall of an aunt for one, and a school for the other, and neither would give way. Three pairs were still quarrelling at the bus stop.\n\nLorentz had expected to hear a great deal about childhood. In fact, most of what the smells brought back was from the last ten years: a hospital, a hired car, a hotel by a motorway. Nor did it matter whether a smell was pleasant. People had as much to say about old fish as about roses. She also asked them to name what was in the bottles. Soap and petrol gave no trouble, while coffee, cinnamon and vinegar were mixed up again and again.\n\nThe finding that she likes best was not planned. Two of the bottles had been filled with water, as a check. A third of the people smelled something in them, and could describe it in detail. For one woman, it was her grandfather's coat, when it had been raining. Her brother said that it was the dog.",
+      "ask": "What did Edda Lorentz find in her study?",
+      "options": [
+        {
+          "text": "The smells led to more disagreement than the photographs.",
+          "correct": true,
+          "why": "They soon agreed over the photographs, but neither would give way over a smell.",
+          "proof": "Three pairs were still quarrelling at the bus stop"
+        },
+        {
+          "text": "The smells reminded people mainly of their childhood.",
+          "why": "She had expected this, but most of the memories were from the last ten years."
+        },
+        {
+          "text": "The people had more to say about the pleasant smells.",
+          "why": "They had as much to say about old fish as about roses."
+        },
+        {
+          "text": "Some people described smells in bottles that had none.",
+          "correct": true,
+          "why": "Two bottles held only water, and a third of the people smelled something in them.",
+          "proof": "A third of the people smelled something in them"
+        },
+        {
+          "text": "The people talked longer about smells than about photographs.",
+          "why": "A picture kept them busy for four minutes, and a bottle for less than two."
+        },
+        {
+          "text": "Smells from the kitchen were the easiest for people to name.",
+          "why": "Coffee, cinnamon and vinegar were mixed up. Soap and petrol gave no trouble."
+        }
+      ]
+    },
+    {
+      "kind": "all-right",
+      "id": "ar-radio",
+      "title": "Enough apples",
+      "level": "B1",
+      "text": "Radio Halm has two microphones and about nine hundred listeners, and all of them live on one small island. At six in the morning, it begins with the times of the ferry. After that, people ring in. Someone has lost a cat, and someone else has too many apples. There is no news until lunch, and by then, says Pia Holm, who presents the programme, everybody knows it anyway.\n\nFor its first twenty years, the station broadcast from an old kitchen. Three years ago, water came through the roof there, and the transmitter stopped working. A new one cost more than the station had. The islanders held a party, a cake sale and a very long football match, but the money was only enough for paint and some chairs. Then the owner of a large radio company on the mainland offered to pay for the transmitter. He asked for one thing: in the evenings, the station should play his company's music programme. The islanders talked about it for two weeks, and then they said yes.\n\nToday the station has two rooms in the old school, with the new chairs and a dry roof. The transmitter works well, but it is no stronger than the last one. On the ferry, you can hear Pia Holm for about ten minutes, and then the sea is all that you hear. Some people on the island turn the radio off in the evening, because they do not like the music. But they are all back at six. The cat has been found, by the way. It had taken the ferry.",
+      "ask": "Which of these statements about Radio Halm are true?",
+      "options": [
+        {
+          "text": "The islanders collected the money for its transmitter.",
+          "why": "Their money was only enough for paint and chairs. A company paid for the transmitter."
+        },
+        {
+          "text": "In the evenings, it plays music from another company.",
+          "correct": true,
+          "why": "The owner of the company asked for this, and the islanders said yes.",
+          "proof": "in the evenings, the station should play his company's music programme"
+        },
+        {
+          "text": "People on the mainland are able to listen to it.",
+          "why": "The transmitter is no stronger than the last one, and on the ferry the sound soon stops."
+        },
+        {
+          "text": "It has moved to a different building on the island.",
+          "correct": true,
+          "why": "It used to be in an old kitchen, and now it has two rooms in the old school.",
+          "proof": "Today the station has two rooms in the old school"
+        },
+        {
+          "text": "The programme starts in the morning with the news.",
+          "why": "It starts with the times of the ferry. There is no news until lunch."
+        }
+      ]
+    }
+  ]
+}
