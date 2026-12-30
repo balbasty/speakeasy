@@ -202,6 +202,11 @@ node scripts/try-chart.ts <file.json> …
 | `table` | `title`, `head`, `rows` | 2 to 4 columns, 3 to 7 rows, up to 22 letters in a cell |
 | `steps` | `title`, `steps: [{ name, text }]`, `round?` | 5 to 9 steps. `round: true` where the last leads back to the first |
 
+A `line` or `bar` whose labels are times can have two more fields:
+
+- `from`: the index of the first label that is a forecast, counted from 0. The label before it is “now”. A forecast has at least two labels, and before it there are at least two for `line` and one for `bar`.
+- `events`: 1 to 4 `{ at, text }`, in order and at least 1 apart. `at` is the index of a label, or the half between two, such as 1.5. `text` has up to 70 letters and no full stop.
+
 - `features`: 3 to 5 `{ point, proof }`, what a good text says. The first is the overview, and names it. `proof` is copied from the model answer. The page shows them only afterwards.
 - `prompt`: one paragraph of 10 to 45 words. `model`: 150 to 210 words in 3 to 5 paragraphs, with no short forms, no “I” and no reasons. Each number in it stands in the figures, or is the sum or the difference of two of their values.
 

@@ -69,8 +69,8 @@ export interface Pair { id: string; title: string; theme: string; intro: Line; c
 /** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both, now and then. */
 export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
 export interface Card { describe: string; points: string[]; explain: string }
-/** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. `card`: what the learner gets in writing: the subject, three things to say and one to explain. */
-export interface Surprise { id: string; title: string; after?: string; prompt: Line; card?: Card; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
+/** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. `card`: what the learner gets in writing: the subject, three things to say and one to explain. `figures`: what the learner presents. They stay on the screen to the end of the part. */
+export interface Surprise { id: string; title: string; after?: string; prompt: Line; card?: Card; figures?: Figure[]; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
 /** A short text to read aloud, and questions about its subject, each with one good answer. `main`: a good answer to what the text is about, which is always asked first. `text`: what the learner reads. In the examiner's voice it is the example, which is heard only afterwards. */
 export interface ReadOut { id: string; title: string; text: Line; main: string; asks: { ask: Line; model: string }[] }
 /** A recording to report on. `again`: what the examiner asks for before the second time. `points`: what a good report has most of, each with the words of the text that say it. */
