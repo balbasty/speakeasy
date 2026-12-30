@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-eight: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, only the speaking), IELTS Life Skills B1, and IELTS for UKVI (all four skills). First audience: French speakers. It prepares for an exam; it is not
+eight: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, skill by skill), IELTS Life Skills B1, and IELTS for UKVI (all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -185,12 +185,16 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
 Checked on 30 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/academic-b1-c2-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/faqs-documents/practice-material-languagecert-selt/languagecert-academic-selt/languagecert-academic-qualification-handbook.pdf) (version 9.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for B1 to C2, in four skills and 154 minutes. **The app has the speaking, 14 minutes.** The other skills are missing (`partly`), so the list says “Incomplete”.
+- One test for B1 to C2, in four skills and 154 minutes. The skills come one by one. `partly` in the content names those that are missing, and the list says “Incomplete” until there are none.
 - Speaking: the four parts of General, set in student life, 3, 2, 4 and 5 minutes. The text to read aloud is academic. The talk is about a figure on the screen: one minute for notes, up to two minutes to talk, then three questions. The figure stays until the end.
-- Twenty seconds to look at the text: the six practice tests say so, and the examiner in them too. LanguageCert's page says 30, and the app mentions it.
+- **The reading**, 50 minutes for 30 questions with one clock: six words to replace and a text with five gaps; a text with six missing sentences and eight to choose from; seven questions about four texts; one long text with six questions and four answers each. There are three papers for each part.
+  LanguageCert's page names three choices for the words to replace. The handbook and the practice tests have four, and so have we.
+- **The writing**, 50 minutes for two texts: a report of 150 to 200 words on a figure, and a formal essay of about 250 words. They count 40% and 60%. There are eight tasks for each. The report may give reasons and look ahead, which the reports of IELTS Academic must not do. The handbook also allows an argument or an article in part 1, but all six practice tests have a report.
+- The minutes for each part of the reading and the writing are our advice (10, 12, 12 and 16; 20 and 30). Not found: how many right answers give which score, whether the screen counts words or checks spelling, whether a title counts, and whether one can go back to an earlier part. The app says so.
+- Twenty seconds to look at the text to read aloud: the six practice tests say so, and the examiner in them too. LanguageCert's page says 30, and the app mentions it.
 - The scores go from 0 to 100, and the whole exam has their average: 40 is B1, 60 is B2, 75 is C1, 90 is C2. The speaking has the five criteria of General. The app gives no score.
 - **Who it is for:** on both lists of approved tests, with 60 in each skill for B2. LanguageCert presents it for the Student visa. GOV.UK does not say that it is only for students. Whether the scores for reading and writing count for settlement was not found, as for General, so the app says that it does not know.
-- Choices of ours: everything is written for about B2, there are always five questions, and never a third role play. After the reading aloud there are the main point and three more questions, one more than in the practice tests. All figures and their places are invented.
+- Choices of ours: everything is written for about B2, there are always five questions, and never a third role play. After the reading aloud there are the main point and three more questions, one more than in the practice tests. All figures and their places are invented. In the reading, some texts are about real events, and the others are invented.
 
 ## The exam: IELTS for UKVI
 
@@ -239,7 +243,7 @@ Version 5 stayed as it was. It already keeps, merges and rewrites exams and part
 - **Conversation:** the examiner asks; the learner answers aloud; follow-ups come next. "I asked a question back" plays the
   examiner's own answer.
 - **Parts that follow a script** (LanguageCert, and the listening of ISE II): one exercise for each part, with the official times. See below.
-- **Reading and writing** (ISE II, LanguageCert General, which has a clock for each of the two, and IELTS for UKVI): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
+- **Reading and writing** (ISE II; LanguageCert General and Academic and IELTS for UKVI, which have a clock for each of the two): texts and questions side by side, or one side at a time on a phone. The app marks reading and explains each answer with the sentence that proves it. For writing it counts time and words, then shows a checklist and a model answer, and says that it gives no mark. Answers and texts are only in the memory of the page.
 - **After each:** play back, tick a short checklist, compare with a model answer and useful phrases.
 
 ## The full mock exam
@@ -264,7 +268,7 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
 
 ### A mock exam of all four skills
 
-`/practise/whole`, only for an exam with four skills that each have a mock exam of their own: LanguageCert General SELT and both modules of IELTS for UKVI. It is listening, reading, writing and speaking, one after the other. Practise has a door to it and Home a button.
+`/practise/whole`, only for an exam with four skills that each have a mock exam of their own: LanguageCert General SELT, both modules of IELTS for UKVI, and LanguageCert Academic SELT once it has its listening. It is listening, reading, writing and speaking, one after the other. Practise has a door to it and Home a button.
 
 - **The same mock exams:** `src/app/screens/Whole.tsx` opens them with a `Leg` (`src/app/lib/whole.ts`): how to draw, what to say when one is over, and what comes next. Without it they are as before. Each keeps its own check, its clock, its saving and its result page.
 - **Breaks:** the result page of each skill. Nobody has to look at it, and nothing limits it. The last page says how long the breaks were.

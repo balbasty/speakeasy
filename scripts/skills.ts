@@ -47,15 +47,12 @@ function idsIn(x: unknown, all = new Set<string>()): Set<string> {
 /** “a, b and c” */
 export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 
-/** What each exam is called in the description of the site and in the terms, and what stands there where the app has only the speaking. */
-const NAMES: Record<string, [name: string, alone: string]> = { 'languagecert-general': ['LanguageCert General SELT', 'only the speaking for now'], 'languagecert-academic': ['LanguageCert Academic SELT', 'only the speaking'], 'ielts-ukvi': ['IELTS for UKVI', 'only the speaking part'] };
+/** What each exam is called in the description of the site and in the terms. */
+const NAMES: Record<string, string> = { 'languagecert-general': 'LanguageCert General SELT', 'languagecert-academic': 'LanguageCert Academic SELT', 'ielts-ukvi': 'IELTS for UKVI' };
 /** Fills the places of a page that are marked with the id of such an exam, as in `{ielts-ukvi}`: “, IELTS for UKVI (…)”, with what the app has of it. Without the exam, nothing stands there. */
 export function withSkills(html: string, table: Table): string {
-  for (const [id, [name]] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);
-  const out = html.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => { const own = NAMES[id], has = table[id]; if (!own) throw new Error(`There is a place for “${id}”, which is no such exam`); return has ? `, ${own[0]} (${amount(has, own[1])})` : ''; });
+  for (const [id, name] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);
+  const out = html.replace(/\{([a-z0-9-]+)\}/g, (_, id: string) => { const own = NAMES[id], has = table[id]; if (!own) throw new Error(`There is a place for “${id}”, which is no such exam`); return has ? `, ${own} (${amount(has)})` : ''; });
   return out;
 }
-function amount(has: readonly Skill[], alone: string): string {
-  const gone = ALL.filter(s => !has.includes(s));
-  return !gone.length ? 'all four skills' : has.length === 1 ? alone : has.length === 2 ? `only ${listed(has.map(s => `the ${s}`))} for now` : `${listed(has)} for now, and no ${listed(gone)} yet`;
-}
+const amount = (has: readonly Skill[]): string => (has.length === ALL.length ? 'all four skills' : has.length > 1 ? `only ${listed(has)}` : `only the ${listed(has)}`);

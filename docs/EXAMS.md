@@ -13,7 +13,7 @@ Until then they are marked "to check".
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home B1, then A1 and A2.
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
-9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **the speaking is in the app.** Reading, writing and listening come next, in any order. No person has listened to its sounds yet, and no teacher has read its content.
+9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): the skills come one by one, and `partly` in its content names what is missing. The reading has three papers for each part, and the writing eight tasks for each. No person has listened to its sounds yet, and no teacher has read its content.
 10. C1 and C2 after that.
 
 ## Catalogue
@@ -37,7 +37,7 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Role play | `roleplay` | LanguageCert | yes |
 | Decide together from pictures or cards | `decide` | LanguageCert, IELTS Life Skills with a partner | yes; the app's examiner or partner has fixed lines, said openly |
 | Listen twice, answer aloud | `listening` | LanguageCert | yes; the learner compares the answers |
-| Listen twice, choose or write the answer | `finish`, `dialogues`, `notes`, `debate` | LanguageCert General | yes; the app marks it, because every question has a right answer |
+| Listen twice, choose or write the answer | `finish`, `dialogues`, `notes`, `debate` | LanguageCert General and Academic | yes; the app marks it, because every question has a right answer |
 | Listen twice, make notes, report aloud | `report` | ISE II | yes; the learner compares the points |
 | Read a short text aloud, then answer | `aloud` | LanguageCert General and Academic | yes; the learner and an example one after the other, no score |
 | Short talk on a surprise subject | `talk` | LanguageCert B1 and General, IELTS Life Skills, IELTS (from a card), LanguageCert Academic (from a figure) | yes |
@@ -46,10 +46,10 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Discuss something with a partner | `discuss` | IELTS Life Skills | yes; the partner has fixed lines |
 | Talk from a picture | | GESE 2 and 3 (to check), PTE Home | no |
 | Repeat a sentence, retell a story | | PTE Home | in part, in general practice |
-| Read one long text: titles, true statements, gaps, or a, b, c, d | `reading` | ISE II, LanguageCert General, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
-| Read several short texts: which text, true statements, gaps | `texts` | ISE II, LanguageCert General | yes, marked too |
-| Choose a word, or a missing sentence | `words`, `missing` | LanguageCert General | yes; the app marks it, because every question has a right answer |
-| Write from texts, or about a short one | `sources` | ISE II, LanguageCert General | yes; time, word count, checklist and model answers, but no grade |
+| Read one long text: titles, true statements, gaps, or a, b, c, d | `reading` | ISE II, LanguageCert General and Academic, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
+| Read several short texts: which text, true statements, gaps | `texts` | ISE II, LanguageCert General and Academic | yes, marked too |
+| Choose a word, or a missing sentence | `words`, `missing` | LanguageCert General and Academic | yes; the app marks it, because every question has a right answer |
+| Write from texts, about a short one, or about a figure | `sources` | ISE II, LanguageCert General, LanguageCert Academic (a figure) | yes; time, word count, checklist and model answers, but no grade |
 | Write about a subject: letter, essay, report, story | `writing` | every four-skills test | yes, the same way |
 
 The first three have their own course in `practice.ts` and `mock.ts`. The spoken ones after them follow a **script** (`src/app/lib/script.ts`): a list of moves, each with the lines of the

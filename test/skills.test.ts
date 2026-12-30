@@ -35,13 +35,12 @@ describe('the skills that the app has of an exam', () => {
 });
 
 describe('what the app says of them', () => {
-  // The words of LanguageCert General as they were while its skills came one by one.
   it.each<[Skill[], string, string]>([
-    [['speaking'], 'This app has only the speaking part of this exam. Listening, reading and writing are not here yet.', 'only the speaking for now'],
-    [['speaking', 'listening'], 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.', 'only the speaking and the listening for now'],
-    [['speaking', 'listening', 'reading'], 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.', 'speaking, listening and reading for now, and no writing yet'],
+    [['speaking'], 'This app has only the speaking part of this exam. Listening, reading and writing are not here yet.', 'only the speaking'],
+    [['speaking', 'listening'], 'This app has the speaking and the listening of this exam. Reading and writing are not here yet.', 'only speaking and listening'],
+    [['speaking', 'listening', 'reading'], 'This app has the speaking, the listening and the reading of this exam. Writing is not here yet.', 'only speaking, listening and reading'],
     [ALL, 'This app has exercises for all four skills of this exam: speaking, listening, reading and writing.', 'all four skills'],
-    [['speaking', 'writing'], 'This app has the speaking and the writing of this exam. Listening and reading are not here yet.', 'only the speaking and the writing for now'],
+    [['speaking', 'writing'], 'This app has the speaking and the writing of this exam. Listening and reading are not here yet.', 'only speaking and writing'],
   ])('%j', (skills, whole, site) => { expect(isHere(skills)).toBe(whole); expect(withSkills(`a{${G}}{ielts-ukvi} and b`, { [G]: skills })).toBe(`a, LanguageCert General SELT (${site}) and b`); });
   it('stands in a marked place of the description and of the terms', () => {
     for (const f of ['index.html', 'public/terms.html']) { expect(page(f)).toContain(`{${G}}{languagecert-academic}{ielts-ukvi}`); expect(withSkills(page(f), {})).not.toMatch(/(General|Academic) SELT|IELTS for UKVI|\{[a-z-]+\}/); expect(withSkills(page(f), { 'ielts-ukvi': ['speaking'] })).toContain('B1, IELTS for UKVI ('); expect(withSkills(page(f), { 'languagecert-academic': ['speaking'] })).toContain('B1, LanguageCert Academic SELT (only the speaking) and IELTS'); }

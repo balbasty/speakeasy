@@ -4,11 +4,9 @@
   "level": "B2",
   "source": "https://selt.languagecert.org/academic-b1-c2-test",
   "partly": {
-    "here": "speaking",
+    "here": "speaking, reading and writing",
     "missing": [
-      "listening",
-      "reading",
-      "writing"
+      "listening"
     ],
     "minutes": 154
   },
@@ -148,6 +146,118 @@
     [
       "aloud-watched",
       "figure-listening"
+    ],
+    [
+      "report-loans",
+      "campus-book"
+    ],
+    [
+      "report-canteen",
+      "campus-canteen"
+    ],
+    [
+      "report-canteen",
+      "study-food-3"
+    ],
+    [
+      "report-jobs",
+      "campus-job"
+    ],
+    [
+      "report-rooms",
+      "campus-move"
+    ],
+    [
+      "report-rooms",
+      "figure-graduates"
+    ],
+    [
+      "view-translation",
+      "campus-exchange"
+    ],
+    [
+      "view-translation",
+      "study-words-3"
+    ],
+    [
+      "missing-lighthouse",
+      "aloud-cateyes"
+    ],
+    [
+      "texts-seeds",
+      "figure-plots"
+    ],
+    [
+      "texts-seeds",
+      "study-nature-1"
+    ],
+    [
+      "texts-signs",
+      "aloud-whistle"
+    ],
+    [
+      "texts-signs",
+      "study-words"
+    ],
+    [
+      "texts-signs",
+      "campus-exchange"
+    ],
+    [
+      "reading-rain",
+      "aloud-birdcount"
+    ],
+    [
+      "words-equals",
+      "study-numbers-1"
+    ],
+    [
+      "words-equals",
+      "study-numbers-2"
+    ],
+    [
+      "texts-notebooks",
+      "study-notes-1"
+    ],
+    [
+      "reading-loaf",
+      "study-words-2"
+    ],
+    [
+      "texts-signs",
+      "view-translation"
+    ],
+    [
+      "view-research",
+      "aloud-blue"
+    ],
+    [
+      "view-neighbours",
+      "aloud-whistle"
+    ],
+    [
+      "report-loans",
+      "figure-borrow"
+    ],
+    [
+      "report-music",
+      "campus-piano"
+    ],
+    [
+      "report-early",
+      "study-habits-3"
+    ],
+    [
+      "report-rooms",
+      "aloud-lift"
+    ],
+    [
+      "report-villages",
+      "figure-graduates"
+    ],
+    [
+      "report-evening",
+      "figure-online"
     ]
   ],
   "greeting": [
@@ -297,6 +407,40 @@
           }
         ],
         "name": "Talk about a figure"
+      }
+    ]
+  },
+  "paper": {
+    "minutes": 100,
+    "each": true,
+    "parts": [
+      {
+        "phase": "words",
+        "minutes": 10
+      },
+      {
+        "phase": "missing",
+        "minutes": 12
+      },
+      {
+        "phase": "texts",
+        "minutes": 12,
+        "name": "Which text?"
+      },
+      {
+        "phase": "reading",
+        "minutes": 16,
+        "name": "Long text"
+      },
+      {
+        "phase": "sources",
+        "minutes": 20,
+        "name": "Report on figures"
+      },
+      {
+        "phase": "writing",
+        "minutes": 30,
+        "name": "Essay"
       }
     ]
   },
@@ -2922,6 +3066,2869 @@
       "I talked for more than one minute, without a long pause.",
       "I joined my ideas with words such as \"although\", \"however\" or \"that's why\".",
       "I gave full answers to the questions after the talk."
+    ]
+  },
+  "words": {
+    "papers": [
+      {
+        "id": "words-tin",
+        "title": "A box without a key",
+        "subject": "the tin can and its opener",
+        "texts": [
+          {
+            "title": "A box without a key",
+            "text": "In 1810, a British merchant called Peter Durand took [7] a patent on a new way of keeping food: sealing it in containers of tinned iron. Meat and vegetables could now travel for months without going bad. There was one problem, however, to which he does not seem to have given much [8]. How were people supposed to get the food out?\n\nEarly tins were thick and heavy, and for decades the usual tools were a hammer and a chisel. It was not [9] 1855 that Robert Yeates, a London maker of knives and surgical instruments, produced an opener with a claw. Three years later, an American, Ezra Warner, patented a stronger one. It worked, but its blade was so dangerous [10] grocers are said to have opened tins before their customers carried them home.\n\nWhy did it take so long? One answer is that the early metal was too thick for a small hand tool, so there was little [11] in inventing one. The opener had to wait for a thinner tin."
+          }
+        ],
+        "questions": [
+          {
+            "type": "swap",
+            "items": [
+              {
+                "id": "words-tin-q1",
+                "n": 1,
+                "ask": "The two studies produced similar results, although they had been carried out in different countries by teams that never met.",
+                "mark": "carried out",
+                "options": [
+                  "called off",
+                  "conducted",
+                  "written up",
+                  "paid for"
+                ],
+                "answer": "b",
+                "why": "To carry out a study is to do it, and 'conduct a study' means the same.",
+                "not": {
+                  "a": "To call something off is to decide that it will not happen.",
+                  "c": "To write up a study is to put its results on paper, and that comes after the work.",
+                  "d": "Whoever pays for a study does not always do the work."
+                }
+              },
+              {
+                "id": "words-tin-q2",
+                "n": 2,
+                "ask": "The committee rejected the plan for a new laboratory on account of its cost, which had doubled within a year.",
+                "mark": "on account of",
+                "options": [
+                  "because of",
+                  "in spite of",
+                  "as part of",
+                  "apart from"
+                ],
+                "answer": "a",
+                "why": "'On account of' gives the reason: it cost too much.",
+                "not": {
+                  "b": "This would mean that the cost was no reason to reject it.",
+                  "c": "A cost is not a larger plan that the decision could belong to.",
+                  "d": "This would mean that they accepted the cost and nothing else."
+                }
+              },
+              {
+                "id": "words-tin-q3",
+                "n": 3,
+                "ask": "Several participants withdrew from the experiment before the second interview, so the final group was rather small.",
+                "mark": "withdrew from",
+                "options": [
+                  "complained about",
+                  "took part in",
+                  "signed up for",
+                  "dropped out of"
+                ],
+                "answer": "d",
+                "why": "To withdraw from something is to leave it before it is finished.",
+                "not": {
+                  "a": "People can complain and still stay.",
+                  "b": "This is the opposite: they stayed, and the group would not be smaller.",
+                  "c": "This means that they put their names on the list, so the group would grow."
+                }
+              },
+              {
+                "id": "words-tin-q4",
+                "n": 4,
+                "ask": "The lecturer pointed out that the figures in the table were merely estimates and should not be quoted as facts.",
+                "mark": "merely",
+                "options": [
+                  "clearly",
+                  "mostly",
+                  "only",
+                  "probably"
+                ],
+                "answer": "c",
+                "why": "'Merely' means 'only': they were estimates and nothing more.",
+                "not": {
+                  "a": "This says how easy it was to see, and not that estimates are worth less.",
+                  "b": "This would mean that some of the figures were not estimates.",
+                  "d": "This would mean that the lecturer was not sure about it."
+                }
+              },
+              {
+                "id": "words-tin-q5",
+                "n": 5,
+                "ask": "The evidence for a link between the two diseases is tenuous, and few doctors are convinced by it.",
+                "mark": "tenuous",
+                "options": [
+                  "recent",
+                  "weak",
+                  "indirect",
+                  "surprising"
+                ],
+                "answer": "b",
+                "why": "Tenuous evidence is so thin that it hardly proves anything.",
+                "not": {
+                  "a": "Recent evidence is new, and it can be very strong.",
+                  "c": "Indirect evidence comes by another way, and it can still convince people.",
+                  "d": "Something surprising is not expected, and it can still be well proved."
+                }
+              },
+              {
+                "id": "words-tin-q6",
+                "n": 6,
+                "ask": "All essays must be submitted by noon on Friday, together with a list of the books that you have used.",
+                "mark": "submitted",
+                "options": [
+                  "signed",
+                  "corrected",
+                  "printed",
+                  "handed in"
+                ],
+                "answer": "d",
+                "why": "To submit an essay is to give it to the person who will mark it.",
+                "not": {
+                  "a": "You sign something when you write your name on it.",
+                  "b": "To correct an essay is to take out the mistakes.",
+                  "c": "A printed essay can still be lying on your desk."
+                }
+              }
+            ]
+          },
+          {
+            "type": "fill",
+            "items": [
+              {
+                "id": "words-tin-q7",
+                "n": 7,
+                "options": [
+                  "on",
+                  "up",
+                  "out"
+                ],
+                "answer": "c",
+                "why": "To take out a patent is to get one officially.",
+                "not": {
+                  "a": "To take on work or staff is to accept it.",
+                  "b": "To take up a hobby is to begin it."
+                },
+                "proof": "Peter Durand took [7] a patent"
+              },
+              {
+                "id": "words-tin-q8",
+                "n": 8,
+                "options": [
+                  "thought",
+                  "idea",
+                  "mind"
+                ],
+                "answer": "a",
+                "why": "To give thought to something is to think about it carefully.",
+                "not": {
+                  "b": "We say 'have an idea', and not 'give much idea to' something.",
+                  "c": "We say 'put your mind to' something. 'Give much mind' is not English."
+                },
+                "proof": "he does not seem to have given much [8]"
+              },
+              {
+                "id": "words-tin-q9",
+                "n": 9,
+                "options": [
+                  "since",
+                  "until",
+                  "by"
+                ],
+                "answer": "b",
+                "why": "'It was not until 1855 that ...' means that it happened in 1855, and not before.",
+                "not": {
+                  "a": "'Since' is for something that goes on from 1855 to now. The opener was produced once.",
+                  "c": "'By 1855' means 'in 1855 or before'. It does not go with 'it was not ... that' here."
+                },
+                "proof": "It was not [9] 1855 that Robert Yeates"
+              },
+              {
+                "id": "words-tin-q10",
+                "n": 10,
+                "options": [
+                  "as",
+                  "than",
+                  "that"
+                ],
+                "answer": "c",
+                "why": "'So' with an adjective goes on with 'that' and the result.",
+                "not": {
+                  "a": "'So ... as' compares two things. Here a result follows.",
+                  "b": "'Than' needs a word such as 'more' before it."
+                },
+                "proof": "its blade was so dangerous [10] grocers"
+              },
+              {
+                "id": "words-tin-q11",
+                "n": 11,
+                "options": [
+                  "point",
+                  "reason",
+                  "need"
+                ],
+                "answer": "a",
+                "why": "'There is little point in doing something' means that it hardly helps.",
+                "not": {
+                  "b": "We say 'little reason to invent', and not 'in inventing'.",
+                  "c": "We say 'little need to invent' or 'little need for'."
+                },
+                "proof": "there was little [11] in inventing one"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "words-moss",
+        "title": "Medicine from the bog",
+        "subject": "moss as a wound dressing",
+        "texts": [
+          {
+            "title": "Medicine from the bog",
+            "text": "When the First World War broke [7] in 1914, hospitals soon needed more cotton for dressings than anyone could supply. Charles Cathcart, a surgeon in Edinburgh, proposed an unlikely replacement: a small green plant called sphagnum, or bog moss.\n\nThe idea was not as odd [8] it sounds. Most of the cells in this moss are dead and empty, and they soak up liquid like a sponge. A dressing made of it can hold more than twice as much blood as one of cotton. The moss also makes the wound slightly acidic, which [9] bacteria from growing.\n\nAll over Britain, volunteers walked out into the wet hills to collect it, and dried and cleaned it at home. By 1918, a million dressings a month were being sent to hospitals abroad.\n\nOnce the war was [10], cotton became easy to get again, and most people forgot about the moss. That may be just as well. A bog takes thousands of years to form, and it can be dug away in a [11] of weeks."
+          }
+        ],
+        "questions": [
+          {
+            "type": "swap",
+            "items": [
+              {
+                "id": "words-moss-q1",
+                "n": 1,
+                "ask": "In the first chapter, the author outlines three theories, each of which is examined in detail later in the book.",
+                "mark": "outlines",
+                "options": [
+                  "finally rejects",
+                  "strongly criticises",
+                  "briefly describes",
+                  "carefully compares"
+                ],
+                "answer": "c",
+                "why": "To outline something is to give its main points and leave out the details.",
+                "not": {
+                  "a": "To reject a theory is to say that it is wrong.",
+                  "b": "To criticise a theory is to say what is bad about it.",
+                  "d": "To compare theories is to look at how they differ."
+                }
+              },
+              {
+                "id": "words-moss-q2",
+                "n": 2,
+                "ask": "The number of visitors to the museum remained steady throughout the year, except for a short period in the spring.",
+                "mark": "steady",
+                "options": [
+                  "constant",
+                  "impressive",
+                  "low",
+                  "high"
+                ],
+                "answer": "a",
+                "why": "A steady number hardly changes.",
+                "not": {
+                  "b": "An impressive number is large, and it can still go up and down.",
+                  "c": "A low number is small. A steady one can be large or small.",
+                  "d": "A high number is large. A steady one can be large or small."
+                }
+              },
+              {
+                "id": "words-moss-q3",
+                "n": 3,
+                "ask": "Students who are unable to attend a seminar should inform their tutor at least one day before it takes place.",
+                "mark": "inform",
+                "options": [
+                  "remind",
+                  "ask",
+                  "visit",
+                  "tell"
+                ],
+                "answer": "d",
+                "why": "To inform somebody is to give that person a piece of news.",
+                "not": {
+                  "a": "You remind people of something that they have heard before. This is new to the tutor.",
+                  "b": "The students do not need an answer. They have something to say.",
+                  "c": "A student can visit the tutor and say nothing about it, and can also inform a tutor by email."
+                }
+              },
+              {
+                "id": "words-moss-q4",
+                "n": 4,
+                "ask": "The results should be treated with caution, since only a small number of people took part in the trial.",
+                "mark": "treated with caution",
+                "options": [
+                  "checked once again",
+                  "interpreted carefully",
+                  "published immediately",
+                  "compared with others"
+                ],
+                "answer": "b",
+                "why": "With so few people, nobody should conclude too much from the results.",
+                "not": {
+                  "a": "Checking the same results again would not add any people. It is the conclusions that need care.",
+                  "c": "This says how soon other people should see them.",
+                  "d": "To compare results is to look at them side by side with others. You can do that with or without care."
+                }
+              },
+              {
+                "id": "words-moss-q5",
+                "n": 5,
+                "ask": "Ostensibly, the treaty was about trade, although historians now believe that its real purpose was to isolate a powerful rival.",
+                "mark": "Ostensibly",
+                "options": [
+                  "On the surface",
+                  "Above all",
+                  "For once",
+                  "From the start"
+                ],
+                "answer": "a",
+                "why": "'Ostensibly' means that it looked like this, but something else was behind it.",
+                "not": {
+                  "b": "This would make trade the most important purpose, and the sentence says that it was not.",
+                  "c": "This would mean that other treaties were not about trade.",
+                  "d": "This only says when it began, and it would mean that trade was a real purpose."
+                }
+              },
+              {
+                "id": "words-moss-q6",
+                "n": 6,
+                "ask": "The theory was widely accepted until the 1950s, when more exact measurements cast doubt on it.",
+                "mark": "cast doubt on",
+                "options": [
+                  "shed light on",
+                  "drew attention to",
+                  "raised questions about",
+                  "provided support for"
+                ],
+                "answer": "c",
+                "why": "To cast doubt on a theory is to make people less sure that it is right.",
+                "not": {
+                  "a": "To shed light on something is to help people understand it.",
+                  "b": "This would mean that more people noticed it. But it was widely known already.",
+                  "d": "This is the opposite: people would have been more sure of it."
+                }
+              }
+            ]
+          },
+          {
+            "type": "fill",
+            "items": [
+              {
+                "id": "words-moss-q7",
+                "n": 7,
+                "options": [
+                  "up",
+                  "out",
+                  "off"
+                ],
+                "answer": "b",
+                "why": "A war 'breaks out' when it begins.",
+                "not": {
+                  "a": "To break up is to come to an end or into pieces.",
+                  "c": "To break off is to stop suddenly, as in 'break off talks'."
+                },
+                "proof": "When the First World War broke [7] in 1914"
+              },
+              {
+                "id": "words-moss-q8",
+                "n": 8,
+                "options": [
+                  "as",
+                  "than",
+                  "that"
+                ],
+                "answer": "a",
+                "why": "'Not as odd as' compares two things.",
+                "not": {
+                  "b": "'Than' would need 'odder' before it.",
+                  "c": "'That' does not go with 'as odd'."
+                },
+                "proof": "The idea was not as odd [8] it sounds."
+              },
+              {
+                "id": "words-moss-q9",
+                "n": 9,
+                "options": [
+                  "avoids",
+                  "prevents",
+                  "refuses"
+                ],
+                "answer": "b",
+                "why": "To prevent something from growing is to stop it.",
+                "not": {
+                  "a": "You avoid something yourself. You cannot 'avoid bacteria from' doing something.",
+                  "c": "To refuse is to say no, and it does not go with 'from growing'."
+                },
+                "proof": "which [9] bacteria from growing"
+              },
+              {
+                "id": "words-moss-q10",
+                "n": 10,
+                "options": [
+                  "down",
+                  "off",
+                  "over"
+                ],
+                "answer": "c",
+                "why": "When a war is over, it has ended.",
+                "not": {
+                  "a": "A war that is 'down' is not English. Prices or computers can be down.",
+                  "b": "Something that is planned can be off, when it will not take place. This war did take place."
+                },
+                "proof": "Once the war was [10], cotton became easy to get again"
+              },
+              {
+                "id": "words-moss-q11",
+                "n": 11,
+                "options": [
+                  "question",
+                  "case",
+                  "matter"
+                ],
+                "answer": "c",
+                "why": "'In a matter of weeks' means 'in only a few weeks'.",
+                "not": {
+                  "a": "We say 'it is a question of time', but not 'in a question of weeks'.",
+                  "b": "We say 'in a case like this', but not with a length of time."
+                },
+                "proof": "it can be dug away in a [11] of weeks"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "words-equals",
+        "title": "Two lines of the same length",
+        "subject": "the equals sign",
+        "texts": [
+          {
+            "title": "Two lines of the same length",
+            "text": "For most of history, people did their mathematics in words. If two amounts were the same, a writer had to say so in a full sentence, and then say it again and [7]. In 1557, the Welsh scholar Robert Recorde grew tired [8] this. In a textbook with the odd title The Whetstone of Witte, he announced that he would replace the phrase 'is equal to' with a pair of parallel lines, since no two things could be more equal.\n\nHis lines were much longer than ours, and they were hardly an instant success. Other writers [9] on using words, or preferred signs of their own, and about sixty years went by [10] the sign was seen in print again.\n\nThe sign does more than save ink. When a whole statement can be seen at a glance, we can move its parts around in our heads and notice what is [11]. A sign that began as a short cut has become a tool for thinking."
+          }
+        ],
+        "questions": [
+          {
+            "type": "swap",
+            "items": [
+              {
+                "id": "words-equals-q1",
+                "n": 1,
+                "ask": "Unlike its predecessor, the new telescope can be controlled by astronomers from almost anywhere in the world.",
+                "mark": "its predecessor",
+                "options": [
+                  "the smaller one",
+                  "its original design",
+                  "its closest rival",
+                  "the earlier one"
+                ],
+                "answer": "d",
+                "why": "A predecessor is the person or thing that was there before.",
+                "not": {
+                  "a": "The word says nothing about size.",
+                  "b": "A design is a plan, and not a telescope that was in use before.",
+                  "c": "A rival is there at the same time and tries to be better."
+                }
+              },
+              {
+                "id": "words-equals-q2",
+                "n": 2,
+                "ask": "It is generally assumed that these portraits were painted by a single artist, but nobody has ever proved it.",
+                "mark": "assumed",
+                "options": [
+                  "denied",
+                  "believed",
+                  "known",
+                  "hoped"
+                ],
+                "answer": "b",
+                "why": "To assume something is to think that it is true without a proof.",
+                "not": {
+                  "a": "To deny something is to say that it is not true.",
+                  "c": "What is known has been proved, and this has not.",
+                  "d": "To hope for something is to want it, and here nobody says what they want."
+                }
+              },
+              {
+                "id": "words-equals-q3",
+                "n": 3,
+                "ask": "The library has extended its opening hours, so that students can prepare for their exams late into the evening.",
+                "mark": "extended",
+                "options": [
+                  "increased",
+                  "discussed",
+                  "published",
+                  "reduced"
+                ],
+                "answer": "a",
+                "why": "To extend the hours is to make them longer.",
+                "not": {
+                  "b": "To discuss the hours is only to talk about them.",
+                  "c": "To publish them is to let everybody know them, and they could be the same as before.",
+                  "d": "This is the opposite: the library would close earlier."
+                }
+              },
+              {
+                "id": "words-equals-q4",
+                "n": 4,
+                "ask": "The two researchers fell out over the question of whose name should come first on the paper.",
+                "mark": "fell out",
+                "options": [
+                  "hesitated",
+                  "agreed",
+                  "argued",
+                  "worried"
+                ],
+                "answer": "c",
+                "why": "To fall out with somebody is to argue and stop being friends.",
+                "not": {
+                  "a": "To hesitate is to wait because you are not sure.",
+                  "b": "This is the opposite: they would have no quarrel.",
+                  "d": "To worry is to be afraid of something. It does not mean that they were angry with each other."
+                }
+              },
+              {
+                "id": "words-equals-q5",
+                "n": 5,
+                "ask": "Critics dismissed the novel as trivial when it came out, yet it went on to influence a whole generation of writers.",
+                "mark": "trivial",
+                "options": [
+                  "unrealistic",
+                  "unfinished",
+                  "unoriginal",
+                  "unimportant"
+                ],
+                "answer": "d",
+                "why": "Something trivial is not worth serious attention.",
+                "not": {
+                  "a": "An unrealistic story is not like real life, but it can still matter.",
+                  "b": "An unfinished novel has no end yet, and this one had come out.",
+                  "c": "An unoriginal novel copies others. It is a different complaint."
+                }
+              },
+              {
+                "id": "words-equals-q6",
+                "n": 6,
+                "ask": "This part of the river floods so frequently that the villagers have built their houses on tall wooden posts.",
+                "mark": "frequently",
+                "options": [
+                  "suddenly",
+                  "often",
+                  "badly",
+                  "quickly"
+                ],
+                "answer": "b",
+                "why": "'Frequently' means 'many times'.",
+                "not": {
+                  "a": "A sudden flood comes without a warning, but it may come only once.",
+                  "c": "A bad flood does a lot of damage. This is not about how many times it comes.",
+                  "d": "'Quickly' says how fast the water comes."
+                }
+              }
+            ]
+          },
+          {
+            "type": "fill",
+            "items": [
+              {
+                "id": "words-equals-q7",
+                "n": 7,
+                "options": [
+                  "again",
+                  "over",
+                  "more"
+                ],
+                "answer": "a",
+                "why": "'Again and again' means 'many times'.",
+                "not": {
+                  "b": "We say 'over and over', and not 'again and over'.",
+                  "c": "We say 'more and more', but that means a growing amount."
+                },
+                "proof": "say it again and [7]"
+              },
+              {
+                "id": "words-equals-q8",
+                "n": 8,
+                "options": [
+                  "from",
+                  "of",
+                  "with"
+                ],
+                "answer": "b",
+                "why": "To grow tired of something is to have had enough of it.",
+                "not": {
+                  "a": "'Tired from' names what has made your body tired, as in 'tired from the walk'. With 'grow', we say 'of'.",
+                  "c": "'Tired' does not go with 'with'."
+                },
+                "proof": "Robert Recorde grew tired [8] this."
+              },
+              {
+                "id": "words-equals-q9",
+                "n": 9,
+                "options": [
+                  "carried",
+                  "held",
+                  "stayed"
+                ],
+                "answer": "a",
+                "why": "To carry on doing something is not to stop.",
+                "not": {
+                  "b": "To hold on is to wait. We do not say 'hold on using'.",
+                  "c": "To stay on is to remain in a place or a job, and we do not say 'stay on using'."
+                },
+                "proof": "Other writers [9] on using words"
+              },
+              {
+                "id": "words-equals-q10",
+                "n": 10,
+                "options": [
+                  "since",
+                  "unless",
+                  "before"
+                ],
+                "answer": "c",
+                "why": "Sixty years went by first, and then the sign was printed again.",
+                "not": {
+                  "a": "'Since' would mean that the sign was printed again first, and then the years went by.",
+                  "b": "'Unless' means 'if not', and there is no condition here."
+                },
+                "proof": "about sixty years went by [10] the sign was seen in print again"
+              },
+              {
+                "id": "words-equals-q11",
+                "n": 11,
+                "options": [
+                  "leaving",
+                  "missing",
+                  "losing"
+                ],
+                "answer": "b",
+                "why": "What is missing should be there and is not.",
+                "not": {
+                  "a": "Something that is leaving is just going away. Here it is not there at all.",
+                  "c": "To lose is to have something no longer, and it needs an object here."
+                },
+                "proof": "notice what is [11]"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "missing": {
+    "papers": [
+      {
+        "id": "missing-lighthouse",
+        "title": "The glass that saved ships",
+        "subject": "lighthouse lenses",
+        "texts": [
+          {
+            "title": "The glass that saved ships",
+            "text": "At the end of the eighteenth century, a lighthouse was a rather unreliable friend to sailors. Its lamps burned oil, and behind them stood curved metal mirrors that were meant to throw the light out to sea. [12] In rain or mist, a ship could be dangerously close to the rocks before anybody on board noticed a thing.\n\nIn theory, a glass lens could do better. Light that passes through a lens is bent, and a lens of the right shape can gather the rays of a lamp into a single beam. The difficulty was one of size. A lens big enough for a lighthouse would have been extremely thick in the middle. [13] It would also have absorbed much of the very light that it was supposed to send out.\n\nThe French engineer Augustin Fresnel saw that most of this glass was unnecessary. What bends the light is the surface of a lens and not its thickness. [14] He therefore kept the curved surfaces, took away the useless glass behind them, and arranged what was left in rings around a small central lens. Others, as he later learned, had already had similar thoughts. [15] Fresnel made it work, by building his lens from many separate pieces, each of them ground to a slightly different angle.\n\nOn 25 July 1823, his first great lens was lit in the tower of Cordouan, off the west coast of France. It could be seen more than thirty kilometres away, which is about as far as the curve of the earth allows. [16] Above and below the lens, he still had to rely on small mirrors to catch the stray light, because the craftsmen of the day were unable to produce prisms that were large enough. In the great lighthouses of later years, glass replaced the metal altogether.\n\nFresnel did not live to see them. He died in 1827, at the age of thirty-nine, but his rings of glass spread along the coasts of the world. [17] Satellites now tell a captain exactly where the ship is, and some of the great lenses have been taken down and put in museums, where visitors take them for works of art. The principle, however, has found new work on land. Flat sheets marked with the same fine rings can be found in some solar panels and in the lamps of photographers."
+          }
+        ],
+        "questions": [
+          {
+            "type": "insert",
+            "options": [
+              {
+                "letter": "A",
+                "text": "In practice, they wasted about half of it."
+              },
+              {
+                "letter": "B",
+                "text": "Fortunately, this problem disappeared as soon as the lamps were improved."
+              },
+              {
+                "letter": "C",
+                "text": "As far as lighthouses were concerned, however, the idea had stayed on paper."
+              },
+              {
+                "letter": "D",
+                "text": "Few crews depend on them today."
+              },
+              {
+                "letter": "E",
+                "text": "Such a block would have been almost too heavy to lift up a tower."
+              },
+              {
+                "letter": "F",
+                "text": "Even so, this first version was not made entirely of glass."
+              },
+              {
+                "letter": "G",
+                "text": "It was one of these people who first showed him how to cut the rings."
+              },
+              {
+                "letter": "H",
+                "text": "Everything in between simply fills the space."
+              }
+            ],
+            "items": [
+              {
+                "id": "missing-lighthouse-q12",
+                "n": 12,
+                "answer": "A",
+                "why": "'They' are the mirrors, and 'it' is the light. This is why the light was unreliable.",
+                "not": {
+                  "B": "A problem has not been named yet, and in the next sentence ships are still in danger."
+                },
+                "proof": "curved metal mirrors that were meant to throw the light out to sea"
+              },
+              {
+                "id": "missing-lighthouse-q13",
+                "n": 13,
+                "answer": "E",
+                "why": "'Such a block' is the thick lens. 'It would also have absorbed' adds a second disadvantage.",
+                "not": {
+                  "B": "The next sentence goes on with 'also' and names one more disadvantage, so the problem has not gone."
+                },
+                "proof": "It would also have absorbed much of the very light"
+              },
+              {
+                "id": "missing-lighthouse-q14",
+                "n": 14,
+                "answer": "H",
+                "why": "Two surfaces do the work, and the glass between them does nothing. 'He therefore' takes that glass away.",
+                "not": {
+                  "E": "'He therefore' needs a reason why the glass is useless, and not one more word about its weight."
+                },
+                "proof": "What bends the light is the surface of a lens and not its thickness."
+              },
+              {
+                "id": "missing-lighthouse-q15",
+                "n": 15,
+                "answer": "C",
+                "why": "Others had the idea but did not build it for lighthouses. 'Fresnel made it work' is the contrast.",
+                "not": {
+                  "G": "He only learned of these people later, so they cannot have shown him anything.",
+                  "F": "No version has been built yet at this point."
+                },
+                "proof": "Others, as he later learned, had already had similar thoughts."
+              },
+              {
+                "id": "missing-lighthouse-q16",
+                "n": 16,
+                "answer": "F",
+                "why": "The next sentence explains what was not glass: small mirrors.",
+                "not": {
+                  "C": "The lens has just been lit in a real tower, so the idea was no longer on paper.",
+                  "B": "No problem has been named here: the light could be seen from very far away."
+                },
+                "proof": "he still had to rely on small mirrors to catch the stray light"
+              },
+              {
+                "id": "missing-lighthouse-q17",
+                "n": 17,
+                "answer": "D",
+                "why": "'Them' are the rings of glass. Satellites are the reason why crews need them less.",
+                "not": {
+                  "A": "This part is about lenses that worked well, and not about waste."
+                },
+                "proof": "Satellites now tell a captain exactly where the ship is"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "B",
+                "why": "Better lamps play no part in this text: the answer was a new kind of lens."
+              },
+              {
+                "letter": "G",
+                "why": "Fresnel heard of the others only later, so nobody had shown him how to do it."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "missing-map",
+        "title": "The town that was only ink",
+        "subject": "maps with false places",
+        "texts": [
+          {
+            "title": "The town that was only ink",
+            "text": "Making a map is slow and expensive; copying one is quick and cheap. For a mapmaker, this is a serious problem. If a rival's map shows the same rivers, roads and towns as yours, that proves nothing, because both of you have drawn the same real landscape. [12] A small mistake, put there on purpose, can do what a thousand correct details cannot.\n\nThe most famous trap of this kind is Agloe, in the state of New York. In the first half of the twentieth century, Otto Lindberg, the head of a map company, and his assistant Ernest Alpers made a name out of their mixed initials and gave it to a lonely crossing of two dirt roads. [13] Some years later, however, the name turned up on a map by another firm, Rand McNally, and it looked as if a thief had been caught.\n\nThe answer to this charge was a surprise. [14] According to the usual version of the story, somebody had seen Agloe on one of Lindberg's maps and had opened a shop at the crossing, under the name of the Agloe General Store. The map had not copied the town; the town had copied the map. [15] Some people who have lived in the area for a long time say that they remember no such shop. The name itself, at any rate, stayed on printed maps until the 1990s.\n\nIt is not always so clear why a false place was drawn. In the early 1970s, maps of one county in Colorado showed a mountain called Mount Richard, which does not exist. It was at least two years before the error was discovered. [16] Whether he was protecting his work, or simply wanted a mountain of his own, has never become clear.\n\nOther errors are quite innocent, and these can last the longest. For about a century, charts of the Coral Sea showed Sandy Island, a long strip of land to the west of New Caledonia. In time, it passed from paper into digital maps, although some sailors and pilots must have wondered about it. In 2012, an Australian research ship went to look. [17] Within days, the island had been taken off the best-known map on the internet. It is not often that scientists sail for weeks and come home with less land than they set out with."
+          }
+        ],
+        "questions": [
+          {
+            "type": "insert",
+            "options": [
+              {
+                "letter": "A",
+                "text": "His rivals insisted that the place was perfectly real."
+              },
+              {
+                "letter": "B",
+                "text": "Whether things really happened in this way is another matter."
+              },
+              {
+                "letter": "C",
+                "text": "It found open water, more than a thousand metres deep."
+              },
+              {
+                "letter": "D",
+                "text": "The shop is still in business today, and sells copies of both maps."
+              },
+              {
+                "letter": "E",
+                "text": "As far as they knew, there was nothing there that needed a name."
+              },
+              {
+                "letter": "F",
+                "text": "Its captain reported that the beach was much smaller than expected."
+              },
+              {
+                "letter": "G",
+                "text": "What you need is something that the world does not contain."
+              },
+              {
+                "letter": "H",
+                "text": "Suspicion fell on a county draughtsman whose first name was Richard."
+              }
+            ],
+            "items": [
+              {
+                "id": "missing-map-q12",
+                "n": 12,
+                "answer": "G",
+                "why": "Real places prove nothing, so you need one that is not real. The next sentence calls it 'a small mistake, put there on purpose'.",
+                "not": {
+                  "E": "'They' has no meaning yet, because Lindberg and Alpers come later."
+                },
+                "proof": "because both of you have drawn the same real landscape"
+              },
+              {
+                "id": "missing-map-q13",
+                "n": 13,
+                "answer": "E",
+                "why": "'They' are Lindberg and Alpers, who had put a name in an empty place. 'However' then brings in the surprise.",
+                "not": {
+                  "A": "No rival has been named yet. Rand McNally comes in the next sentence.",
+                  "D": "There is no shop yet, and only one map."
+                },
+                "proof": "gave it to a lonely crossing of two dirt roads"
+              },
+              {
+                "id": "missing-map-q14",
+                "n": 14,
+                "answer": "A",
+                "why": "This is the surprising answer, and the shop is the reason that the rivals gave.",
+                "not": {
+                  "B": "Nothing has been told yet that one could doubt. The story of the shop comes next.",
+                  "E": "This would be the view of Lindberg and his assistant, and it would answer nothing."
+                },
+                "proof": "The answer to this charge was a surprise."
+              },
+              {
+                "id": "missing-map-q15",
+                "n": 15,
+                "answer": "B",
+                "why": "The writer begins to doubt the story, and the next sentence gives the reason: some people remember no such shop.",
+                "not": {
+                  "D": "If the shop were still open, nobody could say that there was 'no such shop'."
+                },
+                "proof": "Some people who have lived in the area for a long time say that they remember no such shop."
+              },
+              {
+                "id": "missing-map-q16",
+                "n": 16,
+                "answer": "H",
+                "why": "The false mountain was called Richard too, and 'he' in the next sentence needs a man before it.",
+                "not": {
+                  "B": "It is certain that the mountain was false. And then nobody would be there for 'he'."
+                },
+                "proof": "Whether he was protecting his work"
+              },
+              {
+                "id": "missing-map-q17",
+                "n": 17,
+                "answer": "C",
+                "why": "'It' is the ship. There was only deep water, so the island was taken off the map.",
+                "not": {
+                  "F": "An island with a beach would be real, but this one was removed from the map."
+                },
+                "proof": "In 2012, an Australian research ship went to look."
+              }
+            ],
+            "unused": [
+              {
+                "letter": "D",
+                "why": "It is not even certain that there ever was a shop."
+              },
+              {
+                "letter": "F",
+                "why": "The ship found no island, so there was no beach either."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "missing-eels",
+        "title": "Where do eels come from?",
+        "subject": "the life of eels",
+        "texts": [
+          {
+            "title": "Where do eels come from?",
+            "text": "For most of its life, the European eel is an ordinary animal. It lives in rivers, ponds and ditches, eats whatever it can find, and is easy enough to catch. Yet for more than two thousand years, people could not say how it came into the world. [12] Aristotle, who studied a great many fish, concluded that eels had no parents at all, but simply formed out of mud.\n\nThe question was still open in the nineteenth century. In 1876, a student from Vienna was sent to the coast at Trieste to settle one part of it: did the male eel have the organs that every other male fish has? [13] His report was a cautious one, and he later turned to quite different subjects. His name was Sigmund Freud.\n\nA better clue came from the sea. Zoologists had long known a small, transparent creature, as flat as a leaf, and had given it a scientific name of its own. [14] Then, in 1896, the Italian zoologist Giovanni Grassi reported that one of these leaves had turned into a young eel in his aquarium.\n\nNow the search could move out into the ocean. From 1904 onwards, the Danish biologist Johannes Schmidt spent the best part of two decades collecting such larvae, as the young forms are called, all over the Atlantic. His method was simple. [15] Where he found the very smallest, the parents could not have been far away. The trail led him further and further from Europe, to the Sargasso Sea, a calm region of floating weed near Bermuda.\n\nSchmidt published his conclusion in the early 1920s, and it has been in the textbooks ever since. [16] He had seen neither an egg nor a full-grown eel in the place where both of them ought to be. About a century went by before anybody managed to follow adult eels there. In 2022, a team of researchers reported that they had fixed transmitters to eels from the rivers of the Azores, and that several of these had reached the Sargasso Sea.\n\n[17] What the animals do there, and at what depth, is still a private matter. Nobody has yet watched them mate in the wild. One of the most familiar fish in Europe, which has been smoked, fried and put into pies for centuries, has managed to keep the most important hour of its life to itself."
+          }
+        ],
+        "questions": [
+          {
+            "type": "insert",
+            "options": [
+              {
+                "letter": "A",
+                "text": "All that they gave away, however, was their route."
+              },
+              {
+                "letter": "B",
+                "text": "The younger a larva was, he reasoned, the less distance it had covered."
+              },
+              {
+                "letter": "C",
+                "text": "Schmidt himself soon went back and found the eggs that he needed."
+              },
+              {
+                "letter": "D",
+                "text": "The ancient Greeks had never found eggs in one, or managed to tell a male from a female."
+              },
+              {
+                "letter": "E",
+                "text": "Strictly speaking, however, he had not proved it."
+              },
+              {
+                "letter": "F",
+                "text": "He spent weeks cutting up some four hundred eels, without a clear result."
+              },
+              {
+                "letter": "G",
+                "text": "Few of them suspected that it might be the young of something much more familiar."
+              },
+              {
+                "letter": "H",
+                "text": "The largest ones, he believed, would lead him to the place of their birth."
+              }
+            ],
+            "items": [
+              {
+                "id": "missing-eels-q12",
+                "n": 12,
+                "answer": "D",
+                "why": "'One' is an eel. Without eggs or males, Aristotle, who was a Greek, had to think of something else.",
+                "not": {
+                  "F": "No man has been named yet, so 'he' has no meaning here."
+                },
+                "proof": "people could not say how it came into the world"
+              },
+              {
+                "id": "missing-eels-q13",
+                "n": 13,
+                "answer": "F",
+                "why": "'He' is the student. An unclear result goes with a cautious report.",
+                "not": {
+                  "H": "The student was asked about the organs of the male, and not about the place where eels hatch.",
+                  "D": "This is about the ancient Greeks, and here we are in 1876. The next sentence needs something about the student."
+                },
+                "proof": "His report was a cautious one"
+              },
+              {
+                "id": "missing-eels-q14",
+                "n": 14,
+                "answer": "G",
+                "why": "'Them' are the zoologists, and 'it' is the flat creature. 'Something more familiar' is the eel.",
+                "not": {
+                  "B": "No 'he' has been named in this part yet, and nobody has called the creature a larva."
+                },
+                "proof": "one of these leaves had turned into a young eel in his aquarium"
+              },
+              {
+                "id": "missing-eels-q15",
+                "n": 15,
+                "answer": "B",
+                "why": "This is his simple method: a small larva is young and has not come far.",
+                "not": {
+                  "H": "He looked for the very smallest, and not for the largest."
+                },
+                "proof": "Where he found the very smallest, the parents could not have been far away."
+              },
+              {
+                "id": "missing-eels-q16",
+                "n": 16,
+                "answer": "E",
+                "why": "The next sentence says why it was no proof: he had seen neither an egg nor an adult eel there.",
+                "not": {
+                  "C": "The next sentence says that he had seen no egg there.",
+                  "A": "'They' would have no meaning: only Schmidt has been named here."
+                },
+                "proof": "He had seen neither an egg nor a full-grown eel"
+              },
+              {
+                "id": "missing-eels-q17",
+                "n": 17,
+                "answer": "A",
+                "why": "'They' are the eels with transmitters. We know where they went, but not what they do there.",
+                "not": {
+                  "E": "'He' has no meaning here, because this part is about a team and its eels.",
+                  "C": "This part is about 2022, long after Schmidt, and nobody knows what the eels do there."
+                },
+                "proof": "several of these had reached the Sargasso Sea"
+              }
+            ],
+            "unused": [
+              {
+                "letter": "C",
+                "why": "He had seen no egg there, and what the eels do there is still unknown."
+              },
+              {
+                "letter": "H",
+                "why": "Schmidt looked for the smallest larvae, because they were nearest to the place of birth."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "texts": {
+    "papers": [
+      {
+        "id": "texts-seeds",
+        "title": "Kept for later",
+        "subject": "seed collections",
+        "texts": [
+          {
+            "letter": "A",
+            "text": "Most countries keep collections of seeds, so that farmers and plant breeders can return to old varieties when new ones fail. Such collections are themselves at risk from fire, flood, war or a broken freezer. For this reason, many of them send copies to the Svalbard Global Seed Vault, which was opened in 2008 inside a mountain on a Norwegian island, far north of the Arctic Circle. The seeds are kept at minus eighteen degrees, and the frozen ground would keep them cold even if the power failed. The vault works rather like a row of deposit boxes in a bank: each box belongs to whoever sent it, and nobody else may open it. The first withdrawal was made in 2015, when a research centre that had been driven out of Aleppo by the war in Syria asked for some of its boxes. It sowed the seeds, harvested new ones and, two years later, returned copies to the mountain."
+          },
+          {
+            "letter": "B",
+            "text": "The Seed Library is on the ground floor of the Wexcombe Building, next to the photocopiers, and is open to all students and staff of Harrowfield University. Take up to three packets each term, write their numbers in the green book, and sow the seeds somewhere they have a chance. All we ask for in return is a few seeds at the end of the summer. Let some of your plants flower, collect the seeds on a dry day, and bring them to us in a paper envelope, never in plastic, with the name of the plant and the year. Please do not bring any from squashes or pumpkins. These cross so easily with their neighbours that the next gardener may get something quite different from what the label promises. If nothing comes up, tell us anyway. There is no fine, and it helps the next person to know what cannot live on a windy fourth-floor balcony."
+          },
+          {
+            "letter": "C",
+            "text": "In the 1960s, archaeologists who were digging at Masada, an ancient fortress above the Dead Sea, came across some old date stones, the hard seeds of the fruit of a palm tree. These were stored away for about forty years, until Sarah Sallon, a doctor with an interest in medicinal plants, asked whether a few of them could be planted. In 2005, one came up. Tests on pieces of its shell showed that it was roughly two thousand years old, and the young palm was named Methuselah, after the oldest man in the Bible. There was just one disappointment. A date palm is either male or female, and this one was male, so it could bear no fruit. The team went back for more old stones, from other sites too, and this time some of the trees were female. One of these, Hannah, has since produced dates. The hot, dry air may explain how the seeds lasted so long, but nobody can say for certain."
+          },
+          {
+            "letter": "D",
+            "text": "It is comforting to think that a plant is safe once its seeds are in a freezer. I would not close a single seed bank, but I do question the comfort. To begin with, the method does not suit everything. The seeds of oaks, mangoes and many tropical trees die when they are dried, so they cannot be stored in the ordinary way. Moreover, a frozen seed learns nothing. While it sleeps, the insects, diseases and weather outside go on changing, and a plant that is woken in a century may be ready for a world that has gone. Finally, there is the question of knowledge. A packet gives us the name of a bean, but not when to sow it, what to grow beside it or how to cook it. That lives on in fields and kitchens. By all means let us build vaults, but for every coin that we put into ice, let us put another into soil."
+          }
+        ],
+        "questions": [
+          {
+            "type": "which",
+            "items": [
+              {
+                "id": "texts-seeds-q18",
+                "n": 18,
+                "text": "Which text admits that something about its subject is still not fully understood?",
+                "answer": "C",
+                "why": "Nobody can say for certain how the seeds lasted so long.",
+                "not": {
+                  "D": "It says what a packet does not tell us, but farmers do know these things."
+                },
+                "proof": "but nobody can say for certain"
+              },
+              {
+                "id": "texts-seeds-q19",
+                "n": 19,
+                "text": "Which text makes clear who has a right to the seeds that are stored?",
+                "answer": "A",
+                "why": "Each box belongs to the people who sent it, and nobody else may open it.",
+                "not": {
+                  "B": "Here all students and staff can take packets, so there is no question of a right."
+                },
+                "proof": "each box belongs to whoever sent it, and nobody else may open it"
+              },
+              {
+                "id": "texts-seeds-q20",
+                "n": 20,
+                "text": "Which text wants to hear from people who had no success?",
+                "answer": "B",
+                "why": "If nothing comes up, the library still wants to know.",
+                "not": {
+                  "C": "It speaks of a disappointment, but it asks nobody for news."
+                },
+                "proof": "If nothing comes up, tell us anyway."
+              },
+              {
+                "id": "texts-seeds-q21",
+                "n": 21,
+                "text": "Which text approves of a method, but warns against trusting in it too much?",
+                "answer": "D",
+                "why": "The writer would close no seed bank, but does not find the idea so comforting.",
+                "not": {
+                  "A": "It says why collections are at risk, and then shows the vault as a good answer to that.",
+                  "B": "It warns about two kinds of plants, and not about the method."
+                },
+                "proof": "I would not close a single seed bank, but I do question the comfort."
+              },
+              {
+                "id": "texts-seeds-q22",
+                "n": 22,
+                "text": "Which text refuses certain seeds because of what might grow from them?",
+                "answer": "B",
+                "why": "Squashes and pumpkins mix with their neighbours, so their seeds may give another plant.",
+                "not": {
+                  "D": "Some seeds cannot be stored here either, but that is because they die, and not because of what they become."
+                },
+                "proof": "Please do not bring any from squashes or pumpkins."
+              },
+              {
+                "id": "texts-seeds-q23",
+                "n": 23,
+                "text": "Which text describes something that was only achieved at the second attempt?",
+                "answer": "C",
+                "why": "The first palm could bear no fruit. After more stones had been planted, there were female trees and dates.",
+                "not": {
+                  "A": "Here seeds were sown again, but the first attempt had not failed."
+                },
+                "proof": "The team went back for more old stones"
+              },
+              {
+                "id": "texts-seeds-q24",
+                "n": 24,
+                "text": "Which text gives an example of an organisation that needed its seeds back?",
+                "answer": "A",
+                "why": "The research centre had lost its home in the war and asked for some of its boxes.",
+                "not": {
+                  "B": "This library asks for seeds in return, but there is no example of a time when it needed them."
+                },
+                "proof": "asked for some of its boxes"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "texts-signs",
+        "title": "Talking with the hands",
+        "subject": "sign languages",
+        "texts": [
+          {
+            "letter": "A",
+            "text": "A common mistake is to suppose that there is one sign language, shared by deaf people all over the world. In fact there are well over a hundred, and they differ from one another as spoken languages do. Nor do they follow the borders of speech. People in Britain and the United States can chat in English, but British Sign Language and American Sign Language are quite separate, and the American one is historically related to that of France. A second mistake is to treat signs as a set of gestures that stand for words of English. Sign languages have grammars of their own. In many of them, for instance, raised eyebrows help to turn a statement into a question, and the place in the air where a sign is made can show who did something, and to whom. These are not decorations. Remove them, and the sentence falls apart, just as an English one does when its words are put in the wrong order."
+          },
+          {
+            "letter": "B",
+            "text": "Linguists are seldom present at the birth of a language. In Nicaragua, they very nearly were. Until the late 1970s, most deaf children there grew up apart from one another, using a few signs that their own families had made up. Then special schools opened in the capital, Managua, and by 1983 several hundred pupils were meeting every day. Their teachers wanted them to read lips and to speak Spanish, with little success. On the buses and in the playground, however, the children were signing. At first, this was a rough mixture of what each of them had brought from home. What came next astonished researchers. The little ones who arrived later did not just copy the older pupils. They turned the mixture into something richer and more regular, with rules that nobody had taught them. The first pupils, who are adults now, still sign differently. It was the smallest children who made the language what it is."
+          },
+          {
+            "letter": "C",
+            "text": "British Sign Language for Beginners runs for ten weeks from October and is open to students of any subject at Harrowfield University. You need no previous knowledge, but please read this page before you put your name down. From the first minute of the first evening, voices are switched off. Our tutors are deaf, and they teach without speech and without an interpreter. Most people find this uncomfortable for a fortnight, and then wonder why they were ever worried. By December, you will be able to introduce yourself, ask the way and tell a short story. Do not expect to learn from lists of signs, because the face and the body carry a good part of the meaning. If you miss more than two evenings, we cannot let you take the final test. The course is worth ten credits. It does not qualify anybody to work as an interpreter, which takes years of further study."
+          },
+          {
+            "letter": "D",
+            "text": "Nora Groce's book, first published in 1985, is about an island where deafness was hardly thought of as a problem. For more than two hundred years, an unusually large number of people on Martha's Vineyard, off the coast of Massachusetts, were born deaf. Their neighbours simply learned to sign. Deaf islanders fished, farmed, voted and married like everybody else. Groce came too late to see this for herself, since the last of them had died in 1952, and there was little on paper. She depended instead on what elderly islanders could tell her. I did wonder, now and then, whether they were being generous, as people often are about the days when they were young. Yet on one point they hardly differ: nobody had thought of these neighbours as disabled. I closed the book unsure whether a disability is something in a person, or something in the people round about."
+          }
+        ],
+        "questions": [
+          {
+            "type": "which",
+            "items": [
+              {
+                "id": "texts-signs-q18",
+                "n": 18,
+                "text": "Which text prepares its readers for an awkward start?",
+                "answer": "C",
+                "why": "Most people feel uncomfortable for two weeks, because nobody speaks.",
+                "not": {
+                  "B": "The first signs were a rough mixture, but this text prepares nobody for anything. It tells what happened."
+                },
+                "proof": "Most people find this uncomfortable for a fortnight"
+              },
+              {
+                "id": "texts-signs-q19",
+                "n": 19,
+                "text": "Which text sets out to correct what many people believe?",
+                "answer": "A",
+                "why": "It names two common mistakes and says what is true.",
+                "not": {
+                  "D": "The island thought differently about deafness, but the text does not set out to correct a mistake.",
+                  "C": "It says what not to expect from the course, but not what people wrongly believe about signing."
+                },
+                "proof": "A common mistake is to suppose that there is one sign language"
+              },
+              {
+                "id": "texts-signs-q20",
+                "n": 20,
+                "text": "Which text is about work that relied on people's memories?",
+                "answer": "D",
+                "why": "Little had been written down, so Groce asked elderly islanders.",
+                "not": {
+                  "B": "Researchers are named here too, but the pupils were still signing when they came."
+                },
+                "proof": "She depended instead on what elderly islanders could tell her."
+              },
+              {
+                "id": "texts-signs-q21",
+                "n": 21,
+                "text": "Which text shows young people improving on what they were given?",
+                "answer": "B",
+                "why": "The small children made the mixture of the older pupils richer and more regular.",
+                "not": {
+                  "D": "The neighbours learned to sign, but the text does not say that they made the language better."
+                },
+                "proof": "They turned the mixture into something richer and more regular"
+              },
+              {
+                "id": "texts-signs-q22",
+                "n": 22,
+                "text": "Which text says what its readers will not yet be able to do afterwards?",
+                "answer": "C",
+                "why": "After the course, nobody can work as an interpreter.",
+                "not": {
+                  "A": "It says what signs are not, but it promises its readers nothing."
+                },
+                "proof": "It does not qualify anybody to work as an interpreter"
+              },
+              {
+                "id": "texts-signs-q23",
+                "n": 23,
+                "text": "Which text ends with a doubt about where a difficulty really lies?",
+                "answer": "D",
+                "why": "The writer is not sure whether a disability is in the person or in the others.",
+                "not": {
+                  "A": "This one ends with a comparison, and the writer has no doubt about it.",
+                  "B": "The end of this one is quite sure who made the language."
+                },
+                "proof": "unsure whether a disability is something in a person, or something in the people round about"
+              },
+              {
+                "id": "texts-signs-q24",
+                "n": 24,
+                "text": "Which text compares two countries that share a spoken language?",
+                "answer": "A",
+                "why": "People in Britain and the United States both speak English, but they sign differently.",
+                "not": {
+                  "B": "Spanish and Nicaragua are named, but no second country."
+                },
+                "proof": "British Sign Language and American Sign Language are quite separate"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "texts-notebooks",
+        "title": "Written on the day",
+        "subject": "laboratory notebooks",
+        "texts": [
+          {
+            "letter": "A",
+            "text": "Every student in the teaching laboratories keeps a notebook, and it is marked twice a term. Use a bound book with numbered pages, and not loose sheets. Write in ink. Begin each entry with the date and the aim of the work, and note what you do while you are doing it. A page that has been written up the next day will receive no marks, however tidy it is. If you make a mistake, draw a single line through it, so that it can still be read, and add your initials. Never tear out a page. Results that look wrong must be recorded like any others, with a comment if you can explain them. Notebooks stay in the building; if you need your figures elsewhere, take a photograph of the page. At the end of the course, you may fetch your book from the office in Room 12. Those that are still there on 30 June will be recycled."
+          },
+          {
+            "letter": "B",
+            "text": "Michael Faraday did not trust his memory, and his answer was to write things down. From the early 1830s, he gave a number to every paragraph in the diary of his laboratory, one after another through the years. By March 1860, he had passed sixteen thousand. A number is a modest invention, but it allowed him to point from one page to any other, and from this year's idea to the half-forgotten attempt that lay behind it. When the diary was finally printed, in the 1930s, it filled seven volumes. Few people will read them all, and yet for historians they are a rare gift. Faraday's articles show the finished house, with the floors swept and the door painted. In the diary we meet the ladders, the dust and the man himself, standing back with his head on one side and wondering why the wall is not straight. I know which of the two I would rather visit."
+          },
+          {
+            "letter": "C",
+            "text": "Last autumn, our research group gave up paper. The decision was made over one lunch and took eight months to carry out. I was the person who had argued for it, so let me be honest about both sides. Since the old books were scanned, we can search five years of work in a second. Nobody has to guess whether a figure is a one or a seven, and a partner in Lisbon can follow an experiment on the day it is done. On the other hand, nobody draws any more. My old books were full of little sketches, arrows and coffee stains, and I could find a result because I remembered what the page looked like. The program notes the exact minute of every change, which pleases the lawyers, but it has no margin to think in. Would I go back? No. But I have bought a cheap pad, which lies beside the keyboard, and I see that I am not the only one."
+          },
+          {
+            "letter": "D",
+            "text": "Who is a laboratory notebook for? Most beginners answer 'my teacher' or 'me'. A more useful answer is 'a stranger'. Imagine that somebody you have never met must repeat your work in three years' time, and cannot reach you by telephone. Would 'heated it as usual' be any help? What was usual? Which oven? Here is a simple test. Give one page to a friend from another course and ask her to explain, step by step, what you did. Wherever she hesitates, something has been left out, and it is nearly always something that seemed too obvious to mention. Do not aim for elegance. Short, ugly sentences will do, and so will abbreviations, as long as there is a list of them inside the front cover. The stranger, by the way, is less imaginary than she sounds. Open one of your own books after a long summer, and you will find that she is you."
+          }
+        ],
+        "questions": [
+          {
+            "type": "which",
+            "items": [
+              {
+                "id": "texts-notebooks-q18",
+                "n": 18,
+                "text": "Which text says what will happen to notebooks that nobody collects?",
+                "answer": "A",
+                "why": "Books that are still in the office on 30 June will be recycled.",
+                "not": {
+                  "B": "The diary was kept for a long time and then printed, but the text does not speak of books that nobody wanted."
+                },
+                "proof": "Those that are still there on 30 June will be recycled."
+              },
+              {
+                "id": "texts-notebooks-q19",
+                "n": 19,
+                "text": "Which text warns that writers forget to mention what seems clear to them?",
+                "answer": "D",
+                "why": "What has been left out nearly always seemed too obvious.",
+                "not": {
+                  "C": "Here the old notes were hard to read, but nothing had been left out.",
+                  "A": "It says what students must write down, but not what they usually forget."
+                },
+                "proof": "it is nearly always something that seemed too obvious to mention"
+              },
+              {
+                "id": "texts-notebooks-q20",
+                "n": 20,
+                "text": "Which text prefers the story behind some work to the polished result?",
+                "answer": "B",
+                "why": "The articles are the finished house, and the writer would rather visit the one with ladders and dust.",
+                "not": {
+                  "A": "It does not care for tidy pages either, but it gives a rule and tells no story.",
+                  "D": "It says 'do not aim for elegance', but this is advice about sentences."
+                },
+                "proof": "In the diary we meet the ladders, the dust and the man himself"
+              },
+              {
+                "id": "texts-notebooks-q21",
+                "n": 21,
+                "text": "Which text regrets something that was lost through a change?",
+                "answer": "C",
+                "why": "Since the group gave up paper, nobody draws any more.",
+                "not": {
+                  "D": "Something can be missing here too, but it was left out and not lost through a change."
+                },
+                "proof": "On the other hand, nobody draws any more."
+              },
+              {
+                "id": "texts-notebooks-q22",
+                "n": 22,
+                "text": "Which text reveals only at the end who it has been describing?",
+                "answer": "D",
+                "why": "The stranger in the text turns out to be the reader.",
+                "not": {
+                  "B": "It describes Faraday, but we have known this from the first word.",
+                  "C": "The end tells us something new about the writer, but we have known from the start who is speaking."
+                },
+                "proof": "you will find that she is you"
+              },
+              {
+                "id": "texts-notebooks-q23",
+                "n": 23,
+                "text": "Which text is about notes that were published long after they were made?",
+                "answer": "B",
+                "why": "The diary was kept in the nineteenth century and printed in the 1930s.",
+                "not": {
+                  "C": "Five years of work can be searched here, but only by the group and its partner."
+                },
+                "proof": "When the diary was finally printed, in the 1930s, it filled seven volumes."
+              },
+              {
+                "id": "texts-notebooks-q24",
+                "n": 24,
+                "text": "Which text gives no credit for notes that are made later?",
+                "answer": "A",
+                "why": "A page that is written up the next day gets no marks.",
+                "not": {
+                  "D": "It speaks of reading a book again later, and not of writing it later.",
+                  "C": "The program knows the minute of every change, but nobody loses anything because of it."
+                },
+                "proof": "A page that has been written up the next day will receive no marks"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "papers": [
+      {
+        "id": "reading-index",
+        "title": "Finding your way back",
+        "subject": "the index at the back of a book",
+        "texts": [
+          {
+            "title": "Finding your way back",
+            "text": "Tell people at a party that you write indexes for a living, and they look at you with kind concern. Surely, they say, a computer does that now. I came to the work by accident, long before I first heard this. My sister, a botanist, once asked me to help her with the index to a handbook of ferns, and I said no, because it sounded dull. Ten years later, I was a typist, and a historian sent me his new book, four hundred pages of it, all written by hand. When I had typed the last one, he asked whether I would make the index too, since nobody else had read the thing.\n\nAn index is not a list of the words in a book but a guide to its ideas. A computer will find every page on which 'marriage' is printed. It will miss the eleven pages on which a couple slowly stop speaking to each other. I read each book twice: once quickly, as any reader would, and once with a pencil. The second reading is an extra on the bill, and no author has ever minded that. What makes some of them uneasy is that I ask them for no advice. They have lists of their own, with everything that they think should go in, and I put these in a drawer until I have finished.\n\nThe tool is older than printing. In the thirteenth century, friars in Paris arranged the words of the Bible in alphabetical order, so that a preacher could find a passage without knowing it by heart. Copies were written by hand, and what stood on page forty in one might stand on page fifty-two in another, so the friars pointed to chapters instead. Printing changed this, but slowly. The earliest printed page numbers that we know of date from about 1470, and it was a long time before most printers bothered with them. A number in the corner is, after all, of little use without something at the back that sends you to it. I own an old book of sermons with no printed page numbers. An early reader has written 1, 2, 3 and so on in the corners. He got as far as 38.\n\nSince the sixteenth century at least, scholars have complained that some people read the index and nothing else. No doubt some do, and they can be excellent company. But when I hear the complaint, I think of my neighbour, a retired judge. He gets through every novel twice, and turns to the back of a history book only when he has reached the end of it, to look for a sentence that will not leave him alone. Nobody could call that laziness.\n\nNor is an index as neutral as it looks. Somebody has to decide whether 'taxes' deserves an entry and 'gardens' does not, and whether a minister's mistakes should appear under 'mistakes' or under 'decisions, difficult'. The author of a memoir once asked me to take out the line 'brother, quarrel with'. The quarrel filled six pages of his own book. He just did not want it to be so easy to find. I suggested 'brother, relations with', and he would not have that either. We argued for a week, and I was ready to leave the line as it stood. Then the brother himself rang us both. The six pages were perfectly fair, he said, but he had grandchildren. We gave in at once. If you look for the quarrel today, you will find it under 'brother, relations with'.\n\nSoftware sorts, counts and never forgets a comma. What it cannot do is imagine being somebody else: a nurse with five minutes to spare, a student on the night before an essay is due, an old friend of the author who wants to know, before anything else, whether he is mentioned. I keep all three in mind as I work. The friend is the most demanding. He looks for his own name first, as anybody would, and does not much mind what he finds there. Then he reads the book from the first page to the last. I know, because such friends write to me. One of them told me that he had found eleven mistakes, and had been bored since the second chapter. On the same day, he had sent the author a card. The author showed it to me with pride: 'I could not put it down.'"
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "reading-index-q25",
+                "n": 25,
+                "ask": "How did the writer begin to make indexes?",
+                "options": [
+                  "by finding mistakes in a handbook",
+                  "by asking a publisher for some work",
+                  "by typing the pages of an author",
+                  "by helping a relative with a task"
+                ],
+                "answer": "c",
+                "why": "The writer was a typist and had typed a historian's book. Then he asked for an index too.",
+                "not": {
+                  "a": "The handbook of ferns is mentioned, but nobody speaks of mistakes in it.",
+                  "b": "It was the historian who asked for something, and there is no publisher here.",
+                  "d": "The sister did ask for help, but the writer said no."
+                },
+                "proof": "When I had typed the last one, he asked whether I would make the index too",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-index-q26",
+                "n": 26,
+                "ask": "Why are some authors worried by the way the writer works?",
+                "options": [
+                  "They would rather choose the words themselves.",
+                  "They fear that they will pay for something extra.",
+                  "They dislike it when somebody marks their pages.",
+                  "They think that the work will take too long."
+                ],
+                "answer": "a",
+                "why": "They have lists of what should go in, but the writer does not look at them until the end.",
+                "not": {
+                  "b": "The second reading is an extra on the bill, but no author has ever minded that.",
+                  "c": "The writer uses a pencil, but the text does not say that this troubles them.",
+                  "d": "The writer reads each book twice, but nobody says that this takes too long."
+                },
+                "proof": "They have lists of their own, with everything that they think should go in",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-index-q27",
+                "n": 27,
+                "ask": "What does the writer say about the book of sermons?",
+                "options": [
+                  "Somebody began to number the pages.",
+                  "Somebody made an index at the back.",
+                  "Somebody copied parts of it by hand.",
+                  "Somebody wrote remarks in the corners."
+                ],
+                "answer": "a",
+                "why": "An early reader wrote numbers in the corners, but he stopped at 38.",
+                "not": {
+                  "b": "There is nothing at the back: this is why numbers would have been of little use.",
+                  "c": "Copies by hand are mentioned, but this book was printed.",
+                  "d": "It was numbers that he wrote there, and not remarks."
+                },
+                "proof": "He got as far as 38.",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-index-q28",
+                "n": 28,
+                "ask": "Why does the writer mention the judge?",
+                "options": [
+                  "He makes a complaint that scholars used to make.",
+                  "He looks at an index after finishing a book.",
+                  "He is good company in spite of a bad habit.",
+                  "He prefers novels to books that have an index."
+                ],
+                "answer": "b",
+                "why": "He turns to the back only when he has reached the end, so an index is not only for lazy people.",
+                "not": {
+                  "a": "The writer uses him against the complaint.",
+                  "c": "This is said of the people who read nothing but the index.",
+                  "d": "He reads novels twice, but the text does not say that he likes them better."
+                },
+                "proof": "only when he has reached the end of it",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-index-q29",
+                "n": 29,
+                "ask": "What happened to the line about the brother in the end?",
+                "options": [
+                  "It was cut from the memoir's index.",
+                  "It appeared in its first form.",
+                  "It was moved to another person's name.",
+                  "It was printed in a milder form."
+                ],
+                "answer": "d",
+                "why": "It became 'relations with', which says less than 'quarrel with'.",
+                "not": {
+                  "a": "The author asked for this, but the line is still there.",
+                  "b": "The writer was ready to leave it like that, but then the brother rang.",
+                  "c": "It is still under 'brother'. Only the word 'quarrel' has gone."
+                },
+                "proof": "you will find it under 'brother, relations with'",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-index-q30",
+                "n": 30,
+                "ask": "What does the writer suggest about the old friend's verdict on a book?",
+                "options": [
+                  "It depends on what the author says of him.",
+                  "It changes when he has read a little more.",
+                  "It is kinder than what he really thinks.",
+                  "It rests on a very small part of the book."
+                ],
+                "answer": "c",
+                "why": "He had found eleven mistakes and had been bored, but told the author that he could not put the book down.",
+                "not": {
+                  "a": "He does not much mind what he finds about himself.",
+                  "b": "He had been bored since the second chapter, and he read on to the end.",
+                  "d": "He reads the book from the first page to the last."
+                },
+                "proof": "One of them told me that he had found eleven mistakes, and had been bored since the second chapter.",
+                "focus": "inferred"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reading-rain",
+        "title": "Rain at Hollin Bridge",
+        "subject": "an old weather diary",
+        "texts": [
+          {
+            "title": "Rain at Hollin Bridge",
+            "text": "The notebooks came to the county archive in 1987, in a box that had once held washing powder. There were forty-one of them, one for each year from 1911 to 1951, and somebody entered them in the list as 'Diaries (weather), of little interest'. For a quarter of a century, nobody asked to see them. Then a student from Harrowfield University, Tomasz Bielak, took a summer job at the archive. The list had grown untidy, and he had to compare it with what was really on the shelves. One number stood there twice, so he sent for the box. The author of the diaries, Edith Marrable, had run the post office in the village of Hollin Bridge. A year earlier, when he was writing about what country postmen used to earn, he would have been glad of her. Now he found only rain.\n\nEvery morning at seven, before the post arrived, Miss Marrable went out to a jar in her garden, measured what was in it with a ruler, and wrote down the result. She noted the wind as well, and the first and the last frost of each winter. Now and then there is a remark, nearly always about people rather than the sky: 'Mr Pell says it was wetter when he was a boy. It was not.' In forty-one years, she missed nineteen mornings. They are scattered over all the seasons and all four decades. The space for the figure was never filled, but beside it there is always a short note: 'Funeral', 'Snow up to the window' and, underlined twice, 'Overslept'.\n\nWhen volunteers had typed out nearly fifteen thousand entries, two geographers made a graph of them. In the autumn of 1934, from one week to the next, the rainfall recorded in Hollin Bridge dropped by about a tenth, although nothing of the kind was noticed elsewhere in the county. Peter Achebe supposed that Miss Marrable had bought a new jar. Sunniva Holt had a photograph of a village wedding, dated 1931, with a row of young lime trees along the garden wall, and thought that these had begun to keep out the rain. But trees do not grow in a week, and the jar had never changed. That autumn, Miss Marrable had taken to writing her sevens without a bar, and the volunteers had typed most of them as ones. With this put right, a slower change came into view. After 1938, the figures sink little by little, and here the limes probably are to blame.\n\nWhat is one to do with such a diary? Dr Achebe would repair it. We know how fast a lime grows, he says, so we can calculate what the trees took away in each year, and put it back. Dr Holt would leave the rain alone. A figure that has been repaired, in her view, is a new figure, and Miss Marrable never wrote it. She would rather work with the frosts, which, she believes, the trees can hardly have changed. The two have published a pair of articles about this. Each has both of their names on it, and explains why the other article is mistaken.\n\nI enjoyed both, but my own curiosity goes in another direction. Here is somebody who went out at the same hour for forty-one years, to collect figures that no one had asked for. The archive has her bicycle lamp, her spectacles and a prize for handwriting. It does not have a single letter. On the first page of the first notebook, where one might hope for a word of explanation, there is the date, and then 'Dry'. If I had money for one more piece of research, I would give it to anybody who could tell me what had happened the day before.\n\nLast October, I went to Hollin Bridge with a copy of that page in my pocket. The post office is a private house now, with a low hedge where the wall used to be. The owner, a man of well over eighty, let me walk round the garden while he painted a window frame. I told him about the jar and the nineteen mornings. He had never been one for old papers, he said, and for the weather he had the radio. At the gate, I remarked that she must have been a patient woman. 'Patient?' he said, without looking up from his brush. 'If your ball went over that wall, you never saw it again.'"
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "reading-rain-q25",
+                "n": 25,
+                "ask": "Why did Tomasz Bielak ask for the box?",
+                "options": [
+                  "He was studying the weather in the county.",
+                  "He was putting the archive's list in order.",
+                  "He was looking for facts about people's pay.",
+                  "He was writing the history of one village."
+                ],
+                "answer": "b",
+                "why": "He had to compare the list with the shelves, and one number stood there twice.",
+                "not": {
+                  "a": "He found rain, but he had not been looking for it.",
+                  "c": "His essay about what postmen used to earn was a year old by then.",
+                  "d": "The village comes into it only because the diaries were written there."
+                },
+                "proof": "One number stood there twice, so he sent for the box.",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-rain-q26",
+                "n": 26,
+                "ask": "What does the text say about the mornings that Miss Marrable missed?",
+                "options": [
+                  "Most of them were in one season.",
+                  "Most of them were in the first years.",
+                  "She wrote down the reason for each.",
+                  "She filled them in when she returned."
+                ],
+                "answer": "c",
+                "why": "There is always a short note beside the space for the figure, such as 'Funeral'.",
+                "not": {
+                  "a": "They are scattered over all the seasons.",
+                  "b": "They are scattered over all four decades.",
+                  "d": "The space for the figure was never filled."
+                },
+                "proof": "beside it there is always a short note",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-rain-q27",
+                "n": 27,
+                "ask": "What was the reason for the sudden change in the figures in 1934?",
+                "options": [
+                  "The jar had been moved to the wall.",
+                  "Some of the figures had been misread.",
+                  "A new jar had been put in the garden.",
+                  "Some of the trees had grown taller."
+                ],
+                "answer": "b",
+                "why": "The volunteers had typed sevens as ones, so the rain seemed to drop from one week to the next.",
+                "not": {
+                  "a": "The wall and the jar are both in the text, but nobody says that the jar was moved.",
+                  "c": "Peter Achebe thought so, but the jar had never changed.",
+                  "d": "The trees probably caused the slower change after 1938. They could not do it in a week."
+                },
+                "proof": "the volunteers had typed most of them as ones",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-rain-q28",
+                "n": 28,
+                "ask": "What would Peter Achebe like to do with the diary?",
+                "options": [
+                  "work out how much rain is missing",
+                  "work with the dates of the frosts",
+                  "compare it with others in the county",
+                  "print the remarks about the village"
+                ],
+                "answer": "a",
+                "why": "He would calculate what the trees took away and put it back.",
+                "not": {
+                  "b": "This is what Dr Holt would rather do.",
+                  "c": "The county is mentioned, but he does not ask for other diaries.",
+                  "d": "The remarks are in the diary, but he does not speak of them."
+                },
+                "proof": "we can calculate what the trees took away in each year, and put it back",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-rain-q29",
+                "n": 29,
+                "ask": "What would the writer most like to know about Miss Marrable?",
+                "options": [
+                  "what had made her choose that hour",
+                  "what had made her stop in 1951",
+                  "what had made her begin in 1911",
+                  "what had made her miss so many days"
+                ],
+                "answer": "c",
+                "why": "The writer asks what had happened on the day before the first entry.",
+                "not": {
+                  "a": "She went out at the same hour for forty-one years, but the writer does not ask why it was seven.",
+                  "b": "The writer looks at the first page of the first notebook, and not at the last one.",
+                  "d": "She gave the reason for each of those mornings herself."
+                },
+                "proof": "I would give it to anybody who could tell me what had happened the day before",
+                "focus": "opinion"
+              },
+              {
+                "id": "reading-rain-q30",
+                "n": 30,
+                "ask": "What do we learn about the owner of the house at the end?",
+                "options": [
+                  "He measures the rain that falls.",
+                  "He has seen some of the diaries.",
+                  "He wants to plant another hedge.",
+                  "He met Miss Marrable as a boy."
+                ],
+                "answer": "d",
+                "why": "He remembers what happened when a ball went over her wall, so he had played there as a child.",
+                "not": {
+                  "a": "For the weather, he has the radio.",
+                  "b": "He had never been one for old papers.",
+                  "c": "There is a hedge already, and he does not speak of a new one."
+                },
+                "proof": "If your ball went over that wall, you never saw it again.",
+                "focus": "inferred"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "reading-loaf",
+        "title": "The last slice",
+        "subject": "words for the end of a loaf",
+        "texts": [
+          {
+            "title": "The last slice",
+            "text": "Every loaf has two ends, and English has never made up its mind what to call them. In my parents' house, it was the heel. The friend I share a flat with says the crust, although to me the crust is the part that goes all the way round. Dictionaries have both words, and a dozen more from all over the country, but they seldom tell you who says which. So I was delighted to hear that two students at Harrowfield University, Priya Raman and Callum Frith, had made it the subject of their second-year project.\n\nThey began with a questionnaire, tried it out on thirty people, and threw it away. The first line was 'What do you call the end of a loaf?', which everybody understood, but nearly half of those who received it had rung up a parent before they wrote anything down. Instead, the students stood outside supermarkets in six towns in the south, with a sliced loaf on a tray. They asked which slice people would choose for toast, and why they had not taken the last one. The word they wanted then came by itself. More than seven hundred people stopped. Sixty-four of them had to be left out, because they had talked cheerfully for several minutes and never called the thing anything but 'that'.\n\nThe students had expected to draw a map, with one word in this town and another in that. The map was a mess. In each of the towns, at least four words were in daily use, and age made no difference either. Nor did the fate of the last slice. Families that had fought over it and families that had put it out for the birds used the same words, with one child or with six. A pattern appeared only when they looked at who had stood at the breadboard in the morning. If it had been the father, people still used his word years later. If it had been a grandmother, they used hers, even if she came from the other end of the country, and quite a few of them laughed at the word that their own mother used.\n\nNot everybody is convinced. Ines Carvalho, who teaches statistics in the same building, has no quarrel with the tray or the numbers, and would have left out the sixty-four as well. Nor does it trouble her that grown men and women were asked about breakfasts of thirty or forty years ago: nobody, she says, forgets the breadboard. But she grew up in Newcastle, where she knows at least three words that are not in the report, and she can see no reason why families there should behave like those near the south coast. The students point out that they said so themselves, on page 31.\n\nThe report is a pleasure to read, and what I admire most in it is the tray. So much of what we know about language comes from people in quiet rooms, who know that they are being listened to and speak accordingly. Give them something to look at, and an unimportant question to answer, and they forget about you. I thought of trying it myself on a train, with a broken umbrella, to see how many names I could collect for the part that had come off, but I lost my nerve. What I did instead, in the Easter holidays, was to take the bus to all six of the towns, one after another, with the report in my bag. I spoke to nobody. I just stood outside the supermarkets and looked.\n\nLast week, I met Priya and Callum in a café near the library, where they were sharing a large plate of toast. Every evening for two months, they told me, they had eaten what was left of the loaf, and there had been a last slice for each of them. Callum, who grew up with the crust, now says the heel, as Priya does. They had just been asked to repeat their survey in Scotland. Priya said that it would be a great deal of work, that it would rain, and that nobody had offered to pay for the bread. They were supposed to choose four towns. Callum took a sheet of paper out of his pocket and unfolded it on the table. There were eleven names on it, in two different handwritings."
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "reading-loaf-q25",
+                "n": 25,
+                "ask": "What does the writer say about dictionaries?",
+                "options": [
+                  "They seldom have more than two words for it.",
+                  "They seldom show who uses a word.",
+                  "They seldom agree on what the crust is.",
+                  "They seldom have the words of the north."
+                ],
+                "answer": "b",
+                "why": "Dictionaries 'seldom tell you who says which'.",
+                "not": {
+                  "a": "They have both words, 'and a dozen more'.",
+                  "c": "It is the writer and a friend who do not agree on this.",
+                  "d": "They have words from all over the country, so the north is not missing."
+                },
+                "proof": "they seldom tell you who says which",
+                "focus": "opinion"
+              },
+              {
+                "id": "reading-loaf-q26",
+                "n": 26,
+                "ask": "Why did the students throw away their questionnaire?",
+                "options": [
+                  "People had asked their parents for help.",
+                  "People had not understood the question.",
+                  "Too many people had given two words.",
+                  "Too few people had sent it back."
+                ],
+                "answer": "a",
+                "why": "Nearly half of them had rung up a parent before they wrote anything.",
+                "not": {
+                  "b": "The question was easy enough, but people did not trust their own answer.",
+                  "c": "The text does not say how many words they gave.",
+                  "d": "Thirty people received it, and the text does not say that answers were missing."
+                },
+                "proof": "nearly half of those who received it had rung up a parent",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-loaf-q27",
+                "n": 27,
+                "ask": "What did the word that people used depend on?",
+                "options": [
+                  "how many children there had been at home",
+                  "which word their mother had always used",
+                  "what had been done with the slice at home",
+                  "who had cut the bread for the children"
+                ],
+                "answer": "d",
+                "why": "People used the word of the person who had stood at the breadboard in the morning.",
+                "not": {
+                  "a": "Families used the same words with one child or with six.",
+                  "b": "Quite a few people laughed at their mother's word.",
+                  "c": "Families that had fought over it and families that had given it to the birds used the same words."
+                },
+                "proof": "A pattern appeared only when they looked at who had stood at the breadboard in the morning.",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-loaf-q28",
+                "n": 28,
+                "ask": "What does Dr Carvalho dislike about the study?",
+                "options": [
+                  "It relied on what people remembered.",
+                  "It asked too few people in each town.",
+                  "It left out too many of the answers.",
+                  "It did not ask people from the north."
+                ],
+                "answer": "d",
+                "why": "She grew up in Newcastle and knows words that are not in the report, but all six towns are in the south.",
+                "not": {
+                  "a": "This does not trouble her: nobody, she says, forgets the breadboard.",
+                  "b": "She has no quarrel with the numbers.",
+                  "c": "She would have left out the sixty-four as well."
+                },
+                "proof": "she can see no reason why families there should behave like those near the south coast",
+                "focus": "reason"
+              },
+              {
+                "id": "reading-loaf-q29",
+                "n": 29,
+                "ask": "What did the writer do after reading the report?",
+                "options": [
+                  "ask other people about bread",
+                  "look for mistakes in dictionaries",
+                  "visit the towns in the study",
+                  "collect words for another thing"
+                ],
+                "answer": "c",
+                "why": "In the Easter holidays, the writer took the bus to all six of them.",
+                "not": {
+                  "a": "The writer stood outside the supermarkets, but spoke to nobody.",
+                  "b": "Dictionaries are mentioned at the beginning, but the writer does no work on them.",
+                  "d": "The writer thought of doing this with a broken umbrella, but did not dare to."
+                },
+                "proof": "was to take the bus to all six of the towns",
+                "focus": "detail"
+              },
+              {
+                "id": "reading-loaf-q30",
+                "n": 30,
+                "ask": "What does the end of the text show about Priya and Callum?",
+                "options": [
+                  "They had begun to dislike bread.",
+                  "They were looking forward to Scotland.",
+                  "They did not use the same word.",
+                  "They had argued over the last slice."
+                ],
+                "answer": "b",
+                "why": "They have already written down eleven towns, although they were asked for only four.",
+                "not": {
+                  "a": "They were sharing a large plate of toast.",
+                  "c": "Callum now says 'the heel', as Priya does.",
+                  "d": "There had been a last slice for each of them."
+                },
+                "proof": "There were eleven names on it, in two different handwritings.",
+                "focus": "inferred"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "tasks": [
+      {
+        "id": "report-loans",
+        "title": "Paper or screen?",
+        "subject": "library loans",
+        "genre": "report",
+        "prompt": "You study at Larkmoor College and speak for the students on the library committee. Next month, the committee will decide what to do with the shelves. Write a report for the committee, and use the figure and the text from the student newspaper.",
+        "given": {
+          "title": "Half of the shelves to go?",
+          "text": "The library would like to take away half of its shelves by 2032 and put desks there instead. \"The forecast speaks for itself,\" says the head librarian.\n\nStudents are not so sure. We asked 300 of them, and two out of three said that they still prefer paper for anything longer than a few pages."
+        },
+        "cover": [
+          {
+            "point": "the most important changes since 2014",
+            "proof": "e-book loans rose from 4 to 58 thousand"
+          },
+          {
+            "point": "what the reasons for these changes may be",
+            "proof": "The small recovery of paper may be due to the longer opening hours"
+          },
+          {
+            "point": "whether you agree with the forecast for 2032",
+            "proof": "I do not agree with the forecast for paper books."
+          }
+        ],
+        "figures": [
+          {
+            "type": "line",
+            "title": "Books borrowed from the library of Larkmoor College",
+            "unit": "thousand loans a year",
+            "across": [
+              "2014",
+              "2017",
+              "2020",
+              "2023",
+              "2026",
+              "2029",
+              "2032"
+            ],
+            "series": [
+              {
+                "name": "paper books",
+                "values": [
+                  96,
+                  88,
+                  61,
+                  52,
+                  54,
+                  40,
+                  25
+                ]
+              },
+              {
+                "name": "e-books",
+                "values": [
+                  4,
+                  12,
+                  45,
+                  58,
+                  63,
+                  90,
+                  120
+                ]
+              }
+            ],
+            "from": 5,
+            "events": [
+              {
+                "at": 1.5,
+                "text": "All books on the reading lists can be read online"
+              },
+              {
+                "at": 3.5,
+                "text": "The library stays open until midnight"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: e-books are now ahead of paper",
+            "proof": "E-books have overtaken paper books in our library, and the gap may become wider."
+          },
+          {
+            "point": "how far paper loans fell until 2023",
+            "proof": "Loans of paper books fell from 96 thousand in 2014 to 52 thousand in 2023."
+          },
+          {
+            "point": "the steepest change, and what happened at that time",
+            "proof": "The steepest change came between 2017 and 2020"
+          },
+          {
+            "point": "that paper has gained a little since 2023, against the forecast",
+            "proof": "paper has even gained 2 thousand"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My first lines say which kind of book is borrowed more often today.",
+          "I noticed what has happened to paper books since 2023.",
+          "I connected at least one change with an event in the figure.",
+          "I said clearly whether I believe the forecast, and why.",
+          "I checked every number against the figures.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "E-books have overtaken paper books in our library, and the gap may become wider. This does not mean, however, that nobody wants the shelves any more.\n\nLoans of paper books fell from 96 thousand in 2014 to 52 thousand in 2023. In the same period, e-book loans rose from 4 to 58 thousand. The steepest change came between 2017 and 2020, when everything on the reading lists went online. Since 2023, however, the picture has been calmer: e-books have gained only 5 thousand loans, and paper has even gained 2 thousand.\n\nThe early change was probably a matter of convenience, because nobody has to carry an e-book home. The small recovery of paper may be due to the longer opening hours. Students who spend the evening in the building can easily walk to the shelves.\n\nI do not agree with the forecast for paper books. A fall to 25 thousand would mean that the old trend returns, although it has stopped for the moment. The newspaper also found that most students still choose paper for longer texts. E-books will surely continue to grow, but I would advise the committee to keep most of the shelves for now."
+      },
+      {
+        "id": "report-canteen",
+        "title": "What goes in the bin",
+        "subject": "a canteen's food waste",
+        "genre": "report",
+        "prompt": "You are a member of the student council at Larkmoor College. The manager of the canteen wants to throw away less food, and has asked the council what it thinks of the results so far. Look at the figure and write a report for the manager.",
+        "cover": [
+          {
+            "point": "how the amount of waste has changed",
+            "proof": "Since then, the total has fallen by about two fifths."
+          },
+          {
+            "point": "which of the two new ideas has worked better",
+            "proof": "this second step has been more successful"
+          },
+          {
+            "point": "what the canteen could try next",
+            "proof": "I suggest that customers should be able to taste a dish before they choose it"
+          }
+        ],
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Food thrown away in the canteen of Larkmoor College",
+            "unit": "kg a week",
+            "across": [
+              "Autumn 2024",
+              "Spring 2025",
+              "Autumn 2025",
+              "Spring 2026",
+              "Autumn 2026"
+            ],
+            "series": [
+              {
+                "name": "left on plates",
+                "values": [
+                  180,
+                  175,
+                  115,
+                  110,
+                  110
+                ]
+              },
+              {
+                "name": "cooked but not sold",
+                "values": [
+                  140,
+                  145,
+                  135,
+                  80,
+                  55
+                ]
+              },
+              {
+                "name": "waste from the kitchen",
+                "values": [
+                  60,
+                  62,
+                  58,
+                  60,
+                  59
+                ]
+              }
+            ],
+            "events": [
+              {
+                "at": 1.5,
+                "text": "Customers can choose a small or a large plate"
+              },
+              {
+                "at": 2.5,
+                "text": "Meals are half price after two o'clock"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: much less waste than two years ago",
+            "proof": "The canteen now throws away much less food than two years ago."
+          },
+          {
+            "point": "that the total fell only after the first two terms",
+            "proof": "In the first two terms, almost nothing changed."
+          },
+          {
+            "point": "the sudden fall in what people leave on their plates",
+            "proof": "went down from 175 kg a week to 115 kg in a single term"
+          },
+          {
+            "point": "the later fall in meals that nobody bought",
+            "proof": "fell later, from 135 kg to 55 kg"
+          },
+          {
+            "point": "that the waste from the kitchen has stayed the same",
+            "proof": "has stayed at around 60 kg"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I looked at the whole amount, and not only at the single bars.",
+          "I said which kind of waste has not changed.",
+          "I compared the two new ideas and chose one of them.",
+          "My suggestion goes with the largest part of the waste that is left.",
+          "I began a new paragraph for each point.",
+          "I checked every number against the figure.",
+          "I checked my verbs and their tenses."
+        ],
+        "model": "The canteen now throws away much less food than two years ago. Both of the new ideas seem to have helped, but one of them more than the other.\n\nIn the first two terms, almost nothing changed. Since then, the total has fallen by about two fifths. The food that people left on their plates went down from 175 kg a week to 115 kg in a single term, and has stayed near that level. Meals that were cooked but not sold fell later, from 135 kg to 55 kg. Only the waste from the kitchen has stayed at around 60 kg, probably because vegetables always have to be peeled.\n\nEach idea seems to have solved a different problem. With a smaller plate, customers take less than before. The cheaper meals in the afternoon help to sell what is already cooked. In my opinion, this second step has been more successful, because its effect was larger and grew again in the following term.\n\nThe largest part of the waste now comes from the plates. I suggest that customers should be able to taste a dish before they choose it. They could also ask for less rice or bread."
+      },
+      {
+        "id": "report-jobs",
+        "title": "Lectures by day, work by night",
+        "subject": "students with a job",
+        "genre": "report",
+        "prompt": "At Larkmoor College, many students have a job besides their courses. Your tutor is preparing a meeting on the subject and needs a report from you. Use the two figures and what some of the students say.",
+        "given": {
+          "title": "What students say",
+          "text": "\"I serve breakfast in a hotel until nine. By the afternoon, I am asleep over my books.\"\n\n\"My job in a laboratory has taught me things that I never heard in a lecture.\"\n\n\"Without my wages, I would have to give up my room and go home.\""
+        },
+        "cover": [
+          {
+            "point": "the main changes, and the reasons that students give",
+            "proof": "When the students are asked for their reasons, money comes first."
+          },
+          {
+            "point": "how a job may affect their studies",
+            "proof": "is likely to be too tired to learn much"
+          }
+        ],
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Hours of paid work in term time: students at Larkmoor College",
+            "unit": "%",
+            "across": [
+              "2016",
+              "2021",
+              "2026"
+            ],
+            "series": [
+              {
+                "name": "no job",
+                "values": [
+                  58,
+                  47,
+                  35
+                ]
+              },
+              {
+                "name": "up to 10 hours a week",
+                "values": [
+                  30,
+                  33,
+                  36
+                ]
+              },
+              {
+                "name": "more than 10 hours",
+                "values": [
+                  12,
+                  20,
+                  29
+                ]
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "title": "Why students with a job worked in 2026",
+            "head": [
+              "Main reason",
+              "Share"
+            ],
+            "rows": [
+              [
+                "to pay the rent",
+                "48%"
+              ],
+              [
+                "to have spending money",
+                "24%"
+              ],
+              [
+                "to get experience",
+                "19%"
+              ],
+              [
+                "to meet people",
+                "9%"
+              ]
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: most students now have a job, often with long hours",
+            "proof": "For most students at the college, a job is now a normal part of the week"
+          },
+          {
+            "point": "the fall in the number of students without a job",
+            "proof": "By 2026, this figure had dropped to 35%."
+          },
+          {
+            "point": "that long hours have grown much more than short ones",
+            "proof": "the share of those with longer hours more than doubled, from 12% to 29%"
+          },
+          {
+            "point": "that rent is by far the most common reason",
+            "proof": "Almost half of those who work (48%) need their wages for the rent"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I used both figures and showed how they belong together.",
+          "I made a difference between short and long working hours.",
+          "I used an idea from the students, but in my own words.",
+          "I wrote about good effects of a job as well as bad ones.",
+          "I used words such as \"may\" or \"is likely to\" for things that nobody can prove.",
+          "I checked every number against the figures.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "For most students at the college, a job is now a normal part of the week, and many of these jobs take up a lot of time.\n\nIn 2016, it was the other way round, as 58% of the students had no job. By 2026, this figure had dropped to 35%. The group that works up to 10 hours a week grew only slightly, from 30% to 36%, but the share of those with longer hours more than doubled, from 12% to 29%. When the students are asked for their reasons, money comes first. Almost half of those who work (48%) need their wages for the rent, and another 24% want some spending money. Experience is the main reason for only 19%.\n\nWhat this means for their studies probably depends on the job. A few hours in a laboratory can teach things that are missing from the lectures. Somebody who has already served breakfast to a whole hotel, on the other hand, is likely to be too tired to learn much. I am worried about this second group, because people with a high rent cannot simply stop working. It might help them if lecturers announced their deadlines very early."
+      },
+      {
+        "id": "report-music",
+        "title": "Who still plays the violin?",
+        "subject": "music school instruments",
+        "genre": "report",
+        "prompt": "You work in the office of the music school in Fennerby. The head of the school is making plans for the next eight years and wants to know what these numbers mean. Write a report for the head.",
+        "cover": [
+          {
+            "point": "how the three instruments have developed since 2010",
+            "proof": "The guitar has gained pupils, the piano has slowly lost some, and the violin is in danger of disappearing."
+          },
+          {
+            "point": "likely reasons for these changes",
+            "proof": "Lessons in small groups probably made the guitar cheaper and more fun for beginners."
+          },
+          {
+            "point": "what could be done for the violin",
+            "proof": "I would suggest that the school lends violins again"
+          }
+        ],
+        "figures": [
+          {
+            "type": "line",
+            "title": "Children who have lessons at the music school in Fennerby",
+            "unit": "children",
+            "across": [
+              "2010",
+              "2014",
+              "2018",
+              "2022",
+              "2026",
+              "2030",
+              "2034"
+            ],
+            "series": [
+              {
+                "name": "piano",
+                "values": [
+                  210,
+                  205,
+                  185,
+                  170,
+                  165,
+                  160,
+                  155
+                ]
+              },
+              {
+                "name": "guitar",
+                "values": [
+                  90,
+                  150,
+                  220,
+                  190,
+                  175,
+                  170,
+                  170
+                ]
+              },
+              {
+                "name": "violin",
+                "values": [
+                  120,
+                  115,
+                  110,
+                  60,
+                  40,
+                  25,
+                  10
+                ]
+              }
+            ],
+            "from": 5,
+            "events": [
+              {
+                "at": 0.5,
+                "text": "Guitar lessons in small groups begin"
+              },
+              {
+                "at": 2.5,
+                "text": "The school no longer lends violins"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview of all three instruments together",
+            "proof": "The guitar has gained pupils, the piano has slowly lost some, and the violin is in danger of disappearing."
+          },
+          {
+            "point": "that the guitar rose to a peak in 2018 and then lost some pupils",
+            "proof": "rose from 90 in 2010 to 220 in 2018"
+          },
+          {
+            "point": "that the violin was stable for years and then fell quickly",
+            "proof": "After that, it lost almost two thirds of its pupils in eight years"
+          },
+          {
+            "point": "the forecast that only a few violin pupils will be left",
+            "proof": "the forecast of 10 violin pupils in 2034"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I said something about all three instruments.",
+          "I described how the numbers moved, and not only where they began and ended.",
+          "I looked at what the school did shortly before each change.",
+          "What I suggest for the violin goes with the reason that I gave.",
+          "The head of the school can see quickly what I recommend.",
+          "I checked every number against the figure.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "The three instruments have had very different fortunes since 2010. The guitar has gained pupils, the piano has slowly lost some, and the violin is in danger of disappearing.\n\nThe number of guitar pupils rose from 90 in 2010 to 220 in 2018, and although it has fallen since then, it is still 175. The piano went down from 210 to 165, but never suddenly. The violin was fairly stable until 2018. After that, it lost almost two thirds of its pupils in eight years, going from 110 to 40.\n\nTwo decisions of the school may explain much of this. Lessons in small groups probably made the guitar cheaper and more fun for beginners. With the violin, it was the other way round. Children need a bigger one every few years as they grow. Since the school stopped lending them, many parents may have found this too expensive.\n\nIf nothing is done, the forecast of 10 violin pupils in 2034 seems realistic to me. I would suggest that the school lends violins again, at least for the first two years. It could also start a small group for beginners, since this seems to have worked well for the guitar."
+      },
+      {
+        "id": "report-rooms",
+        "title": "A room of your own",
+        "subject": "student housing",
+        "genre": "report",
+        "prompt": "Sallowby College is putting up a new building with rooms for students. The student council wants to discuss what this will change. Write a report for the council, and use the figure and the text from the local newspaper.",
+        "given": {
+          "title": "Room wanted",
+          "text": "Rents in Sallowby have gone up by half since 2018, and a room in a shared flat is hard to find. In 2028, the college will open a building with 350 rooms.\n\n\"That is good news,\" says Ida Brandt, who studies biology and lives with her parents. \"But first I would ask about the price. At home, I eat for nothing.\""
+        },
+        "cover": [
+          {
+            "point": "how the way students live has changed since 2014",
+            "proof": "By 2026, these two shares had almost changed places"
+          },
+          {
+            "point": "why so many of them now live with their parents",
+            "proof": "staying at home may not be a wish, but simply the cheapest solution"
+          },
+          {
+            "point": "what the new building will change, and what it will not",
+            "proof": "However, the building will not change everything."
+          }
+        ],
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Where the students of Sallowby College live",
+            "unit": "%",
+            "across": [
+              "2014",
+              "2018",
+              "2022",
+              "2026",
+              "2030",
+              "2034"
+            ],
+            "series": [
+              {
+                "name": "in college rooms",
+                "values": [
+                  45,
+                  38,
+                  30,
+                  27,
+                  36,
+                  40
+                ]
+              },
+              {
+                "name": "in shared flats",
+                "values": [
+                  40,
+                  42,
+                  41,
+                  33,
+                  29,
+                  27
+                ]
+              },
+              {
+                "name": "with their parents",
+                "values": [
+                  15,
+                  20,
+                  29,
+                  40,
+                  35,
+                  33
+                ]
+              }
+            ],
+            "from": 4,
+            "events": [
+              {
+                "at": 1.5,
+                "text": "The oldest college building closes"
+              },
+              {
+                "at": 3.5,
+                "text": "The new building should open"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: the family home has taken the place of the college room",
+            "proof": "Today, more students of the college live with their parents than anywhere else. Twelve years ago, most of them had a room in a college building or in a shared flat."
+          },
+          {
+            "point": "how college rooms and the family home changed places",
+            "proof": "45% of the students lived in college rooms and only 15% with their parents"
+          },
+          {
+            "point": "that shared flats lost ground only after 2022",
+            "proof": "kept a share of around 40% until 2022, and then fell to 33%"
+          },
+          {
+            "point": "that college rooms should come first again in 2034",
+            "proof": "puts college rooms back in first place, with 40%"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I compared the three ways of living, and did not write about each one alone.",
+          "I used the newspaper text to explain something in the figure.",
+          "I made clear what has already happened and what is only expected.",
+          "I wrote about something that the new building will not solve.",
+          "The student council gets an idea for something to do.",
+          "I checked every number against the figures.",
+          "I checked my verbs and their tenses."
+        ],
+        "model": "Today, more students of the college live with their parents than anywhere else. Twelve years ago, most of them had a room in a college building or in a shared flat.\n\nIn 2014, 45% of the students lived in college rooms and only 15% with their parents. By 2026, these two shares had almost changed places: they are now 27% and 40%. Shared flats kept a share of around 40% until 2022, and then fell to 33%.\n\nOne reason is probably that the oldest college building was closed, so that more people had to look for a room in the town. There, rents have risen by half. For many students, staying at home may not be a wish, but simply the cheapest solution.\n\nThe forecast for 2034 puts college rooms back in first place, with 40%. I find this realistic, because 350 new rooms should help many people. However, the building will not change everything. A third of the students would still live at home, and if the new rooms are expensive, it could be even more. The council should therefore ask the college about the rent now, and not when the doors open."
+      },
+      {
+        "id": "report-early",
+        "title": "Nobody there at nine",
+        "subject": "the time of lectures",
+        "genre": "report",
+        "prompt": "Some lecturers at Larkmoor College say that they often speak to empty chairs. The office that makes the timetable has counted the students at all lectures, and would like to have a student's view of the results. Write a report for the office.",
+        "cover": [
+          {
+            "point": "when most students come, and when they stay away",
+            "proof": "Fridays are worse at every hour"
+          },
+          {
+            "point": "why the first lecture of the day is a problem",
+            "proof": "the bus or the train arrives too late"
+          },
+          {
+            "point": "how the timetable could be improved",
+            "proof": "The first lecture could begin half an hour later"
+          }
+        ],
+        "figures": [
+          {
+            "type": "bar",
+            "title": "Students who came to their lectures, by starting time",
+            "unit": "%",
+            "across": [
+              "9 am",
+              "10 am",
+              "11 am",
+              "2 pm",
+              "4 pm"
+            ],
+            "series": [
+              {
+                "name": "Monday to Thursday",
+                "values": [
+                  58,
+                  76,
+                  84,
+                  80,
+                  71
+                ]
+              },
+              {
+                "name": "Friday",
+                "values": [
+                  41,
+                  63,
+                  74,
+                  59,
+                  38
+                ]
+              }
+            ]
+          },
+          {
+            "type": "pie",
+            "title": "Why students missed a lecture at 9 am",
+            "unit": "%",
+            "parts": [
+              {
+                "name": "bus or train too late",
+                "value": 42
+              },
+              {
+                "name": "needed more sleep",
+                "value": 27
+              },
+              {
+                "name": "work or family",
+                "value": 18
+              },
+              {
+                "name": "studied at home",
+                "value": 13
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: late morning is best, and Friday is always worse",
+            "proof": "The best hours are in the late morning and the early afternoon"
+          },
+          {
+            "point": "the difference between the best hour and the first one",
+            "proof": "84% of the students come at 11 am"
+          },
+          {
+            "point": "the lowest number of all, on Friday afternoon",
+            "proof": "the last one, at 4 pm, even fewer (38%)"
+          },
+          {
+            "point": "that transport matters more than sleep",
+            "proof": "the most common reason for missing the first lecture is not sleep, which was named by 27%, but transport"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I said which times are best and which are worst.",
+          "I compared Friday with the other days.",
+          "I used the second figure to explain something in the first.",
+          "My ideas for the timetable go with the reasons in the figure.",
+          "I stayed fair to the students and to the lecturers.",
+          "I checked every number against the figures.",
+          "I linked my sentences, but not each of them with a linking word.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "How many students come to a lecture seems to depend a lot on the time. The best hours are in the late morning and the early afternoon, and Fridays are worse at every hour.\n\nFrom Monday to Thursday, 84% of the students come at 11 am and 80% at 2 pm. At 9 am, it is only 58%. On Fridays, the first lecture reaches just 41% of them, and the last one, at 4 pm, even fewer (38%).\n\nIt would be easy to say that students do not like getting up. However, the most common reason for missing the first lecture is not sleep, which was named by 27%, but transport. In 42% of the cases, the bus or the train arrives too late. These people may live outside the town. Another 18% have to work or to look after their family.\n\nI see two possible changes. The first lecture could begin half an hour later, so that more people get there in time. On Fridays, the lecture at 4 pm could be moved to another day, since most students have already gone home by then."
+      },
+      {
+        "id": "report-villages",
+        "title": "Two schools, one bus",
+        "subject": "two village schools",
+        "genre": "report",
+        "prompt": "You are doing a course in planning, and your tutor has given you the case of two neighbouring villages, Stennick and Averholt. Use the figure and the text from a local newspaper, and write a report for your tutor.",
+        "given": {
+          "title": "One school is enough, says council",
+          "text": "The council wants to close the school in Stennick and to take its children to Averholt by bus. The building there has room for 120.\n\n\"Small classes cost too much,\" the council says. Rosa Lindqvist, who has two daughters at the school in Stennick, does not agree: \"When the school goes, the young families go too.\""
+        },
+        "cover": [
+          {
+            "point": "how the numbers of children have changed",
+            "proof": "Since then, it has lost half of them, and there are now 48."
+          },
+          {
+            "point": "likely reasons for the difference between the villages",
+            "proof": "some families in Stennick may have moved away in order to find work"
+          },
+          {
+            "point": "whether you would close the smaller school",
+            "proof": "I would therefore keep the school in Stennick open for the moment"
+          }
+        ],
+        "figures": [
+          {
+            "type": "line",
+            "title": "Children at the schools of two villages",
+            "unit": "children",
+            "across": [
+              "2010",
+              "2014",
+              "2018",
+              "2022",
+              "2026",
+              "2030",
+              "2034"
+            ],
+            "series": [
+              {
+                "name": "Stennick",
+                "values": [
+                  96,
+                  90,
+                  78,
+                  61,
+                  48,
+                  38,
+                  30
+                ]
+              },
+              {
+                "name": "Averholt",
+                "values": [
+                  52,
+                  55,
+                  60,
+                  84,
+                  102,
+                  110,
+                  112
+                ]
+              }
+            ],
+            "from": 5,
+            "events": [
+              {
+                "at": 1,
+                "text": "The paper factory in Stennick closes"
+              },
+              {
+                "at": 2.5,
+                "text": "Eighty new homes are built in Averholt"
+              }
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: one school shrinks while the other one grows",
+            "proof": "Stennick and Averholt are neighbours, but the numbers of children at their schools are moving in opposite directions."
+          },
+          {
+            "point": "that Stennick had the larger school in 2010",
+            "proof": "Stennick had the larger school, with 96 children against 52 in Averholt"
+          },
+          {
+            "point": "the jump in Averholt between 2018 and 2022",
+            "proof": "jumped from 60 to 84 between 2018 and 2022"
+          },
+          {
+            "point": "what the forecast means for both schools together",
+            "proof": "the two villages together would still have 142 children in that year"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I showed that the two lines move in opposite directions.",
+          "I found a likely reason for each village.",
+          "I compared the forecast with the number of children for whom there is room.",
+          "I said what I would do, and I gave a reason.",
+          "I also wrote about an argument against my opinion.",
+          "I checked every number against the figures.",
+          "Each paragraph has one main idea.",
+          "I checked my verbs and their tenses."
+        ],
+        "model": "Stennick and Averholt are neighbours, but the numbers of children at their schools are moving in opposite directions.\n\nIn 2010, Stennick had the larger school, with 96 children against 52 in Averholt. Since then, it has lost half of them, and there are now 48. Averholt grew slowly at first, and then jumped from 60 to 84 between 2018 and 2022. Today, it has 102 children.\n\nThe figure offers an explanation for both villages. After the factory had closed, some families in Stennick may have moved away in order to find work. The new homes in Averholt, on the other hand, probably attracted young parents.\n\nThe council would like to close the smaller school. At first sight this looks sensible, because a whole building for only 30 children in 2034 is expensive. However, the two villages together would still have 142 children in that year, and there is only room for 120 in Averholt. The council would have to build first, so it might not save any money. I would therefore keep the school in Stennick open for the moment, and look at the numbers again after 2030."
+      },
+      {
+        "id": "report-evening",
+        "title": "Full kitchen, empty keyboards",
+        "subject": "evening courses",
+        "genre": "report",
+        "prompt": "You teach in the evening at a college for adults in Wendlebrook. The director has to plan the courses for next year, and has asked you to look at this table. Write a report for the director.",
+        "cover": [
+          {
+            "point": "the most important changes, and what may be behind them",
+            "proof": "The most striking result is that interest has moved from the screen to the kitchen and the workshop."
+          },
+          {
+            "point": "how the places should be shared out next year",
+            "proof": "I would give up a third of the places for computers"
+          }
+        ],
+        "figures": [
+          {
+            "type": "table",
+            "title": "Evening courses in Wendlebrook: places and applications",
+            "head": [
+              "Course",
+              "Places each year",
+              "Applied in 2021",
+              "Applied in 2026"
+            ],
+            "rows": [
+              [
+                "Computers",
+                "60",
+                "85",
+                "35"
+              ],
+              [
+                "Spanish",
+                "45",
+                "58",
+                "44"
+              ],
+              [
+                "First aid",
+                "36",
+                "33",
+                "37"
+              ],
+              [
+                "Drawing",
+                "30",
+                "28",
+                "31"
+              ],
+              [
+                "Cooking",
+                "24",
+                "30",
+                "66"
+              ],
+              [
+                "Woodwork",
+                "12",
+                "15",
+                "54"
+              ]
+            ]
+          }
+        ],
+        "features": [
+          {
+            "point": "an overview: people now prefer practical courses to computers",
+            "proof": "The most striking result is that interest has moved from the screen to the kitchen and the workshop."
+          },
+          {
+            "point": "that the computer course is no longer full",
+            "proof": "25 of its 60 places are now empty"
+          },
+          {
+            "point": "how much cooking and woodwork have gained",
+            "proof": "the demand for cooking more than doubled, from 30 to 66, and woodwork went up from 15 to 54"
+          },
+          {
+            "point": "that woodwork has the greatest lack of places",
+            "proof": "more than four people now apply for each place"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "I compared the applications with the places, and not only the two years.",
+          "I put the courses into groups, and did not describe the table line by line.",
+          "I said which courses have hardly changed.",
+          "My plan for next year follows from the numbers.",
+          "I thought of a practical problem that my plan could have.",
+          "I checked every number against the table.",
+          "I used different words for \"go up\" and \"go down\".",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "This report compares the applications for our evening courses in 2021 and in 2026, and asks whether we still offer the right number of places.\n\nThe most striking result is that interest has moved from the screen to the kitchen and the workshop. Applications for the computer course fell from 85 to 35, so 25 of its 60 places are now empty. In the same five years, the demand for cooking more than doubled, from 30 to 66, and woodwork went up from 15 to 54. Spanish is less popular than before, but it is still almost full. First aid and drawing have hardly changed.\n\nIt is possible that most adults now learn to use a computer at work. Those who look at a screen all day may also want to make something with their hands.\n\nI would give up a third of the places for computers and use the money for cooking and woodwork. Woodwork needs help first, because more than four people now apply for each place. A second group of 12 could use the workshop on another evening, and the other 8 places could go to cooking."
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "view-holidays",
+        "title": "One long summer",
+        "subject": "school holidays",
+        "genre": "essay",
+        "prompt": "In some countries, schools close for one long summer holiday. In others, pupils have several shorter breaks during the year. Some people prefer the first system, and others the second. Discuss both views and give your own opinion.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I wrote about both kinds of school year.",
+          "I thought of the parents too, and not only of the pupils.",
+          "It is clear which system I prefer, and why.",
+          "I gave at least one example from life.",
+          "I used \"although\", \"however\" or \"because\" where they really fit.",
+          "I checked my verbs and their tenses.",
+          "I checked words that are easy to spell wrongly, such as \"believe\" or \"their\"."
+        ],
+        "model": "If you asked pupils which system they liked better, most of them would probably choose the long summer. Their parents and teachers might give a different answer, and there are good arguments on both sides.\n\nThose who like one long break say that children need time without a plan. In two or three months, a pupil can stay with grandparents, learn to swim properly or take a first job. Two weeks are too short for that, because half of the time is gone before a child has really forgotten school. In hot countries there is also a practical reason, since nobody learns well in a classroom that feels like an oven.\n\nSeveral shorter breaks, on the other hand, make the year easier to manage. Pupils do not forget as much. At my school, the summer lasted eleven weeks, and in September our teachers spent the first month on things that we had already learned in spring. Parents benefit too. Very few people can take ten weeks off work, so a long summer often means expensive childcare, or children who are alone all day.\n\nIn my view, this second argument is stronger. A long holiday is wonderful for a child whose parents have time and a garden, but it can be a lonely time for others. I would not make the summer too short, however. Five or six weeks are enough for a real adventure, and the remaining days could be spread over the rest of the year.\n\nNo system will please every family, but a moderate summer with regular breaks seems fairer to me than one very long pause."
+      },
+      {
+        "id": "view-other-subject",
+        "title": "Poems for engineers",
+        "subject": "courses outside your subject",
+        "genre": "essay",
+        "prompt": "Read this statement and write an essay for your tutor: \"All university students should have to take at least one course that has nothing to do with their main subject.\" How far do you agree with this view? Give reasons and examples.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "My first paragraph shows what I think of the statement.",
+          "I gave an example of a student or of a job.",
+          "I wrote about students who would not like this rule, and I took them seriously.",
+          "I said how the rule could work in practice.",
+          "Each paragraph has one main idea.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "A future engineer who reads poems, or a historian who has to work with statistics: to some people, this sounds like a waste of time. I think that it can be the opposite, as long as the rule is applied with some care.\n\nThe strongest argument for it is that problems at work rarely belong to one subject. An architect has to understand how people live, and a doctor has to explain difficult things in simple words. Besides, students often choose their subject at eighteen, when they know very little about the others. My cousin studied economics and took a course in geology only because it was on a free afternoon. Today she works for a company that looks for water.\n\nIt is true that many students already have too much to do. If they fail an important exam because of an extra course, nobody has gained anything. Some of them also pay for their studies themselves, and they could reasonably ask why they should pay for something that they did not choose.\n\nFor this reason, the details matter. The course should replace another one, and not be added to a full timetable. Students should be free to choose the field, and the result should not count towards their final mark, so that nobody is afraid to try something difficult.\n\nUnder these conditions, I agree with the statement. A university should prepare people for a profession, but it should also show them how much there is that they do not know. One course in three or four years is a small price for that."
+      },
+      {
+        "id": "view-research",
+        "title": "Useful to whom?",
+        "subject": "paying for research",
+        "genre": "essay",
+        "prompt": "Read this statement and write an essay for your tutor: \"Public money should only be spent on research that is clearly useful to society.\" Discuss this view and give your own opinion.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I explained why some people support the statement.",
+          "I explained what is difficult about the statement.",
+          "I gave an example of research that is useful, or that may become useful later.",
+          "I ended with my own opinion, and not only with a summary.",
+          "My examples are clear to a reader who does not know the subject.",
+          "I used different words for \"useful\" and \"important\".",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Taxes pay for hospitals, schools and roads. It is natural to ask why they should also pay for somebody who counts beetles or compares old songs. The statement gives a simple answer to this, but I believe that it is too simple.\n\nThere is certainly something to be said for it. No government has enough money, and people want to see results. If one team is looking for a cheaper way to clean drinking water, and another is studying the spelling in old letters, most of us would help the first one. Researchers who live on public money should also be able to explain what they do.\n\nThe difficulty lies in the word \"clearly\". Very often, nobody can say in advance what will be useful. The people who first studied electricity were curious about small sparks, and they could not imagine a washing machine. A country that only pays for quick results will probably have fewer new ideas after twenty or thirty years.\n\nMoreover, not everything useful is technical. To know how people lived in the past does not cure any illness, but it helps us to understand ourselves. Private companies will hardly ever pay for this kind of work, because they cannot sell it.\n\nA sensible solution would be to divide the money. The larger part could go to urgent problems, such as diseases or clean energy, and a smaller but fixed part to questions that are simply interesting. Independent experts should choose the best projects and publish their reasons. In this way, society would get help for today without closing the door to surprises."
+      },
+      {
+        "id": "view-home-office",
+        "title": "No train to catch",
+        "subject": "working from home",
+        "genre": "essay",
+        "prompt": "In many jobs, people can now work from home for all or part of the week. Do the advantages of this development outweigh the disadvantages, both for the workers and for the places where they live? Give reasons for your answer, and some examples.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I wrote about advantages and about disadvantages.",
+          "I wrote about the workers and about the places where they live.",
+          "I said which side is stronger.",
+          "I also thought of people who cannot do their work at home.",
+          "I began a new paragraph for each new group of ideas.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "My neighbour used to leave the house at half past six and come back twelve hours later. Now that she works at home on three days a week, I meet her at the baker's, at the school gate and even in the choir. Her case shows why I think that this development is a good one on the whole.\n\nFor the workers, the greatest gain is time. Somebody who sits in a train for an hour twice a day loses ten hours a week, which is more than a whole working day. At home, these hours can be used for sleeping, cooking or helping the children, and many people also find it easier to concentrate.\n\nThe places where they live can profit as well. Small towns that were empty between eight and six have customers at lunchtime again, and there are fewer cars on the road in the morning.\n\nThere are losses, of course. Working alone can be lonely, especially for young people who would normally learn by watching others. Not everybody has a quiet room, and some never really stop working, because the computer is always there. In city centres, cafés have fewer guests. It may also seem unfair that a nurse or a bus driver cannot take the job home at all.\n\nMost of these problems become much smaller if people spend part of the week at their workplace. Beginners would still meet their colleagues, and the trains would be emptier for those who have no choice. For this reason, I am convinced that the advantages are greater, provided that nobody is forced to stay at home."
+      },
+      {
+        "id": "view-neighbours",
+        "title": "Behind the next door",
+        "subject": "neighbours in cities",
+        "genre": "essay",
+        "prompt": "In many cities, people hardly know who lives next door. Why is this so, and what could be done about it? Give reasons for your answer, and some examples from your own experience.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I answered both questions, the one about reasons and the one about solutions.",
+          "I gave more than one reason.",
+          "My solutions go with the reasons that I found.",
+          "I wrote about something that I have seen or heard myself.",
+          "My last paragraph says something new, and does not only repeat the first.",
+          "I used different words for \"people\" and \"problem\".",
+          "I checked the full stops and the commas."
+        ],
+        "model": "It is possible today to live in a building for ten years and to know the others only by the sound of their doors. This is most common in large cities, and I see three main causes.\n\nFirst of all, people move more often than their grandparents did. Somebody who may have another job in another city next year sees little point in making friends on the stairs. Secondly, we need each other less. In the past, you had to knock on a door if you ran out of eggs or wanted to use a telephone. Now shops are open late, and everybody has a phone. Finally, the way we build plays a part. In my house, the lift goes straight from the garage to the fifth floor, and there is no place where anybody could meet by chance.\n\nSome people enjoy this freedom, and I understand them. However, a street of strangers is a hard place for those who are old, ill or new to the city.\n\nA few of the solutions are surprisingly cheap. Architects could plan some seats near the entrance or a room that everybody can use. In my sister's building, somebody put a shelf for old books and toys in the hall, and within a month people were talking to each other in front of it. A city can support such ideas with a little money, for example for a garden or a summer lunch.\n\nWhat it cannot do is take the first step for us. A new neighbour does not expect a friendship, but most people are pleased when somebody simply says hello and tells them on which day the rubbish is collected."
+      },
+      {
+        "id": "view-competition",
+        "title": "A book for the best",
+        "subject": "competition at school",
+        "genre": "essay",
+        "prompt": "Some people think that competition at school, for example for marks or prizes, helps children to do their best. Others believe that children learn more when they work together. Discuss both views and give your own opinion.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I wrote about competition and about working together.",
+          "I gave a good reason for the view that I do not share.",
+          "I said clearly what I think myself.",
+          "I gave an example from a school or from sport.",
+          "I wrote about strong pupils and about weaker ones.",
+          "I used linking words, but not in every sentence.",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "At the end of every school year, my primary school gave a book to the best pupil in each class. In ours, the same girl won it five times. For me, this shows both the strength and the weakness of competition.\n\nIts strength is that it gives people an aim. The girl worked hard because she wanted that book, and a few others tried to catch up with her. Supporters of competition also point out that adult life is full of it. People compete for jobs and for flats, so it may be better to get used to losing at an age when not much depends on it.\n\nIts weakness is that most of the class did not even try. If a child is sure to lose, a prize is no reason to work harder, and it may even be a reason to give up. Working together has a different effect. When a group solves a problem, the strong pupils have to explain their ideas, which helps them to understand these better, and the weaker ones can ask questions without feeling ashamed. This method is not perfect either, as somebody usually lets the others do the work.\n\nI believe that cooperation should be the normal way of learning, and that competition should be used like salt in a soup. It is fun in sport or in a quiz, where somebody else can win the next time. Marks, however, should show pupils how much they have improved, and not who is better than whom.\n\nI would not forbid prizes completely, but I would give them for many different things, so that more pupils have a reason to try."
+      },
+      {
+        "id": "view-advertising",
+        "title": "Toys on every screen",
+        "subject": "advertising to children",
+        "genre": "essay",
+        "prompt": "Read this statement and write an essay for your tutor: \"Companies should not be allowed to aim their advertising at children under the age of twelve.\" How far do you agree? Give reasons for your opinion, and some examples.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I said how far I agree, and not only \"yes\" or \"no\".",
+          "I explained why children are different from adults here.",
+          "I wrote about what companies could answer.",
+          "I said where a rule should begin or end.",
+          "My examples show what I mean, and do not only fill the page.",
+          "Each paragraph has one main idea.",
+          "I used no short forms, such as \"I'm\" or \"didn't\".",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "A small child who sees a cartoon animal on a packet of biscuits sees a friend, and not a salesman. This is the main reason why I agree with the statement, at least for the most part.\n\nAdults know that an advertisement wants something from them. Young children do not, and some of them cannot even tell where a programme ends and the advertising begins. It is unfair to use this lack of experience in order to sell sweets or toys, even if every word in the advertisement is true.\n\nFamilies also pay for it, and not only with money. Anybody who has been to a supermarket with a tired five-year-old knows how quickly a simple shopping trip can turn into a fight. It is even harder for parents who cannot afford the newest toy, because their children may feel left out at school.\n\nCompanies often reply that parents can say no, and that children have to learn how advertising works. There is some truth in this. A child who has never seen an advertisement will not suddenly understand one at the age of twelve. However, this can be learned at home or in the classroom, with an adult who explains the tricks.\n\nWhat exactly should be forbidden is a more difficult question. A poster in the street is seen by everybody, and it would be impossible to hide it from children. I would therefore begin with the clearest cases, such as advertising in games and in films for children. This would not protect them from everything, but it would give them a few quiet years before they become customers."
+      },
+      {
+        "id": "view-translation",
+        "title": "The phone that speaks Portuguese",
+        "subject": "learning foreign languages",
+        "genre": "essay",
+        "prompt": "Read this statement and write an essay for your tutor: \"Now that a phone can translate almost anything within seconds, there is little reason to learn a foreign language.\" Discuss this view and give your own opinion.",
+        "words": [
+          250
+        ],
+        "about": true,
+        "checklist": [
+          "I said what translation on a phone can do well.",
+          "I said what it cannot do, with an example.",
+          "I wrote about more than travelling.",
+          "The reader can easily find my own opinion.",
+          "I put my ideas in an order that a reader can follow.",
+          "I checked the prepositions, as in \"a reason for\" or \"interested in\".",
+          "I checked my verbs and their tenses.",
+          "I checked the spelling, the full stops and the commas."
+        ],
+        "model": "Last year, I asked for directions in a Portuguese village with the help of my phone. The old man gave the phone a polite answer. Then he turned to my friend, who speaks a little Portuguese, and told her about his whole family. I think of that afternoon whenever I hear that nobody has to learn languages any more.\n\nIt cannot be denied that these programs are extremely useful. A tourist can read a menu, and a patient can tell a foreign doctor where it hurts. To learn a language well takes years, and not everybody has the time or the money for it. For a single trip or a short letter, it would be strange to refuse such help.\n\nA translation, however, gives us little more than the words. Jokes and polite hints are easily lost, and a person who does not know the language will not even notice. This can be embarrassing at a dinner and expensive in a contract. A conversation in which both sides wait for a machine after every sentence also remains slow. I cannot imagine making friends in this way.\n\nThere is another benefit, which has nothing to do with communication. Learners discover that other people divide the world differently, for example when there are three words for something that has only one at home. In this way, they also begin to look at their own language with new eyes.\n\nFor these reasons, I do not agree with the statement. Nobody has to learn a language just to buy a ticket any more. For friends, for a job or for a longer stay in another country, however, a phone is not enough."
+      }
     ]
   }
 }

@@ -21,7 +21,7 @@ All of it is original. Ids are permanent: change the text of a line, never its i
 - LanguageCert General has all four skills here, so it has no `partly`: that field is for an exam with a skill missing. In `aloud`, `text` is what the learner reads, and its sound is only the example that is played afterwards. The first question about a text is always the same one (`aloud.main`): what the text is mainly about. `main` in each text is a good answer to it, 40 to 50 words in the learner's own words, with nothing that the text does not say.
   After that each text has three questions, and each talk has three too. They ask for an opinion, for other people, or for “what if”, and never for something that the text, its `main` or a good talk has already said. The next line never judges the last answer. In a text, only a year may be in figures. No subject or situation is one of LanguageCert's own.
   `apart` lists what is about the same thing in different parts, with the ids of texts, situations, subjects of talks, questions, or whole areas of questions. Only one of each group comes in a mock exam. Look for such pairs whenever something is added.
-  The mock exam of all four skills uses the same list, for LanguageCert General SELT and IELTS for UKVI. So a group can also hold a recording, a text to read or a writing task. **Whoever adds a listening set, a text or a task checks `apart` across all skills**, and adds a pair only where both are about the same thing. A pair within one skill does nothing in the listening, the reading or the writing: write each set so that nothing in it comes twice.
+  The mock exam of all four skills uses the same list, for the two exams of LanguageCert with four skills and IELTS for UKVI. So a group can also hold a recording, a text to read or a writing task. **Whoever adds a listening set, a text or a task checks `apart` across all skills**, and adds a pair only where both are about the same thing. A pair within one skill does nothing in the listening, the reading or the writing: write each set so that nothing in it comes twice.
 - ISE II has the three parts of GESE, `report`, and four on paper: `reading`, `texts`, `sources` and `writing`. In its topic the learner may ask the examiner something, so `answers` hold the replies.
   Its `closing` ids are `closing-to-task`, `closing-to-conversation` and `closing-to-listening`. The people, places and figures in its texts are invented, and the app says so.
 - In each interactive task, the first line of `other` suits an unexpected question. The next ones suit a suggestion
@@ -357,7 +357,7 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 ## LanguageCert Academic
 
-The content is `content/languagecert-academic.json`. So far it has the speaking only (`partly`). It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
+The content is `content/languagecert-academic.json`. `partly` names the skills that it does not have yet. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
 
 Drafts are files of their own, with any of the parts named, also only one of them. What only a whole set or exam can show, such as the numbers in a set, the letters over all papers and the pairs in `apart`, is checked later, by `npm run validate`.
 
@@ -394,6 +394,15 @@ node scripts/try-speaking.ts --exam languagecert-academic <file.json>    # perso
   `prompt` has 15 to 60 words: who the learner is and who reads the report. It names neither the points nor the number of words, because the app shows both. `model` has 3 to 6 paragraphs with no short forms. Reasons and opinions are welcome where a point asks for them, but every number in it, and in `prompt`, stands in the figures, or is the sum or the difference of two of their values. A number of `given` counts too in the `model`.
 - **`writing`.** `genre` is `essay`, and `about` is `true`: the exam asks for about 250 words, and the app calls 220 to 280 right. `prompt` has 15 to 70 words: a statement or two views, and the request for an own opinion. `model` has 4 to 6 paragraphs with no short forms.
 - **`talk`.** `prepare` is 60, and the text of `notes` says “one minute” or “sixty seconds”. Each subject has `figures`, one or two, as in `sources`. `prompt` says what the figure shows and asks for a talk about it. Of the three `asks`, the first is about the most striking point, and the others go on to reasons, opinions or the future. The figure stays on the screen. `model.text` has its numbers in figures (“45%”), and they follow the rule of `sources`: the check cannot read numbers in words.
+
+### Questions that nobody can guess
+
+A reader who knows the world, and how questions are made, answers many of them without the text. In the first drafts of the long texts, such readers found 13 to 18 of 18 answers. This brought it down to 2 of 18, where chance gives 4 or 5:
+
+- Write equal options for each question first: the same length, tone and strength, and each one likely. Only then draw the right letters at random, within the limits of the check for letters.
+- Change the text to fit the letters, and never the options. The old answer is still mentioned, but is clearly wrong. Ask what this writer says or means, about people and places that nobody can know.
+- Then give the questions without the texts to readers who have not seen them, all three papers at once. Write again what they find too often.
+- Last, readers who have the text answer everything without the key. Ours had 90 of 90 right. Look at each answer that differs: a second one may be right too.
 
 ## Example questions
 
@@ -453,7 +462,7 @@ node scripts/listen-exam.mjs --exam gese-5 --models <folder> --out heard.jsonl
 
 For a listening with marked answers it also says in `unheard` which answers to the notes and which `proof` were not heard as written, and prints a list of them at the end. Listen to each of those yourself.
 
-The app's own words about what it has of LanguageCert General and of IELTS for UKVI come from the content. `scripts/skills.ts` looks which skills are there, in any order (`SKILLS` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of them. `SKILLS=languagecert-general:speaking+listening npx vite build --mode fixture --outDir <folder>` makes the made-up exam with these skills only.
+The app's own words about what it has of the exams that are taken skill by skill come from the content. `scripts/skills.ts` looks which skills are there, in any order (`SKILLS` in `src/config.ts`), and only then the list of exams, the pages about the exam, both notices about privacy, the terms and the description of the site speak of them. `SKILLS=languagecert-general:speaking+listening npx vite build --mode fixture --outDir <folder>` makes the made-up exam with these skills only.
 
 For Grade 5 two models listened to every file (Moonshine base and Whisper small, 26 December 2026), and a third wrote down the sounds at the ends. In 10
 short lines the voice added a sound after the last word: “transport” became “transporter”, and “last” became “last, dear”. Leaving out the last

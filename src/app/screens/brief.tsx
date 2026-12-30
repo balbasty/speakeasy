@@ -3,7 +3,7 @@ import { offered } from '../lib/exams.ts';
 import { inList } from '../lib/phases.ts';
 import { has, isHere, notHere, skillsOf } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
-import { Icon, Out } from '../ui/bits.tsx';
+import { Icon, Out, upper } from '../ui/bits.tsx';
 import { CHECKED, unlisted } from './Choose.tsx';
 
 /** What the home page says about each exam. The rest is in abouts.tsx. */
@@ -18,6 +18,8 @@ const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of))}</b>{notHer
 /** Where each skill of LanguageCert General happens. */
 const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
 const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';
+/** And of LanguageCert Academic, where all of it is at a test centre. */
+const TYPED = skillsOf('languagecert-academic').filter(s => s !== 'speaking').map(s => `the ${s}`), CAMPUS = TYPED.length ? `You are at a test centre. In the speaking, you talk with one examiner, who is on a screen. ${upper(inList(TYPED))} ${TYPED.length > 1 ? 'are' : 'is'} on a computer.` : 'One examiner, on a screen. You are at a test centre.';
 const UKVI = has('ielts-ukvi', 'listening') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. ' + (has('ielts-ukvi', 'reading') ? 'The other skills are on a computer.' : 'The listening and the writing are on a computer.') : has('ielts-ukvi', 'writing') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. In the writing, two texts, on a computer.' : 'One examiner, in person at a test centre. The speaking is recorded.';
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
@@ -28,7 +30,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p></> },
   'languagecert-general': { how: HOW, settlement: 'general', doubt: <><b>We do not know if your scores for reading and writing count too.</b> For settlement, LanguageCert’s website shows only its B1 test. Ask before you book.</>, first: <><Here of="languagecert-general" />
     <p>It is one test for levels A2 to C1, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
-  'languagecert-academic': { how: 'One examiner, on a screen. You are at a test centre.', settlement: 'academic', doubt: <><b>We do not know if your scores for reading and writing count too.</b> LanguageCert’s website presents this exam for the Student visa. Ask before you book.</>, first: <><Here of="languagecert-academic" />
+  'languagecert-academic': { how: CAMPUS, settlement: 'academic', doubt: <><b>We do not know if your scores for reading and writing count too.</b> LanguageCert’s website presents this exam for the Student visa. Ask before you book.</>, first: <><Here of="languagecert-academic" />
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 60 in each skill:</b> listening, speaking, reading and writing.</p></> },
   'ielts-ukvi': { how: UKVI, settlement: 'ukvi', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Ask UK Visas and Immigration before you book.</>, first: <><Here of="ielts-ukvi" />
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
