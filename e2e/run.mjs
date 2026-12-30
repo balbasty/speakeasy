@@ -16,6 +16,7 @@ import { cardsAt } from './cards.mjs';
 import { lettersAt } from './letters.mjs';
 import { onceAt } from './once.mjs';
 import { academicAt } from './academic.mjs';
+import { scholarAt } from './scholar.mjs';
 import { sectionsAt } from './sections.mjs';
 import { partnerAt } from './partner.mjs';
 import { scriptedAt } from './scripted.mjs';
@@ -350,6 +351,7 @@ for (const [size, width, height] of SIZES) {
   if (ukvi) await lettersAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening'), reads: ukvi.includes('reading') });
   if (ukvi?.includes('listening')) await onceAt({ step, open, fits, size, viewport, phone, reads: ukvi.includes('reading') });
   if (ukvi?.includes('reading')) await sectionsAt({ step, site, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening') });
+  await scholarAt({ step, open, fits, size, viewport, phone, academic });
   if (ukvi?.includes('reading')) await academicAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing') });
   await skillsAt({ step, open, fits, size, viewport, phone });
   if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads, writes });

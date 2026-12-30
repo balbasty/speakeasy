@@ -62,7 +62,7 @@ export function serve() {
   const checks = readFileSync(join(out, 'sw.js'), 'utf8').includes('check/checker');
   if (checks !== readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds')) throw new Error('The privacy notice and the stored files disagree about the check of sounds');
   /** What the app has of an exam that is taken skill by skill, from the description of the site: null for one that is not there. A build with less is made with SKILLS=…, see scripts/skills.ts. */
-  const inPage = (file, name) => { const says = new RegExp(`${name} \\(([^)]+)\\)`).exec(readFileSync(join(out, file), 'utf8'))?.[1].replace(/, and no .*/, ''); return says ? (/all four/.test(says) ? ['speaking', 'listening', 'reading', 'writing'] : says.match(/speaking|listening|reading|writing/g)) : null; };
+  const inPage = (file, name) => { const says = new RegExp(`${name} \\(([^)]+)\\)`).exec(readFileSync(join(out, file), 'utf8'))?.[1]; return says ? (/all four/.test(says) ? ['speaking', 'listening', 'reading', 'writing'] : says.match(/speaking|listening|reading|writing/g)) : null; };
   const general = inPage('index.html', 'LanguageCert General SELT') ?? [], [heard, reads, writes] = ['listening', 'reading', 'writing'].map(s => general.includes(s)), ukvi = inPage('index.html', 'IELTS for UKVI'), academic = inPage('index.html', 'LanguageCert Academic SELT');
   for (const name of ['LanguageCert General SELT', 'LanguageCert Academic SELT', 'IELTS for UKVI']) if (String(inPage('index.html', name)) !== String(inPage('terms.html', name))) throw new Error(`The terms and the description disagree about ${name}`);
   return { server, site, asked, out, checks, heard, reads, writes, ukvi, academic, base: `http://localhost:${server.address().port}/` };
