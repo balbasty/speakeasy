@@ -4,7 +4,7 @@ import { checkExam } from '../scripts/check-exam.ts';
 import { only, skillsFrom, skillsIn, withSkills } from '../scripts/skills.ts';
 import type { Skill } from '../src/config.ts';
 import { hereOf, lengthOf, mockName, mockOf, wholeOf } from '../src/app/lib/phases.ts';
-import { isHere } from '../src/app/lib/skills.ts';
+import { allFour, isHere } from '../src/app/lib/skills.ts';
 import { HEARD, READS, phasesOf, sittingsOf } from '../src/app/lib/types.ts';
 import { carded, fixture, general, hearing, reader, skilled, writer } from './fixture/content.ts';
 
@@ -47,4 +47,5 @@ describe('what the app says of them', () => {
     for (const f of ['index.html', 'public/terms.html']) { expect(page(f)).toContain(`{${G}}{ielts-ukvi}`); expect(withSkills(page(f), {})).not.toMatch(/General SELT|IELTS for UKVI|\{[a-z-]+\}/); expect(withSkills(page(f), { 'ielts-ukvi': ['speaking'] })).toContain('B1, IELTS for UKVI ('); }
     expect(() => withSkills('LanguageCert General SELT', {})).toThrow('outside its marked place'); expect(() => withSkills('{gese-9}', {})).toThrow('no such exam');
   });
+  it('knows if one of them is here with all four skills', () => { expect(allFour({})).toBe(false); expect(allFour({ a: ['speaking', 'listening', 'reading'], b: ['speaking'] })).toBe(false); expect(allFour({ a: ['speaking'], b: ['writing', 'reading', 'listening', 'speaking'] })).toBe(true); });
 });

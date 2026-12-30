@@ -351,7 +351,7 @@ for (const [size, width, height] of SIZES) {
   if (ukvi?.includes('reading')) await sectionsAt({ step, site, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening') });
   if (ukvi?.includes('reading')) await academicAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing') });
   await skillsAt({ step, open, fits, size, viewport, phone });
-  if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads });
+  if (heard) await listenAt({ step, open, fits, size, viewport, phone, reads, writes });
   await readAt({ step, open, fits, size, viewport, phone, reads, writes });
   if (writes && heard && ['listening', 'reading', 'writing'].every(x => ukvi?.includes(x))) await wholeAt({ step, open, fits, size, viewport, phone });
   if (reads) await writeAt({ step, open, fits, size, viewport, phone, writes });

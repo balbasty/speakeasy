@@ -5,7 +5,7 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { doneIn, nextStep, onPaper, spoken, withSound } from '../lib/next.ts';
 import { Part, usePart } from '../lib/part.ts';
-import { inLetters, mockName, mockOf, nameOf, onPaperIn, shortOf, takesOf, timeOf } from '../lib/phases.ts';
+import { WHOLE, inLetters, legsOf, mockName, mockOf, nameOf, onPaperIn, shortOf, takesOf, timeOf } from '../lib/phases.ts';
 import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { pointsOf, sittingsOf, inSitting, withExaminer, type Exam, type ExamId, type Phase } from '../lib/types.ts';
@@ -44,6 +44,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
         {(exam.heard || exam.paper) && <Sitting skills={withExaminer(exam)} takes={`${exam.mock.minutes} min`} />}<Parts exam={exam} parts={exam.mock.parts} mock="mock" />
         {exam.heard && <><Sitting skills={['listening']} takes={`about ${exam.heard.minutes} min`} /><Parts exam={exam} parts={exam.heard.parts} mock="listen" name={mockName(exam, 'heard')} /></>}
         {sittingsOf(exam).map(x => { const { name, path } = mockOf(exam, x); return <Fragment key={path}><Sitting skills={inSitting(x)} takes={`${x.minutes} min`} /><Parts exam={exam} parts={x.parts} mock={path} name={name} /></Fragment>; })}
+        {legsOf(exam).length > 0 && <p class="row"><a class="btn" href="#/practise/whole">{WHOLE}</a></p>}
         <p><a class="onward" href="#/exam">More about the exam <Icon name="next" size={18} /></a></p></section>}
       <section class="card"><h2>General practice</h2><p>Sounds and words, short sentences and useful phrases. Good for any exam.</p><p class="row"><a class="btn" href="#/practise/sounds">Sounds and words</a><a class="btn" href="#/practise/sentences">Short sentences</a><a class="btn" href="#/practise/phrases">Useful phrases</a><a class="btn" href="#/practise/quiet">Without speaking</a>{due > 0 && <a class="btn" href="#/practise/review">Review: {due}</a>}</p></section>
       <section class="card"><h2>Your progress</h2>{n ? <><p>{plural(n, 'practice', 'practices')}. {n > paper + heard && <>You have spoken for <b>{inWords(spoken(done))}</b>.</>}{heard > 0 && ` ${heard} of listening.`}{paper > 0 && ` ${paper} of ${exam ? onPaperIn(exam, 'or') : 'reading or writing'}.`}</p><p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p></> : general ? <p><a class="onward" href="#/progress">See my progress <Icon name="next" size={18} /></a></p> : <p>Your practice will show here.</p>}{id && <ExamDate exam={id} />}</section>

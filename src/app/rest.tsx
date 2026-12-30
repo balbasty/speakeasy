@@ -1,15 +1,13 @@
-import { SKILLS } from '../config.ts';
 import { Fragment, type ComponentChildren } from 'preact';
 import { QUIET, QuietPage, GENERAL, GeneralPage, GeneralReview, GeneralTopic, isGeneral, topicOf } from './general/pages.tsx';
 import { MixPage } from './general/Mix.tsx';
 import { MIXED } from './general/names.ts';
 import { recover } from './examiner/answers.ts';
 import { offered } from './lib/exams.ts';
-import { MIX, mockName, mockOf, nameOf } from './lib/phases.ts';
-import { academicIn, anyHas, has, missing } from './lib/skills.ts';
+import { MIX, WHOLE, legsOf, mockName, mockOf, nameOf } from './lib/phases.ts';
+import { academicIn, allFour, anyHas, has } from './lib/skills.ts';
 import { Part, usePart } from './lib/part.ts';
 import { SECTIONS, STUDIES, isOnce, PHASES, partsHere, phasesOf, sittingsOf, type Exam, type ExamId, type HeardPhase, type PaperPhase, type Phase, type Sitting } from './lib/types.ts';
-import { WHOLE, legsOf } from './lib/whole.ts';
 import { ChoosePage } from './screens/Choose.tsx';
 import { Credits } from './screens/Credits.tsx';
 import { ExamPage } from './screens/Exam.tsx';
@@ -49,7 +47,7 @@ function OnSitting({ exam }: { exam: Exam }) { const L = usePart(sitting); retur
 const whole = new Part(() => import('./screens/Whole.tsx'));
 function OnWhole({ exam }: { exam: Exam }) { const L = usePart(whole); return L ? <L.WholeExam exam={exam} /> : <Frame page="practise"><Coming part={whole} /></Frame>; }
 /** Pages of an exam that are not one of its parts. */
-const OWN = ['mock', ...(Object.keys(SKILLS).some(id => !missing(id).length) ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
+const OWN = ['mock', ...(allFour() ? ['whole'] : []), 'paper', 'listen', 'listen-mix', ...(['reading', 'writing'] as const).filter(anyHas).map(s => `paper/${s}`)];
 const PAGES: Record<string, { title: string; view: (of: Chosen) => ComponentChildren }> = {
   exam: { title: 'About the exam', view: of => <ExamPage exam={of.exam} /> }, practise: { title: 'Practise', view: of => <Practise exam={of.exam} /> }, 'my-topic': { title: 'My topic', view: of => <MyTopic {...of} /> },
   progress: { title: 'Progress', view: of => <Progress {...of} /> }, settings: { title: 'Settings', view: of => <SettingsPage id={of.id} /> }, choose: { title: 'Your exam', view: () => <ChoosePage /> }, privacy: { title: 'Privacy', view: () => <Privacy /> }, credits: { title: 'Credits', view: () => <Credits /> },

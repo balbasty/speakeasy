@@ -11,6 +11,8 @@ export const has = (id: string, skill: Skill): boolean => skillsOf(id).includes(
 export const anyHas = (skill: Skill): boolean => Object.keys(SKILLS).some(id => has(id, skill));
 /** The skills of an exam that are not here yet. None for an exam that is taken as a whole. */
 export const missing = (id: string, all = SKILLS): readonly Skill[] => { const have = all[id]; return have ? FOUR.filter(s => !have.includes(s)) : []; };
+/** Whether any exam that comes skill by skill is here with all of them, so that they can be done in one go. */
+export const allFour = (all = SKILLS): boolean => Object.keys(all).some(id => !missing(id, all).length);
 /** “Reading and writing are not here yet.” Nothing where all four are here. */
 export const notHere = (have: readonly Skill[]): string => { const gone = FOUR.filter(s => !have.includes(s)); return gone.length ? `${first(inList(gone))} ${gone.length > 1 ? 'are' : 'is'} not here yet.` : ''; };
 /** What is here, as a whole sentence for the pages about the exam. */

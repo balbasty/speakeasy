@@ -1,3 +1,4 @@
+import type { Skill } from '../../config.ts';
 import { talkOf } from './script.ts';
 import { bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
 
@@ -95,3 +96,14 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   chart: () => 'You write a report about a graph, a table or a process.',
   writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };
+
+/** The mock exam of all four skills: see lib/whole.ts. Its name and its skills are here, because the home page needs them. */
+export const WHOLE = 'Mock exam: all four skills';
+/** One skill of the exam. */
+export interface Stop { skill: Skill; minutes: number; phases: Phase[]; sitting?: Sitting }
+/** The skills in their order. None unless the exam has all four, each with a mock exam of its own. */
+export function legsOf(e: Exam): Stop[] {
+  const own = sittingsOf(e), all = (['reading', 'writing'] as const).flatMap(skill => { const sitting = own.find(s => s.skill === skill); return sitting ? [{ skill, minutes: sitting.minutes, phases: sitting.parts.map(p => p.phase), sitting }] : []; });
+  if (!e.heard || all.length < 2) return [];
+  return [{ skill: 'listening', minutes: e.heard.minutes, phases: e.heard.parts.map(p => p.phase) }, ...all, { skill: 'speaking', minutes: e.mock.minutes, phases: e.mock.parts.map(p => p.phase) }];
+}

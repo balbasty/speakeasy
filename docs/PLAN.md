@@ -161,7 +161,7 @@ Checked on 28 December 2026 in the two sample tests for B1 on ielts.org, which a
 Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt.languagecert.org/general-a2-c1-test), in its
 [handbook](https://selt.languagecert.org/-/media/selt-site/practice-papers---handbooks/languagecert-general-qualification-handbook.pdf) (version 8.0, 15 September 2025), in its practice tests, and on GOV.UK.
 
-- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own; there is none for all four in one go. A build with a part of the content shows what is missing (`partly` in the content, `SKILLS` in `config.ts`).
+- One test for A2 to C1, in four skills and 142 minutes. **The app has all four: 12 minutes of speaking, 35 of listening, 50 of reading and 45 of writing.** Each has a mock exam of its own, and there is one for all four, one after the other: see “A mock exam of all four skills” below. A build with a part of the content shows what is missing (`partly` in the content, `SKILLS` in `config.ts`).
 - **The listening:** four parts and 30 questions, 35 minutes, everything twice: each part alone (`src/app/screens/Listen.tsx`), a mix of about 5 minutes (`/practise/listen-mix`, saved after each recording) and a mock exam of its own (`/practise/listen`, `ListenMock.tsx`).
   `src/app/lib/listen.ts` holds the timeline as plain functions. In the mock exam the recording is the clock: no pause, no third time, and all parts stay open until the end. It starts only when every sound is there. If a sound stands still for eight seconds, the page says “Interrupted”, and it goes on from the same place; at its end it counts as over after three (`src/app/lib/still.ts`). A good sound that the device refuses is tried again up to six times, within four seconds (`src/app/lib/player.ts`). WebKit does this now and then with recordings of a minute and more. One practice is saved for each part that was heard to its end, with numbers only, never what was chosen or typed.
   Which sets were begun is noted in `sessionStorage` until the tab is closed, so that a reload brings another set. There is no microphone in any of it.
@@ -248,6 +248,17 @@ logic, with the time and the chance passed in. The parts, their order, minutes a
   what was not ticked. No grade.
 - **Saved:** each finished part, at once, as an ordinary practice of that part. Nothing says that it was a mock exam.
 - **Memory:** recordings are 16 kHz, 16-bit WAV files, 1.9 MB a minute, so 14 minutes of speaking take 27 MB. Only one part is on the page at a time.
+
+### A mock exam of all four skills
+
+`/practise/whole`, only for an exam with four skills that each have a mock exam of their own: LanguageCert General SELT and both modules of IELTS for UKVI. It is listening, reading, writing and speaking, one after the other. Practise has a door to it and Home a button.
+
+- **The same mock exams:** `src/app/screens/Whole.tsx` opens them with a `Leg` (`src/app/lib/whole.ts`): how to draw, what to say when one is over, and what comes next. Without it they are as before. Each keeps its own check, its clock, its saving and its result page.
+- **Breaks:** the result page of each skill. Nobody has to look at it, and nothing limits it. The last page says how long the breaks were.
+- **Drawing:** the least practised first, as ever, and nothing that goes badly with an exercise that this exam has had already: `apart` in the content.
+- **A reload:** a note in `sessionStorage` (`speakeasy:whole`) has the exam, the module, when it began, the next skill, the ids of the exercises, the breaks and the interruptions. Never an answer, a text, a tick or a sound. What was not finished in the skill that was going on is gone, and the page asks how to go on. The note goes with the tab, after four hours, on the last page and with “Delete everything”.
+- **Leaving a skill out** is possible on the page between two skills. The last page names it.
+- **Saved:** the practices of the parts, as always. Nothing says that they were part of a whole exam. The last page counts them, and adds nothing up over the skills.
 
 ## The examiner without tapping
 

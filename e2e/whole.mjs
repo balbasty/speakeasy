@@ -30,6 +30,7 @@ export async function wholeAt({ step, open, fits, size, viewport, phone }) {
       check: () => page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Sound and microphone' && [...document.querySelectorAll('.session-actions button')].every(b => !b.disabled)),
       /** What was typed or recorded is nowhere in the browser. */
       clean: async () => {
+        assert.equal(await page.locator('.frame').count(), 0, 'only a page with a frame is loaded again by itself for a new version: see lib/update.ts');
         const all = await page.evaluate(async () => { const files = []; for (const c of await caches.keys()) for (const r of await (await caches.open(c)).keys()) files.push(r.url); return JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, document.cookie, await indexedDB.databases(), files]); });
         assert.doesNotMatch(all, /secretword|blob:|\.wav/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text');
       },
@@ -38,6 +39,13 @@ export async function wholeAt({ step, open, fits, size, viewport, phone }) {
   };
   const noted = page => page.evaluate(() => JSON.parse(sessionStorage.getItem('speakeasy:whole')));
 
+  await step(`${size}: all four skills, the way in`, async () => {
+    for (const exam of [GENERAL, IELTS, 'gese-7', 'ise-2', 'ielts-life-b1']) {
+      const p = await open(device(exam), NO_SOUND), { page, says } = p, name = 'Mock exam: all four skills', has = Number([GENERAL, IELTS].includes(exam)); await p.at('home'); await page.getByRole('heading', { name: 'The exam', exact: true }).waitFor(); assert.equal(await page.getByRole('link', { name }).count(), has, `${exam} home`);
+      await p.at('practise'); await page.locator('.doors').first().waitFor(); assert.equal(await page.getByRole('link', { name }).count(), has, exam); await fits(page, `wh-practise-${exam}`, true); await p.at('practise/whole'); if (has) await says(name); else await says(/^Practise$/); if (!has) { await p.context.close(); continue; }
+      await p.at('home'); await page.getByRole('link', { name }).click(); await says(name); await page.goBack(); await p.at('practise'); await page.getByRole('link', { name }).click(); await says(name); await p.at('privacy'); await page.getByText('during a mock exam of all four skills').waitFor(); await fits(page, 'wh-privacy', true); await p.context.close();
+    }
+  });
   await step(`${size}: all four skills, from the start to the end`, async () => {
     const p = await enter(GENERAL), { page, tap, says, me, text } = p; assert.match(await text(), /It takes about 2 hours 25 minutes\.[\s\S]*Listening, 35 minutes\.[\s\S]*Reading, 50 minutes\.[\s\S]*Writing, 45 minutes\.[\s\S]*Speaking, 12 minutes\./); assert.doesNotMatch(await text(), NOT); assert.equal(await page.getByRole('group', { name: /^Which/ }).count(), 0); await fits(page, 'wh-before', true);
     await tap('Start with the listening'); await says('Check the sound'); await p.ready();

@@ -4,9 +4,10 @@ import { only } from '../scripts/skills.ts';
 import { inSet, pickSet } from '../src/app/lib/listen.ts';
 import { areaOf, planOf } from '../src/app/lib/mock.ts';
 import { chosenFor } from '../src/app/lib/paper.ts';
+import { legsOf } from '../src/app/lib/phases.ts';
 import type { Practice } from '../src/app/lib/state.ts';
 import { inModule, linesOf, type Exam } from '../src/app/lib/types.ts';
-import { NOTE, asModule, avoiding, dropNote, inHours, legsOf, moduleOf, readNote, summaryOf, wholeTime, writeNote, type Note } from '../src/app/lib/whole.ts';
+import { NOTE, asModule, avoiding, dropNote, inHours, moduleOf, readNote, summaryOf, wholeTime, writeNote, type Note } from '../src/app/lib/whole.ts';
 import { fixture, led, scripted, skilled, twofold, writer } from './fixture/content.ts';
 
 const content = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, general = content('languagecert-general'), ielts = content('ielts-ukvi');

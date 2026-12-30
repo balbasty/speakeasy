@@ -2,18 +2,17 @@ import type { Skill } from '../../config.ts';
 import { quietly } from '../../untrusted.ts';
 import { inWords } from './clock.ts';
 import { NEVER, areaOf } from './mock.ts';
-import { inLetters, inList } from './phases.ts';
+import { inLetters, inList, type Stop } from './phases.ts';
 import { spoken } from './next.ts';
 import type { Practice } from './state.ts';
 import { first as upper } from './skills.ts';
 import { PREFIX } from './store.ts';
-import { inModule, sittingsOf, type Exam, type ExamId, type Module, type Phase, type Sitting } from './types.ts';
+import { inModule, sittingsOf, type Exam, type ExamId, type Module } from './types.ts';
 
 /**
  * A mock exam of all four skills: the three mock exams that there are, one after the other. Each keeps its own check, its clock, its saving and its result page. What is new
  * is only the way from one to the next, what they draw together, and a note of how far somebody got. The pages are in screens/Whole.tsx.
  */
-export const WHOLE = 'Mock exam: all four skills';
 
 /** What a mock exam needs to be one skill of a whole one. Without it, it is an exam of its own. */
 export interface Leg {
@@ -24,14 +23,6 @@ export interface Leg {
   /** Back from the check of the sound, to the page between two skills. */ back: () => void;
 }
 
-/** One skill of the exam. */
-export interface Stop { skill: Skill; minutes: number; phases: Phase[]; sitting?: Sitting }
-/** The skills in their order. None unless the exam has all four, each with a mock exam of its own. */
-export function legsOf(e: Exam): Stop[] {
-  const own = sittingsOf(e), all = (['reading', 'writing'] as const).flatMap(skill => { const sitting = own.find(s => s.skill === skill); return sitting ? [{ skill, minutes: sitting.minutes, phases: sitting.parts.map(p => p.phase), sitting }] : []; });
-  if (!e.heard || all.length < 2) return [];
-  return [{ skill: 'listening', minutes: e.heard.minutes, phases: e.heard.parts.map(p => p.phase) }, ...all, { skill: 'speaking', minutes: e.mock.minutes, phases: e.mock.parts.map(p => p.phase) }];
-}
 /** Which module the exam that a page was given is in, and the exam in another one: the page keeps what it was opened with, also when somebody chooses on it. */
 export const moduleOf = (e: Exam): Module => (sittingsOf(e).some(s => s.academic) ? 'academic' : 'general');
 export const asModule = (e: Exam, module: Module): Exam => (moduleOf(e) === module ? e : inModule(e, 'academic')); // it changes places, so it leads both ways
