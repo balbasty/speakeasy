@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
-A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. For now there are
-eight: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, skill by skill), IELTS Life Skills B1, and IELTS for UKVI (all four skills). First audience: French speakers. It prepares for an exam; it is not
+A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
+nine: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, skill by skill), IELTS Life Skills B1, IELTS for UKVI (all four skills), and PTE Academic UKVI by Pearson (B1 to C2, skill by skill). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -179,6 +179,20 @@ Checked on 28 December 2026 on [LanguageCert's page about the test](https://selt
   is still asked when the time of its part is over. The reading ends after two and a half minutes, about three times what it needs.
   After it there are four questions: what the text is mainly about, then three for an opinion. With long answers the whole takes up to 15 minutes, and the app says so. Two parts of one mock exam are never about the same thing (`apart`).
 - LanguageCert's own website shows this test for work visas, and for settlement only its B1 test (read on 28 December 2026). The page about the exam says so, and advises asking LanguageCert or UKVI before booking.
+
+## The exam: PTE Academic UKVI
+
+Checked on 30 December 2026 in Pearson's [score guide](https://www.pearsonpte.com/content/dam/ELL/pte/pearsonpte/pdfs/pte-academic-pdfs/PTE-Academic-Test-Taker-Score-Guide.pdf) (file of 19 October 2026), on its [page about the test](https://www.pearsonpte.com/pte-academic-ukvi/), and on GOV.UK. Where Pearson's pages disagree, the score guide counts: it is the newest.
+
+- One sitting on a computer, about two hours, 65 to 75 questions of 22 types: speaking and writing (76 to 84 minutes), reading (23 to 30), listening (31 to 39). No examiner, no way back, every recording once.
+- On the list of GOV.UK at B1 to C2. B2 needs 59 in each skill. Pearson presents it for work and study visas. We do not know if the scores for reading and writing count for settlement, and the app says so.
+- How points become a score is not published. The app counts points in a round, and never says a score, a level or a pass.
+
+**The model is the item, not the sitting** (`src/app/items/`). The content is one flat list, `bank`, and each item names its `kind`. `KINDS` in `kinds.ts` says for each kind its name, its skills, how it is marked and how many items it needs before it is offered. A skill is here when all its kinds are. The empty `mock` in the file is never used: every shared page looks at `exam.bank` first.
+
+- A round has 3, 5 or 10 items, of one kind or a mix, those practised least first. A mistake comes back once at the end, and does not count then.
+- A round is one practice in the state, saved from the third checked item on and again after each one: `phase` is the kind or `mixed`, `about` the ids, `score` the points. The state stays version 5. Answers are never stored.
+- Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers” a wrong choice takes a point away, and an item never has less than 0.
 
 ## The exam: LanguageCert Academic SELT
 

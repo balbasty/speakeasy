@@ -355,6 +355,23 @@ node scripts/try-speaking.ts <file.json>
 
 No subject, card or question is one of IELTS's own, and no wording is copied from its cards, its sample answers or its criteria. The checklists are in our words.
 
+## PTE Academic UKVI
+
+The content is `content/pte-academic.json`. Its `bank` is one flat list of short items, and everything else in the file always stays the same. `EXAMPLES` in `test/fixture/bank.ts` has one item of each kind, and `src/app/items/types.ts` has the types. Ids are permanent, short, and used nowhere else in the app.
+
+| `kind` | Text, in words | Shape |
+|---|---|---|
+| `gap-list` | 50 to 200 | 3 to 6 gaps, 4 options each. `not` has a reason against each of the other three |
+| `gap-bank` | 40 to 80 | 3 to 5 gaps, 2 or 3 `spares`. The app shows the words in the order of the alphabet |
+| `order` | 50 to 110 | 4 or 5 `parts` in the right order, a reason in `links` for each neighbouring pair, and `start`, the order on the screen, with no pair right |
+| `all-right` | 70 to 300 | 5 to 7 options, 2 or 3 of them right, each with a `proof` copied from the text |
+| `one-right` | 40 to 110 | 4 options, 1 of them right |
+
+- The numbers of gaps and options are our choice: the official ones are not published.
+- A text has only one right order, and no spare word fits a gap. The checks cannot see that, so a second reader does every item without the key: `node scripts/try-order.ts` prints the texts as the learner gets them.
+- A title does not hold an answer of its item. Words of up to three letters, such as “on”, are allowed.
+- Write everything new. Never reword one of Pearson's examples.
+
 ## LanguageCert Academic
 
 The content is `content/languagecert-academic.json`. `partly` names the skills that it does not have yet. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.
