@@ -78,8 +78,8 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
 /** An old link, or one for another exam: this exam does not have the part. */
 const NoPart = ({ exam, phase }: { exam: Exam; phase: Phase }) => <><Title>{nameOf(exam, phase)}</Title><section class="card"><p>{offered(exam.id).name} does not have this part. Its parts are: {partsHere(exam).map(p => p.phase).map(p => nameOf(exam, p)).join(', ')}.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section></>;
 
-/** Parts that only the reading of LanguageCert General has, or that of IELTS. In a build without it, their addresses lead nowhere. */
-const LATER: readonly string[] = [...(has('languagecert-general', 'reading') ? [] : ['words', 'missing']), ...(has('ielts-ukvi', 'reading') ? [] : SECTIONS), ...(academicIn('ielts-ukvi').includes('reading') ? [] : STUDIES), ...(academicIn('ielts-ukvi').includes('writing') ? [] : ['chart'])];
+/** Parts that only the reading of one of the LanguageCert SELT exams for several levels has, or that of IELTS. In a build without it, their addresses lead nowhere. */
+const LATER: readonly string[] = [...(has('languagecert-general', 'reading') || has('languagecert-academic', 'reading') ? [] : ['words', 'missing']), ...(has('ielts-ukvi', 'reading') ? [] : SECTIONS), ...(academicIn('ielts-ukvi').includes('reading') ? [] : STUDIES), ...(academicIn('ielts-ukvi').includes('writing') ? [] : ['chart'])];
 /** What lies at an address: its title, and the whole page. `now` is the content of the chosen exam, and `exam` that of the exam with which the page was opened. */
 export function place([page = '', a = '', b = '']: string[], key: string, id: ExamId | null, now: Exam | null | undefined, exam: Exam | null): { title: string; view: ComponentChildren } {
   const phase = page === 'practise' && PHASES.includes(a as Phase) && !LATER.includes(a) ? (a as Phase) : null, tabs = page === 'credits', found = Object.hasOwn(PAGES, page) && (!a || (phase && !b) || (page === 'practise' && OWN.includes(b ? `${a}/${b}` : a)) || tabs) ? PAGES[page]! : null;

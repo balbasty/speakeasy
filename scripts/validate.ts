@@ -9,9 +9,8 @@ import { checkContent, wordList } from './check-content.ts';
 import { clipsOf, type General } from '../src/app/general/types.ts';
 import { checkGeneral, checkGeneralAudio } from './check-general.ts';
 import { checkExamples } from './check-examples.ts';
+import { COMING } from './skills.ts';
 
-/** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
-const COMING = ['ielts-ukvi'];
 const EXAMS = Object.keys(RULES).filter(e => !COMING.includes(e) || existsSync(`content/${e}.json`)), GENERAL = 'content/general.json', GENERAL_AUDIO = 'public/audio/general', LIMIT = 20, MORE: Record<string, number> = { 'languagecert-general': 24 }; // MB of sound for one exam. LanguageCert General has four sets of listening
 const fail = (errors: string[]): never => { console.error(errors.join('\n')); console.error(`\n${errors.length} problem${errors.length === 1 ? '' : 's'} in the content.`); process.exit(1); };
 const read = (file: string): unknown => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return fail([`${file} cannot be read: ${(e as Error).message}`]); } };

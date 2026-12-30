@@ -1,8 +1,8 @@
 import { Fragment, type ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { GAP_MAX, TEXT_MAX, around, cutAt, fits, gapsOf, inGaps, lettersOf, limitIn, marksOf, piecesOf, placeOf, placed, spareIn, toggled, typedAs, wordCount, type Answers } from '../lib/paper.ts';
-import { inLetters } from '../lib/phases.ts';
-import type { Block, Choosing, Limit, Not, Passage, Questions, ReadingPaper, Verdict, WritingTask } from '../lib/types.ts';
+import { inLetters, inList } from '../lib/phases.ts';
+import { sparesOf, type Block, type Choosing, type Limit, type Not, type Passage, type Questions, type ReadingPaper, type Verdict, type WritingTask } from '../lib/types.ts';
 import { Dialog, Icon, plain, upper } from '../ui/bits.tsx';
 import { PlanMap } from '../ui/PlanMap.tsx';
 
@@ -45,7 +45,7 @@ const HEAD: Record<Questions['type'], (q: Questions) => ComponentChildren> = {
   choose: () => 'Choose the best answer for each question.',
   swap: () => 'Choose the word that can replace the marked one. The sentence must still mean the same.',
   fill: () => 'Choose the word that fits each gap.',
-  insert: () => 'Choose a sentence for each gap. One sentence is too many.',
+  insert: q => { const n = q.type === 'insert' ? sparesOf(q).length : 0; return `Choose a sentence for each gap. ${n > 1 ? `${upper(inLetters(n))} sentences are` : 'One sentence is'} too many.`; },
   agree: q => (q.type === 'agree' && q.views ? 'Does the writer think so? Choose “yes” if the writer says it, “no” if the writer says the opposite, and “not given” if the text does not say.' : 'Does the text say so? Choose “true” if it does, “false” if it says the opposite, and “not given” if it does not say.'),
   match: q => (q.type === 'match' && q.once ? 'Each letter is right for one question at most.' : `You can choose a ${q.type === 'match' && bareOf(q) || 'letter'} more than once.`),
 };
@@ -88,7 +88,7 @@ function Missing({ q, text, head, answers, onAnswer }: { q: Kind<'insert'>; text
     <ul class="rows">{q.options.map(o => { const there = holder(o.letter); return row(o.letter, <>{o.text}{there && there.id !== now.id && <small>now in gap {there.n}</small>}</>); })}{row('', 'Leave empty')}</ul></>)(around(text.text ?? '', now.n, true));
   return <div class="missing"><section class="card">{head}{text.title && <h3>{text.title}</h3>}
     <Paragraphs text={text.text ?? ''} put={n => { const i = q.items.find(x => x.n === n)!, o = q.options.find(x => x.letter === answers[i.id]); return <button key={n} type="button" ref={e => { gaps.current[i.id] = e; }} class={o ? 'gap full' : 'gap'} aria-haspopup={wide ? undefined : 'dialog'} aria-current={wide && now?.id === i.id ? 'true' : undefined} onClick={() => open(i.id)}><b>{n}.</b> <span>{o ? <><b>{o.letter}</b> {o.text}</> : 'Choose a sentence'}</span></button>; }} />
-    <p class="soft" role="status">{said}{free.length > 1 ? `Not used yet: ${free.join(', ')}.` : `Every gap has a sentence. ${free.join()} is left over.`}</p></section>
+    <p class="soft" role="status">{said}{free.length > sparesOf(q).length ? `Not used yet: ${free.join(', ')}.` : `Every gap has a sentence. ${inList(free)} ${free.length > 1 ? 'are' : 'is'} left over.`}</p></section>
     {wide ? <section class="card beside"><h2 ref={list} tabIndex={-1}>Gap {now!.n}</h2>{choices}</section> : now && <Dialog title={`Gap ${now.n}`} onClose={() => setAt(null)}>{choices}</Dialog>}</div>;
 }
 /** A letter for each question, from one list. The list stays in view while the page moves, and shows where its letters are. */
@@ -111,7 +111,7 @@ function Matching({ q, answers, onAnswer }: { q: Kind<'match'>; answers: Answers
 /** From one gap to the next with Enter, and out of the last one. `box`: what holds them. */
 export const onEnter = (box: { current: HTMLElement | null }) => (e: KeyboardEvent) => { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); const all = [...box.current!.querySelectorAll('input')], to = all[all.indexOf(e.currentTarget as HTMLInputElement) + 1]; if (to) to.focus(); else (e.currentTarget as HTMLInputElement).blur(); };
 /** Notes, a form or a table, line by line, with the gaps inside the lines. `as`: a summary is running text, and a table has cells. On a narrow page, each row of it is a list with the names of the columns. */
-function Lines({ q, answers, onAnswer }: { q: Kind<'gaps'>; answers: Answers; onAnswer: OnAnswer }) {
+export function Lines({ q, answers, onAnswer }: { q: Kind<'gaps'>; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null), next = onEnter(box);
   const filled = (g: Kind<'gaps'>['groups'][number], l: string) => woven(l, n => { const i = g.items.find(y => y.n === n); if (!i) return n; const [before = '', after = ''] = i.sentence.split('___');
     return <span key={i.id} class="note-gap"><b aria-hidden="true">{i.n}</b><input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before.replace(/:\s*$/, '')} (gap)${after}`} autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={plain} onKeyDown={next} onInput={e => onAnswer(i.id, e.currentTarget.value)} /></span>; });
@@ -163,7 +163,7 @@ export function Typed({ of, answers, read }: { of: Kind<'gaps'>['groups'][number
 const rightIn = (paper: ReadingPaper) => (n: number): string => { for (const q of paper.questions) { if (q.type === 'fill') { const i = q.items.find(x => x.n === n); if (i) return chosen(i, i.answer); } if (q.type === 'insert') { const i = q.items.find(x => x.n === n); if (i) return q.options.find(o => o.letter === i.answer)?.text ?? ''; } } return ''; };
 function Marked({ q, paper, answers }: { q: Questions; paper?: ReadingPaper; answers: Answers }) {
   const place = (proof: string | undefined) => (paper && proof ? placeOf(paper, proof) : ''), text = paper?.texts[0]!.text ?? '', right = paper ? rightIn(paper) : () => '';
-  if (q.type === 'titles' || q.type === 'insert') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return !o ? '' : q.type === 'titles' ? `${o.letter}, ${o.text}` : `${o.letter}, “${o.text.replace(/\.$/, '')}”`; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={'paragraph' in i ? `Paragraph ${i.paragraph}` : (([a, b]) => (a ? <>After “{a}”</> : <>Before “{b}”</>))(around(text, i.n, true))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={inGaps(i.proof, right)} more={'not' in i && against(i, answers[i.id] ?? '', 'sentence')} />)}</ol><p class="soft">{q.type === 'titles' ? 'Nobody needs title' : 'No gap needs sentence'} {name(q.unused.letter)}. {q.unused.why}</p></>; }
+  if (q.type === 'titles' || q.type === 'insert') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return !o ? '' : q.type === 'titles' ? `${o.letter}, ${o.text}` : `${o.letter}, “${o.text.replace(/\.$/, '')}”`; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={'paragraph' in i ? `Paragraph ${i.paragraph}` : (([a, b]) => (a ? <>After “{a}”</> : <>Before “{b}”</>))(around(text, i.n, true))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={inGaps(i.proof, right)} more={'not' in i && against(i, answers[i.id] ?? '', 'sentence')} />)}</ol>{sparesOf(q).map(u => <p key={u.letter} class="soft">{q.type === 'titles' ? 'Nobody needs title' : 'No gap needs sentence'} {name(u.letter)}. {u.why}</p>)}</>; }
   if (q.type === 'match') { const name = (l: string) => { const o = q.options.find(x => x.letter === l); return !o ? '' : o.text ? `${l}, “${o.text}”` : `${bareOf(q)} ${l}`; }; return <><ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={upper(i.text.replace(/___\.?/, '…'))} mine={name(answers[i.id] ?? '')} right={answers[i.id] === i.answer} answer={name(i.answer)} why={i.why} proof={i.proof} place={place(i.proof)} />)}</ol>{q.plan && <details><summary>The map</summary><PlanMap of={q.plan} /></details>}
     {q.unused?.length && <details><summary>The other letters</summary><ul class="bullets">{q.unused.map(u => <li key={u.letter}>{name(u.letter)}: {u.why}</li>)}</ul></details>}</>; }
   if (q.type === 'agree') return <ol class="results">{q.items.map(i => <Result key={i.id} n={`${i.n}.`} ask={i.text} mine={answers[i.id] ?? ''} right={answers[i.id] === i.answer} answer={i.answer} why={i.why} proof={i.proof} place={place(i.proof)} />)}</ol>;
@@ -184,9 +184,11 @@ export const Results = ({ paper, answers, numbered }: { paper: ReadingPaper; ans
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered })} /></details></section></>;
 
 /** What to write. */
-export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {task.words[1] ? `${task.words[0]} to ${task.words[1]}` : `at least ${task.words[0]}`} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
+/** How long a text must be: “150 to 200”, “at least 250” or “about 250”. With “about”, up to 12% more or less is fine: our own rule, because the exam names none. */
+const longIn = ({ words: [least, most], about }: WritingTask) => (most ? `${least} to ${most}` : `${about ? 'about' : 'at least'} ${least}`), NEAR = 0.12;
+export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {longIn(task)} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
   {task.cover && <><p>{task.given ? 'Write about:' : `In your ${task.genre}:`}</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
-const Length = ({ text, task: { words: [least, most] } }: { text: string; task: WritingTask }) => { const n = wordCount(text), over = most ? n - most : 0, fine = n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${most ? `${least} to ${most}` : `at least ${least}`}.`}</span></p>; };
+const Length = ({ text, task }: { text: string; task: WritingTask }) => { const { words: [least, most], about } = task, n = wordCount(text), over = most ? n - most : 0, fine = about ? Math.abs(n - least) <= least * NEAR : n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most || about ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${longIn(task)}.`}</span></p>; };
 /** `computer`: the real exam is typed. */
 export function Pad({ task, computer, text, hand, onText, onHand }: { task: WritingTask; computer: boolean; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
   return <section class="card pad"><h2>Your text</h2>

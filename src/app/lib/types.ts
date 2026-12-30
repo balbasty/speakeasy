@@ -31,6 +31,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'ise-2': { level: 'B2', areas: ['society', 'values', 'work', 'environment', 'public-figures'], functions: ['keep', 'expand', 'pros', 'speculate', 'advice', 'agree', 'elicit', 'common'] },
   'ielts-life-b1': { level: 'B1', areas: [], functions: [] }, // the pages about its format name no areas to choose from
   'languagecert-general': { level: 'B2', areas: [], functions: [] }, // one test for A2 to C1. Its handbook lists topics for each level, and no areas to choose from
+  'languagecert-academic': { level: 'B2', areas: [], functions: [] }, // one test for B1 to C2. Its handbook names no areas to choose from
   'ielts-ukvi': { level: 'B2', areas: [], functions: [] }, // one test for every level. The pages about its format name no list of subjects
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
@@ -69,8 +70,8 @@ export interface Pair { id: string; title: string; theme: string; intro: Line; c
 /** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both, now and then. */
 export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
 export interface Card { describe: string; points: string[]; explain: string }
-/** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. `card`: what the learner gets in writing: the subject, three things to say and one to explain. */
-export interface Surprise { id: string; title: string; after?: string; prompt: Line; card?: Card; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
+/** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. `card`: what the learner gets in writing: the subject, three things to say and one to explain. `figures`: what the learner presents. They stay on the screen to the end of the part. */
+export interface Surprise { id: string; title: string; after?: string; prompt: Line; card?: Card; figures?: Figure[]; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
 /** A short text to read aloud, and questions about its subject, each with one good answer. `main`: a good answer to what the text is about, which is always asked first. `text`: what the learner reads. In the examiner's voice it is the example, which is heard only afterwards. */
 export interface ReadOut { id: string; title: string; text: Line; main: string; asks: { ask: Line; model: string }[] }
 /** A recording to report on. `again`: what the examiner asks for before the second time. `points`: what a good report has most of, each with the words of the text that say it. */
@@ -93,17 +94,21 @@ export interface Plan { title: string; h: number; north?: true;
 /** The kinds of questions, each with only one right answer. `n` is the number on the paper. */
 /** The longest answer that a gap takes. A number in words is one number. */
 export interface Limit { words: 1 | 2 | 3; number?: boolean }
+/** A choice that nothing needs, and why. */
+export interface Spare { letter: string; why: string }
+/** Those of a text with missing sentences, however many there are. */
+export const sparesOf = ({ unused }: { unused: Spare | Spare[] }): Spare[] => [unused].flat();
 export type Questions =
   | { type: 'titles'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; paragraph: number; answer: string } & Because)[]; unused: { letter: string; why: string } } // a title for each paragraph, and one too many
   | { type: 'which'; items: ({ id: string; n: number; text: string; answer: string; not?: Not } & Because)[] } // which of the texts
   | { type: 'truths'; id: string; ask?: string; numbers: number[]; options: ({ letter: string; text: string; correct: boolean } & Because)[] } // as many true ones as there are numbers, in any order. `ask`: what they answer, where it is not simply which are true
   | { type: 'agree'; from?: string; views?: true; items: (Matched & { answer: Verdict })[] } // whether a statement agrees with the text. `views`: with what the writer thinks, so the answers are yes and no, and not true and false. `why` for “not given” says what the text does say, and `proof` is where
-  | { type: 'gaps'; from?: string; as?: 'notes' | 'table' | 'summary' | 'sentences' | 'answers'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given. `as`: in a table, each line of `text` is a row, with ` | ` between its cells, and the first one has the headings. A summary is running text. Sentences, and questions with a short answer, have no `text`
+  | { type: 'gaps'; from?: string; as?: 'notes' | 'table' | 'summary' | 'sentences' | 'answers'; limit?: Limit; groups: { heading?: string; text?: string; items: ({ id: string; n: number; sentence: string; answer: string; accept: string[]; decoys?: string[] } & Because)[] }[] } // `___` is the gap: up to three words of the text. `decoys`: other things of the same kind that a recording names, for the checks only. `text`: lines with `[12]` where the gap of question 12 stands. Lines without a gap are facts that are given, also in the notes of a talk that is heard twice. `as`: in a table, each line of `text` is a row, with ` | ` between its cells, and the first one has the headings. A summary is running text. Sentences, and questions with a short answer, have no `text`
   | { type: 'match'; from?: string; ask: string; options: { letter: string; text?: string }[]; items: Matched[]; once?: true; unused?: { letter: string; why: string }[]; flow?: true; plan?: Plan } // a letter for each question. `once`: no letter is right twice, and `unused` are left over. `flow`: the questions are steps, one after the other, with `___` for the letter. `plan`: the letters are places on a map, and the text of each option says in words where its letter is. Options without a text are the paragraphs of the text, or the texts
   | { type: 'choose'; from?: string; items: Choosing[] } // one of a few choices
   | { type: 'swap'; items: (Choosing & { ask: string; mark: string })[] } // which word can replace `mark`, which stands once in the sentence `ask`
   | { type: 'fill'; items: Choosing[] } // which word fits a gap of the text
-  | { type: 'insert'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; answer: string; not: Not } & Because)[]; unused: { letter: string; why: string } }; // a sentence for each gap of the text, and one too many
+  | { type: 'insert'; options: { letter: string; text: string }[]; items: ({ id: string; n: number; answer: string; not: Not } & Because)[]; unused: Spare | Spare[] }; // a sentence for each gap of the text, and one or two too many
 /** `from`, on all questions of a kind: the text that they are about, where there are several. */
 export type Verdict = 'true' | 'false' | 'yes' | 'no' | 'not given';
 /** Why other answers are wrong, by their letters. */
@@ -138,11 +143,11 @@ export const isOnce = (h: HeardPlan): h is OncePlan => 'plays' in h;
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
 /**
  * Something to write. The app counts the words and does not mark them. `set`: the reading paper whose texts it uses, and `points`: the ideas in them.
- * `words`: without a `most`, the exam asks for “at least” so many. `style`: how the reader of a letter is spoken to. The app says it only afterwards, because in the exam the learner has to see it from the task.
+ * `words`: without a `most`, the exam asks for “at least” so many, or for “about” so many where the content says `about`. `style`: how the reader of a letter is spoken to. The app says it only afterwards, because in the exam the learner has to see it from the task.
  * `figures`: what the learner describes, and `features`: what a good text says about it, first the whole picture, with the words of the model answer that do it. Shown only afterwards.
  * `given`: a short text of its own that it goes with, such as an advertisement. `cover`: what the learner has to write about, and the words of the model answer that do it.
  */
-export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most?: number]; style?: 'personal' | 'semi-formal' | 'formal'; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[]; figures?: Figure[]; features?: { point: string; proof: string }[] }
+export interface WritingTask { id: string; title: string; subject: string; genre: string; prompt: string; words: [least: number, most?: number]; about?: true; style?: 'personal' | 'semi-formal' | 'formal'; checklist: string[]; model: string; set?: string; points?: { point: string; proof: string; from: string }[]; given?: { title: string; text: string }; cover?: { point: string; proof: string }[]; figures?: Figure[]; features?: { point: string; proof: string }[] }
 
 interface Help { phrases: Phrase[]; checklist: string[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
@@ -183,7 +188,7 @@ export interface Exam {
   decide?: Help & { tasks: Joint[]; other: Line[]; agreed: Line; sooner: Line };
   /** The learner reads the questions, hears the text twice and answers aloud. */
   listening?: Help & { read: Line; first: Line; again: Line; questions: Line; texts: Hearing[] };
-  /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. `prepare`: the seconds for notes, where they are not 30. `most`: those for the talk, where they are not 90. `longer`: said once after a talk of less than a minute. `stop`: in place of `thanks` when the time was up. */
+  /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. `prepare`: the seconds for notes, where they are not 30, with or without a partner. `most`: those for the talk, where they are not 90. `longer`: said once after a talk of less than a minute. `stop`: in place of `thanks` when the time was up. */
   talk?: Help & { prepare?: number; most?: number; notes: Line; begin: Line; longer?: Line; stop?: Line; thanks: Line; topics: Surprise[]; more?: Line[] };
   /** `prepare`: the seconds to look at the text before reading it aloud. */
   aloud?: Help & { prepare: number; look: Line; begin: Line; thanks: Line; main: Line; passages: ReadOut[] };
@@ -195,7 +200,7 @@ export interface Exam {
   discuss?: Help & { other: Line[]; talks: Discussion[] };
   /** The learner hears a recording twice. `first`: before the first time. `ask`: after it, for a sentence or two on what it was about. `tell`: after the second time, for up to a minute, from notes. */
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
-  finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion
+  finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion of two or three people
   enquiry?: { items: Stretch[] }; briefing?: { items: Stretch[] }; tutorial?: { items: Stretch[] }; lecture?: { items: Stretch[] }; // the same, heard once: two people about something everyday, one person about it, two about their studies, one about a subject
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] }; // sentences and a text with choices of words; a text without some of its sentences
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones

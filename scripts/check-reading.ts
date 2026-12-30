@@ -1,16 +1,23 @@
 import { cutAt, inGaps, wordCount } from '../src/app/lib/paper.ts';
-import { READS, SECTIONS, STUDIES, type Choosing, type Exam, type PaperPhase, type Questions, type ReadingPaper } from '../src/app/lib/types.ts';
+import { READS, SECTIONS, STUDIES, sparesOf, type Choosing, type Exam, type PaperPhase, type Questions, type ReadingPaper } from '../src/app/lib/types.ts';
 import { ABSOLUTE, LETTERS, content, holds, type Tools } from './check-heard.ts';
 
 type Obj = Record<string, unknown>;
 type ReadPhase = (typeof READS)[number];
 type Of<T extends Questions['type']> = Extract<Questions, { type: T }>;
-const FOUR = ['a', 'b', 'c', 'd'], TEXTS = ['A', 'B', 'C', 'D'], LOST = ['A', 'B', 'C', 'D', 'E', 'F', 'G'], many = 1000;
+const FOUR = ['a', 'b', 'c', 'd'], TEXTS = ['A', 'B', 'C', 'D'], many = 1000;
 /** One paper of each part, as the handbook describes it: its texts, its kinds of questions with how many there are, and the first number. */
 const PAPER: Record<ReadPhase, { texts: number; kinds: [Questions['type'], number][]; first: number; gaps?: [first: number, last: number] }> = {
   words: { texts: 1, kinds: [['swap', 6], ['fill', 5]], first: 1, gaps: [7, 11] }, missing: { texts: 1, kinds: [['insert', 6]], first: 12, gaps: [12, 17] },
   texts: { texts: 4, kinds: [['which', 7]], first: 18 }, reading: { texts: 1, kinds: [['choose', 6]], first: 25 },
 };
+/** What differs between the exams. `lost`: the letters of the sentences, of which six are right. `choose`: the letters of the choices about the long text. `total`: the words of each part, and `each`: of one of the four texts. `titled`: where the title counts too, as in the handbook. */
+interface Kind { lost: string[]; choose: string[]; total: Record<ReadPhase, [least: number, most: number]>; each: [least: number, most: number]; titled: readonly ReadPhase[] }
+const KIND: Record<string, Kind> = {
+  'languagecert-general': { lost: [...'ABCDEFG'], choose: LETTERS, total: { words: [140, 160], missing: [350, 450], texts: [450, 500], reading: [450, 550] }, each: [100, 140], titled: ['words', 'reading'] },
+  'languagecert-academic': { lost: [...'ABCDEFGH'], choose: FOUR, total: { words: [150, 180], missing: [440, 510], texts: [600, 650], reading: [650, 750] }, each: [140, 170], titled: ['words', 'missing', 'reading'] },
+};
+const kindFor = (id: unknown): Kind => KIND[String(id)] ?? KIND['languagecert-general']!;
 /** The order of the exam, which is not that of READS. */
 const ORDER: readonly ReadPhase[] = ['words', 'missing', 'texts', 'reading'];
 const row = (from: number, to: number) => Array.from({ length: to - from + 1 }, (_, i) => from + i);
@@ -27,8 +34,9 @@ export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule,
   const same = (x: unknown, where: string, phases: readonly PaperPhase[], times: readonly number[]) => list(x, where, phases.length, phases.length, (y, p) => { const i = Number(/\d+/.exec(p)), named = !unnamed.includes(phases[i]!) || has(y, 'name'), o = obj(y, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== phases[i]) bad(`${p}.phase`, `must be “${phases[i]}”`); if (o.minutes !== times[i]) bad(`${p}.minutes`, `must be ${times[i]}`); if (named) text(o.name, `${p}.name`); });
   same(plan.parts, 'paper.parts', order, minutes); if (academic.length) same(plan.academic, 'paper.academic', academic, [...(studies ? read?.minutes ?? [] : []), ...(charts ? write?.minutes ?? [] : [])]);
 }
-/** Checks the form of the reading of LanguageCert General. */
+/** Checks the form of the reading of LanguageCert General and Academic. */
 export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: Tools) {
+  const { lost, choose } = kindFor(e.id), over = lost.length - 6;
   /** Reasons against other answers: against all of them, or, with `some`, against at least one. */
   const not = (x: unknown, p: string, letters: readonly string[], answer: unknown, some = false) => {
     const others = letters.filter(l => l !== answer), o = obj(x, p, some ? others.filter(l => has(x, l)) : others);
@@ -61,19 +69,19 @@ export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: To
           } else if (type === 'fill') {
             const c = start(z, r, ['options', 'proof']), all = choice(c, r, LETTERS), mark = `[${String(c.n)}]`; if (!proven(c.proof, `${r}.proof`).includes(mark)) bad(`${r}.proof`, `must have the gap in it, ${mark}`); article(own.split(mark)[0] ?? '', all, r);
           } else {
-            const c = start(z, r, ['ask', 'options', 'proof', 'focus']), ask = text(c.ask, `${r}.ask`); if (ask && !/[?…]$/.test(ask)) bad(`${r}.ask`, 'must end with a question mark, or with … where the choices go on'); choice(c, r, LETTERS); proven(c.proof, `${r}.proof`); text(c.focus, `${r}.focus`);
+            const c = start(z, r, ['ask', 'options', 'proof', 'focus']), ask = text(c.ask, `${r}.ask`); if (ask && !/[?…]$/.test(ask)) bad(`${r}.ask`, 'must end with a question mark, or with … where the choices go on'); choice(c, r, choose); proven(c.proof, `${r}.proof`); text(c.focus, `${r}.focus`);
           }
         });
       });
       const last = first + kinds.reduce((n, [, m]) => n + m, 0) - 1; if (numbers.join() !== row(first, last).join()) bad(`${p}.questions`, `must be numbered ${first} to ${last}`);
 
       function insert(o: Obj, q: string) {
-        const letters = list(o.options, `${q}.options`, 7, 7, (z, r) => { const c = obj(z, r, ['letter', 'text']), said = text(c.text, `${r}.text`); if (said && !/[.!?]$/.test(said)) bad(`${r}.text`, 'must be a whole sentence'); return String(c.letter); });
+        const letters = list(o.options, `${q}.options`, lost.length, lost.length, (z, r) => { const c = obj(z, r, ['letter', 'text']), said = text(c.text, `${r}.text`); if (said && !/[.!?]$/.test(said)) bad(`${r}.text`, 'must be a whole sentence'); return String(c.letter); });
         const near: string[] = [], right = list(o.items, `${q}.items`, 6, 6, (z, r) => {
-          const c = start(z, r, ['proof']), proof = proven(c.proof, `${r}.proof`), all = paragraphs(own), at = all.findIndex(t => t.includes(`[${String(c.n)}]`)); not(c.not, `${r}.not`, LOST, c.answer, true); if (c.not && typeof c.not === 'object') near.push(...Object.keys(c.not));
+          const c = start(z, r, ['proof']), proof = proven(c.proof, `${r}.proof`), all = paragraphs(own), at = all.findIndex(t => t.includes(`[${String(c.n)}]`)); not(c.not, `${r}.not`, lost, c.answer, true); if (c.not && typeof c.not === 'object') near.push(...Object.keys(c.not));
           if (/[[\]]/.test(proof)) bad(`${r}.proof`, 'must be words of the text beside the gap, without the gap'); else if (proof && !all.slice(Math.max(0, at - 1), at + 2).some(t => t.includes(proof))) bad(`${r}.proof`, 'is too far from its gap: it must be in the same paragraph, or in the one before or after'); return String(c.answer);
-        }), rest = obj(o.unused, `${q}.unused`, ['letter', 'why']); text(rest.why, `${q}.unused.why`);
-        if (letters.join('') !== LOST.join('') || [...right, String(rest.letter)].sort().join('') !== LOST.join('')) bad(q, 'must use six of the sentences A to G once, and leave one'); if (!near.includes(String(rest.letter))) bad(`${q}.unused`, 'is in no “not”: somebody must be able to think that it fits');
+        }), spare = (y: unknown, r: string) => { const c = obj(y, r, ['letter', 'why']), l = String(c.letter); text(c.why, `${r}.why`); if (!near.includes(l)) bad(r, 'is in no “not”: somebody must be able to think that it fits'); return l; }, rest = over > 1 ? list(o.unused, `${q}.unused`, over, over, spare) : [spare(o.unused, `${q}.unused`)];
+        if (letters.join('') !== lost.join('') || [...right, ...rest].sort().join('') !== lost.join('')) bad(q, `must use six of the sentences A to ${lost.at(-1)} once, and leave ${over > 1 ? 'two' : 'one'}`);
         const cut = cutAt(own); cut.forEach((t, i) => { if (typeof t !== 'number') return; const before = String(cut[i - 1]), after = String(cut[i + 1]); if (!/(?:^|[.!?]["')]? |\n\n)$/.test(before) || !/^(?:$|\n\n| ["'(]?[\p{Lu}\p{N}])/u.test(after)) bad(`${p}.texts`, `gap [${t}] must stand between whole sentences, with a space on each side`); if (i > 1 && !before.trim()) bad(`${p}.texts`, `gap [${t}] comes right after another gap`); });
       }
       /** After “a” or “an” every choice must fit by its sound, or the article gives the answer away. */
@@ -84,7 +92,6 @@ export function readFormat(e: Obj, { bad, obj, text, texts, list, exercise }: To
 
 /* ---------- What the form alone does not show ---------- */
 const kindOf = <T extends Questions['type']>(p: ReadingPaper, type: T) => p.questions.find(q => q.type === type) as Of<T>;
-const TOTAL: Record<ReadPhase, [least: number, most: number]> = { words: [140, 160], missing: [350, 450], texts: [450, 500], reading: [450, 550] };
 /** The text as it is with every gap filled rightly. */
 export function wholeText(p: ReadingPaper, text = p.texts[0]!.text!): string {
   const said = new Map<number, string>();
@@ -92,10 +99,10 @@ export function wholeText(p: ReadingPaper, text = p.texts[0]!.text!): string {
   return inGaps(text, n => said.get(n) ?? '');
 }
 export const runs = (text: string, n: number) => { const w = text.toLowerCase().match(/[\p{L}\p{N}']+/gu) ?? []; return w.slice(n - 1).map((_, i) => w.slice(i, i + n).join(' ')); };
-/** Lengths, and what would let somebody answer without reading: see docs/CONTENT.md. */
-export function checkReading(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
-  if (!exam.words) return;
-  const of = (p: ReadPhase) => exam[p]!.papers, subjects = new Map<string, string>(), three: string[] = [], four: string[] = [], marks = new Map<string, string>(), absolute = { right: 0, wrong: 0 };
+/** Lengths, and what would let somebody answer without reading: see docs/CONTENT.md. `few`: drafts, which need not have all four parts. */
+export function checkReading(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, few = false) {
+  if (!exam.words && !few) return;
+  const { lost, choose, total, each, titled } = kindFor(exam.id), of = (p: ReadPhase) => exam[p]?.papers ?? [], subjects = new Map<string, string>(), three: string[] = [], four: string[] = [], marks = new Map<string, string>(), absolute = { right: 0, wrong: 0 };
   /** How often each letter is right in one paper, and how often in a row. */
   const letters = (p: string, all: readonly { answer: string }[], of: readonly string[], least: number, most: number) => { const right = all.map(i => i.answer); for (const l of of) amount(`${p}: times that “${l}” is right`, right.filter(x => x === l).length, least, most); if (right.some((x, i) => i > 1 && x === right[i - 1] && x === right[i - 2])) bad(p, `the same letter is right three times in a row: ${right.join('')}`); return right; };
   const choices = (p: string, items: readonly Choosing[], words: [number, number]) => {
@@ -103,11 +110,11 @@ export function checkReading(exam: Exam, bad: (p: string, what: string) => void,
     for (const [end, pick] of [['longest', Math.max], ['shortest', Math.min]] as const) { const n = items.filter(i => { const long = i.options.map(o => o.length), it = long[FOUR.indexOf(i.answer)]; return it === pick(...long) && long.filter(x => x === it).length === 1; }).length; if (n > 2) bad(p, `the right choice is the ${end} in ${n} of ${items.length} questions, and 2 is the most`); }
   };
   for (const phase of READS) {
-    amount(`${phase}.papers`, of(phase).length, of('words').length);
+    if (!few) amount(`${phase}.papers`, of(phase).length, of('words').length);
     for (const p of of(phase)) {
       const key = p.subject.toLowerCase(); if (subjects.has(key)) bad(p.id, `is about “${p.subject}”, like ${subjects.get(key)}, and one exam could have both`); subjects.set(key, p.id);
-      const long = p.texts.map(t => wordCount(wholeText(p, t.text))), title = phase === 'words' || phase === 'reading' ? wordCount(p.texts[0]!.title!) : 0; // the handbook counts the title in these two
-      amount(`${p.id}, in words`, long.reduce((a, b) => a + b, title), ...TOTAL[phase]); if (phase === 'texts') long.forEach((n, i) => { amount(`${p.id} ${TEXTS[i]}, in words`, n, 100, 140); });
+      const long = p.texts.map(t => wordCount(wholeText(p, t.text))), title = titled.includes(phase) ? wordCount(p.texts[0]!.title!) : 0;
+      amount(`${p.id}, in words`, long.reduce((a, b) => a + b, title), ...total[phase]); if (phase === 'texts') long.forEach((n, i) => { amount(`${p.id} ${TEXTS[i]}, in words`, n, ...each); });
     }
   }
   for (const p of of('words')) {
@@ -117,11 +124,11 @@ export function checkReading(exam: Exam, bad: (p: string, what: string) => void,
   }
   const idle = new Map<string, string>();
   for (const p of of('missing')) {
-    const q = kindOf(p, 'insert'), right = q.items.map(i => i.answer).join(''), here = new Set(runs(p.texts[0]!.text!, 4)), long = q.options.map(o => o.text.length), left = long[LOST.indexOf(q.unused.letter)];
+    const q = kindOf(p, 'insert'), right = q.items.map(i => i.answer).join(''), here = new Set(runs(p.texts[0]!.text!, 4)), long = q.options.map(o => o.text.length), rest = sparesOf(q).map(u => u.letter);
     for (const o of q.options) { amount(`${p.id} ${o.letter}, in words`, wordCount(o.text), 5, 25); for (const r of runs(o.text, 4)) if (here.has(r)) bad(`${p.id} ${o.letter}`, `has “${r}”, which is in the text too, so it can be placed by its words`); }
-    if ([Math.max(...long), Math.min(...long)].some(x => x === left && long.filter(y => y === x).length === 1)) bad(p.id, 'the sentence that is left over is the longest or the shortest');
+    if (rest.some(l => { const left = long[lost.indexOf(l)]; return [Math.max(...long), Math.min(...long)].some(x => x === left && long.filter(y => y === x).length === 1); })) bad(p.id, `${rest.length > 1 ? 'a sentence' : 'the sentence'} that is left over is the longest or the shortest`);
     if ([...right].filter((l, i) => i && l.charCodeAt(0) === right.charCodeAt(i - 1) + 1).length > 1) bad(p.id, `the sentences are nearly in the order of the gaps: ${right}`);
-    if (idle.has(q.unused.letter) && of('missing').length <= LOST.length) bad(p.id, `leaves over ${q.unused.letter}, like ${idle.get(q.unused.letter)}`); idle.set(q.unused.letter, p.id);
+    for (const l of rest) { if (idle.has(l) && of('missing').length * rest.length <= lost.length) bad(p.id, `leaves over ${l}, like ${idle.get(l)}`); idle.set(l, p.id); }
   }
   for (const p of of('texts')) {
     const { items } = kindOf(p, 'which'), there = p.texts.map(t => content(t.text!)); four.push(...letters(p.id, items, TEXTS, 1, 3).map(l => l.toLowerCase()));
@@ -129,15 +136,15 @@ export function checkReading(exam: Exam, bad: (p: string, what: string) => void,
     for (const i of items) amount(`${i.id} proof, in words`, wordCount(i.proof), 3, 40);
   }
   for (const p of of('reading')) {
-    const { items } = kindOf(p, 'choose'), whole = p.texts[0]!.text!, there = content(whole), focus = items.map(i => i.focus!); choices(p.id, items, [1, 16]); three.push(...letters(p.id, items, LETTERS, 1, 3));
+    const { items } = kindOf(p, 'choose'), whole = p.texts[0]!.text!, there = content(whole), focus = items.map(i => i.focus!); choices(p.id, items, [1, 16]); const more = choose.length > 3; (more ? four : three).push(...letters(p.id, items, choose, more ? 0 : 1, more ? 2 : 3));
     amount(`${p.id}: questions with the focus “inferred”`, focus.filter(f => f === 'inferred').length, 1); for (const f of new Set(focus)) amount(`${p.id}: questions with the focus “${f}”`, focus.filter(x => x === f).length, 1, 3);
     const at = items.filter(i => i.focus !== 'inferred').map(i => whole.indexOf(i.proof!)); if (at.some((x, i) => i && x < at[i - 1]!)) bad(p.id, 'the questions are not in the order of the text');
     for (const i of items) {
-      amount(`${i.id} proof, in words`, wordCount(i.proof!), 3, 40); const k = LETTERS.indexOf(i.answer), shared = i.options.map(o => [...content(o)].filter(w => there.has(w)).length);
-      shared.forEach((n, j) => { if (j !== k && !n) bad(`${i.id} ${LETTERS[j]}`, 'has no word of the text, so nobody who has read it would think of it'); }); if (shared.every((n, j) => j === k || n < shared[k]!)) bad(i.id, 'the right choice has more words of the text than any wrong one, so it can be picked by its words');
+      amount(`${i.id} proof, in words`, wordCount(i.proof!), 3, 40); const k = FOUR.indexOf(i.answer), shared = i.options.map(o => [...content(o)].filter(w => there.has(w)).length);
+      shared.forEach((n, j) => { if (j !== k && !n) bad(`${i.id} ${FOUR[j]}`, 'has no word of the text, so nobody who has read it would think of it'); }); if (shared.every((n, j) => j === k || n < shared[k]!)) bad(i.id, 'the right choice has more words of the text than any wrong one, so it can be picked by its words');
       i.options.forEach((o, j) => { if (ABSOLUTE.test(o)) absolute[j === k ? 'right' : 'wrong']++; });
     }
   }
   if (absolute.right + absolute.wrong >= 6 && (absolute.right * 4 < absolute.wrong || absolute.right > absolute.wrong)) bad('reading', `words such as “always” and “only” are in ${absolute.right} right and ${absolute.wrong} wrong choices, so they give something away`);
-  if (of('words').length > 1) for (const [all, of, least, most] of [[three, LETTERS, 30, 37], [four, FOUR, 20, 30]] as const) for (const l of of) { const n = Math.round(100 * all.filter(x => x === l).length / all.length); if (n < least || n > most) bad('paper', `“${l}” is right in ${n}% of the questions with ${of.length === 3 ? 'three' : 'four'} choices, and it must be ${least}% to ${most}%`); }
+  if (READS.every(p => of(p).length > 1)) for (const [all, of, least, most] of [[three, LETTERS, 30, 37], [four, FOUR, 20, 30]] as const) for (const l of of) { const times = all.filter(x => x === l).length, n = Math.round(100 * times / all.length), even = all.length / of.length; if ((n < least || n > most) && (times < Math.floor(even) || times > Math.ceil(even))) bad('paper', `“${l}” is right in ${n}% of the questions with ${of.length === 3 ? 'three' : 'four'} choices, and it must be ${least}% to ${most}%`); }
 }

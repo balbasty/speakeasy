@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vitest/config';
 import { runnerImport, type Plugin } from 'vite';
 import { ACADEMIC, REAL } from './scripts/switch.ts'; // before src/config.ts
-import { academicFrom, only, skillsFrom, withSkills, type Table } from './scripts/skills.ts';
+import { COMING, academicFrom, only, skillsFrom, withSkills, type Table } from './scripts/skills.ts';
 import { EXAMINER_ANSWERS, MODEL_FILE_HOSTS, MODEL_HOST, SOUND_CHECK } from './src/config.ts';
 import { withAcademic, withAnswers, withCheck, withListening } from './scripts/check-parts.ts';
 import { chatCsp, CHECK_CSP, EXAMINER_CSP, headersFile, PAGE_CSP } from './scripts/headers.ts';
@@ -143,10 +143,10 @@ function withImports(bundle: Bundle, file: string, out = new Set<string>()): Set
  * What early.js can ask for side by side with the app's own file, as name:file:bytes: what every page needs (`start`), each exam, sync, the content of
  * the general practice, all the other pages (`rest`), and the fonts of the first page. The bytes are for the bar that shows how much has come.
  */
-function partsOf(bundle: Bundle, page: string): string {
+function partsOf(bundle: Bundle, page: string, exams: readonly string[]): string {
   const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
   const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
-  for (const { id } of ALL) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken|-heard|-read)?\\.(json|ts)$`));
+  for (const id of exams) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken|-heard|-read)?\\.(json|ts)$`));
   add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
   for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
   return out.join(' ');
@@ -205,7 +205,7 @@ function offers(all: readonly Pack[], fake: boolean): Offers {
 
 /** The app works offline: this writes its service worker, which stores the app's files and then the examiner's voice. */
 function offline(fake: boolean, skills: Table, people: readonly Pack[]): Plugin {
-  let first = '';
+  let first = ''; const exams = [...new Set([...ALL.map(e => e.id), ...Object.keys(skills)])]; // one that is still being written is only in `skills`, and only in a build for tests that names it
   return {
     name: 'offline', apply: 'build',
     async buildStart() { first = await early(); },
@@ -221,10 +221,10 @@ function offline(fake: boolean, skills: Table, people: readonly Pack[]): Plugin 
           this.emitFile({ type: 'asset', fileName: look, source: first });
           // A file that the browser is told to fetch says when it has come, and the app's own script only when it has run.
           const full = html.replace(tag, `<script src="./${look}"></script>`).replace('<script type="module"', `<link rel="modulepreload" crossorigin href="${app}">\n    <script type="module"`);
-          start.source = full.replace(/(\n\s*)(<meta name="entrances")/, (_, gap: string, meta: string) => `${gap}<meta name="parts" content="${partsOf(bundle as Bundle, full.replace(`./${look}`, ''))}" />${gap}${meta}`);
+          start.source = full.replace(/(\n\s*)(<meta name="entrances")/, (_, gap: string, meta: string) => `${gap}<meta name="parts" content="${partsOf(bundle as Bundle, full.replace(`./${look}`, ''), exams)}" />${gap}${meta}`);
         }
         const voices: Record<string, Record<string, Uint8Array>> = {};
-        for (const { id } of ALL.filter(e => !Object.hasOwn(REAL, e.id) || Object.hasOwn(skills, e.id))) {
+        for (const id of exams.filter(e => !Object.hasOwn(REAL, e) || Object.hasOwn(skills, e))) {
           const sounds: Record<string, Uint8Array> = voices[id] = {}, folder = path(`./public/audio/${id}`);
           if (fake) { // tests get a short tone for every line but these, to see what happens without
             for (const l of linesOf(only(FAKE[id]!(), skills[id], 0))) if (!/^(stop-2|task-2-prompt|.*-1-back)$/.test(l.id)) sounds[`audio/${id}/${l.id}.mp3`] = readFileSync(path('./test/fixture/tone.mp3'));
@@ -259,11 +259,11 @@ export default defineConfig(({ mode }) => {
   const fake = mode === 'fixture' || mode === 'test'; // invented content, for tests only
   /** What the app has of each exam, from the content itself: see src/config.ts. */
   const said = process.env['SKILLS']; if ((said || process.env['PACKS_AWAY']) && !fake) throw new Error('SKILLS and PACKS_AWAY are only for a build with the invented content');
-  const skills = fake ? skillsFrom(Object.keys(FAKE).filter(id => ALL.some(e => e.id === id)).map(id => FAKE[id]!()), said) : REAL, academic = fake ? academicFrom(Object.keys(skills).map(id => only(FAKE[id]!(), skills[id], 0))) : ACADEMIC, people = packs(fake);
+  const skills = fake ? skillsFrom(Object.keys(FAKE).filter(id => ALL.some(e => e.id === id) || said?.includes(`${id}:`)).map(id => FAKE[id]!()), said) : REAL, academic = fake ? academicFrom(Object.keys(skills).map(id => only(FAKE[id]!(), skills[id], 0))) : ACADEMIC, people = packs(fake);
   return {
     base: './',
     plugins: [credits(), site(skills, academic, people), offline(fake, skills, people)],
-    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : Object.hasOwn(REAL, 'ielts-ukvi') ? [] : [{ find: '#content/ielts-ukvi', replacement: path('./content/gese-5.json') }] /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
+    resolve: { alias: fake ? [{ find: /^#content\/(.+)$/, replacement: `${path('./test/fixture/')}$1.ts` }] : COMING.filter(id => !Object.hasOwn(REAL, id)).map(id => ({ find: `#content/${id}`, replacement: path('./content/gese-5.json') })) /* the real ones: `imports` in package.json. A file that is missing is never loaded, but the build wants one */ },
     define: { __PACKS__: JSON.stringify(offers(people, fake)), __SKILLS__: JSON.stringify(skills), __ACADEMIC__: JSON.stringify(academic), __SOUND_CHECK__: JSON.stringify(SOUND_CHECK), __EXAMINER_ANSWERS__: JSON.stringify(EXAMINER_ANSWERS), __ENGINE__: JSON.stringify(engine), __CHAT_ENGINE__: JSON.stringify(chatEngine), __CHECK_POLICY__: JSON.stringify(createHash('sha256').update(CHECK_CSP).digest('hex').slice(0, 8)) },
     worker: { format: 'es', plugins: () => [closed(), credits()], rolldownOptions: { output: { entryFileNames: f => `${CLOSED[f.name] ?? 'assets'}/[name]-[hash].js` } } },
     build: { target: 'es2022', assetsInlineLimit: 0, modulePreload: { polyfill: false }, chunkSizeWarningLimit: 2000, rollupOptions: { input: { index: path('./index.html'), examiner: path('./trial-examiner.html'), chat: path('./trial-chat.html'), ...(fake && { listener: path('./test/fixture/listener.html') }) } } },

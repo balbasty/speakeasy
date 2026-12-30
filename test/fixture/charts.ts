@@ -4,7 +4,7 @@ import type { Exam, WritingTask } from '../../src/app/lib/types.ts';
 /** Made-up tasks for the first part of the writing of IELTS Academic: every kind of figure, small and as large as the rules allow. */
 const count = (t: string) => t.split(/\s+/).length, filled = (t: string, least: number) => { while (count(t) < least) t += ' So the fake story goes on, bit by bit.'; return t; };
 const wide = (n: number, of: string, long = 22) => Array.from({ length: n }, (_, i) => `${of} ${i + 1} `.padEnd(long, 'mnopqrst').slice(0, long));
-const FIGURES: Figure[][] = [
+export const FIGURES: Figure[][] = [
   [{ type: 'line', title: 'Fake tea in one fake office', unit: '%', across: ['2005', '2010', '2015', '2020'], series: [{ name: 'green', values: [20, 30, 45, 50] }, { name: 'black', values: [60, 50, 35, 25] }] }],
   [{ type: 'line', title: 'Visitors to four fake gardens on the fake island of Nowhere, in eight fake years', unit: 'thousand fake visitors', across: ['Jan 2001', 'Feb 2002', 'Mar 2003', 'Apr 2004', 'May 2005', 'Jun 2006', 'Jul 2007', 'Aug 2008'], series: wide(4, 'Garden').map((name, i) => ({ name, values: Array.from({ length: 8 }, (_, k) => 1200 + 400 * i + (k % 3) * 250) })) }],
   [{ type: 'bar', title: 'Fake bread in three fake towns', unit: 'fake loaves', across: ['Aville', 'Beton', 'Ceham'], series: [{ name: 'white', values: [12.5, 0, 40] }, { name: 'brown', values: [30, 22, 8] }] },

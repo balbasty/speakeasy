@@ -1,13 +1,13 @@
 import { heardLinesOf, helpOf, linesOf, type Exam, type ExamId, type Line } from '../src/app/lib/types.ts';
 import { hereOf, inMinutes } from '../src/app/lib/phases.ts';
-import { talkOf } from '../src/app/lib/script.ts';
+import { NOTES, talkOf } from '../src/app/lib/script.ts';
 import { RULES } from './check-exam.ts';
 import { checkCards } from './check-cards.ts';
 import { checkHeard } from './check-heard.ts';
 import { checkOnce } from './check-once.ts';
 import { checkReading } from './check-reading.ts';
 import { checkSections } from './check-sections.ts';
-import { checkCharts } from './check-charts.ts';
+import { checkCharts, fromFigures } from './check-charts.ts';
 import { checkWriting } from './check-writing.ts';
 import { checkPaper } from './check-paper.ts';
 
@@ -22,6 +22,7 @@ export const PLANS: Record<ExamId, Plan> = {
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
   'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 420, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
   'languagecert-general': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [35, 65], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 0, texts: 0, topics: 16, heard: [0, 0], reply: [20, 50], talk: [190, 245], lines: 300, aloud: { passages: 12, text: [90, 110], answer: [30, 60] } } },
+  'languagecert-academic': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [35, 65], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 0, texts: 0, topics: 12, heard: [0, 0], reply: [20, 50], talk: [200, 250], lines: 300, aloud: { passages: 12, text: [95, 110], answer: [30, 60] } } },
   'ielts-ukvi': { ideas: 0, interruptions: 0, tasks: 0, questions: 2, say: 28, answer: 30, model: [25, 55], scripted: { subjects: 12, questions: 4, plays: 0, tasks: 0, texts: 0, topics: 14, heard: [0, 0], reply: [0, 0], talk: [190, 250], lines: 250, discussions: 14 } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
@@ -143,14 +144,15 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
     for (const q of t.questions) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); if (count(q.answer) > 14) bad(q.ask.id, 'needs more than a few words'); }
   }
   amount('talk.topics', exam.talk?.topics.length ?? 0, s.topics);
-  for (const t of exam.talk?.topics ?? []) { words(`${t.id} model`, t.model.text, s.talk); amount(`${t.id} notes`, t.model.notes.length, 3, 5); for (const q of [t.followUp ?? [], t.asks ?? []].flat()) if (!q.text.includes('?')) bad(q.id, 'is not a question'); }
+  for (const t of exam.talk?.topics ?? []) { words(`${t.id} model`, t.model.text, s.talk); amount(`${t.id} notes`, t.model.notes.length, 3, 5); for (const q of [t.followUp ?? [], t.asks ?? []].flat()) if (!q.text.includes('?')) bad(q.id, 'is not a question'); if (t.figures) fromFigures(t.id, { prompt: [t.prompt, ...(t.asks ?? [])].map(l => l.text).join(' '), model: t.model.text }, t.figures, bad); }
+  if (exam.talk?.topics.some(t => t.figures) && !saysTime(exam.talk.notes.text, exam.talk.prepare ?? NOTES)) bad(exam.talk.notes.id, `does not say how long the learner can prepare: ${exam.talk.prepare} seconds`);
   amount('aloud.passages', exam.aloud?.passages.length ?? 0, s.aloud?.passages ?? 0);
   for (const t of exam.aloud?.passages ?? []) {
     amount(`${t.id}, in words`, count(t.text.text), ...s.aloud!.text); if (/\d{1,3}(?!\d)/.test(t.text.text.replace(/\b(?:19|20)\d\d\b/g, ''))) bad(t.id, 'has a number in figures, other than a year');
     words(`${t.id} main`, t.main, s.aloud!.answer);
     for (const q of t.asks) { if (!q.ask.text.endsWith('?')) bad(q.ask.id, 'is not a question'); words(`${q.ask.id} model`, q.model, s.aloud!.answer); }
   }
-  if (exam.aloud && !exam.aloud.look.text.includes(`${SPOKEN[exam.aloud.prepare]} seconds`)) bad(exam.aloud.look.id, `does not say how long the learner can look: ${exam.aloud.prepare} seconds`);
+  if (exam.aloud && !saysTime(exam.aloud.look.text, exam.aloud.prepare)) bad(exam.aloud.look.id, `does not say how long the learner can look: ${exam.aloud.prepare} seconds`);
   if (hereOf(exam)) for (const [i, p] of exam.mock.parts.entries()) { // the line that leads into a part has its name, so no other part can be announced
     const opening = i ? `to-${p.phase}` : 'hello', said = exam.closing.find(l => l.id === opening)?.text ?? ''; if (p.opening.join() !== opening) bad(`mock.parts[${i}].opening`, `must be “${opening}”`);
     if (p.phase === 'talk' && !said.includes(inMinutes(talkOf(exam)))) bad(opening, `does not say how long the talk is: ${inMinutes(talkOf(exam))}`);
@@ -162,6 +164,8 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
 
 /** Seconds as the examiner says them. */
 const SPOKEN: Record<number, string> = { 10: 'ten', 15: 'fifteen', 20: 'twenty', 30: 'thirty', 40: 'forty', 60: 'sixty' };
+/** A minute can be “one minute” too. */
+const saysTime = (text: string, secs: number) => text.includes(`${SPOKEN[secs]} seconds`) || (secs === 60 && /\b(?:one|a) minute\b/i.test(text));
 const NUMBERS = new Set('two three four five six seven eight nine ten eleven twelve fifteen twenty thirty forty fifty sixty seventy eighty ninety hundred half quarter first second third monday tuesday wednesday thursday friday saturday sunday'.split(' '));
 /** What the learner does with a partner. */
 function checkDuo(exam: Exam, plan: Plan, duo: NonNullable<Scripted['duo']>, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void, words: (p: string, text: string, range: [number, number]) => void, heard: [number, number]) {

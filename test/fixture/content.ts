@@ -7,6 +7,7 @@ import { withOnce, type Single } from './once.ts';
 import { withStudies } from './academic.ts';
 import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
+import { withFigures } from './scholar.ts';
 
 /** Obviously invented content for tests. It is never part of the real app. */
 const line = (id: string): Line => ({ id, text: `Fake examiner line ${id}.` });
@@ -141,6 +142,8 @@ export const hearing = (): Twice => withListening(general());
 /** The same with a reading too. */
 export const reader = (): Exam => withReading(hearing());
 export const writer = (): Exam => withWriting(reader());
+/** One like it in LanguageCert Academic: three people in the discussion, eight sentences for six gaps, and figures to write and to talk about. */
+export const scholar = (): Exam => withFigures(writer());
 /** The one with cards, and with a writing too: a letter and an essay. */
 export const penned = (): Exam => withLetters(carded());
 /** The same with a listening that is heard once. */
@@ -166,4 +169,4 @@ export const carded = (): Exam => ({
   conversation: { subjects: 1, neutral: line('no-opinion'), phrases: phrases('conversation'), checklist: checklist('conversation'), areas: times(4, i => ({ id: `discuss-${i}`, title: `Fake discussion ${i}`, after: `card-${i}`, questions: times(2, j => ({ id: `discuss-${i}-${j}`, title: `Fake theme ${i}.${j}`, intro: line(`discuss-${i}-${j}-intro`), ask: line(`discuss-${i}-${j}-ask`), followUps: times(2, k => line(`discuss-${i}-${j}-follow-${k}`)), model: model(`theme ${i}.${j}`) })) })) },
 });
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'ielts-ukvi': twofold };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold };

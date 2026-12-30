@@ -3,6 +3,8 @@ import type { Skill } from '../src/config.ts'; // the type only: src/config.ts m
 
 const ALL: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'];
 export type Table = Record<string, readonly Skill[]>;
+/** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
+export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic'];
 
 /** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. */
 export function skillsIn(e: Exam): Skill[] | null {

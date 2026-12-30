@@ -5,7 +5,7 @@ import { offered, soundsOf } from '../lib/exams.ts';
 import { canCheck, check, counts, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isChecked, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing, type Thing } from '../lib/listen.ts';
 import { uses } from '../lib/next.ts';
 import { GAP_MAX, gapsOf, heardScore, isBegun, practiceHeard, proofsOf, type Answers } from '../lib/paper.ts';
-import { MIX, nameOf, shortOf, takesOf } from '../lib/phases.ts';
+import { MIX, inLetters, nameOf, peopleIn, shortOf, takesOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, type Practice } from '../lib/state.ts';
@@ -18,7 +18,7 @@ import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import type { Way } from './MockTalk.tsx';
 import { Choice } from './Practice.tsx';
-import { Blocks, Choices, Chosen, Typed, onEnter } from './Sheets.tsx';
+import { Blocks, Choices, Chosen, Lines, Typed, onEnter } from './Sheets.tsx';
 
 /** The listening with marked answers: no examiner and no microphone. What the learner chooses and types stays in the memory of this page. Only how many answers were right is saved: see practiceHeard. */
 
@@ -44,6 +44,7 @@ export const aboutIt = (x: ToHear): string => (x.context?.text ?? '').split(/(?<
 /** A notepad with gaps. Enter goes to the next one. */
 function Notes({ of, answers, onAnswer }: { of: Extract<Block, { type: 'gaps' }>; answers: Answers; onAnswer: (id: string, value: string) => void }) {
   const box = useRef<HTMLDivElement>(null), next = onEnter(box);
+  if (of.groups.some(g => g.text)) return <section class="card"><h2>Your notes</h2><p class="soft">{FEW}</p><Lines q={of} answers={answers} onAnswer={onAnswer} /></section>; // with lines that have no gap
   return <div class="card notepad" ref={box}>{of.groups.map((g, k) => <div key={k}><h2>{g.heading}</h2><p id="few" class="soft">{FEW}</p>{g.items.map(i => { const [before = '', after = ''] = i.sentence.split('___'); return <p key={i.id}><span aria-hidden="true">{i.n}. {before}</span>
     <input type="text" value={answers[i.id] ?? ''} maxLength={GAP_MAX} aria-label={`Question ${i.n}: ${before.replace(/:\s*$/, '')}, gap${after.trim() && ` ${after}`}`} aria-describedby="few" autocomplete="off" autocapitalize="off" spellcheck={false} enterkeyhint="next" ref={plain} onKeyDown={next} onInput={e => onAnswer(i.id, e.currentTarget.value)} />{after && <span aria-hidden="true">{after}</span>}</p>; })}</div>)}</div>;
 }
@@ -177,6 +178,7 @@ const STEPS: Record<HeardPhase, string[]> = {
   debate: ['You have one minute to read six questions.', 'You hear a woman and a man who do not fully agree, two times. Choose the best answers.', 'Then the app shows what is right, and why.'],
   enquiry: ONE, briefing: ONE, tutorial: ONE, lecture: ONE,
 };
+const stepsOf = (exam: Exam, phase: HeardPhase): string[] => (phase === 'debate' && peopleIn(exam) > 2 ? STEPS.debate.with(1, `You hear ${inLetters(peopleIn(exam))} people who do not fully agree, two times. Choose the best answers.`) : STEPS[phase]);
 
 /** The exercises of a page, from the start to the look back. `children`: the page before the start. It gets what to do when somebody starts. */
 function Rounds({ exam, title, art, fresh, first, children }: { exam: Exam; title: string; art: HeardPhase | 'mix'; /** Things to hear again, after the end. */ fresh: () => void; /** What is likely to come, so that the first sound comes at once. */ first: readonly Thing[]; children: (begin: (things: readonly Thing[]) => void) => ComponentChildren }) {
@@ -217,7 +219,7 @@ export function ListenPractice({ exam, phase }: { exam: Exam; phase: HeardPhase 
   return <Rounds exam={exam} title={name} art={phase} first={things} fresh={() => { setAny(draw()); setPick('any'); }}>{begin =>
     <Frame page="practise">
       <Title sub={<>{shortOf(exam, phase)} {upper(takesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
-      <section class="card"><h2>How it works</h2><ol class="how">{STEPS[phase].map(x => <li key={x}>{x}</li>)}</ol><p>{things.some(t => blocksOf(t.item).some(q => q.type === 'match')) ? `${PAUSE.slice(0, -1)}, and there you drag an answer to its place. Here you tap its letter.` : PAUSE}</p></section>
+      <section class="card"><h2>How it works</h2><ol class="how">{stepsOf(exam, phase).map(x => <li key={x}>{x}</li>)}</ol><p>{things.some(t => blocksOf(t.item).some(q => q.type === 'match')) ? `${PAUSE.slice(0, -1)}, and there you drag an answer to its place. Here you tap its letter.` : PAUSE}</p></section>
       {sets.length > 1 && <section class="card"><h2>What to hear</h2><Choice label="Practise with" value={pick} folded="Choose what to hear" onChange={setPick} options={[{ value: 'any', name: 'Choose for me', more: 'What you have heard least' }, ...sets.map((x, i) => label(x.id, i))]} /></section>}
       <section class="card start"><h2>Ready?</h2><p>{SOUND}</p><p class="row"><button type="button" class="btn main" onClick={() => begin(things)}>Start</button></p><p class="soft">{KEPT}</p></section>
     </Frame>}</Rounds>;

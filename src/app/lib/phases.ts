@@ -1,6 +1,6 @@
 import type { Skill } from '../../config.ts';
-import { talkOf } from './script.ts';
-import { bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
+import { NOTES, talkOf } from './script.ts';
+import { bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, sparesOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -60,6 +60,14 @@ const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'ei
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);
 /** Seconds as “one and a half minutes”. */
 export const inMinutes = (secs: number): string => (secs === 60 ? 'one minute' : `${inLetters(Math.floor(secs / 60))}${secs % 60 ? ' and a half' : ''} minutes`);
+/** The same for a time that can be shorter: “30 seconds”. */
+const inSecs = (secs: number): string => (secs < 60 ? `${secs} seconds` : inMinutes(secs));
+/** How many people talk in the discussion. */
+export const peopleIn = (e: Exam): number => e.debate?.items[0]?.recording.speakers.length ?? 2;
+/** How many sentences there are for the gaps of a text, and how many of them are left over. */
+export function lostIn(e: Exam): { of: number; over: number } {
+  const q = e.missing?.papers[0]?.questions[0]; return q?.type === 'insert' ? { of: q.options.length, over: sparesOf(q).length } : { of: 0, over: 0 };
+}
 /** What happens in a part, in one or two sentences. */
 export const shortOf = (e: Exam, phase: Phase): string => e.mock.parts.find(p => p.phase === phase)?.short ?? SHORT[phase]?.(e) ?? '';
 /** The kinds that need a partner have their words in the content. */
@@ -71,19 +79,19 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   roleplay: () => 'The examiner describes a situation, and you talk as if it were real. In one of them, you start.',
   decide: () => 'You look at six ideas with the examiner, and choose one together.',
   listening: () => 'You hear a text twice, then answer three questions aloud.',
-  talk: e => `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
+  talk: e => e.talk?.topics.some(t => t.figures) ? `You see a figure, such as a chart or a table, and make notes for ${inSecs(e.talk.prepare ?? NOTES)}. Then you talk about it for up to ${inMinutes(talkOf(e))}, and answer questions.` : `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
   aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you say what it is about, and answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} more questions.`,
   report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
   finish: () => 'You hear short conversations without their end, and choose what comes next.',
   dialogues: () => 'You hear conversations between two people, and answer two questions about each.',
   notes: () => 'You hear one person talking, and complete seven notes with one to three words.',
-  debate: () => 'You hear two people discussing something, and answer six questions.',
+  debate: e => `You hear ${inLetters(peopleIn(e))} people discussing something, and answer six questions.`,
   enquiry: () => 'A woman and a man talk about something practical, such as a booking.',
   briefing: () => 'One person talks to a group, for example about a place or an event.',
   tutorial: () => 'A woman and a man talk about their studies or their training.',
   lecture: () => 'One person explains a subject to people who do not study it.',
   words: () => 'You find another word for one in a sentence, six times. Then you choose words for the five gaps in a short text.',
-  missing: () => 'Six sentences are missing in a text. You choose from seven where each one goes.',
+  missing: e => `Six sentences are missing in a text. You choose from ${inLetters(lostIn(e).of)} where each one goes.`,
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,
   texts: e => `You read four short texts about the same subject and ${e.paper?.each ? 'say which one answers each of seven' : 'answer fifteen'} questions.`,
   everyday: () => 'You read two or three short texts, such as notices and advertisements, and answer fourteen questions.',
@@ -92,7 +100,7 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   factual: () => 'You read one long text that describes something or tells how it works, and answer thirteen questions.',
   research: () => 'You read one long text about what several people have found, and answer thirteen questions.',
   argued: () => 'You read one long text in which the writer argues for an opinion, and answer fourteen questions.',
-  sources: e => e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
+  sources: e => e.sources?.tasks[0]?.figures ? 'You look at a figure, such as a chart, and write a report about it for the reader that the task names, with the points that it asks for.' : e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
   chart: () => 'You write a report about a graph, a table or a process.',
   writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };

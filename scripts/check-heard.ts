@@ -1,4 +1,4 @@
-import { heardItems, proofsOf, typedAs, wordCount } from '../src/app/lib/paper.ts';
+import { cutAt, heardItems, proofsOf, typedAs, wordCount } from '../src/app/lib/paper.ts';
 import { HEARD, isOnce, listensOf, type Choosing, type Exam, type Listen, type Recording, type Speaker, type TwicePhase as HeardPhase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
@@ -9,10 +9,17 @@ export interface Tools {
 }
 type Range = readonly [least: number, most: number];
 /** One set, as the handbook describes it: how many things to hear, the questions of each, and the lengths, which are in words. The first number of each part follows from this. */
-const SET: Record<HeardPhase, { items: number; asks: number; speakers: number; turns: Range; words: Range; first: number }> = {
+interface One { items: number; asks: number; speakers: number; turns: Range; words: Range; first: number; given?: true }
+const GENERAL: Record<HeardPhase, One> = {
   finish: { items: 7, asks: 1, speakers: 2, turns: [3, 3], words: [18, 32], first: 1 }, dialogues: { items: 5, asks: 2, speakers: 2, turns: [5, 9], words: [120, 175], first: 8 },
   notes: { items: 1, asks: 7, speakers: 1, turns: [1, 12], words: [470, 510], first: 18 }, debate: { items: 1, asks: 6, speakers: 2, turns: [20, 30], words: [550, 620], first: 25 },
 };
+/** The same for LanguageCert Academic: longer, three people in the discussion, and notes in whole sentences, some of them without a gap (`given`). */
+const ACADEMIC: Record<HeardPhase, One> = {
+  finish: { ...GENERAL.finish, words: [28, 38] }, dialogues: { ...GENERAL.dialogues, turns: [5, 11], words: [150, 215] },
+  notes: { ...GENERAL.notes, words: [590, 640], given: true }, debate: { ...GENERAL.debate, speakers: 3, turns: [17, 24], words: [640, 750] },
+};
+const setFor = (id: unknown) => (id === 'languagecert-academic' ? ACADEMIC : GENERAL);
 export const LETTERS = ['a', 'b', 'c'];
 const many = 1000, article = /^(?:an?|the) (?=\S)/i;
 /** Only words and figures, in small letters, with a space at each end: so that a whole word is found, and no part of one. */
@@ -36,9 +43,9 @@ export const answerLength = (x: string) => { let n = 0, was = false; const ws = 
 
 /** Checks the form of the listening with marked answers. `rule`: the minutes of the parts, and of all of it. */
 export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, exercise }: Tools, rule: { minutes: readonly number[]; whole: number }) {
-  const has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x, known = new Map<string, Set<string>>();
+  const SET = setFor(e.id), has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x, known = new Map<string, Set<string>>();
   for (const phase of HEARD) {
-    const { asks, speakers, turns } = SET[phase], ids = new Set<string>(); known.set(phase, ids);
+    const { asks, speakers, turns, given } = SET[phase], ids = new Set<string>(); known.set(phase, ids);
     list(obj(e[phase], phase, ['items']).items, `${phase}.items`, 1, many, (x, p) => {
       const k = obj(x, p, ['id', 'title', 'subject', 'level', ...(phase === 'dialogues' ? ['context'] : []), 'recording', 'questions']);
       exercise(k.id, `${p}.id`); ids.add(String(k.id)); text(k.title, `${p}.title`); text(k.subject, `${p}.subject`); if (!['B1', 'B2', 'C1'].includes(String(k.level))) bad(`${p}.level`, 'must be B1, B2 or C1');
@@ -46,10 +53,12 @@ export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, 
       const r = obj(k.recording, `${p}.recording`, ['id', 'speakers', 'turns']); sound(r.id, `${p}.recording.id`);
       const people = list(r.speakers, `${p}.recording.speakers`, speakers, speakers, (y, q) => { const s = obj(y, q, ['sex', ...(has(y, 'as') ? ['as'] : [])]); if (s.sex !== 'f' && s.sex !== 'm') bad(`${q}.sex`, 'must be “f” or “m”'); if (s.as !== undefined) text(s.as, `${q}.as`); return s as unknown as Speaker; });
       if (speakers === 2 && people[0]?.sex === people[1]?.sex) bad(`${p}.recording.speakers`, 'must be a woman and a man: two voices of the same kind are too hard to tell apart');
+      if (speakers === 3) { const guests = people.filter(s => s.as === undefined); if (guests.length !== 2 || guests[0]!.sex === guests[1]!.sex) bad(`${p}.recording.speakers`, 'must be somebody with “as”, such as a presenter or a tutor, and a woman and a man without it: the page names them so'); }
       let was = -1; const said = list(r.turns, `${p}.recording.turns`, ...turns, (y, q) => {
         const t = obj(y, q, ['by', 'text']), words = text(t.text, `${q}.text`); if (!(Number.isInteger(t.by) && (t.by as number) >= 0 && (t.by as number) < speakers)) bad(`${q}.by`, 'is not one of the speakers'); else if (speakers > 1 && t.by === was) bad(`${q}.by`, 'has the same speaker as the turn before'); was = Number(t.by);
         if (words && !/[.!?…–—-]$/.test(words)) bad(`${q}.text`, 'has no full stop, question mark or dash at the end'); return words;
-      }), whole = said.join(' '), proven = (y: unknown, q: string) => { const proof = text(y, q); if (proof && !said.some(t => t.includes(proof))) bad(q, 'is not in one turn of the recording, word for word'); return proof; };
+      }), whole = said.join(' '), silent = speakers === 3 && Array.isArray(r.turns) ? people.filter((_, i) => !(r.turns as Obj[]).some(t => t?.by === i)).length : 0, proven = (y: unknown, q: string) => { const proof = text(y, q); if (proof && !said.some(t => t.includes(proof))) bad(q, 'is not in one turn of the recording, word for word'); return proof; };
+      if (silent) bad(`${p}.recording.turns`, 'has a speaker who says nothing');
       if (phase !== 'notes') { list(obj(k.questions, `${p}.questions`, ['type', 'items']).items, `${p}.questions.items`, asks, asks, (y, q) => {
         if ((k.questions as Obj).type !== 'choose') bad(`${p}.questions.type`, 'must be “choose”');
         const next = phase === 'finish', o = obj(y, q, ['id', 'n', ...(next ? [] : ['ask']), 'options', 'answer', 'why', 'not', ...(next && !has(y, 'proof') ? [] : ['proof']), 'focus']); exercise(o.id, `${q}.id`); number(o.n, `${q}.n`); text(o.why, `${q}.why`); text(o.focus, `${q}.focus`); if (!next) { const ask = text(o.ask, `${q}.ask`); if (ask && !/[?…]$/.test(ask)) bad(`${q}.ask`, 'must end with a question mark, or with … where the choices go on'); }
@@ -58,7 +67,7 @@ export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, 
       }); return; }
       const q = `${p}.questions`; if ((k.questions as Obj | undefined)?.type !== 'gaps') bad(`${q}.type`, 'must be “gaps”');
       list(obj(k.questions, q, ['type', 'groups']).groups, `${q}.groups`, 1, 1, (y, g) => {
-        const o = obj(y, g, ['heading', 'items']), heading = text(o.heading, `${g}.heading`), all = list(o.items, `${g}.items`, asks, asks, (z, r) => {
+        const o = obj(y, g, ['heading', ...(given ? ['text'] : []), 'items']), heading = text(o.heading, `${g}.heading`), all = list(o.items, `${g}.items`, asks, asks, (z, r) => {
           const c = obj(z, r, ['id', 'n', 'sentence', 'answer', 'accept', 'decoys', 'why', 'proof']); exercise(c.id, `${r}.id`); number(c.n, `${r}.n`); text(c.why, `${r}.why`);
           const label = text(c.sentence, `${r}.sentence`), answer = text(c.answer, `${r}.answer`), accept = texts(c.accept, `${r}.accept`, 1, 20), proof = proven(c.proof, `${r}.proof`);
           if (label.split('___').length !== 2) bad(`${r}.sentence`, 'must have one gap, written ___');
@@ -70,10 +79,17 @@ export function heardFormat(e: Obj, { bad, obj, text, line, texts, list, sound, 
           for (const d of texts(c.decoys, `${r}.decoys`, 1, 6)) { if (!holds(whole, d)) bad(`${r}.decoys`, `“${d}” is not in the recording`); if (['right', 'almost'].includes(typedAs(d, accept))) bad(`${r}.decoys`, `“${d}” is right, or almost`); }
           return { r, label, answer, at: whole.indexOf(proof) };
         });
-        const title = `${heading} ${String(k.title)}`; // no gap can be filled from what stands on the page
-        all.forEach((a, i) => { if (!a.answer) return; const core = a.answer.replace(article, ''); if (holds(title, core)) bad(`${a.r}.answer`, 'is in the title'); for (const b of all) { if (holds(b.label, core)) bad(`${a.r}.answer`, a === b ? 'is in its own label' : `is in the label “${b.label}”`); if (a !== b && holds(b.answer, core)) bad(`${a.r}.answer`, `is in another answer: “${b.answer}”`); } if (i && a.at <= all[i - 1]!.at) bad(`${a.r}.proof`, 'comes before that of the label above it: the labels must be in the order of the talk'); });
+        const lines = given ? text(o.text, `${g}.text`).split('\n') : [], free = lines.filter(s => !cutAt(s).some(c => typeof c === 'number'));
+        if (given) sheet(lines, free, all.map(a => a.label), Array.isArray(o.items) ? (o.items as Obj[]).map(i => i?.n) : [], `${g}.text`);
+        const title = [heading, String(k.title), ...free].join(' | '); // no gap can be filled from what stands on the page
+        all.forEach((a, i) => { if (!a.answer) return; const core = a.answer.replace(article, ''); if (holds(title, core)) bad(`${a.r}.answer`, given ? 'is in the title, or in a line without a gap' : 'is in the title'); for (const b of all) { if (holds(b.label, core)) bad(`${a.r}.answer`, a === b ? 'is in its own label' : `is in the label “${b.label}”`); if (a !== b && holds(b.answer, core)) bad(`${a.r}.answer`, `is in another answer: “${b.answer}”`); } if (i && a.at <= all[i - 1]!.at) bad(`${a.r}.proof`, 'comes before that of the label above it: the labels must be in the order of the talk'); });
       });
     });
+  }
+  /** The page of the notes: each line a sentence, and those with a gap the same as the questions. */
+  function sheet(lines: string[], free: string[], labels: string[], numbers: unknown[], p: string) {
+    if (!free.length) bad(p, 'needs at least one line without a gap'); for (const s of lines) if (!/[.!?]$/.test(s)) bad(p, `“${s}” is not a whole sentence`);
+    const gaps = lines.filter(s => !free.includes(s)), wanted = labels.map((l, i) => l.replace('___', `[${String(numbers[i])}]`)); if (gaps.join('\n') !== wanted.join('\n')) bad(p, `must have the sentences of the questions, in their order, with the number in place of the gap: “${wanted.find((w, i) => w !== gaps[i]) ?? gaps[wanted.length]}”`);
   }
   function number(x: unknown, p: string) { if (!Number.isInteger(x)) bad(p, 'must be a number'); }
 
@@ -105,15 +121,16 @@ const LITTLE = new Set('about after again also another because been before being
 export const content = (x: string) => new Set(tokens(x).filter(w => w.length > 3 && !LITTLE.has(w)).map(w => w.slice(0, 5)));
 export const ABSOLUTE = /\b(?:always|never|all|only|every|none|nobody|everybody|everyone|completely)\b/i, SPREAD = 0.4;
 const share = (n: number, of: number) => `${n} of ${of}`;
-/** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. */
-export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
-  const { heard } = exam; if (!heard || isOnce(heard)) return;
-  const find = (id: string) => listensOf(exam, HEARD).find(x => x.id === id)!, letters: string[] = [], absolute = { right: 0, wrong: 0 }, narrator = [...heard.lines.titles, ...heard.lines.rules.flat(), ...heard.lines.numbers, ...heard.lines.ends];
+/** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. `few`: a draft that has only some of the parts, and no sets yet. */
+export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, few = false) {
+  const { heard } = exam; if (!heard && !few || heard && isOnce(heard)) return;
+  const SET = setFor(exam.id);
+  const find = (id: string) => listensOf(exam, HEARD).find(x => x.id === id)!, letters: string[] = [], absolute = { right: 0, wrong: 0 }, narrator = heard ? [...heard.lines.titles, ...heard.lines.rules.flat(), ...heard.lines.numbers, ...heard.lines.ends] : [];
   for (const l of narrator) if (!/[.!?]$/.test(l.text)) bad(l.id, 'has no full stop at the end');
-  for (const [i, time] of [[2, 'thirty seconds'], [3, 'one minute']] as const) if (!heard.lines.rules[i]!.some(l => l.text.includes(time))) bad(`heard.lines.rules[${i}]`, `does not say how long there is to read: ${time}`);
+  if (heard) for (const [i, time] of [[2, 'thirty seconds'], [3, 'one minute']] as const) if (!heard.lines.rules[i]!.some(l => l.text.includes(time))) bad(`heard.lines.rules[${i}]`, `does not say how long there is to read: ${time}`);
   const texts = new Map<string, string>(); for (const l of [...narrator, ...listensOf(exam).flatMap(x => [...(x.context ? [x.context] : []), { id: x.recording.id, text: saidIn(x.recording) }])]) { const same = texts.get(l.text.toLowerCase()); if (same) bad(l.id, `says the same as ${same}`); texts.set(l.text.toLowerCase(), l.id); }
 
-  for (const phase of HEARD) for (const x of exam[phase]!.items) {
+  for (const phase of HEARD) for (const x of exam[phase]?.items ?? []) {
     const said = saidIn(x.recording), there = content(said); amount(`${x.id}, in words`, wordCount(said), ...SET[phase].words);
     if (x.questions.type === 'gaps') { for (const i of x.questions.groups.flatMap(g => g.items)) amount(`${i.id}: times that “${i.answer}” is heard`, plain(said).split(plain(i.answer.replace(article, '')).trimStart()).length - 1, 1, 2); continue; }
     for (const i of x.questions.items) {
@@ -127,6 +144,7 @@ export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, a
   }
   if (absolute.right + absolute.wrong >= 6 && (absolute.right * 4 < absolute.wrong || absolute.right > absolute.wrong)) bad('heard', `words such as “always” and “only” are in ${absolute.right} right and ${absolute.wrong} wrong choices, so they give something away`);
 
+  if (!heard) return;
   for (const s of heard.sets) {
     const of: Record<HeardPhase, Listen[]> = { finish: s.finish.map(find), dialogues: s.dialogues.map(find), notes: [find(s.notes)], debate: [find(s.debate)] }, chosen = (p: HeardPhase): Choosing[] => of[p].flatMap(x => (x.questions.type === 'choose' ? x.questions.items : []));
     for (const p of HEARD) { const n = of[p].flatMap(x => heardItems(x).map(i => i.n)), first = SET[p].first; if (n.some((x, i) => x !== first + i)) bad(`${s.id} ${p}`, `must be numbered ${first} to ${first + n.length - 1}`); }

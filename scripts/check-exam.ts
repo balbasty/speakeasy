@@ -5,14 +5,14 @@ import { onceFormat } from './check-once.ts';
 import { planFormat, readFormat } from './check-reading.ts';
 import { sectionFormat } from './check-sections.ts';
 import { listed } from './skills.ts';
-import { chartFormat } from './check-charts.ts';
+import { chartFormat, figuresForm } from './check-charts.ts';
 import { writeFormat } from './check-writing.ts';
 import { HEARD, ONCE, READS, SECTIONS, STUDIES, SYLLABUS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; figures?: true; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
  * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
@@ -22,6 +22,7 @@ interface Rules { level: string; functions: readonly string[]; areas: readonly s
  * `once`: the same, where everything is heard once. See check-once.ts.
  * `read`: it may have a reading, which is a sitting of its own. See check-reading.ts. `sections`: the three of IELTS. See check-sections.ts.
  * `cards`: the talk has a card, a discussion goes on from it, and each subject of the questions about the learner is asked to its end. See check-cards.ts.
+ * `figures`: the learner gets a minute for notes, and talks about a figure on the screen.
  * `write`: it may have a writing, a sitting of its own too. See check-writing.ts. These skills come in any order. With all four nothing is missing, and `partly` goes. If the minutes of all parts make another number than `whole`, the content has that in `whole`.
  */
 export const RULES: Record<ExamId, Rules> = {
@@ -30,6 +31,7 @@ export const RULES: Record<ExamId, Rules> = {
   'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
   'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },
   'languagecert-general': { ...SYLLABUS['languagecert-general']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [2.5, 2, 3.5, 4], whole: 142 }, heard: { minutes: [5, 12, 8, 9], whole: 35 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, write: { minutes: [18, 27], whole: 45 }, from: 'selt.languagecert.org' },
+  'languagecert-academic': { ...SYLLABUS['languagecert-academic']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [3, 2, 4, 5], whole: 154 }, figures: true, heard: { minutes: [5, 14, 10, 11], whole: 40 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, write: { minutes: [20, 30], whole: 50 }, from: 'selt.languagecert.org' },
   'ielts-ukvi': { ...SYLLABUS['ielts-ukvi']!, phases: ['personal', 'talk', 'conversation'], points: [0, 0], led: false, asked: false, partly: { minutes: [4.5, 4, 4.5], whole: 165 }, cards: true, once: { minutes: [6, 7, 7, 8], whole: 30 }, read: { minutes: [20, 20, 20], whole: 60, sections: true }, write: { minutes: [20, 40], whole: 60 }, from: 'ielts.org' },
   'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
@@ -46,7 +48,7 @@ export function checkExam(data: unknown): string[] {
     for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
     return x as Obj;
   };
-  const paragraphs = /^(?:topic\.model\.text|(?:enquiry|briefing|tutorial|lecture)\.items\[\d+\]\.questions\[\d+\]\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing|chart)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
+  const paragraphs = /^(?:topic\.model\.text|(?:notes|enquiry|briefing|tutorial|lecture)\.items\[\d+\]\.questions(?:\[\d+\])?\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing|chart)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
     const line = paragraphs.test(p) ? x.replace(/\n\n?(?=\S)/g, ' ') : x;
@@ -208,9 +210,9 @@ export function checkExam(data: unknown): string[] {
     list(o.topics, 'talk.topics', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'asks', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.asks, `${p}.asks`, 3, 3, heard); model(obj(k.model, `${p}.model`, ['text', 'notes']), `${p}.model`); });
   });
   else if (rules.cards) cardsFormat(e, tools(), part);
-  else if (rules.partly) part('talk', ['most', 'notes', 'begin', 'thanks', 'topics'], o => {
-    some(o, 'talk', ['notes', 'begin', 'thanks']); seconds(o.most, 'talk.most', 60, 180); if (Number(o.most) % 30) bad('talk.most', 'must be whole or half minutes');
-    list(o.topics, 'talk.topics', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'asks', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.asks, `${p}.asks`, 3, 3, line); model(obj(k.model, `${p}.model`, ['text', 'notes']), `${p}.model`); });
+  else if (rules.partly) part('talk', [...(rules.figures ? ['prepare'] : []), 'most', 'notes', 'begin', 'thanks', 'topics'], o => {
+    some(o, 'talk', ['notes', 'begin', 'thanks']); seconds(o.most, 'talk.most', 60, 180); if (Number(o.most) % 30) bad('talk.most', 'must be whole or half minutes'); if (rules.figures && o.prepare !== 60) bad('talk.prepare', 'must be 60');
+    list(o.topics, 'talk.topics', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', ...(rules.figures ? ['figures'] : []), 'asks', 'model']); if (rules.figures) figuresForm(tools()).figures(k.figures, `${p}.figures`); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.asks, `${p}.asks`, 3, 3, line); model(obj(k.model, `${p}.model`, ['text', 'notes']), `${p}.model`); });
   });
   else part('talk', ['notes', 'begin', 'thanks', 'topics', 'more'], o => {
     some(o, 'talk', ['notes', 'begin', 'thanks']); list(o.more, 'talk.more', 1, MANY, line);
