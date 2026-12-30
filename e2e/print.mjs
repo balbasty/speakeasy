@@ -5,11 +5,11 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { option } from './serve.mjs';
 
-/** The page as text, with what is chosen and typed. The names of files, all that runs with the clock, and the empty styles that a picture leaves behind are left out. */
+/** The page as text, with what is chosen and typed. The names of files, the date of today, all that runs with the clock, and the empty styles that a picture leaves behind are left out. */
 const read = page => page.evaluate(() => {
   const all = document.body.cloneNode(true), here = [...document.body.querySelectorAll('input, textarea, select, button')]; [...all.querySelectorAll('input, textarea, select, button')].forEach((e, i) => { const { checked, value, disabled } = here[i]; e.setAttribute('data-is', JSON.stringify([checked, value, disabled])); });
   for (const e of all.querySelectorAll('script, style, link, .entrance, #early')) e.remove();
-  return all.innerHTML.replace(/ style=""/g, '').replace(/(assets\/[\w-]+?)-[\w-]{8}\./g, '$1.').replace(/\d+:\d\d/g, '0:00').replace(/It took [^.<]*/g, 'It took some time').replace(/>\s*</g, '>\n<');
+  return all.innerHTML.replace(/ style=""/g, '').replace(/(assets\/[\w-]+?)-[\w-]{8}\./g, '$1.').replace(/\d+:\d\d/g, '0:00').replace(/ min="\d{4}-\d\d-\d\d"/g, ' min="2027-01-15"').replace(/It took [^.<]*/g, 'It took some time').replace(/>\s*</g, '>\n<');
 });
 /** Prints for the file `path`. `--keep <folder>` writes the pages themselves too, and a picture of each. `--write yes` makes the prints anew: only for a change that is wanted. */
 export function printer(path) {
