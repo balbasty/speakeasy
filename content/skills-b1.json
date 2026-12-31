@@ -1595,7 +1595,7 @@
         "proof": "I'm here from eight on Monday",
         "not": {
          "b": "The café will be closed on Tuesday.",
-         "c": "Anna is going home now, and nobody else can open the office today."
+         "c": "Anna is going home now, and nobody else can open the café today."
         }
        }
       ]
@@ -1801,7 +1801,7 @@
       "letter": "2",
       "kind": "message",
       "title": "Your camera stand",
-      "text": "Hi Sam, could I keep your camera stand until next weekend? I know that I said Wednesday. The photos of my grandmother's letters are finished, and I've got a wonderful film of the fox in our garden, with her two little ones! But Uncle Leo's party isn't tonight any more. It's on Saturday now, and I'm the only person there with a camera for good pictures. I'll buy you a pizza! Anya"
+      "text": "Hi Sam, could I keep your camera stand until next weekend? I know that I said Wednesday. The photos of my grandmother's letters are finished, and I've got a wonderful film of the fox in our garden, with her two little ones! But Uncle Leo's party isn't tonight any more. It's on Saturday now, and I've promised to take pictures of the whole family. I'll buy you a pizza! Anya"
      },
      {
       "letter": "3",
@@ -1890,7 +1890,7 @@
          "to take pictures of letters"
         ],
         "answer": "a",
-        "why": "Uncle Leo's party is on Saturday now, and Anya will bring her camera.",
+        "why": "Uncle Leo's party is on Saturday now, and Anya will take the pictures there.",
         "proof": "It's on Saturday now",
         "not": {
          "b": "Anya already has her film of the foxes.",
@@ -2476,7 +2476,7 @@
        {
         "id": "info-lighthouse-q8",
         "n": 8,
-        "ask": "Who turns on the light in the evening?",
+        "ask": "Who or what turns on the light in the evening?",
         "options": [
          "a family on the island",
          "a machine in the city",
