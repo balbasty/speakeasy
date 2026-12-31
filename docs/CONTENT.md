@@ -385,7 +385,7 @@ node scripts/try-reading.ts --exam skills-b2 <file.json> …
 
 - `choose` has three options. An answer in a gap has one or two words and/or a number, exactly as in the text.
 - `scripts/check-sections.ts` has every rule. `test/fixture/tiers.ts` is a complete made-up example.
-- The rules in “Questions that nobody can guess” below are for these papers too. Two independent readers with the texts had 90 of 90 right in the first version, but one without them found 63 of 90, where chance gives about 25 to 30. So most of the texts were changed, and many now go against what one expects. **No independent reader has answered the new version yet.** The aim is at most 6 of 10 in each paper for somebody without the texts.
+- The rules in “Questions that nobody can guess” below are for these papers too. Two independent readers with the texts had 90 of 90 right in the first version, but one without them found 63 of 90, where chance gives about 25 to 30. So most of the texts were changed, and many now go against what one expects. After that, a reader with the texts had 90 of 90 again, and two without them had 25 and 20. A few questions were made clearer after this, and no reader has tried those again. The aim is at most 6 of 10 in each paper for somebody without the texts.
 - What gave answers away: questions that answer each other, idioms that a reader may know (so ask about a word that has its meaning only in this text), happy endings and usual rules. A wrong option must be about something that the text really says.
 - People, companies, councils and small places in the texts are made up. A real country, city or region is only named, with nothing about it that could be wrong.
 

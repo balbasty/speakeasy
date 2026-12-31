@@ -1187,7 +1187,7 @@
             "letter": "3",
             "kind": "web page",
             "title": "Harbour Street Choir",
-            "text": "Do you sing in the car, in the shower, or while you cook? Then come and do it with sixty other people.\n\nWe meet every Tuesday at seven in the old sail shop on Harbour Street, and we sing almost anything, from film songs to folk songs from Bulgaria.\n\nPeople often ask what they need in order to join. About half of us cannot read music, so we learn each song by ear. Nor do we keep a list of who is there. Many of us work in the evening or have small children, and some people only come once a month. They are as welcome as everybody else. But the sail shop is not free, and our conductor has to eat. So each member gives £8 a month, also in a month without a single visit. If that is too much for you, talk to us.\n\nAfter the break there is soup, and then we work on whatever is difficult. At nine our conductor calls for \"the anchor\", and everybody stands up. The choir has ended every evening with it since 1998. It is only two minutes long, it is about a man who cannot swim, and new members usually know the words after a week.\n\nCome twice, just to try it."
+            "text": "Do you sing in the car, in the shower, or while you cook? Then come and do it with sixty other people.\n\nWe meet every Tuesday at seven in the old sail shop on Harbour Street, and we sing almost anything, from film songs to folk songs from Bulgaria.\n\nPeople often ask what they need in order to join. About half of us cannot read music, so we learn each song by ear. We do not keep a list of who is there, either. Many of us work in the evening or have small children, and some people only come once a month. They are as welcome as everybody else. But the sail shop is not free, and our conductor has to eat. So each member gives £8 a month, also in a month without a single visit. If that is too much for you, talk to us.\n\nAfter the break there is soup, and then we work on whatever is difficult. At nine our conductor calls for \"the anchor\", and everybody stands up. The choir has ended every evening with it since 1998. It is only two minutes long, it is about a man who cannot swim, and new members usually know the words after a week.\n\nCome twice, just to try it."
           },
           {
             "letter": "4",
@@ -1420,7 +1420,7 @@
             "letter": "2",
             "kind": "news",
             "title": "Brackley Heath says no to car park",
-            "text": "People in Brackley Heath have voted against a plan to turn a field near the shops into a car park for 120 cars. Of the 2,300 votes, 1,610 were against it.\n\nThe posters in shop windows had mostly warned of more traffic, and a school class had made drawings of the nine old trees that would have to go. But when a local group asked 400 people who had voted no, two out of three gave a different reason. A price of £1.4 million, they said, was simply more than a small town should spend on a place to leave a car.\n\n\"We heard that very clearly,\" said Tom Osei, who speaks for the council. He admitted that the shops still need more customers, and that the two would have to be talked about together.\n\nSo there will be no car park, but the field will not stay as it is, either. For thirty years it has been the winter home of a farmer's sheep, and the traders of the Friday market had hoped to move there. Both now have to look for another place. A company that builds small flats has made an offer, the council has accepted it, and the papers will be signed in December. Work on the flats begins in spring."
+            "text": "People in Brackley Heath have voted against a plan to turn a field near the shops into a car park for 120 cars. Of the 2,300 votes, 1,610 were against it.\n\nThe posters in shop windows had mostly warned of more traffic, and a school class had made drawings of the nine old trees that would have to go. But when a local group asked 400 people who had voted no, two out of three gave a different reason. A price of £1.4 million, they said, was simply more than a small town should spend on a place to leave a car.\n\n\"We heard that very clearly,\" said Tom Osei, who speaks for the council. He admitted that the shops still need more customers, and that the shops and the parking would have to be discussed together.\n\nSo there will be no car park, but the field will not stay as it is, either. For thirty years it has been the winter home of a farmer's sheep, and the traders of the Friday market had hoped to move there. Both now have to look for another place. A company that builds small flats has made an offer, the council has accepted it, and the papers will be signed in December. Work on the flats begins in spring."
           },
           {
             "letter": "3",
@@ -1438,7 +1438,7 @@
             "letter": "5",
             "kind": "travel log",
             "title": "The old railway line, day 2",
-            "text": "Nineteen kilometres today, from the bridge at Tarn Foot to the station with no trains.\n\nI had packed for the mountains: three pairs of thick socks, tea for emergencies, and pain cream for my knees. The cream is still closed. Trains hate hills, so the people who built this line went round every one of them, and I walked all day as if I were crossing a very long kitchen. The tunnel was exactly as cold as everybody had promised me, and I met nobody but a man with a dog, just like yesterday.\n\nI reached the station at six. The rain had stopped, and the grass behind the platform was made for camping. There was a pub in the village with a free room, but I had not carried my own bed for two days to sleep in somebody else's. I ate my bread, watched the birds, and wrote three postcards. At half past ten I opened the bag at last and laid everything out nicely in a row. Then I remembered the poles. They are at home, behind the door, where I put them so that I would not forget them.\n\nBy then the pub was dark and locked. I am writing this on a bench in the old waiting room, in all three pairs of socks."
+            "text": "Nineteen kilometres today, from the bridge at Tarn Foot to the station with no trains.\n\nI had packed for the mountains: three pairs of thick socks, tea for emergencies, and pain cream for my knees. The cream is still closed. Trains hate hills, so the people who built this line went round every one of them, and I walked all day as if I were crossing a very long kitchen. The tunnel was exactly as cold as everybody had promised me, and I met nobody but a man with a dog, just like yesterday.\n\nI reached the station at six. The rain had stopped, and the grass behind the platform was made for camping. There was a pub in the village with a free room, but I had not carried my own bed for two days to sleep in somebody else's. I ate my bread, watched the birds, and wrote three postcards. At half past ten I opened the bag at last and laid everything out nicely in a row. Then I remembered the tent poles. They are at home, behind the door, where I put them so that I would not forget them.\n\nBy then the pub was dark and locked. I am writing this on a bench in the old waiting room, in all three pairs of socks."
           }
         ],
         "questions": [
@@ -1510,14 +1510,14 @@
                 "options": [
                   "It will become a market.",
                   "A company will buy it.",
-                  "It will stay as it is."
+                  "The sheep will come back."
                 ],
                 "answer": "b",
                 "why": "A company will build flats there. The council has accepted its offer, and they sign in December.",
                 "proof": "the council has accepted it, and the papers will be signed in December",
                 "not": {
                   "a": "The traders had hoped to move there, but now they have to look for another place.",
-                  "c": "The sheep cannot stay there, for the first time in thirty years."
+                  "c": "The farmer has to look for another place for the sheep."
                 }
               }
             ]
@@ -1609,7 +1609,7 @@
               {
                 "id": "five-cinema-q9",
                 "n": 9,
-                "ask": "What surprised the writer about the walk?",
+                "ask": "What was different from what the writer had expected?",
                 "options": [
                   "how many people there were",
                   "how easy the path was",
@@ -1634,7 +1634,7 @@
                 ],
                 "answer": "b",
                 "why": "The poles of the tent were at home, so it could not be put up.",
-                "proof": "Then I remembered the poles.",
+                "proof": "Then I remembered the tent poles.",
                 "not": {
                   "a": "The pub had a free room, but later it was dark.",
                   "c": "The rain had stopped, and the grass was made for camping."
@@ -1659,7 +1659,7 @@
             "letter": "2",
             "kind": "news",
             "title": "Lost statue turns up in Hexley",
-            "text": "A bronze statue that disappeared from the market square in Hexley in 1987 has been found, six miles from where it once stood.\n\nThe police gave up searching for \"The Runner\" long ago. But last month its picture was shown on television, in a programme about lost art, and a retired teacher nearly dropped his tea. He had seen that face every day for thirty years, over the fence, between the beans of the house next door. He had always supposed that it was a copy.\n\nFor almost forty years, people in Hexley have talked of thieves. Others remembered that the square was being dug up that summer, and thought that the builders had put the statue away somewhere and then forgotten it. The town museum has now read the builders' lists, and it is not on them.\n\nIt has also read the letters of the artist, Edith Vane, who died in 2004. The town never paid her for \"The Runner\". \"What nobody pays for is still mine,\" she wrote in May 1987. The garden with the beans belonged to her brother. \"I do not think that we need to look any further,\" says Anil Kapoor of the museum.\n\nHexley will now pay the family, almost forty years late, and \"The Runner\" will return to the square in spring."
+            "text": "A bronze statue that disappeared from the market square in Hexley in 1987 has been found, six miles from where it once stood.\n\nThe police gave up searching for \"The Runner\" long ago. But last month its picture was shown on television, in a programme about lost art, and a retired teacher nearly dropped his tea. He had seen that face every day for thirty years, over the fence, between the beans of the house next door. He had always supposed that it was a copy.\n\nFor almost forty years, people in Hexley have talked of thieves. Others remembered that the square was being dug up that summer, and thought that the builders had put the statue away somewhere and then forgotten it. The town museum has now read the builders' lists, and the statue is not on them.\n\nIt has also read the letters of the artist, Edith Vane, who died in 2004. The town never paid her for \"The Runner\". \"What nobody pays for is still mine,\" she wrote in May 1987. The garden with the beans belonged to her brother. \"I do not think that we need to look any further,\" says Anil Kapoor of the museum.\n\nHexley will now pay the family, almost forty years late, and \"The Runner\" will return to the square in spring."
           },
           {
             "letter": "3",
@@ -1810,9 +1810,9 @@
                 "n": 7,
                 "ask": "What made the writer begin?",
                 "options": [
-                  "an almost empty diary",
-                  "an idea of a sister",
-                  "some advice from a doctor"
+                  "an empty diary",
+                  "a sister's idea",
+                  "a doctor's advice"
                 ],
                 "answer": "c",
                 "why": "The writer could not sleep, and Dr Lal wrote down that the writer should accept every invitation.",
@@ -1828,7 +1828,7 @@
                 "ask": "Which invitation was important in the end?",
                 "options": [
                   "a game of cards",
-                  "a dinner with the staff",
+                  "a dinner with colleagues",
                   "a weekend by the sea"
                 ],
                 "answer": "b",
@@ -2293,7 +2293,7 @@
           {
             "title": "The last oars on the Arrin",
             "lettered": true,
-            "text": "On the south side of the River Arrin, where the road simply ends in the water, there is a post with a brass bell. Ring it once, and wait. After a minute, a door opens in the white cottage opposite, and Joan Pell comes down to her boat. The fare is two pounds, and the crossing takes four minutes. Both of these are on the sign, so nobody is surprised by them. What strikes people who come for the first time is something else. Halfway across, there is no engine, no radio and no traffic. There is only the water, and after a while they stop talking too.\n\nThere has been a ferry here for at least three hundred years. In 1934, the county drew up plans for a bridge, and the drawings still hang in the village hall. The money was there. But the ground on the north side is so soft that the engineers would have had to build the road on wooden posts for half a mile, and so they went away again. The next bridge is still eleven miles up the river.\n\nJoan delivered letters for twelve years, which paid better than the ferry does. Then the old ferryman hurt his shoulder. He went from house to house, but nobody under seventy had ever held an oar. When he came to her door, Joan was painting her father's boat. She had been out in it every summer since she was six. \"He did not ask me,\" she says. \"He looked at the boat, and he told me the times.\" He also told her that he would not be back, not in two weeks and not in two years. That was nineteen years ago.\n\nThe river does not forgive much, so she has her rules. The boat never takes more than six people, and when the wind comes from the east, it takes four. Everybody sits down before she unties the rope, and stays seated until she has tied it again on the other side. Dogs go in the middle, bicycles at the back. She once left a man in an expensive suit standing on the bank, because he wanted to stand up in the boat and take photos.\n\nOn a fine Sunday, there are walkers with sandwiches, and visitors come from as far away as Japan to film her. She is friendly to all of them, but she also keeps a notebook, and the numbers in it tell another story. Over the whole year, two out of three tickets are sold before eight in the morning or after five in the evening. They are bought by nurses, a cook, two teachers and a man who repairs lifts. Without the boat, each of them would have to drive twenty-five miles.\n\nThere are difficulties, of course. On about twenty days a year, the river is too high, and people have learnt to live with that. What keeps Joan awake is the boat itself, or rather its wood. For years, a boat builder from the coast looked after it every January, and he never sent a bill. Last winter he gave up his workshop. The next one is expensive. He wants £4,000 for a new floor, and that is more than the ferry brings in from March to June.\n\nShe is not afraid that nobody will follow her. Since last autumn, there has been a second jacket behind the door. It belongs to Tamsin, who is seventeen and used to take the boat to school. She now does the early crossings on Saturdays, while Joan sits at the front with her tea. I expected her to say what was wrong. But Joan pointed at the banks and the birds, and told us where the water is deep and where a cow once stood in the middle of it. Tamsin was pulling a little to the left. I asked Joan, quietly, if she had noticed. \"Of course,\" she said. \"And in a minute, so will she.\""
+            "text": "On the south side of the River Arrin, where the road simply ends in the water, there is a post with a brass bell. Ring it once, and wait. After a minute, a door opens in the white cottage opposite, and Joan Pell comes down to her boat. The fare is two pounds, and the crossing takes four minutes. Both of these are on the sign, so nobody is surprised by them. What strikes people who come for the first time is something else. Halfway across, you notice that there is no engine, no radio and no traffic. There is only the water, and after a while they stop talking too.\n\nThere has been a ferry here for at least three hundred years. In 1934, the county drew up plans for a bridge, and the drawings still hang in the village hall. The money was there. But the ground on the north side is so soft that the engineers would have had to build the road on wooden posts for half a mile, and so they went away again. The next bridge is still eleven miles up the river.\n\nJoan delivered letters for twelve years, which paid better than the ferry does. Then the old ferryman hurt his shoulder. He went from house to house, but nobody under seventy had ever held an oar. When he came to her door, Joan was painting her father's boat. She had been out in it every summer since she was six. \"He did not ask me,\" she says. \"He looked at the boat, and he told me the times.\" He also told her that he would not be back, not in two weeks and not in two years. That was nineteen years ago.\n\nThe river does not forgive much, so she has her rules. The boat never takes more than six people, and when the wind comes from the east, it takes four. Everybody sits down before she unties the rope, and stays seated until she has tied it again on the other side. Dogs go in the middle, bicycles at the back. She once left a man in an expensive suit standing on the bank, because he wanted to stand up in the boat and take photos.\n\nOn a fine Sunday, there are walkers with sandwiches, and visitors come from as far away as Japan to film her. She is friendly to all of them, but she also keeps a notebook, and the numbers in it tell another story. Over the whole year, two out of three tickets are sold before eight in the morning or after five in the evening. They are bought by nurses, a cook, two teachers and a man who repairs lifts. Without the boat, each of them would have to drive twenty-five miles.\n\nThere are difficulties, of course. On about twenty days a year, the river is too high, and people have learnt to live with that. What keeps Joan awake is the boat itself, or rather its wood. For years, a boat builder from the coast looked after it every January, and he never sent a bill. Last winter he gave up his workshop. The next one is expensive. He wants £4,000 for a new floor, and that is more than the ferry brings in from March to June.\n\nShe is not afraid that nobody will follow her. Since last autumn, there has been a second jacket behind the door. It belongs to Tamsin, who is seventeen and used to take the boat to school. She now does the early crossings on Saturdays, while Joan sits at the front with her tea. I expected her to say what was wrong. But Joan pointed at the banks and the birds, and told us where the water is deep and where a cow once stood in the middle of it. Tamsin was pulling a little to the left. I asked Joan, quietly, if she had noticed. \"Of course,\" she said. \"And in a minute, so will she.\""
           }
         ],
         "questions": [
@@ -2335,7 +2335,7 @@
               {
                 "id": "long-ferry-q2",
                 "n": 2,
-                "text": "what somebody did before she had this job",
+                "text": "the job that somebody had before this one",
                 "answer": "C",
                 "why": "Joan delivered letters before she took over the ferry.",
                 "proof": "Joan delivered letters for twelve years"
@@ -2380,7 +2380,7 @@
                 ],
                 "answer": "a",
                 "why": "In the middle of the river there is nothing to hear but the water, and people stop talking.",
-                "proof": "there is no engine, no radio and no traffic",
+                "proof": "you notice that there is no engine, no radio and no traffic",
                 "not": {
                   "b": "The fare is on the sign, so nobody is surprised by it.",
                   "c": "The sign also says how long the crossing takes."
@@ -2443,7 +2443,7 @@
                 "ask": "What does Joan do when Tamsin rows?",
                 "options": [
                   "She says what is wrong.",
-                  "She sits there and says nothing.",
+                  "She rows a little herself.",
                   "She talks about the river."
                 ],
                 "answer": "c",
@@ -2451,7 +2451,7 @@
                 "proof": "told us where the water is deep",
                 "not": {
                   "a": "Joan notices that Tamsin pulls to the left, but she does not tell her.",
-                  "b": "Joan sits at the front with her tea, but she talks to the passengers."
+                  "b": "Joan sits at the front with her tea, and Tamsin rows alone."
                 }
               }
             ]
@@ -2466,7 +2466,7 @@
           {
             "title": "The piano",
             "lettered": true,
-            "text": "The advertisement had four words: \"Free. Please take away.\" I rang the number, and a man told me the rest. The piano had belonged to his wife, who had moved to Spain with a dentist in the spring. He had nothing against music, he said, but every evening the thing looked at him. If I came on Saturday with enough people, I could have it, and the stool as well.\n\nI should say here that I cannot play, and that I do not even like pianos. My grandmother had one with a lace cloth on it, a great black thing from the past, and I was glad when it was sold. Nor did I have a corner that needed filling, because our flat on the third floor is about as big as a boat. But Mia is eleven, and she had been having lessons at school since the autumn. In the evening she practised at the kitchen table, on a long piece of paper on which she had drawn all the keys. She never complained. That was the worst part.\n\nMy brother, who plans things for a living, told me to pay a removal firm. I thanked him and rented a van. He also told me to measure everything twice. I measured the stairs once, late on Friday, with a tape from the sewing box, and wrote down 97 centimetres. That was plenty, I told everybody. It was a nine and a seven, but not in that order. Nobody found this out until much later.\n\nBy eleven on Saturday, the piano was standing on the pavement in front of our house, and so were my two friends, one of them with a bad back. We looked at the front door. It began to rain. Then four men came out of the café on the corner, although a football match was just beginning on the television, and took hold without a word. I thought that this was the kindest thing I had ever seen. On the first floor they put the piano down, and the oldest one named a price. It was not a small one. From the way the others looked at their shoes, I understood that they had agreed on it over their coffee.\n\nIt went well as far as the second floor. There, on the turn of the stairs, the piano stopped. It would not go up, and it would not go down. Nobody was hurt, but seven adults were now sitting on the steps, three above it and four below. One of the men opened the lid, played a single note, as if he were ringing a bell, and closed it again. After a while, a student came out of her door to see why she could not get to the shops. She went in again and came back with a saw. Ten minutes later, there was a piece of the handrail less.\n\nI had hoped that people would laugh about it. Mr Dunn on the second floor had once written me a letter about my slippers, and now he stood there in his coat and read out the rules of the house. Two sisters from the first floor wanted to know who was going to pay for the handrail. A baby woke up. Nobody offered to hold anything.\n\nI would like to write that we got the piano home. We got it to the landing in front of Mr Dunn's door, and there it has stayed, one floor below our flat, because the next turn is even narrower. I paid for the handrail. Mia plays there every afternoon from four to five, in her coat when it is cold. Last week there was another letter from Mr Dunn under my door, and I opened it with a heavy heart. It had one line. \"Less of the fast one, please, and more of the slow one.\""
+            "text": "The advertisement had four words: \"Free. Please take away.\" I rang the number, and a man told me the rest. The piano had belonged to his wife, who had moved to Spain with a dentist in the spring. He had nothing against music, he said, but every evening the thing looked at him. If I came on Saturday with enough people, I could have it, and the stool as well.\n\nI should say here that I cannot play, and that I do not even like pianos. My grandmother had one with a lace cloth on it, a great black thing from the past, and I was glad when it was sold. Nor did I have a corner that needed filling, because our flat on the third floor is about as big as a boat. But Mia is eleven, and she had been having lessons at school since the autumn. In the evening she practised at the kitchen table, on a long piece of paper on which she had drawn all the keys. She never complained. That was the worst part.\n\nMy brother, who plans things for a living, told me to pay a removal firm. I thanked him and rented a van. He also told me to measure everything twice. I measured the stairs once, late on Friday, with a tape from the sewing box, and wrote down 97 centimetres. That was plenty, I told everybody. It was a nine and a seven, but not in that order. Nobody found this out until much later.\n\nBy eleven on Saturday, the piano was standing on the pavement in front of our house, and so were my two friends, one of them with a bad back. We looked at the front door. It began to rain. Then four men came out of the café on the corner, although a football match was just beginning on the television, and took hold without a word. I thought that this was the kindest thing I had ever seen. On the first floor they put the piano down, and the oldest one named a price. It was not a small one. From the way the others looked at their shoes, I understood that they had agreed on it over their coffee.\n\nIt went well as far as the second floor. There, on the turn of the stairs, the piano stopped. It would not go up, and it would not go down. Nobody was hurt, but seven adults were now sitting on the steps, three above it and four below. One of the men opened the lid, played a single note, as if he were ringing a bell, and closed it again. After a while, a student came out of her door to see why she could not get to the shops. She went in again and came back with a saw. Ten minutes later, a piece of the handrail was missing.\n\nI had hoped that people would laugh about it. Mr Dunn on the second floor had once written me a letter about my slippers, and now he stood there in his coat and read out the rules of the house. Two sisters from the first floor wanted to know who was going to pay for the handrail. A baby woke up. Nobody offered to hold anything.\n\nI would like to write that we got the piano home. We got it to the landing in front of Mr Dunn's door, and there it has stayed, one floor below our flat, because the next turn is even narrower. I paid for the handrail. Mia plays there every afternoon from four to five, in her coat when it is cold. Last week there was another letter from Mr Dunn under my door, and I opened it with a heavy heart. It had one line. \"Less of the fast one, please, and more of the slow one.\""
           }
         ],
         "questions": [
@@ -2500,7 +2500,7 @@
               {
                 "id": "long-piano-q1",
                 "n": 1,
-                "text": "an earlier message from a neighbour",
+                "text": "a complaint from a neighbour before the piano came",
                 "answer": "F",
                 "why": "Mr Dunn had written because of the noise of the slippers.",
                 "proof": "Mr Dunn on the second floor had once written me a letter about my slippers"
@@ -2524,10 +2524,10 @@
               {
                 "id": "long-piano-q4",
                 "n": 4,
-                "text": "help that the writer had not asked for",
+                "text": "something that seemed kinder than it was",
                 "answer": "D",
-                "why": "The four men from the café began to help, although nobody had asked them.",
-                "proof": "took hold without a word"
+                "why": "The four men seemed to help out of kindness, but then they wanted money.",
+                "proof": "I thought that this was the kindest thing I had ever seen."
               },
               {
                 "id": "long-piano-q5",
@@ -2581,7 +2581,7 @@
                 "n": 8,
                 "ask": "What happened when the piano was stuck?",
                 "options": [
-                  "One of them got hurt.",
+                  "Somebody got hurt.",
                   "Somebody fetched a saw.",
                   "Somebody played a tune."
                 ],
