@@ -9,7 +9,7 @@ import { go } from '../lib/router.ts';
 import { linesInScript, reached, scriptOf, type Script } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import type { Exam } from '../lib/types.ts';
+import { asksIn, type Exam } from '../lib/types.ts';
 import { Answers, KINDS, Letters, ScriptModel } from './Kinds.tsx';
 import { MockTalk, useExam } from './MockTalk.tsx';
 import { Choice, Setup } from './Practice.tsx';
@@ -25,7 +25,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
   const player = ref.current ??= new Player(soundsOf(exam), (x, at) => { setSound(x); on.current?.sound(x, at); }, () => on.current?.cut()), run = useExam(exam, player, () => {}), cast = useCast(exam.id, player);
   on.current = run;
   useEffect(() => () => { ref.current?.close(); ref.current = null; }, []);
-  useEffect(() => { player.prepare(linesInScript(script).map(l => l.id)); }, [script]);
+  useEffect(() => { player.prepare([...linesInScript(script), ...(exam.beep ? [exam.beep] : [])].map(l => l.id)); }, [script]);
   const exit = () => go('practise'), start = (record: boolean) => { cast.begin(); run.begin(planOne(exam, script), record); setStage('talk'); };
   const done = (m: Mock) => {
     const { turns } = m.runs[1]!, practice = practiceOf(phase, reached(script, saidIn(turns)), turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
@@ -33,7 +33,7 @@ export function ScriptPractice({ exam, phase }: { exam: Exam; phase: keyof typeo
     setStage({ turns, practice: practice?.id ?? null });
   };
   if (stage === 'talk') return run.mock && <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={false} way={{ asked: false, stay: () => {}, leave: exit, exit }} form={null} solo onDone={done} />;
-  if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { cast.again(); setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} exam={exam} turns={stage.turns} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} />} />;
+  if (stage !== 'setup') return <Review exam={exam} phase={phase} title="" turns={stage.turns} practice={stage.practice} onExit={exit} onAgain={() => { cast.again(); setScript(draw(pick)); setStage('setup'); scrollTo(0, 0); }} extra={<Answers s={script} exam={exam} turns={stage.turns} />} model={<ScriptModel s={script} said={saidIn(stage.turns)} who={asksIn(exam)} />} />;
   return (
     <Setup exam={exam} phase={phase} onStart={start} steps={kind.steps(exam)}>
       <section class="card"><h2>{phase === 'roleplay' ? 'Situations' : 'What it is about'}</h2>

@@ -55,6 +55,8 @@ export const lengthOf = (e: Exam): string => (hereOf(e) ? `The ${hereOf(e)} take
 export const mockTime = (e: Exam): string => (hereOf(e) ? `${e.mock.minutes} to ${e.mock.minutes + 3}` : `about ${e.mock.minutes}`);
 /** “a, b and c” */
 export const inList = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
+/** What a part is called by its number, which can stand for two parts of the real exam: “Parts 1 and 2”. */
+export const partCalled = (number: string): string => `${number.includes(' ') ? 'Parts' : 'Part'} ${number}`;
 const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
 /** A small number in words. */
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);

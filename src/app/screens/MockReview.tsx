@@ -7,7 +7,7 @@ import { nextFor, spokenIn, type Mock } from '../lib/mock.ts';
 import { hereOf, nameOf } from '../lib/phases.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import { helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
+import { asksIn, helpOf, isLed, type Exam, type Phase } from '../lib/types.ts';
 import type { Leg } from '../lib/whole.ts';
 import { Icon, Out, Title, plural } from '../ui/bits.tsx';
 import { GoOn, Onward } from '../ui/Onward.tsx';
@@ -24,7 +24,7 @@ interface Look { ticks: string[]; done: 'saved' | 'skipped' | null }
 
 /** After the exam: one page about all of it, and one for each part. No grade, no score. `saved` holds the practices that were counted, by part. */
 export function MockReview({ exam, mock: m, saved, words, recorded, way, leg }: { leg?: Leg; exam: Exam; mock: Mock; saved: Record<number, string>; words: boolean; recorded: boolean; way: Way }) {
-  const [at, setAt] = useState(0), [looks, setLooks] = useState<Record<number, Look>>({}), { parts } = m.plan;
+  const [at, setAt] = useState(0), [looks, setLooks] = useState<Record<number, Look>>({}), { parts } = m.plan, who = asksIn(exam);
   const look = (i: number): Look => looks[i] ?? { ticks: [], done: null }, reached = (i: number) => m.runs[i]!.finished || m.runs[i]!.turns.length > 0, spoke = (i: number) => spokenIn(m.runs[i]!) > 0;
   const time = (i: number) => { const r = m.runs[i]!, secs = spokenIn(r); return `${secs ? `You spoke for ${inWords(secs)}` : 'You did not speak'}. The part took ${inWords(r.used / 1000)}${secs && r.used ? `, so you had ${Math.min(100, Math.round(secs * 1e5 / r.used))}% of the time` : ''}.`; };
   /** What the rules of this exam ask for in a part, beside what was done. */
@@ -36,7 +36,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way, leg }: 
   if (at) {
     const { phase, script } = parts[at - 1]!, said = m.runs[at]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : [])), set = (l: Look) => setLooks(x => ({ ...x, [at]: l }));
     const model: Partial<Record<Phase, () => ComponentChildren>> = { topic: () => <TopicModel exam={exam} />, interactive: () => m.plan.task && <TaskModel task={m.plan.task} />, conversation: () => <TalkModel areas={m.course.areas} asked={m.course.asked} /> };
-    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<><Turns turns={m.runs[at]!.turns} />{rules(at).length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{rules(at).map(n => <li key={n}>{n}</li>)}</ul></>}{script && <Answers s={script} exam={exam} turns={m.runs[at]!.turns} />}</>} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={script ? <ScriptModel s={script} said={said} /> : model[phase]?.()} look={look(at)}
+    return <><PartReview key={at} exam={exam} phase={phase} sub={`${time(at)} ${counted(at)}`} turns={<><Turns turns={m.runs[at]!.turns} who={who} />{rules(at).length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{rules(at).map(n => <li key={n}>{n}</li>)}</ul></>}{script && <Answers s={script} exam={exam} turns={m.runs[at]!.turns} />}</>} recorded={m.runs[at]!.turns.some(t => t.who === 'you' && t.take)} model={script ? <ScriptModel s={script} said={said} who={who} /> : model[phase]?.()} look={look(at)}
       next={nextFor(exam.mock.parts[at - 1]!, helpOf(exam, phase).checklist, look(at).ticks).map(n => n.name)}
       onTicks={ticks => { set({ ticks, done: null }); keep(exam, saved[at], phase, ticks, []); }}
       onDone={save => { set({ ...look(at), done: save ? 'saved' : 'skipped' }); if (save) keep(exam, saved[at], phase, look(at).ticks, helpOf(exam, phase).checklist.filter(c => !look(at).ticks.includes(c))); }}
@@ -45,7 +45,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way, leg }: 
   const again = m.runs.reduce((n, r) => n + r.again, 0), lost = m.runs.some(r => r.lost), where = (i: number) => (i ? nameOf(exam, parts[i - 1]!.phase) : 'the greeting');
   const notes = [
     ...m.stops.map(s => (s.why === 'help' ? `The exam was paused during ${where(s.at)}.` : `The exam was interrupted during ${where(s.at)}, because ${WHY[s.why]}.`)),
-    ...(words ? ['You chose to see the examiner’s words. In the real exam you only listen.'] : []), ...(lost ? ['A sound was missing, so you read some of the examiner’s words.'] : []),
+    ...(words ? [`You chose to see the ${who}’s words. In the real exam you only listen.`] : []), ...(lost ? [`A sound was missing, so you read some of the ${who}’s words.`] : []),
     ...(again ? [`You asked to hear the examiner again ${again === 1 ? 'once' : `${again} times`}.`] : []), ...(recorded ? [] : ['Some or all of it was not recorded.']),
   ];
   const next = [...new Map(parts.flatMap((p, i) => (look(i + 1).done === 'saved' ? nextFor(exam.mock.parts[i]!, helpOf(exam, p.phase).checklist, look(i + 1).ticks) : [])).map(n => [n.name, n])).values()], any = parts.some((_, i) => look(i + 1).done === 'saved');
@@ -56,7 +56,7 @@ export function MockReview({ exam, mock: m, saved, words, recorded, way, leg }: 
       <section class="card"><h2>Part by part</h2><p>Listen to yourself and tick what you did. {recorded && 'Your recordings are only on this page. They are deleted when you leave it.'}</p>
         <ul class="topics">{parts.map((p, i) => <li key={p.phase}><button type="button" disabled={!reached(i + 1)} onClick={() => setAt(i + 1)}><span><b>{p.number}. {nameOf(exam, p.phase)}</b><span>{reached(i + 1) ? time(i + 1) : 'You did not get to this part.'}</span>
           <small>{reached(i + 1) && <>{counted(i + 1)} {look(i + 1).done && <><Icon name="tick" size={18} /> Looked at</>}</>}</small></span>{reached(i + 1) && <Icon name="next" />}</button></li>)}</ul>
-        {spoke(0) && <details><summary>The greeting</summary><Turns turns={m.runs[0]!.turns} /></details>}</section>
+        {spoke(0) && <details><summary>The greeting</summary><Turns turns={m.runs[0]!.turns} who={who} /></details>}</section>
       {notes.length > 0 && <section class="card"><h2>About this exam</h2><ul class="bullets">{notes.map((n, i) => <li key={i}>{n}</li>)}</ul></section>}
       <section class="card"><h2>What to practise next</h2>{next.length ? <><p>These exercises fit what you did not tick.</p><ul class="bullets">{next.map(n => <li key={n.name}><a class="onward" href={`#/${n.go}`}>{n.name}</a></li>)}</ul><p class="soft">They open another page, and your recordings are then deleted.</p></>
         : <p>{any ? 'You ticked everything so far. Try another mock exam in a few days.' : 'When you have ticked the list of a part, exercises that fit show here.'}</p>}</section>

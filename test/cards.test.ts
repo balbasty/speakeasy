@@ -90,7 +90,7 @@ describe('the talk from a card', () => {
   });
   it('asks once for more after less than a minute, for the time that is left', () => { const x = one('talk', 'card-3'); expect(x.speak(25)).toEqual(['talk-longer']); expect(x.m.says.move?.most).toBe(95); expect(x.speak(3)).toEqual(['talk-thanks', 'card-3-ask-1']); });
   it('is stopped with other words when the time is up', () => { const x = one('talk', 'card-3'); expect(x.speak(120)).toEqual(['talk-stop', 'card-3-ask-1']); const y = one('talk', 'card-3'); y.speak(20); expect(y.speak(100)).toEqual(['talk-stop', 'card-3-ask-1']); });
-  it('leaves the talk of the other exams as it was', () => { const e = general(), x = new Play(begin(planOne(e, scriptOf(e, 'talk', none, chance, 'about-1')!), 0, chance)); expect(x.last).toEqual(['about-1-prompt', 'talk-notes', 'about-1-prompt'].map(id => (id === 'talk-notes' ? e.talk!.notes.id : id))); expect(x.speak(3)).toEqual([e.talk!.thanks.id, 'about-1-1']); });
+  it('leaves the talk of the other exams as it was', () => { const e = general(), x = new Play(begin(planOne(e, scriptOf(e, 'talk', none, chance, 'about-1')!), 0, chance)); expect(x.last).toEqual(['about-1-prompt', 'talk-notes', 'about-1-prompt'].map(id => (id === 'talk-notes' ? e.talk!.notes.id : id))); expect(x.speak(3)).toEqual([e.talk!.thanks!.id, 'about-1-1']); });
 });
 
 describe('the discussion', () => {

@@ -1,5 +1,5 @@
 import { inMinutes } from '../src/app/lib/phases.ts';
-import type { Exam, Line, Phase } from '../src/app/lib/types.ts';
+import { linesOf, type Exam, type Line, type Phase } from '../src/app/lib/types.ts';
 import type { Tools } from './check-heard.ts';
 
 type Obj = Record<string, unknown>;
@@ -30,11 +30,40 @@ export function cardsFormat(e: Obj, { bad, obj, text, line, texts, list, exercis
   list(e.short, 'short', 2, 4, line);
 }
 
+/** The form of a talk from a role card: a title and five points, no questions after it, and nobody who thanks. */
+export function roleFormat({ bad, obj, text, line, texts, list, exercise }: Tools, part: (name: Phase, fields: string[], read: (o: Obj) => void) => void) {
+  part('talk', ['prepare', 'most', 'notes', 'begin', 'topics'], o => {
+    for (const f of ['notes', 'begin']) line(o[f], `talk.${f}`); if (o.prepare !== 60) bad('talk.prepare', 'must be 60'); if (o.most !== 300) bad('talk.most', 'must be 300');
+    list(o.topics, 'talk.topics', 1, MANY, (x, p) => {
+      const k = obj(x, p, ['id', 'title', 'prompt', 'card', 'model']), c = obj(k.card, `${p}.card`, ['describe', 'points']), m = obj(k.model, `${p}.model`, ['text', 'notes']);
+      exercise(k.id, `${p}.id`); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); text(c.describe, `${p}.card.describe`); texts(c.points, `${p}.card.points`, 5, 5); text(m.text, `${p}.model.text`); texts(m.notes, `${p}.model.notes`, 1);
+    });
+  });
+}
+
+/** Each point of a role card begins with what to do. */
+const DO = /^(?:Describe|Discuss|Explain|Say|Suggest|Talk about) [^.?!]+\.$/;
+/** The words that fit the time of an answer, at the speed of somebody at this level: 30 seconds, and 40 for the last question of a subject. */
+const FITS: readonly [Range, Range] = [[50, 74], [70, 94]], NOBODY = /\b(?:examiner|teacher will|interviewer)\b/i;
+function checkRoles(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
+  const { personal, talk } = exam, own = (id: string, of: string) => { if (!id.startsWith(`${of}-`)) bad(id, `belongs to ${of}, but its id does not say so`); };
+  for (const a of personal!.areas) { if (!a.intro!.text.endsWith('.')) bad(a.intro!.id, 'must name the subject, not ask about it'); a.questions.forEach((q, i) => { own(q.id, a.id); amount(`${q.id} model, in words`, count(q.model), ...FITS[i === a.questions.length - 1 ? 1 : 0]!); }); }
+  amount('subjects about the learner', personal!.every!.first.length, personal!.areas.length / 2);
+  if (!talk!.notes.text.includes(inMinutes(talk!.prepare!))) bad(talk!.notes.id, `does not say how long the learner can prepare: ${inMinutes(talk!.prepare!)}`);
+  for (const t of talk!.topics) {
+    const { describe, points } = t.card!; if (describe !== `${t.title}.`) bad(`${t.id} card “${describe}”`, 'must be the title with a full stop'); if (!/^role card|\brole card\b/i.test(t.prompt.text) || !/\bfriend\b/.test(t.prompt.text)) bad(t.prompt.id, 'must name the role card and the friend');
+    for (const x of points) { amount(`${t.id} card “${x}”, in words`, count(x), 5, 16); if (!DO.test(x)) bad(`${t.id} card “${x}”`, 'must be one sentence that begins with what to do, such as “Explain”'); }
+  }
+  for (const l of [...linesOf(exam).map(l => l.text), ...exam.mock.parts.map(p => p.short ?? '')]) if (NOBODY.test(l)) bad(`“${l}”`, 'speaks of an examiner, but a computer asks');
+  for (const p of exam.mock.parts) if (!p.short) bad(`mock ${p.phase}`, 'needs “short”: the usual words do not fit this exam');
+}
+
 /** An examiner who cannot understand an answer must not judge it, or repeat it. */
 const JUDGES = /^(?:great|good|excellent|interesting|lovely|nice|wonderful|perfect|really|exactly|i agree|i see your|that's|that is|that sounds|how (?:nice|lovely|interesting))\b/i, HEARD = /\byou(?:'ve| have)? (?:just |also )?(?:said|mentioned|told me|described)\b|\byou were (?:saying|telling)\b|\byour (?:answer|talk|story)\b/i;
 const count = (t: string) => t.split(/\s+/).length;
 /** What the form alone does not show. */
 export function checkCards(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void, longest: number) {
+  if (exam.computer) return checkRoles(exam, bad, amount);
   if (!exam.talk?.topics.some(t => t.card)) return;
   const { personal, talk, conversation } = exam, asks = (l: Line) => { if (!l.text.endsWith('?')) bad(l.id, 'does not end with its question'); }, blind = (l: Line) => { if (JUDGES.test(l.text)) bad(l.id, 'judges the last answer'); if (HEARD.test(l.text)) bad(l.id, 'says that the examiner has understood the last answer'); };
   const own = (id: string, of: string) => { if (!id.startsWith(`${of}-`)) bad(id, `belongs to ${of}, but its id does not say so`); };
@@ -42,7 +71,7 @@ export function checkCards(exam: Exam, bad: (p: string, what: string) => void, a
   for (const a of personal?.areas ?? []) { names(a.intro!); for (const q of a.questions) { own(q.id, a.id); asks(q.ask); blind(q.ask); } }
   if (!talk.notes.text.includes(inMinutes(talk.prepare!))) bad(talk.notes.id, `does not say how long the learner can prepare: ${inMinutes(talk.prepare!)}`);
   for (const t of talk.topics) {
-    const { describe, points, explain } = t.card!, said = describe.slice(1, -1), whole = t.prompt.text.replaceAll("you've", 'you have').replaceAll("you'd", 'you would');
+    const { describe, points, explain = '' } = t.card!, said = describe.slice(1, -1), whole = t.prompt.text.replaceAll("you've", 'you have').replaceAll("you'd", 'you would');
     if (!/^Describe [^.?!]+\.$/.test(describe)) bad(`${t.id} card “${describe}”`, 'must be one sentence that begins with “Describe”'); if (!whole.includes(said)) bad(t.prompt.id, 'does not say what the card says');
     for (const x of points) { amount(`${t.id} card “${x}”, in words`, count(x), ...POINT); if (/[.?!]$/.test(x) || /^(?!I\b)\p{Lu}/u.test(x)) bad(`${t.id} card “${x}”`, 'must begin with a small letter and have no full stop'); }
     amount(`${t.id} card “${explain}”, in words`, count(explain), ...EXPLAIN); if (!/^and explain [^.?!]+\.$/.test(explain)) bad(`${t.id} card “${explain}”`, 'must begin with “and explain” and end with a full stop');

@@ -11,7 +11,7 @@ import type { Player, Sound } from '../lib/player.ts';
 import { recordTurn, type Recording, type Take } from '../lib/recorder.ts';
 import { answerSecs, spokeSecs } from '../lib/talk.ts';
 import { lastAsked } from '../lib/fill.ts';
-import type { Fill, Line } from '../lib/types.ts';
+import { WHO, type Fill, type Line } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon } from '../ui/bits.tsx';
 import { Table, type Turn as Seat } from '../ui/Scenes.tsx';
@@ -40,7 +40,7 @@ export const MIC: Record<MicProblem, string> = {
 export const CUT: Partial<Record<NonNullable<Take['cut']>, string>> = { hidden: 'Recording stopped because you left the page.', mic: 'Recording stopped because the microphone was switched off.' };
 
 /** `partner`: whether the other candidate is speaking, in an exam for two. */
-export const Seats = ({ turn, examiner, partner, you }: { turn: Seat | 'partner'; examiner: boolean; partner?: boolean | undefined; you: boolean }) => <div class="seats" data-turn={turn}><p>Examiner{examiner && <span> is speaking</span>}</p>{partner !== undefined && <p>Partner{partner && <span> is speaking</span>}</p>}<p>You{you && <span> are speaking</span>}</p></div>;
+export const Seats = ({ turn, examiner, who = 'examiner', partner, you }: { turn: Seat | 'partner'; who?: 'examiner' | 'computer'; examiner: boolean; partner?: boolean | undefined; you: boolean }) => <div class="seats" data-turn={turn}><p>{WHO[who]}{examiner && <span> is speaking</span>}</p>{partner !== undefined && <p>Partner{partner && <span> is speaking</span>}</p>}<p>You{you && <span> are speaking</span>}</p></div>;
 export const Problem = ({ text }: { text: string }) => (text ? <p class="msg bad" role="alert"><Icon name="info" size={20} /> <span>{text}</span></p> : null);
 
 export const SILENT = 'We could not hear anything. Check that your microphone is on.';

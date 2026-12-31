@@ -34,6 +34,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'languagecert-general': { level: 'B2', areas: [], functions: [] }, // one test for A2 to C1. Its handbook lists topics for each level, and no areas to choose from
   'languagecert-academic': { level: 'B2', areas: [], functions: [] }, // one test for B1 to C2. Its handbook names no areas to choose from
   'ielts-ukvi': { level: 'B2', areas: [], functions: [] }, // one test for every level. The pages about its format name no list of subjects
+  'skills-b2': { level: 'B2', areas: [], functions: [] }, // its specification lists subjects for the whole level, and no areas to choose from
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 
@@ -41,7 +42,9 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
 export interface Line { id: string; text: string; by?: 'partner' | 'recording'; turns?: Turn[] } // `turns`: only in what `linesOf` says about a recording with several voices. The content never has it here
 /** Who a turn belongs to. `partner`: the other candidate. */
 export type Who = 'you' | 'examiner' | 'partner';
-export const WHO: Record<Who | 'recording', string> = { you: 'You', examiner: 'Examiner', partner: 'Partner', recording: 'Recording' };
+export const WHO: Record<Who | 'recording' | 'computer', string> = { you: 'You', examiner: 'Examiner', partner: 'Partner', recording: 'Recording', computer: 'Computer' };
+/** Who asks the questions of an exam: somebody, or a computer that plays recordings. For the screens: “the examiner”, “the computer”. */
+export const asksIn = (e: Pick<Exam, 'computer'> | null | undefined): 'examiner' | 'computer' => (e?.computer ? 'computer' : 'examiner');
 export interface Phrase { text: string; use: string }
 export interface Model { text: string; notes: string[] }
 export interface Task {
@@ -70,7 +73,8 @@ export interface Recorded { text: Line; answer: string; partner?: Line; question
 export interface Pair { id: string; title: string; theme: string; intro: Line; choices: string[]; recordings: Recorded[] }
 /** Something to talk about with the partner, from one instruction. `prompts`: what the examiner asks both, now and then. */
 export interface Discussion extends Omit<Chat, 'other'> { theme: string; prompts: Line[] }
-export interface Card { describe: string; points: string[]; explain: string }
+/** `explain`: missing on a role card, where each of the `points` says itself what to do. `describe` is then its title. */
+export interface Card { describe: string; points: string[]; explain?: string }
 /** A subject for a short talk that the learner does not know before. `after`: the text that comes before it in the exam. `asks`: what the partner asks, where that is done by the partner. `card`: what the learner gets in writing: the subject, three things to say and one to explain. `figures`: what the learner presents. They stay on the screen to the end of the part. */
 export interface Surprise { id: string; title: string; after?: string; prompt: Line; card?: Card; figures?: Figure[]; followUp?: Line; asks?: Line[]; model: { text: string; notes: string[] } }
 /** A short text to read aloud, and questions about its subject, each with one good answer. `main`: a good answer to what the text is about, which is always asked first. `text`: what the learner reads. In the examiner's voice it is the example, which is heard only afterwards. */
@@ -170,7 +174,9 @@ export interface Fill { again?: Said[]; goOn?: Said[]; sexual?: Line; insult?: L
 /** Every part is optional: an exam has those that `mock.parts` and `paper.parts` name, and no others. */
 /** An exam of which the app has only some skills. `here`: what `mock` holds. `missing`: the rest. `minutes`: all of the real exam. */
 export interface Partly { here: string; missing: string[]; minutes: number }
+/** `computer`: nobody is there who asks. A computer plays the questions, once each. `beep`: the tone after which the learner speaks. It is not part of what is said. */
 export interface Exam {
+  computer?: true; beep?: Line;
   id: ExamId; name: string; level: Level; source: string; partly?: Partly; whole?: number; apart?: string[][]; greeting: Line[]; closing: Line[]; mock: MockPlan; heard?: HeardPlan; paper?: PaperPlan; fill?: Fill; partner?: { name: string; goOn?: Line[] }; short?: Line[]; // `whole`: the minutes of an exam with all its skills, where the provider names another number than its parts make. `apart`: ids of which only one of each group comes in a mock exam, because they are about the same thing. An area stands for its questions. `partner`: the exam is taken by two, and the app plays the other. `goOn`: what the examiner says when the partner has said everything once one. `short`: what the examiner says after a very short answer, in `personal` and `conversation`: see SHORT in talk.ts
   topic?: {
     ideas: { title: string; points: string[] }[]; interruptions: Line[]; model: Model & { title: string }; phrases: Phrase[]; checklist: string[];
@@ -181,8 +187,8 @@ export interface Exam {
   };
   interactive?: { tasks: Task[]; phrases: Phrase[]; checklist: string[] }; // only in an exam with this part
   conversation?: { areas: Area[]; subjects: number; clarify?: Line[]; neutral?: Line; phrases: Phrase[]; checklist: string[] }; // `subjects`: how many of the areas one exam is about. `clarify`: the examiner asks what an answer meant. `neutral`: what an examiner without opinions says when the learner asks something back
-  /** `opening`: asked first, always. Then one question from each of `subjects` areas, or, with a partner, one of `together`. `every`: all the questions of each area, in their order, after its `intro`. The first area is then one of `first`. `check` comes after the opening in a full exam only, `start` before the first area, and `between` before the next ones. */
-  personal?: Help & { every?: { first: string[]; check: Line; start: Line; between: Line[] }; opening: Line[]; subjects: number; areas: { id: string; title: string; intro?: Line; questions: Personal[] }[]; together?: Chat[] };
+  /** `opening`: asked first, always. Then one question from each of `subjects` areas, or, with a partner, one of `together`. `every`: all the questions of each area, in their order, after its `intro`. The first area is then one of `first`. `check` comes after the opening in a full exam only, `start` before the first area, and `between` before the next ones. Where each question has a time of its own, `openingSecs` are the seconds for each of `opening`, and `secs` those for the questions of an area, in their order. */
+  personal?: Help & { every?: { first: string[]; check?: Line; start?: Line; between?: Line[]; secs?: number[] }; opening: Line[]; openingSecs?: number; subjects: number; areas: { id: string; title: string; intro?: Line; questions: Personal[] }[]; together?: Chat[] };
   /** One where the examiner starts, `second`, and one where the learner starts. `whole`: the last words of each are never left out, also when the time is short. */
   roleplay?: Help & { plays: Play[]; second: Line; whole?: boolean };
   /** `other`: what fits anything. `agreed`: the last words. `sooner`: said in place of them when there is still a lot of time. */
@@ -190,7 +196,7 @@ export interface Exam {
   /** The learner reads the questions, hears the text twice and answers aloud. */
   listening?: Help & { read: Line; first: Line; again: Line; questions: Line; texts: Hearing[] };
   /** A moment for notes, then a talk without help, then questions: the one of the subject, and some of `more`. `prepare`: the seconds for notes, where they are not 30, with or without a partner. `most`: those for the talk, where they are not 90. `longer`: said once after a talk of less than a minute. `stop`: in place of `thanks` when the time was up. */
-  talk?: Help & { prepare?: number; most?: number; notes: Line; begin: Line; longer?: Line; stop?: Line; thanks: Line; topics: Surprise[]; more?: Line[] };
+  talk?: Help & { prepare?: number; most?: number; notes: Line; begin: Line; longer?: Line; stop?: Line; thanks?: Line; topics: Surprise[]; more?: Line[] };
   /** `prepare`: the seconds to look at the text before reading it aloud. */
   aloud?: Help & { prepare: number; look: Line; begin: Line; thanks: Line; main: Line; passages: ReadOut[] };
   /** The partner gives a talk, and the learner asks about it. `other`: what the partner says to any other question. */
@@ -271,16 +277,16 @@ export const linesOf = (e: Exam): Line[] => [
   ...e.greeting, ...e.closing, ...(e.partner?.goOn ?? []), ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),
   ...(e.interactive?.tasks ?? []).flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.other]),
   ...(e.conversation?.areas ?? []).flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [...(q.intro ? [q.intro] : []), q.ask, ...q.followUps, ...(q.back ? [q.back] : [])])]), ...(e.conversation?.clarify ?? []), ...(e.conversation?.neutral ? [e.conversation.neutral] : []), ...(e.short ?? []),
-  ...fillLines(e.fill), ...(e.personal ? [...e.personal.opening, ...(e.personal.every ? [e.personal.every.check, e.personal.every.start, ...e.personal.every.between] : []), ...e.personal.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.map(q => q.ask)]), ...(e.personal.together ?? []).flatMap(linesOfChat)] : []),
+  ...fillLines(e.fill), ...(e.personal ? [...e.personal.opening, ...(e.personal.every ? [...(e.personal.every.check ? [e.personal.every.check] : []), ...(e.personal.every.start ? [e.personal.every.start] : []), ...(e.personal.every.between ?? [])] : []), ...e.personal.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.map(q => q.ask)]), ...(e.personal.together ?? []).flatMap(linesOfChat)] : []),
   ...(e.roleplay ? [e.roleplay.second, ...e.roleplay.plays.flatMap(p => [p.scene, p.reply])] : []),
   ...(e.decide ? [...e.decide.tasks.flatMap(t => [t.prompt, ...[...t.options, ...(t.points ?? [])].map(o => o.line)]), ...e.decide.other, e.decide.agreed, e.decide.sooner] : []),
   ...(e.listening ? [e.listening.read, e.listening.first, e.listening.again, e.listening.questions, ...e.listening.texts.flatMap(t => [t.intro, t.text, ...t.questions.map(q => q.ask)])] : []),
-  ...(e.talk ? [e.talk.notes, e.talk.begin, ...(e.talk.longer ? [e.talk.longer] : []), ...(e.talk.stop ? [e.talk.stop] : []), e.talk.thanks, ...e.talk.topics.flatMap(t => [t.prompt, ...(t.followUp ? [t.followUp] : []), ...(t.asks ?? [])]), ...(e.talk.more ?? [])] : []),
+  ...(e.talk ? [e.talk.notes, e.talk.begin, ...(e.talk.longer ? [e.talk.longer] : []), ...(e.talk.stop ? [e.talk.stop] : []), ...(e.talk.thanks ? [e.talk.thanks] : []), ...e.talk.topics.flatMap(t => [t.prompt, ...(t.followUp ? [t.followUp] : []), ...(t.asks ?? [])]), ...(e.talk.more ?? [])] : []),
   ...(e.aloud ? [e.aloud.look, e.aloud.begin, e.aloud.thanks, e.aloud.main, ...e.aloud.passages.flatMap(t => [t.text, ...t.asks.map(q => q.ask)])] : []),
   ...(e.report ? [e.report.first, e.report.ask, e.report.tell, ...e.report.recordings.flatMap(r => [r.again, r.text])] : []),
   ...(e.ask ? [e.ask.listen, e.ask.thanks, ...e.ask.talks.flatMap(t => [t.prompt, t.text, ...t.replies.map(r => r.line)]), ...e.ask.other] : []),
   ...(e.recordings ? [e.recordings.first, e.recordings.second, e.recordings.secondPartner, e.recordings.again, e.recordings.forPartner, e.recordings.forYou, e.recordings.now, ...e.recordings.pairs.flatMap(p => [p.intro, ...p.recordings.flatMap(linesOfRecorded)])] : []),
   ...(e.discuss ? [...e.discuss.other, ...e.discuss.talks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.prompts])] : []),
   ...heardLinesOf(e),
-  ...recordingsOf(e).map(lineOf),
+  ...recordingsOf(e).map(lineOf), ...(e.beep ? [e.beep] : []),
 ];

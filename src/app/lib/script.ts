@@ -43,17 +43,17 @@ export interface Around { after?: string | undefined; also?: Line | undefined; t
 /** `pick`: the id of what the learner chose to practise. Without it, what was used least. */
 export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, { after, also, theme, shared, full }: Around = {}): Script | null {
   const one = <T extends { id: string }>(xs: readonly T[]): T => xs.find(x => x.id === pick) ?? leastUsed(xs, x => uses(x.id), 1, random)[0]!;
-  const say = (...lines: Line[]): Move => ({ lines, then: 'answer' }), helped = exam.partner?.goOn && { goOn: exam.partner.goOn };
+  const say = (...lines: Line[]): Move => ({ lines, then: 'answer' }), timed = (m: Move, secs?: number): Move => (secs ? { ...m, most: secs, must: secs } : m), helped = exam.partner?.goOn && { goOn: exam.partner.goOn };
   if (phase === 'personal' && exam.personal) {
-    const { opening, areas, subjects, together, every } = exam.personal, area = areas.find(a => a.id === pick);
+    const { opening, openingSecs, areas, subjects, together, every } = exam.personal, area = areas.find(a => a.id === pick);
     if (together) { const chat = one(together); return { phase, ids: [chat.id], chat: { ...chat, ...helped }, moves: [...opening.map(l => ({ ...say(l), must: REPLY })), { ...say(chat.prompt), must: TOGETHER }] }; }
     const used = (a: (typeof areas)[number]) => a.questions.reduce((n, q) => n + uses(q.id), 0);
     if (every) { // all about one subject, then about the next. No two of them are about the same thing
-      const chosen = area ? [area] : leastUsed(areas.filter(a => every.first.includes(a.id)), used, 1, random), { check, start, between } = every;
+      const chosen = area ? [area] : leastUsed(areas.filter(a => every.first.includes(a.id)), used, 1, random), { check, start, between = [], secs = [] } = every;
       while (!area && chosen.length < subjects) { const next = leastUsed(areas.filter(a => !every.first.includes(a.id) && !chosen.includes(a) && !exam.apart?.some(g => g.includes(a.id) && chosen.some(c => g.includes(c.id)))), used, 1, random)[0]; if (!next) break; chosen.push(next); }
-      const lead = (i: number) => (i ? [between[(i - 1) % between.length]!] : [...(full ? [check] : []), start]);
-      const moves = chosen.flatMap((a, i) => a.questions.map((q, k): Move => { const way = k ? [] : [...lead(i), ...(a.intro ? [a.intro] : [])]; return { ...say(...way, q.ask), ...(way.length && { lead: way.length }) }; }));
-      return { phase, ids: chosen.flatMap(a => a.questions.map(q => q.id)), questions: chosen.flatMap(a => a.questions), moves: [...opening.map(l => say(l)), ...moves] };
+      const lead = (i: number) => (i ? between.slice((i - 1) % (between.length || 1)).slice(0, 1) : [...(full && check ? [check] : []), ...(start ? [start] : [])]);
+      const moves = chosen.flatMap((a, i) => a.questions.map((q, k): Move => { const way = k ? [] : [...lead(i), ...(a.intro ? [a.intro] : [])]; return timed({ ...say(...way, q.ask), ...(way.length && { lead: way.length }) }, secs[k]); }));
+      return { phase, ids: chosen.flatMap(a => a.questions.map(q => q.id)), questions: chosen.flatMap(a => a.questions), moves: [...(area && openingSecs ? [] : opening.map(l => timed(say(l), openingSecs))), ...moves] }; // questions with a time of their own do not count, so whoever has chosen a subject begins with it
     }
     const questions = area ? shuffled(area.questions, random) : leastUsed(areas, used, subjects, random).map(a => leastUsed(a.questions, q => uses(q.id), 1, random)[0]!);
     return { phase, ids: questions.map(q => q.id), questions, moves: [...opening.map(l => say(l)), ...questions.map(q => say(q.ask))] };
@@ -72,7 +72,7 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
   }
   if (phase === 'talk' && exam.talk) {
     const { topics, notes, begin, thanks, longer, stop, more = [] } = exam.talk, t = one(after ? topics.filter(x => x.after === after) : topics), twice = t.asks && !t.card && !t.figures ? [t.prompt] : [], [before, then] = exam.partner ? [[], twice] : [twice, []]; // the subject is said again: with a partner before the talk, otherwise before the time for notes. A card or a figure says it all the time
-    return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, ...(also ? [also] : []), notes, ...before], then: 'wait', secs: exam.talk.prepare ?? NOTES }, { ...say(begin, ...then), most: talkOf(exam), ...(longer && { longer }), ...(stop && { stop }) }, ...(t.asks ?? []).map((l, i) => ({ ...say(...(i ? [] : [thanks]), l), must: REPLY })), ...(t.followUp ? [say(thanks, t.followUp)] : []), ...shuffled(more, random).map(l => say(l))] };
+    return { phase, ids: [t.id], surprise: t, moves: [{ lines: [t.prompt, ...(also ? [also] : []), notes, ...before], then: 'wait', secs: exam.talk.prepare ?? NOTES }, { ...say(begin, ...then), most: talkOf(exam), ...(exam.computer && { must: talkOf(exam) }), ...(longer && { longer }), ...(stop && { stop }) }, ...(t.asks ?? []).map((l, i) => ({ ...say(...(i || !thanks ? [] : [thanks]), l), must: REPLY })), ...(t.followUp ? [say(...(thanks ? [thanks] : []), t.followUp)] : []), ...shuffled(more, random).map(l => say(l))] };
   }
   if (phase === 'aloud' && exam.aloud) {
     const { passages, look, begin, thanks, main, prepare } = exam.aloud, t = one(passages);

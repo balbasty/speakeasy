@@ -4,7 +4,7 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { keyOf, mark } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
-import { WHO, helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
+import { WHO, asksIn, helpOf, type Exam, type Phase, type Phrase } from '../lib/types.ts';
 import { Out, Title } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
@@ -18,11 +18,11 @@ function Playback({ take, n }: { take: Blob; n: number }) {
 
 const LONG = 400; // letters. A text as long as this, and any recording, is shown once, although it was heard twice
 /** What was said, in order, with the learner's own recordings. */
-export function Turns({ turns, words = false }: { turns: Turn[]; /** Also what the app understood, where it listened to the words. Not after a mock exam. */ words?: boolean }) {
+export function Turns({ turns, who = 'examiner', words = false }: { turns: Turn[]; who?: 'examiner' | 'computer'; /** Also what the app understood, where it listened to the words. Not after a mock exam. */ words?: boolean }) {
   let n = 0;
   const once = turns.filter((t, i) => t.who === 'you' || (t.line.by !== 'recording' && t.line.text.length < LONG) || turns.findIndex(x => x.who === 'examiner' && x.line.id === t.line.id) === i);
   return <ol class="turns">{once.map((t, i) => (t.who === 'examiner'
-    ? <li key={i}><p class="who">{WHO[t.line.by ?? 'examiner']}{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
+    ? <li key={i}><p class="who">{WHO[t.line.by ?? who]}{t.about && <span class="soft">, about {t.about}</span>}</p><p>{t.line.text}</p></li>
     : <li key={i} class="you"><p class="who">You <span class="soft">{inWords(t.secs)}</span></p>{t.take ? <Playback take={t.take.blob} n={++n} /> : <p class="soft">Not recorded</p>}{words && t.heard && <details class="heard"><summary>What the app understood</summary><p>{t.heard}</p><p class="soft">The app often mishears, also good English. This says nothing about your pronunciation.</p></details>}</li>))}</ol>;
 }
 export const Checks = ({ list, ticks, disabled, onChange }: { list: string[]; ticks: string[]; disabled: boolean; onChange: (ticks: string[]) => void }) =>
@@ -43,7 +43,7 @@ export function Review({ exam, phase, title, turns, practice, model, notes = [],
       <Title sub={mine.length ? <>You spoke for {inWords(secs)}{practice ? '.' : ', which is too short to count.'}</> : 'You did not speak this time, so this is not counted.'} art={<Spot part={phase} />}>How did it go?</Title>
       <section class="card"><h2>1. {recorded ? 'Listen to yourself' : 'What was said'}</h2>
         {recorded && <p class="soft">Your recordings are only on this page. They are deleted when you close it.</p>}
-        <Turns turns={turns} words />
+        <Turns turns={turns} who={asksIn(exam)} words />
         {notes.length > 0 && <><h3>What this part of the exam needs</h3><ul class="bullets">{notes.map(n => <li key={n}>{n}</li>)}</ul></>}
         {extra}
       </section>

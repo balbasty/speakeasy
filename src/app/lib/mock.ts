@@ -15,7 +15,7 @@ import { minutesOf, numberOf, type Area, type Exam, type Fill, type Line, type M
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
 export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null; number: string; script: Script | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[]; fill?: Fill; short?: Line[]; neutral?: Line } // `lead`: only where the examiner leads the topic
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[]; fill?: Fill; short?: Line[]; neutral?: Line; beep?: Line } // `lead`: only where the examiner leads the topic. `beep`: heard after the examiner's words, each time before the learner speaks
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
 export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[]; move?: Move } // `about`: what each of them is about. `move`: in a part that follows a script
 export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'wait' | 'stopped' | 'over';
@@ -53,7 +53,7 @@ const toRead = (lines: readonly Line[]) => Math.ceil(lines.reduce((n, l) => n + 
 const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 
 /** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
-export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], ...(exam.short && { short: exam.short }), parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
+export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], ...(exam.short && { short: exam.short }), ...(exam.beep && { beep: exam.beep }), parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
 /** `points`: those of the learner's topic. */
 export const NEVER = 1e6; // more often than anything can have been practised
 /** The area of a question about the learner. */
@@ -70,14 +70,17 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
   // A discussion goes on from the card of the talk.
   const card = parts.find(p => p.phase === 'talk')?.script?.ids[0], subjects = exam.conversation?.areas ?? [], from = subjects.filter(a => a.after && a.after === card);
   return {
-    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead, parts, ...(exam.short && { short: exam.short }), ...(exam.conversation?.neutral && { neutral: exam.conversation.neutral }),
+    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead, parts, ...(exam.short && { short: exam.short }), ...(exam.conversation?.neutral && { neutral: exam.conversation.neutral }), ...(exam.beep && { beep: exam.beep }),
     task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: themesOf(leastUsed(from.length ? from : subjects, a => uses(a.id), exam.conversation?.subjects ?? 0, random)), clarify: exam.conversation?.clarify ?? [], ...(EXAMINER_ANSWERS && exam.fill && { fill: exam.fill }),
   };
 }
 /** Every line that this exam may need, so that all of it can be got ready before the start. */
 export const linesIn = (p: Plan): string[] => [
-  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.topic?.answers ?? []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, ...(q.back ? [q.back] : [])])])])]), ...p.end, ...fillLines(p.fill), ...(p.short ?? []), ...(p.neutral ? [p.neutral] : []),
+  ...p.start, ...p.parts.flatMap(x => [...x.opening, ...(x.between ? [x.between] : []), ...(x.script ? linesInScript(x.script) : x.phase === 'topic' ? [...(p.lead ? p.topic?.openers ?? [] : []), ...(p.topic?.interruptions ?? []), ...(p.topic?.answers ?? []).map(a => a.line)] : x.phase === 'interactive' ? (p.task ? [p.task.prompt, ...p.task.replies.map(r => r.line), ...p.task.other] : []) : [...p.clarify, ...p.areas.flatMap(a => [...(a.intro ? [a.intro] : []), ...a.questions.flatMap(q => [q.ask, ...q.followUps, ...(q.back ? [q.back] : [])])])])]), ...p.end, ...fillLines(p.fill), ...(p.short ?? []), ...(p.neutral ? [p.neutral] : []), ...(p.beep ? [p.beep] : []),
 ].map(l => l.id);
+
+/** What is to be heard now. The tone is no line: nobody has said it, so it is not in the review. */
+export const toHear = (m: Mock): string[] => [...m.says.lines, ...(m.plan.beep && m.says.move?.then === 'answer' ? [m.plan.beep] : [])].map(l => l.id);
 
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
 const limitOf = (m: Mock) => (partOf(m)?.limit ?? GREETING) + m.extra;
