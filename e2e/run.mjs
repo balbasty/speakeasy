@@ -17,6 +17,7 @@ import { mixAt } from './mix.mjs';
 import { examsAt } from './exams.mjs';
 import { aloudAt } from './aloud.mjs';
 import { cardsAt } from './cards.mjs';
+import { computerAt } from './computer.mjs';
 import { lettersAt } from './letters.mjs';
 import { onceAt } from './once.mjs';
 import { academicAt } from './academic.mjs';
@@ -91,7 +92,7 @@ for (const [size, width, height] of SIZES) {
 
   if (phone) await step(`${size}: no word is broken, and no full stop stands alone`, async () => {
     const DESKS = { 'languagecert-general': reads ? ['words', 'missing', 'texts', 'reading'] : [], 'ielts-ukvi': ukvi?.includes('reading') ? ['everyday', 'workplace', 'article', 'factual', 'research', 'argued'] : [], 'ise-2': ['reading', 'texts', 'sources', 'writing'] };
-    for (const exam of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1', 'ielts-life-b1', 'languagecert-general', ...(academic ? ['languagecert-academic'] : []), ...(ukvi ? ['ielts-ukvi'] : []), ...(pte ? ['pte-academic'] : [])]) {
+    for (const exam of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1', 'ielts-life-b1', 'languagecert-general', ...(academic ? ['languagecert-academic'] : []), ...(ukvi ? ['ielts-ukvi'] : []), ...(pte ? ['pte-academic'] : []), 'skills-b2']) {
       const p = await open({ viewport, hasTouch: true, isMobile: true, exam }, NO_SOUND), { page, tap } = p, sound = async (name, at) => { assert.deepEqual(await wordFaults(page), [], `${exam} ${at} ${name}`); assert.deepEqual(await layoutFaults(page), [], `${exam} ${at} ${name}`); }; let study = false;
       for (const text of ['Normal', 'Large', 'Larger']) { await page.setViewportSize(viewport); await p.at('settings'); await tap(text); for (const w of [320, 360, 375, 390]) { await page.setViewportSize({ width: w, height: 640 }); for (const r of ['home', 'practise', 'exam', 'choose']) { await p.at(r); await page.locator(r === 'home' ? '.card' : r === 'practise' ? '.doors' : 'h2, .topics').first().waitFor(); await sound(r, `${text} ${w}`); } } }
       await page.setViewportSize({ width: 320, height: 568 });
@@ -353,6 +354,7 @@ for (const [size, width, height] of SIZES) {
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone, heard, reads, writes });
   if (ukvi) await cardsAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening'), reads: ukvi.includes('reading') });
+  await computerAt({ step, open, fits, size, viewport, phone });
   if (ukvi) await lettersAt({ step, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening'), reads: ukvi.includes('reading') });
   if (ukvi?.includes('listening')) await onceAt({ step, open, fits, size, viewport, phone, reads: ukvi.includes('reading') });
   if (ukvi?.includes('reading')) await sectionsAt({ step, site, open, fits, size, viewport, phone, pens: ukvi.includes('writing'), hears: ukvi.includes('listening') });
