@@ -355,6 +355,20 @@ node scripts/try-speaking.ts <file.json>
 
 No subject, card or question is one of IELTS's own, and no wording is copied from its cards, its sample answers or its criteria. The checklists are in our words.
 
+## The speaking of Skills for English UKVI
+
+`content/skills-b2.json` has two parts, `personal` and `talk`, and `computer: true`. `npm run validate` checks it, with the rules in `scripts/check-exam.ts` and `scripts/check-cards.ts`. There are 12 subjects and 8 role cards. Ids are permanent.
+
+- `personal.opening` has the five fixed questions of the real test. `personal.areas` are `{ id, title, intro, questions: [{ id, ask, model }] }` with five questions each, asked in this order. The six in `every.first` are about the learner (`me-…`), the other six about everyday life (`day-…`), and an exam has one of each. A question ends with a question mark, or begins with “Describe” or “Tell me”. The fifth asks for an opinion.
+- A model answer has 50 to 74 words, and 70 to 94 for the fifth question. That fits 30 and 40 seconds at the speed of somebody at this level.
+- `talk.topics` are `{ id, title, prompt, card: { describe, points }, model }`. `describe` is the title with a full stop. Each of the five `points` is one sentence that begins with “Describe”, “Discuss”, “Explain”, “Say”, “Suggest” or “Talk about”. `prompt` names the role card and the friend. The model talk has 500 to 600 words, to a friend, and says something about each point in its order. That is four to five minutes.
+- Every question is heard once, without its words. So it must be clear at the first hearing: one idea, no word that is new at B2, and at most two short sentences.
+- Nobody reacts to an answer, so no line may say that something was heard or understood, and none may name an examiner.
+- `beep` is a tone, not a voice: see `beeps` in `scripts/audio-skills-b2.json`. Its `text` is never shown.
+- `apart` keeps subjects and cards about the same thing out of one mock exam.
+
+No subject, question or card is one of PSI's own. A comparison of every five words in a row with its specification, information sheets, practice tests and sample answers (31 December 2026) found only common phrases such as “giving a friend advice about”, beside the five fixed questions.
+
 ## PTE Academic UKVI
 
 The content is `content/pte-academic.json`. Its `bank` is one flat list of short items. `course` names the three sections of the mock exam: how many exercises of each kind (the least that the test has, or near it), how long it takes here (`minutes`), and the one clock that exercises without a time of their own share (`clock`). The check compares both with the test. Everything else in the file always stays the same. `EXAMPLES` in `test/fixture/bank.ts` has one item of each kind, and `src/app/items/types.ts` has the types. Ids are permanent, short, and used nowhere else in the app.
@@ -556,6 +570,8 @@ The mock exam takes 29½ to 30½ minutes, 11½ of them for Part 2, and the exam 
 
 The 38 sounds of sets C and D were made on 30 December 2026, with the same voices and speeds, and the same two models listened to all of them. The talks have `bf_alice` and `bm_george`. Four recordings got other words (“Ha!” was heard as “half”, “Mia's mum” as “me as mum”), and one line has no last full stop. Every answer and every `proof` was then heard by at least one model, but for numbers written in figures and short forms.
 All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for most others. No person has listened yet.
+
+The 90 lines of Skills for English and its beep were made on 31 December 2026 with the usual voice, `bf_emma`, at speed 0.8, and some questions at 0.72 to 0.77, because each is heard only once. Moonshine base and Whisper small listened to all the lines. Both heard each as it is written, but for “role”, which sounds like “roll”. No person has listened yet.
 
 ### Other people as the examiner
 

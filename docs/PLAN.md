@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-nine: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), and PTE Academic UKVI by Pearson (B1 to C2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+ten: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B2, the speaking). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -256,6 +256,19 @@ Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.o
 - **Settlement:** on both lists, with 5.5 in each of the four skills for B2 (4.0 for B1, 7.0 for C1, 8.5 for C2). The rules ask for B2 in speaking and listening from 26 March 2027. Whether low scores in reading and writing matter was not found, and the page says that we do not know.
 - The Home Office plans a new test in place of today's, and the IELTS partners have said that they will not offer to run it. No date was found.
 - `SKILLS` in `config.ts` says which skills the app has of this exam and of the two four-skills tests of LanguageCert. The build makes it from the content (`scripts/skills.ts`), in any order. Without the content of an exam, nothing in the app, the terms or the description names it. `SKILLS=ielts-ukvi:speaking npx vite build --mode fixture` makes a build with less, and `SKILLS=ielts-ukvi:` one without the exam.
+
+## The exam: Skills for English UKVI
+
+Checked on 31 December 2026 in PSI's assessment specification (version 9.0), its information sheet for test takers at B2 and its practice tests, all on its [page to prepare](https://skillsforenglish.com/test/prepare/), and on GOV.UK.
+
+- One test for each level. B2 has four skills, 190 minutes and 120 marks, in this order: speaking (about 15 minutes), listening (about 40), reading (75), writing (60). Every skill must be passed. **The app has the speaking.**
+- On the list of GOV.UK only for tests **outside** the UK, so the exam has a tag for that, and the page about it says it first. Whether the results for reading and writing count for settlement was not found, and the app says so.
+- **There is no examiner.** A computer plays recorded questions, once each, with a beep after each one. The answers are recorded, and people mark them later. So the app never says “examiner” in this exam (`computer: true` in the content, `asksIn` in `types.ts`).
+- Part 1: five fixed questions, 10 seconds each, not marked. Part 2: two subjects, one personal and one from everyday life, with five questions each: 30 seconds for each of the first four answers, 40 for the fifth. Part 3: a role card with a title and five points, one minute to read it, up to five minutes to talk.
+- In the app, parts 1 and 2 are one part, “1 and 2”, because the first has nothing to look back at. Its answers are not judged anywhere.
+- The mock exam has the beep, the seconds of each answer, and no second hearing. The next question comes when the learner has finished, and not when the clock has run to its end: a choice of ours, which the page says. An exercise can repeat a question, and one about a chosen subject begins with it, without the five fixed questions.
+- Criteria: relevance, grammar, vocabulary, clarity and pronunciation, coherence and structure, 0 to 6 each. The app gives no mark.
+- The five fixed questions are the only words of the real test in the app, because they are the same in every test. All else is ours, about other subjects than those of PSI's samples.
 
 ## The exam: Trinity ISE II
 
@@ -622,6 +635,7 @@ interface Exam {
   // `apart: string[][]`: ids of which only one of each group comes in one mock exam.
   // `partly: { here: string; missing: string[]; minutes: number }` in the exam: the app has only some of its skills; the minutes are those of the whole. A talk then has `most` seconds (90 without it) and three `asks` by the examiner, and `whole` in role plays keeps the last reply even when the time is over.
   report?: { first: Line; ask: Line; tell: Line; recordings: { id; title; subject; speaker; text: Line; gist: string; again: Line; points: { heading; items: { point; proof }[] }[]; model: string }[] };   // a recording heard twice. ask: what was it about; tell: now report; again: what to listen for; proof: exact words of the text
+  // Where a computer asks (`computer: true`, and `beep`, the tone after its words): each question of personal has its own time, `openingSecs` for those of `opening` and `every.secs` for those of an area, and `every` has only `first` beside it. A talk has no `longer`, `stop`, `thanks` or `asks`, and its `card` is `{ describe; points }`, a title and what to do.
   // For two (`partner: { name; goOn: Line[] }` in the exam, where `goOn` is what the examiner says once everything else has been said): personal has `together: Chat[]` in place of areas, a talk has three `asks` by the partner and `prepare` in seconds, and what is decided has a `theme` and `points` to plan.
   ask?: { listen: Line; thanks: Line; talks: (Chat & { text: Line })[]; other: Line[] };   // Chat: id; title; prompt: Line; replies: { about; line: Line }[]; model: { who; text }[]
   recordings?: { first; second; secondPartner; again; forPartner; forYou; now: Line; pairs: { id; title; theme; intro: Line; choices: string[]; recordings: { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }[] }[] };

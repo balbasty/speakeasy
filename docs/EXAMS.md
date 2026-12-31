@@ -15,12 +15,13 @@ Until then they are marked "to check".
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
 9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **all four skills are in the app**. The listening has two sets, the reading has three papers for each part, and the writing eight tasks for each. No person has listened to its sounds yet, and no teacher has read its content.
 10. PTE Academic UKVI (one test for B1 to C2, practised at B2): all four skills are in the app, with 300 items of 23 kinds. Each of its three sections, and all of the test, is there as a mock exam with a clock. No teacher has read its content yet.
-11. C1 and C2 after that.
+11. Skills for English UKVI by PSI (B2): **the speaking is in the app.** The listening, the reading and the writing come next, and until then the exam has the tag “Incomplete”. On the GOV.UK list only for tests outside the UK, which has a tag of its own. No person has listened to its sounds yet, and no teacher has read its content.
+12. C1 and C2 after that.
 
 ## Catalogue
 
 - One small list of exams, `src/app/lib/exams.ts`: id, provider, name, level, skills, minutes, whether it was on the GOV.UK list and on which date.
-- Choosing: exams by provider, the easiest first. A row is a name and tags: level, minutes of the whole exam, skills. Only what is unusual has a tag of its own: “Incomplete”, and not on the GOV.UK list. The app says what the list says, never what a person needs.
+- Choosing: exams by provider, the easiest first. A row is a name and tags: level, minutes of the whole exam, skills. Only what is unusual has a tag of its own: “Incomplete”, not on the GOV.UK list, and where the exam can be taken if that is not everywhere (`where`). The app says what the list says, never what a person needs.
 - Exam ids are plain names (`gese-5`, `languagecert-b1`). A test with many levels has one id.
 - Each exam has its own content file and sound folder; only the chosen exam's sounds are fetched. At most 300 sound files for one spoken meeting, 400 if both also ask and a recording is heard (ISE II has 394), and 17,000 files in all (Cloudflare allows 20,000).
 - Not shared: examiner lines, tasks, checklists, mock exam. Shared: general practice and phrases, by level.
