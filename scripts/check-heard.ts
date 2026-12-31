@@ -1,5 +1,5 @@
 import { cutAt, heardItems, proofsOf, typedAs, wordCount } from '../src/app/lib/paper.ts';
-import { HEARD, isOnce, listensOf, type Choosing, type Exam, type Listen, type Recording, type Speaker, type TwicePhase as HeardPhase } from '../src/app/lib/types.ts';
+import { HEARD, inStretches, listensOf, type Choosing, type Exam, type Listen, type Recording, type Speaker, type TwicePhase as HeardPhase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 /** What check-exam.ts lends: each reads one thing and notes what is wrong with it. */
@@ -123,7 +123,7 @@ export const ABSOLUTE = /\b(?:always|never|all|only|every|none|nobody|everybody|
 const share = (n: number, of: number) => `${n} of ${of}`;
 /** Lengths, and what would let somebody answer without listening: see docs/CONTENT.md. `few`: a draft that has only some of the parts, and no sets yet. */
 export function checkHeard(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, few = false) {
-  const { heard } = exam; if (!heard && !few || heard && isOnce(heard)) return;
+  const { heard } = exam; if (!heard && !few || heard && inStretches(heard)) return;
   const SET = setFor(exam.id);
   const find = (id: string) => listensOf(exam, HEARD).find(x => x.id === id)!, letters: string[] = [], absolute = { right: 0, wrong: 0 }, narrator = heard ? [...heard.lines.titles, ...heard.lines.rules.flat(), ...heard.lines.numbers, ...heard.lines.ends] : [];
   for (const l of narrator) if (!/[.!?]$/.test(l.text)) bad(l.id, 'has no full stop at the end');

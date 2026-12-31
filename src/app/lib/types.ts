@@ -144,7 +144,10 @@ export interface OncePlan {
   lines: { opening: Line[]; ends: Line[]; final: Line; minute: Line; over: Line };
 }
 export type HeardPlan = TwicePlan | OncePlan;
-export const isOnce = (h: HeardPlan): h is OncePlan => 'plays' in h;
+/** Made of stretches, each with questions of several kinds: the parts of the others are fixed. */
+export const inStretches = (h: HeardPlan): h is OncePlan => 'plays' in h;
+/** Everything is heard once. */
+export const isOnce = (h: HeardPlan): h is OncePlan => inStretches(h) && h.plays === 1;
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
 /**
  * Something to write. The app counts the words and does not mark them. `set`: the reading paper whose texts it uses, and `points`: the ideas in them.

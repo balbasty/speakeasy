@@ -1,6 +1,6 @@
 import { elapsed, newClock, pause as rest, run, type Clock } from './clock.ts';
 import { onceOf, practiceOnce } from './once.ts';
-import { HEARD, isOnce, type Exam, type HeardPhase, type ToHear, type TwicePhase } from './types.ts';
+import { HEARD, inStretches, isOnce, type Exam, type HeardPhase, type ToHear, type TwicePhase } from './types.ts';
 
 /**
  * The course of a listening: what is said, what is heard, and how long the pauses are. It plays nothing itself. The screen plays the sound of the cue that is on, and tells how it went.
@@ -154,7 +154,7 @@ export function pickSet(exam: Exam, often: Often, begun: readonly string[], rand
 }
 /** A short mix: four conversations without their end, and one with questions. `long`: then also the talk or the discussion, whichever was heard less. What was heard least comes first, then what is in the first sets, so that the last set stays new for an exam. No subject comes twice in a row. */
 export function mixOf(exam: Exam, often: Often, random: () => number, long: boolean): Thing[] {
-  if (isOnce(exam.heard!)) return []; // a stretch is short already
+  if (inStretches(exam.heard!)) return []; // a stretch is short already
   const { sets } = exam.heard!, total = (p: TwicePhase) => exam[p]!.items.reduce((n, x) => n + often(x.id), 0), out: Thing[] = [];
   for (const [phase, n] of [['finish', 4], ['dialogues', 1], ...(long ? [[total('debate') < total('notes') ? 'debate' : 'notes', 1] as const] : [])] as [TwicePhase, number][]) {
     const left = sets.flatMap((s, i) => inSet(exam, s.id, [phase]).map(t => ({ t, by: [often(t.item.id), i, random()] }))).sort((a, b) => a.by.map((x, i) => x - b.by[i]!).find(x => x) ?? 0).map(x => x.t);

@@ -8,7 +8,7 @@ import { itemGroups } from '../items/Pages.tsx';
 import { doneIn } from '../lib/next.ts';
 import type { State } from '../lib/state.ts';
 import { useStore } from '../lib/store.ts';
-import { bySkill, differs, heardHere, numberOf, sittingsOf, inSitting, withExaminer, isOnce, type Exam, type Phase } from '../lib/types.ts';
+import { bySkill, differs, heardHere, numberOf, sittingsOf, inSitting, withExaminer, inStretches, type Exam, type Phase } from '../lib/types.ts';
 import { wholeTime } from '../lib/whole.ts';
 import { Icon, Title, date, plural, upper } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -30,8 +30,8 @@ const door = (s: State, exam: Exam, p: Phase, number: string): Group['doors'][nu
 const LETTER_ONLY = 'The letter is for General Training. In Academic you describe a chart or a process in its place, which is not here yet.';
 const HEARS: readonly Skill[] = ['listening'];
 const MIX_DOOR: Group['doors'][number] = { path: 'listen-mix', name: MIX.name, text: MIX.short, note: 'About 5 minutes, or longer. Needs sound.', art: <Spot part="mix" /> };
-/** Not where everything is heard once. */
-const mixIn = (exam: Exam): Group['doors'] => (exam.heard && !isOnce(exam.heard) ? [MIX_DOOR] : []);
+/** Not where a part is made of stretches: one of them is short already. */
+const mixIn = (exam: Exam): Group['doors'] => (exam.heard && !inStretches(exam.heard) ? [MIX_DOOR] : []);
 const groups = (s: State, exam: Exam | null): Group[] => [
   ...(exam?.bank ? itemGroups(s, exam) : exam ? [{ id: 'exam', name: bySkill(exam) ? 'Speaking' : exam.paper ? 'Speaking and listening' : 'Parts of the exam', skills: exam.heard || exam.paper ? withExaminer(exam) : undefined, about: 'Each part has the same time limit as the real exam.', doors: exam.mock.parts.map(({ phase }, i) => door(s, exam, phase, numberOf(exam, i))) }] : []),
   ...(exam?.heard ? [{ id: 'heard', name: 'Listening', skills: HEARS, about: 'No microphone. Use headphones.', doors: [...mixIn(exam), ...exam.heard.parts.map(({ phase }, i) => door(s, exam, phase, String(i + 1)))] }] : []),
