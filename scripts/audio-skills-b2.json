@@ -3,7 +3,12 @@
   "speed": 0.8,
   "loudness": -18,
   "spoken": {
-    "ask-do": "What do you do"
+    "ask-do": "What do you do",
+    "exchange-1-island-b-heard:9": "And does that work",
+    "exchange-1-island-b-heard:17": "Thank you, Owen",
+    "account-2-audiobooks-heard:2": "I didn't plan this. I trained as a nurse, and on night duty I used to read to patients who couldn't sleep. One of them had a small recording company. He didn't offer me a job. He complained! He said, \"You read every story as if it were a recipe.\" Somebody had just died in that one, and I'd thought that I sounded calm. So I practised at home, and a year later I sent him an hour of my voice. Then he did give me a book. I was hoping for a love story, or at least a murder. It was a history of salt, in nine hundred pages",
+    "account-2-audiobooks-heard:6": "What really costs time is names. Writers invent a town, and they don't tell you how to say it. I usually ring them up. But once, the writer had died, and his publisher had no idea. In the end I talked to his gardener, who had heard him reading aloud by the roses. So that man decided how a whole kingdom is pronounced",
+    "clip-1-shift-heard:5": "Poor you. Then I'll ask Jane"
   },
   "speeds": {
     "me-helping-3-ask": 0.72,
@@ -20,7 +25,62 @@
     "me-hands-4-ask": 0.72,
     "me-outdoors-4-ask": 0.77,
     "ask-do": 0.8,
-    "me-reading-1-ask": 0.77
+    "me-reading-1-ask": 0.77,
+    "clip-1-umbrella-heard": 0.84,
+    "clip-1-carpet-heard": 0.82,
+    "clip-1-clock-heard": 0.78,
+    "clip-1-soup-heard": 0.84,
+    "clip-1-pool-heard": 0.73,
+    "clip-1-shift-heard": 0.84,
+    "clip-1-shoes-heard": 0.82,
+    "clip-1-hall-heard": 0.84,
+    "clip-1-lift-heard": 0.7,
+    "clip-1-quiz-heard": 0.84,
+    "clip-2-bees-heard": 0.82,
+    "clip-2-cake-heard": 0.84,
+    "clip-2-candles-heard": 0.73,
+    "clip-2-jigsaw-heard": 0.84,
+    "clip-2-parrot-heard": 0.78,
+    "clip-2-zip-heard": 0.8,
+    "clip-2-laundry-heard": 0.8,
+    "clip-2-handwriting-heard": 0.82,
+    "clip-2-rehearsal-heard": 0.84,
+    "clip-2-rink-heard": 0.82,
+    "clip-3-reunion-heard": 0.78,
+    "clip-3-tickets-heard": 0.82,
+    "clip-3-sauce-heard": 0.84,
+    "clip-3-bridge-heard": 0.82,
+    "clip-3-street-heard": 0.84,
+    "clip-3-early-heard": 0.78,
+    "clip-3-lift-heard": 0.84,
+    "clip-3-rope-heard": 0.7,
+    "clip-3-alarm-heard": 0.82,
+    "clip-3-game-heard": 0.8,
+    "exchange-1-island-a-heard": 0.84,
+    "exchange-1-island-b-heard": 0.84,
+    "exchange-2-radio-a-heard": 0.84,
+    "exchange-2-radio-b-heard": 0.84,
+    "exchange-3-effects-a-heard": 0.81,
+    "exchange-3-effects-b-heard": 0.81,
+    "account-1-kites-heard": 0.82,
+    "account-2-audiobooks-heard": 0.75,
+    "account-3-seals-heard": 0.78,
+    "heard-opening-1": 0.9,
+    "heard-opening-2": 0.9,
+    "heard-clips": 0.9,
+    "heard-end-1": 0.9,
+    "heard-end-2": 0.9,
+    "heard-end-3": 0.9,
+    "heard-over": 0.9,
+    "exchange-1-island-a-context": 0.9,
+    "exchange-1-island-b-context": 0.9,
+    "exchange-2-radio-a-context": 0.9,
+    "exchange-2-radio-b-context": 0.9,
+    "exchange-3-effects-a-context": 0.9,
+    "exchange-3-effects-b-context": 0.9,
+    "account-1-kites-context": 0.9,
+    "account-2-audiobooks-context": 0.9,
+    "account-3-seals-context": 0.9
   },
   "beeps": {
     "beep": {
@@ -28,13 +88,233 @@
       "secs": 0.6
     }
   },
+  "casts": {
+    "clip-1-umbrella-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "clip-1-carpet-heard": [
+      "bm_george"
+    ],
+    "clip-1-clock-heard": [
+      "bf_alice"
+    ],
+    "clip-1-soup-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "clip-1-pool-heard": [
+      "bf_isabella"
+    ],
+    "clip-1-shift-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "clip-1-shoes-heard": [
+      "bm_lewis"
+    ],
+    "clip-1-hall-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "clip-1-lift-heard": [
+      "bf_lily"
+    ],
+    "clip-1-quiz-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "clip-2-bees-heard": [
+      "bm_george"
+    ],
+    "clip-2-cake-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "clip-2-candles-heard": [
+      "bf_isabella"
+    ],
+    "clip-2-jigsaw-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "clip-2-parrot-heard": [
+      "bf_alice"
+    ],
+    "clip-2-zip-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "clip-2-laundry-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "clip-2-handwriting-heard": [
+      "bm_lewis"
+    ],
+    "clip-2-rehearsal-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "clip-2-rink-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-reunion-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "clip-3-tickets-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-sauce-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "clip-3-bridge-heard": [
+      "bm_george"
+    ],
+    "clip-3-street-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "clip-3-early-heard": [
+      "bf_alice"
+    ],
+    "clip-3-lift-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "clip-3-rope-heard": [
+      "bf_lily"
+    ],
+    "clip-3-alarm-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-game-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "exchange-1-island-a-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "exchange-2-radio-a-heard": [
+      "bf_lily",
+      "am_michael",
+      "bm_lewis"
+    ],
+    "exchange-3-effects-a-heard": [
+      "bm_george",
+      "af_heart"
+    ],
+    "account-1-kites-heard": [
+      "bm_george"
+    ],
+    "account-2-audiobooks-heard": [
+      "bf_alice"
+    ],
+    "account-3-seals-heard": [
+      "bm_lewis"
+    ],
+    "exchange-1-island-b-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "exchange-2-radio-b-heard": [
+      "bf_lily",
+      "am_michael",
+      "bm_lewis"
+    ],
+    "exchange-3-effects-b-heard": [
+      "bm_george",
+      "af_heart"
+    ]
+  },
+  "bitrates": {
+    "clip-1-umbrella-heard": 40,
+    "clip-1-carpet-heard": 40,
+    "clip-1-clock-heard": 40,
+    "clip-1-soup-heard": 40,
+    "clip-1-pool-heard": 40,
+    "clip-1-shift-heard": 40,
+    "clip-1-shoes-heard": 40,
+    "clip-1-hall-heard": 40,
+    "clip-1-lift-heard": 40,
+    "clip-1-quiz-heard": 40,
+    "clip-2-bees-heard": 40,
+    "clip-2-cake-heard": 40,
+    "clip-2-candles-heard": 40,
+    "clip-2-jigsaw-heard": 40,
+    "clip-2-parrot-heard": 40,
+    "clip-2-zip-heard": 40,
+    "clip-2-laundry-heard": 40,
+    "clip-2-handwriting-heard": 40,
+    "clip-2-rehearsal-heard": 40,
+    "clip-2-rink-heard": 40,
+    "clip-3-reunion-heard": 40,
+    "clip-3-tickets-heard": 40,
+    "clip-3-sauce-heard": 40,
+    "clip-3-bridge-heard": 40,
+    "clip-3-street-heard": 40,
+    "clip-3-early-heard": 40,
+    "clip-3-lift-heard": 40,
+    "clip-3-rope-heard": 40,
+    "clip-3-alarm-heard": 40,
+    "clip-3-game-heard": 40,
+    "exchange-1-island-a-heard": 40,
+    "exchange-2-radio-a-heard": 40,
+    "exchange-3-effects-a-heard": 40,
+    "account-1-kites-heard": 40,
+    "account-2-audiobooks-heard": 40,
+    "account-3-seals-heard": 40,
+    "exchange-1-island-b-heard": 40,
+    "exchange-2-radio-b-heard": 40,
+    "exchange-3-effects-b-heard": 40
+  },
+  "turnRest": 0.3,
   "lines": {
+    "account-1-kites-context": "ffd4c84410fc36ea",
+    "account-1-kites-heard": "8e1a865976b21624",
+    "account-2-audiobooks-context": "e315bb4b1c17189a",
+    "account-2-audiobooks-heard": "9fe2a6c1b03d00fc",
+    "account-3-seals-context": "374622d76d57dee5",
+    "account-3-seals-heard": "433d1747aef6846e",
     "ask-birth": "eb6dbd8eafc57ddc",
     "ask-do": "f856605caee69665",
     "ask-from": "ddd00ae281f5242d",
     "ask-name": "7baf97c8af9008be",
     "ask-spell": "d10abf2961f3389b",
     "beep": "f2b1de2daa2374d1",
+    "clip-1-carpet-heard": "26b269384140590c",
+    "clip-1-clock-heard": "4b50634314be15de",
+    "clip-1-hall-heard": "9f93294d0e4dd439",
+    "clip-1-lift-heard": "f3ef339064856cc7",
+    "clip-1-pool-heard": "c063b806e0b58bb7",
+    "clip-1-quiz-heard": "852a3ee469ce96a3",
+    "clip-1-shift-heard": "8e8d0bc6d65f3769",
+    "clip-1-shoes-heard": "ec7331263bc44df6",
+    "clip-1-soup-heard": "25e9e703225066d8",
+    "clip-1-umbrella-heard": "2185ba3ce3c05fa0",
+    "clip-2-bees-heard": "9ac98806fdcfb07f",
+    "clip-2-cake-heard": "d708ab71abbf3cba",
+    "clip-2-candles-heard": "f1a249dc75990eb0",
+    "clip-2-handwriting-heard": "8e9105d260414e82",
+    "clip-2-jigsaw-heard": "886dafeecec9fb6c",
+    "clip-2-laundry-heard": "22e72e6930144ca9",
+    "clip-2-parrot-heard": "8e404ea2fd969e60",
+    "clip-2-rehearsal-heard": "126d1a0b9812486b",
+    "clip-2-rink-heard": "c70a94fbf594fd1e",
+    "clip-2-zip-heard": "3c0192a0220d035c",
+    "clip-3-alarm-heard": "5918c48c2b61a421",
+    "clip-3-bridge-heard": "77bad407726f9aa3",
+    "clip-3-early-heard": "38a398c2470b64d4",
+    "clip-3-game-heard": "83c7f3d2db1c4b14",
+    "clip-3-lift-heard": "202574ff9338affb",
+    "clip-3-reunion-heard": "e6a58121ca9472a7",
+    "clip-3-rope-heard": "f230369409575d36",
+    "clip-3-sauce-heard": "b7a98c59c28a9098",
+    "clip-3-street-heard": "074685d2e8a31c94",
+    "clip-3-tickets-heard": "336078ed4a991e78",
     "day-job-1-ask": "d86d7a5c6700cce4",
     "day-job-2-ask": "2287df8a828632c6",
     "day-job-3-ask": "ed42770b182f3384",
@@ -72,6 +352,25 @@
     "day-weather-5-ask": "73c8314f13ba34c3",
     "day-weather-intro": "ffe1bdf19c94a9ba",
     "end": "295c311333a33f0d",
+    "exchange-1-island-a-context": "4d7606344eb1d62d",
+    "exchange-1-island-a-heard": "acd08c5ebeaeca72",
+    "exchange-1-island-b-context": "bda64d7197d8fe5e",
+    "exchange-1-island-b-heard": "76596028d5b73cb5",
+    "exchange-2-radio-a-context": "fdb417df317b33f6",
+    "exchange-2-radio-a-heard": "3355aa23cd394a5f",
+    "exchange-2-radio-b-context": "a2f199f85aacbc4b",
+    "exchange-2-radio-b-heard": "5ef8a809f0edb096",
+    "exchange-3-effects-a-context": "2eedd2699265d753",
+    "exchange-3-effects-a-heard": "ecf516936881f442",
+    "exchange-3-effects-b-context": "143cc68ad2301358",
+    "exchange-3-effects-b-heard": "c65d5c35c5b2073d",
+    "heard-clips": "2347b9200a1ced30",
+    "heard-end-1": "b587048db5c497f5",
+    "heard-end-2": "f5cd2e7e309bb4d5",
+    "heard-end-3": "3ebef5766e7d6c2a",
+    "heard-opening-1": "54761a45502f969b",
+    "heard-opening-2": "6cfd725c1740418a",
+    "heard-over": "85d126a2651d7ddc",
     "hello": "ba4acafc608b679a",
     "me-future-1-ask": "b847a506fb943837",
     "me-future-2-ask": "7cc8a6863e5328fd",

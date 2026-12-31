@@ -11,7 +11,7 @@ import { NOTE, asModule, avoiding, dropNote, inHours, moduleOf, readNote, summar
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { doubled, fixture, led, scripted, skilled, twofold, writer } from './fixture/content.ts';
 
-const content = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, general = content('languagecert-general'), ielts = content('ielts-ukvi');
+const content = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, general = content('languagecert-general'), ielts = content('ielts-ukvi'), tiered = content('skills-b2');
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 
 describe('the skills of a whole exam', () => {
@@ -19,7 +19,7 @@ describe('the skills of a whole exam', () => {
     for (const e of [general, writer()]) expect(legsOf(e).map(s => [s.skill, s.minutes])).toEqual([['listening', 35], ['reading', 50], ['writing', 45], ['speaking', 12]]);
     for (const m of ['general', 'academic'] as const) for (const e of [ielts, twofold()]) expect(legsOf(inModule(e, m)).map(s => [s.skill, s.minutes, !!s.sitting?.academic])).toEqual([['listening', 30, false], ['reading', 60, m === 'academic'], ['writing', 60, m === 'academic'], ['speaking', 13, false]]);
     expect([general, ielts].map(e => wholeTime(legsOf(e)))).toEqual(['2 hours 25 minutes', '2 hours 45 minutes']);
-    expect(legsOf(doubled()).map(s => [s.skill, s.minutes])).toEqual([['speaking', 15], ['listening', 40], ['reading', 75], ['writing', 60]]); expect(wholeTime(legsOf(doubled()))).toBe('3 hours 15 minutes'); expect([0, 1, 60, 61, 142].map(inHours)).toEqual(['0 minutes', '1 minute', '1 hour', '1 hour 1 minute', '2 hours 22 minutes']);
+    for (const e of [tiered, doubled()]) expect(legsOf(e).map(s => [s.skill, s.minutes])).toEqual([['speaking', 15], ['listening', 40], ['reading', 75], ['writing', 60]]); expect(wholeTime(legsOf(doubled()))).toBe('3 hours 15 minutes'); expect([0, 1, 60, 61, 142].map(inHours)).toEqual(['0 minutes', '1 minute', '1 hour', '1 hour 1 minute', '2 hours 22 minutes']);
   });
   it('are those of the module that is chosen, whatever the page was opened with', () => { for (const e of [ielts, twofold()]) { const a = asModule(e, 'academic'); expect(a).toEqual(inModule(e, 'academic')); expect([moduleOf(e), moduleOf(a), moduleOf(asModule(a, 'general'))]).toEqual(['general', 'academic', 'general']); expect(legsOf(asModule(a, 'general'))).toEqual(legsOf(e)); expect(asModule(a, 'academic')).toBe(a); } expect(asModule(general, 'general')).toBe(general); });
   it('are none where the exam is taken in another way, or one skill is missing', () => {
@@ -54,7 +54,7 @@ describe('what the skills draw together', () => {
     const e = writer(), [a, b] = e.reading!.papers.map(p => p.id) as [string, string], uses = (id: string) => (id === a ? 3 : 0); expect(chosenFor(e, avoiding(e, uses, []), chance(1)).reading).not.toBe(a); expect(chosenFor(e, avoiding(e, uses, [b]), chance(1)).reading).toBe(e.reading!.papers.length > 2 ? expect.any(String) : a);
     expect(chosenFor(e, avoiding(e, uses, e.reading!.papers.map(p => p.id)), chance(1)).reading).toBeTruthy();
   });
-  it('is never about the same thing in the real exams either', () => { for (const e of [general, ielts, inModule(ielts, 'academic')]) for (let seed = 1; seed <= 200; seed++) { const ids = drawn(e, chance(seed)), all = new Set([...ids, ...ids.flatMap(id => areaOf(e, id) ?? [])]); for (const g of e.apart!) expect(g.filter(id => all.has(id)).length, `${e.id} ${seed}: ${g.join(', ')}`).toBeLessThan(2); } });
+  it('is never about the same thing in the real exams either', () => { for (const e of [general, ielts, inModule(ielts, 'academic'), tiered]) for (let seed = 1; seed <= 200; seed++) { const ids = drawn(e, chance(seed)), all = new Set([...ids, ...ids.flatMap(id => areaOf(e, id) ?? [])]); for (const g of e.apart!) expect(g.filter(id => all.has(id)).length, `${e.id} ${seed}: ${g.join(', ')}`).toBeLessThan(2); } });
 });
 
 describe('the note', () => {
