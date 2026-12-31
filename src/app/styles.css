@@ -325,7 +325,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .skill.gone { color: var(--soft); background: none; border: 1.5px dashed var(--edge); } .flag { padding-inline: .4rem; background: none; border: 1.5px dashed var(--ink); }
 /* One exam at several levels: its name once, and a button for each. */
 .same { margin: 0; padding: .8rem 0 .5rem; border-top: 1.5px solid var(--line); } .same b { display: block; } .same .tags { display: flex; flex-wrap: wrap; gap: .3rem .5rem; margin-top: .3rem; } .same + ul { list-style: none; margin: 0; padding: 0 0 0 .9rem; }
-button.change { padding: 0; border: 0; background: none; font: inherit; color: var(--main); text-decoration: underline; cursor: pointer; }
+button.change { min-height: 2.75rem; margin: -.75rem 0 -.75rem .75rem; padding: 0; border: 0; background: none; font: inherit; color: var(--main); text-decoration: underline; cursor: pointer; }
 .sitting-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin: 1.5rem 0 .75rem; } .sitting-head h3 { margin: 0; }
 :is(h2, h3) .skill { font-size: 1.05rem; padding: .25rem .6rem .25rem .45rem; } .group > h2:has(.skills) + .soft { margin-top: .5rem; }
 /* A topic that the examiner leads: the form, and the point that is talked about */

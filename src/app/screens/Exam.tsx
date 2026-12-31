@@ -22,7 +22,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
   const Part = ({ number, phase }: { number: string; phase: Phase }) => { const own = about.parts[phase], H = exam.paper || exam.heard ? 'h4' : 'h3'; return <><H>{number}. {nameAnd(exam, phase, ',')} {timeOf(exam, phase)} minutes</H><p>{own?.text}</p><List of={own?.points ?? []} /></>; };
   return (
     <>
-      <Title sub={<>{exam.name}, {levelOf(of)}. <Change /><OtherLevels of={of} /></>}>About the exam</Title>
+      <Title sub={<>{exam.name}, {levelOf(of)}. <Change /> <OtherLevels of={of} /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {exam.computer ? CHECKED : RULES_READ}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
       <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} ${exam.heard && isOnce(exam.heard) ? `The ${hereOf(exam)} has ${inList([`${count(many)} parts`, `the listening ${count(exam.heard.parts.length)}`, ...sittingsOf(exam).map(s => `the ${s.skill} ${count(s.parts.length)}`)])}.` : `The ${hereOf(exam)} has ${count(many)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}`}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>

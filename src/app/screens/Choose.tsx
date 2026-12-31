@@ -45,10 +45,10 @@ let moved = false;
 /** A button for each other level of the same exam, beside “Change”. The page may load the other exam first, and then the button has the focus again. */
 export function OtherLevels({ of }: { of: Offered }) {
   const box = useRef<HTMLSpanElement>(null); useEffect(() => { if (moved) { moved = false; box.current?.querySelector('button')?.focus({ preventScroll: true }); } }, [of.id]);
-  const others = otherLevels(of); return others.length > 0 && <span ref={box}>{others.map(e => <> <button key={e.id} type="button" class="change" onClick={() => { moved = true; store.update(s => chooseExam(s, e.id)); }}>Go to level {e.level}</button></>)}</span>;
+  const others = otherLevels(of); return others.length > 0 && <span ref={box}>{others.map(e => <button key={e.id} type="button" class="change" onClick={() => { moved = true; store.update(s => chooseExam(s, e.id)); }}>Go to level {e.level}</button>)}</span>;
 }
 /** Which exam it is now, on Home and Practise. */
-export const Now = ({ id }: { id: ExamId }) => { const of = offered(id); return <>Practise for <b>{of.name}</b> by {of.provider}. <Change /><OtherLevels of={of} /><Facts of={of} />{of.scores}</>; };
+export const Now = ({ id }: { id: ExamId }) => { const of = offered(id); return <>Practise for <b>{of.name}</b> by {of.provider}. <Change /> <OtherLevels of={of} /><Facts of={of} />{of.scores}</>; };
 /** On the first visit, in place of what belongs to an exam. */
 export const Ask = () => <section class="card choose"><h2>{WHICH}</h2><p>You can change this at any time, and nothing is lost. The general practice works without an exam.</p><Chooser after={() => scrollTo(0, 0)} /></section>;
 /** Another choice, on a page of its own. */

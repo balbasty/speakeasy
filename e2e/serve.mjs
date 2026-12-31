@@ -63,9 +63,9 @@ export function serve() {
   if (checks !== readFileSync(join(out, 'privacy.html'), 'utf8').includes('Check my sounds')) throw new Error('The privacy notice and the stored files disagree about the check of sounds');
   /** What the app has of an exam that is taken skill by skill, from the description of the site: null for one that is not there. A build with less is made with SKILLS=…, see scripts/skills.ts. */
   const inPage = (file, name) => { const says = new RegExp(`${name} \\(([^)]+)\\)`).exec(readFileSync(join(out, file), 'utf8'))?.[1]; return says ? (/all four/.test(says) ? ['speaking', 'listening', 'reading', 'writing'] : says.match(/speaking|listening|reading|writing/g)) : null; };
-  const general = inPage('index.html', 'LanguageCert General SELT') ?? [], [heard, reads, writes] = ['listening', 'reading', 'writing'].map(s => general.includes(s)), ukvi = inPage('index.html', 'IELTS for UKVI'), academic = inPage('index.html', 'LanguageCert Academic SELT'), pte = inPage('index.html', 'PTE Academic UKVI');
+  const general = inPage('index.html', 'LanguageCert General SELT') ?? [], [heard, reads, writes] = ['listening', 'reading', 'writing'].map(s => general.includes(s)), ukvi = inPage('index.html', 'IELTS for UKVI'), academic = inPage('index.html', 'LanguageCert Academic SELT'), pte = inPage('index.html', 'PTE Academic UKVI'), lower = inPage('index.html', 'Skills for English UKVI B1');
   for (const name of ['LanguageCert General SELT', 'LanguageCert Academic SELT', 'IELTS for UKVI', 'PTE Academic UKVI']) if (String(inPage('index.html', name)) !== String(inPage('terms.html', name))) throw new Error(`The terms and the description disagree about ${name}`);
-  return { server, site, asked, out, checks, heard, reads, writes, ukvi, academic, pte, base: `http://localhost:${server.address().port}/` };
+  return { server, site, asked, out, checks, heard, reads, writes, ukvi, academic, pte, lower, base: `http://localhost:${server.address().port}/` };
 }
 
 /** How a learner says how it went, with the check of sounds in the app and without. */
