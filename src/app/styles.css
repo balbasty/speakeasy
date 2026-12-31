@@ -357,7 +357,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 .desk .seg { margin: .5rem 0 1rem; } .desk .seg button { display: inline-flex; flex: 1 1 0; align-items: center; justify-content: center; gap: .35rem; } .desk .seg small { color: inherit; }
 .sides { position: sticky; top: .5rem; z-index: 2; background: var(--paper); }
 .pane.off { display: none; } .pane > .card:first-child, .passages > .card:first-child, .narrow > .card { margin-top: 0; }
-.passages article { scroll-margin-top: 4.5rem; } .pair article { scroll-margin-top: .5rem; } :is(.passages, .pair) article:focus { outline: none; } :is(.passages, .pairs) .jump { margin: 0 0 1rem; } :is(.passages, .pairs) .jump .btn { flex: 1 1 0; min-width: 3rem; }
+.passages article { scroll-margin-top: 4.5rem; } .duo article { scroll-margin-top: .5rem; } :is(.passages, .duo) article:focus { outline: none; } :is(.passages, .duos) .jump { margin: 0 0 1rem; } :is(.passages, .duos) .jump .btn { flex: 1 1 0; min-width: 3rem; }
 .numbered { list-style: none; margin: 0; padding: 0; } .numbered li { display: grid; grid-template-columns: 1.4rem minmax(0, 1fr); } .numbered li > :is(b, p) { margin: 0 0 1rem; } .numbered li > b { color: var(--kicker); }
 .facts { width: 100%; margin: 1.1rem 0 0; } .facts caption { text-align: left; font-weight: 600; padding-bottom: .3rem; } .facts th { font-weight: 400; padding-left: 0; } .facts td { text-align: right; font-weight: 600; white-space: normal; } .facts th i { position: static; display: block; height: .5rem; margin: .3rem 0 0; background: var(--part, var(--hot)); }
 .options { list-style: none; margin: .75rem 0; padding: 0; } .options li { padding: .3rem 0; } .options b, .checks label b { margin-right: .35rem; }
@@ -371,7 +371,7 @@ audio { display: block; width: 100%; margin-top: .4rem; }
 @media (min-width: 60rem) {
   main:has(> .desk) { max-width: 78rem; } main:has(> .desk) .narrow, .desk.both .sides { display: none; } .desk.both .pane.off { display: block; }
   .desk.both .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; } .desk.both .pane { position: sticky; top: 0; max-height: calc(100dvh - 9.5rem); overflow-y: auto; overscroll-behavior: contain; padding-right: .5rem; } .passages article { scroll-margin-top: 0; }
-  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
   .desk:not(.both, .gapped, .paired) { max-width: 42rem; margin: 0 auto; }
 }
 

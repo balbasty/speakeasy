@@ -6,15 +6,15 @@ import { twofold } from '../test/fixture/content.ts';
 import { layoutFaults } from './serve.mjs';
 
 export const EXAM = 'ielts-ukvi', MIN = 60_000, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">', NOT = /undefined|NaN|\d ?%|\bbands?\b|you passed|you pass|LanguageCert|score of 60|\[\d/i;
-const PARTS = [['everyday', 'Everyday texts', 14], ['workplace', 'Texts about work', 13], ['article', 'One long text', 13]], exam = twofold();
+const PARTS = [['everyday', 'Everyday texts', 14], ['workplace', 'Texts about work', 13], ['article', 'One long text', 13]], OWN = twofold(), exam = OWN;
 export const itemsOf = q => (q.type === 'gaps' ? gapsOf(q) : q.items);
 export const mine = s => s?.exams[EXAM]?.practices ?? [];
 /** What the steps of both modules do with a paper. */
-export function onPapers(viewport) {
+export function onPapers(viewport, exam = OWN) {
   const both = viewport.width >= 960;
   /** Nothing that was chosen or typed is anywhere in the browser, and none of it was read as HTML. */
   const clean = async page => { assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, document.cookie, (await indexedDB.databases?.()) ?? []])), /secret|garden|not given|-q\d|Fake/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text'); };
-  const show = async (page, name) => { if (!both) await page.locator('.sides').getByRole('button', { name }).click(); };
+  const show = async (page, name) => { if (!both && await page.locator('.sides').count()) /* a part can have one side only */ await page.locator('.sides').getByRole('button', { name }).click(); };
   const row = (page, n) => page.locator('fieldset', { has: page.locator('legend', { hasText: new RegExp(`^${n}\\.`) }) }), gap = (page, n) => page.getByRole('textbox', { name: new RegExp(`^Question ${n}:`) });
   /** Answers every question of a paper, rightly but for those in `but`. */
   const answer = async (page, paper, but = {}) => { await show(page, /Questions/); for (const q of paper.questions) for (const i of itemsOf(q)) {

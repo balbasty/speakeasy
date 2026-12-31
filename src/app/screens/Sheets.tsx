@@ -147,8 +147,8 @@ const Top = ({ q, children }: { q: Questions; children?: ComponentChildren }) =>
 /** Several short texts, each with its own questions beside it, or below it on a phone. What to do is said once. */
 function Pairs({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null);
-  return <div class="pairs" ref={box}><p>{HEAD.choose(paper.questions[0]!)}</p><Jump of={paper.texts} box={box} />
-    {paper.texts.map(t => <div key={t.letter} class="pair"><OneText of={t} />{paper.questions.map((q, k) => 'from' in q && q.from === t.letter && <section key={k} class="card" aria-label={`Questions about text ${t.letter}`}><h2>{twoOf(q)}</h2><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>)}</div>)}</div>;
+  return <div class="duos" ref={box}><p>{HEAD.choose(paper.questions[0]!)}</p><Jump of={paper.texts} box={box} />
+    {paper.texts.map(t => <div key={t.letter} class="duo"><OneText of={t} />{paper.questions.map((q, k) => 'from' in q && q.from === t.letter && <section key={k} class="card" aria-label={`Questions about text ${t.letter}`}><h2>{twoOf(q)}</h2><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>)}</div>)}</div>;
 }
 /** “Questions 1 and 2” */
 const twoOf = (q: Questions): string => `Questions ${numbers(q).join(' and ')}`;
