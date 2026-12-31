@@ -1,5 +1,5 @@
 import { PICTURES } from '../src/app/ui/pictures.ts';
-import { cardsFormat, roleFormat } from './check-cards.ts';
+import { cardsFormat, roleFormat, timesOf } from './check-cards.ts';
 import { heardFormat } from './check-heard.ts';
 import { onceFormat } from './check-once.ts';
 import { twiceFormat } from './check-twice.ts';
@@ -37,6 +37,7 @@ export const RULES: Record<ExamId, Rules> = {
   'languagecert-academic': { ...SYLLABUS['languagecert-academic']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [3, 2, 4, 5], whole: 154 }, figures: true, heard: { minutes: [5, 14, 10, 11], whole: 40 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, write: { minutes: [20, 30], whole: 50 }, from: 'selt.languagecert.org' },
   'ielts-ukvi': { ...SYLLABUS['ielts-ukvi']!, phases: ['personal', 'talk', 'conversation'], points: [0, 0], led: false, asked: false, partly: { minutes: [4.5, 4, 4.5], whole: 165 }, cards: true, once: { minutes: [6, 7, 7, 8], whole: 30 }, read: { minutes: [20, 20, 20], whole: 60, sections: true }, write: { minutes: [20, 40], whole: 60 }, from: 'ielts.org' },
   'skills-b2': { ...SYLLABUS['skills-b2']!, phases: ['personal', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [9, 6], whole: 190 }, computer: true, twice: { minutes: [15, 13, 10], whole: 40 }, read: { minutes: [25, 25, 25], whole: 75, tiers: true }, write: { minutes: [20, 40], whole: 60 }, from: 'skillsforenglish.com' },
+  'skills-b1': { ...SYLLABUS['skills-b1']!, phases: ['personal', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [8, 6], whole: 174 }, computer: true, twice: { minutes: [15, 13, 10], whole: 40 }, read: { minutes: [20, 20, 20], whole: 60, tiers: true }, write: { minutes: [20, 40], whole: 60 }, from: 'skillsforenglish.com' },
   'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
 
@@ -177,7 +178,7 @@ export function checkExam(data: unknown): string[] {
       list(a.questions, `${p}.questions`, 1, MANY, (y, q) => { const k = obj(y, q, ['id', 'ask', 'model']); id(k.id, `${q}.id`, exercises); line(k.ask, `${q}.ask`); text(k.model, `${q}.model`); });
       return a.id;
     });
-    if (introduced) { const v = obj(o.every, 'personal.every', ['first', ...(rules.cards ? ['check', 'start', 'between'] : ['secs'])]); if (rules.cards) { for (const f of ['check', 'start']) line(v[f], `personal.every.${f}`); list(v.between, 'personal.every.between', Number(o.subjects) - 1, MANY, line); } else if (JSON.stringify(v.secs) !== '[30,30,30,30,40]') bad('personal.every.secs', 'must be 30 seconds for four answers, and 40 for the fifth'); for (const f of texts(v.first, 'personal.every.first', 1)) if (!areas.includes(f)) bad('personal.every.first', `there is no subject “${f}”`); }
+    if (introduced) { const v = obj(o.every, 'personal.every', ['first', ...(rules.cards ? ['check', 'start', 'between'] : ['secs'])]); if (rules.cards) { for (const f of ['check', 'start']) line(v[f], `personal.every.${f}`); list(v.between, 'personal.every.between', Number(o.subjects) - 1, MANY, line); } else { const own = timesOf(exam).secs; if (JSON.stringify(v.secs) !== JSON.stringify(own)) bad('personal.every.secs', `must be ${JSON.stringify(own)}`); } for (const f of texts(v.first, 'personal.every.first', 1)) if (!areas.includes(f)) bad('personal.every.first', `there is no subject “${f}”`); }
     if (!(Number.isInteger(o.subjects) && (o.subjects as number) > 0 && (o.subjects as number) <= areas.length)) bad('personal.subjects', 'must be a number of areas');
   });
   part('roleplay', ['plays', 'second', ...(rules.partly ? ['whole'] : [])], o => {
@@ -216,7 +217,7 @@ export function checkExam(data: unknown): string[] {
     list(o.topics, 'talk.topics', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'asks', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.asks, `${p}.asks`, 3, 3, heard); model(obj(k.model, `${p}.model`, ['text', 'notes']), `${p}.model`); });
   });
   else if (rules.cards) cardsFormat(e, tools(), part);
-  else if (rules.computer) roleFormat(tools(), part);
+  else if (rules.computer) roleFormat(e, tools(), part);
   else if (rules.partly) part('talk', [...(rules.figures ? ['prepare'] : []), 'most', 'notes', 'begin', 'thanks', 'topics'], o => {
     some(o, 'talk', ['notes', 'begin', 'thanks']); seconds(o.most, 'talk.most', 60, 180); if (Number(o.most) % 30) bad('talk.most', 'must be whole or half minutes'); if (rules.figures && o.prepare !== 60) bad('talk.prepare', 'must be 60');
     list(o.topics, 'talk.topics', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', ...(rules.figures ? ['figures'] : []), 'asks', 'model']); if (rules.figures) figuresForm(tools()).figures(k.figures, `${p}.figures`); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.asks, `${p}.asks`, 3, 3, line); model(obj(k.model, `${p}.model`, ['text', 'notes']), `${p}.model`); });

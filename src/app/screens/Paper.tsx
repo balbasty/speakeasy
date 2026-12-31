@@ -3,11 +3,11 @@ import { inWords, minutes } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
 import { FEW_WORDS, answered, chosenFor, isDone, noWork, practiceOn, scoreOf, sheetOf, wordCount, type Sheet as OnDesk, type Work } from '../lib/paper.ts';
-import { inLetters, lostIn, mockOf, nameAnd, nameOf, shortOf, skillOf, timeOf } from '../lib/phases.ts';
+import { inLetters, lostIn, mockOf, nameAnd, nameOf, shortOf, skillOf, tiersIn, timeOf } from '../lib/phases.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, keyOf, mark } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { asMinutes, isRead, sittingsOf, type Exam, type PaperPhase, type Sitting, type WritingTask } from '../lib/types.ts';
+import { TIERS, asMinutes, isRead, sittingsOf, type Exam, type PaperPhase, type Sitting, type WritingTask } from '../lib/types.ts';
 import type { Leg } from '../lib/whole.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { Dialog, Icon, Out, Title, plural, upper } from '../ui/bits.tsx';
@@ -121,7 +121,7 @@ const hasWords = (s: OnDesk, w: Work) => !!s.task && wordCount(w.written[s.task.
 const took = (s: OnDesk, w: Work) => `It took ${inWords(Math.max(1, Math.round(used(w)(s) / 1000)))}.`;
 const noPass = (exam: Exam) => exam.paper?.each ? `${scoresOf(exam)} So this app cannot tell you ${unknown(exam)}. All texts and questions are written for this app. No teacher has checked them.` : `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
 
-const STEPS: Record<Exclude<PaperPhase, 'missing'>, string[]> = {
+const STEPS: Record<Exclude<PaperPhase, 'missing' | Tier>, string[]> = {
   words: ['Read six sentences. In each one, find another word for the marked one.', 'Read a short text, and choose a word for each of its five gaps.', 'Then the app shows which answers are right, and why.'],
   reading: ['Read the text. Its five paragraphs have numbers.', 'Give each paragraph a title, find the five true statements, and complete five sentences with words from the text.', 'Then the app shows which answers are right, and why.'],
   texts: ['Read four short texts about one subject. One of them is a picture with figures.', 'Say which text a statement is about, find the five true statements, and complete the notes with words from the texts.', 'Then the app shows which answers are right, and why.'],
@@ -131,9 +131,6 @@ const STEPS: Record<Exclude<PaperPhase, 'missing'>, string[]> = {
   factual: ['Read one long text that describes something or tells how it works.', 'Answer thirteen questions about it. For some, you type words from the text.', 'Then the app shows which answers are right, and why.'],
   research: ['Read one long text about what several people have found.', 'Answer thirteen questions about it. For some, you choose a letter from a list.', 'Then the app shows which answers are right, and why.'],
   argued: ['Read one long text in which the writer argues for an opinion.', 'Answer fourteen questions about it. For some, you say if the writer would agree.', 'Then the app shows which answers are right, and why.'],
-  several: ['Read five short texts. Each has two questions beside it, or below it on a phone.', 'Choose one of three answers for each question.', 'Then the app shows which answers are right, and why.'],
-  inform: ['Read one text that people need in daily life.', 'Answer ten questions about it. For some, you type words from the text.', 'Then the app shows which answers are right, and why.'],
-  extended: ['Read one longer text. Its seven paragraphs have letters.', 'Answer ten questions about it. For some, you say which paragraph something is in.', 'Then the app shows which answers are right, and why.'],
   sources: ['Read four short texts and the task.', 'Write your own text with ideas from them. Use your own words, and nothing that is not in the texts.', 'Then check your text with a list, and compare it with a model answer.'],
   chart: ['Look at the graph, the table or the process. What is the most important information?', 'Write your report in whole sentences. Begin with the whole picture, and then give the details that matter. Do not give your opinion or reasons.', 'Then check your text with a list, and compare it with a model answer.'],
   writing: ['Read the task, and make a short plan.', 'Write your text. Leave a few minutes to read it again.', 'Then check your text with a list, and compare it with a model answer.'],
@@ -155,7 +152,16 @@ const REPORT = ['Look at the figure, and read the task. What is the most importa
 const MARKED = 'Then the app shows which answers are right, and why.';
 const missingIn = (e: Exam) => { const { of, over } = lostIn(e); return ['Read the text. Six sentences are missing.', `Choose from ${inLetters(of)} sentences. ${over > 1 ? `${upper(inLetters(over))} of them fit` : 'One of them fits'} nowhere.`, MARKED]; };
 const readingIn = (e: Exam) => { const q = e.reading?.papers[0]?.questions[0]; return ['Read the text. Its paragraphs have numbers.', `Answer six questions. Choose one of ${inLetters(q?.type === 'choose' ? q.items[0]!.options.length : 0)} answers for each.`, MARKED]; };
-const stepsOf = (exam: Exam, phase: PaperPhase, task?: WritingTask): string[] => (phase === 'missing' ? missingIn(exam) : !exam.paper?.each ? STEPS[phase] : phase === 'reading' ? readingIn(exam) : phase === 'sources' && task?.figures ? REPORT : task?.genre === 'letter' ? LETTER : task?.genre === 'essay' ? (task.cover ? POINTS : ESSAY) : phase === 'sources' && task && !task.given ? MESSAGE : EACH[phase] ?? STEPS[phase]);
+/** The reading of Skills for English, which is not the same at every level. */
+type Tier = (typeof TIERS)[number];
+const isTier = (p: PaperPhase): p is Tier => (TIERS as readonly string[]).includes(p);
+function tierSteps(e: Exam, phase: Tier): string[] {
+  const { texts, each, lettered, typed } = tiersIn(e);
+  if (phase === 'several') return [`Read ${inLetters(texts)} short texts. Each has ${each > 1 ? `${inLetters(each)} questions` : 'one question'} beside it, or below it on a phone.`, 'Choose one of three answers for each question.', MARKED];
+  if (phase === 'inform') return ['Read one text that people need in daily life.', `Answer ten questions about it.${typed ? ' For some, you type words from the text.' : ''}`, MARKED];
+  return [`Read one longer text.${lettered ? ` Its ${inLetters(lettered)} paragraphs have letters.` : ''}`, `Answer ten questions about it. For some, you ${lettered ? 'say which paragraph something is in' : 'choose a letter from a list'}.`, MARKED];
+}
+const stepsOf = (exam: Exam, phase: PaperPhase, task?: WritingTask): string[] => (phase === 'missing' ? missingIn(exam) : isTier(phase) ? tierSteps(exam, phase) : !exam.paper?.each ? STEPS[phase] : phase === 'reading' ? readingIn(exam) : phase === 'sources' && task?.figures ? REPORT : task?.genre === 'letter' ? LETTER : task?.genre === 'essay' ? (task.cover ? POINTS : ESSAY) : phase === 'sources' && task && !task.given ? MESSAGE : EACH[phase] ?? STEPS[phase]);
 /** One part on its own. */
 export function PaperPractice({ exam, phase }: { exam: Exam; phase: PaperPhase }) {
   const s = useStore(), draw = () => chosenFor(exam, id => uses(store.state, exam, id))[phase], [pick, setPick] = useState('any'), [any, setAny] = useState(draw), sheet = sheetOf(exam, phase, pick === 'any' ? any : pick);

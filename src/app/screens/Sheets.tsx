@@ -148,11 +148,11 @@ const Top = ({ q, children }: { q: Questions; children?: ComponentChildren }) =>
 function Pairs({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer }) {
   const box = useRef<HTMLDivElement>(null);
   return <div class="duos" ref={box}><p>{HEAD.choose(paper.questions[0]!)}</p><Jump of={paper.texts} box={box} />
-    {paper.texts.map(t => <div key={t.letter} class="duo"><OneText of={t} />{paper.questions.map((q, k) => 'from' in q && q.from === t.letter && <section key={k} class="card" aria-label={`Questions about text ${t.letter}`}><h2>{twoOf(q)}</h2><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>)}</div>)}</div>;
+    {paper.texts.map(t => <div key={t.letter} class="duo"><OneText of={t} />{paper.questions.map((q, k) => 'from' in q && q.from === t.letter && <section key={k} class="card" aria-label={`${'items' in q && q.items.length > 1 ? 'Questions' : 'Question'} about text ${t.letter}`}><h2>{titleOf(q)}</h2><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>)}</div>)}</div>;
 }
-/** “Questions 1 and 2” */
-const twoOf = (q: Questions): string => `Questions ${numbers(q).join(' and ')}`;
-/** `pairs`: each text has its own two questions. */
+/** “Questions 1 and 2”, or “Question 1” for one alone */
+const titleOf = (q: Questions): string => { const [a, b] = numbers(q); return a === b ? `Question ${a}` : `Questions ${a} and ${b}`; };
+/** `pairs`: each text has its own question, or two of them. */
 export const Sheet = ({ paper, answers, onAnswer, pairs }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer; pairs: boolean }) => pairs ? <Pairs paper={paper} answers={answers} onAnswer={onAnswer} /> : <>{paper.questions.map((q, k) => { const text = paper.texts[0]!, head = <Top q={q} />; return q.type === 'insert' ? <Missing key={k} q={q} text={text} head={head} answers={answers} onAnswer={onAnswer} /> : <section key={k} class="card">{head}<Asked q={q} text={text} answers={answers} onAnswer={onAnswer} /></section>; })}</>;
 
 /** A question that has been marked: right or wrong, what was right, and where the text says it. `from`: the text, or `place`: the text and the paragraph. `verdict`: in place of “Not right”. `note`: an “a” or “the” that is a word too many. `more`: what else there is to say about the answers. */
@@ -192,7 +192,7 @@ function Marked({ q, paper, answers }: { q: Questions; paper?: ReadingPaper; ans
 /** The questions about something to hear, one kind after the other. `done`: they are marked now. */
 export const Blocks = ({ of, answers, onAnswer }: { of: readonly Block[]; answers: Answers; onAnswer?: OnAnswer }) => <>{of.map((q, k) => { const [a, b] = numbers(q), how = of.length === 1 && q.type === 'choose' && q.items.length === 1 ? '' : HEAD[q.type](q); return <section key={k} class="card block"><h2>Question{a === b ? '' : 's'} {a}{b > a && ` ${b === a + 1 ? 'and' : 'to'} ${b}`}</h2>{'ask' in q && q.ask && <p>{q.ask}</p>}
   {onAnswer ? <>{how && <p class="soft">{how}</p>}{q.type === 'gaps' ? <Lines q={q} answers={answers} onAnswer={onAnswer} /> : <Asked q={q} answers={answers} onAnswer={onAnswer} />}</> : <Marked q={q} answers={answers} />}</section>; })}</>;
-export const Results = ({ paper, answers, numbered, pairs }: { paper: ReadingPaper; answers: Answers; numbered: boolean; pairs: boolean }) => <>{paper.questions.map((q, k) => { const { right, of } = marksOf(q, answers); return <section key={k} class="card">{pairs ? <><p class="who">Text {paper.texts[k]!.letter}: {paper.texts[k]!.title}</p><h2>{twoOf(q)}</h2><p><b>{right} of {of} right</b></p></> : <Top q={q}><p><b>{right} of {of} right</b></p></Top>}<Marked q={q} paper={paper} answers={answers} /></section>; })}
+export const Results = ({ paper, answers, numbered, pairs }: { paper: ReadingPaper; answers: Answers; numbered: boolean; pairs: boolean }) => <>{paper.questions.map((q, k) => { const { right, of } = marksOf(q, answers); return <section key={k} class="card">{pairs ? <><p class="who">Text {paper.texts[k]!.letter}: {paper.texts[k]!.title}</p><h2>{titleOf(q)}</h2><p><b>{right} of {of} right</b></p></> : <Top q={q}><p><b>{right} of {of} right</b></p></Top>}<Marked q={q} paper={paper} answers={answers} /></section>; })}
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered })} /></details></section></>;
 
 /** What to write. */

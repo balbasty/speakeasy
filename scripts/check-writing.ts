@@ -8,6 +8,11 @@ type Part = 'sources' | 'writing';
 /** What one part of a writing is like. `styles`: a letter of which the learner has to find the style. `asked`: how long the task is. `checks`, `point`: how many words one of them has. `paragraphs`: of the model answer. `may`: fields that a task can have. `cover`: how many points there are to write about, where they are not three. `about`: the exam asks for about so many words. `tidy`: also the rules that LanguageCert General never had. `tasks`: how many there are at least, where that is not 8. */
 interface Rule { words: [least: number, most?: number]; model: [least: number, most: number]; kinds: string[]; fields: string[]; asked: [number, number]; paragraphs: (t: WritingTask) => [number, number]; point: [number, number]; may?: string[]; cover?: [number, number]; about?: true; tidy?: true; tasks?: number; id?: RegExp; styles?: string[] }
 const usual = (t: WritingTask): [number, number] => [2, LETTER.test(t.genre) ? 7 : 6];
+/** Skills for English: a message and an essay, each with three points. `short`, `long`: how many words they have at this level. */
+const stopped = (short: [number, number], long: [number, number]): Record<Part, Rule> => ({
+  sources: { words: short, model: short, kinds: ['email', 'forum post', 'blog post'], fields: ['cover'], asked: [10, 60], paragraphs: () => [3, 6], point: [3, 14], tidy: true, tasks: 6, id: /^message-/ },
+  writing: { words: long, model: long, kinds: ['essay'], fields: ['cover'], asked: [8, 60], paragraphs: () => [3, 5], point: [3, 14], tidy: true, tasks: 6, id: /^essay-/ },
+});
 const PART: Partial<Record<ExamId, Record<Part, Rule>>> = {
   /** As the handbook describes them. A review is not in the handbook, but in both practice tests of 2023. */
   'languagecert-general': {
@@ -25,10 +30,8 @@ const PART: Partial<Record<ExamId, Record<Part, Rule>>> = {
     writing: { words: [250], model: [250, 330], kinds: ['essay'], fields: [], asked: [20, 70], paragraphs: () => [4, 6], point: [3, 14], tidy: true, id: /^essay-/ },
   },
   /** The test stops everybody at the most words, so a model answer has no more. */
-  'skills-b2': {
-    sources: { words: [100, 140], model: [100, 140], kinds: ['email', 'forum post', 'blog post'], fields: ['cover'], asked: [10, 60], paragraphs: () => [3, 6], point: [3, 14], tidy: true, tasks: 6, id: /^message-/ },
-    writing: { words: [150, 200], model: [150, 200], kinds: ['essay'], fields: ['cover'], asked: [8, 60], paragraphs: () => [3, 5], point: [3, 14], tidy: true, tasks: 6, id: /^essay-/ },
-  },
+  'skills-b2': stopped([100, 140], [150, 200]),
+  'skills-b1': stopped([70, 100], [110, 130]),
 };
 const PARTS = ['sources', 'writing'] as const, MANY = 1000, TASKS = 8, SHORT = /\b\w+(?:n't|'ve|'ll|'re|'m|'d)\b/, HELLO = /^(?:Dear|Hi|Hello|Hey)\b/, LETTER = /email|letter/, FREE = ['review', 'email', 'forum post', 'blog post'], QUOTED = /"[^"]*"/, REAL = /https?:|www\.|@|\d{5,}|<|>/, CURLY = /[“”‘’]|  /, NOTES = /(?:^|\n)\s*(?:[-*•#]|\d+[.)])\s/;
 

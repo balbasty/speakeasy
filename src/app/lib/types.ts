@@ -36,6 +36,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'languagecert-academic': { level: 'B2', areas: [], functions: [] }, // one test for B1 to C2. Its handbook names no areas to choose from
   'ielts-ukvi': { level: 'B2', areas: [], functions: [] }, // one test for every level. The pages about its format name no list of subjects
   'skills-b2': { level: 'B2', areas: [], functions: [] }, // its specification lists subjects for the whole level, and no areas to choose from
+  'skills-b1': { level: 'B1', areas: [], functions: [] }, // the same
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 

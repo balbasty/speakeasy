@@ -32,6 +32,7 @@ export const ALL: readonly Offered[] = [
   ...(skillsOf('languagecert-academic').length ? [{ id: 'languagecert-academic', provider: 'LanguageCert', name: 'Academic SELT', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 154, listed: true, load: () => import('#content/languagecert-academic').then(m => m.default as Exam) } satisfies Offered] : []),
   ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
   ...(isIn('pte-academic') ? [{ id: 'pte-academic', provider: 'Pearson', name: 'PTE Academic UKVI', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 59 or more in each skill.', skills: FOUR, minutes: 120, listed: true, load: () => import('#content/pte-academic').then(m => m.default as Exam) } satisfies Offered] : []),
+  ...(skillsOf('skills-b1').length ? [{ id: 'skills-b1', provider: 'PSI', name: 'Skills for English UKVI', level: 'B1', skills: FOUR, minutes: 174, listed: true, computer: true, where: 'Only outside the UK', load: () => import('#content/skills-b1').then(m => m.default as Exam) } satisfies Offered] : []),
   ...(skillsOf('skills-b2').length ? [{ id: 'skills-b2', provider: 'PSI', name: 'Skills for English UKVI', level: 'B2', skills: FOUR, minutes: 190, listed: true, computer: true, where: 'Only outside the UK', load: () => import('#content/skills-b2').then(m => m.default as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: SPOKEN, minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
@@ -48,6 +49,11 @@ export const inUse = (s: Pick<State, 'exam' | 'exams'>): ExamId | null => ALL.fi
 export const loadExam = (id: ExamId): Promise<Exam | null> => offered(id).load().catch(() => null);
 /** The list in the order of a chooser: by who gives the exam, and then by level, the easiest first. */
 export const byProvider = (all: readonly Offered[] = EXAMS): { provider: string; exams: Offered[] }[] => [...new Set(all.map(e => e.provider))].sort((a, b) => a.localeCompare(b, 'en')).map(provider => ({ provider, exams: all.filter(e => e.provider === provider).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)) }));
+
+/** The exams of one provider as the entries of a chooser. One exam that comes at several levels has the same name at each of them, and is one entry. */
+export const byName = (exams: readonly Offered[]): Offered[][] => [...new Set(exams.map(e => e.name))].map(name => exams.filter(e => e.name === name));
+/** The same exam at its other levels. For most exams there are none. */
+export const otherLevels = (of: Offered, all: readonly Offered[] = EXAMS): Offered[] => all.filter(e => e.id !== of.id && e.provider === of.provider && e.name === of.name);
 
 export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 /** What a practice was about, in words, from the ids stored with it. Ids that no longer exist are left out. */

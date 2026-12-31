@@ -8,6 +8,7 @@ import { withStudies } from './academic.ts';
 import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
 import { withTiers } from './tiers.ts';
+import { lowered } from './lower.ts';
 import { withTwice } from './twice.ts';
 import { withFigures } from './scholar.ts';
 import { banked } from './bank.ts';
@@ -185,5 +186,7 @@ export const recorded = (): Exam => ({
 });
 /** The same with all four skills. */
 export const doubled = () => withTwice(withTiers(recorded()));
+/** The same exam at B1, without its listening. */
+export const lower = () => lowered(recorded());
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': doubled };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b1': lower, 'skills-b2': doubled };

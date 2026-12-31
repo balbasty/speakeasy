@@ -30,10 +30,16 @@ export function cardsFormat(e: Obj, { bad, obj, text, line, texts, list, exercis
   list(e.short, 'short', 2, 4, line);
 }
 
+/** The seconds for each of the five answers about a subject and for the talk, and how many words fit into one of those answers at the speed of somebody at this level. */
+const TIMES: Record<string, { secs: readonly number[]; most: number; fits: Record<number, Range> }> = {
+  'skills-b2': { secs: [30, 30, 30, 30, 40], most: 300, fits: { 30: [50, 74], 40: [70, 94] } },
+  'skills-b1': { secs: [20, 20, 20, 20, 20], most: 240, fits: { 20: [34, 50] } },
+};
+export const timesOf = (id: unknown) => TIMES[String(id)] ?? TIMES['skills-b2']!;
 /** The form of a talk from a role card: a title and five points, no questions after it, and nobody who thanks. */
-export function roleFormat({ bad, obj, text, line, texts, list, exercise }: Tools, part: (name: Phase, fields: string[], read: (o: Obj) => void) => void) {
+export function roleFormat(e: Obj, { bad, obj, text, line, texts, list, exercise }: Tools, part: (name: Phase, fields: string[], read: (o: Obj) => void) => void) {
   part('talk', ['prepare', 'most', 'notes', 'begin', 'topics'], o => {
-    for (const f of ['notes', 'begin']) line(o[f], `talk.${f}`); if (o.prepare !== 60) bad('talk.prepare', 'must be 60'); if (o.most !== 300) bad('talk.most', 'must be 300');
+    for (const f of ['notes', 'begin']) line(o[f], `talk.${f}`); if (o.prepare !== 60) bad('talk.prepare', 'must be 60'); const { most } = timesOf(e.id); if (o.most !== most) bad('talk.most', `must be ${most}`);
     list(o.topics, 'talk.topics', 1, MANY, (x, p) => {
       const k = obj(x, p, ['id', 'title', 'prompt', 'card', 'model']), c = obj(k.card, `${p}.card`, ['describe', 'points']), m = obj(k.model, `${p}.model`, ['text', 'notes']);
       exercise(k.id, `${p}.id`); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); text(c.describe, `${p}.card.describe`); texts(c.points, `${p}.card.points`, 5, 5); text(m.text, `${p}.model.text`); texts(m.notes, `${p}.model.notes`, 1);
@@ -42,12 +48,10 @@ export function roleFormat({ bad, obj, text, line, texts, list, exercise }: Tool
 }
 
 /** Each point of a role card begins with what to do. */
-const DO = /^(?:Describe|Discuss|Explain|Say|Suggest|Talk about) [^.?!]+\.$/;
-/** The words that fit the time of an answer, at the speed of somebody at this level: 30 seconds, and 40 for the last question of a subject. */
-const FITS: readonly [Range, Range] = [[50, 74], [70, 94]], NOBODY = /\b(?:examiner|teacher will|interviewer)\b/i;
+const DO = /^(?:Describe|Discuss|Explain|Give|Say|Suggest|Talk about|Tell) [^.?!]+\.$/, NOBODY = /\b(?:examiner|teacher will|interviewer)\b/i;
 function checkRoles(exam: Exam, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
-  const { personal, talk } = exam, own = (id: string, of: string) => { if (!id.startsWith(`${of}-`)) bad(id, `belongs to ${of}, but its id does not say so`); };
-  for (const a of personal!.areas) { if (!a.intro!.text.endsWith('.')) bad(a.intro!.id, 'must name the subject, not ask about it'); a.questions.forEach((q, i) => { own(q.id, a.id); amount(`${q.id} model, in words`, count(q.model), ...FITS[i === a.questions.length - 1 ? 1 : 0]!); }); }
+  const { personal, talk } = exam, { secs, fits } = timesOf(exam.id), own = (id: string, of: string) => { if (!id.startsWith(`${of}-`)) bad(id, `belongs to ${of}, but its id does not say so`); };
+  for (const a of personal!.areas) { if (!a.intro!.text.endsWith('.')) bad(a.intro!.id, 'must name the subject, not ask about it'); a.questions.forEach((q, i) => { own(q.id, a.id); amount(`${q.id} model, in words`, count(q.model), ...fits[secs[i]!]!); }); }
   amount('subjects about the learner', personal!.every!.first.length, personal!.areas.length / 2);
   if (!talk!.notes.text.includes(inMinutes(talk!.prepare!))) bad(talk!.notes.id, `does not say how long the learner can prepare: ${inMinutes(talk!.prepare!)}`);
   for (const t of talk!.topics) {

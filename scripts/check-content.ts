@@ -26,6 +26,7 @@ export const PLANS: Record<ExamId, Plan> = {
   'languagecert-academic': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [35, 65], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 0, texts: 0, topics: 12, heard: [0, 0], reply: [20, 50], talk: [200, 250], lines: 300, aloud: { passages: 12, text: [95, 110], answer: [30, 60] } } },
   'ielts-ukvi': { ideas: 0, interruptions: 0, tasks: 0, questions: 2, say: 28, answer: 30, model: [25, 55], scripted: { subjects: 12, questions: 4, plays: 0, tasks: 0, texts: 0, topics: 14, heard: [0, 0], reply: [0, 0], talk: [190, 250], lines: 250, discussions: 14 } },
   'skills-b2': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 28, answer: 30, model: [50, 94], scripted: { subjects: 12, questions: 5, plays: 0, tasks: 0, texts: 0, topics: 8, heard: [0, 0], reply: [0, 0], talk: [500, 600], lines: 110 } },
+  'skills-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [34, 50], scripted: { subjects: 12, questions: 5, plays: 0, tasks: 0, texts: 0, topics: 8, heard: [0, 0], reply: [0, 0], talk: [380, 470], lines: 110 } },
   'ise-2': { ideas: 8, interruptions: 20, tasks: 16, questions: 10, say: 34, answer: 34, model: [60, 110], followUps: 1, paper: true },
 };
 /** Too personal for an exam at this level: health, money, papers, beliefs and politics. */

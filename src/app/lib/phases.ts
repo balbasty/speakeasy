@@ -59,7 +59,7 @@ export const mockTime = (e: Exam): string => (hereOf(e) ? `${e.mock.minutes} to 
 export const inList = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 /** What a part is called by its number, which can stand for two parts of the real exam: “Parts 1 and 2”. */
 export const partCalled = (number: string): string => `${number.includes(' ') ? 'Parts' : 'Part'} ${number}`;
-const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 /** A small number in words. */
 export const inLetters = (n: number) => NUMBER[n] ?? String(n);
 /** Seconds as “one and a half minutes”. */
@@ -71,6 +71,11 @@ export const peopleIn = (e: Exam): number => e.debate?.items[0]?.recording.speak
 /** How many sentences there are for the gaps of a text, and how many of them are left over. */
 export function lostIn(e: Exam): { of: number; over: number } {
   const q = e.missing?.papers[0]?.questions[0]; return q?.type === 'insert' ? { of: q.options.length, over: sparesOf(q).length } : { of: 0, over: 0 };
+}
+/** What the reading of Skills for English has, which is not the same at every level: how many short texts, how many questions each of them has, how many paragraphs of the longer text have letters, and whether words have to be typed. */
+export function tiersIn(e: Exam): { texts: number; each: number; lettered: number; typed: boolean } {
+  const short = e.several?.papers[0], first = short?.questions[0], letters = (e.extended?.papers ?? []).map(({ texts: [t] }) => (t?.lettered ? t.text!.split('\n\n').length : 0));
+  return { texts: short?.texts.length ?? 0, each: first && 'items' in first ? first.items.length : 0, lettered: letters.every(n => n === letters[0]) ? letters[0] ?? 0 : 0, typed: !!e.inform?.papers.some(p => p.questions.some(q => q.type === 'gaps')) };
 }
 /** What happens in a part, in one or two sentences. */
 export const shortOf = (e: Exam, phase: Phase): string => e.mock.parts.find(p => p.phase === phase)?.short ?? SHORT[phase]?.(e) ?? '';
@@ -107,9 +112,9 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   factual: () => 'You read one long text that describes something or tells how it works, and answer thirteen questions.',
   research: () => 'You read one long text about what several people have found, and answer thirteen questions.',
   argued: () => 'You read one long text in which the writer argues for an opinion, and answer fourteen questions.',
-  several: () => 'You read five short texts, such as reviews and blog posts, and answer two questions about each.',
+  several: e => { const { texts, each } = tiersIn(e); return `You read ${inLetters(texts)} short texts, such as ${each > 1 ? 'reviews and blog posts' : 'messages and notices'}, and answer ${each > 1 ? `${inLetters(each)} questions` : 'one question'} about each.`; },
   inform: () => 'You read a text that people need in daily life, such as a guide or a letter, and answer ten questions.',
-  extended: () => 'You read an article or a story with seven paragraphs, and answer ten questions.',
+  extended: e => { const n = tiersIn(e).lettered; return `You read an article or a story${n ? ` with ${inLetters(n)} paragraphs` : ''}, and answer ten questions.`; },
   sources: e => e.sources?.tasks[0]?.figures ? 'You look at a figure, such as a chart, and write a report about it for the reader that the task names, with the points that it asks for.' : e.paper?.each && !e.sources?.tasks[0]?.given ? `You read about a situation, and write ${e.sources?.tasks[0]?.genre === 'letter' ? 'a letter' : 'an email or a post'} about it, with three given points.` : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
   chart: () => 'You write a report about a graph, a table or a process.',
   writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? `You write an essay about ${e.writing.tasks[0].cover ? 'a statement, with three given points' : 'an opinion, an argument or a problem'}.` : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',

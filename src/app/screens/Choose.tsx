@@ -1,4 +1,6 @@
-import { EXAMS, LIST, byProvider, offered, type Offered } from '../lib/exams.ts';
+import type { ComponentChildren } from 'preact';
+import { useEffect, useRef } from 'preact/hooks';
+import { EXAMS, LIST, byName, byProvider, offered, otherLevels, type Offered } from '../lib/exams.ts';
 import { parentOf } from '../lib/parent.ts';
 import { cameFrom, up } from '../lib/router.ts';
 import { academicIn, missing, partlyOf } from '../lib/skills.ts';
@@ -24,20 +26,29 @@ export const Says = ({ of }: { of: Offered }) => of.awaited && <p><Out href={of.
 /** The tags that only some exams need. An exam that is on the list has none for it: the line below the list says it once for all of them. */
 export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)]), ...(e.where ? [e.where] : [])];
 /** An exam in tags. It is also read inside a button, so it holds no block. */
-export const Facts = ({ of }: { of: Offered }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} partly={partlyOf(of.id)} /></span>;
+export const Facts = ({ of, said = [] }: { of: Offered; /** Tags that stand above it already. */ said?: readonly string[] }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).filter(f => !said.includes(f)).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} partly={partlyOf(of.id)} /></span>;
 
-/** Every exam that the app offers, by who gives it and then by level. Made for a long list. Nothing is chosen beforehand, and one tap is enough. */
+/** Every exam that the app offers, by who gives it and then by level. Made for a long list. Nothing is chosen beforehand, and one tap is enough: an exam that comes at several levels is one entry, with a button for each level. */
 export function Chooser({ after, all = EXAMS }: { after: () => void; all?: readonly Offered[] }) {
-  const now = preparing(useStore());
+  const now = preparing(useStore()), choose = (e: Offered) => { store.update(s => chooseExam(s, e.id)); after(); };
+  const Row = ({ of: e, name, said }: { of: Offered; name: ComponentChildren; said?: readonly string[] }) => <button type="button" onClick={() => choose(e)}><span>{name} <Facts of={e} said={said} />{e.id === now && <small class="mine"><Icon name="tick" size={18} /> Your exam now</small>}</span><Icon name="next" /></button>;
   return <>
     {byProvider(all).map(({ provider, exams }) => <div key={provider} class="provider"><h3 class="who">{provider}</h3>
-      <ul class="topics">{exams.map(e => <li key={e.id}><button type="button" onClick={() => { store.update(s => chooseExam(s, e.id)); after(); }}><span><b>{e.name}</b> <Facts of={e} />{e.id === now && <small class="mine"><Icon name="tick" size={18} /> Your exam now</small>}</span><Icon name="next" /></button></li>)}</ul></div>)}
+      <ul class="topics">{byName(exams).map(same => { const [e] = same as [Offered], said = flags(e).filter(f => same.every(x => flags(x).includes(f))); return <li key={e.id}>{same.length < 2 ? <Row of={e} name={<b>{e.name}</b>} /> : <><p class="same"><b>{e.name}</b> <span class="tags">{said.map(f => <span key={f} class="flag">{f}</span>)}</span></p>
+        <ul>{same.map(x => <li key={x.id}><Row of={x} name={<span class="sr">{x.name}</span>} said={said} /></li>)}</ul></>}</li>; })}</ul></div>)}
     <p class="soft">Levels go from A1, for beginners, to C2. If no tag says otherwise, the exam was on the GOV.UK list of approved tests on {CHECKED}. This app cannot say which exam or level you need, so check on GOV.UK before you book.</p>
     <p><ListLink /></p></>;
 }
 export const Change = () => <a class="change" href="#/choose">Change<span class="sr"> the exam</span></a>;
+/** Whether the button for another level was used, and the page that it changes is not there yet. */
+let moved = false;
+/** A button for each other level of the same exam, beside “Change”. The page may load the other exam first, and then the button has the focus again. */
+export function OtherLevels({ of }: { of: Offered }) {
+  const box = useRef<HTMLSpanElement>(null); useEffect(() => { if (moved) { moved = false; box.current?.querySelector('button')?.focus({ preventScroll: true }); } }, [of.id]);
+  const others = otherLevels(of); return others.length > 0 && <span ref={box}>{others.map(e => <> <button key={e.id} type="button" class="change" onClick={() => { moved = true; store.update(s => chooseExam(s, e.id)); }}>Go to level {e.level}</button></>)}</span>;
+}
 /** Which exam it is now, on Home and Practise. */
-export const Now = ({ id }: { id: ExamId }) => { const of = offered(id); return <>Practise for <b>{of.name}</b> by {of.provider}. <Change /><Facts of={of} />{of.scores}</>; };
+export const Now = ({ id }: { id: ExamId }) => { const of = offered(id); return <>Practise for <b>{of.name}</b> by {of.provider}. <Change /><OtherLevels of={of} /><Facts of={of} />{of.scores}</>; };
 /** On the first visit, in place of what belongs to an exam. */
 export const Ask = () => <section class="card choose"><h2>{WHICH}</h2><p>You can change this at any time, and nothing is lost. The general practice works without an exam.</p><Chooser after={() => scrollTo(0, 0)} /></section>;
 /** Another choice, on a page of its own. */

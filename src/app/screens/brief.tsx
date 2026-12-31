@@ -9,7 +9,7 @@ import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'psi'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'psi' | 'psi-b1'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
@@ -21,6 +21,10 @@ const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one 
 /** And of LanguageCert Academic, where all of it is at a test centre. */
 const TYPED = skillsOf('languagecert-academic').filter(s => s !== 'speaking').map(s => `the ${s}`), CAMPUS = TYPED.length ? `You are at a test centre. In the speaking, you talk with one examiner, who is on a screen. ${upper(inList(TYPED))} ${TYPED.length > 1 ? 'are' : 'is'} on a computer.` : 'One examiner, on a screen. You are at a test centre.';
 const UKVI = has('ielts-ukvi', 'listening') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. ' + (has('ielts-ukvi', 'reading') ? 'The other skills are on a computer.' : 'The listening and the writing are on a computer.') : has('ielts-ukvi', 'writing') ? 'In the speaking, one examiner, in person at a test centre. The speaking is recorded. In the writing, two texts, on a computer.' : 'One examiner, in person at a test centre. The speaking is recorded.';
+/** Skills for English, at every level. */
+const RECORDED = 'You work at a computer in a test centre. In the speaking, it plays the questions, and you speak into a microphone. Your answers are recorded, and people mark them later.';
+const ABROAD = <><p><b>You can take this test only outside the UK.</b> The GOV.UK list for tests in the UK does not have it.</p>
+    <p>There is a separate test for each level, so book the right one.</p></>;
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },
@@ -36,9 +40,10 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'pte-academic': { how: 'No examiner: you work at a computer in a test centre, and you speak into a microphone. Other people in the room speak at the same time.', settlement: 'pte', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Pearson presents this test for work and study visas. Ask before you book.</>, first: <><Here of="pte-academic" />
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
-  'skills-b2': { how: 'You work at a computer in a test centre. In the speaking, it plays the questions, and you speak into a microphone. Your answers are recorded, and people mark them later.', settlement: 'psi', doubt: <><b>You can take this test only outside the UK.</b> We do not know if your results for reading and writing count too. Ask before you book.</>, first: <><Here of="skills-b2" />
-    <p><b>You can take this test only outside the UK.</b> The GOV.UK list for tests in the UK does not have it.</p>
-    <p>There is a separate test for each level, so book the right one.</p></> },
+  'skills-b1': { how: RECORDED, settlement: 'psi-b1', doubt: <><b>You can take this test only outside the UK.</b> We do not know if you need the test with four skills, or the one with speaking and listening only. Ask before you book.</>, first: <><Here of="skills-b1" />
+    <p>You can also take this test with speaking and listening only. These two parts are the same.</p>{ABROAD}</> },
+  'skills-b2': { how: RECORDED, settlement: 'psi', doubt: <><b>You can take this test only outside the UK.</b> We do not know if your results for reading and writing count too. Ask before you book.</>, first: <><Here of="skills-b2" />
+    {ABROAD}</> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
 };
 const SETTLE = 'If you want to settle in the UK';
@@ -82,6 +87,13 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
   psi: <><p>GOV.UK names PSI only for people who take their test outside the UK. If you are in the UK now, you need another test.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your results for reading and writing count too.</b> Ask PSI or UK Visas and Immigration before you book.</p>
+    <p>A test counts for two years before you apply. We read the list on {CHECKED}, and the rules on {RULES_READ}.</p>
+    <p>The Home Office plans a new test in place of today’s. We found no date.</p>
+    <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
+    <p><Out href="https://skillsforenglish.com/">Skills for English, the website of the test</Out></p></>,
+  'psi-b1': <><p>GOV.UK names PSI only for people who take their test outside the UK. If you are in the UK now, you need another test.</p>
+    <p>The rules on GOV.UK ask for level <b>B1</b> in speaking and listening on most routes to settle <b>if you apply before 26 March 2027</b>, and level <b>B2</b> if you apply on that day or later. The day of the application counts, not the day of the test. This exam is level B1.</p>
+    <p>PSI gives this test at level B1 with four skills, and also with speaking and listening only. <b>This app does not know which of the two you need, or if either counts for you.</b> Ask PSI or UK Visas and Immigration before you book.</p>
     <p>A test counts for two years before you apply. We read the list on {CHECKED}, and the rules on {RULES_READ}.</p>
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
