@@ -391,7 +391,7 @@ node scripts/try-listening.ts --exam skills-b2 <file.json>
 - `pauses` are seconds. PSI gives only `read` (60, for all of part 1), the times in `look`, and the last of `check` (30). **The others are our own choice, and the app says so:** `start`, `own` (practising one short recording: the time to read its question), and, for each part, `between` the two times, `after` the second one, and `check` at its end. All of it should take 36 to 42 minutes.
 - `lines` are `opening`, `clips` (it begins with “Part 1.”), `ends` (3) and `over`.
 - `scripts/check-twice.ts` has every rule. `test/fixture/twice.ts` is a complete made-up example. The rules in “Questions that nobody can guess” are for this listening too.
-- Of the 90 questions of the three sets, a reader with the words had 90 right. Two readers without them had 24 and 25 of the 51 with three choices, where chance gives 17, and 6 and 3 of the 39 gaps. In a version before that, the right choice was too often the one that said it in other words. So all three choices are now equally concrete and of the same kind. After that count, five questions of the third conversation were written again, and nobody has guessed at those yet.
+- Of the 90 questions of the three sets, a reader with the words had 90 right. Two readers without them had 24 and 25 of the 51 with three choices, where chance gives 17, and 6 and 3 of the 39 gaps. In a version before that, the right choice was too often the one that said it in other words. So all three choices are now equally concrete and of the same kind. After that count, five questions of the third conversation were written again. Then a new reader with the words had 90 right, and a new one without them 21 of the 51.
 
 ## The reading of Skills for English UKVI
 

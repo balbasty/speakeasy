@@ -4697,7 +4697,7 @@
               },
               {
                 "heading": "The work",
-                "text": "To see all the seals, they stood on a [4]\nThey marked the young ones with paint for [5]\nNumber of young seals at the end: [6]",
+                "text": "To see all the seals, they stood on a [4]\nThey marked the young ones with a paint made for [5]\nNumber of young seals at the end: [6]",
                 "items": [
                   {
                     "id": "account-3-seals-q04",
@@ -4717,7 +4717,7 @@
                   {
                     "id": "account-3-seals-q05",
                     "n": 5,
-                    "sentence": "They marked the young ones with paint for ___",
+                    "sentence": "They marked the young ones with a paint made for ___",
                     "answer": "sheep",
                     "accept": [
                       "sheep"
