@@ -4,11 +4,9 @@
   "level": "B2",
   "source": "https://skillsforenglish.com/test/prepare/",
   "partly": {
-    "here": "speaking",
+    "here": "speaking, reading and writing",
     "missing": [
-      "listening",
-      "reading",
-      "writing"
+      "listening"
     ],
     "minutes": 190
   },
@@ -1137,5 +1135,2095 @@
   "beep": {
     "id": "beep",
     "text": "A beep."
+  },
+  "paper": {
+    "minutes": 135,
+    "each": true,
+    "parts": [
+      {
+        "phase": "several",
+        "minutes": 25
+      },
+      {
+        "phase": "inform",
+        "minutes": 25
+      },
+      {
+        "phase": "extended",
+        "minutes": 25
+      },
+      {
+        "phase": "sources",
+        "minutes": 20,
+        "name": "Write an email or a post"
+      },
+      {
+        "phase": "writing",
+        "minutes": 40,
+        "name": "Write an essay"
+      }
+    ]
+  },
+  "several": {
+    "papers": [
+      {
+        "id": "five-boots",
+        "title": "Walking boots, and four other texts",
+        "subject": "walking boots, a bus shelter, a choir, a bakery and a boat",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "review",
+            "title": "Walking boots after a year",
+            "text": "I bought these boots because of the colour, a warm red that looked wonderful in the shop. One winter later they are the brown of old tea, so do not choose them for that. They also promise dry feet, and on short walks this is true. After three hours in wet grass, my socks were wet too.\n\nSo why four stars? In twelve months I have crossed icy car parks, muddy fields and black rocks by the sea, and I have not slipped once. My walking group now sends me first over every stream.\n\nOne warning about buying them. The assistant told me to try them with thick socks and to go a size up. I did both, my heels moved about, and I had to change the boots for my normal size. The cheaper model, which my brother has, opened at the side after a month, so I would not save there either.\n\nAnd whatever you do, do not take them straight up a hill, as I did. Give them two weeks on the stairs and in the kitchen. Your family will laugh at you, but the leather needs that time, and so do your toes."
+          },
+          {
+            "letter": "2",
+            "kind": "news",
+            "title": "Bus shelter wins a prize",
+            "text": "A bus shelter on the edge of Little Orrin has been named the best small public place in the county. It beat two gardens and a children's playground.\n\nOnly two years ago, the council wanted to take the shelter away. It had been standing with broken glass, but the glass was mended each time, and the sharp corner beside it has never caused an accident. The trouble was the timetable. With two buses a day, there was hardly ever anybody in it.\n\nThen a group of neighbours asked if they could look after it. They put in a bench with cushions, a shelf for swapping jigsaw puzzles, and pots of herbs that anybody may pick. Now people meet there who are not waiting for a bus at all.\n\nThe prize is £500. The village school has offered to paint the walls again, and one member hoped for twice as many plants. But the group has voted to leave the money in the bank. \"Every winter something breaks,\" says Ruth Amadi, who started it all. \"This time we will not have to go round with a hat.\" The council says that it is delighted, and that the shelter will stay."
+          },
+          {
+            "letter": "3",
+            "kind": "web page",
+            "title": "Harbour Street Choir",
+            "text": "Do you sing in the car, in the shower, or while you cook? Then come and do it with sixty other people.\n\nWe meet every Tuesday at seven in the old sail shop on Harbour Street, and we sing almost anything, from film songs to folk songs from Bulgaria.\n\nPeople often ask what they need in order to join. Not much! About half of us cannot read music, so we learn each song by ear. Nobody will ever ask you to sing alone, not even on your first evening. The one thing that we do ask is that Tuesday becomes a habit. We give three concerts a year, and a choir where a different half is missing each week never gets past the first page.\n\nThere is no monthly fee. The sail shop costs us £30 an evening, though, so there is a bowl beside the door, and we all chip in what we can. For some that is a pound, and for others it is five. Nobody looks.\n\nAfter the break there is soup, made by whoever feels like it, and the basses usually go on singing in the kitchen.\n\nCome twice, just to try it. If you like it, we will find you a chair."
+          },
+          {
+            "letter": "4",
+            "kind": "blog",
+            "title": "My first month as a night baker",
+            "text": "Four weeks ago I left an office with a view of the river for a bakery with no windows at all. My day now starts at midnight. Here is what I can say so far.\n\nEverybody asked if my body would accept such hours. It did, after the fourth night, and I have never slept better. The sacks of flour are as heavy as they look, but there is a trolley, and I have learnt to bend my knees.\n\nWhat I had not thought about was Piotr. He is a wonderful baker, but nobody learns anything from him, because he works with headphones on, from the first loaf to the last. In the second week I noticed that I was saying good morning to the ovens.\n\nWill I stay? The pay is no better than in the office, and the free afternoons that I looked forward to are mostly spent asleep. But at six we unlock the front door. The first customer is always the same taxi driver at the end of his shift. He buys one warm roll, sits down on the step, and eats it with his eyes shut. As long as he does that, I will set my alarm."
+          },
+          {
+            "letter": "5",
+            "kind": "travel log",
+            "title": "Day 4: the slow boat",
+            "text": "The timetable said eight o'clock. The weather was kind, the sea lay as flat as a plate, and the engine had been running since seven, so I took a place at the front with my coffee and waited to be off.\n\nAt a quarter to nine we were still tied to the wall. I asked a woman with a box of chickens what was wrong. Nothing was wrong, she said. The vet was not here yet, and the island only sees her once a month. When a small green car came racing down the hill, the whole boat clapped.\n\nThe crossing takes five hours, with stops at three islands that are hardly larger than a football field. At each one, somebody threw us a rope and somebody else threw us the news. I learnt that a Mrs Lund had won at cards again, and that the school has a new pupil, which makes four.\n\nMy guidebook calls the last harbour dull. It is not: there are yellow houses, and boats pulled up like shoes in a hall. Even so, I sat on the deck until the captain asked kindly if I had forgotten something. I had not. I would just have liked another hour of it."
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "from": "1",
+            "items": [
+              {
+                "id": "five-boots-q1",
+                "n": 1,
+                "ask": "What does the writer like most about the boots?",
+                "options": [
+                  "They hold well on the ground.",
+                  "They keep the feet dry.",
+                  "They have a nice colour."
+                ],
+                "answer": "a",
+                "why": "The writer has crossed ice, mud and rocks without slipping, and gives this as the reason for four stars.",
+                "proof": "I have not slipped once",
+                "not": {
+                  "b": "After three hours in wet grass, the socks were wet.",
+                  "c": "The colour has changed, and the writer says not to choose the boots for it."
+                }
+              },
+              {
+                "id": "five-boots-q2",
+                "n": 2,
+                "ask": "What does the writer advise people to do?",
+                "options": [
+                  "Buy a larger size.",
+                  "Wear them at home first.",
+                  "Try them with thick socks."
+                ],
+                "answer": "b",
+                "why": "New boots should be worn on the stairs and in the kitchen for two weeks, which means at home, before a real walk.",
+                "proof": "Give them two weeks on the stairs and in the kitchen.",
+                "not": {
+                  "a": "The assistant said that. The writer tried it, and had to change the boots.",
+                  "c": "That was also advice from the assistant, and it led to boots that were too big."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "2",
+            "items": [
+              {
+                "id": "five-boots-q3",
+                "n": 3,
+                "ask": "Why did the council want to take the shelter away?",
+                "options": [
+                  "Few people used it.",
+                  "The glass was broken.",
+                  "It stood in a dangerous place."
+                ],
+                "answer": "a",
+                "why": "Because there were only two buses a day, the shelter was nearly always empty.",
+                "proof": "With two buses a day, there was hardly ever anybody in it.",
+                "not": {
+                  "b": "The glass broke, but it was mended each time.",
+                  "c": "The corner is sharp, but there has never been an accident."
+                }
+              },
+              {
+                "id": "five-boots-q4",
+                "n": 4,
+                "ask": "What will the group do with the prize money?",
+                "options": [
+                  "Buy more plants.",
+                  "Paint the walls again.",
+                  "Keep it for repairs."
+                ],
+                "answer": "c",
+                "why": "The money stays in the bank, because something breaks every winter and has to be paid for.",
+                "proof": "leave the money in the bank",
+                "not": {
+                  "a": "One member hoped for more plants, but the group voted for something else.",
+                  "b": "The school has offered to paint the walls. The group does not use the money for it."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "3",
+            "items": [
+              {
+                "id": "five-boots-q5",
+                "n": 5,
+                "ask": "What does the choir expect from its members?",
+                "options": [
+                  "that they can read music",
+                  "that they come most weeks",
+                  "that they pay monthly fees"
+                ],
+                "answer": "b",
+                "why": "Tuesday is the evening of the choir. If it becomes a habit, you come nearly every week.",
+                "proof": "The one thing that we do ask is that Tuesday becomes a habit.",
+                "not": {
+                  "a": "About half of the members cannot read music.",
+                  "c": "There is no monthly fee. People put in what they can."
+                }
+              },
+              {
+                "id": "five-boots-q6",
+                "n": 6,
+                "ask": "What does \"chip in\" mean in the text?",
+                "options": [
+                  "give some money",
+                  "help to cook",
+                  "go on singing"
+                ],
+                "answer": "a",
+                "why": "People put a pound or five pounds in the bowl, so that the choir can pay for the room.",
+                "proof": "we all chip in what we can. For some that is a pound, and for others it is five.",
+                "not": {
+                  "b": "The soup comes later in the text, and it is made by whoever feels like it.",
+                  "c": "The basses go on singing in the kitchen, but that has nothing to do with the bowl."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "4",
+            "items": [
+              {
+                "id": "five-boots-q7",
+                "n": 7,
+                "ask": "What does the writer find hardest about the job?",
+                "options": [
+                  "the hours at night",
+                  "the heavy sacks",
+                  "the lack of conversation"
+                ],
+                "answer": "c",
+                "why": "The colleague wears headphones all night, so there is nobody to talk to except the ovens.",
+                "proof": "I was saying good morning to the ovens",
+                "not": {
+                  "a": "The body accepted the hours after the fourth night.",
+                  "b": "There is a trolley for the sacks."
+                }
+              },
+              {
+                "id": "five-boots-q8",
+                "n": 8,
+                "ask": "Why does the writer want to stay?",
+                "options": [
+                  "The baker teaches a lot.",
+                  "There is more free time.",
+                  "A customer enjoys the bread."
+                ],
+                "answer": "c",
+                "why": "The taxi driver eats his roll with his eyes shut. While he does that, the writer wants to go on.",
+                "proof": "As long as he does that, I will set my alarm.",
+                "not": {
+                  "a": "Nobody learns anything from Piotr, because he works with headphones on.",
+                  "b": "The writer sleeps through most of the free afternoons."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "5",
+            "items": [
+              {
+                "id": "five-boots-q9",
+                "n": 9,
+                "ask": "Why did the boat leave late?",
+                "options": [
+                  "The weather was bad.",
+                  "Somebody was missing.",
+                  "The engine needed work."
+                ],
+                "answer": "b",
+                "why": "They waited for the vet, whom the island needs and only sees once a month.",
+                "proof": "The vet was not here yet",
+                "not": {
+                  "a": "The weather was kind, and the sea was as flat as a plate.",
+                  "c": "The engine had been running since seven."
+                }
+              },
+              {
+                "id": "five-boots-q10",
+                "n": 10,
+                "ask": "How did the writer feel at the end of the trip?",
+                "options": [
+                  "disappointed by the harbour",
+                  "sorry that it was over",
+                  "keen to leave the boat"
+                ],
+                "answer": "b",
+                "why": "The writer stayed on the deck and wanted another hour of the trip.",
+                "proof": "I would just have liked another hour of it.",
+                "not": {
+                  "a": "The guidebook calls the harbour dull, but the writer does not agree.",
+                  "c": "The writer was still sitting on the deck when the captain came."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "five-cinema",
+        "title": "A small cinema, and four other texts",
+        "subject": "a small cinema, a field, a cargo bike, a haircut and an old railway",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "review",
+            "title": "The Lantern: a cinema with 74 seats",
+            "text": "Let me say the bad things first. The Lantern is a small room that gets far too warm, and after two hours in the old seats your back will hurt. A ticket costs about the same as in the big cinema beside the motorway, where you can lie down in an armchair and have pizza brought to you.\n\nBut in one month here I have seen a comedy from Georgia, a silent film with live music by a pianist, and ninety minutes about snails. I would never have chosen the snails. I have talked about nothing else since. Somebody in that little office picks the programme with love, and I now go without even looking at the title.\n\nPlease do not touch the food counter, with its lemon cake and proper cups. The late start is fine as well, because people who work can have dinner first.\n\nThere is one thing, though. The Lantern takes no bookings, not by phone and not online. Twice this autumn I crossed the whole town in the rain, only to be told that the last seat had just gone. Dear Lantern, we love you. Let us tell you that we are coming."
+          },
+          {
+            "letter": "2",
+            "kind": "news",
+            "title": "Brackley Heath says no to car park",
+            "text": "People in Brackley Heath have voted against a plan to turn a field near the shops into a car park for 120 cars. Of the 2,300 votes, 1,610 were against it.\n\nThe posters in shop windows had mostly warned of more traffic, and a school class had made drawings of the nine old trees that would have to go. But when a local group asked voters at the door, two out of three gave a different answer. A price of £1.4 million, they said, was simply more than a small town should spend on a place to leave a car.\n\n\"We heard that very clearly,\" said Tom Osei, who speaks for the council. He admitted that the shops still need more customers, and that the two would have to be talked about together.\n\nWhat comes next is open. A building company has offered to buy the field, and the traders of the Friday market would love to move there. The council will look at both ideas in April. Until then, not even the gate will be painted. The farmer who rents the land has already been told that his sheep may spend the winter there, as they have for thirty years."
+          },
+          {
+            "letter": "3",
+            "kind": "web page",
+            "title": "Borrow a cargo bike",
+            "text": "Moving house? Two tired children? A sofa cushion that will not fit on the bus? Our four cargo bikes are here for everybody in the town, free of charge, for up to 24 hours.\n\nHow it works. Choose a day in the calendar and tell us your name and your phone number. You do not have to leave any money with us, and a bike is not a car, so nobody wants to see a licence. The first time you come, please bring twenty extra minutes. A full cargo bike turns and stops like nothing you have ever ridden, so we go round the yard with you until it feels normal. After that you just collect it.\n\nWhat it can carry. The box takes 80 kilos. That is two children on the bench, a week of shopping for a large family, or, at a pinch, an armchair. We have seen it done, but our mechanic had to look away.\n\nWhen something goes wrong. Everybody gets a flat tyre one day. Call the number on the handlebars, and one of us will come out to you. We only get cross about one kind of trouble: a bike that is left outside at night without its lock."
+          },
+          {
+            "letter": "4",
+            "kind": "blog",
+            "title": "I cut my own hair",
+            "text": "For eleven months now, nobody has touched my hair but me. My friend Ines, who works in fashion, thinks that I have lost my mind. She said so before I began, and she says so today.\n\nIt was never about the price. Mr Baptiste had cut my hair since I was six, and he always asked about my school, even when I was thirty. In May he took his chair and his radio home for good. A shop for phone covers opened in the same place, and I did not have the heart to look for somebody new.\n\nSo what have I learnt? I bought expensive scissors, and then found out that the ones from the kitchen do it just as well. I have not become quick, either: it still takes me most of a Sunday evening, with two mirrors and a torch.\n\nThe real lesson came on a Monday. The left side was a whole finger shorter than the right. I went to work and waited for somebody to say something. I waited all day. At five o'clock my boss looked at me for a long time, and asked if I had seen her pen."
+          },
+          {
+            "letter": "5",
+            "kind": "travel log",
+            "title": "The old railway line, day 2",
+            "text": "Nineteen kilometres today, from the bridge at Tarn Foot to the station with no trains.\n\nI had packed for the mountains: three pairs of thick socks, tea for emergencies, and pain cream for my knees. The cream is still closed. Trains hate hills, so the people who built this line went round every one of them, and I walked all day as if I were crossing a very long kitchen. The tunnel was exactly as cold as everybody had promised me, and I met nobody but a man with a dog, just like yesterday.\n\nI reached the station at six. The rain had stopped, and the grass behind the platform was made for camping. There was a pub in the village with a free room, but I had not carried my own bed for two days to sleep in somebody else's. I opened the bag and laid everything out nicely in a row. Then I remembered the poles. They are at home, behind the door, where I put them so that I would not forget them.\n\nBy then the pub was dark. I am writing this on a bench in the old waiting room, in all three pairs of socks."
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "from": "1",
+            "items": [
+              {
+                "id": "five-cinema-q1",
+                "n": 1,
+                "ask": "What does the writer like most about the cinema?",
+                "options": [
+                  "the small room",
+                  "the live music",
+                  "the choice of films"
+                ],
+                "answer": "c",
+                "why": "The writer has seen three very different films in a month, and trusts the person who picks them.",
+                "proof": "Somebody in that little office picks the programme with love",
+                "not": {
+                  "a": "The small room gets far too warm.",
+                  "b": "A pianist played at one of the films. The writer praises the whole programme."
+                }
+              },
+              {
+                "id": "five-cinema-q2",
+                "n": 2,
+                "ask": "What should the cinema change?",
+                "options": [
+                  "the way it sells tickets",
+                  "the food at the counter",
+                  "the time when films start"
+                ],
+                "answer": "a",
+                "why": "The writer wants to be able to book, so that nobody comes for nothing.",
+                "proof": "The Lantern takes no bookings, not by phone and not online.",
+                "not": {
+                  "b": "The writer asks the cinema not to touch the food counter.",
+                  "c": "The late start is fine, because people can have dinner first."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "2",
+            "items": [
+              {
+                "id": "five-cinema-q3",
+                "n": 3,
+                "ask": "Why did most people vote against the plan?",
+                "options": [
+                  "It would cost too much.",
+                  "It would bring more traffic.",
+                  "It would destroy old trees."
+                ],
+                "answer": "a",
+                "why": "Two out of three said that £1.4 million was too much for a car park.",
+                "proof": "was simply more than a small town should spend on a place to leave a car",
+                "not": {
+                  "b": "The posters warned of traffic, but most voters gave a different answer.",
+                  "c": "The school class drew the trees. It was not the reason that most voters gave."
+                }
+              },
+              {
+                "id": "five-cinema-q4",
+                "n": 4,
+                "ask": "What will happen to the field this winter?",
+                "options": [
+                  "It will become a market.",
+                  "A company will buy it.",
+                  "It will stay the same."
+                ],
+                "answer": "c",
+                "why": "Nothing changes before April. The sheep stay in the field, as in every other year.",
+                "proof": "his sheep may spend the winter there, as they have for thirty years",
+                "not": {
+                  "a": "The traders would love to move there, but the council only looks at this in April.",
+                  "b": "A company has offered to buy the field, but nothing has been decided."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "3",
+            "items": [
+              {
+                "id": "five-cinema-q5",
+                "n": 5,
+                "ask": "What must you do before your first ride?",
+                "options": [
+                  "leave some money",
+                  "practise with the staff",
+                  "show your licence"
+                ],
+                "answer": "b",
+                "why": "The first time, people from the bike station ride round the yard with you.",
+                "proof": "we go round the yard with you until it feels normal",
+                "not": {
+                  "a": "You do not have to leave any money.",
+                  "c": "Nobody wants to see a licence."
+                }
+              },
+              {
+                "id": "five-cinema-q6",
+                "n": 6,
+                "ask": "What does \"at a pinch\" mean in the text?",
+                "options": [
+                  "if you really must",
+                  "without any trouble",
+                  "for some extra money"
+                ],
+                "answer": "a",
+                "why": "An armchair is almost too much for the bike. It is possible, but the mechanic does not like to see it.",
+                "proof": "We have seen it done, but our mechanic had to look away.",
+                "not": {
+                  "b": "The mechanic had to look away, so it is not easy.",
+                  "c": "The bikes are free of charge."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "4",
+            "items": [
+              {
+                "id": "five-cinema-q7",
+                "n": 7,
+                "ask": "Why did the writer start doing this?",
+                "options": [
+                  "The price was too high.",
+                  "The barber gave up work.",
+                  "A friend suggested it."
+                ],
+                "answer": "b",
+                "why": "Mr Baptiste, the barber since the writer was six, stopped working in May.",
+                "proof": "In May he took his chair and his radio home for good.",
+                "not": {
+                  "a": "The writer says that it was never about the price.",
+                  "c": "The friend, Ines, was against it from the beginning."
+                }
+              },
+              {
+                "id": "five-cinema-q8",
+                "n": 8,
+                "ask": "What has the writer learnt?",
+                "options": [
+                  "that good scissors are important",
+                  "that you soon become quick",
+                  "that few people notice"
+                ],
+                "answer": "c",
+                "why": "One side was much shorter, and still nobody at work said anything about it.",
+                "proof": "I waited all day.",
+                "not": {
+                  "a": "The scissors from the kitchen do it just as well.",
+                  "b": "It still takes most of a Sunday evening."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "5",
+            "items": [
+              {
+                "id": "five-cinema-q9",
+                "n": 9,
+                "ask": "What surprised the writer about the walk?",
+                "options": [
+                  "how many people there were",
+                  "how easy the path was",
+                  "how cold the tunnel was"
+                ],
+                "answer": "b",
+                "why": "The writer had packed for mountains, but the line goes round every hill, so the path is flat.",
+                "proof": "I walked all day as if I were crossing a very long kitchen",
+                "not": {
+                  "a": "The writer met only a man with a dog, just like the day before.",
+                  "c": "The tunnel was exactly as cold as everybody had promised."
+                }
+              },
+              {
+                "id": "five-cinema-q10",
+                "n": 10,
+                "ask": "Why did the writer sleep in the waiting room?",
+                "options": [
+                  "The pub had no free room.",
+                  "Part of the tent was missing.",
+                  "The grass was too wet."
+                ],
+                "answer": "b",
+                "why": "The poles of the tent were at home, so it could not be put up.",
+                "proof": "Then I remembered the poles.",
+                "not": {
+                  "a": "The pub had a free room, but later it was dark.",
+                  "c": "The rain had stopped, and the grass was made for camping."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "five-ghosts",
+        "title": "A ghost walk, and four other texts",
+        "subject": "a ghost walk, a statue, a guest house, invitations and a mountain hut",
+        "texts": [
+          {
+            "letter": "1",
+            "kind": "review",
+            "title": "The Friday ghost walk",
+            "text": "If you want to be frightened, stay at home with a film. The only scream of our evening came from a cat. And if you hope to see the famous old houses, come in the daytime, because at nine o'clock in November they are black shapes against a black sky.\n\nI would still go again tomorrow. Our guide, Moira, worked as a nurse for forty years, and she reads old papers the way other people read detective stories. She tells no funny stories. But she knew who had lived behind each door, what they earned, what they died of, and which cousin ran off with the furniture. I have lived in this town since I was born. On Friday I found out where I live.\n\nIs it for everybody? My mother is 81 and walks with a stick, and she had no difficulty, because the group stops every few metres. The two ten-year-olds beside us asked more questions than anybody.\n\nBut Moira speaks softly, there are buses on the main road, and she will not use a microphone. My neighbour, who wears a hearing aid, went home after the second stop. That is a pity, and it would be so easy to put right."
+          },
+          {
+            "letter": "2",
+            "kind": "news",
+            "title": "Lost statue turns up in Hexley",
+            "text": "A bronze statue that disappeared from the market square in Hexley in 1987 has been found, a few hundred metres from where it once stood.\n\nThe police gave up searching for \"The Runner\" long ago, and when its photo was shown on television two years ago, nobody called. Then, last Saturday, the grandchildren of Joyce Hale, 88, were emptying her garage, because she is moving to a flat. Behind a row of paint tins they saw a green hand.\n\nFor almost forty years, people in Hexley have talked of thieves. The town museum now believes something else. In the summer of 1987, the square was being dug up, and Mrs Hale's husband drove a lorry for the builders. \"Somebody probably asked him to look after it for a week,\" says Anil Kapoor of the museum. \"Then the builders left, the office changed hands, and nobody ever came for it. He died in 2004. I am afraid that he took the answer with him.\"\n\nThere is also a story that the artist took it back herself because she had not been paid. She laughed about that on the telephone. \"It weighs 300 kilos,\" she said. \"I ride a bicycle.\"\n\n\"The Runner\" will return to the square in May."
+          },
+          {
+            "letter": "3",
+            "kind": "web page",
+            "title": "Arriving late at our guest house",
+            "text": "Our reception closes at ten in the evening. Trains do not always know this, so here is what to do if yours is late.\n\nPlease do not ring the bell after ten, because it sounds in the room where our small son sleeps. There is no need to phone us either. On the morning of the day you arrive, we send you a message with four numbers. They open the little grey box to the left of the front door. Your key is inside, in an envelope with your name on it. Your room is the one with the light on.\n\nYou will find sandwiches and fruit in the fridge on the first floor. Take what you like. They are for late guests, and they are part of the price, like breakfast and as many towels as you can use.\n\nIf you come by car, please note that the yard next to the house belongs to the theatre. You can leave your car there all night, but the theatre will ask you for £6. You pay at the machine beside the gate.\n\nIn the morning, come and say hello! Breakfast is from seven to ten, and we are always curious about how you got here."
+          },
+          {
+            "letter": "4",
+            "kind": "blog",
+            "title": "The year I said yes",
+            "text": "On the first of January last year, I made one rule: whoever invites me to anything, I go. People suppose that my doctor told me to, or my sister, who usually has a plan for me. Neither of them knew. I had simply found my old diary. From January to June it held two visits to the dentist, and nothing else at all. In between, in my own neat writing, was \"said I was tired\", nine times.\n\nSo I went. I went to the opening of a car wash. I went to a dinner with my colleagues, which was exactly as long as I had feared, and to a weekend by the sea, of which I mostly remember the queue for the bathroom. I was often bored and sometimes cold.\n\nAnd then, one wet evening in October, the woman downstairs asked if I could come and be the fourth at cards. I do not even like cards. But a rule is a rule. That was fourteen months ago. We have played every Thursday since, and when I was ill in the spring, it was those three who did my shopping and argued about my soup.\n\nThe rule ended in December. I have not told them."
+          },
+          {
+            "letter": "5",
+            "kind": "travel log",
+            "title": "Snow in June",
+            "text": "We should have been at the lake by now. Instead I am writing this at the long table in the hut, for the second night.\n\nThere are thirty of us here. Nobody is hurt and, after ten hours of sleep, nobody needs another rest. But when Marta, who runs the place, opened the door after breakfast, the mountain had gone. There were no posts and no red marks on the rocks. There was only white. \"You are free to go,\" she told us, \"and I am free not to look for you.\" We took our boots off again.\n\nI was cross at first. That was one day less by the water, and one more expensive night. I called it a waste of a day. Then Marta put a mountain of potatoes on the table, and thirty knives. By noon we had a choir, although no two people were singing in the same language. A judge from Porto mended my jacket. She told me that she only sews for people whom she will never see again.\n\nThe sky is clear tonight, and we leave at six. In ten years I will not know the name of the lake. But I will still smell those potatoes."
+          }
+        ],
+        "questions": [
+          {
+            "type": "choose",
+            "from": "1",
+            "items": [
+              {
+                "id": "five-ghosts-q1",
+                "n": 1,
+                "ask": "What did the reviewer like about the walk?",
+                "options": [
+                  "learning about the town",
+                  "the funny stories",
+                  "the beautiful houses"
+                ],
+                "answer": "a",
+                "why": "The guide knew so much about the people who had lived there that the reviewer got to know the town in a new way.",
+                "proof": "On Friday I found out where I live.",
+                "not": {
+                  "b": "The guide tells no funny stories.",
+                  "c": "In the dark, the houses were only black shapes."
+                }
+              },
+              {
+                "id": "five-ghosts-q2",
+                "n": 2,
+                "ask": "Who is the walk not good for?",
+                "options": [
+                  "people who walk slowly",
+                  "people who hear badly",
+                  "people with children"
+                ],
+                "answer": "b",
+                "why": "The guide speaks softly beside a road with buses, and the neighbour with a hearing aid went home.",
+                "proof": "she will not use a microphone",
+                "not": {
+                  "a": "The mother of the reviewer walks with a stick, and she had no difficulty.",
+                  "c": "The two ten-year-olds asked more questions than anybody."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "2",
+            "items": [
+              {
+                "id": "five-ghosts-q3",
+                "n": 3,
+                "ask": "How was the statue found?",
+                "options": [
+                  "The police were looking for it.",
+                  "Somebody knew it from a photo.",
+                  "Some people were clearing up."
+                ],
+                "answer": "c",
+                "why": "The grandchildren were emptying the garage of Mrs Hale when they saw a green hand.",
+                "proof": "were emptying her garage, because she is moving to a flat",
+                "not": {
+                  "a": "The police gave up searching long ago.",
+                  "b": "The photo was on television, but nobody called."
+                }
+              },
+              {
+                "id": "five-ghosts-q4",
+                "n": 4,
+                "ask": "What does the museum think happened?",
+                "options": [
+                  "Some thieves took it.",
+                  "The artist wanted it back.",
+                  "It was stored and forgotten."
+                ],
+                "answer": "c",
+                "why": "Mr Hale was probably asked to look after it for a week, and then nobody asked for it again.",
+                "proof": "nobody ever came for it",
+                "not": {
+                  "a": "People in the town talked of thieves, but the museum believes something else.",
+                  "b": "That is only a story, and the artist laughed about it."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "3",
+            "items": [
+              {
+                "id": "five-ghosts-q5",
+                "n": 5,
+                "ask": "What should guests do if they arrive after ten?",
+                "options": [
+                  "open the door themselves",
+                  "ring the bell outside",
+                  "phone the reception"
+                ],
+                "answer": "a",
+                "why": "The four numbers open the box with the key, so guests can go in without any help.",
+                "proof": "They open the little grey box to the left of the front door.",
+                "not": {
+                  "b": "The bell sounds in the room of the small son.",
+                  "c": "The page says that there is no need to phone."
+                }
+              },
+              {
+                "id": "five-ghosts-q6",
+                "n": 6,
+                "ask": "What costs extra?",
+                "options": [
+                  "food in the evening",
+                  "a place for the car",
+                  "towels for the bathroom"
+                ],
+                "answer": "b",
+                "why": "The yard belongs to the theatre, which wants £6 for the night.",
+                "proof": "the theatre will ask you for £6",
+                "not": {
+                  "a": "The sandwiches and the fruit are part of the price.",
+                  "c": "Guests can have as many towels as they can use."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "4",
+            "items": [
+              {
+                "id": "five-ghosts-q7",
+                "n": 7,
+                "ask": "What made the writer begin?",
+                "options": [
+                  "seeing how empty the diary was",
+                  "an idea of a sister",
+                  "some advice from a doctor"
+                ],
+                "answer": "a",
+                "why": "The old diary had almost nothing in it, because the writer had so often said no.",
+                "proof": "it held two visits to the dentist, and nothing else at all",
+                "not": {
+                  "b": "The sister usually has a plan, but she knew nothing about this one.",
+                  "c": "People suppose that, but the doctor did not know about it."
+                }
+              },
+              {
+                "id": "five-ghosts-q8",
+                "n": 8,
+                "ask": "Which invitation was important in the end?",
+                "options": [
+                  "the game with the neighbours",
+                  "the dinner with the colleagues",
+                  "the weekend by the sea"
+                ],
+                "answer": "a",
+                "why": "The card game became a habit, and the other players helped when the writer was ill.",
+                "proof": "We have played every Thursday since",
+                "not": {
+                  "b": "The dinner was as long as the writer had feared.",
+                  "c": "The writer mostly remembers the queue for the bathroom."
+                }
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "from": "5",
+            "items": [
+              {
+                "id": "five-ghosts-q9",
+                "n": 9,
+                "ask": "Why did the group not leave in the morning?",
+                "options": [
+                  "One of them was hurt.",
+                  "They needed a rest.",
+                  "The path had disappeared."
+                ],
+                "answer": "c",
+                "why": "The posts and the marks that show the path were under the snow.",
+                "proof": "There were no posts and no red marks on the rocks.",
+                "not": {
+                  "a": "Nobody was hurt.",
+                  "b": "After ten hours of sleep, nobody needed another rest."
+                }
+              },
+              {
+                "id": "five-ghosts-q10",
+                "n": 10,
+                "ask": "What does the writer think of the extra day now?",
+                "options": [
+                  "It was a waste of time.",
+                  "It was the best part.",
+                  "It was too expensive."
+                ],
+                "answer": "b",
+                "why": "The writer will forget the lake, but not the day in the hut.",
+                "proof": "In ten years I will not know the name of the lake.",
+                "not": {
+                  "a": "The writer called it a waste only at first, before the potatoes.",
+                  "c": "The cost of another night made the writer cross at first, but not at the end."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inform": {
+    "papers": [
+      {
+        "id": "info-hearing",
+        "title": "Your hearing test",
+        "subject": "a hearing test",
+        "texts": [
+          {
+            "kind": "hospital leaflet",
+            "title": "Your hearing test",
+            "text": "Your doctor has asked us to find out how well you hear. This leaflet tells you what will happen, so that nothing about the day is a surprise. The appointment takes about an hour, and nothing in it hurts.\n\n# Before you come\nWe cannot test ears that are blocked, and we do not clean them here. Please ask the nurse at your surgery to look into them about a week before your appointment. You do not need a letter for this.\n\nLoud music makes your ears tired, and tired ears give a poor result. So please have a quiet day before the test: no concerts, no loud machines and no music through headphones.\n\nIf you already wear a hearing aid, bring it with you. We check it too, and that often takes longer than people expect. For this we need new batteries, which we do not keep in the clinic.\n\n# Who can come with you\nWe are happy to see two of you. The best person to bring is the one who complains that you never listen! He or she can stay beside you the whole time, and often tells us things that you have not noticed yourself.\n\n# In the quiet room\nYou sit in a small room with thick walls. The door has a window, and you can see us and talk to us at any time. We ask you to take off your glasses, because the headphones do not sit well over them.\n\nThere are two parts, and each of them takes eight minutes. In the first part, you hear very soft sounds, some high and some low. You press a button each time you hear one. Many people wait until they are certain. Please do not. Press the button even if you think that you have only imagined the sound. The computer understands this, and it plays the same sound again later.\n\nIn the second part, a voice says short words, and you repeat them. Some will be hard to understand. That is how the test is made, and it does not mean that something is wrong with you.\n\n# Your result\nWe sit down with you straight after the test and look at your result together. It is a chart with two lines, one for each ear. We explain what you hear well and what you miss, and you can ask as many questions as you like. If a hearing aid could help you, we show you a few models. You do not have to decide anything on that day.\n\n# If you cannot come\nPlease ring us at least two days before your appointment, so that we can give your place to somebody else. The number is on your letter. If you have a cold, ring us as well: a blocked nose changes what you hear, and we would rather see you when you are well."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "info-hearing-q1",
+                "n": 1,
+                "text": "Somebody should check your ears some days before the test.",
+                "answer": "true",
+                "why": "The nurse should look into your ears about a week before, because blocked ears cannot be tested.",
+                "proof": "Please ask the nurse at your surgery to look into them about a week before your appointment."
+              },
+              {
+                "id": "info-hearing-q2",
+                "n": 2,
+                "text": "Checking a hearing aid costs extra.",
+                "answer": "not given",
+                "why": "The leaflet says that the check takes time. It says nothing about money.",
+                "proof": "We check it too, and that often takes longer than people expect."
+              },
+              {
+                "id": "info-hearing-q3",
+                "n": 3,
+                "text": "Your companion has to wait outside during the test.",
+                "answer": "false",
+                "why": "The other person can stay beside you, so nobody has to wait outside.",
+                "proof": "He or she can stay beside you the whole time"
+              },
+              {
+                "id": "info-hearing-q4",
+                "n": 4,
+                "text": "You should press the button when you are not sure.",
+                "answer": "true",
+                "why": "The leaflet asks you not to wait until you are certain.",
+                "proof": "Press the button even if you think that you have only imagined the sound."
+              },
+              {
+                "id": "info-hearing-q5",
+                "n": 5,
+                "text": "You get your result some days later.",
+                "answer": "false",
+                "why": "You see the result on the same day, straight after the test.",
+                "proof": "We sit down with you straight after the test and look at your result together."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "info-hearing-q6",
+                    "n": 6,
+                    "sentence": "It is important to have a ___ before the test.",
+                    "answer": "quiet day",
+                    "accept": [
+                      "quiet day"
+                    ],
+                    "why": "The leaflet asks for a quiet day before the test, because loud music makes your ears tired.",
+                    "proof": "So please have a quiet day before the test"
+                  },
+                  {
+                    "id": "info-hearing-q7",
+                    "n": 7,
+                    "sentence": "People who have a hearing aid need to bring ___ for it.",
+                    "answer": "new batteries",
+                    "accept": [
+                      "new batteries",
+                      "batteries"
+                    ],
+                    "why": "The clinic needs new batteries for the check, and does not have any.",
+                    "proof": "For this we need new batteries, which we do not keep in the clinic."
+                  },
+                  {
+                    "id": "info-hearing-q8",
+                    "n": 8,
+                    "sentence": "In the quiet room, you cannot wear your ___.",
+                    "answer": "glasses",
+                    "accept": [
+                      "glasses"
+                    ],
+                    "why": "The headphones do not sit well over glasses.",
+                    "proof": "We ask you to take off your glasses, because the headphones do not sit well over them."
+                  },
+                  {
+                    "id": "info-hearing-q9",
+                    "n": 9,
+                    "sentence": "Each part of the test lasts ___ minutes.",
+                    "answer": "eight",
+                    "accept": [
+                      "eight",
+                      "8"
+                    ],
+                    "why": "There are two parts of eight minutes each.",
+                    "proof": "There are two parts, and each of them takes eight minutes."
+                  },
+                  {
+                    "id": "info-hearing-q10",
+                    "n": 10,
+                    "sentence": "If you cannot come, tell the clinic ___ before, or earlier.",
+                    "answer": "two days",
+                    "accept": [
+                      "two days",
+                      "2 days"
+                    ],
+                    "why": "They need at least two days to give your place to somebody else.",
+                    "proof": "Please ring us at least two days before your appointment"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "info-hall",
+        "title": "Hiring the Old School Hall",
+        "subject": "hiring a hall",
+        "texts": [
+          {
+            "kind": "guide",
+            "title": "Hiring the Old School Hall",
+            "text": "The Old School Hall belongs to everybody in the village. You can hire it for a birthday, a meeting, a dance class or a wedding. A small group of volunteers looks after it, so please read this guide before you ask for a date.\n\n# What you get\nThere are two rooms. The small one is right for a meeting of about twenty. The large one holds ninety people if they sit at tables, and there are enough chairs for all of them. Heating and light are part of the price, which is £18 an hour for either room.\n\nThe kitchen has an oven, two fridges, and plates and glasses for sixty. It has no tea towels, because they always went home with somebody. Please bring some.\n\n# How to get a date\nLook at the calendar on the door or on our website, and send us a message with the day and the hours that you want. Photos never show how a room feels, so do come and stand in it first. Our caretaker, Mr Lowe, is there every Wednesday from six to seven, and he enjoys showing people round.\n\nWe then hold the date for one week. It is yours as soon as we have received the deposit, which is £50. You pay for the hours themselves on the day.\n\n# On the day\nThe key is not in the hall. The baker across the road keeps it for us, and he opens at seven, so nobody has to get up early. If you want to put up decorations, use the hooks along the walls. The walls were painted last year, and tape and pins would pull the paint off, so we cannot allow them.\n\nMusic is welcome, but the neighbours go to bed like everybody else. After nine, keep the windows closed, and at half past ten the music has to stop.\n\n# Before you leave\nPut the tables back along the wall, sweep the floor, and turn off the heating. The bins behind the hall are for paper and food. They are not for glass bottles, which are too heavy for the people who empty them, so please take those home with you. Then lock the door, and put the key through the baker's letter box.\n\n# Afterwards\nThe caretaker goes through the rooms on the next morning. If he finds nothing to do, the £50 is back in your account within a week. If he has to clean, we keep some of it: £12 for each hour that he works. In four years, this has happened only twice.\n\nOne last thing. The hall is old, and now and then something breaks. If it happens to you, just tell us. Nobody has ever had to pay for a cup."
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "info-hall-q1",
+                "n": 1,
+                "text": "You can see the hall before you decide.",
+                "answer": "true",
+                "why": "The guide tells you to come and stand in the room first, on any Wednesday evening.",
+                "proof": "Our caretaker, Mr Lowe, is there every Wednesday from six to seven, and he enjoys showing people round."
+              },
+              {
+                "id": "info-hall-q2",
+                "n": 2,
+                "text": "You can cancel your date without paying.",
+                "answer": "not given",
+                "why": "The guide says when you pay. It does not say what happens if you change your mind.",
+                "proof": "You pay for the hours themselves on the day."
+              },
+              {
+                "id": "info-hall-q3",
+                "n": 3,
+                "text": "The walls have not been painted for a long time.",
+                "answer": "false",
+                "why": "The walls were painted only last year.",
+                "proof": "The walls were painted last year"
+              },
+              {
+                "id": "info-hall-q4",
+                "n": 4,
+                "text": "Neighbours have complained about loud parties.",
+                "answer": "not given",
+                "why": "There are rules for the music, but the guide does not say that anybody has complained.",
+                "proof": "Music is welcome, but the neighbours go to bed like everybody else."
+              },
+              {
+                "id": "info-hall-q5",
+                "n": 5,
+                "text": "Most groups get back all of the £50.",
+                "answer": "true",
+                "why": "The caretaker had to clean, and some money was kept, only twice in four years.",
+                "proof": "In four years, this has happened only twice."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "info-hall-q6",
+                    "n": 6,
+                    "sentence": "At tables, the large room has space for ___ people.",
+                    "answer": "ninety",
+                    "accept": [
+                      "ninety",
+                      "90"
+                    ],
+                    "why": "The large room holds ninety people, and the small one is for about twenty.",
+                    "proof": "The large one holds ninety people if they sit at tables"
+                  },
+                  {
+                    "id": "info-hall-q7",
+                    "n": 7,
+                    "sentence": "You have to bring your own ___ for the kitchen.",
+                    "answer": "tea towels",
+                    "accept": [
+                      "tea towels"
+                    ],
+                    "why": "The kitchen has plates and glasses, but no tea towels.",
+                    "proof": "It has no tea towels, because they always went home with somebody."
+                  },
+                  {
+                    "id": "info-hall-q8",
+                    "n": 8,
+                    "sentence": "Before you pay anything, your date is kept for ___.",
+                    "answer": "one week",
+                    "accept": [
+                      "one week",
+                      "1 week",
+                      "a week"
+                    ],
+                    "why": "The date is held for one week. It is yours when the £50 has arrived.",
+                    "proof": "We then hold the date for one week."
+                  },
+                  {
+                    "id": "info-hall-q9",
+                    "n": 9,
+                    "sentence": "On the day, you get the key from the ___.",
+                    "answer": "baker",
+                    "accept": [
+                      "baker"
+                    ],
+                    "why": "The key is not in the hall. The baker has it.",
+                    "proof": "The baker across the road keeps it for us"
+                  },
+                  {
+                    "id": "info-hall-q10",
+                    "n": 10,
+                    "sentence": "At the end, you have to take ___ home.",
+                    "answer": "glass bottles",
+                    "accept": [
+                      "glass bottles",
+                      "bottles"
+                    ],
+                    "why": "The bins are not for glass bottles, so you take them home.",
+                    "proof": "They are not for glass bottles, which are too heavy for the people who empty them"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "info-permits",
+        "title": "Parking permits in your street",
+        "subject": "parking permits",
+        "texts": [
+          {
+            "kind": "letter from the council",
+            "title": "Parking permits in your street",
+            "text": "Dear resident,\n\nFrom 1 March, there will be new rules for parking in Mill Lane, Chapel Row and Orchard Road. This letter explains why, and what you need to do.\n\n# Why we are doing this\nLast year, the car park at the station began to charge £9 a day. Since then, many people who travel to work by train have left their cars in your streets. In the autumn, 140 of you signed a letter in which you asked us for permits. We counted the cars on six mornings, and we agree with you: more than half of them did not belong to anybody who lives there.\n\n# What will change\nFrom Monday to Saturday, between eight in the morning and six in the evening, only cars with a permit may stay longer than thirty minutes. Outside these times, nothing changes.\n\n# How to get a permit\nYou can ask for a permit on our website or at the town hall. We need two things: a photo of your driving licence, and an electricity bill that is less than three months old, so that we know where you live. A permit for the first car costs £35 a year. If there is a second car at the same address, that permit costs £70. We do not give a third one.\n\nThere is nothing to put behind your window. Our wardens have a list of all the cars on their phones.\n\n# When you have visitors\nEvery home gets twelve day tickets a year, free of charge. You will find them in your account on the website, where you type in the number of your visitor's car. You can buy more at £2 each.\n\nIf somebody is working on your house, you can buy a weekly permit for the van. It costs £10. Please think of this before the work begins, because it takes us two days to send it.\n\n# If you are not using your own car\nIs your car being repaired? Then you may be driving a hire car for some days. Write to us with its number, and we will add it to your permit at no cost.\n\n# The first weeks\nWe know that new rules take time. Until 14 March, our wardens will only leave a note on a car without a permit. After that, a fine of £50 has to be paid.\n\n# Tell us what you think\nWe will look at the rules again after a year, and what you tell us will count. Before they start, you can also talk to us in person. Come to the library on 12 February, at any time between four and eight. There will be a large map, and there will be tea.\n\nYours faithfully,\nThe Street Team"
+          }
+        ],
+        "questions": [
+          {
+            "type": "agree",
+            "items": [
+              {
+                "id": "info-permits-q1",
+                "n": 1,
+                "text": "People who live in these streets wanted the permits.",
+                "answer": "true",
+                "why": "The people who live there had written to the council and asked for permits.",
+                "proof": "In the autumn, 140 of you signed a letter in which you asked us for permits."
+              },
+              {
+                "id": "info-permits-q2",
+                "n": 2,
+                "text": "Other parts of the town already have permits like these.",
+                "answer": "not given",
+                "why": "The letter is only about three streets. It says nothing about the rest of the town.",
+                "proof": "more than half of them did not belong to anybody who lives there"
+              },
+              {
+                "id": "info-permits-q3",
+                "n": 3,
+                "text": "During the day, nobody can stop there without a permit.",
+                "answer": "false",
+                "why": "Without a permit you can stop for up to thirty minutes.",
+                "proof": "only cars with a permit may stay longer than thirty minutes"
+              },
+              {
+                "id": "info-permits-q4",
+                "n": 4,
+                "text": "You can park there on Sundays without a permit.",
+                "answer": "true",
+                "why": "The rules are for Monday to Saturday, so nothing changes on Sundays.",
+                "proof": "Outside these times, nothing changes."
+              },
+              {
+                "id": "info-permits-q5",
+                "n": 5,
+                "text": "The council will hire more wardens in March.",
+                "answer": "not given",
+                "why": "The letter says what the wardens will do. It does not say if there will be more of them.",
+                "proof": "Until 14 March, our wardens will only leave a note on a car without a permit."
+              }
+            ]
+          },
+          {
+            "type": "gaps",
+            "as": "sentences",
+            "limit": {
+              "words": 2,
+              "number": true
+            },
+            "groups": [
+              {
+                "items": [
+                  {
+                    "id": "info-permits-q6",
+                    "n": 6,
+                    "sentence": "The bill that you send must be less than ___ old.",
+                    "answer": "three months",
+                    "accept": [
+                      "three months",
+                      "3 months"
+                    ],
+                    "why": "The council needs a bill from the last three months to know where you live.",
+                    "proof": "an electricity bill that is less than three months old, so that we know where you live"
+                  },
+                  {
+                    "id": "info-permits-q7",
+                    "n": 7,
+                    "sentence": "Each home gets twelve free ___ for its guests.",
+                    "answer": "day tickets",
+                    "accept": [
+                      "day tickets"
+                    ],
+                    "why": "The twelve day tickets for visitors are free. More of them cost £2 each.",
+                    "proof": "Every home gets twelve day tickets a year, free of charge."
+                  },
+                  {
+                    "id": "info-permits-q8",
+                    "n": 8,
+                    "sentence": "For the van of a builder, you can get a ___ permit.",
+                    "answer": "weekly",
+                    "accept": [
+                      "weekly"
+                    ],
+                    "why": "For work on your house, there is a weekly permit, which costs £10.",
+                    "proof": "If somebody is working on your house, you can buy a weekly permit for the van."
+                  },
+                  {
+                    "id": "info-permits-q9",
+                    "n": 9,
+                    "sentence": "While your own car is away, the council can add a ___ to your permit.",
+                    "answer": "hire car",
+                    "accept": [
+                      "hire car"
+                    ],
+                    "why": "If your car is being repaired, the council adds the number of the hire car at no cost.",
+                    "proof": "Then you may be driving a hire car for some days."
+                  },
+                  {
+                    "id": "info-permits-q10",
+                    "n": 10,
+                    "sentence": "In February, people can meet the council in the ___.",
+                    "answer": "library",
+                    "accept": [
+                      "library"
+                    ],
+                    "why": "The meeting is in the library on 12 February.",
+                    "proof": "Come to the library on 12 February, at any time between four and eight."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "extended": {
+    "papers": [
+      {
+        "id": "long-ferry",
+        "title": "The last oars on the Arrin",
+        "subject": "a rowing ferry",
+        "texts": [
+          {
+            "title": "The last oars on the Arrin",
+            "lettered": true,
+            "text": "On the south side of the River Arrin, where the road simply ends in the water, there is a post with a brass bell. Ring it once, and wait. After a minute, a door opens in the white cottage opposite, and Joan Pell comes down to her boat. The fare is two pounds, and the crossing takes four minutes. Both of these are on the sign, so nobody is surprised by them. What strikes people who come for the first time is something else. Halfway across, there is no engine, no radio and no traffic. There is only the water, and after a while they stop talking too.\n\nThere has been a ferry here for at least three hundred years. In 1934, the county drew up plans for a bridge, and the drawings still hang in the village hall. The money was there. But the ground on the north side is so soft that the engineers would have had to build the road on wooden posts for half a mile, and so they went away again. The next bridge is still eleven miles up the river.\n\nJoan had never planned any of this. She delivered letters, which paid better, and she had never rowed a boat in her life. Then the old ferryman hurt his shoulder. He lived next door, and he asked if she could help out until he was well again, for two weeks at the most. That was nineteen years ago. \"I am still waiting for his shoulder,\" she says.\n\nShe learnt quickly, because the river does not forgive much. The boat never takes more than six people, and when the wind comes from the east, it takes four. Everybody sits down before she unties the rope, and stays seated until she has tied it again on the other side. Dogs go in the middle, bicycles at the back. She once left a man in an expensive suit standing on the bank because he wanted to take a photo on his feet.\n\nOn a fine Sunday, she carries a hundred walkers, and visitors come from as far away as Japan to film her. She is always friendly to them, but she also keeps a notebook, and the numbers in it tell another story. Two out of three tickets are sold before eight in the morning or after five in the evening. They are bought by nurses, a cook, two teachers and a man who repairs lifts. Without the boat, each of them would have to drive twenty-five miles.\n\nThere are difficulties, of course. On about twenty days a year, the river is too high, and people have learnt to live with that. Every January, a boat builder from the coast looks after the wood, and he has never sent a bill. What keeps Joan awake is something else. She will be 66 in May. Three people have tried out the job so far. One missed his weekends, one was afraid of the dark mornings, and the third was back in the city before the summer was over.\n\nBut since last autumn, there has been a second jacket behind the door. It belongs to Tamsin, who is seventeen and used to take the boat to school. One foggy morning, she asked if she could row. Now she does the early crossings on Saturdays, and talks about new paint, and a bell with a better sound. Joan sits at the front with her tea, looks at the other bank, and tries to say nothing. \"She pulls a little to the left,\" she tells me quietly. \"So did I.\""
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              },
+              {
+                "letter": "G"
+              }
+            ],
+            "items": [
+              {
+                "id": "long-ferry-q1",
+                "n": 1,
+                "text": "a reason to believe that the ferry has a future",
+                "answer": "G",
+                "why": "A young woman is learning the job and has plans for the boat.",
+                "proof": "Now she does the early crossings on Saturdays"
+              },
+              {
+                "id": "long-ferry-q2",
+                "n": 2,
+                "text": "how somebody came to this work by chance",
+                "answer": "C",
+                "why": "Joan only wanted to help her neighbour for a short time.",
+                "proof": "he asked if she could help out until he was well again"
+              },
+              {
+                "id": "long-ferry-q3",
+                "n": 3,
+                "text": "how passengers let the ferry know that they are there",
+                "answer": "A",
+                "why": "Passengers ring a bell on the bank of the river.",
+                "proof": "Ring it once, and wait."
+              },
+              {
+                "id": "long-ferry-q4",
+                "n": 4,
+                "text": "an example of a passenger who was refused",
+                "answer": "D",
+                "why": "The man wanted to stand up in the boat, so she did not take him.",
+                "proof": "She once left a man in an expensive suit standing on the bank"
+              },
+              {
+                "id": "long-ferry-q5",
+                "n": 5,
+                "text": "why cars still have to go a long way round",
+                "answer": "B",
+                "why": "A bridge was planned here, but the ground was too soft for the road.",
+                "proof": "the ground on the north side is so soft"
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "long-ferry-q6",
+                "n": 6,
+                "ask": "What do new passengers notice most?",
+                "options": [
+                  "the silence",
+                  "the fare",
+                  "the crossing time"
+                ],
+                "answer": "a",
+                "why": "In the middle of the river there is nothing to hear but the water, and people stop talking.",
+                "proof": "there is no engine, no radio and no traffic",
+                "not": {
+                  "b": "The fare is on the sign, so nobody is surprised by it.",
+                  "c": "The sign also says how long the crossing takes."
+                }
+              },
+              {
+                "id": "long-ferry-q7",
+                "n": 7,
+                "ask": "Why did Joan agree to row the ferry?",
+                "options": [
+                  "It paid better than her job.",
+                  "She had often rowed before.",
+                  "It was only for a short time."
+                ],
+                "answer": "c",
+                "why": "The ferryman asked for two weeks at the most, until his shoulder was well.",
+                "proof": "for two weeks at the most",
+                "not": {
+                  "a": "Delivering letters paid better.",
+                  "b": "She had never rowed a boat in her life."
+                }
+              },
+              {
+                "id": "long-ferry-q8",
+                "n": 8,
+                "ask": "Who buys most of the tickets?",
+                "options": [
+                  "people on their way to work",
+                  "visitors from other countries",
+                  "walkers on a day out"
+                ],
+                "answer": "a",
+                "why": "Two out of three tickets are sold early in the morning or in the evening, to people with jobs.",
+                "proof": "They are bought by nurses, a cook, two teachers and a man who repairs lifts.",
+                "not": {
+                  "b": "They come to film her, but they buy only a small part of the tickets.",
+                  "c": "On a fine Sunday there are a hundred, but her notebook tells another story."
+                }
+              },
+              {
+                "id": "long-ferry-q9",
+                "n": 9,
+                "ask": "What worries Joan about the ferry?",
+                "options": [
+                  "The river is often too high.",
+                  "The boat is expensive to repair.",
+                  "It is hard to replace her."
+                ],
+                "answer": "c",
+                "why": "She will be 66, and none of the three people who tried the job has stayed.",
+                "proof": "Three people have tried out the job so far.",
+                "not": {
+                  "a": "This happens on about twenty days a year, and people have learnt to live with it.",
+                  "b": "The boat builder has never sent a bill."
+                }
+              },
+              {
+                "id": "long-ferry-q10",
+                "n": 10,
+                "ask": "What does Joan do when Tamsin rows?",
+                "options": [
+                  "She tells her what is wrong.",
+                  "She watches and keeps quiet.",
+                  "She talks about the river."
+                ],
+                "answer": "b",
+                "why": "Joan sees that Tamsin pulls to the left, but she says this only to the writer.",
+                "proof": "looks at the other bank, and tries to say nothing",
+                "not": {
+                  "a": "Joan notices a mistake, but she tries to say nothing about it.",
+                  "c": "She looks at the other bank, and tries to say nothing."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "long-piano",
+        "title": "The piano",
+        "subject": "moving a piano",
+        "texts": [
+          {
+            "title": "The piano",
+            "lettered": true,
+            "text": "The advertisement had four words: \"Free. Please take away.\" I rang the number, and a man told me the rest. The piano had belonged to his wife, who had moved to Spain with a dentist in the spring. He had nothing against music, he said, but every evening the thing looked at him. If I came on Saturday with enough people, I could have it, and the stool as well.\n\nI should say here that I cannot play. My daughter, who had three years of lessons, was delighted when they ended. Nor did I have a corner that needed filling, because my flat on the third floor is about as big as a boat. But my grandmother had owned a piano made of the same dark wood. While she played, we children were allowed to lie underneath it, among the dust and the pedals. I had been back there in my mind all week.\n\nMy brother, who plans things for a living, told me to pay a removal firm. I thanked him and rented a van. He also told me to measure everything twice. I measured the stairs once, late on Friday, with a tape from my sewing box, and wrote down 97 centimetres. That was plenty, I told everybody. It was a nine and a seven, but not in that order. Nobody found this out until much later.\n\nBy eleven on Saturday, the piano was standing on the pavement in front of my house, and so were my two friends, one of them with a bad back. We looked at the front door. It began to rain. Then four men came out of the café on the corner, put down their cups on the window sill and took hold, without a word. I had never spoken to any of them. When I offered them money, they looked almost hurt. Their football match had been cancelled, the oldest one explained, and it was this or the crossword.\n\nIt went well as far as the second floor. There, on the turn of the stairs, the piano stopped. It would not go up, and it would not go down. Nobody was hurt, and there was not a scratch on the wood, but seven adults were now sitting on the steps, three above it and four below. We talked about saws. Then the smallest of the men, who had not opened his mouth until then, opened the lid instead. He played something slow that I almost knew, and after that something fast.\n\nI waited for the complaints. Mr Dunn on the second floor had once written me a letter about my slippers. But one door opened after the other, and nobody said a word about the noise. The students brought cushions. Somebody passed a plate of cheese up over the top of the piano. Mr Dunn came last, carrying his own chair. He told me that he had been listening to my footsteps through his ceiling for nine years, and that he had always wondered what I looked like.\n\nIn the end, a carpenter took off a piece of the handrail, and the piano moved again. It did not move far. It stands on the landing now, one floor below my flat, because by then the others had asked me to leave it there. The man from the café comes on Sundays, and he has started to talk. There is a list beside it for anybody who wants to play. My daughter's name is on it, on Wednesdays. I still cannot play a note. But I have found out that there is room for two people underneath."
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              },
+              {
+                "letter": "G"
+              }
+            ],
+            "items": [
+              {
+                "id": "long-piano-q1",
+                "n": 1,
+                "text": "an earlier message from a neighbour",
+                "answer": "F",
+                "why": "Mr Dunn had written because of the noise of the slippers.",
+                "proof": "Mr Dunn on the second floor had once written me a letter about my slippers."
+              },
+              {
+                "id": "long-piano-q2",
+                "n": 2,
+                "text": "why an owner did not want to keep something",
+                "answer": "A",
+                "why": "The piano made the man think of his wife, who had left.",
+                "proof": "every evening the thing looked at him"
+              },
+              {
+                "id": "long-piano-q3",
+                "n": 3,
+                "text": "a mistake that somebody made with numbers",
+                "answer": "C",
+                "why": "The writer wrote 97 centimetres, but the stairs were only 79 centimetres wide.",
+                "proof": "It was a nine and a seven, but not in that order."
+              },
+              {
+                "id": "long-piano-q4",
+                "n": 4,
+                "text": "help that the writer had not asked for",
+                "answer": "D",
+                "why": "The four men from the café began to help, although nobody had asked them.",
+                "proof": "put down their cups on the window sill and took hold, without a word"
+              },
+              {
+                "id": "long-piano-q5",
+                "n": 5,
+                "text": "good advice that the writer did not follow",
+                "answer": "C",
+                "why": "The brother told the writer to pay a removal firm, but the writer rented a van.",
+                "proof": "I thanked him and rented a van."
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "long-piano-q6",
+                "n": 6,
+                "ask": "Why did the writer want the piano?",
+                "options": [
+                  "It reminded her of somebody.",
+                  "Her daughter was learning to play.",
+                  "She had an empty corner."
+                ],
+                "answer": "a",
+                "why": "Her grandmother had a piano like this, and as a child the writer used to lie under it.",
+                "proof": "I had been back there in my mind all week.",
+                "not": {
+                  "b": "The daughter had stopped her lessons, and was delighted about it.",
+                  "c": "The flat is very small, and there was no corner that needed filling."
+                }
+              },
+              {
+                "id": "long-piano-q7",
+                "n": 7,
+                "ask": "Why did the men from the café help?",
+                "options": [
+                  "They hoped to earn some money.",
+                  "They had nothing better to do.",
+                  "They wanted to hear some music."
+                ],
+                "answer": "b",
+                "why": "Their match had been cancelled, so they had time.",
+                "proof": "Their football match had been cancelled",
+                "not": {
+                  "a": "They looked almost hurt when the writer offered them money.",
+                  "c": "Nobody played until later. The men only talked about their match."
+                }
+              },
+              {
+                "id": "long-piano-q8",
+                "n": 8,
+                "ask": "What happened when the piano was stuck?",
+                "options": [
+                  "One of them got hurt.",
+                  "Somebody fetched a saw.",
+                  "One of the men played."
+                ],
+                "answer": "c",
+                "why": "The smallest of the men opened the lid and played.",
+                "proof": "He played something slow that I almost knew",
+                "not": {
+                  "a": "Nobody was hurt.",
+                  "b": "They talked about saws, but nobody fetched one."
+                }
+              },
+              {
+                "id": "long-piano-q9",
+                "n": 9,
+                "ask": "How did the other people in the house react?",
+                "options": [
+                  "They complained about the noise.",
+                  "They came out to listen.",
+                  "They helped to move it."
+                ],
+                "answer": "b",
+                "why": "They opened their doors, and brought cushions, cheese and a chair.",
+                "proof": "one door opened after the other, and nobody said a word about the noise",
+                "not": {
+                  "a": "The writer waited for complaints, but nobody said a word about the noise.",
+                  "c": "They sat and listened. It was a carpenter who got the piano moving."
+                }
+              },
+              {
+                "id": "long-piano-q10",
+                "n": 10,
+                "ask": "What would be a good title for this story?",
+                "options": [
+                  "My first piano lesson",
+                  "A gift from my grandmother",
+                  "The concert on the stairs"
+                ],
+                "answer": "c",
+                "why": "The story is about how a piano that got stuck on the stairs brought the people in the house together.",
+                "proof": "by then the others had asked me to leave it there",
+                "not": {
+                  "a": "The writer has no lesson, and still cannot play a note.",
+                  "b": "The piano came from a stranger. The grandmother only had one like it."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "long-wall",
+        "title": "Two days, four metres",
+        "subject": "building a stone wall",
+        "texts": [
+          {
+            "title": "Two days, four metres",
+            "lettered": true,
+            "text": "There is a kind of wall that you see all over the hills in the north of England. It is made of stones and of nothing else: no cement, no nails, no glue. Some of these walls have stood for two hundred years. I spend my days answering emails, and in the evening there is nothing that I could show to anybody. So when I saw a course called \"Build a wall in a weekend\", I put my name down before I had read what it cost.\n\nThe farmer who was waiting for us in the rain had a different reason to be there. In February, an old tree had come down in a storm and had taken four metres of his wall with it. Since then, his sheep had been visiting the vegetable gardens in the village. He could pay somebody, he said, but the good people are busy until next year. So he gave us soup, a barn to eat it in, and a large heap of stones.\n\nThere were eight of us. We had a bus driver, a couple who run a shoe shop, a judge, two sisters who look after other people's teeth, a student of Greek, and me. On the first morning we all told the same joke about our backs. By the first evening nobody was joking, and the shoe shop had given away its last pair of dry gloves.\n\nOur teacher, Meg Tarrant, has been doing this for thirty years, and she is not much taller than the walls. I asked her who learns it fastest. She has had farmers, practical people who can mend anything, she said, and they gave up before lunch. She has had very clever students, and their walls were on the ground again by Easter. \"Give me somebody who likes jigsaw puzzles,\" she said. \"Somebody who can look at a gap for ten minutes and still be friendly.\"\n\nShe teaches very little with words. You put the large stones at the bottom, and each one has to lie across two others, never on top of just one. You fill the middle with small pieces, as carefully as the outside, although nobody will ever see them. And once a stone is in your hand, you do not put it back on the heap. You turn it round until you have found a place for it. \"It is not the wrong stone,\" says Meg. \"You are only holding it the wrong way.\"\n\nOn Sunday, it rained again, and a stone the size of a loaf landed beside my foot. I was lucky. But after lunch, Meg walked slowly along our wall, stopped at the metre that the judge and I had made, and pushed it with one finger. It moved. She said that it was a very pretty metre, and that we should please take it down to the knee and begin again. The judge said something in Latin. Then we did it, and it took us until the coffee was cold.\n\nWe finished at six, in the last light. A man with a machine could have put up a wire fence there in two hours, and my hands hurt so much that I could not open the car. All the same, I took eleven photographs of those four metres, and showed them to the woman at the petrol station. Driving home, I did not look at the mountains, as I always had before. I looked at the lines that run over them, mile after mile, and thought about the hands. Somebody had turned every one of those stones round."
+          }
+        ],
+        "questions": [
+          {
+            "type": "match",
+            "ask": "Which paragraph has this information?",
+            "options": [
+              {
+                "letter": "A"
+              },
+              {
+                "letter": "B"
+              },
+              {
+                "letter": "C"
+              },
+              {
+                "letter": "D"
+              },
+              {
+                "letter": "E"
+              },
+              {
+                "letter": "F"
+              },
+              {
+                "letter": "G"
+              }
+            ],
+            "items": [
+              {
+                "id": "long-wall-q1",
+                "n": 1,
+                "text": "how the writer began to see the landscape in a new way",
+                "answer": "G",
+                "why": "On the way home, the writer looked at the walls and not at the mountains.",
+                "proof": "I looked at the lines that run over them"
+              },
+              {
+                "id": "long-wall-q2",
+                "n": 2,
+                "text": "a rule about what to do with something that you have picked up",
+                "answer": "E",
+                "why": "You have to find a place for every stone that you take.",
+                "proof": "you do not put it back on the heap"
+              },
+              {
+                "id": "long-wall-q3",
+                "n": 3,
+                "text": "what these walls are made without",
+                "answer": "A",
+                "why": "The walls are made of stones and of nothing else.",
+                "proof": "no cement, no nails, no glue"
+              },
+              {
+                "id": "long-wall-q4",
+                "n": 4,
+                "text": "why the work was needed",
+                "answer": "B",
+                "why": "A tree had destroyed a piece of the wall, and the sheep could get out.",
+                "proof": "his sheep had been visiting the vegetable gardens in the village"
+              },
+              {
+                "id": "long-wall-q5",
+                "n": 5,
+                "text": "what the people in the group do in their normal life",
+                "answer": "C",
+                "why": "The writer names the jobs of the other people on the course.",
+                "proof": "We had a bus driver, a couple who run a shoe shop"
+              }
+            ]
+          },
+          {
+            "type": "choose",
+            "items": [
+              {
+                "id": "long-wall-q6",
+                "n": 6,
+                "ask": "Why did the writer go on the course?",
+                "options": [
+                  "to help a local farmer",
+                  "to get to know new people",
+                  "to make something real"
+                ],
+                "answer": "c",
+                "why": "The writer answers emails all day, and wanted to have something to show for the work.",
+                "proof": "in the evening there is nothing that I could show to anybody",
+                "not": {
+                  "a": "The farmer needed help, but he had a different reason to be there than the writer.",
+                  "b": "The writer tells us who the others were, but gives another reason for going."
+                }
+              },
+              {
+                "id": "long-wall-q7",
+                "n": 7,
+                "ask": "Who learns this work best, according to Meg?",
+                "options": [
+                  "practical people",
+                  "clever people",
+                  "patient people"
+                ],
+                "answer": "c",
+                "why": "Meg wants people who can look for a long time without becoming angry.",
+                "proof": "Somebody who can look at a gap for ten minutes and still be friendly.",
+                "not": {
+                  "a": "The farmers were practical, but they gave up before lunch.",
+                  "b": "The students were clever, but their walls soon fell down."
+                }
+              },
+              {
+                "id": "long-wall-q8",
+                "n": 8,
+                "ask": "What happened on Sunday afternoon?",
+                "options": [
+                  "Somebody hurt a foot.",
+                  "Some work was done twice.",
+                  "The course ended early."
+                ],
+                "answer": "b",
+                "why": "A metre of the wall moved, so the writer and the judge had to build most of it again.",
+                "proof": "we should please take it down to the knee and begin again",
+                "not": {
+                  "a": "A stone landed beside the foot of the writer, and not on it.",
+                  "c": "They finished at six, in the last light."
+                }
+              },
+              {
+                "id": "long-wall-q9",
+                "n": 9,
+                "ask": "What does the writer think about the finished wall?",
+                "options": [
+                  "It is worth showing.",
+                  "It took too long.",
+                  "It has too few metres."
+                ],
+                "answer": "a",
+                "why": "She took many photographs and showed them to somebody whom she did not know.",
+                "proof": "I took eleven photographs of those four metres",
+                "not": {
+                  "b": "A machine is faster, but all the same the writer took photographs of the wall.",
+                  "c": "The wall has only four metres, but the writer never says that this is too little."
+                }
+              },
+              {
+                "id": "long-wall-q10",
+                "n": 10,
+                "ask": "What does the end of the text say about the old walls?",
+                "options": [
+                  "They were made with great care.",
+                  "They are longer than people think.",
+                  "They have lost some of the stones."
+                ],
+                "answer": "a",
+                "why": "The writer now knows how much work each stone needs.",
+                "proof": "Somebody had turned every one of those stones round.",
+                "not": {
+                  "b": "The walls run for mile after mile, but the writer thinks about the people who built them.",
+                  "c": "The writer thinks of the people who turned the stones round. Nothing is said about lost stones."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sources": {
+    "tasks": [
+      {
+        "id": "message-builders",
+        "title": "Builders in your flat",
+        "subject": "building work at home",
+        "genre": "email",
+        "prompt": "You are going to have a new kitchen, and builders will be in your flat for a week. Write an email to Mr Osman, the neighbour who lives below you.",
+        "cover": [
+          {
+            "point": "say what work will be done, and when",
+            "proof": "three builders will take out my old kitchen and put in a new one"
+          },
+          {
+            "point": "explain how the work may affect him",
+            "proof": "the drill will be loud on the first two days"
+          },
+          {
+            "point": "offer to do something for him",
+            "proof": "you are very welcome to use my living room"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "I said what will happen, and on which days.",
+          "I explained how this could be a problem for him.",
+          "I offered something useful.",
+          "I was polite, but not too formal.",
+          "I began and ended my email in a suitable way.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Dear Mr Osman,\n\nI am writing to let you know that I am getting a new kitchen soon. From Monday 6 to Friday 10 May, three builders will take out my old kitchen and put in a new one. They will start at nine and finish by four.\n\nI am afraid that the drill will be loud on the first two days, and there will also be some dust on the stairs. I will sweep them every evening. The water will be turned off on Wednesday morning, but only for about an hour.\n\nI know that you often work at home, so you are very welcome to use my living room at the front, where it is quieter. I can give you a key.\n\nIf anything worries you, please ring me at any time.\n\nBest wishes,\nDana Kovac"
+      },
+      {
+        "id": "message-lamp",
+        "title": "A dark path",
+        "subject": "a broken street lamp",
+        "genre": "email",
+        "prompt": "The lamp on the path between your street and the bus stop has been broken for a month. Write an email to the town council.",
+        "cover": [
+          {
+            "point": "describe the problem",
+            "proof": "the lamp beside the small bridge has not worked since the beginning of November"
+          },
+          {
+            "point": "explain why it matters to the people who use the path",
+            "proof": "children walk home from school in complete darkness"
+          },
+          {
+            "point": "say what you would like the council to do",
+            "proof": "Could you please send somebody to repair it this week?"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "I said exactly where the problem is.",
+          "I gave a reason why it is important.",
+          "I asked clearly for what I want.",
+          "My email is formal and polite.",
+          "I used words such as \"because\", \"although\" or \"so\".",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Dear Sir or Madam,\n\nI am writing about the path between Elm Road and the bus stop. I am sorry to say that the lamp beside the small bridge has not worked since the beginning of November, and nobody has come to look at it.\n\nThis is a serious problem for many of us. At this time of year, children walk home from school in complete darkness. The path is narrow, and it is often covered with wet leaves. Last week, one of my neighbours fell there and hurt her hand.\n\nCould you please send somebody to repair it this week? If this is not possible, a simple lamp with a battery would already help. Please tell me when the work will be done.\n\nYours faithfully,\nIvan Petrov"
+      },
+      {
+        "id": "message-quiet-place",
+        "title": "A place that few people know",
+        "subject": "a quiet place",
+        "genre": "blog post",
+        "prompt": "You write a blog about the town or village where you live. Write a post about a place there that most visitors never see.",
+        "cover": [
+          {
+            "point": "describe the place",
+            "proof": "a long garden with three old pear trees and a pond"
+          },
+          {
+            "point": "say how you found it",
+            "proof": "I was looking for a toilet"
+          },
+          {
+            "point": "say who would enjoy it, and why",
+            "proof": "Anybody who has had a noisy week will love it"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "My readers can imagine the place.",
+          "I told the story of how I found it.",
+          "I said who should go there, and why.",
+          "My post sounds friendly and personal.",
+          "The first sentence makes people want to read more.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "The garden behind the post office\n\nThousands of people buy stamps in our post office every year, and hardly any of them know what is behind it. There is a green door next to the counter. Open it, and you are standing in a long garden with three old pear trees and a pond.\n\nI found it by accident. I was looking for a toilet, I took the wrong door, and there it was. A man who was feeding the fish told me that the garden is open to everybody, but that nobody ever asks.\n\nAnybody who has had a noisy week will love it. You hear nothing but the birds, and there are two benches in the sun. It is not the right place for football, though!\n\nGo in September, when you can take home a bag of pears."
+      },
+      {
+        "id": "message-wrong-train",
+        "title": "The wrong train",
+        "subject": "a train journey",
+        "genre": "blog post",
+        "prompt": "A travel website is looking for stories about journeys that went wrong but ended well. Write a post about a journey of yours.",
+        "cover": [
+          {
+            "point": "say where you wanted to go",
+            "proof": "I wanted to visit my cousin in Leeds"
+          },
+          {
+            "point": "explain what went wrong",
+            "proof": "I had got on the wrong train"
+          },
+          {
+            "point": "describe how it ended well",
+            "proof": "the three of us still talk on the phone every month"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "I said where I was going, and why.",
+          "I told the story in a clear order.",
+          "I described how it ended.",
+          "I used past tenses, such as \"I was sitting\" and \"I had left\".",
+          "My post is interesting to read.",
+          "I checked my spelling and my full stops."
+        ],
+        "model": "Two hours in the wrong direction\n\nLast winter, I wanted to visit my cousin in Leeds. I found an empty seat, took off my shoes and fell asleep. When I woke up, I saw the sea. There is no sea in Leeds.\n\nI had got on the wrong train, and the next one back was not until the evening. It was snowing, and I was quite angry with myself.\n\nThen the woman opposite me asked if I was hungry. She lived in a small village by the sea, and her husband was cooking fish. I spent the afternoon at their kitchen table, learning a card game that I still do not understand.\n\nI reached my cousin at midnight. That was a year ago, and the three of us still talk on the phone every month."
+      },
+      {
+        "id": "message-leaving-present",
+        "title": "A present for a colleague",
+        "subject": "a leaving present",
+        "genre": "forum post",
+        "prompt": "Somebody has written on a forum: \"A colleague is leaving after ten years. I have to organise a present, and I have no idea how to begin.\" Write a reply.",
+        "cover": [
+          {
+            "point": "suggest a present, and say why it is a good idea",
+            "proof": "a small book with a page from each of you"
+          },
+          {
+            "point": "explain how to collect the money",
+            "proof": "Put an envelope in the kitchen with a list of names"
+          },
+          {
+            "point": "warn about one thing that often goes wrong",
+            "proof": "Do not leave it until the last week"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "I suggested something, with a reason.",
+          "I explained what to do, step by step.",
+          "I warned about a problem.",
+          "My post sounds helpful and friendly.",
+          "I wrote to the person who asked the question.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Hi! I had to do this last year, so I know how you feel.\n\nPeople forget expensive pens, but they keep things that are personal. What about a small book with a page from each of you? Everybody can write a memory or stick in a photo. Our colleague loved hers, and it cost almost nothing.\n\nIf you want to buy something as well, you will need some money. Put an envelope in the kitchen with a list of names, and let people tick their name when they have paid. Do not write down how much each person gave, because some may not have much to spare.\n\nOne warning, though. Do not leave it until the last week! Two people are always on holiday, and one always forgets.\n\nGood luck, and tell us how it went!"
+      },
+      {
+        "id": "message-sharing-flat",
+        "title": "Living with a friend",
+        "subject": "sharing a flat",
+        "genre": "forum post",
+        "prompt": "Somebody has written on a forum: \"My best friend wants us to rent a flat together. I like the idea, but I am worried about our friendship.\" Write a reply.",
+        "cover": [
+          {
+            "point": "describe an experience that you or somebody you know has had",
+            "proof": "I shared a flat with my oldest friend for two years"
+          },
+          {
+            "point": "explain what can cause problems",
+            "proof": "It was never about big things"
+          },
+          {
+            "point": "give some advice about what to agree on first",
+            "proof": "write down who cleans what, and how you will pay the bills"
+          }
+        ],
+        "words": [
+          100,
+          140
+        ],
+        "checklist": [
+          "I described a real or invented experience.",
+          "I explained at least one problem.",
+          "I gave clear advice.",
+          "My post sounds kind and natural.",
+          "I wrote to the person who asked the question.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Hello! I understand why you are worried, because I was too.\n\nI shared a flat with my oldest friend for two years, and we are still friends today. It was lovely to come home to somebody who knew me so well.\n\nWe did have some arguments, though. It was never about big things. I like to go to bed early, and he liked to cook at eleven at night. For weeks I said nothing, and then I shouted at him about a pan.\n\nSo my advice is to talk before you move in. Sit down together and write down who cleans what, and how you will pay the bills. Ask about visitors as well. If you cannot talk about these things now, it will not be easier later.\n\nIf you can, go ahead! You might have a wonderful time."
+      }
+    ]
+  },
+  "writing": {
+    "tasks": [
+      {
+        "id": "essay-free-buses",
+        "title": "Free buses and trains",
+        "subject": "free public transport",
+        "genre": "essay",
+        "prompt": "Some people think that buses and trains in cities should be free for everybody. Write an essay about this idea.",
+        "cover": [
+          {
+            "point": "who would gain from it",
+            "proof": "people with little money would gain the most"
+          },
+          {
+            "point": "how a city could pay for it",
+            "proof": "drivers could pay more for parking in the centre"
+          },
+          {
+            "point": "what it would mean for the traffic",
+            "proof": "many short journeys by car would no longer make sense"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I used words such as \"however\" and \"therefore\".",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "In most cities, travelling by bus or train costs money, and the prices go up almost every year. Some people believe that public transport should be free. In this essay, I will look at this idea and give my own opinion.\n\nIt is clear that people with little money would gain the most. For a family with three children, a trip to the park can cost as much as a meal. If tickets were free, they could go out more often, and it would also be easier for them to reach a better job.\n\nHowever, buses and trains have to be paid for. One answer is that drivers could pay more for parking in the centre. This would also change the traffic, because many short journeys by car would no longer make sense. As a result, the buses would be faster, and the air would be cleaner.\n\nIn conclusion, I think that free transport is a good idea, but only if there are enough buses. A free bus that is always full helps nobody. A city should therefore buy more buses first, and then stop selling tickets."
+      },
+      {
+        "id": "essay-four-days",
+        "title": "Four days of work",
+        "subject": "a shorter working week",
+        "genre": "essay",
+        "prompt": "Some companies let people work four days a week for the same pay. Write an essay about this idea.",
+        "cover": [
+          {
+            "point": "what it means for the people who work there",
+            "proof": "people would have time to rest"
+          },
+          {
+            "point": "what it means for the company",
+            "proof": "tired people make mistakes, and mistakes are expensive"
+          },
+          {
+            "point": "jobs where it may be difficult",
+            "proof": "a hospital cannot close on Fridays"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I used words such as \"on the other hand\" and \"for this reason\".",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "For a long time, five days of work and two free days have seemed normal. Now some companies have given their staff a third free day without paying them less. This essay looks at what this means and where it could work.\n\nFor the staff, the advantages are easy to see. With one more free day, people would have time to rest, to see their parents or to go to the dentist without asking for permission. They would probably be happier, and less often ill.\n\nThe company can gain as well. It is well known that tired people make mistakes, and mistakes are expensive. Many meetings could also be shorter. On the other hand, a hospital cannot close on Fridays, and neither can a bus company. Such places would need more staff, and this costs a lot of money.\n\nTo sum up, I believe that a shorter week is a good idea for many offices. For other jobs, we have to look for different answers, such as longer holidays. What matters most is that the people who look after us are not forgotten."
+      },
+      {
+        "id": "essay-museums",
+        "title": "Free museums",
+        "subject": "the price of museums",
+        "genre": "essay",
+        "prompt": "Some people think that nobody should have to pay to visit a museum. Write an essay about this idea.",
+        "cover": [
+          {
+            "point": "what museums give to people",
+            "proof": "a museum can make an old story real"
+          },
+          {
+            "point": "what could happen if they were free",
+            "proof": "people could come in for only twenty minutes"
+          },
+          {
+            "point": "who should pay for them",
+            "proof": "visitors from other countries could pay a small price"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I linked my ideas with words such as \"for example\" and \"however\".",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Some museums are free, while others cost as much as an evening at the theatre. People do not agree about which is better. I will discuss both sides and then say what I think.\n\nNobody doubts that museums are useful. For a child who has only read about the past, a museum can make an old story real. Adults learn something too, and they do it without exams or homework.\n\nIf there were no tickets, more people would go. They would also go in a different way, because people could come in for only twenty minutes, look at one picture and leave again. However, the lights, the guards and the repairs still cost money. If nobody pays at the door, everybody pays through taxes, even those who never go.\n\nIn my opinion, a museum should be free for the people who live in the country, because it belongs to them. In contrast, visitors from other countries could pay a small price, as they do for a hotel or a meal. In this way, the doors would be open, and the roof would still be repaired."
+      },
+      {
+        "id": "essay-playing-outside",
+        "title": "Playing outside alone",
+        "subject": "children playing outside",
+        "genre": "essay",
+        "prompt": "Many children today are not allowed to play outside without an adult. Write an essay about whether this is right.",
+        "cover": [
+          {
+            "point": "why parents are careful",
+            "proof": "there are far more cars than there were forty years ago"
+          },
+          {
+            "point": "what children learn when they play without adults",
+            "proof": "they have to solve their own problems"
+          },
+          {
+            "point": "what a town could do to help",
+            "proof": "a street could be closed to cars for a few hours a week"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I used different words, and did not repeat \"children\" too often.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "When my parents were young, they played in the street until it was dark. Today, many children only go out when an adult comes with them. The question is whether this is good for them.\n\nIt is easy to understand why parents are careful. In most towns, there are far more cars than there were forty years ago, and drivers do not always look. In addition, parents often do not know their neighbours, so they cannot be sure that somebody will help if a child falls.\n\nNevertheless, something important is lost. When boys and girls play without adults, they have to solve their own problems. They make rules, they argue, and they become friends again. No teacher can do this for them.\n\nI therefore think that most children over eight should be allowed to play outside alone, but not everywhere. Towns can help with this. For example, a street could be closed to cars for a few hours a week. The neighbours would soon know every child, and parents would worry less. In the end, a safe street is better than a locked door."
+      },
+      {
+        "id": "essay-visitors",
+        "title": "Too many visitors",
+        "subject": "too many tourists",
+        "genre": "essay",
+        "prompt": "Some beautiful towns let in only a certain number of tourists each day. Write an essay about whether this is a good idea.",
+        "cover": [
+          {
+            "point": "what tourists bring to a town",
+            "proof": "hotels, cafés and small shops would not exist without them"
+          },
+          {
+            "point": "what problems too many visitors cause",
+            "proof": "flats are rented to tourists, and young families have to move away"
+          },
+          {
+            "point": "whether a limit is fair",
+            "proof": "a limit is not fair to everybody"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I looked at more than one side.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Tourism is growing, and some small towns now receive more visitors in a day than they have people living there. A few of them have decided to let in only a limited number. Is this the right answer?\n\nThere is no doubt that tourists are good for a town in many ways. In some places, hotels, cafés and small shops would not exist without them. Visitors also give people a reason to look after old buildings.\n\nHowever, too many guests can destroy what they came to see. The streets are so full that nobody can enjoy them. What is worse, flats are rented to tourists, and young families have to move away. After some years, the town looks perfect, but nobody lives in it.\n\nIt is true that a limit is not fair to everybody. Somebody who has saved for years may arrive on the wrong day. For this reason, I would allow people to book a place early and free of charge. All in all, I am in favour of a limit, because a town is first of all a home, and only then an attraction."
+      },
+      {
+        "id": "essay-daily-sport",
+        "title": "Sport every day",
+        "subject": "sport at school",
+        "genre": "essay",
+        "prompt": "Some people say that every school should offer an hour of sport each day. Write an essay about this suggestion.",
+        "cover": [
+          {
+            "point": "how it could help pupils",
+            "proof": "after an hour of movement, many pupils find it easier to listen"
+          },
+          {
+            "point": "what schools would have to change",
+            "proof": "the day would be longer, or another subject would lose time"
+          },
+          {
+            "point": "pupils who do not enjoy sport",
+            "proof": "some pupils are always chosen last"
+          }
+        ],
+        "words": [
+          150,
+          200
+        ],
+        "checklist": [
+          "My introduction says what the question is.",
+          "My conclusion gives my opinion clearly.",
+          "Each paragraph has one main idea.",
+          "I wrote about all three points.",
+          "I gave reasons or examples.",
+          "I linked my paragraphs clearly.",
+          "I checked my spelling, my verbs and my full stops."
+        ],
+        "model": "Most pupils have sport once or twice a week, and they sit for the rest of the time. For this reason, some people would like to have an hour of sport on every school day. I will discuss the advantages and the difficulties.\n\nThe main advantage is health, but it is not the only one. Teachers often say that after an hour of movement, many pupils find it easier to listen. Playing in a team also teaches young people to lose without becoming angry.\n\nOn the other hand, a school day has only so many hours. Either the day would be longer, or another subject would lose time, and few people would like to give up music or science. We should also remember that some pupils are always chosen last. For them, five hours a week could feel like a punishment.\n\nIn conclusion, I support the idea, but it should not always mean football. If pupils could choose between dancing, walking and climbing, for example, nearly everybody would find something. An hour that people enjoy does more good than an hour that they fear."
+      }
+    ]
   }
 }
