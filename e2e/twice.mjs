@@ -65,7 +65,8 @@ export async function twiceAt({ step, open, fits, size, viewport, phone }) {
     let off = true; const q = await enter('exchange', /404|Failed to load|ERR_FAILED/, async ({ context }) => { await context.route(/exchange-1-a-heard\.mp3/, r => (off ? r.fulfill({ status: 404, body: '' }) : r.continue())); }); await q.begin(); await q.now('Time to read'); await q.answer(stretches('exchange')[0]); await q.tap('Play it now'); await q.now('No sound'); await fits(q.page, 'tw-missing', true); off = false; await q.tap('Try again'); await q.now('Time to read'); await q.tap('Play it now'); await q.on(/^Second time$/); await q.now('Both times are over'); await q.tap('Check'); await q.says('3 of 3 right'); assert.deepEqual(mine(await q.state()).map(x => x.score), [[3, 3]]); await q.context.close();
   });
 
-  const sit = (quiet, before = async () => {}) => enter('listen', quiet, async q => { await q.page.addInitScript(() => { window.rate = 8; }); await before(q); });
+  // Always the first set: the mock exam takes any of those that were heard least.
+  const sit = (quiet, before = async () => {}) => enter('listen', quiet, async q => { await q.page.addInitScript(() => { window.rate = 8; Math.random = () => 0; }); await before(q); });
   await step(`${size}: Skills for English listening, a sound that stands still, and one that never begins`, async () => {
     const p = await sit(NONE, ({ page }) => page.addInitScript(DEAF)), { page, tap, on } = p; await tap('Check the sound'); await p.ready(); await on(/^Part 1, recording 1 of 10, second time$/);
     const { at, count } = await freeze(page); await p.now('Interrupted'); assert.ok(Math.abs((await placeNow(page)).at - at) < .3); await tap('Go on'); await on(/^Part 1, recording 2 of 10, first time/); assert.equal((await placeNow(page)).count, count + 2, 'the tone and the next recording');
