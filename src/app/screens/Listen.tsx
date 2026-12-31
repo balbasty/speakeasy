@@ -10,7 +10,7 @@ import { Player, type Sound } from '../lib/player.ts';
 import { go, useGuard, useUnload } from '../lib/router.ts';
 import { addPractice, type Practice } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
-import { blocksOf, hereFor, isOnce, type Block, type Exam, type HeardPhase, type Recording, type Speaker, type ToHear } from '../lib/types.ts';
+import { asked, blocksOf, hereFor, isOnce, type Block, type Exam, type HeardPhase, type Recording, type Speaker, type ToHear } from '../lib/types.ts';
 import { stayAwake } from '../lib/wake.ts';
 import { asSentence, Dialog, Icon, Title, plain, plural, upper, type IconName } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -182,7 +182,9 @@ const STEPS: Record<HeardPhase, string[]> = {
   exchange: ['Section 1 has three sentences to complete, and section 2 has seven questions. You get time to read before each.', 'You hear a section two times. Answer while it plays.', 'After each section, the app shows what is right, and why.'],
   account: ['You have one minute to read the notes. They are in the order of the talk.', 'You hear one person talking, two times. Write one or two words in each gap, or a number.', 'Then the app shows what is right, and why. A wrong letter makes an answer wrong.'],
 };
-const stepsOf = (exam: Exam, phase: HeardPhase): string[] => (phase === 'debate' && peopleIn(exam) > 2 ? STEPS.debate.with(1, `You hear ${inLetters(peopleIn(exam))} people who do not fully agree, two times. Choose the best answers.`) : STEPS[phase]);
+/** Where the conversation is one stretch, and where a talk has words to choose from. */
+const WHOLE_TALK = ['You have one minute to read ten questions. They are in the order of the conversation.', 'You hear a woman and a man, two times. Answer while it plays.', 'Then the app shows what is right, and why.'], FROM_LISTS = ['You have one minute to read ten sentences. They are in the order of the talk.', 'You hear one person talking, two times. Choose a word for each gap. There are two lists of ten words, and you need five of each.', 'Then the app shows what is right, and why.'];
+const stepsOf = (exam: Exam, phase: HeardPhase): string[] => (phase === 'exchange' && !asked(exam, phase, 'gaps') ? WHOLE_TALK : phase === 'account' && asked(exam, phase, 'match') ? FROM_LISTS : phase === 'debate' && peopleIn(exam) > 2 ? STEPS.debate.with(1, `You hear ${inLetters(peopleIn(exam))} people who do not fully agree, two times. Choose the best answers.`) : STEPS[phase]);
 
 /** The exercises of a page, from the start to the look back. `children`: the page before the start. It gets what to do when somebody starts. */
 function Rounds({ exam, title, art, fresh, first, children }: { exam: Exam; title: string; art: HeardPhase | 'mix'; /** Things to hear again, after the end. */ fresh: () => void; /** What is likely to come, so that the first sound comes at once. */ first: readonly Thing[]; children: (begin: (things: readonly Thing[]) => void) => ComponentChildren }) {

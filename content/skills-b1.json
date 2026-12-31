@@ -4,13 +4,6 @@
  "level": "B1",
  "source": "https://skillsforenglish.com/test/prepare/",
  "computer": true,
- "partly": {
-  "here": "speaking, reading and writing",
-  "missing": [
-   "listening"
-  ],
-  "minutes": 174
- },
  "apart": [
   [
    "day-food",
@@ -75,6 +68,38 @@
   [
    "message-class",
    "essay-online-class"
+  ],
+  [
+   "account-3-cycling",
+   "long-driving"
+  ],
+  [
+   "account-2-caves",
+   "info-lighthouse"
+  ],
+  [
+   "clip-2-castle",
+   "info-lighthouse"
+  ],
+  [
+   "exchange-3-swap",
+   "message-hotel"
+  ],
+  [
+   "clip-2-dance",
+   "role-evening"
+  ],
+  [
+   "clip-2-suitcase",
+   "role-lost"
+  ],
+  [
+   "clip-1-table",
+   "role-dinner"
+  ],
+  [
+   "clip-3-cook",
+   "role-work"
   ]
  ],
  "greeting": [
@@ -1156,6 +1181,3777 @@
  "beep": {
   "id": "beep",
   "text": "A beep."
+ },
+ "heard": {
+  "plays": 2,
+  "minutes": 40,
+  "parts": [
+   {
+    "phase": "clips",
+    "minutes": 15
+   },
+   {
+    "phase": "exchange",
+    "minutes": 13
+   },
+   {
+    "phase": "account",
+    "minutes": 10,
+    "name": "A talk with word lists"
+   }
+  ],
+  "sets": [
+   {
+    "id": "heard-1",
+    "clips": [
+     "clip-1-lock",
+     "clip-1-cat",
+     "clip-1-table",
+     "clip-1-weather",
+     "clip-1-late",
+     "clip-1-shop",
+     "clip-1-flat",
+     "clip-1-class",
+     "clip-1-present",
+     "clip-1-car"
+    ],
+    "exchange": [
+     "exchange-1-party"
+    ],
+    "account": [
+     "account-1-donkey"
+    ]
+   },
+   {
+    "id": "heard-2",
+    "clips": [
+     "clip-2-dance",
+     "clip-2-water",
+     "clip-2-suitcase",
+     "clip-2-castle",
+     "clip-2-son",
+     "clip-2-bridge",
+     "clip-2-letter",
+     "clip-2-post",
+     "clip-2-evening",
+     "clip-2-theatre"
+    ],
+    "exchange": [
+     "exchange-2-boat"
+    ],
+    "account": [
+     "account-2-caves"
+    ]
+   },
+   {
+    "id": "heard-3",
+    "clips": [
+     "clip-3-glasses",
+     "clip-3-holiday",
+     "clip-3-cook",
+     "clip-3-van",
+     "clip-3-factory",
+     "clip-3-wedding",
+     "clip-3-ants",
+     "clip-3-lamp",
+     "clip-3-walkers",
+     "clip-3-wheel"
+    ],
+    "exchange": [
+     "exchange-3-swap"
+    ],
+    "account": [
+     "account-3-cycling"
+    ]
+   }
+  ],
+  "pauses": {
+   "start": 4,
+   "read": 60,
+   "own": 10,
+   "between": [
+    5,
+    10,
+    10
+   ],
+   "after": [
+    10,
+    10,
+    10
+   ],
+   "check": [
+    30,
+    30,
+    30
+   ]
+  },
+  "lines": {
+   "opening": [
+    {
+     "id": "heard-opening-1",
+     "text": "This is a practice listening test, made for this app. It has three parts."
+    },
+    {
+     "id": "heard-opening-2",
+     "text": "You will hear everything two times. There is a tone before each time."
+    }
+   ],
+   "clips": {
+    "id": "heard-clips",
+    "text": "Part 1. You will hear ten short recordings, with one question about each. Look at questions 1 to 10."
+   },
+   "ends": [
+    {
+     "id": "heard-end-1",
+     "text": "That is the end of part 1. You can check your answers now."
+    },
+    {
+     "id": "heard-end-2",
+     "text": "That is the end of part 2. You can check your answers now."
+    },
+    {
+     "id": "heard-end-3",
+     "text": "That is the end of part 3. You can check your answers now."
+    }
+   ],
+   "over": {
+    "id": "heard-over",
+    "text": "That is the end of the listening test."
+   }
+  }
+ },
+ "clips": {
+  "items": [
+   {
+    "id": "clip-1-lock",
+    "title": "A key that was lost",
+    "subject": "a lost key",
+    "recording": {
+     "id": "clip-1-lock-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a friend"
+      },
+      {
+       "sex": "m",
+       "as": "Daniel"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Did you find the key to your bicycle lock, Daniel?"
+      },
+      {
+       "by": 1,
+       "text": "Yes, at last. I thought that I'd left it in the lock, so I ran all the way to the station. The bicycle was there, but no key."
+      },
+      {
+       "by": 0,
+       "text": "And in your coat pocket? It's got a hole, hasn't it?"
+      },
+      {
+       "by": 1,
+       "text": "I've repaired that. No, my sister had cleaned the kitchen, and she puts everything small into that blue bowl. The key was in there, under the lemons."
+      },
+      {
+       "by": 0,
+       "text": "So she knew all the time?"
+      },
+      {
+       "by": 1,
+       "text": "Of course. She thought it was very funny."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-lock-q",
+        "n": 1,
+        "ask": "Where was the key?",
+        "options": [
+         "in a coat pocket",
+         "in a fruit bowl",
+         "in the bicycle lock"
+        ],
+        "answer": "b",
+        "why": "His sister had put it in a bowl, and it was under the lemons.",
+        "not": {
+         "a": "He has repaired the hole in his pocket, and the key was not there.",
+         "c": "He ran to the station, but the key was not in the lock."
+        },
+        "proof": "The key was in there, under the lemons",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-cat",
+    "title": "Looking after a cat",
+    "subject": "looking after a cat",
+    "recording": {
+     "id": "clip-1-cat-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a neighbour"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hi Ben, it's Rosa from number six. Thanks for looking after my cat next week. It isn't much work. Her food comes out of a machine at seven o'clock, and she's just finished her medicine, so you can forget about that. But she can't open the back door, of course. She likes to walk around the garden for ten minutes before she goes to sleep. If you call her name, she comes in again. Could you do that every evening? You'll find the key under the blue flowerpot."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-cat-q",
+        "n": 2,
+        "ask": "What does Rosa want Ben to do every evening?",
+        "options": [
+         "give the cat some food",
+         "give the cat some medicine",
+         "let the cat go outside"
+        ],
+        "answer": "c",
+        "why": "The cat wants to walk around the garden, but she cannot open the door.",
+        "not": {
+         "a": "A machine gives the cat her food.",
+         "b": "The cat does not need any more medicine."
+        },
+        "proof": "She likes to walk around the garden for ten minutes",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-table",
+    "title": "A table in a restaurant",
+    "subject": "a table in a restaurant",
+    "recording": {
+     "id": "clip-1-table-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a waiter"
+      },
+      {
+       "sex": "f",
+       "as": "Mrs Lane"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good morning, Mrs Lane. You have a table by the window for tonight, haven't you?"
+      },
+      {
+       "by": 1,
+       "text": "Yes, but could I change something?"
+      },
+      {
+       "by": 0,
+       "text": "Would you like to sit downstairs?"
+      },
+      {
+       "by": 1,
+       "text": "No, we love that table. And the number of guests is right. But my mother's train gets here at five, and she'll be terribly hungry. We can't let her wait until eight!"
+      },
+      {
+       "by": 0,
+       "text": "I see. Our cook begins at six. Would half past six be all right?"
+      },
+      {
+       "by": 1,
+       "text": "That's perfect. Then she can have some cake at the station first."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-table-q",
+        "n": 3,
+        "ask": "What does Mrs Lane want to change?",
+        "options": [
+         "the number of guests",
+         "the place of the table",
+         "the time of the dinner"
+        ],
+        "answer": "c",
+        "why": "Her mother will be hungry, so they want to eat at half past six.",
+        "not": {
+         "a": "She says that the number is right.",
+         "b": "They love the table by the window."
+        },
+        "proof": "We can't let her wait until eight!",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-weather",
+    "title": "The weekend weather",
+    "subject": "the weekend weather",
+    "recording": {
+     "id": "clip-1-weather-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a radio presenter"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "And now the weather for the coast. Tomorrow, Friday, will be a windy day, so please stay away from the cliffs, and hold on to your hats. The wind goes in the night, but you'll need your umbrella on Saturday. It'll begin before breakfast, and it won't stop until the evening. So that's a good day for a museum. On Sunday you can put your umbrella away again. It'll be cloudy, and quite cold for May. But there'll be some sun again from Monday."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-weather-q",
+        "n": 4,
+        "ask": "What will the weather be like on Saturday?",
+        "options": [
+         "rainy",
+         "cloudy",
+         "windy"
+        ],
+        "answer": "a",
+        "why": "People will need an umbrella from the morning to the evening.",
+        "not": {
+         "b": "Sunday will be cloudy.",
+         "c": "Friday will be windy."
+        },
+        "proof": "you'll need your umbrella on Saturday",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-late",
+    "title": "Late for a meeting",
+    "subject": "being late for a meeting",
+    "recording": {
+     "id": "clip-1-late-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a colleague"
+      },
+      {
+       "sex": "m",
+       "as": "Paul"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Paul! We began at nine. Did you go to the wrong room again?"
+      },
+      {
+       "by": 1,
+       "text": "No, no. I know that we're in room twelve today."
+      },
+      {
+       "by": 0,
+       "text": "So did you stop for a coffee?"
+      },
+      {
+       "by": 1,
+       "text": "I didn't even have one at home! I was running down Mill Street with my shoes in my hand. And when I came round the corner, it was just leaving. The driver saw me, and he waved. The next one came half an hour later."
+      },
+      {
+       "by": 0,
+       "text": "Oh dear. Well, here is a chair. And there's one biscuit left."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-late-q",
+        "n": 5,
+        "ask": "Why is Paul late?",
+        "options": [
+         "He missed his bus.",
+         "He went to the wrong room.",
+         "He stopped for a coffee."
+        ],
+        "answer": "a",
+        "why": "It was leaving when he came round the corner, and he had to wait for the next one.",
+        "not": {
+         "b": "He knows that the meeting is in room twelve.",
+         "c": "He has not had any coffee today."
+        },
+        "proof": "when I came round the corner, it was just leaving",
+        "focus": "reason"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-shop",
+    "title": "A problem in a shop",
+    "subject": "a problem in a big shop",
+    "recording": {
+     "id": "clip-1-shop-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man who works in a shop"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good afternoon, ladies and gentlemen. We have a problem with our tills here on the ground floor. An engineer is working on them, but he'll need another hour. Until then, please take your shopping up to the toy department and pay there. You don't need cash, because cards work as usual. When you have paid, please come down again and leave by the main door. The small door behind the toys isn't an exit, and it makes a terrible noise if you open it. We're very sorry about this."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-shop-q",
+        "n": 6,
+        "ask": "What do customers have to do at the moment?",
+        "options": [
+         "pay in cash",
+         "use another door",
+         "go upstairs"
+        ],
+        "answer": "c",
+        "why": "The tills on the ground floor are not working, so people pay in the toy department.",
+        "not": {
+         "a": "Cards work as usual.",
+         "b": "People should leave by the main door, as always."
+        },
+        "proof": "please take your shopping up to the toy department and pay there",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-flat",
+    "title": "A new flat",
+    "subject": "moving to a new flat",
+    "recording": {
+     "id": "clip-1-flat-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a friend"
+      },
+      {
+       "sex": "f",
+       "as": "Leila"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "How's the new flat, Leila? Is the rent really so low?"
+      },
+      {
+       "by": 1,
+       "text": "It was. They put it up in March, so now I pay as much as you do."
+      },
+      {
+       "by": 0,
+       "text": "Are the neighbours friendly?"
+      },
+      {
+       "by": 1,
+       "text": "I never see them. I hear them, though. They've just bought a drum."
+      },
+      {
+       "by": 0,
+       "text": "So you want to move again?"
+      },
+      {
+       "by": 1,
+       "text": "No! Every morning I open the curtains, and there's the whole harbour, and the big ships are going out. I stand there with my tea, and I forget everything else."
+      },
+      {
+       "by": 0,
+       "text": "Even the drum?"
+      },
+      {
+       "by": 1,
+       "text": "Well, nearly."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-flat-q",
+        "n": 7,
+        "ask": "What does Leila like about her new flat?",
+        "options": [
+         "the view",
+         "the neighbours",
+         "the rent"
+        ],
+        "answer": "a",
+        "why": "From her window she can see the harbour and the ships.",
+        "not": {
+         "b": "She never sees them, and they are noisy.",
+         "c": "It went up in March, and it is not low any more."
+        },
+        "proof": "I open the curtains, and there's the whole harbour",
+        "focus": "opinion"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-class",
+    "title": "A message from a teacher",
+    "subject": "a family tree at school",
+    "recording": {
+     "id": "clip-1-class-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a teacher"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello, this is Mr Dean, your children's teacher. On Friday our class is going to make a big family tree for the wall. They'll work with a lot of paint, but we have an old shirt for each child, so their clothes will stay clean. They don't need any food for lunch either, because the school kitchen is making pizza for us. But could you please look for a picture of somebody in your family? It can be quite small, and you'll get it back next week."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-class-q",
+        "n": 8,
+        "ask": "What should the children bring on Friday?",
+        "options": [
+         "some food",
+         "an old shirt",
+         "a photo"
+        ],
+        "answer": "c",
+        "why": "The class needs pictures of people in the family for the tree.",
+        "not": {
+         "a": "The school kitchen is making pizza.",
+         "b": "The school has old shirts for all of them."
+        },
+        "proof": "could you please look for a picture of somebody in your family",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-present",
+    "title": "A present for Martin",
+    "subject": "a present for a colleague",
+    "recording": {
+     "id": "clip-1-present-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man in an office"
+      },
+      {
+       "sex": "f",
+       "as": "his colleague"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Martin's leaving us on Friday. What can we give him? How about a book about trains?"
+      },
+      {
+       "by": 1,
+       "text": "His wife says that there are books on every chair in their house."
+      },
+      {
+       "by": 0,
+       "text": "A ticket for the zoo, then. He loves animals."
+      },
+      {
+       "by": 1,
+       "text": "He's moving to Scotland on Saturday! When could he go?"
+      },
+      {
+       "by": 0,
+       "text": "Well, you know that big plant beside his desk? He talks to it every morning."
+      },
+      {
+       "by": 1,
+       "text": "That old thing? Yes, he'd be so happy. But it isn't ours. It belongs to the company."
+      },
+      {
+       "by": 0,
+       "text": "I'll ask the boss. I'm sure she'll say yes."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-present-q",
+        "n": 9,
+        "ask": "What do they want to give Martin?",
+        "options": [
+         "a train book",
+         "an office plant",
+         "a zoo ticket"
+        ],
+        "answer": "b",
+        "why": "He looks after the plant beside his desk, and they will ask if he can have it.",
+        "not": {
+         "a": "He has too many books.",
+         "c": "He is moving to Scotland, so he could not use it."
+        },
+        "proof": "you know that big plant beside his desk",
+        "focus": "agreement"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-1-car",
+    "title": "Selling a car",
+    "subject": "selling a car",
+    "recording": {
+     "id": "clip-1-car-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman talking about her car"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Last month I sold my car. My neighbours all say that they understand me, because it's so hard to park in our street. But I've got a garage! And it didn't cost me much, because my brother is a mechanic, and he repaired it for nothing. No, last winter I was on a mountain road in the snow, and the car turned round twice. Nothing happened. But after that, my hands were wet every time I held the wheel. Now I take the train, and I read a lot."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-1-car-q",
+        "n": 10,
+        "ask": "Why did the woman sell her car?",
+        "options": [
+         "It cost her too much.",
+         "She was afraid to drive.",
+         "She could not park it."
+        ],
+        "answer": "b",
+        "why": "Something happened in the snow, and after that her hands were wet every time.",
+        "not": {
+         "a": "Her brother repaired it for nothing.",
+         "c": "Her neighbours think so, but she has a garage."
+        },
+        "proof": "after that, my hands were wet every time I held the wheel",
+        "focus": "reason"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-dance",
+    "title": "A dance class",
+    "subject": "a dance class",
+    "recording": {
+     "id": "clip-2-dance-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman at a dance school"
+      },
+      {
+       "sex": "m",
+       "as": "a caller"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Marlo's Dance School, good morning."
+      },
+      {
+       "by": 1,
+       "text": "Hello. My wife and I would like to learn the tango. Have you got two places on Wednesday evening?"
+      },
+      {
+       "by": 0,
+       "text": "Wednesday's full, I'm afraid. But there's a new class on Thursday evening, and one on Monday."
+      },
+      {
+       "by": 1,
+       "text": "My wife works on Thursday evening. And on Monday I always play cards with my brother."
+      },
+      {
+       "by": 0,
+       "text": "Shall I ring you when somebody leaves the Wednesday class?"
+      },
+      {
+       "by": 1,
+       "text": "No, no. My brother always wins, so I won't miss those cards. Please write our names down for next week."
+      },
+      {
+       "by": 0,
+       "text": "Lovely!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-dance-q",
+        "n": 1,
+        "ask": "When are the man and his wife going to dance?",
+        "options": [
+         "on Monday",
+         "on Wednesday",
+         "on Thursday evening"
+        ],
+        "answer": "a",
+        "why": "He is going to stop playing cards on Mondays.",
+        "not": {
+         "b": "That class is full, and he does not want to wait.",
+         "c": "His wife works then."
+        },
+        "proof": "My brother always wins, so I won't miss those cards",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-water",
+    "title": "A message from a neighbour",
+    "subject": "a call from a neighbour",
+    "recording": {
+     "id": "clip-2-water-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "Viktor"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello Sonia, this is Viktor from upstairs. Don't be afraid, you needn't look at your ceiling. The water's all in my bath, and it can't get out. But I can't get it out either! I've already found a plumber, and he'll be here at six. The problem is that I'm still on the train, and I won't be home before eight. You've still got my key from the summer, haven't you? Could you go up with him, and perhaps show him the bathroom? I'll bring you some chocolate!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-water-q",
+        "n": 2,
+        "ask": "What does Viktor want Sonia to do?",
+        "options": [
+         "look for a plumber",
+         "let somebody in",
+         "check her ceiling"
+        ],
+        "answer": "b",
+        "why": "Viktor is on the train, so Sonia should go up with the plumber and use her key.",
+        "not": {
+         "a": "He has already found one.",
+         "c": "He says that she need not look at it, because the water is all in his bath."
+        },
+        "proof": "Could you go up with him",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-suitcase",
+    "title": "Buying a suitcase",
+    "subject": "buying a suitcase",
+    "recording": {
+     "id": "clip-2-suitcase-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a shop assistant"
+      },
+      {
+       "sex": "f",
+       "as": "a customer"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "This red one is our lightest suitcase, madam. It's only two kilos."
+      },
+      {
+       "by": 1,
+       "text": "It's pretty. But my daughter has the same one, and we'd always take the wrong one."
+      },
+      {
+       "by": 0,
+       "text": "Then what about the grey one? It's the biggest one that you can take on a plane."
+      },
+      {
+       "by": 1,
+       "text": "I'd only fill it with shoes. What about this one? It's only £20!"
+      },
+      {
+       "by": 0,
+       "text": "It's not very strong, I'm afraid. It's good for one trip, perhaps two."
+      },
+      {
+       "by": 1,
+       "text": "I only need it once. I'm moving to Spain, and I'm not coming back."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-suitcase-q",
+        "n": 3,
+        "ask": "Which suitcase does the woman want?",
+        "options": [
+         "the lightest one",
+         "the biggest one",
+         "the cheapest one"
+        ],
+        "answer": "c",
+        "why": "It is only £20, and she needs it only once.",
+        "not": {
+         "a": "Her daughter has the same one.",
+         "b": "She would only fill it with shoes."
+        },
+        "proof": "I only need it once",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-castle",
+    "title": "A tour of a castle",
+    "subject": "a tour of a castle",
+    "recording": {
+     "id": "clip-2-castle-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a guide"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Welcome to Hartwell Castle, everybody. My name's Joan. This morning we're going to see the old kitchen, the high tower and the garden. I usually begin in the kitchen, because it's warm in there. But there's a group of schoolchildren in it at the moment, and they're making soup. And the tower's best at the end, when you've seen everything from below. So please put your coats on again and follow me outside. Be careful with the geese, and hold your sandwiches up high. They're not afraid of anybody."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-castle-q",
+        "n": 4,
+        "ask": "Where is the group going first?",
+        "options": [
+         "to the high tower",
+         "to the garden",
+         "to the old kitchen"
+        ],
+        "answer": "b",
+        "why": "The kitchen is full, and the tower comes at the end, so they go outside.",
+        "not": {
+         "a": "The tower is best at the end of the tour.",
+         "c": "Schoolchildren are cooking there at the moment."
+        },
+        "proof": "So please put your coats on again and follow me outside",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-son",
+    "title": "A son who has moved out",
+    "subject": "a son who has moved out",
+    "recording": {
+     "id": "clip-2-son-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a friend"
+      },
+      {
+       "sex": "m",
+       "as": "a father"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "So your son's moved out at last. You must be happy! You've got your bathroom back."
+      },
+      {
+       "by": 1,
+       "text": "That's what I thought, too. But his flat's above a night club, and he can only cook eggs. I ring him every evening, and he doesn't answer. And then I can't sleep."
+      },
+      {
+       "by": 0,
+       "text": "And your wife? Is she lonely without him?"
+      },
+      {
+       "by": 1,
+       "text": "Not at all. She's already painted his room yellow, and she's got her sewing machine in there. She says that I should ring him once a week."
+      },
+      {
+       "by": 0,
+       "text": "She's right, you know."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-son-q",
+        "n": 5,
+        "ask": "How does the man feel now?",
+        "options": [
+         "happy",
+         "lonely",
+         "worried"
+        ],
+        "answer": "c",
+        "why": "He rings his son every evening, and cannot sleep if there is no answer.",
+        "not": {
+         "a": "He thought that he would be happy, but he cannot sleep.",
+         "b": "His friend asks if his wife is lonely."
+        },
+        "proof": "I ring him every evening, and he doesn't answer",
+        "focus": "feeling"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-bridge",
+    "title": "The traffic news",
+    "subject": "the traffic news",
+    "recording": {
+     "id": "clip-2-bridge-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a radio presenter"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "It's five o'clock, and here's the traffic news. The accident on the Penrose road is over, and the cars there are moving again. The large animal that was walking along the coast road is back on its farm. It was a cow, and she's fine. But you still can't use Mill Bridge. The wind blew all night, and early this morning, part of the old wall fell into the river. The engineers need two or three days. So please drive through Stoke until Friday."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-bridge-q",
+        "n": 6,
+        "ask": "Why is Mill Bridge closed?",
+        "options": [
+         "because of an accident",
+         "because of a storm",
+         "because of an animal"
+        ],
+        "answer": "b",
+        "why": "The strong wind broke part of the wall.",
+        "not": {
+         "a": "The accident was on the Penrose road.",
+         "c": "The cow was on the coast road."
+        },
+        "proof": "part of the old wall fell into the river",
+        "focus": "reason"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-letter",
+    "title": "A letter to sign",
+    "subject": "a letter for the boss",
+    "recording": {
+     "id": "clip-2-letter-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a colleague"
+      },
+      {
+       "sex": "f",
+       "as": "Dora"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Are you still here, Dora?"
+      },
+      {
+       "by": 1,
+       "text": "Yes. Our boss has to sign this letter tonight, and I can't print it!"
+      },
+      {
+       "by": 0,
+       "text": "My sister has a shop across the road. She prints things for people."
+      },
+      {
+       "by": 1,
+       "text": "It closed at five. I've just been there."
+      },
+      {
+       "by": 0,
+       "text": "There's a printer at the station, too."
+      },
+      {
+       "by": 1,
+       "text": "With twenty students in front of it! And the boss isn't on her train today. She's at home, with a cold."
+      },
+      {
+       "by": 0,
+       "text": "Well, she's got a printer of her own, hasn't she? Just ring her bell."
+      },
+      {
+       "by": 1,
+       "text": "You're right! Can I take your bicycle?"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-letter-q",
+        "n": 7,
+        "ask": "Where is Dora going to go now?",
+        "options": [
+         "to a print shop",
+         "to the station",
+         "to her boss's flat"
+        ],
+        "answer": "c",
+        "why": "Her boss is at home, and she has a printer there.",
+        "not": {
+         "a": "The shop is closed.",
+         "b": "There are too many students at the printer, and her boss is not on the train."
+        },
+        "proof": "Just ring her bell",
+        "focus": "what comes next"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-post",
+    "title": "Bringing the post",
+    "subject": "working as a postwoman",
+    "recording": {
+     "id": "clip-2-post-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a postwoman"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "I've brought people their letters for twenty years. My husband thinks that I love the quiet streets, but there's a dog behind every second gate. And everybody says that all the fresh air is good for me. They haven't met our rain! No, I'll tell you what it is. I get up at four, and I hate it, but at noon I'm home again. The whole afternoon belongs to me. I've got the best tomatoes in the village, and I've learnt to play the piano."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-post-q",
+        "n": 8,
+        "ask": "What does the woman like about her job?",
+        "options": [
+         "the free afternoons",
+         "the quiet streets",
+         "the fresh air"
+        ],
+        "answer": "a",
+        "why": "She is home at noon, and then she has time for her garden and the piano.",
+        "not": {
+         "b": "Her husband thinks so, but there are too many dogs.",
+         "c": "Other people say so, but she thinks of the rain."
+        },
+        "proof": "The whole afternoon belongs to me",
+        "focus": "opinion"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-evening",
+    "title": "After a dinner",
+    "subject": "an evening in a restaurant",
+    "recording": {
+     "id": "clip-2-evening-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman after a dinner"
+      },
+      {
+       "sex": "m",
+       "as": "her friend"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "That was a lovely evening. My fish was perfect."
+      },
+      {
+       "by": 1,
+       "text": "Was it? Mine was cold in the middle. But that waiter was so nice! He even brought me a second one."
+      },
+      {
+       "by": 0,
+       "text": "He was wonderful. He found my glasses, too. I was sitting on them!"
+      },
+      {
+       "by": 1,
+       "text": "And the music! It was so loud that I couldn't understand half of what you said."
+      },
+      {
+       "by": 0,
+       "text": "Loud? I hardly noticed it. My father used to play those old songs."
+      },
+      {
+       "by": 1,
+       "text": "Well, next time we'll sit in the garden. And I'll have the soup."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-evening-q",
+        "n": 9,
+        "ask": "What do the two friends agree about?",
+        "options": [
+         "The waiter was friendly.",
+         "The fish was perfect.",
+         "The music was loud."
+        ],
+        "answer": "a",
+        "why": "He thinks that the waiter was nice, and she says that he was wonderful.",
+        "not": {
+         "b": "The man's fish was cold in the middle.",
+         "c": "Only the man thinks so."
+        },
+        "proof": "He was wonderful. He found my glasses, too.",
+        "focus": "agreement"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-2-theatre",
+    "title": "A message from a theatre",
+    "subject": "a play that begins later",
+    "recording": {
+     "id": "clip-2-theatre-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man from a theatre"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good afternoon. This is a message for everybody with tickets for the Bell Theatre tonight. The play won't begin at seven, but at half past seven. The weather isn't the reason, because the roads are free of snow again. And no actor is late. They've been here in their costumes since four, and they're playing cards. But this morning we turned everything on, and half of the stage stayed dark. An electrician's standing on a very long ladder at the moment. Our café is open from six. See you tonight!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-2-theatre-q",
+        "n": 10,
+        "ask": "Why is the play going to begin later?",
+        "options": [
+         "An actor is late.",
+         "The lights are broken.",
+         "The weather is bad."
+        ],
+        "answer": "b",
+        "why": "Half of the stage stayed dark, and an electrician is working there.",
+        "not": {
+         "a": "The actors have been there since four.",
+         "c": "The roads are free of snow again."
+        },
+        "proof": "half of the stage stayed dark",
+        "focus": "reason"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-glasses",
+    "title": "New glasses",
+    "subject": "new glasses",
+    "recording": {
+     "id": "clip-3-glasses-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman from a shop"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good morning, Mrs Kaya. This is Nolan's in Church Street. Your new glasses are here, and they look lovely. The letter from your doctor arrived last week, so we have everything that we need. You can leave your old glasses at home, because they're too broken to repair. But you've only paid half, so it's still £60. And I'm afraid our card machine isn't working this week. There's a bank just across the road, if that helps you. We're open until six. See you soon!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-glasses-q",
+        "n": 1,
+        "ask": "What should Mrs Kaya bring?",
+        "options": [
+         "her old glasses",
+         "some money",
+         "a doctor's letter"
+        ],
+        "answer": "b",
+        "why": "She still has to pay £60, and the shop cannot take cards this week.",
+        "not": {
+         "a": "They are too broken, so she can leave them at home.",
+         "c": "The shop already has it."
+        },
+        "proof": "you've only paid half, so it's still £60",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-holiday",
+    "title": "A holiday by the sea",
+    "subject": "a holiday by the sea",
+    "recording": {
+     "id": "clip-3-holiday-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a colleague"
+      },
+      {
+       "sex": "m",
+       "as": "a man after his holiday"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "How was your holiday? Was the beach very full?"
+      },
+      {
+       "by": 1,
+       "text": "No, we were nearly alone there."
+      },
+      {
+       "by": 0,
+       "text": "And could you sleep? My sister stayed there last year, and her nights were so noisy! There was a cockerel next door."
+      },
+      {
+       "by": 1,
+       "text": "Perhaps somebody's eaten it. No, I slept very well. But I like fresh bread for breakfast, and there was nothing in that village. It was forty minutes up the hill, and forty minutes down again. By the time I was home, I'd eaten all the bread!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-holiday-q",
+        "n": 2,
+        "ask": "What did the man not like?",
+        "options": [
+         "The beach was full.",
+         "The nights were noisy.",
+         "The shops were far away."
+        ],
+        "answer": "c",
+        "why": "He walked forty minutes up the hill to get some bread.",
+        "not": {
+         "a": "They were nearly alone on the beach.",
+         "b": "His colleague's sister had this problem, but he slept well."
+        },
+        "proof": "It was forty minutes up the hill",
+        "focus": "opinion"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-cook",
+    "title": "A first day at work",
+    "subject": "a first day at work",
+    "recording": {
+     "id": "clip-3-cook-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a cook"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "I'll never forget my first day in the hotel kitchen. I was so excited that I got up at four. But nobody told me that the kitchen had its own door, in another street. I walked round that hotel for an hour, and when I found it, the soup was already on the tables. The head cook looked at the clock and said nothing. Then he gave me six hundred plates to wash, and I didn't drop one. He gave me potatoes too, and I didn't burn them."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-cook-q",
+        "n": 3,
+        "ask": "What went wrong on the man's first day?",
+        "options": [
+         "He arrived too late.",
+         "He dropped a plate.",
+         "He burnt some potatoes."
+        ],
+        "answer": "a",
+        "why": "He looked for the kitchen door for an hour.",
+        "not": {
+         "b": "He washed six hundred plates and did not drop one.",
+         "c": "He cooked potatoes, but he did not burn them."
+        },
+        "proof": "I walked round that hotel for an hour",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-van",
+    "title": "Hiring a van",
+    "subject": "hiring a van",
+    "recording": {
+     "id": "clip-3-van-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman who hires out vans"
+      },
+      {
+       "sex": "m",
+       "as": "a caller"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Carter's Vans, hello."
+      },
+      {
+       "by": 1,
+       "text": "Hello. I need a van for Saturday, please. My daughter's getting married in our garden, and we have sixty guests."
+      },
+      {
+       "by": 0,
+       "text": "Lovely! And are you bringing a piano? We did that last week."
+      },
+      {
+       "by": 1,
+       "text": "No, there'll just be a guitar. But people have to sit on something! The village school is giving us theirs."
+      },
+      {
+       "by": 0,
+       "text": "I see. Then the small van is big enough. We got a sofa in there yesterday."
+      },
+      {
+       "by": 1,
+       "text": "Perfect. And I'll need it on Sunday too. They have to be back in the classrooms on Monday."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-van-q",
+        "n": 4,
+        "ask": "What is the man going to carry in the van?",
+        "options": [
+         "some chairs",
+         "a sofa",
+         "a piano"
+        ],
+        "answer": "a",
+        "why": "The guests have to sit on something, and the school is giving him theirs.",
+        "not": {
+         "b": "Somebody else had a sofa in the van yesterday.",
+         "c": "The woman asks about this, but there will only be a guitar."
+        },
+        "proof": "people have to sit on something",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-factory",
+    "title": "News about an old factory",
+    "subject": "an old factory",
+    "recording": {
+     "id": "clip-3-factory-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a radio presenter"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "The old umbrella factory in Bridge Street has been empty for nine years. The city wanted to turn it into a school, but parents were worried about all the traffic. Then the hospital needed more space for its offices, but there was no lift. Now we finally know. From September, you'll be able to sleep in the place where your great-grandparents used to work. There'll be eighty rooms, all with their own bathroom, and breakfast will be on the roof. The first guests have already booked."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-factory-q",
+        "n": 5,
+        "ask": "What is the factory going to be?",
+        "options": [
+         "a school",
+         "a hotel",
+         "a hospital"
+        ],
+        "answer": "b",
+        "why": "People will be able to sleep there, and breakfast will be on the roof.",
+        "not": {
+         "a": "Parents were worried about the traffic.",
+         "c": "The hospital only wanted some offices there, but there was no lift."
+        },
+        "proof": "you'll be able to sleep in the place",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-wedding",
+    "title": "The way to a wedding",
+    "subject": "the way to a wedding",
+    "recording": {
+     "id": "clip-3-wedding-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a husband"
+      },
+      {
+       "sex": "f",
+       "as": "his wife"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "How are we going to get to Emma's wedding? We could take a taxi."
+      },
+      {
+       "by": 1,
+       "text": "For two hours, all round the lake? That'll cost more than our present!"
+      },
+      {
+       "by": 0,
+       "text": "Well, Emma's brother has a boat. He could take us across in ten minutes."
+      },
+      {
+       "by": 1,
+       "text": "In my new blue dress? No, thank you."
+      },
+      {
+       "by": 0,
+       "text": "Then there's only the thing that her father has ordered. It's got fifty seats, and it leaves the station at nine."
+      },
+      {
+       "by": 1,
+       "text": "With all my aunts in it? They'll sing!"
+      },
+      {
+       "by": 0,
+       "text": "Then we'll sing too."
+      },
+      {
+       "by": 1,
+       "text": "Oh, all right."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-wedding-q",
+        "n": 6,
+        "ask": "How are they going to travel to the wedding?",
+        "options": [
+         "by taxi",
+         "by coach",
+         "by boat"
+        ],
+        "answer": "b",
+        "why": "Emma's father has ordered something with fifty seats for the guests.",
+        "not": {
+         "a": "It would cost too much, because the road goes all round the lake.",
+         "c": "The wife does not want to go in a boat in her new dress."
+        },
+        "proof": "It's got fifty seats",
+        "focus": "agreement"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-ants",
+    "title": "Ants in the kitchen",
+    "subject": "ants in the kitchen",
+    "recording": {
+     "id": "clip-3-ants-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a woman on the radio"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Here's my tip for this week. Have you got ants in your kitchen too? You can buy a strong spray, but I don't want that near my bread. My neighbour gave me all her old coffee to put on the floor. The ants walked through it as if they were at the beach, and my socks turned brown. So I rang my grandmother, and she said, 'Cut a lemon in half, and clean the floor with it.' That was on Monday. Today I've seen one ant, and it was leaving."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-ants-q",
+        "n": 7,
+        "ask": "What does the woman use against ants?",
+        "options": [
+         "a strong spray",
+         "some old coffee",
+         "some lemon juice"
+        ],
+        "answer": "c",
+        "why": "She followed her grandmother, and now the ants are leaving.",
+        "not": {
+         "a": "She does not want it near her bread.",
+         "b": "The ants just walked through it."
+        },
+        "proof": "Cut a lemon in half, and clean the floor with it",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-lamp",
+    "title": "Taking back a lamp",
+    "subject": "taking back a lamp",
+    "recording": {
+     "id": "clip-3-lamp-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a customer"
+      },
+      {
+       "sex": "m",
+       "as": "a shop assistant"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello. I bought this lamp here yesterday, for the table beside my bed."
+      },
+      {
+       "by": 1,
+       "text": "Is it too bright? Many people say that."
+      },
+      {
+       "by": 0,
+       "text": "No, I need a lot of light, because I read very old books."
+      },
+      {
+       "by": 1,
+       "text": "And it's quite heavy, I know."
+      },
+      {
+       "by": 0,
+       "text": "That's a good thing. I've got two cats! No, there's a shelf on the wall above my bed. When I put the lamp under it, half of the lamp's still in my hand."
+      },
+      {
+       "by": 1,
+       "text": "Oh, I see! Then you need its little sister. Here you are."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-lamp-q",
+        "n": 8,
+        "ask": "What is wrong with the lamp?",
+        "options": [
+         "It is too tall.",
+         "It is too heavy.",
+         "It is too bright."
+        ],
+        "answer": "a",
+        "why": "It does not go under the shelf above her bed.",
+        "not": {
+         "b": "She likes that, because of her cats.",
+         "c": "She needs a lot of light."
+        },
+        "proof": "there's a shelf on the wall above my bed",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-walkers",
+    "title": "A walking group",
+    "subject": "a walking group",
+    "recording": {
+     "id": "clip-3-walkers-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man in a walking group"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello, everybody. As you know, Ruth can't lead our walking group any more, so we're looking for somebody new. You needn't be fast, because our oldest member is eighty-six. And you needn't be very patient with us. We're never late, because Mr Hall rings a bell! But Ruth had all the paths in her head, and we haven't got her head. We only have a big box of paper from her, with little red lines all over the hills. So you should understand those. If you do, please ring me."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-walkers-q",
+        "n": 9,
+        "ask": "What does the new leader need to be?",
+        "options": [
+         "fast on foot",
+         "patient with people",
+         "good with maps"
+        ],
+        "answer": "c",
+        "why": "Ruth has left them papers with red lines all over the hills, and the leader should understand them.",
+        "not": {
+         "a": "The oldest member is eighty-six, so nobody has to be fast.",
+         "b": "The people are never late, so the leader need not be very patient."
+        },
+        "proof": "with little red lines all over the hills",
+        "focus": "main point"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "clip-3-wheel",
+    "title": "A flat tyre",
+    "subject": "a flat tyre",
+    "recording": {
+     "id": "clip-3-wheel-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a neighbour"
+      },
+      {
+       "sex": "f",
+       "as": "a woman with a flat tyre"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Excuse me, is that your red car? It's got a flat tyre."
+      },
+      {
+       "by": 1,
+       "text": "Oh no! And I have to be at the hospital at ten. My daughter's having a baby!"
+      },
+      {
+       "by": 0,
+       "text": "I'd change the wheel for you, but I can't, with my bad back. And the garage is closed on Sunday."
+      },
+      {
+       "by": 1,
+       "text": "Then I'll call a taxi."
+      },
+      {
+       "by": 0,
+       "text": "You'll wait for hours. Here, take my key. Mine's the green one, under the tree."
+      },
+      {
+       "by": 1,
+       "text": "Are you sure? You don't even know my name!"
+      },
+      {
+       "by": 0,
+       "text": "Just bring it back. And tell me if it's a boy."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "clip-3-wheel-q",
+        "n": 10,
+        "ask": "What does the man do for the woman?",
+        "options": [
+         "He lends her his car.",
+         "He changes her wheel.",
+         "He calls a garage."
+        ],
+        "answer": "a",
+        "why": "He gives her the key of his green car.",
+        "not": {
+         "b": "He cannot do that, because he has a bad back.",
+         "c": "The garage is closed on Sunday."
+        },
+        "proof": "Here, take my key",
+        "focus": "detail"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "exchange": {
+  "items": [
+   {
+    "id": "exchange-1-party",
+    "title": "Planning a party",
+    "subject": "planning a party",
+    "context": {
+     "id": "exchange-1-party-context",
+     "text": "Part 2. You will hear two friends, Hannah and Joe, planning a party. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "exchange-1-party-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "Joe"
+      },
+      {
+       "sex": "f",
+       "as": "Hannah"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hi, Hannah. You said on the phone that you had a plan."
+      },
+      {
+       "by": 1,
+       "text": "I want to have a party, Joe, for all of us in Hill Street."
+      },
+      {
+       "by": 0,
+       "text": "Is it because of the new neighbours in the yellow house? I don't know one of their names."
+      },
+      {
+       "by": 1,
+       "text": "I do. They've already invited me to tea. No, it's Mrs Quinn. She's lived here for fifty years, and next month she's moving to Wales, to her son's house. We can't just wave from the window!"
+      },
+      {
+       "by": 0,
+       "text": "Oh no, not Mrs Quinn! She taught my children to swim. My sister's street has a party every year, but they do it to collect money for trees."
+      },
+      {
+       "by": 1,
+       "text": "That's nice, but I don't want anybody to pay."
+      },
+      {
+       "by": 0,
+       "text": "Good. On a Saturday afternoon, I suppose?"
+      },
+      {
+       "by": 1,
+       "text": "That was my idea too. But half of the street works in the shops on Saturdays. What about Friday evening?"
+      },
+      {
+       "by": 0,
+       "text": "People are tired on Fridays. I am! Why don't we have a late breakfast, on Sunday at ten? Nobody has anything to do then."
+      },
+      {
+       "by": 1,
+       "text": "A breakfast party! I love it. Yes, let's do that."
+      },
+      {
+       "by": 0,
+       "text": "And where? If we close the road, we'll have to pay the council £80. I've asked. But you could use my garden. It's the biggest."
+      },
+      {
+       "by": 1,
+       "text": "Thank you, but think of your roses, with thirty children! What about the car park behind the library? It's free, and it's always empty on Sundays."
+      },
+      {
+       "by": 0,
+       "text": "It's terribly ugly."
+      },
+      {
+       "by": 1,
+       "text": "Not with flags and flowers. And there's a roof on one side, if it rains."
+      },
+      {
+       "by": 0,
+       "text": "All right. Yes, why not?"
+      },
+      {
+       "by": 1,
+       "text": "But you still don't look happy, Joe. Are you thinking of the weather?"
+      },
+      {
+       "by": 0,
+       "text": "No, you've just told me about the roof. And the cost isn't a problem, if everybody helps. But Mr Blum lives next to the library, and he works at night. He goes to bed at seven, when we get up. And then there we are, under his window, with thirty children."
+      },
+      {
+       "by": 1,
+       "text": "Oh dear. Yes, somebody has to speak to him about that."
+      },
+      {
+       "by": 0,
+       "text": "Now, the food. Will all the guests bring something?"
+      },
+      {
+       "by": 1,
+       "text": "We tried that in my old street, and we had eleven potato salads. No, thank you."
+      },
+      {
+       "by": 0,
+       "text": "There's the Turkish restaurant on the corner. They do a wonderful breakfast."
+      },
+      {
+       "by": 1,
+       "text": "For twelve pounds a person! No, my cousin Pavel's a baker. He can make bread and cakes for sixty people, and he'd love to do it."
+      },
+      {
+       "by": 0,
+       "text": "Perfect. And music? My nephew plays in a band."
+      },
+      {
+       "by": 1,
+       "text": "I've heard them, Joe! No band, please. And nothing from a phone either. When there's music, people stop talking, or they shout."
+      },
+      {
+       "by": 0,
+       "text": "Not even a guitar?"
+      },
+      {
+       "by": 1,
+       "text": "Not even that. Has there ever been a party in this street before?"
+      },
+      {
+       "by": 0,
+       "text": "Once, before your time. We won't do that again!"
+      },
+      {
+       "by": 1,
+       "text": "Why? Did everybody sit there and say nothing? Quiet parties are terrible."
+      },
+      {
+       "by": 0,
+       "text": "No, people talked. And it wasn't loud. But old Mr Dunn told us about his years on a ship. At midnight he was still in India, and he was sitting in front of the gate, so nobody could go home."
+      },
+      {
+       "by": 1,
+       "text": "Then we'll put him in the middle this time! And what about the children? They could paint some flags for us."
+      },
+      {
+       "by": 0,
+       "text": "And their trousers! No. And if we plan games for them, the big ones will just look at their phones. But give them some work, and they'll feel important. They can bring people their coffee and juice."
+      },
+      {
+       "by": 1,
+       "text": "That's good. Yes, they'll like that."
+      },
+      {
+       "by": 0,
+       "text": "So how do we tell everybody? Shall we visit everybody?"
+      },
+      {
+       "by": 1,
+       "text": "That's forty houses, Joe, and everybody will want to give us tea. And we can't send them emails, because I've only got four addresses."
+      },
+      {
+       "by": 0,
+       "text": "Then there's the big tree at the corner. Everybody with a dog stops there twice a day."
+      },
+      {
+       "by": 1,
+       "text": "That's true! I'll draw something with big letters, and you put it up."
+      },
+      {
+       "by": 0,
+       "text": "Fine. So who does what now? I could go and speak to Mr Blum."
+      },
+      {
+       "by": 1,
+       "text": "Let me speak to Mr Blum. He likes me. And I'll ring my cousin tomorrow."
+      },
+      {
+       "by": 0,
+       "text": "Then I'll go to the school. They've got big tables, and they lend them to people for nothing. The office closes at four, so I'll have to run!"
+      },
+      {
+       "by": 1,
+       "text": "Good luck, Joe!"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "exchange-1-party-q01",
+        "n": 1,
+        "ask": "Why does Hannah want to have a party?",
+        "options": [
+         "to say goodbye to somebody",
+         "to meet the new neighbours",
+         "to collect some money"
+        ],
+        "answer": "a",
+        "why": "Mrs Quinn is going to move to her son's house.",
+        "not": {
+         "b": "Hannah already knows them.",
+         "c": "The party in another street does that, but Hannah does not want it."
+        },
+        "proof": "next month she's moving to Wales",
+        "focus": "reason"
+       },
+       {
+        "id": "exchange-1-party-q02",
+        "n": 2,
+        "ask": "When is the party going to be?",
+        "options": [
+         "on Friday evening",
+         "on Saturday afternoon",
+         "on Sunday morning"
+        ],
+        "answer": "c",
+        "why": "They choose a late breakfast at ten.",
+        "not": {
+         "a": "Joe says that people are tired then.",
+         "b": "Half of the street works on Saturdays."
+        },
+        "proof": "on Sunday at ten",
+        "focus": "agreement"
+       },
+       {
+        "id": "exchange-1-party-q03",
+        "n": 3,
+        "ask": "The party will take place …",
+        "options": [
+         "on the closed road",
+         "in Joe's garden",
+         "in a car park"
+        ],
+        "answer": "c",
+        "why": "The car park behind the library is free, and it has a roof on one side.",
+        "not": {
+         "a": "They would have to pay the council for that.",
+         "b": "Hannah thinks that the roses would not be safe."
+        },
+        "proof": "What about the car park behind the library?",
+        "focus": "agreement"
+       },
+       {
+        "id": "exchange-1-party-q04",
+        "n": 4,
+        "ask": "What is Joe worried about?",
+        "options": [
+         "the noise",
+         "the weather",
+         "the cost"
+        ],
+        "answer": "a",
+        "why": "Mr Blum sleeps in the morning, because he works at night.",
+        "not": {
+         "b": "There is a roof if it rains.",
+         "c": "He says that the cost is no problem if everybody helps."
+        },
+        "proof": "He goes to bed at seven, when we get up",
+        "focus": "feeling"
+       },
+       {
+        "id": "exchange-1-party-q05",
+        "n": 5,
+        "ask": "The food for the party will come from …",
+        "options": [
+         "all the guests",
+         "a good restaurant",
+         "a relative of Hannah's"
+        ],
+        "answer": "c",
+        "why": "Her cousin is a baker.",
+        "not": {
+         "a": "Hannah tried that before, and everybody brought potato salad.",
+         "b": "The restaurant would cost twelve pounds a person."
+        },
+        "proof": "my cousin Pavel's a baker",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-1-party-q06",
+        "n": 6,
+        "ask": "What does Hannah think about music?",
+        "options": [
+         "A band would be good.",
+         "The party is better without it.",
+         "Music from a phone is enough."
+        ],
+        "answer": "b",
+        "why": "She thinks that people stop talking or shout when there is music.",
+        "not": {
+         "a": "Joe's nephew has a band, but Hannah does not want it.",
+         "c": "She does not want any music from a phone."
+        },
+        "proof": "When there's music, people stop talking, or they shout",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-1-party-q07",
+        "n": 7,
+        "ask": "What does Joe say about the last party in the street?",
+        "options": [
+         "It was too long.",
+         "It was too loud.",
+         "It was too quiet."
+        ],
+        "answer": "a",
+        "why": "Mr Dunn was still telling his story at midnight, and nobody could go home.",
+        "not": {
+         "b": "Joe says that it was not loud.",
+         "c": "Hannah asks about this, but people talked."
+        },
+        "proof": "At midnight he was still in India",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-1-party-q08",
+        "n": 8,
+        "ask": "At the party, the children are going to …",
+        "options": [
+         "paint some flags",
+         "serve the drinks",
+         "play some games"
+        ],
+        "answer": "b",
+        "why": "They will bring people their coffee and juice.",
+        "not": {
+         "a": "Joe is worried about their trousers.",
+         "c": "Joe thinks that the older ones would look at their phones."
+        },
+        "proof": "They can bring people their coffee and juice",
+        "focus": "agreement"
+       },
+       {
+        "id": "exchange-1-party-q09",
+        "n": 9,
+        "ask": "How are Hannah and Joe going to invite people?",
+        "options": [
+         "by visiting them",
+         "by sending emails",
+         "with a poster"
+        ],
+        "answer": "c",
+        "why": "Hannah will draw it, and Joe will put it up at the big tree.",
+        "not": {
+         "a": "There are forty houses, and that would take too long.",
+         "b": "Hannah has only four addresses."
+        },
+        "proof": "I'll draw something with big letters",
+        "focus": "agreement"
+       },
+       {
+        "id": "exchange-1-party-q10",
+        "n": 10,
+        "ask": "What is Joe going to do now?",
+        "options": [
+         "speak to Mr Blum",
+         "borrow some tables",
+         "ring Hannah's cousin"
+        ],
+        "answer": "b",
+        "why": "The school lends its tables to people, and the office closes soon.",
+        "not": {
+         "a": "Hannah will do that, because he likes her.",
+         "c": "Hannah will ring him tomorrow."
+        },
+        "proof": "They've got big tables",
+        "focus": "what comes next"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "exchange-2-boat",
+    "title": "Life on a boat",
+    "subject": "living on a boat",
+    "context": {
+     "id": "exchange-2-boat-context",
+     "text": "Part 2. You will hear Carla interviewing Theo, who lives on a boat. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "exchange-2-boat-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "Carla"
+      },
+      {
+       "sex": "m",
+       "as": "Theo"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good evening. Tonight I'm sitting on a boat, and it belongs to my guest, Theo Marsh. He's lived here for six years. Theo, did you have to leave your old home?"
+      },
+      {
+       "by": 1,
+       "text": "No, no. I had a nice flat, and I could stay as long as I liked."
+      },
+      {
+       "by": 0,
+       "text": "Then I suppose that a boat was cheaper."
+      },
+      {
+       "by": 1,
+       "text": "That's what everybody thinks. But with the gas and the repairs, I've never saved any money. No, Ben, an old friend of mine, was going to Canada for six months. A boat can't be alone for so long, and he asked me to live on it. He never came back, and after a year I bought it from him."
+      },
+      {
+       "by": 0,
+       "text": "Do you remember your first night? Were you afraid, out there on the water?"
+      },
+      {
+       "by": 1,
+       "text": "No, I felt quite safe. And I wasn't lonely, because Ben stayed until the morning. But it was March, and we couldn't light the stove. I went to bed in two pairs of trousers and my coat, and I still couldn't feel my feet."
+      },
+      {
+       "by": 0,
+       "text": "It's a small boat. What did you do with all your things?"
+      },
+      {
+       "by": 1,
+       "text": "Well, it's two metres wide. There was just enough room for my desk. My first guitar hangs from the ceiling. But I had nine hundred books, and they were too heavy. I gave them to a school. I still see them in my dreams."
+      },
+      {
+       "by": 0,
+       "text": "And in summer you move around. Where do you like to stop?"
+      },
+      {
+       "by": 1,
+       "text": "Not where most people do! They look for a village with a pub, and then there's singing until midnight. And I don't need a small shop beside me either, because I've got a bicycle. But this boat's made of metal. In July it's like an oven. So I want something tall and green above me, full of birds."
+      },
+      {
+       "by": 0,
+       "text": "You write computer programs. Do you do that on the boat?"
+      },
+      {
+       "by": 1,
+       "text": "I tried. But when another boat goes past, my desk moves, and then my coffee's on the keys. So I went to the library. It was warm and quiet, and I fell asleep there every day. Now I've got my own table in a café beside the water. I only pay for the first cup."
+      },
+      {
+       "by": 0,
+       "text": "And who are your neighbours? Are they all young people like you?"
+      },
+      {
+       "by": 1,
+       "text": "Thank you, I'm forty-four! And I'm the youngest by twenty years. I thought that they'd often be away in winter, but they live on their boats all year, like me. And when I go out to get some wood, it takes an hour. I hear about somebody's knee, and his daughter's new boyfriend, and what the doctor said. I love it, but my fire goes out."
+      },
+      {
+       "by": 0,
+       "text": "My aunt lived near the water, and she always had trouble with animals."
+      },
+      {
+       "by": 1,
+       "text": "Well, there are some noisy ducks, but they're a good alarm clock. And last spring a swan had her nest beside my door. Everybody told me to be careful, but she only looked at me. But then something came in at night. In one week they ate my bread, my soap and half of a shoe. I had to borrow my neighbour's cat."
+      },
+      {
+       "by": 0,
+       "text": "Rats? Oh, how horrible!"
+      },
+      {
+       "by": 1,
+       "text": "They hated that cat."
+      },
+      {
+       "by": 0,
+       "text": "And what does your family say about your life?"
+      },
+      {
+       "by": 1,
+       "text": "My father visits me every month, with his own pillow, and he's learnt to drive the boat. My mother hasn't slept here yet."
+      },
+      {
+       "by": 0,
+       "text": "Does she find it too small?"
+      },
+      {
+       "by": 1,
+       "text": "No, her own flat isn't much bigger. But she rings me whenever there's a storm. She asks if I've turned off the gas, and if I can still swim."
+      },
+      {
+       "by": 0,
+       "text": "I can understand her! And what's the worst thing about the winter? Is it the cold?"
+      },
+      {
+       "by": 1,
+       "text": "Not any more. I've got a good stove now. And after a week of rain, the path to the road is like brown soup, but I've got boots. No, it's four o'clock in the afternoon. I look out, and there's nothing there any more. My lamps are very weak, because they get their power from the sun. So I go to bed at eight, like a child."
+      },
+      {
+       "by": 0,
+       "text": "So what are your plans for this year? A bigger boat?"
+      },
+      {
+       "by": 1,
+       "text": "That only means more work. And last week a man wanted to buy this one, and I just laughed. No, in April it's coming out of the water for three weeks. It's been green for thirty years, and I've bought eleven tins of blue."
+      },
+      {
+       "by": 0,
+       "text": "And where will you sleep?"
+      },
+      {
+       "by": 1,
+       "text": "At my mother's. She's already making soup."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "exchange-2-boat-q01",
+        "n": 1,
+        "ask": "Why did Theo start to live on a boat?",
+        "options": [
+         "He had to leave his flat.",
+         "He wanted to save money.",
+         "He did a friend a favour."
+        ],
+        "answer": "c",
+        "why": "Ben was going to Canada, and somebody had to live on his boat.",
+        "not": {
+         "a": "He could stay in his flat as long as he liked.",
+         "b": "He has never saved any money with the boat."
+        },
+        "proof": "he asked me to live on it",
+        "focus": "reason"
+       },
+       {
+        "id": "exchange-2-boat-q02",
+        "n": 2,
+        "ask": "How did Theo feel on his first night?",
+        "options": [
+         "freezing",
+         "afraid",
+         "lonely"
+        ],
+        "answer": "a",
+        "why": "They could not light the stove, and he could not feel his feet.",
+        "not": {
+         "b": "He felt quite safe.",
+         "c": "His friend was there."
+        },
+        "proof": "I still couldn't feel my feet",
+        "focus": "feeling"
+       },
+       {
+        "id": "exchange-2-boat-q03",
+        "n": 3,
+        "ask": "When he moved, Theo had to give away …",
+        "options": [
+         "his desk",
+         "his books",
+         "his first guitar"
+        ],
+        "answer": "b",
+        "why": "They were too heavy for the boat, and a school got them.",
+        "not": {
+         "a": "There was just enough room for it.",
+         "c": "It hangs from the ceiling of the boat."
+        },
+        "proof": "I gave them to a school",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-2-boat-q04",
+        "n": 4,
+        "ask": "Theo likes to stop his boat near …",
+        "options": [
+         "a small shop",
+         "some trees",
+         "a village pub"
+        ],
+        "answer": "b",
+        "why": "His boat gets very hot in summer, so he wants something green above it.",
+        "not": {
+         "a": "He does not need one, because he has a bicycle.",
+         "c": "Other people like that, but there is singing until midnight."
+        },
+        "proof": "So I want something tall and green above me",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-2-boat-q05",
+        "n": 5,
+        "ask": "Theo usually works …",
+        "options": [
+         "on a small boat",
+         "in a quiet library",
+         "at a local café"
+        ],
+        "answer": "c",
+        "why": "He has his own table there, beside the water.",
+        "not": {
+         "a": "His desk moves when another boat goes past.",
+         "b": "He fell asleep there every day."
+        },
+        "proof": "Now I've got my own table in a café",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-2-boat-q06",
+        "n": 6,
+        "ask": "What does Theo say about his neighbours?",
+        "options": [
+         "They talk a lot.",
+         "They are often away.",
+         "They are quite young."
+        ],
+        "answer": "a",
+        "why": "When he goes out to get wood, he hears about their knees and their children for an hour.",
+        "not": {
+         "b": "They live on their boats all year.",
+         "c": "He is the youngest by twenty years."
+        },
+        "proof": "it takes an hour",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-2-boat-q07",
+        "n": 7,
+        "ask": "Theo had trouble with …",
+        "options": [
+         "some rats",
+         "a swan",
+         "some noisy ducks"
+        ],
+        "answer": "a",
+        "why": "They ate his bread, his soap and half of a shoe.",
+        "not": {
+         "b": "She had her nest beside his door, but she only looked at him.",
+         "c": "He uses them as an alarm clock."
+        },
+        "proof": "they ate my bread, my soap and half of a shoe",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-2-boat-q08",
+        "n": 8,
+        "ask": "What does Theo's mother think of his life on the boat?",
+        "options": [
+         "She enjoys her visits there.",
+         "She finds it too small.",
+         "She worries about him there."
+        ],
+        "answer": "c",
+        "why": "She rings him in every storm, and asks about the gas.",
+        "not": {
+         "a": "It is his father who visits him every month.",
+         "b": "Her own flat is not much bigger."
+        },
+        "proof": "But she rings me whenever there's a storm",
+        "focus": "feeling"
+       },
+       {
+        "id": "exchange-2-boat-q09",
+        "n": 9,
+        "ask": "In winter, the worst thing for Theo is …",
+        "options": [
+         "the cold",
+         "the path",
+         "the darkness"
+        ],
+        "answer": "c",
+        "why": "At four o'clock he cannot see anything outside, and his lamps are weak.",
+        "not": {
+         "a": "He has a good stove now.",
+         "b": "It is very wet, but he has boots."
+        },
+        "proof": "My lamps are very weak",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-2-boat-q10",
+        "n": 10,
+        "ask": "What is Theo going to do this year?",
+        "options": [
+         "buy a bigger boat",
+         "paint his old boat",
+         "sell his old boat"
+        ],
+        "answer": "b",
+        "why": "It has been green for thirty years, and now it will be blue.",
+        "not": {
+         "a": "He thinks that it only means more work.",
+         "c": "A man wanted to buy it, but Theo laughed."
+        },
+        "proof": "I've bought eleven tins of blue",
+        "focus": "what comes next"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "exchange-3-swap",
+    "title": "A different holiday",
+    "subject": "swapping homes for a holiday",
+    "context": {
+     "id": "exchange-3-swap-context",
+     "text": "Part 2. You will hear Nadia talking to Greg, a colleague, about his holiday. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "exchange-3-swap-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "Nadia"
+      },
+      {
+       "sex": "m",
+       "as": "Greg"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello, Greg! You're back. You look well. Where did you go?"
+      },
+      {
+       "by": 1,
+       "text": "To Denmark. We swapped homes with a family there. They lived in our house for two weeks, and we lived in theirs."
+      },
+      {
+       "by": 0,
+       "text": "With people that you didn't know? How did you find them?"
+      },
+      {
+       "by": 1,
+       "text": "Well, my wife put an advert in a magazine, but only one man answered it, and he had eleven cats. Then our hairdresser wanted to ask her cousin in Copenhagen, but she forgot. So one evening I sat down at the computer. There are thousands of families there, with photos and everything!"
+      },
+      {
+       "by": 0,
+       "text": "I'd be so nervous before a holiday like that. All my nice furniture!"
+      },
+      {
+       "by": 1,
+       "text": "Ours is old, and they've got three children too, so I didn't think about that. And our neighbours were happy to meet somebody new. No, it was my tomatoes. I'd looked after them since February, and it was a very hot summer. I wrote three pages about water."
+      },
+      {
+       "by": 0,
+       "text": "Oh, Greg! And how were they?"
+      },
+      {
+       "by": 1,
+       "text": "Fine. They'd eaten most of them."
+      },
+      {
+       "by": 0,
+       "text": "And their house? Did you find everything?"
+      },
+      {
+       "by": 1,
+       "text": "Inside, yes. There were coffee cups on the table, and clean towels on every bed. But first we had to get in. They'd told us to look under the stone beside the door. Nadia, there were forty stones beside that door! And it was raining."
+      },
+      {
+       "by": 0,
+       "text": "Oh no! Did you meet anybody there?"
+      },
+      {
+       "by": 1,
+       "text": "Yes, on the second day, the man from next door rang the bell. He looked very serious, and I thought that he wanted to complain about the children and their noise."
+      },
+      {
+       "by": 0,
+       "text": "And did he?"
+      },
+      {
+       "by": 1,
+       "text": "No, he had a big fish in his hands. He'd caught it that morning, and it was already cooked. We ate it in the garden, all together."
+      },
+      {
+       "by": 0,
+       "text": "How kind! And I suppose that he lent you his bicycles? Everybody has one there."
+      },
+      {
+       "by": 1,
+       "text": "They were much too tall for us. We got some at the station. And there was so much to see! The best thing for the children was a big park with rides. You know, fast little trains that go up and down, and everybody screams. We wanted to go there once, and we went three times."
+      },
+      {
+       "by": 0,
+       "text": "Not the sea?"
+      },
+      {
+       "by": 1,
+       "text": "It was too cold for swimming. And one evening they tried to catch crabs in the harbour, but one of them bit my son, and that was the end of it."
+      },
+      {
+       "by": 0,
+       "text": "And the food? Could you read anything in the shops?"
+      },
+      {
+       "by": 1,
+       "text": "No, but everybody there spoke English to us. And the shops didn't close before ten. But the first time I saw the bill, for one small bag, I thought that I was paying for the woman behind me as well."
+      },
+      {
+       "by": 0,
+       "text": "And your house? Was everything all right when you came home? When my cousin stayed with me, he broke five glasses."
+      },
+      {
+       "by": 1,
+       "text": "No, they were all there. And their father's an engineer, so I'd hoped that he would do something about our kitchen door. It still makes a terrible noise! But in the evening I wanted to lie down in front of the television, and I nearly fell on the floor. The sofa was by the window! And do you know what? It's much better there."
+      },
+      {
+       "by": 0,
+       "text": "I'd love to do that too."
+      },
+      {
+       "by": 1,
+       "text": "Then do it! Or are you afraid that they'll read your letters?"
+      },
+      {
+       "by": 0,
+       "text": "No, there's nothing private in them. And I can take my free weeks when I like. But I've got one room, Greg, and a bed for one. Who's going to come from Denmark for that?"
+      },
+      {
+       "by": 1,
+       "text": "Somebody who likes London! You must try it. And I'll tell you what helps. Before they come, write everything down for them on paper, how the shower works, and where the doctor is. Ours had eleven pages, and nobody ever rang us."
+      },
+      {
+       "by": 0,
+       "text": "Shouldn't I visit the family first?"
+      },
+      {
+       "by": 1,
+       "text": "That's much too expensive. And we tried one video call, but everybody just looked at their own face."
+      },
+      {
+       "by": 0,
+       "text": "Hmm. I'll think about it. And next summer? Will you stay at home?"
+      },
+      {
+       "by": 1,
+       "text": "We can't. We're getting a new roof, and there'll be workers everywhere. The children want to go back to Denmark, of course. But my wife has found a family with a pool, near Barcelona. She's already bought a hat, so I think that's the end of the discussion."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "exchange-3-swap-q01",
+        "n": 1,
+        "ask": "How did Greg find the family in Denmark?",
+        "options": [
+         "through a hairdresser",
+         "on a website",
+         "through a magazine"
+        ],
+        "answer": "b",
+        "why": "He sat down at the computer, and there were thousands of families.",
+        "not": {
+         "a": "She wanted to ask her cousin, but she forgot.",
+         "c": "Only one man answered the advert."
+        },
+        "proof": "So one evening I sat down at the computer",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-3-swap-q02",
+        "n": 2,
+        "ask": "Before the holiday, Greg was worried about …",
+        "options": [
+         "his furniture",
+         "his vegetables",
+         "his neighbours"
+        ],
+        "answer": "b",
+        "why": "He had looked after his tomatoes since February.",
+        "not": {
+         "a": "It is old, so he did not think about it.",
+         "c": "They were happy to meet somebody new."
+        },
+        "proof": "No, it was my tomatoes",
+        "focus": "feeling"
+       },
+       {
+        "id": "exchange-3-swap-q03",
+        "n": 3,
+        "ask": "What was difficult to find at the other house?",
+        "options": [
+         "the coffee cups",
+         "the clean towels",
+         "the door key"
+        ],
+        "answer": "c",
+        "why": "It was under a stone, but there were forty stones.",
+        "not": {
+         "a": "They were on the table.",
+         "b": "There were some on every bed."
+        },
+        "proof": "there were forty stones beside that door",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-3-swap-q04",
+        "n": 4,
+        "ask": "What did the man from next door do?",
+        "options": [
+         "He complained about the noise.",
+         "He gave them some food.",
+         "He lent them his bicycles."
+        ],
+        "answer": "b",
+        "why": "He brought them a fish, and they ate it together.",
+        "not": {
+         "a": "Greg thought that he wanted to complain, but he did not.",
+         "c": "They were too tall for the family."
+        },
+        "proof": "he had a big fish in his hands",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-3-swap-q05",
+        "n": 5,
+        "ask": "What did the children like best?",
+        "options": [
+         "having rides in a park",
+         "catching crabs in the harbour",
+         "swimming in the sea"
+        ],
+        "answer": "a",
+        "why": "The family went to the park with the rides three times.",
+        "not": {
+         "b": "They stopped after one evening, because a crab bit one of them.",
+         "c": "It was too cold for that."
+        },
+        "proof": "We wanted to go there once, and we went three times",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-3-swap-q06",
+        "n": 6,
+        "ask": "What does Greg say about the shops?",
+        "options": [
+         "They closed too early.",
+         "Nobody spoke English there.",
+         "Everything cost a lot."
+        ],
+        "answer": "c",
+        "why": "The bill for one small bag was very high.",
+        "not": {
+         "a": "They were open until late.",
+         "b": "Everybody spoke English to them."
+        },
+        "proof": "I thought that I was paying for the woman behind me as well",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-3-swap-q07",
+        "n": 7,
+        "ask": "In Greg's house, the other family …",
+        "options": [
+         "broke some glasses",
+         "repaired a door",
+         "moved the sofa"
+        ],
+        "answer": "c",
+        "why": "It is by the window now, and Greg thinks that it is better there.",
+        "not": {
+         "a": "Nadia's cousin did that in her flat.",
+         "b": "Greg hoped for that, but the door still makes a noise."
+        },
+        "proof": "The sofa was by the window!",
+        "focus": "detail"
+       },
+       {
+        "id": "exchange-3-swap-q08",
+        "n": 8,
+        "ask": "Why does Nadia think that she can't swap homes?",
+        "options": [
+         "Her flat is too small.",
+         "Her letters are private.",
+         "She has no free weeks."
+        ],
+        "answer": "a",
+        "why": "She has only one room and one bed.",
+        "not": {
+         "b": "She says that there is nothing private in them.",
+         "c": "She can take them when she likes."
+        },
+        "proof": "But I've got one room, Greg, and a bed for one",
+        "focus": "reason"
+       },
+       {
+        "id": "exchange-3-swap-q09",
+        "n": 9,
+        "ask": "What should Nadia do first, in Greg's opinion?",
+        "options": [
+         "write some notes",
+         "visit the other family",
+         "make a video call"
+        ],
+        "answer": "a",
+        "why": "She should write everything down for the other family.",
+        "not": {
+         "b": "He says that this is too expensive.",
+         "c": "He tried it, but people only looked at their own faces."
+        },
+        "proof": "write everything down for them on paper",
+        "focus": "opinion"
+       },
+       {
+        "id": "exchange-3-swap-q10",
+        "n": 10,
+        "ask": "Where will Greg probably spend next summer?",
+        "options": [
+         "at home",
+         "in Spain",
+         "back in Denmark"
+        ],
+        "answer": "b",
+        "why": "His wife has found a family near Barcelona, and she has bought a hat.",
+        "not": {
+         "a": "There will be workers everywhere, because of the new roof.",
+         "c": "Only the children want to go back."
+        },
+        "proof": "near Barcelona",
+        "focus": "what comes next"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "account": {
+  "items": [
+   {
+    "id": "account-1-donkey",
+    "title": "A long walk with a donkey",
+    "subject": "walking with a donkey",
+    "context": {
+     "id": "account-1-donkey-context",
+     "text": "Part 3. You will hear a man giving a talk about a long walk with a donkey. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "account-1-donkey-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man talking about a long walk"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Hello, everybody. I'm Frank, and three years ago I walked across Wales with a donkey. It took us ten weeks. I'd like to tell you how that happened, and who we met."
+      },
+      {
+       "by": 0,
+       "text": "In those days I worked in an office, and I sat down all day. My doctor always told me to walk more, and I never listened. Then one night I took a taxi home. The driver told me that he'd crossed Spain on foot, with a donkey. He talked about it all the way, and I forgot to get out."
+      },
+      {
+       "by": 0,
+       "text": "The next day I began to look for a donkey. I asked a farmer first, but he wanted a lot of money. In the end I found Clara in the garden of a church. The priest had bought her because she was cheaper than a machine for cutting the grass. He said that she needed a holiday. She was cleverer than me."
+      },
+      {
+       "by": 0,
+       "text": "On the first day we walked three hundred metres. Then Clara stopped. I pulled and I pushed. A vet who was driving past looked at her feet, and said that they were fine. A policeman told me that I couldn't park there. Then a painter, who was working on the house beside us, shouted down from his ladder, 'Don't walk in front of her! Walk behind her!' I tried it, and it worked for ten weeks."
+      },
+      {
+       "by": 0,
+       "text": "Of course, I had too many things with me. A teacher in the first village laughed when she saw my bags, and took a photo for her class. The next day I met a nurse who was moving into an empty flat. So I gave her my radio, my big pan and two blankets."
+      },
+      {
+       "by": 0,
+       "text": "I was ill only once, for three days. It was just a cold, so I didn't need any medicine, but I needed a bed. The village baker had one. He works at night, so I could sleep in it when he wasn't there. And Clara got all the old bread."
+      },
+      {
+       "by": 0,
+       "text": "Clara didn't mind the rain, but one night there was a terrible storm. The hotel had no room for a donkey. We ran to the station, but it was locked. Then a woman gave us the key to the school. It was August, so there were no children, and Clara slept under a picture of a donkey."
+      },
+      {
+       "by": 0,
+       "text": "A week later I stopped at a small museum, because it was warm in there. I put my map down on a table, and I forgot it. After that we just followed the river."
+      },
+      {
+       "by": 0,
+       "text": "People often ask me who was kindest to us. One day we were sitting beside the road, and two hundred people came out of a shoe factory for their break. Everybody had something for us. We had sandwiches for three days, and Clara had eleven apples."
+      },
+      {
+       "by": 0,
+       "text": "And the end? I'd dreamt of the beach. I wanted to take off my shoes and run into the sea. But two streets before that, Clara smelt something. She turned left and pulled me into the middle of a market, and there she sat down, in front of the carrots. She didn't get up again until the evening. So that was the end of our walk."
+      },
+      {
+       "by": 0,
+       "text": "Clara's back at her church now, and I visit her every month. But I couldn't sit in an office any more. I thought about a job in a hospital, because you walk all day there. But then I saw an advert from the city library. It has four floors and no lift. I carry books up, and I carry books down. Thank you."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "baker"
+       },
+       {
+        "letter": "B",
+        "text": "doctor"
+       },
+       {
+        "letter": "C",
+        "text": "driver"
+       },
+       {
+        "letter": "D",
+        "text": "farmer"
+       },
+       {
+        "letter": "E",
+        "text": "nurse"
+       },
+       {
+        "letter": "F",
+        "text": "painter"
+       },
+       {
+        "letter": "G",
+        "text": "policeman"
+       },
+       {
+        "letter": "H",
+        "text": "priest"
+       },
+       {
+        "letter": "I",
+        "text": "teacher"
+       },
+       {
+        "letter": "J",
+        "text": "vet"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-1-donkey-q01",
+        "n": 1,
+        "text": "Frank got the idea for his walk from a ___.",
+        "answer": "C",
+        "why": "A taxi driver told him about his own walk in Spain.",
+        "proof": "The driver told me that he'd crossed Spain on foot"
+       },
+       {
+        "id": "account-1-donkey-q02",
+        "n": 2,
+        "text": "Clara, the donkey, belonged to a ___.",
+        "answer": "H",
+        "why": "She cut the grass beside his church.",
+        "proof": "The priest had bought her"
+       },
+       {
+        "id": "account-1-donkey-q03",
+        "n": 3,
+        "text": "When Clara stopped, Frank got good advice from a ___.",
+        "answer": "F",
+        "why": "He told Frank to walk behind her.",
+        "proof": "Then a painter, who was working on the house beside us"
+       },
+       {
+        "id": "account-1-donkey-q04",
+        "n": 4,
+        "text": "Frank gave some of his things to a ___.",
+        "answer": "E",
+        "why": "She was moving into an empty flat.",
+        "proof": "So I gave her my radio"
+       },
+       {
+        "id": "account-1-donkey-q05",
+        "n": 5,
+        "text": "When he was ill, Frank stayed with a ___.",
+        "answer": "A",
+        "why": "He could sleep in the bed at night, when the man was at work.",
+        "proof": "The village baker had one"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "B",
+        "why": "She told Frank to walk more, but he never listened."
+       },
+       {
+        "letter": "D",
+        "why": "He wanted too much money for his donkey."
+       },
+       {
+        "letter": "G",
+        "why": "He only said that Frank could not park there."
+       },
+       {
+        "letter": "I",
+        "why": "She laughed about the bags, but she only took a photo."
+       },
+       {
+        "letter": "J",
+        "why": "The vet said that Clara's feet were fine, but that did not help."
+       }
+      ]
+     },
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "beach"
+       },
+       {
+        "letter": "B",
+        "text": "church"
+       },
+       {
+        "letter": "C",
+        "text": "factory"
+       },
+       {
+        "letter": "D",
+        "text": "hospital"
+       },
+       {
+        "letter": "E",
+        "text": "hotel"
+       },
+       {
+        "letter": "F",
+        "text": "library"
+       },
+       {
+        "letter": "G",
+        "text": "market"
+       },
+       {
+        "letter": "H",
+        "text": "museum"
+       },
+       {
+        "letter": "I",
+        "text": "school"
+       },
+       {
+        "letter": "J",
+        "text": "station"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-1-donkey-q06",
+        "n": 6,
+        "text": "In the storm, Clara slept in a ___.",
+        "answer": "I",
+        "why": "There were no children there in August.",
+        "proof": "Then a woman gave us the key to the school"
+       },
+       {
+        "id": "account-1-donkey-q07",
+        "n": 7,
+        "text": "Frank left his map in a ___.",
+        "answer": "H",
+        "why": "He put it down on a table there.",
+        "proof": "A week later I stopped at a small museum"
+       },
+       {
+        "id": "account-1-donkey-q08",
+        "n": 8,
+        "text": "Frank and Clara got a lot of food from people at a ___.",
+        "answer": "C",
+        "why": "Two hundred people came out for their break.",
+        "proof": "came out of a shoe factory"
+       },
+       {
+        "id": "account-1-donkey-q09",
+        "n": 9,
+        "text": "The walk ended at a ___.",
+        "answer": "G",
+        "why": "Clara sat down there, in front of the carrots.",
+        "proof": "pulled me into the middle of a market"
+       },
+       {
+        "id": "account-1-donkey-q10",
+        "n": 10,
+        "text": "Today, Frank works in a ___.",
+        "answer": "F",
+        "why": "He carries books up and down.",
+        "proof": "from the city library"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "A",
+        "why": "Frank wanted to end there, but Clara did not."
+       },
+       {
+        "letter": "B",
+        "why": "Clara lives beside one, but Frank only visits her there."
+       },
+       {
+        "letter": "D",
+        "why": "Frank thought about a job there, but he found another one."
+       },
+       {
+        "letter": "E",
+        "why": "It had no room for a donkey."
+       },
+       {
+        "letter": "J",
+        "why": "It was locked on the night of the storm."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "account-2-caves",
+    "title": "Before a visit to the caves",
+    "subject": "visiting some caves",
+    "context": {
+     "id": "account-2-caves-context",
+     "text": "Part 3. You will hear a guide talking to visitors at some caves. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "account-2-caves-heard",
+     "speakers": [
+      {
+       "sex": "f",
+       "as": "a guide"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good morning, everybody, and welcome to Dunmoor Caves. My name's Alison. Before we go in, I'd like to tell you a few things about this place."
+      },
+      {
+       "by": 0,
+       "text": "The caves are two million years old, but nobody knew about them until 1898. That summer, a girl called Ada was walking home from school over this hill. Her dog was running in front of her, as he always did. She sat down for a moment, and suddenly her school bag moved. Slowly it went down the hill, and then it fell into a hole. She listened, and it was falling for a long time."
+      },
+      {
+       "by": 0,
+       "text": "She came back the next day with a rope, and she climbed down. She was eleven years old. She found seven rooms full of white stone. And she wasn't stupid! Soon she was showing them to people, for a penny each. They had to bring their own candle, and there was no map. But when they left, she gave everybody a small white stone."
+      },
+      {
+       "by": 0,
+       "text": "We'll begin in the first room. If you look at the back wall, there's a strange shape in the corner. The guidebook says that it's a bell. Most children see a sleeping dog. But the room has had the same name since Ada was a girl. It's called the Hat, because her father had one like that."
+      },
+      {
+       "by": 0,
+       "text": "In the third room we'll walk around the lake. It's nine metres deep. People used to say that the old church bell was in there, because soldiers had thrown it in during the war. So ten years ago a man went down to look for it. There was no bell, but he saw a coat, with all its buttons. It belonged to Ada's brother, and it's still there. The water's so cold that it looks new."
+      },
+      {
+       "by": 0,
+       "text": "What do you need today? You needn't wear anything on your head, because the ceilings are high. And please don't take any stones with you. Ada took enough! But I'm going to give each of you a candle. Beside the lake I'll turn off all the lamps, and then you'll know how Ada felt."
+      },
+      {
+       "by": 0,
+       "text": "When the lamps are on again, you'll notice some tiny white things on the water. They're insects, and they have no eyes. They don't need any in the dark."
+      },
+      {
+       "by": 0,
+       "text": "On the wall behind the lake, there are some boats in red paint. For years the guidebook said that they were ten thousand years old, like the famous horses in France. Then a newspaper asked Ada about them. She laughed. She'd painted them with her brother, one Sunday."
+      },
+      {
+       "by": 0,
+       "text": "After that we'll come to the biggest room. We tried some concerts there, but the sound was terrible. You heard every song three times. But people from the village love to have their weddings in it. There's one this afternoon, and I hope that the guests have brought warm socks."
+      },
+      {
+       "by": 0,
+       "text": "Which question do people ask me most? I know a wonderful story about two ghosts, but nobody ever wants to hear it. No, they all want to know if there have been any accidents. Only two, in all these years. One man broke his arm, and one broke his glasses."
+      },
+      {
+       "by": 0,
+       "text": "And at the end, please be careful in the last room. In my grandmother's time, it was full of cheeses, because it's never too warm. Then a farmer tried to grow mushrooms there. That's all over. Now the birds have moved in, hundreds of them. They fly in and out through a big hole in the ceiling all day, and they don't care who's standing below. Now, is everybody ready?"
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "bag"
+       },
+       {
+        "letter": "B",
+        "text": "ball"
+       },
+       {
+        "letter": "C",
+        "text": "bell"
+       },
+       {
+        "letter": "D",
+        "text": "candle"
+       },
+       {
+        "letter": "E",
+        "text": "coat"
+       },
+       {
+        "letter": "F",
+        "text": "dog"
+       },
+       {
+        "letter": "G",
+        "text": "hat"
+       },
+       {
+        "letter": "H",
+        "text": "map"
+       },
+       {
+        "letter": "I",
+        "text": "rope"
+       },
+       {
+        "letter": "J",
+        "text": "stone"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-2-caves-q01",
+        "n": 1,
+        "text": "Ada found the caves when she lost her ___.",
+        "answer": "A",
+        "why": "It went down the hill and into a hole.",
+        "proof": "suddenly her school bag moved"
+       },
+       {
+        "id": "account-2-caves-q02",
+        "n": 2,
+        "text": "From Ada, the first visitors all got a ___.",
+        "answer": "J",
+        "why": "She gave it to them when they left.",
+        "proof": "she gave everybody a small white stone"
+       },
+       {
+        "id": "account-2-caves-q03",
+        "n": 3,
+        "text": "The first room is named after a ___.",
+        "answer": "G",
+        "why": "Ada's father had one like that.",
+        "proof": "It's called the Hat"
+       },
+       {
+        "id": "account-2-caves-q04",
+        "n": 4,
+        "text": "In the lake, there is still an old ___.",
+        "answer": "E",
+        "why": "It belonged to Ada's brother.",
+        "proof": "but he saw a coat"
+       },
+       {
+        "id": "account-2-caves-q05",
+        "n": 5,
+        "text": "Today, every visitor will get a ___.",
+        "answer": "D",
+        "why": "They will need it when Alison turns off the lamps.",
+        "proof": "But I'm going to give each of you a candle"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "B",
+        "why": "Alison does not talk about one."
+       },
+       {
+        "letter": "C",
+        "why": "People said that one was in the lake, but nobody found it there."
+       },
+       {
+        "letter": "F",
+        "why": "Ada's dog was with her on the hill, and he did not get lost."
+       },
+       {
+        "letter": "H",
+        "why": "There was none for the first visitors."
+       },
+       {
+        "letter": "I",
+        "why": "Ada used one to climb down."
+       }
+      ]
+     },
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "accidents"
+       },
+       {
+        "letter": "B",
+        "text": "birds"
+       },
+       {
+        "letter": "C",
+        "text": "boats"
+       },
+       {
+        "letter": "D",
+        "text": "cheeses"
+       },
+       {
+        "letter": "E",
+        "text": "concerts"
+       },
+       {
+        "letter": "F",
+        "text": "ghosts"
+       },
+       {
+        "letter": "G",
+        "text": "horses"
+       },
+       {
+        "letter": "H",
+        "text": "insects"
+       },
+       {
+        "letter": "I",
+        "text": "mushrooms"
+       },
+       {
+        "letter": "J",
+        "text": "weddings"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-2-caves-q06",
+        "n": 6,
+        "text": "On the lake, visitors can see ___.",
+        "answer": "H",
+        "why": "They are tiny and white, and they have no eyes.",
+        "proof": "They're insects, and they have no eyes"
+       },
+       {
+        "id": "account-2-caves-q07",
+        "n": 7,
+        "text": "The red paintings show ___.",
+        "answer": "C",
+        "why": "Ada and her brother painted them.",
+        "proof": "there are some boats in red paint"
+       },
+       {
+        "id": "account-2-caves-q08",
+        "n": 8,
+        "text": "People from the village use the biggest room for their ___.",
+        "answer": "J",
+        "why": "There is one this afternoon.",
+        "proof": "love to have their weddings in it"
+       },
+       {
+        "id": "account-2-caves-q09",
+        "n": 9,
+        "text": "Most visitors ask Alison about ___.",
+        "answer": "A",
+        "why": "There have been only two.",
+        "proof": "if there have been any accidents"
+       },
+       {
+        "id": "account-2-caves-q10",
+        "n": 10,
+        "text": "The last room is now full of ___.",
+        "answer": "B",
+        "why": "They come in through a hole in the ceiling.",
+        "proof": "Now the birds have moved in"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "D",
+        "why": "The last room was full of them a long time ago."
+       },
+       {
+        "letter": "E",
+        "why": "There were some in the biggest room, but the sound was terrible."
+       },
+       {
+        "letter": "F",
+        "why": "Alison knows a story about two of them, but nobody asks for it."
+       },
+       {
+        "letter": "G",
+        "why": "Those are in the famous paintings in France."
+       },
+       {
+        "letter": "I",
+        "why": "A farmer tried to grow them, but that is over."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "account-3-cycling",
+    "title": "Teaching adults to cycle",
+    "subject": "teaching adults to cycle",
+    "context": {
+     "id": "account-3-cycling-context",
+     "text": "Part 3. You will hear a man giving a talk about teaching adults to cycle. Look at questions 1 to 10."
+    },
+    "look": 60,
+    "recording": {
+     "id": "account-3-cycling-heard",
+     "speakers": [
+      {
+       "sex": "m",
+       "as": "a man who teaches cycling"
+      }
+     ],
+     "turns": [
+      {
+       "by": 0,
+       "text": "Good evening. My name's Oscar, and on Saturdays I teach people to ride a bicycle. They aren't children. My youngest student is twenty-six, and my oldest is eighty-one."
+      },
+      {
+       "by": 0,
+       "text": "I know how they feel, because I was one of them. I grew up in a town with steep streets, and nobody there had a bicycle. When I was thirty, my wife tried to teach me. She's a teacher, and a very good one, but not for me. After ten minutes we weren't speaking to each other. It was the baker in our street who helped me. He started work at four, so at ten in the morning he had time. He ran behind me for three weeks, and he smelt of fresh bread."
+      },
+      {
+       "by": 0,
+       "text": "Later I wanted to do the same for somebody else, so I put a small advert in his window. I expected a nurse, perhaps, or a waiter, somebody who has to get home when the buses have stopped. But the man who rang me was a pilot. Every week he flew three hundred people to New York, and he'd never been on a bicycle! He paid me with chocolate from the airport."
+      },
+      {
+       "by": 0,
+       "text": "Most people need about six hours. My fastest student did it in forty minutes. She was seventy-four, and she'd been a judge all her life. She looked at the bicycle, she told it what to do, and it did it. And the slowest? That was a bus driver. He was always looking for the mirrors, and it took him four months. But he came every Saturday, and today he rides to work."
+      },
+      {
+       "by": 0,
+       "text": "We've got nine bicycles now, and something is always broken. I'm no good at that. One of my old students is a dentist, with very quick hands, but he never has time. So another one comes on Sunday mornings. He's a cook, and he works in a loud, hot kitchen all week. He says that my garage is the quietest place he knows."
+      },
+      {
+       "by": 0,
+       "text": "The bicycles all have names. My daughter wanted to call them after flowers, but I'm bad at those. And one of my students knows everything about birds. But I grew up beside the water, so I chose rivers. There's the Thames, the Nile, and a very slow one called the Little Ouse."
+      },
+      {
+       "by": 0,
+       "text": "In the first lesson, people always make the same mistake. They look down, and they fall. The bicycle goes where your eyes go. There are some trees at the end of our car park, but they're too near. Behind them, there's a school. So I shout, 'Look at the windows! The ones at the top!' And then people go straight."
+      },
+      {
+       "by": 0,
+       "text": "What are they afraid of? You'd think that it's the hills, but our town is as flat as a table. No, it's children. They come past on their little bicycles, they stop, and they watch. Once a boy of five said to the judge, 'Shall I show you?' She said yes."
+      },
+      {
+       "by": 0,
+       "text": "I have only one rule. Everybody can bring a friend, or music, or a dog. But no cakes, please. We had a student who made the most wonderful cakes, and for a month nobody learnt anything. We just sat in the grass."
+      },
+      {
+       "by": 0,
+       "text": "And at the end? Some students bring me flowers, which is very kind. And I have something for them, too. I used to give everybody a bell, but most bicycles have one when you buy them. So now it's a pair of yellow gloves. When you hold out your hand to turn left, every driver can see it. Thank you."
+      }
+     ]
+    },
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "baker"
+       },
+       {
+        "letter": "B",
+        "text": "cook"
+       },
+       {
+        "letter": "C",
+        "text": "dentist"
+       },
+       {
+        "letter": "D",
+        "text": "driver"
+       },
+       {
+        "letter": "E",
+        "text": "judge"
+       },
+       {
+        "letter": "F",
+        "text": "nurse"
+       },
+       {
+        "letter": "G",
+        "text": "pilot"
+       },
+       {
+        "letter": "H",
+        "text": "policeman"
+       },
+       {
+        "letter": "I",
+        "text": "teacher"
+       },
+       {
+        "letter": "J",
+        "text": "waiter"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-3-cycling-q01",
+        "n": 1,
+        "text": "Oscar learnt to ride a bicycle from a ___.",
+        "answer": "A",
+        "why": "The man had time at ten in the morning, and ran behind him.",
+        "proof": "It was the baker in our street who helped me"
+       },
+       {
+        "id": "account-3-cycling-q02",
+        "n": 2,
+        "text": "Oscar's first student was a ___.",
+        "answer": "G",
+        "why": "He flew to New York every week, but he could not ride a bicycle.",
+        "proof": "the man who rang me was a pilot"
+       },
+       {
+        "id": "account-3-cycling-q03",
+        "n": 3,
+        "text": "The student who learnt fastest was a ___.",
+        "answer": "E",
+        "why": "She needed only forty minutes.",
+        "proof": "she'd been a judge all her life"
+       },
+       {
+        "id": "account-3-cycling-q04",
+        "n": 4,
+        "text": "The slowest student was a ___.",
+        "answer": "D",
+        "why": "He was always looking for the mirrors, and he needed four months.",
+        "proof": "That was a bus driver"
+       },
+       {
+        "id": "account-3-cycling-q05",
+        "n": 5,
+        "text": "The bicycles are repaired by a ___.",
+        "answer": "B",
+        "why": "He comes on Sundays, because it is quiet in Oscar's garage.",
+        "proof": "He's a cook"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "C",
+        "why": "He is an old student with quick hands, but he never has time."
+       },
+       {
+        "letter": "F",
+        "why": "Oscar expected somebody like that, but a pilot rang him."
+       },
+       {
+        "letter": "H",
+        "why": "Oscar does not talk about one."
+       },
+       {
+        "letter": "I",
+        "why": "His wife is one, but he did not learn from her."
+       },
+       {
+        "letter": "J",
+        "why": "Oscar expected somebody like that, but a pilot rang him."
+       }
+      ]
+     },
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "bells"
+       },
+       {
+        "letter": "B",
+        "text": "birds"
+       },
+       {
+        "letter": "C",
+        "text": "cakes"
+       },
+       {
+        "letter": "D",
+        "text": "children"
+       },
+       {
+        "letter": "E",
+        "text": "flowers"
+       },
+       {
+        "letter": "F",
+        "text": "gloves"
+       },
+       {
+        "letter": "G",
+        "text": "hills"
+       },
+       {
+        "letter": "H",
+        "text": "rivers"
+       },
+       {
+        "letter": "I",
+        "text": "trees"
+       },
+       {
+        "letter": "J",
+        "text": "windows"
+       }
+      ],
+      "items": [
+       {
+        "id": "account-3-cycling-q06",
+        "n": 6,
+        "text": "Oscar's bicycles are named after ___.",
+        "answer": "H",
+        "why": "He grew up beside the water.",
+        "proof": "so I chose rivers"
+       },
+       {
+        "id": "account-3-cycling-q07",
+        "n": 7,
+        "text": "When they ride, students should look at the ___.",
+        "answer": "J",
+        "why": "They are at the top of the school, behind the car park.",
+        "proof": "Look at the windows!"
+       },
+       {
+        "id": "account-3-cycling-q08",
+        "n": 8,
+        "text": "Most students are afraid of ___.",
+        "answer": "D",
+        "why": "They stop and watch.",
+        "proof": "No, it's children"
+       },
+       {
+        "id": "account-3-cycling-q09",
+        "n": 9,
+        "text": "Students must not bring any ___.",
+        "answer": "C",
+        "why": "For a month they only sat in the grass and ate.",
+        "proof": "But no cakes, please"
+       },
+       {
+        "id": "account-3-cycling-q10",
+        "n": 10,
+        "text": "At the end, Oscar gives his students ___.",
+        "answer": "F",
+        "why": "They are yellow, so drivers can see them.",
+        "proof": "So now it's a pair of yellow gloves"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "A",
+        "why": "He used to give them, but most bicycles have one already."
+       },
+       {
+        "letter": "B",
+        "why": "One of his students knows a lot about them, but Oscar did not choose their names."
+       },
+       {
+        "letter": "E",
+        "why": "Some students bring them for Oscar, and he does not mind."
+       },
+       {
+        "letter": "G",
+        "why": "The town is flat, so there are none."
+       },
+       {
+        "letter": "I",
+        "why": "They are too near."
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "paper": {
   "minutes": 120,

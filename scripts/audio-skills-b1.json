@@ -11,13 +11,267 @@
   "spoken": {
     "ask-do": "What do you do"
   },
+  "turnRest": 0.4,
+  "casts": {
+    "clip-1-lock-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "clip-1-cat-heard": [
+      "bf_lily"
+    ],
+    "clip-1-table-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "clip-1-weather-heard": [
+      "bf_isabella"
+    ],
+    "clip-1-late-heard": [
+      "bf_isabella",
+      "bm_lewis"
+    ],
+    "clip-1-shop-heard": [
+      "bm_george"
+    ],
+    "clip-1-flat-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "clip-1-class-heard": [
+      "bm_george"
+    ],
+    "clip-1-present-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "clip-1-car-heard": [
+      "bf_lily"
+    ],
+    "clip-2-dance-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "clip-2-water-heard": [
+      "bm_lewis"
+    ],
+    "clip-2-suitcase-heard": [
+      "bm_george",
+      "bf_lily"
+    ],
+    "clip-2-castle-heard": [
+      "bf_lily"
+    ],
+    "clip-2-son-heard": [
+      "bf_lily",
+      "bm_lewis"
+    ],
+    "clip-2-bridge-heard": [
+      "bm_george"
+    ],
+    "clip-2-letter-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "clip-2-post-heard": [
+      "bf_lily"
+    ],
+    "clip-2-evening-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "clip-2-theatre-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-glasses-heard": [
+      "bf_isabella"
+    ],
+    "clip-3-holiday-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "clip-3-cook-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-van-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "clip-3-factory-heard": [
+      "bf_isabella"
+    ],
+    "clip-3-wedding-heard": [
+      "bm_lewis",
+      "bf_lily"
+    ],
+    "clip-3-ants-heard": [
+      "bf_alice"
+    ],
+    "clip-3-lamp-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "clip-3-walkers-heard": [
+      "bm_lewis"
+    ],
+    "clip-3-wheel-heard": [
+      "bm_george",
+      "bf_isabella"
+    ],
+    "exchange-1-party-heard": [
+      "bm_lewis",
+      "bf_isabella"
+    ],
+    "exchange-2-boat-heard": [
+      "bf_lily",
+      "bm_george"
+    ],
+    "exchange-3-swap-heard": [
+      "bf_isabella",
+      "bm_george"
+    ],
+    "account-1-donkey-heard": [
+      "bm_george"
+    ],
+    "account-2-caves-heard": [
+      "bf_alice"
+    ],
+    "account-3-cycling-heard": [
+      "bm_lewis"
+    ]
+  },
+  "speeds": {
+    "clip-1-lock-heard": 0.8,
+    "clip-1-cat-heard": 0.68,
+    "clip-1-table-heard": 0.8,
+    "clip-1-weather-heard": 0.69,
+    "clip-1-late-heard": 0.8,
+    "clip-1-shop-heard": 0.8,
+    "clip-1-flat-heard": 0.8,
+    "clip-1-class-heard": 0.74,
+    "clip-1-present-heard": 0.8,
+    "clip-1-car-heard": 0.68,
+    "clip-2-dance-heard": 0.8,
+    "clip-2-water-heard": 0.75,
+    "clip-2-suitcase-heard": 0.8,
+    "clip-2-castle-heard": 0.68,
+    "clip-2-son-heard": 0.8,
+    "clip-2-bridge-heard": 0.74,
+    "clip-2-letter-heard": 0.8,
+    "clip-2-post-heard": 0.68,
+    "clip-2-evening-heard": 0.8,
+    "clip-2-theatre-heard": 0.75,
+    "clip-3-glasses-heard": 0.69,
+    "clip-3-holiday-heard": 0.8,
+    "clip-3-cook-heard": 0.75,
+    "clip-3-van-heard": 0.8,
+    "clip-3-factory-heard": 0.69,
+    "clip-3-wedding-heard": 0.8,
+    "clip-3-ants-heard": 0.69,
+    "clip-3-lamp-heard": 0.8,
+    "clip-3-walkers-heard": 0.75,
+    "clip-3-wheel-heard": 0.8,
+    "exchange-1-party-heard": 0.8,
+    "exchange-1-party-context": 0.85,
+    "exchange-2-boat-heard": 0.8,
+    "exchange-2-boat-context": 0.85,
+    "exchange-3-swap-heard": 0.8,
+    "exchange-3-swap-context": 0.85,
+    "account-1-donkey-heard": 0.74,
+    "account-1-donkey-context": 0.85,
+    "account-2-caves-heard": 0.69,
+    "account-2-caves-context": 0.85,
+    "account-3-cycling-heard": 0.75,
+    "account-3-cycling-context": 0.85,
+    "heard-opening-1": 0.85,
+    "heard-opening-2": 0.85,
+    "heard-clips": 0.85,
+    "heard-end-1": 0.85,
+    "heard-end-2": 0.85,
+    "heard-end-3": 0.85,
+    "heard-over": 0.85
+  },
+  "bitrates": {
+    "clip-1-lock-heard": 33,
+    "clip-1-cat-heard": 33,
+    "clip-1-table-heard": 33,
+    "clip-1-weather-heard": 33,
+    "clip-1-late-heard": 33,
+    "clip-1-shop-heard": 33,
+    "clip-1-flat-heard": 33,
+    "clip-1-class-heard": 33,
+    "clip-1-present-heard": 33,
+    "clip-1-car-heard": 33,
+    "clip-2-dance-heard": 33,
+    "clip-2-water-heard": 33,
+    "clip-2-suitcase-heard": 33,
+    "clip-2-castle-heard": 33,
+    "clip-2-son-heard": 33,
+    "clip-2-bridge-heard": 33,
+    "clip-2-letter-heard": 33,
+    "clip-2-post-heard": 33,
+    "clip-2-evening-heard": 33,
+    "clip-2-theatre-heard": 33,
+    "clip-3-glasses-heard": 33,
+    "clip-3-holiday-heard": 33,
+    "clip-3-cook-heard": 33,
+    "clip-3-van-heard": 33,
+    "clip-3-factory-heard": 33,
+    "clip-3-wedding-heard": 33,
+    "clip-3-ants-heard": 33,
+    "clip-3-lamp-heard": 33,
+    "clip-3-walkers-heard": 33,
+    "clip-3-wheel-heard": 33,
+    "exchange-1-party-heard": 33,
+    "exchange-2-boat-heard": 33,
+    "exchange-3-swap-heard": 33,
+    "account-1-donkey-heard": 33,
+    "account-2-caves-heard": 33,
+    "account-3-cycling-heard": 33
+  },
   "lines": {
+    "account-1-donkey-context": "b70958b65ce1a75f",
+    "account-1-donkey-heard": "b2861822a925e271",
+    "account-2-caves-context": "688f70b7990ce69a",
+    "account-2-caves-heard": "5c8e306a12297853",
+    "account-3-cycling-context": "3f86ffdd52656351",
+    "account-3-cycling-heard": "db14e1e027cafa90",
     "ask-birth": "eb6dbd8eafc57ddc",
     "ask-do": "f856605caee69665",
     "ask-from": "ddd00ae281f5242d",
     "ask-name": "7baf97c8af9008be",
     "ask-spell": "d10abf2961f3389b",
     "beep": "f2b1de2daa2374d1",
+    "clip-1-car-heard": "2bc0277054002f22",
+    "clip-1-cat-heard": "f7d40df34db65a35",
+    "clip-1-class-heard": "e29336a178fd4fde",
+    "clip-1-flat-heard": "2c1b84d5a208138c",
+    "clip-1-late-heard": "14c7c4fe9f7490e1",
+    "clip-1-lock-heard": "9adb51388b668784",
+    "clip-1-present-heard": "2532c09a73d522a7",
+    "clip-1-shop-heard": "b34165a6c8dc8524",
+    "clip-1-table-heard": "9e0d2e10d8395916",
+    "clip-1-weather-heard": "74bf21f486722dd9",
+    "clip-2-bridge-heard": "b3464f4900e86dac",
+    "clip-2-castle-heard": "604c4fbd86d372f5",
+    "clip-2-dance-heard": "d5c2250596b6e20f",
+    "clip-2-evening-heard": "47302fe6ef347c12",
+    "clip-2-letter-heard": "b1097100cf4de978",
+    "clip-2-post-heard": "c472c1ede8653392",
+    "clip-2-son-heard": "1ebe006e6e11d9dc",
+    "clip-2-suitcase-heard": "9db94f72469d75b5",
+    "clip-2-theatre-heard": "e88beba0cf4a6de3",
+    "clip-2-water-heard": "a74eedff9cadf5df",
+    "clip-3-ants-heard": "06dbb668f7ba81f2",
+    "clip-3-cook-heard": "6a00e0a98ac903c8",
+    "clip-3-factory-heard": "00fdb9dab79daa85",
+    "clip-3-glasses-heard": "44906b11b3a8a4b3",
+    "clip-3-holiday-heard": "b8c8b2d7a7488424",
+    "clip-3-lamp-heard": "05bb5250c4d4c20c",
+    "clip-3-van-heard": "4d1038eeff840573",
+    "clip-3-walkers-heard": "deae58d4b307bea7",
+    "clip-3-wedding-heard": "e162ed6b0672d088",
+    "clip-3-wheel-heard": "81ac5a8c00817479",
     "day-adverts-1-ask": "c841442c8979e30c",
     "day-adverts-2-ask": "b6be18cd0ebe1ee6",
     "day-adverts-3-ask": "c87a4494b45a8d1e",
@@ -55,6 +309,19 @@
     "day-visit-5-ask": "2222203fd4df4383",
     "day-visit-intro": "c2ff738943be44b4",
     "end": "295c311333a33f0d",
+    "exchange-1-party-context": "71f679bab01d6132",
+    "exchange-1-party-heard": "dc7ebd6b8f93fa3d",
+    "exchange-2-boat-context": "09297c4462c7ced2",
+    "exchange-2-boat-heard": "0571d42827682b06",
+    "exchange-3-swap-context": "2dd5af79f2851b68",
+    "exchange-3-swap-heard": "b9df5bc207a0c75d",
+    "heard-clips": "56e3d0b10d8a8f04",
+    "heard-end-1": "0d5728ded675f805",
+    "heard-end-2": "529b1ff50d8a38b8",
+    "heard-end-3": "4a465ff9db806a34",
+    "heard-opening-1": "417ef0374befcaaa",
+    "heard-opening-2": "09435add9f4fb93c",
+    "heard-over": "98aed8174db1a612",
     "hello": "ba4acafc608b679a",
     "me-choices-1-ask": "5c1610ee75047819",
     "me-choices-2-ask": "c8cd2379bb57258f",

@@ -10,19 +10,22 @@ import { DEAF, follow, freeze, noted, placeNow } from './still.mjs';
 const EXAM = 'skills-b2', NONE = /(?!)/, SECRET = '<b>secret</b> <img src=x onerror="window.broken=1">', MIN = 60_000, exam = doubled(), [SET] = exam.heard.sets;
 const PARTS = [['clips', 'Ten short recordings'], ['exchange', 'A longer conversation'], ['account', 'A talk with gaps']], NOT = /undefined|NaN|\d ?%|you passed|you pass\b|score of|same as the real|LanguageCert|IELTS|examiner|for now/i;
 const stretches = part => SET[part].map(id => exam[part].items.find(x => x.id === id));
+/** Opens a page of the listening, with sounds that play faster, and a clock that can be moved on. */
+export const entering = (open, device) => async (path, quiet = NONE, before = async () => {}) => {
+  const p = await open(device, quiet), { page } = p; await page.clock.install(); await page.addInitScript(() => { window.heard = []; window.rate = 4; const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { window.element = this; this.defaultPlaybackRate = this.playbackRate = window.rate; if (!this.currentTime) window.heard.push(this.src); return play.call(this); }; }); await before(p); await p.at(`practise/${path}`);
+  /** Every question of a stretch, right, but for those in `but`. */
+  const answer = async (x, but = {}) => { for (const q of blocksOf(x)) {
+    if (q.type === 'gaps') for (const i of q.groups.flatMap(g => g.items)) await page.getByRole('textbox', { name: new RegExp(`^Question ${i.n}:`) }).fill(but[i.n] ?? i.answer);
+    if (q.type === 'choose') for (const i of q.items) await page.locator('.one-of', { has: page.locator('legend', { hasText: new RegExp(`^${i.n}\\.`) }) }).locator('label').nth('abc'.indexOf(but[i.n] ?? i.answer)).click();
+    if (q.type === 'match') for (const i of q.items) await page.locator('.pick-letter', { has: page.locator('legend', { hasText: new RegExp(`^${i.n}\\.`) }) }).locator('label').nth('ABCDEFGHIJ'.indexOf(but[i.n] ?? i.answer)).click();
+  } };
+  return Object.assign(p, { answer, now: text => page.locator('.soundbar p').filter({ hasText: text }).waitFor(), on: follow(page, /time to|second time in|^Part \d(, \w+ \d+ of \d+)?$/), text: () => page.locator('main').innerText(), begin: async () => { await p.tap('Start'); await page.locator('.soundbar').waitFor(); }, rate: r => page.evaluate(x => { window.rate = x; }, r), ready: async () => { await page.getByText('All recordings are ready.').waitFor(); await p.tap('Start the exam'); await page.locator('.soundbar').waitFor(); } });
+};
 export async function twiceAt({ step, open, fits, size, viewport, phone }) {
   const device = { viewport, hasTouch: phone, isMobile: phone, exam: EXAM }, mine = s => s?.exams[EXAM]?.practices ?? [];
   /** Nothing that was chosen or typed is anywhere in the browser, and none of it was read as HTML. */
   const clean = async page => { assert.doesNotMatch(await page.evaluate(async () => JSON.stringify([{ ...localStorage }, { ...sessionStorage }, location.href, history.state, (await indexedDB.databases?.()) ?? []])), /secret|garden|ribbon|Fake/); assert.ok(await page.evaluate(() => window.broken === undefined && !document.querySelector('main img[src="x"]')), 'text stays text'); };
-  const enter = async (path, quiet = NONE, before = async () => {}) => {
-    const p = await open(device, quiet), { page } = p; await page.clock.install(); await page.addInitScript(() => { window.heard = []; window.rate = 4; const { play } = HTMLMediaElement.prototype; HTMLMediaElement.prototype.play = function () { window.element = this; this.defaultPlaybackRate = this.playbackRate = window.rate; if (!this.currentTime) window.heard.push(this.src); return play.call(this); }; }); await before(p); await p.at(`practise/${path}`);
-    /** Every question of a stretch, right, but for those in `but`. */
-    const answer = async (x, but = {}) => { for (const q of blocksOf(x)) {
-      if (q.type === 'gaps') for (const i of q.groups.flatMap(g => g.items)) await page.getByRole('textbox', { name: new RegExp(`^Question ${i.n}:`) }).fill(but[i.n] ?? i.answer);
-      if (q.type === 'choose') for (const i of q.items) await page.locator('.one-of', { has: page.locator('legend', { hasText: new RegExp(`^${i.n}\\.`) }) }).locator('label').nth('abc'.indexOf(but[i.n] ?? i.answer)).click();
-    } };
-    return Object.assign(p, { answer, now: text => page.locator('.soundbar p').filter({ hasText: text }).waitFor(), on: follow(page, /time to|second time in|^Part \d(, \w+ \d+ of \d+)?$/), text: () => page.locator('main').innerText(), begin: async () => { await p.tap('Start'); await page.locator('.soundbar').waitFor(); }, rate: r => page.evaluate(x => { window.rate = x; }, r), ready: async () => { await page.getByText('All recordings are ready.').waitFor(); await p.tap('Start the exam'); await page.locator('.soundbar').waitFor(); } });
-  };
+  const enter = entering(open, device);
 
   await step(`${size}: Skills for English listening, the pages`, async () => {
     const p = await enter('clips'), { page, text } = p;

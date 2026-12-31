@@ -52,6 +52,8 @@ function clips() {
 const lines = clips();
 
 const hashOf = (line) => hash(line, { loudness, bitrate });
+/** The bitrate for ffmpeg. MP3 has only some constant ones. Any other is an average, and then “s” and “f” are kept up to 10 kHz, which the encoder would cut off at so few bits. */
+const rateOf = (kbps) => ['-b:a', `${kbps}k`, ...([32, 40, 48, 56, 64].includes(kbps) ? [] : ['-abr', '1', '-cutoff', '10000'])];
 const fileOf = (id) => join(outDir, `${id}.mp3`);
 const save = () => {
   manifest.lines = Object.fromEntries(Object.entries(manifest.lines).sort(([a], [b]) => (a < b ? -1 : 1)));
@@ -142,7 +144,7 @@ function write(line, sound) {
     '-hide_banner', '-loglevel', 'error', '-y', ...rawInput(pcm),
     '-af', `${line.stretch ? `atempo=${line.stretch},` : ''}volume=${(loudness - measured).toFixed(2)}dB,alimiter=limit=0.84:level=disabled:latency=1,afade=t=in:d=0.01`,
     '-map_metadata', '-1', '-fflags', '+bitexact', '-flags:a', '+bitexact', '-id3v2_version', '0', '-write_id3v1', '0',
-    '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', '-b:a', `${line.bitrate ?? bitrate}k`, fileOf(line.id),
+    '-ac', '1', '-ar', String(RATE), '-c:a', 'libmp3lame', ...rateOf(line.bitrate ?? bitrate), fileOf(line.id),
   ]);
   manifest.lines[line.id] = hashOf(line);
   rmSync(pcm);

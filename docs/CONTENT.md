@@ -383,6 +383,8 @@ node scripts/try-listening.ts --exam skills-b2 <file.json>
 | `clips` | 10 | one person or two, at least four of each kind | 60 to 90 each | one `choose` for each, 1 to 10 |
 | `exchange` | 2 sections of one conversation | two or three people, a woman and a man among them | 650 to 800 together | `gaps` 1 to 3, then `choose` 4 to 10 |
 | `account` | 1 | one person | 460 to 600 | `gaps` 1 to 10 |
+| `exchange` at B1 | 1 | a woman and a man | 650 to 750 | `choose` 1 to 10 |
+| `account` at B1 | 1 | one person | 480 to 600 | two `match`, 1 to 5 and 6 to 10 |
 
 - An item is a **stretch**, as in [the listening of IELTS for UKVI](#the-listening-of-ielts-for-ukvi), without `go`. `clips` have no `context` and no `look` either, because the time to read is for all ten together. `look` is 20 and 40 in `exchange`, and 60 in `account`: the seconds of the exam.
 - `context` is what the narrator says before the time to read. The first of a part begins with “Part 2.” or “Part 3.”, all of them name their questions, and none says how long the time is.
@@ -391,8 +393,11 @@ node scripts/try-listening.ts --exam skills-b2 <file.json>
 - `heard` is `{ plays: 2, minutes: 40, parts, sets, pauses, lines }`, with 15, 13 and 10 minutes for the parts. A set is `{ id, clips: [10 ids], exchange: [2 ids], account: [1 id] }`.
 - `pauses` are seconds. PSI gives only `read` (60, for all of part 1), the times in `look`, and the last of `check` (30). **The others are our own choice, and the app says so:** `start`, `own` (practising one short recording: the time to read its question), and, for each part, `between` the two times, `after` the second one, and `check` at its end. All of it should take 36 to 42 minutes.
 - `lines` are `opening`, `clips` (it begins with “Part 1.”), `ends` (3) and `over`.
+- At **B1**, `exchange` is one stretch, so a set has one id there, and `look` is 60 in both long parts. In `exchange`, two to five of the ten `ask`s end with “…”. In `account`, each `match` is a list of ten words (one word each, in the order of the alphabet) for five sentences with `___`. It has `once`, and `unused` says why the other five are wrong. Here a right word may be said as it is, but at least three of the wrong ones must be heard too, and no sentence has a word of its list.
+- PSI's information sheet for B1 gives 120 to 160 words for part 3. Its own samples are much longer, so 480 to 600 is our own choice.
 - `scripts/check-twice.ts` has every rule. `test/fixture/twice.ts` is a complete made-up example. The rules in “Questions that nobody can guess” are for this listening too.
 - Of the 90 questions of the three sets, a reader with the words had 90 right. Two readers without them had 24 and 25 of the 51 with three choices, where chance gives 17, and 6 and 3 of the 39 gaps. In a version before that, the right choice was too often the one that said it in other words. So all three choices are now equally concrete and of the same kind. After that count, five questions of the third conversation were written again. Then a new reader with the words had 90 right, and a new one without them 21 of the 51.
+- At B1, two readers without the words had 61 and 64 of the 90 questions in the first version. The right answer was often the odd one out, and some lists had only one word that fitted. After most questions were written again, two new readers had 21 and 21, where chance gives about 26, and one with the words had 90. Then eight scripts got repairs for sense, for example who owns the boat, and two questions got other choices. No reader has tried those again.
 
 ## The reading of Skills for English UKVI
 
@@ -566,7 +571,7 @@ deleted. Options: `--dry` shows how many lines need audio, `--limit 45` works in
 - `voices` and `speeds` map a line id to another voice or speed. In ISE II they give the eight recordings three other speakers, and the length that the exam has.
 - `spoken` maps a line id to what the voice should read, when it says the written text badly. The app shows the written
   text.
-- `bitrates` gives one sound another bitrate. `beeps` names plain tones: `{ "beep": { "hz": 880, "secs": 0.6 } }`.
+- `bitrates` gives one sound another bitrate. MP3 has 32, 40, 48, 56 and 64 as constant ones, and any other is an average: then the encoder does not cut off “s” and “f”. `beeps` names plain tones: `{ "beep": { "hz": 880, "secs": 0.6 } }`.
 
 A recording may have several voices in one file: its line has `turns`. Only the listening with marked answers uses this. Each turn is made by itself, all turns of one voice are brought to the
 same loudness as those of the other, and then they are joined:
@@ -636,11 +641,15 @@ The 90 lines of Skills for English and its beep were made on 31 December 2026 wi
 
 The 90 lines of B1 and its beep were made on the same day with the same voice, all at speed 0.8. The same two models listened to all of them. Both wrote “roll” for “role” again, and Moonshine added a short word such as “it” after five or six questions, which Whisper did not hear. No person has listened yet.
 
-The 55 sounds of its listening, three sets, were made on the same day. The narrator is `bf_emma` at speed 0.9. The first conversation has `bf_isabella` and `bm_lewis`, the second `bf_lily`, `am_michael` (American) and `bm_lewis`, the third `bm_george` and `af_heart` (American). The talks have `bm_george`, `bf_alice` and `bm_lewis`, and the short recordings the five British voices in changing pairs.
+The 55 sounds of the listening at B2, three sets, were made on the same day. The narrator is `bf_emma` at speed 0.9. The first conversation has `bf_isabella` and `bm_lewis`, the second `bf_lily`, `am_michael` (American) and `bm_lewis`, the third `bm_george` and `af_heart` (American). The talks have `bm_george`, `bf_alice` and `bm_lewis`, and the short recordings the five British voices in changing pairs.
 Their speeds, 0.7 to 0.84, give 147 to 169 words a minute. The same two models listened to all of them. Six turns had a stray sound or a word that was heard as another. They were made again with other words, or without the last mark in `spoken`, and in a few of them a small sound at the end of a turn is still heard by one or both models. Both heard “Hollin” as another name, which nobody has to write.
 Every answer to a gap and every `proof` was heard by at least one model, but for short forms and words that are written in another way.
 The recordings have 40 kbps, and all sounds of the exam are 15.8 MB.
 With the pauses, the three sets take 36.6, 36.7 and 37.7 minutes. No person has listened yet, and no teacher has read the content.
+
+The 49 sounds of the listening at B1, three sets, were made on the same day. The narrator is `bf_emma` at speed 0.85. The first conversation has `bf_isabella` and `bm_lewis`, the second `bf_lily` and `bm_george`, the third `bf_isabella` and `bm_george`. The talks have `bm_george`, `bf_alice` and `bm_lewis`. Between two turns there are 0.4 seconds.
+Their speeds, 0.68 to 0.8, give 126 to 156 words a minute, and most have 135 to 150. The same two models listened to all of them, and at least one heard every `proof` as it is written, but for “£60”. Seven recordings got other words. At a few ends in the talk about the caves, both write “so” after a word such as “moved” or “felt”: the last “d” or “t” is strong there.
+The recordings have 33 kbps on average, because they are longer than at B2: 11.8 MB for the listening, and 14.2 MB for the exam. With the pauses, the three sets take 38.5, 39.5 and 39 minutes. No person has listened yet, and no teacher has read the content.
 
 ### Other people as the examiner
 

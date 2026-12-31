@@ -1,6 +1,6 @@
 import type { Skill } from '../../config.ts';
 import { NOTES, talkOf } from './script.ts';
-import { bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, sparesOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
+import { asked, bySkill, isLed, asMinutes, hereFor, isSpoken, minutesOf, partsOf, pointsOf, sittingsOf, sparesOf, totalOf, type Exam, type Phase, type Sitting } from './types.ts';
 
 /** The kinds of parts. What else there is to say comes from the content of each exam. */
 export const PHASE: Record<Phase, { name: string }> = {
@@ -100,8 +100,8 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   tutorial: () => 'A woman and a man talk about their studies or their training.',
   lecture: () => 'One person explains a subject to people who do not study it.',
   clips: () => 'You hear ten short recordings, with one question about each.',
-  exchange: () => 'You hear a conversation in two sections. You complete three sentences, and answer seven questions.',
-  account: () => 'You hear one person talking, and complete ten gaps in notes.',
+  exchange: e => (asked(e, 'exchange', 'gaps') ? 'You hear a conversation in two sections. You complete three sentences, and answer seven questions.' : 'You hear a conversation between two people, and answer ten questions.'),
+  account: e => (asked(e, 'account', 'match') ? 'You hear one person talking, and complete ten sentences with words from two lists.' : 'You hear one person talking, and complete ten gaps in notes.'),
   words: () => 'You find another word for one in a sentence, six times. Then you choose words for the five gaps in a short text.',
   missing: e => `Six sentences are missing in a text. You choose from ${inLetters(lostIn(e).of)} where each one goes.`,
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,

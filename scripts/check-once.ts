@@ -48,8 +48,12 @@ export function recordingFormat(x: unknown, p: string, speakers: readonly [least
   });
   return { said, people };
 }
-/** Checks the questions about a recording. `said`: its turns. `kinds`: which kinds there may be. `sentences`: the gaps may stand in whole sentences, and then there is no `text`. Gives their numbers, and the kinds that there are. */
-export function blocksFormat(x: unknown, p: string, said: readonly string[], kinds: readonly Block['type'][], { bad, obj, text, texts, list, exercise }: Tools, sentences = false): { numbers: unknown[]; kinds: string[] } {
+/** A list of words to complete sentences with: how many there are, how many are used, and how many of the others must be heard at least. */
+export interface WordBox { words: number; used: number; heard: number }
+/** Whether a word is heard, also in another form: “bells” where somebody says “bell”. */
+export const heardAs = (said: string, word: string): boolean => { const stem = (w: string) => w.replace(/(?:ies|y)$/, 'i').replace(/(?:es|e|(?<!s)s)$/, ''); return plain(said).trim().split(' ').some(w => stem(w) === stem(word.toLowerCase())); };
+/** Checks the questions about a recording. `said`: its turns. `kinds`: which kinds there may be. `sentences`: the gaps may stand in whole sentences, and then there is no `text`. `box`: a `match` is a list of words for the gaps in sentences. Gives their numbers, and the kinds that there are. */
+export function blocksFormat(x: unknown, p: string, said: readonly string[], kinds: readonly Block['type'][], { bad, obj, text, texts, list, exercise }: Tools, sentences = false, box?: WordBox): { numbers: unknown[]; kinds: string[] } {
   const whole = said.join(' ');
   const proven = (y: unknown, q: string) => { const proof = text(y, q); if (proof && !said.some(t => t.includes(proof))) bad(q, 'is not in one turn of the recording, word for word'); return whole.indexOf(proof); };
   const numbers: unknown[] = [], places: { q: string; at: number }[] = [];
@@ -87,7 +91,20 @@ export function blocksFormat(x: unknown, p: string, said: readonly string[], kin
     const all = lettered(o.options, `${q}.options`, wanted.length === 2 ? 5 : 6, wanted.length === 2 ? 5 : 8, ['correct', 'why', 'proof'], (c, r) => { text(c.why, `${r}.why`); const at = proven(c.proof, `${r}.proof`); if (typeof c.correct !== 'boolean') bad(`${r}.correct`, 'must be true or false'); if (c.correct === true) right.push(at); });
     if (all.length && right.length !== wanted.length) bad(`${q}.options`, `has ${right.length} right, and ${wanted.length} numbers`); if (right.length) places.push({ q: `${q}.options`, at: Math.min(...right) });
   }
+  function boxed(y: unknown, q: string, { words, used, heard }: WordBox) {
+    const o = obj(y, q, ['type', 'ask', 'options', 'items', 'once', 'unused']); text(o.ask, `${q}.ask`); if (o.once !== true) bad(`${q}.once`, 'must be true: each word completes one sentence at most');
+    const all = lettered(o.options, `${q}.options`, words, words, [], (c, r) => { const t = String(c.text); if (/\s/.test(t)) bad(`${r}.text`, `“${t}” is more than one word`); }).map(c => ({ letter: String(c.letter), text: String(c.text) }));
+    if (all.some((c, i) => i && c.text.toLowerCase() <= all[i - 1]!.text.toLowerCase())) bad(`${q}.options`, 'must have its words in the order of the alphabet, which gives nothing away');
+    const right = list(o.items, `${q}.items`, used, used, (z, r) => {
+      const c = start(z, r, ['text', 'answer']), t = text(c.text, `${r}.text`), mine = all.find(l => l.letter === c.answer); if (t.split('___').length !== 2) bad(`${r}.text`, 'must have one gap, written ___'); for (const l of all) if (heardAs(t, l.text)) bad(`${r}.text`, `has “${l.text}”, which is among the words to choose from`);
+      if (!mine) bad(`${r}.answer`, 'is not one of the letters'); else if (!heardAs(whole, mine.text)) bad(`${r}.answer`, `“${mine.text}” is not heard`); return String(c.answer);
+    }), left = all.filter(l => !right.includes(l.letter)), named = left.filter(l => heardAs(whole, l.text));
+    if (new Set(right).size < right.length) bad(`${q}.items`, 'has a letter twice, although each is used once'); if (named.length < heard) bad(`${q}.options`, `has ${named.length} wrong words that are heard, and needs at least ${heard}`);
+    const idle = list(o.unused, `${q}.unused`, words - used, words - used, (z, r) => { const c = obj(z, r, ['letter', 'why']); text(c.why, `${r}.why`); return String(c.letter); }); if (idle.sort().join('') !== left.map(l => l.letter).join('')) bad(`${q}.unused`, `must name ${left.map(l => l.letter).join(', ')}, and it names ${idle.join(', ') || 'none'}`);
+    if (right.join('') === [...right].sort().join('')) bad(`${q}.items`, `the answers are in the order of the letters: ${right.join('')}`);
+  }
   function match(y: unknown, q: string) {
+    if (box) return boxed(y, q, box);
     const o = obj(y, q, ['type', 'ask', 'options', 'items', ...['once', 'unused', 'flow', 'plan'].filter(f => has(y, f))]), drawn = o.plan !== undefined, most = drawn ? LINE : WIDEST; text(o.ask, `${q}.ask`); for (const f of ['once', 'flow']) if (o[f] !== undefined && o[f] !== true) bad(`${q}.${f}`, 'must be true, or not be there');
     const all = lettered(o.options, `${q}.options`, 4, 8, [], (c, r) => { const t = String(c.text); if (t.length > most) bad(`${r}.text`, `has ${t.length} letters, and ${most} is the most`); if (typeof c.text === 'string' && holds(whole, t)) bad(`${r}.text`, `“${t}” is said word for word, so it can be picked without understanding`); }).map(c => String(c.letter));
     const right = list(o.items, `${q}.items`, 2, TEN, (z, r) => {

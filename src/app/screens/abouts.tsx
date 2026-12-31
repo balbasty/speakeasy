@@ -27,13 +27,15 @@ const HEARS = has('languagecert-academic', 'listening'), LOOKS_UP = has('languag
 /** And of IELTS for UKVI. */
 const GONE = notHere(skillsOf('ielts-ukvi')).replace(/ (?:are|is) not here yet\.$/, '').toLowerCase().replace(' and ', ' or '), LETTERS = has('ielts-ukvi', 'writing'), HEARD = has('ielts-ukvi', 'listening'), TEXTS = has('ielts-ukvi', 'reading'), STUDY = academicIn('ielts-ukvi').includes('reading'), CHARTS = academicIn('ielts-ukvi').includes('writing'), FIRST = CHARTS ? 'first text' : 'letter';
 type Part = NonNullable<About['parts'][Phase]>;
-/** What differs between the levels of Skills for English. `talk`: the minutes, in words. `message`, `essay`: how many words they have. `short`, `long`: the first and the third part of the reading, and `inform`: what one does in the second. */
-interface SkillsLevel { id: ExamId; answers: string; talk: string; message: [number, number]; essay: [number, number]; short: Part; inform: string[]; long: Part; functions: string[]; grammar: string[] }
+/** What differs between the levels of Skills for English. `talk`: the minutes, in words. `message`, `essay`: how many words they have. `short`, `long`: the first and the third part of the reading, and `inform`: what one does in the second. `exchange`, `account`: the second and the third part of the listening. */
+interface SkillsLevel { id: ExamId; answers: string; talk: string; message: [number, number]; essay: [number, number]; short: Part; inform: string[]; long: Part; exchange: Part; account: Part; functions: string[]; grammar: string[] }
 const LEVEL_B2: SkillsLevel = {
   id: 'skills-b2', answers: 'For each subject, you have 30 seconds for each of the first four answers, and 40 seconds for the fifth.', talk: 'five', message: [100, 140], essay: [150, 200],
   short: { text: 'You read five short texts, for example reviews, news, web pages, blogs or travel stories. Each has two questions with three choices.', points: ['The questions follow the order of the text.', 'Some ask what a word or a phrase means in the text.'] },
   inform: ['You say if a statement is true, false, or not given in the text, or you complete sentences.', 'To complete a sentence, use words from the text exactly as they are, with the right spelling.'],
   long: { text: 'You read an article or a story. Its paragraphs have the letters A to G.', points: ['You find the paragraph that has some information, choose the best answer, or complete sentences.', 'A paragraph can be the answer more than once. These questions do not follow the order of the text.'] },
+  exchange: { text: 'Two or three people talk to each other. The conversation comes in two sections.', points: ['Section 1: you have 20 seconds to read three sentences. Complete each with one or two words, or a number.', 'Section 2: you have 40 seconds to read seven questions with three choices.', 'You hear section 1 twice, and then section 2 twice.'] },
+  account: { text: 'One person talks about a subject. You complete ten gaps in notes about it.', points: ['You have one minute to read the notes, and 30 seconds to check them at the end.', 'Write one or two words, or a number.'] },
   functions: ['Describe people, places and experiences in detail', 'Explain how something works, or why it matters', 'Give advice, and recommend something', 'Give your opinion, with reasons and examples', 'Talk about advantages and disadvantages', 'Talk about plans, hopes and what may happen'],
   grammar: ['The past, to tell a story: “I was waiting when…”, “I had never seen…”', 'Present perfect: “I’ve lived here for two years”', 'Conditions: “If I had more time, I’d…”', 'Advice: “You should…”, “I’d recommend…”, “It’s worth…”', 'Relative clauses: “a friend who…”, “a place where…”', 'Contrast: “although”, “while”, “on the other hand”', 'These are our own suggestions.'],
 };
@@ -42,6 +44,8 @@ const LEVEL_B1: SkillsLevel = {
   short: { text: 'You read ten short texts, for example messages, signs, notices or adverts. Each has one question with three choices.', points: ['Some questions are about the main message of the text, and some about a detail.'] },
   inform: ['You say if a statement is true, false, or not given in the text, you choose the best of three answers, or you find the paragraph that is about something.', 'One text has no more than two of these kinds of questions.'],
   long: { text: 'You read an article or a story.', points: ['You choose the best of three answers, find the paragraph that has some information, or complete sentences.', 'To complete a sentence, you choose a word from a list. All these words are in the text, and there are more of them than you need.'] },
+  exchange: { text: 'A woman and a man talk about something from everyday life. You answer ten questions with three choices.', points: ['You have one minute to read the questions. They follow the order of the conversation.'] },
+  account: { text: 'One person talks about a subject. You complete ten sentences with words from two lists.', points: ['You have one minute to read the sentences, and 30 seconds to check them at the end.', 'Each list has ten words, for five sentences. You hear some of the wrong words too.'] },
   functions: ['Describe people, places and things that you know', 'Tell a story about something that has happened to you', 'Talk about your plans and hopes', 'Give advice, and say why', 'Say what you like or prefer, and give reasons', 'Give your opinion in a simple way'],
   grammar: ['The past, to tell a story: “I was walking home when…”', 'Present perfect: “I’ve been there twice”', 'The future: “I’m going to…”, “I’ll probably…”', 'Advice: “You should…”, “If I were you, I’d…”', 'Comparing: “cheaper than”, “not as easy as”', 'Joining words: “because”, “so”, “but”, “when”, “if”', 'These are our own suggestions.'],
 };
@@ -53,8 +57,7 @@ function skillsForEnglish(of: SkillsLevel): About {
       talk: { text: `You get a role card with a title and five points, for example to give a friend some advice. You have one minute to read it. Then you talk for up to ${of.talk} minutes.`, points: ['Say something about every point. The order does not matter, and you can add more.', 'Look at the first word of each point: “describe”, “explain” and “suggest” do not ask for the same thing.', 'Keep to the situation on the card. If your talk is about something else, you lose marks.'] },
       ...(hears && {
         clips: { text: 'You hear ten short recordings, for example messages, announcements, or two people talking. Each has one question with three choices.', points: ['You have one minute to read all ten questions first.', 'You hear a beep before each time.'] },
-        exchange: { text: 'Two or three people talk to each other. The conversation comes in two sections.', points: ['Section 1: you have 20 seconds to read three sentences. Complete each with one or two words, or a number.', 'Section 2: you have 40 seconds to read seven questions with three choices.', 'You hear section 1 twice, and then section 2 twice.'] },
-        account: { text: 'One person talks about a subject. You complete ten gaps in notes about it.', points: ['You have one minute to read the notes, and 30 seconds to check them at the end.', 'Write one or two words, or a number.'] },
+        exchange: of.exchange, account: of.account,
       }),
       ...(reads && {
         several: { ...of.short },

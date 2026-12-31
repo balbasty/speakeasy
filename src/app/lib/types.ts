@@ -131,6 +131,8 @@ export type Block = Extract<Questions, { type: 'gaps' | 'choose' | 'truths' | 'm
 export interface Stretch extends Listen<Block[]> { go?: Line; look?: number }
 export type ToHear = Listen | Stretch;
 export const blocksOf = (x: ToHear): Block[] => [x.questions].flat();
+/** Whether a part of the listening has questions of this kind. */
+export const asked = (e: Exam, part: TwicePart, type: Block['type']): boolean => !!e[part]?.items.some(x => blocksOf(x).some(q => q.type === type));
 /** The listening sitting. `sets`: the ids that make one exam. `lines`: what the narrator says: for each part a title, its instructions and its last words, and “Conversation One” and so on. `beep`: a tone. */
 export interface TwicePlan {
   minutes: number; parts: { phase: TwicePhase; minutes: number; here?: number; name?: string }[]; sets: { id: string; finish: string[]; dialogues: string[]; notes: string; debate: string }[];

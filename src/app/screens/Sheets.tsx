@@ -94,6 +94,8 @@ function Missing({ q, text, head, answers, onAnswer }: { q: Kind<'insert'>; text
     <p class="soft" role="status">{said}{free.length > sparesOf(q).length ? `Not used yet: ${free.join(', ')}.` : `Every gap has a sentence. ${inList(free)} ${free.length > 1 ? 'are' : 'is'} left over.`}</p></section>
     {wide ? <section class="card beside"><h2 ref={list} tabIndex={-1}>Gap {now!.n}</h2>{choices}</section> : now && <Dialog title={`Gap ${now.n}`} onClose={() => setAt(null)}>{choices}</Dialog>}</div>;
 }
+/** Words as short as this stand in two columns, so that a long list leaves room for the questions. */
+const SHORT = 10;
 /** A letter for each question, from one list. The list stays in view while the page moves, and shows where its letters are. */
 function Matching({ q, answers, onAnswer }: { q: Kind<'match'>; answers: Answers; onAnswer: OnAnswer }) {
   const [said, setSaid] = useState(''), where = (letter: string) => q.items.filter(i => answers[i.id] === letter);
@@ -104,8 +106,8 @@ function Matching({ q, answers, onAnswer }: { q: Kind<'match'>; answers: Answers
   };
   /** The arrows only move. A letter is chosen with the space bar, so that none is taken from another question on the way. */
   const move = (e: KeyboardEvent) => { const by = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!by) return; e.preventDefault(); const all = [...(e.currentTarget as HTMLElement).querySelectorAll('input')]; all[(all.indexOf(e.target as HTMLInputElement) + by + all.length) % all.length]?.focus(); };
-  const bare = bareOf(q), many = q.options.length > 8 || q.options[0]!.letter === 'i';
-  const key = !bare && <ul class={`letter-key${many ? ' many' : ''}`} {...(many && { tabIndex: 0, 'aria-label': 'The letters' })}>{q.options.map(o => { const at = where(o.letter); return <li key={o.letter} class={q.once && at.length ? 'taken' : undefined}><b>{o.letter}</b> <span>{o.text}</span>{at.length > 0 && <small><span class="sr">chosen for question </span>{at.map(i => i.n).join(', ')}</small>}</li>; })}</ul>;
+  const bare = bareOf(q), many = q.options.length > 8 || q.options[0]!.letter === 'i', short = many && q.options.every(o => (o.text ?? '').length <= SHORT);
+  const key = !bare && <ul class={`letter-key${many ? ' many' : ''}${short ? ' short' : ''}`} style={short ? { '--rows': Math.ceil(q.options.length / 2) } : undefined} {...(many && { tabIndex: 0, 'aria-label': 'The letters' })}>{q.options.map(o => { const at = where(o.letter); return <li key={o.letter} class={q.once && at.length ? 'taken' : undefined}><b>{o.letter}</b> <span>{o.text}</span>{at.length > 0 && <small><span class="sr">chosen for question </span>{at.map(i => i.n).join(', ')}</small>}</li>; })}</ul>;
   return <>{q.plan ? <><div class="map-key"><PlanMap of={q.plan} taken={q.options.filter(o => where(o.letter).length).map(o => o.letter)} /></div><details><summary>The map in words</summary>{key}</details></> : key}
     <div class={q.flow ? 'steps-down' : undefined}>{q.items.map(i => { const now = answers[i.id] ?? '', [a, b] = i.text.split('___'); return <fieldset key={i.id} class="pick-letter" onKeyDown={move}><legend>{i.n}. {b === undefined ? upper(i.text) : <>{a}<b class="slot"><span class="sr">gap </span>{now || ' '}</b>{b}</>}</legend>
       <div class={many ? 'many' : undefined}>{q.options.map(o => <label key={o.letter}><input type="radio" name={i.id} checked={now === o.letter} onClick={() => { if (now === o.letter) pick(i.id, ''); }} onChange={() => pick(i.id, o.letter)} /><span>{bare && <span class="sr">{upper(bare)} </span>}{o.letter}{!bare && <span class="sr">: {o.text}</span>}</span></label>)}</div></fieldset>; })}</div>

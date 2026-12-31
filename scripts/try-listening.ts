@@ -1,4 +1,4 @@
-// Checks a set for the listening of IELTS for UKVI, of Skills for English or of LanguageCert Academic before it is in the content, and before it has any sound. Usage: node scripts/try-listening.ts [--exam ielts-ukvi|skills-b2|languagecert-academic] <file.json>
+// Checks a set for the listening of IELTS for UKVI, of Skills for English or of LanguageCert Academic before it is in the content, and before it has any sound. Usage: node scripts/try-listening.ts [--exam ielts-ukvi|skills-b1|skills-b2|languagecert-academic] <file.json>
 // The file has { "heard": …, "enquiry": { "items": […] }, "briefing": …, "tutorial": …, "lecture": … }. For Skills for English, the parts are "clips", "exchange" and "account", and "apart" can be there too. For LanguageCert Academic, it has any of "finish", "dialogues", "notes" and "debate", and "heard" once there is a whole set. See docs/CONTENT.md.
 import { readFileSync } from 'node:fs';
 import { wordCount } from '../src/app/lib/paper.ts';
