@@ -1,0 +1,3600 @@
+{
+ "id": "skills-b1",
+ "name": "PSI Skills for English UKVI",
+ "level": "B1",
+ "source": "https://skillsforenglish.com/test/prepare/",
+ "computer": true,
+ "partly": {
+  "here": "speaking, reading and writing",
+  "missing": [
+   "listening"
+  ],
+  "minutes": 174
+ },
+ "apart": [
+  [
+   "day-food",
+   "message-market"
+  ],
+  [
+   "day-food",
+   "essay-small-shops"
+  ],
+  [
+   "me-school",
+   "essay-year-off"
+  ],
+  [
+   "me-family",
+   "essay-eating"
+  ],
+  [
+   "me-rooms",
+   "essay-village"
+  ],
+  [
+   "day-adverts",
+   "essay-small-shops"
+  ],
+  [
+   "day-travel",
+   "role-lost"
+  ],
+  [
+   "day-travel",
+   "role-trip"
+  ],
+  [
+   "day-visit",
+   "role-trip"
+  ],
+  [
+   "me-school",
+   "role-evening"
+  ],
+  [
+   "role-english",
+   "essay-online-class"
+  ],
+  [
+   "role-evening",
+   "message-class"
+  ],
+  [
+   "role-trip",
+   "message-camping"
+  ],
+  [
+   "role-dinner",
+   "essay-eating"
+  ],
+  [
+   "me-music",
+   "message-drums"
+  ],
+  [
+   "message-class",
+   "essay-online-class"
+  ]
+ ],
+ "greeting": [
+  {
+   "id": "hello",
+   "text": "Welcome to the speaking test. First, I'm going to ask you five short questions about yourself. You'll hear each question once. Please answer after the beep."
+  }
+ ],
+ "closing": [
+  {
+   "id": "to-talk",
+   "text": "That was the last question about the two subjects. Now you'll see a role card with five points. You'll talk about them for up to four minutes."
+  },
+  {
+   "id": "end",
+   "text": "Thank you. That's the end of the speaking test."
+  }
+ ],
+ "mock": {
+  "minutes": 14,
+  "start": [],
+  "end": [
+   "end"
+  ],
+  "parts": [
+   {
+    "phase": "personal",
+    "number": "1 and 2",
+    "name": "Questions about you and two subjects",
+    "minutes": 8,
+    "opening": [
+     "hello"
+    ],
+    "short": "The computer asks five short questions about you, and then five questions about each of two subjects. You hear each question once.",
+    "next": [
+     {
+      "item": "I began to speak soon after the beep.",
+      "go": "practise/phrases/gaining-time",
+      "name": "Useful phrases: Gaining time"
+     },
+     {
+      "item": "I said at least three sentences each time.",
+      "go": "practise/sentences/longer",
+      "name": "Short sentences: Longer sentences"
+     },
+     {
+      "item": "I gave my own opinion in the last answer about each subject.",
+      "go": "practise/phrases/opinions",
+      "name": "Useful phrases: Giving an opinion"
+     },
+     {
+      "item": "I said the ends of words, such as the \"s\" in \"works\" and the \"d\" in \"lived\".",
+      "go": "practise/sounds/last-sounds",
+      "name": "Sounds and words: The last sound"
+     }
+    ]
+   },
+   {
+    "phase": "talk",
+    "number": "3",
+    "name": "Talk from a role card",
+    "minutes": 6,
+    "opening": [
+     "to-talk"
+    ],
+    "short": "You get a role card with five points, and one minute to read it. Then you talk to a friend for up to four minutes.",
+    "next": [
+     {
+      "item": "I joined my sentences with words such as \"because\", \"but\", \"so\" and \"when\".",
+      "go": "practise/sentences/linking",
+      "name": "Short sentences: Joining words"
+     },
+     {
+      "item": "When I didn't know a word, I said it in another way and went on.",
+      "go": "practise/phrases/clarifying",
+      "name": "Useful phrases: Making things clear"
+     }
+    ]
+   }
+  ]
+ },
+ "personal": {
+  "every": {
+   "first": [
+    "me-rooms",
+    "me-morning",
+    "me-family",
+    "me-music",
+    "me-school",
+    "me-choices"
+   ],
+   "secs": [
+    20,
+    20,
+    20,
+    20,
+    20
+   ]
+  },
+  "opening": [
+   {
+    "id": "ask-name",
+    "text": "What is your name?"
+   },
+   {
+    "id": "ask-spell",
+    "text": "Can you spell your first name, please?"
+   },
+   {
+    "id": "ask-from",
+    "text": "Where are you from?"
+   },
+   {
+    "id": "ask-birth",
+    "text": "What is your date of birth?"
+   },
+   {
+    "id": "ask-do",
+    "text": "What do you do?"
+   }
+  ],
+  "openingSecs": 10,
+  "subjects": 2,
+  "areas": [
+   {
+    "id": "me-rooms",
+    "title": "Your home",
+    "intro": {
+     "id": "me-rooms-intro",
+     "text": "Now I'm going to ask you some questions about your home."
+    },
+    "questions": [
+     {
+      "id": "me-rooms-1",
+      "ask": {
+       "id": "me-rooms-1-ask",
+       "text": "What is your favourite room at home, and why?"
+      },
+      "model": "My favourite room is the kitchen, because it's warm and somebody is always there. We've got a round table by the window. I drink my coffee there in the morning, and my children do their homework there while I'm cooking."
+     },
+     {
+      "id": "me-rooms-2",
+      "ask": {
+       "id": "me-rooms-2-ask",
+       "text": "What can you hear and see from your windows?"
+      },
+      "model": "From the front window I can see a small square with four trees and a bus stop. In the evening I can hear people talking there. At the back it's quiet, and I only see gardens and my neighbour's bicycles."
+     },
+     {
+      "id": "me-rooms-3",
+      "ask": {
+       "id": "me-rooms-3-ask",
+       "text": "Describe the first home that you can remember."
+      },
+      "model": "I remember a small house near a river. It had blue doors, and my grandparents lived on the ground floor. In winter it was very cold, so my brother and I slept in one bed. I'd like to see it again."
+     },
+     {
+      "id": "me-rooms-4",
+      "ask": {
+       "id": "me-rooms-4-ask",
+       "text": "What would you like to change in your home?"
+      },
+      "model": "I'd like to paint the living room, because the walls are dark brown at the moment. If I had more money, I'd also buy a bigger table. There are six of us at the weekend, and somebody always has to sit on a box."
+     },
+     {
+      "id": "me-rooms-5",
+      "ask": {
+       "id": "me-rooms-5-ask",
+       "text": "Some people like living in a house, and others prefer a flat. What do you think is better?"
+      },
+      "model": "I think a flat is better for me. It's easier to clean, and you know your neighbours. A house has more space, but you have a lot of work with it. When I'm older, I might think differently, of course."
+     }
+    ]
+   },
+   {
+    "id": "me-morning",
+    "title": "Your mornings",
+    "intro": {
+     "id": "me-morning-intro",
+     "text": "Now I'd like to ask you some questions about your mornings."
+    },
+    "questions": [
+     {
+      "id": "me-morning-1",
+      "ask": {
+       "id": "me-morning-1-ask",
+       "text": "What do you usually do in the first hour after you get up?"
+      },
+      "model": "First I open the window and make tea. Then I wake my son, which takes about ten minutes! While he's in the bathroom, I make his lunch. After that we have breakfast together, and at half past seven we leave the house."
+     },
+     {
+      "id": "me-morning-2",
+      "ask": {
+       "id": "me-morning-2-ask",
+       "text": "Tell me about a morning when something went wrong."
+      },
+      "model": "Last month I got up, had a shower and ran to the bus stop, but there was nobody there. I waited for twenty minutes. Then a man with a dog told me that it was Sunday. I went home and slept until ten."
+     },
+     {
+      "id": "me-morning-3",
+      "ask": {
+       "id": "me-morning-3-ask",
+       "text": "What do you like to have for breakfast, and why?"
+      },
+      "model": "I usually have bread with cheese and a tomato, because I can't work if I'm hungry. At the weekend we have more time, so my husband makes pancakes. I eat them with honey, and then I don't need any lunch."
+     },
+     {
+      "id": "me-morning-4",
+      "ask": {
+       "id": "me-morning-4-ask",
+       "text": "Are your mornings different now from when you were a child? How?"
+      },
+      "model": "Yes, they're very different. When I was a child, my mother did everything for me, and I only had to find my shoes. Now I have to think about three people. But I also have some quiet minutes alone, and I like that."
+     },
+     {
+      "id": "me-morning-5",
+      "ask": {
+       "id": "me-morning-5-ask",
+       "text": "Do you think that it is good to get up early every day? Why, or why not?"
+      },
+      "model": "I don't think it's good for everybody. My sister can work well at six in the morning, but I can't even talk. In my opinion, the important thing is to sleep enough. If you go to bed late, you should get up later too."
+     }
+    ]
+   },
+   {
+    "id": "me-family",
+    "title": "Your family",
+    "intro": {
+     "id": "me-family-intro",
+     "text": "Now I'm going to ask you some questions about your family and your relatives."
+    },
+    "questions": [
+     {
+      "id": "me-family-1",
+      "ask": {
+       "id": "me-family-1-ask",
+       "text": "Who in your family do you talk to most often, and what do you talk about?"
+      },
+      "model": "I talk to my sister most often. She lives in another country, so we call each other every Sunday. We talk about our children, our work and the food that we've cooked. Sometimes we only laugh about our parents for an hour."
+     },
+     {
+      "id": "me-family-2",
+      "ask": {
+       "id": "me-family-2-ask",
+       "text": "Tell me about something that your family does together every year."
+      },
+      "model": "Every August we all meet at my uncle's farm for one weekend. There are about thirty of us. The men cook outside, and the children sleep in a tent. On Sunday we always take a photo in front of the same old tree."
+     },
+     {
+      "id": "me-family-3",
+      "ask": {
+       "id": "me-family-3-ask",
+       "text": "What did you learn from an older person in your family?"
+      },
+      "model": "My grandfather taught me to be patient. He repaired watches, and I often sat beside him. When something didn't work, he put it down and made tea. I do the same now when I have a problem at work, and it helps."
+     },
+     {
+      "id": "me-family-4",
+      "ask": {
+       "id": "me-family-4-ask",
+       "text": "Which person in your family is most like you, and in what way?"
+      },
+      "model": "I think I'm like my aunt Rosa. We both talk a lot and we both lose our keys. People say that we have the same laugh, too. But she's braver than me. She travelled around the world alone when she was fifty."
+     },
+     {
+      "id": "me-family-5",
+      "ask": {
+       "id": "me-family-5-ask",
+       "text": "Is it better to live near your family or far away from them? Why?"
+      },
+      "model": "I think it's better to live near them, but not in the same house. When you have small children, it's wonderful if somebody can help you. On the other hand, everybody needs a door that they can close. Two streets away is perfect."
+     }
+    ]
+   },
+   {
+    "id": "me-music",
+    "title": "Music in your life",
+    "intro": {
+     "id": "me-music-intro",
+     "text": "Now I'd like to ask you some questions about music in your life."
+    },
+    "questions": [
+     {
+      "id": "me-music-1",
+      "ask": {
+       "id": "me-music-1-ask",
+       "text": "When and where do you usually listen to music?"
+      },
+      "model": "I listen to music on the bus and when I'm cleaning the flat. On the bus I like quiet songs, because I'm still tired. For cleaning I need something fast. I don't listen to music at work, because I can't think then."
+     },
+     {
+      "id": "me-music-2",
+      "ask": {
+       "id": "me-music-2-ask",
+       "text": "Can you play an instrument, or would you like to learn one? Tell me about it."
+      },
+      "model": "I can't play anything, but I'd like to learn the guitar. My cousin plays it, and at parties everybody sits around him and sings. I tried it once. After an hour my fingers hurt, and it still sounded terrible, so I need a teacher."
+     },
+     {
+      "id": "me-music-3",
+      "ask": {
+       "id": "me-music-3-ask",
+       "text": "Tell me about a song that makes you think of a person or a place."
+      },
+      "model": "There's an old song about the sea that my father always sang in the car. When I hear it, I can see our red car and smell the oranges that my mother gave us. I don't know all the words, but I always sing."
+     },
+     {
+      "id": "me-music-4",
+      "ask": {
+       "id": "me-music-4-ask",
+       "text": "How has the music that you like changed since you were younger?"
+      },
+      "model": "When I was fifteen, I only liked loud music, and I had black posters on my walls. Now I like nearly everything, even songs that my parents loved. I also listen to the words more. When I was younger, I only wanted to dance."
+     },
+     {
+      "id": "me-music-5",
+      "ask": {
+       "id": "me-music-5-ask",
+       "text": "Should shops and restaurants play music, or is it better without? What do you think?"
+      },
+      "model": "I think it's better without music, or they should play it very quietly. When I go to a restaurant, I want to talk to my friends, and I don't want to shout. In a shop it isn't so important, because I leave after ten minutes."
+     }
+    ]
+   },
+   {
+    "id": "me-school",
+    "title": "Your time at school",
+    "intro": {
+     "id": "me-school-intro",
+     "text": "Now I'm going to ask you some questions about your time at school."
+    },
+    "questions": [
+     {
+      "id": "me-school-1",
+      "ask": {
+       "id": "me-school-1-ask",
+       "text": "What was your school like, and how did you get there?"
+      },
+      "model": "It was a small school with only five classes. The building was yellow, and there was a big tree in front of it. I walked there with two friends. It took us twenty minutes, or forty if there was snow on the ground."
+     },
+     {
+      "id": "me-school-2",
+      "ask": {
+       "id": "me-school-2-ask",
+       "text": "Which subject did you like best, and which one did you find difficult?"
+      },
+      "model": "I liked geography best, because our teacher had travelled a lot and showed us his own photos. I found maths difficult. I understood it when somebody explained it, but at home I'd forgotten everything. My brother often had to help me."
+     },
+     {
+      "id": "me-school-3",
+      "ask": {
+       "id": "me-school-3-ask",
+       "text": "Tell me about somebody that you remember from school."
+      },
+      "model": "I remember a girl called Mina. She came to our class in the middle of the year and didn't speak our language. We sat together, and I taught her words with pictures. Today she's a teacher, and she speaks it better than me."
+     },
+     {
+      "id": "me-school-4",
+      "ask": {
+       "id": "me-school-4-ask",
+       "text": "Is there anything that you would like to study now? Why?"
+      },
+      "model": "Yes, I'd like to study history. When I was at school, I only learned the dates for the test. Now I often ask myself how people really lived two hundred years ago. If I had the time, I'd go to an evening class."
+     },
+     {
+      "id": "me-school-5",
+      "ask": {
+       "id": "me-school-5-ask",
+       "text": "Do children have to do too much homework? What do you think?"
+      },
+      "model": "In my opinion, a little homework is useful, because you remember things better. But my daughter often has to sit at her desk until seven, and that's too much. Children should also play and help at home. One hour a day is enough."
+     }
+    ]
+   },
+   {
+    "id": "me-choices",
+    "title": "Making choices",
+    "intro": {
+     "id": "me-choices-intro",
+     "text": "Now I'd like to ask you some questions about making choices."
+    },
+    "questions": [
+     {
+      "id": "me-choices-1",
+      "ask": {
+       "id": "me-choices-1-ask",
+       "text": "Is it easy or difficult for you to choose something to wear? Why?"
+      },
+      "model": "It's easy for me, because I haven't got many clothes. I look out of the window, and then I take a shirt and the same blue trousers. It's only difficult before a wedding. Then I ask my sister, and she always says no."
+     },
+     {
+      "id": "me-choices-2",
+      "ask": {
+       "id": "me-choices-2-ask",
+       "text": "Tell me about a good choice that you have made."
+      },
+      "model": "Three years ago I had two jobs to choose from. One was in a big office, and the other was in a small garden centre. The office job was better paid, but I chose the garden centre. I'm outside all day, and I'm never bored."
+     },
+     {
+      "id": "me-choices-3",
+      "ask": {
+       "id": "me-choices-3-ask",
+       "text": "Who do you ask when you have to make an important choice, and why?"
+      },
+      "model": "I usually ask my friend Tomas, because he never tells me what to do. He only asks questions. For example, he asks what I'll think about it in five years. After half an hour I often know the answer, and he hasn't said anything."
+     },
+     {
+      "id": "me-choices-4",
+      "ask": {
+       "id": "me-choices-4-ask",
+       "text": "What will you have to choose or decide in the next few months?"
+      },
+      "model": "I'll have to decide where to go in the summer. My children want to go to the sea, but my husband loves the mountains. I'd like to stay at home and read. Perhaps we'll find a mountain with a lake, and I'll take my books."
+     },
+     {
+      "id": "me-choices-5",
+      "ask": {
+       "id": "me-choices-5-ask",
+       "text": "Is it better to decide quickly or to think for a long time? What do you think?"
+      },
+      "model": "I think it depends on the choice. If it's only about lunch, you should decide quickly. If you want to buy a car or move to another town, it's better to sleep on it. But don't wait for months, because then somebody else decides."
+     }
+    ]
+   },
+   {
+    "id": "day-food",
+    "title": "Shopping for food",
+    "intro": {
+     "id": "day-food-intro",
+     "text": "Now I'm going to ask you some questions about shopping for food."
+    },
+    "questions": [
+     {
+      "id": "day-food-1",
+      "ask": {
+       "id": "day-food-1-ask",
+       "text": "Where do people in your area buy their food?"
+      },
+      "model": "Most people go to the big supermarket near the station, because it's cheap and it's open until ten. There's also a market on Fridays. I buy my vegetables there, because they're fresher. And we've got a small shop where you can get bread and milk."
+     },
+     {
+      "id": "day-food-2",
+      "ask": {
+       "id": "day-food-2-ask",
+       "text": "How do you remember what you need when you go shopping?"
+      },
+      "model": "I write a list on my phone during the week. When the rice is finished, I put it on the list at once. Without a list, I come home with three kinds of biscuits and no milk. That has happened more than once."
+     },
+     {
+      "id": "day-food-3",
+      "ask": {
+       "id": "day-food-3-ask",
+       "text": "Tell me about something that you bought and didn't like."
+      },
+      "model": "Last week I bought a big green fruit because it looked interesting. I didn't know its name. At home I cut it open, and it smelled like old socks. My children ran out of the kitchen. We put it in the garden, and the birds didn't want it."
+     },
+     {
+      "id": "day-food-4",
+      "ask": {
+       "id": "day-food-4-ask",
+       "text": "Is it better to cook at home or to buy food that is ready to eat? Why?"
+      },
+      "model": "I think it's better to cook at home, because you know what's in your food, and it costs less. But when I come home late, I'm happy if there's a pizza in the freezer. Nobody can cook every day after ten hours of work."
+     },
+     {
+      "id": "day-food-5",
+      "ask": {
+       "id": "day-food-5-ask",
+       "text": "Should big supermarkets be open on Sundays? What do you think?"
+      },
+      "model": "I don't think so. The people who work there have families too, and they need a day together. You can buy everything on Saturday if you plan a little. For a small shop at a station it's different, because people are travelling and may be hungry."
+     }
+    ]
+   },
+   {
+    "id": "day-travel",
+    "title": "Buses and trains",
+    "intro": {
+     "id": "day-travel-intro",
+     "text": "Now I'd like to ask you some questions about travelling by bus and train."
+    },
+    "questions": [
+     {
+      "id": "day-travel-1",
+      "ask": {
+       "id": "day-travel-1-ask",
+       "text": "How do most people travel to work or school where you live?"
+      },
+      "model": "Most people take the tram, because there's one every six minutes. Many young people go by bicycle, even in winter. The people who live outside the town usually come by car, so there's a lot of traffic between seven and nine in the morning."
+     },
+     {
+      "id": "day-travel-2",
+      "ask": {
+       "id": "day-travel-2-ask",
+       "text": "What do you like to do on a long journey by bus or train?"
+      },
+      "model": "I like looking out of the window and thinking about nothing. I always have a book in my bag, but I never read more than two pages. I also like listening to other people's conversations. I know that's not very polite, but it's interesting."
+     },
+     {
+      "id": "day-travel-3",
+      "ask": {
+       "id": "day-travel-3-ask",
+       "text": "Tell me about a journey that took much longer than you expected."
+      },
+      "model": "Two years ago I wanted to visit a friend, and the train should have taken two hours. But there was a tree on the line, so we waited in a field until it was dark. Somebody had a cake and shared it with everybody."
+     },
+     {
+      "id": "day-travel-4",
+      "ask": {
+       "id": "day-travel-4-ask",
+       "text": "What information do you need before you travel to a new place, and how do you find it?"
+      },
+      "model": "I need to know when the last bus leaves and where the stop is. I usually look on my phone, but I also write it on paper, because my battery is old. If I'm not sure, I ask the driver. Drivers know everything."
+     },
+     {
+      "id": "day-travel-5",
+      "ask": {
+       "id": "day-travel-5-ask",
+       "text": "Would more people use buses if they were cheaper? What do you think?"
+      },
+      "model": "I'm not sure. The price is important, but I think people also want buses that come often and on time. In my town a ticket is quite cheap, but the last bus leaves at eight. So everybody who works in the evening needs a car."
+     }
+    ]
+   },
+   {
+    "id": "day-forms",
+    "title": "Forms and letters",
+    "intro": {
+     "id": "day-forms-intro",
+     "text": "Now I'm going to ask you some questions about forms and letters."
+    },
+    "questions": [
+     {
+      "id": "day-forms-1",
+      "ask": {
+       "id": "day-forms-1-ask",
+       "text": "What kinds of forms do people have to fill in, and when?"
+      },
+      "model": "You have to fill in a form when you start a new job or want to join a library. Schools have forms for new children as well. Usually they ask for your name, address and date of birth. Sometimes there are ten pages, and nobody knows why."
+     },
+     {
+      "id": "day-forms-2",
+      "ask": {
+       "id": "day-forms-2-ask",
+       "text": "When did you last write a letter or a card by hand? Who was it for?"
+      },
+      "model": "I wrote a card for my old teacher last month, because she was eighty. I hadn't written by hand for a long time, and my writing looked terrible. I had to buy three cards before one was nice enough. She called me and thanked me."
+     },
+     {
+      "id": "day-forms-3",
+      "ask": {
+       "id": "day-forms-3-ask",
+       "text": "Tell me about a time when you did not understand a form or an official letter."
+      },
+      "model": "Last year I got a letter about my water bill, and it was full of numbers. I thought that I had to pay again. My neighbour read it for me and laughed. It only said that a man would come and change the meter."
+     },
+     {
+      "id": "day-forms-4",
+      "ask": {
+       "id": "day-forms-4-ask",
+       "text": "Do you prefer to fill in forms on paper or on a computer? Why?"
+      },
+      "model": "I prefer a computer, because I can correct my mistakes and nobody has to read my writing. The bad thing is that sometimes everything disappears after half an hour. So I write my answers in another place first, and then I copy them."
+     },
+     {
+      "id": "day-forms-5",
+      "ask": {
+       "id": "day-forms-5-ask",
+       "text": "Will people still send letters in twenty years? What do you think?"
+      },
+      "model": "I think people will send fewer letters, but they won't stop. Offices will probably do everything by email. But a letter from a friend is something special. You can keep it in a box and find it again after many years. You can't do that with a message."
+     }
+    ]
+   },
+   {
+    "id": "day-help",
+    "title": "When things go wrong",
+    "intro": {
+     "id": "day-help-intro",
+     "text": "Now I'd like to ask you some questions about small accidents and problems."
+    },
+    "questions": [
+     {
+      "id": "day-help-1",
+      "ask": {
+       "id": "day-help-1-ask",
+       "text": "What small accidents often happen at home?"
+      },
+      "model": "People often cut their fingers when they're cooking. I do it when I'm in a hurry. Children fall down the stairs or run into the table. And a lot of people burn themselves with hot water. That's why I never leave the kitchen when I'm cooking."
+     },
+     {
+      "id": "day-help-2",
+      "ask": {
+       "id": "day-help-2-ask",
+       "text": "What should people have at home for an emergency?"
+      },
+      "model": "I think everybody should have a torch, some water and a few plasters. When the lights went out in our street, we couldn't find anything, and I hurt my foot. Now there's a torch beside every bed. You should also write down important phone numbers."
+     },
+     {
+      "id": "day-help-3",
+      "ask": {
+       "id": "day-help-3-ask",
+       "text": "Tell me about a time when you helped somebody, or somebody helped you."
+      },
+      "model": "Last winter I fell on the ice in front of my house, and my shopping was all over the street. Two boys stopped at once. One helped me up, and the other ran after my oranges. They even carried my bags to the third floor."
+     },
+     {
+      "id": "day-help-4",
+      "ask": {
+       "id": "day-help-4-ask",
+       "text": "What would you do if you saw smoke in a neighbour's kitchen?"
+      },
+      "model": "First I'd ring the bell and shout, because perhaps somebody is only making toast. If nobody answered, I'd call the fire brigade and give them the address. Then I'd tell the other people in the house. I wouldn't go in on my own."
+     },
+     {
+      "id": "day-help-5",
+      "ask": {
+       "id": "day-help-5-ask",
+       "text": "Should everybody learn first aid at school? What do you think?"
+      },
+      "model": "Yes, I think so. It doesn't take a long time, and one day you might save somebody. I did a course when I was thirty, and I was surprised that it was so easy. Children learn it fast, and they aren't afraid to try things."
+     }
+    ]
+   },
+   {
+    "id": "day-visit",
+    "title": "Interesting places",
+    "intro": {
+     "id": "day-visit-intro",
+     "text": "Now I'm going to ask you some questions about interesting places to visit."
+    },
+    "questions": [
+     {
+      "id": "day-visit-1",
+      "ask": {
+       "id": "day-visit-1-ask",
+       "text": "Which place in your area would you show to a visitor, and why?"
+      },
+      "model": "I'd show them the old harbour. The buildings are three hundred years old, and in the evening the light on the water is beautiful. There's also a small café that sells the best fish soup. You can sit outside and watch the boats."
+     },
+     {
+      "id": "day-visit-2",
+      "ask": {
+       "id": "day-visit-2-ask",
+       "text": "How would you get to that place from your home?"
+      },
+      "model": "I'd take the number five bus from the end of my street and get off at the market. From there it's about ten minutes on foot. You go down some steps and then along the river. In summer I go by bicycle, which is quicker."
+     },
+     {
+      "id": "day-visit-3",
+      "ask": {
+       "id": "day-visit-3-ask",
+       "text": "Tell me about an interesting place that you have visited."
+      },
+      "model": "Last spring I visited a cave with my family. You go down two hundred steps, and then there's a lake under the ground. The guide turned off the lights for one minute. I'd never seen real darkness before. My son held my hand very tightly."
+     },
+     {
+      "id": "day-visit-4",
+      "ask": {
+       "id": "day-visit-4-ask",
+       "text": "Do you prefer to visit places alone, with friends or in a group with a guide? Why?"
+      },
+      "model": "I prefer to go with one good friend. In a group I'm always the last person, because I like to look at things for a long time. If I'm alone, I can't talk about what I've seen. But a good guide can tell you interesting stories."
+     },
+     {
+      "id": "day-visit-5",
+      "ask": {
+       "id": "day-visit-5-ask",
+       "text": "Should people pay to see famous old buildings? What do you think?"
+      },
+      "model": "I think visitors should pay a little, because it costs a lot to look after an old building. But it shouldn't be too expensive for families. Perhaps it could be free on one day a week. Then everybody would have a chance to see it."
+     }
+    ]
+   },
+   {
+    "id": "day-adverts",
+    "title": "Adverts",
+    "intro": {
+     "id": "day-adverts-intro",
+     "text": "Now I'd like to ask you some questions about adverts."
+    },
+    "questions": [
+     {
+      "id": "day-adverts-1",
+      "ask": {
+       "id": "day-adverts-1-ask",
+       "text": "Where do you see or hear adverts on a normal day?"
+      },
+      "model": "I see them everywhere. There are big ones at the bus stop and small ones on my phone. I hear adverts on the radio at work too. And my letter box is full of leaflets from pizza restaurants, although I've never ordered a pizza there."
+     },
+     {
+      "id": "day-adverts-2",
+      "ask": {
+       "id": "day-adverts-2-ask",
+       "text": "Describe an advert that you remember."
+      },
+      "model": "I remember an advert for tea. An old man sits in a boat, and it's raining. He makes a cup of tea, and then he smiles and drinks it in the rain. That's all. Nobody says anything. I still don't like that tea, but I love the advert."
+     },
+     {
+      "id": "day-adverts-3",
+      "ask": {
+       "id": "day-adverts-3-ask",
+       "text": "Have you ever bought something because of an advert? Tell me about it."
+      },
+      "model": "Yes, I once bought a machine that cuts vegetables. In the advert, a woman made a salad in ten seconds. I needed twenty minutes to clean the machine after that. Now it's in a cupboard, and I use a knife. It's quicker."
+     },
+     {
+      "id": "day-adverts-4",
+      "ask": {
+       "id": "day-adverts-4-ask",
+       "text": "If you wanted to sell your bicycle, what would you write in the advert?"
+      },
+      "model": "I'd write that it's a green bicycle for a tall person, and that it's six years old. I'd say that it has new tyres, but that the light doesn't work. I think you should be honest. I'd also put in a photo and the price."
+     },
+     {
+      "id": "day-adverts-5",
+      "ask": {
+       "id": "day-adverts-5-ask",
+       "text": "Should there be adverts in programmes for children? What do you think?"
+      },
+      "model": "I don't think it's a good idea. Small children believe everything that they see. After every advert, my nephew wants a new toy, and his parents have to say no all day. Adults can decide for themselves, but children need more time to learn that."
+     }
+    ]
+   }
+  ],
+  "phrases": [
+   {
+    "text": "I usually..., but sometimes I...",
+    "use": "to talk about what you do"
+   },
+   {
+    "text": "I like... because...",
+    "use": "to give a reason"
+   },
+   {
+    "text": "For example, ...",
+    "use": "to give an example"
+   },
+   {
+    "text": "Last year I...",
+    "use": "to tell a short story"
+   },
+   {
+    "text": "When I was a child, I...",
+    "use": "to talk about the past"
+   },
+   {
+    "text": "I'd like to...",
+    "use": "to say what you want"
+   },
+   {
+    "text": "I'm going to...",
+    "use": "to talk about a plan"
+   },
+   {
+    "text": "I prefer... because...",
+    "use": "to say which of two things you like more"
+   },
+   {
+    "text": "In my opinion, ...",
+    "use": "to say what you think"
+   },
+   {
+    "text": "I'm not sure, but I think...",
+    "use": "when you need a moment to think"
+   },
+   {
+    "text": "That's why...",
+    "use": "to say what happened because of something"
+   }
+  ],
+  "checklist": [
+   "I began to speak soon after the beep.",
+   "I answered the question, and not a different one.",
+   "I said at least three sentences each time.",
+   "I gave a reason or an example.",
+   "I used the right tense when I talked about the past.",
+   "I gave my own opinion in the last answer about each subject.",
+   "I said the ends of words, such as the \"s\" in \"works\" and the \"d\" in \"lived\"."
+  ]
+ },
+ "talk": {
+  "prepare": 60,
+  "most": 240,
+  "notes": {
+   "id": "talk-notes",
+   "text": "You have one minute to read your card. You can make some notes."
+  },
+  "begin": {
+   "id": "talk-begin",
+   "text": "The minute is over. Please start talking after the beep."
+  },
+  "topics": [
+   {
+    "id": "role-english",
+    "title": "Helping a friend to learn English",
+    "prompt": {
+     "id": "role-english-prompt",
+     "text": "Your role card says that a friend wants to learn English. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Helping a friend to learn English.",
+     "points": [
+      "Describe how you learned English yourself.",
+      "Explain what your friend can do for ten minutes every day.",
+      "Suggest how your friend can practise speaking.",
+      "Talk about a mistake that many learners make.",
+      "Say what your friend can do when it gets difficult."
+     ]
+    },
+    "model": {
+     "text": "Hello! I'm so happy that you want to learn English. Let me tell you how I did it. I started when I was twenty-five, and I only knew \"hello\" and \"thank you\". I went to a class twice a week, but I also worked in a hotel kitchen. The cook there spoke English all day, so I learned the words for food first. After two months I could talk about onions, but not about my family! Now, what can you do every day? You don't need two hours. Ten minutes is enough if you really do it. I write five new words on a piece of paper and put it on the fridge. When I make coffee, I read them aloud. You could also listen to a short programme on the bus. If you listen to it again the next day, you'll understand more. The most important thing is speaking. I know that you're shy, but you have to open your mouth. If I were you, I'd find somebody who's learning too. You can meet for a coffee once a week and speak only English for half an hour. If you can't find anybody, talk to yourself. I do that when I'm cooking. I say, \"Now I'm cutting the potatoes.\" My children think that I'm crazy, but it works. There's one mistake that a lot of people make. They want to say everything perfectly, so they wait and wait, and in the end they say nothing. I was like that too. Once I wanted to buy a stamp, and I practised the sentence in my head for ten minutes. When I was ready, the post office was closed! People don't mind if you make mistakes. Some days will be difficult. You'll forget words that you knew last week, and you'll want to stop. That happens to everybody. When I feel like that, I look at my first exercise book. Then I can see how much I've learned since then. You could also do something easy, for example watch a film that you already know. And please don't look at people who are faster than you. So, start today, and start small. And if you like, we can speak English when we go for our walk on Saturday. I'll help you with the words, and you can bring the biscuits.",
+     "notes": [
+      "me: 25, hotel kitchen, onions",
+      "every day: five words, fridge, bus",
+      "speaking: coffee, talk to yourself",
+      "mistake: waiting, stamp",
+      "difficult days: first book, easy film"
+     ]
+    }
+   },
+   {
+    "id": "role-film",
+    "title": "Telling a friend about a film",
+    "prompt": {
+     "id": "role-film-prompt",
+     "text": "Your role card says that a friend wants to watch a film tonight. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Telling a friend about a film.",
+     "points": [
+      "Describe a film or a series that you liked.",
+      "Talk about the person in it that you liked best.",
+      "Explain why you think that your friend would like it.",
+      "Say what was not so good about it.",
+      "Suggest where and how your friend should watch it."
+     ]
+    },
+    "model": {
+     "text": "So you don't know what to watch tonight? Then I've got something for you. Last week I saw a film about a small village in the mountains. There's only one shop, and one day the owner wants to close it. The people in the village don't want that, so they decide to buy the shop together. But nobody knows how to do it. One man orders two thousand eggs because he makes a mistake with a number. I laughed so much that my neighbour knocked on the wall. The person that I liked best was an old woman called Berta. She's about eighty, and at the beginning she's against everything. She says every day that it's a bad idea. But at night she secretly cleans the windows and puts the boxes in the right place. Nobody knows who's doing it. When they discover it, she says that she couldn't sleep. She's funny, but also a little sad. I think that you'd really like this film, because you grew up in a village too. You always tell me that everybody knew everything about you there. It's exactly like that. And I know that you don't like films with a lot of fighting. In this one, the most dangerous thing is a cow on the road. I have to be honest, though. It isn't perfect. The first twenty minutes are very slow, and I nearly fell asleep. There's also a love story between the teacher and the bus driver, and I didn't believe it for a minute. They have nothing to say to each other! But please don't stop too early, because it gets much better when the eggs arrive. Now, how should you watch it? You can find it online, and I think that it's still on at the small cinema near the station as well. If I were you, I'd watch it at home, on the sofa, and not on your phone. The mountains are beautiful, and you can't see that on a small screen. Turn on the subtitles too, because some of the people speak very fast. And have something to eat before you start. I didn't, and I had to make an omelette in the middle of the film! Watch it tonight and call me tomorrow. I want to know if you liked Berta as well.",
+     "notes": [
+      "film: village, shop, 2,000 eggs",
+      "Berta: against it, cleans at night",
+      "you: grew up in a village, no fighting",
+      "not good: slow start, love story",
+      "watch: sofa, big screen, eat first"
+     ]
+    }
+   },
+   {
+    "id": "role-dinner",
+    "title": "Helping a friend to cook for guests",
+    "prompt": {
+     "id": "role-dinner-prompt",
+     "text": "Your role card says that a friend is going to cook for six guests and is worried about it. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Helping a friend to cook for guests.",
+     "points": [
+      "Suggest what your friend could cook.",
+      "Explain what your friend should do the day before.",
+      "Describe a meal for guests that went well or badly.",
+      "Give some advice about guests who do not eat everything.",
+      "Say how your friend can stay calm on the evening."
+     ]
+    },
+    "model": {
+     "text": "Don't worry! Six people aren't so many, and they're your friends. They're coming to see you, not to test your cooking. Let me help you. First, what could you cook? Don't try something new. That's the mistake that everybody makes. Cook something that you've made ten times. Your rice with chicken is delicious, for example. Before that you could make a simple salad, and after that some ice cream with fruit. Now, the day before. Write a list and go shopping in the morning, when the shops aren't full. Then count your chairs. I can lend you two. In the evening you can make the sauce, because it tastes even better the next day. You can also wash the salad and put it in the fridge. Then there isn't much left to do. I have to tell you about my first dinner for guests. I wanted to do everything perfectly, so I made fish for eight people. I'd never cooked fish before. When the guests rang the bell, the kitchen was full of smoke and the fish was black. I nearly cried. Then my friend Paolo opened the fridge, took out some eggs and cheese, and we made omelettes together. We ate them in the kitchen, standing up. People still say that it was our best evening. There's something else that you should think about. Some people don't eat everything. So send your guests a short message this week and ask them. One of them might not eat meat, for example. Then it's easy, because you can cook the vegetables and the chicken in two different pots. And if somebody leaves something on the plate, don't ask why. Perhaps they had a big lunch. And how can you stay calm on the evening? Be ready an hour before they come. Put the plates on the table, change your shirt and sit down with a glass of water. If something isn't ready, let your guests help you. People love that. And turn off your phone, or your mother will call you when you're cutting the onions. It's going to be a lovely evening. I'll bring the chairs on Thursday. And keep some rice for me, please!",
+     "notes": [
+      "cook: rice with chicken, salad, ice cream",
+      "day before: list, chairs, sauce",
+      "story: black fish, omelettes, Paolo",
+      "ask first: meat, two pots",
+      "calm: ready early, let them help"
+     ]
+    }
+   },
+   {
+    "id": "role-trip",
+    "title": "Planning a day trip with a friend",
+    "prompt": {
+     "id": "role-trip-prompt",
+     "text": "Your role card says that you want to go on a day trip with a friend on Saturday. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Planning a day trip with a friend.",
+     "points": [
+      "Describe the place that you want to go to.",
+      "Explain how you can get there.",
+      "Suggest some things that you can do there.",
+      "Talk about what you should both bring.",
+      "Say what you can do if it rains."
+     ]
+    },
+    "model": {
+     "text": "Listen, I've got an idea for Saturday. Let's go to Lake Orin! I went there with my cousin two years ago, and I've wanted to go back since then. It's quite a small lake between two hills, and the water is so clear that you can see the stones at the bottom. On one side there's a forest, and on the other side there's a village with about twenty houses. It isn't a famous place, so it's never crowded. That's what I like about it. It's easy to get there. We can take the train at ten past eight. We can sleep on the train! After an hour we have to change to a bus, and it stops right beside the lake. The bus only goes three times a day, so we mustn't miss it. A ticket for the whole day costs about fifteen pounds. What can we do there? In the morning I'd like to walk around the lake. It takes about two hours, and it's flat, so we don't need to be fit. Then we can have a picnic. In the afternoon we could rent a small boat, or go swimming if it's warm enough. The water was very cold last time, and my cousin stayed in for exactly four seconds. There's also an old mill in the village. Now, let's think about what to bring. I'll make sandwiches and bring some apples. Could you bring something to drink, and perhaps one of your chocolate cakes? We both need good shoes, a towel and a warm jumper, because it gets cool in the evening. Please bring your camera too. My phone takes terrible photos. And if it rains? Well, a little rain isn't a problem, because the trees keep you dry. If it rains all day, we can visit the mill first and then sit in the café in the village. They have games there, and their soup is great. But if the forecast is really bad on Friday evening, we can go on Sunday. I'm free on both days. So, what do you think? I hope you'll say yes. We've both worked a lot this month, and we need a day without a computer. And I promise that we'll be home by nine.",
+     "notes": [
+      "place: Lake Orin, clear water, quiet",
+      "train 8.10, bus, £15",
+      "walk, picnic, boat, mill",
+      "bring: food, shoes, towel, camera",
+      "rain: mill, café, or Sunday"
+     ]
+    }
+   },
+   {
+    "id": "role-sleep",
+    "title": "Helping a friend who sleeps badly",
+    "prompt": {
+     "id": "role-sleep-prompt",
+     "text": "Your role card says that a friend has not slept well for weeks. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Helping a friend who sleeps badly.",
+     "points": [
+      "Explain why it is important to sleep well.",
+      "Describe a time when you could not sleep.",
+      "Suggest what your friend can change in the bedroom.",
+      "Give some advice about the last hour before bed.",
+      "Tell your friend what to do in the middle of the night."
+     ]
+    },
+    "model": {
+     "text": "You look tired, my friend. You told me that you haven't slept well for weeks, so I want to help you. You shouldn't think that it isn't important. When I'm tired, I make mistakes at work, I forget my keys and I get angry with my children for nothing. It can even be dangerous when you're driving. I know how it feels, because I had the same problem last year. I'd just started my new job, and every night I thought about the next day. I looked at the clock at one, at two and at three. The more I wanted to sleep, the less I could. After a month I was so tired that I put my shoes in the fridge. Then I decided to change something. Let's start with your bedroom. When I visited you, there was a computer beside your bed, and a red light on it. Take it out! A bedroom should be dark and quiet, and not too warm. I open the window for ten minutes before I go to bed, even in winter. I also bought thicker curtains, because there's a street light in front of my house. And turn your clock around, so that you can't see the time. The last hour before bed is important too. Don't work then, and don't read the news. I know that you like coffee, but please don't drink any after lunch. I have a warm shower, and then I read a few pages of a book. It has to be a little boring! Do the same thing every evening, and after a while your body knows that it's time to sleep. And what can you do if you wake up in the middle of the night? Don't stay in bed and get angry. Get up, go into another room and turn on a small light. Drink some water, or write down the things that you're thinking about. When they're on paper, they don't go round and round in your head. Go back to bed when you feel tired again. And don't look at your phone, because then you'll be awake until the morning. Try this for two weeks, and be patient. If nothing changes, you should talk to somebody who really knows about it. Now go home and have a rest. I'll call you on Sunday, but not before ten!",
+     "notes": [
+      "important: mistakes, angry, driving",
+      "me: new job, shoes in the fridge",
+      "bedroom: no computer, dark, curtains",
+      "last hour: no coffee, shower, book",
+      "night: get up, write it down, no phone"
+     ]
+    }
+   },
+   {
+    "id": "role-lost",
+    "title": "Helping a friend who has lost a bag",
+    "prompt": {
+     "id": "role-lost-prompt",
+     "text": "Your role card says that a friend has left a bag on a bus. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Helping a friend who has lost a bag.",
+     "points": [
+      "Tell your friend what to do first.",
+      "Explain who your friend should call, and what to say.",
+      "Describe something that you once lost.",
+      "Discuss what your friend can do if nobody finds the bag.",
+      "Suggest how your friend can lose fewer things."
+     ]
+    },
+    "model": {
+     "text": "Oh no, your bag! All right, sit down and have some water. We'll find it. First, tell me exactly what was in it. Let's write it down: your keys, your purse, your phone and your blue jacket. If your bank card was in the purse, you have to ring the bank at once and stop it. Do that before anything else. It only takes five minutes, and then nobody can use your card. You can take my phone. After that, call the bus company. They've got an office for lost things, and I think that it's open until six. Tell them which bus you were on, where you got on and what time it was. Then describe the bag. Don't just say that it's a black bag, because they've probably got twenty of those. Say that it's got a red zip and a small bear on it. I know how you feel, because I once left my rucksack on a train. My laptop was in it, and all the photos of my daughter's first year. I ran after the train, but trains are faster than me. For three days I heard nothing. Then a woman called me. She'd found my phone number on a letter in the rucksack. She'd even put a chocolate in it for me, because she thought that I'd be sad. So don't think the worst. But what if nobody finds it? Then it's annoying, but it isn't the end of the world. You'll need new keys, so talk to your neighbours or to the owner of the house today. Until then you can sleep at my place, because the sofa is quite comfortable. Perhaps you've got your numbers and photos on your computer. Wait about a week before you buy a new bag. And for the next time, I've got two ideas. Put a small piece of paper with your phone number in every bag. That's what saved me. And when you get off a bus or a train, stop for a second and look back at your seat. I say to myself, \"Bag, phone, keys.\" It sounds silly, but I haven't lost anything for four years. Well, only two umbrellas. Come on, let's call the bank now, and then the bus company. I'll make some tea while you're talking.",
+     "notes": [
+      "first: list, bank card, my phone",
+      "bus company: which bus, red zip, bear",
+      "my rucksack: laptop, kind woman",
+      "not found: keys, sofa, wait a week",
+      "next time: phone number, look back"
+     ]
+    }
+   },
+   {
+    "id": "role-evening",
+    "title": "Helping a friend to choose an evening class",
+    "prompt": {
+     "id": "role-evening-prompt",
+     "text": "Your role card says that a friend wants to do an evening class but does not know which one. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Helping a friend to choose an evening class.",
+     "points": [
+      "Describe an evening class that you have done or would like to do.",
+      "Suggest two classes that your friend might enjoy.",
+      "Explain what your friend should ask before paying.",
+      "Talk about the good things about learning in a group.",
+      "Say what your friend can do if there is not enough time."
+     ]
+    },
+    "model": {
+     "text": "It's great that you want to do an evening class! I did one last winter, and it was one of my best ideas. It was a class about repairing bicycles, on Tuesdays from seven to nine. There were ten of us, and I was the only person who didn't know anything. In the first week I had oil on my face and my sandwich. But at the end I could change a wheel on my own, and I was really proud. For you, I've got two ideas. The first one is a singing class. You sing all the time when you're cooking, and you've got a good voice. Nobody has to sing alone. The other idea is a class where you make things from wood. You told me that you're tired of sitting in front of a computer. There you can use your hands, and after ten weeks you've got a small table. I can see you there! But don't pay for anything too quickly. There are some questions that you should ask first. How many people are in the class? If there are thirty, the teacher hasn't got much time for you. Do you have to buy anything? My class was cheap, but then I needed tools for forty pounds. And can you go once and try it before you decide? Maybe you're thinking that you could learn all this at home, with videos. Of course you can, but I think that a group is better. If you have a problem, somebody helps you. If you make a mistake, somebody else has made the same one. And you go there even on a rainy evening. I met my friend Karim in that class. At first we only talked about wheels, and now our families go on holiday together. I know what you're going to say now: \"I haven't got time.\" I said that too. But it's only two hours a week. Your sister could look after the children on that evening, or you could ask me. You could also start with something short. Some classes only take one Saturday. So, have a look at the list this evening and choose three classes. Then call me, and we'll talk about them. And if you take the singing class, I want to come to the first concert!",
+     "notes": [
+      "my class: bicycles, oil, wheel",
+      "two ideas: singing, wood",
+      "ask: how many, tools, try once",
+      "group: help, rainy evening, Karim",
+      "time: two hours, one Saturday"
+     ]
+    }
+   },
+   {
+    "id": "role-work",
+    "title": "Telling a friend about your work or studies",
+    "prompt": {
+     "id": "role-work-prompt",
+     "text": "Your role card says that a friend wants to know more about your work or your studies. You're going to talk to this friend."
+    },
+    "card": {
+     "describe": "Telling a friend about your work or studies.",
+     "points": [
+      "Describe what you do on a normal day.",
+      "Explain how you began this work or these studies.",
+      "Talk about the people that you work or study with.",
+      "Say what you find difficult about it.",
+      "Tell your friend what you would like to do in the future."
+     ]
+    },
+    "model": {
+     "text": "You've often asked me what I do all day, so let me tell you. I work in a big laundry. We wash the sheets and towels for eleven hotels. I start at six in the morning, when the first van arrives. We sort everything into piles, and then it goes into machines that are bigger than your kitchen. At ten we have a break, and after that I check the clean sheets. If there's a hole in one, it can't go back to the hotel. By two o'clock I'm finished. How did I begin? It was by chance, really. When I came to this town, I didn't know anybody. I was sitting in a café, and I read an advert on the wall. I went there on the same afternoon in my best shoes, and the boss asked me only two questions. Can you get up early, and are you afraid of hot machines? I said yes to the first question and no to the second. I started the next morning, five years ago. I like the people there. There are fourteen of us, from nine different countries. At first we could only talk with our hands, but now everybody speaks a little of everything. My best friend there is Amina. She knows a funny story about every hotel. On Fridays each of us brings something to eat, and I've learned to cook things that I'd never heard of before. Of course, there are things that I don't like. In summer it's terribly hot, sometimes nearly forty degrees. The machines are loud, so we can't talk while we work. And I still find it difficult to get up at five, most of all in winter. What about the future? I don't want to leave, but I'd like to learn more. My boss is looking for somebody to plan the work and talk to the hotels. I'd need better English for that, so I've started a course on Monday evenings. If everything goes well, I could do that job next year. And one day, but that's only a dream, I'd like to have a small laundry of my own, with a café in it. People could drink coffee while they're waiting. So, now you know everything about me and my sheets. Next time I want to hear about your work!",
+     "notes": [
+      "day: laundry, 6 a.m., check sheets",
+      "began: advert in a café, two questions",
+      "people: nine countries, Amina, Fridays",
+      "difficult: hot, loud, getting up",
+      "future: plan the work, own laundry"
+     ]
+    }
+   }
+  ],
+  "phrases": [
+   {
+    "text": "Let me tell you about...",
+    "use": "to begin"
+   },
+   {
+    "text": "First, ...",
+    "use": "to come to the first point"
+   },
+   {
+    "text": "You should...",
+    "use": "to give advice"
+   },
+   {
+    "text": "If I were you, I'd...",
+    "use": "to say what you would do"
+   },
+   {
+    "text": "You could also...",
+    "use": "to give another idea"
+   },
+   {
+    "text": "Why don't we...?",
+    "use": "to suggest something for you both"
+   },
+   {
+    "text": "The good thing is that...",
+    "use": "to say what is good about it"
+   },
+   {
+    "text": "The problem is that...",
+    "use": "to say what is not so good"
+   },
+   {
+    "text": "I remember when...",
+    "use": "to tell a story"
+   },
+   {
+    "text": "Now, let's think about...",
+    "use": "to go on to the next point"
+   },
+   {
+    "text": "Don't forget to...",
+    "use": "to tell a friend about something important"
+   },
+   {
+    "text": "So, ...",
+    "use": "to finish"
+   }
+  ],
+  "checklist": [
+   "I said something about each of the five points.",
+   "I talked to a friend all the time, as the card asks.",
+   "I talked for at least two minutes.",
+   "I gave reasons and examples.",
+   "I joined my sentences with words such as \"because\", \"but\", \"so\" and \"when\".",
+   "I told a short story about something that really happened.",
+   "When I didn't know a word, I said it in another way and went on."
+  ]
+ },
+ "beep": {
+  "id": "beep",
+  "text": "A beep."
+ },
+ "paper": {
+  "minutes": 120,
+  "each": true,
+  "parts": [
+   {
+    "phase": "several",
+    "minutes": 20,
+    "name": "Ten short texts"
+   },
+   {
+    "phase": "inform",
+    "minutes": 20
+   },
+   {
+    "phase": "extended",
+    "minutes": 20
+   },
+   {
+    "phase": "sources",
+    "minutes": 20,
+    "name": "Write an email or a post"
+   },
+   {
+    "phase": "writing",
+    "minutes": 40,
+    "name": "Write an essay"
+   }
+  ]
+ },
+ "several": {
+  "papers": [
+   {
+    "id": "ten-ladder",
+    "title": "A ladder, and nine other texts",
+    "subject": "a ladder, a tortoise and other short texts",
+    "texts": [
+     {
+      "letter": "1",
+      "kind": "message",
+      "title": "The ladder",
+      "text": "Hi Tomas, your ladder is great! The roof was finished in one morning. One of the rubber feet came off, but I've already bought you a new one. I know that I said Friday. But now my sister wants to paint the outside of her house, and it will take her a week or so. Could we do that? If you need the ladder yourself, I can bring it back tomorrow. Nela"
+     },
+     {
+      "letter": "2",
+      "kind": "sign",
+      "title": "At the pond",
+      "text": "Dear visitors, old bread makes the water dirty, so for years we asked you not to feed our ducks at all. Now there is a better way. The yellow box beside the gate has small bags of duck food for 50p each. Next year, the money will pay for more benches. Dogs are welcome here too, but please keep them on a lead near the nests."
+     },
+     {
+      "letter": "3",
+      "kind": "advert",
+      "title": "The machine doctor",
+      "text": "Is your sewing machine making a strange noise? I have repaired machines for thirty years. I work in a factory during the day, so I will come to your home between six and nine. The visit costs £20, even if I cannot help you. I used to lend people another machine while they waited, but two of those never came back, so I have stopped that. Ring Hamid at the weekend."
+     },
+     {
+      "letter": "4",
+      "kind": "news report",
+      "title": "A slow traveller",
+      "text": "A tortoise that disappeared from a garden in Welby in June was found on Monday, behind a neighbour's shed. Its owner, Mrs Frost, had once painted a white mark on its shell, but the rain had washed it away. She offered it a strawberry, its favourite food, but it was not hungry. Then it fell asleep and began to make a loud noise. \"That's him!\" she said."
+     },
+     {
+      "letter": "5",
+      "kind": "notice",
+      "title": "Parkside Dental Practice",
+      "text": "From 8 March you will find us at 18 Station Road. There is a lift, so nobody has to climb stairs any more. If you have a new address too, just tell us on your next visit. We need the first week of March to move all our chairs and machines. Do you have an appointment in those days? Then please ring us, and we will find another one."
+     },
+     {
+      "letter": "6",
+      "kind": "notice",
+      "title": "Hot water",
+      "text": "The sun heats the water in our shower block, and in October it is not strong enough. Many of you have had cold showers this week, and we are sorry about that. From Sunday evening, the block will be locked until April. The two showers in the farmhouse work with gas and are open all year. They cost £1, as before."
+     },
+     {
+      "letter": "7",
+      "kind": "email",
+      "title": "Meeting room 2",
+      "text": "Dear all, from next week there will be four desks in room 2, so we can't have meetings there any more. For a short talk, please use the sofas beside the kitchen. For anything longer than half an hour, there is room 5. The design team has its plans on the table there, so talk to one of them first. Priya's list is not used any more. The big screen has been repaired. Owen"
+     },
+     {
+      "letter": "8",
+      "kind": "advert",
+      "title": "Old photos made new",
+      "text": "Are your old family photos losing their colour? Bring us one! At Lumen Studio you begin with the frame, because we print the new photo to fit it. We copy the old one at night, on a slow machine, so we have to keep it for a week. When you come back for it, we sit down together at the computer, and you tell us how bright the new colours should be."
+     },
+     {
+      "letter": "9",
+      "kind": "news report",
+      "title": "Market moves to Thursday",
+      "text": "In May, the Saturday market in Dunmore will move to Thursday. The council hopes that there will be fewer cars in the centre at the weekend. Some shop owners are angry about it. But it was the people from the market who asked for the change. In Carrick, twenty kilometres away, there is a bigger market on Saturdays, and they sell twice as much there."
+     },
+     {
+      "letter": "10",
+      "kind": "message",
+      "title": "Your parcel",
+      "text": "Hi Jo, a man rang the bell at eight with a parcel for you. I was still in the shower. I ran down in my towel, but his van was already at the corner! It's a pity, because he only needed a name, and mine would have been fine. The card that he left is on the fridge. You can get the parcel from the shop at the petrol station. It's open until ten tonight. Ben"
+     }
+    ],
+    "questions": [
+     {
+      "type": "choose",
+      "from": "1",
+      "items": [
+       {
+        "id": "ten-ladder-q1",
+        "n": 1,
+        "ask": "What is the main reason for Nela's message?",
+        "options": [
+         "to explain a broken rubber foot",
+         "to keep the ladder for longer",
+         "to bring the ladder back early"
+        ],
+        "answer": "b",
+        "why": "Nela wants to have the ladder for another week, for her sister.",
+        "proof": "it will take her a week or so",
+        "not": {
+         "a": "Nela has already bought a new foot. She only mentions it.",
+         "c": "She will bring it back tomorrow only if Tomas needs it."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "2",
+      "items": [
+       {
+        "id": "ten-ladder-q2",
+        "n": 2,
+        "ask": "What is new at the pond?",
+        "options": [
+         "People can feed the birds.",
+         "There are more benches.",
+         "Dogs can run free."
+        ],
+        "answer": "a",
+        "why": "Feeding the ducks was not allowed before, and now there is food for them in a box.",
+        "proof": "has small bags of duck food for 50p each",
+        "not": {
+         "b": "The benches will come next year.",
+         "c": "Dogs must be on a lead near the nests."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "3",
+      "items": [
+       {
+        "id": "ten-ladder-q3",
+        "n": 3,
+        "ask": "What does Hamid offer?",
+        "options": [
+         "a visit in the evening",
+         "no bill without a repair",
+         "another machine during the repair"
+        ],
+        "answer": "a",
+        "why": "Hamid comes between six and nine, after his work in the factory.",
+        "proof": "I will come to your home between six and nine",
+        "not": {
+         "b": "The visit costs £20, even if he cannot help.",
+         "c": "He lent people machines in the past, but he has stopped."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "4",
+      "items": [
+       {
+        "id": "ten-ladder-q4",
+        "n": 4,
+        "ask": "How did Mrs Frost recognise the tortoise?",
+        "options": [
+         "by a mark on its back",
+         "by the food it chose",
+         "by the sound it made"
+        ],
+        "answer": "c",
+        "why": "She was sure when it made a noise in its sleep.",
+        "proof": "Then it fell asleep and began to make a loud noise",
+        "not": {
+         "a": "The rain had washed the mark away.",
+         "b": "It did not eat the strawberry."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "5",
+      "items": [
+       {
+        "id": "ten-ladder-q5",
+        "n": 5,
+        "ask": "Who should contact the practice now?",
+        "options": [
+         "people with a time in early March",
+         "people who have a new address",
+         "people who can't climb stairs"
+        ],
+        "answer": "a",
+        "why": "The practice is moving in the first week of March, so these people need another appointment.",
+        "proof": "Do you have an appointment in those days? Then please ring us",
+        "not": {
+         "b": "They can say it on their next visit.",
+         "c": "There is a lift in the new building."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "6",
+      "items": [
+       {
+        "id": "ten-ladder-q6",
+        "n": 6,
+        "ask": "What is this notice mainly for?",
+        "options": [
+         "to explain why the water was cold",
+         "to give the price of the showers",
+         "to say that some showers are closing"
+        ],
+        "answer": "c",
+        "why": "The shower block will be locked from Sunday until April.",
+        "proof": "From Sunday evening, the block will be locked until April",
+        "not": {
+         "a": "The cold water is only the reason for closing the block.",
+         "b": "The price is the same as before, and comes at the end."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "7",
+      "items": [
+       {
+        "id": "ten-ladder-q7",
+        "n": 7,
+        "ask": "What must staff do before a long meeting?",
+        "options": [
+         "check the big screen",
+         "ask the design team",
+         "write in Priya's list"
+        ],
+        "answer": "b",
+        "why": "The table in room 5 is full of plans, so staff must talk to the design team.",
+        "proof": "so talk to one of them first",
+        "not": {
+         "a": "The screen has been repaired, and nobody has to check it.",
+         "c": "The list is not used any more."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "8",
+      "items": [
+       {
+        "id": "ten-ladder-q8",
+        "n": 8,
+        "ask": "What happens on the first day?",
+        "options": [
+         "The colours are made brighter.",
+         "The studio returns the original.",
+         "The customer chooses a frame."
+        ],
+        "answer": "c",
+        "why": "The frame comes first, because the size of the new photo depends on it.",
+        "proof": "you begin with the frame",
+        "not": {
+         "a": "This happens when the customer comes back.",
+         "b": "The studio keeps the old photo for a week."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "9",
+      "items": [
+       {
+        "id": "ten-ladder-q9",
+        "n": 9,
+        "ask": "Why do the market sellers want a different day?",
+        "options": [
+         "to work in another town",
+         "to have a free weekend",
+         "to park their cars there"
+        ],
+        "answer": "a",
+        "why": "On Saturdays they want to sell at the bigger market in Carrick.",
+        "proof": "there is a bigger market on Saturdays, and they sell twice as much there",
+        "not": {
+         "b": "They will work on Saturdays, but in Carrick.",
+         "c": "It is the council that thinks about cars in the centre."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "10",
+      "items": [
+       {
+        "id": "ten-ladder-q10",
+        "n": 10,
+        "ask": "Why does Jo not have the parcel yet?",
+        "options": [
+         "The man did not wait.",
+         "Ben could not sign his name.",
+         "The shop was already closed."
+        ],
+        "answer": "a",
+        "why": "The van was leaving when Ben came down.",
+        "proof": "his van was already at the corner",
+        "not": {
+         "b": "Ben could sign for it, but he came too late.",
+         "c": "The shop has the parcel now, and it is open until ten."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ten-eggs",
+    "title": "Fresh eggs, and nine other texts",
+    "subject": "eggs, a grey coat and other short texts",
+    "texts": [
+     {
+      "letter": "1",
+      "kind": "sign",
+      "title": "Fresh eggs",
+      "text": "Six eggs cost £2. Please put the money in the blue tin. We have enough egg boxes for the next ten years, so you needn't bring yours back. Our hens are fat already, so no bread for them, please. When you have taken your eggs, knock at the door before you go. My mother can't see the table from her chair, and she will bring out new eggs when somebody has taken some."
+     },
+     {
+      "letter": "2",
+      "kind": "message",
+      "title": "Your grey coat",
+      "text": "Hello Mr Adeyemi, this is Anna from Café Luna. You left your grey coat on a chair at lunchtime. Your library card was in the pocket, with your number on the back. I'm going home now, and nobody else has a key today. On Tuesday the whole café will be closed, because we are painting it. But I'm here from eight on Monday, so please come then. The coat is safe!"
+     },
+     {
+      "letter": "3",
+      "kind": "notice",
+      "title": "The kitchen fridge",
+      "text": "On Friday at four o'clock I am going to clean the fridge. I know that many of you never write your name on your food. That is all right, because I can ask. But I will look at the date on every box and bottle. If it says Thursday or earlier, it will go in the bin. The open milk can stay, because we all share it and it is always new. Thanks! Magda"
+     },
+     {
+      "letter": "4",
+      "kind": "advert",
+      "title": "Evening babysitter",
+      "text": "My name is Greta, and I am nineteen. I can look after your children on any evening from Sunday to Thursday. On Fridays and Saturdays my parents work, so I have to be at home with my two small brothers. I sang in a band until last year, so I know a lot of songs. I live near the station, and there are trains all night, so you needn't hurry home."
+     },
+     {
+      "letter": "5",
+      "kind": "news report",
+      "title": "Stamps in the pub",
+      "text": "The post office in Hale closed in January. Now there is a new one, inside the village pub. \"People think that I did it for my mother, because she worked at the old post office for forty years,\" says Ruth Bell, who owns the pub. \"She only laughs about it. And the customers buy a stamp and leave, so I don't sell more lunches. But I get £90 a week, and that is my electricity bill.\""
+     },
+     {
+      "letter": "6",
+      "kind": "message",
+      "title": "Tonight",
+      "text": "Hi Dad, Lena's brother is going to drive me to your house, as we planned, so please don't come to the airport. I'll be with you until Sunday, and I'm really looking forward to my old room! But there's snow on the plane, and we have to wait here until eight. So don't cook for me, because it will be nearly midnight. Just leave the gate open. Mira"
+     },
+     {
+      "letter": "7",
+      "kind": "notice",
+      "title": "Pindle Street Pharmacy",
+      "text": "We are open from half past eight until six. If you need something that your doctor has ordered and you finish work late, ring us before four. Mr Bako will bring it to your home between seven and nine. We do not use the locker beside our door any more, because it was broken twice. The pharmacy in Mill Road closes at six too, so please do not go there."
+     },
+     {
+      "letter": "8",
+      "kind": "advert",
+      "title": "Make a mosaic",
+      "text": "On this one-day course you make a small picture for your wall from pieces of old plates. You needn't break any plates yourself, because we have boxes full of pieces. First, our teacher Ines talks with each of you about what your picture could be. She is honest if an idea will not work. Then you draw it on your board alone. Saturday 9 May, £38."
+     },
+     {
+      "letter": "9",
+      "kind": "email",
+      "title": "Your Italian class",
+      "text": "Dear students, the heating in our school is broken, and it was only twelve degrees in room 4 this morning. Some of you have asked if we could meet on our screens tonight. I'm sorry, but I can't teach like that. Room 9 has a small heater of its own, so I'll see you there at seven. I haven't read your last homework yet, so you needn't bring any. Carla"
+     },
+     {
+      "letter": "10",
+      "kind": "news report",
+      "title": "Builders wait",
+      "text": "Work on the new sports hall in Penford has stopped, and it will not go on for another six weeks. The builders were not late. But last Tuesday one of them, Karl Lund, found an owl with three eggs under the roof. \"She looked at me as if I had walked into her office,\" he says. Karl now eats his lunch there every day and watches her. The hall will open in October."
+     }
+    ],
+    "questions": [
+     {
+      "type": "choose",
+      "from": "1",
+      "items": [
+       {
+        "id": "ten-eggs-q1",
+        "n": 1,
+        "ask": "What do the farmers want customers to do?",
+        "options": [
+         "bring some food for the hens",
+         "bring back the egg boxes",
+         "knock at the door"
+        ],
+        "answer": "c",
+        "why": "The mother cannot see the table. When she hears somebody, she brings out new eggs.",
+        "proof": "knock at the door before you go",
+        "not": {
+         "a": "The hens should not get any bread.",
+         "b": "The farmers have enough boxes, so customers can keep theirs."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "2",
+      "items": [
+       {
+        "id": "ten-eggs-q2",
+        "n": 2,
+        "ask": "When does Anna want Mr Adeyemi to come?",
+        "options": [
+         "on Monday morning",
+         "on Tuesday morning",
+         "later on today"
+        ],
+        "answer": "a",
+        "why": "Anna is in the café on Monday, and she has the key.",
+        "proof": "I'm here from eight on Monday",
+        "not": {
+         "b": "The café will be closed on Tuesday.",
+         "c": "Anna is going home now, and nobody else can open the office today."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "3",
+      "items": [
+       {
+        "id": "ten-eggs-q3",
+        "n": 3,
+        "ask": "What is Magda going to throw away?",
+        "options": [
+         "food without a name on it",
+         "milk that is already open",
+         "food that is too old"
+        ],
+        "answer": "c",
+        "why": "Magda looks at the dates, and everything from before Friday goes.",
+        "proof": "If it says Thursday or earlier, it will go in the bin",
+        "not": {
+         "a": "She can ask whose food it is.",
+         "b": "The open milk can stay."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "4",
+      "items": [
+       {
+        "id": "ten-eggs-q4",
+        "n": 4,
+        "ask": "Why can Greta not work on some evenings?",
+        "options": [
+         "She sings in a band.",
+         "She looks after her brothers.",
+         "She needs to catch a train."
+        ],
+        "answer": "b",
+        "why": "Her parents work on Fridays and Saturdays, so she stays with her brothers.",
+        "proof": "I have to be at home with my two small brothers",
+        "not": {
+         "a": "She has stopped singing in the band.",
+         "c": "There are trains all night."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "5",
+      "items": [
+       {
+        "id": "ten-eggs-q5",
+        "n": 5,
+        "ask": "Why did Ruth Bell want the post office?",
+        "options": [
+         "to get more customers for lunch",
+         "to make some money as well",
+         "to please her old mother"
+        ],
+        "answer": "b",
+        "why": "The £90 a week pays for her electricity.",
+        "proof": "But I get £90 a week, and that is my electricity bill",
+        "not": {
+         "a": "The customers leave after they have bought a stamp.",
+         "c": "People think so, but her mother only laughs about it."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "6",
+      "items": [
+       {
+        "id": "ten-eggs-q6",
+        "n": 6,
+        "ask": "What has changed?",
+        "options": [
+         "the time of her arrival",
+         "the journey from the airport",
+         "the house where she stays"
+        ],
+        "answer": "a",
+        "why": "The plane has to wait, so Mira will come much later.",
+        "proof": "we have to wait here until eight",
+        "not": {
+         "b": "Lena's brother is going to drive her, as they planned.",
+         "c": "She is staying with her father."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "7",
+      "items": [
+       {
+        "id": "ten-eggs-q7",
+        "n": 7,
+        "ask": "How can people get what their doctor ordered after six?",
+        "options": [
+         "from a locker at the door",
+         "from another pharmacy near here",
+         "from a man who brings it"
+        ],
+        "answer": "c",
+        "why": "People ring before four, and Mr Bako brings it in the evening.",
+        "proof": "Mr Bako will bring it to your home between seven and nine",
+        "not": {
+         "a": "The locker is not used any more.",
+         "b": "The other pharmacy closes at six too."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "8",
+      "items": [
+       {
+        "id": "ten-eggs-q8",
+        "n": 8,
+        "ask": "What does the teacher help people with?",
+        "options": [
+         "breaking the plates",
+         "choosing a good picture",
+         "drawing on the board"
+        ],
+        "answer": "b",
+        "why": "Ines talks with each person about the picture. After that, they work without her.",
+        "proof": "talks with each of you about what your picture could be",
+        "not": {
+         "a": "The plates are already in pieces.",
+         "c": "People draw on their boards when Ines has finished with them."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "9",
+      "items": [
+       {
+        "id": "ten-eggs-q9",
+        "n": 9,
+        "ask": "What does Carla want her students to do tonight?",
+        "options": [
+         "give the teacher their homework",
+         "meet the others on screens",
+         "go to a different room"
+        ],
+        "answer": "c",
+        "why": "The class is in room 9, which has a heater.",
+        "proof": "Room 9 has a small heater of its own, so I'll see you there at seven",
+        "not": {
+         "a": "They need not bring any homework.",
+         "b": "Some students asked for this, but Carla does not want it."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "10",
+      "items": [
+       {
+        "id": "ten-eggs-q10",
+        "n": 10,
+        "ask": "What does Karl Lund do during these six weeks?",
+        "options": [
+         "He works in an office.",
+         "He finishes the roof.",
+         "He visits the building."
+        ],
+        "answer": "c",
+        "why": "Karl Lund goes there every day at lunchtime to see the owl.",
+        "proof": "Karl now eats his lunch there every day and watches her",
+        "not": {
+         "a": "He only says that the owl looked at him in that way.",
+         "b": "The work on the hall has stopped, because the owl is under the roof."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ten-camera",
+    "title": "A camera stand, and nine other texts",
+    "subject": "a camera stand, free coffee and other short texts",
+    "texts": [
+     {
+      "letter": "1",
+      "kind": "sign",
+      "title": "Dogs at Sandy Bay",
+      "text": "From May to September, dogs can run on the beach before nine in the morning and after seven in the evening. The part behind the rocks is different: there, dogs are welcome all day, and there is water for them. Please do not bring dogs on the path above the beach in summer, because it is narrow and full of bicycles. In winter, dogs can go everywhere at any time."
+     },
+     {
+      "letter": "2",
+      "kind": "message",
+      "title": "Your camera stand",
+      "text": "Hi Sam, could I keep your camera stand until next weekend? I know that I said Wednesday. The photos of my grandmother's letters are finished, and I've got a wonderful film of the fox in our garden, with her two little ones! But Uncle Leo's party isn't tonight any more. It's on Saturday now, and I'm the only person there with a camera for good pictures. I'll buy you a pizza! Anya"
+     },
+     {
+      "letter": "3",
+      "kind": "advert",
+      "title": "Clear View",
+      "text": "I clean windows in Ashby and in the villages near it. People often ask me about the weather. In the rain, I dry the glass with a cloth. When there is a strong wind, I leave my ladder at home and clean your windows from inside. When it is below zero, I stay in bed, because my water turns to ice. It costs £20 for a normal house. Call Piotr."
+     },
+     {
+      "letter": "4",
+      "kind": "news report",
+      "title": "Free coffee for a year",
+      "text": "Vera Holm, 71, has won a year of free coffee at the Kaffa Café. She guessed how many coffee beans were in a glass. There is one problem: she drinks tea. The driver of her bus wanted the prize, but he has no time to stop there. Her friends from the pool drink tea too. So now it belongs to Omar, who makes the coffee there and had to pay for his own."
+     },
+     {
+      "letter": "5",
+      "kind": "sign",
+      "title": "Welcome to Dale Cheese",
+      "text": "We make our cheese from six to eleven in the morning, and nobody can come in then. Our tour starts at two o'clock and takes you to the cool rooms under the building, where 4,000 cheeses are waiting. We are sorry that we cannot cut one open and let you taste it. But choose the one that you like best, and you can take it home for £12."
+     },
+     {
+      "letter": "6",
+      "kind": "message",
+      "title": "Saturday",
+      "text": "Hi Dina, I've packed the tent and the small cooker. Olga is bringing bread, sausages and her blue cups, so we'll have everything for the evening. The forecast was fine yesterday, but now they say that Sunday will be wet. I've only got one jacket, and my son needs it. You've got three, haven't you? Could I wear one of yours? See you at seven at the station! Kasper"
+     },
+     {
+      "letter": "7",
+      "kind": "notice",
+      "title": "No water on Thursday",
+      "text": "There will be no water in this building on Thursday from nine to three. We are changing the old pipes in the basement. When the water comes back, it will be brown. It is not dangerous, so you needn't boil it. But please do not let it run for some minutes, as you usually do. We will clean the new pipes from the basement, and that works better if nobody opens a tap before four o'clock."
+     },
+     {
+      "letter": "8",
+      "kind": "email",
+      "title": "Your blue suitcase",
+      "text": "Dear Ms Costa, you left us on Sunday, but your blue suitcase is still here. The post would cost £40, and it would take two weeks. But our driver is taking some guests to the airport on Wednesday, and your street is on his way. He could be at your door at about ten, if somebody is at home. Is that possible? Please write to us before tomorrow evening. Hotel Amber"
+     },
+     {
+      "letter": "9",
+      "kind": "advert",
+      "title": "Summer job",
+      "text": "We need somebody for our ice-cream van from Friday to Sunday. You needn't be good at maths, because our till knows the prices. Most of our visitors come from other countries, but they can point at what they want. You will have to take the van down to the beach every morning, and the road there is steep and full of children. So we would like to go down it with you once before we decide."
+     },
+     {
+      "letter": "10",
+      "kind": "news report",
+      "title": "Lemons in the street",
+      "text": "The town of Marlow Sands has planted forty lemon trees in its main street. \"People think that we did it for the shade, or for the tourists,\" says the mayor. \"But we had forty old lamps there, and they had to go. After that, the street looked empty.\" Anybody can take the fruit. Last week's lemons were so sour that the café gave them back."
+     }
+    ],
+    "questions": [
+     {
+      "type": "choose",
+      "from": "1",
+      "items": [
+       {
+        "id": "ten-camera-q1",
+        "n": 1,
+        "ask": "Where can dogs go at midday in July?",
+        "options": [
+         "on the path",
+         "past the rocks",
+         "on the beach"
+        ],
+        "answer": "b",
+        "why": "Behind the rocks, dogs are welcome all day.",
+        "proof": "there, dogs are welcome all day",
+        "not": {
+         "a": "In summer, the path is full of bicycles, and dogs must not go there.",
+         "c": "In July they can be on the beach only early or late in the day."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "2",
+      "items": [
+       {
+        "id": "ten-camera-q2",
+        "n": 2,
+        "ask": "Why does Anya need the stand for longer?",
+        "options": [
+         "to photograph a party",
+         "to film some animals",
+         "to take pictures of letters"
+        ],
+        "answer": "a",
+        "why": "Uncle Leo's party is on Saturday now, and Anya will bring her camera.",
+        "proof": "It's on Saturday now",
+        "not": {
+         "b": "Anya already has her film of the foxes.",
+         "c": "The letters are finished."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "3",
+      "items": [
+       {
+        "id": "ten-camera-q3",
+        "n": 3,
+        "ask": "In what kind of weather does Piotr not work?",
+        "options": [
+         "in the rain",
+         "in the wind",
+         "in the cold"
+        ],
+        "answer": "c",
+        "why": "When it is below zero, his water turns to ice.",
+        "proof": "When it is below zero, I stay in bed",
+        "not": {
+         "a": "He dries the glass with a cloth.",
+         "b": "He cleans the windows from inside then."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "4",
+      "items": [
+       {
+        "id": "ten-camera-q4",
+        "n": 4,
+        "ask": "Who is going to get the free coffee?",
+        "options": [
+         "a friend from the pool",
+         "the driver of her bus",
+         "a worker at the café"
+        ],
+        "answer": "c",
+        "why": "Omar makes the coffee in the café, and now he can drink it for nothing.",
+        "proof": "So now it belongs to Omar, who makes the coffee there",
+        "not": {
+         "a": "Her friends from the pool drink tea.",
+         "b": "The bus driver has no time to stop at the café."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "5",
+      "items": [
+       {
+        "id": "ten-camera-q5",
+        "n": 5,
+        "ask": "What can people do on the tour?",
+        "options": [
+         "try some of the cheese",
+         "buy some of the cheese",
+         "see how cheese is made"
+        ],
+        "answer": "b",
+        "why": "Everybody can choose a cheese and pay £12 for it.",
+        "proof": "you can take it home for £12",
+        "not": {
+         "a": "They cannot taste it, because no cheese is cut open.",
+         "c": "The cheese is made in the morning, when nobody can come in."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "6",
+      "items": [
+       {
+        "id": "ten-camera-q6",
+        "n": 6,
+        "ask": "What should Dina bring?",
+        "options": [
+         "some clothes for the rain",
+         "some food for the evening",
+         "some cups for the tea"
+        ],
+        "answer": "a",
+        "why": "Kasper needs a jacket, because Sunday will be wet.",
+        "proof": "Could I wear one of yours",
+        "not": {
+         "b": "Olga is bringing the food.",
+         "c": "Olga is bringing her cups."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "7",
+      "items": [
+       {
+        "id": "ten-camera-q7",
+        "n": 7,
+        "ask": "What should people do when the water comes back?",
+        "options": [
+         "let it run for some minutes",
+         "wait for about an hour",
+         "boil it for some minutes"
+        ],
+        "answer": "b",
+        "why": "The water comes back at three, and nobody should open a tap before four.",
+        "proof": "that works better if nobody opens a tap before four o'clock",
+        "not": {
+         "a": "This is what people usually do, but the notice asks them not to.",
+         "c": "The water is brown, but not dangerous."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "8",
+      "items": [
+       {
+        "id": "ten-camera-q8",
+        "n": 8,
+        "ask": "What does the hotel want Ms Costa to do?",
+        "options": [
+         "pay for the post",
+         "answer the email",
+         "go to the airport"
+        ],
+        "answer": "b",
+        "why": "The hotel has to know if somebody will be at home on Wednesday.",
+        "proof": "Please write to us before tomorrow evening",
+        "not": {
+         "a": "The post costs too much and takes too long.",
+         "c": "The driver is going to the airport, but he can stop at her door on the way."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "9",
+      "items": [
+       {
+        "id": "ten-camera-q9",
+        "n": 9,
+        "ask": "What must the new person be good at?",
+        "options": [
+         "being a careful driver",
+         "talking to foreign visitors",
+         "working out prices"
+        ],
+        "answer": "a",
+        "why": "The road to the beach is difficult, and the owners want to see how the new person drives.",
+        "proof": "You will have to take the van down to the beach every morning",
+        "not": {
+         "b": "The visitors can point at what they want.",
+         "c": "The till knows the prices."
+        }
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "from": "10",
+      "items": [
+       {
+        "id": "ten-camera-q10",
+        "n": 10,
+        "ask": "Why did the town plant the trees?",
+        "options": [
+         "to fill the space",
+         "to make some shade",
+         "to please the tourists"
+        ],
+        "answer": "a",
+        "why": "When the old lamps had gone, the street looked empty.",
+        "proof": "After that, the street looked empty",
+        "not": {
+         "b": "The mayor says that people think so, but it is not the reason.",
+         "c": "The mayor says that the tourists are not the reason."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "inform": {
+  "papers": [
+   {
+    "id": "info-toys",
+    "title": "The Toy Library",
+    "subject": "borrowing toys",
+    "texts": [
+     {
+      "kind": "leaflet",
+      "title": "The Toy Library",
+      "text": "# How it works\nChildren grow quickly, and many toys are only interesting for a few weeks. So why buy them? At the Toy Library you can borrow up to six toys at a time and keep them for three weeks. If nobody else is waiting, you can have them for one more week. Tell us on our website, please, and not by phone.\n\n# Becoming a member\nA family pays £15 when it joins, and nothing after that. Please bring something that shows your address. Schools cannot be members any more. We tried it for a year. The teachers were careful, so nothing was broken and no piece was missing. But we saw some of our toys again only after the summer holidays.\n\n# Choosing a toy\nGreen toys are for children under three, and yellow ones are for older children. A red mark does not mean that a toy is dangerous. It only tells you that a piece is missing. Our most popular toy is a wooden train. Many people think that a member made it for us. In fact we bought it in a shop, and we paid more for it than for all our puzzles together.\n\n# When something breaks\nPlease tell us at once, and do not repair the toy yourself. We know that some of you are good at it, and your glue is probably as safe as ours. But Mr Abel comes here every Monday to repair toys, and it is his favourite day of the week. If a toy cannot be repaired, you pay half of its price. We are sorry about this. We tried it without that rule, and in one winter we lost forty toys.\n\n# Toys for us\nWe have more books and wooden puzzles than we can count, so please keep those. What children always ask us for is soft animals, and we never have enough. We can wash them here.\n\n# Opening hours\nWe are open on Wednesday afternoons from two to six and on Saturday mornings from nine to twelve. There is coffee for parents, and children can try things out before you take them home."
+     }
+    ],
+    "questions": [
+     {
+      "type": "agree",
+      "items": [
+       {
+        "id": "info-toys-q1",
+        "n": 1,
+        "text": "You can phone the library if you want to keep a toy for longer.",
+        "answer": "false",
+        "why": "You must do this on the website.",
+        "proof": "Tell us on our website, please, and not by phone"
+       },
+       {
+        "id": "info-toys-q2",
+        "n": 2,
+        "text": "After the first year, members do not have to pay again.",
+        "answer": "true",
+        "why": "A family pays only when it joins.",
+        "proof": "A family pays £15 when it joins, and nothing after that"
+       },
+       {
+        "id": "info-toys-q3",
+        "n": 3,
+        "text": "Toys with a red mark are dangerous for small children.",
+        "answer": "false",
+        "why": "The mark is only about a missing piece.",
+        "proof": "A red mark does not mean that a toy is dangerous"
+       },
+       {
+        "id": "info-toys-q4",
+        "n": 4,
+        "text": "A family may have to pay for a toy that breaks.",
+        "answer": "true",
+        "why": "If Mr Abel cannot repair it, the family pays half of the price.",
+        "proof": "If a toy cannot be repaired, you pay half of its price"
+       },
+       {
+        "id": "info-toys-q5",
+        "n": 5,
+        "text": "More people come on Saturdays than on Wednesdays.",
+        "answer": "not given",
+        "why": "The leaflet gives the hours for both days, but not how many people come.",
+        "proof": "on Saturday mornings from nine to twelve"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "info-toys-q6",
+        "n": 6,
+        "ask": "How long can a family keep a toy that nobody else wants?",
+        "options": [
+         "four weeks",
+         "six weeks",
+         "three weeks"
+        ],
+        "answer": "a",
+        "why": "It is three weeks, and then one more.",
+        "proof": "you can have them for one more week",
+        "not": {
+         "b": "Six is the number of toys that you can have at one time.",
+         "c": "Three weeks is the time when somebody else is waiting."
+        }
+       },
+       {
+        "id": "info-toys-q7",
+        "n": 7,
+        "ask": "What was the problem with schools?",
+        "options": [
+         "They kept some toys too long.",
+         "They broke some of the toys.",
+         "They lost some small pieces."
+        ],
+        "answer": "a",
+        "why": "Some toys came back only after the summer holidays.",
+        "proof": "we saw some of our toys again only after the summer holidays",
+        "not": {
+         "b": "The teachers were careful, and nothing was broken.",
+         "c": "No piece was missing."
+        }
+       },
+       {
+        "id": "info-toys-q8",
+        "n": 8,
+        "ask": "What does the leaflet say about the most popular toy?",
+        "options": [
+         "A member made it at home.",
+         "It cost quite a lot.",
+         "It has lost one of its pieces."
+        ],
+        "answer": "b",
+        "why": "The library paid more for the train than for all its puzzles together.",
+        "proof": "we paid more for it than for all our puzzles together",
+        "not": {
+         "a": "Many people think so, but it comes from a shop.",
+         "c": "Toys with a red mark have lost a piece. Nothing like this is said about the train."
+        }
+       },
+       {
+        "id": "info-toys-q9",
+        "n": 9,
+        "ask": "Why should members not repair toys?",
+        "options": [
+         "Their glue could be dangerous.",
+         "Somebody else enjoys doing it.",
+         "It takes them too much time."
+        ],
+        "answer": "b",
+        "why": "Mr Abel repairs the toys every Monday, and it is his favourite day.",
+        "proof": "it is his favourite day of the week",
+        "not": {
+         "a": "The glue is probably safe.",
+         "c": "The leaflet says that some members are good at it, and nothing about their time."
+        }
+       },
+       {
+        "id": "info-toys-q10",
+        "n": 10,
+        "ask": "Which of these would the library like to get?",
+        "options": [
+         "some old picture books",
+         "a clean wooden puzzle",
+         "a soft toy animal"
+        ],
+        "answer": "c",
+        "why": "Children always ask for soft animals, and there are never enough.",
+        "proof": "What children always ask us for is soft animals",
+        "not": {
+         "a": "The library has more books than it can count.",
+         "b": "The library has too many wooden puzzles."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "info-garden",
+    "title": "Your first weeks at Fern Hill",
+    "subject": "starting work at a garden centre",
+    "texts": [
+     {
+      "kind": "staff guide",
+      "title": "Your first weeks at Fern Hill Garden Centre",
+      "text": "Welcome to the team! On your first morning, come to the back door. The shop is still locked at seven. Ask for Dev, who will give you a green shirt and the key to a locker. You can keep the shirt as long as you work here, but please wash it yourself. We do notice.\n\nFor the first week you will not sell anything. We will give you a map and a watering can, and you will go round on your own. New people sometimes think that we do this because we are not interested in them. In fact it is the quickest way to learn where everything is.\n\nCustomers will ask you difficult questions. Nobody knows the names of two thousand plants, so please do not guess. Last year a new colleague told a man that a tree would stay small, and today that man cannot see out of his kitchen window. Say that you will find out, and ask Marta. She only came last spring, but her grandfather taught her all the names when she was a child.\n\nYou have half an hour for lunch and two short breaks. In the café, you pay half for food and drinks. If you bring your own lunch, please do not eat it in front of the customers. We have our own bench behind the glasshouse, and in summer most people like it better than the staff room.\n\nSome plants look dead, but they are only asleep. So always ask before you put one in the bin. What we cannot sell goes on the table beside the car park, and anybody can take it home for nothing. You can do this too, but only after six, when the customers have had their chance.\n\nIf you cannot come to work, ring before half past six. Please do not send a message, because Dev is driving then. For holidays, write your name on the calendar in the office. In April and May, when we are busiest, nobody can have more than two free days together. In January you can have as many as you like.",
+      "lettered": true
+     }
+    ],
+    "questions": [
+     {
+      "type": "agree",
+      "items": [
+       {
+        "id": "info-garden-q1",
+        "n": 1,
+        "text": "The people who work there have to clean their work clothes.",
+        "answer": "true",
+        "why": "Everybody has to wash the green shirt.",
+        "proof": "please wash it yourself"
+       },
+       {
+        "id": "info-garden-q2",
+        "n": 2,
+        "text": "New staff work alone in their first week.",
+        "answer": "true",
+        "why": "They get a map and go round without another person.",
+        "proof": "you will go round on your own"
+       },
+       {
+        "id": "info-garden-q3",
+        "n": 3,
+        "text": "Marta has worked there longer than her colleagues.",
+        "answer": "false",
+        "why": "Marta came only last spring. She knows the plants from her childhood.",
+        "proof": "She only came last spring"
+       },
+       {
+        "id": "info-garden-q4",
+        "n": 4,
+        "text": "Most of the staff eat in the café at lunchtime.",
+        "answer": "not given",
+        "why": "Food is cheaper there for the staff, but the guide does not say how many of them eat there.",
+        "proof": "In the café, you pay half for food and drinks"
+       },
+       {
+        "id": "info-garden-q5",
+        "n": 5,
+        "text": "Dev decides who can go on holiday.",
+        "answer": "not given",
+        "why": "People write their names on a calendar, but the guide does not say who decides.",
+        "proof": "write your name on the calendar in the office"
+       }
+      ]
+     },
+     {
+      "type": "match",
+      "ask": "Which paragraph has this information?",
+      "options": [
+       {
+        "letter": "A"
+       },
+       {
+        "letter": "B"
+       },
+       {
+        "letter": "C"
+       },
+       {
+        "letter": "D"
+       },
+       {
+        "letter": "E"
+       },
+       {
+        "letter": "F"
+       }
+      ],
+      "items": [
+       {
+        "id": "info-garden-q6",
+        "n": 6,
+        "text": "the result of a wrong answer",
+        "answer": "C",
+        "why": "A new colleague said that a tree would stay small, but it grew in front of a window.",
+        "proof": "today that man cannot see out of his kitchen window"
+       },
+       {
+        "id": "info-garden-q7",
+        "n": 7,
+        "text": "a reason to call and not to write",
+        "answer": "F",
+        "why": "Dev is driving at that time, so he cannot read a message.",
+        "proof": "because Dev is driving then"
+       },
+       {
+        "id": "info-garden-q8",
+        "n": 8,
+        "text": "something free for everybody",
+        "answer": "E",
+        "why": "People can take the plants from the table for nothing.",
+        "proof": "anybody can take it home for nothing"
+       },
+       {
+        "id": "info-garden-q9",
+        "n": 9,
+        "text": "a mistake that people make about the team",
+        "answer": "B",
+        "why": "New people think that the others are not interested in them.",
+        "proof": "we are not interested in them"
+       },
+       {
+        "id": "info-garden-q10",
+        "n": 10,
+        "text": "how to get into the building",
+        "answer": "A",
+        "why": "The shop is locked early in the morning, so they must use another door.",
+        "proof": "come to the back door"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "info-lighthouse",
+    "title": "Visiting the lighthouse",
+    "subject": "visiting a lighthouse",
+    "texts": [
+     {
+      "kind": "leaflet",
+      "title": "Visiting the lighthouse at Skerry Point",
+      "text": "# Getting here\nThe lighthouse is on a small island. When the sea is low, you can walk there over the sand. This is possible twice a day, for about four hours. Please look at the times on our gate beside the car park. The times in the newspaper are for the harbour, and they are different. If you stay too long, you will have to wait eight hours for the next chance.\n\n# The Short Climb\nYou go up 142 steps to the lamp, and a guide explains how it works. It costs £6. Please book a week before, and give us your number. If the wind is too strong, we will ring you and find another day.\n\n# The Keeper's Day\nUntil 1988, three men lived here. They were good friends, and in the winter they wrote long diaries together, mostly about birds. You do not go up to the lamp on this visit. You sit in their old kitchen, read the diaries and make bread for yourself in their oven. The kitchen is small, so half of the group waits in the garden until the others have finished. It takes two hours and costs £25. Please book a month before.\n\n# The Night Visit\nOn four evenings in October, the sea is low after dark. Then you can stand under the lamp while it is on. Our guide Elin should talk about ships, but she prefers the stars. It costs £12. You will find the dates on the gate, too. If you feel like it, just come there at eight. We have never had to send anybody away.\n\n# Good to know\nThe light is still important for ships. When the last keepers had left, our guides climbed up every evening to turn it on. Now a computer in the city does that. The white house beside the tower was the home of a keeper's family. Today you can buy postcards and drinks there, but no food. Dogs can run free on the sand and on the island. They may come up the tower with you too, but please keep them on a lead there, because the stairs are open at the side."
+     }
+    ],
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which visit is each sentence about?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "The Short Climb"
+       },
+       {
+        "letter": "B",
+        "text": "The Keeper's Day"
+       },
+       {
+        "letter": "C",
+        "text": "The Night Visit"
+       }
+      ],
+      "items": [
+       {
+        "id": "info-lighthouse-q1",
+        "n": 1,
+        "text": "You may have to wait outside.",
+        "answer": "B",
+        "why": "The kitchen is too small for the whole group, so half of it waits in the garden first.",
+        "proof": "half of the group waits in the garden"
+       },
+       {
+        "id": "info-lighthouse-q2",
+        "n": 2,
+        "text": "The guide has a favourite subject.",
+        "answer": "C",
+        "why": "Elin prefers the stars to ships.",
+        "proof": "she prefers the stars"
+       },
+       {
+        "id": "info-lighthouse-q3",
+        "n": 3,
+        "text": "It does not include the lamp.",
+        "answer": "B",
+        "why": "On this visit, people stay in the kitchen.",
+        "proof": "You do not go up to the lamp on this visit"
+       },
+       {
+        "id": "info-lighthouse-q4",
+        "n": 4,
+        "text": "You can decide to do it on the same day.",
+        "answer": "C",
+        "why": "For this visit, nobody has to book.",
+        "proof": "just come there at eight"
+       },
+       {
+        "id": "info-lighthouse-q5",
+        "n": 5,
+        "text": "You may get a phone call.",
+        "answer": "A",
+        "why": "If the wind is too strong, somebody rings to find another day.",
+        "proof": "we will ring you and find another day"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "info-lighthouse-q6",
+        "n": 6,
+        "ask": "Where can visitors find the right times for the walk?",
+        "options": [
+         "near the entrance",
+         "in a newspaper",
+         "at the harbour"
+        ],
+        "answer": "a",
+        "why": "The times are on the gate.",
+        "proof": "Please look at the times on our gate",
+        "not": {
+         "b": "The times in the newspaper are different.",
+         "c": "The times for the harbour are not right for the walk."
+        }
+       },
+       {
+        "id": "info-lighthouse-q7",
+        "n": 7,
+        "ask": "What does the leaflet say about the three men?",
+        "options": [
+         "They made bread for visitors.",
+         "They wrote about birds.",
+         "They were not good friends."
+        ],
+        "answer": "b",
+        "why": "Birds were the main subject of their diaries.",
+        "proof": "they wrote long diaries together, mostly about birds",
+        "not": {
+         "a": "The visitors make bread today, for themselves.",
+         "c": "They were good friends."
+        }
+       },
+       {
+        "id": "info-lighthouse-q8",
+        "n": 8,
+        "ask": "Who turns on the light in the evening?",
+        "options": [
+         "a family on the island",
+         "a machine in the city",
+         "one of the lighthouse guides"
+        ],
+        "answer": "b",
+        "why": "The computer has done this since the guides stopped.",
+        "proof": "Now a computer in the city does that",
+        "not": {
+         "a": "A family lived in the white house in the past, but not today.",
+         "c": "The guides did this in the past."
+        }
+       },
+       {
+        "id": "info-lighthouse-q9",
+        "n": 9,
+        "ask": "What is the white house today?",
+        "options": [
+         "a keeper's home",
+         "a kitchen for visitors",
+         "a shop with drinks"
+        ],
+        "answer": "c",
+        "why": "People can buy postcards and drinks there.",
+        "proof": "Today you can buy postcards and drinks there",
+        "not": {
+         "a": "It was a keeper's home in the past.",
+         "b": "The kitchen is part of the Keeper's Day, and the white house has no food."
+        }
+       },
+       {
+        "id": "info-lighthouse-q10",
+        "n": 10,
+        "ask": "Where must dogs be on a lead?",
+        "options": [
+         "on the sand",
+         "on the island",
+         "in the tower"
+        ],
+        "answer": "c",
+        "why": "The stairs in the tower are open at the side.",
+        "proof": "please keep them on a lead there",
+        "not": {
+         "a": "Dogs can run free on the sand.",
+         "b": "Dogs can run free on the island too."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "extended": {
+  "papers": [
+   {
+    "id": "long-driving",
+    "title": "My first lesson at sixty-one",
+    "subject": "learning to drive late in life",
+    "texts": [
+     {
+      "title": "My first lesson at sixty-one",
+      "text": "When I was eighteen, all my friends learned to drive. I didn't, because I lived in the middle of a city, and there was a tram outside my door. Later my husband drove, and I read the map. We were a good team for thirty years. People often asked me if I was afraid of cars. I wasn't. I simply never had a reason to sit on the other side.\n\nThen, two years ago, my daughter moved to a farm. It has sheep, a dog with one ear and the best view that I know, but the nearest bus stop is eleven kilometres away. My husband's eyes are not as good as they were, and he doesn't like driving after dark. One evening in November he didn't want to drive home in the rain, so we stayed in a hotel. The beds were cold and the dinner was terrible. That night I decided that it was my turn.\n\nI told nobody but my sister. I wanted to surprise my family, but I also wanted to be able to stop without explaining it to anyone. So on Tuesdays I said that I was going to the library, and then I went to Mr Osei's driving school. He could teach only in the mornings, and I was glad, because nobody at home asks questions before lunch. I felt bad about the library, so I really borrowed a book each time on the way home. I've never read as much as in that year.\n\nMr Osei was younger than my daughter. He had a calm voice, and there was always a bag of nuts in his car. He never told me that I'd done something wrong. He just ate a nut. When I heard that sound, I knew that I'd forgotten the mirror or the lights. By spring, one bag was enough for a month.\n\nPeople say that parking is the hardest part. It wasn't for me, because I'd watched my husband do it for years and told him when to stop. The city traffic was fine too. But I'm a polite person, and at a roundabout a polite person never gets in. Once we waited so long that the man behind us got out and asked if we needed help. Mr Osei told me to count to three and go. I still count today, even when my grandson is in the car.\n\nI didn't pass my first test. Everything was perfect until the last few minutes. Then an old yellow tram came round the corner. It was the number four, the one that used to stop outside my door. I was so happy to see it that I waved, and I didn't see the red light. The man next to me looked at his watch and wrote something down. The second time, in June, I looked only at the road.\n\nI'd planned a surprise for my family. I didn't want to arrive at the farm in the car, because that would be too much for my daughter. I only wanted to put a photo on her fridge: me, behind the wheel of Mr Osei's car. But the day before, my husband opened one of my library books, and there was the photo between the pages. He looked at it for a long time. Then he gave me the car key, put on his shoes and went to find the map.\n\nThat was a year ago. We go to the farm twice a month now. My husband has the map now, and he's very good with it. He reads it at the kitchen table and tells me every turn, before we start. Then he gets into the car and sleeps until we arrive. We've never been back to that hotel. My grandson says that I'm slower than a bus, and that he likes it, because he can see more. But he wishes that I didn't talk to all the other drivers. They can't hear me, he says, and his friends can."
+     }
+    ],
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "bag"
+       },
+       {
+        "letter": "B",
+        "text": "book"
+       },
+       {
+        "letter": "C",
+        "text": "dog"
+       },
+       {
+        "letter": "D",
+        "text": "farm"
+       },
+       {
+        "letter": "E",
+        "text": "hotel"
+       },
+       {
+        "letter": "F",
+        "text": "key"
+       },
+       {
+        "letter": "G",
+        "text": "library"
+       },
+       {
+        "letter": "H",
+        "text": "map"
+       },
+       {
+        "letter": "I",
+        "text": "mirror"
+       },
+       {
+        "letter": "J",
+        "text": "nut"
+       },
+       {
+        "letter": "K",
+        "text": "tram"
+       },
+       {
+        "letter": "L",
+        "text": "watch"
+       }
+      ],
+      "items": [
+       {
+        "id": "long-driving-q1",
+        "n": 1,
+        "text": "The writer got the idea of learning to drive in a ___.",
+        "answer": "E",
+        "why": "They stayed there because of the rain, and that night she decided to learn.",
+        "proof": "so we stayed in a hotel"
+       },
+       {
+        "id": "long-driving-q2",
+        "n": 2,
+        "text": "After each lesson she came home with a ___.",
+        "answer": "B",
+        "why": "She had said that she was at the library, so she really went there too.",
+        "proof": "I really borrowed a book each time on the way home"
+       },
+       {
+        "id": "long-driving-q3",
+        "n": 3,
+        "text": "Her teacher used a ___ to show that something was wrong.",
+        "answer": "J",
+        "why": "He said nothing. He ate a nut, and she heard it.",
+        "proof": "He just ate a nut"
+       },
+       {
+        "id": "long-driving-q4",
+        "n": 4,
+        "text": "Her first test went wrong because of a ___.",
+        "answer": "K",
+        "why": "She was looking at the tram, and did not see the red light.",
+        "proof": "Then an old yellow tram came round the corner"
+       },
+       {
+        "id": "long-driving-q5",
+        "n": 5,
+        "text": "When he knew everything, her husband went to look for a ___.",
+        "answer": "H",
+        "why": "He was ready to go with her, and to read the map again.",
+        "proof": "went to find the map"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "A",
+        "why": "The bag was in the teacher's car, and it is only where the nuts were."
+       },
+       {
+        "letter": "C",
+        "why": "The dog lives at the farm, and it was not there on the day of the test."
+       },
+       {
+        "letter": "D",
+        "why": "The daughter lives on the farm, but the writer decided somewhere else."
+       },
+       {
+        "letter": "F",
+        "why": "Her husband did not need to look for the key. He gave it to her."
+       },
+       {
+        "letter": "G",
+        "why": "The writer went to the library every week, but she made no decision there."
+       },
+       {
+        "letter": "I",
+        "why": "The writer sometimes forgot the mirror, but her teacher did not use it as a sign."
+       },
+       {
+        "letter": "L",
+        "why": "The man in the test looked at his watch, but only after she had made her mistake."
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "long-driving-q6",
+        "n": 6,
+        "ask": "Why did she not tell her family about the lessons?",
+        "options": [
+         "Her family had laughed about it.",
+         "She might want to give up.",
+         "Her husband was against it."
+        ],
+        "answer": "b",
+        "why": "If nobody knew, she could stop and did not have to explain it.",
+        "proof": "I also wanted to be able to stop without explaining it to anyone",
+        "not": {
+         "a": "She says nothing about her family laughing.",
+         "c": "She does not say what her husband thought about it."
+        }
+       },
+       {
+        "id": "long-driving-q7",
+        "n": 7,
+        "ask": "What did she find most difficult?",
+        "options": [
+         "entering a roundabout",
+         "parking the car",
+         "driving in traffic"
+        ],
+        "answer": "a",
+        "why": "A polite person never gets in, so they once waited for a very long time.",
+        "proof": "at a roundabout a polite person never gets in",
+        "not": {
+         "b": "She had watched her husband do it for years.",
+         "c": "The city traffic was fine."
+        }
+       },
+       {
+        "id": "long-driving-q8",
+        "n": 8,
+        "ask": "How did the writer want to surprise her family?",
+        "options": [
+         "with a photo of herself",
+         "with a book about cars",
+         "with a visit to the farm"
+        ],
+        "answer": "a",
+        "why": "She wanted to put it on her daughter's fridge.",
+        "proof": "I only wanted to put a photo on her fridge",
+        "not": {
+         "b": "The books were from the library, and not a present.",
+         "c": "She did not want to arrive there in the car, because that would be too much for her daughter."
+        }
+       },
+       {
+        "id": "long-driving-q9",
+        "n": 9,
+        "ask": "What does the writer say about her husband now?",
+        "options": [
+         "He reads the map badly.",
+         "He tells her too much.",
+         "He sleeps on the way."
+        ],
+        "answer": "c",
+        "why": "He explains the way at home, and then he sleeps in the car.",
+        "proof": "sleeps until we arrive",
+        "not": {
+         "a": "She says that he is very good with it.",
+         "b": "He tells her every turn before they start, and she does not say that it is too much."
+        }
+       },
+       {
+        "id": "long-driving-q10",
+        "n": 10,
+        "ask": "What does her grandson not like about her driving?",
+        "options": [
+         "She is slower than others.",
+         "She talks to other people.",
+         "She misses the best view."
+        ],
+        "answer": "b",
+        "why": "She talks to the other drivers, and his friends can hear it.",
+        "proof": "But he wishes that I didn't talk to all the other drivers",
+        "not": {
+         "a": "He likes it that she is slow.",
+         "c": "He can see more because she is slow. He says nothing about what she sees."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "long-maze",
+    "title": "The man in the maze",
+    "subject": "looking after a maze",
+    "texts": [
+     {
+      "title": "The man in the maze",
+      "text": "If you see a man with a ladder in the middle of a hedge at six in the morning, it's probably me. I look after the maze at Thornley House. A maze is a garden where people pay to get lost. Ours has two kilometres of paths between high green walls, and only one way leads to the middle. Visitors think that I could draw it for them. I couldn't. My feet know it, but my head doesn't. If you ask me for the way, I have to come with you.\n\nI never planned this. I was a postman for nineteen years, and I liked it, because I enjoy walking and I enjoy being alone. Then my knee began to hurt on the hills. My wife showed me adverts for jobs in offices, but I didn't want to sit down all day. Then I found a letter in my bag with my own name on it. The owner of Thornley House had often seen me at her gate, and she needed a gardener who didn't mind being alone. She said nothing about a maze. When I came to the interview, the owner told me to meet her in the middle. It took me fifty minutes. She had brought a book and two sandwiches, and only the book was left. She said that most people never arrived.\n\nMost of my work is cutting. The hedges grow thirty centimetres in a year, and I do everything by hand. A machine would be quicker, but it leaves thousands of small sharp pieces on the ground, and we have a lot of visitors with dogs and small children. In a dry summer I also have to carry water to the young plants, because no pipe is long enough. It takes me seven weeks to cut everything once. When I get to the end, the beginning needs me again.\n\nWhat do people leave behind? Gloves, of course, and hats, which I hang on the gate. But there was also a birthday cake with one piece missing, a guitar and, last May, somebody's grandfather. He was sitting on a bench in the north corner with his newspaper, and he asked me not to say anything yet. I gave him an hour. Then he folded his newspaper and went to look for the others.\n\nThe maze is 140 years old, but it isn't quite the same one. In the 1950s nobody had time for it, and sheep lived in it for two winters. They ate the lower half of everything. Later the owner's mother wanted to save it, but nobody knew where the paths had been. She got a photo that a pilot had taken from his plane, but it only showed grass and sheep. In the end she found the plan under a carpet in the house. Mice had eaten two of the corners, so she had to use her own ideas there. Today those are the corners where everybody gets lost.\n\nDo I help people? I wait until they ask. A woman once passed me four times with a red face, and each time she said that she was just enjoying the flowers. We have no flowers. Children do it better than their parents. They aren't faster, because they stop everywhere, and they don't ask me questions. But they say: \"The snail was here,\" or \"That's the broken branch.\" So they never take the same wrong path twice. Adults do it three times, and then they get angry with each other.\n\nIn winter the maze is closed, and I have it to myself. I like it best after snow, because then I can see who has been there before me: a rabbit, a cat from the village, a fox. Last January I followed the fox. It went to the middle without one mistake, sat down there for a while, and went straight out again. The owner thinks that I made this up. But I've got a photo of its tracks on my phone, and I'd really like to know who told it the way.",
+      "lettered": true
+     }
+    ],
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which paragraph has this information?",
+      "options": [
+       {
+        "letter": "A"
+       },
+       {
+        "letter": "B"
+       },
+       {
+        "letter": "C"
+       },
+       {
+        "letter": "D"
+       },
+       {
+        "letter": "E"
+       },
+       {
+        "letter": "F"
+       },
+       {
+        "letter": "G"
+       }
+      ],
+      "items": [
+       {
+        "id": "long-maze-q1",
+        "n": 1,
+        "text": "a part that is not like the original",
+        "answer": "E",
+        "why": "Two corners of the plan were missing, so the owner's mother had to use her own ideas.",
+        "proof": "so she had to use her own ideas there"
+       },
+       {
+        "id": "long-maze-q2",
+        "n": 2,
+        "text": "somebody who did not tell the truth",
+        "answer": "F",
+        "why": "The woman said that she was enjoying the flowers, but there are none.",
+        "proof": "she said that she was just enjoying the flowers"
+       },
+       {
+        "id": "long-maze-q3",
+        "n": 3,
+        "text": "a reason for leaving another job",
+        "answer": "B",
+        "why": "The writer was a postman, and his knee hurt on the hills.",
+        "proof": "my knee began to hurt on the hills"
+       },
+       {
+        "id": "long-maze-q4",
+        "n": 4,
+        "text": "somebody who was not ready to be found",
+        "answer": "D",
+        "why": "The grandfather was reading his newspaper, and did not want to be found yet.",
+        "proof": "he asked me not to say anything yet"
+       },
+       {
+        "id": "long-maze-q5",
+        "n": 5,
+        "text": "a job that is never finished",
+        "answer": "C",
+        "why": "After seven weeks he has to start again.",
+        "proof": "the beginning needs me again"
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "long-maze-q6",
+        "n": 6,
+        "ask": "What does the writer do when somebody asks for the way?",
+        "options": [
+         "He gets his ladder.",
+         "He looks at a photo.",
+         "He goes with them."
+        ],
+        "answer": "c",
+        "why": "He cannot explain the way, so he has to go with them.",
+        "proof": "I have to come with you",
+        "not": {
+         "a": "He has the ladder for his work on the hedges.",
+         "b": "A photo once helped to bring the maze back, but he does not use one to find the way."
+        }
+       },
+       {
+        "id": "long-maze-q7",
+        "n": 7,
+        "ask": "How did he hear about the job?",
+        "options": [
+         "The owner wrote to him.",
+         "His wife saw an advert.",
+         "A visitor told him about it."
+        ],
+        "answer": "a",
+        "why": "There was a letter from the owner in his own bag.",
+        "proof": "I found a letter in my bag with my own name on it",
+        "not": {
+         "b": "His wife showed him adverts, but they were for jobs in offices.",
+         "c": "The visitors come to the maze now. He did not know them then."
+        }
+       },
+       {
+        "id": "long-maze-q8",
+        "n": 8,
+        "ask": "Why does he cut the hedges by hand?",
+        "options": [
+         "It makes the paths safer.",
+         "He enjoys being alone there.",
+         "The hedges are too high."
+        ],
+        "answer": "a",
+        "why": "A machine leaves sharp pieces, and dogs and children walk there.",
+        "proof": "it leaves thousands of small sharp pieces on the ground",
+        "not": {
+         "b": "He enjoys being alone, but he says this about his work as a postman.",
+         "c": "The walls are high, but this is not his reason."
+        }
+       },
+       {
+        "id": "long-maze-q9",
+        "n": 9,
+        "ask": "What helped to bring the old maze back?",
+        "options": [
+         "the tracks of the sheep",
+         "a plan in the house",
+         "a photo from a plane"
+        ],
+        "answer": "b",
+        "why": "The plan was under a carpet.",
+        "proof": "she found the plan under a carpet in the house",
+        "not": {
+         "a": "The sheep only ate the hedges.",
+         "c": "The photo from the plane showed only grass and sheep."
+        }
+       },
+       {
+        "id": "long-maze-q10",
+        "n": 10,
+        "ask": "Why are children better in the maze than adults?",
+        "options": [
+         "They remember more things.",
+         "They walk much faster.",
+         "They ask more questions."
+        ],
+        "answer": "a",
+        "why": "They know a place again because of a snail or a branch, so they do not take a wrong path twice.",
+        "proof": "they never take the same wrong path twice",
+        "not": {
+         "b": "They are not faster, because they stop everywhere.",
+         "c": "They do not ask him questions."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "long-train",
+    "title": "A kitchen on the night train",
+    "subject": "cooking on a night train",
+    "texts": [
+     {
+      "title": "A kitchen on the night train",
+      "text": "My kitchen is two metres wide and five metres long, and it goes to the mountains every night. I'm the cook on the sleeper train to Korval. We leave at eight in the evening and arrive at half past seven the next morning. In between I make about sixty dinners and ninety breakfasts, on a floor that never stays still. Everything has its place, because there is no room for anything twice.\n\nPeople always ask me how I do it. Full pots are no problem, because their lids are locked. My knives hang on a metal bar, and they never move. But in my first week a hot pan came across the floor to me, all on its own, and I've watched the pans since then. After eleven years I know the line better than the driver. There's a sharp bend after the second station, and I just go on cutting. But when we come to the long tunnel, the lights are off for ten seconds. Before that I put down my knife and wait.\n\nI used to work in a big hotel. The kitchen there had a tall window, and through it I could see the guests with their plates. They were friendly people. But I had to tell nine others what to do, all day long, and in the evening I couldn't hear my own thoughts. Here there's only a narrow door between me and the rest of the train, and I can close it. The hotel has asked me to come back twice, for more money. I've said no.\n\nThe menu is short. There are two main dishes and one dessert, and I change them every month. Guests often ask me for fish, and they'd pay well for it. The smell isn't a problem either, because the air from my kitchen goes out through the roof. But twenty years ago, long before my time, forty people were ill after a fish soup on this train. Since then the company doesn't want to see a fish here, not even in a tin. On cold nights, everybody orders the potato dish that I learned from my grandmother.\n\nSomething always goes wrong. Once the lights went out for three hours, and we ate bread and cheese and sang. A couple from that night write to me each December, and they never send a card, but a candle. Another time I noticed, just after we'd left, that I had no milk for the coffee in the morning. I had enough salt for a year, but no milk! At the next station we had four minutes. I ran across the square and knocked at the first restaurant that I saw. The man there gave me two big cans. He didn't want an explanation, and he didn't want money. \"Bring me a cake,\" he said, and closed the door. I took him one a week later, and he looked at it for a long time. Now he gets one every month.\n\nThe best time is about one o'clock at night. The tables are clean, and the bread for the morning is in the oven. And there's always somebody who can't sleep and has smelled it. I'm not allowed to sell anything at that hour, not even tea, and the cooker has to be off until five. But they can sit on my box. Then they tell me about their children, their bosses and the people that they once loved. I don't say much, because I'm cutting the fruit for breakfast. After an hour or so, most of them go back to bed.\n\nIn the morning everybody is in a hurry, and they drink their coffee standing up. When the last guest has left, I look at the mountains for five minutes, and then I go to bed. I've been to Korval more than two thousand times. My daughter once asked me what the town was like. I had to tell her that it has a very nice platform."
+     }
+    ],
+    "questions": [
+     {
+      "type": "match",
+      "ask": "Which word completes each sentence?",
+      "options": [
+       {
+        "letter": "A",
+        "text": "bend"
+       },
+       {
+        "letter": "B",
+        "text": "cake"
+       },
+       {
+        "letter": "C",
+        "text": "candle"
+       },
+       {
+        "letter": "D",
+        "text": "card"
+       },
+       {
+        "letter": "E",
+        "text": "cheese"
+       },
+       {
+        "letter": "F",
+        "text": "door"
+       },
+       {
+        "letter": "G",
+        "text": "knife"
+       },
+       {
+        "letter": "H",
+        "text": "milk"
+       },
+       {
+        "letter": "I",
+        "text": "platform"
+       },
+       {
+        "letter": "J",
+        "text": "salt"
+       },
+       {
+        "letter": "K",
+        "text": "square"
+       },
+       {
+        "letter": "L",
+        "text": "tunnel"
+       },
+       {
+        "letter": "M",
+        "text": "window"
+       }
+      ],
+      "items": [
+       {
+        "id": "long-train-q1",
+        "n": 1,
+        "text": "On every journey, the cook stops working for a moment because of a ___.",
+        "answer": "L",
+        "why": "The lights go off there, so the cook puts down the knife.",
+        "proof": "when we come to the long tunnel"
+       },
+       {
+        "id": "long-train-q2",
+        "n": 2,
+        "text": "What the cook likes about this kitchen is its ___.",
+        "answer": "F",
+        "why": "The cook can close it, and then it is quiet.",
+        "proof": "there's only a narrow door between me and the rest of the train"
+       },
+       {
+        "id": "long-train-q3",
+        "n": 3,
+        "text": "Two passengers send the cook a ___ every year.",
+        "answer": "C",
+        "why": "The couple still do this, because the lights went out on their journey.",
+        "proof": "but a candle"
+       },
+       {
+        "id": "long-train-q4",
+        "n": 4,
+        "text": "Once the train left without any ___.",
+        "answer": "H",
+        "why": "The cook noticed it just after they had left, and got two cans at the next station.",
+        "proof": "that I had no milk"
+       },
+       {
+        "id": "long-train-q5",
+        "n": 5,
+        "text": "The cook could tell the daughter only about a ___ in Korval.",
+        "answer": "I",
+        "why": "The cook goes to bed when the train is there, and never sees the town.",
+        "proof": "it has a very nice platform"
+       }
+      ],
+      "once": true,
+      "unused": [
+       {
+        "letter": "A",
+        "why": "The cook goes on cutting in the bend."
+       },
+       {
+        "letter": "B",
+        "why": "The cake is for the man in the restaurant, and the cook makes it."
+       },
+       {
+        "letter": "D",
+        "why": "The text says that it is not a card."
+       },
+       {
+        "letter": "E",
+        "why": "There was cheese on the night when the lights went out."
+       },
+       {
+        "letter": "G",
+        "why": "The cook puts the knife down, but the knife is not the reason."
+       },
+       {
+        "letter": "J",
+        "why": "There was enough salt for a year."
+       },
+       {
+        "letter": "K",
+        "why": "The square was at the station where the cook got the milk."
+       },
+       {
+        "letter": "M",
+        "why": "The tall window was in the hotel."
+       }
+      ]
+     },
+     {
+      "type": "choose",
+      "items": [
+       {
+        "id": "long-train-q6",
+        "n": 6,
+        "ask": "What did the cook learn to be careful with?",
+        "options": [
+         "hot pans",
+         "sharp knives",
+         "full pots"
+        ],
+        "answer": "a",
+        "why": "In the first week, a hot pan came across the floor.",
+        "proof": "I've watched the pans since then",
+        "not": {
+         "b": "The knives hang on a metal bar and do not move.",
+         "c": "The pots have lids that are locked."
+        }
+       },
+       {
+        "id": "long-train-q7",
+        "n": 7,
+        "ask": "Why does the cook not go back to the hotel?",
+        "options": [
+         "The guests there were not friendly.",
+         "The hotel wanted to pay less.",
+         "There were too many other workers."
+        ],
+        "answer": "c",
+        "why": "The cook had to tell nine people what to do, and could not hear his or her own thoughts.",
+        "proof": "I had to tell nine others what to do, all day long",
+        "not": {
+         "a": "They were friendly people.",
+         "b": "The hotel would pay more."
+        }
+       },
+       {
+        "id": "long-train-q8",
+        "n": 8,
+        "ask": "Why is there no fish on the menu?",
+        "options": [
+         "Guests pay too little for it.",
+         "Its smell stays in the train.",
+         "The company does not want it."
+        ],
+        "answer": "c",
+        "why": "There was a problem with a fish soup twenty years ago.",
+        "proof": "Since then the company doesn't want to see a fish here",
+        "not": {
+         "a": "Guests would pay well for fish.",
+         "b": "The air from the kitchen goes out through the roof, so the smell is not a problem."
+        }
+       },
+       {
+        "id": "long-train-q9",
+        "n": 9,
+        "ask": "What did the man in the restaurant ask for?",
+        "options": [
+         "some money for the cans",
+         "a cake from the cook",
+         "an explanation for the visit"
+        ],
+        "answer": "b",
+        "why": "He got the cake a week later.",
+        "proof": "\"Bring me a cake,\" he said",
+        "not": {
+         "a": "He did not want money.",
+         "c": "He did not want an explanation."
+        }
+       },
+       {
+        "id": "long-train-q10",
+        "n": 10,
+        "ask": "What does the cook do for people who can't sleep?",
+        "options": [
+         "sell them tea",
+         "cook for them",
+         "hear their stories"
+        ],
+        "answer": "c",
+        "why": "The people sit on a box in the kitchen and talk about their lives.",
+        "proof": "Then they tell me about their children",
+        "not": {
+         "a": "The cook is not allowed to sell anything then.",
+         "b": "The cooker has to be off until five."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sources": {
+  "tasks": [
+   {
+    "id": "message-class",
+    "title": "A new class time",
+    "subject": "changing a class time",
+    "genre": "email",
+    "prompt": "You go to an English class on Monday mornings. You have a new job, and now you work in the mornings. Write an email to the school.",
+    "cover": [
+     {
+      "point": "say why you cannot come in the mornings any more",
+      "proof": "Next week I am starting a new job in a bakery"
+     },
+     {
+      "point": "ask for a class at a different time",
+      "proof": "Is there a class at the same level in the evening?"
+     },
+     {
+      "point": "ask what will happen to the money that you have paid",
+      "proof": "can I use this money for the new class"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "My email begins and ends in the right way.",
+     "I said clearly why I am writing.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Dear Ms Lind,\n\nI am in your class on Monday mornings, and I enjoy it very much. Unfortunately, I have a problem. Next week I am starting a new job in a bakery, and I will work every morning from five to twelve.\n\nIs there a class at the same level in the evening? Tuesday or Thursday would be best for me.\n\nI have already paid for the whole year, so I have one more question: can I use this money for the new class?\n\nThank you for your help.\n\nKind regards,\nPavel Novak"
+   },
+   {
+    "id": "message-plants",
+    "title": "Thank you for the plants",
+    "subject": "thanking a neighbour",
+    "genre": "email",
+    "prompt": "You were away for two weeks, and a neighbour looked after your plants. Write an email to this neighbour.",
+    "cover": [
+     {
+      "point": "thank your neighbour and say how the plants look",
+      "proof": "They look better now than when I left"
+     },
+     {
+      "point": "say something about your trip",
+      "proof": "we walked in the mountains every day"
+     },
+     {
+      "point": "offer to do something for your neighbour",
+      "proof": "I can feed your cat"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "My email begins and ends in the right way.",
+     "I said clearly why I am writing.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Hi Lucy,\n\nThank you so much for looking after my plants! They look better now than when I left. The big one in the kitchen has even got two new flowers. How did you do that?\n\nMy trip was wonderful. The weather was good, and we walked in the mountains every day. My legs still hurt, but I'm very happy.\n\nYou told me that you're going away in October. If you like, I can feed your cat and collect your letters. And please come for a coffee on Sunday. I've got a small present for you!\n\nLove,\nDana"
+   },
+   {
+    "id": "message-camping",
+    "title": "A first camping trip",
+    "subject": "a first camping trip",
+    "genre": "forum post",
+    "prompt": "You read this question on a travel forum: \"We are going camping for the first time. What should we take with us?\" Write a post to answer it.",
+    "cover": [
+     {
+      "point": "suggest two or three useful things",
+      "proof": "Take a good torch, warm socks and a second blanket"
+     },
+     {
+      "point": "explain why one of them is important",
+      "proof": "The nights are often much colder than you think"
+     },
+     {
+      "point": "say what they do not need",
+      "proof": "You don't need a lot of clothes"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "I answered the question at the beginning.",
+     "I spoke to the person who asked, and I was friendly.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Hi! Camping is great, and you'll love it. I've done it every summer for ten years.\n\nTake a good torch, warm socks and a second blanket. The nights are often much colder than you think, even in July. On my first trip I slept in my jacket and my hat, and I was still cold.\n\nYou don't need a lot of clothes. Two pairs of trousers and a few T-shirts are enough, because nobody cares what you look like there. And leave the big cooker at home. A small one is lighter.\n\nHave a lovely time!"
+   },
+   {
+    "id": "message-market",
+    "title": "My favourite place to shop",
+    "subject": "a favourite shop",
+    "genre": "blog post",
+    "prompt": "A website about your town asks people to write about a place where they like to shop. Write a short blog post about it.",
+    "cover": [
+     {
+      "point": "say where the place is and what it sells",
+      "proof": "an old shop behind the station that sells buttons"
+     },
+     {
+      "point": "describe the people or the things there",
+      "proof": "Mr Falk is over seventy and knows every box"
+     },
+     {
+      "point": "say why you like going there",
+      "proof": "he always has time to talk"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "My first sentences make people want to read on.",
+     "I described something that people can see, hear or smell.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "A thousand buttons\n\nMost people walk past it. But if you look carefully, you will see an old shop behind the station that sells buttons, wool and nothing else.\n\nInside, there are small boxes from the floor to the ceiling. Mr Falk is over seventy and knows every box. Last week I showed him my grandmother's green coat, and he found the right button in ten seconds.\n\nI could order buttons online, of course. But I like going there, because he always has time to talk. I went in for one button and stayed for an hour."
+   },
+   {
+    "id": "message-hotel",
+    "title": "A question for a hotel",
+    "subject": "questions for a hotel",
+    "genre": "email",
+    "prompt": "You would like to stay at a small hotel by the sea with your family. Write an email to the hotel before you book.",
+    "cover": [
+     {
+      "point": "say when you want to come and who is coming",
+      "proof": "from 12 to 16 August with my husband and our two sons"
+     },
+     {
+      "point": "ask a question about the room",
+      "proof": "Do you have one room for all of us"
+     },
+     {
+      "point": "ask what your family can do there",
+      "proof": "what can children do near the hotel"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "My email begins and ends in the right way.",
+     "I said clearly why I am writing.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Dear Sir or Madam,\n\nI would like to stay at your hotel from 12 to 16 August with my husband and our two sons, who are six and nine years old.\n\nDo you have one room for all of us, or do we need two? If possible, we would like a quiet room, because our younger son goes to bed early.\n\nMy second question is: what can children do near the hotel when it rains?\n\nI look forward to your answer.\n\nYours faithfully,\nMaria Santos"
+   },
+   {
+    "id": "message-drums",
+    "title": "Music through the wall",
+    "subject": "a loud neighbour",
+    "genre": "forum post",
+    "prompt": "You read this question on a forum: \"My new neighbour plays the drums every evening. I can't relax, but I don't want to be unfriendly. What can I do?\" Write a post to answer it.",
+    "cover": [
+     {
+      "point": "say what the person should do first",
+      "proof": "ring the bell and introduce yourself"
+     },
+     {
+      "point": "suggest a plan that is good for both",
+      "proof": "you could agree on two evenings a week"
+     },
+     {
+      "point": "say what happened to you or somebody that you know",
+      "proof": "my brother had the same problem with a trumpet"
+     }
+    ],
+    "words": [
+     70,
+     100
+    ],
+    "checklist": [
+     "I wrote about all three points.",
+     "I answered the question at the beginning.",
+     "I spoke to the person who asked, and I was friendly.",
+     "I gave a reason or an example.",
+     "I used words such as \"because\", \"but\" and \"so\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "I understand you very well! But don't send an angry letter. If I were you, I'd go there with some biscuits. Just ring the bell and introduce yourself. Perhaps your neighbour doesn't know that the walls are so thin.\n\nThen explain when you need to rest. For example, you could agree on two evenings a week without drums. Most people are happy to find an answer together.\n\nI know that it can work, because my brother had the same problem with a trumpet. Now the two men are friends, and my brother even goes to the concerts."
+   }
+  ]
+ },
+ "writing": {
+  "tasks": [
+   {
+    "id": "essay-jobs-home",
+    "title": "Children and work at home",
+    "subject": "children helping at home",
+    "genre": "essay",
+    "prompt": "Should children help with the work at home? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "which jobs children can do",
+      "proof": "Small children can put their toys away"
+     },
+     {
+      "point": "what they can learn from it",
+      "proof": "they learn that clean clothes do not come from nowhere"
+     },
+     {
+      "point": "when it is too much",
+      "proof": "school and friends must come first"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "In some families, children do a lot of work at home, and in others they do nothing. In this essay I will say what I think about this.\n\nFirst, there are many easy jobs. Small children can put their toys away, and older ones can wash the plates or take out the rubbish. It does not take long.\n\nChildren also learn something important. If they help, they learn that clean clothes do not come from nowhere. Later, when they live alone, they know what to do.\n\nHowever, school and friends must come first. A child who cooks and cleans every day has no time to play.\n\nIn my opinion, every child should have one or two small jobs. Then the whole family has more free time together."
+   },
+   {
+    "id": "essay-online-class",
+    "title": "Learning online or in a class",
+    "subject": "learning a language",
+    "genre": "essay",
+    "prompt": "Is it better to learn a language online or in a class? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "what is good about learning online",
+      "proof": "you can learn at any time and in any place"
+     },
+     {
+      "point": "what is good about a class",
+      "proof": "you meet people who have the same problems"
+     },
+     {
+      "point": "which one you would choose, and why",
+      "proof": "I would choose a class"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Today many people learn languages on their phone or computer. Others still go to a class every week. Both ways have good sides.\n\nIf you learn online, you can learn at any time and in any place. This is useful for people who work at night or have small children. It is often cheaper as well.\n\nIn a class, on the other hand, you meet people who have the same problems. You have to speak, and the teacher can correct you at once. It is also harder to stop, because the others are waiting for you.\n\nFor these reasons, I would choose a class. I need other people, because alone I become lazy. However, I would also use my phone to learn new words on the bus."
+   },
+   {
+    "id": "essay-small-shops",
+    "title": "Small shops and big shops",
+    "subject": "small and big shops",
+    "genre": "essay",
+    "prompt": "In many towns, small shops are closing because people buy everything in big ones. Is this a problem? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "why people like big shops",
+      "proof": "they can find everything in one place"
+     },
+     {
+      "point": "what is good about small shops",
+      "proof": "the owner knows you and can help you"
+     },
+     {
+      "point": "what people can do about it",
+      "proof": "everybody could buy one thing a week in a small shop"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Many small shops have closed in the last few years. In this essay I will explain why, and say if I think that this is a problem.\n\nPeople like big shops because they can find everything in one place. The prices are often lower too, and it is easy to park. This is important for families.\n\nIn a small shop, however, the owner knows you and can help you. Some old people have nobody else to talk to during the day. When these shops close, a street becomes empty and sad.\n\nI think that this is a real problem, but we can do something. For example, everybody could buy one thing a week in a small shop. It costs a little more, but our towns would stay alive."
+   },
+   {
+    "id": "essay-year-off",
+    "title": "Work before university",
+    "subject": "working before university",
+    "genre": "essay",
+    "prompt": "Some people think that young people should work for a year before they go to university. What do you think? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "what young people can learn in that year",
+      "proof": "They learn to get up early and to work with different people"
+     },
+     {
+      "point": "what could be difficult about it",
+      "proof": "it can be hard to begin studying again"
+     },
+     {
+      "point": "your own opinion",
+      "proof": "one year is a short time in a long life"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "After school, many young people go straight to university. Others work for a year first. In this essay I will look at this second idea.\n\nA year of work can teach young people a lot. They learn to get up early and to work with different people. They also have some money of their own, and they may find out which job they do not want.\n\nHowever, there are problems too. After a year without books, it can be hard to begin studying again. Some friends will already be in their second year.\n\nIn my opinion, it is still a good idea, because one year is a short time in a long life. But nobody should have to do it. Some people already know what they want."
+   },
+   {
+    "id": "essay-eating",
+    "title": "Eating together",
+    "subject": "families eating together",
+    "genre": "essay",
+    "prompt": "Is it important that families eat together every day? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "why it is good to eat together",
+      "proof": "it is the only time when everybody sits down"
+     },
+     {
+      "point": "why it is difficult for some families",
+      "proof": "parents come home late and children have sport"
+     },
+     {
+      "point": "what families could do",
+      "proof": "they could have breakfast together at the weekend"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "In the past, most families ate together every day. Today this is not always possible. Is it still important?\n\nI think that it is. In many families, it is the only time when everybody sits down and talks. My children tell me more over a plate of soup than in the car.\n\nHowever, it is difficult for some families, because parents come home late and children have sport or music in the evening. Then somebody always eats alone in front of a screen.\n\nThese families should not feel bad about it. Perhaps they could have breakfast together at the weekend, or cook something on Sunday evening.\n\nTo sum up, it does not have to be every day. But a family should have at least one meal a week without phones."
+   },
+   {
+    "id": "essay-village",
+    "title": "City or village",
+    "subject": "city and village life",
+    "genre": "essay",
+    "prompt": "Is it better to live in a city or in a village? Write an essay about this question.",
+    "cover": [
+     {
+      "point": "what is good about a city",
+      "proof": "you can go to a concert in the evening and walk home"
+     },
+     {
+      "point": "what is good about a village",
+      "proof": "children can play outside without danger"
+     },
+     {
+      "point": "where you would like to live, and why",
+      "proof": "I would like to live in a village near a city"
+     }
+    ],
+    "words": [
+     110,
+     130
+    ],
+    "checklist": [
+     "I said at the beginning what the essay is about.",
+     "I wrote about all three points.",
+     "I gave a reason or an example for each idea.",
+     "I gave my own opinion at the end.",
+     "I used full forms such as \"do not\", and not short ones.",
+     "I used words such as \"first\", \"however\" and \"because\".",
+     "I checked my spelling, my verbs and my full stops."
+    ],
+    "model": "Some people love the city, and others only feel at home in a village. In this essay I will compare the two.\n\nIn a city, there is always something to do. For example, you can go to a concert in the evening and walk home. There are more jobs, and you do not need a car.\n\nA village is quieter and cleaner. There is less traffic, so children can play outside without danger. People know each other, and they help if you have a problem. However, the nearest shop may be far away.\n\nI would like to live in a village near a city, if there is a good train. Then I could work with many people during the day and hear the birds in the morning."
+   }
+  ]
+ }
+}

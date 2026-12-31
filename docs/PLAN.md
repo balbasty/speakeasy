@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-ten: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+eleven: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B1, without the listening, and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -274,6 +274,15 @@ Checked on 31 December 2026 in PSI's assessment specification (version 9.0), its
 - **Writing**, 60 minutes with one clock: an email, a forum post or a blog post (100 to 140 words, 20 minutes advised) and an essay (150 to 200 words, 40 minutes advised), each with three points in any order. The real test lets nobody type more than the most words. The app says this, and never stops the learner.
 - The app counts the right answers of the reading and says nothing about passing, because PSI does not publish how many are needed. It never marks a text.
 - The five fixed questions are the only words of the real test in the app, because they are the same in every test. All else is ours, about other subjects than those of PSI's samples.
+
+**Level B1** (`skills-b1`) is a test of its own, checked in the same specification, its information sheet for B1 and its practice test. Where they differ, the specification counts.
+
+- 174 minutes: speaking (about 14), listening (about 40), reading (60), writing (60). The app has all but the listening, so the page and the list say “Incomplete”, from the content (`partly`). It can also be taken with speaking and listening only. The app says this, and that it does not know which of the two somebody needs.
+- Speaking: every answer has 20 seconds, and the talk up to four minutes. The practice test still has five. In the mock exam, 8 and 6 minutes are our own way to share out the 14.
+- Reading, 20 minutes advised for each part: ten texts of 40 to 80 words with one question each (`several`), a text of 330 to 370 words (`inform`) and one of 600 to 720 (`extended`), which can have a list of words for gaps in sentences. The information sheet says 15 to 20 minutes for the first two.
+- Writing: 70 to 100 words, then 110 to 130. One picture of the screen in the information sheet has 100 to 130.
+- Exams with the same provider and the same name are one entry in the list, with a button for each level (`byName` in `exams.ts`). “Go to level B1” or “Go to level B2” stands beside “Change” on Home, Practise and the page about the exam (`OtherLevels` in `Choose.tsx`). Each level keeps its own progress, as any two exams do.
+- What differs between the levels is in the content, and in `TIMES` (`check-cards.ts`), `LOWER` (`check-sections.ts`) and `PART` (`check-writing.ts`).
 
 ## The exam: Trinity ISE II
 

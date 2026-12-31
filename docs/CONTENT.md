@@ -362,6 +362,7 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 - `personal.opening` has the five fixed questions of the real test. `personal.areas` are `{ id, title, intro, questions: [{ id, ask, model }] }` with five questions each, asked in this order. The six in `every.first` are about the learner (`me-…`), the other six about everyday life (`day-…`), and an exam has one of each. A question ends with a question mark, or begins with “Describe” or “Tell me”. The fifth asks for an opinion.
 - A model answer has 50 to 74 words, and 70 to 94 for the fifth question. That fits 30 and 40 seconds at the speed of somebody at this level.
 - `talk.topics` are `{ id, title, prompt, card: { describe, points }, model }`. `describe` is the title with a full stop. Each of the five `points` is one sentence that begins with “Describe”, “Discuss”, “Explain”, “Say”, “Suggest” or “Talk about”. `prompt` names the role card and the friend. The model talk has 500 to 600 words, to a friend, and says something about each point in its order. That is four to five minutes.
+- **B1** (`content/skills-b1.json`) has the same form, with other ids. A model answer has 34 to 50 words, for 20 seconds each. A point may also begin with “Give” or “Tell”. The model talk has 350 to 395 words, for up to four minutes. A question has sentences of 24 words at most, and an answer of 26.
 - Every question is heard once, without its words. So it must be clear at the first hearing: one idea, no word that is new at B2, and at most two short sentences.
 - Nobody reacts to an answer, so no line may say that something was heard or understood, and none may name an examiner.
 - `beep` is a tone, not a voice: see `beeps` in `scripts/audio-skills-b2.json`. Its `text` is never shown.
@@ -410,6 +411,8 @@ node scripts/try-reading.ts --exam skills-b2 <file.json> …
 - `choose` has three options. An answer in a gap has one or two words and/or a number, exactly as in the text.
 - `scripts/check-sections.ts` has every rule. `test/fixture/tiers.ts` is a complete made-up example.
 - The rules in “Questions that nobody can guess” below are for these papers too. Two independent readers with the texts had 90 of 90 right in the first version, but one without them found 63 of 90, where chance gives about 25 to 30. So most of the texts were changed, and many now go against what one expects. After that, a reader with the texts had 90 of 90 again, and two without them had 25 and 20. A few questions were made clearer after this, and no reader has tried those again. The aim is at most 6 of 10 in each paper for somebody without the texts.
+- **B1** has other lengths and kinds: `several` has ten texts of 40 to 80 words with one `choose` each. `inform` has one text of 330 to 370 words, and `extended` one of 600 to 720, both with two kinds of questions and at least three of each. In `extended`, a `match` whose options have a `text` is a list of 10 to 15 words from the text, in the order of the alphabet, for the gaps (`___`) in its sentences. It has `once` and `unused`.
+- The first version for B1 had 90 of 90 right with the texts, but 64 and 67 without them. So 56 answers now have another letter, most texts another content, and the three choices are of one kind. After that, a new reader with the texts had 90 of 90, and two without them 21 and 27, where chance gives about 27. In some papers the right answer was then nearly always the one that nobody expects, so a few were turned back. No reader has tried those again. Aim at about half and half.
 - What gave answers away: questions that answer each other, idioms that a reader may know (so ask about a word that has its meaning only in this text), happy endings and usual rules. A wrong option must be about something that the text really says.
 - People, companies, councils and small places in the texts are made up. A real country, city or region is only named, with nothing about it that could be wrong.
 
@@ -423,7 +426,7 @@ node scripts/try-writing.ts --exam skills-b2 <file.json>
 
 - A task is `{ id, title, subject, genre, prompt, cover, words, checklist, model }`. Ids begin with `message-` or `essay-`. `genre` is `email`, `forum post`, `blog post` or `essay`, and all three kinds of message occur.
 - `cover` has three `{ point, proof }`. The page shows each `point` with the task, so it begins with a small letter and has no full stop. `proof` is copied from the model answer, and is shown only afterwards.
-- `words` is `[100, 140]` for a message and `[150, 200]` for an essay. The model answer stays within them, because the real test lets nobody type more. An essay has no short forms.
+- `words` is `[100, 140]` for a message and `[150, 200]` for an essay. At B1 it is `[70, 100]` and `[110, 130]`. The model answer stays within them, because the real test lets nobody type more. An essay has no short forms.
 
 No text, question or task is one of PSI's own. The comparison above was made for them too, and found only common phrases of five or six words.
 
@@ -630,6 +633,8 @@ The 38 sounds of sets C and D were made on 30 December 2026, with the same voice
 All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for most others. No person has listened yet.
 
 The 90 lines of Skills for English and its beep were made on 31 December 2026 with the usual voice, `bf_emma`, at speed 0.8, and some questions at 0.72 to 0.77, because each is heard only once. Moonshine base and Whisper small listened to all the lines. Both heard each as it is written, but for “role”, which sounds like “roll”. No person has listened yet.
+
+The 90 lines of B1 and its beep were made on the same day with the same voice, all at speed 0.8. The same two models listened to all of them. Both wrote “roll” for “role” again, and Moonshine added a short word such as “it” after five or six questions, which Whisper did not hear. No person has listened yet.
 
 The 55 sounds of its listening, three sets, were made on the same day. The narrator is `bf_emma` at speed 0.9. The first conversation has `bf_isabella` and `bm_lewis`, the second `bf_lily`, `am_michael` (American) and `bm_lewis`, the third `bm_george` and `af_heart` (American). The talks have `bm_george`, `bf_alice` and `bm_lewis`, and the short recordings the five British voices in changing pairs.
 Their speeds, 0.7 to 0.84, give 147 to 169 words a minute. The same two models listened to all of them. Six turns had a stray sound or a word that was heard as another. They were made again with other words, or without the last mark in `spoken`, and in a few of them a small sound at the end of a turn is still heard by one or both models. Both heard “Hollin” as another name, which nobody has to write.
