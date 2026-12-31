@@ -38,7 +38,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
   'skills-b2': { how: 'You work at a computer in a test centre. In the speaking, it plays the questions, and you speak into a microphone. Your answers are recorded, and people mark them later.', settlement: 'psi', doubt: <><b>You can take this test only outside the UK.</b> We do not know if your results for reading and writing count too. Ask before you book.</>, first: <><Here of="skills-b2" />
     <p><b>You can take this test only outside the UK.</b> The GOV.UK list for tests in the UK does not have it.</p>
-    <p>There is a separate test for each level. This one is for level B2.</p></> },
+    <p>There is a separate test for each level, so book the right one.</p></> },
   'ise-2': { how: 'Two sittings: one with an examiner, mostly by video call, and one with pen and paper. In the test for visas, both are on the same day.', settlement: 'skills', doubt: 'This exam counts only as the version “Secure English Language Test for UKVI”. Many people need only an exam in speaking and listening, which is shorter.' },
 };
 const SETTLE = 'If you want to settle in the UK';

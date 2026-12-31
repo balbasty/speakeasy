@@ -5,7 +5,7 @@ import type { Skill } from '../src/config.ts'; // the type only: src/config.ts m
 const ALL: readonly Skill[] = ['speaking', 'listening', 'reading', 'writing'];
 export type Table = Record<string, readonly Skill[]>;
 /** Exams whose content is still being written. Without its file, the build has nothing of such an exam: see SKILLS in src/config.ts. */
-export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic', 'pte-academic'];
+export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic', 'pte-academic', 'skills-b2'];
 
 /** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. One of many short items can be here before any skill of it is whole: then none. */
 export function skillsIn(e: Exam): Skill[] | null {
@@ -53,7 +53,7 @@ function idsIn(x: unknown, all = new Set<string>()): Set<string> {
 export const listed = (xs: readonly string[]): string => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}` : xs.join());
 
 /** What each exam is called in the description of the site and in the terms. */
-const NAMES: Record<string, string> = { 'languagecert-general': 'LanguageCert General SELT', 'languagecert-academic': 'LanguageCert Academic SELT', 'ielts-ukvi': 'IELTS for UKVI', 'pte-academic': 'PTE Academic UKVI' };
+const NAMES: Record<string, string> = { 'languagecert-general': 'LanguageCert General SELT', 'languagecert-academic': 'LanguageCert Academic SELT', 'ielts-ukvi': 'IELTS for UKVI', 'pte-academic': 'PTE Academic UKVI', 'skills-b2': 'Skills for English UKVI' };
 /** Fills the places of a page that are marked with the id of such an exam, as in `{ielts-ukvi}`: “, IELTS for UKVI (…)”, with what the app has of it. Without the exam, nothing stands there. */
 export function withSkills(html: string, table: Table): string {
   for (const [id, name] of Object.entries(NAMES)) if (html.includes(name)) throw new Error(`A page names ${name} outside its marked place, {${id}}`);

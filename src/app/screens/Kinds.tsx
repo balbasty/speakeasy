@@ -27,7 +27,7 @@ export function turnOf(s: Script, move: Move | undefined): string {
 /** After a turn, where the app needs to know what it was about. */
 export const chooseOf = (s: Script) => (s.plan || s.phase === 'discuss' ? 'What did you talk about?' : 'What did you ask about?');
 /** `lost`: the sound was missing, and the words are there to be read. */
-export const waitOf = (s: Script, lost = false) => (lost ? { says: 'Read what was said', left: 'left to read' } : s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : s.passage ? { says: 'Look at the text', left: 'left to look' } : { says: 'Make your notes', left: 'left for notes' });
+export const waitOf = (s: Script, lost = false) => (lost ? { says: 'Read what was said', left: 'left to read' } : s.phase === 'listening' ? { says: 'Read the three questions', left: 'left to read' } : s.passage ? { says: 'Look at the text', left: 'left to look' } : s.surprise?.card && !s.surprise.card.explain ? { says: 'Read your card', left: 'left to read' } : { says: 'Make your notes', left: 'left for notes' });
 
 /** The ideas. They are buttons only when the app needs to know which one the turn was about. */
 const Ideas = ({ s, said, onTell }: { s: Script; said: readonly string[]; onTell: ((about: string | null) => void) | null }) => <ul class="ideas" aria-label={`The ${inLetters(s.plan!.options.length)} ideas`}>{s.plan!.options.map(x => <li key={x.name}>{onTell

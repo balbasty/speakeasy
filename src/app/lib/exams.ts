@@ -15,11 +15,13 @@ export interface Offered {
   levels?: string;
   /** For the same: what the level that the app practises asks for. The list does not say it, only the pages of the chosen exam. */
   scores?: string;
+  computer?: true; // a computer asks, and no examiner: as in the content, for the pages that do not have that
+  where?: string; // where it can be taken, if that is not everywhere: a tag of its own
   hidden?: true; // not finished: nothing offers it, but its content and its parts work for a device that has it chosen
   load: () => Promise<Exam>;
 }
 /** The list of approved tests, and the day somebody last read it. Read it again, and change this, before every release. */
-export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-30', /** When the rules for visas and settling were read. */ rules: '2026-12-28' };
+export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-31', /** When the rules for visas and settling were read. */ rules: '2026-12-28' };
 const SPOKEN: readonly Skill[] = ['speaking', 'listening'];
 export const ALL: readonly Offered[] = [
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: SPOKEN, minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
@@ -30,6 +32,7 @@ export const ALL: readonly Offered[] = [
   ...(skillsOf('languagecert-academic').length ? [{ id: 'languagecert-academic', provider: 'LanguageCert', name: 'Academic SELT', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 60 or more in each skill.', skills: FOUR, minutes: 154, listed: true, load: () => import('#content/languagecert-academic').then(m => m.default as Exam) } satisfies Offered] : []),
   ...(skillsOf('ielts-ukvi').length ? [{ id: 'ielts-ukvi', provider: 'IELTS', name: academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 5.5 in each skill.', skills: FOUR, minutes: 165, listed: true, load: () => import('#content/ielts-ukvi').then(m => m.default as unknown as Exam) } satisfies Offered] : []),
   ...(isIn('pte-academic') ? [{ id: 'pte-academic', provider: 'Pearson', name: 'PTE Academic UKVI', level: 'B2', levels: 'B1 to C2', scores: 'For B2 you need 59 or more in each skill.', skills: FOUR, minutes: 120, listed: true, load: () => import('#content/pte-academic').then(m => m.default as Exam) } satisfies Offered] : []),
+  ...(skillsOf('skills-b2').length ? [{ id: 'skills-b2', provider: 'PSI', name: 'Skills for English UKVI', level: 'B2', skills: FOUR, minutes: 190, listed: true, computer: true, where: 'Only outside the UK', load: () => import('#content/skills-b2').then(m => m.default as Exam) } satisfies Offered] : []),
   { id: 'gese-7', provider: 'Trinity', name: 'GESE Grade 7', level: 'B2', skills: SPOKEN, minutes: 15, listed: false,
     awaited: { says: 'Trinity offers it for settlement applications from 26 March 2027', url: 'https://www.trinitycollege.com/qualifications/SELT/ukvi' }, load: () => import('#content/gese-7').then(m => m.default as Exam) },
 ];

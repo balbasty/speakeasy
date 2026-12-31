@@ -169,5 +169,17 @@ export const carded = (): Exam => ({
   talk: { prepare: 60, most: 120, notes: line('talk-notes'), begin: line('talk-begin'), longer: line('talk-longer'), stop: line('talk-stop'), thanks: line('talk-thanks'), phrases: phrases('talk'), checklist: checklist('talk'), topics: times(4, i => ({ id: `card-${i}`, title: `Fake card ${i}`, prompt: line(`card-${i}-prompt`), card: { describe: `Describe fake thing ${i}.`, points: times(3, j => `fake point ${i}.${j}`), explain: `and explain fake reason ${i}.` }, asks: times(2, j => line(`card-${i}-ask-${j}`)), model: model(`card ${i}`) })) },
   conversation: { subjects: 1, neutral: line('no-opinion'), phrases: phrases('conversation'), checklist: checklist('conversation'), areas: times(4, i => ({ id: `discuss-${i}`, title: `Fake discussion ${i}`, after: `card-${i}`, questions: times(2, j => ({ id: `discuss-${i}-${j}`, title: `Fake theme ${i}.${j}`, intro: line(`discuss-${i}-${j}-intro`), ask: line(`discuss-${i}-${j}-ask`), followUps: times(2, k => line(`discuss-${i}-${j}-follow-${k}`)), model: model(`theme ${i}.${j}`) })) })) },
 });
+const spoken = (id: string): Line => ({ id, text: `Fake computer line ${id}.` });
+/** One where a computer asks, with a tone after each question, a time for each answer, and a role card for the talk. */
+export const recorded = (): Exam => ({
+  id: 'skills-b2', name: 'Fake exam at a computer', level: 'B2', source: 'https://skillsforenglish.com/test/prepare/', partly: { here: 'speaking', missing: ['listening', 'reading', 'writing'], minutes: 190 }, computer: true, beep: spoken('beep'), apart: [['near-1', 'role-1'], ['far-1', 'role-2']],
+  greeting: [spoken('hello')], closing: [spoken('to-talk'), spoken('bye')],
+  mock: { minutes: 15, start: [], end: ['bye'], parts: [
+    { phase: 'personal', number: '1 and 2', minutes: 9, name: 'Questions about two fake subjects', opening: ['hello'], short: 'Fake words about the questions.', next: [{ item: 'Fake personal check 1', go: 'practise/quiet', name: 'Fake exercise: reading' }] },
+    { phase: 'talk', number: '3', name: 'Talk from a role card', minutes: 6, opening: ['to-talk'], short: 'Fake words about the role card.', next: [] },
+  ] },
+  personal: { every: { first: ['near-1', 'near-2'], secs: [30, 30, 30, 30, 40] }, opening: times(5, i => spoken(`ask-${i}`)), openingSecs: 10, subjects: 2, areas: ['near', 'far'].flatMap(of => times(2, i => ({ id: `${of}-${i}`, title: `Fake ${of} subject ${i}`, intro: spoken(`${of}-${i}-intro`), questions: times(5, j => ({ id: `${of}-${i}-${j}`, ask: spoken(`${of}-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) }))), phrases: phrases('personal'), checklist: checklist('personal') },
+  talk: { prepare: 60, most: 300, notes: spoken('talk-notes'), begin: spoken('talk-begin'), phrases: phrases('talk'), checklist: checklist('talk'), topics: times(3, i => ({ id: `role-${i}`, title: `Giving fake advice ${i}`, prompt: spoken(`role-${i}-prompt`), card: { describe: `Giving fake advice ${i}.`, points: times(5, j => `Explain fake thing ${i}.${j}.`) }, model: model(`role ${i}`) })) },
+});
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': recorded };

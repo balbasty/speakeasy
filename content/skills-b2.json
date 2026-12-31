@@ -1,0 +1,1141 @@
+{
+  "id": "skills-b2",
+  "name": "PSI Skills for English UKVI",
+  "level": "B2",
+  "source": "https://skillsforenglish.com/test/prepare/",
+  "partly": {
+    "here": "speaking",
+    "missing": [
+      "listening",
+      "reading",
+      "writing"
+    ],
+    "minutes": 190
+  },
+  "computer": true,
+  "apart": [
+    [
+      "me-photos",
+      "day-phones"
+    ],
+    [
+      "me-hands",
+      "role-garden"
+    ],
+    [
+      "me-outdoors",
+      "role-garden"
+    ],
+    [
+      "day-phones",
+      "role-phone"
+    ],
+    [
+      "day-waste",
+      "role-second-hand"
+    ],
+    [
+      "day-job",
+      "role-interview"
+    ],
+    [
+      "day-weather",
+      "role-energy"
+    ]
+  ],
+  "greeting": [
+    {
+      "id": "hello",
+      "text": "Welcome to the speaking test. First, I'm going to ask you five short questions about yourself. You'll hear each question once. Please answer after the beep."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-talk",
+      "text": "That was the last question about the two subjects. Now you'll see a role card with five points. You'll talk about them for up to five minutes."
+    },
+    {
+      "id": "end",
+      "text": "Thank you. That's the end of the speaking test."
+    }
+  ],
+  "mock": {
+    "minutes": 15,
+    "start": [],
+    "end": [
+      "end"
+    ],
+    "parts": [
+      {
+        "phase": "personal",
+        "number": "1 and 2",
+        "name": "Questions about you and two subjects",
+        "minutes": 9,
+        "opening": [
+          "hello"
+        ],
+        "short": "The computer asks five short questions about you, and then five questions about each of two subjects. You hear each question once.",
+        "next": [
+          {
+            "item": "I began to speak soon after the beep.",
+            "go": "practise/phrases/gaining-time",
+            "name": "Useful phrases: Gaining time"
+          },
+          {
+            "item": "I gave a reason or an example in every answer.",
+            "go": "practise/sentences/longer",
+            "name": "Short sentences: Longer sentences"
+          },
+          {
+            "item": "I talked about the present, and also about the past or the future.",
+            "go": "practise/quiet",
+            "name": "Practise without speaking"
+          },
+          {
+            "item": "I gave my own opinion in the last answer about each subject, and a reason for it.",
+            "go": "practise/phrases/opinions",
+            "name": "Useful phrases: Giving an opinion"
+          },
+          {
+            "item": "I said the ends of words, such as the \"s\" in \"works\" and the \"d\" in \"tried\".",
+            "go": "practise/sounds/last-sounds",
+            "name": "Sounds and words: The last sound"
+          }
+        ]
+      },
+      {
+        "phase": "talk",
+        "number": "3",
+        "name": "Talk from a role card",
+        "minutes": 6,
+        "opening": [
+          "to-talk"
+        ],
+        "short": "You get a role card with five points, and one minute to read it. Then you talk to a friend for up to five minutes.",
+        "next": [
+          {
+            "item": "I joined my ideas with words such as \"besides\", \"although\" or \"that's why\".",
+            "go": "practise/sentences/linking",
+            "name": "Short sentences: Joining words"
+          },
+          {
+            "item": "When I couldn't find a word, I said it in another way and went on.",
+            "go": "practise/phrases/clarifying",
+            "name": "Useful phrases: Making things clear"
+          },
+          {
+            "item": "I said the important words more strongly than the others.",
+            "go": "practise/sentences/contrast",
+            "name": "Short sentences: Showing a difference"
+          }
+        ]
+      }
+    ]
+  },
+  "personal": {
+    "every": {
+      "first": [
+        "me-hands",
+        "me-photos",
+        "me-outdoors",
+        "me-helping",
+        "me-future",
+        "me-reading"
+      ],
+      "secs": [
+        30,
+        30,
+        30,
+        30,
+        40
+      ]
+    },
+    "opening": [
+      {
+        "id": "ask-name",
+        "text": "What is your name?"
+      },
+      {
+        "id": "ask-spell",
+        "text": "Can you spell your first name, please?"
+      },
+      {
+        "id": "ask-from",
+        "text": "Where are you from?"
+      },
+      {
+        "id": "ask-birth",
+        "text": "What is your date of birth?"
+      },
+      {
+        "id": "ask-do",
+        "text": "What do you do?"
+      }
+    ],
+    "openingSecs": 10,
+    "subjects": 2,
+    "areas": [
+      {
+        "id": "me-hands",
+        "title": "Learning practical skills",
+        "intro": {
+          "id": "me-hands-intro",
+          "text": "Now I'm going to ask you some questions about learning practical skills."
+        },
+        "questions": [
+          {
+            "id": "me-hands-1",
+            "ask": {
+              "id": "me-hands-1-ask",
+              "text": "What's the most useful practical skill that you have, and how did you learn it?"
+            },
+            "model": "I'd say it's sewing. My aunt taught me when I was about twelve, because I was always tearing my clothes. At first I only learned to put buttons back on, but now I can shorten trousers or change a zip. It saves me quite a lot of money, and I find it relaxing after a long day."
+          },
+          {
+            "id": "me-hands-2",
+            "ask": {
+              "id": "me-hands-2-ask",
+              "text": "Do you prefer to learn from a video or from a person who shows you what to do? Why?"
+            },
+            "model": "I prefer to learn from a person, because I can ask questions and they can see what I'm doing wrong. When I tried to learn plastering from videos, everything looked easy, but my wall was terrible. Then a colleague watched me for five minutes and noticed that I was holding the tool at the wrong angle."
+          },
+          {
+            "id": "me-hands-3",
+            "ask": {
+              "id": "me-hands-3-ask",
+              "text": "Tell me about a time when you tried to make or repair something and it was difficult."
+            },
+            "model": "Last winter I tried to repair the lock on our kitchen window. I'd thought it would take ten minutes, but one of the screws was so old that it broke. In the end I had to borrow a special tool from my neighbour, and the whole job took me an entire Saturday. It still works, though, so I'm quite proud of it."
+          },
+          {
+            "id": "me-hands-4",
+            "ask": {
+              "id": "me-hands-4-ask",
+              "text": "What practical skill would you like to learn in the future, and what would you do with it?"
+            },
+            "model": "I'd really like to learn to build furniture. At the moment I can put a shelf up, but that's about all. If I had the right tools and a small workshop, I'd start with a simple table for the balcony. After that, I might make a bed for my nephew, because he's growing so quickly."
+          },
+          {
+            "id": "me-hands-5",
+            "ask": {
+              "id": "me-hands-5-ask",
+              "text": "Some people say that schools should spend more time on practical skills. What do you think, and why?"
+            },
+            "model": "I think they should, at least for an hour or two a week. Of course, subjects like maths and history are important, and there isn't much time. But a lot of young people leave school without knowing how to change a light bulb or read a contract. If they learned these things together, it would give them confidence. It would also help the students who don't enjoy sitting at a desk all day to discover what they're good at."
+          }
+        ]
+      },
+      {
+        "id": "me-photos",
+        "title": "Taking photos",
+        "intro": {
+          "id": "me-photos-intro",
+          "text": "Next, I'd like to ask you about taking photos."
+        },
+        "questions": [
+          {
+            "id": "me-photos-1",
+            "ask": {
+              "id": "me-photos-1-ask",
+              "text": "How often do you take photos, and what do you usually take them of?"
+            },
+            "model": "I take a few nearly every day, but not always of beautiful things. A lot of them are practical, like the timetable at the bus stop or a part number that I need for work. At weekends I take more of people, especially my little cousins. They never stand still, so most of those pictures are a bit blurred."
+          },
+          {
+            "id": "me-photos-2",
+            "ask": {
+              "id": "me-photos-2-ask",
+              "text": "Describe a photo that you like, and explain why you like it."
+            },
+            "model": "There's one of my grandfather standing in front of his first van, before I was born. He looks so proud, and he's wearing a jacket that's far too big for him. I like it because you can see that he was excited about the future. He kept that van for twenty years, so for me the photo tells a whole story."
+          },
+          {
+            "id": "me-photos-3",
+            "ask": {
+              "id": "me-photos-3-ask",
+              "text": "What do you do with your photos after you've taken them?"
+            },
+            "model": "To be honest, most of them just stay on my phone, and I've got thousands by now. Once a year, though, I choose about fifty and have them printed in a small book. It takes me a whole evening, but I enjoy it. When visitors come, they always pick up the books, and nobody ever asks to look at my phone."
+          },
+          {
+            "id": "me-photos-4",
+            "ask": {
+              "id": "me-photos-4-ask",
+              "text": "Would you rather be the person who takes the photo or be in the photo yourself? Why?"
+            },
+            "model": "I'd much rather take it. When somebody points a camera at me, I suddenly don't know what to do with my hands, and I always look too serious. Behind the camera, I can relax and notice small things that other people miss. The only problem is that I'm hardly in any of our family pictures, which my mother complains about."
+          },
+          {
+            "id": "me-photos-5",
+            "ask": {
+              "id": "me-photos-5-ask",
+              "text": "Do you think that people take too many photos these days? Why, or why not?"
+            },
+            "model": "In some situations, yes. I was at a concert recently, and half the people in front of me were filming it, so I watched it on their screens. I think that when you're busy with your phone, you don't really remember the moment itself. On the other hand, it's wonderful that everybody can take pictures now, because in the past only a few people could afford it. So perhaps we should just take one good photo, and then put the phone away."
+          }
+        ]
+      },
+      {
+        "id": "me-outdoors",
+        "title": "Spending time outdoors",
+        "intro": {
+          "id": "me-outdoors-intro",
+          "text": "Now let's talk about spending time outdoors."
+        },
+        "questions": [
+          {
+            "id": "me-outdoors-1",
+            "ask": {
+              "id": "me-outdoors-1-ask",
+              "text": "How much time do you spend outdoors during a normal week?"
+            },
+            "model": "Less than I'd like, actually. I work inside all day, so from Monday to Friday I'm only out for about an hour, when I walk to the station and back. At the weekend it's different, because I've got a small vegetable garden near the canal. If the weather's dry, I can easily spend a whole Sunday there."
+          },
+          {
+            "id": "me-outdoors-2",
+            "ask": {
+              "id": "me-outdoors-2-ask",
+              "text": "Tell me about a place outdoors that you like, and what you do there."
+            },
+            "model": "There's an old harbour about twenty minutes from my flat. The big ships don't use it any more, but you can still walk along the wall and watch the fishing boats come in. I usually go early in the morning with a cup of tea. It's quiet, it smells of the sea, and I always come back with a clearer head."
+          },
+          {
+            "id": "me-outdoors-3",
+            "ask": {
+              "id": "me-outdoors-3-ask",
+              "text": "Do you think you spend more time outside now than when you were younger? Why?"
+            },
+            "model": "No, definitely less. When I was about ten, we were outside from the end of school until it got dark, and nobody knew exactly where we were. We built little houses from old wood and swam in the river. Now I've got a job and a long list of things to do, so I have to plan it, which isn't quite the same."
+          },
+          {
+            "id": "me-outdoors-4",
+            "ask": {
+              "id": "me-outdoors-4-ask",
+              "text": "If you had a whole free day with good weather, what would you do outside?"
+            },
+            "model": "I'd get up early and take the first train to the hills. I'd walk for about four hours, but not too fast, with a proper lunch in my bag. If I passed a lake, I'd probably swim, even if the water was freezing. And in the evening, I'd fall asleep on the train home, with dirty boots and a very happy face."
+          },
+          {
+            "id": "me-outdoors-5",
+            "ask": {
+              "id": "me-outdoors-5-ask",
+              "text": "Why do you think some people hardly ever go outdoors, and what could help them?"
+            },
+            "model": "I think the main reason is time. People come home tired, and it's easier to sit down than to put their shoes on again. In some areas there's also nowhere pleasant to go, just streets and cars. It would help if every part of a town had a small park with some benches, not far from people's homes. And friends can help too. I'm quite lazy myself, but when somebody's waiting for me at the corner, I always go."
+          }
+        ]
+      },
+      {
+        "id": "me-helping",
+        "title": "Helping other people",
+        "intro": {
+          "id": "me-helping-intro",
+          "text": "In this part, I'm going to ask you about helping other people."
+        },
+        "questions": [
+          {
+            "id": "me-helping-1",
+            "ask": {
+              "id": "me-helping-1-ask",
+              "text": "What kind of help do people often ask you for?"
+            },
+            "model": "Mostly, they ask me about computers, although I'm not really an expert. My neighbours come when their printer has stopped working or when they've forgotten a password. I just search for the problem online, and after a few minutes we usually find the answer together. I also get a lot of calls when somebody needs to carry a heavy sofa up the stairs."
+          },
+          {
+            "id": "me-helping-2",
+            "ask": {
+              "id": "me-helping-2-ask",
+              "text": "Tell me about a time when somebody helped you with something."
+            },
+            "model": "When I'd just moved here, I got completely lost on my way to an important appointment. It was raining and my phone had no battery left. A woman at the bus stop saw that I was worried, and she didn't just explain the way, she walked there with me. It took her fifteen minutes. I've never seen her again, but I still think about it."
+          },
+          {
+            "id": "me-helping-3",
+            "ask": {
+              "id": "me-helping-3-ask",
+              "text": "How do you feel when you have to ask somebody for help?"
+            },
+            "model": "I used to find it quite hard, because I thought that people would see me as weak. So I often spent hours on a problem that somebody else could have solved in a minute. These days I'm much more relaxed about it. I've noticed that most people actually like it when you ask, because it shows that you trust them."
+          },
+          {
+            "id": "me-helping-4",
+            "ask": {
+              "id": "me-helping-4-ask",
+              "text": "Is there anything you would like to do for other people if you had more time?"
+            },
+            "model": "Yes, I'd like to read to older people who can't see very well any more. There's a home for them near my office, and they're looking for people who can come once a week. If I didn't work so late, I'd start tomorrow. I love reading aloud, and I'm sure they'd tell me some interesting stories as well."
+          },
+          {
+            "id": "me-helping-5",
+            "ask": {
+              "id": "me-helping-5-ask",
+              "text": "Do people help each other more in a small village or in a big city? Why do you think so?"
+            },
+            "model": "Most people would say in a village, because everybody knows everybody there. If your car doesn't start, somebody will come before you've even asked. In a city it can feel as if nobody notices you. But I don't think city people are less kind. They just don't know who needs something. In my building, for instance, we started a small group on our phones, and since then we've borrowed ladders, looked after cats and even shared soup. So it depends on whether people have a way to talk."
+          }
+        ]
+      },
+      {
+        "id": "me-future",
+        "title": "Your plans and hopes",
+        "intro": {
+          "id": "me-future-intro",
+          "text": "I'd like to ask you now about your plans and hopes."
+        },
+        "questions": [
+          {
+            "id": "me-future-1",
+            "ask": {
+              "id": "me-future-1-ask",
+              "text": "What are you looking forward to in the next few months?"
+            },
+            "model": "I'm looking forward to the spring, because my sister's coming to stay with me for two weeks. We haven't seen each other for over a year. I've already made a list of places I want to show her, and she's promised to teach me our mother's recipe for bread. I'll have to buy another mattress before that, though."
+          },
+          {
+            "id": "me-future-2",
+            "ask": {
+              "id": "me-future-2-ask",
+              "text": "Do you like to plan things a long time before, or do you decide at the last moment? Why?"
+            },
+            "model": "It depends on what it is. For big things, like a course or a journey, I plan months before, because otherwise it gets expensive and I can't sleep. But I never plan my weekends. If I fill them with appointments, they feel like work. I like to wake up on Saturday, look out of the window and then decide what kind of day it's going to be."
+          },
+          {
+            "id": "me-future-3",
+            "ask": {
+              "id": "me-future-3-ask",
+              "text": "Tell me about something that you wanted to do for a long time and have now done."
+            },
+            "model": "For years I'd wanted to learn to swim properly, but I was embarrassed because all the other beginners were children. Two years ago, I finally joined a course for adults. For the first three lessons I didn't let go of the side! But by the summer I could swim across the whole lake, and that was one of the best days of my life."
+          },
+          {
+            "id": "me-future-4",
+            "ask": {
+              "id": "me-future-4-ask",
+              "text": "What would you like to be able to do in five years that you can't do now?"
+            },
+            "model": "In five years, I'd like to be able to run my own small business, perhaps a bicycle repair shop. I already know a lot about bikes, but I've got no idea about taxes or advertising. So I'm going to take an evening course next autumn. If everything goes well, I'll open the shop with a friend who's much better with numbers than I am."
+          },
+          {
+            "id": "me-future-5",
+            "ask": {
+              "id": "me-future-5-ask",
+              "text": "Some people think it is better not to tell anybody about your plans. What is your opinion?"
+            },
+            "model": "I can understand that, because if it doesn't work, everybody asks you about it, and that isn't pleasant. But I think it's usually better to talk about them. When I told people that I wanted to change my job, one of them knew somebody who was looking for a person like me. That would never have happened if I'd kept quiet. So I'd say, tell a few people who you trust, but perhaps don't announce it to the whole world on the first day."
+          }
+        ]
+      },
+      {
+        "id": "me-reading",
+        "title": "Reading",
+        "intro": {
+          "id": "me-reading-intro",
+          "text": "Now some questions about reading. It can be books, but also anything else that you read."
+        },
+        "questions": [
+          {
+            "id": "me-reading-1",
+            "ask": {
+              "id": "me-reading-1-ask",
+              "text": "What kinds of things do you read during a normal week?"
+            },
+            "model": "During the week it's mainly messages and long emails from work, so I wouldn't call that fun. On the train, I read articles about football and sometimes about history. Before I go to sleep, I try to read a few pages of a real book. I usually manage about ten pages, and then I wake up with the book on my face."
+          },
+          {
+            "id": "me-reading-2",
+            "ask": {
+              "id": "me-reading-2-ask",
+              "text": "Tell me about something you've read that you found interesting."
+            },
+            "model": "Not long ago I read a book by a man who had worked in a lighthouse for thirty years. You'd think nothing happens there, but it was full of storms, strange visitors and very funny arguments about cooking. What I found most interesting was how he got used to being alone. After that, he actually found it difficult to live in a town again."
+          },
+          {
+            "id": "me-reading-3",
+            "ask": {
+              "id": "me-reading-3-ask",
+              "text": "Do you prefer to read on paper or on a screen? Why?"
+            },
+            "model": "For short things, I don't mind a screen, because it's quick and I've always got my phone with me. But for anything longer than two pages, I prefer paper. I remember it better, and I can write small notes next to the text. Besides, when I read on my phone, a message arrives every few minutes, and then I've forgotten where I was."
+          },
+          {
+            "id": "me-reading-4",
+            "ask": {
+              "id": "me-reading-4-ask",
+              "text": "Was there a book or a story that you loved as a child? What was it about?"
+            },
+            "model": "Yes, there was a story about a boy who found a door behind a cupboard, and every time he opened it, there was a different country behind it. My father read it to me again and again until I knew it by heart. For months I looked behind all our cupboards, but I only found dust and a sock."
+          },
+          {
+            "id": "me-reading-5",
+            "ask": {
+              "id": "me-reading-5-ask",
+              "text": "Why do some children enjoy reading while others don't, and what can parents do about it?"
+            },
+            "model": "I think a lot depends on what children see at home. If their parents never pick up a book, reading looks like something you only do for school. It's also a question of choosing the right things. My nephew hated novels, but he read a thick book about sharks in two days. So parents shouldn't worry too much about what children read. They could take them to the library, let them choose, and read a story together in the evening, even when the children are already quite big."
+          }
+        ]
+      },
+      {
+        "id": "day-waste",
+        "title": "Rubbish and recycling",
+        "intro": {
+          "id": "day-waste-intro",
+          "text": "For the next questions, the subject is rubbish and recycling."
+        },
+        "questions": [
+          {
+            "id": "day-waste-1",
+            "ask": {
+              "id": "day-waste-1-ask",
+              "text": "What do you do with things at home that you don't need any more?"
+            },
+            "model": "First I ask my friends and family, because somebody can nearly always use them. If nobody wants them, I put them in a box outside the front door with a note that says \"please take\". It's amazing how quickly things disappear. Last month, even a broken umbrella was gone after an hour. Only the things that are left go in the bin."
+          },
+          {
+            "id": "day-waste-2",
+            "ask": {
+              "id": "day-waste-2-ask",
+              "text": "How easy is it to recycle things in the area where you live?"
+            },
+            "model": "It's quite easy for paper and glass, because there are big containers at the end of our street. Plastic's more complicated. The rules have changed twice, and nobody in my building is completely sure what goes where. For old batteries and electrical things, you have to go to a place outside the town, so without a car it's quite an effort."
+          },
+          {
+            "id": "day-waste-3",
+            "ask": {
+              "id": "day-waste-3-ask",
+              "text": "Tell me about something old that you still use because it works well."
+            },
+            "model": "I've still got a radio that belonged to my uncle, and it must be at least forty years old. One of the buttons is missing, so I turn it on with a pencil. But the sound is warm and clear, much better than on my phone. I listen to it every morning while I'm making breakfast, and I'd be really sad if it stopped."
+          },
+          {
+            "id": "day-waste-4",
+            "ask": {
+              "id": "day-waste-4-ask",
+              "text": "What do people throw away too often, in your opinion?"
+            },
+            "model": "Clothes, I'd say. Some people buy a cheap shirt, wear it three times and then throw it away because they're bored with it. I used to do that too, until I helped my cousin to clear out her wardrobe. We filled six big bags, and some of the things still had the price on them. Since then, I think twice before I buy anything."
+          },
+          {
+            "id": "day-waste-5",
+            "ask": {
+              "id": "day-waste-5-ask",
+              "text": "Who should do more to reduce rubbish: the companies that make things, or the people who buy them? Why?"
+            },
+            "model": "Both of them, but I think companies should do more. I can take my own bag to the shop, but I can't change the fact that three tomatoes come in a plastic box. If companies used less packaging, and made things that you can open and repair, we'd have far less rubbish immediately. Having said that, they only sell what we buy. If everybody left the worst products on the shelf, companies would notice it very quickly, probably faster than any new law could change it."
+          }
+        ]
+      },
+      {
+        "id": "day-phones",
+        "title": "Phones and other screens",
+        "intro": {
+          "id": "day-phones-intro",
+          "text": "Now I'd like to ask you some questions about phones and other screens."
+        },
+        "questions": [
+          {
+            "id": "day-phones-1",
+            "ask": {
+              "id": "day-phones-1-ask",
+              "text": "What do you use a phone for most, apart from calling people?"
+            },
+            "model": "I probably use it most as a map. I've got a terrible sense of direction, so I check it even when I've been somewhere three times before. I also use it to translate words, to pay in shops and to write my shopping list. In fact, I hardly ever phone anybody. When it rings, I'm almost surprised."
+          },
+          {
+            "id": "day-phones-2",
+            "ask": {
+              "id": "day-phones-2-ask",
+              "text": "What was the last problem you had with a phone or a computer, and what did you do about it?"
+            },
+            "model": "A few weeks ago my laptop suddenly became so slow that I could make coffee while it was opening a page. First I turned it off and on again, which is always my big idea. That didn't help, so I called a friend. She found about twenty programs that were running in the background, and after we'd removed them it was fine."
+          },
+          {
+            "id": "day-phones-3",
+            "ask": {
+              "id": "day-phones-3-ask",
+              "text": "Is there anything you still prefer to do without a phone or a computer? Why?"
+            },
+            "model": "Yes, I write birthday cards by hand, and I send them by post. I know that a message would be quicker and cheaper. But when I get a card myself, I put it on the shelf and look at it for weeks, and nobody does that with a message. I also prefer paper for learning new words, because I remember them better."
+          },
+          {
+            "id": "day-phones-4",
+            "ask": {
+              "id": "day-phones-4-ask",
+              "text": "How would your life be different if you had no phone for a month?"
+            },
+            "model": "The first week would be awful. I'd miss every appointment, because my whole calendar's on it, and I wouldn't know anybody's number. After that, though, I think I'd get used to it. I'd have to ask people for directions, and I'd probably read more on the bus. I'm not sure that I'd want the phone back at the end of the month!"
+          },
+          {
+            "id": "day-phones-5",
+            "ask": {
+              "id": "day-phones-5-ask",
+              "text": "At what age should children have their own phone, in your opinion, and what rules would you give them?"
+            },
+            "model": "I'd say around eleven or twelve, when they start to travel to school alone. Before that, they can borrow their parents' phone if they need one. As for rules, I'd have just a few, but I'd be strict about them. No phone during meals, and none in the bedroom at night, because children really need their sleep. I'd also talk with them about what they see online. And, of course, the parents would have to follow the same rules, which might be the hardest part!"
+          }
+        ]
+      },
+      {
+        "id": "day-job",
+        "title": "Starting a new job",
+        "intro": {
+          "id": "day-job-intro",
+          "text": "The next questions are about starting a new job."
+        },
+        "questions": [
+          {
+            "id": "day-job-1",
+            "ask": {
+              "id": "day-job-1-ask",
+              "text": "What makes the first day in a new job difficult for many people?"
+            },
+            "model": "I think it's the names. You meet twenty people in one morning, everybody smiles at you, and an hour later you can't remember a single name. You also don't know the small things that nobody explains, such as where people have lunch or whose cup you shouldn't use. All of that makes you tired, even if you haven't done much work."
+          },
+          {
+            "id": "day-job-2",
+            "ask": {
+              "id": "day-job-2-ask",
+              "text": "What should a good manager do for somebody who is new?"
+            },
+            "model": "A good manager should choose one friendly person who the new colleague can ask about everything. That's better than giving them a hundred pages to read. The manager should also take a bit of time at the end of the first week and ask, \"What's still unclear?\" In my experience, people often don't dare to say it if nobody asks them directly."
+          },
+          {
+            "id": "day-job-3",
+            "ask": {
+              "id": "day-job-3-ask",
+              "text": "Describe a job that you think you would be good at, and explain why."
+            },
+            "model": "I think I'd be good at working in a hotel, at the front desk. I like meeting people from different places, and I stay calm when somebody's angry. Once, on a delayed ferry, I ended up helping half the passengers to find a room for the night. And I don't mind working at weekends, as long as I get some free time during the week."
+          },
+          {
+            "id": "day-job-4",
+            "ask": {
+              "id": "day-job-4-ask",
+              "text": "Would you prefer to work in a small company or in a large one? Why?"
+            },
+            "model": "I'd prefer a small one, with maybe ten or fifteen people. You get to know everybody, and you do lots of different things, so it doesn't get boring. In a large company, it can take weeks before anybody makes a decision. The disadvantage is that if two people are away at the same time, you suddenly have to do three jobs at once."
+          },
+          {
+            "id": "day-job-5",
+            "ask": {
+              "id": "day-job-5-ask",
+              "text": "How do you think people's jobs will change over the next twenty years?"
+            },
+            "model": "I think a lot of boring work will be done by machines, such as filling in forms or checking lists. That could be good, but only if people get the chance to learn something new. Other jobs will hardly change. A computer can't cut your hair or calm down a frightened child. I also think that people will change their job more often than their parents did. So the most important thing will probably be that you're willing to go on learning, even when you're fifty."
+          }
+        ]
+      },
+      {
+        "id": "day-services",
+        "title": "Public services",
+        "intro": {
+          "id": "day-services-intro",
+          "text": "Now I'm going to ask you about public services, for example libraries, post offices and swimming pools."
+        },
+        "questions": [
+          {
+            "id": "day-services-1",
+            "ask": {
+              "id": "day-services-1-ask",
+              "text": "Which public services in your area do you use, and how often?"
+            },
+            "model": "I use the library most, about once a week. It isn't only for books. They've got free newspapers, fast internet and very comfortable chairs. In winter I also go to the public swimming pool on Thursdays, because it's cheaper in the evening. The post office is the one I like least, since the queue often goes right out of the door."
+          },
+          {
+            "id": "day-services-2",
+            "ask": {
+              "id": "day-services-2-ask",
+              "text": "Tell me about a time when you were happy with the service in a public place."
+            },
+            "model": "When I needed a new library card, I'd forgotten one of my papers at home, so I expected to have to come back. But the man at the desk just smiled and said that I could send it by email. He even showed me how to use the machine for returning books. It took five minutes, and I left in a really good mood."
+          },
+          {
+            "id": "day-services-3",
+            "ask": {
+              "id": "day-services-3-ask",
+              "text": "Do you prefer to fill in forms online or to talk to somebody at a desk? Why?"
+            },
+            "model": "For simple things, I like to do it online, because I can do it at midnight in my pyjamas. But if it's complicated, I'd much rather sit in front of a person. A website only tells you that something's wrong. It doesn't tell you why. A person can look at your papers and say, \"Ah, you've just forgotten to sign this page.\""
+          },
+          {
+            "id": "day-services-4",
+            "ask": {
+              "id": "day-services-4-ask",
+              "text": "What public place or service is missing in your area, and who would use it?"
+            },
+            "model": "What we really need is an indoor place for teenagers. There's a playground for small children and a nice café for older people, but young people have nowhere to go when it rains. So they stand around at the station, and then others complain about the noise. If there was a room with a table tennis table and some music, I'm sure it would be full every day."
+          },
+          {
+            "id": "day-services-5",
+            "ask": {
+              "id": "day-services-5-ask",
+              "text": "Should services such as libraries and swimming pools be free for everybody? Why, or why not?"
+            },
+            "model": "I think libraries should definitely be free, because everybody should be able to learn, whether they've got money or not. A swimming pool's a bit different. It's extremely expensive to heat, so I think it's fair to pay a small amount for it. But children and people without a job shouldn't have to pay. If it's too expensive for them, they'll stay at home, and then the children won't learn to swim. In the end, that would cost all of us a lot more."
+          }
+        ]
+      },
+      {
+        "id": "day-weather",
+        "title": "The weather and the climate",
+        "intro": {
+          "id": "day-weather-intro",
+          "text": "Let's talk about the weather and the climate."
+        },
+        "questions": [
+          {
+            "id": "day-weather-1",
+            "ask": {
+              "id": "day-weather-1-ask",
+              "text": "What kind of weather do you like best, and what do you like to do in it?"
+            },
+            "model": "I like those cold, sunny days in autumn, when the air's really clear. It's perfect weather for a long bicycle ride, because you don't get too hot. Afterwards I make soup and sit by the window. I know most people prefer the summer, but when it's over thirty degrees, I can't think, and I just lie on the floor like a tired dog."
+          },
+          {
+            "id": "day-weather-2",
+            "ask": {
+              "id": "day-weather-2-ask",
+              "text": "Tell me about a time when the weather changed your plans."
+            },
+            "model": "Last June we'd organised a big picnic for my father's birthday, with about thirty people. In the morning the sky was blue, but by noon there was a huge storm. Everybody ran to our flat, which is tiny, so people were eating in the bathroom and on the stairs. It was much louder than a picnic, but we still laugh about it today."
+          },
+          {
+            "id": "day-weather-3",
+            "ask": {
+              "id": "day-weather-3-ask",
+              "text": "How does the weather change the way you feel or work?"
+            },
+            "model": "I'm quite sensitive to it. When it's grey for a whole week, I get slow, and I need three cups of coffee before I can start. As soon as the sun comes out, I'm suddenly full of energy and I even clean the windows. Rain at night is different, though. I love that sound, and I always sleep better when I hear it."
+          },
+          {
+            "id": "day-weather-4",
+            "ask": {
+              "id": "day-weather-4-ask",
+              "text": "Has the weather changed in the place where you live, or in a place that you know well? How?"
+            },
+            "model": "Yes, I think so. My grandmother tells us that when she was young, the lake near her village froze every winter, and people walked across it. I've never seen that in my life. The summers have become much drier too. Two years ago, we weren't allowed to water the garden for six weeks, and even some of the big old trees lost their leaves in August."
+          },
+          {
+            "id": "day-weather-5",
+            "ask": {
+              "id": "day-weather-5-ask",
+              "text": "What can ordinary people do about climate change, and how much difference does it make?"
+            },
+            "model": "Well, we can use the train more, turn the heating down a little and eat less meat. I've tried all three, and none of them was as hard as I'd expected. Of course, one person on a bicycle won't save the planet. But when lots of people change their habits, shops and politicians notice it. That's how things start to move. At the same time, I don't think it's fair to put everything on ordinary people, because the biggest changes have to come from industry."
+          }
+        ]
+      },
+      {
+        "id": "day-science",
+        "title": "Science and inventions",
+        "intro": {
+          "id": "day-science-intro",
+          "text": "The following questions are about science and inventions."
+        },
+        "questions": [
+          {
+            "id": "day-science-1",
+            "ask": {
+              "id": "day-science-1-ask",
+              "text": "Which invention could you not live without, and why?"
+            },
+            "model": "For me it's the washing machine. It isn't as exciting as a rocket, but just imagine doing it all by hand. My great-grandmother needed a whole day every week to wash the family's clothes. I press a button and go for a walk. I'd rather lose my television, and probably even my phone, than spend every Monday with my hands in cold water."
+          },
+          {
+            "id": "day-science-2",
+            "ask": {
+              "id": "day-science-2-ask",
+              "text": "How interested were you in science when you were at school?"
+            },
+            "model": "In the beginning, not at all, because we only copied sentences from the board. Then we got a new teacher who did experiments in every lesson. Once she made a cloud in a bottle, and I went home and tried it in our kitchen. I was never the best student, but after that I at least wanted to know how things worked."
+          },
+          {
+            "id": "day-science-3",
+            "ask": {
+              "id": "day-science-3-ask",
+              "text": "Tell me about something in nature or science that you would like to understand better."
+            },
+            "model": "I'd love to understand how birds find their way. Some of them fly thousands of kilometres and come back to exactly the same roof the next year. I get lost in a car park! I've read that they use the sun and the stars, and that they can somehow feel the north. But I'd really like to know what that feels like for the bird."
+          },
+          {
+            "id": "day-science-4",
+            "ask": {
+              "id": "day-science-4-ask",
+              "text": "If you could travel into space for a week, would you go? Why, or why not?"
+            },
+            "model": "I'd be tempted, but I don't think I'd go. The view must be incredible, and I'd love to see the whole planet from outside. But a week in a tiny space with five other people, no shower and dried food isn't my idea of fun. Perhaps in fifty years, when there's a proper hotel up there with a garden, I'll change my mind."
+          },
+          {
+            "id": "day-science-5",
+            "ask": {
+              "id": "day-science-5-ask",
+              "text": "Some people say that too much money is spent on exploring space. What do you think?"
+            },
+            "model": "I can see why they say that. When you think of all the people who don't even have clean water, a trip to Mars looks like an expensive game. On the other hand, exploring space has given us a lot of useful things. Without satellites, for example, we couldn't warn people about storms. So I wouldn't stop it, but I'd choose more carefully. I'd rather pay for projects that help us to look after the Earth than for flights for a few rich tourists."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I'd say it's...",
+        "use": "to answer at once"
+      },
+      {
+        "text": "It depends on...",
+        "use": "when there is more than one answer"
+      },
+      {
+        "text": "To be honest, ...",
+        "use": "to say something a little surprising"
+      },
+      {
+        "text": "For instance, ...",
+        "use": "to give an example"
+      },
+      {
+        "text": "I used to..., but now I...",
+        "use": "to say what has changed"
+      },
+      {
+        "text": "I'd much rather..., because...",
+        "use": "to say which of two things you prefer"
+      },
+      {
+        "text": "If I had more time, I'd...",
+        "use": "to talk about a wish"
+      },
+      {
+        "text": "I'm looking forward to...",
+        "use": "to talk about something nice that is coming"
+      },
+      {
+        "text": "On the other hand, ...",
+        "use": "to show the other side"
+      },
+      {
+        "text": "As far as I know, ...",
+        "use": "when you are not completely sure"
+      },
+      {
+        "text": "What I mean is...",
+        "use": "to say something again in a clearer way"
+      },
+      {
+        "text": "So, all in all, I think...",
+        "use": "to finish before the time is over"
+      }
+    ],
+    "checklist": [
+      "I began to speak soon after the beep.",
+      "I answered the question, and not a different one.",
+      "I gave a reason or an example in every answer.",
+      "I used most of the time, and I finished my last sentence.",
+      "I talked about the present, and also about the past or the future.",
+      "I gave my own opinion in the last answer about each subject, and a reason for it.",
+      "I said the ends of words, such as the \"s\" in \"works\" and the \"d\" in \"tried\"."
+    ]
+  },
+  "talk": {
+    "prepare": 60,
+    "most": 300,
+    "notes": {
+      "id": "talk-notes",
+      "text": "You have one minute to read your card. You can make some notes."
+    },
+    "begin": {
+      "id": "talk-begin",
+      "text": "The minute is over. Please start talking after the beep."
+    },
+    "topics": [
+      {
+        "id": "role-move",
+        "title": "Giving a friend advice about moving to a new town",
+        "prompt": {
+          "id": "role-move-prompt",
+          "text": "Your role card is about moving to a new town. A friend of yours is going to do that soon, and would like your advice."
+        },
+        "card": {
+          "describe": "Giving a friend advice about moving to a new town.",
+          "points": [
+            "Talk about what your friend should find out before the move.",
+            "Explain how to choose a good area to live in.",
+            "Describe some problems that people can have in the first few weeks.",
+            "Suggest some ways to meet new people.",
+            "Say what your friend should do on the first day."
+          ]
+        },
+        "model": {
+          "text": "So, you're really moving! That's exciting, but I know you're a bit nervous about it too. I've moved three times in the last ten years, so let me tell you what I've learned. Before you go, find out a few practical things. How much does a monthly bus ticket cost? Is there a supermarket that you can walk to? How long would it really take you to get to work in the morning, when everybody else is travelling too? The first time I moved, I only looked at the size of the kitchen. Then I discovered that the last bus left at eight in the evening. So make a list of the things you need every day, and check them one by one. Choosing the right area is probably the most important thing. What I'd recommend is going there twice, once during the day and once late in the evening. A street can look lovely at eleven in the morning and be terribly noisy at night. Talk to somebody in the local shop as well, because they always know what's going on. And don't only think about the price. If you pay a little less but need an extra hour to get to work, you'll be tired all the time, and that isn't worth it. Now, I should be honest with you about the first few weeks, because they can be hard. You'll live between boxes and you won't be able to find your scissors. You'll get lost, even on your way home. What surprised me most was that I felt lonely, especially on Sundays. During the week I was busy, but on Sundays everybody else seemed to have plans. That's completely normal, though, and it passes. It doesn't mean that you've made a mistake. The best thing you can do about that is to meet people early. If I were you, I'd join something in the first month, before you get used to staying in. It doesn't matter much what it is. It could be a cooking course, a choir or a running group. The important thing is that you see the same faces every week, because that's how people become friends. You could also knock on your neighbours' doors and introduce yourself. I took a cake with me once, and the woman downstairs has been a good friend ever since. And finally, the first day. Don't try to do everything at once! Just do three things. First, make your bed, because by ten o'clock you'll be too tired to look for the sheets. Second, find the kettle and two cups, so that you can offer something to the people who've helped you. And third, before it gets dark, leave the boxes where they are and go for a walk around the area. Buy some bread, find the bus stop, say hello to somebody. When I did that last time, it already felt a bit like home in the evening. Oh, and one more thing: call me when you're there. I'd love to come and help you to carry the heavy things, although my back isn't what it used to be. But I'm very good at making tea and telling other people where to put the sofa.",
+          "notes": [
+            "find out: buses, shops, noise, costs",
+            "area: visit twice, day and evening",
+            "first weeks: boxes, lost, lonely",
+            "people: course, sports club, neighbours",
+            "first day: bed, kettle, walk"
+          ]
+        }
+      },
+      {
+        "id": "role-interview",
+        "title": "Giving a friend advice about a job interview",
+        "prompt": {
+          "id": "role-interview-prompt",
+          "text": "On your role card, a friend has an interview for a job next week. You're going to give this friend some advice."
+        },
+        "card": {
+          "describe": "Giving a friend advice about a job interview.",
+          "points": [
+            "Explain how your friend should prepare for the interview.",
+            "Talk about the clothes that your friend should wear.",
+            "Describe some questions that your friend may be asked.",
+            "Discuss what your friend can do about feeling nervous.",
+            "Suggest what your friend should do after the interview."
+          ]
+        },
+        "model": {
+          "text": "Congratulations on getting the interview! That's already a big success, because they've probably read dozens of applications and chosen only a few. You've still got a week, so there's plenty of time to get ready. Let me start with preparing. First, read the company's website properly, not just the first page. Find out what they make, who their customers are and what they've done recently. Then take the job advert and look at every point on it. For each one, think of a small example from your own life. If they want somebody who's organised, for instance, you could talk about the time you planned that trip for forty people. And practise it aloud! It feels silly to talk to your bathroom mirror, but it makes a huge difference. You asked me about clothes too. I'd choose something that's a little smarter than what people normally wear there. For an office that might be a shirt and a jacket, but for a job in a garden centre I wouldn't wear a suit. The most important thing is that your clothes are clean and that you feel comfortable in them. Try everything on two days before. I once noticed on the morning of an interview that my only good trousers had a hole in them, and believe me, you don't want that kind of stress. As for the questions, some of them are nearly always the same. They'll probably ask you why you want to work for them, and what you're good at. A more difficult one is something like, \"Tell us about a mistake you've made.\" Don't say that you've never made one, because nobody will believe you. Choose a small mistake, and then explain what you learned from it. They'll also ask whether you've got any questions yourself. Always have two or three ready, for example about the team or about what a normal day looks like. If you ask nothing, it can look as if you aren't really interested. I know that you get nervous, and so does nearly everybody. What helps me is arriving early, about twenty minutes before, and walking slowly around the building. When you sit there and somebody asks you a hard question, you don't have to answer it immediately. You can take a breath and say, \"That's a good question, let me think for a moment.\" That sounds calm and professional. Also remember that they aren't your enemies. They want to find the right person, and they're hoping that it's you. After the interview, sit down somewhere and write down what they asked you, while you still remember it. If you don't get this job, those notes will help you with the next one. I'd also send them a short, friendly email the next day to thank them for their time. It should be two or three sentences, no more. And then do something nice, and try not to look at your phone every five minutes. They may need a week or two to decide, and that doesn't mean anything bad. So that's my advice. If you like, come over on Sunday and we'll practise together. I'll be the strict manager, and I promise I'll ask you some really horrible questions. After that, the real interview will seem easy!",
+          "notes": [
+            "prepare: website, three examples, practise aloud",
+            "clothes: clean, comfortable, try them on",
+            "questions: why us?, a mistake, strengths",
+            "nerves: early, breathe, pause",
+            "after: write notes, short email, treat"
+          ]
+        }
+      },
+      {
+        "id": "role-pet",
+        "title": "Giving a friend advice about getting a pet",
+        "prompt": {
+          "id": "role-pet-prompt",
+          "text": "Your role card is about getting a pet. A friend is thinking about it, and wants to know what you think."
+        },
+        "card": {
+          "describe": "Giving a friend advice about getting a pet.",
+          "points": [
+            "Explain what your friend should think about before getting an animal.",
+            "Discuss which animals are right for a small flat.",
+            "Describe the work that a pet makes every day.",
+            "Talk about the good things that a pet can bring into someone's life.",
+            "Suggest where your friend could get an animal."
+          ]
+        },
+        "model": {
+          "text": "So you're thinking about getting a pet. I'm not surprised, because every time you visit me, you spend more time with my cat than with me! It's a lovely idea, but let's go through it carefully. Before you do anything, ask yourself some honest questions. How many hours a day are you at home? You travel quite a lot, so who'd look after the animal while you're away? Don't forget that a cat can live for fifteen years or even longer, so this isn't a decision for one summer. You should also check whether pets are allowed in your building. A colleague of mine didn't do that, and he had to give his dog to his parents after a month. He was heartbroken. Then there's your flat. It's cosy, but it isn't exactly big, and you live on the fourth floor. So I wouldn't get a large dog. It isn't only a question of space, it's also about going down all those stairs four times a day, even at midnight. A small, older dog might be possible, but I think a cat would suit you better. Cats sleep most of the day, and they don't mind if you come home late, as long as there's food. Fish are easy too, and they're very relaxing to watch, although you can't really stroke them. People often forget how much work there is. With a dog, you've got to go out in all weathers, and I mean every single day, even on New Year's morning. With a cat there's less to do, but you still have to feed it, clean its box and play with it. There'll be hair on your black jackets, and sooner or later something will fall off a shelf. You'll also have to take it to the vet at least once a year, and that can be expensive. I put a little money aside every month for that, and I'd advise you to do the same. Having said all that, I wouldn't want to be without mine. When I come home after an awful day, she's sitting behind the door, and I forget my problems for a while. It's good to be needed by somebody. People with dogs also get a lot of exercise without thinking about it, and they get to know the whole neighbourhood. My brother used to be terribly shy, but since he's had a dog, he talks to strangers in the park every morning. If you decide to do it, please don't buy an animal from an advert on the internet, because you never know where it really comes from. I'd recommend going to a home for animals that have lost their owners. The people who work there know each animal well, and they'll tell you honestly which one fits your life. Mine was already five when I got her, and she was calm and clean from the first day. You can usually visit several times before you make up your mind. Actually, here's an idea. I'm going away for ten days in May, and I need somebody to look after the cat. Why don't you take her? You'd see what it's really like, with the early mornings and the hair on the sofa. If you still want a pet after that, I'll come with you to choose one.",
+          "notes": [
+            "before: time, travel, fifteen years, allowed?",
+            "flat: cat, fish; big dog, no",
+            "work: walks, food, hair, vet",
+            "good: company, exercise, people",
+            "where: animal home, try first"
+          ]
+        }
+      },
+      {
+        "id": "role-energy",
+        "title": "Explaining to a friend how to use less energy at home",
+        "prompt": {
+          "id": "role-energy-prompt",
+          "text": "Your role card is about using less energy at home. A friend has asked you how to do it."
+        },
+        "card": {
+          "describe": "Explaining to a friend how to use less energy at home.",
+          "points": [
+            "Explain why it's a good idea to use less energy.",
+            "Describe some small changes that anybody can make at home.",
+            "Talk about which changes cost money but are worth it.",
+            "Discuss what makes it difficult for people to change their habits.",
+            "Say how your friend could begin this week."
+          ]
+        },
+        "model": {
+          "text": "You asked me how I managed to use so much less energy last year. It wasn't magic, honestly, and I'm not sitting at home in the dark with three jumpers on! Let me explain what I did. First of all, why did I start? I have to admit that it was the bill. When I opened it last January, I nearly fell off my chair. But the more I read about it, the more I saw that it wasn't just about my money. A lot of energy still comes from burning gas and oil, and that's one of the main reasons why the climate's getting warmer. So if I use less, it's good for my wallet and it's good for everybody else as well. There aren't many things in life that work like that. The small changes are really easy. I turned the heating down from twenty-two to nineteen degrees, and after a week I didn't notice the difference. When I'm cooking, I put a lid on the pan, so the water boils much faster. I only start the washing machine when it's completely full, and I wash nearly everything at thirty degrees. I also used to leave the television and the computer on all night. Now they're all connected to one switch, and I turn it off when I go to bed. None of that costs anything, and anybody can do it, even in a rented flat. Then there are things that you have to pay for. I replaced my old fridge, which was about twenty years old and made a noise like a tractor. The new one wasn't cheap, but it needs less than half the electricity, so in a few years I'll have saved the money again. Good light bulbs are worth it too, because they last for ages. And I bought some thick tape to close the gaps around the windows. That was the cheapest thing of all, and it made the biggest difference to how warm the living room feels. What I wouldn't do is throw away something that still works well, just to have the newest model. You might ask why everybody doesn't do this. I think the problem is that you can't see energy. If water was running down your stairs, you'd stop it immediately, but nobody notices a heater that's on in an empty room. Habits are strong as well. My daughter still stands in the shower for twenty minutes, whatever I say. And it isn't easy to persuade other people without sounding like a teacher. What worked in our family was making it a game. When the bill went down, we spent the difference on a big pizza evening. So what could you do this week? Don't try to change everything at once, or you'll give up by Friday. Go to your electricity meter, write down the number, and look again after seven days, so that you know where you are now. Then walk through just one room, for example the kitchen, and look at everything that has a plug. Do you really need all of it? And finally, choose one new habit, only one, and keep it for a month. I'd start with the heating, because that's where most of the energy goes. If you like, I'll come over on Saturday and help you with the windows. I've still got half a roll of that tape. And you can cook, but with a lid on the pan, please!",
+          "notes": [
+            "why: bills, climate, also comfort",
+            "small: 19 degrees, lids, full machine",
+            "money: fridge, windows, lights",
+            "difficult: lazy, family, can't see it",
+            "this week: meter, one room, one habit"
+          ]
+        }
+      },
+      {
+        "id": "role-phone",
+        "title": "Giving a friend advice about spending less time on the phone",
+        "prompt": {
+          "id": "role-phone-prompt",
+          "text": "On your role card, a friend spends too many hours a day on the phone and wants to change that. You're going to give some advice."
+        },
+        "card": {
+          "describe": "Giving a friend advice about spending less time on the phone.",
+          "points": [
+            "Describe how you can see that somebody uses their phone too much.",
+            "Explain why it's so hard to put a phone away.",
+            "Suggest some simple rules that your friend could try.",
+            "Talk about what your friend could do with the extra time.",
+            "Discuss what to do about friends who expect a quick answer."
+          ]
+        },
+        "model": {
+          "text": "I'm glad you've told me about this, because I had exactly the same problem two years ago. My phone told me that I was using it for more than five hours a day. Five hours! That's nearly a second job, and nobody was paying me for it. So how can you tell that it's too much? For me, there were some clear signs. I looked at my phone during meals, even when I had visitors. I took it to bed, and suddenly it was one in the morning. The strangest thing was that I often picked it up for no reason at all. I'd check the weather, put it down, and a minute later I'd check the weather again, as if it could have changed. If you recognise yourself there, don't be ashamed. Most people I know are the same. It also isn't simply because you're weak. These apps are made by very clever people, and it's their job to keep you there as long as possible. There's always one more video, and you never reach the end, as you would with a newspaper. Besides, we're all a little afraid of missing something. When everybody at work is talking about a joke that they've seen, you don't want to be the only one who doesn't know it. So it's hard for good reasons, and that's why you need some rules instead of just trying harder. Here are the ones that worked for me. First, the phone doesn't sleep in my bedroom. I bought a cheap alarm clock, and that was probably the best thing I've bought in years. Second, I turned off nearly all the sounds, so now it only rings when somebody actually calls. Third, during meals it stays in another room. It has to be another room, because if it's on the table, you'll look at it, even if it's switched off. I'd suggest that you start with just one of these. Try it for two weeks, and then add the next one. Then you'll suddenly have time, and at first that feels quite odd. The first few evenings I didn't know what to do with myself, and I even cleaned the oven. So make a plan before you start. You've still got that guitar in the corner, haven't you? You could also do something with your hands, like baking, because it's impossible to use a phone with flour on your fingers. And we could go for a walk once a week, just the two of us. But don't fill every minute. It's actually good to be bored sometimes, because that's when I get my best ideas. You also said that your friends get annoyed when you don't answer quickly. I understand that, but I think you should simply explain it to them. Tell them that you only look at your messages twice a day, perhaps at lunchtime and at six o'clock, and that they should call you if it's urgent. My friends laughed at first, but they got used to it within a few weeks. Two of them even do it themselves now. Somebody who's really a friend won't stop liking you because you answered three hours later. It won't be perfect, by the way. There are still days when I waste a whole evening on silly videos of dogs. But I'm down to about an hour and a half a day, I sleep better, and I've read nine books this year. So give it a try, and tell me how it goes. But not by message, please. Tell me on our walk!",
+          "notes": [
+            "signs: meals, bed, no reason",
+            "hard: made that way, afraid to miss things",
+            "rules: other room, no sounds, alarm clock",
+            "time: people, hands, being bored",
+            "friends: tell them, urgent = call"
+          ]
+        }
+      },
+      {
+        "id": "role-second-hand",
+        "title": "Explaining to a friend why you like to buy things second-hand",
+        "prompt": {
+          "id": "role-second-hand-prompt",
+          "text": "Your role card is about buying things that somebody else has used before. A friend has asked you why you like to do that."
+        },
+        "card": {
+          "describe": "Explaining to a friend why you like to buy things second-hand.",
+          "points": [
+            "Talk about the kinds of things that you like to buy second-hand.",
+            "Explain the advantages of buying used things.",
+            "Describe something special that you have found.",
+            "Discuss the disadvantages, and what you would never buy used.",
+            "Suggest what a beginner should look at before paying."
+          ]
+        },
+        "model": {
+          "text": "You've often asked me where I get all my things, and you always look a bit shocked when I say that nearly everything here belonged to somebody else. So let me explain why I like it so much. I don't buy absolutely everything used. Mostly it's furniture, books, coats and things for the kitchen. These are things that were made to last, so it doesn't matter if they've already had ten years of life. That heavy pan on my cooker must be older than I am, and it's still the best one I've got. For children it's even better, because they grow out of everything in six months, so the clothes are often nearly new. The first advantage is the price, of course. For the money that a new shelf costs, I can get a really solid old one made of real wood. But it's more than that. I think the quality of older things is often better. My winter coat cost me almost nothing, and it's warmer than any new coat I've ever had. And then there's all the rubbish we produce. Every time I buy something used, one thing less has to be made, and one thing less gets thrown away. That's a good feeling. Besides, nobody else has a living room like mine. Let me tell you about my favourite thing, this desk here. I found it four years ago in a small shop behind the railway station. It was covered with ugly green paint, and one leg was loose, so nobody wanted it. I spent two weekends cleaning it, and under the paint there was this beautiful dark wood. But the best part is what I found when I took the drawers out. There was a letter behind them from 1962, from a student to her parents. She was asking them to send her some warm socks! I've kept it in the drawer, because I think it belongs there. Naturally, there are disadvantages too. You need patience, because you can't just order the thing you want in the right size and colour. Sometimes I look for months. If something breaks after a week, you usually can't take it back either. And there are things I'd never buy used. A bicycle helmet, for example, because it may have been in an accident and you can't see the damage. I also wouldn't buy a used mattress or a child's car seat. When it's about health or safety, I always buy new. If you'd like to try it, here are a few tips. Take your time and look at everything from below and from behind, not only from the front. With clothes, check the zip and under the arms, and hold them up to the light to see if there are any holes. Open every drawer of a cupboard, and smell it too, because an old, wet smell hardly ever goes away. Ask why the person is selling it. If the answer sounds strange, leave it. And decide before you go in how much you want to spend, because otherwise you'll come home with three lamps and no money. There's a big market by the river on the first Sunday of every month, and I nearly always go. Why don't you come with me next time? We'd have to get up early, because the best things are gone by nine. But I'm sure you'd find something, and even if you didn't, they make wonderful pancakes there.",
+          "notes": [
+            "kinds: furniture, books, coats",
+            "advantages: price, quality, less waste",
+            "found: desk with a letter in it",
+            "not used: helmet, mattress; no return",
+            "look: smell, seams, drawers, ask why"
+          ]
+        }
+      },
+      {
+        "id": "role-garden",
+        "title": "Giving a friend advice about growing vegetables",
+        "prompt": {
+          "id": "role-garden-prompt",
+          "text": "On your role card, a friend would like to grow vegetables, but has never done it before. You're going to help with some advice."
+        },
+        "card": {
+          "describe": "Giving a friend advice about growing vegetables.",
+          "points": [
+            "Say what somebody needs to grow vegetables, even without a garden.",
+            "Explain which plants are good for a beginner.",
+            "Describe how much work it is during the year.",
+            "Talk about things that can go wrong.",
+            "Discuss whether it's worth it when vegetables in the shops are cheap."
+          ]
+        },
+        "model": {
+          "text": "So you want to grow your own vegetables! I'm really happy about that, because now I've finally got somebody to talk to about tomatoes. My family's completely bored with the subject. The good news is that you don't need much, not even a garden. I started on a balcony that was about as big as a table. What you really need is light, at least five or six hours of it a day. Then you need some big pots with holes in the bottom, so that the water can run out, and a few bags of good earth. Don't save money on the earth, because that's what the plants live on. And you need water close by. For the first year, I'd choose things that grow quickly and forgive mistakes. Salad is perfect, since you can eat it after about six weeks. Beans are good too, and children love them because you can almost watch them grow. I'd also have some herbs, such as mint or parsley. But be careful with mint. Keep it in its own pot, or it'll take over everything! Tomatoes are a bit harder, but I'd try one plant, because nothing in a shop tastes like that. What I wouldn't start with is anything that needs a lot of heat, like melons. I tried for three years, and I got one, and it was the size of an egg. People always want to know how much work it is. It depends on the season. In spring you're busy, because that's when you prepare the earth and plant everything, so you should plan a few whole weekends. In summer it's more like fifteen minutes a day. You water the plants early in the morning or in the evening, and you take out the weeds. In autumn you collect the last things and clean up. And in winter you do almost nothing, except sit on the sofa and make big plans for next year, which is actually my favourite part. Things will go wrong, I promise you. In my second summer, the snails ate all my salad in one night. I went out in the morning, and there was just a row of little green sticks. Another time, I went away for a hot weekend, and when I came back everything looked like brown paper. But the most common mistake is giving the plants too much water, because you want to be nice to them. Put your finger in the earth first. If it's still wet, leave them alone. And don't take it personally when a plant dies. It happens to everybody, even to people who've done it for forty years. Now, is it worth it? If you only think about money, probably not. When I add up the pots, the earth and the tools, my first tomatoes were the most expensive in the country. But that isn't why I do it. After a day in front of a screen, it calms me down to do something slow with my hands. The taste's completely different too. My children used to hate beans, but they ate the ones that they'd grown themselves. And I've learned not to throw food away, because I know now how much time there is in a single carrot. So my advice is to start small, with three or four pots, and see whether you enjoy it. I've got some extra bean plants that you can have. And if the snails come, call me. I've got a few tricks that I'll only tell to good friends.",
+          "notes": [
+            "need: light, pots, good earth, water",
+            "beginner: salad, beans, herbs; not melons",
+            "year: spring busy, summer water, winter rest",
+            "wrong: snails, sun, too much water",
+            "worth it: taste, calm, children"
+          ]
+        }
+      },
+      {
+        "id": "role-speech",
+        "title": "Giving a friend advice about speaking in front of a group",
+        "prompt": {
+          "id": "role-speech-prompt",
+          "text": "Your role card is about speaking in front of a group. A friend has to do this at work for the first time, and would like some help."
+        },
+        "card": {
+          "describe": "Giving a friend advice about speaking in front of a group.",
+          "points": [
+            "Explain how your friend can plan what to say.",
+            "Suggest some ways to practise.",
+            "Describe what a good speaker does with their voice and their body.",
+            "Talk about a talk that you remember, and say why it was good or bad.",
+            "Discuss what your friend can do if something goes wrong."
+          ]
+        },
+        "model": {
+          "text": "I heard that you've got to give a talk in front of the whole department. I can imagine how you feel, because the first time I had to do that, I didn't sleep for two nights. But you can learn it, and I'll tell you what helped me. Start with the plan, and not with the computer. Most people open a program and begin to make pretty pictures, and that's a mistake. Take a sheet of paper and write down one sentence: what should everybody remember when they go home? Then find three points that lead to that sentence. More than three is too much, because nobody can keep seven things in their head after lunch. And look for a little story or an example for each point. People forget numbers very quickly, but they remember stories for years. When you've got your plan, practise it, and practise it aloud. Reading it silently at your desk isn't the same thing at all. Stand up, put a clock in front of you, and say the whole thing from beginning to end. You'll notice at once which sentences are too long. Don't learn it by heart, though, because if you lose one word, you'll lose everything. Just write a few key words on small cards. Then do it once in front of somebody you trust. As for your voice, the most important thing is to speak slowly. When we're nervous, we all talk too fast, so choose a speed that feels almost too slow to you. Then it's probably right for the others. Make a pause after an important sentence, and count to three in your head. To the listeners it sounds very confident. Stand still with both feet on the floor, instead of walking up and down like a lion. And look at people. If that frightens you, find three friendly faces, one on the left, one in the middle and one on the right, and talk to them. The best talk I've ever heard was by a baker. We were at a long conference, everybody was half asleep, and then this man came in with a loaf of bread under his arm. He had no pictures and no notes. He put the bread on the table and said, \"This took me thirty years.\" Then he told us how he'd failed again and again before it tasted the way he wanted. It was only ten minutes long, but nobody looked at their phone. It was good because he had one clear idea, and because he really cared about it. And what if something goes wrong? Well, something nearly always does. Once my computer stopped working in the middle of a sentence. I just said, \"All right, then you'll have to listen to me instead,\" and people laughed. If you forget what you wanted to say, stop, look at your cards and drink some water. If somebody asks you a question and you don't know the answer, don't invent one. Say that you'll find out and send them an email tomorrow. The people in the room want you to do well, you know. They're mostly just happy that it isn't them standing there. So, plan it, practise it, slow down and find your three friendly faces. And let's meet on Thursday, so that you can give me the whole talk in my kitchen. I'll even clap at the end, I promise. You're going to be much better than you think!",
+          "notes": [
+            "plan: one idea, three points, a story",
+            "practise: aloud, standing, a friend, a clock",
+            "voice: slow, pauses, look at people",
+            "remember: baker, one loaf, no slides",
+            "wrong: say it, smile, go on"
+          ]
+        }
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Let me tell you what I'd do.",
+        "use": "to begin"
+      },
+      {
+        "text": "First of all, ...",
+        "use": "to come to the first point"
+      },
+      {
+        "text": "If I were you, I'd...",
+        "use": "to give advice"
+      },
+      {
+        "text": "It's worth ...ing",
+        "use": "to recommend something"
+      },
+      {
+        "text": "Have you thought about...?",
+        "use": "to make a suggestion to a friend"
+      },
+      {
+        "text": "The main advantage is that...",
+        "use": "to say what is good about it"
+      },
+      {
+        "text": "The problem with that is...",
+        "use": "to say what is not so good"
+      },
+      {
+        "text": "Let me give you an example.",
+        "use": "to explain with a story"
+      },
+      {
+        "text": "As for..., ...",
+        "use": "to go on to the next point"
+      },
+      {
+        "text": "The reason why I say this is...",
+        "use": "to explain your advice"
+      },
+      {
+        "text": "Whatever you do, don't...",
+        "use": "to warn a friend"
+      },
+      {
+        "text": "So my advice is...",
+        "use": "to finish"
+      }
+    ],
+    "checklist": [
+      "I said something about each of the five points.",
+      "I talked to a friend all the time, as the card asks.",
+      "I talked for at least three minutes.",
+      "I explained why, and gave examples.",
+      "I joined my ideas with words such as \"besides\", \"although\" or \"that's why\".",
+      "I did not use \"good\", \"nice\" or \"very\" again and again.",
+      "When I couldn't find a word, I said it in another way and went on.",
+      "I said the important words more strongly than the others."
+    ]
+  },
+  "beep": {
+    "id": "beep",
+    "text": "A beep."
+  }
+}
