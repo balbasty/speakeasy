@@ -82,7 +82,7 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
   psi: <><p>GOV.UK names PSI only for people who take their test outside the UK. If you are in the UK now, you need another test.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your results for reading and writing count too.</b> Ask PSI or UK Visas and Immigration before you book.</p>
-    <p>A test counts for two years before you apply. We read all of this on 31 December 2026.</p>
+    <p>A test counts for two years before you apply. We read the list on {CHECKED}, and the rules on {RULES_READ}.</p>
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://skillsforenglish.com/">Skills for English, the website of the test</Out></p></>,
