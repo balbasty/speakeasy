@@ -18,14 +18,14 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
   const about = exam && ABOUT[exam.id], brief = exam && BRIEF[exam.id];
   if (!exam || !about || !brief) return <><Title>About the exam</Title><NoExam /></>;
   const of = offered(exam.id), { provider } = of, { parts } = exam.mock, areas = exam.conversation?.areas.some(a => a.after) ? [] : exam.conversation?.areas ?? []; // the subjects of a discussion are ours, and no list of the exam
-  const apart = bySkill(exam), asked = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).filter(s => s.skill === 'reading').map(s => `the ${s.skill}`)]; // `asked`: the skills with questions, which the app can mark
+  const many = parts.reduce((n, _, i) => n + numberOf(exam, i).split(' and ').length, 0), apart = bySkill(exam), asked = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).filter(s => s.skill === 'reading').map(s => `the ${s.skill}`)]; // `asked`: the skills with questions, which the app can mark
   const Part = ({ number, phase }: { number: string; phase: Phase }) => { const own = about.parts[phase], H = exam.paper || exam.heard ? 'h4' : 'h3'; return <><H>{number}. {nameAnd(exam, phase, ',')} {timeOf(exam, phase)} minutes</H><p>{own?.text}</p><List of={own?.points ?? []} /></>; };
   return (
     <>
       <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
       {brief.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {RULES_READ}. There is more at the end of this page.</p></section>}
       <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p>{unlisted(of) && <p>{unlisted(of)}</p>}<Says of={of} /><p><ListLink /></p></section>
-      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} ${exam.heard && isOnce(exam.heard) ? `The ${hereOf(exam)} has ${inList([`${count(parts.length)} parts`, `the listening ${count(exam.heard.parts.length)}`, ...sittingsOf(exam).map(s => `the ${s.skill} ${count(s.parts.length)}`)])}.` : `The ${hereOf(exam)} has ${count(parts.length)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}`}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
+      <section class="card"><h2>{exam.partly ? `The format of the ${exam.partly.here}` : 'The format'}</h2><p>{brief.how} {hereOf(exam) ? `${lengthOf(exam)} ${exam.heard && isOnce(exam.heard) ? `The ${hereOf(exam)} has ${inList([`${count(many)} parts`, `the listening ${count(exam.heard.parts.length)}`, ...sittingsOf(exam).map(s => `the ${s.skill} ${count(s.parts.length)}`)])}.` : `The ${hereOf(exam)} has ${count(many)} parts${asked.length ? `, and so ${asked.length > 1 ? 'do' : 'does'} ${inList(asked)}` : ''}.${writes(exam) ? ' The writing has two.' : ''}`}` : exam.paper ? lengthOf(exam) : `It takes ${exam.mock.minutes} minutes in total and has ${count(parts.length)} parts.`}</p>
         {exam.paper && !apart && <h3>Speaking and listening</h3>}{apart && <h3>Speaking</h3>}
         <Lengths exam={exam} parts={parts} />
         {parts.map((p, i) => <Part key={p.phase} number={numberOf(exam, i)} phase={p.phase} />)}
@@ -35,7 +35,7 @@ export function ExamPage({ exam }: { exam: Exam | null }) {
       <section class="card"><h2>What to show</h2>
         <h3>Things to do in English</h3><List of={about.functions} />
         <h3>Grammar</h3><List of={about.grammar} /></section>
-      <section class="card"><h2>Marking</h2><p>{about.marks}</p>{about.looks && <><p>{apart ? 'In the speaking, the' : 'The'} examiner looks at:</p><List of={about.looks} /></>}
+      <section class="card"><h2>Marking</h2><p>{about.marks}</p>{about.looks && <><p>{exam.computer ? 'The people who mark the speaking look at:' : `${apart ? 'In the speaking, the' : 'The'} examiner looks at:`}</p><List of={about.looks} /></>}
         {about.pen && <><p>{about.pen.text}</p><List of={about.pen.looks} /></>}
         {!about.looks && <p>Examiners look at how well you communicate, whether you can do the things above, your grammar, your vocabulary, your pronunciation, and how smoothly you speak.</p>}
         <p>{asked.length ? `This app counts your right answers in ${inList(asked)}. ${writes(exam) ? 'It cannot understand what you say or write, so it does not mark the speaking or the writing.' : 'It cannot understand what you say, so it does not mark the speaking.'}` : apart ? 'This app does not mark you. It cannot understand what you say or write.' : exam.paper ? 'This app marks only the reading questions. It cannot understand what you say or write, so it does not mark that.' : 'This app does not mark you. It cannot understand your answers.'}</p></section>

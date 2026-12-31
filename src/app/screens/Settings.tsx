@@ -42,7 +42,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
         <Pick label="Opening animation" value={opening} options={[['short', 'Short'], ['full', 'Full'], ['off', 'Off']]} onChange={v => store.update(s => changeSettings(s, { opening: v }))} />
         <p class="soft">This plays when you open the app. “Short” still plays in full the first time.</p></section>
       <YourExam id={id} />
-      <ExaminerCard />
+      <ExaminerCard computer={!!id && !!offered(id).computer} />
       {id && <VoiceCard exam={id} />}
       {SOUND_CHECK && <CheckSounds synced={connected} />}
       <HeardFiles />
@@ -54,7 +54,7 @@ export function SettingsPage({ id }: { id: ExamId | null }) {
       <section class="card"><h2>Try something new</h2><p>Two separate pages to test new ideas, with subjects from GESE Grade 7. You do not need them to practise.</p>
         <h3><a class="onward" href="./trial-examiner">The listening examiner</a> <Rough /></h3><p>You speak, and the app listens to your answer and chooses one of the examiner’s prepared replies. It works on phones, tablets and computers. It downloads 80 to 120 MB, only when you ask for it.</p>
         <h3><a class="onward" href="./trial-chat">Free conversation</a> <Rough /></h3><p>You choose a subject or a role play, and a large model talks with you in its own words. It is a computer program, not a person, and it can say wrong or odd things. It works only on computers with a graphics chip. It downloads 2 or 3 GB from another site, Hugging Face, and a voice (77 MB), only when you ask for it.</p></section>
-      <section class="card"><h2>About this app</h2><p>Speakeasy is free and unofficial. It is not made, checked or approved by Trinity College London, LanguageCert, IELTS{id === 'pte-academic' && ', Pearson'} or the UK government. All questions and answers here are our own. The examiner’s voice is made by a computer.</p>
+      <section class="card"><h2>About this app</h2><p>Speakeasy is free and unofficial. It is not made, checked or approved by Trinity College London, LanguageCert, IELTS{id === 'pte-academic' ? ', Pearson' : id === 'skills-b2' && ', PSI'} or the UK government. All questions and answers here are our own. {id && offered(id).computer ? 'The voice' : 'The examiner’s voice'} is made by a computer.</p>
         <p><a class="onward" href="#/privacy">Privacy</a></p><p><a class="onward" href="#/credits">Software, font and voice credits</a></p></section>
     </>
   );
@@ -68,7 +68,7 @@ function YourExam({ id }: { id: ExamId | null }) {
 }
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
 function OfflineSection({ exam }: { exam: ExamId | null }) {
-  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined, own = exam === 'pte-academic'; // that one has no examiner
+  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined, own = exam === 'pte-academic' || (!!exam && !!offered(exam).computer); // these have no examiner
   return (
     <section class="card offline"><h2>Offline</h2>
       {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : exam === null ? <p>The app works without a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>

@@ -4,7 +4,7 @@ import { practiceOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
 import { uses } from '../lib/next.ts';
 import { NO_QUESTION, YOURS, answerTo, invites, ledNotes, newLead, nextLead, pointNow, type Lead } from '../lib/lead.ts';
-import { Offer, SwitchedBack, Which } from '../examiner/Offer.tsx';
+import { Offer, SwitchedBack, Which, hearsIn } from '../examiner/Offer.tsx';
 import { VoiceFold } from '../examiner/Voices.tsx';
 import { useCast } from '../examiner/voice.ts';
 import { inPractice } from '../examiner/answers.ts';
@@ -58,8 +58,8 @@ export function Setup({ exam, phase, onStart, blocked, steps, alone, children }:
       <section class="card"><h2>How it works</h2><ol class="how">{((listens && alone) || steps).map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
       <VoiceFold exam={exam.id} />
-      <SwitchedBack />
-      <Offer />
+      <SwitchedBack who={hearsIn(exam)} />
+      <Offer who={hearsIn(exam)} />
       <section class="card start"><h2>Ready?</h2>
         <div class="row"><button type="button" class="btn main" disabled={blocked} onClick={() => onStart(true)}>Start and record</button><button type="button" class="btn" disabled={blocked} onClick={() => onStart(false)}>Start without recording</button></div>
         <Which exam={exam} phase={phase} />

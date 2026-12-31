@@ -8,8 +8,8 @@ type Model = typeof import('./model.ts');
 type Note = { bad?: boolean; text: string } | null;
 const inMB = (bytes: number) => `${Math.max(1, Math.round(bytes / 1e6))} MB`;
 
-/** Settings → The examiner. The choice belongs to this device. */
-export function ExaminerCard() {
+/** Settings → The examiner. The choice belongs to this device. `computer`: the exam in use has no examiner, so the words are about the app. What answers questions is then there only for whoever has it from another exam. */
+export function ExaminerCard({ computer = false }: { computer?: boolean }) {
   const { way, more } = useWay(), can = canListen(), [lost, setLost] = useState(false), [note, setNote] = useState<Note>(null), { got } = useAnswers(), [m, setModel] = useState<Model | null>(null), [missing, setMissing] = useState<number | null>(null), [offered, setOffered] = useState<boolean | null>(null), [want, setWant] = useState(false), [, tick] = useState({});
   useEffect(() => {
     if (!EXAMINER_ANSWERS || !possible()) return;
@@ -24,13 +24,13 @@ export function ExaminerCard() {
   }, [got]);
   const now: Way = can ? (want && way !== 'match' ? 'match' : way) : 'tap', here = missing === 0, away = missing === null || (!here && !got && offered === false), getting = m?.progress() ?? null, listens = now !== 'tap';
   const choose = (w: Way) => { setNote(null); setWant(w === 'match' && !here); if (w === 'match' && !here) return; if (w === 'match') setAnswers({ got: true, stops: 0, careful: false, told: true }); setLost(!saveWay(w)); };
-  return <section class="card examiners"><h2>The examiner</h2>
-    <fieldset class="choice"><legend class="sr">How the examiner knows that you have finished</legend>
+  return <section class="card examiners"><h2>{computer ? 'The end of your turn' : 'The examiner'}</h2>
+    <fieldset class="choice"><legend class="sr">How the {computer ? 'app' : 'examiner'} knows that you have finished</legend>
       <label><input type="radio" name="examiner" checked={now === 'tap'} onChange={() => choose('tap')} /> <span>You tap<small>You tap when you start and stop speaking.</small></span></label>
-      <label><input type="radio" name="examiner" disabled={!can} checked={now === 'listen'} onChange={() => choose('listen')} /> <span>The examiner hears when you stop <b class="new">New</b><small>{can ? 'You tap once to start a part. Then the microphone opens by itself when it is your turn, and closes when you stop. The screen shows when it is on. The app does not understand your words, so sometimes you still tap to say what you talked about.' : 'This browser cannot record sound here.'}</small></span></label>
-      {EXAMINER_ANSWERS && <label><input type="radio" name="examiner" disabled={!possible() || (away && way !== 'match')} checked={now === 'match'} onChange={() => choose('match')} /> <span>The examiner answers what you ask <b class="new">Experimental</b><small>{!possible() ? 'This browser cannot do this. Try a newer one.' : missing !== null && away ? 'The files for this are not available at the moment.' : `The same, and the app also listens to what you say, for now only in the conversations of the Trinity exams, not in LanguageCert or IELTS Life Skills. It then chooses one of the examiner’s prepared answers. The page before a part tells you if it does. It needs ${m ? inMB(m.SIZE) : 'some files'} on this device.`}</small></span></label>}</fieldset>
+      <label><input type="radio" name="examiner" disabled={!can} checked={now === 'listen'} onChange={() => choose('listen')} /> <span>The {computer ? 'app' : 'examiner'} hears when you stop <b class="new">New</b><small>{can ? 'You tap once to start a part. Then the microphone opens by itself when it is your turn, and closes when you stop. The screen shows when it is on. The app does not understand your words, so sometimes you still tap to say what you talked about.' : 'This browser cannot record sound here.'}</small></span></label>
+      {EXAMINER_ANSWERS && (!computer || now === 'match') && <label><input type="radio" name="examiner" disabled={!possible() || (away && way !== 'match')} checked={now === 'match'} onChange={() => choose('match')} /> <span>The examiner answers what you ask <b class="new">Experimental</b><small>{!possible() ? 'This browser cannot do this. Try a newer one.' : missing !== null && away ? 'The files for this are not available at the moment.' : `The same, and the app also listens to what you say, for now only in the conversations of the Trinity exams, not in LanguageCert or IELTS Life Skills. It then chooses one of the examiner’s prepared answers. The page before a part tells you if it does. It needs ${m ? inMB(m.SIZE) : 'some files'} on this device.`}</small></span></label>}</fieldset>
     {listens && <div class="more">
-      <ul class="checks"><li><label><input type="checkbox" checked={more} onChange={e => setDevice({ more: e.currentTarget.checked })} /> <span>Give me more time before the examiner answers</span></label></li></ul>
+      <ul class="checks"><li><label><input type="checkbox" checked={more} onChange={e => setDevice({ more: e.currentTarget.checked })} /> <span>Give me more time before the {computer ? 'app goes on' : 'examiner answers'}</span></label></li></ul>
       <p class="soft">It works best in a quiet room. Wireless headphones can sound worse while the microphone is on. If you use a screen reader, choose “You tap”: the microphone would hear it.</p></div>}
     {EXAMINER_ANSWERS && m && missing !== null && (now === 'match' || here || got || getting) && <Files m={m} missing={missing} offered={offered} chosen={now === 'match'} say={setNote} />}
     <p class="soft">This is for this device only.</p>

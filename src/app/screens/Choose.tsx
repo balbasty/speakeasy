@@ -22,7 +22,7 @@ export const ListLink = () => <Out href={LIST.url}>The list of approved tests on
 export const Says = ({ of }: { of: Offered }) => of.awaited && <p><Out href={of.awaited.url}>What {of.provider} says about it</Out></p>;
 
 /** The tags that only some exams need. An exam that is on the list has none for it: the line below the list says it once for all of them. */
-export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)])];
+export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)]), ...(e.where ? [e.where] : [])];
 /** An exam in tags. It is also read inside a button, so it holds no block. */
 export const Facts = ({ of }: { of: Offered }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} partly={partlyOf(of.id)} /></span>;
 
