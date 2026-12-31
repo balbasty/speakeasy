@@ -391,6 +391,7 @@ node scripts/try-listening.ts --exam skills-b2 <file.json>
 - `pauses` are seconds. PSI gives only `read` (60, for all of part 1), the times in `look`, and the last of `check` (30). **The others are our own choice, and the app says so:** `start`, `own` (practising one short recording: the time to read its question), and, for each part, `between` the two times, `after` the second one, and `check` at its end. All of it should take 36 to 42 minutes.
 - `lines` are `opening`, `clips` (it begins with “Part 1.”), `ends` (3) and `over`.
 - `scripts/check-twice.ts` has every rule. `test/fixture/twice.ts` is a complete made-up example. The rules in “Questions that nobody can guess” are for this listening too.
+- Of the 90 questions of the three sets, a reader with the words had 90 right. Two readers without them had 24 and 25 of the 51 with three choices, where chance gives 17, and 6 and 3 of the 39 gaps. In a version before that, the right choice was too often the one that said it in other words. So all three choices are now equally concrete and of the same kind. After that count, five questions of the third conversation were written again, and nobody has guessed at those yet.
 
 ## The reading of Skills for English UKVI
 
@@ -629,6 +630,12 @@ The 38 sounds of sets C and D were made on 30 December 2026, with the same voice
 All sounds of this exam are 23.3 MB, so its limit in `scripts/validate.ts` is 24 MB, and 20 for most others. No person has listened yet.
 
 The 90 lines of Skills for English and its beep were made on 31 December 2026 with the usual voice, `bf_emma`, at speed 0.8, and some questions at 0.72 to 0.77, because each is heard only once. Moonshine base and Whisper small listened to all the lines. Both heard each as it is written, but for “role”, which sounds like “roll”. No person has listened yet.
+
+The 55 sounds of its listening, three sets, were made on the same day. The narrator is `bf_emma` at speed 0.9. The first conversation has `bf_isabella` and `bm_lewis`, the second `bf_lily`, `am_michael` (American) and `bm_lewis`, the third `bm_george` and `af_heart` (American). The talks have `bm_george`, `bf_alice` and `bm_lewis`, and the short recordings the five British voices in changing pairs.
+Their speeds, 0.7 to 0.84, give 147 to 169 words a minute. The same two models listened to all of them. Six turns had a stray sound or a word that was heard as another. They were made again with other words, or without the last mark in `spoken`, and in a few of them a small sound at the end of a turn is still heard by one or both models. Both heard “Hollin” as another name, which nobody has to write.
+Every answer to a gap and every `proof` was heard by at least one model, but for short forms and words that are written in another way.
+The recordings have 40 kbps, and all sounds of the exam are 15.8 MB.
+With the pauses, the three sets take 36.6, 36.7 and 37.7 minutes. No person has listened yet, and no teacher has read the content.
 
 ### Other people as the examiner
 

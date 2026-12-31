@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-ten: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B2, the speaking, the reading and the writing). First audience: French speakers. It prepares for an exam; it is not
+ten: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -261,7 +261,7 @@ Checked on 29 December 2026 on [IELTS's page about the speaking](https://ielts.o
 
 Checked on 31 December 2026 in PSI's assessment specification (version 9.0), its information sheet for test takers at B2 and its practice tests, all on its [page to prepare](https://skillsforenglish.com/test/prepare/), and on GOV.UK.
 
-- One test for each level. B2 has four skills, 190 minutes and 120 marks, in this order: speaking (about 15 minutes), listening (about 40), reading (75), writing (60). Every skill must be passed. **The app has all but the listening.**
+- One test for each level. B2 has four skills, 190 minutes and 120 marks, in this order: speaking (about 15 minutes), listening (about 40), reading (75), writing (60). Every skill must be passed. **The app has all four.**
 - On the list of GOV.UK only for tests **outside** the UK, so the exam has a tag for that, and the page about it says it first. Whether the results for reading and writing count for settlement was not found, and the app says so.
 - **There is no examiner.** A computer plays recorded questions, once each, with a beep after each one. The answers are recorded, and people mark them later. So the app never says “examiner” in this exam (`computer: true` in the content, `asksIn` in `types.ts`).
 - Part 1: five fixed questions, 10 seconds each, not marked. Part 2: two subjects, one personal and one from everyday life, with five questions each: 30 seconds for each of the first four answers, 40 for the fifth. Part 3: a role card with a title and five points, one minute to read it, up to five minutes to talk.
