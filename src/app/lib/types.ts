@@ -8,8 +8,8 @@ export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type Level = (typeof LEVELS)[number];
 /** The kinds of parts that are done with a pen in the real exam: reading and writing. They have their own screens (screens/Paper.tsx), and no examiner. */
-export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS General Training. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, /** Those of IELTS Academic, each with one long text: it describes, it tells what others found, or it argues. */ STUDIES = ['factual', 'research', 'argued'] as const, PAPERS = [...READS, ...SECTIONS, ...STUDIES, 'sources', 'chart', 'writing'] as const;
-export type Section = (typeof SECTIONS)[number] | (typeof STUDIES)[number];
+export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The three sections of the reading of IELTS General Training. */ SECTIONS = ['everyday', 'workplace', 'article'] as const, /** Those of IELTS Academic, each with one long text: it describes, it tells what others found, or it argues. */ STUDIES = ['factual', 'research', 'argued'] as const, /** The three parts of the reading of Skills for English at B2: five short texts with two questions each, one with information, and one longer text. */ TIERS = ['several', 'inform', 'extended'] as const, PAPERS = [...READS, ...SECTIONS, ...STUDIES, ...TIERS, 'sources', 'chart', 'writing'] as const;
+export type Section = (typeof SECTIONS)[number] | (typeof STUDIES)[number] | (typeof TIERS)[number];
 export type ReadPhase = (typeof READS)[number] | Section;
 export type PaperPhase = (typeof PAPERS)[number];
 /** The parts of a listening with marked answers, which goes by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. In `HEARD` everything is heard twice, and in `ONCE` once. */
@@ -21,7 +21,7 @@ export type HeardPhase = TwicePhase | OncePhase;
 export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
-export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS, ...STUDIES] as readonly string[]).includes(p);
+export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS, ...STUDIES, ...TIERS] as readonly string[]).includes(p);
 export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE] as readonly string[]).includes(p);
 /** A part where the learner speaks. Only its time is speaking time. */
 export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
@@ -213,6 +213,7 @@ export interface Exam {
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
   everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS General Training: two or three short texts, two about work, one long one
   factual?: { papers: ReadingPaper[] }; research?: { papers: ReadingPaper[] }; argued?: { papers: ReadingPaper[] }; // those of IELTS Academic
+  several?: { papers: ReadingPaper[] }; inform?: { papers: ReadingPaper[] }; extended?: { papers: ReadingPaper[] }; // the parts of Skills for English: five short texts, one with practical information, one longer article or story
   bank?: Item[]; course?: Course; // an exam of many short items has these and no parts, so `mock` is empty: every page that is for all exams asks for `bank` first. See items/types.ts
   sources?: { tasks: WritingTask[] }; writing?: { tasks: WritingTask[] }; chart?: { tasks: WritingTask[] }; // chart: a text about a graph, a table or a process, in IELTS Academic. writing from the texts of a paper, or from a short text of its own; writing without texts
 }

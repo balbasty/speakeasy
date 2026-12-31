@@ -1,5 +1,5 @@
 import { cutAt, inGaps, wordCount } from '../src/app/lib/paper.ts';
-import { READS, SECTIONS, STUDIES, sparesOf, type Choosing, type Exam, type PaperPhase, type Questions, type ReadingPaper } from '../src/app/lib/types.ts';
+import { READS, SECTIONS, STUDIES, TIERS, sparesOf, type Choosing, type Exam, type PaperPhase, type Questions, type ReadingPaper } from '../src/app/lib/types.ts';
 import { ABSOLUTE, LETTERS, content, holds, type Tools } from './check-heard.ts';
 
 type Obj = Record<string, unknown>;
@@ -26,10 +26,10 @@ const paragraphs = (text: string) => text.split('\n\n');
 const has = (x: unknown, name: string) => !!x && typeof x === 'object' && name in x;
 /** The minutes of the parts of a sitting, and of all of it. */
 interface Rule { minutes: readonly number[]; whole: number }
-/** Checks the plan of the reading and of the writing, or of the one that is there. `sections`: the reading is that of IELTS. */
-export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule, write?: Rule, sections = false, studies = false, charts = false) {
-  const academic: PaperPhase[] = [...(studies ? STUDIES : []), ...(charts ? ['chart', 'writing'] as const : [])], unnamed: readonly PaperPhase[] = ['words', 'missing', ...SECTIONS, ...STUDIES, 'chart'];
-  const order: PaperPhase[] = [...(read ? sections ? SECTIONS : ORDER : []), ...(write ? ['sources', 'writing'] as const : [])], minutes = [...(read?.minutes ?? []), ...(write?.minutes ?? [])], whole = (read?.whole ?? 0) + (write?.whole ?? 0);
+/** Checks the plan of the reading and of the writing, or of the one that is there. `reading`: the parts of the reading, in the order of the exam. */
+export function planFormat(e: Obj, { bad, obj, text, list }: Tools, read?: Rule, write?: Rule, reading: readonly PaperPhase[] = ORDER, studies = false, charts = false) {
+  const academic: PaperPhase[] = [...(studies ? STUDIES : []), ...(charts ? ['chart', 'writing'] as const : [])], unnamed: readonly PaperPhase[] = ['words', 'missing', ...SECTIONS, ...STUDIES, ...TIERS, 'chart'];
+  const order: PaperPhase[] = [...(read ? reading : []), ...(write ? ['sources', 'writing'] as const : [])], minutes = [...(read?.minutes ?? []), ...(write?.minutes ?? [])], whole = (read?.whole ?? 0) + (write?.whole ?? 0);
   const plan = obj(e.paper, 'paper', ['minutes', 'each', 'parts', ...(academic.length ? ['academic'] : [])]); if (plan.minutes !== whole) bad('paper.minutes', `must be ${whole}`); if (plan.each !== true) bad('paper.each', 'must be true');
   const same = (x: unknown, where: string, phases: readonly PaperPhase[], times: readonly number[]) => list(x, where, phases.length, phases.length, (y, p) => { const i = Number(/\d+/.exec(p)), named = !unnamed.includes(phases[i]!) || has(y, 'name'), o = obj(y, p, ['phase', 'minutes', ...(named ? ['name'] : [])]); if (o.phase !== phases[i]) bad(`${p}.phase`, `must be “${phases[i]}”`); if (o.minutes !== times[i]) bad(`${p}.minutes`, `must be ${times[i]}`); if (named) text(o.name, `${p}.name`); });
   same(plan.parts, 'paper.parts', order, minutes); if (academic.length) same(plan.academic, 'paper.academic', academic, [...(studies ? read?.minutes ?? [] : []), ...(charts ? write?.minutes ?? [] : [])]);

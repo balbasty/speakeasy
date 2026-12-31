@@ -1,2 +1,6 @@
-import { recorded } from './content.ts';
-export default recorded();
+import { SKILLS } from '../../src/config.ts';
+import { only } from '../../scripts/skills.ts';
+import { FAKE } from './content.ts';
+
+/** With the skills that this build has: see scripts/skills.ts. */
+export default only(FAKE['skills-b2']!(), SKILLS['skills-b2'], 190);

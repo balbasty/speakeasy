@@ -5,8 +5,8 @@ import type { Tools } from './check-heard.ts';
 
 type Obj = Record<string, unknown>;
 type Part = 'sources' | 'writing';
-/** What one part of a writing is like. `styles`: a letter of which the learner has to find the style. `asked`: how long the task is. `checks`, `point`: how many words one of them has. `paragraphs`: of the model answer. `may`: fields that a task can have. `cover`: how many points there are to write about, where they are not three. `about`: the exam asks for about so many words. `tidy`: also the rules that LanguageCert General never had. */
-interface Rule { words: [least: number, most?: number]; model: [least: number, most: number]; kinds: string[]; fields: string[]; asked: [number, number]; paragraphs: (t: WritingTask) => [number, number]; point: [number, number]; may?: string[]; cover?: [number, number]; about?: true; tidy?: true; id?: RegExp; styles?: string[] }
+/** What one part of a writing is like. `styles`: a letter of which the learner has to find the style. `asked`: how long the task is. `checks`, `point`: how many words one of them has. `paragraphs`: of the model answer. `may`: fields that a task can have. `cover`: how many points there are to write about, where they are not three. `about`: the exam asks for about so many words. `tidy`: also the rules that LanguageCert General never had. `tasks`: how many there are at least, where that is not 8. */
+interface Rule { words: [least: number, most?: number]; model: [least: number, most: number]; kinds: string[]; fields: string[]; asked: [number, number]; paragraphs: (t: WritingTask) => [number, number]; point: [number, number]; may?: string[]; cover?: [number, number]; about?: true; tidy?: true; tasks?: number; id?: RegExp; styles?: string[] }
 const usual = (t: WritingTask): [number, number] => [2, LETTER.test(t.genre) ? 7 : 6];
 const PART: Partial<Record<ExamId, Record<Part, Rule>>> = {
   /** As the handbook describes them. A review is not in the handbook, but in both practice tests of 2023. */
@@ -24,8 +24,13 @@ const PART: Partial<Record<ExamId, Record<Part, Rule>>> = {
     sources: { words: [150], model: [150, 210], kinds: ['letter'], fields: ['cover', 'style'], asked: [15, 60], paragraphs: () => [3, 8], point: [3, 14], tidy: true, id: /^letter-/, styles: ['personal', 'semi-formal', 'formal'] },
     writing: { words: [250], model: [250, 330], kinds: ['essay'], fields: [], asked: [20, 70], paragraphs: () => [4, 6], point: [3, 14], tidy: true, id: /^essay-/ },
   },
+  /** The test stops everybody at the most words, so a model answer has no more. */
+  'skills-b2': {
+    sources: { words: [100, 140], model: [100, 140], kinds: ['email', 'forum post', 'blog post'], fields: ['cover'], asked: [10, 60], paragraphs: () => [3, 6], point: [3, 14], tidy: true, tasks: 6, id: /^message-/ },
+    writing: { words: [150, 200], model: [150, 200], kinds: ['essay'], fields: ['cover'], asked: [8, 60], paragraphs: () => [3, 5], point: [3, 14], tidy: true, tasks: 6, id: /^essay-/ },
+  },
 };
-const PARTS = ['sources', 'writing'] as const, MANY = 1000, TASKS = 8, SHORT = /\b\w+(?:n't|'ve|'ll|'re|'m|'d)\b/, HELLO = /^(?:Dear|Hi|Hello|Hey)\b/, LETTER = /email|letter/, QUOTED = /"[^"]*"/, REAL = /https?:|www\.|@|\d{5,}|<|>/, CURLY = /[“”‘’]|  /, NOTES = /(?:^|\n)\s*(?:[-*•#]|\d+[.)])\s/;
+const PARTS = ['sources', 'writing'] as const, MANY = 1000, TASKS = 8, SHORT = /\b\w+(?:n't|'ve|'ll|'re|'m|'d)\b/, HELLO = /^(?:Dear|Hi|Hello|Hey)\b/, LETTER = /email|letter/, FREE = ['review', 'email', 'forum post', 'blog post'], QUOTED = /"[^"]*"/, REAL = /https?:|www\.|@|\d{5,}|<|>/, CURLY = /[“”‘’]|  /, NOTES = /(?:^|\n)\s*(?:[-*•#]|\d+[.)])\s/;
 
 /** Checks the form of a writing: its two parts, with a few points to write about in the first. */
 export function writeFormat(e: Obj, tools: Tools) {
@@ -49,14 +54,14 @@ export function checkWriting(exam: Exam, bad: (p: string, what: string) => void,
   const rules = PART[exam.id]; if (!rules || (!few && (!exam.paper?.each || !exam.sources))) return;
   const subjects = new Map<string, string>();
   for (const name of PARTS) {
-    const rule = rules[name], tasks: WritingTask[] = exam[name]?.tasks ?? []; if (!few) { amount(`${name}.tasks`, tasks.length, TASKS, 40); if (rule.kinds.length > 1) amount(`${name}.tasks, kinds of text`, new Set(tasks.map(t => t.genre)).size, 3, 4); for (const style of rule.styles ?? []) amount(`${name}.tasks, ${style}`, tasks.filter(t => t.style === style).length, 2, 40); }
+    const rule = rules[name], tasks: WritingTask[] = exam[name]?.tasks ?? []; if (!few) { amount(`${name}.tasks`, tasks.length, rule.tasks ?? TASKS, 40); if (rule.kinds.length > 1) amount(`${name}.tasks, kinds of text`, new Set(tasks.map(t => t.genre)).size, 3, 4); for (const style of rule.styles ?? []) amount(`${name}.tasks, ${style}`, tasks.filter(t => t.style === style).length, 2, 40); }
     for (const t of tasks) {
       const key = t.subject.toLowerCase(); if (subjects.has(key)) bad(t.id, `is about “${t.subject}”, like ${subjects.get(key)}, and one exam could have both`); subjects.set(key, t.id);
       amount(`${t.id} model, in words`, wordCount(t.model), ...rule.model); amount(`${t.id} model, in paragraphs`, t.model.split('\n\n').length, ...rule.paragraphs(t)); amount(`${t.id} prompt, in words`, wordCount(t.prompt), ...rule.asked);
       if (/\d+ (?:to \d+ )?(?:words|minutes)/i.test(t.prompt)) bad(`${t.id} prompt`, 'says how many words to write, and the app does that');
       if (rule.tidy) own(t); if (t.figures) { fromFigures(t.id, t, t.figures, bad); if (!/overview|whole picture|overall/i.test(t.features![0]!.point)) bad(`${t.id} features[0]`, 'must be the overview, and say so'); }
       for (const c of t.checklist) amount(`${t.id} “${c}”, in words`, wordCount(c), 3, 16);
-      const short = SHORT.exec(t.model), formal = t.style ? t.style === 'formal' : t.genre === 'essay' || (name === 'sources' && t.genre !== 'review');
+      const short = SHORT.exec(t.model), formal = t.style ? t.style === 'formal' : t.genre === 'essay' || (name === 'sources' && !FREE.includes(t.genre));
       if (formal && short) bad(`${t.id} model`, `“${short[0]}” is a short form, and this text is formal`); if ((t.genre === 'informal email' || t.style === 'personal') && !short) bad(`${t.id} model`, 'has no short form such as “I\'ve”, and this text is informal');
       if (LETTER.test(t.genre) && !HELLO.test(t.model)) bad(`${t.id} model`, 'must begin by saying hello to the reader');
       for (const [what, words] of [['prompt', t.prompt], ['given', t.given?.text ?? ''], ['model', t.model]] as const) if (REAL.test(words)) bad(`${t.id} ${what}`, `has an address or a long number: “${REAL.exec(words)![0]}”`);

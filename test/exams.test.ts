@@ -12,7 +12,7 @@ import { FOUR, academicIn, isIn, missing, skillsOf } from '../src/app/lib/skills
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
 import { SIGNS } from '../src/app/lib/topic.ts';
-import { HEARD, ONCE, READS, SECTIONS, STUDIES, isRead, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
+import { HEARD, ONCE, READS, SECTIONS, STUDIES, TIERS, isRead, LEVELS, PAPERS, PHASES, SYLLABUS, helpOf, isLed, linesOf, minutesOf, phasesOf, totalOf, type Exam } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { BRIEF } from '../src/app/screens/brief.tsx';
 import { flags, listed, unlisted } from '../src/app/screens/Choose.tsx';
@@ -31,7 +31,7 @@ describe('the exams that the app offers', () => {
     expect([e.id, e.level, syllabus.level]).toEqual([id, level, level]); expect(LEVELS).toContain(level); expect(e.name).toContain(provider); expect(BRIEF[id]!.settlement).toBeTruthy();
     expect(minutes).toBe(e.partly?.minutes ?? totalOf(e)); expect(`${e.name} `).toMatch(new RegExp(`^${provider} ${(e.paper?.academic ? offered(id).name : offered(id).name.replace(' or Academic', '')).replace(/[()]/g, '\\$&')} `)); expect((e.conversation?.areas ?? []).length).toBeGreaterThanOrEqual(e.conversation?.subjects ?? 0); for (const p of phasesOf(e)) expect(shortOf(e, p).replace('30 seconds', '')).not.toMatch(/undefined|\d/);
     expect(phasesOf(e).length).toBeGreaterThan(0); for (const p of phasesOf(e)) { expect(e[p], p).toBeDefined(); expect(about.parts[p]?.text, p).toBeTruthy(); expect(minutesOf(e, p)).toBeGreaterThan(0); }
-    expect(Object.keys(about.parts).filter(p => (e.heard || ![...HEARD, ...ONCE].includes(p as never)) && (phasesOf(e).some(isRead) || ![...READS, ...SECTIONS, ...STUDIES].includes(p as never)) && (e.factual || !(STUDIES as readonly string[]).includes(p)) && (e.chart || p !== 'chart') && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
+    expect(Object.keys(about.parts).filter(p => (e.heard || ![...HEARD, ...ONCE].includes(p as never)) && (phasesOf(e).some(isRead) || ![...READS, ...SECTIONS, ...STUDIES, ...TIERS].includes(p as never)) && (e.factual || !(STUDIES as readonly string[]).includes(p)) && (e.chart || p !== 'chart') && (e.sources || !['sources', 'writing'].includes(p))).sort()).toEqual(phasesOf(e).sort()); expect(BRIEF[id]!.how + about.marks + (about.pages ?? '')).not.toContain('undefined');
     const areas = (e.conversation?.areas ?? []).filter(a => !a.after); expect(areas.map(a => a.id).sort()).toEqual([...syllabus.areas].sort()); expect(Object.entries(SIGNS[id] ?? {}).map(([k, x]) => [k, x.name])).toEqual(id === 'ise-2' ? [] : syllabus.areas.map(a => [a, areas.find(x => x.id === a)!.title])); // the guide of ISE II has no rule against a topic from its areas
     for (const f of syllabus.functions) expect(DOES[f], f).toBeTruthy(); expect(linesOf(e).filter(l => !voice.has(`${l.id}.mp3`))).toEqual([]);
   });

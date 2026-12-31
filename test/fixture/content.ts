@@ -7,6 +7,7 @@ import { withOnce, type Single } from './once.ts';
 import { withStudies } from './academic.ts';
 import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
+import { withTiers } from './tiers.ts';
 import { withFigures } from './scholar.ts';
 import { banked } from './bank.ts';
 
@@ -182,4 +183,4 @@ export const recorded = (): Exam => ({
   talk: { prepare: 60, most: 300, notes: spoken('talk-notes'), begin: spoken('talk-begin'), phrases: phrases('talk'), checklist: checklist('talk'), topics: times(3, i => ({ id: `role-${i}`, title: `Giving fake advice ${i}`, prompt: spoken(`role-${i}-prompt`), card: { describe: `Giving fake advice ${i}.`, points: times(5, j => `Explain fake thing ${i}.${j}.`) }, model: model(`role ${i}`) })) },
 });
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': recorded };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': () => withTiers(recorded()) };

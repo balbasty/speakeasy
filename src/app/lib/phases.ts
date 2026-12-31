@@ -22,6 +22,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   texts: { name: 'Several texts' },
   everyday: { name: 'Everyday texts' }, workplace: { name: 'Texts about work' }, article: { name: 'One long text' },
   factual: { name: 'Academic text with facts' }, research: { name: 'Academic text about research' }, argued: { name: 'Academic text with an opinion' },
+  several: { name: 'Five short texts' }, inform: { name: 'A text with information' }, extended: { name: 'A longer text' },
   sources: { name: 'Writing from texts' }, chart: { name: 'Describe a chart or a process' },
   writing: { name: 'Writing' },
 };
@@ -102,9 +103,12 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   factual: () => 'You read one long text that describes something or tells how it works, and answer thirteen questions.',
   research: () => 'You read one long text about what several people have found, and answer thirteen questions.',
   argued: () => 'You read one long text in which the writer argues for an opinion, and answer fourteen questions.',
-  sources: e => e.sources?.tasks[0]?.figures ? 'You look at a figure, such as a chart, and write a report about it for the reader that the task names, with the points that it asks for.' : e.paper?.each && !e.sources?.tasks[0]?.given ? 'You read about a situation, and write a letter about it, with three given points.' : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
+  several: () => 'You read five short texts, such as reviews and blog posts, and answer two questions about each.',
+  inform: () => 'You read a text that people need in daily life, such as a guide or a letter, and answer ten questions.',
+  extended: () => 'You read an article or a story with seven paragraphs, and answer ten questions.',
+  sources: e => e.sources?.tasks[0]?.figures ? 'You look at a figure, such as a chart, and write a report about it for the reader that the task names, with the points that it asks for.' : e.paper?.each && !e.sources?.tasks[0]?.given ? `You read about a situation, and write ${e.sources?.tasks[0]?.genre === 'letter' ? 'a letter' : 'an email or a post'} about it, with three given points.` : e.paper?.each ? 'You read a short text, such as an advertisement or a notice. You write an email, a letter, a report or a review about it, with three given points.' : 'You write a text of your own with the ideas of the four short texts.',
   chart: () => 'You write a report about a graph, a table or a process.',
-  writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? 'You write an essay about an opinion, an argument or a problem.' : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
+  writing: e => e.paper?.each && e.writing?.tasks[0]?.genre === 'essay' ? `You write an essay about ${e.writing.tasks[0].cover ? 'a statement, with three given points' : 'an opinion, an argument or a problem'}.` : e.paper?.each ? 'You write an email to somebody you know, a story, an article or a description.' : 'You write an essay, an article, an email, a letter, a review or a report about a subject that you know.',
 };
 
 /** The mock exam of all four skills: see lib/whole.ts. Its name and its skills are here, because the home page needs them. */

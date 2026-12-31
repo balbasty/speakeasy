@@ -24,13 +24,16 @@ const Facts = ({ of }: { of: NonNullable<Passage['facts']> }) => <><p class="sof
 export function Texts({ of, numbered = false, put }: { of: readonly Passage[]; numbered?: boolean; put?: (n: number) => ComponentChildren }) {
   const box = useRef<HTMLDivElement>(null);
   return <div class="passages" ref={box}>
-    {of.length > 1 && <div class="row jump" role="group" aria-label="Go to a text">{of.map((t, i) => <button key={t.letter} type="button" class="btn" onClick={() => { const at = box.current?.querySelectorAll('article')[i]; at?.scrollIntoView({ block: 'start' }); at?.focus({ preventScroll: true }); }}><span class="sr">Text </span>{t.letter}</button>)}</div>}
-    {of.map(t => <article key={t.letter ?? t.title} class="card" tabIndex={-1} aria-label={t.letter ? `Text ${t.letter}` : undefined}>
-      {(t.letter || t.kind) && <p class="who">{t.letter ? `Text ${t.letter}${t.kind ? `: ${t.kind}` : ''}` : upper(t.kind!)}</p>}{t.title && <h2>{t.title}</h2>}
-      {t.facts ? <Facts of={t.facts} /> : t.lettered ? <ol class="numbered lettered">{piecesOf(t.text!).map((p, i) => <li key={i}><b><span class="sr">Paragraph </span>{lettersOf(i + 1).at(-1)}</b><div>{p.heading && <h3>{p.heading}</h3>}<p class="lines">{p.text}</p></div></li>)}</ol> : numbered ? <ol class="numbered">{t.text!.split('\n\n').map((p, i) => <li key={i}><b><span class="sr">Paragraph </span>{i + 1}</b><p>{p}</p></li>)}</ol> : <Paragraphs text={t.text ?? ''} put={put} />}
-    </article>)}
+    {of.length > 1 && <Jump of={of} box={box} />}
+    {of.map(t => <OneText key={t.letter ?? t.title} of={t} numbered={numbered} put={put} />)}
   </div>;
 }
+/** A button for each of several texts, which leads to it. `box`: what holds the texts. */
+const Jump = ({ of, box }: { of: readonly Passage[]; box: { current: HTMLElement | null } }) => <div class="row jump" role="group" aria-label="Go to a text">{of.map((t, i) => <button key={t.letter} type="button" class="btn" onClick={() => { const at = box.current?.querySelectorAll('article')[i]; at?.scrollIntoView({ block: 'start' }); at?.focus({ preventScroll: true }); }}><span class="sr">Text </span>{t.letter}</button>)}</div>;
+const OneText = ({ of: t, numbered = false, put }: { of: Passage; numbered?: boolean; put?: ((n: number) => ComponentChildren) | undefined }) => <article class="card" tabIndex={-1} aria-label={t.letter ? `Text ${t.letter}` : undefined}>
+      {(t.letter || t.kind) && <p class="who">{t.letter ? `Text ${t.letter}${t.kind ? `: ${t.kind}` : ''}` : upper(t.kind!)}</p>}{t.title && <h2>{t.title}</h2>}
+      {t.facts ? <Facts of={t.facts} /> : t.lettered ? <ol class="numbered lettered">{piecesOf(t.text!).map((p, i) => <li key={i}><b><span class="sr">Paragraph </span>{lettersOf(i + 1).at(-1)}</b><div>{p.heading && <h3>{p.heading}</h3>}<p class="lines">{p.text}</p></div></li>)}</ol> : numbered ? <ol class="numbered">{t.text!.split('\n\n').map((p, i) => <li key={i}><b><span class="sr">Paragraph </span>{i + 1}</b><p>{p}</p></li>)}</ol> : <Paragraphs text={t.text ?? ''} put={put} />}
+    </article>;
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const itemsOf = (q: Questions) => (q.type === 'gaps' ? q.groups.flatMap(g => g.items) : q.type === 'truths' ? [] : q.items);
@@ -141,7 +144,16 @@ function Asked({ q, text, answers, onAnswer }: { q: Exclude<Questions, { type: '
 }
 /** What stands above one kind of question: the text that it is about, where there are several, and what to do. */
 const Top = ({ q, children }: { q: Questions; children?: ComponentChildren }) => { const [a, b] = numbers(q); return <>{'from' in q && q.from && <p class="who">Text {q.from}</p>}<h2>Questions {a} to {b}</h2>{children}{q.type === 'match' && <p>{q.ask}</p>}<p>{HEAD[q.type](q)}</p></>; };
-export const Sheet = ({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer }) => <>{paper.questions.map((q, k) => { const text = paper.texts[0]!, head = <Top q={q} />; return q.type === 'insert' ? <Missing key={k} q={q} text={text} head={head} answers={answers} onAnswer={onAnswer} /> : <section key={k} class="card">{head}<Asked q={q} text={text} answers={answers} onAnswer={onAnswer} /></section>; })}</>;
+/** Several short texts, each with its own questions beside it, or below it on a phone. What to do is said once. */
+function Pairs({ paper, answers, onAnswer }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer }) {
+  const box = useRef<HTMLDivElement>(null);
+  return <div class="pairs" ref={box}><p>{HEAD.choose(paper.questions[0]!)}</p><Jump of={paper.texts} box={box} />
+    {paper.texts.map(t => <div key={t.letter} class="pair"><OneText of={t} />{paper.questions.map((q, k) => 'from' in q && q.from === t.letter && <section key={k} class="card" aria-label={`Questions about text ${t.letter}`}><h2>{twoOf(q)}</h2><Asked q={q} answers={answers} onAnswer={onAnswer} /></section>)}</div>)}</div>;
+}
+/** “Questions 1 and 2” */
+const twoOf = (q: Questions): string => `Questions ${numbers(q).join(' and ')}`;
+/** `pairs`: each text has its own two questions. */
+export const Sheet = ({ paper, answers, onAnswer, pairs }: { paper: ReadingPaper; answers: Answers; onAnswer: OnAnswer; pairs: boolean }) => pairs ? <Pairs paper={paper} answers={answers} onAnswer={onAnswer} /> : <>{paper.questions.map((q, k) => { const text = paper.texts[0]!, head = <Top q={q} />; return q.type === 'insert' ? <Missing key={k} q={q} text={text} head={head} answers={answers} onAnswer={onAnswer} /> : <section key={k} class="card">{head}<Asked q={q} text={text} answers={answers} onAnswer={onAnswer} /></section>; })}</>;
 
 /** A question that has been marked: right or wrong, what was right, and where the text says it. `from`: the text, or `place`: the text and the paragraph. `verdict`: in place of “Not right”. `note`: an “a” or “the” that is a word too many. `more`: what else there is to say about the answers. */
 export const Result = ({ n, ask, mine, right, answer, why, proof, from, place, verdict = 'Not right', note, more }: { n: string; ask: ComponentChildren; mine: string; right: boolean; answer: string; why: string; proof?: string | undefined; from?: string; place?: string | undefined; verdict?: string; note?: string | false | undefined; more?: ComponentChildren }) => <li class={right ? 'right' : 'wrong'}>
@@ -180,14 +192,14 @@ function Marked({ q, paper, answers }: { q: Questions; paper?: ReadingPaper; ans
 /** The questions about something to hear, one kind after the other. `done`: they are marked now. */
 export const Blocks = ({ of, answers, onAnswer }: { of: readonly Block[]; answers: Answers; onAnswer?: OnAnswer }) => <>{of.map((q, k) => { const [a, b] = numbers(q), how = HEAD[q.type](q); return <section key={k} class="card block"><h2>Question{a === b ? '' : 's'} {a}{b > a && ` ${b === a + 1 ? 'and' : 'to'} ${b}`}</h2>{'ask' in q && q.ask && <p>{q.ask}</p>}
   {onAnswer ? <>{how && <p class="soft">{how}</p>}{q.type === 'gaps' ? <Lines q={q} answers={answers} onAnswer={onAnswer} /> : <Asked q={q} answers={answers} onAnswer={onAnswer} />}</> : <Marked q={q} answers={answers} />}</section>; })}</>;
-export const Results = ({ paper, answers, numbered }: { paper: ReadingPaper; answers: Answers; numbered: boolean }) => <>{paper.questions.map((q, k) => { const { right, of } = marksOf(q, answers); return <section key={k} class="card"><Top q={q}><p><b>{right} of {of} right</b></p></Top><Marked q={q} paper={paper} answers={answers} /></section>; })}
+export const Results = ({ paper, answers, numbered, pairs }: { paper: ReadingPaper; answers: Answers; numbered: boolean; pairs: boolean }) => <>{paper.questions.map((q, k) => { const { right, of } = marksOf(q, answers); return <section key={k} class="card">{pairs ? <><p class="who">Text {paper.texts[k]!.letter}: {paper.texts[k]!.title}</p><h2>{twoOf(q)}</h2><p><b>{right} of {of} right</b></p></> : <Top q={q}><p><b>{right} of {of} right</b></p></Top>}<Marked q={q} paper={paper} answers={answers} /></section>; })}
   <section class="card"><details><summary>Read the {paper.texts.length > 1 ? 'texts' : 'text'} again</summary><Texts of={paper.texts} {...(paper.questions.some(q => q.type === 'fill' || q.type === 'insert') ? { put: n => <b key={n} class="put"><small>{n}</small> {rightIn(paper)(n)}</b> } : { numbered })} /></details></section></>;
 
 /** What to write. */
 /** How long a text must be: “150 to 200”, “at least 250” or “about 250”. With “about”, up to 12% more or less is fine: our own rule, because the exam names none. */
 const longIn = ({ words: [least, most], about }: WritingTask) => (most ? `${least} to ${most}` : `${about ? 'about' : 'at least'} ${least}`), NEAR = 0.12;
 export const Prompt = ({ task }: { task: WritingTask }) => <section class="card"><p class="who">{upper(task.genre)}, {longIn(task)} words</p><h2>{task.title}</h2><p>{task.prompt}</p>
-  {task.cover && <><p>{task.given ? 'Write about:' : `In your ${task.genre}:`}</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
+  {task.cover && <><p>{task.given || task.genre === 'essay' ? 'Write about:' : `In your ${task.genre}:`}</p><ul class="bullets">{task.cover.map(c => <li key={c.point}>{c.point}</li>)}</ul></>}{task.given && <div class="given"><h3>{task.given.title}</h3><Paragraphs text={task.given.text} /></div>}</section>;
 export const Length = ({ text, task }: { text: string; task: WritingTask }) => { const { words: [least, most], about } = task, n = wordCount(text), over = most ? n - most : 0, fine = about ? Math.abs(n - least) <= least * NEAR : n >= least && over <= 0; return <p id="length" class="msg"><Icon name={fine ? 'tick' : 'info'} size={20} /> <span><b class="count">{n}</b> {n === 1 ? 'word' : 'words'}. {fine ? (most || about ? 'That is the right length.' : 'That is long enough.') : over > 0 ? `${over} more than ${most}.` : `The task asks for ${longIn(task)}.`}</span></p>; };
 /** `computer`: the real exam is typed. `more`: what else there is to say about the length. `clock`: there is one. */
 export function Pad({ task, computer, clock = true, text, hand, more, onText, onHand }: { task: WritingTask; computer: boolean; clock?: boolean; more?: ComponentChildren; text: string; hand: boolean; onText: (t: string) => void; onHand: (on: boolean) => void }) {
