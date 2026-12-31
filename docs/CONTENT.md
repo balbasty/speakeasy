@@ -369,6 +369,29 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 No subject, question or card is one of PSI's own. A comparison of every five words in a row with its specification, information sheets, practice tests and sample answers (31 December 2026) found only common phrases such as “giving a friend advice about”, beside the five fixed questions.
 
+## The listening of Skills for English UKVI
+
+Everything is heard twice, with the tone of `beep` before each time. `clips`, `exchange` and `account` in `content/skills-b2.json` hold the recordings, and `heard` has the plan. An exam has all four or none. A new set is written in a file of its own, `{ "heard": …, "clips": { "items": […] }, "exchange": …, "account": …, "apart": … }`. This checks it, also before it has any sound:
+
+```sh
+node scripts/try-listening.ts --exam skills-b2 <file.json>
+```
+
+| Part | Recordings in a set | Who speaks | Words heard | Questions |
+| --- | --- | --- | --- | --- |
+| `clips` | 10 | one person or two, at least four of each kind | 60 to 90 each | one `choose` for each, 1 to 10 |
+| `exchange` | 2 sections of one conversation | two or three people, a woman and a man among them | 650 to 800 together | `gaps` 1 to 3, then `choose` 4 to 10 |
+| `account` | 1 | one person | 460 to 600 | `gaps` 1 to 10 |
+
+- An item is a **stretch**, as in [the listening of IELTS for UKVI](#the-listening-of-ielts-for-ukvi), without `go`. `clips` have no `context` and no `look` either, because the time to read is for all ten together. `look` is 20 and 40 in `exchange`, and 60 in `account`: the seconds of the exam.
+- `context` is what the narrator says before the time to read. The first of a part begins with “Part 2.” or “Part 3.”, all of them name their questions, and none says how long the time is.
+- `gaps` have the limit `{ "words": 2, "number": true }`. In `exchange` they are whole sentences, so the group has only `items`. In `account` they are notes with headings and `text`, as for IELTS.
+- `choose` has three options. In `exchange`, two to five of the seven `ask`s end with “…”, and the options finish the sentence. A wrong option has a word that is heard, and at least one of the two has more of them than the right one.
+- `heard` is `{ plays: 2, minutes: 40, parts, sets, pauses, lines }`, with 15, 13 and 10 minutes for the parts. A set is `{ id, clips: [10 ids], exchange: [2 ids], account: [1 id] }`.
+- `pauses` are seconds. PSI gives only `read` (60, for all of part 1), the times in `look`, and the last of `check` (30). **The others are our own choice, and the app says so:** `start`, `own` (practising one short recording: the time to read its question), and, for each part, `between` the two times, `after` the second one, and `check` at its end. All of it should take 36 to 42 minutes.
+- `lines` are `opening`, `clips` (it begins with “Part 1.”), `ends` (3) and `over`.
+- `scripts/check-twice.ts` has every rule. `test/fixture/twice.ts` is a complete made-up example. The rules in “Questions that nobody can guess” are for this listening too.
+
 ## The reading of Skills for English UKVI
 
 `several`, `inform` and `extended` in `content/skills-b2.json` are each `{ "papers": […] }`, with three papers. A paper is `{ id, title, subject, texts, questions }`, as for IELTS, and its questions have the numbers 1 to 10. A mock exam takes one paper of each, in any combination. This checks new ones, several files together:
