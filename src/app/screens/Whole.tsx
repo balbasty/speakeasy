@@ -48,14 +48,14 @@ export function WholeExam({ exam: given }: { exam: Exam }) {
     drawn: ids => put({ ...now.current!, taken: [...new Set([...now.current!.taken, ...ids])] }),
     over: () => put({ ...now.current!, at: stage + 1, ended: Date.now() }),
     back: () => { put({ ...now.current!, ended: Date.now() }); to('next'); },
-    onward: after ? { name: `Go on: ${upper(after.skill)}`, text: `Next: ${upper(after.skill)}`, soon: `You can take a break now. When you go on, ${after.sitting ? `the clock starts at once: ${minutes(after)}` : 'we first check the sound and the microphone'}.`, go: () => begin(stage + 1) }
+    onward: after ? { name: `Go on: ${upper(after.skill)}`, text: `Next: ${upper(after.skill)}`, soon: `You can take a break now. When you go on, ${after.sitting ? `the clock starts at once: ${minutes(after)}` : after.skill === 'speaking' ? 'we first check the sound and the microphone' : 'we first get the sounds ready'}.`, go: () => begin(stage + 1) }
       : { name: 'See the whole exam', text: 'That was the last skill', soon: 'Next you see the results of all four skills on one page.', go: () => begin(stage + 1) },
   };
   return stop.skill === 'listening' ? <ListenMock key={stage} exam={exam} leg={leg} /> : stop.sitting ? <PaperMock key={stage} exam={exam} sitting={stop.sitting} leg={leg} /> : <MockExam key={stage} exam={exam} leg={leg} />;
 }
 
 function Before({ exam, onStart }: { exam: Exam; onStart: () => void }) {
-  const stops = legsOf(exam), stored = useOffline().state;
+  const stops = legsOf(exam), first = stops[0]!.skill, stored = useOffline().state;
   return (
     <Frame page="practise">
       <Title sub={`It takes about ${wholeTime(stops)}.`} art={<Spot part="mock" />}>{WHOLE}</Title>
@@ -64,9 +64,9 @@ function Before({ exam, onStart }: { exam: Exam; onStart: () => void }) {
         <p>After each skill you see your results. You can look at them, take a break, or go on at once. When you go on, your answers, texts and recordings are deleted. The numbers stay.</p></section>
       <section class="card"><h2>In the real test</h2><p>{ABOUT[exam.id]?.breaks}</p></section>
       <section class="card"><h2>What you need</h2><ul class="bullets"><li>A quiet place, and headphones if you have them.</li><li>A microphone for the speaking. You can also do it without recording.</li><li>A full battery, or a charger.</li>
-        {stored !== 'done' && stored !== 'none' && <li>A connection until the speaking begins. Or <a href="#/settings">store the sounds in Settings</a> first.</li>}
+        {stored !== 'done' && stored !== 'none' && <li>A connection until the {stops.findLast(s => !s.sitting)!.skill} begins. Or <a href="#/settings">store the sounds in Settings</a> first.</li>}
         <li>Keep this page open. If you close it, you begin again from the start.</li></ul></section>
-      <section class="card start"><h2>Ready?</h2><p>First we get the sounds for the listening ready.</p><p class="row"><button type="button" class="btn main" onClick={onStart}>Start with the listening</button></p></section>
+      <section class="card start"><h2>Ready?</h2><p>{first === 'speaking' ? 'First we check the sound and the microphone.' : 'First we get the sounds for the listening ready.'}</p><p class="row"><button type="button" class="btn main" onClick={onStart}>Start with the {first}</button></p></section>
     </Frame>
   );
 }

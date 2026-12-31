@@ -12,17 +12,18 @@ export const READS = ['words', 'missing', 'reading', 'texts'] as const, /** The 
 export type Section = (typeof SECTIONS)[number] | (typeof STUDIES)[number] | (typeof TIERS)[number];
 export type ReadPhase = (typeof READS)[number] | Section;
 export type PaperPhase = (typeof PAPERS)[number];
-/** The parts of a listening with marked answers, which goes by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. In `HEARD` everything is heard twice, and in `ONCE` once. */
-export const HEARD = ['finish', 'dialogues', 'notes', 'debate'] as const, ONCE = ['enquiry', 'briefing', 'tutorial', 'lecture'] as const;
+/** The parts of a listening with marked answers, which goes by the recording's own clock. They have their own screen (screens/Listen.tsx), no examiner and no microphone. In `HEARD` everything is heard twice, and in `ONCE` once. In `TWICE`, the parts of Skills for English, everything is heard twice too, but they are made of stretches like those in `ONCE`: ten short recordings, a conversation in two sections, and a talk. */
+export const HEARD = ['finish', 'dialogues', 'notes', 'debate'] as const, ONCE = ['enquiry', 'briefing', 'tutorial', 'lecture'] as const, TWICE = ['clips', 'exchange', 'account'] as const;
 export type TwicePhase = (typeof HEARD)[number];
 export type OncePhase = (typeof ONCE)[number];
-export type HeardPhase = TwicePhase | OncePhase;
+export type TwicePart = (typeof TWICE)[number];
+export type HeardPhase = TwicePhase | OncePhase | TwicePart;
 /** The kinds of parts that the app can play. Which of them an exam has, and in what order, comes from `mock.parts`, `heard.parts` and `paper.parts` in its content: see `partsOf`. */
-export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...PAPERS] as const;
+export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...TWICE, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
 export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS, ...STUDIES, ...TIERS] as readonly string[]).includes(p);
-export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE] as readonly string[]).includes(p);
+export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE, ...TWICE] as readonly string[]).includes(p);
 /** A part where the learner speaks. Only its time is speaking time. */
 export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
 /** What the official guide of each exam lists. The content is checked against it: its areas, and the functions of its tasks and questions. */
@@ -125,7 +126,7 @@ export interface Choosing { id: string; n: number; ask?: string; options: string
 export interface Listen<Q = Extract<Questions, { type: 'choose' | 'gaps' }>> { id: string; title: string; subject: string; level?: 'B1' | 'B2' | 'C1'; context?: Line; recording: Recording; questions: Q }
 /** The kinds of questions about something to hear. */
 export type Block = Extract<Questions, { type: 'gaps' | 'choose' | 'truths' | 'match' }>;
-/** A part of a recording that is heard once, in a file of its own. `context`: what the narrator says before the time to look at the questions. `look`: that time in seconds, where it is not the usual one. `go`: the call to listen. Without `context` and `go` it follows the one before it after a short silence. */
+/** A part of a recording, in a file of its own. `context`: what the narrator says before the time to look at the questions. `look`: that time in seconds, where it is not the usual one. `go`: the call to listen. Without `context` and `go` it follows the one before it after a short silence. */
 export interface Stretch extends Listen<Block[]> { go?: Line; look?: number }
 export type ToHear = Listen | Stretch;
 export const blocksOf = (x: ToHear): Block[] => [x.questions].flat();
@@ -143,9 +144,19 @@ export interface OncePlan {
   pauses: { start: number; each: number; least: number; whole: number; gap: number; rest: number; check: number[]; final: [number, number] };
   lines: { opening: Line[]; ends: Line[]; final: Line; minute: Line; over: Line };
 }
-export type HeardPlan = TwicePlan | OncePlan;
+/**
+ * The same where a computer plays everything twice, with the tone of the exam (`beep`) before each time. The exam gives the times to read and to check at the end of a talk. The other pauses are our own choice.
+ * `pauses`, in seconds. `start`: after the opening. `read`: to read all the questions of the short recordings. `own`: to read the one question of a short recording, in an exercise. For each part, `between`: after the first time, `after`: before the next recording, and `check`: at its end.
+ * `lines.clips`: what is said before the short recordings, which have no words of their own. `lines.ends`: at the end of each part.
+ */
+export interface StretchPlan {
+  plays: 2; minutes: number; parts: { phase: TwicePart; minutes: number; here?: number; name?: string }[]; sets: ({ id: string } & Record<TwicePart, string[]>)[];
+  pauses: { start: number; read: number; own: number; between: number[]; after: number[]; check: number[] };
+  lines: { opening: Line[]; clips: Line; ends: Line[]; over: Line };
+}
+export type HeardPlan = TwicePlan | OncePlan | StretchPlan;
 /** Made of stretches, each with questions of several kinds: the parts of the others are fixed. */
-export const inStretches = (h: HeardPlan): h is OncePlan => 'plays' in h;
+export const inStretches = (h: HeardPlan): h is OncePlan | StretchPlan => 'plays' in h;
 /** Everything is heard once. */
 export const isOnce = (h: HeardPlan): h is OncePlan => inStretches(h) && h.plays === 1;
 export interface ReadingPaper { id: string; title: string; subject: string; texts: Passage[]; questions: Questions[] }
@@ -212,6 +223,7 @@ export interface Exam {
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
   finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion of two or three people
   enquiry?: { items: Stretch[] }; briefing?: { items: Stretch[] }; tutorial?: { items: Stretch[] }; lecture?: { items: Stretch[] }; // the same, heard once: two people about something everyday, one person about it, two about their studies, one about a subject
+  clips?: { items: Stretch[] }; exchange?: { items: Stretch[] }; account?: { items: Stretch[] }; // the same, heard twice: short recordings with one question each, a conversation, one person who tells about something
   words?: { papers: ReadingPaper[] }; missing?: { papers: ReadingPaper[] }; // sentences and a text with choices of words; a text without some of its sentences
   reading?: { papers: ReadingPaper[] }; texts?: { papers: ReadingPaper[] }; // one long text; several short ones
   everyday?: { papers: ReadingPaper[] }; workplace?: { papers: ReadingPaper[] }; article?: { papers: ReadingPaper[] }; // the sections of IELTS General Training: two or three short texts, two about work, one long one
@@ -269,13 +281,13 @@ const linesOfChat = (c: Chat): Line[] => [c.prompt, ...c.replies.map(r => r.line
 /** Everything to hear in the listening with marked answers, part by part. */
 export function listensOf(e: Exam, phases: readonly TwicePhase[]): Listen[];
 export function listensOf(e: Exam, phases?: readonly HeardPhase[]): ToHear[];
-export function listensOf(e: Exam, phases: readonly HeardPhase[] = [...HEARD, ...ONCE]): ToHear[] { return phases.flatMap((p): ToHear[] => e[p]?.items ?? []); }
+export function listensOf(e: Exam, phases: readonly HeardPhase[] = [...HEARD, ...ONCE, ...TWICE]): ToHear[] { return phases.flatMap((p): ToHear[] => e[p]?.items ?? []); }
 /** A recording as one line, so that it is loaded, stored and checked like every other sound. */
 export const lineOf = (r: Recording): Line => ({ id: r.id, text: r.turns.map(t => t.text).join(' '), turns: r.turns });
 /** What an exam of many short items lets somebody hear, each once. */
 export const recordingsOf = (e: Exam): Recording[] => (e.bank ?? []).flatMap(i => ('recording' in i ? [i.recording] : []));
-/** The sounds of that listening: the narrator, the tone and the recordings. */
-export const heardLinesOf = (e: Exam): Line[] => { const { heard: h } = e; return h ? [...(isOnce(h) ? [...h.lines.opening, ...h.lines.ends, h.lines.final, h.lines.minute, h.lines.over] : [...h.lines.titles, ...h.lines.rules.flat(), ...h.lines.numbers, ...h.lines.ends, h.lines.beep]), ...listensOf(e).flatMap(x => [...(x.context ? [x.context] : []), ...('go' in x && x.go ? [x.go] : []), lineOf(x.recording)])] : []; };
+/** The sounds of that listening: the narrator, the tone and the recordings. The tone of an exam at a computer is among its other lines. */
+export const heardLinesOf = (e: Exam): Line[] => { const { heard: h } = e; return h ? [...(isOnce(h) ? [...h.lines.opening, ...h.lines.ends, h.lines.final, h.lines.minute, h.lines.over] : inStretches(h) ? [...h.lines.opening, h.lines.clips, ...h.lines.ends, h.lines.over] : [...h.lines.titles, ...h.lines.rules.flat(), ...h.lines.numbers, ...h.lines.ends, h.lines.beep]), ...listensOf(e).flatMap(x => [...(x.context ? [x.context] : []), ...('go' in x && x.go ? [x.go] : []), lineOf(x.recording)])] : []; };
 /** Everything the examiner can say, and the partner, in the order it appears. Each has its own sound file. */
 export const linesOf = (e: Exam): Line[] => [
   ...e.greeting, ...e.closing, ...(e.partner?.goOn ?? []), ...(e.topic?.openers ?? []), ...(e.topic?.interruptions ?? []), ...(e.topic?.answers ?? []).map(a => a.line),

@@ -8,6 +8,7 @@ import { withStudies } from './academic.ts';
 import { withCharts } from './charts.ts';
 import { withSections } from './sections.ts';
 import { withTiers } from './tiers.ts';
+import { withTwice } from './twice.ts';
 import { withFigures } from './scholar.ts';
 import { banked } from './bank.ts';
 
@@ -182,5 +183,7 @@ export const recorded = (): Exam => ({
   personal: { every: { first: ['near-1', 'near-2'], secs: [30, 30, 30, 30, 40] }, opening: times(5, i => spoken(`ask-${i}`)), openingSecs: 10, subjects: 2, areas: ['near', 'far'].flatMap(of => times(2, i => ({ id: `${of}-${i}`, title: `Fake ${of} subject ${i}`, intro: spoken(`${of}-${i}-intro`), questions: times(5, j => ({ id: `${of}-${i}-${j}`, ask: spoken(`${of}-${i}-${j}-ask`), model: `Fake answer ${i}.${j}.` })) }))), phrases: phrases('personal'), checklist: checklist('personal') },
   talk: { prepare: 60, most: 300, notes: spoken('talk-notes'), begin: spoken('talk-begin'), phrases: phrases('talk'), checklist: checklist('talk'), topics: times(3, i => ({ id: `role-${i}`, title: `Giving fake advice ${i}`, prompt: spoken(`role-${i}-prompt`), card: { describe: `Giving fake advice ${i}.`, points: times(5, j => `Explain fake thing ${i}.${j}.`) }, model: model(`role ${i}`) })) },
 });
+/** The same with all four skills. */
+export const doubled = () => withTwice(withTiers(recorded()));
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': () => withTiers(recorded()) };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'skills-b2': doubled };

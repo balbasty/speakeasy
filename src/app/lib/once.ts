@@ -6,10 +6,10 @@ import type { Exam, OncePlan, Stretch, ToHear } from './types.ts';
 
 /** How many answers a stretch wants. */
 const asks = (x: ToHear) => heardScore(x, {})[1];
-const isLed = (x: ToHear | undefined) => !!x?.context;
+const isNarrated = (x: ToHear | undefined) => !!x?.context;
 /** Seconds to look at the questions of the stretch `i` of a part, and of those that follow without a narrator. */
 export function lookOf(plan: OncePlan, own: readonly Stretch[], i: number): number {
-  const x = own[i]!, { each, least, whole } = plan.pauses, rest = own.slice(i + 1), end = rest.findIndex(isLed), n = [x, ...(end < 0 ? rest : rest.slice(0, end))].reduce((sum, y) => sum + asks(y), 0);
+  const x = own[i]!, { each, least, whole } = plan.pauses, rest = own.slice(i + 1), end = rest.findIndex(isNarrated), n = [x, ...(end < 0 ? rest : rest.slice(0, end))].reduce((sum, y) => sum + asks(y), 0);
   return x.look ?? (n === own.reduce((sum, y) => sum + asks(y), 0) ? whole : Math.max(least, each * n));
 }
 /** The exam: the four parts of one set, and two minutes at the end. */

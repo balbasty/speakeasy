@@ -2,17 +2,18 @@ import { PICTURES } from '../src/app/ui/pictures.ts';
 import { cardsFormat, roleFormat } from './check-cards.ts';
 import { heardFormat } from './check-heard.ts';
 import { onceFormat } from './check-once.ts';
+import { twiceFormat } from './check-twice.ts';
 import { planFormat, readFormat } from './check-reading.ts';
 import { sectionFormat } from './check-sections.ts';
 import { listed } from './skills.ts';
 import { chartFormat, figuresForm } from './check-charts.ts';
 import { writeFormat } from './check-writing.ts';
-import { HEARD, ONCE, READS, SECTIONS, STUDIES, SYLLABUS, TIERS, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
+import { HEARD, ONCE, READS, SECTIONS, STUDIES, SYLLABUS, TIERS, TWICE, isPaper, linesOf, type Exam, type ExamId, type Phase } from '../src/app/lib/types.ts';
 
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; computer?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true; tiers?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; figures?: true; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; computer?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; twice?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true; tiers?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; figures?: true; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
  * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
@@ -20,6 +21,7 @@ interface Rules { level: string; functions: readonly string[]; areas: readonly s
  * `partly`: the app has only some skills of the exam, and the content says which. The talk then has a time of its own, and three questions about each subject. `minutes` of each part, and of the `whole` exam with the other skills.
  * `heard`: it may have a listening with marked answers. `minutes` of each part, and of the `whole` sitting with its beginning and its end.
  * `once`: the same, where everything is heard once. See check-once.ts.
+ * `twice`: made of stretches too, but heard twice. See check-twice.ts.
  * `read`: it may have a reading, which is a sitting of its own. See check-reading.ts. `sections`: the three of IELTS, and `tiers`: the three parts of Skills for English. See check-sections.ts.
  * `cards`: the talk has a card, a discussion goes on from it, and each subject of the questions about the learner is asked to its end. See check-cards.ts.
  * `computer`: a computer asks, and nobody is there. It has a tone after each question, a time for each answer, and a role card for the talk. See check-cards.ts.
@@ -34,7 +36,7 @@ export const RULES: Record<ExamId, Rules> = {
   'languagecert-general': { ...SYLLABUS['languagecert-general']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [2.5, 2, 3.5, 4], whole: 142 }, heard: { minutes: [5, 12, 8, 9], whole: 35 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, write: { minutes: [18, 27], whole: 45 }, from: 'selt.languagecert.org' },
   'languagecert-academic': { ...SYLLABUS['languagecert-academic']!, phases: ['personal', 'roleplay', 'aloud', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [3, 2, 4, 5], whole: 154 }, figures: true, heard: { minutes: [5, 14, 10, 11], whole: 40 }, read: { minutes: [10, 12, 12, 16], whole: 50 }, write: { minutes: [20, 30], whole: 50 }, from: 'selt.languagecert.org' },
   'ielts-ukvi': { ...SYLLABUS['ielts-ukvi']!, phases: ['personal', 'talk', 'conversation'], points: [0, 0], led: false, asked: false, partly: { minutes: [4.5, 4, 4.5], whole: 165 }, cards: true, once: { minutes: [6, 7, 7, 8], whole: 30 }, read: { minutes: [20, 20, 20], whole: 60, sections: true }, write: { minutes: [20, 40], whole: 60 }, from: 'ielts.org' },
-  'skills-b2': { ...SYLLABUS['skills-b2']!, phases: ['personal', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [9, 6], whole: 190 }, computer: true, read: { minutes: [25, 25, 25], whole: 75, tiers: true }, write: { minutes: [20, 40], whole: 60 }, from: 'skillsforenglish.com' },
+  'skills-b2': { ...SYLLABUS['skills-b2']!, phases: ['personal', 'talk'], points: [0, 0], led: false, asked: false, partly: { minutes: [9, 6], whole: 190 }, computer: true, twice: { minutes: [15, 13, 10], whole: 40 }, read: { minutes: [25, 25, 25], whole: 75, tiers: true }, write: { minutes: [20, 40], whole: 60 }, from: 'skillsforenglish.com' },
   'ise-2': { ...SYLLABUS['ise-2']!, phases: ['topic', 'interactive', 'conversation', 'report', 'reading', 'texts', 'sources', 'writing'], points: [4, 4], led: false, asked: true, from: 'www.trinitycollege.com' },
 };
 
@@ -50,7 +52,7 @@ export function checkExam(data: unknown): string[] {
     for (const f of Object.keys(x)) if (!fields.includes(f)) bad(p, `unknown field “${f}”`);
     return x as Obj;
   };
-  const paragraphs = /^(?:topic\.model\.text|(?:notes|enquiry|briefing|tutorial|lecture)\.items\[\d+\]\.questions(?:\[\d+\])?\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued|several|inform|extended)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing|chart)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
+  const paragraphs = /^(?:topic\.model\.text|(?:notes|enquiry|briefing|tutorial|lecture|account)\.items\[\d+\]\.questions(?:\[\d+\])?\.groups\[\d+\]\.text|report\.recordings\[\d+\]\.text\.text|(?:words|missing|reading|texts|everyday|workplace|article|factual|research|argued|several|inform|extended)\.papers\[\d+\]\.(?:texts\[\d+\]|questions\[\d+\]\.groups\[\d+\])\.text|(?:sources|writing|chart)\.tasks\[\d+\]\.(?:model|given\.text))$/; // the only long texts
   const text = (x: unknown, p: string): string => {
     if (typeof x !== 'string' || !x.trim()) { bad(p, 'must be text'); return ''; }
     const line = paragraphs.test(p) ? x.replace(/\n\n?(?=\S)/g, ' ') : x;
@@ -75,10 +77,10 @@ export function checkExam(data: unknown): string[] {
   const functions = (x: unknown, p: string) => unique(list(x, p, 1, rules.functions.length, (y, q) => { if (!rules.functions.includes(y as never)) bad(q, `unknown function “${String(y)}”`); return String(y); }), p);
   const model = (o: Obj, p: string) => { text(o.text, `${p}.text`); texts(o.notes, `${p}.notes`, 1); };
 
-  const holds = (...fields: string[]) => !!data && typeof data === 'object' && fields.some(f => f in data), listens = !!(rules.heard ?? rules.once) && holds('heard'), READ = rules.read?.tiers ? TIERS : rules.read?.sections ? SECTIONS : READS, reads = !!rules.read && holds(...READ), studies = reads && !!rules.read?.sections && holds(...STUDIES), writes = !!rules.write && holds('sources', 'writing'), charts = writes && !!rules.read?.sections && holds('chart'); // each is optional, like `fill`, and in any order
-  const here = ['speaking', ...(listens ? ['listening'] : []), ...(reads ? ['reading'] : []), ...(writes ? ['writing'] : [])], misses = !!rules.partly && here.length < 4, sum = [...(rules.partly?.minutes ?? []), ...[rules.heard, rules.once, rules.read, rules.write].map(r => r?.whole ?? 0)].reduce((a, b) => a + b, 0), odd = !!rules.partly && !misses && rules.partly.whole !== sum; // `odd`: the provider names another number of minutes than the parts make
+  const holds = (...fields: string[]) => !!data && typeof data === 'object' && fields.some(f => f in data), listens = !!(rules.heard ?? rules.once ?? rules.twice) && holds('heard'), READ = rules.read?.tiers ? TIERS : rules.read?.sections ? SECTIONS : READS, reads = !!rules.read && holds(...READ), studies = reads && !!rules.read?.sections && holds(...STUDIES), writes = !!rules.write && holds('sources', 'writing'), charts = writes && !!rules.read?.sections && holds('chart'); // each is optional, like `fill`, and in any order
+  const here = ['speaking', ...(listens ? ['listening'] : []), ...(reads ? ['reading'] : []), ...(writes ? ['writing'] : [])], misses = !!rules.partly && here.length < 4, sum = [...(rules.partly?.minutes ?? []), ...[rules.heard, rules.once, rules.twice, rules.read, rules.write].map(r => r?.whole ?? 0)].reduce((a, b) => a + b, 0), odd = !!rules.partly && !misses && rules.partly.whole !== sum; // `odd`: the provider names another number of minutes than the parts make
  
-  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(misses ? ['partly'] : []), ...(odd ? ['whole'] : []), ...(rules.partly ? ['apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.computer ? ['computer', 'beep'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...(rules.once ? ONCE : HEARD)] : []), ...(reads || writes ? ['paper'] : []), ...(reads ? READ : []), ...(studies ? STUDIES : []), ...(writes ? ['sources', 'writing'] : []), ...(charts ? ['chart'] : []), ...rules.phases]);
+  const e = obj(data, '', ['id', 'name', 'level', 'source', 'greeting', 'closing', 'mock', ...(rules.partner ? ['partner'] : []), ...(misses ? ['partly'] : []), ...(odd ? ['whole'] : []), ...(rules.partly ? ['apart'] : []), ...(rules.cards ? ['short'] : []), ...(rules.computer ? ['computer', 'beep'] : []), ...(rules.phases.some(isPaper) ? ['paper'] : []), ...(data && typeof data === 'object' && 'fill' in data ? ['fill'] : []), ...(listens ? ['heard', ...(rules.once ? ONCE : rules.twice ? TWICE : HEARD)] : []), ...(reads || writes ? ['paper'] : []), ...(reads ? READ : []), ...(studies ? STUDIES : []), ...(writes ? ['sources', 'writing'] : []), ...(charts ? ['chart'] : []), ...rules.phases]);
   if (e.fill !== undefined) { // every line of it is optional
     const has = (o: unknown, names: string[]) => names.filter(n => !!o && typeof o === 'object' && n in o), f = obj(e.fill, 'fill', has(e.fill, ['again', 'goOn', 'sexual', 'insult', 'repeat']));
     for (const k of ['again', 'goOn'] as const) if (f[k] !== undefined) list(f[k], `fill.${k}`, 1, 6, (x, p) => { const o = obj(x, p, ['in', 'line']); list(o.in, `${p}.in`, 1, rules.phases.length, (y, q) => { if (!rules.phases.includes(y as Phase) || isPaper(y as Phase)) bad(q, 'must be a spoken part of this exam'); }); line(o.line, `${p}.line`); });
@@ -268,7 +270,7 @@ export function checkExam(data: unknown): string[] {
     });
   });
 
-  if (listens) { if (rules.once) onceFormat(e, tools(), rules.once); else heardFormat(e, tools(), rules.heard!); }
+  if (listens) { if (rules.once) onceFormat(e, tools(), rules.once); else if (rules.twice) twiceFormat(e, tools(), rules.twice); else heardFormat(e, tools(), rules.heard!); }
   if (reads) { if (rules.read!.tiers) sectionFormat(e, tools(), TIERS); else (rules.read!.sections ? sectionFormat : readFormat)(e, tools()); } if (writes) writeFormat(e, tools()); if (reads || writes) planFormat(e, tools(), reads ? rules.read : undefined, writes ? rules.write : undefined, READ === READS ? undefined : READ, studies, charts); if (studies) sectionFormat(e, tools(), STUDIES); if (charts) chartFormat(e, tools());
 
   // Reading: each question has only one right answer, and the words of the text that show it.

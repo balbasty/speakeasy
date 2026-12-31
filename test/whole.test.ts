@@ -9,7 +9,7 @@ import type { Practice } from '../src/app/lib/state.ts';
 import { inModule, linesOf, type Exam } from '../src/app/lib/types.ts';
 import { NOTE, asModule, avoiding, dropNote, inHours, moduleOf, readNote, summaryOf, wholeTime, writeNote, type Note } from '../src/app/lib/whole.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
-import { fixture, led, scripted, skilled, twofold, writer } from './fixture/content.ts';
+import { doubled, fixture, led, scripted, skilled, twofold, writer } from './fixture/content.ts';
 
 const content = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, general = content('languagecert-general'), ielts = content('ielts-ukvi');
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
@@ -18,7 +18,8 @@ describe('the skills of a whole exam', () => {
   it('come in their order, with the minutes of the real test', () => {
     for (const e of [general, writer()]) expect(legsOf(e).map(s => [s.skill, s.minutes])).toEqual([['listening', 35], ['reading', 50], ['writing', 45], ['speaking', 12]]);
     for (const m of ['general', 'academic'] as const) for (const e of [ielts, twofold()]) expect(legsOf(inModule(e, m)).map(s => [s.skill, s.minutes, !!s.sitting?.academic])).toEqual([['listening', 30, false], ['reading', 60, m === 'academic'], ['writing', 60, m === 'academic'], ['speaking', 13, false]]);
-    expect([general, ielts].map(e => wholeTime(legsOf(e)))).toEqual(['2 hours 25 minutes', '2 hours 45 minutes']); expect([0, 1, 60, 61, 142].map(inHours)).toEqual(['0 minutes', '1 minute', '1 hour', '1 hour 1 minute', '2 hours 22 minutes']);
+    expect([general, ielts].map(e => wholeTime(legsOf(e)))).toEqual(['2 hours 25 minutes', '2 hours 45 minutes']);
+    expect(legsOf(doubled()).map(s => [s.skill, s.minutes])).toEqual([['speaking', 15], ['listening', 40], ['reading', 75], ['writing', 60]]); expect(wholeTime(legsOf(doubled()))).toBe('3 hours 15 minutes'); expect([0, 1, 60, 61, 142].map(inHours)).toEqual(['0 minutes', '1 minute', '1 hour', '1 hour 1 minute', '2 hours 22 minutes']);
   });
   it('are those of the module that is chosen, whatever the page was opened with', () => { for (const e of [ielts, twofold()]) { const a = asModule(e, 'academic'); expect(a).toEqual(inModule(e, 'academic')); expect([moduleOf(e), moduleOf(a), moduleOf(asModule(a, 'general'))]).toEqual(['general', 'academic', 'general']); expect(legsOf(asModule(a, 'general'))).toEqual(legsOf(e)); expect(asModule(a, 'academic')).toBe(a); } expect(asModule(general, 'general')).toBe(general); });
   it('are none where the exam is taken in another way, or one skill is missing', () => {
@@ -27,15 +28,14 @@ describe('the skills of a whole exam', () => {
   });
 });
 
-describe('what the app says about the breaks of the real test', () => { it('is there for every exam that has all four skills', () => { for (const e of [general, ielts]) expect(ABOUT[e.id]?.breaks).toMatch(/\.$/); expect(ABOUT[general.id]?.breaks).toMatch(/within 14 days\. We do not know which comes first\.$/); }); });
+describe('what the app says about the breaks of the real test', () => { it('is there for every exam that has all four skills', () => { for (const e of [general, ielts, doubled()]) expect(ABOUT[e.id]?.breaks).toMatch(/\.$/); expect(ABOUT[general.id]?.breaks).toMatch(/within 14 days\. We do not know which comes first\.$/); }); });
 
 describe('what the skills draw together', () => {
   /** A whole exam as it is drawn, one skill after the other. */
   const drawn = (e: Exam, random: () => number, uses: (id: string) => number = () => 0) => {
     const taken: string[] = [], often = () => avoiding(e, uses, [...taken]);
-    taken.push(...inSet(e, pickSet(e, often(), [], random)).map(t => t.item.id));
-    for (const { sitting } of legsOf(e)) if (sitting) { const c = chosenFor(e, often(), random); taken.push(...sitting.parts.map(p => c[p.phase]!)); }
-    taken.push(...planOf(e, often(), random).parts.flatMap(p => p.script?.ids ?? [])); return taken;
+    for (const { skill, sitting } of legsOf(e)) { if (sitting) { const c = chosenFor(e, often(), random); taken.push(...sitting.parts.map(p => c[p.phase]!)); } else taken.push(...(skill === 'listening' ? inSet(e, pickSet(e, often(), [], random)).map(t => t.item.id) : planOf(e, often(), random).parts.flatMap(p => p.script?.ids ?? []))); }
+    return taken;
   };
   it('is never about the same thing twice, across all skills', () => {
     const e = writer(), sets = e.heard!.sets.map(s => s.id), other = { reading: e.reading!.papers.map(p => p.id), writing: e.writing!.tasks.map(t => t.id), talk: e.talk!.topics.map(t => t.id) };
@@ -44,6 +44,11 @@ describe('what the skills draw together', () => {
     const own = inSet(e, sets[0]!)[0]!.item.id, area = e.personal!.areas[0]!.id, apart = [...(e.apart ?? []), [own, other.reading[0]!, other.talk[0]!, area], [other.reading[1]!, other.writing[1]!]], x = { ...e, apart }; let near = 0;
     for (let seed = 1; seed <= 200; seed++) { const ids = drawn(x, chance(seed)), all = new Set([...ids, ...ids.flatMap(id => areaOf(x, id) ?? [])]); near += Number(ids.includes(own)); for (const g of apart) expect(g.filter(id => all.has(id)).length, `${seed}: ${g.join(', ')}`).toBeLessThan(2); }
     expect(near).toBeGreaterThan(50);
+  });
+  it('is never about the same thing twice either, where the speaking comes first', () => {
+    const e = doubled(), sets = e.heard!.sets.map(s => s.id), role = e.talk!.topics[0]!.id, [own, second] = sets.map(s => inSet(e, s)[0]!.item.id) as [string, string], apart = [...(e.apart ?? []), [own, role], [second, e.writing!.tasks[0]!.id]], x = { ...e, apart }; let near = 0;
+    for (let seed = 1; seed <= 200; seed++) { const ids = drawn(x, chance(seed)); expect(ids.findIndex(id => id === own || id === second)).toBeGreaterThan(0); near += Number(ids.includes(role)); for (const g of apart) expect(g.filter(id => ids.includes(id)).length, `${seed}: ${g.join(', ')}`).toBeLessThan(2); }
+    expect(near).toBeGreaterThan(20);
   });
   it('is the least practised, and comes all the same where nothing else is left', () => {
     const e = writer(), [a, b] = e.reading!.papers.map(p => p.id) as [string, string], uses = (id: string) => (id === a ? 3 : 0); expect(chosenFor(e, avoiding(e, uses, []), chance(1)).reading).not.toBe(a); expect(chosenFor(e, avoiding(e, uses, [b]), chance(1)).reading).toBe(e.reading!.papers.length > 2 ? expect.any(String) : a);

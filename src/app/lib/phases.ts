@@ -17,6 +17,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   aloud: { name: 'Read aloud and answer' },
   finish: { name: 'Choose the next line' }, dialogues: { name: 'Conversations with questions' }, notes: { name: 'Complete the notes' }, debate: { name: 'Listen to a discussion' },
   enquiry: { name: 'Everyday conversation' }, briefing: { name: 'Everyday talk' }, tutorial: { name: 'Study discussion' }, lecture: { name: 'Lecture' },
+  clips: { name: 'Ten short recordings' }, exchange: { name: 'A longer conversation' }, account: { name: 'A talk with gaps' },
   words: { name: 'Choose the word' }, missing: { name: 'Missing sentences' },
   reading: { name: 'Long reading' },
   texts: { name: 'Several texts' },
@@ -93,6 +94,9 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   briefing: () => 'One person talks to a group, for example about a place or an event.',
   tutorial: () => 'A woman and a man talk about their studies or their training.',
   lecture: () => 'One person explains a subject to people who do not study it.',
+  clips: () => 'You hear ten short recordings, with one question about each.',
+  exchange: () => 'You hear a conversation in two sections. You complete three sentences, and answer seven questions.',
+  account: () => 'You hear one person talking, and complete ten gaps in notes.',
   words: () => 'You find another word for one in a sentence, six times. Then you choose words for the five gaps in a short text.',
   missing: e => `Six sentences are missing in a text. You choose from ${inLetters(lostIn(e).of)} where each one goes.`,
   reading: e => `You read one long text and answer ${e.paper?.each ? 'six' : 'fifteen'} questions about it.`,
@@ -115,9 +119,10 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
 export const WHOLE = 'Mock exam: all four skills';
 /** One skill of the exam. */
 export interface Stop { skill: Skill; minutes: number; phases: Phase[]; sitting?: Sitting }
-/** The skills in their order. None unless the exam has all four, each with a mock exam of its own. */
+/** The skills in their order: an exam at a computer begins with the speaking. None unless the exam has all four, each with a mock exam of its own. */
 export function legsOf(e: Exam): Stop[] {
   const own = sittingsOf(e), all = (['reading', 'writing'] as const).flatMap(skill => { const sitting = own.find(s => s.skill === skill); return sitting ? [{ skill, minutes: sitting.minutes, phases: sitting.parts.map(p => p.phase), sitting }] : []; });
   if (!e.heard || all.length < 2) return [];
-  return [{ skill: 'listening', minutes: e.heard.minutes, phases: e.heard.parts.map(p => p.phase) }, ...all, { skill: 'speaking', minutes: e.mock.minutes, phases: e.mock.parts.map(p => p.phase) }];
+  const listening: Stop = { skill: 'listening', minutes: e.heard.minutes, phases: e.heard.parts.map(p => p.phase) }, speaking: Stop = { skill: 'speaking', minutes: e.mock.minutes, phases: e.mock.parts.map(p => p.phase) };
+  return e.computer ? [speaking, listening, ...all] : [listening, ...all, speaking];
 }

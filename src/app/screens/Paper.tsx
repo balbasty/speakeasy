@@ -16,7 +16,7 @@ import { GoOn, Onward } from '../ui/Onward.tsx';
 import { Figures } from '../ui/Figures.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
-import { ABOUT } from './abouts.tsx';
+import { ABOUT, scoresOf, unknown } from './abouts.tsx';
 import { LeaveQuestion, type Way } from './MockTalk.tsx';
 import { Choice } from './Practice.tsx';
 import { Checks } from './Review.tsx';
@@ -119,10 +119,6 @@ function figures(s: OnDesk, w: Work): string {
 /** Some words, though perhaps too few to count: see isDone. */
 const hasWords = (s: OnDesk, w: Work) => !!s.task && wordCount(w.written[s.task.id] ?? '') > 0, FEW = `fewer than ${FEW_WORDS} words`;
 const took = (s: OnDesk, w: Work) => `It took ${inWords(Math.max(1, Math.round(used(w)(s) / 1000)))}.`;
-/** What the app cannot know. The real result is a score, or a pass or a fail. */
-const unknown = (exam: Exam) => (exam.computer ? 'if you would pass' : 'your score or your level');
-/** What the provider says about right answers and scores. */
-const scoresOf = (exam: Exam) => (exam.everyday ? 'IELTS publishes only average marks, and none for a score of 5.5.' : exam.computer ? `${offered(exam.id).provider} does not say how many right answers you need to pass.` : `${offered(exam.id).provider} does not say how many right answers give a score of 60.`);
 const noPass = (exam: Exam) => exam.paper?.each ? `${scoresOf(exam)} So this app cannot tell you ${unknown(exam)}. All texts and questions are written for this app. No teacher has checked them.` : `This is not a grade. The app does not know if you would pass, because ${offered(exam.id).provider} does not publish how it weights the marks.`;
 
 const STEPS: Record<Exclude<PaperPhase, 'missing'>, string[]> = {

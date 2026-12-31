@@ -12,9 +12,10 @@ import { lengthOf, mockOf, nameOf, shortOf } from '../src/app/lib/phases.ts';
 import { TIERS, phasesOf, sittingsOf, type ReadingPaper, type Section } from '../src/app/lib/types.ts';
 import { ABOUT } from '../src/app/screens/abouts.tsx';
 import { FAKE, recorded, single } from './fixture/content.ts';
+import { withTiers } from './fixture/tiers.ts';
 
 // The reading and the writing of Skills for English at B2.
-const e = FAKE['skills-b2']!(), itemsOf = (p: ReadingPaper) => p.questions.flatMap((q): { id: string; n: number; answer: string; proof?: string }[] => (q.type === 'gaps' ? gapsOf(q) : q.type === 'truths' ? [] : q.items));
+const e = withTiers(recorded()), itemsOf = (p: ReadingPaper) => p.questions.flatMap((q): { id: string; n: number; answer: string; proof?: string }[] => (q.type === 'gaps' ? gapsOf(q) : q.type === 'truths' ? [] : q.items));
 const right = (p: ReadingPaper): Answers => Object.fromEntries(itemsOf(p).map(i => [i.id, i.answer]));
 
 describe('the reading of Skills for English', () => {

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { inWords, minutes } from '../lib/clock.ts';
-import { offered, soundsOf } from '../lib/exams.ts';
+import { soundsOf } from '../lib/exams.ts';
 import { canCheck, check, counts, cueOf, cut, ended, exerciseOf, goOn, halt, inSet, isChecked, isOver, isRunning, left, listen, mixOf, moreTime, noSound, onward, placeOf, soon, soundsIn, startAgain, thingOf, tick, timeIn, tryAgain, type Course, type Hearing, type Thing } from '../lib/listen.ts';
 import { uses } from '../lib/next.ts';
 import { GAP_MAX, gapsOf, heardScore, isBegun, practiceHeard, proofsOf, type Answers } from '../lib/paper.ts';
@@ -16,6 +16,7 @@ import { asSentence, Dialog, Icon, Title, plain, plural, upper, type IconName } 
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
+import { scoresOf, unknown } from './abouts.tsx';
 import type { Way } from './MockTalk.tsx';
 import { Choice } from './Practice.tsx';
 import { Blocks, Choices, Chosen, Lines, Typed, onEnter } from './Sheets.tsx';
@@ -34,8 +35,8 @@ export function useListener(exam: Exam): { player: Player; on: Ears; sound: Soun
 }
 const FEW = 'One to three words.', NEXT = 'What comes next?';
 /** What one recording is called on the page. */
-export const THING: Record<HeardPhase, string> = { finish: 'Conversation', dialogues: 'Conversation', notes: 'Talk', debate: 'Discussion', enquiry: 'Recording', briefing: 'Recording', tutorial: 'Recording', lecture: 'Recording' };
-export const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that comes next.', dialogues: 'Choose the best answer for each question.', notes: `Write what you hear. ${FEW}`, debate: 'Choose the best answer for each question.', enquiry: '', briefing: '', tutorial: '', lecture: '' };
+export const THING: Record<HeardPhase, string> = { finish: 'Conversation', dialogues: 'Conversation', notes: 'Talk', debate: 'Discussion', enquiry: 'Recording', briefing: 'Recording', tutorial: 'Recording', lecture: 'Recording', clips: 'Recording', exchange: 'Section', account: 'Talk' };
+export const TASK: Record<HeardPhase, string> = { finish: 'Choose the line that comes next.', dialogues: 'Choose the best answer for each question.', notes: `Write what you hear. ${FEW}`, debate: 'Choose the best answer for each question.', enquiry: '', briefing: '', tutorial: '', lecture: '', clips: 'Choose the best answer.', exchange: '', account: '' };
 
 /** What the narrator says about a recording, without the number of the part and those of the questions: they stand on the page. */
 export const aboutIt = (x: ToHear): string => (x.context?.text ?? '').split(/(?<=[.!?]) /).filter(s => !/^Part \d|\bquestions? \d/i.test(s)).join(' ');
@@ -70,7 +71,7 @@ export function Marked({ of: x, answers, replay, onReplay }: { of: ToHear; answe
     <section class="card"><h2>Listen again</h2><p>Listen again and read along. You can do this as often as you like.</p><p class="row"><button type="button" class="btn" onClick={onReplay}><Icon name={playing ? 'close' : 'play'} size={20} /> {playing ? 'Stop' : 'Listen again'}</button></p>{replay === 'missing' && <p role="alert">This sound is not here. Check your connection, and try again.</p>}
       <details><summary>Read what was said</summary><Transcript of={recording} proofs={proofsOf(x)} /></details></section></>;
 }
-export const Honest = ({ exam }: { exam: Exam }) => (isOnce(exam.heard!) ? <><p>This is not a score. The app cannot tell you your result in the real test.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer, and they are only British and American. In the real test you hear people, also from Australia and New Zealand.</p></> : <><p>{offered(exam.id).provider} does not say how many right answers give a score of 60. So this app cannot tell you your score or your level.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer; in the real test you hear people.</p></>);
+export const Honest = ({ exam }: { exam: Exam }) => (isOnce(exam.heard!) ? <><p>This is not a score. The app cannot tell you your result in the real test.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer, and they are only British and American. In the real test you hear people, also from Australia and New Zealand.</p></> : <><p>{scoresOf(exam)} So this app cannot tell you {unknown(exam)}.</p><p class="soft">All questions are written for this app. No teacher has checked them. The voices are made by a computer; in the real test you hear people.</p></>);
 /** Has any of its questions an answer? */
 export const isTried = (x: ToHear, answers: Answers) => blocksOf(x).some(q => isBegun(q, answers));
 export const inWordsOf = ([right, of]: readonly [number, number], tried: boolean) => (of > 1 ? `${right} of ${of} right` : right ? 'Right' : tried ? 'Not right' : 'No answer');
@@ -177,6 +178,9 @@ const STEPS: Record<HeardPhase, string[]> = {
   notes: ['You have half a minute to read the notes. They are in the order of the talk.', 'You hear one person talking, two times. Write one to three words in each gap, or a number.', 'Then the app shows what is right, and why. A wrong letter makes an answer wrong.'],
   debate: ['You have one minute to read six questions.', 'You hear a woman and a man who do not fully agree, two times. Choose the best answers.', 'Then the app shows what is right, and why.'],
   enquiry: ONE, briefing: ONE, tutorial: ONE, lecture: ONE,
+  clips: ['You see one question with three choices. Read it first.', 'You hear a short recording two times. Choose the best answer.', 'After each recording, the app shows what is right, and why.'],
+  exchange: ['Section 1 has three sentences to complete, and section 2 has seven questions. You get time to read before each.', 'You hear a section two times. Answer while it plays.', 'After each section, the app shows what is right, and why.'],
+  account: ['You have one minute to read the notes. They are in the order of the talk.', 'You hear one person talking, two times. Write one or two words in each gap, or a number.', 'Then the app shows what is right, and why. A wrong letter makes an answer wrong.'],
 };
 const stepsOf = (exam: Exam, phase: HeardPhase): string[] => (phase === 'debate' && peopleIn(exam) > 2 ? STEPS.debate.with(1, `You hear ${inLetters(peopleIn(exam))} people who do not fully agree, two times. Choose the best answers.`) : STEPS[phase]);
 

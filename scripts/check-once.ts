@@ -35,6 +35,8 @@ export function typedFormat({ answer, accept, proof, limit }: { answer: string; 
   if (accept.some(w => w.split(/\s+/).some(v => !/\d/.test(v) && isNumber(v))) && !accept.some(w => /\d/.test(w))) bad(`${r}.accept`, 'has a number in words, but never in figures');
 }
 
+/** Sentences with gaps, as the page shows them: a line for each, with the number in its gap. */
+const sentencesOf = (items: unknown): string => (Array.isArray(items) ? items : []).map((i: Obj | null) => String(i?.sentence).replace('___', `[${String(i?.n)}]`)).join('\n');
 /** Checks who speaks in a recording, and what. Gives the turns, and the speakers as they stand there. */
 export function recordingFormat(x: unknown, p: string, speakers: readonly [least: number, most: number], { bad, obj, text, list, sound }: Tools): { said: string[]; people: Speaker[] } {
   const r = obj(x, p, ['id', 'speakers', 'turns']); sound(r.id, `${p}.id`);
@@ -46,8 +48,8 @@ export function recordingFormat(x: unknown, p: string, speakers: readonly [least
   });
   return { said, people };
 }
-/** Checks the questions about a recording. `said`: its turns. `kinds`: which kinds there may be. Gives their numbers, and the kinds that there are. */
-export function blocksFormat(x: unknown, p: string, said: readonly string[], kinds: readonly Block['type'][], { bad, obj, text, texts, list, exercise }: Tools): { numbers: unknown[]; kinds: string[] } {
+/** Checks the questions about a recording. `said`: its turns. `kinds`: which kinds there may be. `sentences`: the gaps may stand in whole sentences, and then there is no `text`. Gives their numbers, and the kinds that there are. */
+export function blocksFormat(x: unknown, p: string, said: readonly string[], kinds: readonly Block['type'][], { bad, obj, text, texts, list, exercise }: Tools, sentences = false): { numbers: unknown[]; kinds: string[] } {
   const whole = said.join(' ');
   const proven = (y: unknown, q: string) => { const proof = text(y, q); if (proof && !said.some(t => t.includes(proof))) bad(q, 'is not in one turn of the recording, word for word'); return whole.indexOf(proof); };
   const numbers: unknown[] = [], places: { q: string; at: number }[] = [];
@@ -63,8 +65,8 @@ export function blocksFormat(x: unknown, p: string, said: readonly string[], kin
   function gaps(y: unknown, q: string) {
     const o = obj(y, q, ['type', 'limit', 'groups']), l = obj(o.limit, `${q}.limit`, ['words', ...(has(o.limit, 'number') ? ['number'] : [])]), limit = l as unknown as Limit; if (![1, 2, 3].includes(Number(l.words))) bad(`${q}.limit.words`, 'must be 1, 2 or 3'); if (l.number !== undefined && typeof l.number !== 'boolean') bad(`${q}.limit.number`, 'must be true or false');
     list(o.groups, `${q}.groups`, 1, 10, (z, g) => {
-      const c = obj(z, g, [...(has(z, 'heading') ? ['heading'] : []), 'text', 'items']), shown = text(c.text, `${g}.text`); if (c.heading !== undefined) text(c.heading, `${g}.heading`);
-      for (const s of shown.split('\n')) if (s.length > LINE) bad(`${g}.text`, `“${s}” has ${s.length} letters, and ${LINE} is the most`);
+      const free = sentences && !has(z, 'text'), c = obj(z, g, [...(has(z, 'heading') ? ['heading'] : []), ...(free ? [] : ['text']), 'items']), shown = free ? sentencesOf(c.items) : text(c.text, `${g}.text`); if (c.heading !== undefined) text(c.heading, `${g}.heading`);
+      if (!free) for (const s of shown.split('\n')) if (s.length > LINE) bad(`${g}.text`, `“${s}” has ${s.length} letters, and ${LINE} is the most`);
       const inLine = cutAt(shown).filter(s => typeof s === 'number'), items = list(c.items, `${g}.items`, 1, TEN, (i, r) => {
         const a = start(i, r, ['sentence', 'answer', 'accept', 'decoys']), sentence = text(a.sentence, `${r}.sentence`), answer = text(a.answer, `${r}.answer`), accept = texts(a.accept, `${r}.accept`, 1, 20);
         if (sentence.split('___').length !== 2) bad(`${r}.sentence`, 'must have one gap, written ___'); else if (!shown.split('\n').some(s => s.split(`[${String(a.n)}]`)[1] === sentence.split('___')[1])) bad(`${r}.sentence`, `does not end like the line of the text with [${String(a.n)}]`); // it may begin with more, where the line alone does not say enough
@@ -154,7 +156,7 @@ export function onceFormat(e: Obj, tools: Tools, rule: { minutes: readonly numbe
 
 /* ---------- What the form alone does not show ---------- */
 /** All that stands on the page about some questions. A gap is left out. */
-export const shownIn = (q: Block): string[] => (q.type === 'gaps' ? q.groups.flatMap(g => [g.heading ?? '', ...(g.text ?? '').replace(/\[\d+\]/g, '|').split('\n')]) : q.type === 'choose' ? q.items.flatMap(i => [i.ask ?? '', ...i.options]) : [q.ask ?? '', ...q.options.map(o => o.text ?? ''), ...(q.type === 'match' ? q.items.map(i => i.text) : [])]);
+export const shownIn = (q: Block): string[] => (q.type === 'gaps' ? q.groups.flatMap(g => [g.heading ?? '', ...(g.text ?? sentencesOf(g.items)).replace(/\[\d+\]/g, '|').split('\n')]) : q.type === 'choose' ? q.items.flatMap(i => [i.ask ?? '', ...i.options]) : [q.ask ?? '', ...q.options.map(o => o.text ?? ''), ...(q.type === 'match' ? q.items.map(i => i.text) : [])]);
 /** What would let somebody answer the questions of a recording without listening. `page`: all that stands on the page of its part, and `answers`: all that is typed there. */
 export function openly(x: Stretch, page: readonly string[], answers: ReturnType<typeof gapsOf>, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void) {
   const said = saidIn(x.recording), there = content(said);

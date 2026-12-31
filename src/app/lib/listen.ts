@@ -1,5 +1,6 @@
 import { elapsed, newClock, pause as rest, run, type Clock } from './clock.ts';
 import { onceOf, practiceOnce } from './once.ts';
+import { practiceTwice, twiceOf } from './twice.ts';
 import { HEARD, inStretches, isOnce, type Exam, type HeardPhase, type ToHear, type TwicePhase } from './types.ts';
 
 /**
@@ -39,8 +40,8 @@ const hear = ({ item }: Thing, part: TwicePhase, of: number, beep: string, numbe
 };
 /** The exam: the parts of one set, exactly as the official recording goes. */
 export function courseOf(exam: Exam, set: string): Course {
-  if (isOnce(exam.heard!)) return onceOf(exam, exam.heard, set);
-  const { lines, sets } = exam.heard!, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
+  const { heard } = exam; if (isOnce(heard!)) return onceOf(exam, heard, set); if (inStretches(heard!)) return twiceOf(exam, heard, set);
+  const { lines, sets } = heard!, chosen = sets.find(s => s.id === set)!, things: Thing[] = [], cues: Cue[] = [];
   HEARD.forEach((part, n) => {
     const p = PAUSES[part], ids = [chosen[part]].flat(), rules = lines.rules[n]!;
     cues.push(say(part, -1, lines.titles[n]!.id), { part, of: -1, is: 'wait', ms: p.title * 1000, why: 'pause' });
@@ -57,8 +58,8 @@ export function courseOf(exam: Exam, set: string): Course {
 }
 /** An exercise: one thing after the other, each with its time to read, and marked before the next one. The instructions stand on the page. Each part begins with its title: a phone lets a page make sounds only after one that a tap has started. */
 export function exerciseOf(exam: Exam, things: readonly Thing[]): Course {
-  if (isOnce(exam.heard!)) return practiceOnce(exam.heard, things);
-  const { lines } = exam.heard!;
+  const { heard } = exam; if (isOnce(heard!)) return practiceOnce(heard, things); if (inStretches(heard!)) return practiceTwice(exam, heard, things);
+  const { lines } = heard!;
   return { solo: true, plays: 2, things, cues: things.flatMap((t, of) => {
     const part = t.phase as TwicePhase, p = PAUSES[part], [first, second] = hear(t, part, of, lines.beep.id, undefined);
     return clean([...(things[of - 1]?.phase === part ? [] : [{ ...say(part, of, lines.titles[HEARD.indexOf(part)]!.id), title: true } as Cue]), ...(t.item.context ? [say(part, of, t.item.context.id)] : []), { part, of, is: 'wait', ms: (t.item.context ? p.context : p.rules) * 1000, why: 'read' }, ...first, ...second, { part, of, is: 'answer' }]);
