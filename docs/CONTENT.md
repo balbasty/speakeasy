@@ -369,6 +369,39 @@ No subject, card or question is one of IELTS's own, and no wording is copied fro
 
 No subject, question or card is one of PSI's own. A comparison of every five words in a row with its specification, information sheets, practice tests and sample answers (31 December 2026) found only common phrases such as “giving a friend advice about”, beside the five fixed questions.
 
+## The reading of Skills for English UKVI
+
+`several`, `inform` and `extended` in `content/skills-b2.json` are each `{ "papers": […] }`, with three papers. A paper is `{ id, title, subject, texts, questions }`, as for IELTS, and its questions have the numbers 1 to 10. A mock exam takes one paper of each, in any combination. This checks new ones, several files together:
+
+```sh
+node scripts/try-reading.ts --exam skills-b2 <file.json> …
+```
+
+| Part | Texts | Words, with titles | Questions |
+| --- | --- | --- | --- |
+| `several` | 5, with the letters `"1"` to `"5"` and a `kind` | 850 to 1,150, each text 150 to 250 | two `choose` for each text (`from`), in the order of the text |
+| `inform` | 1, such as a leaflet, a guide or a letter from a council | 450 to 600 | `agree` and `gaps`, at least 3 of each |
+| `extended` | 1 in seven paragraphs, A to G | 600 to 750 | `match`, and `choose` or `gaps`, at least 3 of each |
+
+- `choose` has three options. An answer in a gap has one or two words and/or a number, exactly as in the text.
+- `scripts/check-sections.ts` has every rule. `test/fixture/tiers.ts` is a complete made-up example.
+- The rules in “Questions that nobody can guess” below are for these papers too. The author has read them without the key, and has changed the questions that common sense could answer. **No independent reader has answered them yet,** neither with the texts nor without.
+- People, companies, councils and small places in the texts are made up. A real country, city or region is only named, with nothing about it that could be wrong.
+
+## The writing of Skills for English UKVI
+
+`sources.tasks` are the emails and posts, and `writing.tasks` the essays, six of each. This checks new ones:
+
+```sh
+node scripts/try-writing.ts --exam skills-b2 <file.json>
+```
+
+- A task is `{ id, title, subject, genre, prompt, cover, words, checklist, model }`. Ids begin with `message-` or `essay-`. `genre` is `email`, `forum post`, `blog post` or `essay`, and all three kinds of message occur.
+- `cover` has three `{ point, proof }`. The page shows each `point` with the task, so it begins with a small letter and has no full stop. `proof` is copied from the model answer, and is shown only afterwards.
+- `words` is `[100, 140]` for a message and `[150, 200]` for an essay. The model answer stays within them, because the real test lets nobody type more. An essay has no short forms.
+
+No text, question or task is one of PSI's own. The comparison above was made for them too, and found only common phrases of five or six words.
+
 ## PTE Academic UKVI
 
 The content is `content/pte-academic.json`. Its `bank` is one flat list of short items. `course` names the three sections of the mock exam: how many exercises of each kind (the least that the test has, or near it), how long it takes here (`minutes`), and the one clock that exercises without a time of their own share (`clock`). The check compares both with the test. Everything else in the file always stays the same. `EXAMPLES` in `test/fixture/bank.ts` has one item of each kind, and `src/app/items/types.ts` has the types. Ids are permanent, short, and used nowhere else in the app.
