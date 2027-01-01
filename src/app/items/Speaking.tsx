@@ -17,6 +17,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { HeardIt } from './HeardIt.tsx';
+import { EASY, easyHow, easyTimes } from './easy.ts';
 import { formOf, isOurs, often, placeOf, type Form } from './forms.ts';
 import { KINDS } from './kinds.ts';
 import { SAID_MIX } from './names.ts';
@@ -82,16 +83,16 @@ export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 's
   if (stage === 'round') return <Round key={count.current} exam={exam} phase={kind ?? MIXED} title={name} first={turns!} timed={timed} typed={typed} record={record} hands={hands.current} hearing={hearing} onAgain={again} onExit={exit} />;
   return <Frame page="practise">
     <Title sub={kind ? undefined : SAID_MIX.short} art={<Spot part={kind ?? 'mix'} />}>{name}</Title>
-    <section class="card"><h2>How it works</h2><ol class="how">{(kind ? (kind === 'retell' && info!.story ? STORY : HOW[kind]) : ['You see or hear one exercise at a time, and speak.', 'Afterwards you compare what you said with the text or the answer.']).map(x => <li key={x}>{x}</li>)}</ol>{!typed && <p><b>{JUDGE}</b></p>}
+    <section class="card"><h2>How it works</h2><ol class="how">{(kind ? (form.easy && easyHow(kind)) || (kind === 'retell' && info!.story ? STORY : HOW[kind]) : ['You see or hear one exercise at a time, and speak.', 'Afterwards you compare what you said with the text or the answer.']).map(x => <li key={x}>{x}</li>)}</ol>{!typed && <p><b>{form.easy ? EASY.judge : JUDGE}</b></p>}
       {form.silence && kind !== 'intro' && <p>{HARD}</p>}{info && <p class="soft">In the test this is “{info.official}”. It comes {often(info)}.</p>}</section>
     {long && all.length > 1 && <section class="card"><h2>What it is about</h2><Choice label="Practise with" value={pick} folded="Choose a subject" onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the test' }, ...all.map(i => ({ value: i.id, name: i.title, more: uses(i.id) ? 'Practised before.' : '' }))]} /></section>}
     <section class="card start"><h2>Ready?</h2>{!long && <div class="how-many"><p id="how-many">How many exercises?</p><div class="seg" role="group" aria-labelledby="how-many">{NUMBERS.map(x => <button key={x} type="button" aria-pressed={x === n} onClick={() => setN(x)}>{x}</button>)}</div></div>}
       {kind === 'hear-answer' && <div class="how-many"><p id="how-answer">How do you want to answer?</p><div class="seg" role="group" aria-labelledby="how-answer"><button type="button" aria-pressed={!types} onClick={() => setTypes(false)}>Speak</button><button type="button" aria-pressed={types} onClick={() => setTypes(true)}>Type</button></div>
         <p class="soft">{types ? 'In the test you speak. Typing is for places where you cannot. The app checks what you type, and there is no clock.' : 'As in the test. Afterwards you see the answers, and say yourself which ones you had.'}</p></div>}
       {typed ? <><div class="row"><button type="button" class="btn main" onClick={() => void begin(false)}>Start</button></div><p class="soft">You need sound: headphones are best. Your points are saved from the third exercise on. What you type is not.</p></> : <><div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>{ours ? 'With a clock' : 'As in the test'}</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div>
-        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} ${kind === 'hear-answer' ? 'for each answer' : 'to speak'}. ${WHOSE[info!.ours?.includes('speak') ? (prepare && !info!.ours.includes('prepare') ? 'speak' : 'all') : info!.ours?.includes('prepare') ? 'prepare' : 'none']}The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
+        <p class="soft">{!timed ? (form.easy ? EASY.own : 'There is no clock while you get ready and speak. You begin and stop with a tap.') : kind && form.easy ? easyTimes(prepare ? inWords(prepare) : '', inWords(speak), kind === 'hear-answer', { prepare: !!info!.ours?.includes('prepare'), speak: !!info!.ours?.includes('speak') }) : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} ${kind === 'hear-answer' ? 'for each answer' : 'to speak'}. ${WHOSE[info!.ours?.includes('speak') ? (prepare && !info!.ours.includes('prepare') ? 'speak' : 'all') : info!.ours?.includes('prepare') ? 'prepare' : 'none']}The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
       <div class="row"><button type="button" class="btn main" onClick={() => void begin(true)}>Start and record</button><button type="button" class="btn" onClick={() => void begin(false)}>Start without recording</button></div>
-      <p class="soft">{(kind ? KINDS[kind].needs.sound : true) && 'You need sound: headphones are best. '}The microphone is on only while you speak. A recording is only on this page. It is deleted when you go on or leave.</p></>}</section>
+      <p class="soft">{form.easy ? <>{kind && KINDS[kind].needs.sound && EASY.sound}{EASY.care}</> : <>{(kind ? KINDS[kind].needs.sound : true) && 'You need sound: headphones are best. '}The microphone is on only while you speak. A recording is only on this page. It is deleted when you go on or leave.</>}</p></>}</section>
   </Frame>;
 }
 
@@ -142,7 +143,7 @@ export function Compare({ form, item, said, open, again = false, hearing, onTick
     {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' || item.kind === 'picture' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : placeOf(form, item.kind).story ? 'story' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick?.(ts); }} /></section>}
     {open && 'model' in item && <section class="card"><h2 ref={model} tabIndex={-1}>An example</h2><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></section>}
     {!onRedo && 'model' in item && <section class="card flat"><details><summary>Show an example</summary><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></details></section>}
-    {item.kind !== 'picture' && <Matter item={item} />}{!hasSound(item) || item.kind !== 'short-answer' ? <p class="soft">{JUDGE} Only you, or a person who listens, can say how good it was.</p> : null}
+    {item.kind !== 'picture' && <Matter item={item} />}{!hasSound(item) || item.kind !== 'short-answer' ? <p class="soft">{form.easy ? EASY.judge : `${JUDGE} Only you, or a person who listens, can say how good it was.`}</p> : null}
   </>;
 }
 /** “An apple” is as right as “apple”, and the page says so once. */

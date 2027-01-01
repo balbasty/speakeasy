@@ -1,0 +1,1995 @@
+{
+  "id": "pte-home-a2",
+  "name": "PTE Home A2",
+  "level": "A2",
+  "source": "https://www.pearsonpte.com/pte-home/pte-home-a2/",
+  "greeting": [],
+  "closing": [],
+  "mock": {
+    "minutes": 0,
+    "start": [],
+    "end": [],
+    "parts": []
+  },
+  "course": {
+    "sections": [
+      { "id": "speaking-listening", "minutes": 20, "blocks": [
+        { "kind": "repeat", "count": 22 }, { "kind": "picture", "count": 5 }, { "kind": "retell", "count": 5 } ] }
+    ]
+  },
+  "bank": [
+    {
+      "kind": "repeat",
+      "id": "sb-milk",
+      "title": "For breakfast",
+      "level": "A2",
+      "recording": {
+        "id": "sb-milk",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There is some milk left in the fridge."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-plates",
+      "title": "After lunch",
+      "level": "A2",
+      "recording": {
+        "id": "sb-plates",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can you put the plates on the table, please?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-shower",
+      "title": "Before work",
+      "level": "A2",
+      "recording": {
+        "id": "sb-shower",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I have a quick shower every morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-lamp",
+      "title": "Not so dark",
+      "level": "A2",
+      "recording": {
+        "id": "sb-lamp",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We bought a new lamp for the living room."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-lift",
+      "title": "No stairs today",
+      "level": "A2",
+      "recording": {
+        "id": "sb-lift",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The lift is working again."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-floor",
+      "title": "Where I live",
+      "level": "A2",
+      "recording": {
+        "id": "sb-floor",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My flat is on the second floor."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-noise",
+      "title": "Last night",
+      "level": "A2",
+      "recording": {
+        "id": "sb-noise",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I didn't sleep well because of the noise."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-cushion",
+      "title": "On the sofa",
+      "level": "A2",
+      "recording": {
+        "id": "sb-cushion",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The cat is sleeping on my jacket."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-clean",
+      "title": "Saturday at home",
+      "level": "A2",
+      "recording": {
+        "id": "sb-clean",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We clean the whole house on Saturdays."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-oven",
+      "title": "It smells good",
+      "level": "A2",
+      "recording": {
+        "id": "sb-oven",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bread is still in the oven."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-rent",
+      "title": "Money",
+      "level": "A2",
+      "recording": {
+        "id": "sb-rent",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I pay the rent on the first of the month."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-door2",
+      "title": "Somebody is there",
+      "level": "A2",
+      "recording": {
+        "id": "sb-door2",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Could you open the door for me?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-cheese",
+      "title": "At the supermarket",
+      "level": "A2",
+      "recording": {
+        "id": "sb-cheese",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I need some cheese and a bag of rice."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-size",
+      "title": "In the shop",
+      "level": "A2",
+      "recording": {
+        "id": "sb-size",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Do you have this shirt in a bigger size?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-open",
+      "title": "Shopping late",
+      "level": "A2",
+      "recording": {
+        "id": "sb-open",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The supermarket is open until ten o'clock."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-change",
+      "title": "At the till",
+      "level": "A2",
+      "recording": {
+        "id": "sb-change",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Here is your change and your receipt."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-cheap",
+      "title": "A good price",
+      "level": "A2",
+      "recording": {
+        "id": "sb-cheap",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "These shoes were cheaper than my old ones."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-list",
+      "title": "Do not forget",
+      "level": "A2",
+      "recording": {
+        "id": "sb-list",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I left my shopping list at home."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-fresh",
+      "title": "At the baker's",
+      "level": "A2",
+      "recording": {
+        "id": "sb-fresh",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The cakes are fresh this morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-look",
+      "title": "In town",
+      "level": "A2",
+      "recording": {
+        "id": "sb-look",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'm looking for a present for my sister."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-gloves",
+      "title": "In winter",
+      "level": "A2",
+      "recording": {
+        "id": "sb-gloves",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You can find warm gloves on the first floor."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-closed",
+      "title": "Too early",
+      "level": "A2",
+      "recording": {
+        "id": "sb-closed",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The shop doesn't open before nine."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-head",
+      "title": "Not feeling well",
+      "level": "A2",
+      "recording": {
+        "id": "sb-head",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I have a headache, so I'm going to bed."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-doctor",
+      "title": "It is urgent",
+      "level": "A2",
+      "recording": {
+        "id": "sb-doctor",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can I see a doctor this afternoon?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-water",
+      "title": "Good for you",
+      "level": "A2",
+      "recording": {
+        "id": "sb-water",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Try to drink more water every day."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-foot",
+      "title": "A bad day",
+      "level": "A2",
+      "recording": {
+        "id": "sb-foot",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "He hurt his foot at football yesterday."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-better",
+      "title": "Two days later",
+      "level": "A2",
+      "recording": {
+        "id": "sb-better",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My daughter is feeling much better today."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-form",
+      "title": "At the desk",
+      "level": "A2",
+      "recording": {
+        "id": "sb-form",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Please write your name and address here."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-wait",
+      "title": "In the waiting room",
+      "level": "A2",
+      "recording": {
+        "id": "sb-wait",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The dentist will see you in ten minutes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-teeth",
+      "title": "Before bed",
+      "level": "A2",
+      "recording": {
+        "id": "sb-teeth",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The children are brushing their teeth."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-start",
+      "title": "My working day",
+      "level": "A2",
+      "recording": {
+        "id": "sb-start",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I start work at half past seven."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-boss",
+      "title": "A new boss",
+      "level": "A2",
+      "recording": {
+        "id": "sb-boss",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our new manager is very friendly."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-break",
+      "title": "Time for a coffee",
+      "level": "A2",
+      "recording": {
+        "id": "sb-break",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Let's have a break after this meeting."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-shift",
+      "title": "Late home",
+      "level": "A2",
+      "recording": {
+        "id": "sb-shift",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "She is working in the evenings this week."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-office",
+      "title": "My place",
+      "level": "A2",
+      "recording": {
+        "id": "sb-office",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My desk is next to the window."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-email",
+      "title": "A short message",
+      "level": "A2",
+      "recording": {
+        "id": "sb-email",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'll send you an email tomorrow morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-job",
+      "title": "Looking for work",
+      "level": "A2",
+      "recording": {
+        "id": "sb-job",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My brother wants to find a job in a hotel."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-uniform",
+      "title": "My clothes",
+      "level": "A2",
+      "recording": {
+        "id": "sb-uniform",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We wear a blue uniform at work."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-printer",
+      "title": "It does not print",
+      "level": "A2",
+      "recording": {
+        "id": "sb-printer",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There's no more paper in the printer."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-thanks",
+      "title": "A nice team",
+      "level": "A2",
+      "recording": {
+        "id": "sb-thanks",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Thank you for helping me with these boxes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-bus",
+      "title": "No seats",
+      "level": "A2",
+      "recording": {
+        "id": "sb-bus",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bus was full this morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-taxi",
+      "title": "It is late",
+      "level": "A2",
+      "recording": {
+        "id": "sb-taxi",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We took a taxi because it was raining."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-ticket",
+      "title": "At the ticket office",
+      "level": "A2",
+      "recording": {
+        "id": "sb-ticket",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Two tickets to the city centre, please."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-left",
+      "title": "The way there",
+      "level": "A2",
+      "recording": {
+        "id": "sb-left",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bank is on the left, after the bridge."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-park",
+      "title": "With the car",
+      "level": "A2",
+      "recording": {
+        "id": "sb-park",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You can't park here on weekdays."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-seat",
+      "title": "On the train",
+      "level": "A2",
+      "recording": {
+        "id": "sb-seat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "This seat is free if you want it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-drive",
+      "title": "The quickest way",
+      "level": "A2",
+      "recording": {
+        "id": "sb-drive",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It takes twenty minutes by car."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-stop",
+      "title": "A question for the driver",
+      "level": "A2",
+      "recording": {
+        "id": "sb-stop",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Does this bus stop near the library?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-plane",
+      "title": "A long trip",
+      "level": "A2",
+      "recording": {
+        "id": "sb-plane",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our plane arrives at six in the evening."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-beach",
+      "title": "A day out",
+      "level": "A2",
+      "recording": {
+        "id": "sb-beach",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It was too cold to swim in the sea."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-map",
+      "title": "In a new town",
+      "level": "A2",
+      "recording": {
+        "id": "sb-map",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Is there a good restaurant near here?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-hotel",
+      "title": "Our holiday",
+      "level": "A2",
+      "recording": {
+        "id": "sb-hotel",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We'd like to stay for one more night."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-school",
+      "title": "In the afternoon",
+      "level": "A2",
+      "recording": {
+        "id": "sb-school",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The children finish school at three."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-class",
+      "title": "Learning",
+      "level": "A2",
+      "recording": {
+        "id": "sb-class",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My English class is on Wednesday evening."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-book",
+      "title": "Good to read",
+      "level": "A2",
+      "recording": {
+        "id": "sb-book",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'm reading a book about animals."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-friend",
+      "title": "A nice surprise",
+      "level": "A2",
+      "recording": {
+        "id": "sb-friend",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I met an old friend at the market."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-birthday",
+      "title": "An invitation",
+      "level": "A2",
+      "recording": {
+        "id": "sb-birthday",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Are you coming to my birthday party on Sunday?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-neighbour",
+      "title": "Next door",
+      "level": "A2",
+      "recording": {
+        "id": "sb-neighbour",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My neighbours have three young children."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-walk",
+      "title": "With the dog",
+      "level": "A2",
+      "recording": {
+        "id": "sb-walk",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We go for a walk after dinner."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-photo",
+      "title": "On holiday",
+      "level": "A2",
+      "recording": {
+        "id": "sb-photo",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My uncle took a lot of photos in Spain."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-music",
+      "title": "Turn it on",
+      "level": "A2",
+      "recording": {
+        "id": "sb-music",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "She listens to the radio in the kitchen."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-weather",
+      "title": "Tomorrow",
+      "level": "A2",
+      "recording": {
+        "id": "sb-weather",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It's going to be sunny at the weekend."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-coat",
+      "title": "Going out",
+      "level": "A2",
+      "recording": {
+        "id": "sb-coat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Take your coat, because it's getting cold."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-film",
+      "title": "What we did",
+      "level": "A2",
+      "recording": {
+        "id": "sb-film",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We saw a very funny film last week."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-phone",
+      "title": "No answer",
+      "level": "A2",
+      "recording": {
+        "id": "sb-phone",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I called you twice, but you were out."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sb-soon",
+      "title": "Goodbye",
+      "level": "A2",
+      "recording": {
+        "id": "sb-soon",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I hope we can meet again soon."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "picture",
+      "id": "pb-kitchen",
+      "title": "In the kitchen",
+      "level": "A2",
+      "scene": "kitchen",
+      "place": "a kitchen",
+      "shows": "There is a kitchen. A man is cooking in a big pot. He is in the middle. A girl is standing at a table on the left. She is cutting tomatoes. There is a bowl of salad on the table. A black cat is sitting on the floor. There is a window with a plant, and it is sunny.",
+      "points": [
+        "This is a kitchen.",
+        "A man is cooking.",
+        "A girl is cutting tomatoes.",
+        "There is a cat on the floor."
+      ],
+      "model": "I can see a man and a girl in a kitchen. The man is cooking in a big pot. The girl is standing at the table, and she is cutting tomatoes. There is a black cat on the floor. Maybe they are making dinner for the family."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-park",
+      "title": "In the park",
+      "level": "A2",
+      "scene": "park",
+      "place": "a park",
+      "shows": "There is a park. An old man is sitting on a bench under a tree. He is reading a newspaper. A woman is running with a brown dog. On the right, a boy is playing with a kite. There is some water with two ducks. The sun is shining.",
+      "points": [
+        "This is a park.",
+        "An old man is reading a newspaper.",
+        "A woman is running with a dog.",
+        "A boy is playing with a kite.",
+        "There are two ducks."
+      ],
+      "model": "I can see a park. It is a sunny day. On the left, an old man is sitting on a bench, and he is reading a newspaper. A woman is running with her dog. On the right, there is a boy with a kite. I think he is happy."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-market",
+      "title": "At the market",
+      "level": "A2",
+      "scene": "market",
+      "place": "a market",
+      "shows": "There is a street with a market. A man in a green shirt is selling fruit and vegetables. There are tomatoes, bananas and green apples. A woman is buying something. She has a basket in her hand. On the left there is a red bicycle. Behind the market there are houses.",
+      "points": [
+        "This is a market.",
+        "A man is selling fruit and vegetables.",
+        "A woman is buying something.",
+        "There is a bicycle on the left."
+      ],
+      "model": "This is a market in a town. A man is selling fruit and vegetables. I can see tomatoes, bananas and apples. A woman is buying something, and she has a basket in her hand. There is a red bicycle on the left. Maybe it is the woman's bicycle."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-beach",
+      "title": "At the beach",
+      "level": "A2",
+      "scene": "beach",
+      "place": "a beach",
+      "shows": "There is a beach, and the sun is shining. An old woman with a yellow hat is reading a book. She is sitting under an umbrella. A man and a girl are making a big castle out of sand. Somebody is swimming in the sea. There is a small boat on the water.",
+      "points": [
+        "This is a beach.",
+        "The sun is shining.",
+        "A woman is reading a book.",
+        "A man and a girl are making a sandcastle.",
+        "Somebody is swimming."
+      ],
+      "model": "I can see a beach, and the weather is good. On the left, an old woman is reading a book. A man and a girl are making a castle out of sand. Maybe they are on holiday. Somebody is swimming in the sea, and there is a small boat too."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-bus-stop",
+      "title": "At the bus stop",
+      "level": "A2",
+      "scene": "bus-stop",
+      "place": "a bus stop",
+      "shows": "It is raining. There is a bus stop on the left. A girl with a red bag is looking at her phone. A man in a wheelchair is next to her. He has a beard. A woman with long hair has a yellow umbrella. A red bus is coming. The driver is a woman.",
+      "points": [
+        "It is raining.",
+        "Three people are waiting for a bus.",
+        "A girl is looking at her phone.",
+        "A woman has a yellow umbrella.",
+        "A red bus is coming."
+      ],
+      "model": "This is a bus stop, and it is raining. Three people are waiting. A girl is looking at her phone. There is a man in a wheelchair next to her. I can see a woman with a yellow umbrella. A red bus is coming. I think they are going to work or to school."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-workshop",
+      "title": "In the workshop",
+      "level": "A2",
+      "scene": "workshop",
+      "place": "a workshop",
+      "shows": "There is a room with a red bicycle in the middle. A woman with red hair is repairing it. A boy is sitting on the floor, and he has a wheel. On the right, an older man has a red cup in his hand. There are tools on the wall. On the left there is a yellow radio.",
+      "points": [
+        "A woman is repairing a bicycle.",
+        "A boy has a wheel.",
+        "A man has a cup in his hand.",
+        "There are tools on the wall."
+      ],
+      "model": "I can see a room with tools on the wall. A woman is repairing a red bicycle. A boy is sitting on the floor, and he is helping her. He has a wheel. On the right, a man is standing with a cup in his hand. Maybe it is his bicycle."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-classroom",
+      "title": "In the classroom",
+      "level": "A2",
+      "scene": "classroom",
+      "place": "a classroom",
+      "shows": "There is a classroom. The teacher is a man with a beard and glasses. He is standing at the board. There is a picture of a house and the sun on the board. Two children are sitting at their desks. A girl has her hand up. A boy is writing, and there is an apple on his desk.",
+      "points": [
+        "This is a classroom.",
+        "The teacher is standing at the board.",
+        "A girl has her hand up.",
+        "A boy is writing."
+      ],
+      "model": "This is a classroom. I can see a teacher and two children. The teacher is standing at the board. There is a picture of a house on it. A girl has her hand up. Maybe she knows the answer. A boy is writing, and there is an apple on his desk."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-cafe",
+      "title": "In the café",
+      "level": "A2",
+      "scene": "cafe",
+      "place": "a café",
+      "shows": "There is a café. A man in a green pullover is sitting at a table with a woman. He is drinking coffee. There is a piece of cake on the table. A waiter is bringing two cups. On the right, a woman with glasses is working on her computer. Behind her there is a big cake.",
+      "points": [
+        "This is a café.",
+        "A man and a woman are sitting at a table.",
+        "A waiter is bringing two cups.",
+        "A woman is working on a computer."
+      ],
+      "model": "I can see a café. On the left, a man and a woman are sitting at a table. They are drinking coffee, and they have some cake. A waiter is bringing two cups. On the right, a woman is working on her computer. Maybe she likes it here because it is quiet."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-living-room",
+      "title": "In the living room",
+      "level": "A2",
+      "scene": "living-room",
+      "place": "a living room",
+      "shows": "There is a living room. A man with a beard is sitting on a sofa. He has a baby in his arms. A girl is sitting on the floor. She is playing with blocks. On the right, an old woman is playing the guitar. A brown dog is sleeping on the floor. There is a picture on the wall.",
+      "points": [
+        "This is a living room.",
+        "A man has a baby in his arms.",
+        "A girl is playing on the floor.",
+        "An old woman is playing the guitar.",
+        "A dog is sleeping."
+      ],
+      "model": "This is a living room. A man is sitting on the sofa with a baby. In front of him, a girl is playing on the floor. On the right, I can see an old woman, and she is playing the guitar. I think she is the grandmother. A brown dog is sleeping."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-garden",
+      "title": "In the garden",
+      "level": "A2",
+      "scene": "garden",
+      "place": "a garden",
+      "shows": "There is a garden with a house on the left. An old man is putting flowers in the ground. A girl in a red skirt is giving them water. On the right there is a big apple tree. Somebody in a pink shirt is standing on a ladder. There are a lot of apples in a basket.",
+      "points": [
+        "This is a garden with a house.",
+        "An old man is working with flowers.",
+        "A girl is giving them water.",
+        "Somebody is taking apples from a tree."
+      ],
+      "model": "I can see a house and a garden. An old man is planting flowers, and a girl is giving them water. Maybe he is her grandfather. On the right, there is a big tree with red apples. Somebody is standing on a ladder. There is a basket with apples under the tree."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-playground",
+      "title": "At the playground",
+      "level": "A2",
+      "scene": "playground",
+      "place": "a playground",
+      "shows": "There is a playground with trees behind it. A girl with red hair is sitting on a swing. A man with a red cap is pushing her. On the right, a boy is coming down a yellow slide. His arms are up. There is a red ball on the ground. The sun is shining.",
+      "points": [
+        "This is a playground.",
+        "A girl is sitting on a swing.",
+        "A man is standing behind her.",
+        "A boy is playing on the slide.",
+        "There is a ball."
+      ],
+      "model": "This is a playground, and it is a sunny day. I can see a man and two children. The girl is sitting on a swing, and the man is pushing her. Maybe he is her father. The boy is coming down the slide. There is a red ball on the ground."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-library",
+      "title": "In the library",
+      "level": "A2",
+      "scene": "library",
+      "place": "a library",
+      "shows": "There is a room with a lot of books. A woman with a red headscarf is standing on a small ladder. She is putting a book on the shelf. On the left, a boy is carrying six books. On the right, a woman with long hair is sitting in a big chair. She is reading. There is a window and a plant.",
+      "points": [
+        "This is a library.",
+        "A woman is putting a book on the shelf.",
+        "A boy is carrying a lot of books.",
+        "A woman is reading in a chair."
+      ],
+      "model": "I can see a library with a lot of books. In the middle, a woman is putting a book on the shelf. I think she works there. On the left, a boy is carrying six books. On the right, a woman is sitting in a big chair, and she is reading."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-station",
+      "title": "At the station",
+      "level": "A2",
+      "scene": "station",
+      "place": "a train station",
+      "shows": "There is a long train at a station. A man with a beard is waving to a girl. She is on the train, and she is waving too. On the right, a man is running with a red suitcase. On the left, a woman is sitting and eating a sandwich. There is a big clock. It is four o'clock.",
+      "points": [
+        "This is a train station.",
+        "A man is waving to a girl on the train.",
+        "A man is running with a suitcase.",
+        "A woman is eating.",
+        "It is four o'clock."
+      ],
+      "model": "This is a train station. I can see a long train. A man is waving to a girl on the train. On the right, a man is running with a red suitcase. Maybe he is late. On the left, a woman is eating a sandwich. It is four o'clock."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-snow",
+      "title": "A cold day",
+      "level": "A2",
+      "scene": "snow",
+      "place": "a street in winter",
+      "shows": "It is winter, and it is snowing. There are two houses. Two children are making a snowman. He has a black hat and a red scarf, and his nose is a carrot. On the left, somebody with a warm hat is moving the snow away from a house. There is a black cat at a window on the right.",
+      "points": [
+        "It is winter.",
+        "It is snowing.",
+        "Two children are making a snowman.",
+        "Somebody is moving the snow.",
+        "There is a cat at the window."
+      ],
+      "model": "It is a cold day in winter, and it is snowing. I can see two children. They are making a snowman with a black hat and a red scarf. On the left, somebody is moving the snow. There is a cat at the window. I think the cat does not like the snow."
+    },
+    {
+      "kind": "picture",
+      "id": "pb-painting",
+      "title": "A new colour",
+      "level": "A2",
+      "scene": "painting",
+      "place": "a room",
+      "shows": "There is a room with yellow paint on the wall. A man and a woman are painting it. The man has white clothes and a cap. The woman is standing on a ladder. A girl is sitting on the floor and eating pizza. On the left there are two big boxes with a plant on top.",
+      "points": [
+        "A man and a woman are painting a wall.",
+        "The colour is yellow.",
+        "The woman is standing on a ladder.",
+        "A girl is eating pizza.",
+        "There are two big boxes."
+      ],
+      "model": "I can see three people in a room. A man and a woman are painting the wall yellow. The woman is standing on a ladder. A girl is sitting on the floor, and she is eating pizza. There are two big boxes on the left. Maybe it is their new flat."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-rain",
+      "title": "In the rain",
+      "level": "A2",
+      "recording": {
+        "id": "tb-rain",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It was raining on Friday, and Mina had no umbrella. A man at the bus stop gave her his. “I live near here,” he said. On Monday she waited there at the same time. She gave him the umbrella and a box of biscuits. Now they often talk in the morning."
+          }
+        ]
+      },
+      "points": [
+        "Mina had no umbrella in the rain.",
+        "A man at the bus stop gave her his umbrella.",
+        "On Monday she gave it back.",
+        "She also gave him biscuits."
+      ],
+      "model": "It was raining, and Mina had no umbrella. A man at the bus stop gave her his umbrella. On Monday she gave it back, with a box of biscuits. Now they often talk."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-salt",
+      "title": "Dinner for friends",
+      "level": "A2",
+      "recording": {
+        "id": "tb-salt",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last week Karim cooked dinner for his friends. He made a big pot of soup, but he put in too much salt. Nobody could eat it. So his friend Ana went out and bought pizza for everybody. They had a very nice evening. Next time Karim wants to make a salad."
+          }
+        ]
+      },
+      "points": [
+        "Karim cooked soup for his friends.",
+        "There was too much salt in it.",
+        "Ana bought pizza for everybody.",
+        "Next time he wants to make a salad."
+      ],
+      "model": "Karim made soup for his friends. He put in too much salt, and nobody could eat it. So Ana bought pizza. They had a nice evening. Next time he wants to make a salad."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-door",
+      "title": "Late at night",
+      "level": "A2",
+      "recording": {
+        "id": "tb-door",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My aunt came home late from work. Her key did not open the door. She tried three times. Then an old man opened it. He was wearing pyjamas. It was not her flat! She was on the second floor, and she lives on the third. They both laughed, and she said sorry."
+          }
+        ]
+      },
+      "points": [
+        "A woman came home late.",
+        "Her key did not open the door.",
+        "An old man opened the door.",
+        "She was on the wrong floor."
+      ],
+      "model": "A woman came home late, and her key did not work. Then an old man opened the door. It was not her flat. She was on the wrong floor. They laughed, and she said sorry."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-bike",
+      "title": "Old but good",
+      "level": "A2",
+      "recording": {
+        "id": "tb-bike",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Paulo wanted to buy a bicycle, but new ones were too expensive. His neighbour had an old one in her garage. It was dirty, and it had no lights. She gave it to him for nothing. Paulo cleaned it and painted it green. Now it looks like new, and his neighbour wants it back!"
+          }
+        ]
+      },
+      "points": [
+        "Paulo wanted a bicycle, but new ones were too expensive.",
+        "His neighbour gave him an old one.",
+        "He cleaned it and painted it.",
+        "Now the neighbour wants it back."
+      ],
+      "model": "Paulo wanted a bicycle, but he did not have much money. His neighbour gave him an old one. It was dirty. He cleaned it and painted it green. Now she wants it back!"
+    },
+    {
+      "kind": "retell",
+      "id": "tb-pool",
+      "title": "Never too old",
+      "level": "A2",
+      "recording": {
+        "id": "tb-pool",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hamid is fifty, and last winter he learned to swim. In the first lesson he was afraid, and he stayed near the wall. His teacher was only nineteen, but she was very kind. In spring he swam across the pool for the first time. This summer he is going to swim in the sea."
+          }
+        ]
+      },
+      "points": [
+        "Hamid is fifty and learned to swim.",
+        "At first he was afraid.",
+        "His teacher was young and kind.",
+        "This summer he is going to swim in the sea."
+      ],
+      "model": "Hamid is fifty. Last winter he learned to swim. At first he was afraid, but his teacher was very kind. Then he swam across the pool. This summer he is going to swim in the sea."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-sound",
+      "title": "A strange sound",
+      "level": "A2",
+      "recording": {
+        "id": "tb-sound",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "On Sunday morning Olga could not find her phone. She looked in her bag, in the car and under the bed. Then her son called her number. They heard something in the kitchen. The phone was in the fridge, next to the milk. It was very cold, but it still worked."
+          }
+        ]
+      },
+      "points": [
+        "Olga could not find her phone.",
+        "She looked in many places.",
+        "Her son called her number.",
+        "The phone was in the fridge."
+      ],
+      "model": "Olga could not find her phone. She looked in her bag and under the bed. Her son called her number, and they heard it in the kitchen. It was in the fridge! It was cold, but it worked."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-picnic",
+      "title": "Seventy years old",
+      "level": "A2",
+      "recording": {
+        "id": "tb-picnic",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My grandmother was seventy last Saturday. We wanted to have a picnic in the park, but it was too windy. So we put a big blanket on the floor of her living room. We sat there and ate sandwiches and cake. Then we played cards. She said it was her best birthday."
+          }
+        ]
+      },
+      "points": [
+        "It was a grandmother's birthday.",
+        "The family wanted a picnic in the park.",
+        "It was too windy.",
+        "They had the picnic on the floor at home."
+      ],
+      "model": "My grandmother was seventy. We wanted to have a picnic in the park, but it was windy. So we had it at home, on the floor. We ate cake and played cards. She was very happy."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-name",
+      "title": "The same name",
+      "level": "A2",
+      "recording": {
+        "id": "tb-name",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Yusuf started a new job in a restaurant last Monday. He got up early and put on a clean shirt. But when he arrived, the door was closed. It was the wrong restaurant! There are two with the same name in our town. He ran to the other one. He was only five minutes late."
+          }
+        ]
+      },
+      "points": [
+        "Yusuf started a new job in a restaurant.",
+        "He went to the wrong restaurant.",
+        "There are two with the same name.",
+        "He was only a little late."
+      ],
+      "model": "Yusuf had a new job in a restaurant. He got up early, but he went to the wrong place. There are two restaurants with the same name. He ran to the other one. He was five minutes late."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-plant",
+      "title": "A present from work",
+      "level": "A2",
+      "recording": {
+        "id": "tb-plant",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When Sofia left her old job, her friends there gave her a small plant. She put it in the bathroom and forgot it. For two months she gave it no water. Then one day it had a yellow flower. Now the plant is in her living room, and she waters it every Sunday."
+          }
+        ]
+      },
+      "points": [
+        "Sofia got a small plant from her friends at work.",
+        "She forgot it and gave it no water.",
+        "One day it had a flower.",
+        "Now she waters it every week."
+      ],
+      "model": "Sofia left her job, and her friends gave her a plant. She put it in the bathroom and forgot it. One day it had a yellow flower. Now it is in her living room, and she gives it water every Sunday."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-dog",
+      "title": "Every evening",
+      "level": "A2",
+      "recording": {
+        "id": "tb-dog",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My neighbour is eighty, and he has a big dog. Last month he broke his leg and could not walk. So the children in our street took the dog out every evening. Now his leg is better, but the children still come. They all go for a walk together, and then he buys them ice cream."
+          }
+        ]
+      },
+      "points": [
+        "An old man has a big dog.",
+        "He broke his leg.",
+        "The children took the dog out.",
+        "Now they all walk together."
+      ],
+      "model": "My neighbour is eighty and has a big dog. He broke his leg and could not walk. So the children took the dog out every evening. Now his leg is better, and they all walk together."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-asleep",
+      "title": "The last station",
+      "level": "A2",
+      "recording": {
+        "id": "tb-asleep",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Lena takes the train home from work. On Thursday she was very tired and fell asleep. She woke up at the last station, near the sea. The next train back was an hour later. So she walked on the beach and ate fish and chips. Now she wants to go there again with her sister."
+          }
+        ]
+      },
+      "points": [
+        "Lena fell asleep on the train.",
+        "She woke up at the last station, near the sea.",
+        "She had to wait for an hour.",
+        "She walked on the beach and ate there."
+      ],
+      "model": "Lena was very tired and fell asleep on the train. She woke up near the sea. There was no train for an hour. So she walked on the beach and ate fish and chips. She wants to go again."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-hair",
+      "title": "Before the wedding",
+      "level": "A2",
+      "recording": {
+        "id": "tb-hair",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It was the day before a wedding, and Marco's hairdresser was ill. So his brother cut his hair. It was his first time. One side was short, and the other side was long. Marco wore a hat all day at the wedding. In the photos he looks great, and everybody asks about the hat."
+          }
+        ]
+      },
+      "points": [
+        "Marco wanted a haircut before a wedding.",
+        "His brother cut his hair.",
+        "It did not look good.",
+        "Marco wore a hat at the wedding."
+      ],
+      "model": "Marco's hairdresser was ill, so his brother cut his hair. It was short on one side and long on the other. The next day there was a wedding, and Marco wore a hat. Everybody liked it."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-ball",
+      "title": "Saturday afternoon",
+      "level": "A2",
+      "recording": {
+        "id": "tb-ball",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "On Saturdays the children in our street play football. Last week their ball landed on the roof of the bakery. The baker was not angry. He got a long ladder and climbed up. There were three more balls on the roof! He gave them all to the children. Then he played with them for an hour."
+          }
+        ]
+      },
+      "points": [
+        "The children were playing football in the street.",
+        "Their ball landed on a roof.",
+        "The baker climbed up and found more balls.",
+        "Then he played with them."
+      ],
+      "model": "Some children were playing football. Their ball landed on the roof of the bakery. The baker climbed up and found three more balls. He gave them to the children, and then he played football too."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-bread",
+      "title": "At the window",
+      "level": "A2",
+      "recording": {
+        "id": "tb-bread",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There was no shop in our village. So two sisters made bread at home and sold it from their kitchen window. At first they only opened on Fridays. But every week more people came. Now the sisters have a real shop next to the post office. Their father makes the coffee there."
+          }
+        ]
+      },
+      "points": [
+        "There was no shop in the village.",
+        "Two sisters sold bread from their kitchen window.",
+        "More and more people came.",
+        "Now they have a real shop."
+      ],
+      "model": "Our village had no shop. Two sisters made bread and sold it from their window, but only on Fridays. Many people came. Now they have a real shop, and their father makes coffee there."
+    },
+    {
+      "kind": "retell",
+      "id": "tb-shy",
+      "title": "After the lesson",
+      "level": "A2",
+      "recording": {
+        "id": "tb-shy",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Tomas learns English on Tuesday evenings. In his first lesson he did not say a word, because he was shy. After the lesson, a woman from Japan asked him the time. They live in the same street! Now they walk home together every week, and they only speak English."
+          }
+        ]
+      },
+      "points": [
+        "Tomas learns English in the evening.",
+        "At first he was shy and did not speak.",
+        "He met a woman from Japan.",
+        "Now they walk home together and speak English."
+      ],
+      "model": "Tomas learns English on Tuesdays. At first he was very shy. Then he met a woman from Japan. They live in the same street. Now they walk home together, and they only speak English."
+    }
+  ]
+}

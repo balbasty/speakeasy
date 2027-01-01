@@ -11,6 +11,7 @@ import { Icon, type IconName } from '../ui/bits.tsx';
 import { Figures } from '../ui/Figures.tsx';
 import { Session } from '../ui/Session.tsx';
 import { drawingOf } from './drawn.ts';
+import { easyDo } from './easy.ts';
 import { placeOf, type Form } from './forms.ts';
 import { Bar, useOnce, type Hearing } from './Round.tsx';
 import * as say from './say.ts';
@@ -35,13 +36,13 @@ export function Heard({ item, hearing, onPass, onHeard, onAnew, ...rest }: Omit<
   useLayoutEffect(() => { if (over) onHeard?.(); }, [over]); if (over && !onHeard) return <Speak item={item} heard {...rest} />;
   const main = o.is === 'look' && !rest.onCut && !head ? <button key="main" type="button" class="btn main" onClick={play}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { if (onAnew) return onAnew(); hearing.player.open(); rest.hands?.wake(); again(); }}>Start this exercise again</button> : o.is === 'blocked' || o.is === 'missing' ? <button key="main" type="button" class="btn main" onClick={play}>Play the sound</button> : <button key="main" type="button" class="btn main" aria-disabled>{rest.onCut ? 'Next' : 'Listen'}</button>;
   return <Session title={rest.title} onLeave={rest.onLeave} aside={rest.aside} scrollKey="do" actions={<>{main}{o.is === 'missing' && <button type="button" class="btn quiet" onClick={onPass}>Go on without it</button>}</>}>
-    <Bar o={o} left={left} soon={head ? 'The question comes in' : 'The sound starts in'} /><Head item={item} head={head} />
+    <Bar o={o} left={left} soon={head ? 'The question comes in' : 'The sound starts in'} /><Head form={rest.form} item={item} head={head} />
     {o.is === 'blocked' ? <Says>Your browser wants a tap before it plays a sound.</Says> : o.is === 'missing' ? <Says>This sound is not here. Check your connection. If you go on without it, this exercise is not counted.</Says> : o.is === 'cut' && <Says>The sound was interrupted. Start this exercise again{head && ' with the story'}: it still counts once.</Says>}
     <Matter item={item} /><p class="sr" role="status">{o.is === 'look' && !head && `The sound starts in ${item.look ?? placeOf(rest.form, item.kind).look} seconds.`}</p>
   </Session>;
 }
 export const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" role="alert"><Icon name="info" size={20} /> <span>{children}</span></p>;
-function Head({ item, head, focus = true }: { item: Spoken; head?: string | undefined; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{head ?? item.title}</h1><p>{head ? 'Listen, and answer in a few words.' : DO[item.kind]}</p></header>; }
+function Head({ form, item, head, focus = true }: { form: Form; item: Spoken; head?: string | undefined; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{head ?? item.title}</h1><p>{head ? 'Listen, and answer in a few words.' : (form.easy && easyDo(item.kind)) || DO[item.kind]}</p></header>; }
 /** What stays on the page while somebody gets ready and speaks. */
 export const Matter = ({ item }: { item: Spoken }) => (item.kind === 'intro' ? <section class="card"><p>{item.prompt}</p></section> : item.kind === 'read-aloud' ? <section class="card reading"><Paragraphs text={item.text} /></section> : item.kind === 'situation' ? <section class="card"><Paragraphs text={item.text} /></section> : item.kind === 'figure' ? <Figures of={[item.figure]} /> : item.kind === 'picture' ? <Scene item={item} /> : null);
 /** Whoever cannot see it learns only where it is, because more would be the answer. After the exercise, all that it shows is there in words. */
@@ -86,7 +87,7 @@ export function Speak({ form, item, head, heard = false, timed, mic, hands, titl
   const main = s.is === 'speaking' ? <button key="main" type="button" class="btn main" onClick={() => (taking.current ? taking.current.stop() : aloud())}>{onCut ? 'Next' : rec ? 'Stop' : 'I have finished'}</button> : s.is === 'opening' || s.is === 'over' || (onCut && s.is === 'prepare') ? <button key="main" type="button" class="btn main" aria-disabled>{onCut ? 'Next' : rec ? 'Starting…' : 'Speak'}</button> : <button key="main" type="button" class="btn main" onClick={() => void start(false)}>{rec ? 'Record' : 'Speak'}{s.is === 'prepare' && timed && ' now'}</button>;
   return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="do" actions={<>{main}{s.is === 'wait' && rec && !!problem && <button type="button" class="btn quiet" onClick={() => { mic.current = false; void start(false); }}>Without recording</button>}</>}>
     <div class={`soundbar once saying ${s.is}`}><Icon name={icon} size={22} /><p><b>{s.is === 'opening' && !rec ? NOW.speaking[1] : what}</b>{left !== null && <span class="count"> {minutes(left)}</span>}{s.is === 'speaking' && rec && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}</p></div>
-    {picture && <Matter item={item} />}<Head item={item} head={head} focus={!heard} />{problem && <Says>{problem}</Says>}{!picture && <Matter item={item} />}
+    {picture && <Matter item={item} />}<Head form={form} item={item} head={head} focus={!heard} />{problem && <Says>{problem}</Says>}{!picture && <Matter item={item} />}
     <p class="sr" role="status">{s.is === 'prepare' && left !== null ? `Get ready. You have ${inWords(prepare)}.` : s.is === 'speaking' ? `Speak now.${rec ? ' We are recording.' : ''}` : ''}</p>
   </Session>;
 }

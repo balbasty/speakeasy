@@ -15,6 +15,7 @@ import { addPractice, newState, parseState, type Practice, type State } from '..
 import type { Exam } from '../src/app/lib/types.ts';
 import { fixture } from './fixture/content.ts';
 import { SHORT, banked } from './fixture/bank.ts';
+import { homelyA2 } from './fixture/pte-home-a2.ts';
 import { homely } from './fixture/pte-home-b1.ts';
 
 const real = JSON.parse(readFileSync(new URL('../content/pte-academic.json', import.meta.url), 'utf8')) as Exam, exam = banked(), short: Exam = { ...exam, course: SHORT };
@@ -156,4 +157,15 @@ describe('the whole of PTE Home', () => {
   });
   it('asks nothing of a story that was not counted, and an older practice stays as it was', () => { const s = begin(sit(H, 'test', testOf(H, none, chance(1)), T), T), i = story(s); expect(withHad([], s, i, [true, true, true])).toBeNull(); const old = { ...practiceWith(null, i, { secs: 5 }, T - 9)! }; expect(withHad([old], s, i, [true, true, true])).toBeNull(); });
   it('goes on after a reload, also in a story, which is lost', () => { const disk = (() => { const m = new Map<string, string>(); return () => ({ getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }); })(); let s = at(sit(H, 'test', testOf(H, none, chance(1)), T), 25); writeRun(noteOf(s, 'pte-home-b1', T), disk); const back = readRun(H, T, disk)!; expect([back.is, back.at, back.mode]).toEqual(['ready', 25, 'test']); expect(past(back, T)).toMatchObject({ is: 'ready', at: 26, cuts: 1 }); s = past({ ...back, at: 28 }, T); expect(s.is).toBe('over'); });
+});
+
+describe('the whole of PTE Home A2', () => {
+  const H = homelyA2(), G = FORMS['pte-home-a2']!, home = JSON.parse(readFileSync(new URL('../content/pte-home-a2.json', import.meta.url), 'utf8')) as Exam;
+  it('has 32 exercises, and three sittings without the same one', () => {
+    expect(isWhole(home)).toBe(true); const uses = new Map<string, number>(), seen: string[] = []; for (const n of [1, 2, 3]) { const items = testOf(home, id => uses.get(id) ?? 0, chance(n)); expect(items.map(i => i.kind)).toEqual([...Array(22).fill('repeat'), ...Array(5).fill('picture'), ...Array(5).fill('retell')]); for (const i of items) { uses.set(i.id, 1); seen.push(i.id); } } expect(new Set(seen).size).toBe(96);
+  });
+  it('takes as long as the page says, if nobody hurries', () => { // in the real sounds a sentence is about 3 seconds long, and a story 23
+    const [part] = home.course!.sections, secs = part!.blocks.reduce((n, { kind, count }) => { const { clock, look = 0 } = placeOf(G, kind); return clock.is === 'spoken' ? n + count * (look + (kind === 'repeat' ? 3 : kind === 'retell' ? 23 : 0) + clock.prepare + clock.speak + 1) : n; }, 0); expect(Math.abs(secs / 60 - part!.minutes)).toBeLessThan(1);
+  });
+  it('speaks of no right answers at the end', () => { let s = begin(sit(H, 'test', testOf(H, none, chance(1)), T), T), ps: Practice[] = []; for (let n = 0; n < 32; n++) { const before = goingOn(ps, s), p = practiceWith(before, s.items[s.at]!, { secs: 9 }, T)!; s = done({ ...s, pid: p.id }, s.at, T); ps = [...ps.filter(x => x.id !== p.id), p]; } expect(s.is).toBe('over'); expect(resultsOf(ps, s)[0]!.lines.map(l => l.text).join(' ')).not.toMatch(/right|points/); });
 });

@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -228,6 +228,17 @@ Checked on 31 December 2026 on Pearson's pages about [the test](https://www.pear
 - A picture to describe: 25 seconds to get ready, which is official, and 40 to speak, which is ours. The drawings are in `src/app/ui/scenes/`, apart from the exercise, and only this exam loads them, together with its content, so the time never starts without a picture. Whoever cannot see the picture hears only what place it is, because more would be the answer. After the exercise, everything that it shows is there in words.
 - The mock exam is always the whole test, in one piece: 17 sentences, and 4 each of the pictures, the stories to tell again and the stories with questions. That takes about 22 minutes with our times. With 5 of each it would take about 26. The order is that of Pearson's page, and nobody says if the test always keeps to it. It uses the run of PTE Academic (`sit.ts`, `Test.tsx`). A story with its questions is one exercise there: what a call cuts counts as heard, nothing begins again, and a reload loses the whole story. Afterwards the learner says for each question “I had it” or “I did not”, and the results call that their own check. There are no points and no result.
 - A story with questions: everything is heard once. The order is plain data in `src/app/items/story.ts`, and whoever gives something names the turn and the question that it is for, so what comes late changes nothing. After a call, or after the page was hidden while the clock ran, the whole exercise begins again, and counts once. A learner can speak, as in the test, and then says for each question “I had it” or “I did not”. Or a learner can type, and the app marks it. Ticks and points are stored apart, so the pages never mix what the app has checked with what somebody has checked alone. Neither a recording nor a typed answer is stored.
+
+## The exam: PTE Home A2
+
+Checked on 31 December 2026 on [Pearson's page about A2](https://www.pearsonpte.com/pte-home/pte-home-a2/) and in the same specification, and who needs it on 1 January 2027 on [GOV.UK](https://www.gov.uk/uk-family-visa/knowledge-of-english).
+
+- 25 minutes on the page (the specification says 20), speaking and listening, and three types: Repeat Sentence (22 or 23; the specification says 20 to 23), Describe Image (4 or 5) and Retell Story (4 or 5). The page has the heading “Conversation: Listen and Answer” above the last one, but its text is about a story to tell again, and so is the specification. We follow those.
+- **The page for A2 gives no times.** All of them are ours, and they are those of B1: 15 seconds for a sentence, 25 and 40 for a picture, 10 and 30 for a story.
+- The mock exam has 22 sentences, 5 pictures and 5 stories, in the order of the page. With our times it takes about 20 minutes, and the page before it says why that is less than 25. The bank has 66 sentences, so three mock exams come without the same one.
+- Who it is for: GOV.UK asks for A2 or higher, in speaking and listening, from a partner or a parent with a family visa who passed A1 before and wants to stay after two and a half years. The page about the exam says that first, and Home says it in place of the card about settling. It says too that A2 is not enough to settle.
+- **The pages speak in easy words** for an exam with `easy` in `src/app/items/forms.ts`. Only what was too hard has a second text, in `src/app/items/easy.ts`. The exercises have the same names, and the code is the same.
+- PTE Home is one entry in the list, with a button for each level, as Skills for English has. Each level has its own practice, exam date and sounds.
 
 ## The exam: LanguageCert Academic SELT
 

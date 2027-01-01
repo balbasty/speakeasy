@@ -17,6 +17,7 @@ describe('the sounds of an exam', () => {
     expect(after((_, m) => { m.by!.partner!.speed = 0.5; })).toContain(partner); expect(after((_, m) => { m.by!.partner!.speed = 0.5; })).not.toContain(first);
     expect(after((_, m) => { delete m.lines[first]; })).toEqual([first]); expect(after((_, m) => { m.loudness -= 1; })).toHaveLength(examClips(exam, made).length);
   });
+  it('can be stretched, and a sound that is not has the mark that it had', () => { const m = { speed: 1, loudness: -16, casts: { a: ['bf_x'] }, lines: {} }, of = (more: object) => joinedClip({ id: 'a', turns: [{ by: 0, text: 'Hello.' }] }, { ...m, ...more }); expect('stretch' in of({})).toBe(false); expect(of({ stretch: 0.85 }).stretch).toBe(0.85); expect(hashOf(of({ stretch: 0.85 }), m)).not.toBe(hashOf(of({}), m)); });
   it('keep the marks that older sounds have', () => { const m = { voice: 'v', speed: 1, loudness: -16, lines: {} }; expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, { ...m, bitrate: 48 })).toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); expect(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1, stretch: 1.2 }, m)).not.toBe(hashOf({ id: 'a', input: 'Hello.', voice: 'v', speed: 1 }, m)); });
 });
 

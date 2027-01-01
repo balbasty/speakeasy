@@ -1,0 +1,435 @@
+{
+  "speed": 0.82,
+  "stretch": 0.85,
+  "loudness": -18,
+  "turnRest": 0.35,
+  "lead": 0.4,
+  "speeds": {
+    "tb-rain": 0.74,
+    "tb-salt": 0.74,
+    "tb-door": 0.74,
+    "tb-bike": 0.74,
+    "tb-pool": 0.74,
+    "tb-sound": 0.74,
+    "tb-picnic": 0.74,
+    "tb-name": 0.74,
+    "tb-plant": 0.74,
+    "tb-dog": 0.74,
+    "tb-asleep": 0.74,
+    "tb-hair": 0.74,
+    "tb-ball": 0.74,
+    "tb-bread": 0.74,
+    "tb-shy": 0.74
+  },
+  "casts": {
+    "sb-milk": [
+      "bf_lily"
+    ],
+    "sb-plates": [
+      "bm_george"
+    ],
+    "sb-shower": [
+      "bf_isabella"
+    ],
+    "sb-lamp": [
+      "bm_lewis"
+    ],
+    "sb-lift": [
+      "bf_lily"
+    ],
+    "sb-floor": [
+      "bm_george"
+    ],
+    "sb-noise": [
+      "bf_isabella"
+    ],
+    "sb-cushion": [
+      "bm_lewis"
+    ],
+    "sb-clean": [
+      "bf_lily"
+    ],
+    "sb-oven": [
+      "bm_george"
+    ],
+    "sb-rent": [
+      "bf_isabella"
+    ],
+    "sb-door2": [
+      "bm_lewis"
+    ],
+    "sb-cheese": [
+      "bf_lily"
+    ],
+    "sb-size": [
+      "bm_george"
+    ],
+    "sb-open": [
+      "bf_isabella"
+    ],
+    "sb-change": [
+      "bm_lewis"
+    ],
+    "sb-cheap": [
+      "bf_lily"
+    ],
+    "sb-list": [
+      "bm_george"
+    ],
+    "sb-fresh": [
+      "bf_isabella"
+    ],
+    "sb-look": [
+      "bm_lewis"
+    ],
+    "sb-gloves": [
+      "bf_lily"
+    ],
+    "sb-closed": [
+      "bm_george"
+    ],
+    "sb-head": [
+      "bf_isabella"
+    ],
+    "sb-doctor": [
+      "bm_lewis"
+    ],
+    "sb-water": [
+      "bf_lily"
+    ],
+    "sb-foot": [
+      "bm_george"
+    ],
+    "sb-better": [
+      "bf_isabella"
+    ],
+    "sb-form": [
+      "bm_lewis"
+    ],
+    "sb-wait": [
+      "bf_lily"
+    ],
+    "sb-teeth": [
+      "bm_george"
+    ],
+    "sb-start": [
+      "bf_isabella"
+    ],
+    "sb-boss": [
+      "bm_lewis"
+    ],
+    "sb-break": [
+      "bf_lily"
+    ],
+    "sb-shift": [
+      "bm_george"
+    ],
+    "sb-office": [
+      "bf_isabella"
+    ],
+    "sb-email": [
+      "bm_lewis"
+    ],
+    "sb-job": [
+      "bf_lily"
+    ],
+    "sb-uniform": [
+      "bm_george"
+    ],
+    "sb-printer": [
+      "bf_isabella"
+    ],
+    "sb-thanks": [
+      "bm_lewis"
+    ],
+    "sb-bus": [
+      "bf_lily"
+    ],
+    "sb-taxi": [
+      "bm_george"
+    ],
+    "sb-ticket": [
+      "bf_isabella"
+    ],
+    "sb-left": [
+      "bm_lewis"
+    ],
+    "sb-park": [
+      "bf_lily"
+    ],
+    "sb-seat": [
+      "bm_george"
+    ],
+    "sb-drive": [
+      "bf_isabella"
+    ],
+    "sb-stop": [
+      "bm_lewis"
+    ],
+    "sb-plane": [
+      "bf_lily"
+    ],
+    "sb-beach": [
+      "bm_george"
+    ],
+    "sb-map": [
+      "bf_isabella"
+    ],
+    "sb-hotel": [
+      "bm_lewis"
+    ],
+    "sb-school": [
+      "bf_lily"
+    ],
+    "sb-class": [
+      "bm_george"
+    ],
+    "sb-book": [
+      "bf_isabella"
+    ],
+    "sb-friend": [
+      "bm_lewis"
+    ],
+    "sb-birthday": [
+      "bf_lily"
+    ],
+    "sb-neighbour": [
+      "bm_george"
+    ],
+    "sb-walk": [
+      "bf_isabella"
+    ],
+    "sb-photo": [
+      "bm_lewis"
+    ],
+    "sb-music": [
+      "bf_lily"
+    ],
+    "sb-weather": [
+      "bm_george"
+    ],
+    "sb-coat": [
+      "bf_isabella"
+    ],
+    "sb-film": [
+      "bm_lewis"
+    ],
+    "sb-phone": [
+      "bf_lily"
+    ],
+    "sb-soon": [
+      "bm_george"
+    ],
+    "tb-rain": [
+      "bf_lily"
+    ],
+    "tb-salt": [
+      "bm_george"
+    ],
+    "tb-door": [
+      "bf_isabella"
+    ],
+    "tb-bike": [
+      "bm_lewis"
+    ],
+    "tb-pool": [
+      "bf_lily"
+    ],
+    "tb-sound": [
+      "bm_george"
+    ],
+    "tb-picnic": [
+      "bf_isabella"
+    ],
+    "tb-name": [
+      "bm_lewis"
+    ],
+    "tb-plant": [
+      "bf_lily"
+    ],
+    "tb-dog": [
+      "bm_george"
+    ],
+    "tb-asleep": [
+      "bf_isabella"
+    ],
+    "tb-hair": [
+      "bm_lewis"
+    ],
+    "tb-ball": [
+      "bf_lily"
+    ],
+    "tb-bread": [
+      "bm_george"
+    ],
+    "tb-shy": [
+      "bf_isabella"
+    ]
+  },
+  "lines": {
+    "sb-beach": "946b1197b3768b1a",
+    "sb-better": "94f4c81bf2f4c587",
+    "sb-birthday": "01e90ba870713c98",
+    "sb-book": "faf4e7dceaa1d3cb",
+    "sb-boss": "8f94f0d2f2fc1d9a",
+    "sb-break": "bb8eaa3102073e55",
+    "sb-bus": "b8e5d28216c90298",
+    "sb-change": "975614a88bd729af",
+    "sb-cheap": "7082e569b014c556",
+    "sb-cheese": "397c3f2d7c4181d1",
+    "sb-class": "eeb336ee1e5cb315",
+    "sb-clean": "c09a8e9312b83e2b",
+    "sb-closed": "b552fc5a92e2010b",
+    "sb-coat": "f0140f43cf0baa69",
+    "sb-cushion": "aa9a40737b671e14",
+    "sb-doctor": "f8c7bf6f3914f791",
+    "sb-door2": "b48e2fef47afd810",
+    "sb-drive": "ad18b9e2978abdaa",
+    "sb-email": "c79b889320c0e97b",
+    "sb-film": "0410ac0fd64dfb8a",
+    "sb-floor": "561f5cbbe5078e0b",
+    "sb-foot": "23021b392c40845f",
+    "sb-form": "be6f1069a6987009",
+    "sb-fresh": "6c4d242fe0572171",
+    "sb-friend": "416c7e7a90064f89",
+    "sb-gloves": "91ca4a2562f53b7c",
+    "sb-head": "60a63a2a149f76ed",
+    "sb-hotel": "08c1d91c94886323",
+    "sb-job": "5bd0926895c30898",
+    "sb-lamp": "0e0b9212b7af5212",
+    "sb-left": "ce925c94affc8482",
+    "sb-lift": "1f9289d8149dab4c",
+    "sb-list": "e8510795bd8fa7b1",
+    "sb-look": "beaf2e8e1c125207",
+    "sb-map": "eeb51946be6ed23d",
+    "sb-milk": "406373d94eeacf04",
+    "sb-music": "e0bbfd5ace0b89dd",
+    "sb-neighbour": "a356adfe30c36f95",
+    "sb-noise": "ff92a2e296fa9c73",
+    "sb-office": "a5074597b333fa5b",
+    "sb-open": "d72891b2c8ac88c3",
+    "sb-oven": "d37e0a4f61ae804a",
+    "sb-park": "21adfafbd31adeaf",
+    "sb-phone": "8b70aedb166f7457",
+    "sb-photo": "2fd99f6148c99e87",
+    "sb-plane": "5c902d5e4e72e6a9",
+    "sb-plates": "8c9883ecbfdd3d45",
+    "sb-printer": "0d4b324ec431d200",
+    "sb-rent": "91e536964fbc1829",
+    "sb-school": "88856a313a6d86ac",
+    "sb-seat": "51ab1d53fa31ab91",
+    "sb-shift": "42c8747f8b16205e",
+    "sb-shower": "492fdd153765ae16",
+    "sb-size": "c1a8183201c3fc75",
+    "sb-soon": "f14dd6f38e6af0e0",
+    "sb-start": "f26a5c6bcba86152",
+    "sb-stop": "9c6c456ac364cf0b",
+    "sb-taxi": "013d6e7e68cd4bc5",
+    "sb-teeth": "d3c5b249516d7264",
+    "sb-thanks": "c349bc7c629e1dd8",
+    "sb-ticket": "71a1ed99c796d4ad",
+    "sb-uniform": "3b7f2567865470ba",
+    "sb-wait": "047dbbf86120596c",
+    "sb-walk": "5abb52bbdab38c5a",
+    "sb-water": "4946d1eff0358ab3",
+    "sb-weather": "833fb985683ba651",
+    "tb-asleep": "53df69252700c8e0",
+    "tb-ball": "1f13d1bd70ca456e",
+    "tb-bike": "8ce308bb00b7abe2",
+    "tb-bread": "e6d0d9ad7329f6b3",
+    "tb-dog": "52b747cd7e78642b",
+    "tb-door": "f107b53e93a8bc8d",
+    "tb-hair": "fef02b1ba0def291",
+    "tb-name": "c1f89cd95003f70f",
+    "tb-picnic": "fbf94d355ed0712a",
+    "tb-plant": "b36a97d3fc78391c",
+    "tb-pool": "b4b23f6fa2f19e56",
+    "tb-rain": "ccd7cd5c069c22f9",
+    "tb-salt": "102509bfd3962877",
+    "tb-shy": "e03fbcfb46f35833",
+    "tb-sound": "1d9e34a67a7bb793"
+  },
+  "bitrates": {
+    "sb-milk": 40,
+    "sb-plates": 40,
+    "sb-shower": 40,
+    "sb-lamp": 40,
+    "sb-lift": 40,
+    "sb-floor": 40,
+    "sb-noise": 40,
+    "sb-cushion": 40,
+    "sb-clean": 40,
+    "sb-oven": 40,
+    "sb-rent": 40,
+    "sb-door2": 40,
+    "sb-cheese": 40,
+    "sb-size": 40,
+    "sb-open": 40,
+    "sb-change": 40,
+    "sb-cheap": 40,
+    "sb-list": 40,
+    "sb-fresh": 40,
+    "sb-look": 40,
+    "sb-gloves": 40,
+    "sb-closed": 40,
+    "sb-head": 40,
+    "sb-doctor": 40,
+    "sb-water": 40,
+    "sb-foot": 40,
+    "sb-better": 40,
+    "sb-form": 40,
+    "sb-wait": 40,
+    "sb-teeth": 40,
+    "sb-start": 40,
+    "sb-boss": 40,
+    "sb-break": 40,
+    "sb-shift": 40,
+    "sb-office": 40,
+    "sb-email": 40,
+    "sb-job": 40,
+    "sb-uniform": 40,
+    "sb-printer": 40,
+    "sb-thanks": 40,
+    "sb-bus": 40,
+    "sb-taxi": 40,
+    "sb-ticket": 40,
+    "sb-left": 40,
+    "sb-park": 40,
+    "sb-seat": 40,
+    "sb-drive": 40,
+    "sb-stop": 40,
+    "sb-plane": 40,
+    "sb-beach": 40,
+    "sb-map": 40,
+    "sb-hotel": 40,
+    "sb-school": 40,
+    "sb-class": 40,
+    "sb-book": 40,
+    "sb-friend": 40,
+    "sb-birthday": 40,
+    "sb-neighbour": 40,
+    "sb-walk": 40,
+    "sb-photo": 40,
+    "sb-music": 40,
+    "sb-weather": 40,
+    "sb-coat": 40,
+    "sb-film": 40,
+    "sb-phone": 40,
+    "sb-soon": 40,
+    "tb-rain": 40,
+    "tb-salt": 40,
+    "tb-door": 40,
+    "tb-bike": 40,
+    "tb-pool": 40,
+    "tb-sound": 40,
+    "tb-picnic": 40,
+    "tb-name": 40,
+    "tb-plant": 40,
+    "tb-dog": 40,
+    "tb-asleep": 40,
+    "tb-hair": 40,
+    "tb-ball": 40,
+    "tb-bread": 40,
+    "tb-shy": 40
+  }
+}

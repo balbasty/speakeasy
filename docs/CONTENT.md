@@ -503,6 +503,20 @@ The content is `content/pte-home-b1.json`. It has the form of PTE Academic above
 - A `hear-answer` has the story in `recording`, and in `asks` three questions, each with a `recording` of its own. Its id is that of the story with `-1`, `-2` or `-3`. Pearson says that the learner is “asked” the questions, so they are heard, and they are on the page only afterwards. A man asks about a woman's story, and a woman about a man's. In a draft, `asks[].recording` has `turns` with `who` too.
 - `accept` holds the answers that count, the best one first. The page shows that one and three more. The words that matter of the best one are in the story, and not in the title or in another question.
 - Typed answers are marked by `src/app/items/story.ts`. Capitals, small words, the words of the question, the order, a figure for a number, a word in two parts and American spelling do not matter. One wrong letter in one word of five letters or more is right too, and the page shows the word. `not` lists real words that are one letter away from an answer and would be taken for it, such as “house” for “mouse”. Look for them in a dictionary.
+
+## PTE Home A2
+
+The content is `content/pte-home-a2.json`, with the same commands and `--exam pte-home-a2`. All that is above for PTE Home B1 is true here, except this:
+
+| `kind` | Amount | Words |
+|---|---|---|
+| `repeat` | 66 | 5 to 10, one sentence |
+| `picture` | 15 | a `model` of 35 to 60, and 35 to 100 in `shows` |
+| `retell` | 15 | 45 to 60, and a `model` of 30 to 45 |
+
+- Common words and short sentences. Nothing is taken from B1, also no sentence. The drawings are those of B1, with their own title, points and model.
+- The voices are slower than at B1. They speak almost as fast as there, and `stretch` in the settings makes the sound slower afterwards. Said so slowly by the voice itself, many sentences began with a stray “uh”, and both speech models heard a word there. That gives about 115 words a minute for a sentence and 125 for a story, and the stories take 23 to 29 seconds. After that, both models heard every sentence as it is written, but for numbers in figures, and one sentence, which was written again. Some names are spelled in another way.
+- Texts of the page that are too hard for this level have an easy one in `src/app/items/easy.ts`. No sentence there has more than 17 words.
 - Nobody should know an answer without the story. In a trial, two language models that had only the titles and the questions found 2 of 45 each, and one that had the stories found all 45. No person has tried it yet. So no answer is what most people would say, and none needs knowledge of the world.
 - No sentence or story is one of Pearson's own. Five words in a row were compared with all its pages that we have: none was the same.
 

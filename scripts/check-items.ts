@@ -21,6 +21,10 @@ const RULES: Record<string, Rules> = {
     words: { repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] }, models: { figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] },
     minutes: { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] },
   },
+  'pte-home-a2': { // as at B1. The minutes are those of its specification, and then of its page
+    fixed: { name: 'PTE Home A2', level: 'A2', source: 'https://www.pearsonpte.com/pte-home/pte-home-a2/' }, levels: ['A2'],
+    words: { repeat: [5, 10], retell: [45, 60] }, models: { picture: [35, 60], retell: [30, 45] }, minutes: { 'speaking-listening': [18, 25] },
+  },
   'pte-home-b1': { // all lengths are our choice: Pearson does not say them
     fixed: { name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/' }, levels: ['B1'],
     words: { repeat: [6, 13], retell: [70, 100], 'hear-answer': [70, 100] }, models: { picture: [45, 80], retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },

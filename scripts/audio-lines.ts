@@ -6,10 +6,11 @@ import { heardLinesOf, inStretches, linesOf, listensOf, recordingsOf, type Exam,
 
 /** `scripts/audio-<exam>.json`: how the sounds are made, and in `lines` what each of them was made from.
  * For recordings with several voices: `casts` has the voice of each speaker, `turnRest` the seconds between two turns (`turnRests` for one recording), `cutRest` those after a turn that ends with a dash, `lead` the silence at the start.
- * `bitrates`: for one sound. `beeps`: plain tones. `end`: the tone in place of the words that are missing at the end of a recording, `rest` seconds after them. `loud`: of a tone that is quieter than usual, from 0 to 1. */
+ * `bitrates`: for one sound. `beeps`: plain tones. `end`: the tone in place of the words that are missing at the end of a recording, `rest` seconds after them. `loud`: of a tone that is quieter than usual, from 0 to 1.
+ * `stretch`: makes every recording slower afterwards, 0.85 for example. Said very slowly by the voice itself, a sentence often begins with a stray “uh”. */
 export interface Manifest {
   voice?: string; speed: number; loudness: number; bitrate?: number; spoken?: Record<string, string>; voices?: Record<string, string>; speeds?: Record<string, number>; by?: Record<string, { voice?: string; speed?: number }>;
-  casts?: Record<string, string[]>; turnRest?: number; turnRests?: Record<string, number>; cutRest?: number; lead?: number; bitrates?: Record<string, number>; beeps?: Record<string, Tone>; end?: End; lines: Record<string, string>;
+  casts?: Record<string, string[]>; turnRest?: number; turnRests?: Record<string, number>; cutRest?: number; lead?: number; stretch?: number; bitrates?: Record<string, number>; beeps?: Record<string, Tone>; end?: End; lines: Record<string, string>;
 }
 export interface Tone { hz: number; secs: number; loud?: number }
 export interface End extends Tone { rest: number }
@@ -38,12 +39,12 @@ export function joinedClip({ id, turns }: Recording, m: Manifest): Clip {
     if (!voice) throw new Error(`${id} has no voice for speaker ${by + 1}. Put it in \`casts\``);
     return { input: m.spoken?.[turn] ?? text, voice, speed: m.speeds?.[turn] ?? speed };
   });
-  return { id, speed, parts, rests: turns.map((_, i) => (!i ? 0 : /[-–—]$/.test(turns[i - 1]!.text.trim()) ? m.cutRest ?? 0 : rest)), lead: m.lead ?? 0.25, ...bitrateOf(id, m) };
+  return { id, speed, parts, rests: turns.map((_, i) => (!i ? 0 : /[-–—]$/.test(turns[i - 1]!.text.trim()) ? m.cutRest ?? 0 : rest)), lead: m.lead ?? 0.25, ...(m.stretch && { stretch: m.stretch }), ...bitrateOf(id, m) };
 }
 export const beepClips = (m: Manifest): Clip[] => Object.entries(m.beeps ?? {}).map(([id, tone]) => ({ id, speed: 1, tone, ...bitrateOf(id, m) }));
 /** Everything that a sound depends on. */
 export function hashOf(c: Clip, { loudness, bitrate: usual = 48 }: Pick<Manifest, 'loudness' | 'bitrate'>): string {
-  const bitrate = c.bitrate ?? usual, made = c.parts ? ['turns', c.parts.map((p) => [p.voice, p.speed, p.input]), c.rests, c.lead, loudness, bitrate, ...(c.end ? [c.end] : [])]
+  const bitrate = c.bitrate ?? usual, made = c.parts ? ['turns', c.parts.map((p) => [p.voice, p.speed, p.input]), c.rests, c.lead, loudness, bitrate, ...(c.end ? [c.end] : []), ...(c.stretch ? [`stretch ${c.stretch}`] : [])]
     : c.tone ? ['tone', c.tone.hz, c.tone.secs, loudness, bitrate]
     : [c.voice, c.speed, loudness, c.phonemes ?? c.input, ...(bitrate === 48 ? [] : [bitrate]), ...(c.stretch ? [c.stretch] : []), ...(c.take ? [`take ${c.take}`] : [])];
   return createHash('sha256').update(JSON.stringify(made)).digest('hex').slice(0, 16);

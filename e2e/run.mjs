@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { CHECK_CSP, headersFor } from '../scripts/headers.ts';
 import { STUDIES, TIERS } from '../src/app/lib/types.ts';
 import { generalAt, generalOnce } from './general.mjs';
+import { easyAt } from './home-easy.mjs';
 import { homeMockAt } from './home-mock.mjs';
 import { homeAt } from './pte-home.mjs';
 import { itemsAt } from './items.mjs';
@@ -36,7 +37,7 @@ import { figuresAt } from './figures.mjs';
 import { wholeAt } from './whole.mjs';
 import { DOOR, g7, launch, layoutFaults, option, prepare, saying, serve, tapFaults, tapsNoted, until, wordFaults } from './serve.mjs';
 
-const { server, site, asked, out, checks, heard, reads, writes, ukvi, academic, pte, home, lower, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
+const { server, site, asked, out, checks, heard, reads, writes, ukvi, academic, pte, home, easy, lower, base } = serve(), W = saying(checks), browser = await launch(), shots = option('--shots'), KEY = 'speakeasy:state';
 const SIZES = [['phone', 375, 812], ['tablet', 768, 1024], ['laptop', 1280, 800]].filter(([n]) => !option('--size') || option('--size') === n);
 const problems = [], outside = [], done = [];
 const only = option('--only');
@@ -98,7 +99,7 @@ for (const [size, width, height] of SIZES) {
 
   if (phone) await step(`${size}: no word is broken, and no full stop stands alone`, async () => {
     const DESKS = { 'languagecert-general': reads ? ['words', 'missing', 'texts', 'reading'] : [], 'ielts-ukvi': ukvi?.includes('reading') ? ['everyday', 'workplace', 'article', 'factual', 'research', 'argued'] : [], 'ise-2': ['reading', 'texts', 'sources', 'writing'], 'skills-b1': [...TIERS, 'sources', 'writing'], 'skills-b2': [...TIERS, 'sources', 'writing'] };
-    for (const exam of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1', 'ielts-life-b1', 'languagecert-general', ...(academic ? ['languagecert-academic'] : []), ...(ukvi ? ['ielts-ukvi'] : []), ...(pte ? ['pte-academic'] : []), ...(home ? ['pte-home-b1'] : []), ...(lower ? ['skills-b1'] : []), 'skills-b2']) {
+    for (const exam of ['gese-7', 'gese-5', 'ise-2', 'languagecert-b1', 'ielts-life-b1', 'languagecert-general', ...(academic ? ['languagecert-academic'] : []), ...(ukvi ? ['ielts-ukvi'] : []), ...(pte ? ['pte-academic'] : []), ...easy, ...(home ? ['pte-home-b1'] : []), ...(lower ? ['skills-b1'] : []), 'skills-b2']) {
       const p = await open({ viewport, hasTouch: true, isMobile: true, exam }, NO_SOUND), { page, tap } = p, sound = async (name, at) => { assert.deepEqual(await wordFaults(page), [], `${exam} ${at} ${name}`); assert.deepEqual(await layoutFaults(page), [], `${exam} ${at} ${name}`); }; let study = false;
       for (const text of ['Normal', 'Large', 'Larger']) { await page.setViewportSize(viewport); await p.at('settings'); await tap(text); for (const w of [320, 360, 375, 390]) { await page.setViewportSize({ width: w, height: 640 }); for (const r of ['home', 'practise', 'exam', 'choose']) { await p.at(r); await page.locator(r === 'home' ? '.card' : r === 'practise' ? '.doors' : 'h2, .topics').first().waitFor(); await sound(r, `${text} ${w}`); } } }
       await page.setViewportSize({ width: 320, height: 568 });
@@ -354,9 +355,10 @@ for (const [size, width, height] of SIZES) {
     const about = g7(await p.state()).practices[0].about; assert.equal(about.filter(a => !/-\d$/.test(a)).length, 1); assert.equal(about.filter(a => /-\d$/.test(a)).length, 2);
     await p.leave('Practise'); await p.at('progress'); await page.getByText('of speaking in 1 practice').waitFor(); await fits(page, 'progress-used', true); await p.at('home'); await page.locator('.install').waitFor(); await fits(page, 'home-used', true); await p.context.close();
   });
-  await examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi, academic, pte, home, lower });
+  await examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi, academic, pte, home, easy, lower });
   if (pte) { await itemsAt({ step, open, fits, size, viewport, phone }); await timedAt({ step, open, fits, size, viewport, phone, out }); await earAt({ step, open, fits, size, viewport, phone, site, asked, out }); }
   if (home) { await homeAt({ step, open, fits, size, viewport, phone }); await homeMockAt({ step, open, fits, size, viewport, phone }); }
+  if (easy.length && home) await easyAt({ step, open, fits, size, viewport, phone, levels: easy });
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone, heard, reads, writes });

@@ -16,7 +16,7 @@ export type SectionId = 'speaking-writing' | 'reading' | 'listening' | 'speaking
 export const SCENES = ['kitchen', 'park', 'market', 'beach', 'bus-stop', 'workshop', 'classroom', 'cafe', 'living-room', 'garden', 'playground', 'library', 'station', 'snow', 'painting'] as const;
 export type SceneId = (typeof SCENES)[number];
 
-interface Base { id: string; title: string; level: 'B1' | 'B2' }
+interface Base { id: string; title: string; level: 'A1' | 'A2' | 'B1' | 'B2' }
 /** `proof`: the words of the text that show it, for a right one. */
 export interface Opt { text: string; correct?: true; why: string; proof?: string }
 /** Something heard once. `look`: seconds before the sound, where it is not the usual one of its kind. */

@@ -9,9 +9,12 @@ import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'pte-home' | 'psi' | 'psi-b1'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'pte-home' | 'pte-home-a2' | 'psi' | 'psi-b1'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
+  /** For a level that is not for settling: who needs it, in easy words, for Home and for the top of the page about the exam. */
+  use?: ComponentChildren;
+  read?: string; // the day when that was read on GOV.UK, where it is not CHECKED
 }
 /** What the app has of an exam that is taken skill by skill. */
 const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of), partlyOf(of), testedIn(of))}</b>{testedIn(of) === FOUR && notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
@@ -24,6 +27,9 @@ const UKVI = has('ielts-ukvi', 'listening') ? 'In the speaking, one examiner, in
 /** Skills for English, at every level. */
 const RECORDED = 'You work at a computer in a test centre. In the speaking, it plays the questions, and you speak into a microphone. Your answers are recorded, and people mark them later.';
 const ABROAD = <p><b>You can take this test only outside the UK.</b> The GOV.UK list for tests in the UK does not have it.</p>;
+/** PTE Home at A1 and A2, in easy words. */
+const LOW = 'You work at a computer in a test centre. You have headphones and a microphone. You do not speak with an examiner. Other people in the room speak at the same time.', FAMILY_READ = '1 January 2027';
+const USE_A2 = <><p><b>Level A2 is for people who have a family visa and want to stay longer.</b> This is for a partner or a parent. Did you pass a test at level A1 for your first visa, and do you want to stay after two and a half years? Then GOV.UK asks for level A2 or higher in speaking and listening.</p></>;
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },
@@ -39,6 +45,10 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for several levels, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 5.5 in each skill:</b> listening, reading, writing and speaking.</p></> },
   'pte-academic': { how: 'No examiner: you work at a computer in a test centre, and you speak into a microphone. Other people in the room speak at the same time.', settlement: 'pte', doubt: <><b>We do not know if your scores for reading and writing count too.</b> Pearson presents this test for work and study visas. Ask before you book.</>, first: <><Here of="pte-academic" />
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
+  'pte-home-a2': { how: LOW, settlement: 'pte-home-a2', read: FAMILY_READ, use: USE_A2, first: <>{USE_A2}
+    <p>Is this your first family visa? Then GOV.UK asks for level A1. You can also take a test at a higher level.</p>
+    <p>Do you want to settle in the UK? Then level A2 is not enough.</p>
+    <Here of="pte-home-a2" /></> },
   'pte-home-b1': { how: 'No examiner: you work at a computer in a test centre, with headphones and a microphone. Other people in the room speak at the same time.', settlement: 'pte-home', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> There is no PTE Home at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
     <p>For citizenship, the guide on GOV.UK asks for level B1 or higher.</p>
@@ -94,6 +104,11 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p>The Home Office plans a new test in place of today’s. We found no date.</p>
     <p><Out href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-koll">One of the rules: Appendix KoLL</Out></p>
     <p><Out href="https://www.pearsonpte.com/pte-home/">Pearson about PTE Home</Out></p></>,
+  'pte-home-a2': <><p>To settle means to stay in the UK with no end date. <b>Level A2 is not enough for that.</b> Most people need level B2 if they apply on 26 March 2027 or later. Before that day, they need level B1.</p>
+    <p>A test counts for two years. We read the page about family visas on {FAMILY_READ}, the list of tests on {CHECKED}, and the rules for settling on {RULES_READ}.</p>
+    <p>The Home Office plans a new test. We found no date.</p>
+    <p><Out href="https://www.gov.uk/uk-family-visa/knowledge-of-english">GOV.UK about English for a family visa</Out></p>
+    <p><Out href="https://www.pearsonpte.com/pte-home/pte-home-a2/">Pearson about PTE Home A2</Out></p></>,
   psi: <><p>GOV.UK names PSI only for people who take their test outside the UK. If you are in the UK now, you need another test.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>
     <p>All the B2 tests on the GOV.UK list have four skills, and this is one of them. <b>This app does not know if your results for reading and writing count too.</b> Ask PSI or UK Visas and Immigration before you book.</p>
@@ -121,7 +136,11 @@ export const Settlement = ({ of }: { of: ExamId }) => { const about = BRIEF[of];
     <p>Rules and lists change. <b>Before you book, check on GOV.UK</b> which level you need and which tests are accepted. This app cannot tell you.</p>
     <p><Out href="https://www.gov.uk/english-language">English language rules on GOV.UK</Out></p></section>); };
 /** The same for Home, in a few lines: the level and the date, what is in doubt, and the list. */
-export const Settling = ({ of }: { of: ExamId }) => { const about = BRIEF[of], e = offered(of); return about && (
+export const Settling = ({ of }: { of: ExamId }) => { const about = BRIEF[of], e = offered(of); return about?.use ? (
+  <section class="card"><h2>Who is this test for?</h2>{about.use}
+    <p>This test was on the GOV.UK list of approved tests on {CHECKED}. Rules and lists change.</p>
+    <p><b>Look at GOV.UK before you book.</b> This app cannot tell you which test you need.</p>
+    <p><a class="onward" href="#/exam">More about this test, and the links <Icon name="next" size={18} /></a></p></section>) : about && (
   <section class="card"><h2>{SETTLE}</h2>
     <p>Most routes ask for level <b>B2</b> in speaking and listening <b>if you apply on 26 March 2027 or later</b>{e.level === 'B1' && ', and B1 before that. This exam is level B1'}. Some routes are different.</p>
     {about.doubt && <p>{about.doubt}</p>}

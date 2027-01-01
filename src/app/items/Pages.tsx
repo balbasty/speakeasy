@@ -12,10 +12,11 @@ import type { Exam } from '../lib/types.ts';
 import { Out, Title, date, plural } from '../ui/bits.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BRIEF, Settlement } from '../screens/brief.tsx';
-import { CHECKED, Change, Label, ListLink } from '../screens/Choose.tsx';
+import { CHECKED, Change, Label, ListLink, OtherLevels } from '../screens/Choose.tsx';
 import { List } from '../screens/Exam.tsx';
 import type { Group } from '../screens/Practise.tsx';
 import type { Skill } from '../../config.ts';
+import { EASY, easyDoor } from './easy.ts';
 import { formOf, often, placeOf } from './forms.ts';
 import { KINDS, isTimed, sectionsHere, skillsOfBank, touchedIn } from './kinds.ts';
 import type { Played } from './mark.ts';
@@ -66,12 +67,12 @@ const isMix = (k: Kind | Mix): k is Mix => Object.hasOwn(MIXES, k), nameIn = (k:
 
 /** By skill, in the order of the test. With so many kinds, each has one line: what it is, and when it was last practised once it was. */
 export function itemGroups(s: State, exam: Exam): Group[] {
-  const done = roundsIn(s, exam), here = offeredIn(exam), door = (what: keyof typeof SHORT | Mix, path: string = what) => { const p = done.findLast(x => x.what === what); return { path: `quick${path && `/${path}`}`, name: nameIn(what), text: isMix(what) ? MIXES[what].short : what === 'retell' && placeOf(formOf(exam), what).story ? TELL : SHORT[what], note: p ? `Last practised on ${date(p.at)}.` : '', art: <Spot part={isMix(what) ? 'mix' : what} /> }; };
+  const { easy } = formOf(exam), done = roundsIn(s, exam), here = offeredIn(exam), door = (what: keyof typeof SHORT | Mix, path: string = what) => { const p = done.findLast(x => x.what === what); return { path: `quick${path && `/${path}`}`, name: nameIn(what), text: (easy && easyDoor(what)) || (isMix(what) ? MIXES[what].short : what === 'retell' && placeOf(formOf(exam), what).story ? TELL : SHORT[what]), note: p ? `Last practised on ${date(p.at)}.` : '', art: <Spot part={isMix(what) ? 'mix' : what} /> }; };
   const heard = here.filter(k => KINDS[k].needs.sound).map(k => door(k)), read = here.filter(k => !KINDS[k].needs.sound).map(k => door(k)), written = writtenIn(exam).map(k => door(k)), spoken = spokenIn(exam).map(k => door(k)), { tests } = formOf(exam), one = !tests.includes('reading'), all: Group[] = [ // `one`: nothing is read or written, and whoever speaks has listened first
-    { id: 'speaking', name: one ? 'Speaking and listening' : 'Speaking', skills: one ? tests : ['speaking'], about: `${one ? 'You listen or look, and then you speak. ' : ''}The app does not mark what you say. It also works without a microphone.`, doors: [...(hasSaidMix(exam) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
+    { id: 'speaking', name: one ? 'Speaking and listening' : 'Speaking', skills: one ? tests : ['speaking'], about: easy ? EASY.group : `${one ? 'You listen or look, and then you speak. ' : ''}The app does not mark what you say. It also works without a microphone.`, doors: [...(hasSaidMix(exam) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
     { id: 'reading', name: 'Reading', skills: ['reading'], about: 'No microphone and no sound.', doors: read.length ? [door('read', ''), ...read] : [] }, { id: 'listening', name: 'Listening', skills: ['listening'], about: 'No microphone. Use headphones.', doors: heard.length ? [door('heard', 'listening'), ...heard, ...(read.length ? [door('both')] : [])] : [] }];
   const sections = sectionsHere(exam), whole = isWhole(exam), countOf = (x: (typeof sections)[number]) => x.blocks.reduce((n, b) => n + b.count, 0), timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(exam, of), text, note: `About ${inHours(whole ? minutes : Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
-  if (sections.length) all.push({ id: 'mock', name: whole ? 'The whole test' : 'Mock exams', about: whole ? 'With a clock, and no hints.' : 'With the clocks of the test, and no hints.', doors: [...(isTimed(exam, 'all') ? [timed('all', sections.reduce((n, x) => n + x.minutes, 0), whole ? `${countOf(sections[0]!)} exercises. Afterwards you look back.` : 'All three parts, one after the other.')] : []), ...(whole ? [] : sections.map(x => timed(x.id, x.minutes, `${countOf(x)} exercises. Afterwards you look back.`)))] });
+  if (sections.length) all.push({ id: 'mock', name: whole ? 'The whole test' : 'Mock exams', about: easy ? EASY.test.about : whole ? 'With a clock, and no hints.' : 'With the clocks of the test, and no hints.', doors: [...(isTimed(exam, 'all') ? [timed('all', sections.reduce((n, x) => n + x.minutes, 0), whole ? `${countOf(sections[0]!)} exercises. ${easy ? EASY.test.after : 'Afterwards you look back.'}` : 'All three parts, one after the other.')] : []), ...(whole ? [] : sections.map(x => timed(x.id, x.minutes, `${countOf(x)} exercises. Afterwards you look back.`)))] });
   return all.filter(g => g.doors.length).map(g => ({ ...g, tight: true }));
 }
 
@@ -95,8 +96,22 @@ export function ItemProgress({ exam }: { exam: Exam }) {
 const NOT_YET = ', not in this app yet';
 /** The list of kinds on the page about the exam: what each is called here, and how often it comes. */
 const Kinds = ({ exam, of }: { exam: Exam; of: readonly Kind[] }) => { const { kinds } = formOf(exam), here = hereIn(exam); return <ul class="bullets">{of.map(k => { const p = kinds[k]; return p && <li key={k}>{KINDS[k].name}: {often(p)}{!here.includes(k) && NOT_YET}</li>; })}</ul>; };
+/** Much is the same at A1 and A2, and it is said in easy words. */
+const easySaid = (level: 'A1' | 'A2', own: string, limits: readonly string[], source: string): Said => ({
+  Format: ({ exam }) => <><p>The test takes about {frontOf(exam).sections[0]!.minutes} minutes. There is no break. It is a test of speaking and listening. It has {inLetters(Object.keys(formOf(exam).kinds).length)} kinds of question:</p>
+      <Kinds exam={exam} of={SAY_KINDS} />
+      <p>You hear everything one time. You record each answer one time. You cannot go back.</p>
+      <p>You get a board and a pen. You can write words on it while you listen.</p>
+      <p>You must be over 18. There is one test for level A1, one for A2 and one for B1. Book the test for level {level}.</p></>,
+  Marking: () => <><p>A computer checks your answers. You pass or you do not pass. There is one result for speaking and listening together.</p>
+      <p>Speak clearly, and do not stop for a long time. Do what the task says.</p>
+      <p>The result usually comes after two days. Sometimes it takes five days. If you do not pass, you can take the test again.</p>
+      <p>Pearson does not say what you need to pass. So we cannot tell you if you will pass.</p></>,
+  own, limits, source,
+  plain: () => [`We do not work with Pearson, and Pearson did not check this app. We wrote all the ${own}.`, 'No teacher checked the exercises. The real test can be easier or harder.', `The app cannot hear if you speak well.${possible() ? ' It can show you the words that it heard, but it often makes mistakes.' : ''}`, ...limits, 'A computer made the voices, and they sound British. In the real test, people also speak in other ways.', 'The general practice in this app is for levels B1 and B2. It is harder than your test.'],
+});
 /** What the page says about one test. `limits`: what the app does not do, beside what is true of each of these exams. `own`: what we have invented for it. */
-interface Said { Format: (of: { exam: Exam }) => ComponentChildren; Marking: () => ComponentChildren; own: string; limits: readonly string[]; source: string }
+interface Said { Format: (of: { exam: Exam }) => ComponentChildren; Marking: () => ComponentChildren; own: string; limits: readonly string[]; /** In place of what is said of each of these exams. */ plain?: () => readonly string[]; source: string }
 const SAID: Readonly<Record<string, Said>> = {
   'pte-academic': {
     Format: ({ exam }) => <><p>The test takes about two hours. It has 65 to 75 questions of 22 types, in {inLetters(frontOf(exam).sections.length)} parts, with no break.</p>
@@ -125,17 +140,18 @@ const SAID: Readonly<Record<string, Said>> = {
     own: 'sentences, stories and pictures', limits: ['In the mock exam, the order of the exercises is that of Pearson’s page. We do not know if the test always keeps to it.', 'It does not know how much time you get to repeat a sentence, to describe a picture or to answer a question, because Pearson does not publish it. The times here are our choice.'],
     source: 'This page is our own short summary, from Pearson’s website in December 2026. How often some questions come is from its specification of June 2022, which is older. If something differs, Pearson is right.',
   },
+  'pte-home-a2': easySaid('A2', 'sentences, stories and pictures', ['We chose the times in this app. Pearson does not say how long you can speak at level A2.', 'The mock exam has the same order as Pearson’s page. We do not know if the real test always has this order.'], 'We wrote this page in our own words. The facts are from Pearson’s website in December 2026. How often pictures and stories come is also in its specification of June 2022. That says that you tell a story again. If Pearson says something else now, Pearson is right.'),
 };
 export function ItemExam({ exam }: { exam: Exam }) {
-  const of = offered(exam.id), brief = BRIEF[exam.id], { tests } = formOf(exam), { Format, Marking, own, limits, source } = SAID[exam.id]!, heard = hereIn(exam).some(k => KINDS[k].needs.sound), whole = skillsOfBank(exam), some = touchedIn(exam).filter(x => !whole.includes(x)), none = tests.filter(x => !whole.includes(x) && !some.includes(x)), named = (of: readonly Skill[], and = 'and') => inList(of.map(x => `the ${x}`)).replace(' and ', ` ${and} `);
+  const of = offered(exam.id), brief = BRIEF[exam.id], { tests } = formOf(exam), { Format, Marking, own, limits, plain, source } = SAID[exam.id]!, heard = hereIn(exam).some(k => KINDS[k].needs.sound), whole = skillsOfBank(exam), some = touchedIn(exam).filter(x => !whole.includes(x)), none = tests.filter(x => !whole.includes(x) && !some.includes(x)), named = (of: readonly Skill[], and = 'and') => inList(of.map(x => `the ${x}`)).replace(' and ', ` ${and} `);
   const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : [])];
   return <>
-    <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
-    {brief?.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
+    <Title sub={<>{exam.name}, {levelOf(of)}. <Change /> <OtherLevels of={of} /></>}>About the exam</Title>
+    {brief?.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {brief.read ?? CHECKED}. There is more at the end of this page.</p></section>}
     <section class="card"><h2>For visas, settlement and citizenship</h2><p><Label of={of} /></p><p><ListLink /></p></section>
     <section class="card"><h2>The format</h2><p>{brief?.how}</p><Format exam={exam} /></section>
     <section class="card"><h2>Marking</h2><Marking /></section>
-    <section class="card"><h2>What this app does not do</h2><List of={[`It is not connected with Pearson, and Pearson has not checked it. All ${own} here are invented for this app.`, 'No teacher has checked the exercises. They can be easier or harder than in the real test.', ...(spokenIn(exam).length && possible() ? ['It cannot judge how you speak. It can show what it heard in a recording, but that is experimental and often wrong.'] : []), ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : []), ...limits, ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
+    <section class="card"><h2>What this app does not do</h2><List of={plain ? [...plain(), ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : [])] : [`It is not connected with Pearson, and Pearson has not checked it. All ${own} here are invented for this app.`, 'No teacher has checked the exercises. They can be easier or harder than in the real test.', ...(spokenIn(exam).length && possible() ? ['It cannot judge how you speak. It can show what it heard in a recording, but that is experimental and often wrong.'] : []), ...(lacks.length ? [`It has ${lacks.join(', and ')}.`] : []), ...limits, ...(heard ? ['The voices are made by a computer, and they are British. In the real test you hear people with different accents.'] : [])]} /></section>
     <section class="card"><h2>Source</h2><p>{source}</p><p><Out href={exam.source}>{of.provider} about this test</Out></p></section>
     <Settlement of={exam.id} />
   </>;

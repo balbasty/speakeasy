@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { BANKED, checkItems } from '../scripts/check-items.ts';
 import { asText } from '../scripts/drawings.ts';
 import { partlyFrom, skillsFrom } from '../scripts/skills.ts';
+import { EASY, easyDo, easyDoor, easyHow, easyMock, easyTimes } from '../src/app/items/easy.ts';
 import { FORMS, formOf, isOurs, often, placeOf } from '../src/app/items/forms.ts';
 import { KINDS, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
 import { FRONTS, isBanked, mockNameOf } from '../src/app/items/names.ts';
@@ -10,8 +11,10 @@ import { KIND_IDS, SCENES, type Item, type Kind } from '../src/app/items/types.t
 import { hasSaidMix, turnsOf } from '../src/app/items/say.ts';
 import { WHOLE } from '../src/app/lib/phases.ts';
 import { allFour, isHere, missing, notHere } from '../src/app/lib/skills.ts';
+import type { Exam } from '../src/app/lib/types.ts';
 import { banked } from './fixture/bank.ts';
 import { DRAWINGS } from '../src/app/ui/scenes/index.ts';
+import { homelyA2 } from './fixture/pte-home-a2.ts';
 import { homely } from './fixture/pte-home-b1.ts';
 
 /** What the app said of PTE Academic before it knew a second exam of many short items, written down by hand. Each line: name, official name, section, what it counts for, what is not whole without it, how it is marked, its clock in seconds (to prepare and to speak, one number of its own, or none), seconds to look, how often it comes, the least in the bank, and what it needs. */
@@ -84,6 +87,31 @@ describe('PTE Home B1', () => {
     const says = (x: object) => checkItems({ ...homely(), ...('bank' in x && { course: undefined }), ...x }).join('\n'), long = (words: number) => ({ bank: [{ ...bank[0]!, recording: { id: bank[0]!.id, speakers: [{ sex: 'f' }], turns: [{ by: 0, text: `${Array.from({ length: words }, () => 'word').join(' ')}.` }] } }] });
     expect(says({})).toBe(''); expect(says(long(13))).toBe(''); expect(says(long(14))).toContain('14, but it must be 6 to 13'); expect(says({ level: 'B2' })).toContain('“level” must be "B1"'); expect(says({ bank: [{ ...bank[0]!, level: 'B2' }] })).not.toBe(''); expect(says({ bank: [banked().bank.find(i => i.kind === 'essay')] })).not.toBe(''); expect(says({ course: { sections: [] } })).toContain('must have the sections speaking-listening');
     const pic = all.find(i => i.kind === 'picture')!, as = (x: object) => says({ bank: [{ ...pic, ...x }] }); expect(as({})).toBe(''); expect(as({ scene: 'moon' })).toContain('there is no picture “moon”'); expect(as({ place: 'Kitchen' })).toContain('must be like'); expect(as({ model: pic.kind === 'picture' ? pic.model.replace('maybe', 'now') : '' })).toContain('a guess'); expect(says({ bank: [pic, { ...pic, id: 'pi-9other', title: 'Another' }] })).toContain('a picture is there twice');
+  });
+});
+
+describe('PTE Home A2', () => {
+  const H = { id: 'pte-home-a2' }, form = formOf(H), all = homelyA2().bank, real = JSON.parse(readFileSync(new URL('../content/pte-home-a2.json', import.meta.url), 'utf8')) as Exam & { bank: Item[] };
+  it('has three kinds, and every time is ours', () => {
+    expect(Object.keys(form.kinds)).toEqual(['repeat', 'picture', 'retell']); expect(Object.keys(form.kinds).map(k => [placeOf(form, k as Kind).official, often(placeOf(form, k as Kind)), placeOf(form, k as Kind).ours])).toEqual([['Repeat Sentence', '22 to 23 times', ['speak', 'look']], ['Describe Image', '4 to 5 times', ['prepare', 'speak']], ['Retell Story', '4 to 5 times', ['prepare', 'speak', 'look']]]);
+    expect(skillsOfBank({ ...H, bank: all })).toEqual(['speaking', 'listening']); expect(form.easy).toBe(true); expect([formOf({ id: 'pte-home-b1' }).easy, formOf(P).easy]).toEqual([undefined, undefined]);
+  });
+  it('is checked by its own rules', () => {
+    const says = (x: object) => checkItems({ ...homelyA2(), ...('bank' in x && { course: undefined }), ...x }).join('\n'), say = all.find(i => i.kind === 'repeat')!, tell = all.find(i => i.kind === 'retell')!, long = (i: Item, words: number) => says({ bank: [{ ...i, recording: { id: i.id, speakers: [{ sex: 'f' }], turns: [{ by: 0, text: `${Array.from({ length: words }, () => 'word').join(' ')}.` }] } }] });
+    expect(says({})).toBe(''); expect(long(say, 10)).toBe(''); expect(long(say, 11)).toContain('11, but it must be 5 to 10'); expect(long(tell, 61)).toContain('61, but it must be 45 to 60'); expect(says({ bank: [{ ...say, level: 'B1' }] })).not.toBe(''); expect(says({ bank: [homely().bank.find(i => i.kind === 'hear-answer')] })).not.toBe('');
+  });
+  it('has each drawing once, and nothing that is at B1 too', () => {
+    expect(real.bank.flatMap(i => (i.kind === 'picture' ? [i.scene] : [])).sort()).toEqual([...SCENES].sort()); const b1 = JSON.parse(readFileSync(new URL('../content/pte-home-b1.json', import.meta.url), 'utf8')) as { bank: Item[] }, said = (b: Item[]) => b.flatMap(i => ('recording' in i ? i.recording.turns.map(t => t.text.toLowerCase()) : 'model' in i ? [i.model] : [])), before = new Set(said(b1.bank)), ids = new Set(b1.bank.map(i => i.id)); expect(said(real.bank).filter(x => before.has(x))).toEqual([]); expect(real.bank.filter(i => ids.has(i.id))).toEqual([]);
+  });
+});
+
+describe('the easy words of the pages', () => {
+  const src = readFileSync(new URL('../src/app/items/easy.ts', import.meta.url), 'utf8'), kinds = ['repeat', 'picture', 'retell'] as const, all = [...kinds.flatMap(k => [...easyHow(k)!, easyDo(k)!, easyDoor(k)!]), ...Object.values(EASY).flatMap(x => (typeof x === 'string' ? [x] : Object.values(x))), easyMock('25'), easyTimes('25 seconds', '40 seconds', false, { prepare: true, speak: true })];
+  it('have short sentences', () => { for (const s of all.flatMap(x => x.split(/(?<=[.?!]) /))) expect(s.split(' ').length, s).toBeLessThanOrEqual(17); expect(src).not.toMatch(/judge how|experimental|publish|afterwards|once\b/i); });
+  it('give the times, and say whose they are', () => {
+    expect(easyTimes('', '15 seconds', false, { prepare: false, speak: true })).toBe('You have 15 seconds to speak. We chose the time. Pearson does not say how long it is in the test. The microphone starts by itself.');
+    expect(easyTimes('25 seconds', '40 seconds', false, { prepare: true, speak: true })).toMatch(/^You have 25 seconds to get ready\. Then you have 40 seconds to speak\. We chose the times\. Pearson does not say how long they are/); expect(easyTimes('25 seconds', '40 seconds', false, { prepare: false, speak: true })).toContain('The time to get ready is the same as in the test. We chose the time to speak.');
+    expect([easyHow('essay'), easyDo('figure'), easyDoor('said')]).toEqual([null, null, null]);
   });
 });
 
