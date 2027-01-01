@@ -106,7 +106,7 @@ export const KINDS: Record<Kind, { steps: (e: Exam) => string[]; any: (e: Exam) 
     any: () => 'Surprise me', choose: 'Choose a picture', of: e => (e.look?.pictures ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   question: {
-    steps: e => [`Ask the examiner ${inLetters(e.question?.asks ?? 0)} questions, one at a time. In the exam you must ask one or more.`, 'After each question, tap what you asked about. Then the examiner answers.', 'Ask simple questions, such as “Do you have a pet?”'],
+    steps: e => [`Ask the examiner ${inLetters(e.question?.asks ?? 0)} questions, one at a time. In the exam you must ask one or more.`, 'After each question, tap what you asked about. Then the examiner answers.', `Ask simple questions, such as “${e.level === 'A1' ? 'Do you have a pet' : 'What time do you get up'}?”`],
     any: () => 'Surprise me', choose: 'Choose what to ask about', of: e => (e.question?.chats ?? []).map(t => ({ id: t.id, title: t.title, uses: [t.id] })),
   },
   roleplay: {

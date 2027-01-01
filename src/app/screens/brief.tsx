@@ -9,7 +9,7 @@ import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
 /** What the home page says about each exam. The rest is in abouts.tsx. */
 interface Brief {
   how: string; // who the learner talks to, and where
-  settlement: 'gese-2' | 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'pte-home' | 'pte-home-a1' | 'pte-home-a2' | 'psi' | 'psi-b1'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
+  settlement: 'gese-2' | 'gese-3' | 'trinity' | 'languagecert' | 'ielts' | 'skills' | 'general' | 'academic' | 'ukvi' | 'pte' | 'pte-home' | 'pte-home-a1' | 'pte-home-a2' | 'psi' | 'psi-b1'; // which of the texts for people who want to settle in the UK: see SETTLEMENT
   doubt?: ComponentChildren; // what Home may not leave out of that text, because the short version would promise too much without it
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
   /** For a level that is not for settling: who needs it, in easy words, for Home and for the top of the page about the exam. */
@@ -42,8 +42,17 @@ const SETTLE_A1 = <><p>To settle means to stay in the UK with no end date. <b>Le
     <p><Out href="https://www.gov.uk/sportsperson-visa/knowledge-of-english">GOV.UK about English for a sportsperson visa</Out></p>
     <p><Out href="https://www.gov.uk/representative-overseas-business/knowledge-of-english">GOV.UK about English for a representative of an overseas business</Out></p></>;
 const USE_A2 = <><p><b>Level A2 is for people who have a family visa and want to stay longer.</b> This is for a partner or a parent. Did you pass a test at level A1 for your first visa, and do you want to stay after two and a half years? Then GOV.UK asks for level A2 or higher in speaking and listening.</p></>;
+/** The same for A2. */
+const FIRST_A2 = <>{USE_A2}
+    <p>Is this your first family visa? Then GOV.UK asks for level A1. You can also take a test at a higher level.</p>
+    <p>Do you want to settle in the UK? Then level A2 is not enough.</p></>;
+const SETTLE_A2 = <><p>To settle means to stay in the UK with no end date. <b>Level A2 is not enough for that.</b> Most people need level B2 if they apply on 26 March 2027 or later. Before that day, they need level B1.</p>
+    <p>A test counts for two years. We read the page about family visas on {FAMILY_READ}, the list of tests on {CHECKED}, and the rules for settling on {RULES_READ}.</p>
+    <p>The Home Office plans a new test. We found no date.</p>
+    <p><Out href="https://www.gov.uk/uk-family-visa/knowledge-of-english">GOV.UK about English for a family visa</Out></p></>;
 export const BRIEF: Partial<Record<ExamId, Brief>> = {
   'gese-2': { how: 'You talk with one examiner. In the test for visas, the examiner is on a screen.', settlement: 'gese-2', read: FAMILY_READ, use: USE_A1, first: FIRST_A1 },
+  'gese-3': { how: 'You talk with one examiner. In the test for visas, the examiner is on a screen.', settlement: 'gese-3', read: FAMILY_READ, use: USE_A2, first: FIRST_A2 },
   'gese-7': { how: 'One examiner, by video call.', settlement: 'trinity' },
   'gese-5': { how: 'One examiner. In the test for visas, the examiner is on a screen.', settlement: 'trinity' },
   'languagecert-b1': { how: 'One examiner, by video call. You sit at a computer in a test centre, never at home.', settlement: 'languagecert' },
@@ -60,9 +69,7 @@ export const BRIEF: Partial<Record<ExamId, Brief>> = {
     <p>It is one test for levels B1 to C2, and your scores decide the level. <b>For level B2, the GOV.UK list asks for at least 59 in each skill:</b> listening, reading, speaking and writing.</p></> },
   'pte-home-a1': { how: LOW, settlement: 'pte-home-a1', read: FAMILY_READ, use: USE_A1, first: <>{FIRST_A1}
     <Here of="pte-home-a1" /></> },
-  'pte-home-a2': { how: LOW, settlement: 'pte-home-a2', read: FAMILY_READ, use: USE_A2, first: <>{USE_A2}
-    <p>Is this your first family visa? Then GOV.UK asks for level A1. You can also take a test at a higher level.</p>
-    <p>Do you want to settle in the UK? Then level A2 is not enough.</p>
+  'pte-home-a2': { how: LOW, settlement: 'pte-home-a2', read: FAMILY_READ, use: USE_A2, first: <>{FIRST_A2}
     <Here of="pte-home-a2" /></> },
   'pte-home-b1': { how: 'No examiner: you work at a computer in a test centre, with headphones and a microphone. Other people in the room speak at the same time.', settlement: 'pte-home', first: <><p><b>To settle in the UK (indefinite leave to remain), most people need level B2 if they apply on 26 March 2027 or later.</b> There is no PTE Home at level B2.</p>
     <p>If you apply before 26 March 2027, level B1 is accepted. The day of the application counts, not the day of the test.</p>
@@ -121,12 +128,11 @@ const SETTLEMENT: Record<Brief['settlement'], ComponentChildren> = {
     <p><Out href="https://www.pearsonpte.com/pte-home/">Pearson about PTE Home</Out></p></>,
   'gese-2': <>{SETTLE_A1}
     <p><Out href="https://www.trinitycollege.com/qualifications/SELT/A1-GESE-grade-2">Trinity about GESE Grade 2</Out></p></>,
+  'gese-3': <>{SETTLE_A2}
+    <p><Out href="https://www.trinitycollege.com/qualifications/SELT/A2-GESE-grade-3">Trinity about GESE Grade 3</Out></p></>,
   'pte-home-a1': <>{SETTLE_A1}
     <p><Out href="https://www.pearsonpte.com/pte-home/pte-home-a1/">Pearson about PTE Home A1</Out></p></>,
-  'pte-home-a2': <><p>To settle means to stay in the UK with no end date. <b>Level A2 is not enough for that.</b> Most people need level B2 if they apply on 26 March 2027 or later. Before that day, they need level B1.</p>
-    <p>A test counts for two years. We read the page about family visas on {FAMILY_READ}, the list of tests on {CHECKED}, and the rules for settling on {RULES_READ}.</p>
-    <p>The Home Office plans a new test. We found no date.</p>
-    <p><Out href="https://www.gov.uk/uk-family-visa/knowledge-of-english">GOV.UK about English for a family visa</Out></p>
+  'pte-home-a2': <>{SETTLE_A2}
     <p><Out href="https://www.pearsonpte.com/pte-home/pte-home-a2/">Pearson about PTE Home A2</Out></p></>,
   psi: <><p>GOV.UK names PSI only for people who take their test outside the UK. If you are in the UK now, you need another test.</p>
     <p>The rules on GOV.UK ask for level <b>B2 in speaking and listening</b> on most routes to settle, if you apply on 26 March 2027 or later. The day of the application counts, not the day of the test.</p>

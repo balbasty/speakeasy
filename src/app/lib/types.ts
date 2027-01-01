@@ -40,6 +40,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'skills-b2': { level: 'B2', areas: [], functions: [] }, // its specification lists subjects for the whole level, and no areas to choose from
   'skills-b1': { level: 'B1', areas: [], functions: [] }, // the same
   'gese-2': { level: 'A1', areas: [], functions: [] }, // one conversation. Its guide lists words to know, and no areas to choose from
+  'gese-3': { level: 'A2', areas: [], functions: [] }, // the same
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 

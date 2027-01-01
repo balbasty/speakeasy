@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkExam } from '../scripts/check-exam.ts';
-import { spelt } from '../scripts/check-show.ts';
+import { nth, saidFor, spelt } from '../scripts/check-show.ts';
 import { checkContent } from '../scripts/check-content.ts';
 import { tappedOf } from '../src/app/lib/count.ts';
 import { aboutNames } from '../src/app/lib/exams.ts';
@@ -11,8 +11,9 @@ import { reached, scriptOf } from '../src/app/lib/script.ts';
 import { addPractice, newState, parseState } from '../src/app/lib/state.ts';
 import { isEasy, isSpoken, isTapped, linesOf, numberOf, phasesOf, type Exam, type Phase } from '../src/app/lib/types.ts';
 import { easy } from './fixture/gese-2.ts';
+import { easyA2 } from './fixture/gese-3.ts';
 
-const fake = easy(), real = JSON.parse(readFileSync(new URL('../content/gese-2.json', import.meta.url), 'utf8')) as Exam, MIN = 60_000;
+const read = (id: string) => JSON.parse(readFileSync(new URL(`../content/${id}.json`, import.meta.url), 'utf8')) as Exam, fake = easy(), real = read('gese-2'), MIN = 60_000;
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 /** A whole exam with somebody who taps what `pick` says and speaks for `ms`. */
 function play(e: Exam, seed: number, ms = 5000, pick = (right: string) => right, uses: (id: string) => number = () => 0) {
@@ -26,9 +27,9 @@ function play(e: Exam, seed: number, ms = 5000, pick = (right: string) => right,
 const said = (m: Mock, at: number) => m.runs[at]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : []));
 const drawn = (m: Mock) => m.plan.parts.flatMap(p => p.script!.ids);
 
-describe('an exam that is one conversation', () => {
-  it('has content in the agreed format', () => { expect(checkExam(fake)).toEqual([]); expect(checkExam(real)).toEqual([]); expect(checkContent(real)).toEqual([]); expect(isEasy(real)).toBe(true); });
-  it('has no numbers for its parts, because they are only ours', () => { expect(real.mock.parts.map((_, i) => numberOf(real, i))).toEqual(['', '', '', '']); expect(phasesOf(real)).toEqual(['personal', 'show', 'look', 'question']); expect(real.mock.minutes).toBe(6); });
+describe.each([['GESE Grade 2', 'A1', 6, easy(), read('gese-2')], ['GESE Grade 3', 'A2', 7, easyA2(), read('gese-3')]] as const)('an exam that is one conversation: %s', (_name, level, minutes, fake, real) => {
+  it('has content in the agreed format', () => { expect(checkExam(fake)).toEqual([]); expect(checkExam(real)).toEqual([]); expect(checkContent(real)).toEqual([]); expect(isEasy(real)).toBe(true); expect([real.level, fake.level]).toEqual([level, level]); });
+  it('has no numbers for its parts, because they are only ours', () => { expect(real.mock.parts.map((_, i) => numberOf(real, i))).toEqual(['', '', '', '']); expect(phasesOf(real)).toEqual(['personal', 'show', 'look', 'question']); expect(real.mock.minutes).toBe(minutes); });
   it.each([['fake', fake], ['real', real]] as const)('goes from hello to goodbye: %s', (_, e) => {
     for (let seed = 1; seed < 20; seed++) {
       const m = play(e, seed), all = new Set(linesOf(e).map(l => l.id)), lines = new Set(linesIn(m.plan)); expect(m.step).toBe('over'); expect(m.runs.slice(1).every(r => r.finished && didIn(r))).toBe(true);
@@ -39,8 +40,8 @@ describe('an exam that is one conversation', () => {
     }
   });
   it('has one clock: what one part leaves goes to the next, and it never takes longer than the exam', () => {
-    for (const ms of [3000, 9000, 20_000, 60_000]) { const m = play(real, 5, ms); expect(m.step).toBe('over'); expect(m.runs.slice(1).reduce((n, r) => n + r.used, 0)).toBeLessThan(6.4 * MIN); }
-    const quick = play(real, 2, 2000); expect(quick.extra).toBeGreaterThan(MIN); expect(quick.extra).toBeLessThan(5.5 * MIN); const r = chance(2); expect(leftOfAll(begin(planOf(real, () => 0, r), 0, r), 0)).toBe(6.5 * MIN); // with a minute for hello
+    for (const ms of [3000, 9000, 20_000, 60_000]) { const m = play(real, 5, ms); expect(m.step).toBe('over'); expect(m.runs.slice(1).reduce((n, r) => n + r.used, 0)).toBeLessThan((minutes + 0.4) * MIN); }
+    const quick = play(real, 2, 2000); expect(quick.extra).toBeGreaterThan(MIN); expect(quick.extra).toBeLessThan((minutes - 0.5) * MIN); const r = chance(2); expect(leftOfAll(begin(planOf(real, () => 0, r), 0, r), 0)).toBe((minutes + 0.5) * MIN); // with a minute for hello
   });
   it('repeats little in three exams', () => {
     const uses = new Map<string, number>(), seen: string[] = []; let all = 0;
@@ -74,5 +75,12 @@ describe('the check of the content', () => {
     expect(wrong(e => { pets(e).asks.push({ ask: { id: 'x', text: 'Show me a ball.' }, answer: 'D' }); })).toContain('needs two more things to tap'); expect(wrong(e => { numbers(e).asks[0]!.answer = '3'; })).toContain('does not say “three”'); expect(wrong(e => { numbers(e).asks[0]!.ask.text = 'Point to number 13.'; })).toContain('figures');
   });
   it('finds letters that cover each other, and an exam with two clocks', () => { expect(wrong(e => { pets(e).spots[0]!.x = pets(e).spots[1]!.x; pets(e).spots[0]!.y = pets(e).spots[1]!.y; })).toContain('too near each other'); expect(wrong(e => { delete e.mock.one; })).toContain('mock.one: must be true'); expect(wrong(e => { e.look!.pictures[0]!.scene = 'moon' as never; })).toContain('there is no drawing'); });
+  it('finds a place on a map, a time or a date that is given away, or is another one', () => {
+    const three = (change: (e: Exam) => void) => { const e = structuredClone(read('gese-3')); change(e); return [...checkExam(e), ...checkContent(e)].join('\n'); }, set = (e: Exam, id: string) => e.show!.sets.find(s => s.id === `three-show-${id}`)!, tell = (e: Exam, id: string, name: string, text: string) => { set(e, id).spots.find(s => s.name === name)!.tell = text; };
+    expect(three(() => {})).toBe(''); expect(three(e => { tell(e, 'town', 'A', 'a building opposite the station'); })).toContain('“opposite” is told of A too'); expect(three(e => { tell(e, 'town', 'D', 'a building behind the church'); tell(e, 'town', 'B', 'a building behind the station'); })).toContain('“behind” is told of D too'); // although another one says it too
+    expect(three(e => { set(e, 'day').asks[0]!.answer = 'G'; })).toContain('says another time than G has'); expect(three(e => { set(e, 'quarters').asks[1]!.answer = '3:15'; })).toContain('names “2:45”, which is wrong'); expect(three(e => { set(e, 'month').asks[0]!.answer = '1st'; })).toContain('does not say “first”');
+    expect(three(e => { set(e, 'dates').asks[0]!.ask.text = 'Point to the third of May.'; })).toContain('names “3 May”, which is wrong');
+  });
+  it('says times and dates as people say them', () => { expect(['3:00', '12:15', '6:30', '12:45', '7:45', '21st', '12 October', '13', 'Monday'].map(saidFor)).toEqual(["three o'clock", 'quarter past twelve', 'half past six', 'quarter to one', 'quarter to eight', 'twenty-first', 'twelfth of October', 'thirteen', null]); expect([2, 3, 5, 8, 9, 11, 20, 23, 30, 31].map(nth)).toEqual(['second', 'third', 'fifth', 'eighth', 'ninth', 'eleventh', 'twentieth', 'twenty-third', 'thirtieth', 'thirty-first']); });
   it('knows numbers as words', () => { expect([1, 12, 20, 28, 50].map(spelt)).toEqual(['one', 'twelve', 'twenty', 'twenty-eight', 'fifty']); });
 });

@@ -33,6 +33,7 @@ interface Rules { level: string; functions: readonly string[]; areas: readonly s
 export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
   'gese-2': { ...SYLLABUS['gese-2']!, phases: ['personal', 'show', 'look', 'question'], points: [0, 0], led: false, asked: false, one: true, from: 'www.trinitycollege.com' },
+  'gese-3': { ...SYLLABUS['gese-3']!, phases: ['personal', 'show', 'look', 'question'], points: [0, 0], led: false, asked: false, one: true, from: 'www.trinitycollege.com' },
   'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, asked: false, from: 'www.trinitycollege.com' },
   'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
   'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },

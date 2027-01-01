@@ -13,6 +13,7 @@ import { withTwice } from './twice.ts';
 import { withFigures } from './scholar.ts';
 import { banked } from './bank.ts';
 import { easy } from './gese-2.ts';
+import { easyA2 } from './gese-3.ts';
 import { homelyA1 } from './pte-home-a1.ts';
 import { homelyA2 } from './pte-home-a2.ts';
 import { homely } from './pte-home-b1.ts';
@@ -193,4 +194,4 @@ export const doubled = () => withTwice(withTiers(recorded()));
 /** The same exam at B1, with all four skills. */
 export const lower = () => withTwice(lowered(recorded()), true);
 /** What the tests get in place of content/<id>.json: see `alias` in vite.config.ts. */
-export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'gese-2': easy, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'pte-home-a1': homelyA1, 'pte-home-a2': homelyA2, 'pte-home-b1': homely, 'skills-b1': lower, 'skills-b2': doubled };
+export const FAKE: Record<string, () => Exam> = { 'gese-7': fixture, 'gese-5': led, 'gese-2': easy, 'gese-3': easyA2, 'languagecert-b1': scripted, 'ise-2': skilled, 'ielts-life-b1': duo, 'languagecert-general': writer, 'languagecert-academic': scholar, 'ielts-ukvi': twofold, 'pte-academic': banked, 'pte-home-a1': homelyA1, 'pte-home-a2': homelyA2, 'pte-home-b1': homely, 'skills-b1': lower, 'skills-b2': doubled };

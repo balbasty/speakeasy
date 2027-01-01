@@ -11,6 +11,18 @@ const UNITS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight
 /** A number from 1 to 99 as it is said. */
 export const spelt = (n: number): string => (n < 20 ? UNITS[n]! : `${TENS[Math.floor(n / 10)]}${n % 10 ? `-${UNITS[n % 10]}` : ''}`);
 
+const FIRSTS: Record<string, string> = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+/** A day of the month as it is said: “twenty-first”. */
+export const nth = (n: number): string => spelt(n).replace(/[a-z]+$/, w => FIRSTS[w] ?? (w.endsWith('y') ? `${w.slice(0, -1)}ieth` : `${w}th`));
+/** What is said for what stands on a card: “13”, “7:45”, “21st” or “3 May”. Nothing for a word, which a request may also describe. */
+export function saidFor(name: string): string | null {
+  const time = /^(\d{1,2}):(00|15|30|45)$/.exec(name), day = /^(\d{1,2})(?:st|nd|rd|th)$/.exec(name), date = /^(\d{1,2}) ([A-Z][a-z]+)$/.exec(name);
+  if (time) { const h = Number(time[1]); return { '00': `${spelt(h)} o'clock`, 15: `quarter past ${spelt(h)}`, 30: `half past ${spelt(h)}`, 45: `quarter to ${spelt((h % 12) + 1)}` }[time[2]!]!; }
+  return day ? nth(Number(day[1])) : date ? `${nth(Number(date[1]))} of ${date[2]}` : /^\d+$/.test(name) ? spelt(Number(name)) : null;
+}
+/** Words that say where something is. On a map they are what a request asks for, so what is told of the right place says it in another way, whatever is told of the others. */
+const WHERE = new Set('near opposite behind front along across between end past'.split(' '));
+
 /** The parts of an easy conversation: things to tap, questions about a picture, and questions for the examiner. */
 export function checkShow(exam: Exam, much: Much | undefined, bad: Bad, amount: (p: string, n: number, least: number, most?: number) => void, words: (p: string, text: string, range: [number, number]) => void, model: [number, number]): void {
   const sets = exam.show?.sets ?? [], m = much ?? { pictures: 0, cards: 0, asks: [0, 0], look: 0, questions: 0, chats: 0 };
@@ -22,13 +34,14 @@ export function checkShow(exam: Exam, much: Much | undefined, bad: Bad, amount: 
       const right = s.spots.find(o => o.name === answer); if (!right) continue;
       if (/\d/.test(ask.text)) bad(ask.id, 'has a number in figures');
       if (!right.tell) { // a card. What is said is what stands there, or the request needs something else than hearing it
-        const n = Number(answer), said = n ? spelt(n) : answer.toLowerCase(); if (n && !ask.text.toLowerCase().includes(said)) bad(ask.id, `does not say “${said}”`);
-        for (const o of s.spots) if (!n && o.name !== answer && ask.text.includes(`to ${o.name}.`)) bad(ask.id, `names “${o.name}”, which is wrong`);
-        if (n && !new RegExp(`\\b${said}(?![-\\w])`, 'i').test(ask.text)) bad(ask.id, `names another number than ${answer}`);
+        const said = saidFor(answer), says = (what: string) => new RegExp(`(?<![-\\w])${what}(?![-\\w])`, 'i').test(ask.text); if (said && !says(said)) bad(ask.id, `does not say “${said}”`);
+        for (const o of s.spots) { const other = saidFor(o.name); if (o.name !== answer && (other ? says(other) : ask.text.includes(`to ${o.name}.`))) bad(ask.id, `names “${o.name}”, which is wrong`); }
         continue;
       }
       // Whoever cannot see the picture hears what each letter stands at. A word of the request there would give it away, unless another letter has it too.
-      const own = wordsOf(right.tell);
+      const own = wordsOf(right.tell), hour = (name: string, tell = '') => (/^\d/.test(tell) ? saidFor(tell.split('.')[0]!) : null) ?? name;
+      for (const w of new Set(wordsOf(ask.text))) if (WHERE.has(w) && own.includes(w)) bad(ask.id, `“${w}” is told of ${answer} too`);
+      if (/o'clock|half past|quarter (?:past|to)/.test(ask.text) && /^\d/.test(right.tell) && !ask.text.includes(hour(answer, right.tell))) bad(ask.id, `says another time than ${answer} has`);
       for (const w of new Set(wordsOf(ask.text))) if (!SMALL.has(w) && own.some(x => x === w || x === `${w}s` || `${x}s` === w) && !s.spots.some(o => o !== right && wordsOf(o.tell ?? '').includes(w))) bad(ask.id, `“${w}” stands only in what is told of ${answer}, so nobody needs to understand it`);
     }
     if (s.scene) for (const [i, a] of s.spots.entries()) {

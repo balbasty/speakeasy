@@ -26,6 +26,7 @@ export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-langu
 const SPOKEN: readonly Skill[] = ['speaking', 'listening'];
 export const ALL: readonly Offered[] = [
   { id: 'gese-2', provider: 'Trinity', name: 'GESE Grade 2', level: 'A1', skills: SPOKEN, minutes: 6, listed: true, load: () => Promise.all([import('#content/gese-2'), bringDrawings()]).then(([m]) => m.default as unknown as Exam) },
+  { id: 'gese-3', provider: 'Trinity', name: 'GESE Grade 3', level: 'A2', skills: SPOKEN, minutes: 7, listed: true, load: () => Promise.all([import('#content/gese-3'), bringDrawings()]).then(([m]) => m.default as unknown as Exam) },
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: SPOKEN, minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1', level: 'B1', skills: SPOKEN, minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
   { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1', level: 'B1', skills: SPOKEN, minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },

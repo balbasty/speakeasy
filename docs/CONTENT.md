@@ -537,6 +537,17 @@ The content is `content/gese-2.json`, with `--exam gese-2`. [PLAN.md](PLAN.md) h
 - The examiner says no name, and nobody in the content needs to be a man or a woman. The voice is Emma's, slower than at B1: 0.95, and then stretched with 0.76. Short sentences sometimes got a sound after the last word, and those have another speed in `speeds`. Then two speech models heard every line as it is written.
 - No question or picture is one of Trinity's own.
 
+## GESE Grade 3
+
+The content is `content/gese-3.json`, with `--exam gese-3`. Its parts have the same amounts as Grade 2, and all that is above for Grade 2 is true here, except this:
+
+- An exam asks for the name and 7 questions, and 5 questions about a picture. A model answer has up to 24 words.
+- `show` has two maps, one man's day, jobs, weather, a station and a playground, and cards with times (two), days of a month, and dates. A card says `7:45`, `21st` or `3 May`, and a request says “quarter to eight”, “the twenty-first” or “the third of May”. `npm run validate` works out the words and finds a request that fits another card.
+- **On a map, only the place word tells which thing is meant.** The places that a request starts from have a sign (“STATION”). All other buildings look the same, and around each sign there are some that fit another word: one opposite, one behind, one next to it. `tell` says where a building is in other words (“on the other side of the road from the station”),
+  and validate refuses near, opposite, behind, in front, along, across, between, end and past there if the request has them. Buildings look down the page, so “behind” is always above.
+- Little comes from Grade 2: other pictures, other questions, and another life for the examiner.
+- The voice is Emma's, a little faster than at A1: 0.9, and then stretched with 0.84.
+
 ## PTE Home A1
 
 The content is `content/pte-home-a1.json`, with `--exam pte-home-a1`. All that is above for A2 is true here, except this:

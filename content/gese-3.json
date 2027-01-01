@@ -1,0 +1,2461 @@
+{
+  "id": "gese-3",
+  "name": "Trinity GESE Grade 3",
+  "level": "A2",
+  "source": "https://www.trinitycollege.com/resource?id=5755",
+  "greeting": [
+    {
+      "id": "greeting-hello",
+      "text": "Hello, and welcome. I'm your examiner today."
+    },
+    {
+      "id": "greeting-settle",
+      "text": "It's nice to see you. How are you?"
+    },
+    {
+      "id": "greeting-start",
+      "text": "Good. First, I want to ask you some questions."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-show",
+      "text": "Thank you. Now please look at something for me."
+    },
+    {
+      "id": "to-look",
+      "text": "Good. Now we can talk about another picture."
+    },
+    {
+      "id": "to-question",
+      "text": "Thank you. Now you can ask me something."
+    },
+    {
+      "id": "closing-end",
+      "text": "Thank you. This is the end of the exam."
+    },
+    {
+      "id": "closing-goodbye",
+      "text": "It was very nice to meet you. Goodbye!"
+    }
+  ],
+  "mock": {
+    "minutes": 7,
+    "start": [
+      "greeting-hello",
+      "greeting-settle"
+    ],
+    "one": true,
+    "parts": [
+      {
+        "phase": "personal",
+        "minutes": 2.5,
+        "opening": [
+          "greeting-start"
+        ],
+        "short": "The examiner asks short questions about your day, your work, your town and your free time.",
+        "next": []
+      },
+      {
+        "phase": "show",
+        "minutes": 1,
+        "opening": [
+          "to-show"
+        ],
+        "next": []
+      },
+      {
+        "phase": "look",
+        "minutes": 1.5,
+        "opening": [
+          "to-look"
+        ],
+        "next": []
+      },
+      {
+        "phase": "question",
+        "minutes": 1.5,
+        "opening": [
+          "to-question"
+        ],
+        "next": []
+      }
+    ],
+    "end": [
+      "closing-end",
+      "closing-goodbye"
+    ]
+  },
+  "personal": {
+    "opening": [
+      {
+        "id": "three-name",
+        "text": "Can you tell me your full name, please?"
+      }
+    ],
+    "subjects": 7,
+    "areas": [
+      {
+        "id": "three-my-routine",
+        "title": "Your day",
+        "questions": [
+          {
+            "id": "three-routine-1",
+            "ask": {
+              "id": "three-routine-1-ask",
+              "text": "What time do you get up?"
+            },
+            "model": "I get up at half past six."
+          },
+          {
+            "id": "three-routine-2",
+            "ask": {
+              "id": "three-routine-2-ask",
+              "text": "What do you do every morning?"
+            },
+            "model": "I have breakfast, and then I take my son to school."
+          },
+          {
+            "id": "three-routine-3",
+            "ask": {
+              "id": "three-routine-3-ask",
+              "text": "What time do you have lunch?"
+            },
+            "model": "I have lunch at one o'clock."
+          },
+          {
+            "id": "three-routine-4",
+            "ask": {
+              "id": "three-routine-4-ask",
+              "text": "What do you do in the evening?"
+            },
+            "model": "I cook dinner, and then I watch television."
+          },
+          {
+            "id": "three-routine-5",
+            "ask": {
+              "id": "three-routine-5-ask",
+              "text": "When do you go to bed?"
+            },
+            "model": "I go to bed at eleven, but on Saturday I go to bed late."
+          }
+        ]
+      },
+      {
+        "id": "three-my-work",
+        "title": "Jobs and work",
+        "questions": [
+          {
+            "id": "three-work-1",
+            "ask": {
+              "id": "three-work-1-ask",
+              "text": "Do you have a job, or are you a student?"
+            },
+            "model": "I have a job. I work in a hotel."
+          },
+          {
+            "id": "three-work-2",
+            "ask": {
+              "id": "three-work-2-ask",
+              "text": "What time do you start in the morning?"
+            },
+            "model": "I start at eight o'clock, and I finish at four."
+          },
+          {
+            "id": "three-work-3",
+            "ask": {
+              "id": "three-work-3-ask",
+              "text": "How do you go to work or to school?"
+            },
+            "model": "I go by bus. It takes twenty minutes."
+          },
+          {
+            "id": "three-work-4",
+            "ask": {
+              "id": "three-work-4-ask",
+              "text": "What jobs do people in your family do?"
+            },
+            "model": "My wife is a nurse, and my brother is a bus driver."
+          },
+          {
+            "id": "three-work-5",
+            "ask": {
+              "id": "three-work-5-ask",
+              "text": "Which job is very difficult, and why?"
+            },
+            "model": "I think a doctor's job is difficult, because people are ill."
+          }
+        ]
+      },
+      {
+        "id": "three-my-town",
+        "title": "Places near your home",
+        "questions": [
+          {
+            "id": "three-town-1",
+            "ask": {
+              "id": "three-town-1-ask",
+              "text": "What is there near your home?"
+            },
+            "model": "There's a park near my home, and there's a small supermarket."
+          },
+          {
+            "id": "three-town-2",
+            "ask": {
+              "id": "three-town-2-ask",
+              "text": "Where do you buy your food?"
+            },
+            "model": "I go to the supermarket opposite the station."
+          },
+          {
+            "id": "three-town-3",
+            "ask": {
+              "id": "three-town-3-ask",
+              "text": "How do you go from your home to the nearest shop?"
+            },
+            "model": "I go out, turn left and walk along the road. Then I go across the street."
+          },
+          {
+            "id": "three-town-4",
+            "ask": {
+              "id": "three-town-4-ask",
+              "text": "Is there a good restaurant in your town?"
+            },
+            "model": "Yes, there is. It's behind the cinema. The food is very good."
+          },
+          {
+            "id": "three-town-5",
+            "ask": {
+              "id": "three-town-5-ask",
+              "text": "Which place in your town do you like best?"
+            },
+            "model": "I like the library. It's quiet, and there are a lot of books."
+          }
+        ]
+      },
+      {
+        "id": "three-my-study",
+        "title": "School and English",
+        "questions": [
+          {
+            "id": "three-study-1",
+            "ask": {
+              "id": "three-study-1-ask",
+              "text": "Where do you learn English?"
+            },
+            "model": "I learn English at a college near my home."
+          },
+          {
+            "id": "three-study-2",
+            "ask": {
+              "id": "three-study-2-ask",
+              "text": "Which days do you have English lessons?"
+            },
+            "model": "I have lessons on Monday and Wednesday, at six o'clock."
+          },
+          {
+            "id": "three-study-3",
+            "ask": {
+              "id": "three-study-3-ask",
+              "text": "Was your first school big or small?"
+            },
+            "model": "It was small. There were only sixty children."
+          },
+          {
+            "id": "three-study-4",
+            "ask": {
+              "id": "three-study-4-ask",
+              "text": "Who was your favourite teacher?"
+            },
+            "model": "My favourite teacher was Mrs Silva. She was very kind."
+          },
+          {
+            "id": "three-study-5",
+            "ask": {
+              "id": "three-study-5-ask",
+              "text": "What do you do when you don't know a word?"
+            },
+            "model": "I ask my teacher, or I look on my phone."
+          }
+        ]
+      },
+      {
+        "id": "three-my-weather",
+        "title": "The weather",
+        "questions": [
+          {
+            "id": "three-weather-1",
+            "ask": {
+              "id": "three-weather-1-ask",
+              "text": "What's the weather like today?"
+            },
+            "model": "It's cold, and it's raining."
+          },
+          {
+            "id": "three-weather-2",
+            "ask": {
+              "id": "three-weather-2-ask",
+              "text": "What was the weather like yesterday?"
+            },
+            "model": "It was warm and sunny."
+          },
+          {
+            "id": "three-weather-3",
+            "ask": {
+              "id": "three-weather-3-ask",
+              "text": "What's the weather like in your country in January?"
+            },
+            "model": "It's very cold in January. It often snows."
+          },
+          {
+            "id": "three-weather-4",
+            "ask": {
+              "id": "three-weather-4-ask",
+              "text": "What do you do when it rains?"
+            },
+            "model": "I stay at home and I read."
+          },
+          {
+            "id": "three-weather-5",
+            "ask": {
+              "id": "three-weather-5-ask",
+              "text": "Which do you like best: spring, summer, autumn or winter?"
+            },
+            "model": "I like spring best. It isn't too hot, and there are flowers."
+          }
+        ]
+      },
+      {
+        "id": "three-my-free",
+        "title": "Free time",
+        "questions": [
+          {
+            "id": "three-free-1",
+            "ask": {
+              "id": "three-free-1-ask",
+              "text": "What do you do in your free time?"
+            },
+            "model": "I play football, and I listen to music."
+          },
+          {
+            "id": "three-free-2",
+            "ask": {
+              "id": "three-free-2-ask",
+              "text": "What do you do on Sundays?"
+            },
+            "model": "On Sundays I visit my parents, and then we go for a walk."
+          },
+          {
+            "id": "three-free-3",
+            "ask": {
+              "id": "three-free-3-ask",
+              "text": "Do you play a sport, or do you watch sport on television?"
+            },
+            "model": "I don't play a sport, but I watch tennis on television."
+          },
+          {
+            "id": "three-free-4",
+            "ask": {
+              "id": "three-free-4-ask",
+              "text": "What kind of music do you like?"
+            },
+            "model": "I like old songs from my country."
+          },
+          {
+            "id": "three-free-5",
+            "ask": {
+              "id": "three-free-5-ask",
+              "text": "Do you go to the cinema, or do you watch films at home?"
+            },
+            "model": "I watch films at home with my friends on Friday evening."
+          }
+        ]
+      },
+      {
+        "id": "three-my-dates",
+        "title": "Dates and times",
+        "questions": [
+          {
+            "id": "three-dates-1",
+            "ask": {
+              "id": "three-dates-1-ask",
+              "text": "What's the date today?"
+            },
+            "model": "It's the second of March."
+          },
+          {
+            "id": "three-dates-2",
+            "ask": {
+              "id": "three-dates-2-ask",
+              "text": "What date is your birthday?"
+            },
+            "model": "My birthday is on the twenty-first of June."
+          },
+          {
+            "id": "three-dates-3",
+            "ask": {
+              "id": "three-dates-3-ask",
+              "text": "What was the date yesterday?"
+            },
+            "model": "It was the first of March."
+          },
+          {
+            "id": "three-dates-4",
+            "ask": {
+              "id": "three-dates-4-ask",
+              "text": "Which date is important in your country?"
+            },
+            "model": "The sixth of January is important. It's a holiday."
+          },
+          {
+            "id": "three-dates-5",
+            "ask": {
+              "id": "three-dates-5-ask",
+              "text": "What time is it now?"
+            },
+            "model": "It's quarter past ten."
+          }
+        ]
+      },
+      {
+        "id": "three-my-can",
+        "title": "What you can do",
+        "questions": [
+          {
+            "id": "three-can-1",
+            "ask": {
+              "id": "three-can-1-ask",
+              "text": "Can you swim?"
+            },
+            "model": "Yes, I can, but I can't swim very fast."
+          },
+          {
+            "id": "three-can-2",
+            "ask": {
+              "id": "three-can-2-ask",
+              "text": "Which dishes can you cook well?"
+            },
+            "model": "I can cook rice and fish, and I can make a good cake."
+          },
+          {
+            "id": "three-can-3",
+            "ask": {
+              "id": "three-can-3-ask",
+              "text": "Can you drive a car?"
+            },
+            "model": "No, I can't. I can ride a bicycle."
+          },
+          {
+            "id": "three-can-4",
+            "ask": {
+              "id": "three-can-4-ask",
+              "text": "What can a baby do, and what can't it do?"
+            },
+            "model": "A baby can eat and sleep, but it can't walk."
+          },
+          {
+            "id": "three-can-5",
+            "ask": {
+              "id": "three-can-5-ask",
+              "text": "What can you say in English now?"
+            },
+            "model": "I can say my name, and I can talk about my family."
+          }
+        ]
+      },
+      {
+        "id": "three-my-past",
+        "title": "Yesterday and before",
+        "questions": [
+          {
+            "id": "three-past-1",
+            "ask": {
+              "id": "three-past-1-ask",
+              "text": "Where were you yesterday evening?"
+            },
+            "model": "I was at home with my family."
+          },
+          {
+            "id": "three-past-2",
+            "ask": {
+              "id": "three-past-2-ask",
+              "text": "Were you at work or at school last Monday?"
+            },
+            "model": "Yes, I was. I was at work from nine to five."
+          },
+          {
+            "id": "three-past-3",
+            "ask": {
+              "id": "three-past-3-ask",
+              "text": "Where were you born?"
+            },
+            "model": "I was born in a small town near the sea."
+          },
+          {
+            "id": "three-past-4",
+            "ask": {
+              "id": "three-past-4-ask",
+              "text": "Who was your best friend when you were a child?"
+            },
+            "model": "My best friend was Ali. We were in the same class."
+          },
+          {
+            "id": "three-past-5",
+            "ask": {
+              "id": "three-past-5-ask",
+              "text": "Were you tired this morning?"
+            },
+            "model": "Yes, I was. I was very tired."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Can you say that again, please?",
+        "use": "Say this when you did not hear or understand."
+      },
+      {
+        "text": "Sorry, can you speak more slowly?",
+        "use": "Say this when somebody speaks too fast."
+      },
+      {
+        "text": "I get up at half past six.",
+        "use": "Say what you do every day, and when."
+      },
+      {
+        "text": "I have breakfast, and then I go to work.",
+        "use": "Say two things, one after the other."
+      },
+      {
+        "text": "My birthday is on the third of May.",
+        "use": "Say a date."
+      },
+      {
+        "text": "I can swim, but I can't drive.",
+        "use": "Say what is possible for you, and what is not."
+      },
+      {
+        "text": "I was at home yesterday.",
+        "use": "Say where you were before today."
+      },
+      {
+        "text": "It's cold, and it's raining.",
+        "use": "Say what the weather is like now."
+      }
+    ],
+    "checklist": [
+      "I answered all the questions.",
+      "I said more than one thing, with \"and\" or \"and then\".",
+      "I said when: \"at six o'clock\", \"on Monday\", \"in May\".",
+      "I used \"can\" and \"can't\".",
+      "I used \"was\" or \"were\" for yesterday and before.",
+      "When I did not understand, I asked: \"Can you say that again, please?\""
+    ]
+  },
+  "show": {
+    "picture": {
+      "id": "three-show-picture",
+      "text": "Now look at this picture."
+    },
+    "card": {
+      "id": "three-show-card",
+      "text": "Now here is a card."
+    },
+    "asks": [
+      4,
+      2
+    ],
+    "sets": [
+      {
+        "id": "three-show-town",
+        "title": "A map with a river",
+        "scene": "town",
+        "spots": [
+          {
+            "name": "A",
+            "x": 23.8,
+            "y": 74.7,
+            "tell": "a building on the other side of the road from the station"
+          },
+          {
+            "name": "B",
+            "x": 23.8,
+            "y": 11.3,
+            "tell": "a building at the back of the station, after the railway"
+          },
+          {
+            "name": "C",
+            "x": 40.8,
+            "y": 37.3,
+            "tell": "a building with the station on its left and the church on its right"
+          },
+          {
+            "name": "D",
+            "x": 54.2,
+            "y": 10.3,
+            "tell": "a building at the back of the church"
+          },
+          {
+            "name": "E",
+            "x": 44.2,
+            "y": 57.7,
+            "tell": "a car on the road at the door of the church"
+          },
+          {
+            "name": "F",
+            "x": 67.2,
+            "y": 38.0,
+            "tell": "a building with the church on its left and water on its right"
+          },
+          {
+            "name": "G",
+            "x": 91.5,
+            "y": 36.7,
+            "tell": "a building after the water, on the top half of the map"
+          },
+          {
+            "name": "H",
+            "x": 91.5,
+            "y": 76.7,
+            "tell": "a building after the water, on the bottom half of the map"
+          },
+          {
+            "name": "I",
+            "x": 87.5,
+            "y": 56.7,
+            "tell": "a car with water under it"
+          },
+          {
+            "name": "J",
+            "x": 54.2,
+            "y": 78.0,
+            "tell": "a building on the other side of the road from the church"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-town-1",
+              "text": "The bank is opposite the station. Show me the bank."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-town-2",
+              "text": "The cinema is behind the church. Show me the cinema."
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-town-3",
+              "text": "My car is in front of the church. Where is it?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "three-show-town-4",
+              "text": "There's a hotel between the church and the river. Point to the hotel."
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "three-show-town-5",
+              "text": "Go along the road and across the bridge. The hospital is on the left. Where is it?"
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "three-show-town-6",
+              "text": "Somebody is driving across the bridge. Where is that car?"
+            },
+            "answer": "I"
+          }
+        ]
+      },
+      {
+        "id": "three-show-village",
+        "title": "A map with a school",
+        "scene": "village",
+        "spots": [
+          {
+            "name": "A",
+            "x": 50.0,
+            "y": 10.3,
+            "tell": "a building at the place where the long road stops"
+          },
+          {
+            "name": "B",
+            "x": 11.5,
+            "y": 60.0,
+            "tell": "somebody on a seat, with trees on the left and on the right"
+          },
+          {
+            "name": "C",
+            "x": 72.5,
+            "y": 90.0,
+            "tell": "a building on the other side of the road from the supermarket"
+          },
+          {
+            "name": "D",
+            "x": 92.2,
+            "y": 68.3,
+            "tell": "a building with the supermarket on its left"
+          },
+          {
+            "name": "E",
+            "x": 8.0,
+            "y": 27.3,
+            "tell": "a building with the school on its right"
+          },
+          {
+            "name": "F",
+            "x": 24.5,
+            "y": 10.3,
+            "tell": "a building at the back of the school"
+          },
+          {
+            "name": "G",
+            "x": 36.8,
+            "y": 39.0,
+            "tell": "a bus at the door of the school"
+          },
+          {
+            "name": "H",
+            "x": 79.2,
+            "y": 38.3,
+            "tell": "a bus on the right of the map"
+          },
+          {
+            "name": "I",
+            "x": 22.0,
+            "y": 90.0,
+            "tell": "a building on the other side of the road from the park"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-village-1",
+              "text": "Look at the man at the bottom. He goes up the road to the end. The museum is there. Show me the museum."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-village-2",
+              "text": "The café is opposite the supermarket. Point to the café."
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "three-show-village-3",
+              "text": "The swimming pool is behind the school. Where is it?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "three-show-village-4",
+              "text": "The children are waiting for a bus in front of the school. Show me their bus."
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "three-show-village-5",
+              "text": "There's a bank near the supermarket, on the same side of the road. Where is it?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-village-6",
+              "text": "Anna is having a rest in the park. Where is she?"
+            },
+            "answer": "B"
+          }
+        ]
+      },
+      {
+        "id": "three-show-day",
+        "title": "One man's day",
+        "scene": "day",
+        "spots": [
+          {
+            "name": "A",
+            "x": 19.5,
+            "y": 10.0,
+            "tell": "7:00. A bed, and two arms in the air"
+          },
+          {
+            "name": "B",
+            "x": 44.5,
+            "y": 10.0,
+            "tell": "7:30. A table with a cup on it"
+          },
+          {
+            "name": "C",
+            "x": 69.5,
+            "y": 10.0,
+            "tell": "8:15. A red bus"
+          },
+          {
+            "name": "D",
+            "x": 92.5,
+            "y": 10.0,
+            "tell": "9:00. A computer on a table"
+          },
+          {
+            "name": "E",
+            "x": 19.5,
+            "y": 60.0,
+            "tell": "1:00. A seat under a tree"
+          },
+          {
+            "name": "F",
+            "x": 44.5,
+            "y": 60.0,
+            "tell": "5:30. A lot of things to buy"
+          },
+          {
+            "name": "G",
+            "x": 69.5,
+            "y": 60.0,
+            "tell": "7:45. A man and a guitar"
+          },
+          {
+            "name": "H",
+            "x": 92.5,
+            "y": 60.0,
+            "tell": "11:00. A bed, and the moon"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-day-1",
+              "text": "What does he do at half past seven? Show me."
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "three-show-day-2",
+              "text": "When does he get up? Point to the picture."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-day-3",
+              "text": "It's quarter past eight. Where is he?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "three-show-day-4",
+              "text": "He is working. Show me the picture."
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-day-5",
+              "text": "What does he do at quarter to eight in the evening?"
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "three-show-day-6",
+              "text": "He's having lunch in the park. Where is that?"
+            },
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "id": "three-show-jobs",
+        "title": "Jobs",
+        "scene": "jobs",
+        "spots": [
+          {
+            "name": "A",
+            "x": 20.5,
+            "y": 10.0,
+            "tell": "somebody in a white coat"
+          },
+          {
+            "name": "B",
+            "x": 45.5,
+            "y": 10.0,
+            "tell": "somebody with a tall white hat"
+          },
+          {
+            "name": "C",
+            "x": 70.5,
+            "y": 10.0,
+            "tell": "somebody with a yellow hat and a red wall"
+          },
+          {
+            "name": "D",
+            "x": 92.5,
+            "y": 10.0,
+            "tell": "somebody with a brown animal"
+          },
+          {
+            "name": "E",
+            "x": 20.5,
+            "y": 60.0,
+            "tell": "somebody in blue, and a small car"
+          },
+          {
+            "name": "F",
+            "x": 45.5,
+            "y": 60.0,
+            "tell": "somebody with a green board"
+          },
+          {
+            "name": "G",
+            "x": 70.5,
+            "y": 60.0,
+            "tell": "somebody with a beard, and a customer on a chair"
+          },
+          {
+            "name": "H",
+            "x": 92.5,
+            "y": 89.3,
+            "tell": "somebody at a big wheel, and an old man at a window"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-jobs-1",
+              "text": "Who is a doctor?"
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-jobs-2",
+              "text": "Who works in a school?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "three-show-jobs-3",
+              "text": "Who is the farmer?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-jobs-4",
+              "text": "Who drives a bus every day?"
+            },
+            "answer": "H"
+          },
+          {
+            "ask": {
+              "id": "three-show-jobs-5",
+              "text": "Who works in the kitchen of a restaurant?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "three-show-jobs-6",
+              "text": "This person is cutting hair. Who is it?"
+            },
+            "answer": "G"
+          }
+        ]
+      },
+      {
+        "id": "three-show-weather",
+        "title": "Kinds of weather",
+        "scene": "weather",
+        "spots": [
+          {
+            "name": "A",
+            "x": 19.0,
+            "y": 10.0,
+            "tell": "a person on the sand, near the sea"
+          },
+          {
+            "name": "B",
+            "x": 46.0,
+            "y": 42.7,
+            "tell": "a person under an umbrella"
+          },
+          {
+            "name": "C",
+            "x": 70.5,
+            "y": 42.7,
+            "tell": "a person with a warm hat, in a white garden"
+          },
+          {
+            "name": "D",
+            "x": 92.5,
+            "y": 42.7,
+            "tell": "a person and a tree that is not straight"
+          },
+          {
+            "name": "E",
+            "x": 20.5,
+            "y": 89.7,
+            "tell": "a white house under a grey and white sky"
+          },
+          {
+            "name": "F",
+            "x": 44.0,
+            "y": 63.7,
+            "tell": "a road, and a car with its lights on"
+          },
+          {
+            "name": "G",
+            "x": 70.5,
+            "y": 89.7,
+            "tell": "a house at night, and a yellow line in the sky"
+          },
+          {
+            "name": "H",
+            "x": 92.5,
+            "y": 63.3,
+            "tell": "a lot of colours over a tree"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-weather-1",
+              "text": "Where is it raining?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "three-show-weather-2",
+              "text": "Where is it snowing?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "three-show-weather-3",
+              "text": "It's very windy here. Which picture is it?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-weather-4",
+              "text": "It's hot and sunny here. Show me."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-weather-5",
+              "text": "There's a storm. Point to it."
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "three-show-weather-6",
+              "text": "It's foggy, and the driver can't see very well. Where is that?"
+            },
+            "answer": "F"
+          }
+        ]
+      },
+      {
+        "id": "three-show-station",
+        "title": "At the station",
+        "scene": "station",
+        "spots": [
+          {
+            "name": "A",
+            "x": 86.2,
+            "y": 16.0,
+            "tell": "something round, high up"
+          },
+          {
+            "name": "B",
+            "x": 21.2,
+            "y": 42.7,
+            "tell": "a dark window"
+          },
+          {
+            "name": "C",
+            "x": 40.0,
+            "y": 36.7,
+            "tell": "something tall and white, with two dark windows"
+          },
+          {
+            "name": "D",
+            "x": 12.5,
+            "y": 76.7,
+            "tell": "somebody in a pink shirt"
+          },
+          {
+            "name": "E",
+            "x": 47.5,
+            "y": 80.0,
+            "tell": "somebody in a yellow shirt"
+          },
+          {
+            "name": "F",
+            "x": 71.5,
+            "y": 42.7,
+            "tell": "somebody with brown hair, behind glass"
+          },
+          {
+            "name": "G",
+            "x": 86.2,
+            "y": 63.3,
+            "tell": "somebody in a green shirt"
+          },
+          {
+            "name": "H",
+            "x": 69.5,
+            "y": 87.3,
+            "tell": "something red on two wheels"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-station-1",
+              "text": "Who is eating a sandwich?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-station-2",
+              "text": "This man is late, and he is running. Show me."
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "three-show-station-3",
+              "text": "Who is sitting in the train?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "three-show-station-4",
+              "text": "What time is it? Show me the clock."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "three-show-station-5",
+              "text": "Where is the suitcase?"
+            },
+            "answer": "H"
+          },
+          {
+            "ask": {
+              "id": "three-show-station-6",
+              "text": "Who is standing and saying goodbye?"
+            },
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "id": "three-show-play",
+        "title": "At the playground",
+        "scene": "playground",
+        "spots": [
+          {
+            "name": "A",
+            "x": 25.0,
+            "y": 15.3,
+            "tell": "something round and yellow, high up"
+          },
+          {
+            "name": "B",
+            "x": 26.2,
+            "y": 80.0,
+            "tell": "somebody with a red cap"
+          },
+          {
+            "name": "C",
+            "x": 51.2,
+            "y": 55.3,
+            "tell": "somebody with red hair"
+          },
+          {
+            "name": "D",
+            "x": 91.5,
+            "y": 37.3,
+            "tell": "somebody with black hair and a pink shirt"
+          },
+          {
+            "name": "E",
+            "x": 65.5,
+            "y": 89.3,
+            "tell": "something round and red"
+          },
+          {
+            "name": "F",
+            "x": 81.2,
+            "y": 71.7,
+            "tell": "something long and yellow"
+          },
+          {
+            "name": "G",
+            "x": 7.8,
+            "y": 37.3,
+            "tell": "a tree on the left"
+          },
+          {
+            "name": "H",
+            "x": 82.5,
+            "y": 10.3,
+            "tell": "something white, high up"
+          },
+          {
+            "name": "I",
+            "x": 61.0,
+            "y": 36.7,
+            "tell": "a tree in the middle"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-play-1",
+              "text": "Who is coming down the slide?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "three-show-play-2",
+              "text": "Who is pushing the girl?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "three-show-play-3",
+              "text": "Who is sitting on the swing?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "three-show-play-4",
+              "text": "There's a tree behind the slide. Where is it?"
+            },
+            "answer": "I"
+          },
+          {
+            "ask": {
+              "id": "three-show-play-5",
+              "text": "The children can play with a ball. Where is it?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "three-show-play-6",
+              "text": "It isn't raining today. Show me the sun."
+            },
+            "answer": "A"
+          }
+        ]
+      },
+      {
+        "id": "three-show-times",
+        "title": "Times 1",
+        "spots": [
+          {
+            "name": "1:30"
+          },
+          {
+            "name": "2:30"
+          },
+          {
+            "name": "3:00"
+          },
+          {
+            "name": "5:00"
+          },
+          {
+            "name": "6:30"
+          },
+          {
+            "name": "7:30"
+          },
+          {
+            "name": "8:00"
+          },
+          {
+            "name": "9:30"
+          },
+          {
+            "name": "10:00"
+          },
+          {
+            "name": "12:30"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-times-1",
+              "text": "Show me half past six, please."
+            },
+            "answer": "6:30"
+          },
+          {
+            "ask": {
+              "id": "three-show-times-2",
+              "text": "The film starts at eight o'clock. Show me the time."
+            },
+            "answer": "8:00"
+          },
+          {
+            "ask": {
+              "id": "three-show-times-3",
+              "text": "My train is at half past nine. Where is that time?"
+            },
+            "answer": "9:30"
+          },
+          {
+            "ask": {
+              "id": "three-show-times-4",
+              "text": "We have lunch at half past twelve. Show me."
+            },
+            "answer": "12:30"
+          },
+          {
+            "ask": {
+              "id": "three-show-times-5",
+              "text": "Can you find three o'clock?"
+            },
+            "answer": "3:00"
+          }
+        ]
+      },
+      {
+        "id": "three-show-quarters",
+        "title": "Times 2",
+        "spots": [
+          {
+            "name": "1:15"
+          },
+          {
+            "name": "2:45"
+          },
+          {
+            "name": "3:15"
+          },
+          {
+            "name": "3:45"
+          },
+          {
+            "name": "4:15"
+          },
+          {
+            "name": "5:45"
+          },
+          {
+            "name": "6:15"
+          },
+          {
+            "name": "6:45"
+          },
+          {
+            "name": "8:15"
+          },
+          {
+            "name": "8:45"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-quarters-1",
+              "text": "Show me quarter past six, please."
+            },
+            "answer": "6:15"
+          },
+          {
+            "ask": {
+              "id": "three-show-quarters-2",
+              "text": "It's quarter to three. Show me."
+            },
+            "answer": "2:45"
+          },
+          {
+            "ask": {
+              "id": "three-show-quarters-3",
+              "text": "The bus comes at quarter past three. Where is that time?"
+            },
+            "answer": "3:15"
+          },
+          {
+            "ask": {
+              "id": "three-show-quarters-4",
+              "text": "The shop closes at quarter to six. Point to the time."
+            },
+            "answer": "5:45"
+          },
+          {
+            "ask": {
+              "id": "three-show-quarters-5",
+              "text": "My lesson starts at quarter to nine. Can you find it?"
+            },
+            "answer": "8:45"
+          }
+        ]
+      },
+      {
+        "id": "three-show-month",
+        "title": "Dates 1",
+        "spots": [
+          {
+            "name": "1st"
+          },
+          {
+            "name": "2nd"
+          },
+          {
+            "name": "3rd"
+          },
+          {
+            "name": "5th"
+          },
+          {
+            "name": "12th"
+          },
+          {
+            "name": "13th"
+          },
+          {
+            "name": "15th"
+          },
+          {
+            "name": "20th"
+          },
+          {
+            "name": "21st"
+          },
+          {
+            "name": "22nd"
+          },
+          {
+            "name": "30th"
+          },
+          {
+            "name": "31st"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-month-1",
+              "text": "Point to the twenty-first."
+            },
+            "answer": "21st"
+          },
+          {
+            "ask": {
+              "id": "three-show-month-2",
+              "text": "Show me the third, please."
+            },
+            "answer": "3rd"
+          },
+          {
+            "ask": {
+              "id": "three-show-month-3",
+              "text": "My lesson is on the twelfth. Where is that date?"
+            },
+            "answer": "12th"
+          },
+          {
+            "ask": {
+              "id": "three-show-month-4",
+              "text": "I go on holiday on the thirtieth. Show me."
+            },
+            "answer": "30th"
+          },
+          {
+            "ask": {
+              "id": "three-show-month-5",
+              "text": "Can you find the second?"
+            },
+            "answer": "2nd"
+          }
+        ]
+      },
+      {
+        "id": "three-show-dates",
+        "title": "Dates 2",
+        "spots": [
+          {
+            "name": "3 March"
+          },
+          {
+            "name": "13 March"
+          },
+          {
+            "name": "30 March"
+          },
+          {
+            "name": "3 May"
+          },
+          {
+            "name": "13 May"
+          },
+          {
+            "name": "30 May"
+          },
+          {
+            "name": "12 August"
+          },
+          {
+            "name": "20 August"
+          },
+          {
+            "name": "12 October"
+          },
+          {
+            "name": "20 October"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "three-show-dates-1",
+              "text": "Point to the thirteenth of May."
+            },
+            "answer": "13 May"
+          },
+          {
+            "ask": {
+              "id": "three-show-dates-2",
+              "text": "My birthday is on the third of March. Show me."
+            },
+            "answer": "3 March"
+          },
+          {
+            "ask": {
+              "id": "three-show-dates-3",
+              "text": "The party is on the twentieth of August. Where is that date?"
+            },
+            "answer": "20 August"
+          },
+          {
+            "ask": {
+              "id": "three-show-dates-4",
+              "text": "Yesterday was the thirtieth of March. Point to that date."
+            },
+            "answer": "30 March"
+          },
+          {
+            "ask": {
+              "id": "three-show-dates-5",
+              "text": "The exam is on the twelfth of October. Can you find it?"
+            },
+            "answer": "12 October"
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "It's opposite the station.",
+        "use": "It is on the other side of the road."
+      },
+      {
+        "text": "It's behind the church.",
+        "use": "It is at the back of it."
+      },
+      {
+        "text": "It's in front of the school.",
+        "use": "It is where the door is."
+      },
+      {
+        "text": "It's near the park.",
+        "use": "It is not far from it."
+      },
+      {
+        "text": "Go along this road.",
+        "use": "Walk on the road, and do not turn."
+      },
+      {
+        "text": "Go across the bridge.",
+        "use": "Go from one side to the other side."
+      },
+      {
+        "text": "It's quarter past three. / It's quarter to three.",
+        "use": "The time is 3:15. The time is 2:45."
+      },
+      {
+        "text": "Can you say that again, please?",
+        "use": "Say this when you did not hear or understand."
+      }
+    ],
+    "checklist": []
+  },
+  "look": {
+    "first": {
+      "id": "three-look-first",
+      "text": "Here is the picture."
+    },
+    "asks": 5,
+    "pictures": [
+      {
+        "id": "three-look-library",
+        "title": "In a library",
+        "scene": "library",
+        "questions": [
+          {
+            "id": "three-look-library-1",
+            "ask": {
+              "id": "three-look-library-1-ask",
+              "text": "What is this place?"
+            },
+            "model": "It's a library. There are a lot of books."
+          },
+          {
+            "id": "three-look-library-2",
+            "ask": {
+              "id": "three-look-library-2-ask",
+              "text": "What is the woman with the red scarf doing?"
+            },
+            "model": "She's putting a book on the shelf."
+          },
+          {
+            "id": "three-look-library-3",
+            "ask": {
+              "id": "three-look-library-3-ask",
+              "text": "What is the boy carrying?"
+            },
+            "model": "He's carrying a lot of books."
+          },
+          {
+            "id": "three-look-library-4",
+            "ask": {
+              "id": "three-look-library-4-ask",
+              "text": "Where is the woman with long hair, and what is she doing?"
+            },
+            "model": "She's sitting in a big chair, and she's reading."
+          },
+          {
+            "id": "three-look-library-5",
+            "ask": {
+              "id": "three-look-library-5-ask",
+              "text": "How often do you go to a library?"
+            },
+            "model": "I go to the library on Saturday morning."
+          }
+        ]
+      },
+      {
+        "id": "three-look-workshop",
+        "title": "The red bicycle",
+        "scene": "workshop",
+        "questions": [
+          {
+            "id": "three-look-workshop-1",
+            "ask": {
+              "id": "three-look-workshop-1-ask",
+              "text": "What is the woman doing?"
+            },
+            "model": "She's repairing a bicycle."
+          },
+          {
+            "id": "three-look-workshop-2",
+            "ask": {
+              "id": "three-look-workshop-2-ask",
+              "text": "What has the boy got in his hands?"
+            },
+            "model": "He's got a wheel."
+          },
+          {
+            "id": "three-look-workshop-3",
+            "ask": {
+              "id": "three-look-workshop-3-ask",
+              "text": "What is the old man drinking?"
+            },
+            "model": "He's drinking tea or coffee from a red cup."
+          },
+          {
+            "id": "three-look-workshop-4",
+            "ask": {
+              "id": "three-look-workshop-4-ask",
+              "text": "Where are the tools?"
+            },
+            "model": "They're on the wall, behind the woman."
+          },
+          {
+            "id": "three-look-workshop-5",
+            "ask": {
+              "id": "three-look-workshop-5-ask",
+              "text": "Can you ride a bicycle?"
+            },
+            "model": "Yes, I can. I go to work by bicycle."
+          }
+        ]
+      },
+      {
+        "id": "three-look-painting",
+        "title": "A new colour",
+        "scene": "painting",
+        "questions": [
+          {
+            "id": "three-look-painting-1",
+            "ask": {
+              "id": "three-look-painting-1-ask",
+              "text": "What are the man and the woman doing?"
+            },
+            "model": "They're painting a wall."
+          },
+          {
+            "id": "three-look-painting-2",
+            "ask": {
+              "id": "three-look-painting-2-ask",
+              "text": "What colour is the paint?"
+            },
+            "model": "It's yellow."
+          },
+          {
+            "id": "three-look-painting-3",
+            "ask": {
+              "id": "three-look-painting-3-ask",
+              "text": "What is the girl doing?"
+            },
+            "model": "She's sitting on the floor and eating pizza."
+          },
+          {
+            "id": "three-look-painting-4",
+            "ask": {
+              "id": "three-look-painting-4-ask",
+              "text": "What is there near the window?"
+            },
+            "model": "There's a ladder, and a woman is standing on it."
+          },
+          {
+            "id": "three-look-painting-5",
+            "ask": {
+              "id": "three-look-painting-5-ask",
+              "text": "Which job at home do you like, and which one don't you like?"
+            },
+            "model": "I like cooking, but I don't like washing the plates."
+          }
+        ]
+      },
+      {
+        "id": "three-look-kitchen",
+        "title": "In the kitchen",
+        "scene": "kitchen",
+        "questions": [
+          {
+            "id": "three-look-kitchen-1",
+            "ask": {
+              "id": "three-look-kitchen-1-ask",
+              "text": "What are these people doing?"
+            },
+            "model": "They're cooking. The girl is cutting tomatoes."
+          },
+          {
+            "id": "three-look-kitchen-2",
+            "ask": {
+              "id": "three-look-kitchen-2-ask",
+              "text": "What's the weather like outside?"
+            },
+            "model": "It's sunny."
+          },
+          {
+            "id": "three-look-kitchen-3",
+            "ask": {
+              "id": "three-look-kitchen-3-ask",
+              "text": "Where is the cat?"
+            },
+            "model": "It's on the floor, in front of the cupboard."
+          },
+          {
+            "id": "three-look-kitchen-4",
+            "ask": {
+              "id": "three-look-kitchen-4-ask",
+              "text": "Is the girl sitting or standing?"
+            },
+            "model": "She's standing at the table."
+          },
+          {
+            "id": "three-look-kitchen-5",
+            "ask": {
+              "id": "three-look-kitchen-5-ask",
+              "text": "What time do you have dinner at home?"
+            },
+            "model": "We have dinner at seven o'clock."
+          }
+        ]
+      },
+      {
+        "id": "three-look-classroom",
+        "title": "In the classroom",
+        "scene": "classroom",
+        "questions": [
+          {
+            "id": "three-look-classroom-1",
+            "ask": {
+              "id": "three-look-classroom-1-ask",
+              "text": "Where are the children?"
+            },
+            "model": "They're at school, in a classroom."
+          },
+          {
+            "id": "three-look-classroom-2",
+            "ask": {
+              "id": "three-look-classroom-2-ask",
+              "text": "What is the teacher doing?"
+            },
+            "model": "He's standing in front of the board, and he's talking to the children."
+          },
+          {
+            "id": "three-look-classroom-3",
+            "ask": {
+              "id": "three-look-classroom-3-ask",
+              "text": "Who wants to say something?"
+            },
+            "model": "The girl in the red shirt. She's got her hand up."
+          },
+          {
+            "id": "three-look-classroom-4",
+            "ask": {
+              "id": "three-look-classroom-4-ask",
+              "text": "What is the boy doing?"
+            },
+            "model": "He's writing."
+          },
+          {
+            "id": "three-look-classroom-5",
+            "ask": {
+              "id": "three-look-classroom-5-ask",
+              "text": "What was your classroom like when you were a child?"
+            },
+            "model": "It was big and cold. There were thirty children."
+          }
+        ]
+      },
+      {
+        "id": "three-look-living",
+        "title": "At home",
+        "scene": "living-room",
+        "questions": [
+          {
+            "id": "three-look-living-1",
+            "ask": {
+              "id": "three-look-living-1-ask",
+              "text": "What is the old woman doing?"
+            },
+            "model": "She's playing the guitar."
+          },
+          {
+            "id": "three-look-living-2",
+            "ask": {
+              "id": "three-look-living-2-ask",
+              "text": "Is the dog running?"
+            },
+            "model": "No, it isn't. It's sleeping on the floor."
+          },
+          {
+            "id": "three-look-living-3",
+            "ask": {
+              "id": "three-look-living-3-ask",
+              "text": "What is the man doing?"
+            },
+            "model": "He's sitting on the sofa with a baby."
+          },
+          {
+            "id": "three-look-living-4",
+            "ask": {
+              "id": "three-look-living-4-ask",
+              "text": "Can the baby walk, do you think?"
+            },
+            "model": "No, it can't. It's too small."
+          },
+          {
+            "id": "three-look-living-5",
+            "ask": {
+              "id": "three-look-living-5-ask",
+              "text": "What do you do at home in the evening?"
+            },
+            "model": "I have dinner, and then I talk to my family."
+          }
+        ]
+      },
+      {
+        "id": "three-look-day",
+        "title": "One man's day",
+        "scene": "day",
+        "questions": [
+          {
+            "id": "three-look-day-1",
+            "ask": {
+              "id": "three-look-day-1-ask",
+              "text": "What time does the man get up?"
+            },
+            "model": "He gets up at seven o'clock."
+          },
+          {
+            "id": "three-look-day-2",
+            "ask": {
+              "id": "three-look-day-2-ask",
+              "text": "How does he go to work?"
+            },
+            "model": "He goes to work by bus."
+          },
+          {
+            "id": "three-look-day-3",
+            "ask": {
+              "id": "three-look-day-3-ask",
+              "text": "Where does he have lunch?"
+            },
+            "model": "He has lunch in the park at one o'clock."
+          },
+          {
+            "id": "three-look-day-4",
+            "ask": {
+              "id": "three-look-day-4-ask",
+              "text": "What does he do after work?"
+            },
+            "model": "He goes to the shop, and then he plays the guitar."
+          },
+          {
+            "id": "three-look-day-5",
+            "ask": {
+              "id": "three-look-day-5-ask",
+              "text": "What do you do at one o'clock?"
+            },
+            "model": "I have lunch, and then I drink a coffee."
+          }
+        ]
+      },
+      {
+        "id": "three-look-town",
+        "title": "A map",
+        "scene": "town",
+        "questions": [
+          {
+            "id": "three-look-town-1",
+            "ask": {
+              "id": "three-look-town-1-ask",
+              "text": "What is there in front of the church?"
+            },
+            "model": "There's a red car in front of the church."
+          },
+          {
+            "id": "three-look-town-2",
+            "ask": {
+              "id": "three-look-town-2-ask",
+              "text": "How many trains are there, and where are they?"
+            },
+            "model": "There are two trains. They're behind the station."
+          },
+          {
+            "id": "three-look-town-3",
+            "ask": {
+              "id": "three-look-town-3-ask",
+              "text": "How do I go across the river?"
+            },
+            "model": "You go along the road and across the bridge."
+          },
+          {
+            "id": "three-look-town-4",
+            "ask": {
+              "id": "three-look-town-4-ask",
+              "text": "I'm at the station. How do I go to the church?"
+            },
+            "model": "Go out of the station and turn left. Go along the road. The church is on the left."
+          },
+          {
+            "id": "three-look-town-5",
+            "ask": {
+              "id": "three-look-town-5-ask",
+              "text": "Is there a river or a station in your town?"
+            },
+            "model": "There's a station, but there isn't a river."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "She's reading a book.",
+        "use": "Say what one person is doing now."
+      },
+      {
+        "text": "They're cooking.",
+        "use": "Say what two or more people are doing now."
+      },
+      {
+        "text": "He goes to work by bus.",
+        "use": "Say what somebody does every day."
+      },
+      {
+        "text": "It's in front of the church.",
+        "use": "Say where something is: near, behind, opposite, in front of."
+      },
+      {
+        "text": "Go along the road, and then turn left.",
+        "use": "Tell somebody the way."
+      },
+      {
+        "text": "I'm not sure, but I think it's a library.",
+        "use": "Say this when you do not know for sure."
+      },
+      {
+        "text": "Can you say that again, please?",
+        "use": "Say this when you did not hear or understand."
+      }
+    ],
+    "checklist": [
+      "I answered all the questions about the picture.",
+      "I said what people are doing now: \"She's reading.\"",
+      "I said what people do every day: \"He gets up at seven.\"",
+      "I said where things are: near, behind, opposite, in front of.",
+      "I put two things together with \"and\" or \"and then\".",
+      "I spoke clearly, and not too fast."
+    ]
+  },
+  "question": {
+    "asks": 3,
+    "other": [
+      {
+        "id": "three-ask-other-1",
+        "text": "That's an interesting question. I don't know the answer!"
+      },
+      {
+        "id": "three-ask-other-2",
+        "text": "I'm sorry, I can't answer that."
+      },
+      {
+        "id": "three-ask-other-3",
+        "text": "Nobody asks me that! I don't know."
+      },
+      {
+        "id": "three-ask-other-4",
+        "text": "That's a good question. I must think about it."
+      }
+    ],
+    "chats": [
+      {
+        "id": "three-ask-day",
+        "title": "The examiner's day",
+        "prompt": {
+          "id": "three-ask-day-prompt",
+          "text": "Can you ask me a question about my day?"
+        },
+        "replies": [
+          {
+            "about": "Getting up",
+            "line": {
+              "id": "three-ask-day-1",
+              "text": "I get up at quarter to seven."
+            }
+          },
+          {
+            "about": "Breakfast",
+            "line": {
+              "id": "three-ask-day-2",
+              "text": "I have coffee and toast for breakfast."
+            }
+          },
+          {
+            "about": "Going to work",
+            "line": {
+              "id": "three-ask-day-3",
+              "text": "I go to work by train, and then I walk."
+            }
+          },
+          {
+            "about": "Lunch",
+            "line": {
+              "id": "three-ask-day-4",
+              "text": "I have lunch at half past twelve, with two friends."
+            }
+          },
+          {
+            "about": "Evening",
+            "line": {
+              "id": "three-ask-day-5",
+              "text": "In the evening I cook, and then I read a book."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What time do you get up?"
+          },
+          {
+            "who": "examiner",
+            "text": "I get up at quarter to seven."
+          },
+          {
+            "who": "you",
+            "text": "How do you go to work?"
+          },
+          {
+            "who": "examiner",
+            "text": "I go to work by train, and then I walk."
+          },
+          {
+            "who": "you",
+            "text": "What do you do in the evening?"
+          },
+          {
+            "who": "examiner",
+            "text": "In the evening I cook, and then I read a book."
+          }
+        ]
+      },
+      {
+        "id": "three-ask-work",
+        "title": "The examiner's job",
+        "prompt": {
+          "id": "three-ask-work-prompt",
+          "text": "Can you ask me a question about my job?"
+        },
+        "replies": [
+          {
+            "about": "The job",
+            "line": {
+              "id": "three-ask-work-1",
+              "text": "I'm an English teacher, and I'm an examiner."
+            }
+          },
+          {
+            "about": "Where",
+            "line": {
+              "id": "three-ask-work-2",
+              "text": "I work in a big college near the river."
+            }
+          },
+          {
+            "about": "Times",
+            "line": {
+              "id": "three-ask-work-3",
+              "text": "I start at nine, and I finish at five."
+            }
+          },
+          {
+            "about": "Days off",
+            "line": {
+              "id": "three-ask-work-4",
+              "text": "I don't work on Fridays."
+            }
+          },
+          {
+            "about": "Good things",
+            "line": {
+              "id": "three-ask-work-5",
+              "text": "I like my job very much. I can talk to people from many countries."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What is your job?"
+          },
+          {
+            "who": "examiner",
+            "text": "I'm an English teacher, and I'm an examiner."
+          },
+          {
+            "who": "you",
+            "text": "Where do you work?"
+          },
+          {
+            "who": "examiner",
+            "text": "I work in a big college near the river."
+          },
+          {
+            "who": "you",
+            "text": "Do you like your job?"
+          },
+          {
+            "who": "examiner",
+            "text": "I like my job very much. I can talk to people from many countries."
+          }
+        ]
+      },
+      {
+        "id": "three-ask-weekend",
+        "title": "The examiner's free time",
+        "prompt": {
+          "id": "three-ask-weekend-prompt",
+          "text": "Can you ask me a question about my free time?"
+        },
+        "replies": [
+          {
+            "about": "Saturday",
+            "line": {
+              "id": "three-ask-weekend-1",
+              "text": "On Saturday morning I go to the market."
+            }
+          },
+          {
+            "about": "Sunday",
+            "line": {
+              "id": "three-ask-weekend-2",
+              "text": "On Sunday I go for a long walk with my dog."
+            }
+          },
+          {
+            "about": "Sport",
+            "line": {
+              "id": "three-ask-weekend-3",
+              "text": "I play tennis in summer, and I swim in winter."
+            }
+          },
+          {
+            "about": "Films and music",
+            "line": {
+              "id": "three-ask-weekend-4",
+              "text": "I like old films and quiet music."
+            }
+          },
+          {
+            "about": "Last weekend",
+            "line": {
+              "id": "three-ask-weekend-5",
+              "text": "Last weekend I was at the beach. It was cold and windy!"
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What do you do on Saturday?"
+          },
+          {
+            "who": "examiner",
+            "text": "On Saturday morning I go to the market."
+          },
+          {
+            "who": "you",
+            "text": "Do you play a sport?"
+          },
+          {
+            "who": "examiner",
+            "text": "I play tennis in summer, and I swim in winter."
+          },
+          {
+            "who": "you",
+            "text": "Where were you last weekend?"
+          },
+          {
+            "who": "examiner",
+            "text": "Last weekend I was at the beach. It was cold and windy!"
+          }
+        ]
+      },
+      {
+        "id": "three-ask-town",
+        "title": "The examiner's town",
+        "prompt": {
+          "id": "three-ask-town-prompt",
+          "text": "Can you ask me a question about my town?"
+        },
+        "replies": [
+          {
+            "about": "Places",
+            "line": {
+              "id": "three-ask-town-1",
+              "text": "There's a cinema, a library and a big park in my town."
+            }
+          },
+          {
+            "about": "Shops",
+            "line": {
+              "id": "three-ask-town-2",
+              "text": "There are some shops near my house. They are opposite the church."
+            }
+          },
+          {
+            "about": "Buses and trains",
+            "line": {
+              "id": "three-ask-town-3",
+              "text": "There are a lot of buses, but there is only one train every hour."
+            }
+          },
+          {
+            "about": "Weather",
+            "line": {
+              "id": "three-ask-town-4",
+              "text": "It often rains in my town, but it was sunny yesterday."
+            }
+          },
+          {
+            "about": "Favourite place",
+            "line": {
+              "id": "three-ask-town-5",
+              "text": "My favourite place is a small café behind the station."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What is there in your town?"
+          },
+          {
+            "who": "examiner",
+            "text": "There's a cinema, a library and a big park in my town."
+          },
+          {
+            "who": "you",
+            "text": "Where are the shops?"
+          },
+          {
+            "who": "examiner",
+            "text": "There are some shops near my house. They are opposite the church."
+          },
+          {
+            "who": "you",
+            "text": "What is the weather like there?"
+          },
+          {
+            "who": "examiner",
+            "text": "It often rains in my town, but it was sunny yesterday."
+          }
+        ]
+      },
+      {
+        "id": "three-ask-can",
+        "title": "What the examiner can do",
+        "prompt": {
+          "id": "three-ask-can-prompt",
+          "text": "Can you ask me a question about the things that I can do?"
+        },
+        "replies": [
+          {
+            "about": "Languages",
+            "line": {
+              "id": "three-ask-can-1",
+              "text": "I can speak French, but I can't speak Spanish."
+            }
+          },
+          {
+            "about": "Cooking",
+            "line": {
+              "id": "three-ask-can-2",
+              "text": "Yes, I can cook. I make very good soup."
+            }
+          },
+          {
+            "about": "Driving",
+            "line": {
+              "id": "three-ask-can-3",
+              "text": "No, I can't drive. I go everywhere by bus or by train."
+            }
+          },
+          {
+            "about": "Music",
+            "line": {
+              "id": "three-ask-can-4",
+              "text": "I can't sing, but I can play the piano a little."
+            }
+          },
+          {
+            "about": "Swimming",
+            "line": {
+              "id": "three-ask-can-5",
+              "text": "Yes, I can swim, but I don't like cold water."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Can you speak French?"
+          },
+          {
+            "who": "examiner",
+            "text": "I can speak French, but I can't speak Spanish."
+          },
+          {
+            "who": "you",
+            "text": "Can you drive?"
+          },
+          {
+            "who": "examiner",
+            "text": "No, I can't drive. I go everywhere by bus or by train."
+          },
+          {
+            "who": "you",
+            "text": "What can you cook?"
+          },
+          {
+            "who": "examiner",
+            "text": "Yes, I can cook. I make very good soup."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "What time do you get up?",
+        "use": "Ask about a time."
+      },
+      {
+        "text": "What do you do in the evening?",
+        "use": "Ask about every day."
+      },
+      {
+        "text": "Where do you work?",
+        "use": "Ask about a place."
+      },
+      {
+        "text": "Can you drive a car?",
+        "use": "Ask what somebody can do."
+      },
+      {
+        "text": "Do you like your job?",
+        "use": "Ask for a yes or a no."
+      },
+      {
+        "text": "Where were you yesterday?",
+        "use": "Ask about the day before."
+      },
+      {
+        "text": "How do you go to work?",
+        "use": "Ask about a car, a bus or a train."
+      }
+    ],
+    "checklist": [
+      "I asked a full question, for example: \"What time do you get up?\"",
+      "I used \"do\" in the question: \"Where do you work?\", not \"Where you work?\"",
+      "I used a question word: what, where, when, who or how.",
+      "My question was about everyday life.",
+      "The examiner could hear that it was a question.",
+      "I listened to the answer."
+    ]
+  }
+}

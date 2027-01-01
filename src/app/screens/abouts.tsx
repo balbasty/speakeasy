@@ -102,6 +102,18 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
     marks: 'You get one letter for the exam: A, B, C or D. A, B and C are passes. D is a fail. You get a first result by 9 in the morning on the next day.', pages: '11 to 16',
     not: ['It cannot understand you. So you tap what you asked about, and then the examiner answers.', 'In the real exam, the examiner can use real things, such as a pen or a bag. Here you see only pictures and cards.', 'The questions and pictures here are our own. They do not come from Trinity. Trinity did not check this app.', 'It does not know if you would pass.'],
   },
+  'gese-3': {
+    parts: {
+      personal: { text: 'The examiner asks short, easy questions. They are about your day, your work or school, your town, the weather and your free time.', points: ['The examiner speaks slowly and clearly.', 'Say a little more than one word. You can use “and” or “and then”.', 'You did not understand? Ask: “Can you say that again, please?” Do not do this after every question.'] },
+      show: { text: 'The examiner can ask you to show something, for example a place on a map. You do not have to speak. You can point with your finger.', points: ['In this app, you tap the right thing.'] },
+      look: { text: 'The examiner can use pictures and things in the room. You say what people are doing, where things are, and how to go from one place to another.', points: [] },
+      question: { text: 'You ask the examiner a question too. It is about everyday life: a normal day, work, free time or the town.', points: ['You must ask one question or more.'] },
+    },
+    functions: ['Say what you do every day, and when', 'Give dates', 'Say what you can do, and what you cannot do', 'Say where places are, and how to go there', 'Say what people are doing now', 'Say how things were before', 'Ask easy questions about everyday life'],
+    grammar: ['Now: “She is reading”, “They’re cooking”', '“Can” and “can’t”: “I can swim, but I can’t drive”', 'Ways to go: “from”, “to”, “up”, “down”, “along”, “across”', 'Times: “on Monday”, “in May”, “at six o’clock”', 'Where things are: “near”, “in front of”, “behind”, “opposite”', '“Was” and “were”: “I was at home yesterday”', '“And” and “then”: “I have breakfast, and then I go to work”'],
+    marks: 'You get one letter for the exam: A, B, C or D. A, B and C are passes. D is a fail. You get a first result by 9 in the morning on the next day.', pages: '17 to 18',
+    not: ['It cannot understand you. So you tap what you asked about, and then the examiner answers.', 'In the real exam, the examiner can use real things, such as a clock or a calendar. Here you see only pictures and cards.', 'The questions and pictures here are our own. They do not come from Trinity. Trinity did not check this app.', 'It does not know if you would pass.'],
+  },
   'gese-5': {
     parts: {
       topic: { text: 'You bring a form with five points about a topic of your own. The examiner leads: picks points in any order, and asks about at least four of them.', points: ['Write each point as a few words or a short sentence. They must be your own ideas.', 'Do not learn a text by heart. Reciting lowers your mark.', 'You must ask the examiner at least one question about the topic.', 'Your topic must not be one of the six subject areas below.', 'Do not forget the form: without it, this part does not take place.'] },

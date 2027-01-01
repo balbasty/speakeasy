@@ -10,7 +10,7 @@ Until then they are marked "to check".
 3. Trinity ISE II (B2), all four skills: in the app. It is the first exam with reading and writing. Facts and sources: [ISE-2.md](ISE-2.md).
 4. IELTS Life Skills B1: done. No person has listened to its sounds yet, and no teacher has read its content.
 5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **all four skills are in the app.** No person has listened to all of its sounds yet, and no teacher has read its content.
-6. A1 and A2, for family visas. GESE Grade 2 (A1): in the app, with four exercises and a mock exam. No person has listened to its sounds yet, and no teacher has read its content. Then GESE 3, LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
+6. A1 and A2, for family visas. GESE Grade 2 (A1) and Grade 3 (A2): in the app, each with four exercises and a mock exam. No person has listened to their sounds yet, and no teacher has read their content. Then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
 7. PTE Home A1, A2 and B1: in the app with all their kinds of question and a mock exam each. Who needs A1 and A2: [GOV.UK about English for a family visa](https://www.gov.uk/uk-family-visa/knowledge-of-english), read on 1 January 2027, and [Pearson's page about A2](https://www.pearsonpte.com/pte-home/pte-home-a2/), read on 31 December 2026. The two agree. A1 is also for a [sportsperson](https://www.gov.uk/sportsperson-visa/knowledge-of-english) and a [representative of an overseas business](https://www.gov.uk/representative-overseas-business/knowledge-of-english), read on 1 January 2027. No person has listened to its sounds or tried its pictures yet, and no teacher has read its content.
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
 9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **all four skills are in the app**. The listening has two sets, the reading has three papers for each part, and the writing eight tasks for each. No person has listened to its sounds yet, and no teacher has read its content.
@@ -46,9 +46,9 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Hear the partner's talk, then ask about it | `ask` | IELTS Life Skills | yes; the partner has fixed lines |
 | Two short recordings, with choices and details | `recordings` | IELTS Life Skills | yes; the learner compares the answers |
 | Discuss something with a partner | `discuss` | IELTS Life Skills | yes; the partner has fixed lines |
-| Tap what the examiner asks for, in a picture or on a card | `show` | GESE 2 | yes; the app marks it, because every request has one right answer. It needs no microphone |
-| Questions about a picture | `look` | GESE 2 | yes; the learner compares, no score |
-| Ask the examiner a question | `question` | GESE 2 | yes; the learner taps what it was about, and the examiner answers |
+| Tap what the examiner asks for, in a picture or on a card | `show` | GESE 2 and 3 | yes; the app marks it, because every request has one right answer. It needs no microphone |
+| Questions about a picture | `look` | GESE 2 and 3 | yes; the learner compares, no score |
+| Ask the examiner a question | `question` | GESE 2 and 3 | yes; the learner taps what it was about, and the examiner answers |
 | Talk from a picture | `picture` | PTE Home | yes; the learner compares, no score |
 | Repeat a sentence | `repeat` | PTE Academic, PTE Home | yes; the learner compares, no score |
 | Retell a story | `retell` | PTE Academic (a talk), PTE Home | yes; the learner compares, no score |

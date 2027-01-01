@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-twelve entries: GESE Grade 2 (A1), GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A1, A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+thirteen entries: GESE Grade 2 (A1), GESE Grade 3 (A2), GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A1, A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -253,6 +253,19 @@ Content: `content/gese-2.json`. Checked on 1 January 2027. Trinity's guide is th
 - **On the list:** "GESE Grade 2, A1" is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt), for tests in the UK. Who needs A1 is the same as for PTE Home A1, so both pages use the same text.
 
 **Not verified:** how somebody points in a video call, and which pictures or things the examiner really uses there.
+
+## The exam: GESE Grade 3
+
+Content: `content/gese-3.json`. Checked on 1 January 2027 in the same guide, pages 17 and 18. Everything above for Grade 2 is true here too, except this:
+
+- **Trinity's:** up to 7 minutes, and the question for the examiner is about everyday life. [Trinity's page about the test for visas](https://www.trinitycollege.com/qualifications/SELT/A2-GESE-grade-3) says 7 minutes, by video conference, no form about a topic, and a provisional result by 9 am on the next day.
+- **Language,** on top of Grades 1 and 2: what people do every day and when, dates, can and can't, easy directions and places, what people are doing now, was and were, questions about everyday life; from, to, up, down, along, across, near, in front of, behind, opposite; on, in and at for times; and, then. Words for jobs, places near home,
+  a place of study, home life, weather, free time, times and dates, and ordinal numbers up to 31st.
+- **Ours:** the same four exercises, with 2½, 1, 1½ and 1½ minutes in the mock exam, and more questions: seven about the learner, six things to tap, five about a picture.
+- **Drawings of its own** (`src/app/ui/scenes/plans.tsx`): two maps, one man's day with clocks, people at work, and kinds of weather. Only the maps have words in them, on the signs of the places that a request starts from.
+- **On the list:** "GESE Grade 3" at A2 is approved for tests in the UK. Who needs A2 is the same as for PTE Home A2, so both pages use the same text.
+
+**Not verified:** the same as for Grade 2.
 
 ## The exam: PTE Home A1
 
@@ -615,7 +628,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `gese-2.json`, `languagecert-b1.json`, `languagecert-general.json`, `ielts-life-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `gese-2.json`, `gese-3.json`, `languagecert-b1.json`, `languagecert-general.json`, `ielts-life-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -702,7 +715,7 @@ interface Exam {
   // For two (`partner: { name; goOn: Line[] }` in the exam, where `goOn` is what the examiner says once everything else has been said): personal has `together: Chat[]` in place of areas, a talk has three `asks` by the partner and `prepare` in seconds, and what is decided has a `theme` and `points` to plan.
   ask?: { listen: Line; thanks: Line; talks: (Chat & { text: Line })[]; other: Line[] };   // Chat: id; title; prompt: Line; replies: { about; line: Line }[]; model: { who; text }[]
   recordings?: { first; second; secondPartner; again; forPartner; forYou; now: Line; pairs: { id; title; theme; intro: Line; choices: string[]; recordings: { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }[] }[] };
-  // For beginners (GESE 2). `one: true` in `mock`: the exam is one conversation, its parts are ours, and one clock runs for all of them. An exercise has no clock then.
+  // For beginners (GESE 2 and 3). `one: true` in `mock`: the exam is one conversation, its parts are ours, and one clock runs for all of them. An exercise has no clock then.
   show?: { picture: Line; card: Line; asks: [picture: number, card: number]; sets: { id; title; scene?; spots: { name; x?; y?; tell? }[]; asks: { ask: Line; answer: string }[] }[] };   // to tap. asks: how many in the full exam. scene: a drawing, and then each spot has a letter, its place in percent and what is there. Without it, a card of words or numbers. No checklist
   look?: { first: Line; asks: number; pictures: { id; title; scene; questions: { id; ask: Line; model: string }[] }[] };   // questions about a picture, from easy to harder
   question?: { asks: number; other: Line[]; chats: Chat[] };   // the learner asks the examiner. asks: how many in an exercise. In the full exam it is one

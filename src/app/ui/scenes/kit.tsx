@@ -19,6 +19,8 @@ export const curve = (c: Colour, width: number, d: string): JSX.Element => <path
 export const line = (c: Colour, width: number, ...points: Point[]): JSX.Element => curve(c, width, `M${points.map(p => p.join(' ')).join('L')}`);
 /** Something at another place, in another size, or the other way round. */
 export const at = (x: number, y: number, size: number, what: ComponentChildren, flip = false): JSX.Element => <g transform={`translate(${x} ${y}) scale(${flip ? -size : size} ${size})`}>{what}</g>;
+/** A name on a sign, its middle at `x`. Only a map has some: what a picture shows is never written in it. */
+export const word = (c: Colour, x: number, y: number, size: number, text: string): JSX.Element => <text class={`c-${c}`} x={x} y={y} font-size={size}>{text}</text>;
 export const turned = (degrees: number, x: number, y: number, what: ComponentChildren): JSX.Element => <g transform={`rotate(${degrees} ${x} ${y})`}>{what}</g>;
 
 /* ---------- People ---------- */
