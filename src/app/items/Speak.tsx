@@ -82,11 +82,11 @@ export function Speak({ form, item, head, heard = false, timed, mic, hands, titl
     if (timed && !prepare) void start(true); if (document.hidden) seen(); document.addEventListener('visibilitychange', seen);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', seen); stop.current?.abort(); awake(); };
   }, []);
-  const left = say.leftOf(s, now), rec = mic.current, [icon, what] = NOW[s.is];
+  const left = say.leftOf(s, now), rec = mic.current, picture = item.kind === 'picture' /* above its title, so that a small phone shows all of it */, [icon, what] = NOW[s.is];
   const main = s.is === 'speaking' ? <button key="main" type="button" class="btn main" onClick={() => (taking.current ? taking.current.stop() : aloud())}>{onCut ? 'Next' : rec ? 'Stop' : 'I have finished'}</button> : s.is === 'opening' || s.is === 'over' || (onCut && s.is === 'prepare') ? <button key="main" type="button" class="btn main" aria-disabled>{onCut ? 'Next' : rec ? 'Starting…' : 'Speak'}</button> : <button key="main" type="button" class="btn main" onClick={() => void start(false)}>{rec ? 'Record' : 'Speak'}{s.is === 'prepare' && timed && ' now'}</button>;
   return <Session title={title} onLeave={onLeave} aside={aside} scrollKey="do" actions={<>{main}{s.is === 'wait' && rec && !!problem && <button type="button" class="btn quiet" onClick={() => { mic.current = false; void start(false); }}>Without recording</button>}</>}>
     <div class={`soundbar once saying ${s.is}`}><Icon name={icon} size={22} /><p><b>{s.is === 'opening' && !rec ? NOW.speaking[1] : what}</b>{left !== null && <span class="count"> {minutes(left)}</span>}{s.is === 'speaking' && rec && <meter ref={meter} min={0} max={0.6} value={0} aria-label="Sound level" />}</p></div>
-    <Head item={item} head={head} focus={!heard} />{problem && <Says>{problem}</Says>}<Matter item={item} />
+    {picture && <Matter item={item} />}<Head item={item} head={head} focus={!heard} />{problem && <Says>{problem}</Says>}{!picture && <Matter item={item} />}
     <p class="sr" role="status">{s.is === 'prepare' && left !== null ? `Get ready. You have ${inWords(prepare)}.` : s.is === 'speaking' ? `Speak now.${rec ? ' We are recording.' : ''}` : ''}</p>
   </Session>;
 }

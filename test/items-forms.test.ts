@@ -71,19 +71,19 @@ describe('PTE Home B1', () => {
     expect(row('retell')).toEqual(['Retell Story', 'listening speaking', 'listening speaking', { is: 'spoken', prepare: 10, speak: 30 }, 3, '4 to 5 times', 5, ['prepare', 'look']]); expect(row('hear-answer')).toEqual(['Story: Listen and Answer', 'listening speaking', 'listening speaking', { is: 'spoken', prepare: 0, speak: 10 }, 3, '4 to 5 times', 5, ['speak', 'look']]); expect((['repeat', 'retell', 'hear-answer'] as const).map(k => !!placeOf(form, k).story)).toEqual([false, true, true]); expect(placeOf(formOf(P), 'retell').story).toBe(undefined);
     expect([isOurs(form, 'repeat'), isOurs(form, 'retell'), isOurs(formOf(P), 'repeat')]).toEqual([true, true, false]); expect(form.silence).toBe(undefined);
   });
-  it('is not complete before the app has enough of each kind', () => {
-    expect([skillsOfBank({ ...H, bank }), touchedIn({ ...H, bank })]).toEqual([[], ['speaking', 'listening']]); expect(skillsOfBank({ ...H, bank: all })).toEqual(['listening']); expect(touchedIn({ ...H, bank: bank.slice(0, 16) })).toEqual([]);
-    expect(skillsFrom([homely()])).toEqual({ [H.id]: ['listening'] }); expect(partlyFrom([homely()], { [H.id]: ['listening'] })).toEqual({ [H.id]: ['speaking'] }); // a picture to describe is speaking only
+  it('is complete with enough of each kind', () => {
+    const few = all.filter(i => i.kind !== 'picture'); expect([skillsOfBank({ ...H, bank }), touchedIn({ ...H, bank })]).toEqual([[], ['speaking', 'listening']]); expect(skillsOfBank({ ...H, bank: few })).toEqual(['listening']); expect(touchedIn({ ...H, bank: bank.slice(0, 16) })).toEqual([]); expect(skillsOfBank({ ...H, bank: all })).toEqual(['speaking', 'listening']);
+    expect(skillsFrom([{ ...homely(), bank: few }])).toEqual({ [H.id]: ['listening'] }); expect(partlyFrom([{ ...homely(), bank: few }], { [H.id]: ['listening'] })).toEqual({ [H.id]: ['speaking'] }); // a picture to describe is speaking only
   });
   it('has a drawing for every picture, each of its own, and uses them all', () => {
     expect(Object.keys(DRAWINGS)).toEqual([...SCENES]); const as = Object.values(DRAWINGS).map(d => asText(d())); expect(new Set(as).size).toBe(as.length); for (const a of as) { expect(a.match(/NaN|undefined/)).toBe(null); expect(a).not.toContain('<text'); }
     const real = JSON.parse(readFileSync(new URL('../content/pte-home-b1.json', import.meta.url), 'utf8')) as { bank: Item[] }; expect(real.bank.flatMap(i => (i.kind === 'picture' ? [i.scene] : [])).sort()).toEqual([...SCENES].sort());
   });
-  it('gives a round of each short kind, one story to tell again, and no mix', () => { const e = { ...H, bank: all }; expect([hasSaidMix(e), ...(['repeat', 'retell', 'hear-answer'] as const).map(k => turnsOf(e, k, 5, () => 0).length)]).toEqual([false, 5, 1, 5]); });
+  it('gives a round of each short kind, one picture, one story to tell again, and no mix', () => { const e = { ...H, bank: all }; expect([hasSaidMix(e), ...(['repeat', 'picture', 'retell', 'hear-answer'] as const).map(k => turnsOf(e, k, 5, () => 0).length)]).toEqual([false, 5, 1, 1, 5]); });
   it('is checked by its own rules', () => {
     const says = (x: object) => checkItems({ ...homely(), ...x }).join('\n'), long = (words: number) => ({ bank: [{ ...bank[0]!, recording: { id: bank[0]!.id, speakers: [{ sex: 'f' }], turns: [{ by: 0, text: `${Array.from({ length: words }, () => 'word').join(' ')}.` }] } }] });
     expect(says({})).toBe(''); expect(says(long(13))).toBe(''); expect(says(long(14))).toContain('14, but it must be 6 to 13'); expect(says({ level: 'B2' })).toContain('“level” must be "B1"'); expect(says({ bank: [{ ...bank[0]!, level: 'B2' }] })).not.toBe(''); expect(says({ bank: [banked().bank.find(i => i.kind === 'essay')] })).not.toBe(''); expect(says({ course: { sections: [] } })).toContain('must have the sections speaking-listening');
-    const pic = all.find(i => i.kind === 'picture')!, as = (x: object) => says({ bank: [{ ...pic, ...x }] }); expect(as({})).toBe(''); expect(as({ scene: 'moon' })).toContain('there is no picture “moon”'); expect(as({ place: 'Kitchen' })).toContain('must be like'); expect(as({ model: pic.kind === 'picture' ? pic.model.replace('maybe', '') : '' })).toContain('a guess'); expect(says({ bank: [pic, { ...pic, id: 'pi-9other', title: 'Another' }] })).toContain('a picture is there twice');
+    const pic = all.find(i => i.kind === 'picture')!, as = (x: object) => says({ bank: [{ ...pic, ...x }] }); expect(as({})).toBe(''); expect(as({ scene: 'moon' })).toContain('there is no picture “moon”'); expect(as({ place: 'Kitchen' })).toContain('must be like'); expect(as({ model: pic.kind === 'picture' ? pic.model.replace('maybe', 'now') : '' })).toContain('a guess'); expect(says({ bank: [pic, { ...pic, id: 'pi-9other', title: 'Another' }] })).toContain('a picture is there twice');
   });
 });
 

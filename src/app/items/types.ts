@@ -13,7 +13,7 @@ export const MIXED = 'mixed';
 export type SectionId = 'speaking-writing' | 'reading' | 'listening' | 'speaking-listening';
 
 /** The pictures that there are to describe: our own drawings, in src/app/ui/scenes/. */
-export const SCENES = ['kitchen', 'park', 'market'] as const;
+export const SCENES = ['kitchen', 'park', 'market', 'beach', 'bus-stop', 'workshop', 'classroom', 'cafe', 'living-room', 'garden', 'playground', 'library', 'station', 'snow', 'painting'] as const;
 export type SceneId = (typeof SCENES)[number];
 
 interface Base { id: string; title: string; level: 'B1' | 'B2' }

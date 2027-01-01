@@ -87,4 +87,13 @@ export async function earAt({ step, open, fits, size, viewport, phone, site, ask
     await p.ask(); await page.getByText('Words that the app did not hear:').waitFor(); await p.card.locator('summary').click(); await fits(page, 'pte-ear-320-words', true);
     await p.at('practise/quick/figure'); await page.getByRole('dialog').getByRole('button', { name: 'Leave', exact: true }).click().catch(() => {}); await p.at('practise/quick/figure'); await tap('Start and record'); await p.speak(() => `${SECRET} rose. `.repeat(30)); await p.button('Show my words').click(); await p.card.getByText('This says nothing about your pronunciation.').waitFor(); assert.match(await p.text(), new RegExp(SECRET)); await fits(page, 'pte-ear-320-free', true); await p.free(); await p.context.close(); over();
   });
+
+  await step(`${size}: PTE Home, what the app hears in each answer about a story`, async () => {
+    pretend(); const p = await enter({ exam: 'pte-home-b1' }), { page, tap } = p; await p.at('practise/quick/hear-answer'); await page.getByRole('group', { name: 'How many exercises?' }).getByRole('button', { name: '3', exact: true }).click(); await tap('Start and record'); await tap('Play it now');
+    for (const k of [1, 2, 3]) { await page.locator('.item-head h1').getByText(`Question ${k} of 3`, { exact: true }).waitFor(); await page.locator('.soundbar').getByText('Speak now', { exact: true }).waitFor(); await page.waitForTimeout(2600); await tap('Stop'); }
+    await p.says('Did you have it?'); const answer = k => p.card.getByRole('button', { name: `question ${k}` }); assert.equal(await answer(1).getAttribute('aria-pressed'), 'true'); await page.evaluate(() => { window.hears = 'It was a marble, I think.'; }); await p.download(); await p.ask(); await page.getByText('The app heard a right answer:').waitFor(); await p.free(); await fits(page, 'home-b1-ear', true);
+    await answer(2).click(); assert.equal(await answer(2).getAttribute('aria-pressed'), 'true'); assert.ok(await answer(2).evaluate(e => e === document.activeElement), 'the focus stays'); assert.doesNotMatch(await p.text(), /right answer:/); await p.ask(); await page.getByText('The app did not hear one of the right answers.').waitFor(); await p.free();
+    // Another question ends the model at once.
+    await page.evaluate(() => { window.takes = 60_000; }); await answer(3).click(); await p.ask(); await page.getByText('Listening to your recording…').waitFor(); await answer(1).click(); await p.free(); assert.doesNotMatch(await p.stored(), /marble/); await p.context.close(); over();
+  });
 }

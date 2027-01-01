@@ -2994,6 +2994,209 @@
         "There is a bicycle on the left."
       ],
       "model": "I can see a market in a small town. A man is standing behind his stall. He is selling tomatoes, bananas and apples. In front of him, a woman is buying some fruit, and she is carrying a basket. On the left, there is a red bicycle. Maybe it is hers, and she came to the market by bike. Behind the stall, I can see some colourful houses."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-beach",
+      "title": "At the beach",
+      "level": "B1",
+      "scene": "beach",
+      "place": "a beach",
+      "shows": "On the left, an old woman with a yellow hat sits under a red and white umbrella and reads a book. In the middle, a man and a girl build a big sandcastle with a little red flag. There is a bucket next to the girl. Somebody with a red cap swims in the sea. Behind the swimmer there is a small sailing boat. The sun is shining, and two birds fly in the sky.",
+      "points": [
+        "It is a beach, and the sun is shining.",
+        "A man and a girl are building a sandcastle.",
+        "A woman is reading under an umbrella.",
+        "Somebody is swimming in the sea.",
+        "There is a boat on the water."
+      ],
+      "model": "I can see a beach on a hot day. In the middle, a man and a girl are building a big sandcastle. Maybe they are father and daughter. On the left, an old woman is sitting under an umbrella. She is wearing a yellow hat and reading a book. Behind them, somebody is swimming in the sea, and there is a small boat. I think they are all on holiday."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-bus-stop",
+      "title": "At the bus stop",
+      "level": "B1",
+      "scene": "bus-stop",
+      "place": "a bus stop",
+      "shows": "It is raining. On the left there is a bus stop with a roof. A girl with a red school bag stands under it and looks at her phone. Next to her, a man with a beard sits in a wheelchair. In the middle, a woman with long brown hair holds a yellow umbrella. A red bus comes from the right. A woman is driving it, and there is a passenger behind her. There is some water on the ground.",
+      "points": [
+        "It is a bus stop, and it is raining.",
+        "A girl is looking at her phone.",
+        "A man in a wheelchair is waiting.",
+        "A woman is holding an umbrella.",
+        "A red bus is coming."
+      ],
+      "model": "This is a bus stop in a town. It is raining, and there are dark clouds. On the left, I can see a girl with a red bag. She is looking at her phone. Next to her, a man in a wheelchair is waiting too. In the middle, a woman is holding a yellow umbrella. On the right, a red bus is coming. Maybe they have waited a long time."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-workshop",
+      "title": "In the workshop",
+      "level": "B1",
+      "scene": "workshop",
+      "place": "a workshop",
+      "shows": "A woman with red hair and a brown apron repairs a red bicycle. The bicycle stands in the middle of the room, and she has a tool in her hand. On the right, an older man with glasses and a grey beard has a red cup in his hand. In front of him, a boy kneels on the floor and holds a wheel. There are tools on the wall, and a yellow radio on a cupboard on the left.",
+      "points": [
+        "It is a place where bicycles are repaired.",
+        "A woman is repairing a bicycle.",
+        "A boy is holding a wheel.",
+        "A man is drinking tea or coffee.",
+        "There are tools on the wall."
+      ],
+      "model": "I can see a workshop for bicycles. On the left, a woman with an apron is repairing a red bike. She has a tool in her hand, and there are more tools on the wall behind her. On the right, a man is standing with a cup of tea or coffee. In front of him, a boy is holding a wheel. Perhaps it is his bike, and he wants to help."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-classroom",
+      "title": "In the classroom",
+      "level": "B1",
+      "scene": "classroom",
+      "place": "a classroom",
+      "shows": "A teacher with a beard, glasses and a yellow shirt stands in front of a board and points at it. On the board there is a drawing of a house and the sun. Two children sit at their desks. The girl on the left puts up her hand. The boy in the green shirt writes something, and there is an apple on his desk. On the right, a globe stands on a cupboard.",
+      "points": [
+        "It is a classroom.",
+        "A teacher is standing at the board.",
+        "A girl is putting up her hand.",
+        "A boy is writing.",
+        "There is a picture of a house on the board."
+      ],
+      "model": "I can see a classroom with a teacher and two children. On the right, the teacher is pointing at the board. There is a picture of a house and the sun on it. On the left, a girl is putting up her hand. Maybe she knows the answer, or she has a question. The boy in front of her is writing something. There is an apple on his desk."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-cafe",
+      "title": "In the café",
+      "level": "B1",
+      "scene": "cafe",
+      "place": "a café",
+      "shows": "On the left, a man in a green pullover and a woman with a black headscarf sit at a small table. He is drinking coffee, and there is a piece of cake on the table. In the middle, a waiter with a red apron carries two cups on a tray. On the right, a woman with glasses works on her laptop. Behind her there is a counter with a big cake and a coffee machine.",
+      "points": [
+        "It is a café.",
+        "Two people are sitting at a table and drinking coffee.",
+        "A waiter is bringing two cups.",
+        "A woman is working on her laptop.",
+        "There is a cake on the counter."
+      ],
+      "model": "This is a café. On the left, I can see a man and a woman at a small table. He is drinking coffee, and she has a piece of cake. They are probably friends. In the middle, a waiter is carrying two cups. On the right, a woman is working on her laptop. Behind her, there is a coffee machine and a big cake. It looks like a nice place."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-living-room",
+      "title": "In the living room",
+      "level": "B1",
+      "scene": "living-room",
+      "place": "a living room",
+      "shows": "A man with a beard sits on a sofa and holds a baby. In front of him, a girl sits on a pink carpet and builds a tower with coloured blocks. On the right, an old woman with grey hair sits on a chair and plays the guitar. A brown dog sleeps on the floor, on the left. There is a tall lamp next to the sofa, and a picture of mountains on the wall.",
+      "points": [
+        "It is a living room.",
+        "A man is holding a baby.",
+        "A girl is playing with blocks.",
+        "An old woman is playing the guitar.",
+        "A dog is sleeping on the floor."
+      ],
+      "model": "I can see a family in their living room. On the left, a man is sitting on the sofa with a baby. In front of him, a girl is playing on the floor. She is building a tower. On the right, an old woman is playing the guitar. Maybe she is the grandmother, and she is singing for the children. There is also a brown dog, but it is sleeping."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-garden",
+      "title": "In the garden",
+      "level": "B1",
+      "scene": "garden",
+      "place": "a garden",
+      "shows": "There is a house on the left. In front of it, an old man with a grey beard kneels on the ground and plants flowers. Behind the flowers, a girl in a red skirt holds a watering can. On the right, somebody in a pink shirt stands on a ladder and picks apples from a big tree. There is a basket full of apples under the tree. Behind them there is a white fence.",
+      "points": [
+        "It is a garden with a house.",
+        "An old man is planting flowers.",
+        "A girl is watering the flowers.",
+        "Somebody is picking apples.",
+        "There is a basket full of apples."
+      ],
+      "model": "I can see a garden in front of a house. On the left, an old man is planting some flowers, and a girl is watering them. Perhaps she is helping her grandfather. On the right, there is a big apple tree. Somebody is standing on a ladder and picking the apples. There are already a lot of apples in the basket. I think it is the end of the summer."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-playground",
+      "title": "At the playground",
+      "level": "B1",
+      "scene": "playground",
+      "place": "a playground",
+      "shows": "On the left, a girl with red hair sits on a swing. A man with a red cap stands behind her and pushes her. On the right, a boy comes down a yellow slide. He holds both arms up in the air. A red ball lies on the sand between them. There are two trees and some hills behind them, and the sun is shining.",
+      "points": [
+        "It is a playground.",
+        "A girl is sitting on a swing.",
+        "A man is pushing her.",
+        "A boy is coming down the slide.",
+        "There is a ball on the ground."
+      ],
+      "model": "This is a playground, and the weather is good. On the left, I can see a girl on a swing. A man with a red cap is pushing her. He is maybe her father or her uncle. On the right, a boy is coming down a yellow slide with his arms in the air. He looks very happy. There is a red ball on the ground, but nobody is playing with it."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-library",
+      "title": "In the library",
+      "level": "B1",
+      "scene": "library",
+      "place": "a library",
+      "shows": "There are two tall shelves full of books in different colours. In the middle, a woman with a red headscarf stands on a small ladder and puts a book on a shelf. On the left, a boy carries six books. On the right, a woman with long hair sits in a big chair and reads. There is a window above her and a plant next to her.",
+      "points": [
+        "It is a library, with a lot of books.",
+        "A woman is putting a book on the shelf.",
+        "A boy is carrying a lot of books.",
+        "A woman is sitting in a chair and reading."
+      ],
+      "model": "I can see a library with a lot of books. In the middle, a woman is standing on a small ladder. She is putting a book on the shelf, so maybe she works there. On the left, a boy is carrying six books. They look heavy. On the right, another woman is reading in a big chair next to the window. It is probably very quiet in this room."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-station",
+      "title": "At the station",
+      "level": "B1",
+      "scene": "station",
+      "place": "a train station",
+      "shows": "A long train stands in the station. In the middle, a man with a beard waves to a girl, and she waves back from a window of the train. On the right, another man runs with a red suitcase. On the left, a woman with red hair sits on a bench and eats a sandwich. A big clock hangs from the roof. It is four o'clock.",
+      "points": [
+        "It is a train station.",
+        "A man is waving to somebody on the train.",
+        "A man is running with a suitcase.",
+        "A woman is eating on a bench.",
+        "It is four o'clock."
+      ],
+      "model": "I can see a train station with a long train. In the middle, a man is waving to a girl on the train. Maybe she is his daughter, and she is going on a trip. On the right, another man is running with a red suitcase. I think he is late. On the left, a woman is sitting on a bench and eating a sandwich. The clock says four."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-snow",
+      "title": "A day in winter",
+      "level": "B1",
+      "scene": "snow",
+      "place": "a street in winter",
+      "shows": "It is snowing, and there is snow on the houses and on the ground. Two children build a snowman. He has a black hat, a red scarf and a carrot for a nose. The girl in the green coat touches the carrot. On the left, somebody with a warm hat clears the path in front of a house with a shovel. A black cat sits in a window on the right and watches them.",
+      "points": [
+        "It is winter, and it is snowing.",
+        "Two children are making a snowman.",
+        "Somebody is clearing the snow.",
+        "A cat is sitting in the window.",
+        "The snowman has a hat and a scarf."
+      ],
+      "model": "This picture shows a street in winter. It is snowing, and everything is white. In the middle, I can see two children. They are making a big snowman with a black hat and a red scarf. On the left, somebody is clearing the snow in front of a house. Perhaps they want to go to work. On the right, a black cat is looking out of the window. It is warm inside."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-painting",
+      "title": "A new colour",
+      "level": "B1",
+      "scene": "painting",
+      "place": "a room",
+      "shows": "Two people paint a wall yellow. It had another colour before. The man stands on the left and wears white clothes and a cap. The woman stands on a ladder and wears a red headscarf. On the right, a girl sits on the floor and eats a piece of pizza. There are two big boxes with a plant on top on the left, and a bucket of yellow paint on the floor.",
+      "points": [
+        "A man and a woman are painting a wall.",
+        "The new colour is yellow.",
+        "The woman is standing on a ladder.",
+        "A girl is eating pizza on the floor.",
+        "There are boxes in the room."
+      ],
+      "model": "I can see a room without furniture. A man and a woman are painting the wall, and the new colour is yellow. The woman is standing on a ladder, because she is painting the top of the wall. On the right, a girl is sitting on the floor and eating pizza. On the left, there are some boxes. Maybe it is a family, and this is their new home."
     }
   ]
 }

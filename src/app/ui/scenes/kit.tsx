@@ -22,7 +22,7 @@ export const at = (x: number, y: number, size: number, what: ComponentChildren, 
 export const turned = (degrees: number, x: number, y: number, what: ComponentChildren): JSX.Element => <g transform={`rotate(${degrees} ${x} ${y})`}>{what}</g>;
 
 /* ---------- People ---------- */
-export type Hair = 'short' | 'long' | 'bun' | 'pony' | 'bob' | 'bald' | 'curly' | 'scarf' | 'cap' | 'hat';
+export type Hair = 'short' | 'long' | 'bun' | 'pony' | 'bob' | 'bald' | 'curly' | 'scarf' | 'cap' | 'hat' | 'sunhat';
 /** Where the legs are. `drop`: how much lower the upper half is than in somebody who stands. */
 const POSES = {
   stand: { drop: 0, legs: [[[-6, -64], [-8, -6]], [[6, -64], [9, -6]]], feet: [[-8, 0], [9, 0]] }, wide: { drop: 2, legs: [[[-6, -62], [-17, -6]], [[6, -62], [16, -6]]], feet: [[-17, 0], [16, 0]] },
@@ -46,7 +46,7 @@ export function head(p: Pick<Person, 'skin' | 'hair' | 'cut' | 'hat' | 'glasses'
     {box(skin, -5, 8, 10, 14, 4)}{cut === 'scarf' ? <>{shape(hair, 'M-14 8H13L15 22Q0 28 -17 22Z')}{disc(skin, 2, 0, 12, 13)}</> : disc(skin, 0, 0, 14)}
     {p.beard && shape(hair, 'M-12 2Q-10 17 2 16Q14 15 14 2Q12 6 7 5Q0 8 -7 5Z')}
     {cut === 'bald' ? shape(hair, 'M-14 -3Q-17 7 -11 10L-9 0Z') : cut === 'curly' ? ([[-12, -5], [-9, -12], [-1, -16], [7, -13], [12, -7]] as const).map(([x, y]) => <g key={x}>{disc(hair, x, y, 7)}</g>) : cut === 'scarf' ? shape(hair, 'M-15 4Q-19 -19 0 -19Q18 -19 16 0Q12 -12 2 -12Q-9 -11 -10 4Z') : shape(hair, crown)}
-    {cut === 'cap' && shape(hat, 'M-16 -3Q-17 -20 0 -20Q15 -20 15 -7H25Q26 -3 22 -3Z')}{cut === 'hat' && <>{shape(hat, 'M-16 -4Q-16 -22 0 -22Q16 -22 16 -4Z')}{box('cream', -17, -8, 34, 6, 3)}{disc('cream', 0, -23, 4.500)}</>}
+    {cut === 'cap' && shape(hat, 'M-16 -3Q-17 -20 0 -20Q15 -20 15 -7H25Q26 -3 22 -3Z')}{cut === 'sunhat' && <>{shape(hat, 'M-13 -9Q-12 -25 0 -25Q12 -25 13 -9Z')}{disc(hat, 0, -8, 27, 5)}{shape('hot', 'M-13 -9L-12.500 -14H12.500L13 -9Z')}</>}{cut === 'hat' && <>{shape(hat, 'M-16 -4Q-16 -22 0 -22Q16 -22 16 -4Z')}{box('cream', -17, -8, 34, 6, 3)}{disc('cream', 0, -23, 4.500)}</>}
     {disc('line', 3, 0, 1.7)}{disc('line', 10, 0, 1.7)}{p.glasses && <>{curve('line', 1.3, 'M-1 0a4 4 0 0 1 8 0a4 4 0 0 1 -8 0M7 0a3.500 4 0 0 1 7 0a3.500 4 0 0 1 -7 0M-1 -1L-10 -2')}</>}
     {curve(p.beard ? 'cream' : 'line', 1.6, 'M3 7Q7 10 10 6.500')}
   </>;
