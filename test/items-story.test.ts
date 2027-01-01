@@ -63,7 +63,7 @@ describe('what is stored of a story', () => {
 });
 
 describe('the sounds and the check of a story', () => {
-  const says = (f: (i: ItemOf<'hear-answer'>) => void) => { const i = one(); f(i); return checkItems({ ...exam, bank: [i] }).join('\n'); };
+  const says = (f: (i: ItemOf<'hear-answer'>) => void) => { const i = one(); f(i); return checkItems({ ...exam, course: undefined, bank: [i] }).join('\n'); };
   it('have the story first, and then each question', () => { expect(recordingsIn(one()).map(r => r.id)).toEqual(['qh-9001', 'qh-9001-1', 'qh-9001-2', 'qh-9001-3']); const lines = linesOf(exam).map(l => l.id); expect(lines).toHaveLength(new Set(lines).size); expect(lines).toContain('qh-9012-3'); });
   it('takes it as it is', () => expect(says(() => {})).toBe(''));
   it.each<[string, (i: ItemOf<'hear-answer'>) => void]>([
@@ -73,7 +73,7 @@ describe('the sounds and the check of a story', () => {
   ])('says: %s', (what, spoil) => expect(says(spoil)).toContain(what));
   it('knows which answers a machine that listens did not hear', () => { const text = one().recording.turns[0]!.text; expect(unheardIn(one(), text)).toEqual([]); expect(unheardIn(one(), text.replace('marble', 'table'))).toEqual(['a marble']); expect(unheardIn(one(), text.replace('twelve', '12'))).toEqual([]); });
   it('takes a draft, with a voice for the story and for each question', () => {
-    const { asks, recording, ...rest } = one(), draft = { ...rest, id: 'ha-x', recording: { turns: [{ who: 'woman-1' as const, text: recording.turns[0]!.text }] }, asks: asks.map(a => ({ ...a, recording: { turns: [{ who: 'man-1' as const, text: a.recording.turns[0]!.text }] } })) }, { exam: e, made } = added({ ...exam, bank: [] }, SETTINGS, [draft]);
+    const { course: _, ...bare } = exam, { asks, recording, ...rest } = one(), draft = { ...rest, id: 'ha-x', recording: { turns: [{ who: 'woman-1' as const, text: recording.turns[0]!.text }] }, asks: asks.map(a => ({ ...a, recording: { turns: [{ who: 'man-1' as const, text: a.recording.turns[0]!.text }] } })) }, { exam: e, made } = added({ ...bare, bank: [] }, SETTINGS, [draft]);
     expect(checkItems(e)).toEqual([]); expect(made.casts).toEqual({ 'ha-x': ['bf_lily'], 'ha-x-1': ['bm_george'], 'ha-x-2': ['bm_george'], 'ha-x-3': ['bm_george'] }); expect(made.bitrates).toEqual({ 'ha-x': 40, 'ha-x-1': 40, 'ha-x-2': 40, 'ha-x-3': 40 }); expect(unready(e, made)).toEqual([]); expect(examClips(e, made)).toHaveLength(4);
   });
 });

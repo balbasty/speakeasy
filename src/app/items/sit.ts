@@ -8,7 +8,9 @@ import { formOf, placeOf, type Form } from './forms.ts';
 import { KINDS, sectionsHere } from './kinds.ts';
 import { isPlayed, markOf, type Mark } from './mark.ts';
 import { isSpoken } from './say.ts';
+import type { Story } from './story.ts';
 import { fewestOf, isWritten } from './text.ts';
+import { hadEach } from './told.ts';
 import { KIND_IDS, type Item, type Kind, type Section, type SectionId } from './types.ts';
 
 /**
@@ -120,7 +122,13 @@ export const lostOf = (i: Item): Got => (isPlayed(i) ? { mark: markOf(i, {}), se
 export function practiceWith(before: Practice | null, item: Item, { mark, secs, words }: Got, now: number): Practice | null {
   if (before?.about.includes(item.id) || (!mark && (isSpoken(item) ? secs <= 0 : isWritten(item) && words !== null && (words ?? 0) < fewestOf(item.kind)))) return before;
   const score: [number, number] | undefined = mark && [(before?.score?.[0] ?? 0) + mark.points, (before?.score?.[1] ?? 0) + mark.of], all = typeof words === 'number' ? (before?.words ?? 0) + words : before?.words;
-  return { id: before?.id ?? crypto.randomUUID(), at: before?.at ?? now, phase: item.kind, about: [...(before?.about ?? []), item.id], secs: Math.min(4 * 3600, (before?.secs ?? 0) + Math.max(1, Math.round(secs))), turns: (before?.turns ?? 0) + Number(isSpoken(item)), ticked: [], missed: [], markedAt: 0, ...(score && score[1] > 0 && { score }), ...(all !== undefined && { words: Math.min(20000, all) }) };
+  return { id: before?.id ?? crypto.randomUUID(), at: before?.at ?? now, phase: item.kind, about: [...(before?.about ?? []), item.id], secs: Math.min(4 * 3600, (before?.secs ?? 0) + Math.max(1, Math.round(secs))), turns: (before?.turns ?? 0) + Number(isSpoken(item)), ticked: before?.ticked ?? [], missed: before?.missed ?? [], markedAt: before?.markedAt ?? 0, ...(score && score[1] > 0 && { score }), ...(all !== undefined && { words: Math.min(20000, all) }) };
+}
+/** What somebody says of a story, question by question, in the practice that has it. `null`: that practice is not here, or nothing changes. */
+export function withHad(practices: readonly Practice[], { items, since }: Pick<Sit, 'items' | 'since'>, story: Story, had: readonly (boolean | null)[]): { id: string; ticked: string[]; missed: string[] } | null {
+  const p = practices.find(p => p.phase === story.kind && p.at >= since && p.about.includes(story.id) && p.about.every(id => items.some(i => i.id === id))); if (!p) return null;
+  const all = hadEach(story, story.asks.map(() => true)).ticked, now = hadEach(story, had), rest = (keys: readonly string[]) => keys.filter(k => !all.includes(k));
+  return { id: p.id, ticked: [...rest(p.ticked), ...now.ticked], missed: [...rest(p.missed), ...now.missed] };
 }
 /** The practice that is going on, if it is one of this run. What the note says is not believed. */
 export const goingOn = (practices: readonly Practice[], s: Sit): Practice | null => practices.find(p => p.id === s.pid && p.phase === s.items[s.at]?.kind && p.at >= s.since && p.about.every(id => s.items.some(i => i.id === id))) ?? null;
@@ -135,7 +143,7 @@ export function resultsOf(practices: readonly Practice[], { form, items, since }
     return { id, unseen: all.filter(i => isShared(form, i) && !counted.has(i.id)).length, lines: kinds.map(kind => {
       const ps = own.filter(p => p.phase === kind), n = all.filter(i => i.kind === kind).length, did = ps.reduce((k, p) => k + p.about.length, 0), sum = (f: (p: Practice) => number) => ps.reduce((k, p) => k + f(p), 0), part = did < n ? `, in ${did} of ${n}` : ''; if (!did) return { kind, text: null };
       if (KINDS[kind].marked === 'exact') return { kind, text: `${sum(p => p.score?.[0] ?? 0)} of ${sum(p => p.score?.[1] ?? 0)} points${part}` };
-      if (KINDS[kind].marked === 'self') return { kind, text: `${inWords(sum(p => p.secs))} of speaking${part}` };
+      if (KINDS[kind].marked === 'self') { const had = sum(p => p.ticked.length), of = had + sum(p => p.missed.length); return { kind, text: `${inWords(sum(p => p.secs))} of speaking${part}${kind === 'hear-answer' && of ? `. By your own check, ${had} of ${of} right` : ''}` }; }
       return { kind, text: `${ps.every(p => p.words === undefined) ? 'By hand' : `${sum(p => p.words ?? 0)} words`}${part}` };
     }) };
   });

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { CHECK_CSP, headersFor } from '../scripts/headers.ts';
 import { STUDIES, TIERS } from '../src/app/lib/types.ts';
 import { generalAt, generalOnce } from './general.mjs';
+import { homeMockAt } from './home-mock.mjs';
 import { homeAt } from './pte-home.mjs';
 import { itemsAt } from './items.mjs';
 import { timedAt } from './timed.mjs';
@@ -355,7 +356,7 @@ for (const [size, width, height] of SIZES) {
   });
   await examsAt({ step, open, fits, size, viewport, phone, heard, reads, writes, ukvi, academic, pte, home, lower });
   if (pte) { await itemsAt({ step, open, fits, size, viewport, phone }); await timedAt({ step, open, fits, size, viewport, phone, out }); await earAt({ step, open, fits, size, viewport, phone, site, asked, out }); }
-  if (home) await homeAt({ step, open, fits, size, viewport, phone });
+  if (home) { await homeAt({ step, open, fits, size, viewport, phone }); await homeMockAt({ step, open, fits, size, viewport, phone }); }
   await scriptedAt({ step, open, fits, size, viewport, phone });
   await partnerAt({ step, open, fits, size, viewport, phone });
   await aloudAt({ step, open, fits, size, viewport, phone, heard, reads, writes });

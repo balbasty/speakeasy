@@ -5,7 +5,6 @@ import { withAcademic, withListening } from '../scripts/check-parts.ts';
 import { BANKED } from '../scripts/check-items.ts';
 import { skillsIn } from '../scripts/skills.ts';
 import { worker } from '../scripts/worker.ts';
-import { FRONTS } from '../src/app/items/names.ts';
 import { ALL, EXAMS, LIST, aboutNames, byProvider, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
 import { formOf } from '../src/app/items/forms.ts';
@@ -66,7 +65,7 @@ describe('choosing an exam', () => {
   });
   it('has a tag only for what is unusual: a skill that is missing, or not on the list of GOV.UK', () => {
     const on = offered('gese-5'), off = offered('gese-7'); expect([flags(on, []), flags(on, ['reading']), flags(off, []), flags(off, ['reading'])]).toEqual([[], ['Incomplete'], ['Not yet on the GOV.UK list'], ['Incomplete', 'Not yet on the GOV.UK list']]);
-    for (const e of EXAMS) { expect(flags(e).some(f => f.includes('GOV.UK')), e.id).toBe(!e.listed); expect(flags(e).includes('Incomplete'), e.id).toBe(missing(e.id).length > 0 || !!FRONTS[e.id]?.mockless || academicIn(e.id).length === 1); expect(e.skills).toEqual(FOUR.filter(s => e.skills.includes(s))); }
+    for (const e of EXAMS) { expect(flags(e).some(f => f.includes('GOV.UK')), e.id).toBe(!e.listed); expect(flags(e).includes('Incomplete'), e.id).toBe(missing(e.id).length > 0 || academicIn(e.id).length === 1); expect(e.skills).toEqual(FOUR.filter(s => e.skills.includes(s))); }
     expect(missing('x', { x: ['speaking', 'writing'] })).toEqual(['listening', 'reading']); expect(missing('x', { x: FOUR })).toEqual([]); expect(missing('gese-5')).toEqual([]);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
@@ -90,7 +89,7 @@ describe('choosing an exam', () => {
   });
   it.runIf(HOME)('claims no more about PTE Home than is known, and warns about the level first', () => {
     const o = offered('pte-home-b1'), page = read('../src/app/screens/brief.tsx'), pages = read('../src/app/items/Pages.tsx'), first = page.slice(page.indexOf("'pte-home-b1': {"), page.indexOf("'skills-b1': {")), last = page.slice(page.indexOf("  'pte-home': <>"), page.indexOf('  psi: <>')), said = pages.slice(pages.indexOf("'pte-home-b1': {"), pages.indexOf('export function ItemExam')), all = first + last + said;
-    expect([o.provider, o.name, levelOf(o), o.minutes, o.listed, o.where, o.computer]).toEqual(['Pearson', 'PTE Home', 'level B1', 22, true, undefined, true]); expect(flags(o)).toEqual(['Incomplete']); // it has no mock exam
+    expect([o.provider, o.name, levelOf(o), o.minutes, o.listed, o.where, o.computer]).toEqual(['Pearson', 'PTE Home', 'level B1', 22, true, undefined, true]); expect(flags(o)).toEqual([]);
     expect(first.indexOf('most people need level B2')).toBeGreaterThan(0); expect(first.indexOf('most people need level B2')).toBeLessThan(first.indexOf('<Here')); for (const says of ['if they apply on 26 March 2027 or later', 'level B1 is accepted', 'For citizenship', 'BN(O)', 'We found no date.', 'The times here are our choice.', 'not in what']) expect(all).toContain(says);
     expect(all.replace('No examiner:', '')).not.toMatch(/examiner|PTE score|you will pass|ready for|for now\b|silence|reading|writing|on GOV\.UK list/i); expect(page.slice(page.indexOf('  pte: <>'), page.indexOf("  'pte-home': <>"))).toContain('PTE Home, which goes up to level B1');
   });

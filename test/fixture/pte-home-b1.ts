@@ -1,4 +1,4 @@
-import { SCENES, type Item, type SceneId } from '../../src/app/items/types.ts';
+import { SCENES, type Course, type Item, type SceneId } from '../../src/app/items/types.ts';
 import type { Exam, Recording } from '../../src/app/lib/types.ts';
 import { banked } from './bank.ts';
 
@@ -11,6 +11,9 @@ const draw = (scene: SceneId): Item => ({ kind: 'picture', id: `pi-9${scene}`, t
 /** The same three answers in each, so that a test can type them. */
 const ask = (n: number): Item => { const id = `qh-9${pad(n)}`; return { kind: 'hear-answer', id, title: `Fake questions ${n}`, level: 'B1', recording: says(id, `${story(n)} Then come a marble, twelve lanterns and a hairdresser.`), asks: [
   { recording: says(`${id}-1`, 'What is the first thing?', 'm'), accept: ['a marble', 'marble stone', 'small marble', 'round marble', 'glass marble'], not: ['warble'] }, { recording: says(`${id}-2`, 'How many lamps come after it?', 'm'), accept: ['twelve', 'twelve lanterns'] }, { recording: says(`${id}-3`, 'Who comes last of all?', 'm'), accept: ['a hairdresser'] }] }; };
+const courseOf = (sentences: number, others: number): Course => ({ sections: [{ id: 'speaking-listening', minutes: 22, blocks: [{ kind: 'repeat', count: sentences }, { kind: 'picture', count: others }, { kind: 'retell', count: others }, { kind: 'hear-answer', count: others }] }] }), COURSE = courseOf(17, 4);
 /** An exam of many short items that tests only speaking and listening, each in its four kinds. */
-export const homely = (): Exam & Required<Pick<Exam, 'bank'>> => { const { course: _, ...rest } = banked(); return { ...rest, id: 'pte-home-b1', name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/', bank: [...list(20, sentence), ...SCENES.map(draw), ...list(8, tell), ...list(12, ask)] }; };
-export default homely();
+export const homely = (): Exam & Required<Pick<Exam, 'bank'>> => { const rest = banked(); return { ...rest, course: COURSE, id: 'pte-home-b1', name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/', bank: [...list(20, sentence), ...SCENES.map(draw), ...list(8, tell), ...list(12, ask)] }; };
+/** In the browser, a mock exam is short. */
+export const SHORT: Course = courseOf(2, 1);
+export default { ...homely(), course: SHORT };

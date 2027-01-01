@@ -3,16 +3,19 @@ import { describe, expect, it } from 'vitest';
 import { checkItems } from '../scripts/check-items.ts';
 import { isPlayed, markOf } from '../src/app/items/mark.ts';
 import * as once from '../src/app/items/once.ts';
-import { FORMS } from '../src/app/items/forms.ts';
+import { FORMS, placeOf } from '../src/app/items/forms.ts';
+import { isWhole } from '../src/app/items/names.ts';
+import type { Story } from '../src/app/items/story.ts';
 import { isTimed } from '../src/app/items/kinds.ts';
 import { usesIn } from '../src/app/items/run.ts';
 import * as say from '../src/app/items/say.ts';
-import { RUN, begin, countIn, cut, done, dropRun, goingOn, isUp, itemOf, leftIn, looks, lostOf, noteOf, partsOf, past, practiceWith, readRun, resultsOf, sectionOf, sectionsHere, sit, stop, testOf, up, without, writeRun, type RunNote, type Sit } from '../src/app/items/sit.ts';
+import { RUN, begin, countIn, cut, done, dropRun, goingOn, isUp, itemOf, leftIn, looks, lostOf, noteOf, partsOf, past, practiceWith, readRun, resultsOf, sectionOf, sectionsHere, sit, stop, testOf, up, withHad, without, writeRun, type RunNote, type Sit } from '../src/app/items/sit.ts';
 import type { Item, Kind, SectionId } from '../src/app/items/types.ts';
-import { addPractice, newState, parseState, type Practice } from '../src/app/lib/state.ts';
+import { addPractice, newState, parseState, type Practice, type State } from '../src/app/lib/state.ts';
 import type { Exam } from '../src/app/lib/types.ts';
 import { fixture } from './fixture/content.ts';
 import { SHORT, banked } from './fixture/bank.ts';
+import { homely } from './fixture/pte-home-b1.ts';
 
 const real = JSON.parse(readFileSync(new URL('../content/pte-academic.json', import.meta.url), 'utf8')) as Exam, exam = banked(), short: Exam = { ...exam, course: SHORT };
 const chance = (seed: number) => () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }, none = () => 0, F = FORMS['pte-academic']!, T = 1_800_000_000_000, MIN = 60_000;
@@ -132,4 +135,25 @@ describe('what is stored', () => {
     expect(resultsOf([{ ...ps[1]!, words: undefined }], { form: F, items: all, since: T })[0]!.lines.at(-1)!.text).toBe('By hand');
   });
   it('counts how often something came between', () => { expect(cut(cut(sit(exam, 'test', all, T))).cuts).toBe(2); });
+});
+
+describe('the whole of PTE Home', () => {
+  const H = homely(), G = FORMS['pte-home-b1']!, home = JSON.parse(readFileSync(new URL('../content/pte-home-b1.json', import.meta.url), 'utf8')) as Exam, story = (x: Sit) => x.items.find(i => i.kind === 'hear-answer') as Story;
+  const spoke = (s: Sit, ps: Practice[], secs = 9): [Sit, Practice[]] => { const before = goingOn(ps, s), p = practiceWith(before, s.items[s.at]!, { secs }, T)!; return [done({ ...s, pid: p.id }, s.at, T), [...ps.filter(x => x.id !== p.id), p]]; };
+  it('has one part, 29 exercises in the order of the page, and three sittings without the same one', () => {
+    expect(isWhole(home)).toBe(true); expect(isWhole({ id: 'pte-academic' })).toBe(false); const uses = new Map<string, number>(), seen: string[] = [];
+    for (const n of [1, 2, 3]) { const items = testOf(home, id => uses.get(id) ?? 0, chance(n)); expect(items.map(i => i.kind)).toEqual([...Array(17).fill('repeat'), ...Array(4).fill('picture'), ...Array(4).fill('retell'), ...Array(4).fill('hear-answer')]); for (const i of items) { uses.set(i.id, 1); seen.push(i.id); } }
+    expect(new Set(seen).size).toBe(87); expect(home.course!.sections.map(s => s.minutes)).toEqual([22]);
+  });
+  it('takes about 22 minutes, if nobody hurries', () => { // a sentence is 3 seconds long, and a story 37, in the real sounds
+    const secs = home.course!.sections[0]!.blocks.reduce((n, { kind, count }) => { const { clock, look = 0 } = placeOf(G, kind); if (clock.is !== 'spoken') return n; const one = kind === 'hear-answer' ? look + 37 + 3 * (1 + 3 + clock.speak) : look + (kind === 'repeat' ? 3 : kind === 'retell' ? 37 : 0) + clock.prepare + clock.speak; return n + count * (one + 1); }, 0); expect(secs / 60).toBeGreaterThan(20); expect(secs / 60).toBeLessThan(24);
+  });
+  it('keeps what somebody says of each story, beside that of the others', () => {
+    let s = begin(sit(H, 'test', testOf(H, none, chance(1)), T), T), ps: Practice[] = []; for (let n = 0; n < 29; n++) [s, ps] = spoke(s, ps); expect(s.is).toBe('over'); expect(ps.map(p => [p.phase, p.about.length])).toEqual([['repeat', 17], ['picture', 4], ['retell', 4], ['hear-answer', 4]]);
+    const line = () => resultsOf(ps, s)[0]!.lines.at(-1)!.text; expect(line()).toBe('36 seconds of speaking'); const [a, b] = s.items.filter(i => i.kind === 'hear-answer') as [Story, Story], say_ = (i: Story, had: (boolean | null)[]) => { const x = withHad(ps, s, i, had)!; ps = ps.map(p => (p.id === x.id ? { ...p, ticked: x.ticked, missed: x.missed, markedAt: T } : p)); };
+    say_(a, [true, null, null]); say_(a, [true, false, true]); say_(b, [false, false, true]); expect(line()).toBe('36 seconds of speaking. By your own check, 3 of 6 right'); say_(a, [true, true, true]); expect(line()).toContain('4 of 6 right'); expect(ps.at(-1)!.ticked).toHaveLength(4);
+    const kept = ps.reduce<State>((x, p) => addPractice(x, H.id, p), { ...newState(1), exam: H.id, examAt: 1 }); expect(parseState(JSON.parse(JSON.stringify(kept)))).toEqual(kept);
+  });
+  it('asks nothing of a story that was not counted, and an older practice stays as it was', () => { const s = begin(sit(H, 'test', testOf(H, none, chance(1)), T), T), i = story(s); expect(withHad([], s, i, [true, true, true])).toBeNull(); const old = { ...practiceWith(null, i, { secs: 5 }, T - 9)! }; expect(withHad([old], s, i, [true, true, true])).toBeNull(); });
+  it('goes on after a reload, also in a story, which is lost', () => { const disk = (() => { const m = new Map<string, string>(); return () => ({ getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) }); })(); let s = at(sit(H, 'test', testOf(H, none, chance(1)), T), 25); writeRun(noteOf(s, 'pte-home-b1', T), disk); const back = readRun(H, T, disk)!; expect([back.is, back.at, back.mode]).toEqual(['ready', 25, 'test']); expect(past(back, T)).toMatchObject({ is: 'ready', at: 26, cuts: 1 }); s = past({ ...back, at: 28 }, T); expect(s.is).toBe('over'); });
 });

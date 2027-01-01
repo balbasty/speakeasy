@@ -1,6 +1,5 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
-import { FRONTS } from '../items/names.ts';
 import { EXAMS, LIST, byName, byProvider, offered, otherLevels, type Offered } from '../lib/exams.ts';
 import { parentOf } from '../lib/parent.ts';
 import { cameFrom, up } from '../lib/router.ts';
@@ -25,7 +24,7 @@ export const ListLink = () => <Out href={LIST.url}>The list of approved tests on
 export const Says = ({ of }: { of: Offered }) => of.awaited && <p><Out href={of.awaited.url}>What {of.provider} says about it</Out></p>;
 
 /** The tags that only some exams need. An exam that is on the list has none for it: the line below the list says it once for all of them. */
-export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || FRONTS[e.id]?.mockless || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)]), ...(e.where ? [e.where] : [])];
+export const flags = (e: Offered, gone = missing(e.id)): string[] => [...(gone.length || academicIn(e.id).length === 1 ? ['Incomplete'] : []), ...(e.listed ? [] : [listed(e)]), ...(e.where ? [e.where] : [])];
 /** An exam in tags. It is also read inside a button, so it holds no block. */
 export const Facts = ({ of, said = [] }: { of: Offered; /** Tags that stand above it already. */ said?: readonly string[] }) => <span class="facts-of"><span class="tags"><span class="level">{of.levels ?? of.level}</span> <span>{of.minutes} min</span>{flags(of).filter(f => !said.includes(f)).map(f => <> <span class="flag">{f}</span></>)}</span> <Skills of={of.skills} gone={missing(of.id)} partly={partlyOf(of.id)} /></span>;
 

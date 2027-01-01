@@ -11,6 +11,12 @@
     "end": [],
     "parts": []
   },
+  "course": {
+    "sections": [
+      { "id": "speaking-listening", "minutes": 22, "blocks": [
+        { "kind": "repeat", "count": 17 }, { "kind": "picture", "count": 4 }, { "kind": "retell", "count": 4 }, { "kind": "hear-answer", "count": 4 } ] }
+    ]
+  },
   "bank": [
     {
       "kind": "repeat",

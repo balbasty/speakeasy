@@ -19,7 +19,7 @@ import type { Skill } from '../../config.ts';
 import { formOf, often, placeOf } from './forms.ts';
 import { KINDS, isTimed, sectionsHere, skillsOfBank, touchedIn } from './kinds.ts';
 import type { Played } from './mark.ts';
-import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, frontOf, mockNameOf, type Mock } from './names.ts';
+import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, frontOf, isWhole, mockNameOf, type Mock } from './names.ts';
 import { offeredIn } from './run.ts';
 import { hasSaidMix, spokenIn, type Spoken } from './say.ts';
 import { writtenIn, type Written } from './text.ts';
@@ -70,8 +70,8 @@ export function itemGroups(s: State, exam: Exam): Group[] {
   const heard = here.filter(k => KINDS[k].needs.sound).map(k => door(k)), read = here.filter(k => !KINDS[k].needs.sound).map(k => door(k)), written = writtenIn(exam).map(k => door(k)), spoken = spokenIn(exam).map(k => door(k)), { tests } = formOf(exam), one = !tests.includes('reading'), all: Group[] = [ // `one`: nothing is read or written, and whoever speaks has listened first
     { id: 'speaking', name: one ? 'Speaking and listening' : 'Speaking', skills: one ? tests : ['speaking'], about: `${one ? 'You listen or look, and then you speak. ' : ''}The app does not mark what you say. It also works without a microphone.`, doors: [...(hasSaidMix(exam) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
     { id: 'reading', name: 'Reading', skills: ['reading'], about: 'No microphone and no sound.', doors: read.length ? [door('read', ''), ...read] : [] }, { id: 'listening', name: 'Listening', skills: ['listening'], about: 'No microphone. Use headphones.', doors: heard.length ? [door('heard', 'listening'), ...heard, ...(read.length ? [door('both')] : [])] : [] }];
-  const sections = sectionsHere(exam), timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(exam, of), text, note: `About ${inHours(Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
-  if (sections.length) all.push({ id: 'mock', name: 'Mock exams', about: 'With the clocks of the test, and no hints.', doors: [...(isTimed(exam, 'all') ? [timed('all', sections.reduce((n, x) => n + x.minutes, 0), 'All three parts, one after the other.')] : []), ...sections.map(x => timed(x.id, x.minutes, `${x.blocks.reduce((n, b) => n + b.count, 0)} exercises. Afterwards you look back.`))] });
+  const sections = sectionsHere(exam), whole = isWhole(exam), countOf = (x: (typeof sections)[number]) => x.blocks.reduce((n, b) => n + b.count, 0), timed = (of: Mock, minutes: number, text: string): Group['doors'][number] => ({ path: of === 'all' ? 'mock' : `mock/${of}`, name: mockNameOf(exam, of), text, note: `About ${inHours(whole ? minutes : Math.round(minutes / 5) * 5)}.`, art: <Spot part="mock" /> });
+  if (sections.length) all.push({ id: 'mock', name: whole ? 'The whole test' : 'Mock exams', about: whole ? 'With a clock, and no hints.' : 'With the clocks of the test, and no hints.', doors: [...(isTimed(exam, 'all') ? [timed('all', sections.reduce((n, x) => n + x.minutes, 0), whole ? `${countOf(sections[0]!)} exercises. Afterwards you look back.` : 'All three parts, one after the other.')] : []), ...(whole ? [] : sections.map(x => timed(x.id, x.minutes, `${countOf(x)} exercises. Afterwards you look back.`)))] });
   return all.filter(g => g.doors.length).map(g => ({ ...g, tight: true }));
 }
 
@@ -122,13 +122,13 @@ const SAID: Readonly<Record<string, Said>> = {
       <p>Long pauses and unclear words can cost marks. So can an answer that does not do what the task says.</p>
       <p>The result usually comes within two days, and can take up to five. If you do not pass, you can take the test again after you have your result.</p>
       <p>Pearson does not publish what you need to pass. So this app cannot tell you if you would.</p></>,
-    own: 'sentences, stories and pictures', limits: ['It does not know how much time you get to repeat a sentence, to describe a picture or to answer a question, because Pearson does not publish it. The times here are our choice.'],
+    own: 'sentences, stories and pictures', limits: ['In the mock exam, the order of the exercises is that of Pearson’s page. We do not know if the test always keeps to it.', 'It does not know how much time you get to repeat a sentence, to describe a picture or to answer a question, because Pearson does not publish it. The times here are our choice.'],
     source: 'This page is our own short summary, from Pearson’s website in December 2026. How often some questions come is from its specification of June 2022, which is older. If something differs, Pearson is right.',
   },
 };
 export function ItemExam({ exam }: { exam: Exam }) {
   const of = offered(exam.id), brief = BRIEF[exam.id], { tests } = formOf(exam), { Format, Marking, own, limits, source } = SAID[exam.id]!, heard = hereIn(exam).some(k => KINDS[k].needs.sound), whole = skillsOfBank(exam), some = touchedIn(exam).filter(x => !whole.includes(x)), none = tests.filter(x => !whole.includes(x) && !some.includes(x)), named = (of: readonly Skill[], and = 'and') => inList(of.map(x => `the ${x}`)).replace(' and ', ` ${and} `);
-  const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : []), ...(frontOf(exam).mockless && !none.length && !some.length ? ['no mock exam yet'] : [])];
+  const lacks = [...(none.length ? [`no practice for ${named(none, 'or')} of this test yet`] : []), ...(some.length ? [`only a part of ${named(some)}`] : [])];
   return <>
     <Title sub={<>{exam.name}, {levelOf(of)}. <Change /></>}>About the exam</Title>
     {brief?.first && <section class="card"><h2>Read this before you choose this exam</h2>{brief.first}<p class="soft">Read on GOV.UK on {CHECKED}. There is more at the end of this page.</p></section>}
