@@ -25,7 +25,7 @@ const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const HOSTS = [new URL(MODEL_HOST).origin, ...MODEL_FILE_HOSTS]; // for the chat trial only
 
 /** Cloudflare refuses files over 25 MiB, and some engine files are larger. So the engine is served in parts, which the worker joins and checks. */
-const LIMIT = 25 * 1024 * 1024, MOST = 17_000 /* files: Cloudflare refuses more than 20,000 */, BUILT = 500 /* files that the build adds to public/: there are about 100 */, PART = 16 * 1024 * 1024;
+const LIMIT = 25 * 1024 * 1024, MOST = 17_000 /* files: Cloudflare refuses more than 20,000 */, BUILT = 200 /* files that the build adds to public/: there are about 100 */, PART = 16 * 1024 * 1024;
 const fromPackage = (f: string) => readFileSync(path(`./node_modules/${f}`));
 const parts: Record<string, Buffer> = {};
 const installed = (JSON.parse(String(fromPackage('onnxruntime-web/package.json'))) as { version: string }).version;
