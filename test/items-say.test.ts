@@ -11,16 +11,18 @@ import type { Item, ItemOf } from '../src/app/items/types.ts';
 import { addPractice, keyOf, newState, parseState } from '../src/app/lib/state.ts';
 import { banked } from './fixture/bank.ts';
 
+/** Those of PTE Academic. A story with questions is in items-story.test.ts. */
+const SAID = SPOKEN.filter(k => k !== 'hear-answer');
 const { bank } = banked(), first = <K extends Spoken['kind']>(kind: K) => structuredClone(bank.find(i => i.kind === kind)) as unknown as ItemOf<K>, none = () => 0, F = FORMS['pte-academic']!, E = (bank: readonly Item[]) => ({ id: 'pte-academic', bank });
 const P = 'pte-academic', turns = (kind: Spoken['kind'] | 'speaking', n = 5) => turnsOf(E(bank), kind, n, none), spoke = (ts: readonly Turn[], secs: number, more: Partial<Told> = {}): Record<string, Told> => Object.fromEntries(ts.map(t => [t.item.id, { secs, ticked: [], missed: [], ...more }]));
 
 describe('the kinds to speak', () => {
   it('are offered when there are enough, and never come into the other mixes', () => {
-    expect(spokenIn(E(bank))).toEqual([...SPOKEN]); expect(spokenIn(E(bank.filter(i => i.kind !== 'intro')))).not.toContain('intro'); for (const of of ['all', 'sound', 'no-sound'] as const) expect(poolOf(E(bank), of).some(isSpoken)).toBe(false);
+    expect(spokenIn(E(bank))).toEqual([...SAID]); expect(spokenIn(E(bank.filter(i => i.kind !== 'intro')))).not.toContain('intro'); for (const of of ['all', 'sound', 'no-sound'] as const) expect(poolOf(E(bank), of).some(isSpoken)).toBe(false);
   });
-  it('have the times of the test', () => expect(SPOKEN.map(k => Object.values(timesOf(F, k)).slice(-2))).toEqual([[25, 30], [35, 40], [0, 15], [25, 40], [10, 40], [0, 10], [10, 120], [10, 40]]));
+  it('have the times of the test', () => expect(SAID.map(k => Object.values(timesOf(F, k)).slice(-2))).toEqual([[25, 30], [35, 40], [0, 15], [25, 40], [10, 40], [0, 10], [10, 120], [10, 40]]));
   it('come in rounds when they are short, and alone when they are long', () => {
-    for (const k of SPOKEN) { const ids = turns(k, 5).map(t => t.item.id); expect(ids, k).toHaveLength(isBrief(k) ? 5 : 1); expect(new Set(ids).size).toBe(ids.length); expect(turns(k, 5).every(t => t.item.kind === k)).toBe(true); }
+    for (const k of SAID) { const ids = turns(k, 5).map(t => t.item.id); expect(ids, k).toHaveLength(isBrief(k) ? 5 : 1); expect(new Set(ids).size).toBe(ids.length); expect(turns(k, 5).every(t => t.item.kind === k)).toBe(true); }
     expect([turns('repeat', 1).length, turns('repeat', 99).length]).toEqual([3, 10]);
     const mix = turns('speaking', 10).map(t => t.item.kind), at = mix.map(k => (BRIEF as readonly string[]).indexOf(k)); expect(mix).toHaveLength(10); expect(at).toEqual([...at].sort((a, b) => a - b)); expect(at).not.toContain(-1);
   });
@@ -56,7 +58,7 @@ describe('what is stored', () => {
 
 describe('the check of what is spoken', () => {
   const says = (i: unknown) => checkItems({ ...banked(), course: undefined, bank: [i] }).join('\n'), spoil = <K extends Spoken['kind']>(kind: K, f: (i: ItemOf<K>) => unknown) => { const i = first(kind); f(i); return says(i); };
-  it('takes them as they are', () => { for (const k of SPOKEN) expect(says(first(k)), k).toBe(''); });
+  it('takes them as they are', () => { for (const k of SAID) expect(says(first(k)), k).toBe(''); });
   it.each<[string, string]>([
     ['“accept” is missing', spoil('short-answer', i => delete (i as Partial<typeof i>).accept)], ['unknown field “model”', spoil('repeat', i => Object.assign(i, { model: 'x' }))], ['the title gives “correct” away', spoil('short-answer', i => { i.title = 'Correct it'; })], ['two answers', spoil('short-answer', i => { i.accept = ['egg', 'Egg']; })],
     ['words in the recording', spoil('repeat', i => { i.recording.turns[0]!.text = 'Too short.'; })], ['has no end', spoil('repeat', i => { i.recording.turns[0]!.text = i.recording.turns[0]!.text.slice(0, -1); })], ['words in the text: 21', spoil('read-aloud', i => { i.text = i.text.slice(0, i.text.indexOf('. ') + 1); })], ['words in the question', spoil('intro', i => { i.prompt = 'Who are you?'; })],
@@ -66,7 +68,7 @@ describe('the check of what is spoken', () => {
   ])('says: %s', (what, found) => { expect(found).toContain(what); });
   it('has no words that decide for a machine that listens', () => { for (const k of ['repeat', 'retell', 'discussion'] as const) expect(unheardIn(first(k), '')).toEqual([]); });
   it('takes a draft, with the voice of each speaker and small sounds', () => {
-    const exam = banked(), text = first('situation').text, draft = { ...first('situation'), id: 'si-x', said: { who: 'man-2' as const, text } } as Partial<ItemOf<'situation'>>; delete draft.recording; const { item, cast } = converted(draft as never); expect(item).toMatchObject({ kind: 'situation', recording: { id: 'si-x', speakers: [{ sex: 'm' }], turns: [{ by: 0, text }] } }); expect(item).not.toHaveProperty('said'); expect(cast).toEqual(['bm_lewis']); expect(says({ ...item, title: 'Another one' })).toBe('');
+    const exam = banked(), text = first('situation').text, draft = { ...first('situation'), id: 'si-x', said: { who: 'man-2' as const, text } } as Partial<ItemOf<'situation'>>; delete draft.recording; const { item, casts } = converted(draft as never); expect(item).toMatchObject({ kind: 'situation', recording: { id: 'si-x', speakers: [{ sex: 'm' }], turns: [{ by: 0, text }] } }); expect(item).not.toHaveProperty('said'); expect(casts).toEqual({ 'si-x': ['bm_lewis'] }); expect(says({ ...item, title: 'Another one' })).toBe('');
     const talk = { id: 'ds-x', kind: 'discussion', recording: { turns: [{ who: 'woman-1' as const, text: 'Yes.' }, { who: 'man-1' as const, text: 'No.' }, { who: 'woman-2' as const, text: 'Well.' }] } }, { exam: e, made } = added({ ...exam, bank: [] as Item[] }, SETTINGS, [talk]); expect(made.casts!['ds-x']).toEqual(['bf_lily', 'bm_george', 'bf_isabella']); expect(made.bitrates).toEqual({ 'ds-x': 40 }); expect(examClips(e, made)[0]).toMatchObject({ id: 'ds-x', bitrate: 40 }); expect(unready(e, made)).toEqual([]);
   });
 });

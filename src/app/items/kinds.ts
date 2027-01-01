@@ -12,6 +12,7 @@ export const KINDS: Record<Kind, KindInfo> = {
   repeat: kind('Say it again', 'self', BOTH),
   figure: kind('Describe a figure', 'self', SAID),
   retell: kind('Say what you heard', 'self', BOTH),
+  'hear-answer': kind('Listen and answer', 'self', BOTH),
   'short-answer': kind('Answer in a word or two', 'self', BOTH),
   discussion: kind('Sum up a discussion', 'self', BOTH),
   situation: kind('Say what you would say', 'self', BOTH),

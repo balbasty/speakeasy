@@ -5,7 +5,7 @@ import { MIXED } from './general/names.ts';
 import { KINDS, isTimed } from './items/kinds.ts';
 import { PLAYED } from './items/mark.ts';
 import { BOTH_MIX, FRONTS, HEARD_MIX, QUICK, SAID_MIX, frontOf, mockNameOf, type Mock } from './items/names.ts';
-import { SPOKEN, hasSaidMix, isBrief, spokenIn, type Spoken } from './items/say.ts';
+import { SPOKEN, hasSaidMix, inMix, spokenIn, type Spoken } from './items/say.ts';
 import { WRITTEN, writtenIn, type Written } from './items/text.ts';
 import { offeredIn, type Filter } from './items/run.ts';
 import type { Kind } from './items/types.ts';
@@ -83,7 +83,7 @@ function generalPage(a: string, b: string, exam: Exam | null): { title: string; 
   if (a === 'mix' && !b) return { title: MIXED.name, view: () => <MixPage /> };
   if (a === 'review' && !b) return { title: 'Review', view: () => <GeneralReview /> };
   const text = a === 'quick' && exam?.bank && writtenIn(exam).find(k => k === b); if (text) return { title: KINDS[text].name, view: () => <OnText key={text} exam={exam} of={text} /> };
-  const say = a === 'quick' && exam?.bank && spokenIn(exam).find(k => k === b || (b === 'speaking' && isBrief(k) && hasSaidMix(exam))); if (say) return { title: b === 'speaking' ? SAID_MIX.name : KINDS[say].name, view: () => <OnSpeaking key={b} exam={exam} of={b === 'speaking' ? 'speaking' : say} /> };
+  const say = a === 'quick' && exam?.bank && spokenIn(exam).find(k => k === b || (b === 'speaking' && inMix(k) && hasSaidMix(exam))); if (say) return { title: b === 'speaking' ? SAID_MIX.name : KINDS[say].name, view: () => <OnSpeaking key={b} exam={exam} of={b === 'speaking' ? 'speaking' : say} /> };
   if (a === 'quick' && exam?.bank) { const here = offeredIn(exam), kind = here.find(k => k === b), [of, title]: [Kind | Filter, string] = kind ? [kind, KINDS[kind].name] : b === 'listening' ? ['sound', HEARD_MIX.name] : b === 'both' ? ['no-speaking', BOTH_MIX.name] : ['no-sound', QUICK.name]; return (b ? !kind && !(of !== 'no-sound' && here.some(k => KINDS[k].needs.sound)) : !here.some(k => !KINDS[k].needs.sound)) ? null : { title, view: () => <OnItems exam={exam} of={of} /> }; }
   if (a === 'mock' && exam?.bank && exam.course) { const of: Mock | undefined = b ? frontOf(exam).sections.find(x => x.id === b)?.id : 'all'; return of && isTimed(exam, of) ? { title: mockNameOf(exam, of), view: () => <OnTest key={of} exam={exam} of={of} /> } : null; }
   if (a === 'mock' && !b && exam && !exam.bank) return { title: mockName(exam), view: () => <MockExam exam={exam} /> };

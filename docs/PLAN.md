@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (B1, speaking and listening, one of four exercises so far), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (B1, speaking and listening, three of four exercises so far), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -222,9 +222,10 @@ Checked on 31 December 2026 on Pearson's pages about [the test](https://www.pear
 
 - One sitting on a computer, about 22 minutes (the specification says 25), speaking and listening only. Pass or fail for the whole test. Every item is marked by machine, with partial credit. Pearson also speaks of people who mark, and does not say what.
 - Four types: Repeat Sentence (17; the specification says 16 or 17), Describe Image (4 or 5), Retell Story (4 or 5, only in the specification), and Story: Listen and Answer (4 or 5 stories, each with three questions and short spoken answers).
-- Official times: 25 seconds to prepare for a picture, and 30 to tell a story again. **The time to repeat a sentence is published nowhere.** Ours is 15 seconds, and the exercise says that it is our choice. We do not know whether silence ends a recording, so the app does not say it.
+- Official times: 25 seconds to prepare for a picture, and 30 to tell a story again. **The time to repeat a sentence is published nowhere.** Ours is 15 seconds, and the exercise says that it is our choice. The same goes for a question about a story: 10 seconds, as for the short questions of PTE Academic. We do not know whether silence ends a recording, so the app does not say it.
 - On the list of GOV.UK, in the UK and outside. There is no PTE Home at B2, and most people who settle need B2 from 26 March 2027. The page about the exam says that first.
-- It uses the engine of PTE Academic. `coming` in its form names the types that the app does not have: while there is one, no skill is complete. An exam of one section has one group on Practise, and no mixes.
+- It uses the engine of PTE Academic. `coming` in its form names the types that the app does not have: while there is one, no skill that it counts for is complete. Now that is “Describe a picture”, so the listening is complete, and the speaking is not. An exam of one section has one group on Practise, and no mixes.
+- A story with questions: everything is heard once. The order is plain data in `src/app/items/story.ts`, and whoever gives something names the turn and the question that it is for, so what comes late changes nothing. After a call, or after the page was hidden while the clock ran, the whole exercise begins again, and counts once. A learner can speak, as in the test, and then says for each question “I had it” or “I did not”. Or a learner can type, and the app marks it. Ticks and points are stored apart, so the pages never mix what the app has checked with what somebody has checked alone. Neither a recording nor a typed answer is stored.
 
 ## The exam: LanguageCert Academic SELT
 

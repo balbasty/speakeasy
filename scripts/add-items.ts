@@ -1,6 +1,6 @@
 // Puts drafts of items into content/<exam>.json, and their voices into scripts/audio-<exam>.json. An item with an id that is there already takes its place.
 //   node scripts/add-items.ts <drafts.json> --exam pte-academic
-// A draft of something to hear has `recording: { turns: [{ who, text }] }`, and `who` is one of VOICES. At the end of a `hear-end` it may have “[beep]”: the tone comes from the settings, so it is taken out. A `situation` has `said: { who, text }`: one person reads its text.
+// A draft of something to hear has `recording: { turns: [{ who, text }] }`, and `who` is one of VOICES. At the end of a `hear-end` it may have “[beep]”: the tone comes from the settings, so it is taken out. A `situation` has `said: { who, text }`: one person reads its text. Each of the `asks` of a story has a recording of its own.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Exam, Recording } from '../src/app/lib/types.ts';
 import type { Item } from '../src/app/items/types.ts';
@@ -10,24 +10,30 @@ import { BANKED, checkItems } from './check-items.ts';
 
 export const VOICES = { 'woman-1': 'bf_lily', 'woman-2': 'bf_isabella', 'man-1': 'bm_george', 'man-2': 'bm_lewis' } as const;
 type Say = { who: keyof typeof VOICES; text: string };
-type Draft = { id: string; kind: string; recording?: { turns: Say[] }; said?: Say };
+type Heard = { turns: Say[] };
+type Draft = { id: string; kind: string; recording?: Heard; said?: Say; asks?: { recording: Heard }[] };
 /** Kilobits a second for what is spoken to: one voice, clear and short, and the exam stays below its limit. */
 const SMALL = 40;
 /** The settings that a new exam begins with. */
 export const SETTINGS: Manifest = { speed: 0.78, loudness: -18, turnRest: 0.35, lead: 0.4, end: { hz: 520, secs: 0.7, loud: 0.35, rest: 0.12 }, casts: {}, lines: {} };
 
-/** A draft in the form of the app, and the voice of each speaker in the order of `speakers`. */
-export function converted({ said, ...draft }: Draft): { item: Item; cast: string[] | null } {
+/** The voice of each speaker in the order of `speakers`, by the id of the recording. */
+type Casts = Record<string, string[]>;
+function heard({ turns }: Heard, id: string, cutEnd: boolean): { recording: Recording; casts: Casts } {
+  const whos = [...new Set(turns.map(t => t.who))]; for (const w of whos) if (!Object.hasOwn(VOICES, w)) throw new Error(`${id}: nobody is called “${w}”`);
+  return { recording: { id, speakers: whos.map(w => ({ sex: w.startsWith('woman') ? 'f' : 'm' })), turns: turns.map((t, k, all) => ({ by: whos.indexOf(t.who), text: cutEnd && k === all.length - 1 ? t.text.replace(/\s*\[beep\]$/, '') : t.text })) }, casts: { [id]: whos.map(w => VOICES[w]) } };
+}
+/** A draft in the form of the app, and the voices of its recordings. */
+export function converted({ said, ...draft }: Draft): { item: Item; casts: Casts } {
   const d: Draft = said ? { ...draft, recording: { turns: [said] } } : draft;
-  if (!d.recording) return { item: d as unknown as Item, cast: null }; // nothing to hear
-  const whos = [...new Set(d.recording.turns.map(t => t.who))]; for (const w of whos) if (!Object.hasOwn(VOICES, w)) throw new Error(`${d.id}: nobody is called “${w}”`);
-  const recording: Recording = { id: d.id, speakers: whos.map(w => ({ sex: w.startsWith('woman') ? 'f' : 'm' })), turns: d.recording.turns.map((t, k, all) => ({ by: whos.indexOf(t.who), text: d.kind === 'hear-end' && k === all.length - 1 ? t.text.replace(/\s*\[beep\]$/, '') : t.text })) };
-  return { item: { ...d, recording } as unknown as Item, cast: whos.map(w => VOICES[w]) };
+  if (!d.recording) return { item: d as unknown as Item, casts: {} }; // nothing to hear
+  const { recording, casts } = heard(d.recording, d.id, d.kind === 'hear-end'), asks = d.asks?.map((q, k) => { const x = heard(q.recording, `${d.id}-${k + 1}`, false); Object.assign(casts, x.casts); return { ...q, recording: x.recording }; });
+  return { item: { ...d, recording, ...(asks && { asks }) } as unknown as Item, casts };
 }
 /** What the exam and its settings are afterwards. */
 export function added(exam: Exam, made: Manifest, drafts: readonly Draft[]): { exam: Exam; made: Manifest } {
   const bank = [...exam.bank!], casts = { ...made.casts }, bitrates = { ...made.bitrates };
-  for (const d of drafts) { const { item, cast } = converted(d), at = bank.findIndex(i => i.id === item.id); if (at < 0) bank.push(item); else bank[at] = item; if (cast) casts[item.id] = cast; if (cast && SPOKEN.some(k => k === item.kind)) bitrates[item.id] = SMALL; }
+  for (const d of drafts) { const { item, casts: own } = converted(d), at = bank.findIndex(i => i.id === item.id); if (at < 0) bank.push(item); else bank[at] = item; Object.assign(casts, own); if (SPOKEN.some(k => k === item.kind)) for (const id of Object.keys(own)) bitrates[id] = SMALL; }
   return { exam: { ...exam, bank }, made: { ...made, casts, ...(Object.keys(bitrates).length && { bitrates }) } };
 }
 

@@ -288,7 +288,9 @@ export function listensOf(e: Exam, phases: readonly HeardPhase[] = [...HEARD, ..
 /** A recording as one line, so that it is loaded, stored and checked like every other sound. */
 export const lineOf = (r: Recording): Line => ({ id: r.id, text: r.turns.map(t => t.text).join(' '), turns: r.turns });
 /** What an exam of many short items lets somebody hear, each once. */
-export const recordingsOf = (e: Exam): Recording[] => (e.bank ?? []).flatMap(i => ('recording' in i ? [i.recording] : []));
+export const recordingsOf = (e: Exam): Recording[] => (e.bank ?? []).flatMap(recordingsIn);
+/** Those of one item, in the order in which they are heard: a story comes before the questions about it. */
+export const recordingsIn = (i: Item): Recording[] => ('recording' in i ? [i.recording, ...('asks' in i ? i.asks.map(a => a.recording) : [])] : []);
 /** The sounds of that listening: the narrator, the tone and the recordings. The tone of an exam at a computer is among its other lines. */
 export const heardLinesOf = (e: Exam): Line[] => { const { heard: h } = e; return h ? [...(isOnce(h) ? [...h.lines.opening, ...h.lines.ends, h.lines.final, h.lines.minute, h.lines.over] : inStretches(h) ? [...h.lines.opening, h.lines.clips, ...h.lines.ends, h.lines.over] : [...h.lines.titles, ...h.lines.rules.flat(), ...h.lines.numbers, ...h.lines.ends, h.lines.beep]), ...listensOf(e).flatMap(x => [...(x.context ? [x.context] : []), ...('go' in x && x.go ? [x.go] : []), lineOf(x.recording)])] : []; };
 /** Everything the examiner can say, and the partner, in the order it appears. Each has its own sound file. */

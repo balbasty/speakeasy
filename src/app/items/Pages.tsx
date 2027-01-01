@@ -16,7 +16,7 @@ import { CHECKED, Change, Label, ListLink } from '../screens/Choose.tsx';
 import { List } from '../screens/Exam.tsx';
 import type { Group } from '../screens/Practise.tsx';
 import type { Skill } from '../../config.ts';
-import { formOf, often } from './forms.ts';
+import { formOf, often, placeOf } from './forms.ts';
 import { KINDS, isTimed, sectionsHere, skillsOfBank, touchedIn } from './kinds.ts';
 import type { Played } from './mark.ts';
 import { BOTH_MIX, HEARD_MIX, QUICK, SAID_MIX, frontOf, mockNameOf, type Mock } from './names.ts';
@@ -33,6 +33,7 @@ const SHORT: Record<Played['kind'] | Written['kind'] | Spoken['kind'], string> =
   repeat: 'A sentence, word for word.',
   figure: 'A graph, a table or a process.',
   retell: 'A talk of a minute and a half.',
+  'hear-answer': 'A short story, and three questions about it.',
   'short-answer': 'A question that you hear once.',
   discussion: 'Three people. Who thinks what?',
   situation: 'What you say to one person.',
@@ -52,6 +53,8 @@ const SHORT: Record<Played['kind'] | Written['kind'] | Spoken['kind'], string> =
   essay: 'A question, and 200 to 300 words about it.',
   'sum-heard': 'A talk that you hear once. Then write 50 to 70 words.',
 };
+/** Where a test tells a story, and not a talk. */
+const TELL = 'A short story, in your own words.';
 /** The mixes, and what each can have. All of them are stored as `mixed`, so the items of a round tell which one it was. */
 const MIXES = { said: SAID_MIX, read: QUICK, heard: HEARD_MIX, both: BOTH_MIX };
 type Mix = keyof typeof MIXES;
@@ -62,7 +65,7 @@ const isMix = (k: Kind | Mix): k is Mix => Object.hasOwn(MIXES, k), nameIn = (k:
 
 /** By skill, in the order of the test. With so many kinds, each has one line: what it is, and when it was last practised once it was. */
 export function itemGroups(s: State, exam: Exam): Group[] {
-  const done = roundsIn(s, exam), here = offeredIn(exam), door = (what: keyof typeof SHORT | Mix, path: string = what) => { const p = done.findLast(x => x.what === what); return { path: `quick${path && `/${path}`}`, name: nameIn(what), text: isMix(what) ? MIXES[what].short : SHORT[what], note: p ? `Last practised on ${date(p.at)}.` : '', art: <Spot part={isMix(what) ? 'mix' : what} /> }; };
+  const done = roundsIn(s, exam), here = offeredIn(exam), door = (what: keyof typeof SHORT | Mix, path: string = what) => { const p = done.findLast(x => x.what === what); return { path: `quick${path && `/${path}`}`, name: nameIn(what), text: isMix(what) ? MIXES[what].short : what === 'retell' && placeOf(formOf(exam), what).story ? TELL : SHORT[what], note: p ? `Last practised on ${date(p.at)}.` : '', art: <Spot part={isMix(what) ? 'mix' : what} /> }; };
   const heard = here.filter(k => KINDS[k].needs.sound).map(k => door(k)), read = here.filter(k => !KINDS[k].needs.sound).map(k => door(k)), written = writtenIn(exam).map(k => door(k)), spoken = spokenIn(exam).map(k => door(k)), { tests } = formOf(exam), one = !tests.includes('reading'), all: Group[] = [ // `one`: nothing is read or written, and whoever speaks has listened first
     { id: 'speaking', name: one ? 'Speaking and listening' : 'Speaking', skills: one ? tests : ['speaking'], about: `${one ? 'You listen, and then you speak. ' : ''}The app does not mark what you say. It also works without a microphone.`, doors: [...(hasSaidMix(exam) ? [door('said', 'speaking')] : []), ...spoken] }, { id: 'writing', name: 'Writing', skills: ['writing'], about: 'No microphone. The app does not mark your texts.', doors: written },
     { id: 'reading', name: 'Reading', skills: ['reading'], about: 'No microphone and no sound.', doors: read.length ? [door('read', ''), ...read] : [] }, { id: 'listening', name: 'Listening', skills: ['listening'], about: 'No microphone. Use headphones.', doors: heard.length ? [door('heard', 'listening'), ...heard, ...(read.length ? [door('both')] : [])] : [] }];
@@ -80,17 +83,17 @@ export function ItemProgress({ exam }: { exam: Exam }) {
   return <>
     <Title sub={`What you practised. This is not ${score}, and it does not say if you will pass.`}>Progress</Title>
     {ps.length > 0 ? <section class="card"><h2>So far</h2><p><b>{inWords(secs)}</b> in {plural(ps.length, 'round')}</p>
-      <table><thead><tr><th scope="col">Exercise</th><th scope="col" class="nums">Rounds</th><th scope="col" class="nums">Points</th></tr></thead><tbody>{rows.map(k => { const own = ps.filter(p => p.what === k), [a, b] = own.reduce(([x, y], p) => [x + (p.score?.[0] ?? 0), y + (p.score?.[1] ?? 0)], [0, 0]); return <tr key={k}><th scope="row" class={`part-${isMix(k) ? MIXED : k}`}><i />{nameIn(k)}</th><td>{own.length}</td><td class="nums">{b ? `${a} of ${b}` : '–'}</td></tr>; })}</tbody></table></section>
+      <table><thead><tr><th scope="col">Exercise</th><th scope="col" class="nums">Rounds</th><th scope="col" class="nums">Points</th></tr></thead><tbody>{rows.map(k => { const own = ps.filter(p => p.what === k), [a, b] = own.reduce(([x, y], p) => [x + (p.score?.[0] ?? 0), y + (p.score?.[1] ?? 0)], [0, 0]); return <tr key={k}><th scope="row" class={`part-${isMix(k) ? MIXED : k}`}><i />{nameIn(k)}</th><td>{own.length}</td><td class="nums">{b ? `${a} of ${b}` : '–'}</td></tr>; })}</tbody></table>{here.includes('hear-answer') && <p class="soft">In “{KINDS['hear-answer'].name}”, only typed answers give points, because the app checks those. What you said, you check yourself.</p>}</section>
       : <section class="card"><h2>Rounds</h2><p>Nothing here yet. After a round, you will see it here.</p><p class="row"><a class="btn main" href="#/practise">Practise</a></p></section>}
     <GeneralProgress />
-    {ps.length > 0 && <section class="card"><h2>Your rounds</h2><ul class="log">{ps.toReversed().slice(0, all ? undefined : FEW).map(p => { const about = aboutNames(exam, p.about); return <li key={p.id} class={`part-${p.phase}`}><b><i />{nameIn(p.what)}</b><span>{inWords(p.secs)}</span><small>{date(p.at)}{p.score && `. ${p.score[0]} of ${p.score[1]} points`}{p.ticked.length + p.missed.length > 0 && `. ${p.ticked.length} of ${p.ticked.length + p.missed.length} ticked`}{p.words !== undefined && `. ${plural(p.words, 'word')}`}{about.length > 0 && `. ${about.join(', ')}`}</small></li>; })}</ul>
+    {ps.length > 0 && <section class="card"><h2>Your rounds</h2><ul class="log">{ps.toReversed().slice(0, all ? undefined : FEW).map(p => { const about = aboutNames(exam, p.about); return <li key={p.id} class={`part-${p.phase}`}><b><i />{nameIn(p.what)}</b><span>{inWords(p.secs)}</span><small>{date(p.at)}{p.score && `. ${p.score[0]} of ${p.score[1]} ${p.phase === 'hear-answer' ? 'typed answers right' : 'points'}`}{p.ticked.length + p.missed.length > 0 && (p.phase === 'hear-answer' ? `. By your own check, ${p.ticked.length} of ${p.ticked.length + p.missed.length} right` : `. ${p.ticked.length} of ${p.ticked.length + p.missed.length} ticked`)}{p.words !== undefined && `. ${plural(p.words, 'word')}`}{about.length > 0 && `. ${about.join(', ')}`}</small></li>; })}</ul>
       {ps.length > FEW && <p><button type="button" class="btn" onClick={() => setAll(!all)}>{all ? 'Show fewer' : `Show all ${ps.length}`}</button></p>}</section>}
   </>;
 }
 
 const NOT_YET = ', not in this app yet';
 /** The list of kinds on the page about the exam: what each is called here, and how often it comes. */
-const Kinds = ({ exam, of }: { exam: Exam; of: readonly Kind[] }) => { const { kinds, coming = [] } = formOf(exam), here = hereIn(exam); return <ul class="bullets">{of.map(k => { const p = kinds[k]; return p && <li key={k}>{KINDS[k].name}: {often(p)}{!here.includes(k) && NOT_YET}</li>; })}{coming.map(c => <li key={c.name}>{c.name}: {often(c)}{c.more && `, ${c.more}`}{NOT_YET}</li>)}</ul>; };
+const Kinds = ({ exam, of }: { exam: Exam; of: readonly Kind[] }) => { const { kinds, coming = [] } = formOf(exam), here = hereIn(exam); return <ul class="bullets">{of.map(k => { const p = kinds[k]; return p && <li key={k}>{KINDS[k].name}: {often(p)}{!here.includes(k) && NOT_YET}</li>; })}{coming.map(c => <li key={c.name}>{c.name}: {often(c)}{NOT_YET}</li>)}</ul>; };
 /** What the page says about one test. `limits`: what the app does not do, beside what is true of each of these exams. `own`: what we have invented for it. */
 interface Said { Format: (of: { exam: Exam }) => ComponentChildren; Marking: () => ComponentChildren; own: string; limits: readonly string[]; source: string }
 const SAID: Readonly<Record<string, Said>> = {
@@ -118,7 +121,7 @@ const SAID: Readonly<Record<string, Said>> = {
       <p>Long pauses and unclear words can cost marks. So can an answer that does not do what the task says.</p>
       <p>The result usually comes within two days, and can take up to five. If you do not pass, you can take the test again after you have your result.</p>
       <p>Pearson does not publish what you need to pass. So this app cannot tell you if you would.</p></>,
-    own: 'sentences', limits: ['It does not know how much time you get to repeat a sentence, because Pearson does not publish it. The time here is our choice.'],
+    own: 'sentences and stories', limits: ['It does not know how much time you get to repeat a sentence or to answer a question, because Pearson does not publish it. The times here are our choice.'],
     source: 'This page is our own short summary, from Pearson’s website in December 2026. How often some questions come is from its specification of June 2022, which is older. If something differs, Pearson is right.',
   },
 };

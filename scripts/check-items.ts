@@ -3,6 +3,7 @@ import { KINDS } from '../src/app/items/kinds.ts';
 import { PLAYED, bareWord, isHeard, isMany, isPlayed, markOf, pairsOf, wordsOf, type Played } from '../src/app/items/mark.ts';
 import { MOST } from '../src/app/items/run.ts';
 import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
+import { answersTo, questionIn, verdictOf, type Story } from '../src/app/items/story.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
 import { KIND_IDS, type Course, type Item, type Kind, type SectionId } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
@@ -22,7 +23,7 @@ const RULES: Record<string, Rules> = {
   },
   'pte-home-b1': { // all lengths are our choice: Pearson does not say them
     fixed: { name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/' }, levels: ['B1'],
-    words: { repeat: [6, 13], retell: [70, 100] }, models: { retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },
+    words: { repeat: [6, 13], retell: [70, 100], 'hear-answer': [70, 100] }, models: { retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },
   },
 };
 /** The fields of the file that are always the same. */
@@ -33,7 +34,7 @@ const ENOUGH = 8, SHARE = 0.15;
 type Checked = Played | Written | Spoken;
 const ALL = [...PLAYED, ...WRITTEN, ...SPOKEN];
 /** The fields of what is spoken, beside those of every item. */
-const SAID: Record<Spoken['kind'], string[]> = { intro: ['prompt'], 'read-aloud': ['text'], repeat: ['recording'], figure: ['figure', 'points', 'model'], retell: ['recording', 'points', 'model'], 'short-answer': ['recording', 'accept'], discussion: ['recording', 'points', 'model'], situation: ['text', 'recording', 'model'] };
+const SAID: Record<Spoken['kind'], string[]> = { intro: ['prompt'], 'read-aloud': ['text'], repeat: ['recording'], figure: ['figure', 'points', 'model'], retell: ['recording', 'points', 'model'], 'hear-answer': ['recording', 'asks'], 'short-answer': ['recording', 'accept'], discussion: ['recording', 'points', 'model'], situation: ['text', 'recording', 'model'] };
 type Obj = Record<string, unknown>;
 type Bad = (what: string) => void;
 const wordsIn = (s: string): number => s.replace(/\[\d+\]/g, 'x').split(/\s+/).filter(Boolean).length, isText = (x: unknown): x is string => typeof x === 'string';
@@ -66,11 +67,13 @@ function shaped(x: unknown, bad: Bad): x is Checked {
   else if (kind === 'spot') list(o.wrong, 'wrong', (g, at) => { const y = obj(g, `${at}: `, ['at', 'said']); number(y.at, `${at}.at`); text(y.said, `${at}.said`); });
   else if (kind === 'dictation') { if ('accept' in o) { const y = o.accept; if (typeof y !== 'object' || !y || Array.isArray(y)) no('accept must be an object'); else for (const [w, l] of Object.entries(y)) list(l, `accept.${w}`, text); } }
   else if ('options' in o) { list(o.options, 'options', (g, at) => { const y = obj(g, `${at}: `, ['text', 'why'], ['correct', 'proof']); text(y.text, `${at}.text`); text(y.why, `${at}.why`); if ('correct' in y && y.correct !== true) no(`${at}.correct can only be true. Leave it out for a wrong one`); if ('proof' in y) text(y.proof, `${at}.proof`); }); }
-  if ('recording' in o) {
-    const r = obj(o.recording, 'recording: ', ['id', 'speakers', 'turns']); text(r.id, 'recording.id'); if ('look' in o) number(o.look, 'look');
-    list(r.speakers, 'speakers', (g, at) => { const y = obj(g, `${at}: `, ['sex']); if (y.sex !== 'f' && y.sex !== 'm') no(`${at}.sex must be “f” or “m”`); });
-    list(r.turns, 'turns', (g, at) => { const y = obj(g, `${at}: `, ['by', 'text']); number(y.by, `${at}.by`); if (Array.isArray(r.speakers) && Number(y.by) >= r.speakers.length) no(`${at}.by is not one of the speakers`); text(y.text, `${at}.text`); });
-  }
+  const sound = (x: unknown, p = '') => {
+    const r = obj(x, `${p}recording: `, ['id', 'speakers', 'turns']); text(r.id, `${p}recording.id`);
+    list(r.speakers, `${p}speakers`, (g, at) => { const y = obj(g, `${at}: `, ['sex']); if (y.sex !== 'f' && y.sex !== 'm') no(`${at}.sex must be “f” or “m”`); });
+    list(r.turns, `${p}turns`, (g, at) => { const y = obj(g, `${at}: `, ['by', 'text']); number(y.by, `${at}.by`); if (Array.isArray(r.speakers) && Number(y.by) >= r.speakers.length) no(`${at}.by is not one of the speakers`); text(y.text, `${at}.text`); });
+  };
+  if ('recording' in o) { sound(o.recording); if ('look' in o) number(o.look, 'look'); }
+  if (kind === 'hear-answer') list(o.asks, 'asks', (q, at) => { const y = obj(q, `${at}: `, ['recording', 'accept'], ['not']); sound(y.recording, `${at}.`); list(y.accept, `${at}.accept`, text); if ('not' in y) list(y.not, `${at}.not`, text); });
   return ok;
 }
 
@@ -111,7 +114,8 @@ function recorded(i: Extract<Checked, { recording: unknown }>, bad: Bad, within:
 /** Something to say. Only a person can judge it, so the points and the model must be there, and right. Lengths: those of the test, or our choice where nobody gives them. */
 function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
   const points = pointsOf(i), said = hasSound(i) ? saidIn(i.recording) : ''; if (hasSound(i)) { recorded(i, bad, within); within('words in the recording', wordsIn(said), ...words[i.kind]!); if (!/[.?!]$/.test(said)) bad('the last sentence has no end'); }
-  if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation') && i.recording.speakers.length !== 1) bad('one person speaks here');
+  if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation' || i.kind === 'hear-answer') && i.recording.speakers.length !== 1) bad('one person speaks here');
+  if (i.kind === 'hear-answer') asked(i, bad, within, different);
   if ('points' in i) { within('main points', points.length, 3, 6); different(points, 'main points'); for (const p of points) if (!/^\p{Lu}.*\.$/u.test(p)) bad(`“${p}” needs a capital letter and a full stop`); }
   if ('model' in i) within('words in the model', wordsIn(i.model.replace(/\n\n/g, ' ')), ...models[i.kind]!);
   if (i.kind === 'read-aloud') within('words in the text', wordsIn(i.text), 35, 60); if (i.kind === 'intro') within('words in the question', wordsIn(i.prompt), 15, 70);
@@ -121,6 +125,18 @@ function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, d
     within('answers', i.accept.length, 1, 6); different(i.accept, 'answers'); const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
     for (const a of answersOf(i)) if (plain(i.title).includes(plain(a))) bad(`the title gives “${a}” away`); // a question may name it: “a library or a hospital?”
   }
+}
+/** The questions about a story. Nobody hears them twice, and what is typed is marked: so each has answers that the app knows as right, and that nothing else on the page or in the other questions gives away. */
+function asked(i: Story, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
+  const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `, said = plain(saidIn(i.recording)), teller = i.recording.speakers[0]!.sex; within('questions', i.asks.length, 3, 3);
+  i.asks.forEach((q, k) => {
+    const at = `question ${k + 1}`, r = q.recording, ask = saidIn(r), { best } = answersTo(q), key = plain(best).split(' ').filter(w => w.length > 2 && !['the', 'his', 'her', 'old', 'had', 'new'].includes(w)), other = plain(`${i.title} ${i.asks.filter(x => x !== q).map(questionIn).join(' ')}`);
+    if (r.id !== `${i.id}-${k + 1}`) bad(`${at}: the recording must be called ${i.id}-${k + 1}`); if (r.turns.length !== 1 || r.speakers.length !== 1) bad(`${at}: one person asks, in one turn`); if (r.speakers[0]?.sex === teller) bad(`${at}: whoever asks must sound different from whoever tells the story`);
+    within(`words in ${at}`, wordsIn(ask), 4, 16); if (!/\?$/.test(ask)) bad(`${at} has no question mark`); if (/[\d[\]]/.test(ask)) bad(`${at} has figures or brackets, and nobody can say them`);
+    within(`answers to ${at}`, q.accept.length, 1, 16); different(q.accept, `answers to ${at}`); for (const w of key) { if (!said.includes(` ${w} `)) bad(`${at}: “${w}” is not in the story`); if (other.includes(` ${w} `)) bad(`${at}: the title or another question gives “${w}” away`); }
+    for (const a of q.accept) if (verdictOf(q, a).is !== 'right') bad(`${at}: “${a}” would not be marked as right`);
+    for (const w of q.not ?? []) { if (verdictOf(q, w).is !== 'wrong') bad(`${at}: “${w}” is in \`not\`, and would be right`); if (verdictOf({ ...q, not: [] }, w).is === 'wrong') bad(`${at}: “${w}” need not be in \`not\``); }
+  });
 }
 /** Something to write. The model must do what the test asks for, and the learner sees how long the others are. */
 function written(i: Written, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
@@ -158,6 +174,7 @@ function heard(i: Extract<Played, { recording: unknown }>, bad: Bad, within: (wh
 }
 /** What a learner has to hear, and a speech model did not: see listen-exam.mjs. A model may write a word in its other spelling, or without its accent. Every word of a sentence, the changed words, the answers, and the proof. */
 export function unheardIn(i: Item | undefined, by: string): string[] {
+  if (i?.kind === 'hear-answer') { const all = ` ${heardWords(by)} `; return i.asks.map(q => answersTo(q).best).filter(a => !heardWords(a).split(' ').filter(w => w.length > 2).every(w => all.includes(` ${w} `))); }
   if (!i || !isPlayed(i) || !isHeard(i)) return []; /* a talk to sum up has no words that decide */ const plain = (s: string) => heardWords(s.normalize('NFD').replace(/\p{M}/gu, '')), all = plain(by), missing = (w: string) => ![w, ...othersFor(w)].some(x => all.includes(plain(x)));
   return [...new Set(i.kind === 'dictation' ? wordsOf(i.text).map(bareWord) : i.kind === 'spot' ? i.wrong.map(w => w.said) : i.kind === 'hear-gaps' ? i.gaps.map(g => g.answer) : i.options.flatMap(o => o.proof ?? []))].filter(missing);
 }

@@ -490,13 +490,18 @@ The content is `content/pte-home-b1.json`. It has the form of PTE Academic above
 | `kind` | Amount | Words |
 |---|---|---|
 | `repeat` | 60 | 6 to 13, one sentence |
-| `retell` | none yet | 70 to 100, and a `model` of 40 to 70 |
+| `retell` | 15 | 70 to 100, and a `model` of 40 to 70 |
+| `hear-answer` | 15, each with 3 questions | 70 to 100, and 4 to 16 for a question |
 
 - The subjects are everyday life: home, shops, health, work, travel, school, neighbours. Nothing is about a border, the police, a lost family or a visa.
 - A title gives the situation and not the words of the sentence.
-- After the sounds are made, two speech models write down what they hear: `node scripts/listen-exam.mjs --exam pte-home-b1 --models <folder> --out <file.jsonl>`, and again with `--model onnx-community/whisper-small.en`. Where both hear another word, the sentence is written again, because the learner has to say it word for word.
-- A picture to describe, and a story with questions, have no kind yet. They stand in `coming` of `src/app/items/forms.ts`. While something stands there, the exam is “Incomplete” and has no `course`.
-- No sentence is one of Pearson's own. Five words in a row were compared with all its pages that we have: none was the same.
+- After the sounds are made, two speech models write down what they hear: `node scripts/listen-exam.mjs --exam pte-home-b1 --models <folder> --out <file.jsonl>`, and again with `--model onnx-community/whisper-small.en`. Where both hear another word, the sentence is written again, because the learner has to say it word for word. The 75 sounds of the stories and questions were checked in the same way: each answer was heard as it is written by at least one model, and both only spell a few names in another way. Both heard “flower” as another word in one answer, and that story was written again. The stories take 31 to 43 seconds. No person has listened yet.
+- A picture to describe has no kind yet. It stands in `coming` of `src/app/items/forms.ts`. While something stands there, no skill that it counts for is complete, the exam is “Incomplete”, and it has no `course`.
+- A `hear-answer` has the story in `recording`, and in `asks` three questions, each with a `recording` of its own. Its id is that of the story with `-1`, `-2` or `-3`. Pearson says that the learner is “asked” the questions, so they are heard, and they are on the page only afterwards. A man asks about a woman's story, and a woman about a man's. In a draft, `asks[].recording` has `turns` with `who` too.
+- `accept` holds the answers that count, the best one first. The page shows that one and three more. The words that matter of the best one are in the story, and not in the title or in another question.
+- Typed answers are marked by `src/app/items/story.ts`. Capitals, small words, the words of the question, the order, a figure for a number, a word in two parts and American spelling do not matter. One wrong letter in one word of five letters or more is right too, and the page shows the word. `not` lists real words that are one letter away from an answer and would be taken for it, such as “house” for “mouse”. Look for them in a dictionary.
+- Nobody should know an answer without the story. In a trial, two language models that had only the titles and the questions found 2 of 45 each, and one that had the stories found all 45. No person has tried it yet. So no answer is what most people would say, and none needs knowledge of the world.
+- No sentence or story is one of Pearson's own. Five words in a row were compared with all its pages that we have: none was the same.
 
 ## LanguageCert Academic
 

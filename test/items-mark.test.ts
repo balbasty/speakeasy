@@ -74,7 +74,7 @@ describe('what is stored', () => {
 
 describe('the skills of a bank', () => {
   const { bank } = banked(), without = (kind: string, left: number): Item[] => { let n = 0; return bank.filter(i => i.kind !== kind || n++ < left); };
-  it('are here when each of their kinds has enough items', () => { const all = ['speaking', 'listening', 'reading', 'writing']; expect(skillsOfBank(E(bank))).toEqual(all); expect(kindsIn(E(bank))).toEqual(KIND_IDS); for (const k of kindsIn(E(bank))) { expect(skillsOfBank(E(without(k, placeOf(F, k).least))), k).toEqual(all); expect(skillsOfBank(E(without(k, placeOf(F, k).least - 1))), k).toEqual(all.filter(s => !placeOf(F, k).tags.some(t => t === s))); } expect(skillsOfBank(E([]))).toEqual([]); });
+  it('are here when each of their kinds has enough items', () => { const all = ['speaking', 'listening', 'reading', 'writing']; expect(skillsOfBank(E(bank))).toEqual(all); expect(kindsIn(E(bank))).toEqual(KIND_IDS.filter(k => F.kinds[k])); for (const k of kindsIn(E(bank))) { expect(skillsOfBank(E(without(k, placeOf(F, k).least))), k).toEqual(all); expect(skillsOfBank(E(without(k, placeOf(F, k).least - 1))), k).toEqual(all.filter(s => !placeOf(F, k).tags.some(t => t === s))); } expect(skillsOfBank(E([]))).toEqual([]); });
   it('are said to be there in part, if only some of their kinds are', () => {
     const table = (b: Item[]) => { const e = { ...banked(), course: undefined, bank: b }; return partlyFrom([e], skillsFrom([e])); }; expect(table(bank)).toEqual({}); expect(table(without('sum-heard', 0))).toEqual({ [P]: ['listening', 'writing'] }); expect(table(without('repeat', 3))).toEqual({ [P]: ['speaking'] }); expect(table(without('intro', 0)), 'it does not count').toEqual({}); expect(table(bank.filter(i => i.kind === 'dictation'))).toEqual({ [P]: ['listening'] }); expect(table([])).toEqual({});
     expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:speaking+reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(E(bank))).toEqual(['speaking', 'listening', 'reading', 'writing']);
@@ -82,7 +82,7 @@ describe('the skills of a bank', () => {
   });
   it('stand in the table, also when there is none yet, and the table of the other exams is as it was', () => {
     expect(skillsIn({ ...banked(), course: undefined, bank: [] })).toEqual([]); expect(skillsFrom([{ ...banked(), bank: [] }])).toEqual({ [P]: [] }); expect(skillsFrom([banked()], `${P}:speaking+reading`)).toEqual({ [P]: ['speaking', 'reading'] }); expect(() => skillsFrom([banked()], `${P}:reading`)).toThrow('It must be an exam'); expect(skillsFrom([banked()], `${P}:`)).toEqual({}); expect(skillsFrom([banked()], `${P}:speaking`)).toEqual({ [P]: ['speaking'] });
-    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: four, 'pte-home-b1': [], 'skills-b1': four, 'skills-b2': four });
+    const four = ['speaking', 'listening', 'reading', 'writing']; expect(skillsFrom(Object.values(FAKE).map(f => f()))).toEqual({ 'languagecert-general': four, 'languagecert-academic': four, 'ielts-ukvi': four, [P]: four, 'pte-home-b1': ['listening'], 'skills-b1': four, 'skills-b2': four });
   });
 });
 

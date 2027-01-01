@@ -17,7 +17,7 @@ export interface Form {
 }
 
 /** A kind of item that the app does not have: its name there will be this one. */
-export interface Coming { name: string; inTest: readonly [number, number]; tags: readonly Skill[]; more?: string }
+export interface Coming { name: string; inTest: readonly [number, number]; tags: readonly Skill[] }
 
 const place = (official: string, section: SectionId, counts: readonly Skill[], tags: readonly Skill[], clock: Timing, inTest: readonly [number, number], least: number, look?: number): Place => ({ official, section, counts, tags, clock, inTest, least, ...(look && { look }) });
 const SHARED: Timing = { is: 'shared' }, own = (secs: number): Timing => ({ is: 'own', secs }), spoken = (prepare: number, speak: number): Timing => ({ is: 'spoken', prepare, speak });
@@ -57,9 +57,10 @@ const HOME_B1: Form = {
   tests: ['speaking', 'listening'], sections: FRONTS['pte-home-b1']!.sections.map(s => s.id), score: 'a test result',
   kinds: {
     repeat: { ...place('Repeat Sentence', 'speaking-listening', LS, LS, spoken(0, 15), [17, 17], 17, 3), ours: ['speak', 'look'] },
-    retell: { ...place('Retell Story', 'speaking-listening', LS, LS, spoken(10, 30), [4, 5], 5, 3), ours: ['prepare', 'look'] },
+    retell: { ...place('Retell Story', 'speaking-listening', LS, LS, spoken(10, 30), [4, 5], 5, 3), story: true, ours: ['prepare', 'look'] },
+    'hear-answer': { ...place('Story: Listen and Answer', 'speaking-listening', LS, LS, spoken(0, 10), [4, 5], 5, 3), story: true, ours: ['speak', 'look'] }, // the 10 seconds are those of the short questions in PTE Academic
   },
-  coming: [{ name: 'Describe a picture', inTest: [4, 5], tags: S }, { name: 'Listen and answer', inTest: [4, 5], tags: LS, more: 'a story, and three questions about it' }],
+  coming: [{ name: 'Describe a picture', inTest: [4, 5], tags: S }],
 };
 export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC, 'pte-home-b1': HOME_B1 };
 /** Only for an exam with a bank. Nothing falls back on another test: its times would look like facts. */

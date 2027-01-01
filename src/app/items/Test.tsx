@@ -25,7 +25,8 @@ import { usesIn } from './run.ts';
 import { hasSound, isSpoken } from './say.ts';
 import * as sit from './sit.ts';
 import type { Got, Sit } from './sit.ts';
-import { AskMic, Compare, Heard as HeardFirst, Says, Speak, useMic, type Said } from './Speaking.tsx';
+import { Heard as HeardFirst, Says, Speak, type Said } from './Speak.tsx';
+import { AskMic, Compare, useMic } from './Speaking.tsx';
 import { isWritten } from './text.ts';
 import type { Item, SectionId } from './types.ts';
 import { Desk, Heard as TalkFirst, WrittenBack, type Handed } from './Writing.tsx';
@@ -117,7 +118,7 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
   /* A section is over, or all of it. */
   const parts = sit.partsOf(form, s.items), after = s.is === 'break' ? parts.find(p => p.from === s.at)! : null, here = parts.filter(p => !after || p.to === after.from), results = sit.resultsOf(practices(), s).filter(r => here.some(p => p.id === r.id)), question = after ? asks : way.asked && <LeaveQuestion title="Leave without looking back?" way={way}>Your answers, texts and recordings are only on this page. If you leave it, they are deleted. Your points stay.</LeaveQuestion>;
   const open = (id: string | null) => { player.stop(); setLook(id); }, seen = s.items.filter(i => kept.shown.includes(i.id)), at = seen.findIndex(i => i.id === look);
-  if (at >= 0) return <><Session title="Your answers" back="Your results" onLeave={() => open(null)} scrollKey={look!} actions={<>{seen[at + 1] && <button type="button" class="btn main" onClick={() => open(seen[at + 1]!.id)}>Next</button>}<BackButton to="your results" main={!seen[at + 1]} onClick={() => open(null)} /></>}><LookBack key={look} item={seen[at]!} answers={answers} kept={kept} hearing={hearing} /></Session>{question}</>;
+  if (at >= 0) return <><Session title="Your answers" back="Your results" onLeave={() => open(null)} scrollKey={look!} actions={<>{seen[at + 1] && <button type="button" class="btn main" onClick={() => open(seen[at + 1]!.id)}>Next</button>}<BackButton to="your results" main={!seen[at + 1]} onClick={() => open(null)} /></>}><LookBack form={form} key={look} item={seen[at]!} answers={answers} kept={kept} hearing={hearing} /></Session>{question}</>;
   const all = Math.max(1, Math.round((s.ended - s.since) / 60e3)), rest = Math.floor(s.rest / 60e3);
   return <Session title={name} back="Practise" onLeave={after ? () => setEnding('leave') : way.exit} scrollKey={s.is === 'break' ? `break ${s.at}` : 'end'} actions={after ? <button type="button" class="btn main" onClick={() => void go(ref.current!, mic.current)}>Go on: {named(after.id)}</button> : <BackButton to="Practise" main onClick={way.exit} />}>
     <Title sub={after ? undefined : `${mine && mine.is !== 'break' ? '' : `It took ${inHours(all)}${rest ? `, with ${inHours(rest)} of breaks` : ''}.`}${s.cuts ? ` It was interrupted ${s.cuts === 1 ? 'once' : `${s.cuts} times`}.` : ''}`} art={<Spot part="mock" />}>{after ? `End of the ${low(here.at(-1)!.id)}` : of === 'all' ? 'Your whole exam' : `Your ${low(of)}`}</Title>
@@ -131,9 +132,9 @@ export function ItemTest({ exam, of }: { exam: Exam; of: Mock }) {
 
 /** What came of an exercise, in a few words. */
 const came = (i: Item, answers: Answers, kept: Kept): string => { if (isPlayed(i)) return `${sumIn(markOf(i, answers), !!KINDS[i.kind].minus)} points`; const d = kept.texts[i.id], x = kept.said[i.id]; return d ? (d.hand ? 'By hand' : plural(wordCount(d.text), 'word')) : x?.secs ? inWords(Math.max(1, x.secs)) : 'Nothing was recorded'; };
-function LookBack({ item, answers, kept, hearing }: { item: Item; answers: Answers; kept: Kept; hearing: Hearing }) {
+function LookBack({ form, item, answers, kept, hearing }: { form: Form; item: Item; answers: Answers; kept: Kept; hearing: Hearing }) {
   const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); return () => hearing.player.stop(); }, []); // at once, and not after the next paint
-  return isPlayed(item) ? <Why item={item} answers={answers} top={top} hearing={hearing} /> : isSpoken(item) ? <Compare item={item} said={kept.said[item.id]!} open={false} hearing={hearing} /> : isWritten(item) ? <WrittenBack item={item} done={kept.texts[item.id]!} hearing={hearing} /> : null;
+  return isPlayed(item) ? <Why item={item} answers={answers} top={top} hearing={hearing} /> : isSpoken(item) ? <Compare form={form} item={item} said={kept.said[item.id]!} open={false} hearing={hearing} /> : isWritten(item) ? <WrittenBack item={item} done={kept.texts[item.id]!} hearing={hearing} /> : null;
 }
 
 /* ---------- Exercises with a clock for all of them ---------- */

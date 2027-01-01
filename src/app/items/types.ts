@@ -5,7 +5,7 @@ import type { Recording } from '../lib/types.ts';
 /** An exam of many short items, such as PTE Academic or PTE Home: its content is one flat list, `bank`, and each item names its kind. What a kind is in the app is in kinds.ts, and what a test does with it in forms.ts. Skills are only labels there. */
 export const READ_KINDS = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right'] as const; // in the order of the test, as all three lists are
 export const HEAR_KINDS = ['sum-heard', 'hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'] as const;
-export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
+export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'hear-answer', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
 export const KIND_IDS = [...SAY_KINDS, ...READ_KINDS, ...HEAR_KINDS] as const;
 export type Kind = (typeof KIND_IDS)[number];
 /** What a practice of several kinds is stored as. No name here may be a `Phase`: a test says so. */
@@ -38,6 +38,8 @@ export type Item = Base & (
   | { kind: 'sum-text'; text: string; points: string[]; model: string } | { kind: 'essay'; prompt: string; checklist: string[]; model: string } | ({ kind: 'sum-heard'; points: string[]; model: string } & Sound)
   /** Something to say, which nobody marks either. `accept`: the answers, without “a” or “the”. In a `situation` the recording reads the text. */
   | ({ kind: 'repeat' } & Sound) | ({ kind: 'short-answer'; accept: string[] } & Sound)
+  /** A story, and questions that are heard too, each once. `accept`: the answers that count, the best one first. `not`: words that are only one letter away from an answer, and mean something else: “house” for “mouse”. */
+  | ({ kind: 'hear-answer'; asks: { recording: Recording; accept: string[]; not?: string[] }[] } & Sound)
   | ({ kind: 'retell'; points: string[]; model: string } & Sound)
   | ({ kind: 'discussion'; points: string[]; model: string } & Sound)
   | ({ kind: 'situation'; text: string; model: string } & Sound) | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }
@@ -58,6 +60,7 @@ export interface Place {
   counts: readonly Skill[]; // what the test counts it for, as far as its makers say: one or two
   tags: readonly Skill[]; // the skills that the app may not call complete without it
   clock: Timing; look?: number; // `look`: seconds before the sound
+  story?: true; // what is heard is a short story, and not a talk. The page calls it so
   ours?: readonly ('speak' | 'prepare' | 'look')[]; // the times that are our choice, because nobody says what the test gives. The page must say so
   inTest: readonly [number, number]; least: number; // `least`: items that the bank must hold before the kind is offered
 }

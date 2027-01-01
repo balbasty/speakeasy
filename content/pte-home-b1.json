@@ -1211,6 +1211,1739 @@
           }
         ]
       }
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-bags",
+      "title": "Two bags",
+      "level": "B1",
+      "recording": {
+        "id": "ha-bags",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Nadia goes swimming every Tuesday. Last week she took the wrong bag home by mistake. It was the same size and colour as hers, but inside she found a pair of gloves and a jar of honey. She phoned the pool. The woman at the desk said that a bus driver had just called about the same thing. Nadia and the man met at the petrol station the next morning and changed bags. He told her that the honey was for his mother. Two days later the woman at the pool had another jar for Nadia, with a short note."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-bags-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What was in the bag with the gloves?"
+              }
+            ]
+          },
+          "accept": [
+            "honey",
+            "jar of honey"
+          ],
+          "not": [
+            "money"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-bags-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What is the man's job?"
+              }
+            ]
+          },
+          "accept": [
+            "bus driver",
+            "drives a bus",
+            "driver"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-bags-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where did they meet to change the bags?"
+              }
+            ]
+          },
+          "accept": [
+            "petrol station",
+            "gas station",
+            "garage"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-may",
+      "title": "A day in May",
+      "level": "B1",
+      "recording": {
+        "id": "ha-may",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My brother turned forty in May, and we had booked a balloon flight for him. On the morning of the flight, the pilot rang to say that he had hurt his back. We didn't know what to do. Then my wife remembered a small pottery workshop near the station, and they had three free places that afternoon. He isn't good with his hands, but he loved it. He spent two hours making a soap dish. It isn't very straight, but it has stood in his bathroom ever since. He says it's the best present he has ever had."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-may-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Why was there no balloon flight?"
+              }
+            ]
+          },
+          "accept": [
+            "the pilot had hurt his back",
+            "his back hurt",
+            "the pilot had a bad back",
+            "the pilot was hurt",
+            "the pilot was ill",
+            "the pilot was sick",
+            "the pilot was injured",
+            "the pilot injured his back",
+            "the pilot had a back injury",
+            "the pilot had a back problem",
+            "the pilot had back pain",
+            "he had a bad back"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-may-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What kind of workshop was near the station?"
+              }
+            ]
+          },
+          "accept": [
+            "pottery",
+            "pottery workshop",
+            "ceramics",
+            "clay"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-may-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the brother make?"
+              }
+            ]
+          },
+          "accept": [
+            "soap dish",
+            "dish for soap",
+            "dish for the soap"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-corner",
+      "title": "The empty corner",
+      "level": "B1",
+      "recording": {
+        "id": "ha-corner",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My aunt lives on the ground floor and has a small garden. One corner of it gets no sun, and nothing wanted to grow there. She tried roses first and then beans, but they all died. One evening her neighbour looked over the wall and told her to forget about plants. He had an old bath that he didn't need any more. They carried it over together, painted it and filled it with water. Now there are frogs in it every spring. The neighbour often comes to sit there in the evening, and he always brings his radio."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-corner-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the aunt plant after the roses?"
+              }
+            ]
+          },
+          "accept": [
+            "beans"
+          ],
+          "not": [
+            "jeans",
+            "beads",
+            "bears"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-corner-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the neighbour give her?"
+              }
+            ]
+          },
+          "accept": [
+            "an old bath",
+            "bath",
+            "bathtub",
+            "old bathtub"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-corner-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the neighbour always bring when he visits?"
+              }
+            ]
+          },
+          "accept": [
+            "his radio"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-van",
+      "title": "Late for work",
+      "level": "B1",
+      "recording": {
+        "id": "ha-van",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Ben was late for work on Monday, and it wasn't his fault. A small brown dog was asleep against the wheel of his van, and it didn't want to move. Ben gave it the cheese from his lunch, and then it jumped in beside him. He drove it to the vet, who found the owner's phone number. She arrived ten minutes later, still in her work clothes. She is a hairdresser, and she had been looking for the dog since Thursday. She wanted to give Ben some money, but he said no."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-van-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did Ben give the dog to eat?"
+              }
+            ]
+          },
+          "accept": [
+            "cheese",
+            "cheese from his lunch",
+            "cheese from his sandwich"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-van-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What is the owner's job?"
+              }
+            ]
+          },
+          "accept": [
+            "hairdresser",
+            "cuts hair"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-van-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Since which day had the owner looked for the dog?"
+              }
+            ]
+          },
+          "accept": [
+            "Thursday"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-harbour",
+      "title": "By the harbour",
+      "level": "B1",
+      "recording": {
+        "id": "ha-harbour",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Rosa has a café by the harbour. In winter few people came, and she wanted to close it. Then a customer asked if he could use one of her tables to repair a clock. Soon other people brought him theirs, and they drank coffee while they waited. Now two more people come every Wednesday: a woman who repairs shoes, and a young man who makes keys. Rosa doesn't want any money from them, but they sweep the floor before they go home. Last month a newspaper wrote about the café, and now Rosa needs a bigger oven."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-harbour-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the first customer want to repair?"
+              }
+            ]
+          },
+          "accept": [
+            "a clock",
+            "his clock"
+          ],
+          "not": [
+            "cloak",
+            "block",
+            "lock",
+            "click"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-harbour-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "The woman and the young man do not pay Rosa. What do they do for her?"
+              }
+            ]
+          },
+          "accept": [
+            "sweep the floor",
+            "sweep",
+            "sweep up",
+            "clean the floor",
+            "sweep the floor before they go home"
+          ],
+          "not": [
+            "sleep"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-harbour-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does Rosa need now?"
+              }
+            ]
+          },
+          "accept": [
+            "a bigger oven",
+            "oven",
+            "new oven",
+            "big oven",
+            "larger oven"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-field",
+      "title": "Two hours late",
+      "level": "B1",
+      "recording": {
+        "id": "ha-field",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last winter my train stopped in the middle of a field, and it stayed there for two hours. At first everybody just looked at their phones. Then an old man opened his suitcase, took out a big bag of walnuts and gave some to everybody. A girl of about ten showed us how to fold a mouse out of a ticket. By the time we moved again, we all knew each other's names. I got home after midnight, tired and very hungry. I still have my mouse. It stands next to my toaster and makes me smile."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-field-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the old man share with everybody?"
+              }
+            ]
+          },
+          "accept": [
+            "walnuts",
+            "nuts",
+            "bag of walnuts",
+            "bag of nuts"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-field-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Which animal did the girl fold out of a ticket?"
+              }
+            ]
+          },
+          "accept": [
+            "a mouse",
+            "paper mouse"
+          ],
+          "not": [
+            "house",
+            "moose"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-field-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does it stand next to now?"
+              }
+            ]
+          },
+          "accept": [
+            "his toaster"
+          ],
+          "not": [
+            "roaster",
+            "coaster"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-hotel",
+      "title": "The first week",
+      "level": "B1",
+      "recording": {
+        "id": "ha-hotel",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "On his first morning at the hotel, Tomasz was sent to the laundry, because two people there were ill. He had learnt to be a cook, so he wasn't very happy. For a whole week he folded towels. But the others were nice, and on Friday he brought them a pot of soup. An old neighbour had taught him how to make it. The manager came in by chance, and she tried some too. On Monday she moved him to the kitchen. His soup is on the menu now, but he still has his breaks down in the laundry."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-hotel-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where in the hotel did Tomasz work first?"
+              }
+            ]
+          },
+          "accept": [
+            "the laundry",
+            "laundry room"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-hotel-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did he bring for the others on Friday?"
+              }
+            ]
+          },
+          "accept": [
+            "soup",
+            "pot of soup"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-hotel-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Who had taught him how to make it?"
+              }
+            ]
+          },
+          "accept": [
+            "an old neighbour",
+            "neighbour"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-benches",
+      "title": "A place to sit",
+      "level": "B1",
+      "recording": {
+        "id": "ha-benches",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The children at our village school wanted a place to sit outside. The council had no money for benches, so the parents asked the farmers for help. One of them had some old doors behind his house. On a Sunday in March everybody came with their tools, and by the evening there were four long benches. The children painted a different fruit on each one. The one with the lemons is by the gate, and my daughter waits for me there every afternoon. In June the parents will meet again, and this time they're going to build a bread oven."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-benches-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did they make the benches from?"
+              }
+            ]
+          },
+          "accept": [
+            "old doors",
+            "doors"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-benches-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the children paint on the benches?"
+              }
+            ]
+          },
+          "accept": [
+            "fruit",
+            "different fruits",
+            "fruits",
+            "pictures of fruit",
+            "a different fruit on each one"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-benches-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What are the parents going to build in June?"
+              }
+            ]
+          },
+          "accept": [
+            "a bread oven",
+            "oven",
+            "oven for bread"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-flat",
+      "title": "Nearly at home",
+      "level": "B1",
+      "recording": {
+        "id": "ha-flat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When Leila and Sam moved into their flat, their furniture came three days late. They slept on the floor, and they used an ironing board as a table. The woman next door felt sorry for them and lent them a frying pan. She also told them where to find the best bread. When the van came at last, the bookcase was too wide for the stairs. Sam wanted to throw it away, but the woman next door was glad to have it. She keeps her jam in it, and there is always a jar for Leila and Sam."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-flat-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did they use as a table?"
+              }
+            ]
+          },
+          "accept": [
+            "an ironing board",
+            "iron board"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-flat-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the woman next door lend them?"
+              }
+            ]
+          },
+          "accept": [
+            "a frying pan",
+            "pan"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-flat-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the woman keep in the bookcase?"
+              }
+            ]
+          },
+          "accept": [
+            "jam",
+            "jars of jam",
+            "jam jars"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-stall",
+      "title": "Saturday morning",
+      "level": "B1",
+      "recording": {
+        "id": "ha-stall",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Every Saturday my uncle sells cheese at the market. Last week he was putting out his cheese when he noticed that he had left his knife at home. He couldn't sell anything without it. The man with the fish offered him his, but it smelled too strong. The baker had only a very small one. In the end the woman who sells flowers gave him a piece of thin wire, and it worked better than any knife. People even stopped to watch. At one o'clock everything was gone, and my uncle helped her to carry her buckets to the car."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-stall-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the uncle sell?"
+              }
+            ]
+          },
+          "accept": [
+            "cheese"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-stall-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What had he left at home?"
+              }
+            ]
+          },
+          "accept": [
+            "his knife",
+            "cheese knife"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-stall-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Who solved his problem?"
+              }
+            ]
+          },
+          "accept": [
+            "the woman who sells flowers",
+            "flower seller",
+            "woman with the flowers",
+            "florist",
+            "flower lady",
+            "flower woman",
+            "sells flowers"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-hills",
+      "title": "The last day",
+      "level": "B1",
+      "recording": {
+        "id": "ha-hills",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Grace went for a long walk in the hills on the last day of her holiday. Back at the hotel, her phone was gone. Nobody had seen it, so she went home without it. Twelve days later a small parcel arrived. A farmer had found her phone in a bucket behind his house, and the hotel had given him her address. He had dried the phone carefully, and it still worked. There was also a pair of socks in the parcel. His wife had made them, because she thought that Grace must have had cold feet."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-hills-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What had the farmer found the phone in?"
+              }
+            ]
+          },
+          "accept": [
+            "a bucket"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-hills-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "How many days later did the parcel arrive?"
+              }
+            ]
+          },
+          "accept": [
+            "twelve"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-hills-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What else was in the parcel?"
+              }
+            ]
+          },
+          "accept": [
+            "socks",
+            "pair of socks",
+            "warm socks"
+          ],
+          "not": [
+            "rocks",
+            "sacks",
+            "locks"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-course",
+      "title": "Something new",
+      "level": "B1",
+      "recording": {
+        "id": "ha-course",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When her children had left home, Maria wanted to learn something new. She asked at the library about a photography course, but it was full. There was only one place left, in a class where people learnt to repair chairs. She had never held a tool in her life, and for the first two weeks she thought of giving up. That was three years ago. Now she has a little workshop in her garage, and half the street brings things to her. She takes money from everybody except the nurses, because they once looked after her so well."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-course-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Which course did Maria want to do at first?"
+              }
+            ]
+          },
+          "accept": [
+            "photography",
+            "photos",
+            "taking photos"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-course-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did she learn to repair?"
+              }
+            ]
+          },
+          "accept": [
+            "chairs",
+            "old chairs",
+            "wooden chairs"
+          ],
+          "not": [
+            "chains",
+            "hairs",
+            "choirs"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-course-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Who does not have to pay her?"
+              }
+            ]
+          },
+          "accept": [
+            "nurses"
+          ],
+          "not": [
+            "purses"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-frame",
+      "title": "Three pounds",
+      "level": "B1",
+      "recording": {
+        "id": "ha-frame",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My father buys old frames and puts family photos in them. In April he found a beautiful one in a charity shop for only three pounds. It had a picture of a windmill in it. When he took the picture out, there was a piece of paper behind it with a recipe for plum cake. There was no name on it. He isn't much of a cook, but he tried it the same evening. It was so good that we've had it at every birthday since then. The picture wasn't thrown away either. It hangs in our bathroom."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-frame-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What does the picture show?"
+              }
+            ]
+          },
+          "accept": [
+            "a windmill",
+            "mill"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-frame-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What was on the paper behind the picture?"
+              }
+            ]
+          },
+          "accept": [
+            "a recipe",
+            "cake recipe",
+            "recipe for plum cake",
+            "recipe for a cake",
+            "plum cake recipe"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-frame-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where does the picture hang now?"
+              }
+            ]
+          },
+          "accept": [
+            "in the bathroom"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-lift",
+      "title": "The last bus",
+      "level": "B1",
+      "recording": {
+        "id": "ha-lift",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I work at a cinema three evenings a week. On Thursday I missed the last bus, and my phone was dead. It was starting to snow, so I walked as fast as I could. After about ten minutes, a white van stopped beside me. At first I felt worried. Then I saw that the driver was my old maths teacher. She left the school two years ago and has a bakery now. She took me all the way to my door and gave me a bag of rolls. She needs help on Sundays, so I'm going to try it."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-lift-1",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Where does the speaker work in the evening?"
+              }
+            ]
+          },
+          "accept": [
+            "at a cinema",
+            "movie theatre"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-lift-2",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "Who was driving the van?"
+              }
+            ]
+          },
+          "accept": [
+            "his old maths teacher",
+            "maths teacher",
+            "old teacher",
+            "teacher",
+            "math teacher",
+            "former teacher",
+            "former maths teacher"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-lift-3",
+            "speakers": [
+              {
+                "sex": "f"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did the speaker get from the driver?"
+              }
+            ]
+          },
+          "accept": [
+            "a bag of rolls",
+            "rolls",
+            "bread rolls",
+            "bread"
+          ],
+          "not": [
+            "dolls"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "hear-answer",
+      "id": "ha-clinic",
+      "title": "A long wait",
+      "level": "B1",
+      "recording": {
+        "id": "ha-clinic",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last month I had to wait at the clinic for an hour. There was nothing to read, so I watched two men outside. They were painting the bus shelter. Opposite me sat a boy with a white plaster on his broken arm. He had fallen off a garage roof, and was proud of it. He had a box of pens, and he asked everybody in the room to draw a vegetable on his arm. I drew an onion, and the old man beside me drew a very good carrot. When he was called in, there was hardly any white left."
+          }
+        ]
+      },
+      "asks": [
+        {
+          "recording": {
+            "id": "ha-clinic-1",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What were the men outside painting?"
+              }
+            ]
+          },
+          "accept": [
+            "the bus shelter",
+            "bus stop"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-clinic-2",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What had the boy fallen off?"
+              }
+            ]
+          },
+          "accept": [
+            "a garage roof",
+            "roof",
+            "garage",
+            "roof of a garage"
+          ]
+        },
+        {
+          "recording": {
+            "id": "ha-clinic-3",
+            "speakers": [
+              {
+                "sex": "m"
+              }
+            ],
+            "turns": [
+              {
+                "by": 0,
+                "text": "What did everybody have to draw?"
+              }
+            ]
+          },
+          "accept": [
+            "a vegetable",
+            "vegetables"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "retell",
+      "id": "ta-tomatoes",
+      "title": "On the roof",
+      "level": "B1",
+      "recording": {
+        "id": "ta-tomatoes",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "When Dario moved to the city, he missed his garden. The building where he lives has a flat roof, so he asked the owner if he could grow tomatoes up there. She said yes, but he had to carry everything up himself. In the first summer the wind broke most of his plants. Then he built a low wall out of old wooden boxes. Now there are enough tomatoes for everybody in the building. On Sundays they eat together on the roof, and the owner brings the bread."
+          }
+        ]
+      },
+      "points": [
+        "Dario missed his garden when he moved to the city.",
+        "He started to grow tomatoes on the roof of his building.",
+        "At first the wind broke most of the plants.",
+        "He protected them with a wall of old boxes.",
+        "Now the people in the building share the tomatoes."
+      ],
+      "model": "Dario moved to the city and missed his garden. So he asked if he could grow tomatoes on the roof of his building. The first year the wind broke his plants, but then he built a little wall from old boxes. Now everybody in the building gets tomatoes, and they eat together on Sundays."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-scarf",
+      "title": "On the train",
+      "level": "B1",
+      "recording": {
+        "id": "ta-scarf",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Hanna was making a scarf out of blue wool on the train when a woman sat down beside her and watched. Soon the woman said that there was a mistake near the beginning. Hanna was annoyed at first, but it was true. The woman showed her how to put it right without starting again. They talked until the last station and found out that they lived in the same street. Since then they have met every Tuesday evening with their wool. This winter they are making hats for the children's hospital."
+          }
+        ]
+      },
+      "points": [
+        "Hanna was making a scarf on the train.",
+        "Another woman saw a mistake in her scarf.",
+        "She showed Hanna how to put it right.",
+        "They found out that they lived in the same street.",
+        "Now they meet every week and make things out of wool."
+      ],
+      "model": "Hanna was making a scarf on the train. A woman next to her noticed a mistake. Hanna didn't like that at first, but the woman was right, and she helped her. They live in the same street, so now they meet every week with their wool. At the moment they're making hats for a children's hospital."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-piano",
+      "title": "Too heavy to carry",
+      "level": "B1",
+      "recording": {
+        "id": "ta-piano",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My neighbour wanted to give away her piano, because her new flat was too small for it. A school in the next village was happy to have it, but nobody could carry it down from the third floor. Three strong men tried for an hour and got it only as far as the door. Then a window cleaner who was working outside had an idea. He knew a man with a crane, and the next day the piano came down through the window. Half the street stood outside and watched. At the end everybody clapped."
+          }
+        ]
+      },
+      "points": [
+        "A neighbour wanted to give her piano away.",
+        "A school was going to get it.",
+        "It was too heavy to carry down from the third floor.",
+        "A window cleaner knew somebody with a crane.",
+        "The piano came out through the window."
+      ],
+      "model": "My neighbour was moving, and she wanted to give her piano to a school. But it was on the third floor, and three men couldn't carry it down. A window cleaner heard about the problem. He knew somebody with a crane, so they took the piano out through the window the next day, and the whole street watched."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-lunch",
+      "title": "Every day at one",
+      "level": "B1",
+      "recording": {
+        "id": "ta-lunch",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our office used to be very quiet at lunchtime. Everybody ate a sandwich at their desk and looked at a screen. Then our new secretary put a big pot of rice in the kitchen and wrote on the door that each of us should bring one thing to go with it. On the first day only two people came. A month later we needed more chairs. I have learnt to cook four new dishes, and I finally know the names of the people on the second floor."
+          }
+        ]
+      },
+      "points": [
+        "People in the office used to eat alone at their desks.",
+        "The new secretary cooked rice for everybody.",
+        "Everybody had to bring something to go with it.",
+        "Only two people came on the first day.",
+        "After a month many people came."
+      ],
+      "model": "In our office everybody used to eat alone at their desk. Then the new secretary made a big pot of rice and asked us all to bring something for it. Only two people came at first, but after a month there weren't enough chairs. Now I know more people, and I've learnt some new dishes."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-cycle",
+      "title": "On two wheels",
+      "level": "B1",
+      "recording": {
+        "id": "ta-cycle",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "For years I had a secret: I had never learnt to ride a bicycle. I always told my children that my knee was bad, but really I was afraid of falling. Last spring a colleague found out. She has a big empty car park behind her shop, and she offered to teach me there on Sunday mornings. The first lesson was terrible, and I rode straight into a wall. I needed six weeks before I could turn a corner. In August I rode round the lake with my whole family, and my youngest daughter couldn't believe it."
+          }
+        ]
+      },
+      "points": [
+        "The man couldn't ride a bicycle, because he was afraid.",
+        "He didn't tell his children the real reason.",
+        "A colleague taught him in an empty car park.",
+        "It was hard at first.",
+        "In the summer he rode round a lake with his family."
+      ],
+      "model": "This man couldn't ride a bicycle. He told his children that he had a bad knee, but he was really afraid. Then a colleague taught him on Sundays, in an empty car park. At first he rode into a wall, but after a few weeks it was better. In the summer he rode round a lake with his family."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-library",
+      "title": "Books on wheels",
+      "level": "B1",
+      "recording": {
+        "id": "ta-library",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The library in our village closed four years ago, and the next one is an hour away by bus. So Elif, who used to work there, bought an old ice cream van. She took out the freezer and put in shelves. Every Wednesday she drives from one village to the next, and she still plays the music of the ice cream van when she arrives. Children run out of their houses as they did before. Some of them still ask for ice cream, so in summer she now has a small box of it behind her seat."
+          }
+        ]
+      },
+      "points": [
+        "The library in the village closed.",
+        "Elif used to work in the library.",
+        "She turned an ice cream van into a library.",
+        "She drives it from village to village.",
+        "She still plays the music of the van."
+      ],
+      "model": "When the village library closed, Elif, who had worked there, bought an old ice cream van and filled it with books. Every week she drives to different villages. She still plays the ice cream music, so the children come running. In summer she even has some ice cream for them."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-chair",
+      "title": "By the road",
+      "level": "B1",
+      "recording": {
+        "id": "ta-chair",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I found a wooden chair beside the road last autumn, with a note on it that said, “Please take me.” One leg was broken, and the seat was missing. My wife told me that we had enough old things, but I took it home. I watched a few films about furniture on my phone and worked on it every weekend. In February it was ready, and it looked quite good. My wife tried it and didn't want to get up again. Now it's her chair, and I'm looking for another one."
+          }
+        ]
+      },
+      "points": [
+        "He found an old chair beside the road.",
+        "It was broken.",
+        "His wife didn't want any more old things.",
+        "He repaired it himself at weekends.",
+        "Now his wife likes the chair so much that it is hers."
+      ],
+      "model": "A man found a broken chair beside the road and took it home, although his wife didn't want more old things. He learnt from films how to repair it, and he worked on it every weekend until February. Then his wife sat on it and loved it. So now it's hers, and he needs another one."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-storm",
+      "title": "No light",
+      "level": "B1",
+      "recording": {
+        "id": "ta-storm",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "One evening in December, a storm cut off the electricity in our whole street. My flat was dark and getting cold, so I knocked on the door across the hall, where I had never been before. Mr Petrov opened it with a torch in his hand. He had a small gas cooker for camping, and he was making pancakes on it. Soon there were seven of us in his kitchen, sitting around three candles. When the lights came back at ten, somebody switched them off again, because we didn't want to go home."
+          }
+        ]
+      },
+      "points": [
+        "A storm cut off the electricity.",
+        "The woman went to a neighbour whom she didn't know well.",
+        "He was making pancakes on a camping cooker.",
+        "More neighbours came, and they sat together in his kitchen.",
+        "When the lights came back, nobody wanted to leave."
+      ],
+      "model": "There was a storm, and the whole street had no electricity. The woman went to her neighbour, Mr Petrov, for the first time. He was making pancakes on a camping cooker. Other neighbours came too, and they all sat around some candles. When the lights came on again, they turned them off, because it was so nice."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-driving",
+      "title": "The third time",
+      "level": "B1",
+      "recording": {
+        "id": "ta-driving",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Aisha failed her driving test twice, both times because she was so nervous. Her brother had an idea. He works at a farm shop, and every evening he let her drive the old van between the fields, where there was nobody to see her. He sat beside her and talked about football the whole time. After a while she stopped thinking about her hands and feet. At the third test the examiner was very quiet, so Aisha began to talk about football. She passed, and he told her to bring her brother a present."
+          }
+        ]
+      },
+      "points": [
+        "Aisha had failed her driving test twice.",
+        "She was too nervous.",
+        "Her brother let her practise on a farm.",
+        "He talked about football while she drove.",
+        "She passed the test the third time."
+      ],
+      "model": "Aisha failed her driving test twice because she was nervous. Her brother helped her. She drove an old van on a farm in the evenings, and he sat beside her and talked about football, so she could relax. In her third test she talked about football herself, and this time she passed."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-wedding",
+      "title": "The wrong day",
+      "level": "B1",
+      "recording": {
+        "id": "ta-wedding",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My cousin lives four hours away, and we had a wedding invitation from him on the fridge for months. We drove there on a Saturday in our best clothes, but there was nobody at the restaurant. My husband looked at the invitation again and saw that the wedding was on the Sunday. We laughed a lot, and then we looked for a room for the night. The only one was above a fish shop. The next day we were the first guests, and everybody asked us why we looked so tired and smelled of fish."
+          }
+        ]
+      },
+      "points": [
+        "They were invited to a wedding far away.",
+        "They arrived one day too early.",
+        "They had to find a room for the night.",
+        "The room was above a fish shop.",
+        "The next day they were the first guests."
+      ],
+      "model": "A couple drove four hours to a cousin's wedding, but nobody was there. They had come on Saturday, and the wedding was on Sunday. So they had to stay the night, and the only room was above a fish shop. The next day they were the first guests. They were tired, and they smelled of fish."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-bees",
+      "title": "A box in the garden",
+      "level": "B1",
+      "recording": {
+        "id": "ta-bees",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My grandmother was afraid of bees until last year. Then thousands of them landed in the apple tree outside her kitchen. She phoned the town hall, and they sent a young man with a white suit and a wooden box. He explained everything so well that she forgot to be afraid, and she gave him tea and cake. He asked if he could leave the box in her garden for the summer. She agreed, and in September he came back with twelve jars of honey for her."
+          }
+        ]
+      },
+      "points": [
+        "The grandmother used to be afraid of bees.",
+        "Many bees came to a tree in her garden.",
+        "A young man came to take them away.",
+        "He left a box with the bees in her garden for the summer.",
+        "In September he gave her honey."
+      ],
+      "model": "The grandmother was afraid of bees. One day a lot of them sat in her apple tree, so she called for help, and a young man came with a box. He told her all about bees, and she wasn't afraid any more. The box stayed in her garden all summer, and in September she got twelve jars of honey."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-nights",
+      "title": "Different hours",
+      "level": "B1",
+      "recording": {
+        "id": "ta-nights",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Pavel works at night in a bakery, and his wife Joana is a teacher, so they hardly ever saw each other during the week. They wrote notes and left them on the kitchen table. At first the notes were only about shopping and bills. Then Joana drew a funny picture on one, and Pavel answered with another. After ten years they have four boxes full of them. Pavel now has a job in the daytime, and they eat together every evening. But there is still a note on the table each morning."
+          }
+        ]
+      },
+      "points": [
+        "Pavel worked at night, and his wife worked in the day.",
+        "They didn't see each other much.",
+        "They left notes for each other on the kitchen table.",
+        "They have kept the notes in boxes.",
+        "They still write notes, although Pavel works in the daytime now."
+      ],
+      "model": "Pavel worked at night and his wife Joana was a teacher, so they didn't see each other much. They wrote notes and put them on the kitchen table. Later they drew funny pictures too. They've kept all of them for ten years. Now Pavel works in the daytime, but they still write a note every morning."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-goat",
+      "title": "Not in the plan",
+      "level": "B1",
+      "recording": {
+        "id": "ta-goat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our football club couldn't pay anybody to cut the grass. One of the mothers keeps goats, and she offered to bring two of them for a week. They did the job very well. But on Saturday one of them got out and ran onto the field in the middle of a match. It lay down in front of the goal, and nobody could move it, so both teams took a long break. A photo of it was in the newspaper. Since then, twice as many people have come to watch us."
+          }
+        ]
+      },
+      "points": [
+        "The football club could not pay anybody to cut the grass.",
+        "Two goats ate the grass.",
+        "One goat ran onto the field during a match.",
+        "The match had to stop for a while.",
+        "After that, more people came to watch."
+      ],
+      "model": "The football club couldn't pay anybody to cut the grass, so a mother brought two goats. They did it well, but during a match one of them ran onto the field and lay down in front of the goal. The teams had to wait. There was a photo in the newspaper, and now more people come to the matches."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-letter",
+      "title": "Number eight",
+      "level": "B1",
+      "recording": {
+        "id": "ta-letter",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Last week I got a letter that wasn't for me. It was for a Mrs Lund at number eight, but our street stops at six. At the post office nobody knew the name. Then an old man at the bus stop told me that number eight had been the house by the river, and that they had pulled it down to build the bridge. Mrs Lund had moved in with her son. I took the letter to her on Friday. It was from a friend at school whom she hadn't heard from for fifty years."
+          }
+        ]
+      },
+      "points": [
+        "The woman got a letter for somebody else.",
+        "The house on the letter wasn't there any more.",
+        "An old man told her where Mrs Lund had gone.",
+        "She took the letter to Mrs Lund.",
+        "It came from an old school friend."
+      ],
+      "model": "The woman got a letter for Mrs Lund at number eight, but there's no number eight in the street. An old man told her that the house was gone because of a new bridge, and that Mrs Lund lived with her son now. So she took the letter there. It was from an old school friend, after fifty years."
+    },
+    {
+      "kind": "retell",
+      "id": "ta-night",
+      "title": "For one night",
+      "level": "B1",
+      "recording": {
+        "id": "ta-night",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Every November our town museum lets a few families sleep there for a night. This year my son and I were lucky and got a place. We put our sleeping bags under the bones of a big whale. A guide walked round with us in the dark, and we were allowed to open some of the drawers that are always locked. My son loved it, but he talked about the whale until two in the morning, so I hardly slept. At breakfast we saw that we had left all our food at home, and the guards shared theirs with us."
+          }
+        ]
+      },
+      "points": [
+        "Families can sleep in the museum one night a year.",
+        "The man and his son got a place this year.",
+        "They slept under the bones of a whale.",
+        "They walked round the museum in the dark with a guide.",
+        "The guards shared their breakfast with them."
+      ],
+      "model": "Once a year, some families can sleep in the museum. This year a man went there with his son. They slept under a whale and walked round in the dark with a guide. The son was so excited that his father hardly slept. In the morning they had no food, so the guards gave them some of theirs."
     }
   ]
 }

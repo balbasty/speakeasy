@@ -108,7 +108,7 @@ describe('the sounds of the items', () => {
     const lines = Object.fromEntries(clips.map(c => [c.id, hashOf(c, made)])), later = { ...made, lines, end: { ...made.end!, hz: 600 } }; expect(outdated(examClips(exam, later), later).every(id => id.startsWith('he-'))).toBe(true); expect(outdated(clips, { ...made, lines })).toEqual([]);
   });
   it('get their speakers and voices from a draft, and the tone is taken out of the words', () => {
-    const draft = { id: 'he-x', kind: 'hear-end', recording: { turns: [{ who: 'man-2' as const, text: 'Yes?' }, { who: 'woman-1' as const, text: 'I would like a [beep]' }] } }, { item, cast } = converted(draft); expect(item).toMatchObject({ recording: { id: 'he-x', speakers: [{ sex: 'm' }, { sex: 'f' }], turns: [{ by: 0, text: 'Yes?' }, { by: 1, text: 'I would like a' }] } }); expect(cast).toEqual(['bm_lewis', 'bf_lily']);
+    const draft = { id: 'he-x', kind: 'hear-end', recording: { turns: [{ who: 'man-2' as const, text: 'Yes?' }, { who: 'woman-1' as const, text: 'I would like a [beep]' }] } }, { item, casts } = converted(draft); expect(item).toMatchObject({ recording: { id: 'he-x', speakers: [{ sex: 'm' }, { sex: 'f' }], turns: [{ by: 0, text: 'Yes?' }, { by: 1, text: 'I would like a' }] } }); expect(casts).toEqual({ 'he-x': ['bm_lewis', 'bf_lily'] });
     const a = added(exam, made, [draft]), b = added(a.exam, a.made, [draft]); expect(a.exam.bank).toHaveLength(exam.bank.length + 1); expect(b).toEqual(a); expect(() => converted({ ...draft, recording: { turns: [{ who: 'child' as never, text: 'x' }] } })).toThrow('nobody is called');
   });
 });
