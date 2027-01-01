@@ -83,6 +83,6 @@ export function HeardFiles() {
   const [m, setModel] = useState<Model | null>(null), [gone, setGone] = useState<{ bad?: boolean; text: string } | null>(null);
   useEffect(() => { let here = true; if (possible() && !answers().got) void import('./ear-model.ts').then(async x => { if (!await x.missing() && here) setModel(x); }, () => { /* without a connection, after an update */ }); return () => { here = false; }; }, []);
   if (!m) return null;
-  return <section class="card"><h2>What did the app hear? <Rough /></h2><p>After you speak in an exercise of PTE Academic, a model on this device can write down what it hears.</p>
+  return <section class="card"><h2>What did the app hear? <Rough /></h2><p>After you speak in an exercise of a PTE test, a model on this device can write down what it hears.</p>
     {!gone && <p class="row"><button type="button" class="btn" onClick={() => void m.remove().then(() => setGone({ text: 'The files have been removed.' }), () => setGone({ bad: true, text: 'The files could not be removed. Clear this site’s data in your browser settings.' }))}>Remove the files ({inMB(m.SIZE)})</button></p>}<Message m={gone} /></section>;
 }

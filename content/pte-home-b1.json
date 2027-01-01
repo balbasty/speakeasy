@@ -1,0 +1,1216 @@
+{
+  "id": "pte-home-b1",
+  "name": "PTE Home B1",
+  "level": "B1",
+  "source": "https://www.pearsonpte.com/pte-home/pte-home-b1/",
+  "greeting": [],
+  "closing": [],
+  "mock": {
+    "minutes": 0,
+    "start": [],
+    "end": [],
+    "parts": []
+  },
+  "bank": [
+    {
+      "kind": "repeat",
+      "id": "sy-kettle",
+      "title": "In the kitchen",
+      "level": "B1",
+      "recording": {
+        "id": "sy-kettle",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The kettle is hot, so please be careful."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bins",
+      "title": "Once a week",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bins",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Could you put the bins out before you go to bed?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-window",
+      "title": "Fresh air",
+      "level": "B1",
+      "recording": {
+        "id": "sy-window",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I always sleep with the window open."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-drawer",
+      "title": "Where it belongs",
+      "level": "B1",
+      "recording": {
+        "id": "sy-drawer",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The scissors are in the drawer next to the cooker."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-sofa",
+      "title": "Too big",
+      "level": "B1",
+      "recording": {
+        "id": "sy-sofa",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our new sofa didn't fit through the front door."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-heating",
+      "title": "When it gets cold",
+      "level": "B1",
+      "recording": {
+        "id": "sy-heating",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The heating comes on at six every evening."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bulb",
+      "title": "In the dark",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bulb",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The light in the hall has stopped working again."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-cake",
+      "title": "Guests are coming",
+      "level": "B1",
+      "recording": {
+        "id": "sy-cake",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My sister is baking a cake for the children's party."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-plants",
+      "title": "Before we leave",
+      "level": "B1",
+      "recording": {
+        "id": "sy-plants",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Would you mind watering our plants while we're on holiday?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-stairs",
+      "title": "Careful",
+      "level": "B1",
+      "recording": {
+        "id": "sy-stairs",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Don't leave your shoes on the stairs."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-paint",
+      "title": "A new colour",
+      "level": "B1",
+      "recording": {
+        "id": "sy-paint",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We're going to paint the bedroom light green this weekend."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-washing",
+      "title": "Out in the garden",
+      "level": "B1",
+      "recording": {
+        "id": "sy-washing",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It started to rain just after I hung out the washing."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-parcel",
+      "title": "At the door",
+      "level": "B1",
+      "recording": {
+        "id": "sy-parcel",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Your neighbour has kindly taken in a parcel for you."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-music",
+      "title": "No peace",
+      "level": "B1",
+      "recording": {
+        "id": "sy-music",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The people upstairs play loud music until after midnight."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-cat",
+      "title": "A visitor",
+      "level": "B1",
+      "recording": {
+        "id": "sy-cat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our neighbour's black cat often sits on the garden wall."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-ladder",
+      "title": "A favour",
+      "level": "B1",
+      "recording": {
+        "id": "sy-ladder",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Can I borrow your ladder for an hour or two?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-fence",
+      "title": "After the storm",
+      "level": "B1",
+      "recording": {
+        "id": "sy-fence",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The wind blew down part of the fence last night."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-park",
+      "title": "On our street",
+      "level": "B1",
+      "recording": {
+        "id": "sy-park",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "There is a small park behind the block of flats."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-moved",
+      "title": "New here",
+      "level": "B1",
+      "recording": {
+        "id": "sy-moved",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We moved into this street about three years ago."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-key",
+      "title": "Just in case",
+      "level": "B1",
+      "recording": {
+        "id": "sy-key",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I gave a spare key to the lady next door."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-till",
+      "title": "Paying",
+      "level": "B1",
+      "recording": {
+        "id": "sy-till",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You can pay in cash or by card at the till."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-coat",
+      "title": "It does not fit",
+      "level": "B1",
+      "recording": {
+        "id": "sy-coat",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "This coat is lovely, but the sleeves are too long."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-receipt",
+      "title": "Bring it back",
+      "level": "B1",
+      "recording": {
+        "id": "sy-receipt",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Keep your receipt in case you want to change it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bread",
+      "title": "Early in the day",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bread",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The bakery on the corner sells out of bread by noon."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-trolley",
+      "title": "On the way in",
+      "level": "B1",
+      "recording": {
+        "id": "sy-trolley",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You'll need a coin for the shopping trolley."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-fish",
+      "title": "What is for dinner",
+      "level": "B1",
+      "recording": {
+        "id": "sy-fish",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'd like two pieces of fish, please."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-sale",
+      "title": "Worth a look",
+      "level": "B1",
+      "recording": {
+        "id": "sy-sale",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "All the winter boots are half price this week."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bag",
+      "title": "At the counter",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bag",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Do you need a bag for those?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-shelf",
+      "title": "Where is it?",
+      "level": "B1",
+      "recording": {
+        "id": "sy-shelf",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Rice and pasta are on the bottom shelf, near the back."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-closed",
+      "title": "Too late",
+      "level": "B1",
+      "recording": {
+        "id": "sy-closed",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The chemist had already closed when I got there."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-tablets",
+      "title": "With a glass of water",
+      "level": "B1",
+      "recording": {
+        "id": "sy-tablets",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Take one of these tablets twice a day after meals."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-dentist",
+      "title": "A date to remember",
+      "level": "B1",
+      "recording": {
+        "id": "sy-dentist",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I've got to see the dentist on Thursday morning."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-throat",
+      "title": "Not well",
+      "level": "B1",
+      "recording": {
+        "id": "sy-throat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My throat hurts, and I can't stop coughing."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-results",
+      "title": "Waiting for news",
+      "level": "B1",
+      "recording": {
+        "id": "sy-results",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The nurse will phone you as soon as the results arrive."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-walk",
+      "title": "Good advice",
+      "level": "B1",
+      "recording": {
+        "id": "sy-walk",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My doctor says I should walk for half an hour each day."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-glasses",
+      "title": "Where are they?",
+      "level": "B1",
+      "recording": {
+        "id": "sy-glasses",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I can't read this label without my glasses."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-sleep",
+      "title": "A long night",
+      "level": "B1",
+      "recording": {
+        "id": "sy-sleep",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Our baby woke up four times, so we're all tired."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-knee",
+      "title": "Every step",
+      "level": "B1",
+      "recording": {
+        "id": "sy-knee",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My knee still hurts when I go down the stairs."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-shift",
+      "title": "A swap",
+      "level": "B1",
+      "recording": {
+        "id": "sy-shift",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Could somebody work for me on Saturday afternoon?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-boss",
+      "title": "Good news",
+      "level": "B1",
+      "recording": {
+        "id": "sy-boss",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My manager was very pleased with our report."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-gloves",
+      "title": "Safety first",
+      "level": "B1",
+      "recording": {
+        "id": "sy-gloves",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "You must wear gloves when you use these machines."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-lunch",
+      "title": "In the middle of the day",
+      "level": "B1",
+      "recording": {
+        "id": "sy-lunch",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We usually eat lunch together in the kitchen."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-late",
+      "title": "No hurry",
+      "level": "B1",
+      "recording": {
+        "id": "sy-late",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I might be a bit late because of the roadworks."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-delivery",
+      "title": "Something is missing",
+      "level": "B1",
+      "recording": {
+        "id": "sy-delivery",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The boxes came this morning, but one of them was empty."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-screen",
+      "title": "It will not start",
+      "level": "B1",
+      "recording": {
+        "id": "sy-screen",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My computer screen goes black every time I turn it on."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-training",
+      "title": "The first week",
+      "level": "B1",
+      "recording": {
+        "id": "sy-training",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "New staff get two days of training before they start."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-platform",
+      "title": "At the station",
+      "level": "B1",
+      "recording": {
+        "id": "sy-platform",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The train to the coast leaves from the other platform."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bus",
+      "title": "A long wait",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bus",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "We waited ages, and then two buses came at once."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-seat",
+      "title": "On the bus",
+      "level": "B1",
+      "recording": {
+        "id": "sy-seat",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Excuse me, is anybody sitting here?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-map",
+      "title": "Lost",
+      "level": "B1",
+      "recording": {
+        "id": "sy-map",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Turn left after the bridge, and then go straight on."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-bike",
+      "title": "In all weathers",
+      "level": "B1",
+      "recording": {
+        "id": "sy-bike",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I ride my bike to work, except when it snows."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-ticket",
+      "title": "It costs less",
+      "level": "B1",
+      "recording": {
+        "id": "sy-ticket",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "It's cheaper if you buy your ticket the day before."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-suitcase",
+      "title": "Ready to go",
+      "level": "B1",
+      "recording": {
+        "id": "sy-suitcase",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My suitcase is so heavy that I can hardly lift it."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-hotel",
+      "title": "The view",
+      "level": "B1",
+      "recording": {
+        "id": "sy-hotel",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "From our hotel room we could see the lake."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-homework",
+      "title": "After dinner",
+      "level": "B1",
+      "recording": {
+        "id": "sy-homework",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "My son always does his homework at the kitchen table."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-trip",
+      "title": "Warm and dry",
+      "level": "B1",
+      "recording": {
+        "id": "sy-trip",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "The children need a raincoat for the trip on Friday."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-teacher",
+      "title": "A short talk",
+      "level": "B1",
+      "recording": {
+        "id": "sy-teacher",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "Your daughter's teacher would like to speak to you."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-spelling",
+      "title": "Word by word",
+      "level": "B1",
+      "recording": {
+        "id": "sy-spelling",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "How do you spell the name of that street?"
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-evening",
+      "title": "Something new",
+      "level": "B1",
+      "recording": {
+        "id": "sy-evening",
+        "speakers": [
+          {
+            "sex": "f"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "I'm learning to play the guitar at evening classes."
+          }
+        ]
+      }
+    },
+    {
+      "kind": "repeat",
+      "id": "sy-lunchbox",
+      "title": "Left behind",
+      "level": "B1",
+      "recording": {
+        "id": "sy-lunchbox",
+        "speakers": [
+          {
+            "sex": "m"
+          }
+        ],
+        "turns": [
+          {
+            "by": 0,
+            "text": "He forgot his lunch box on the bus again."
+          }
+        ]
+      }
+    }
+  ]
+}

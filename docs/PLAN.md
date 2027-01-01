@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-eleven: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (B1, speaking and listening, one of four exercises so far), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -215,6 +215,16 @@ Checked on 30 December 2026 in Pearson's [score guide](https://www.pearsonpte.co
 - The tag of a skill that is here only in part says so to a screen reader (`PARTLY` in `src/config.ts`).
 - All four mixes are stored as `mixed`. The kinds of their items tell which one it was.
 - Points are counted as in the test: one for each gap, one for each neighbouring pair in the right order, one for the right choice. In “Choose all the right answers”, “Listen and choose all the right answers” and “Find the wrong words” a wrong choice takes a point away, and an item never has less than 0.
+
+## The exam: PTE Home B1
+
+Checked on 31 December 2026 on Pearson's pages about [the test](https://www.pearsonpte.com/pte-home/pte-home-b1/), its preparation and its scoring, in its handbook for test takers, and on GOV.UK. Its specification (Version 6, June 2022) fills the gaps. Where they differ, today's pages count.
+
+- One sitting on a computer, about 22 minutes (the specification says 25), speaking and listening only. Pass or fail for the whole test. Every item is marked by machine, with partial credit. Pearson also speaks of people who mark, and does not say what.
+- Four types: Repeat Sentence (17; the specification says 16 or 17), Describe Image (4 or 5), Retell Story (4 or 5, only in the specification), and Story: Listen and Answer (4 or 5 stories, each with three questions and short spoken answers).
+- Official times: 25 seconds to prepare for a picture, and 30 to tell a story again. **The time to repeat a sentence is published nowhere.** Ours is 15 seconds, and the exercise says that it is our choice. We do not know whether silence ends a recording, so the app does not say it.
+- On the list of GOV.UK, in the UK and outside. There is no PTE Home at B2, and most people who settle need B2 from 26 March 2027. The page about the exam says that first.
+- It uses the engine of PTE Academic. `coming` in its form names the types that the app does not have: while there is one, no skill is complete. An exam of one section has one group on Practise, and no mixes.
 
 ## The exam: LanguageCert Academic SELT
 

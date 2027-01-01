@@ -21,7 +21,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { HeardIt } from './HeardIt.tsx';
-import { formOf, often, placeOf, type Form } from './forms.ts';
+import { formOf, isOurs, often, placeOf, type Form } from './forms.ts';
 import { KINDS } from './kinds.ts';
 import { SAID_MIX } from './names.ts';
 import { Bar, Getting, Replay, useOnce, type Hearing } from './Round.tsx';
@@ -70,7 +70,7 @@ export const AskMic = ({ title, problem, onLeave, onWithout, onRetry }: { title:
   {problem ? <><Title key="no">No microphone</Title><p role="alert">{problem}</p><p>You can do every exercise without recording: speak aloud, and compare from memory.</p></> : <><Title key="ask">Starting the microphone</Title><p role="status">Your browser may ask to use it.</p></>}</Session>;
 
 export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 'speaking' }) {
-  const s = useStore(), kind = of === 'speaking' ? null : of, form = formOf(exam), info = kind && placeOf(form, kind), long = !!kind && !isBrief(kind), all = exam.bank!.filter(isSpoken).filter(i => i.kind === kind), uses = usesIn(prepOf(s, exam.id).practices), name = kind ? KINDS[kind].name : SAID_MIX.name, { prepare, speak } = kind ? timesOf(form, kind) : { prepare: 0, speak: 0 };
+  const s = useStore(), kind = of === 'speaking' ? null : of, form = formOf(exam), info = kind && placeOf(form, kind), long = !!kind && !isBrief(kind), all = exam.bank!.filter(isSpoken).filter(i => i.kind === kind), uses = usesIn(prepOf(s, exam.id).practices), ours = !!kind && isOurs(form, kind), name = kind ? KINDS[kind].name : SAID_MIX.name, { prepare, speak } = kind ? timesOf(form, kind) : { prepare: 0, speak: 0 };
   const [pick, setPick] = useState('any'), [n, setN] = useState<number>(5), [timed, setTimed] = useState(true), [turns, setTurns] = useState<Turn[] | null>(null), [stage, setStage] = useState<'setup' | 'mic' | 'sounds' | 'round'>('setup'), [record, setRecord] = useState(true), [problem, setProblem] = useState(''), count = useRef(0), hearing = useListener(exam), { hands, quiet, ask } = useMic();
   const sounds = (ts: readonly Turn[]) => ts.flatMap(t => (hasSound(t.item) ? [t.item.recording.id] : [])), ahead = (ts: readonly Turn[]) => setStage(sounds(ts).length ? 'sounds' : 'round'), exit = () => { quiet(); go('practise'); };
   /** From a tap. The browser asks for the microphone now, and not when somebody has just heard a sentence. */
@@ -88,8 +88,8 @@ export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 's
       {form.silence && kind !== 'intro' && <p>{HARD}</p>}{info && <p class="soft">In the test this is “{info.official}”. It comes {often(info)}.</p>}</section>
     {long && all.length > 1 && <section class="card"><h2>What it is about</h2><Choice label="Practise with" value={pick} folded="Choose a subject" onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the test' }, ...all.map(i => ({ value: i.id, name: i.title, more: uses(i.id) ? 'Practised before.' : '' }))]} /></section>}
     <section class="card start"><h2>Ready?</h2>{!long && <div class="how-many"><p id="how-many">How many exercises?</p><div class="seg" role="group" aria-labelledby="how-many">{NUMBERS.map(x => <button key={x} type="button" aria-pressed={x === n} onClick={() => setN(x)}>{x}</button>)}</div></div>}
-      <div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>As in the test</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div>
-        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} to speak. The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
+      <div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>{ours ? 'With a clock' : 'As in the test'}</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div>
+        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} to speak. ${ours ? 'This is our choice, because Pearson does not publish the time of the test. ' : ''}The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
       <div class="row"><button type="button" class="btn main" onClick={() => void begin(true)}>Start and record</button><button type="button" class="btn" onClick={() => void begin(false)}>Start without recording</button></div>
       <p class="soft">{(kind ? KINDS[kind].needs.sound : true) && 'You need sound: headphones are best. '}The microphone is on only while you speak. A recording is only on this page. It is deleted when you go on or leave.</p></section>
   </Frame>;

@@ -483,6 +483,21 @@ node scripts/add-items.ts <drafts.json> --exam pte-academic
 node scripts/make-audio.mjs --exam pte-academic --tts <folder>
 ```
 
+## PTE Home B1
+
+The content is `content/pte-home-b1.json`. It has the form of PTE Academic above, and the same commands with `--exam pte-home-b1`, but limits of its own in `scripts/check-items.ts`. Pearson does not say how long a sentence or a story is, so the lengths are our choice. Every item has the level B1. Ids are used nowhere else, also not in PTE Academic.
+
+| `kind` | Amount | Words |
+|---|---|---|
+| `repeat` | 60 | 6 to 13, one sentence |
+| `retell` | none yet | 70 to 100, and a `model` of 40 to 70 |
+
+- The subjects are everyday life: home, shops, health, work, travel, school, neighbours. Nothing is about a border, the police, a lost family or a visa.
+- A title gives the situation and not the words of the sentence.
+- After the sounds are made, two speech models write down what they hear: `node scripts/listen-exam.mjs --exam pte-home-b1 --models <folder> --out <file.jsonl>`, and again with `--model onnx-community/whisper-small.en`. Where both hear another word, the sentence is written again, because the learner has to say it word for word.
+- A picture to describe, and a story with questions, have no kind yet. They stand in `coming` of `src/app/items/forms.ts`. While something stands there, the exam is “Incomplete” and has no `course`.
+- No sentence is one of Pearson's own. Five words in a row were compared with all its pages that we have: none was the same.
+
 ## LanguageCert Academic
 
 The content is `content/languagecert-academic.json`. It has all four skills, so it has no `partly`. It has the parts and the fields of LanguageCert General, so everything above about General holds here too, and this section has only what is different. `test/fixture/scholar.ts` is a complete made-up example. Ids are permanent, and are used nowhere else in any exam. The setting is study: a campus, lectures, tutorials, podcasts, a library. All texts, figures and names are our own.

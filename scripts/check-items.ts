@@ -20,6 +20,10 @@ const RULES: Record<string, Rules> = {
     words: { repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] }, models: { figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] },
     minutes: { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] },
   },
+  'pte-home-b1': { // all lengths are our choice: Pearson does not say them
+    fixed: { name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/' }, levels: ['B1'],
+    words: { repeat: [6, 13], retell: [70, 100] }, models: { retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },
+  },
 };
 /** The fields of the file that are always the same. */
 const SAME = { greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] } };
@@ -175,7 +179,7 @@ function together(all: readonly (Checked)[], bad: Bad): void {
 
 /** The sections of the test: each kind in its section, once, in the order of the test, as often as the test has it, and with enough items. All minutes are inside the official span. */
 function courseFits(x: unknown, form: Form, { minutes }: Rules, bank: readonly Item[], bad: Bad): void {
-  const parts = (x as Course | undefined)?.sections, ids = form.sections; if (x === undefined) return;
+  const parts = (x as Course | undefined)?.sections, ids = form.sections; if (x === undefined) return; if (form.coming?.length) return bad('“course” must wait until the app has every kind of the test');
   if (!Array.isArray(parts) || parts.map(s => s?.id).join() !== ids.join()) return bad(`“course” must have the sections ${ids.join(', ')}`);
   for (const s of parts) {
     const [least, most] = minutes[s.id]!, kinds = KIND_IDS.filter(k => form.kinds[k]?.section === s.id), shared = kinds.some(k => form.kinds[k]!.clock.is === 'shared'); if (!(s.minutes >= least && s.minutes <= most)) bad(`course ${s.id}: ${s.minutes} minutes are outside ${least} to ${most}`);

@@ -11,7 +11,7 @@ Until then they are marked "to check".
 4. IELTS Life Skills B1: done. No person has listened to its sounds yet, and no teacher has read its content.
 5. LanguageCert General SELT (one test for A2 to C1, practised at B2): **all four skills are in the app.** No person has listened to all of its sounds yet, and no teacher has read its content.
 6. A1 and A2, for partner visas: GESE 2 and 3, then LanguageCert and IELTS Life Skills. Needs simpler wording of the app, pictures, and general practice at these levels.
-7. PTE Home B1, then A1 and A2.
+7. PTE Home B1: in the app with “Say it again”, one of its four kinds of question, and tagged “Incomplete”. Then stories, pictures to describe and the mock exam, and after that A2 and A1. No person has listened to its sounds yet, and no teacher has read its content.
 8. IELTS for UKVI (General Training and Academic, practised at B2): **all four skills are in the app**, with two sets for the listening and three papers for each section of each reading. Academic has a reading and a first writing task of its own, eight charts and processes to describe. No person has listened to its sounds yet, and no teacher has read its content. Before each step, read the lists on GOV.UK again and look for news about the new test that the Home Office plans.
 9. LanguageCert Academic SELT (one test for B1 to C2, practised at B2): **all four skills are in the app**. The listening has two sets, the reading has three papers for each part, and the writing eight tasks for each. No person has listened to its sounds yet, and no teacher has read its content.
 10. PTE Academic UKVI (one test for B1 to C2, practised at B2): all four skills are in the app, with 300 items of 23 kinds. Each of its three sections, and all of the test, is there as a mock exam with a clock. No teacher has read its content yet.
@@ -47,7 +47,8 @@ A kind has a plain name, `Phase` in `src/app/lib/types.ts`, and is stored under 
 | Two short recordings, with choices and details | `recordings` | IELTS Life Skills | yes; the learner compares the answers |
 | Discuss something with a partner | `discuss` | IELTS Life Skills | yes; the partner has fixed lines |
 | Talk from a picture | | GESE 2 and 3 (to check), PTE Home | no |
-| Repeat a sentence, retell a story | | PTE Home | in part, in general practice |
+| Repeat a sentence | `repeat` | PTE Academic, PTE Home | yes; the learner compares, no score |
+| Retell a story | `retell` | PTE Academic (a talk), PTE Home | in PTE Academic |
 | Read one long text: titles, true statements, gaps, or a, b, c, d | `reading` | ISE II, LanguageCert General and Academic, other four-skills tests (to check) | yes; the app marks it, because every question has a right answer |
 | Read several short texts: which text, true statements, gaps | `texts` | ISE II, LanguageCert General and Academic | yes, marked too |
 | Choose a word, or a missing sentence | `words`, `missing` | LanguageCert General and Academic | yes; the app marks it, because every question has a right answer |

@@ -160,6 +160,7 @@ const OURS: Record<SectionId, (s: sit.Section, given: string) => string> = {
   'speaking-writing': () => 'The times to speak and to write are those of the test.',
   reading: (s, given) => `One clock runs for the whole part. Its ${s.clock} minutes are our choice: the test gives ${given}.`,
   listening: s => `The first text has 10 minutes, as in the test. One clock of ${s.clock} minutes for all the rest is our choice, because we could not find out how the test does it.`,
+  'speaking-listening': () => 'Most of the times are our choice, because Pearson does not publish them.',
 };
 function Before({ exam, of, name, other, onStart }: { exam: Exam; of: Mock; name: string; other: boolean; onStart: (record: boolean) => void }) {
   const ours = (s: sit.Section) => OURS[s.id](s, frontOf(exam).sections.find(x => x.id === s.id)!.minutes), parts = sit.sectionsHere(exam).filter(s => of === 'all' || s.id === of), all = of === 'all', says = parts.some(s => s.id === 'speaking-writing'), heard = parts.some(s => s.id !== 'reading'), stored = useOffline().state, long = parts.reduce((n, s) => n + s.minutes, 0), n = parts.reduce((k, s) => k + sit.countIn(s), 0);

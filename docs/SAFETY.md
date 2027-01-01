@@ -33,7 +33,7 @@ speech model mishears. So the lists differ:
 - The check comes as soon as the words are known, before anything is chosen. If only the choice then takes too long, the words have been checked all the same.
 - Without words there is no check. That is so for a turn that takes longer to hear than the time that it has (`PATIENCE` in `src/examiner/limits.ts`: 8 s on a phone, 4 s on a
   computer), for one that was cut off by the end of the part, and for one that came before the model was ready. The exam then goes on as if nobody had listened.
-- Nothing about it is saved. The words of a turn are only in the memory of the page. "What the app understood" shows them as text, after a single practice, and so does "What did the app hear?" after a recording in PTE Academic (`src/app/items/ear.ts`). There, sexual and unkind words are not shown.
+- Nothing about it is saved. The words of a turn are only in the memory of the page. "What the app understood" shows them as text, after a single practice, and so does "What did the app hear?" after a recording in PTE Academic and PTE Home (`src/app/items/ear.ts`). There, sexual and unkind words are not shown.
 
 The code is in `src/safety/` (`clean.ts`, `safety.ts`, `spoken.ts` and `help.ts`) and in `src/trial-chat/` (`check.ts` and `course.ts`). `test/attacks.ts` holds the attacks, and
 the tests run them against a pretend model that obeys every one, and against the examiner that listens. When a new attack works, add it there first.

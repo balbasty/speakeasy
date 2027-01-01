@@ -7,8 +7,9 @@ import { skillsIn } from '../scripts/skills.ts';
 import { worker } from '../scripts/worker.ts';
 import { ALL, EXAMS, LIST, aboutNames, byProvider, inUse, levelOf, loadExam, offered, type Offered } from '../src/app/lib/exams.ts';
 import { shortOf } from '../src/app/lib/phases.ts';
+import { formOf } from '../src/app/items/forms.ts';
 import { KIND_IDS } from '../src/app/items/types.ts';
-import { FOUR, academicIn, isIn, missing, skillsOf } from '../src/app/lib/skills.ts';
+import { FOUR, academicIn, isIn, missing, partlyOf, skillsOf, testedIn } from '../src/app/lib/skills.ts';
 import { isPrepared, nextStep, oftenMissed } from '../src/app/lib/next.ts';
 import { addPractice, changeDate, changeTopic, chooseExam, erase, keyOf, mergeStates, newState, parseState, preparing } from '../src/app/lib/state.ts';
 import { SIGNS } from '../src/app/lib/topic.ts';
@@ -20,7 +21,7 @@ import { DOES } from '../src/app/screens/Models.tsx';
 import { banked } from './fixture/bank.ts';
 import { fixture, led, scripted, short, skilled } from './fixture/content.ts';
 
-const PTE = isIn('pte-academic'), UKVI = skillsOf('ielts-ukvi').length > 0, LCA = skillsOf('languagecert-academic').length > 0, SFE = skillsOf('skills-b2').length > 0, SFE_B1 = skillsOf('skills-b1').length > 0;
+const PTE = isIn('pte-academic'), HOME = isIn('pte-home-b1'), UKVI = skillsOf('ielts-ukvi').length > 0, LCA = skillsOf('languagecert-academic').length > 0, SFE = skillsOf('skills-b2').length > 0, SFE_B1 = skillsOf('skills-b1').length > 0;
 const read = (p: string) => readFileSync(new URL(p, import.meta.url), 'utf8');
 
 describe('the exams that the app offers', () => {
@@ -60,7 +61,7 @@ describe('choosing an exam', () => {
   it('from a long list, goes by who gives the exam and then by level', () => {
     const one = (id: string, provider: string, level: Offered['level']): Offered => ({ ...EXAMS[0]!, id, provider, level }), all = [one('a', 'Zed', 'C1'), one('b', 'Trinity', 'B2'), one('c', 'Alpha', 'B1'), one('d', 'Trinity', 'A1'), one('e', 'Alpha', 'B1')];
     expect(byProvider(all).map(g => [g.provider, g.exams.map(e => e.id)])).toEqual([['Alpha', ['c', 'e']], ['Trinity', ['d', 'b']], ['Zed', ['a']]]);
-    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? [academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT', ...(LCA ? ['Academic SELT'] : [])]], ...(PTE ? [['Pearson', ['PTE Academic UKVI']]] : []), ...(SFE ? [['PSI', [...(SFE_B1 ? ['Skills for English UKVI'] : []), 'Skills for English UKVI']]] : []), ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
+    expect(byProvider().map(g => [g.provider, g.exams.map(e => e.name)])).toEqual([['IELTS', ['Life Skills B1', ...(UKVI ? [academicIn('ielts-ukvi').length ? 'General Training or Academic (for UKVI)' : 'General Training (for UKVI)'] : [])]], ['LanguageCert', ['International ESOL SELT B1', 'General SELT', ...(LCA ? ['Academic SELT'] : [])]], ...(PTE || HOME ? [['Pearson', [...(HOME ? ['PTE Home'] : []), ...(PTE ? ['PTE Academic UKVI'] : [])]]] : []), ...(SFE ? [['PSI', [...(SFE_B1 ? ['Skills for English UKVI'] : []), 'Skills for English UKVI']]] : []), ['Trinity', ['GESE Grade 5', 'ISE II', 'GESE Grade 7']]]);
   });
   it('has a tag only for what is unusual: a skill that is missing, or not on the list of GOV.UK', () => {
     const on = offered('gese-5'), off = offered('gese-7'); expect([flags(on, []), flags(on, ['reading']), flags(off, []), flags(off, ['reading'])]).toEqual([[], ['Incomplete'], ['Not yet on the GOV.UK list'], ['Incomplete', 'Not yet on the GOV.UK list']]);
@@ -68,7 +69,7 @@ describe('choosing an exam', () => {
     expect(missing('x', { x: ['speaking', 'writing'] })).toEqual(['listening', 'reading']); expect(missing('x', { x: FOUR })).toEqual([]); expect(missing('gese-5')).toEqual([]);
   });
   it('shows all that are finished, and knows each', () => { expect(ALL.filter(e => e.hidden)).toEqual([]); expect(EXAMS).toEqual(ALL); for (const e of ALL) expect(inUse(S(e.id))).toBe(e.id); });
-  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(LCA ? ['languagecert-academic'] : []), ...(UKVI ? ['ielts-ukvi'] : []), ...(PTE ? ['pte-academic'] : []), ...(SFE_B1 ? ['skills-b1'] : []), ...(SFE ? ['skills-b2'] : [])]); });
+  it('warns first where the level will soon not be enough for most people who want to settle, or where a part is missing', () => { expect(EXAMS.filter(e => BRIEF[e.id]!.first).map(e => e.id)).toEqual(['ielts-life-b1', 'languagecert-general', ...(LCA ? ['languagecert-academic'] : []), ...(UKVI ? ['ielts-ukvi'] : []), ...(PTE ? ['pte-academic'] : []), ...(HOME ? ['pte-home-b1'] : []), ...(SFE_B1 ? ['skills-b1'] : []), ...(SFE ? ['skills-b2'] : [])]); });
   it('says on Home too what the short text about settling may not leave out', () => { const doubts = EXAMS.filter(e => BRIEF[e.id]!.doubt).map(e => e.id); expect(doubts).toEqual(EXAMS.filter(e => e.skills.length === 4).map(e => e.id)); });
   it('says before anything else what is missing, where the app has only a part of an exam', async () => {
     for (const o of EXAMS) { const e = await o.load(); expect(!!o.levels, o.id).toBe(!!o.scores); if (e.bank) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); continue; } expect(e.partly?.missing ?? [], o.id).toEqual(missing(o.id)); expect(o.minutes, o.id).toBe(e.partly?.minutes ?? totalOf(e)); if (e.partly) { expect(BRIEF[o.id]!.first).toBeTruthy(); expect(skillsIn(e), o.id).toEqual(skillsOf(o.id)); } }
@@ -86,6 +87,13 @@ describe('choosing an exam', () => {
     for (const said of ['We do not know if your scores for reading and writing count too.', 'This app does not know if your scores for reading and writing count too.', 'for work and study visas', '26 March 2027', 'We found no date.', 'before you book']) expect(own).toContain(said);
     expect(all).not.toMatch(/you would pass|ready for the test|for now\b|your PTE score is/i); expect(read('../public/terms.html')).toContain('Pearson');
   });
+  it.runIf(HOME)('claims no more about PTE Home than is known, and warns about the level first', () => {
+    const o = offered('pte-home-b1'), page = read('../src/app/screens/brief.tsx'), pages = read('../src/app/items/Pages.tsx'), first = page.slice(page.indexOf("'pte-home-b1': {"), page.indexOf("'skills-b1': {")), last = page.slice(page.indexOf("  'pte-home': <>"), page.indexOf('  psi: <>')), said = pages.slice(pages.indexOf("'pte-home-b1': {"), pages.indexOf('export function ItemExam')), all = first + last + said;
+    expect([o.provider, o.name, levelOf(o), o.minutes, o.listed, o.where, o.computer]).toEqual(['Pearson', 'PTE Home', 'level B1', 22, true, undefined, true]); expect(flags(o)).toEqual(missing(o.id).length ? ['Incomplete'] : []);
+    expect(first.indexOf('most people need level B2')).toBeGreaterThan(0); expect(first.indexOf('most people need level B2')).toBeLessThan(first.indexOf('<Here')); for (const says of ['if they apply on 26 March 2027 or later', 'level B1 is accepted', 'For citizenship', 'BN(O)', 'We found no date.', 'The time here is our choice.', 'not in what']) expect(all).toContain(says);
+    expect(all.replace('No examiner:', '')).not.toMatch(/examiner|PTE score|you will pass|ready for|for now\b|silence|reading|writing|on GOV\.UK list/i); expect(page.slice(page.indexOf('  pte: <>'), page.indexOf("  'pte-home': <>"))).toContain('PTE Home, which goes up to level B1');
+  });
+  it('of many short items test the skills that stand in the list, and in the sentence about what is missing', () => { for (const e of EXAMS.filter(x => BANKED.includes(x.id))) { expect(formOf(e).tests, e.id).toEqual(e.skills); expect(testedIn(e.id), e.id).toEqual(e.skills); expect([...skillsOf(e.id), ...partlyOf(e.id)].every(s => e.skills.includes(s)), e.id).toBe(true); } });
   it.runIf(PTE)('has a name, a colour and a picture for each kind of item, and only the real ones in the content', () => {
     const css = read('../src/app/styles.css'), bank = JSON.parse(read('../content/pte-academic.json')) as { bank: { id: string }[] }; expect([...KIND_IDS, 'mixed'].filter(k => !css.includes(`.part-${k} { --part: var(`))).toEqual([]);
     const made = new Set(banked().bank.map(i => i.id)); expect(bank.bank.filter(i => made.has(i.id))).toEqual([]);
@@ -102,7 +110,7 @@ describe('choosing an exam', () => {
     for (const said of ['does not say that the test is only for students', 'does not know if your scores for reading and writing count too', 'We found no date.', 'before you book']) expect(own).toContain(said); expect(about + own).not.toMatch(/you will pass|ready for|you need (?:this|Academic)/i);
   });
   it('says what the list on GOV.UK said, and when', () => {
-    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ...(LCA ? [['languagecert-academic', true]] : []), ...(UKVI ? [['ielts-ukvi', true]] : []), ...(PTE ? [['pte-academic', true]] : []), ...(SFE_B1 ? [['skills-b1', true]] : []), ...(SFE ? [['skills-b2', true]] : []), ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-31'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
+    expect(EXAMS.map(e => [e.id, e.listed])).toEqual([['gese-5', true], ['languagecert-b1', true], ['ielts-life-b1', true], ['ise-2', true], ['languagecert-general', true], ...(LCA ? [['languagecert-academic', true]] : []), ...(UKVI ? [['ielts-ukvi', true]] : []), ...(PTE ? [['pte-academic', true]] : []), ...(HOME ? [['pte-home-b1', true]] : []), ...(SFE_B1 ? [['skills-b1', true]] : []), ...(SFE ? [['skills-b2', true]] : []), ['gese-7', false]]); expect(LIST.checked).toBe('2026-12-31'); expect(LIST.url).toMatch(/^https:\/\/www\.gov\.uk\//); expect(listed(offered('gese-5'))).toBe('On the GOV.UK list'); expect(listed(offered('gese-7'))).toBe('Not yet on the GOV.UK list');
     expect(unlisted(offered('gese-5'))).toBe(null); expect(unlisted(offered('gese-7'))).toBe('Trinity offers it for settlement applications from 26 March 2027, but the GOV.UK list of approved tests did not include it on 31 December 2026. Check the list before you book.'); expect(offered('gese-7').awaited!.url).toMatch(/^https:\/\/www\.trinitycollege\.com\//);
     const other = { ...offered('gese-7'), awaited: undefined }; expect(listed(other)).toBe('Not on the GOV.UK list'); expect(unlisted(other)).toMatch(/^It is good practice, but the GOV\.UK list/);
   });

@@ -1,0 +1,318 @@
+{
+  "speed": 0.78,
+  "loudness": -18,
+  "turnRest": 0.35,
+  "lead": 0.4,
+  "end": {
+    "hz": 520,
+    "secs": 0.7,
+    "loud": 0.35,
+    "rest": 0.12
+  },
+  "casts": {
+    "sy-kettle": [
+      "bf_lily"
+    ],
+    "sy-bins": [
+      "bm_george"
+    ],
+    "sy-window": [
+      "bf_isabella"
+    ],
+    "sy-drawer": [
+      "bm_lewis"
+    ],
+    "sy-sofa": [
+      "bf_lily"
+    ],
+    "sy-heating": [
+      "bm_george"
+    ],
+    "sy-bulb": [
+      "bf_isabella"
+    ],
+    "sy-cake": [
+      "bm_lewis"
+    ],
+    "sy-plants": [
+      "bf_lily"
+    ],
+    "sy-stairs": [
+      "bm_george"
+    ],
+    "sy-paint": [
+      "bf_isabella"
+    ],
+    "sy-washing": [
+      "bm_lewis"
+    ],
+    "sy-parcel": [
+      "bf_lily"
+    ],
+    "sy-music": [
+      "bm_george"
+    ],
+    "sy-cat": [
+      "bf_isabella"
+    ],
+    "sy-ladder": [
+      "bm_lewis"
+    ],
+    "sy-fence": [
+      "bf_lily"
+    ],
+    "sy-park": [
+      "bm_george"
+    ],
+    "sy-moved": [
+      "bf_isabella"
+    ],
+    "sy-key": [
+      "bm_lewis"
+    ],
+    "sy-till": [
+      "bf_lily"
+    ],
+    "sy-coat": [
+      "bm_george"
+    ],
+    "sy-receipt": [
+      "bf_isabella"
+    ],
+    "sy-bread": [
+      "bm_lewis"
+    ],
+    "sy-trolley": [
+      "bf_lily"
+    ],
+    "sy-fish": [
+      "bm_george"
+    ],
+    "sy-sale": [
+      "bf_isabella"
+    ],
+    "sy-bag": [
+      "bm_lewis"
+    ],
+    "sy-shelf": [
+      "bf_lily"
+    ],
+    "sy-closed": [
+      "bm_george"
+    ],
+    "sy-tablets": [
+      "bf_isabella"
+    ],
+    "sy-dentist": [
+      "bm_lewis"
+    ],
+    "sy-throat": [
+      "bf_lily"
+    ],
+    "sy-results": [
+      "bm_george"
+    ],
+    "sy-walk": [
+      "bf_isabella"
+    ],
+    "sy-glasses": [
+      "bm_lewis"
+    ],
+    "sy-sleep": [
+      "bf_lily"
+    ],
+    "sy-knee": [
+      "bm_george"
+    ],
+    "sy-shift": [
+      "bf_isabella"
+    ],
+    "sy-boss": [
+      "bm_lewis"
+    ],
+    "sy-gloves": [
+      "bf_lily"
+    ],
+    "sy-lunch": [
+      "bm_george"
+    ],
+    "sy-late": [
+      "bf_isabella"
+    ],
+    "sy-delivery": [
+      "bm_lewis"
+    ],
+    "sy-screen": [
+      "bf_lily"
+    ],
+    "sy-training": [
+      "bm_george"
+    ],
+    "sy-platform": [
+      "bf_isabella"
+    ],
+    "sy-bus": [
+      "bm_lewis"
+    ],
+    "sy-seat": [
+      "bf_lily"
+    ],
+    "sy-map": [
+      "bm_george"
+    ],
+    "sy-bike": [
+      "bf_isabella"
+    ],
+    "sy-ticket": [
+      "bm_lewis"
+    ],
+    "sy-suitcase": [
+      "bf_lily"
+    ],
+    "sy-hotel": [
+      "bm_george"
+    ],
+    "sy-homework": [
+      "bf_isabella"
+    ],
+    "sy-trip": [
+      "bm_lewis"
+    ],
+    "sy-teacher": [
+      "bf_lily"
+    ],
+    "sy-spelling": [
+      "bm_george"
+    ],
+    "sy-evening": [
+      "bf_isabella"
+    ],
+    "sy-lunchbox": [
+      "bm_lewis"
+    ]
+  },
+  "lines": {
+    "sy-bag": "ae212201f4d60f6b",
+    "sy-bike": "e184bcc9f4be1268",
+    "sy-bins": "730f0516d2bf03b7",
+    "sy-boss": "05717ea9c17dfde2",
+    "sy-bread": "ba710bfd7b54a59b",
+    "sy-bulb": "a4770c567a4e67e8",
+    "sy-bus": "4ed47445abd98efe",
+    "sy-cake": "ce98b22d01131413",
+    "sy-cat": "d122f01ee05eb31b",
+    "sy-closed": "04e03c9ace36fed5",
+    "sy-coat": "8cffae436ed2c2ce",
+    "sy-delivery": "614966ae64c797cd",
+    "sy-dentist": "389f09086ebe1e16",
+    "sy-drawer": "88e87dc91f048218",
+    "sy-evening": "28deb196076cd16e",
+    "sy-fence": "bdc39a0fe5915a13",
+    "sy-fish": "7bd2851f84567689",
+    "sy-glasses": "aa2764871d5b76bb",
+    "sy-gloves": "a4421da4250e66b8",
+    "sy-heating": "7dd71e05df2c8317",
+    "sy-homework": "7b1b8d30a99094e3",
+    "sy-hotel": "6120b2cd7d60a59c",
+    "sy-kettle": "53d2cd8209429320",
+    "sy-key": "bcd8658efe45a106",
+    "sy-knee": "6ece38de2f477095",
+    "sy-ladder": "c5da52f678101443",
+    "sy-late": "f96cea9ef16fad50",
+    "sy-lunch": "953f2f5f8a23d0d9",
+    "sy-lunchbox": "5058f5c1f5c32612",
+    "sy-map": "1e0329d708c45321",
+    "sy-moved": "430d314bb839a594",
+    "sy-music": "05a2d00871187ffc",
+    "sy-paint": "093904426c540d31",
+    "sy-parcel": "b6660615e8607676",
+    "sy-park": "493348330bbd8389",
+    "sy-plants": "357d3d831dd99472",
+    "sy-platform": "425160a1f62923da",
+    "sy-receipt": "d0ec329991d88cd4",
+    "sy-results": "f3871f970dec3b23",
+    "sy-sale": "3ebeb1c54756e7fd",
+    "sy-screen": "9c4d4573e98c541c",
+    "sy-seat": "2592210665deb12b",
+    "sy-shelf": "d2f21d970cdbc732",
+    "sy-shift": "e09254b16576f32d",
+    "sy-sleep": "534ccbbae6de90f2",
+    "sy-sofa": "e63cca93842c1db2",
+    "sy-spelling": "cfb05b7dbf46a49f",
+    "sy-stairs": "1d090c125cb3a1fa",
+    "sy-suitcase": "02f635ada5bbf651",
+    "sy-tablets": "a9f48d867c594488",
+    "sy-teacher": "168123eff9209a6a",
+    "sy-throat": "0335a10de860a9a6",
+    "sy-ticket": "45ecf184911fe079",
+    "sy-till": "f55674671e977546",
+    "sy-training": "0b6e497d451e4138",
+    "sy-trip": "42bfc3a53564e10e",
+    "sy-trolley": "da3b1fe84040aa0f",
+    "sy-walk": "2da1005dbd2fbb7c",
+    "sy-washing": "148ffda02c81e6f4",
+    "sy-window": "cfb57490fcc9358b"
+  },
+  "bitrates": {
+    "sy-kettle": 40,
+    "sy-bins": 40,
+    "sy-window": 40,
+    "sy-drawer": 40,
+    "sy-sofa": 40,
+    "sy-heating": 40,
+    "sy-bulb": 40,
+    "sy-cake": 40,
+    "sy-plants": 40,
+    "sy-stairs": 40,
+    "sy-paint": 40,
+    "sy-washing": 40,
+    "sy-parcel": 40,
+    "sy-music": 40,
+    "sy-cat": 40,
+    "sy-ladder": 40,
+    "sy-fence": 40,
+    "sy-park": 40,
+    "sy-moved": 40,
+    "sy-key": 40,
+    "sy-till": 40,
+    "sy-coat": 40,
+    "sy-receipt": 40,
+    "sy-bread": 40,
+    "sy-trolley": 40,
+    "sy-fish": 40,
+    "sy-sale": 40,
+    "sy-bag": 40,
+    "sy-shelf": 40,
+    "sy-closed": 40,
+    "sy-tablets": 40,
+    "sy-dentist": 40,
+    "sy-throat": 40,
+    "sy-results": 40,
+    "sy-walk": 40,
+    "sy-glasses": 40,
+    "sy-sleep": 40,
+    "sy-knee": 40,
+    "sy-shift": 40,
+    "sy-boss": 40,
+    "sy-gloves": 40,
+    "sy-lunch": 40,
+    "sy-late": 40,
+    "sy-delivery": 40,
+    "sy-screen": 40,
+    "sy-training": 40,
+    "sy-platform": 40,
+    "sy-bus": 40,
+    "sy-seat": 40,
+    "sy-map": 40,
+    "sy-bike": 40,
+    "sy-ticket": 40,
+    "sy-suitcase": 40,
+    "sy-hotel": 40,
+    "sy-homework": 40,
+    "sy-trip": 40,
+    "sy-teacher": 40,
+    "sy-spelling": 40,
+    "sy-evening": 40,
+    "sy-lunchbox": 40
+  }
+}

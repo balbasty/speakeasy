@@ -2,7 +2,7 @@ import type { Skill } from '../../config.ts';
 import type { Figure } from '../lib/figures.ts';
 import type { Recording } from '../lib/types.ts';
 
-/** An exam of many short items, such as PTE Academic: its content is one flat list, `bank`, and each item names its kind. What a kind is in the app is in kinds.ts, and what a test does with it in forms.ts. Skills are only labels there. */
+/** An exam of many short items, such as PTE Academic or PTE Home: its content is one flat list, `bank`, and each item names its kind. What a kind is in the app is in kinds.ts, and what a test does with it in forms.ts. Skills are only labels there. */
 export const READ_KINDS = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right'] as const; // in the order of the test, as all three lists are
 export const HEAR_KINDS = ['sum-heard', 'hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'] as const;
 export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
@@ -10,7 +10,7 @@ export const KIND_IDS = [...SAY_KINDS, ...READ_KINDS, ...HEAR_KINDS] as const;
 export type Kind = (typeof KIND_IDS)[number];
 /** What a practice of several kinds is stored as. No name here may be a `Phase`: a test says so. */
 export const MIXED = 'mixed';
-export type SectionId = 'speaking-writing' | 'reading' | 'listening';
+export type SectionId = 'speaking-writing' | 'reading' | 'listening' | 'speaking-listening';
 
 interface Base { id: string; title: string; level: 'B1' | 'B2' }
 /** `proof`: the words of the text that show it, for a right one. */

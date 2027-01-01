@@ -10,9 +10,14 @@ export interface Form {
   sections: readonly SectionId[];
   /** What the app cannot tell somebody, in the words of this test, for the sentence “They are not …”. */
   score: string;
-  /** Whether silence can end a recording in the test. */
+  /** Whether silence can end a recording in the test. Left out where nobody says it. */
   silence?: true;
+  /** What the test also has, and the app does not know yet. A skill of it is not complete before that. */
+  coming?: readonly Coming[];
 }
+
+/** A kind of item that the app does not have: its name there will be this one. */
+export interface Coming { name: string; inTest: readonly [number, number]; tags: readonly Skill[]; more?: string }
 
 const place = (official: string, section: SectionId, counts: readonly Skill[], tags: readonly Skill[], clock: Timing, inTest: readonly [number, number], least: number, look?: number): Place => ({ official, section, counts, tags, clock, inTest, least, ...(look && { look }) });
 const SHARED: Timing = { is: 'shared' }, own = (secs: number): Timing => ({ is: 'own', secs }), spoken = (prepare: number, speak: number): Timing => ({ is: 'spoken', prepare, speak });
@@ -47,10 +52,21 @@ const ACADEMIC: Form = {
     dictation: place('Write from Dictation', 'listening', LW, L, SHARED, [3, 4], 4, 7),
   },
 };
-export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC };
+/** How often each kind comes is from Pearson's page about the test, read on 31 December 2026, and, where that has no number, from its specification of June 2022. Neither says how long somebody can speak, but for a story. */
+const HOME_B1: Form = {
+  tests: ['speaking', 'listening'], sections: FRONTS['pte-home-b1']!.sections.map(s => s.id), score: 'a test result',
+  kinds: {
+    repeat: { ...place('Repeat Sentence', 'speaking-listening', LS, LS, spoken(0, 15), [17, 17], 17, 3), ours: ['speak', 'look'] },
+    retell: { ...place('Retell Story', 'speaking-listening', LS, LS, spoken(10, 30), [4, 5], 5, 3), ours: ['prepare', 'look'] },
+  },
+  coming: [{ name: 'Describe a picture', inTest: [4, 5], tags: S }, { name: 'Listen and answer', inTest: [4, 5], tags: LS, more: 'a story, and three questions about it' }],
+};
+export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC, 'pte-home-b1': HOME_B1 };
 /** Only for an exam with a bank. Nothing falls back on another test: its times would look like facts. */
 export const formOf = ({ id }: { id: string }): Form => { const f = Object.hasOwn(FORMS, id) ? FORMS[id] : undefined; if (!f) throw new Error(`“${id}” is not an exam of many short items`); return f; };
 /** What the test does with a kind that it has. */
 export const placeOf = (form: Form, kind: Kind): Place => { const p = form.kinds[kind]; if (!p) throw new Error(`“${kind}” is not in this test`); return p; };
+/** Whether the time to speak of a kind, or to get ready, is our choice. The page that gives it must say so. */
+export const isOurs = (form: Form, kind: Kind): boolean => { const { ours = [] } = placeOf(form, kind); return ours.includes('speak') || ours.includes('prepare'); };
 /** “once”, “17 times” or “10 to 12 times” */
 export const often = ({ inTest: [least, most] }: Pick<Place, 'inTest'>, to = 'to'): string => (most === 1 ? 'once' : least === most ? `${least} times` : `${least} ${to} ${most} times`);

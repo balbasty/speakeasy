@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { BANKED } from '../scripts/check-items.ts';
-import { FORMS, formOf, often, placeOf } from '../src/app/items/forms.ts';
-import { KINDS } from '../src/app/items/kinds.ts';
+import { BANKED, checkItems } from '../scripts/check-items.ts';
+import { partlyFrom, skillsFrom } from '../scripts/skills.ts';
+import { FORMS, formOf, isOurs, often, placeOf } from '../src/app/items/forms.ts';
+import { KINDS, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
 import { FRONTS, isBanked, mockNameOf } from '../src/app/items/names.ts';
 import { KIND_IDS, type Kind } from '../src/app/items/types.ts';
+import { hasSaidMix, turnsOf } from '../src/app/items/say.ts';
 import { WHOLE } from '../src/app/lib/phases.ts';
 import { allFour, isHere, missing, notHere } from '../src/app/lib/skills.ts';
+import { banked } from './fixture/bank.ts';
+import { homely } from './fixture/pte-home-b1.ts';
 
 /** What the app said of PTE Academic before it knew a second exam of many short items, written down by hand. Each line: name, official name, section, what it counts for, what is not whole without it, how it is marked, its clock in seconds (to prepare and to speak, one number of its own, or none), seconds to look, how often it comes, the least in the bank, and what it needs. */
 const [S, R, H] = ['speaking-writing', 'reading', 'listening'], WAS: Record<Kind, unknown[]> = {
@@ -53,6 +57,24 @@ describe('the forms of the tests', () => {
   });
   it('hold together', () => { for (const [id, f] of Object.entries(FORMS)) { expect(f.sections, id).toEqual(FRONTS[id]!.sections.map(s => s.id)); const at = Object.keys(f.kinds).map(k => KIND_IDS.indexOf(k as Kind)); expect(at, id).toEqual([...at].sort((a, b) => a - b)); for (const p of Object.values(f.kinds)) { expect(f.sections).toContain(p.section); expect(p.tags.every(s => f.tests.includes(s))).toBe(true); expect(p.least).toBeGreaterThanOrEqual(p.inTest[1]); } } });
   it('say how often a kind comes', () => expect(([[1, 1], [17, 17], [4, 5]] as const).map(inTest => often({ inTest }))).toEqual(['once', '17 times', '4 to 5 times']));
+});
+
+describe('PTE Home B1', () => {
+  const H = { id: 'pte-home-b1' }, form = formOf(H), bank = homely().bank, item = (kind: string) => Array.from({ length: 20 }, () => ({ kind })) as unknown as typeof bank;
+  it('has its own counts and clocks, and says which of them are ours', () => {
+    const row = (k: Kind) => { const { official, counts, tags, clock, look, inTest, least, ours } = placeOf(form, k); return [official, counts.join(' '), tags.join(' '), clock, look, often({ inTest }), least, ours]; };
+    expect(Object.keys(form.kinds)).toEqual(['repeat', 'retell']); expect(row('repeat')).toEqual(['Repeat Sentence', 'speaking listening', 'speaking listening', { is: 'spoken', prepare: 0, speak: 15 }, 3, '17 times', 17, ['speak', 'look']].map(x => (x === 'speaking listening' ? 'listening speaking' : x)));
+    expect(row('retell')).toEqual(['Retell Story', 'listening speaking', 'listening speaking', { is: 'spoken', prepare: 10, speak: 30 }, 3, '4 to 5 times', 5, ['prepare', 'look']]); expect([isOurs(form, 'repeat'), isOurs(form, 'retell'), isOurs(formOf(P), 'repeat')]).toEqual([true, true, false]); expect(form.silence).toBe(undefined);
+  });
+  it('is not complete before the app knows all of its kinds', () => {
+    const all = [...bank, ...item('retell')]; expect([skillsOfBank({ ...H, bank }), touchedIn({ ...H, bank })]).toEqual([[], ['speaking', 'listening']]); expect(skillsOfBank({ ...H, bank: all })).toEqual([]); expect(touchedIn({ ...H, bank: bank.slice(0, 16) })).toEqual([]); expect(form.coming!.map(c => `${c.name}: ${often(c)}`)).toEqual(['Describe a picture: 4 to 5 times', 'Listen and answer: 4 to 5 times']);
+    expect(skillsFrom([homely()])).toEqual({ [H.id]: [] }); expect(partlyFrom([homely()], { [H.id]: [] })).toEqual({ [H.id]: ['speaking', 'listening'] });
+  });
+  it('gives a round of its one kind, and no mix of it', () => { const e = { ...H, bank }; expect([hasSaidMix(e), turnsOf(e, 'repeat', 5, () => 0).length]).toEqual([false, 5]); });
+  it('is checked by its own rules', () => {
+    const says = (x: object) => checkItems({ ...homely(), ...x }).join('\n'), long = (words: number) => ({ bank: [{ ...bank[0]!, recording: { id: bank[0]!.id, speakers: [{ sex: 'f' }], turns: [{ by: 0, text: `${Array.from({ length: words }, () => 'word').join(' ')}.` }] } }] });
+    expect(says({})).toBe(''); expect(says(long(13))).toBe(''); expect(says(long(14))).toContain('14, but it must be 6 to 13'); expect(says({ level: 'B2' })).toContain('“level” must be "B1"'); expect(says({ bank: [{ ...bank[0]!, level: 'B2' }] })).not.toBe(''); expect(says({ bank: [banked().bank.find(i => i.kind === 'essay')] })).not.toBe(''); expect(says({ course: { sections: [] } })).toContain('must wait');
+  });
 });
 
 describe('an exam that tests only two skills', () => {
