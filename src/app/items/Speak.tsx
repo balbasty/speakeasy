@@ -10,15 +10,17 @@ import { CUT, MIC, SILENT } from '../screens/Talk.tsx';
 import { Icon, type IconName } from '../ui/bits.tsx';
 import { Figures } from '../ui/Figures.tsx';
 import { Session } from '../ui/Session.tsx';
+import { drawingOf } from './drawn.ts';
 import { placeOf, type Form } from './forms.ts';
 import { Bar, useOnce, type Hearing } from './Round.tsx';
 import * as say from './say.ts';
 import { ownMost, timesOf, type Speech, type Spoken, type SpokenTo } from './say.ts';
+import type { ItemOf } from './types.ts';
 
 /** One thing to hear, and the time to speak after it. What comes before and afterwards is in Speaking.tsx, in Story.tsx and in Test.tsx. */
 
 const DO: Record<Spoken['kind'], string> = {
-  intro: 'Say a few words about yourself.', 'read-aloud': 'Read the text aloud.', repeat: 'Listen, and say the same sentence.', figure: 'Say what the figure shows. Begin with the most important thing.',
+  intro: 'Say a few words about yourself.', 'read-aloud': 'Read the text aloud.', repeat: 'Listen, and say the same sentence.', figure: 'Say what the figure shows. Begin with the most important thing.', picture: 'Say what you can see: the place, the people, and what they are doing.',
   retell: 'Listen, and say in your own words what it was about.', 'hear-answer': 'Listen to the story. Three questions come after it.', 'short-answer': 'Listen, and answer in a word or two.', discussion: 'Listen, and say who thinks what, and how it ends.', situation: 'Read and listen. Then say what you would say to this person.',
 };
 /** What came of the time to speak. `take`: null without a recording. In memory only, and only until the next exercise. */
@@ -41,7 +43,9 @@ export function Heard({ item, hearing, onPass, onHeard, onAnew, ...rest }: Omit<
 export const Says = ({ children }: { children: ComponentChildren }) => <p class="msg" role="alert"><Icon name="info" size={20} /> <span>{children}</span></p>;
 function Head({ item, head, focus = true }: { item: Spoken; head?: string | undefined; focus?: boolean }) { const top = useRef<HTMLHeadingElement>(null); useLayoutEffect(() => { if (focus) top.current?.focus({ preventScroll: true }); }, []); return <header class="item-head"><h1 ref={top} tabIndex={-1}>{head ?? item.title}</h1><p>{head ? 'Listen, and answer in a few words.' : DO[item.kind]}</p></header>; }
 /** What stays on the page while somebody gets ready and speaks. */
-export const Matter = ({ item }: { item: Spoken }) => (item.kind === 'intro' ? <section class="card"><p>{item.prompt}</p></section> : item.kind === 'read-aloud' ? <section class="card reading"><Paragraphs text={item.text} /></section> : item.kind === 'situation' ? <section class="card"><Paragraphs text={item.text} /></section> : item.kind === 'figure' ? <Figures of={[item.figure]} /> : null);
+export const Matter = ({ item }: { item: Spoken }) => (item.kind === 'intro' ? <section class="card"><p>{item.prompt}</p></section> : item.kind === 'read-aloud' ? <section class="card reading"><Paragraphs text={item.text} /></section> : item.kind === 'situation' ? <section class="card"><Paragraphs text={item.text} /></section> : item.kind === 'figure' ? <Figures of={[item.figure]} /> : item.kind === 'picture' ? <Scene item={item} /> : null);
+/** Whoever cannot see it learns only where it is, because more would be the answer. After the exercise, all that it shows is there in words. */
+const Scene = ({ item: { scene, place } }: { item: ItemOf<'picture'> }) => <div class="drawn"><svg viewBox="0 0 400 300" role="img" aria-label={`A picture of ${place}. To describe it, you must see it.`}>{drawingOf(scene)}</svg></div>;
 
 const NOW: Record<Speech['is'], [IconName, string]> = { prepare: ['clock', 'Get ready'], wait: ['info', 'Your turn'], opening: ['clock', 'Starting the microphone'], speaking: ['practise', 'Speak now'], over: ['tick', 'Finished'] };
 /** The time to get ready, and the time to speak. The words change each time, so nobody needs a tone or a colour. */

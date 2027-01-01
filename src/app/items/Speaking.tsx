@@ -38,6 +38,7 @@ const HOW: Record<Spoken['kind'], string[]> = {
   'read-aloud': ['Read the text for yourself first. Where do you want to pause?', 'Then read it aloud, clearly and without hurry.', 'Afterwards you can listen to yourself, and read along.'],
   repeat: ['You hear one sentence, once.', 'Say it again at once, word for word.', 'Afterwards you hear both, and see the words.'],
   figure: ['Look at the figure. What is the most important thing? Choose two or three details.', 'Then describe it.', 'Afterwards you check the main points, and compare what you said with a model. All numbers are invented.'],
+  picture: ['Look at the picture. Where is it? Who is there, and what are they doing?', 'Then describe it. Say the place first, then the people, then one or two details.', 'Afterwards you check the main points, and compare what you said with an example.'],
   retell: ['You hear a talk of about a minute and a half, once. Take notes on paper: that is closest to the board that you get in the test.', 'Then say what it was about.', 'Afterwards you check the main points, and compare what you said with a model.'],
   'hear-answer': ['You hear a short story, once. You can take notes on paper, as on the board that you get in the test.', 'Then you hear three questions, one after the other. Answer each one in a few words.', 'Afterwards you see the questions and the answers. If you missed one, the story comes back once, at the end of the round.'],
   'short-answer': ['You hear one question, once.', 'Answer at once. One word or two are enough.', 'Then you see the answer, and say if you had it.'],
@@ -48,6 +49,9 @@ const HARD = 'In the test, three seconds of silence can end the recording. Here 
 const NUMBERS = [3, 5, 10] as const;
 /** Where a test tells a story, and not a talk. */
 const STORY = ['You hear a short story, once. You can take notes on paper, as on the board that you get in the test.', 'Then tell it in your own words.', 'Afterwards you check the main points, and compare what you said with a model.'];
+
+/** Which of the times are ours. */
+const WHOSE = { none: '', all: 'This is our choice, because Pearson does not publish the time of the test. ', prepare: 'The time to speak is that of the test. The time to get ready is our choice, because Pearson does not publish it. ', speak: 'The time to get ready is that of the test. The time to speak is our choice, because Pearson does not publish it. ' } as const;
 
 /** The microphone of a page, asked for in the tap on Start. `ask`: what went wrong, or nothing if it is ready, or null if somebody has left meanwhile. */
 export function useMic() {
@@ -85,7 +89,7 @@ export function ItemSpeaking({ exam, of }: { exam: Exam; of: Spoken['kind'] | 's
       {kind === 'hear-answer' && <div class="how-many"><p id="how-answer">How do you want to answer?</p><div class="seg" role="group" aria-labelledby="how-answer"><button type="button" aria-pressed={!types} onClick={() => setTypes(false)}>Speak</button><button type="button" aria-pressed={types} onClick={() => setTypes(true)}>Type</button></div>
         <p class="soft">{types ? 'In the test you speak. Typing is for places where you cannot. The app checks what you type, and there is no clock.' : 'As in the test. Afterwards you see the answers, and say yourself which ones you had.'}</p></div>}
       {typed ? <><div class="row"><button type="button" class="btn main" onClick={() => void begin(false)}>Start</button></div><p class="soft">You need sound: headphones are best. Your points are saved from the third exercise on. What you type is not.</p></> : <><div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>{ours ? 'With a clock' : 'As in the test'}</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div>
-        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} ${kind === 'hear-answer' ? 'for each answer' : 'to speak'}. ${!ours ? '' : info!.ours!.includes('speak') ? 'This is our choice, because Pearson does not publish the time of the test. ' : 'The time to speak is that of the test. The time to get ready is our choice, because Pearson does not publish it. '}The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
+        <p class="soft">{!timed ? 'There is no clock while you get ready and speak. You begin and stop with a tap.' : kind ? `${prepare ? `You have ${inWords(prepare)} to get ready, and ` : 'You have '}${inWords(speak)} ${kind === 'hear-answer' ? 'for each answer' : 'to speak'}. ${WHOSE[info!.ours?.includes('speak') ? (prepare && !info!.ours.includes('prepare') ? 'speak' : 'all') : info!.ours?.includes('prepare') ? 'prepare' : 'none']}The microphone opens by itself.` : 'The microphone opens by itself, and the time to speak is short.'}</p></div>
       <div class="row"><button type="button" class="btn main" onClick={() => void begin(true)}>Start and record</button><button type="button" class="btn" onClick={() => void begin(false)}>Start without recording</button></div>
       <p class="soft">{(kind ? KINDS[kind].needs.sound : true) && 'You need sound: headphones are best. '}The microphone is on only while you speak. A recording is only on this page. It is deleted when you go on or leave.</p></>}</section>
   </Frame>;
@@ -134,10 +138,11 @@ export function Compare({ form, item, said, open, again = false, hearing, onTick
     {item.kind === 'repeat' && <section class="card"><h2>The sentence</h2><p class="heard-sentence">{item.recording.turns[0]!.text}</p></section>}
     {said.take && <HeardIt item={item} wav={said.take.blob} />}
     {hasSound(item) && <div onClickCapture={() => setMine(false)}><Replay of={item.recording} hearing={yours ? { ...hearing, sound: 'idle' } : hearing} words={item.kind === 'retell' || item.kind === 'discussion'} /></div>}
-    {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : placeOf(form, item.kind).story ? 'story' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick?.(ts); }} /></section>}
+    {item.kind === 'picture' && <><Matter item={item} /><section class="card flat"><details><summary>Read what is in the picture</summary><p>{item.shows}</p></details></section></>}
+    {points.length > 0 && <section class="card"><h2>{item.kind === 'figure' || item.kind === 'picture' ? 'The main points' : `The main points of the ${item.kind === 'discussion' ? 'discussion' : placeOf(form, item.kind).story ? 'story' : 'talk'}`}</h2><p>Tick each one that you said. Your words can be different.</p><Checks list={[...points]} ticks={ticks} disabled={false} onChange={ts => { setTicks(ts); onTick?.(ts); }} /></section>}
     {open && 'model' in item && <section class="card"><h2 ref={model} tabIndex={-1}>An example</h2><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></section>}
     {!onRedo && 'model' in item && <section class="card flat"><details><summary>Show an example</summary><p class="soft">There are many other good answers.</p><Paragraphs text={item.model} /></details></section>}
-    <Matter item={item} />{!hasSound(item) || item.kind !== 'short-answer' ? <p class="soft">{JUDGE} Only you, or a person who listens, can say how good it was.</p> : null}
+    {item.kind !== 'picture' && <Matter item={item} />}{!hasSound(item) || item.kind !== 'short-answer' ? <p class="soft">{JUDGE} Only you, or a person who listens, can say how good it was.</p> : null}
   </>;
 }
 /** “An apple” is as right as “apple”, and the page says so once. */

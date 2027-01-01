@@ -5,7 +5,7 @@ import { MOST } from '../src/app/items/run.ts';
 import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
 import { answersTo, questionIn, verdictOf, type Story } from '../src/app/items/story.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
-import { KIND_IDS, type Course, type Item, type Kind, type SectionId } from '../src/app/items/types.ts';
+import { KIND_IDS, SCENES, type Course, type Item, type Kind, type SectionId } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
 import { figuresForm, fromFigures } from './check-charts.ts';
 import { heardWords, saidIn } from './check-heard.ts';
@@ -23,7 +23,7 @@ const RULES: Record<string, Rules> = {
   },
   'pte-home-b1': { // all lengths are our choice: Pearson does not say them
     fixed: { name: 'PTE Home B1', level: 'B1', source: 'https://www.pearsonpte.com/pte-home/pte-home-b1/' }, levels: ['B1'],
-    words: { repeat: [6, 13], retell: [70, 100], 'hear-answer': [70, 100] }, models: { retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },
+    words: { repeat: [6, 13], retell: [70, 100], 'hear-answer': [70, 100] }, models: { picture: [45, 80], retell: [40, 70] }, minutes: { 'speaking-listening': [22, 22] },
   },
 };
 /** The fields of the file that are always the same. */
@@ -34,7 +34,7 @@ const ENOUGH = 8, SHARE = 0.15;
 type Checked = Played | Written | Spoken;
 const ALL = [...PLAYED, ...WRITTEN, ...SPOKEN];
 /** The fields of what is spoken, beside those of every item. */
-const SAID: Record<Spoken['kind'], string[]> = { intro: ['prompt'], 'read-aloud': ['text'], repeat: ['recording'], figure: ['figure', 'points', 'model'], retell: ['recording', 'points', 'model'], 'hear-answer': ['recording', 'asks'], 'short-answer': ['recording', 'accept'], discussion: ['recording', 'points', 'model'], situation: ['text', 'recording', 'model'] };
+const SAID: Record<Spoken['kind'], string[]> = { intro: ['prompt'], 'read-aloud': ['text'], repeat: ['recording'], figure: ['figure', 'points', 'model'], picture: ['scene', 'place', 'shows', 'points', 'model'], retell: ['recording', 'points', 'model'], 'hear-answer': ['recording', 'asks'], 'short-answer': ['recording', 'accept'], discussion: ['recording', 'points', 'model'], situation: ['text', 'recording', 'model'] };
 type Obj = Record<string, unknown>;
 type Bad = (what: string) => void;
 const wordsIn = (s: string): number => s.replace(/\[\d+\]/g, 'x').split(/\s+/).filter(Boolean).length, isText = (x: unknown): x is string => typeof x === 'string';
@@ -54,7 +54,7 @@ function shaped(x: unknown, bad: Bad): x is Checked {
   if (!ALL.some(k => k === kind)) { no(`the kind “${String(kind)}” does not exist`); return false; }
   const o = obj(x, '', [...base, ...(SPOKEN.some(k => k === kind) ? SAID[kind as Spoken['kind']] : kind === 'order' ? ['parts', 'links', 'start'] : kind === 'gap-list' ? ['text', 'gaps'] : kind === 'gap-bank' ? ['text', 'gaps', 'spares'] : kind === 'hear-gaps' ? ['text', 'gaps', 'recording'] : kind === 'spot' ? ['text', 'wrong', 'recording'] : kind === 'dictation' ? ['text', 'recording'] : kind === 'hear-end' || kind === 'hear-summary' ? ['options', 'recording'] : kind === 'hear-all' || kind === 'hear-one' ? ['ask', 'options', 'recording'] : kind === 'sum-text' ? ['text', 'points', 'model'] : kind === 'sum-heard' ? ['points', 'model', 'recording'] : kind === 'essay' ? ['prompt', 'checklist', 'model'] : ['text', 'ask', 'options'])], typeof x === 'object' && x && 'recording' in x ? ['look', ...(kind === 'dictation' ? ['accept'] : [])] : []);
   const number = (n: unknown, at: string) => { if (!Number.isInteger(n) || (n as number) < 0) no(`${at} must be a whole number`); };
-  text(o.id, 'id'); text(o.title, 'title'); for (const f of ['text', 'ask', 'prompt', 'model']) if (f in o) text(o[f], f); for (const f of ['points', 'checklist']) if (f in o) list(o[f], f, text);
+  text(o.id, 'id'); text(o.title, 'title'); for (const f of ['text', 'ask', 'prompt', 'model', 'scene', 'place', 'shows']) if (f in o) text(o[f], f); for (const f of ['points', 'checklist']) if (f in o) list(o[f], f, text);
   if (kind === 'short-answer') list(o.accept, 'accept', text);
   else if (kind === 'figure') { // by the same rules as the figures of LanguageCert Academic and IELTS Academic
     const wrong = (p: string, what: string) => { no(`${p} ${what}`); }, form = figuresForm({ bad: wrong, obj: (y, p, fields) => obj(y, `${p}: `, fields), text: (y, p) => { text(y, p); return isText(y) ? y : ''; }, list: (y, p, least, most, read) => { if (!Array.isArray(y)) { no(`${p} must be a list`); return []; } if (y.length < least || y.length > most) no(`${p}: ${y.length}, but it must be ${least} to ${most}`); return y.map((z, k) => read(z, `${p}[${k}]`)); } });
@@ -121,6 +121,10 @@ function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, d
   if (i.kind === 'read-aloud') within('words in the text', wordsIn(i.text), 35, 60); if (i.kind === 'intro') within('words in the question', wordsIn(i.prompt), 15, 70);
   if (i.kind === 'situation' && said !== i.text.replace(/\n\n/g, ' ')) bad('the text is not what is said');
   if (i.kind === 'figure') fromFigures('', { prompt: '', model: `${i.model} ${i.points.join(' ')}` }, [i.figure], (p, what) => { bad(`${p.trim()} ${what}`); });
+  if (i.kind === 'picture') { // the page names the place before anybody has spoken, and nothing else
+    if (!SCENES.some(s => s === i.scene)) bad(`there is no picture “${i.scene}”`); if (!/^(an?|the) \p{Ll}[\p{Ll} ]+$/u.test(i.place)) bad(`the place “${i.place}” must be like “a kitchen”`); within('words about what is in it', wordsIn(i.shows), 35, 100);
+    if (!/\bI can see\b/.test(i.model)) bad('the model must have “I can see”'); if ((i.model.match(/\b(?:is|are) (?:\p{Ll}+ )?\p{Ll}+ing\b/gu) ?? []).length < 2) bad('the model must say at least twice what somebody is doing'); if (!/\b(maybe|perhaps|probably|I think)\b/i.test(i.model)) bad('the model must have a guess, such as “maybe”');
+  }
   if (i.kind === 'short-answer') {
     within('answers', i.accept.length, 1, 6); different(i.accept, 'answers'); const plain = (t: string) => ` ${t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()} `;
     for (const a of answersOf(i)) if (plain(i.title).includes(plain(a))) bad(`the title gives “${a}” away`); // a question may name it: “a library or a hospital?”
@@ -190,13 +194,14 @@ function together(all: readonly (Checked)[], bad: Bad): void {
     if (items.length >= ENOUGH && Math.abs(a - b) > b / 5) bad(`${kind}: the right options have ${Math.round(a)} letters on average and the wrong ones ${Math.round(b)}. More than a fifth apart gives the answer away`);
   }
   const ids = new Map<string, number>(), titles = new Map<string, string>(); for (const i of all) { if (ids.has(i.id)) bad(`the id “${i.id}” is used twice`); ids.set(i.id, 1); const t = `${i.kind} ${i.title.toLowerCase()}`; if (titles.has(t)) bad(`${titles.get(t)} and ${i.id} have the same title`); titles.set(t, i.id); }
+  const scenes = all.flatMap(i => (i.kind === 'picture' ? [i.scene] : [])); if (new Set(scenes).size < scenes.length) bad('a picture is there twice');
   // The state takes a score of at most 200 for one practice.
   const most = bank.map(i => markOf(i, {}).of).sort((a, b) => b - a).slice(0, MOST).reduce((n, x) => n + x, 0); if (most > 200) bad(`a round could give ${most} points, which cannot be stored`);
 }
 
 /** The sections of the test: each kind in its section, once, in the order of the test, as often as the test has it, and with enough items. All minutes are inside the official span. */
 function courseFits(x: unknown, form: Form, { minutes }: Rules, bank: readonly Item[], bad: Bad): void {
-  const parts = (x as Course | undefined)?.sections, ids = form.sections; if (x === undefined) return; if (form.coming?.length) return bad('“course” must wait until the app has every kind of the test');
+  const parts = (x as Course | undefined)?.sections, ids = form.sections; if (x === undefined) return;
   if (!Array.isArray(parts) || parts.map(s => s?.id).join() !== ids.join()) return bad(`“course” must have the sections ${ids.join(', ')}`);
   for (const s of parts) {
     const [least, most] = minutes[s.id]!, kinds = KIND_IDS.filter(k => form.kinds[k]?.section === s.id), shared = kinds.some(k => form.kinds[k]!.clock.is === 'shared'); if (!(s.minutes >= least && s.minutes <= most)) bad(`course ${s.id}: ${s.minutes} minutes are outside ${least} to ${most}`);

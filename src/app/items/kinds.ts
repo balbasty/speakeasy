@@ -11,6 +11,7 @@ export const KINDS: Record<Kind, KindInfo> = {
   'read-aloud': kind('Read a text aloud', 'self', SAID),
   repeat: kind('Say it again', 'self', BOTH),
   figure: kind('Describe a figure', 'self', SAID),
+  picture: kind('Describe a picture', 'self', SAID),
   retell: kind('Say what you heard', 'self', BOTH),
   'hear-answer': kind('Listen and answer', 'self', BOTH),
   'short-answer': kind('Answer in a word or two', 'self', BOTH),
@@ -38,8 +39,8 @@ export interface Banked { id: string; bank?: readonly Item[]; course?: Course }
 /** The kinds that a bank holds enough of for its test, in the order of the test. */
 export const kindsIn = (e: Banked): Kind[] => { const { kinds } = formOf(e), bank = e.bank ?? []; return KIND_IDS.filter(k => bank.filter(i => i.kind === k).length >= (kinds[k]?.least ?? Infinity)); };
 const ofSkill = ({ kinds }: Form, s: Skill) => KIND_IDS.filter(k => kinds[k]?.tags.includes(s));
-/** The skills that are here: every kind of the test that belongs to one must be, also those that the app does not know yet. */
-export function skillsOfBank(e: Banked): Skill[] { const here = kindsIn(e), form = formOf(e); return form.tests.filter(s => ofSkill(form, s).every(k => here.includes(k)) && !form.coming?.some(c => c.tags.includes(s))); }
+/** The skills that are here: every kind of the test that belongs to one must be. */
+export function skillsOfBank(e: Banked): Skill[] { const here = kindsIn(e), form = formOf(e); return form.tests.filter(s => ofSkill(form, s).every(k => here.includes(k))); }
 /** The skills that have something here, whether they are whole or not. */
 export function touchedIn(e: Banked): Skill[] { const here = kindsIn(e), form = formOf(e); return form.tests.filter(s => ofSkill(form, s).some(k => here.includes(k))); }
 /** The sections of the test that can be done here: the bank holds enough of every kind. */

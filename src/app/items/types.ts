@@ -5,12 +5,16 @@ import type { Recording } from '../lib/types.ts';
 /** An exam of many short items, such as PTE Academic or PTE Home: its content is one flat list, `bank`, and each item names its kind. What a kind is in the app is in kinds.ts, and what a test does with it in forms.ts. Skills are only labels there. */
 export const READ_KINDS = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right'] as const; // in the order of the test, as all three lists are
 export const HEAR_KINDS = ['sum-heard', 'hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'] as const;
-export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'hear-answer', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
+export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'picture', 'retell', 'hear-answer', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
 export const KIND_IDS = [...SAY_KINDS, ...READ_KINDS, ...HEAR_KINDS] as const;
 export type Kind = (typeof KIND_IDS)[number];
 /** What a practice of several kinds is stored as. No name here may be a `Phase`: a test says so. */
 export const MIXED = 'mixed';
 export type SectionId = 'speaking-writing' | 'reading' | 'listening' | 'speaking-listening';
+
+/** The pictures that there are to describe: our own drawings, in src/app/ui/scenes/. */
+export const SCENES = ['kitchen', 'park', 'market'] as const;
+export type SceneId = (typeof SCENES)[number];
 
 interface Base { id: string; title: string; level: 'B1' | 'B2' }
 /** `proof`: the words of the text that show it, for a right one. */
@@ -43,7 +47,9 @@ export type Item = Base & (
   | ({ kind: 'retell'; points: string[]; model: string } & Sound)
   | ({ kind: 'discussion'; points: string[]; model: string } & Sound)
   | ({ kind: 'situation'; text: string; model: string } & Sound) | { kind: 'read-aloud'; text: string } | { kind: 'intro'; prompt: string }
-  | { kind: 'figure'; figure: Figure; points: string[]; model: string });
+  | { kind: 'figure'; figure: Figure; points: string[]; model: string }
+  /** `place`: where it is, such as “a kitchen”, and all that is said about it before somebody has described it. `shows`: what is in it, for afterwards. */
+  | { kind: 'picture'; scene: SceneId; place: string; shows: string; points: string[]; model: string });
 export type ItemOf<K extends Kind> = Extract<Item, { kind: K }>;
 
 /** How the time of a kind runs with the clock on. `shared`: the clock of its section. `own`: seconds for each item. `spoken`: seconds to prepare and to speak. */

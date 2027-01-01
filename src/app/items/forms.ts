@@ -12,12 +12,7 @@ export interface Form {
   score: string;
   /** Whether silence can end a recording in the test. Left out where nobody says it. */
   silence?: true;
-  /** What the test also has, and the app does not know yet. A skill of it is not complete before that. */
-  coming?: readonly Coming[];
 }
-
-/** A kind of item that the app does not have: its name there will be this one. */
-export interface Coming { name: string; inTest: readonly [number, number]; tags: readonly Skill[] }
 
 const place = (official: string, section: SectionId, counts: readonly Skill[], tags: readonly Skill[], clock: Timing, inTest: readonly [number, number], least: number, look?: number): Place => ({ official, section, counts, tags, clock, inTest, least, ...(look && { look }) });
 const SHARED: Timing = { is: 'shared' }, own = (secs: number): Timing => ({ is: 'own', secs }), spoken = (prepare: number, speak: number): Timing => ({ is: 'spoken', prepare, speak });
@@ -52,15 +47,15 @@ const ACADEMIC: Form = {
     dictation: place('Write from Dictation', 'listening', LW, L, SHARED, [3, 4], 4, 7),
   },
 };
-/** How often each kind comes is from Pearson's page about the test, read on 31 December 2026, and, where that has no number, from its specification of June 2022. Neither says how long somebody can speak, but for a story. */
+/** How often each kind comes is from Pearson's page about the test, read on 31 December 2026, and, where that has no number, from its specification of June 2022. Neither says how long somebody can speak, but for a story, or get ready, but for a picture. */
 const HOME_B1: Form = {
   tests: ['speaking', 'listening'], sections: FRONTS['pte-home-b1']!.sections.map(s => s.id), score: 'a test result',
   kinds: {
     repeat: { ...place('Repeat Sentence', 'speaking-listening', LS, LS, spoken(0, 15), [17, 17], 17, 3), ours: ['speak', 'look'] },
+    picture: { ...place('Describe Image', 'speaking-listening', S, S, spoken(25, 40), [4, 5], 5), ours: ['speak'] }, // the 40 seconds are those of the figures in PTE Academic
     retell: { ...place('Retell Story', 'speaking-listening', LS, LS, spoken(10, 30), [4, 5], 5, 3), story: true, ours: ['prepare', 'look'] },
     'hear-answer': { ...place('Story: Listen and Answer', 'speaking-listening', LS, LS, spoken(0, 10), [4, 5], 5, 3), story: true, ours: ['speak', 'look'] }, // the 10 seconds are those of the short questions in PTE Academic
   },
-  coming: [{ name: 'Describe a picture', inTest: [4, 5], tags: S }],
 };
 export const FORMS: Readonly<Record<string, Form>> = { 'pte-academic': ACADEMIC, 'pte-home-b1': HOME_B1 };
 /** Only for an exam with a bank. Nothing falls back on another test: its times would look like facts. */

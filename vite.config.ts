@@ -147,6 +147,7 @@ function partsOf(bundle: Bundle, page: string, exams: readonly string[]): string
   const start = new Set([...page.matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)].map(m => m[1]!)), size = (f: string) => Buffer.byteLength(bundle[f]!.code ?? bundle[f]!.source ?? ''), out = [...start].map(f => `start:${f}:${size(f)}`);
   const add = (name: string, module: RegExp) => { const c = Object.values(bundle).find(o => o.type === 'chunk' && o.moduleIds?.some(m => module.test(m))); if (!c) throw new Error(`No file was made of ${module}`); for (const f of withImports(bundle, c.fileName)) if (!start.has(f)) out.push(`${name}:${f}:${size(f)}`); };
   for (const id of exams) add(`exam-${id}`, new RegExp(`/(content|fixture)/${id}(-spoken|-heard|-read)?\\.(json|ts)$`));
+  if (exams.includes('pte-home-b1')) add('exam-pte-home-b1', /\/src\/app\/ui\/scenes\/index\.ts$/); // its pictures come with it
   add('sync', /\/src\/app\/sync\/Sync\.tsx$/); add('general', /\/src\/app\/general\/known\.ts$/); add('rest', /\/src\/app\/rest\.tsx$/);
   for (const f of Object.keys(bundle)) if (/\/(cabin-latin-wght|young-serif-latin-400)-normal-[\w-]+\.woff2$/.test(f)) out.push(`font:${f}:${size(f)}`);
   return out.join(' ');

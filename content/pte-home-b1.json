@@ -2944,6 +2944,56 @@
         "The guards shared their breakfast with them."
       ],
       "model": "Once a year, some families can sleep in the museum. This year a man went there with his son. They slept under a whale and walked round in the dark with a guide. The son was so excited that his father hardly slept. In the morning they had no food, so the guards gave them some of theirs."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-kitchen",
+      "title": "In the kitchen",
+      "level": "B1",
+      "scene": "kitchen",
+      "place": "a kitchen",
+      "shows": "A man with an apron stands in the middle and stirs something in a big pot on the cooker. Steam comes out of the pot. On the left, a girl stands at a table and cuts tomatoes. There is a bowl of salad next to her. A black cat sits on the floor, on the right. Behind them there is a window with a plant, and the sun is shining. High on the right, there is a shelf with jars.",
+      "points": [
+        "It is a kitchen.",
+        "A man is cooking.",
+        "A girl is cutting vegetables at the table.",
+        "A cat is sitting on the floor."
+      ],
+      "model": "I can see a kitchen with two people in it. In the middle, a man is cooking something in a big pot. He is wearing an apron. On the left, a girl is standing at the table and cutting tomatoes. Maybe she is his daughter, and they are making dinner together. On the right, there is a black cat on the floor. I think it is hungry too. The sun is shining outside."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-park",
+      "title": "In the park",
+      "level": "B1",
+      "scene": "park",
+      "place": "a park",
+      "shows": "An old man sits on a bench under a tree, on the left, and reads a newspaper. In the middle, a woman runs along the path with a brown dog on a lead. On the right, a boy flies a red and yellow kite. Behind them there is a small lake with two ducks. The sun is shining, and there are two clouds and some hills.",
+      "points": [
+        "It is a park, and the weather is good.",
+        "An old man is reading a newspaper on a bench.",
+        "A woman is running with a dog.",
+        "A child is flying a kite.",
+        "There are two ducks on the water."
+      ],
+      "model": "This is a park on a sunny day. On the left, I can see an old man on a bench. He is reading a newspaper under a tree. In front of him, a young woman is running with her dog. On the right, a boy is playing with a red kite. He looks happy. Behind them, there is a small lake with two ducks. Maybe it is Sunday, because nobody is in a hurry."
+    },
+    {
+      "kind": "picture",
+      "id": "pi-market",
+      "title": "At the market",
+      "level": "B1",
+      "scene": "market",
+      "place": "a market",
+      "shows": "A man in a green shirt stands behind a stall with a red and white roof. He sells tomatoes, bananas and green apples. In front of it, a woman in a pink top and a blue skirt holds out her hand for a paper bag. She has a basket with fruit and vegetables in her other hand. On the left, a red bicycle stands in the street. Behind them there are houses in different colours.",
+      "points": [
+        "It is a market, or a street with a stall.",
+        "A man is selling fruit and vegetables.",
+        "A woman is buying something.",
+        "She has a basket in her hand.",
+        "There is a bicycle on the left."
+      ],
+      "model": "I can see a market in a small town. A man is standing behind his stall. He is selling tomatoes, bananas and apples. In front of him, a woman is buying some fruit, and she is carrying a basket. On the left, there is a red bicycle. Maybe it is hers, and she came to the market by bike. Behind the stall, I can see some colourful houses."
     }
   ]
 }

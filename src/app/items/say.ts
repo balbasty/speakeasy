@@ -6,7 +6,7 @@ import { FEWEST, MOST } from './run.ts';
 import { SAY_KINDS, type Item, type ItemOf, type Kind } from './types.ts';
 
 /** The kinds where somebody speaks. Nobody marks it: the learner listens to it, and compares. */
-export const SPOKEN = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'hear-answer', 'short-answer', 'discussion', 'situation'] as const satisfies readonly Kind[];
+export const SPOKEN = ['intro', 'read-aloud', 'repeat', 'figure', 'picture', 'retell', 'hear-answer', 'short-answer', 'discussion', 'situation'] as const satisfies readonly Kind[];
 export type Spoken = ItemOf<(typeof SPOKEN)[number]>;
 /** Those with something to hear first. */
 export type SpokenTo = Extract<Spoken, { recording: unknown }>;

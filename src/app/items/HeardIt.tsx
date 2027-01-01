@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { HELP } from '../../safety/help.ts';
 import { answers, possible } from '../examiner/answers.ts';
@@ -19,9 +20,9 @@ const OVER = {
 } as const;
 const WHAT = { text: ['Check the words', 'compares it with what you had to say'], answer: ['Check my answer', 'looks for one of the right answers'], free: ['Show my words', 'shows it to you'] } as const;
 
-/** After a recording, for whoever asks: what a small model hears in it. The words are only on this page, and only as text. */
-export function HeardIt({ item, wav }: { item: Spoken; wav: Blob }) {
-  const [now, setNow] = useState<Now>({ is: 'idle' }), [m, setModel] = useState<Model | null>(null), ear = useRef<Ear | null>(null), top = useRef<HTMLHeadingElement>(null), against = againstOf(item), [ask, does] = WHAT[against.is], busy = now.is === 'start' || now.is === 'listen';
+/** After a recording, for whoever asks: what a small model hears in it. The words are only on this page, and only as text. `against`: where the recording is only a part of the item. `children`: which part. */
+export function HeardIt({ item, wav, against = againstOf(item), children }: { item: Spoken; wav: Blob; against?: Against; children?: ComponentChildren }) {
+  const [now, setNow] = useState<Now>({ is: 'idle' }), [m, setModel] = useState<Model | null>(null), ear = useRef<Ear | null>(null), top = useRef<HTMLHeadingElement>(null), [ask, does] = WHAT[against.is], busy = now.is === 'start' || now.is === 'listen';
   useEffect(() => () => { ear.current?.end(); ear.current = null; }, []);
   useEffect(() => { if (now.is === 'done' || now.is === 'help' || now.is === 'gone') top.current?.focus({ preventScroll: true }); }, [now.is]);
   if (!possible()) return null;
@@ -36,7 +37,7 @@ export function HeardIt({ item, wav }: { item: Spoken; wav: Blob }) {
     } catch { setNow({ is: 'lost' }); }
   };
   const stop = () => { ear.current?.end(); ear.current = null; setNow({ is: 'idle' }); };
-  return <section class="card heard-it"><h2 ref={top} tabIndex={-1}>What did the app hear? <Rough /></h2>
+  return <section class="card heard-it"><h2 ref={top} tabIndex={-1}>What did the app hear? <Rough /></h2>{children}
     {now.is === 'gone' && m ? <Files m={m} onHere={() => setNow({ is: 'idle' })} />
       : now.is === 'help' ? <div class="help" role="alert" data-help={now.why}>{HELP[now.why].map(l => <p key={l}>{l}</p>)}<p class="soft">The microphone is off. The app keeps no note of this.</p></div>
       : now.is === 'done' ? <Words against={against} heard={now.heard} />

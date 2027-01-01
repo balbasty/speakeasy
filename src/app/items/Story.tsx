@@ -5,6 +5,7 @@ import { asSentence, Icon, plain } from '../ui/bits.tsx';
 import { Session } from '../ui/Session.tsx';
 import type { Form } from './forms.ts';
 import type { Hands } from '../lib/hands.ts';
+import { HeardIt } from './HeardIt.tsx';
 import { Bar, Replay, useOnce, useSeen, type Hearing } from './Round.tsx';
 import { Heard, Says, type Place, type Said } from './Speak.tsx';
 import * as story from './story.ts';
@@ -65,8 +66,15 @@ function After({ item, given, typed, again, last, hearing, title, aside, onLeave
       {sound === 'blocked' && <p role="alert">Your browser did not play it. Tap again.</p>}
       <p class="soft">{typed ? 'The app knows only these answers. If yours means the same, it was right too.' : 'Your words can be different. Only the meaning counts.'}{took && ' The recordings are deleted when you go on or leave.'}</p>
       <p><button type="button" class="btn quiet" onClick={onRedo}>Do it again</button></p></section>
+    {!typed && took && <HeardEach item={item} given={given} />}
     <div onClickCapture={() => setMine(-1)}><Replay of={item.recording} hearing={yours ? { ...hearing, sound: 'idle' } : hearing} /></div>
   </Session>;
+}
+/** One question at a time: another one ends the model, which listens to one recording only. */
+function HeardEach({ item, given }: { item: Story; given: readonly Given[] }) {
+  const takes = item.asks.flatMap((q, k) => { const take = given[k]!.said?.take; return take ? [{ k, wav: take.blob, accept: q.accept }] : []; }), [k, setK] = useState(takes[0]!.k), now = takes.find(t => t.k === k)!, moved = useRef(false);
+  useLayoutEffect(() => { if (moved.current) document.getElementById(`heard-${k}`)?.focus({ preventScroll: true }); }, [k]); // the card is a new one
+  return <HeardIt key={k} item={item} wav={now.wav} against={{ is: 'answer', accept: now.accept }}>{takes.length > 1 && <div class="how-many"><p id="heard-which">Your answer to</p><div class="seg" role="group" aria-labelledby="heard-which">{takes.map(t => <button key={t.k} id={`heard-${t.k}`} type="button" aria-pressed={t.k === k} onClick={() => { moved.current = true; setK(t.k); }}><span class="sr">question </span>{t.k + 1}</button>)}</div></div>}</HeardIt>;
 }
 /** Right or wrong in words and with a sign. What was typed is only ever shown as text. */
 function Marked({ q, text }: { q: Question; text: string }) {

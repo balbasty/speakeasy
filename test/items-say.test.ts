@@ -11,8 +11,8 @@ import type { Item, ItemOf } from '../src/app/items/types.ts';
 import { addPractice, keyOf, newState, parseState } from '../src/app/lib/state.ts';
 import { banked } from './fixture/bank.ts';
 
-/** Those of PTE Academic. A story with questions is in items-story.test.ts. */
-const SAID = SPOKEN.filter(k => k !== 'hear-answer');
+/** Those of PTE Academic. A story with questions is in items-story.test.ts, and a picture in items-forms.test.ts. */
+const SAID = SPOKEN.filter(k => k !== 'hear-answer' && k !== 'picture');
 const { bank } = banked(), first = <K extends Spoken['kind']>(kind: K) => structuredClone(bank.find(i => i.kind === kind)) as unknown as ItemOf<K>, none = () => 0, F = FORMS['pte-academic']!, E = (bank: readonly Item[]) => ({ id: 'pte-academic', bank });
 const P = 'pte-academic', turns = (kind: Spoken['kind'] | 'speaking', n = 5) => turnsOf(E(bank), kind, n, none), spoke = (ts: readonly Turn[], secs: number, more: Partial<Told> = {}): Record<string, Told> => Object.fromEntries(ts.map(t => [t.item.id, { secs, ticked: [], missed: [], ...more }]));
 
