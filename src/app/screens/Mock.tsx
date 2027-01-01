@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { MicError } from '../../recorder.ts';
-import { practiceOf } from '../lib/count.ts';
+import { leastOf, practiceOf, tappedOf } from '../lib/count.ts';
 import { soundsOf } from '../lib/exams.ts';
-import { linesIn, planOf, spokenIn, type Mock, type Plan } from '../lib/mock.ts';
+import { didIn, linesIn, planOf, tappedIn, type Mock, type Plan } from '../lib/mock.ts';
 import { uses } from '../lib/next.ts';
 import { WHOLE, hereOf, inLetters, inList, mockName, mockTime, nameOf, partCalled, shortOf, skillOf, wholeOf } from '../lib/phases.ts';
 import { Player, type Sound } from '../lib/player.ts';
@@ -18,7 +18,7 @@ import { reached } from '../lib/script.ts';
 import { addPractice } from '../lib/state.ts';
 import { store } from '../lib/store.ts';
 import { aboutOf } from '../lib/talk.ts';
-import { asMinutes, asksIn, bySkill, isLed, sittingsOf, numberOf, pointsOf, type Exam } from '../lib/types.ts';
+import { asMinutes, asksIn, bySkill, isLed, isTapped, sittingsOf, numberOf, pointsOf, type Exam } from '../lib/types.ts';
 import type { Leg } from '../lib/whole.ts';
 import { Icon, Title, upper } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
@@ -43,7 +43,7 @@ export function MockExam({ exam, leg }: { exam: Exam; leg?: Leg }) {
   /** A part that is finished is saved at once, as a practice of that part. */
   const keep = (m: Mock, at: number) => {
     const { phase, script } = m.plan.parts[at - 1]!, about = phase === 'interactive' ? (m.plan.task ? [m.plan.task.id] : []) : phase === 'conversation' ? aboutOf(m.course.areas, m.course.asked) : script ? reached(script, m.runs[at]!.turns.flatMap(t => (t.who === 'examiner' ? [t.line.id] : []))) : [];
-    const practice = practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])));
+    const practice = isTapped(phase) ? tappedOf(phase, about, tappedIn(m.runs[at]!).map(t => t.right), m.runs[at]!.used / 1000) : practiceOf(phase, about, m.runs[at]!.turns.flatMap(t => (t.who === 'you' ? [t.secs] : [])), undefined, leastOf(exam));
     if (practice) { store.update(s => addPractice(s, exam.id, practice)); setSaved(x => ({ ...x, [at]: practice.id })); }
   };
   const run = useExam(exam, player, keep);
@@ -55,19 +55,19 @@ export function MockExam({ exam, leg }: { exam: Exam; leg?: Leg }) {
 
   const who = asksIn(exam), { way: chosen } = useWay(), listens = chosen !== 'tap' && canListen(), { tried } = useAnswers(), match = listens && chosen === 'match' && !!exam.conversation, hears = match && tried;
   if (stage === 'check' && plan) return <Check name={mockName(exam)} back={leg ? WHOLE : mockName(exam)} player={player} sound={sound} plan={plan} minutes={hereOf(exam) ? exam.mock.minutes + 3 : exam.mock.minutes} listens={listens} who={who} onBack={() => { player.stop(); if (leg) return leg.back(); cast.again(); to('before'); }} onStart={record => { run.begin(plan, record); to('exam'); }} />;
-  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => { leg?.over(); if (m.runs.some(r => spokenIn(r) > 0)) to('review'); else if (leg) leg.onward.go(); else way.exit(); }} />;
+  if (stage === 'exam' && run.mock) return <MockTalk exam={exam} run={run} mock={run.mock} sound={sound} words={words} way={way} form={exam.topic ? topic.chosen : null} onDone={m => { leg?.over(); if (m.runs.some(didIn)) to('review'); else if (leg) leg.onward.go(); else way.exit(); }} />;
   if (stage === 'review' && run.mock) return <MockReview exam={exam} mock={run.mock} saved={saved} words={words} recorded={run.recorded} way={way} {...leg && { leg }} />;
 
   const { mock } = exam, others = [...(exam.heard ? ['the listening'] : []), ...sittingsOf(exam).map(s => `the ${skillOf(s)}`)], led = isLed(exam), card = exam.talk?.topics.some(t => t.card), sometimes = exam.interactive ? 'what you asked about' : exam.decide ? 'what you talked about' : exam.topic || (exam.conversation && !exam.conversation.neutral) ? 'that you asked something' : null; // null: every part goes on by itself
   return (
     <Frame page="practise">
       <Title sub={<>{wholeOf(exam)} in one go. It takes {mockTime(exam)} minutes.{bySkill(exam) ? ` This is only the ${hereOf(exam)}. ${upper(inList(others))} ${others.length > 1 ? 'have mock exams of their own' : 'has a mock exam of its own'}.${exam.partly ? ` ${upper(inList(exam.partly.missing))} ${exam.partly.missing.length > 1 ? 'are' : 'is'} not here yet.` : ''}` : exam.partly && ` This is only the ${hereOf(exam)}: ${inList(exam.partly.missing)} are not here yet.`}</>} art={<Spot part="mock" />}>{mockName(exam)}</Title>
-      <section class="card"><h2>What will happen</h2>
+      {mock.one ? <One exam={exam} listens={listens} /> : <section class="card"><h2>What will happen</h2>
         {mock.start.length ? <ol class="how"><li><b>Greeting.</b> The examiner says hello and asks how you are.</li>{mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner ends the exam.</li></ol>
           : <ul class="bullets">{mock.parts.map((p, i) => <li key={p.phase}><b>{partCalled(numberOf(exam, i))}: {nameOf(exam, p.phase)}, up to {asMinutes(p.minutes)} minutes.</b> {shortOf(exam, p.phase)}</li>)}</ul>}
         <p>Each part starts by itself when the one before is over. {exam.computer && 'You hear each question once, and then a beep. '}There is no pause button, and there are no hints{exam.listening ? '. Only the questions of the listening part are written' : exam.aloud ? '. Only the text that you read aloud is written' : card ? '. Only the card for your talk is written' : ' and no written questions'}.</p>
         <p>The app picks {exam.interactive ? `the situation${exam.report ? ', the recording' : ''} and the subjects` : exam.aloud ? 'the questions, the situations, the text and the subject' : exam.roleplay ? 'the questions, the situations and the subjects' : card ? 'the subjects and the card' : 'the subjects'}, and does not show them before. It starts with what you have practised least.</p>
-        <p class="soft">{hears ? `The app hears when you stop. In ${exam.interactive && listensIn(exam, 'interactive') ? `the parts “${nameOf(exam, 'interactive')}” and “${nameOf(exam, 'conversation')}”` : `the part “${nameOf(exam, 'conversation')}”`} it also listens to your words, on your device, and is sometimes wrong. ${sometimes ? `If it is not sure, you tap to say ${sometimes}. ` : ''}` : listens ? `The app hears when you stop, but it cannot understand you. ${sometimes ? `So you sometimes tap to say ${sometimes}. ` : ''}` : `The app cannot understand you. So you tap when you start and stop speaking${sometimes ? `, and sometimes to say ${sometimes}` : ''}. `}{!led && !!exam.topic?.answers && <>When you have asked the examiner a question about your topic, tap “{ASKED}”. </>}{led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}{exam.computer ? 'The real test needs no taps, and its clock may run on when you have finished.' : 'The real examiner needs no taps.'}{card && !exam.computer && ' A real examiner reacts to what you say, and may interrupt you. This one asks prepared questions.'}</p>{match && !tried && <p class="msg"><Icon name="info" size={20} /> <span>You have chosen “The examiner answers what you ask”. First finish one practice of {listensIn(exam, 'interactive') ? `“${nameOf(exam, 'interactive')}” or ` : ''}“{nameOf(exam, 'conversation')}” with it on this device, to see that it works here. Until then, the mock exam only hears when you stop.</span></p>}</section>
+        <p class="soft">{hears ? `The app hears when you stop. In ${exam.interactive && listensIn(exam, 'interactive') ? `the parts “${nameOf(exam, 'interactive')}” and “${nameOf(exam, 'conversation')}”` : `the part “${nameOf(exam, 'conversation')}”`} it also listens to your words, on your device, and is sometimes wrong. ${sometimes ? `If it is not sure, you tap to say ${sometimes}. ` : ''}` : listens ? `The app hears when you stop, but it cannot understand you. ${sometimes ? `So you sometimes tap to say ${sometimes}. ` : ''}` : `The app cannot understand you. So you tap when you start and stop speaking${sometimes ? `, and sometimes to say ${sometimes}` : ''}. `}{!led && !!exam.topic?.answers && <>When you have asked the examiner a question about your topic, tap “{ASKED}”. </>}{led && <>You must ask the examiner a question in each part. When you have asked one, tap “{ASKED}”. </>}{exam.computer ? 'The real test needs no taps, and its clock may run on when you have finished.' : 'The real examiner needs no taps.'}{card && !exam.computer && ' A real examiner reacts to what you say, and may interrupt you. This one asks prepared questions.'}</p>{match && !tried && <p class="msg"><Icon name="info" size={20} /> <span>You have chosen “The examiner answers what you ask”. First finish one practice of {listensIn(exam, 'interactive') ? `“${nameOf(exam, 'interactive')}” or ` : ''}“{nameOf(exam, 'conversation')}” with it on this device, to see that it works here. Until then, the mock exam only hears when you stop.</span></p>}</section>}
       {exam.topic && <section class="card"><h2>Your topic</h2>
         {topic.mine ? <p>You will talk about your own topic: <b>{topic.chosen.title}</b>.</p>
           : <>{!topic.own && <p>You have not written a topic yet. In the real exam you bring your own. For today you can use an idea.</p>}<p>You will talk about: <b>{topic.chosen.title}</b>.</p></>}
@@ -76,9 +76,9 @@ export function MockExam({ exam, leg }: { exam: Exam; leg?: Leg }) {
         <details><summary>{topic.own ? 'Choose another topic for today' : 'Choose another idea'}</summary>{topic.choice}</details></section>}
       <section class="card"><h2>What you need</h2><ul class="bullets">
         <li>A quiet place, and {hereOf(exam) ? mock.minutes + 3 : mock.minutes} minutes without a break. A phone call stops the exam.</li>
-        <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too.' + (exam.computer ? ' In the real test you may make notes too.' : hereOf(exam) && !card ? '' : ' In the real exam you get paper.') : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>
+        {!mock.one && <li>{!exam.topic ? 'Pen and paper for notes, if you like. The screen has a place for notes too.' + (exam.computer ? ' In the real test you may make notes too.' : hereOf(exam) && !card ? '' : ' In the real exam you get paper.') : led ? `Your form with ${inLetters(pointsOf(exam))} points. It is on the screen during the first part. You need one in the real exam too, and the examiner sees it.` : 'Your notes for the topic. They are on the screen during the first part. In the real exam you may use notes too, and the examiner sees them.'}</li>}
         {exam.report && <li>Pen and paper for the listening, if you like. The screen has a place for notes too, from the second time on. In the real exam you get paper.</li>}
-        <li>Nothing else. Put lists of phrases away.</li></ul></section>
+        <li>{mock.one ? 'You do not need pen and paper.' : 'Nothing else. Put lists of phrases away.'}</li></ul></section>
       <section class="card"><h2>If you need the words</h2><p>In the real exam you only listen. If you do not hear well, the app can show what the {who} says.</p>
         <ul class="checks"><li><label><input type="checkbox" checked={words} onChange={e => setWords(e.currentTarget.checked)} /> <span>Show the {who}’s words during the exam</span></label></li></ul></section>
       <VoiceFold exam={exam.id} />
@@ -90,6 +90,13 @@ export function MockExam({ exam, leg }: { exam: Exam; leg?: Leg }) {
   );
 }
 
+/** What will happen in an exam that is one conversation, in easy words. */
+const One = ({ exam, listens }: { exam: Exam; listens: boolean }) => <section class="card"><h2>What will happen</h2>
+  <ol class="how"><li><b>Hello.</b> The examiner says hello and asks how you are.</li>{exam.mock.parts.map(p => <li key={p.phase}><b>{nameOf(exam, p.phase)}.</b> {shortOf(exam, p.phase)}</li>)}<li><b>Goodbye.</b> The examiner says goodbye. You say goodbye too.</li></ol>
+  <p>In the real exam, this is one conversation. It can have another order. The order and the number of questions here are our choice.</p>
+  <p>There is one clock. You cannot stop it. You do not see the questions, but you can ask to hear them again. In the real exam, do not ask too often.</p>
+  <p>The app chooses the questions. It starts with what you did not practise yet.</p>
+  <p class="soft">The app cannot understand you. {listens ? 'It only hears when you stop.' : 'You tap when you start and when you stop.'} After your own question, you tap what you asked about. In the real exam you do not tap. You show things to the examiner.</p></section>;
 const TRY = 5; // seconds
 /** Before the start: is the examiner's voice here, can it be heard, and does the microphone work? The recording is only for this check. */
 function Check({ name, back, player, sound, plan, minutes, listens, who, onBack, onStart }: { who: 'examiner' | 'computer'; name: string; back: string; player: Player; sound: Sound; plan: Plan; minutes: number; listens: boolean; onBack: () => void; onStart: (record: boolean) => void }) {

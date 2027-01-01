@@ -1,0 +1,2456 @@
+{
+  "id": "gese-2",
+  "name": "Trinity GESE Grade 2",
+  "level": "A1",
+  "source": "https://www.trinitycollege.com/resource?id=5755",
+  "greeting": [
+    {
+      "id": "greeting-hello",
+      "text": "Hello! It's nice to meet you."
+    },
+    {
+      "id": "greeting-settle",
+      "text": "How are you today?"
+    },
+    {
+      "id": "greeting-start",
+      "text": "Thank you. Now I have some questions for you."
+    }
+  ],
+  "closing": [
+    {
+      "id": "to-show",
+      "text": "Thank you. Now I want to show you something."
+    },
+    {
+      "id": "to-look",
+      "text": "Thank you. Now let's talk about a new picture."
+    },
+    {
+      "id": "to-question",
+      "text": "Thank you. Now it's your turn."
+    },
+    {
+      "id": "closing-end",
+      "text": "Thank you. That's the end of the exam."
+    },
+    {
+      "id": "closing-goodbye",
+      "text": "It was nice to talk to you. Goodbye!"
+    }
+  ],
+  "mock": {
+    "minutes": 6,
+    "start": [
+      "greeting-hello",
+      "greeting-settle"
+    ],
+    "one": true,
+    "parts": [
+      {
+        "phase": "personal",
+        "minutes": 2,
+        "opening": [
+          "greeting-start"
+        ],
+        "short": "The examiner asks short questions about you, your family, your home and your things.",
+        "next": []
+      },
+      {
+        "phase": "show",
+        "minutes": 1,
+        "opening": [
+          "to-show"
+        ],
+        "next": []
+      },
+      {
+        "phase": "look",
+        "minutes": 1.5,
+        "opening": [
+          "to-look"
+        ],
+        "next": []
+      },
+      {
+        "phase": "question",
+        "minutes": 1,
+        "opening": [
+          "to-question"
+        ],
+        "next": []
+      }
+    ],
+    "end": [
+      "closing-end",
+      "closing-goodbye"
+    ]
+  },
+  "personal": {
+    "opening": [
+      {
+        "id": "two-name",
+        "text": "What's your name?"
+      }
+    ],
+    "subjects": 6,
+    "areas": [
+      {
+        "id": "two-my-you",
+        "title": "You",
+        "questions": [
+          {
+            "id": "two-you-1",
+            "ask": {
+              "id": "two-you-1-ask",
+              "text": "Where are you from?"
+            },
+            "model": "I'm from Spain."
+          },
+          {
+            "id": "two-you-2",
+            "ask": {
+              "id": "two-you-2-ask",
+              "text": "How old are you?"
+            },
+            "model": "I'm thirty-one."
+          },
+          {
+            "id": "two-you-3",
+            "ask": {
+              "id": "two-you-3-ask",
+              "text": "What's your favourite colour?"
+            },
+            "model": "My favourite colour is blue."
+          },
+          {
+            "id": "two-you-4",
+            "ask": {
+              "id": "two-you-4-ask",
+              "text": "Do you speak other languages?"
+            },
+            "model": "Yes, I do. I speak Spanish and a little English."
+          },
+          {
+            "id": "two-you-5",
+            "ask": {
+              "id": "two-you-5-ask",
+              "text": "What do you like to eat?"
+            },
+            "model": "I like fish, and I like fruit."
+          }
+        ]
+      },
+      {
+        "id": "two-my-family",
+        "title": "Your family",
+        "questions": [
+          {
+            "id": "two-family-1",
+            "ask": {
+              "id": "two-family-1-ask",
+              "text": "Who do you live with?"
+            },
+            "model": "I live with my husband and our son."
+          },
+          {
+            "id": "two-family-2",
+            "ask": {
+              "id": "two-family-2-ask",
+              "text": "How many brothers and sisters have you got?"
+            },
+            "model": "I've got one brother and two sisters."
+          },
+          {
+            "id": "two-family-3",
+            "ask": {
+              "id": "two-family-3-ask",
+              "text": "How many people are there in your family?"
+            },
+            "model": "There are six people in my family."
+          },
+          {
+            "id": "two-family-4",
+            "ask": {
+              "id": "two-family-4-ask",
+              "text": "Who cooks the food in your family?"
+            },
+            "model": "I cook, and my husband cooks too."
+          },
+          {
+            "id": "two-family-5",
+            "ask": {
+              "id": "two-family-5-ask",
+              "text": "Have you got a big family or a small family?"
+            },
+            "model": "I've got a small family."
+          }
+        ]
+      },
+      {
+        "id": "two-my-friends",
+        "title": "Your friends",
+        "questions": [
+          {
+            "id": "two-friends-1",
+            "ask": {
+              "id": "two-friends-1-ask",
+              "text": "What's your best friend's name?"
+            },
+            "model": "Her name's Maria."
+          },
+          {
+            "id": "two-friends-2",
+            "ask": {
+              "id": "two-friends-2-ask",
+              "text": "Where does your best friend live?"
+            },
+            "model": "She lives next to my house."
+          },
+          {
+            "id": "two-friends-3",
+            "ask": {
+              "id": "two-friends-3-ask",
+              "text": "Has your friend got long hair or short hair?"
+            },
+            "model": "She's got long hair. It's brown."
+          },
+          {
+            "id": "two-friends-4",
+            "ask": {
+              "id": "two-friends-4-ask",
+              "text": "When do you see your friends?"
+            },
+            "model": "I see my friends on Saturday."
+          },
+          {
+            "id": "two-friends-5",
+            "ask": {
+              "id": "two-friends-5-ask",
+              "text": "What do you do with your friends?"
+            },
+            "model": "We drink tea and we talk."
+          }
+        ]
+      },
+      {
+        "id": "two-my-home",
+        "title": "Your home",
+        "questions": [
+          {
+            "id": "two-home-1",
+            "ask": {
+              "id": "two-home-1-ask",
+              "text": "Do you live in a house or a flat?"
+            },
+            "model": "I live in a flat. It's small."
+          },
+          {
+            "id": "two-home-2",
+            "ask": {
+              "id": "two-home-2-ask",
+              "text": "How many rooms are there in your home?"
+            },
+            "model": "There are three rooms and a kitchen."
+          },
+          {
+            "id": "two-home-3",
+            "ask": {
+              "id": "two-home-3-ask",
+              "text": "What is there in your kitchen?"
+            },
+            "model": "There's a table, and there are four chairs."
+          },
+          {
+            "id": "two-home-4",
+            "ask": {
+              "id": "two-home-4-ask",
+              "text": "Where do you eat your dinner?"
+            },
+            "model": "I eat in the kitchen."
+          },
+          {
+            "id": "two-home-5",
+            "ask": {
+              "id": "two-home-5-ask",
+              "text": "Which room do you like best?"
+            },
+            "model": "I like the bedroom best. It's big."
+          }
+        ]
+      },
+      {
+        "id": "two-my-pets",
+        "title": "Pets and animals",
+        "questions": [
+          {
+            "id": "two-pets-1",
+            "ask": {
+              "id": "two-pets-1-ask",
+              "text": "Have you got a pet?"
+            },
+            "model": "No, I haven't. My sister's got a cat."
+          },
+          {
+            "id": "two-pets-2",
+            "ask": {
+              "id": "two-pets-2-ask",
+              "text": "Do you like cats or dogs?"
+            },
+            "model": "I like dogs. They're my favourite."
+          },
+          {
+            "id": "two-pets-3",
+            "ask": {
+              "id": "two-pets-3-ask",
+              "text": "What's your favourite animal?"
+            },
+            "model": "My favourite animal is the horse."
+          },
+          {
+            "id": "two-pets-4",
+            "ask": {
+              "id": "two-pets-4-ask",
+              "text": "Do any of your friends have a pet?"
+            },
+            "model": "Yes. My friend has two birds."
+          },
+          {
+            "id": "two-pets-5",
+            "ask": {
+              "id": "two-pets-5-ask",
+              "text": "What animals can you see near your home?"
+            },
+            "model": "I can see birds and cats."
+          }
+        ]
+      },
+      {
+        "id": "two-my-things",
+        "title": "Your things",
+        "questions": [
+          {
+            "id": "two-things-1",
+            "ask": {
+              "id": "two-things-1-ask",
+              "text": "Have you got a car or a bicycle?"
+            },
+            "model": "I've got a bicycle. It's red."
+          },
+          {
+            "id": "two-things-2",
+            "ask": {
+              "id": "two-things-2-ask",
+              "text": "What have you got in your bag?"
+            },
+            "model": "I've got my phone and some water."
+          },
+          {
+            "id": "two-things-3",
+            "ask": {
+              "id": "two-things-3-ask",
+              "text": "What colour is your phone?"
+            },
+            "model": "It's black."
+          },
+          {
+            "id": "two-things-4",
+            "ask": {
+              "id": "two-things-4-ask",
+              "text": "Do you have a computer at home?"
+            },
+            "model": "Yes, I do. It's on my table."
+          },
+          {
+            "id": "two-things-5",
+            "ask": {
+              "id": "two-things-5-ask",
+              "text": "Is there a television in your bedroom?"
+            },
+            "model": "No, there isn't. It's in the living room."
+          }
+        ]
+      },
+      {
+        "id": "two-my-dates",
+        "title": "Days and months",
+        "questions": [
+          {
+            "id": "two-dates-1",
+            "ask": {
+              "id": "two-dates-1-ask",
+              "text": "What day is it today?"
+            },
+            "model": "It's Tuesday."
+          },
+          {
+            "id": "two-dates-2",
+            "ask": {
+              "id": "two-dates-2-ask",
+              "text": "When is your birthday?"
+            },
+            "model": "My birthday is in March."
+          },
+          {
+            "id": "two-dates-3",
+            "ask": {
+              "id": "two-dates-3-ask",
+              "text": "Which day of the week do you like?"
+            },
+            "model": "I like Friday and Saturday."
+          },
+          {
+            "id": "two-dates-4",
+            "ask": {
+              "id": "two-dates-4-ask",
+              "text": "When do you go shopping?"
+            },
+            "model": "I go shopping on Saturday."
+          },
+          {
+            "id": "two-dates-5",
+            "ask": {
+              "id": "two-dates-5-ask",
+              "text": "Which month do you like, and which one don't you like?"
+            },
+            "model": "I like June. I don't like January."
+          }
+        ]
+      },
+      {
+        "id": "two-my-numbers",
+        "title": "Numbers",
+        "questions": [
+          {
+            "id": "two-numbers-1",
+            "ask": {
+              "id": "two-numbers-1-ask",
+              "text": "How many days are there in a week?"
+            },
+            "model": "There are seven days."
+          },
+          {
+            "id": "two-numbers-2",
+            "ask": {
+              "id": "two-numbers-2-ask",
+              "text": "How many months are there in a year?"
+            },
+            "model": "There are twelve months."
+          },
+          {
+            "id": "two-numbers-3",
+            "ask": {
+              "id": "two-numbers-3-ask",
+              "text": "Can you count from one to ten, please?"
+            },
+            "model": "One, two, three, four, five, six, seven, eight, nine, ten."
+          },
+          {
+            "id": "two-numbers-4",
+            "ask": {
+              "id": "two-numbers-4-ask",
+              "text": "What number comes after nineteen?"
+            },
+            "model": "Twenty."
+          },
+          {
+            "id": "two-numbers-5",
+            "ask": {
+              "id": "two-numbers-5-ask",
+              "text": "How many windows can you see now?"
+            },
+            "model": "I can see two windows."
+          }
+        ]
+      },
+      {
+        "id": "two-my-now",
+        "title": "Now and here",
+        "questions": [
+          {
+            "id": "two-now-1",
+            "ask": {
+              "id": "two-now-1-ask",
+              "text": "Are you sitting or standing?"
+            },
+            "model": "I'm sitting."
+          },
+          {
+            "id": "two-now-2",
+            "ask": {
+              "id": "two-now-2-ask",
+              "text": "What are you wearing today?"
+            },
+            "model": "I'm wearing a white shirt and black trousers."
+          },
+          {
+            "id": "two-now-3",
+            "ask": {
+              "id": "two-now-3-ask",
+              "text": "What colour are your shoes?"
+            },
+            "model": "They're brown."
+          },
+          {
+            "id": "two-now-4",
+            "ask": {
+              "id": "two-now-4-ask",
+              "text": "What is there in front of you?"
+            },
+            "model": "There's a computer in front of me."
+          },
+          {
+            "id": "two-now-5",
+            "ask": {
+              "id": "two-now-5-ask",
+              "text": "Are you drinking water or coffee now?"
+            },
+            "model": "No, I'm not. But I've got some water."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Can you repeat that, please?",
+        "use": "Say this when you did not hear or understand."
+      },
+      {
+        "text": "Can you speak slowly, please?",
+        "use": "Say this when somebody speaks too fast."
+      },
+      {
+        "text": "I've got a brother and a sister.",
+        "use": "Say what you have."
+      },
+      {
+        "text": "My birthday is in March.",
+        "use": "Say the month of your birthday."
+      },
+      {
+        "text": "There's a table in my kitchen.",
+        "use": "Say what is in a room."
+      },
+      {
+        "text": "Yes, I do. / No, I don't.",
+        "use": "A short answer to a question with \"do\"."
+      },
+      {
+        "text": "Yes, I have. / No, I haven't.",
+        "use": "A short answer to a question with \"have you got\"."
+      }
+    ],
+    "checklist": [
+      "I answered all the questions.",
+      "I said more than one word, for example: \"I live in a flat.\"",
+      "I used \"I've got\" or \"I have\".",
+      "I said \"is\" and \"are\": \"My name is...\", \"They are...\"",
+      "When I did not understand, I asked: \"Can you repeat that, please?\"",
+      "I spoke clearly, and not too fast."
+    ]
+  },
+  "show": {
+    "picture": {
+      "id": "two-show-picture",
+      "text": "Here is a picture."
+    },
+    "card": {
+      "id": "two-show-card",
+      "text": "Now look at this card."
+    },
+    "asks": [
+      4,
+      2
+    ],
+    "sets": [
+      {
+        "id": "two-show-house",
+        "title": "A house",
+        "scene": "home",
+        "spots": [
+          {
+            "name": "A",
+            "x": 28.0,
+            "y": 37.3,
+            "tell": "a room with somebody in a bed"
+          },
+          {
+            "name": "B",
+            "x": 53.0,
+            "y": 34.7,
+            "tell": "a room with soap and water"
+          },
+          {
+            "name": "C",
+            "x": 67.0,
+            "y": 68.3,
+            "tell": "a room with something hot in it"
+          },
+          {
+            "name": "D",
+            "x": 35.0,
+            "y": 67.3,
+            "tell": "a room with a television"
+          },
+          {
+            "name": "E",
+            "x": 85.5,
+            "y": 81.0,
+            "tell": "a brown animal on the grass"
+          },
+          {
+            "name": "F",
+            "x": 11.0,
+            "y": 68.0,
+            "tell": "a black animal on a sofa"
+          },
+          {
+            "name": "G",
+            "x": 90.5,
+            "y": 61.3,
+            "tell": "something tall, with green leaves"
+          },
+          {
+            "name": "H",
+            "x": 42.0,
+            "y": 15.3,
+            "tell": "the red part at the top of the house"
+          },
+          {
+            "name": "I",
+            "x": 86.5,
+            "y": 11.3,
+            "tell": "something round and yellow in the sky"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-house-1",
+              "text": "Show me the bathroom."
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-house-2",
+              "text": "Where is the kitchen?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-house-3",
+              "text": "Who is sleeping?"
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "two-show-house-4",
+              "text": "Where is the dog?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "two-show-house-5",
+              "text": "Where is the cat?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "two-show-house-6",
+              "text": "Can you see a tree? Show me."
+            },
+            "answer": "G"
+          }
+        ]
+      },
+      {
+        "id": "two-show-bedroom",
+        "title": "A bedroom",
+        "scene": "bedroom",
+        "spots": [
+          {
+            "name": "A",
+            "x": 81.5,
+            "y": 13.3,
+            "tell": "something round on the wall"
+          },
+          {
+            "name": "B",
+            "x": 48.5,
+            "y": 20.7,
+            "tell": "something with glass, for light and air"
+          },
+          {
+            "name": "C",
+            "x": 41.5,
+            "y": 50.7,
+            "tell": "a black animal on the bed"
+          },
+          {
+            "name": "D",
+            "x": 38.0,
+            "y": 84.0,
+            "tell": "two red things under the bed"
+          },
+          {
+            "name": "E",
+            "x": 57.0,
+            "y": 74.0,
+            "tell": "something for music, next to the bed"
+          },
+          {
+            "name": "F",
+            "x": 75.0,
+            "y": 44.0,
+            "tell": "something with a screen, on the table"
+          },
+          {
+            "name": "G",
+            "x": 72.0,
+            "y": 87.3,
+            "tell": "something black and white, under the table"
+          },
+          {
+            "name": "H",
+            "x": 92.0,
+            "y": 36.7,
+            "tell": "something yellow that gives light"
+          },
+          {
+            "name": "I",
+            "x": 92.2,
+            "y": 88.0,
+            "tell": "a box with a toy animal in it"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-bedroom-1",
+              "text": "What is under the table? Show me."
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "two-show-bedroom-2",
+              "text": "What is on the bed? Show me."
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-bedroom-3",
+              "text": "Point to the clock."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "two-show-bedroom-4",
+              "text": "Where are the shoes?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "two-show-bedroom-5",
+              "text": "Can you see a computer? Show me."
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "two-show-bedroom-6",
+              "text": "Where is the lamp?"
+            },
+            "answer": "H"
+          }
+        ]
+      },
+      {
+        "id": "two-show-pets",
+        "title": "Pets",
+        "scene": "pets",
+        "spots": [
+          {
+            "name": "A",
+            "x": 16.5,
+            "y": 50.0,
+            "tell": "a small wooden place with a brown animal in it"
+          },
+          {
+            "name": "B",
+            "x": 68.0,
+            "y": 32.7,
+            "tell": "a yellow animal, high up"
+          },
+          {
+            "name": "C",
+            "x": 40.0,
+            "y": 75.3,
+            "tell": "a black animal next to a basket"
+          },
+          {
+            "name": "D",
+            "x": 57.0,
+            "y": 80.0,
+            "tell": "a basket with balls in it"
+          },
+          {
+            "name": "E",
+            "x": 82.8,
+            "y": 42.0,
+            "tell": "an orange animal in a glass bowl"
+          },
+          {
+            "name": "F",
+            "x": 74.0,
+            "y": 80.0,
+            "tell": "a white animal with long ears"
+          },
+          {
+            "name": "G",
+            "x": 13.0,
+            "y": 87.3,
+            "tell": "something small and green in a red pot"
+          },
+          {
+            "name": "H",
+            "x": 16.5,
+            "y": 11.3,
+            "tell": "something round and yellow in the sky"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-pets-1",
+              "text": "Where is the rabbit?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "two-show-pets-2",
+              "text": "Which animal is in the water?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "two-show-pets-3",
+              "text": "Which animal is in the tree?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-pets-4",
+              "text": "Which animal is next to the basket?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-pets-5",
+              "text": "Point to the dog's house."
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "two-show-pets-6",
+              "text": "There is a plant in the garden. Where is it?"
+            },
+            "answer": "G"
+          }
+        ]
+      },
+      {
+        "id": "two-show-kitchen",
+        "title": "A kitchen",
+        "scene": "kitchen",
+        "spots": [
+          {
+            "name": "A",
+            "x": 22.5,
+            "y": 76.7,
+            "tell": "somebody with a knife in one hand"
+          },
+          {
+            "name": "B",
+            "x": 52.0,
+            "y": 68.7,
+            "tell": "somebody with a big spoon"
+          },
+          {
+            "name": "C",
+            "x": 86.2,
+            "y": 74.0,
+            "tell": "something black with a long tail, on the floor"
+          },
+          {
+            "name": "D",
+            "x": 26.0,
+            "y": 15.3,
+            "tell": "something to look out of"
+          },
+          {
+            "name": "E",
+            "x": 19.8,
+            "y": 34.3,
+            "tell": "something green with leaves"
+          },
+          {
+            "name": "F",
+            "x": 76.5,
+            "y": 36.0,
+            "tell": "something brown and hot"
+          },
+          {
+            "name": "G",
+            "x": 91.5,
+            "y": 33.3,
+            "tell": "some red things to eat"
+          },
+          {
+            "name": "H",
+            "x": 82.5,
+            "y": 16.0,
+            "tell": "a long piece of wood with things on it"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-kitchen-1",
+              "text": "Who is cooking?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-kitchen-2",
+              "text": "Who is at the table?"
+            },
+            "answer": "A"
+          },
+          {
+            "ask": {
+              "id": "two-show-kitchen-3",
+              "text": "Show me the window."
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "two-show-kitchen-4",
+              "text": "Where is the shelf?"
+            },
+            "answer": "H"
+          },
+          {
+            "ask": {
+              "id": "two-show-kitchen-5",
+              "text": "Can you see an animal? Show me."
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-kitchen-6",
+              "text": "Point to the small plant."
+            },
+            "answer": "E"
+          }
+        ]
+      },
+      {
+        "id": "two-show-living",
+        "title": "A living room",
+        "scene": "living-room",
+        "spots": [
+          {
+            "name": "A",
+            "x": 26.0,
+            "y": 71.3,
+            "tell": "somebody with a brown beard"
+          },
+          {
+            "name": "B",
+            "x": 43.0,
+            "y": 50.0,
+            "tell": "a very small person in white clothes"
+          },
+          {
+            "name": "C",
+            "x": 14.0,
+            "y": 26.7,
+            "tell": "something tall that gives light"
+          },
+          {
+            "name": "D",
+            "x": 32.0,
+            "y": 16.7,
+            "tell": "some mountains in a frame"
+          },
+          {
+            "name": "E",
+            "x": 82.5,
+            "y": 23.3,
+            "tell": "something to look out of"
+          },
+          {
+            "name": "F",
+            "x": 90.5,
+            "y": 77.3,
+            "tell": "somebody with grey hair, on a chair"
+          },
+          {
+            "name": "G",
+            "x": 12.5,
+            "y": 87.3,
+            "tell": "something brown with four legs, on the floor"
+          },
+          {
+            "name": "H",
+            "x": 45.0,
+            "y": 86.0,
+            "tell": "somebody with a red shirt, on the floor"
+          },
+          {
+            "name": "I",
+            "x": 72.0,
+            "y": 82.0,
+            "tell": "small boxes, one on top of the other"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-living-1",
+              "text": "Who is playing the guitar?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "two-show-living-2",
+              "text": "Where is the baby?"
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-living-3",
+              "text": "Which animal is sleeping?"
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "two-show-living-4",
+              "text": "Show me the picture on the wall."
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "two-show-living-5",
+              "text": "Who is playing with toys?"
+            },
+            "answer": "H"
+          },
+          {
+            "ask": {
+              "id": "two-show-living-6",
+              "text": "Point to the father."
+            },
+            "answer": "A"
+          }
+        ]
+      },
+      {
+        "id": "two-show-garden",
+        "title": "A garden",
+        "scene": "garden",
+        "spots": [
+          {
+            "name": "A",
+            "x": 12.0,
+            "y": 33.3,
+            "tell": "something with a red roof"
+          },
+          {
+            "name": "B",
+            "x": 13.0,
+            "y": 55.3,
+            "tell": "something brown with a yellow handle"
+          },
+          {
+            "name": "C",
+            "x": 21.0,
+            "y": 75.3,
+            "tell": "somebody with a grey beard, on one knee"
+          },
+          {
+            "name": "D",
+            "x": 47.5,
+            "y": 87.3,
+            "tell": "some small things in red, yellow and pink"
+          },
+          {
+            "name": "E",
+            "x": 62.2,
+            "y": 72.0,
+            "tell": "somebody in a red skirt"
+          },
+          {
+            "name": "F",
+            "x": 74.0,
+            "y": 58.7,
+            "tell": "somebody in a pink shirt"
+          },
+          {
+            "name": "G",
+            "x": 89.0,
+            "y": 20.0,
+            "tell": "something very tall, with green leaves"
+          },
+          {
+            "name": "H",
+            "x": 86.0,
+            "y": 73.3,
+            "tell": "a lot of red fruit on the grass"
+          },
+          {
+            "name": "I",
+            "x": 59.5,
+            "y": 11.3,
+            "tell": "something white in the sky"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-garden-1",
+              "text": "Point to the door."
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-garden-2",
+              "text": "Where are the flowers?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "two-show-garden-3",
+              "text": "Who is giving the flowers water?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "two-show-garden-4",
+              "text": "Show me the old man."
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-garden-5",
+              "text": "Where is the big tree?"
+            },
+            "answer": "G"
+          },
+          {
+            "ask": {
+              "id": "two-show-garden-6",
+              "text": "There are apples in a basket. Where are they?"
+            },
+            "answer": "H"
+          }
+        ]
+      },
+      {
+        "id": "two-show-class",
+        "title": "A classroom",
+        "scene": "classroom",
+        "spots": [
+          {
+            "name": "A",
+            "x": 13.2,
+            "y": 25.3,
+            "tell": "something to look out of"
+          },
+          {
+            "name": "B",
+            "x": 51.5,
+            "y": 35.3,
+            "tell": "something big and green with pictures on it"
+          },
+          {
+            "name": "C",
+            "x": 74.0,
+            "y": 74.0,
+            "tell": "somebody with glasses and a beard"
+          },
+          {
+            "name": "D",
+            "x": 11.5,
+            "y": 71.3,
+            "tell": "somebody in a red shirt"
+          },
+          {
+            "name": "E",
+            "x": 40.0,
+            "y": 77.3,
+            "tell": "somebody in a green shirt"
+          },
+          {
+            "name": "F",
+            "x": 59.0,
+            "y": 66.0,
+            "tell": "something red to eat"
+          },
+          {
+            "name": "G",
+            "x": 85.0,
+            "y": 39.3,
+            "tell": "something round, with all the countries"
+          },
+          {
+            "name": "H",
+            "x": 88.5,
+            "y": 62.0,
+            "tell": "something with two doors"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-class-1",
+              "text": "Who is the teacher?"
+            },
+            "answer": "C"
+          },
+          {
+            "ask": {
+              "id": "two-show-class-2",
+              "text": "Who is writing?"
+            },
+            "answer": "E"
+          },
+          {
+            "ask": {
+              "id": "two-show-class-3",
+              "text": "Who has got one hand up?"
+            },
+            "answer": "D"
+          },
+          {
+            "ask": {
+              "id": "two-show-class-4",
+              "text": "Can you see the board? Show me."
+            },
+            "answer": "B"
+          },
+          {
+            "ask": {
+              "id": "two-show-class-5",
+              "text": "Where is the apple?"
+            },
+            "answer": "F"
+          },
+          {
+            "ask": {
+              "id": "two-show-class-6",
+              "text": "There is a window in this room. Where is it?"
+            },
+            "answer": "A"
+          }
+        ]
+      },
+      {
+        "id": "two-show-numbers",
+        "title": "Numbers from 1 to 20",
+        "spots": [
+          {
+            "name": "3"
+          },
+          {
+            "name": "5"
+          },
+          {
+            "name": "7"
+          },
+          {
+            "name": "8"
+          },
+          {
+            "name": "11"
+          },
+          {
+            "name": "12"
+          },
+          {
+            "name": "13"
+          },
+          {
+            "name": "14"
+          },
+          {
+            "name": "15"
+          },
+          {
+            "name": "17"
+          },
+          {
+            "name": "18"
+          },
+          {
+            "name": "20"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-numbers-1",
+              "text": "Point to number thirteen."
+            },
+            "answer": "13"
+          },
+          {
+            "ask": {
+              "id": "two-show-numbers-2",
+              "text": "Show me number eight."
+            },
+            "answer": "8"
+          },
+          {
+            "ask": {
+              "id": "two-show-numbers-3",
+              "text": "Where is number twelve?"
+            },
+            "answer": "12"
+          },
+          {
+            "ask": {
+              "id": "two-show-numbers-4",
+              "text": "Can you find number seventeen?"
+            },
+            "answer": "17"
+          },
+          {
+            "ask": {
+              "id": "two-show-numbers-5",
+              "text": "Now show me number five."
+            },
+            "answer": "5"
+          }
+        ]
+      },
+      {
+        "id": "two-show-big-numbers",
+        "title": "Numbers from 12 to 50",
+        "spots": [
+          {
+            "name": "12"
+          },
+          {
+            "name": "13"
+          },
+          {
+            "name": "15"
+          },
+          {
+            "name": "20"
+          },
+          {
+            "name": "24"
+          },
+          {
+            "name": "28"
+          },
+          {
+            "name": "30"
+          },
+          {
+            "name": "32"
+          },
+          {
+            "name": "36"
+          },
+          {
+            "name": "40"
+          },
+          {
+            "name": "42"
+          },
+          {
+            "name": "50"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-big-numbers-1",
+              "text": "Point to number thirty."
+            },
+            "answer": "30"
+          },
+          {
+            "ask": {
+              "id": "two-show-big-numbers-2",
+              "text": "Show me number fifty."
+            },
+            "answer": "50"
+          },
+          {
+            "ask": {
+              "id": "two-show-big-numbers-3",
+              "text": "Where is number forty-two?"
+            },
+            "answer": "42"
+          },
+          {
+            "ask": {
+              "id": "two-show-big-numbers-4",
+              "text": "Can you find number twenty-eight?"
+            },
+            "answer": "28"
+          },
+          {
+            "ask": {
+              "id": "two-show-big-numbers-5",
+              "text": "Now show me number thirty-six."
+            },
+            "answer": "36"
+          }
+        ]
+      },
+      {
+        "id": "two-show-days",
+        "title": "Days of the week",
+        "spots": [
+          {
+            "name": "Monday"
+          },
+          {
+            "name": "Tuesday"
+          },
+          {
+            "name": "Wednesday"
+          },
+          {
+            "name": "Thursday"
+          },
+          {
+            "name": "Friday"
+          },
+          {
+            "name": "Saturday"
+          },
+          {
+            "name": "Sunday"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-days-1",
+              "text": "Point to Tuesday."
+            },
+            "answer": "Tuesday"
+          },
+          {
+            "ask": {
+              "id": "two-show-days-2",
+              "text": "Where is Thursday?"
+            },
+            "answer": "Thursday"
+          },
+          {
+            "ask": {
+              "id": "two-show-days-3",
+              "text": "Can you find Wednesday?"
+            },
+            "answer": "Wednesday"
+          },
+          {
+            "ask": {
+              "id": "two-show-days-4",
+              "text": "Which day comes after Friday?"
+            },
+            "answer": "Saturday"
+          },
+          {
+            "ask": {
+              "id": "two-show-days-5",
+              "text": "Which day comes before Monday?"
+            },
+            "answer": "Sunday"
+          }
+        ]
+      },
+      {
+        "id": "two-show-months",
+        "title": "Months of the year",
+        "spots": [
+          {
+            "name": "January"
+          },
+          {
+            "name": "February"
+          },
+          {
+            "name": "March"
+          },
+          {
+            "name": "April"
+          },
+          {
+            "name": "May"
+          },
+          {
+            "name": "June"
+          },
+          {
+            "name": "July"
+          },
+          {
+            "name": "August"
+          },
+          {
+            "name": "September"
+          },
+          {
+            "name": "October"
+          },
+          {
+            "name": "November"
+          },
+          {
+            "name": "December"
+          }
+        ],
+        "asks": [
+          {
+            "ask": {
+              "id": "two-show-months-1",
+              "text": "Point to June."
+            },
+            "answer": "June"
+          },
+          {
+            "ask": {
+              "id": "two-show-months-2",
+              "text": "Point to March, please."
+            },
+            "answer": "March"
+          },
+          {
+            "ask": {
+              "id": "two-show-months-3",
+              "text": "Can you find October?"
+            },
+            "answer": "October"
+          },
+          {
+            "ask": {
+              "id": "two-show-months-4",
+              "text": "Which month comes after July?"
+            },
+            "answer": "August"
+          },
+          {
+            "ask": {
+              "id": "two-show-months-5",
+              "text": "Which is the first month of the year?"
+            },
+            "answer": "January"
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Show me the kitchen.",
+        "use": "Somebody wants you to point to it."
+      },
+      {
+        "text": "Point to number twelve.",
+        "use": "Show it with your finger."
+      },
+      {
+        "text": "It's here.",
+        "use": "Say this when you show something."
+      },
+      {
+        "text": "There is a cat on the bed.",
+        "use": "Say where one thing is."
+      },
+      {
+        "text": "There are some shoes under the bed.",
+        "use": "Say where two or more things are."
+      },
+      {
+        "text": "It's between the door and the window.",
+        "use": "One thing is on the left of it, and one is on the right."
+      },
+      {
+        "text": "Can you repeat that, please?",
+        "use": "Say this when you did not hear or understand."
+      }
+    ],
+    "checklist": []
+  },
+  "look": {
+    "first": {
+      "id": "two-look-first",
+      "text": "Look at this picture."
+    },
+    "asks": 4,
+    "pictures": [
+      {
+        "id": "two-look-park",
+        "title": "In the park",
+        "scene": "park",
+        "questions": [
+          {
+            "id": "two-look-park-1",
+            "ask": {
+              "id": "two-look-park-1-ask",
+              "text": "How many people can you see in the park?"
+            },
+            "model": "I can see three people."
+          },
+          {
+            "id": "two-look-park-2",
+            "ask": {
+              "id": "two-look-park-2-ask",
+              "text": "What's the old man doing?"
+            },
+            "model": "He's reading a newspaper."
+          },
+          {
+            "id": "two-look-park-3",
+            "ask": {
+              "id": "two-look-park-3-ask",
+              "text": "What colour is the dog?"
+            },
+            "model": "It's brown."
+          },
+          {
+            "id": "two-look-park-4",
+            "ask": {
+              "id": "two-look-park-4-ask",
+              "text": "Where are the ducks?"
+            },
+            "model": "They're on the water."
+          },
+          {
+            "id": "two-look-park-5",
+            "ask": {
+              "id": "two-look-park-5-ask",
+              "text": "Is the boy playing football?"
+            },
+            "model": "No, he isn't. He's got a kite."
+          }
+        ]
+      },
+      {
+        "id": "two-look-market",
+        "title": "At the market",
+        "scene": "market",
+        "questions": [
+          {
+            "id": "two-look-market-1",
+            "ask": {
+              "id": "two-look-market-1-ask",
+              "text": "What is the woman buying?"
+            },
+            "model": "She's buying apples."
+          },
+          {
+            "id": "two-look-market-2",
+            "ask": {
+              "id": "two-look-market-2-ask",
+              "text": "What colour are the bananas?"
+            },
+            "model": "They're yellow."
+          },
+          {
+            "id": "two-look-market-3",
+            "ask": {
+              "id": "two-look-market-3-ask",
+              "text": "Has the woman got a hat?"
+            },
+            "model": "No, she hasn't. She's got brown hair."
+          },
+          {
+            "id": "two-look-market-4",
+            "ask": {
+              "id": "two-look-market-4-ask",
+              "text": "Where is the bicycle?"
+            },
+            "model": "It's on the left, next to the woman."
+          },
+          {
+            "id": "two-look-market-5",
+            "ask": {
+              "id": "two-look-market-5-ask",
+              "text": "Do you like bananas?"
+            },
+            "model": "Yes, I do. I like bananas and apples."
+          }
+        ]
+      },
+      {
+        "id": "two-look-beach",
+        "title": "At the beach",
+        "scene": "beach",
+        "questions": [
+          {
+            "id": "two-look-beach-1",
+            "ask": {
+              "id": "two-look-beach-1-ask",
+              "text": "Is the sun shining?"
+            },
+            "model": "Yes, it is."
+          },
+          {
+            "id": "two-look-beach-2",
+            "ask": {
+              "id": "two-look-beach-2-ask",
+              "text": "Who is reading a book?"
+            },
+            "model": "The woman in the yellow hat is reading a book."
+          },
+          {
+            "id": "two-look-beach-3",
+            "ask": {
+              "id": "two-look-beach-3-ask",
+              "text": "Where is the woman sitting?"
+            },
+            "model": "She's sitting under an umbrella."
+          },
+          {
+            "id": "two-look-beach-4",
+            "ask": {
+              "id": "two-look-beach-4-ask",
+              "text": "How many people are there in the water?"
+            },
+            "model": "There's one person in the water."
+          },
+          {
+            "id": "two-look-beach-5",
+            "ask": {
+              "id": "two-look-beach-5-ask",
+              "text": "Are the man and the girl playing?"
+            },
+            "model": "Yes, they are. They're playing in the sand."
+          }
+        ]
+      },
+      {
+        "id": "two-look-cafe",
+        "title": "In the café",
+        "scene": "cafe",
+        "questions": [
+          {
+            "id": "two-look-cafe-1",
+            "ask": {
+              "id": "two-look-cafe-1-ask",
+              "text": "What is the man drinking?"
+            },
+            "model": "He's drinking coffee."
+          },
+          {
+            "id": "two-look-cafe-2",
+            "ask": {
+              "id": "two-look-cafe-2-ask",
+              "text": "How many people are sitting?"
+            },
+            "model": "Three people are sitting."
+          },
+          {
+            "id": "two-look-cafe-3",
+            "ask": {
+              "id": "two-look-cafe-3-ask",
+              "text": "Is there any cake on the table?"
+            },
+            "model": "Yes, there is. There's some red cake."
+          },
+          {
+            "id": "two-look-cafe-4",
+            "ask": {
+              "id": "two-look-cafe-4-ask",
+              "text": "Who has got a computer?"
+            },
+            "model": "The woman with glasses has got a computer."
+          },
+          {
+            "id": "two-look-cafe-5",
+            "ask": {
+              "id": "two-look-cafe-5-ask",
+              "text": "Do you like coffee or tea?"
+            },
+            "model": "I like tea. I don't like coffee."
+          }
+        ]
+      },
+      {
+        "id": "two-look-bus",
+        "title": "At the bus stop",
+        "scene": "bus-stop",
+        "questions": [
+          {
+            "id": "two-look-bus-1",
+            "ask": {
+              "id": "two-look-bus-1-ask",
+              "text": "Is it raining?"
+            },
+            "model": "Yes, it is."
+          },
+          {
+            "id": "two-look-bus-2",
+            "ask": {
+              "id": "two-look-bus-2-ask",
+              "text": "What colour is the bus?"
+            },
+            "model": "It's red."
+          },
+          {
+            "id": "two-look-bus-3",
+            "ask": {
+              "id": "two-look-bus-3-ask",
+              "text": "What is the girl looking at?"
+            },
+            "model": "She's looking at her phone."
+          },
+          {
+            "id": "two-look-bus-4",
+            "ask": {
+              "id": "two-look-bus-4-ask",
+              "text": "What has the woman got in her hand?"
+            },
+            "model": "She's got a yellow umbrella."
+          },
+          {
+            "id": "two-look-bus-5",
+            "ask": {
+              "id": "two-look-bus-5-ask",
+              "text": "Are the people waiting for a train?"
+            },
+            "model": "No, they aren't. They're waiting for a bus."
+          }
+        ]
+      },
+      {
+        "id": "two-look-snow",
+        "title": "In the snow",
+        "scene": "snow",
+        "questions": [
+          {
+            "id": "two-look-snow-1",
+            "ask": {
+              "id": "two-look-snow-1-ask",
+              "text": "Is it hot or cold in this picture?"
+            },
+            "model": "It's cold. There's a lot of snow."
+          },
+          {
+            "id": "two-look-snow-2",
+            "ask": {
+              "id": "two-look-snow-2-ask",
+              "text": "What are the children making?"
+            },
+            "model": "They're making a snowman."
+          },
+          {
+            "id": "two-look-snow-3",
+            "ask": {
+              "id": "two-look-snow-3-ask",
+              "text": "What colour is the snowman's hat?"
+            },
+            "model": "It's black."
+          },
+          {
+            "id": "two-look-snow-4",
+            "ask": {
+              "id": "two-look-snow-4-ask",
+              "text": "Where is the black cat?"
+            },
+            "model": "It's in the window of a house."
+          },
+          {
+            "id": "two-look-snow-5",
+            "ask": {
+              "id": "two-look-snow-5-ask",
+              "text": "Have you got a warm hat?"
+            },
+            "model": "Yes, I have. My hat is grey."
+          }
+        ]
+      },
+      {
+        "id": "two-look-bedroom",
+        "title": "In a bedroom",
+        "scene": "bedroom",
+        "questions": [
+          {
+            "id": "two-look-bedroom-1",
+            "ask": {
+              "id": "two-look-bedroom-1-ask",
+              "text": "Which room is this?"
+            },
+            "model": "It's a bedroom."
+          },
+          {
+            "id": "two-look-bedroom-2",
+            "ask": {
+              "id": "two-look-bedroom-2-ask",
+              "text": "Is there a dog in this room?"
+            },
+            "model": "No, there isn't. There's a cat."
+          },
+          {
+            "id": "two-look-bedroom-3",
+            "ask": {
+              "id": "two-look-bedroom-3-ask",
+              "text": "What is there under the bed?"
+            },
+            "model": "There are two red shoes."
+          },
+          {
+            "id": "two-look-bedroom-4",
+            "ask": {
+              "id": "two-look-bedroom-4-ask",
+              "text": "What can you see on the table?"
+            },
+            "model": "I can see a computer and a lamp."
+          },
+          {
+            "id": "two-look-bedroom-5",
+            "ask": {
+              "id": "two-look-bedroom-5-ask",
+              "text": "Have you got a guitar?"
+            },
+            "model": "No, I haven't. My friend's got a guitar."
+          }
+        ]
+      },
+      {
+        "id": "two-look-house",
+        "title": "In a house",
+        "scene": "home",
+        "questions": [
+          {
+            "id": "two-look-house-1",
+            "ask": {
+              "id": "two-look-house-1-ask",
+              "text": "How many rooms are there in this house?"
+            },
+            "model": "There are four rooms."
+          },
+          {
+            "id": "two-look-house-2",
+            "ask": {
+              "id": "two-look-house-2-ask",
+              "text": "Where is the cat sitting?"
+            },
+            "model": "It's sitting on the sofa."
+          },
+          {
+            "id": "two-look-house-3",
+            "ask": {
+              "id": "two-look-house-3-ask",
+              "text": "What is the woman in the kitchen doing?"
+            },
+            "model": "She's cooking."
+          },
+          {
+            "id": "two-look-house-4",
+            "ask": {
+              "id": "two-look-house-4-ask",
+              "text": "Who is in the bathroom?"
+            },
+            "model": "There's a boy in the bathroom."
+          },
+          {
+            "id": "two-look-house-5",
+            "ask": {
+              "id": "two-look-house-5-ask",
+              "text": "Is there a garden? What is in the garden?"
+            },
+            "model": "Yes, there is. There's a dog, and there's a tree."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "I can see three people.",
+        "use": "Say what is in a picture."
+      },
+      {
+        "text": "There's a dog in the park.",
+        "use": "Say that one thing is there."
+      },
+      {
+        "text": "There are two children.",
+        "use": "Say that two or more are there."
+      },
+      {
+        "text": "She's reading a book.",
+        "use": "Say what somebody is doing now."
+      },
+      {
+        "text": "It's under the table.",
+        "use": "Say where something is: in, on, under, next to, between."
+      },
+      {
+        "text": "He's got brown hair.",
+        "use": "Say how somebody looks."
+      },
+      {
+        "text": "Can you repeat that, please?",
+        "use": "Say this when you did not hear or understand."
+      }
+    ],
+    "checklist": [
+      "I answered all the questions about the picture.",
+      "I said where things are: in, on, under, next to, between.",
+      "I said what people are doing: \"She's reading.\"",
+      "I said \"there is\" for one thing and \"there are\" for two or more.",
+      "I said a colour or a number.",
+      "I spoke clearly, and not too fast."
+    ]
+  },
+  "question": {
+    "asks": 3,
+    "other": [
+      {
+        "id": "two-ask-other-1",
+        "text": "That's a good question! I don't know the answer."
+      },
+      {
+        "id": "two-ask-other-2",
+        "text": "Sorry, I can't tell you that."
+      },
+      {
+        "id": "two-ask-other-3",
+        "text": "Oh, nobody asks me that! I don't know."
+      },
+      {
+        "id": "two-ask-other-4",
+        "text": "Good question! I need more time for that."
+      }
+    ],
+    "chats": [
+      {
+        "id": "two-ask-family",
+        "title": "The examiner's family",
+        "prompt": {
+          "id": "two-ask-family-prompt",
+          "text": "Can you ask me a question about my family?"
+        },
+        "replies": [
+          {
+            "about": "Brothers and sisters",
+            "line": {
+              "id": "two-ask-family-1",
+              "text": "I have one brother and two sisters."
+            }
+          },
+          {
+            "about": "Children",
+            "line": {
+              "id": "two-ask-family-2",
+              "text": "Yes, I have two children. They are six and nine."
+            }
+          },
+          {
+            "about": "How many people",
+            "line": {
+              "id": "two-ask-family-3",
+              "text": "There are seven people in my family."
+            }
+          },
+          {
+            "about": "Names",
+            "line": {
+              "id": "two-ask-family-4",
+              "text": "My brother is Tom, and my sisters are Kate and Lucy."
+            }
+          },
+          {
+            "about": "Where they live",
+            "line": {
+              "id": "two-ask-family-5",
+              "text": "My family lives in Bristol. It's a big city."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "How many brothers and sisters have you got?"
+          },
+          {
+            "who": "examiner",
+            "text": "I have one brother and two sisters."
+          },
+          {
+            "who": "you",
+            "text": "What are their names?"
+          },
+          {
+            "who": "examiner",
+            "text": "My brother is Tom, and my sisters are Kate and Lucy."
+          },
+          {
+            "who": "you",
+            "text": "Where do they live?"
+          },
+          {
+            "who": "examiner",
+            "text": "My family lives in Bristol. It's a big city."
+          }
+        ]
+      },
+      {
+        "id": "two-ask-home",
+        "title": "The examiner's home",
+        "prompt": {
+          "id": "two-ask-home-prompt",
+          "text": "Can you ask me a question about my home?"
+        },
+        "replies": [
+          {
+            "about": "House or flat",
+            "line": {
+              "id": "two-ask-home-1",
+              "text": "I live in a small flat."
+            }
+          },
+          {
+            "about": "Where it is",
+            "line": {
+              "id": "two-ask-home-2",
+              "text": "My home is in London, near a park."
+            }
+          },
+          {
+            "about": "How many rooms",
+            "line": {
+              "id": "two-ask-home-3",
+              "text": "There are four rooms in my flat."
+            }
+          },
+          {
+            "about": "Garden",
+            "line": {
+              "id": "two-ask-home-4",
+              "text": "No, I don't have a garden. But I have some plants."
+            }
+          },
+          {
+            "about": "Favourite room",
+            "line": {
+              "id": "two-ask-home-5",
+              "text": "My favourite room is the kitchen."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Do you live in a house or a flat?"
+          },
+          {
+            "who": "examiner",
+            "text": "I live in a small flat."
+          },
+          {
+            "who": "you",
+            "text": "How many rooms are there?"
+          },
+          {
+            "who": "examiner",
+            "text": "There are four rooms in my flat."
+          },
+          {
+            "who": "you",
+            "text": "Have you got a garden?"
+          },
+          {
+            "who": "examiner",
+            "text": "No, I don't have a garden. But I have some plants."
+          }
+        ]
+      },
+      {
+        "id": "two-ask-pet",
+        "title": "The examiner's pet",
+        "prompt": {
+          "id": "two-ask-pet-prompt",
+          "text": "I have a pet. Can you ask me a question about it?"
+        },
+        "replies": [
+          {
+            "about": "Which animal",
+            "line": {
+              "id": "two-ask-pet-1",
+              "text": "My pet is a cat."
+            }
+          },
+          {
+            "about": "Name",
+            "line": {
+              "id": "two-ask-pet-2",
+              "text": "My cat's name is Biscuit."
+            }
+          },
+          {
+            "about": "Colour",
+            "line": {
+              "id": "two-ask-pet-3",
+              "text": "My cat is black and white."
+            }
+          },
+          {
+            "about": "How old",
+            "line": {
+              "id": "two-ask-pet-4",
+              "text": "My cat is seven years old."
+            }
+          },
+          {
+            "about": "Where it sleeps",
+            "line": {
+              "id": "two-ask-pet-5",
+              "text": "It sleeps on a chair in the kitchen."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "What is your pet?"
+          },
+          {
+            "who": "examiner",
+            "text": "My pet is a cat."
+          },
+          {
+            "who": "you",
+            "text": "What's its name?"
+          },
+          {
+            "who": "examiner",
+            "text": "My cat's name is Biscuit."
+          },
+          {
+            "who": "you",
+            "text": "What colour is it?"
+          },
+          {
+            "who": "examiner",
+            "text": "My cat is black and white."
+          }
+        ]
+      },
+      {
+        "id": "two-ask-things",
+        "title": "The examiner's things",
+        "prompt": {
+          "id": "two-ask-things-prompt",
+          "text": "Can you ask me a question about my things?"
+        },
+        "replies": [
+          {
+            "about": "Car or bicycle",
+            "line": {
+              "id": "two-ask-things-1",
+              "text": "I don't have a car. I have a red bicycle."
+            }
+          },
+          {
+            "about": "Phone",
+            "line": {
+              "id": "two-ask-things-2",
+              "text": "My phone is black, and it's very old."
+            }
+          },
+          {
+            "about": "Computer",
+            "line": {
+              "id": "two-ask-things-3",
+              "text": "Yes, I have a computer. I use it every day."
+            }
+          },
+          {
+            "about": "Bag",
+            "line": {
+              "id": "two-ask-things-4",
+              "text": "There's a book in my bag, and an apple."
+            }
+          },
+          {
+            "about": "Music",
+            "line": {
+              "id": "two-ask-things-5",
+              "text": "Yes, I have a guitar."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "Have you got a car?"
+          },
+          {
+            "who": "examiner",
+            "text": "I don't have a car. I have a red bicycle."
+          },
+          {
+            "who": "you",
+            "text": "What have you got in your bag?"
+          },
+          {
+            "who": "examiner",
+            "text": "There's a book in my bag, and an apple."
+          },
+          {
+            "who": "you",
+            "text": "Do you have a guitar?"
+          },
+          {
+            "who": "examiner",
+            "text": "Yes, I have a guitar."
+          }
+        ]
+      },
+      {
+        "id": "two-ask-me",
+        "title": "The examiner",
+        "prompt": {
+          "id": "two-ask-me-prompt",
+          "text": "Can you ask me a question about me?"
+        },
+        "replies": [
+          {
+            "about": "Birthday",
+            "line": {
+              "id": "two-ask-me-1",
+              "text": "My birthday is in May."
+            }
+          },
+          {
+            "about": "Favourite colour",
+            "line": {
+              "id": "two-ask-me-2",
+              "text": "My favourite colour is green."
+            }
+          },
+          {
+            "about": "Food",
+            "line": {
+              "id": "two-ask-me-3",
+              "text": "I like pizza, and I like ice cream."
+            }
+          },
+          {
+            "about": "Where from",
+            "line": {
+              "id": "two-ask-me-4",
+              "text": "I'm from Scotland."
+            }
+          },
+          {
+            "about": "Favourite day",
+            "line": {
+              "id": "two-ask-me-5",
+              "text": "My favourite day is Sunday."
+            }
+          }
+        ],
+        "model": [
+          {
+            "who": "you",
+            "text": "When is your birthday?"
+          },
+          {
+            "who": "examiner",
+            "text": "My birthday is in May."
+          },
+          {
+            "who": "you",
+            "text": "Where are you from?"
+          },
+          {
+            "who": "examiner",
+            "text": "I'm from Scotland."
+          },
+          {
+            "who": "you",
+            "text": "What food do you like?"
+          },
+          {
+            "who": "examiner",
+            "text": "I like pizza, and I like ice cream."
+          }
+        ]
+      }
+    ],
+    "phrases": [
+      {
+        "text": "Have you got a brother?",
+        "use": "Ask about family or things."
+      },
+      {
+        "text": "Do you have a pet?",
+        "use": "Ask about things, in another way."
+      },
+      {
+        "text": "Where do you live?",
+        "use": "Ask about a place."
+      },
+      {
+        "text": "How many children have you got?",
+        "use": "Ask about a number."
+      },
+      {
+        "text": "What colour is your car?",
+        "use": "Ask about a colour."
+      },
+      {
+        "text": "When is your birthday?",
+        "use": "Ask about a day or a month."
+      },
+      {
+        "text": "Can I ask you a question?",
+        "use": "Say this first, if you want to ask something."
+      }
+    ],
+    "checklist": [
+      "I asked a full question, for example: \"Have you got a car?\"",
+      "I put the words in the right order: \"Where do you live?\", not \"Where you live?\"",
+      "I used a question word: what, where, when, who or how.",
+      "My question was about the examiner, with \"you\" or \"your\".",
+      "The examiner could hear that it was a question.",
+      "I listened to the answer."
+    ]
+  }
+}

@@ -15,6 +15,9 @@ export type SectionId = 'speaking-writing' | 'reading' | 'listening' | 'speaking
 /** The pictures that there are to describe: our own drawings, in src/app/ui/scenes/. */
 export const SCENES = ['kitchen', 'park', 'market', 'beach', 'bus-stop', 'workshop', 'classroom', 'cafe', 'living-room', 'garden', 'playground', 'library', 'station', 'snow', 'painting'] as const;
 export type SceneId = (typeof SCENES)[number];
+/** Drawings that only an easy conversation points at: see `show` in lib/types.ts. */
+export const ROOMS = ['home', 'bedroom', 'pets'] as const;
+export type DrawnId = SceneId | (typeof ROOMS)[number];
 
 interface Base { id: string; title: string; level: 'A1' | 'A2' | 'B1' | 'B2' }
 /** `proof`: the words of the text that show it, for a right one. */

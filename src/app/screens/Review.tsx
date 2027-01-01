@@ -29,6 +29,16 @@ export const Checks = ({ list, ticks, disabled, onChange }: { list: string[]; ti
   <ul class="checks">{list.map(c => <li key={c}><label><input type="checkbox" disabled={disabled} checked={ticks.includes(c)} onChange={e => onChange(e.currentTarget.checked ? [...ticks, c] : ticks.filter(y => y !== c))} /> <span>{c}</span></label></li>)}</ul>;
 export const Phrases = ({ of }: { of: Phrase[] }) => <section class="card"><h2>Useful phrases</h2><dl class="phrases">{of.map(p => <div key={p.text}><dt>{p.text}</dt><dd>{p.use}</dd></div>)}</dl></section>;
 
+/** After a practice with things to tap, which the app has marked. */
+export function Results({ exam, phase, turns, onAgain, onExit, children }: { exam: Exam; phase: Phase; turns: readonly Turn[]; onAgain: () => void; onExit: () => void; children: ComponentChildren }) {
+  const taps = turns.flatMap(t => (t.who === 'you' && t.tapped ? [t.tapped] : [])), right = taps.filter(t => t.right).length;
+  return (
+    <Session title="" back="Practise" onLeave={onExit} scrollKey="review" actions={<><button type="button" class="btn main" onClick={onAgain}>Practise again</button><BackButton to="Practise" onClick={onExit} /></>}>
+      <Title sub={taps.length ? `${right} of ${taps.length} right.` : 'You did not tap anything, so this is not counted.'} art={<Spot part={phase} />}>How did it go?</Title>
+      {children}<Phrases of={helpOf(exam, phase).phrases} />
+    </Session>
+  );
+}
 /** After a practice: listen back, tick the checklist, and only then compare with a model answer. */
 export function Review({ exam, phase, title, turns, practice, model, notes = [], extra, onAgain, onExit }: { exam: Exam; phase: Phase; title: string; turns: Turn[]; practice: string | null; model: ComponentChildren; notes?: string[]; extra?: ComponentChildren; onAgain: () => void; onExit: () => void }) {
   const { checklist, phrases } = helpOf(exam, phase), [ticks, setTicks] = useState<string[]>([]), [open, setOpen] = useState(false), next = useRef<HTMLHeadingElement>(null);

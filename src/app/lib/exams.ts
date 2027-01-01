@@ -25,6 +25,7 @@ export interface Offered {
 export const LIST = { url: 'https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt', checked: '2026-12-31', /** When the rules for visas and settling were read. */ rules: '2026-12-28' };
 const SPOKEN: readonly Skill[] = ['speaking', 'listening'];
 export const ALL: readonly Offered[] = [
+  { id: 'gese-2', provider: 'Trinity', name: 'GESE Grade 2', level: 'A1', skills: SPOKEN, minutes: 6, listed: true, load: () => Promise.all([import('#content/gese-2'), bringDrawings()]).then(([m]) => m.default as unknown as Exam) },
   { id: 'gese-5', provider: 'Trinity', name: 'GESE Grade 5', level: 'B1', skills: SPOKEN, minutes: 10, listed: true, load: () => import('#content/gese-5').then(m => m.default as Exam) },
   { id: 'languagecert-b1', provider: 'LanguageCert', name: 'International ESOL SELT B1', level: 'B1', skills: SPOKEN, minutes: 13, listed: true, load: () => import('#content/languagecert-b1').then(m => m.default as Exam) },
   { id: 'ielts-life-b1', provider: 'IELTS', name: 'Life Skills B1', level: 'B1', skills: SPOKEN, minutes: 22, listed: true, load: () => import('#content/ielts-life-b1').then(m => m.default as Exam) },
@@ -64,6 +65,6 @@ export const soundsOf = (exam: Pick<Exam, 'id'>) => `./audio/${exam.id}/`;
 export function aboutNames(exam: Exam | null, ids: readonly string[]): string[] {
   if (!exam) return [];
   const names = new Map([...(exam.interactive?.tasks ?? []), ...(exam.conversation?.areas ?? []), ...(exam.personal?.areas ?? []).flatMap(a => a.questions.map(q => ({ id: q.id, title: a.title }))),
-    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES, ...TIERS].flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? []), ...(exam.chart?.tasks ?? []), ...(exam.bank ?? [])].map(x => [x.id, x.title]));
+    ...(exam.roleplay?.plays ?? []), ...(exam.decide?.tasks ?? []), ...(exam.listening?.texts ?? []), ...(exam.talk?.topics ?? []), ...(exam.aloud?.passages ?? []), ...(exam.report?.recordings ?? []), ...(exam.personal?.together ?? []), ...(exam.ask?.talks ?? []), ...(exam.recordings?.pairs ?? []), ...(exam.discuss?.talks ?? []), ...(exam.show?.sets ?? []), ...(exam.look?.pictures ?? []), ...(exam.question?.chats ?? []), ...listensOf(exam), ...(exam.words?.papers ?? []), ...(exam.missing?.papers ?? []), ...(exam.reading?.papers ?? []), ...(exam.texts?.papers ?? []), ...[...SECTIONS, ...STUDIES, ...TIERS].flatMap(p => exam[p]?.papers ?? []), ...(exam.sources?.tasks ?? []), ...(exam.writing?.tasks ?? []), ...(exam.chart?.tasks ?? []), ...(exam.bank ?? [])].map(x => [x.id, x.title]));
   return [...new Set(ids.flatMap(id => names.get(id) ?? []))];
 }

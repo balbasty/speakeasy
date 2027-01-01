@@ -22,7 +22,9 @@ describe('the people who can be the examiner', () => {
   it('have a usual one for each exam, and the exam’s own sounds have that voice: Emma, and George for IELTS for UKVI', () => {
     expect(PEOPLE).toEqual(SPOKEN); expect(ALL.map(e => [e.id, usualOf(e.id).id]).filter(([, p]) => p !== 'emma')).toEqual([['ielts-ukvi', 'george']]); expect(usualOf('constructor').id).toBe('emma');
     for (const { id } of ALL) { expect(usualThere(id)).toEqual(usualOf(id)); expect(otherUsual(id, manifest(id)), id).toEqual([]); expect(othersOf(id).map(p => p.id).sort()).toEqual(PEOPLE.map(p => p.id).filter(p => p !== usualOf(id).id).sort()); }
-    for (const { id } of ALL.filter(e => e.id !== 'ielts-ukvi')) expect(manifest(id).speed).toBe(usualOf(id).speed);
+    for (const { id } of ALL.filter(e => e.id !== 'ielts-ukvi' && !manifest(e.id).stretch)) expect(manifest(id).speed).toBe(usualOf(id).speed);
+    for (const m of [manifest('gese-2')]) expect(m.speed * m.stretch!).toBeLessThan(usualOf('gese-2').speed); // for beginners it is slower still
+    expect(personClips(exam('gese-2'), manifest('gese-2'), person('callum'), {}).every(c => c.stretch === 0.9)).toBe(true); expect(personClips(exam('gese-5'), manifest('gese-5'), person('callum'), {}).some(c => 'stretch' in c)).toBe(false); // whoever speaks
   });
   it('are named for exams that exist, and for each exam only one', () => { const named = PEOPLE.flatMap(p => p.usualFor ?? []); expect(new Set(named).size).toBe(named.length); for (const e of named) expect(ALL.map(x => x.id)).toContain(e); });
   it('would be found out if the app named somebody else', () => { expect(otherUsual('ielts-ukvi', { voice: 'bf_emma' }).join()).toMatch(/bf_emma.*George/); expect(otherUsual('gese-5', { voice: 'bm_george' }).join()).toMatch(/bm_george.*Emma/); });

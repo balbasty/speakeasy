@@ -18,7 +18,7 @@ import { go } from '../lib/router.ts';
 import { addPractice, hasTopic, prepOf } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { aboutOf, askBack, freshLine, leastUsed, newCourse, nextAsk, reply, subjectOf, themesOf, type Course } from '../lib/talk.ts';
-import { asMinutes, isLed, minutesOf, pointsOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
+import { asMinutes, isLed, isTapped, minutesOf, pointsOf, type Area, type Exam, type Line, type Phase, type Task } from '../lib/types.ts';
 import { Icon, Title } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
@@ -54,16 +54,15 @@ export function Setup({ exam, phase, onStart, blocked, steps, alone, children }:
   const name = nameOf(exam, phase), listens = useWay().way !== 'tap' && canListen();
   return (
     <Frame page="practise">
-      <Title sub={<>{shortOf(exam, phase)} Up to {asMinutes(minutesOf(exam, phase))} minutes.</>} art={<Spot part={phase} />}>{name}</Title>
+      <Title sub={<>{shortOf(exam, phase)} {exam.mock.one ? 'There is no clock here.' : `Up to ${asMinutes(minutesOf(exam, phase))} minutes.`}</>} art={<Spot part={phase} />}>{name}</Title>
       <section class="card"><h2>How it works</h2><ol class="how">{((listens && alone) || steps).map(s => <li key={s}>{s}</li>)}</ol></section>
       {children}
       <VoiceFold exam={exam.id} />
-      <SwitchedBack who={hearsIn(exam)} />
-      <Offer who={hearsIn(exam)} />
-      <section class="card start"><h2>Ready?</h2>
+      {!isTapped(phase) && <><SwitchedBack who={hearsIn(exam)} /><Offer who={hearsIn(exam)} /></>}
+      {isTapped(phase) ? <section class="card start"><h2>Ready?</h2><p>You need sound. You do not need a microphone.</p><p class="row"><button type="button" class="btn main" disabled={blocked} onClick={() => onStart(false)}>Start</button></p></section> : <section class="card start"><h2>Ready?</h2>
         <div class="row"><button type="button" class="btn main" disabled={blocked} onClick={() => onStart(true)}>Start and record</button><button type="button" class="btn" disabled={blocked} onClick={() => onStart(false)}>Start without recording</button></div>
         <Which exam={exam} phase={phase} />
-        <p class="soft">Your browser may ask to use the microphone. {listens ? 'Without recording, you tap.' : 'It is on only while you speak.'} Recordings stay on this page and are deleted when you leave it.</p></section>
+        <p class="soft">Your browser may ask to use the microphone. {listens ? 'Without recording, you tap.' : 'It is on only while you speak.'} Recordings stay on this page and are deleted when you leave it.</p></section>}
     </Frame>
   );
 }

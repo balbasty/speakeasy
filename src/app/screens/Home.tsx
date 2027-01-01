@@ -6,11 +6,11 @@ import { inWords } from '../lib/clock.ts';
 import { offered } from '../lib/exams.ts';
 import { doneIn, nextStep, onPaper, spoken, withSound } from '../lib/next.ts';
 import { Part, usePart } from '../lib/part.ts';
-import { WHOLE, inLetters, legsOf, mockName, mockOf, nameOf, onPaperIn, shortOf, takesOf, timeOf } from '../lib/phases.ts';
+import { WHOLE, inLetters, lasts, legsOf, mockName, mockOf, nameOf, onPaperIn, shortOf, timeOf } from '../lib/phases.ts';
 import { changeDate, dayKey, daysUntil, hasTopic, isDate, prepOf, preparing, type State } from '../lib/state.ts';
 import { store, useStore } from '../lib/store.ts';
 import { pointsOf, sittingsOf, inSitting, withExaminer, type Exam, type ExamId, type Phase } from '../lib/types.ts';
-import { Icon, Title, plural, upper } from '../ui/bits.tsx';
+import { Icon, Title, plural } from '../ui/bits.tsx';
 import { InstallCard } from '../ui/Install.tsx';
 import { Skills } from '../ui/Skills.tsx';
 import { BRIEF, Settling } from './brief.tsx';
@@ -30,7 +30,7 @@ export const waiting = (s: State) => s.general.some(m => isDue(m, Date.now()));
 /** What one sitting of several tests, and how long it is. */
 const Sitting = ({ skills, takes }: { skills: readonly Skill[]; takes: string }) => <div class="sitting-head"><h3><Skills of={skills} /></h3><b>{takes}</b></div>;
 /** The parts of one sitting, and its mock exam. What happens in each is on Practise. */
-const Parts = ({ exam, parts, mock, name = mockName(exam) }: { exam: Exam; parts: readonly { phase: Phase }[]; mock: string; name?: string }) => <><ol class="parts">{parts.map(({ phase: p }) => <li key={p}><b>{nameOf(exam, p)}</b><span>{timeOf(exam, p)} min</span></li>)}</ol>
+const Parts = ({ exam, parts, mock, name = mockName(exam) }: { exam: Exam; parts: readonly { phase: Phase }[]; mock: string; name?: string }) => <><ol class="parts">{parts.map(({ phase: p }) => <li key={p}><b>{nameOf(exam, p)}</b>{!exam.mock.one && <span>{timeOf(exam, p)} min</span>}</li>)}</ol>
   <p class="row"><a class="btn" href={`#/practise/${mock}`}>{name}</a></p></>;
 
 export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
@@ -41,7 +41,7 @@ export function Home({ id, exam }: { id: ExamId | null; exam: Exam | null }) {
       <Title sub={of ? <Now id={of.id} /> : 'Practise for your English exam, and for every day.'}>Speakeasy</Title>
       {preparing(s) === null ? <Ask /> : front ? <section class="card next"><p class="who">{rounds.length ? 'Your next step' : 'Start here'}</p><h2>{front.first.name}</h2><p>{front.first.short}</p><p class="row"><a class="btn main" href={`#/practise/${front.first.path}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section> : !exam || !next ? <NoExam /> : next === 'prepare'
         ? <section class="card next"><p class="who">Start here</p><h2>{hasTopic(prepOf(s, exam.id).topic) ? 'Finish your topic' : 'Choose your topic'}</h2><p>In the first part of the exam you talk about a topic of your own. {pointsOf(exam) ? `Pick one and write ${inLetters(pointsOf(exam))} short points about it.` : 'Pick one and write a few notes.'}</p><p class="row"><a class="btn main" href="#/my-topic">{hasTopic(prepOf(s, exam.id).topic) ? 'Go to my topic' : 'Choose my topic'}</a><a class="btn" href="#/practise">All exercises</a></p></section>
-        : <section class="card next"><p class="who">Your next step</p><h2>{nameOf(exam, next)}</h2><p>{shortOf(exam, next)} {upper(takesOf(exam, next))} minutes.</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
+        : <section class="card next"><p class="who">Your next step</p><h2>{nameOf(exam, next)}</h2><p>{shortOf(exam, next)} {lasts(exam, next)}</p><p class="row"><a class="btn main" href={`#/practise/${next}`}>Practise now</a><a class="btn" href="#/practise">All exercises</a></p></section>}
       {exam && <section class="card"><h2>The exam</h2><p>{BRIEF[exam.id]?.how}</p>
         {front ? <ol class="parts">{front.sections.map(x => <li key={x.id}><b>{x.name}</b><span>{x.minutes} min</span></li>)}</ol> : <>{(exam.heard || exam.paper) && <Sitting skills={withExaminer(exam)} takes={`${exam.mock.minutes} min`} />}<Parts exam={exam} parts={exam.mock.parts} mock="mock" /></>}
         {exam.heard && <><Sitting skills={['listening']} takes={`about ${exam.heard.minutes} min`} /><Parts exam={exam} parts={exam.heard.parts} mock="listen" name={mockName(exam, 'heard')} /></>}

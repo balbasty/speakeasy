@@ -1,5 +1,5 @@
 import { keyOf, hasTopic, prepOf, type Practice, type State, type Topic } from './state.ts';
-import { PHASES, helpOf, isHeard, isPaper, isSpoken, partsHere, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
+import { PHASES, helpOf, isHeard, isPaper, isSpoken, isTapped, partsHere, phasesOf, pointsOf, type Exam, type ExamId, type Phase } from './types.ts';
 
 /** A practice of a part that the screens can show. */
 export type Shown = Practice & { phase: Phase };
@@ -19,7 +19,7 @@ export function nextStep(s: State, exam: Exam): Phase | 'prepare' {
 }
 /** Seconds of speaking. The time of a practice on paper, or with recordings, is something else: see `onPaper` and `withSound`. */
 export const spoken = (ps: readonly Practice[]) => ps.reduce((t, p) => t + (isSpoken(p.phase as Phase) ? p.secs : 0), 0);
-export const withSound = (ps: readonly Practice[]) => ps.filter(p => isHeard(p.phase as Phase));
+export const withSound = (ps: readonly Practice[]) => ps.filter(p => isHeard(p.phase as Phase) || isTapped(p.phase as Phase));
 export const onPaper = (ps: readonly Practice[]) => ps.filter(p => isPaper(p.phase as Phase));
 export const uses = (s: State, exam: Exam, id: string) => doneIn(s, exam.id, exam).filter(p => p.about.includes(id)).length;
 

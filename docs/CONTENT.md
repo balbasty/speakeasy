@@ -518,6 +518,25 @@ The content is `content/pte-home-a2.json`, with the same commands and `--exam pt
 - The voices are slower than at B1. They speak almost as fast as there, and `stretch` in the settings makes the sound slower afterwards. Said so slowly by the voice itself, many sentences began with a stray “uh”, and both speech models heard a word there. That gives about 115 words a minute for a sentence and 125 for a story, and the stories take 23 to 29 seconds. After that, both models heard every sentence as it is written, but for numbers in figures, and one sentence, which was written again. Some names are spelled in another way.
 - Texts of the page that are too hard for this level have an easy one in `src/app/items/easy.ts`. No sentence there has more than 17 words.
 
+## GESE Grade 2
+
+The content is `content/gese-2.json`, with `--exam gese-2`. [PLAN.md](PLAN.md) has its fields and says what is Trinity's and what is ours. `test/fixture/gese-2.ts` is a complete made-up example.
+
+| Part | Amount |
+|---|---|
+| `personal` | 9 subjects with 5 questions each. An exam asks for the name and then 6 questions, each about another subject |
+| `show` | 7 pictures with 6 requests, 4 cards (two with numbers, days, months) with 5. An exam has 4 about a picture and 2 about a card |
+| `look` | 8 pictures with 5 questions, from easy to harder. An exam has 4 questions, and never the picture that was there for `show` |
+| `question` | 5 subjects with 5 answers each, and 4 lines for anything else |
+
+- Nothing that an exam draws comes again in the next two: the app takes what was used least. A test looks at that.
+- **Nobody can find the answer in `show` without hearing and understanding.** The words of a request are not on the screen. There are at least two more things to tap than requests. Who cannot see the picture hears what stands at each letter (`tell`), and a word of the request may stand there only if another
+  letter has it too: `tell` of the fish says “an orange animal in a glass bowl”. `npm run validate` checks this, that a card has what is said, that numbers are written as words, and that two letters are never so near each other that one covers the other on a small phone.
+- The letters stand beside the things, so that they do not hide them. Look at each picture with its letters whenever a place changes.
+- A question for the examiner is about one of the `replies`, and each reply fits any simple question about its subject. Whoever asks something else taps “Something else” and hears one of `other`, which fits any question.
+- The examiner says no name, and nobody in the content needs to be a man or a woman. The voice is Emma's, slower than at B1: 0.95, and then stretched with 0.76. Short sentences sometimes got a sound after the last word, and those have another speed in `speeds`. Then two speech models heard every line as it is written.
+- No question or picture is one of Trinity's own.
+
 ## PTE Home A1
 
 The content is `content/pte-home-a1.json`, with `--exam pte-home-a1`. All that is above for A2 is true here, except this:

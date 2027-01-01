@@ -11,14 +11,16 @@ import { checkSections } from './check-sections.ts';
 import { checkCharts, fromFigures } from './check-charts.ts';
 import { checkWriting } from './check-writing.ts';
 import { checkPaper } from './check-paper.ts';
+import { checkShow } from './check-show.ts';
 
 /** How much material each exam has, and how hard its English may be. Lengths are in words. */
 interface Plan { ideas: number; interruptions: number; tasks: number; questions: number; say: number; answer: number; model: [number, number]; followUps?: number; paper?: true; scripted?: Scripted }
 /** For the parts that follow a script. `subjects` and `questions` of the personal part; `plays` of each kind. Lengths of the longer texts are in words. */
-interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; discussions?: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] }; aloud?: { passages: number; text: [number, number]; answer: [number, number] } } // `duo`: with a partner. `heard` is then the partner's talk
+interface Scripted { subjects: number; questions: number; plays: number; tasks: number; texts: number; topics: number; heard: [number, number]; reply: [number, number]; talk: [number, number]; lines: number; discussions?: number; duo?: { together: number; talks: number; pairs: number; discussions: number; recording: [number, number] }; aloud?: { passages: number; text: [number, number]; answer: [number, number] }; show?: { pictures: number; cards: number; asks: [picture: number, card: number]; look: number; questions: number; chats: number } } // `show`: how many pictures and cards there are to tap on, and requests about each. `look`: pictures with questions, and `questions` about each. `duo`: with a partner. `heard` is then the partner's talk
 export const PLANS: Record<ExamId, Plan> = {
   //                                                                            longest sentence: examiner, model answer
   'gese-7': { ideas: 12, interruptions: 14, tasks: 10, questions: 6, say: 22, answer: 27, model: [60, 110] },
+  'gese-2': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 12, answer: 12, model: [1, 14], scripted: { subjects: 9, questions: 5, plays: 0, tasks: 0, texts: 0, topics: 0, heard: [0, 0], reply: [0, 0], talk: [0, 0], lines: 200, show: { pictures: 7, cards: 4, asks: [6, 5], look: 8, questions: 5, chats: 5 } } },
   'gese-5': { ideas: 12, interruptions: 16, tasks: 0, questions: 8, say: 17, answer: 24, model: [45, 85] },
   'languagecert-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 10, questions: 4, plays: 12, tasks: 12, texts: 12, topics: 20, heard: [140, 165], reply: [15, 45], talk: [120, 150], lines: 310 } },
   'ielts-life-b1': { ideas: 0, interruptions: 0, tasks: 0, questions: 0, say: 24, answer: 26, model: [25, 50], scripted: { subjects: 0, questions: 0, plays: 0, tasks: 8, texts: 0, topics: 12, heard: [175, 205], reply: [15, 45], talk: [130, 155], lines: 420, duo: { together: 8, talks: 8, pairs: 8, discussions: 8, recording: [60, 80] } } },
@@ -122,7 +124,7 @@ export function checkContent(exam: Exam, known?: ReadonlySet<string>): string[] 
 function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, what: string) => void, amount: (p: string, n: number, least: number, most?: number) => void, short: (p: string, text: string, most: number) => void) {
   const words = (p: string, text: string, [least, most]: [number, number]) => { amount(`${p}, in words`, count(text), least, most); short(p, text, plan.answer); };
   amount('lines', spokenLines(exam).length, 1, s.lines);
-  for (const { phase: p } of exam.mock.parts) { const { phrases, checklist } = helpOf(exam, p); amount(`${p}.phrases`, phrases.length, 5, 14); amount(`${p}.checklist`, checklist.length, 5, 8); }
+  for (const { phase: p } of exam.mock.parts) { const { phrases, checklist } = helpOf(exam, p); amount(`${p}.phrases`, phrases.length, 5, 14); if (p !== 'show') amount(`${p}.checklist`, checklist.length, 5, 8); }
   amount('personal.areas', exam.personal?.areas.length ?? 0, s.subjects);
   for (const a of exam.personal?.areas ?? []) { amount(a.id, a.questions.length, s.questions); for (const q of a.questions) { if (!q.ask.text.includes('?') && !(exam.computer && /^(?:Describe|Tell me) /.test(q.ask.text))) bad(q.ask.id, 'is not a question'); words(`${q.id} model`, q.model, plan.model); } }
   const plays = exam.roleplay?.plays ?? [];
@@ -162,6 +164,7 @@ function checkScripted(exam: Exam, plan: Plan, s: Scripted, bad: (p: string, wha
   }
   if (hereOf(exam)) for (const t of exam.talk?.topics ?? []) for (const q of t.asks ?? []) if (!q.text.endsWith('?')) bad(q.id, 'does not end with its question');
   amount('discussions', s.discussions === undefined ? 0 : exam.conversation?.areas.length ?? 0, s.discussions ?? 0); checkCards(exam, bad, amount, short, plan.answer);
+  checkShow(exam, s.show, bad, amount, words, plan.model);
   if (s.duo) checkDuo(exam, plan, s.duo, bad, amount, short, words, s.heard);
 }
 

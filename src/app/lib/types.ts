@@ -2,7 +2,7 @@
 import type { Skill } from '../../config.ts';
 import type { Figure } from './figures.ts';
 import { fillLines } from './fill.ts';
-import type { Course, Item } from '../items/types.ts';
+import type { Course, DrawnId, Item } from '../items/types.ts';
 /** An exam's id, such as “gese-7”. The exams that the app offers are listed in exams.ts, and nowhere else. */
 export type ExamId = string;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
@@ -19,13 +19,15 @@ export type OncePhase = (typeof ONCE)[number];
 export type TwicePart = (typeof TWICE)[number];
 export type HeardPhase = TwicePhase | OncePhase | TwicePart;
 /** The kinds of parts that the app can play. Which of them an exam has, and in what order, comes from `mock.parts`, `heard.parts` and `paper.parts` in its content: see `partsOf`. */
-export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', ...HEARD, ...ONCE, ...TWICE, ...PAPERS] as const;
+export const PHASES = ['topic', 'interactive', 'conversation', 'personal', 'roleplay', 'decide', 'listening', 'talk', 'report', 'ask', 'recordings', 'discuss', 'aloud', 'show', 'look', 'question', ...HEARD, ...ONCE, ...TWICE, ...PAPERS] as const;
 export type Phase = (typeof PHASES)[number];
 export const isPaper = (p: Phase): p is PaperPhase => (PAPERS as readonly string[]).includes(p);
 export const isRead = (p: Phase): p is ReadPhase => ([...READS, ...SECTIONS, ...STUDIES, ...TIERS] as readonly string[]).includes(p);
 export const isHeard = (p: Phase): p is HeardPhase => ([...HEARD, ...ONCE, ...TWICE] as readonly string[]).includes(p);
+/** A part with the examiner where the learner does not speak: a request is heard, and the right thing is tapped. The app marks it, and it needs no microphone. */
+export const isTapped = (p: Phase): boolean => p === 'show';
 /** A part where the learner speaks. Only its time is speaking time. */
-export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p);
+export const isSpoken = (p: Phase): boolean => !isPaper(p) && !isHeard(p) && !isTapped(p);
 /** What the official guide of each exam lists. The content is checked against it: its areas, and the functions of its tasks and questions. */
 export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly string[]; functions: readonly string[] }>> = {
   'gese-7': { level: 'B2', areas: ['education', 'customs', 'places', 'produce', 'memories', 'pollution'], functions: ['advice', 'suggest', 'past', 'possible', 'elicit', 'agree'] },
@@ -37,6 +39,7 @@ export const SYLLABUS: Partial<Record<ExamId, { level: Level; areas: readonly st
   'ielts-ukvi': { level: 'B2', areas: [], functions: [] }, // one test for every level. The pages about its format name no list of subjects
   'skills-b2': { level: 'B2', areas: [], functions: [] }, // its specification lists subjects for the whole level, and no areas to choose from
   'skills-b1': { level: 'B1', areas: [], functions: [] }, // the same
+  'gese-2': { level: 'A1', areas: [], functions: [] }, // one conversation. Its guide lists words to know, and no areas to choose from
   'gese-5': { level: 'B1', areas: ['festivals', 'transport', 'occasions', 'entertainment', 'songs', 'experiences'], functions: ['future', 'prefer', 'recent', 'reason', 'duration', 'quantity'] },
 };
 
@@ -63,6 +66,12 @@ export interface Personal { id: string; ask: Line; model: string }
 export interface Play { id: string; title: string; with: string; starts: 'examiner' | 'you'; task: string; scene: Line; reply: Line; model: string[] }
 /** Something to decide with the examiner, or with a partner, from a few ideas. `line` is what the other one thinks of each: an opinion and a question. `points`: what there is to plan after the choice. `theme`: see Pair. */
 export interface Joint { id: string; title: string; theme?: string; prompt: Line; options: { name: string; picture: string; line: Line }[]; points?: { name: string; line: Line }[]; model: { who: Who; text: string }[] }
+/** Something to tap. In a picture it has a letter as its `name`, a place (from 0 to 100, to the right and down) and `tell`: what is there, for somebody who cannot see it, without the word that a request uses. On a card its `name` is all that there is, such as “17”. */
+export interface Spot { name: string; x?: number; y?: number; tell?: string }
+/** Requests about one picture, or one card. Each has one right thing to tap, and no two the same one, and there are more things than requests: so nobody finds one by leaving out the others. */
+export interface ToShow { id: string; title: string; scene?: DrawnId; spots: Spot[]; asks: { ask: Line; answer: string }[] }
+/** Questions about one picture, from easy to harder. */
+export interface ToLookAt { id: string; title: string; scene: DrawnId; questions: Personal[] }
 /** A text to hear, and questions about it. `quote` is where the text gives the answer, word for word. */
 export interface Hearing { id: string; title: string; intro: Line; text: Line; questions: { ask: Line; answer: string; quote: string }[] }
 /** Something that the learner and the partner find out from each other. `replies`: what the partner says about each thing that the learner asked or said, with a question back where that fits. `other`: what fits anything else. */
@@ -174,7 +183,7 @@ export interface WritingTask { id: string; title: string; subject: string; genre
 interface Help { phrases: Phrase[]; checklist: string[] }
 /** The full mock exam: its parts in the official order, with their minutes and the ids of the lines that lead from one to the next. */
 export interface MockPlan {
-  minutes: number; start: string[]; end: string[]; // minutes: all of it, with the greeting and the goodbye
+  minutes: number; start: string[]; end: string[]; one?: true; // minutes: all of it, with the greeting and the goodbye. one: in the real exam this is one conversation without parts. So the mock exam has one clock for all of it, and the time that one part leaves goes to the next
   parts: { phase: Phase; minutes: number; opening: string[]; between?: string; number?: string; name?: string; next: Next[]; short?: string }[]; // short: what happens in the part, where the usual words do not fit. between: said when the subject changes. number, name: what the exam calls the part, where that is not its place in the list, or the name of its kind
 }
 /** The reading and writing of an exam, without an examiner, apart from the spoken sitting. Minutes: all of it, and the advice for each part. `each`: the reading and the writing are two sittings, each with a clock of its own.
@@ -224,6 +233,12 @@ export interface Exam {
   discuss?: Help & { other: Line[]; talks: Discussion[] };
   /** The learner hears a recording twice. `first`: before the first time. `ask`: after it, for a sentence or two on what it was about. `tell`: after the second time, for up to a minute, from notes. */
   report?: Help & { first: Line; ask: Line; tell: Line; recordings: Heard[] };
+  /** The examiner asks for something in a picture or on a card, and the learner taps it. `picture`, `card`: said before the first request. In a full exam there are `asks` requests about one picture and one card. */
+  show?: Help & { picture: Line; card: Line; asks: [picture: number, card: number]; sets: ToShow[] };
+  /** Questions about a picture. `first`: said before the first one. In a full exam there are `asks` of them. */
+  look?: Help & { first: Line; asks: number; pictures: ToLookAt[] };
+  /** The learner asks the examiner something: once in a full exam, and `asks` times in an exercise. `other`: what the examiner says to any other question. */
+  question?: Help & { asks: number; other: Line[]; chats: Omit<Chat, 'other'>[] };
   finish?: { items: Listen[] }; dialogues?: { items: Listen[] }; notes?: { items: Listen[] }; debate?: { items: Listen[] }; // see `heard`: the next line of a conversation, conversations, a talk with gaps, a discussion of two or three people
   enquiry?: { items: Stretch[] }; briefing?: { items: Stretch[] }; tutorial?: { items: Stretch[] }; lecture?: { items: Stretch[] }; // the same, heard once: two people about something everyday, one person about it, two about their studies, one about a subject
   clips?: { items: Stretch[] }; exchange?: { items: Stretch[] }; account?: { items: Stretch[] }; // the same, heard twice: short recordings with one question each, a conversation, one person who tells about something
@@ -270,8 +285,10 @@ export const heardHere = (e: Exam): number => (e.heard?.parts.some(p => p.here) 
 export const minutesOf = (e: Exam, phase: Phase): number => partsOf(e).find(p => p.phase === phase)?.minutes ?? 0;
 /** All of it together. */
 export const totalOf = (e: Exam): number => e.whole ?? e.mock.minutes + (e.heard?.minutes ?? 0) + (e.paper?.minutes ?? 0);
-/** What the exam calls a part: its place in the list, unless the content says otherwise. */
-export const numberOf = (e: Exam, at: number): string => e.mock.parts[at]?.number ?? String(at + 1);
+/** An exam for beginners: its pages have short sentences and common words. */
+export const isEasy = (e: Pick<Exam, 'level'> | null): boolean => e?.level === 'A1' || e?.level === 'A2';
+/** What the exam calls a part: its place in the list, unless the content says otherwise. Nothing, where the exam is one conversation and the parts are only ours. */
+export const numberOf = (e: Exam, at: number): string => e.mock.one ? '' : e.mock.parts[at]?.number ?? String(at + 1);
 /** Minutes as people write them, such as “2½”. */
 export const asMinutes = (n: number): string => `${Math.floor(n) || ''}${n % 1 ? '½' : ''}` || '0';
 /** The checklist and the phrases of a part. */
@@ -308,6 +325,9 @@ export const linesOf = (e: Exam): Line[] => [
   ...(e.ask ? [e.ask.listen, e.ask.thanks, ...e.ask.talks.flatMap(t => [t.prompt, t.text, ...t.replies.map(r => r.line)]), ...e.ask.other] : []),
   ...(e.recordings ? [e.recordings.first, e.recordings.second, e.recordings.secondPartner, e.recordings.again, e.recordings.forPartner, e.recordings.forYou, e.recordings.now, ...e.recordings.pairs.flatMap(p => [p.intro, ...p.recordings.flatMap(linesOfRecorded)])] : []),
   ...(e.discuss ? [...e.discuss.other, ...e.discuss.talks.flatMap(t => [t.prompt, ...t.replies.map(r => r.line), ...t.prompts])] : []),
+  ...(e.show ? [e.show.picture, e.show.card, ...e.show.sets.flatMap(s => s.asks.map(a => a.ask))] : []),
+  ...(e.look ? [e.look.first, ...e.look.pictures.flatMap(p => p.questions.map(q => q.ask))] : []),
+  ...(e.question ? [...e.question.other, ...e.question.chats.flatMap(c => [c.prompt, ...c.replies.map(r => r.line)])] : []),
   ...heardLinesOf(e),
   ...recordingsOf(e).map(lineOf), ...(e.beep ? [e.beep] : []),
 ];

@@ -1,7 +1,7 @@
 # Speakeasy: plan and content format
 
 A free web app for practising the exact tasks of official English speaking exams. The learner chooses the exam. There are
-twelve: GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A1, A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
+twelve entries: GESE Grade 2 (A1), GESE Grade 5 (B1), GESE Grade 7 (B2) and ISE II (B2, all four skills) by Trinity, International ESOL SELT B1 (Speaking & Listening) by LanguageCert, its General SELT (A2 to C1, all four skills) and Academic SELT (B1 to C2, all four skills), IELTS Life Skills B1, IELTS for UKVI (all four skills), PTE Academic UKVI by Pearson (B1 to C2, all four skills), its PTE Home (A1, A2 and B1, speaking and listening), and Skills for English UKVI by PSI (B1 and B2, all four skills). First audience: French speakers. It prepares for an exam; it is not
 a language course.
 
 ## Principles
@@ -239,6 +239,20 @@ Checked on 31 December 2026 on [Pearson's page about A2](https://www.pearsonpte.
 - Who it is for: GOV.UK asks for A2 or higher, in speaking and listening, from a partner or a parent with a family visa who passed A1 before and wants to stay after two and a half years. The page about the exam says that first, and Home says it in place of the card about settling. It says too that A2 is not enough to settle.
 - **The pages speak in easy words** for an exam with `easy` in `src/app/items/forms.ts`. Only what was too hard has a second text, in `src/app/items/easy.ts`. The exercises have the same names, and the code is the same.
 - PTE Home is one entry in the list, with a button for each level, as Skills for English has. Each level has its own practice, exam date and sounds.
+
+## The exam: GESE Grade 2
+
+Content: `content/gese-2.json`. Checked on 1 January 2027. Trinity's guide is the same file as for Grades 5 and 7, [resource 5755](https://www.trinitycollege.com/resource?id=5755), here pages 11 to 16.
+
+- **Trinity's:** one conversation with one examiner, up to 6 minutes, and nothing to prepare. There are no parts. The examiner says hello, leads the conversation and says goodbye, speaks slowly and clearly, and helps by repeating. The candidate shows understanding
+  with short answers, and by pointing and other simple actions, and asks the examiner at least one very simple question about personal details. Pictures, things and the room can be used. Asking for a repetition is fine, but too much of it counts against the candidate.
+  One grade for the whole: A, B, C (all three pass) or D. [Trinity's page about the test for visas](https://www.trinitycollege.com/qualifications/SELT/A1-GESE-grade-2) says 6 minutes, by video conference, no form about a topic, and a provisional result by 9 am on the next day.
+- **Language:** where people and things are, what they look like, simple facts, what somebody has, questions about another person; there is and there are, have got, do you have, in, on, under, between, next to, mine and yours, short answers about now; rooms and things at home, family, friends, pets,
+  possessions, days, months, numbers up to 50. It adds to Grade 1: point to, show me, colours, clothes, the body, animals, the classroom, numbers up to 20.
+- **Ours:** the four things to practise and their names, their order, their minutes (2, 1, 1½ and 1) and how many questions each has. The pages say so. In the mock exam nobody sees them as parts: one clock runs for everything, and what one leaves goes to the next.
+- **On the list:** "GESE Grade 2, A1" is on the government's [list of approved tests](https://www.gov.uk/guidance/prove-your-english-language-abilities-with-a-secure-english-language-test-selt), for tests in the UK. Who needs A1 is the same as for PTE Home A1, so both pages use the same text.
+
+**Not verified:** how somebody points in a video call, and which pictures or things the examiner really uses there.
 
 ## The exam: PTE Home A1
 
@@ -601,7 +615,7 @@ Nothing is preselected. The general practice, the numbers of the sound check and
 
 ## Content format
 
-One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `languagecert-b1.json`, `languagecert-general.json`, `ielts-life-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
+One file per exam in `content/`: `gese-7.json`, `gese-5.json`, `gese-2.json`, `languagecert-b1.json`, `languagecert-general.json`, `ielts-life-b1.json` and `ise-2.json`. Ids are permanent: progress is stored against them. No two exams share the id of a
 task, an area or a question, so the area Music of Grade 5 is `songs`: `music` is a task of Grade 7. The ids of lines may be the same, because each exam has
 its own folder of sounds. The id of an exam has small letters, digits and single hyphens, at most 32 characters, such as `ielts-life-b1`. Nothing reads a meaning from it, and a test with many levels has one id.
 
@@ -624,8 +638,8 @@ of the form in any order, asks at most two more things about each, and moves on 
 about. Then, if the learner has asked nothing yet, the line `invite` makes room for a question. The screen shows which point it is, because no line can say
 the learner's words. The app cannot understand a question, so the learner taps what it was about.
 
-Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are fourteen
-kinds of parts, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
+Which parts an exam has, in which order and for how long, comes only from `mock.parts` in its content (`phasesOf`). There are seventeen
+kinds of parts with an examiner, and an exam has only the content of its own ([EXAMS.md](EXAMS.md) lists them). `test/exams.test.ts` checks that nothing is missing.
 
 ```ts
 // The ids of functions and areas are those of the exam in SYLLABUS. For Grade 7: advice, suggest, past, possible, elicit, agree;
@@ -688,6 +702,10 @@ interface Exam {
   // For two (`partner: { name; goOn: Line[] }` in the exam, where `goOn` is what the examiner says once everything else has been said): personal has `together: Chat[]` in place of areas, a talk has three `asks` by the partner and `prepare` in seconds, and what is decided has a `theme` and `points` to plan.
   ask?: { listen: Line; thanks: Line; talks: (Chat & { text: Line })[]; other: Line[] };   // Chat: id; title; prompt: Line; replies: { about; line: Line }[]; model: { who; text }[]
   recordings?: { first; second; secondPartner; again; forPartner; forYou; now: Line; pairs: { id; title; theme; intro: Line; choices: string[]; recordings: { text: Line; answer: string; partner?: Line; questions: { ask: Line; answer: string; quote: string; partner?: Line }[] }[] }[] };
+  // For beginners (GESE 2). `one: true` in `mock`: the exam is one conversation, its parts are ours, and one clock runs for all of them. An exercise has no clock then.
+  show?: { picture: Line; card: Line; asks: [picture: number, card: number]; sets: { id; title; scene?; spots: { name; x?; y?; tell? }[]; asks: { ask: Line; answer: string }[] }[] };   // to tap. asks: how many in the full exam. scene: a drawing, and then each spot has a letter, its place in percent and what is there. Without it, a card of words or numbers. No checklist
+  look?: { first: Line; asks: number; pictures: { id; title; scene; questions: { id; ask: Line; model: string }[] }[] };   // questions about a picture, from easy to harder
+  question?: { asks: number; other: Line[]; chats: Chat[] };   // the learner asks the examiner. asks: how many in an exercise. In the full exam it is one
   discuss?: { talks: (Chat & { theme: string; prompts: Line[] })[]; other: Line[] };   // prompts: the examiner's, in turn with the partner's `other`
   // On paper: no lines and no sounds. `paper` is their mock exam.
   paper?: { minutes: number; each?: true; parts: { phase: PaperPhase; name?: string; minutes: number }[] };

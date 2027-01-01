@@ -1,3 +1,4 @@
+import { ROOMS, SCENES } from '../src/app/items/types.ts';
 import { PICTURES } from '../src/app/ui/pictures.ts';
 import { cardsFormat, roleFormat, timesOf } from './check-cards.ts';
 import { heardFormat } from './check-heard.ts';
@@ -13,11 +14,12 @@ import { HEARD, ONCE, READS, SECTIONS, STUDIES, SYLLABUS, TIERS, TWICE, isPaper,
 type Obj = Record<string, unknown>;
 const ID = /^[a-z0-9]+(?:[._-][a-z0-9]+)*$/; // also a file name, so nothing that a path or an address could trip over
 const MANY = 1000;
-interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; computer?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; twice?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true; tiers?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; figures?: true; from: string }
+interface Rules { level: string; functions: readonly string[]; areas: readonly string[]; phases: readonly Phase[]; points: [number, number]; led: boolean; asked: boolean; partner?: true; one?: true; computer?: true; partly?: { minutes: readonly number[]; whole: number }; heard?: { minutes: readonly number[]; whole: number }; once?: { minutes: readonly number[]; whole: number }; twice?: { minutes: readonly number[]; whole: number }; read?: { minutes: readonly number[]; whole: number; sections?: true; tiers?: true }; write?: { minutes: readonly number[]; whole: number }; cards?: true; figures?: true; from: string }
 /**
  * What differs between the exams: a new one needs its line here, and one in SYLLABUS. `points`: how many each idea for a topic has. `from`: where its guide is.
  * `led`: the examiner leads the topic and names the subjects, so there are lines for that. `asked`: the topic is a talk with the examiner, who answers questions too.
  * `partner`: the exam is for two, so the lines of the other candidate say whose they are, and what the two decide has points to plan.
+ * `one`: it is one conversation, so the mock exam has one clock, and its parts are ours. See `one` in MockPlan.
  * `partly`: the app has only some skills of the exam, and the content says which. The talk then has a time of its own, and three questions about each subject. `minutes` of each part, and of the `whole` exam with the other skills.
  * `heard`: it may have a listening with marked answers. `minutes` of each part, and of the `whole` sitting with its beginning and its end.
  * `once`: the same, where everything is heard once. See check-once.ts.
@@ -30,6 +32,7 @@ interface Rules { level: string; functions: readonly string[]; areas: readonly s
  */
 export const RULES: Record<ExamId, Rules> = {
   'gese-7': { ...SYLLABUS['gese-7']!, phases: ['topic', 'interactive', 'conversation'], points: [4, 5], led: false, asked: false, from: 'www.trinitycollege.com' },
+  'gese-2': { ...SYLLABUS['gese-2']!, phases: ['personal', 'show', 'look', 'question'], points: [0, 0], led: false, asked: false, one: true, from: 'www.trinitycollege.com' },
   'gese-5': { ...SYLLABUS['gese-5']!, phases: ['topic', 'conversation'], points: [5, 5], led: true, asked: false, from: 'www.trinitycollege.com' },
   'languagecert-b1': { ...SYLLABUS['languagecert-b1']!, phases: ['personal', 'roleplay', 'decide', 'listening', 'talk'], points: [0, 0], led: false, asked: false, from: 'selt.languagecert.org' },
   'ielts-life-b1': { ...SYLLABUS['ielts-life-b1']!, phases: ['personal', 'talk', 'ask', 'recordings', 'decide', 'discuss'], points: [0, 0], led: false, asked: false, partner: true, from: 'ielts.org' },
@@ -161,7 +164,7 @@ export function checkExam(data: unknown): string[] {
   const part = (name: Phase, fields: string[], read: (o: Obj) => void) => {
     if (!rules.phases.includes(name)) return;
     const o = obj(e[name], name, [...fields, 'phrases', 'checklist']);
-    read(o); phrases(o.phrases, `${name}.phrases`); texts(o.checklist, `${name}.checklist`, 1, 30);
+    read(o); phrases(o.phrases, `${name}.phrases`); texts(o.checklist, `${name}.checklist`, name === 'show' ? 0 : 1, name === 'show' ? 0 : 30); // what the app has marked needs no list
   };
   const tools = () => ({ bad, obj, text, line, texts, list, sound: (x: unknown, p: string) => id(x, p, lines), exercise: (x: unknown, p: string) => id(x, p, exercises) });
   const some = (o: Obj, p: string, fields: string[], by?: string) => { for (const f of fields) line(o[f], `${p}.${f}`, by); }, other = rules.partner && 'partner', heard = (x: unknown, p: string) => line(x, p, other);
@@ -258,6 +261,26 @@ export function checkExam(data: unknown): string[] {
     list(o.other, 'discuss.other', 4, MANY, heard);
     list(o.talks, 'discuss.talks', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'theme', 'prompt', 'replies', 'prompts', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); list(k.prompts, `${p}.prompts`, 1, 3, line); replies(k, p); });
   });
+  const drawn = (x: unknown, p: string) => { if (![...SCENES, ...ROOMS].includes(x as never)) bad(p, `there is no drawing “${String(x)}”`); }, whole = (x: unknown, p: string, most: number) => { if (!(Number.isInteger(x) && (x as number) > 0 && (x as number) <= most)) bad(p, 'must be a number of questions'); };
+  part('show', ['picture', 'card', 'asks', 'sets'], o => {
+    some(o, 'show', ['picture', 'card']); list(o.asks, 'show.asks', 2, 2, (x, p) => whole(x, p, 6));
+    const kinds = list(o.sets, 'show.sets', 2, MANY, (x, p) => {
+      const scene = !!x && typeof x === 'object' && 'scene' in x, k = obj(x, p, ['id', 'title', ...(scene ? ['scene'] : []), 'spots', 'asks']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); if (scene) drawn(k.scene, `${p}.scene`);
+      const names = list(k.spots, `${p}.spots`, 4, 16, (y, q) => { const s = obj(y, q, ['name', ...(scene ? ['x', 'y', 'tell'] : [])]); if (scene) { for (const f of ['x', 'y']) if (!(typeof s[f] === 'number' && (s[f] as number) >= 0 && (s[f] as number) <= 100)) bad(`${q}.${f}`, 'must be from 0 to 100'); text(s.tell, `${q}.tell`); } return text(s.name, `${q}.name`); });
+      unique(names, `${p}.spots`); if (scene && names.some((n, i) => n !== String.fromCharCode(65 + i))) bad(`${p}.spots`, 'must be called A, B, C and so on');
+      unique(list(k.asks, `${p}.asks`, 2, MANY, (y, q) => { const a = obj(y, q, ['ask', 'answer']); line(a.ask, `${q}.ask`); if (!names.includes(a.answer as string)) bad(`${q}.answer`, 'is not among the things to tap'); return String(a.answer); }), `${p}.asks`);
+      return scene;
+    });
+    if (!kinds.includes(true) || !kinds.includes(false)) bad('show.sets', 'needs a picture and a card: a full exam has one of each');
+  });
+  part('look', ['first', 'asks', 'pictures'], o => {
+    line(o.first, 'look.first'); whole(o.asks, 'look.asks', 10);
+    list(o.pictures, 'look.pictures', 2, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'scene', 'questions']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); drawn(k.scene, `${p}.scene`); list(k.questions, `${p}.questions`, 1, MANY, (y, q) => { const n = obj(y, q, ['id', 'ask', 'model']); id(n.id, `${q}.id`, exercises); line(n.ask, `${q}.ask`); text(n.model, `${q}.model`); }); });
+  });
+  part('question', ['asks', 'other', 'chats'], o => {
+    whole(o.asks, 'question.asks', 5); list(o.other, 'question.other', 3, MANY, line);
+    list(o.chats, 'question.chats', 1, MANY, (x, p) => { const k = obj(x, p, ['id', 'title', 'prompt', 'replies', 'model']); id(k.id, `${p}.id`, exercises); text(k.title, `${p}.title`); line(k.prompt, `${p}.prompt`); replies(k, p); });
+  });
   // In a full exam, the recordings, the plan and the discussion share a theme.
   if (rules.phases.includes('recordings')) for (const [name, all] of [['decide', (e.decide as Obj | undefined)?.tasks], ['discuss', (e.discuss as Obj | undefined)?.talks]] as const) for (const t of themes) if (!Array.isArray(all) || !all.some(x => (x as Obj)?.theme === t)) bad(name, `has nothing for the theme “${t}”`);
   if (rules.partner) { const o = obj(e.partner, 'partner', ['name', 'goOn']); text(o.name, 'partner.name'); list(o.goOn, 'partner.goOn', 2, 5, line); }
@@ -327,9 +350,10 @@ export function checkExam(data: unknown): string[] {
   });
 
   const spoken: readonly Phase[] = rules.phases.filter(x => !isPaper(x)), written = rules.phases.filter(isPaper);
-  const m = obj(e.mock, 'mock', ['minutes', 'start', 'parts', 'end']), leads = new Set([e.greeting, e.closing].flatMap(x => (Array.isArray(x) ? x.map(l => (l as Obj | null)?.id) : [])));
+  const m = obj(e.mock, 'mock', ['minutes', 'start', ...(rules.one ? ['one'] : []), 'parts', 'end']), leads = new Set([e.greeting, e.closing].flatMap(x => (Array.isArray(x) ? x.map(l => (l as Obj | null)?.id) : [])));
   const known = (x: unknown, p: string) => { if (!leads.has(x)) bad(p, `“${String(x)}” is not a line of the greeting or the closing`); return String(x); };
   const long = (x: unknown, p: string) => (typeof x === 'number' && Number.isInteger(x * 2) && x > 0 && x <= 60 ? x : (bad(p, 'must be whole or half minutes'), 0));
+  if (rules.one && m.one !== true) bad('mock.one', 'must be true');
   list(m.start, 'mock.start', 0, 5, known); // without any, the first part begins at once
    list(m.end, 'mock.end', 1, 5, known);
   const parts = list(m.parts, 'mock.parts', spoken.length, spoken.length, (x, p) => {

@@ -1,5 +1,6 @@
 import { freshLine, leastUsed, shuffled, type Chance } from './talk.ts';
-import type { Chat, Exam, Heard, Hearing, Line, Pair, Personal, Phase, Joint, Play, ReadOut, Recorded, Surprise } from './types.ts';
+import type { DrawnId } from '../items/types.ts';
+import type { Chat, Exam, Heard, Hearing, Line, Pair, Personal, Phase, Joint, Play, ReadOut, Recorded, Surprise, ToShow } from './types.ts';
 
 /**
  * The parts whose course is known before they begin are a list of moves: what the examiner says, and what comes after it.
@@ -7,8 +8,8 @@ import type { Chat, Exam, Heard, Hearing, Line, Pair, Personal, Phase, Joint, Pl
  */
 export interface Move {
   lines: Line[]; about?: string[];
-  /** `answer`: the learner speaks. `wait`: silence for `secs`, to read or to write notes. `go`: the examiner goes on. */
-  then: 'answer' | 'wait' | 'go'; secs?: number;
+  /** `answer`: the learner speaks. `wait`: silence for `secs`, to read or to write notes. `go`: the examiner goes on. `tap`: the learner shows something, and `answer` is its name. */
+  then: 'answer' | 'wait' | 'go' | 'tap'; answer?: string; secs?: number;
   /** The most that the learner may speak in this turn, in seconds. The examiner then stops the talk. */
   most?: number;
   /** This many seconds must be left when the move begins. The part gets a little longer if they are not, so that nothing essential is dropped. */
@@ -24,24 +25,25 @@ export interface Move {
 export interface Script {
   phase: Phase; ids: string[]; moves: Move[];
   questions?: Personal[]; plays?: Play[]; plan?: Joint & { other: Line[]; agreed: Line; sooner: Line; goOn?: Line[] }; hearing?: Hearing; surprise?: Surprise; recording?: Heard;
+  sets?: ToShow[]; scene?: DrawnId; title?: string; // what to tap things in. `scene`, `title`: the picture that the questions are about
   pair?: Pair; passage?: ReadOut; main?: Line; // `main`: the first question about the text
   chat?: Chat & { asks?: number; prompts?: Line[]; goOn?: Line[] }; // what the partner answers once all the moves are done. `asks`: how many questions the learner has to ask, if there is a number. `prompts`: what the examiner asks now and then. `goOn`: what the examiner says once everything else has been said
 }
-export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report' || p === 'ask' || p === 'recordings' || p === 'discuss' || p === 'aloud';
+export const isScripted = (p: Phase): boolean => p === 'personal' || p === 'roleplay' || p === 'decide' || p === 'listening' || p === 'talk' || p === 'report' || p === 'ask' || p === 'recordings' || p === 'discuss' || p === 'aloud' || p === 'show' || p === 'look' || p === 'question';
 
 /** Seconds, all from the official format. For the notes and the talk, the content of an exam may say another time. */
 export const READ = 10, NOTES = 30, TALK = 90, REPORT = 60, LEAST = 60;
 /** Reading a text aloud takes less than a minute. After this time the examiner goes on, for a learner who has forgotten to tap. */
 export const ALOUD = 150;
-const ANSWER = 20, PLAY = 45, REPLY = 15, TOGETHER = 120, QUESTIONS = 3;
+const ANSWER = 20, PLAY = 45, REPLY = 15, TOGETHER = 120, QUESTIONS = 3, ASKING = 45;
 type Uses = (id: string) => number;
 /** How long a talk may be, in seconds. */
 export const talkOf = (e: Exam): number => e.talk?.most ?? TALK;
 
-/** What comes from the other parts, in a full exam. `after`: the text that was heard before the talk. `also`: the subject of the partner's talk, which both hear before they make notes. `theme`: what the recordings were about. `shared`: the partner answers half of the questions. `full`: it is the full exam. */
-export interface Around { after?: string | undefined; also?: Line | undefined; theme?: string | undefined; shared?: boolean; full?: boolean }
+/** What comes from the other parts, in a full exam. `after`: the text that was heard before the talk. `also`: the subject of the partner's talk, which both hear before they make notes. `theme`: what the recordings were about. `shared`: the partner answers half of the questions. `full`: it is the full exam. `one`: it is a full exam that is one conversation, and `seen` the picture that was already there. */
+export interface Around { one?: boolean; seen?: DrawnId | undefined; after?: string | undefined; also?: Line | undefined; theme?: string | undefined; shared?: boolean; full?: boolean }
 /** `pick`: the id of what the learner chose to practise. Without it, what was used least. */
-export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, { after, also, theme, shared, full }: Around = {}): Script | null {
+export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = Math.random, pick?: string, { after, also, theme, shared, full, one: whole, seen }: Around = {}): Script | null {
   const one = <T extends { id: string }>(xs: readonly T[]): T => xs.find(x => x.id === pick) ?? leastUsed(xs, x => uses(x.id), 1, random)[0]!;
   const say = (...lines: Line[]): Move => ({ lines, then: 'answer' }), timed = (m: Move, secs?: number): Move => (secs ? { ...m, most: secs, must: secs } : m), helped = exam.partner?.goOn && { goOn: exam.partner.goOn };
   if (phase === 'personal' && exam.personal) {
@@ -97,6 +99,20 @@ export function scriptOf(exam: Exam, phase: Phase, uses: Uses, random: Chance = 
     const { talks, other } = exam.discuss, t = one(theme ? talks.filter(x => x.theme === theme) : talks);
     return { phase, ids: [t.id], chat: { ...t, other, ...helped }, moves: [say(t.prompt)] };
   }
+  if (phase === 'show' && exam.show) {
+    const { sets, picture, card, asks } = exam.show, draw = (scene: boolean) => leastUsed(sets.filter(s => !!s.scene === scene), s => uses(s.id), 1, random)[0]!;
+    // In a full exam some requests about a picture, and then some about a card. Otherwise all those of one.
+    const all = whole ? [draw(true), draw(false)].map((s, i) => ({ ...s, asks: shuffled(s.asks, random).slice(0, asks[i]) })) : [one(sets)].map(s => ({ ...s, asks: shuffled(s.asks, random) }));
+    return { phase, ids: all.map(s => s.id), sets: all, moves: all.flatMap(s => s.asks.map((a, i): Move => ({ lines: [...(i ? [] : [s.scene ? picture : card]), a.ask], then: 'tap', answer: a.answer, ...(!i && { lead: 1 }) }))) };
+  }
+  if (phase === 'look' && exam.look) {
+    const { first, asks, pictures } = exam.look, p = one(whole ? pictures.filter(x => x.scene !== seen) : pictures), some = new Set(shuffled(p.questions, random).slice(0, whole ? asks : undefined)), questions = p.questions.filter(q => some.has(q)); // always from easy to harder
+    return { phase, ids: [p.id], scene: p.scene, title: p.title, questions, moves: questions.map((q, i) => (i ? say(q.ask) : { ...say(first, q.ask), lead: 1 })) };
+  }
+  if (phase === 'question' && exam.question) {
+    const { asks, other, chats } = exam.question, c = one(chats);
+    return { phase, ids: [c.id], chat: { ...c, other, asks: whole ? 1 : asks }, moves: [{ ...say(c.prompt), must: ASKING }] };
+  }
   return null;
 }
 /** Every line that a script may need. */
@@ -126,4 +142,4 @@ export function chatNext({ replies, other, asks, prompts = [], goOn }: NonNullab
 }
 /** What was reached of a script: only that is saved with the practice. */
 export const reached = (s: Script, said: readonly string[]): string[] =>
-  s.chat && !said.includes(s.chat.prompt.id) ? [] : s.questions ? s.questions.filter(q => said.includes(q.ask.id)).map(q => q.id) : s.plays ? s.plays.filter(p => said.includes(p.scene.id)).map(p => p.id) : s.ids;
+  s.chat && !said.includes(s.chat.prompt.id) ? [] : s.sets ? s.sets.filter(x => x.asks.some(a => said.includes(a.ask.id))).map(x => x.id) : s.scene ? (s.questions?.some(q => said.includes(q.ask.id)) ? s.ids : []) : s.questions ? s.questions.filter(q => said.includes(q.ask.id)).map(q => q.id) : s.plays ? s.plays.filter(p => said.includes(p.scene.id)).map(p => p.id) : s.ids;

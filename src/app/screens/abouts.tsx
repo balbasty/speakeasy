@@ -90,6 +90,18 @@ export const ABOUT: Partial<Record<ExamId, About>> = {
     grammar: ['Second conditional: “If I had more time, I would…”', 'Simple passive: “It is made in…”', '“Used to”: “We used to live…”', 'Relative clauses: “the teacher who helped me”', 'Modals for advice and suggestions: “You should…”, “We could…”', 'Words for possibility: “It might…”, “Perhaps…”', 'Connectors: “because of”, “due to”'],
     marks: 'The examiner gives each part A, B, C or D. A, B and C are passes, and D is a fail. All parts count the same, and two Ds fail the exam.', pages: '29 to 34',
   },
+  'gese-2': {
+    parts: {
+      personal: { text: 'The examiner asks short, easy questions. They are about you, your family and friends, your home, your pets and your things.', points: ['The examiner speaks slowly and clearly.', 'A short answer is fine.', 'You did not understand? Ask: “Can you repeat that, please?” Do not do this after every question.'] },
+      show: { text: 'The examiner asks you to show something, for example in a picture. You do not have to speak. You can point with your finger.', points: ['In this app, you tap the right thing.'] },
+      look: { text: 'The examiner can use pictures and things in the room. You say what you see, where things are, and what people are doing.', points: [] },
+      question: { text: 'You ask the examiner a question too. It is about the examiner: family, home, pets or things.', points: ['You must ask one question or more.'] },
+    },
+    functions: ['Say where people and things are', 'Say how people, animals, things and places look', 'Say simple facts', 'Say what you have', 'Ask for simple facts about another person'],
+    grammar: ['“There is” and “there are”: “There are two beds”', '“I’ve got” and “I have”: “She’s got a dog”', 'Questions: “Do you have a car?”, “Where is it?”, “How many people are there?”', 'Where things are: “in”, “on”, “under”, “between”, “next to”', 'Who has it: “mine”, “yours”, “his”, “hers”', 'Short answers to questions about now: “Is she reading?” – “No, she isn’t.”'],
+    marks: 'You get one letter for the exam: A, B, C or D. A, B and C are passes. D is a fail. You get a first result by 9 in the morning on the next day.', pages: '11 to 16',
+    not: ['It cannot understand you. So you tap what you asked about, and then the examiner answers.', 'In the real exam, the examiner can use real things, such as a pen or a bag. Here you see only pictures and cards.', 'The questions and pictures here are our own. They do not come from Trinity. Trinity did not check this app.', 'It does not know if you would pass.'],
+  },
   'gese-5': {
     parts: {
       topic: { text: 'You bring a form with five points about a topic of your own. The examiner leads: picks points in any order, and asks about at least four of them.', points: ['Write each point as a few words or a short sentence. They must be your own ideas.', 'Do not learn a text by heart. Reciting lowers your mark.', 'You must ask the examiner at least one question about the topic.', 'Your topic must not be one of the six subject areas below.', 'Do not forget the form: without it, this part does not take place.'] },

@@ -15,6 +15,7 @@ export const PHASE: Record<Phase, { name: string }> = {
   report: { name: 'Listening report' },
   ask: { name: 'Listen to your partner and ask' }, recordings: { name: 'Two recordings' }, discuss: { name: 'Discuss together' },
   aloud: { name: 'Read aloud and answer' },
+  show: { name: 'Show me' }, look: { name: 'Questions about a picture' }, question: { name: 'Ask the examiner a question' },
   finish: { name: 'Choose the next line' }, dialogues: { name: 'Conversations with questions' }, notes: { name: 'Complete the notes' }, debate: { name: 'Listen to a discussion' },
   enquiry: { name: 'Everyday conversation' }, briefing: { name: 'Everyday talk' }, tutorial: { name: 'Study discussion' }, lecture: { name: 'Lecture' },
   clips: { name: 'Ten short recordings' }, exchange: { name: 'A longer conversation' }, account: { name: 'A talk with gaps' },
@@ -51,6 +52,8 @@ export const writes = (e: Exam): boolean => sittingsOf(e).some(s => s.skill !== 
 /** The same for a practice in this app. */
 export const takesOf = (e: Exam, phase: Phase): string => (isSpoken(phase) ? timeOf(e, phase) : `about ${asMinutes(hereFor(e, phase))}`);
 export const timeOf = (e: Exam, phase: Phase): string => `${isSpoken(phase) ? 'up to' : 'about'} ${asMinutes(minutesOf(e, phase))}`;
+/** The same as a sentence. Nothing, where the exam is one conversation: an exercise from it has no clock. */
+export const lasts = (e: Exam, phase: Phase): string => { const t = takesOf(e, phase); return e.mock.one ? '' : `${t[0]!.toUpperCase()}${t.slice(1)} minutes.`; };
 /** How long an exam takes, in a sentence. */
 export const lengthOf = (e: Exam): string => (hereOf(e) ? `The ${hereOf(e)} takes ${inList([`${e.mock.minutes} minutes`, ...(e.heard ? [`the listening about ${e.heard.minutes}`] : []), ...sittingsOf(e).map(s => `the ${skillOf(s)} ${s.minutes}`)]).replace(' and ', ', and ')}. The whole exam${e.partly ? `, with ${inList(e.partly.missing)},` : ''} takes ${e.partly?.minutes ?? totalOf(e)} minutes.` : e.paper ? `The speaking and listening takes ${e.mock.minutes} minutes, and the reading and writing ${e.paper.minutes % 60 ? `${e.paper.minutes} minutes` : `${inLetters(e.paper.minutes / 60)} hours`}.` : `It takes ${e.mock.minutes} minutes.`);
 /** How long the mock exam takes. Where nothing that has begun is dropped, long answers make it a little longer. */
@@ -91,6 +94,9 @@ const SHORT: Partial<Record<Phase, (e: Exam) => string>> = {
   talk: e => e.talk?.topics.some(t => t.figures) ? `You see a figure, such as a chart or a table, and make notes for ${inSecs(e.talk.prepare ?? NOTES)}. Then you talk about it for up to ${inMinutes(talkOf(e))}, and answer questions.` : `You get a subject, make notes for 30 seconds, and talk for up to ${inMinutes(talkOf(e))}.`,
   aloud: ({ aloud }) => `You look at a short text and read it aloud. Then you say what it is about, and answer ${inLetters(aloud?.passages[0]?.asks.length ?? 0)} more questions.`,
   report: () => 'You hear a recording twice. First you say what it was about. The second time you make notes, and then you report what you heard.',
+  show: () => 'The examiner asks for something in a picture or on a card, and you tap it.',
+  look: () => 'You look at a picture and answer questions about it.',
+  question: () => 'You ask the examiner a question, and the examiner answers.',
   finish: () => 'You hear short conversations without their end, and choose what comes next.',
   dialogues: () => 'You hear conversations between two people, and answer two questions about each.',
   notes: () => 'You hear one person talking, and complete seven notes with one to three words.',

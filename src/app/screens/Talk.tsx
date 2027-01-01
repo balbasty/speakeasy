@@ -18,7 +18,7 @@ import { Table, type Turn as Seat } from '../ui/Scenes.tsx';
 import { Session } from '../ui/Session.tsx';
 
 /** What was said, in order. A recording exists only here, in memory, and goes when the practice is left. */
-export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you'; secs: number; take: Take | null; /** What the app understood, if it listened to the words. Only for the review of a practice, never saved. */ heard?: string; /** Without the silence that ended it, in seconds, where the app found the end by itself. */ spoke?: number };
+export type Turn = { who: 'examiner'; line: Line; about?: string } | { who: 'you'; secs: number; take: Take | null; /** What the app understood, if it listened to the words. Only for the review of a practice, never saved. */ heard?: string; /** Without the silence that ended it, in seconds, where the app found the end by itself. */ spoke?: number; /** What was tapped, in place of speaking: see `isTapped`. */ tapped?: { name: string; right: boolean } };
 type Step = 'ready' | 'opening' | 'speaking' | 'thinking' | 'help' | 'choose' | 'over';
 /** What the part of the exam can do from outside: make the examiner speak, or end the practice. */
 export interface Said { line: Line; about?: string }

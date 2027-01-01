@@ -15,10 +15,10 @@ import { minutesOf, numberOf, type Area, type Exam, type Fill, type Line, type M
  * tested. Which parts there are, in what order, for how long and with which linking words comes from `mock` in the content.
  */
 export interface Part { phase: Phase; limit: number; opening: Line[]; between: Line | null; number: string; script: Script | null }
-export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[]; fill?: Fill; short?: Line[]; neutral?: Line; beep?: Line } // `lead`: only where the examiner leads the topic. `beep`: heard after the examiner's words, each time before the learner speaks
+export interface Plan { start: Line[]; parts: Part[]; end: Line[]; topic: Exam['topic'] | null; lead: Lead | null; task: Task | null; areas: Area[]; clarify: Line[]; fill?: Fill; short?: Line[]; neutral?: Line; beep?: Line; one?: true } // `one`: see MockPlan. `lead`: only where the examiner leads the topic. `beep`: heard after the examiner's words, each time before the learner speaks
 /** What the examiner says in one go. The first `opening` lines lead to a new part, and its clock starts after them. */
 export interface Speech { lines: Line[]; opening: number; about?: (string | undefined)[]; move?: Move } // `about`: what each of them is about. `move`: in a part that follows a script
-export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'wait' | 'stopped' | 'over';
+export type Step = 'examiner' | 'ready' | 'opening' | 'speaking' | 'choose' | 'tap' | 'wait' | 'stopped' | 'over';
 /** `help`: something that was said sounded serious, and help was shown. The review says only that the exam was paused. */
 export type Why = 'hidden' | 'mic' | 'sound' | 'gap' | 'help';
 /** One part, or the greeting. `used` is set when it ends. `lost`: a sound was missing, so the words were shown. */
@@ -52,8 +52,10 @@ export const LINE_MOST = 25_000;
 const toRead = (lines: readonly Line[]) => Math.ceil(lines.reduce((n, l) => n + l.text.split(' ').length, 0) * .4) + 2;
 const lineMost = (l: Line) => Math.max(LINE_MOST, l.text.length * 150);
 
+/** Where the exam is one conversation, a part has no time of its own, so an exercise has no clock that anybody sees. This only ends one that was forgotten. */
+const FREE = 30;
 /** One part on its own, for an exercise: no greeting, no way in and no goodbye. */
-export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], ...(exam.short && { short: exam.short }), ...(exam.beep && { beep: exam.beep }), parts: [{ phase: script.phase, limit: minutesOf(exam, script.phase) * 60_000, opening: [], between: null, number: '', script }] });
+export const planOne = (exam: Exam, script: Script): Plan => ({ start: [], end: [], topic: null, lead: null, task: null, areas: [], clarify: [], ...(exam.short && { short: exam.short }), ...(exam.beep && { beep: exam.beep }), parts: [{ phase: script.phase, limit: (exam.mock.one ? FREE : minutesOf(exam, script.phase)) * 60_000, opening: [], between: null, number: '', script }] });
 /** `points`: those of the learner's topic. */
 export const NEVER = 1e6; // more often than anything can have been practised
 /** The area of a question about the learner. */
@@ -61,8 +63,10 @@ export const areaOf = (exam: Exam, question: string): string | undefined => exam
 export function planOf(exam: Exam, uses: (id: string) => number, random: Chance = Math.random, points: readonly string[] = []): Plan {
   const all = new Map([...exam.greeting, ...exam.closing].map(l => [l.id, l])), line = (id: string) => all.get(id)!, { mock } = exam;
   // The subject of a talk belongs to the text that is heard before it.
-  const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), pair = scriptOf(exam, 'recordings', uses, random, undefined, { shared: true }), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt, theme: pair?.pair?.theme };
-  const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : p === 'recordings' ? pair : isScripted(p) ? scriptOf(exam, p, uses, random, undefined, around) : null);
+  const heard = scriptOf(exam, 'listening', uses, random), told = scriptOf(exam, 'ask', uses, random), pair = scriptOf(exam, 'recordings', uses, random, undefined, { shared: true }), around: Around = { after: heard?.ids[0], also: told?.chat?.prompt, theme: pair?.pair?.theme, ...(mock.one && { one: true }) };
+  let seen: Around['seen']; // two pictures of one conversation are not the same
+  const fresh = (p: Phase) => { const s = scriptOf(exam, p, uses, random, undefined, { ...around, seen }); seen = s?.sets?.find(x => x.scene)?.scene ?? seen; return s; };
+  const script = (p: Phase) => (p === 'listening' ? heard : p === 'ask' ? told : p === 'recordings' ? pair : isScripted(p) ? fresh(p) : null);
   // Two parts of one exam are not about the same thing, where the content says which go together badly. Each part is drawn after the ones before it.
   const taken = new Set<string>(), area = (id: string) => areaOf(exam, id), clashes = (id: string) => exam.apart!.some(g => (g.includes(id) || g.includes(area(id) ?? '')) && g.some(x => taken.has(x)));
   const kept = (p: Phase) => { const s = isScripted(p) ? scriptOf(exam, p, id => uses(id) + (clashes(id) ? NEVER : 0), random, undefined, { full: true }) : null; for (const id of s?.ids ?? []) { taken.add(id); taken.add(area(id) ?? id); } return s; };
@@ -70,7 +74,7 @@ export function planOf(exam: Exam, uses: (id: string) => number, random: Chance 
   // A discussion goes on from the card of the talk.
   const card = parts.find(p => p.phase === 'talk')?.script?.ids[0], subjects = exam.conversation?.areas ?? [], from = subjects.filter(a => a.after && a.after === card);
   return {
-    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead, parts, ...(exam.short && { short: exam.short }), ...(exam.conversation?.neutral && { neutral: exam.conversation.neutral }), ...(exam.beep && { beep: exam.beep }),
+    start: mock.start.map(line), end: mock.end.map(line), topic: exam.topic ?? null, lead, parts, ...(mock.one && { one: true as const }), ...(exam.short && { short: exam.short }), ...(exam.conversation?.neutral && { neutral: exam.conversation.neutral }), ...(exam.beep && { beep: exam.beep }),
     task: leastUsed(exam.interactive?.tasks ?? [], t => uses(t.id), 1, random)[0] ?? null, areas: themesOf(leastUsed(from.length ? from : subjects, a => uses(a.id), exam.conversation?.subjects ?? 0, random)), clarify: exam.conversation?.clarify ?? [], ...(EXAMINER_ANSWERS && exam.fill && { fill: exam.fill }),
   };
 }
@@ -85,6 +89,8 @@ export const toHear = (m: Mock): string[] => [...m.says.lines, ...(m.plan.beep &
 export const partOf = (m: Mock): Part | null => m.plan.parts[m.at - 1] ?? null;
 const limitOf = (m: Mock) => (partOf(m)?.limit ?? GREETING) + m.extra;
 export const left = (m: Mock, now: number) => limitOf(m) - elapsed(m.clock, now);
+/** What is left of a conversation in one piece: of this part, and of those that come. */
+export const leftOfAll = (m: Mock, now: number): number => Math.max(0, left(m, now)) + m.plan.parts.slice(m.at).reduce((n, p) => n + p.limit, 0);
 /** Time since the learner's turn, or the silence, began. */
 const inTurn = (m: Mock, now: number) => elapsed(m.clock, now) - elapsed(m.from, now);
 /** What is left of a silence, or of a turn with a limit of its own. Null when there is none now. */
@@ -108,7 +114,7 @@ export function begin(plan: Plan, now: number, random: Chance = Math.random): Mo
 }
 /** The next part begins by itself, with the examiner's words. After the last one come the goodbyes. */
 function next(m: Mock, now: number, random: Chance): Mock {
-  const at = m.at + 1, runs = change(m, r => ({ ...r, used: elapsed(m.clock, now), finished: true })), p = m.plan.parts[at - 1], to: Mock = { ...m, at, runs, clock: newClock(), moves: [], extra: 0 };
+  const at = m.at + 1, runs = change(m, r => ({ ...r, used: elapsed(m.clock, now), finished: true })), p = m.plan.parts[at - 1], to: Mock = { ...m, at, runs, clock: newClock(), moves: [], extra: m.plan.one && m.at ? left(m, now) : 0 }; // with one clock for everything, the next part has what this one left, or less if it took too long
   if (!p) return !m.plan.end.length ? { ...to, step: 'over' } : say(to, { lines: m.plan.end, opening: m.plan.end.length }, now);
   if (p.script) return follow({ ...to, moves: p.script.moves }, now, random, p.opening);
   const ask = p.phase === 'conversation' ? nextAsk(m.course, 0, random) : null, first = p.phase === 'interactive' ? (m.plan.task ? [m.plan.task.prompt] : []) : ask?.lines ?? [];
@@ -118,7 +124,7 @@ function next(m: Mock, now: number, random: Chance): Mock {
 /** The next move of a script, or the next part when there is none, or no time for it. */
 function follow(m: Mock, now: number, random: Chance, way: Line[] = []): Mock {
   const [move, ...moves] = m.moves;
-  if (!move || (!way.length && !move.must && move.then === 'answer' && left(m, now) < LAST)) return next(m, now, random);
+  if (!move || (!way.length && !move.must && (move.then === 'answer' || move.then === 'tap') && left(m, now) < LAST)) return next(m, now, random);
   const extra = m.extra + Math.max(0, (move.must ?? 0) * 1000 - left(m, now));
   return say({ ...m, moves, extra }, { lines: [...way, ...move.lines], opening: way.length, about: [...way.map(() => undefined), ...(move.about ?? [])], move }, now);
 }
@@ -135,15 +141,17 @@ export function heard(m: Mock, now: number, random: Chance, missing = false): Mo
   if (then === 'go' && missing && m.says.lines.some(l => l.by)) return { ...ready, step: 'wait', from: pause(ready.clock, now), says: { ...m.says, move: { ...m.says.move!, secs: toRead(m.says.lines) } } }; // what a partner or a recording said is needed later, so there is time to read it
   if (then === 'go') return follow(ready, now, random);
   if (then === 'wait') return { ...ready, step: 'wait', from: pause(ready.clock, now) };
-  return left(ready, now) <= 0 ? next(ready, now, random) : ready;
+  return left(ready, now) <= 0 ? next(ready, now, random) : then === 'tap' ? { ...ready, step: 'tap' } : ready;
 }
+/** The learner has tapped something, in place of an answer. Only the first tap counts. */
+export const tapped = (m: Mock, name: string, now: number, random: Chance): Mock => (m.step !== 'tap' ? m : follow({ ...m, runs: change(m, r => ({ ...r, turns: [...r.turns, { who: 'you', secs: 0, take: null, tapped: { name, right: name === m.says.move?.answer } }] })) }, now, random));
 /** The learner needs no more time to read or to write notes. Only in an exercise: in the exam the time is fixed. */
 export const enough = (m: Mock, now: number, random: Chance): Mock => (m.step === 'wait' ? follow(m, now, random) : m);
 /** A question that is asked once more, after the words for that, where the exam has some. */
 const once = (m: Mock, lines: readonly Line[]): Line[] => { const first = m.plan.fill?.repeat; return [...(first ? [first] : []), ...lines.filter(l => l.id !== first?.id)]; };
 /** “Could you repeat that?” The way into a part is not said again, only what was asked. */
 export function again(m: Mock, now: number): Mock {
-  if (m.step !== 'ready') return m;
+  if (m.step !== 'ready' && m.step !== 'tap') return m;
   const lines = m.says.lines.slice(m.says.opening + (m.says.move?.lead ?? 0)), says: Speech = { ...m.says, lines: once(m, lines.length ? lines : m.says.lines), opening: 0 };
   return { ...m, step: 'examiner', says, since: now, blocked: false, words: false, from: pause(m.clock, now), runs: change(m, r => ({ ...r, again: r.again + 1 })) };
 }
@@ -266,4 +274,8 @@ export function nextFor(part: MockPlan['parts'][number], list: readonly string[]
   const not = list.filter(x => !ticks.includes(x)), fit = new Map(not.flatMap(x => part.next.filter(n => n.item === x)).map(({ go, name }) => [name, { go, name }]));
   return fit.size ? [...fit.values()].slice(0, 2) : not.length ? [{ go: `practise/${part.phase}`, name: `${part.name ?? PHASE[part.phase].name}, on its own` }] : [];
 }
+/** What was tapped, in order, and whether it was right. */
+export const tappedIn = (r: Run): { name: string; right: boolean }[] => r.turns.flatMap(t => (t.who === 'you' && t.tapped ? [t.tapped] : []));
+/** Whether the learner did anything in it. */
+export const didIn = (r: Run): boolean => spokenIn(r) > 0 || tappedIn(r).length > 0;
 export const spokenIn = (r: Run) => r.turns.reduce((n, t) => n + (t.who === 'you' ? t.secs : 0), 0);

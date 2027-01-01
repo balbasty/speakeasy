@@ -22,7 +22,7 @@ export interface Recording { id: string; turns: { by: number; text: string }[] }
 const bitrateOf = (id: string, m: Manifest) => (m.bitrates?.[id] === undefined ? {} : { bitrate: m.bitrates[id] });
 /** Each line of an exam: what to say, in which voice and how fast. A recording has its turns, and a beep is no line: see beepClips. */
 export const examClips = (exam: Exam, m: Manifest): Clip[] =>
-  linesOf(exam).filter(l => !m.beeps?.[l.id]).map((l: Line) => (l.turns ? { ...joinedClip({ id: l.id, turns: l.turns }, m), ...(m.end && cutShort(exam).has(l.id) && { end: m.end }) } : { id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...bitrateOf(l.id, m) }));
+  linesOf(exam).filter(l => !m.beeps?.[l.id]).map((l: Line) => (l.turns ? { ...joinedClip({ id: l.id, turns: l.turns }, m), ...(m.end && cutShort(exam).has(l.id) && { end: m.end }) } : { id: l.id, input: m.spoken?.[l.id] ?? l.text, voice: m.voices?.[l.id] ?? m.by?.[l.by ?? '']?.voice ?? m.voice, speed: m.speeds?.[l.id] ?? m.by?.[l.by ?? '']?.speed ?? m.speed, ...(m.stretch && { stretch: m.stretch }), ...bitrateOf(l.id, m) }));
 /** The recordings whose last words are missing. */
 const cutShort = (exam: Exam) => new Set((exam.bank ?? []).flatMap(i => (i.kind === 'hear-end' ? [i.recording.id] : [])));
 /** What the settings lack for the listening: a voice for each speaker, of the right kind, and a tone. The second letter of a voice says if it is a woman or a man. */
@@ -79,10 +79,11 @@ export const ownFile = (exam: string, person: string): string => `scripts/people
  */
 export function personClips(exam: Exam, usual: Manifest, person: Person, own: Pick<Own, 'spoken' | 'speeds' | 'takes'>): Clip[] {
   const heard = new Set(heardLinesOf(exam).map(l => l.id)), today = new Map(examClips(exam, usual).map(c => [c.id, c]));
+  const slower = usual.stretch && { stretch: +(usual.speed * usual.stretch / usualOf(exam.id).speed).toFixed(2) }; // where the usual person speaks more slowly than elsewhere, so does this one
   return linesOf(exam).filter(l => !heard.has(l.id) && !usual.beeps?.[l.id]).flatMap((l): Clip[] => {
     const now = today.get(l.id)!, other = l.by && person.instead?.[now.voice ?? ''], input = own.spoken?.[l.id] ?? l.text;
     if (l.by) return other ? [{ id: l.id, input: own.spoken?.[l.id] ?? now.input!, voice: other, speed: own.speeds?.[l.id] ?? now.speed }] : [];
-    return [{ id: l.id, input, voice: voiceOf(person), speed: own.speeds?.[l.id] ?? person.speed, ...(own.takes?.[l.id] && isPiper(person.voice) && { take: own.takes[l.id]! }) }];
+    return [{ id: l.id, input, voice: voiceOf(person), speed: own.speeds?.[l.id] ?? person.speed, ...slower, ...(own.takes?.[l.id] && isPiper(person.voice) && { take: own.takes[l.id]! }) }];
   });
 }
 /** Piper draws a little chance for each sound. This is where its chance begins, so that the same line and take are the same sound again, as far as the machine allows. */
