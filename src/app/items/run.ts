@@ -1,7 +1,7 @@
 import { elapsed, newClock, pause, run as goOn, type Clock } from '../lib/clock.ts';
 import type { Practice } from '../lib/state.ts';
 import { leastUsed, type Chance } from '../lib/talk.ts';
-import { KINDS, kindsIn } from './kinds.ts';
+import { KINDS, kindsIn, type Banked } from './kinds.ts';
 import { PLAYED, isPlayed, markOf, type Answers, type Mark, type Played } from './mark.ts';
 import { KIND_IDS, MIXED, type Item, type Kind } from './types.ts';
 
@@ -15,15 +15,15 @@ export type Filter = 'all' | 'no-sound' | 'no-speaking' | 'sound';
 export const FEWEST = 3, MOST = 10;
 
 /** The kinds that somebody can practise. */
-export const offeredIn = (bank: readonly Item[]): Played['kind'][] => PLAYED.filter(k => kindsIn(bank).includes(k));
+export const offeredIn = (e: Banked): Played['kind'][] => { const here = kindsIn(e); return PLAYED.filter(k => here.includes(k)); };
 /** What a round can take from: one kind, or all kinds that a filter leaves. Only kinds that the bank holds enough of. */
-export function poolOf(bank: readonly Item[], of: Kind | Filter): Played[] {
-  const kinds = offeredIn(bank).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic) || (of === 'sound' && !!KINDS[k].needs.sound && !KINDS[k].needs.mic));
-  return bank.filter(isPlayed).filter(i => kinds.includes(i.kind));
+export function poolOf(e: Banked, of: Kind | Filter): Played[] {
+  const kinds = offeredIn(e).filter(k => k === of || of === 'all' || (of === 'no-sound' && !KINDS[k].needs.sound && !KINDS[k].needs.mic) || (of === 'no-speaking' && !KINDS[k].needs.mic) || (of === 'sound' && !!KINDS[k].needs.sound && !KINDS[k].needs.mic));
+  return (e.bank ?? []).filter(isPlayed).filter(i => kinds.includes(i.kind));
 }
 /** The items used least. A mix goes in the order of the test. */
-export function roundOf(bank: readonly Item[], of: Kind | Filter, n: number, uses: (id: string) => number, random: Chance = Math.random): Run {
-  const items = leastUsed(poolOf(bank, of), i => uses(i.id), Math.min(MOST, Math.max(FEWEST, n)), random), one = (KIND_IDS as readonly string[]).includes(of);
+export function roundOf(e: Banked, of: Kind | Filter, n: number, uses: (id: string) => number, random: Chance = Math.random): Run {
+  const items = leastUsed(poolOf(e, of), i => uses(i.id), Math.min(MOST, Math.max(FEWEST, n)), random), one = (KIND_IDS as readonly string[]).includes(of);
   return { phase: one ? of as Kind : MIXED, steps: (one ? items : items.sort((a, b) => KIND_IDS.indexOf(a.kind) - KIND_IDS.indexOf(b.kind))).map(item => ({ item })) };
 }
 

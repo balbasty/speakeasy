@@ -16,6 +16,7 @@ import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
 import { Bank, Lists, Order, Sentence, Spots, Ticks, Write } from './Controls.tsx';
+import { formOf, often, placeOf, type Form } from './forms.ts';
 import { KINDS } from './kinds.ts';
 import { askOf, bareWord, chosenIn, dictationOf, emptyIn, gapId, givenIn, isHeard, isMany, markOf, orderIn, pairsOf, sumIn, tapped, typedIn, wordsOf, type Answers, type Asked, type Heard, type Played, type WordState } from './mark.ts';
 import { BOTH_MIX, HEARD_MIX, QUICK } from './names.ts';
@@ -59,15 +60,15 @@ const HOW: Record<Played['kind'], string[]> = {
 const COMES_BACK = 'A mistake comes back once, at the end of the round. That time it does not count.', NUMBERS = [FEWEST, 5, MOST] as const;
 
 export function ItemRounds({ exam, of }: { exam: Exam; of: Kind | Filter }) {
-  const bank = exam.bank!, kind = offeredIn(bank).find(k => k === of) ?? null, mix = of === 'sound' ? HEARD_MIX : of === 'no-speaking' ? BOTH_MIX : QUICK, name = kind ? KINDS[kind].name : mix.name, sound = kind ? !!KINDS[kind].needs.sound : of !== 'no-sound', [n, setN] = useState<number>(5), [run, setRun] = useState<Run | null>(null), [ready, setReady] = useState<Going | null>(null), count = useRef(0), hearing = useListener(exam);
-  const start = () => { const r = roundOf(bank, of, n, usesIn(prepOf(store.state, exam.id).practices)); count.current++; hearing.player.stop(); hearing.player.open(); setRun(r); setReady(r.steps.some(s => isHeard(s.item)) ? null : begin(r, Date.now())); };
+  const form = formOf(exam), kind = offeredIn(exam).find(k => k === of) ?? null, mix = of === 'sound' ? HEARD_MIX : of === 'no-speaking' ? BOTH_MIX : QUICK, name = kind ? KINDS[kind].name : mix.name, sound = kind ? !!KINDS[kind].needs.sound : of !== 'no-sound', [n, setN] = useState<number>(5), [run, setRun] = useState<Run | null>(null), [ready, setReady] = useState<Going | null>(null), count = useRef(0), hearing = useListener(exam);
+  const start = () => { const r = roundOf(exam, of, n, usesIn(prepOf(store.state, exam.id).practices)); count.current++; hearing.player.stop(); hearing.player.open(); setRun(r); setReady(r.steps.some(s => isHeard(s.item)) ? null : begin(r, Date.now())); };
   if (run && !ready) return <Getting key={count.current} title={name} player={hearing.player} ids={soundsIn(run)} alone={run.steps.every(s => isHeard(s.item))} onReady={here => { const r = here ? { ...run, steps: run.steps.filter(({ item }) => !isHeard(item) || here.has(item.recording.id)) } : run; setReady(begin(r, Date.now())); }} onExit={() => setRun(null)} />;
   if (ready) return <Round key={count.current} exam={exam} title={name} mixed={!kind} first={ready} hearing={hearing} onAgain={start} />;
-  const info = kind && KINDS[kind], [least, most] = info?.inTest ?? [0, 0];
+  const info = kind && placeOf(form, kind);
   return <Frame page="practise">
     <Title sub={kind ? undefined : mix.short} art={<Spot part={kind ?? 'mix'} />}>{name}</Title>
     <section class="card"><h2>How it works</h2><ol class="how">{(kind ? HOW[kind] : ['You see one exercise at a time. Check it, and the app shows what is right, and why.', 'Each exercise gives points, as in the test.', ...(sound ? ['You hear each recording once. After the check you can listen again.'] : [])]).map(x => <li key={x}>{x}</li>)}<li>{COMES_BACK}</li></ol>
-      {info && <p class="soft">In the test this is “{info.official}”. It comes {least} or {most} times.</p>}</section>
+      {info && <p class="soft">In the test this is “{info.official}”. It comes {often(info, 'or')}.</p>}</section>
     <section class="card start"><h2>Ready?</h2><div class="how-many"><p id="how-many">How many exercises?</p><div class="seg" role="group" aria-labelledby="how-many">{NUMBERS.map(x => <button key={x} type="button" aria-pressed={x === n} onClick={() => setN(x)}>{x}</button>)}</div></div>
       <p class="row"><button type="button" class="btn main" onClick={start}>Start</button></p>
       <p class="soft">{sound ? 'You need sound: headphones are best.' : 'There is no clock.'} Your points are saved from the third exercise on, and your answers are not.</p></section>
@@ -99,7 +100,7 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
   useLayoutEffect(() => { top.current?.focus({ preventScroll: true }); }, [g.at, g.stage]);
   useEffect(() => { const seen = () => set(x => (document.hidden ? away(x, Date.now()) : back(x, Date.now()))); document.addEventListener('visibilitychange', seen); return () => document.removeEventListener('visibilitychange', seen); }, []);
   const change = (more: Answers) => { setSure(false); set(x => answer(x, more)); };
-  if (!step) return <Ending g={g} title={title} mixed={mixed} onAgain={onAgain} onExit={way.exit} />;
+  if (!step) return <Ending g={g} score={formOf(exam).score} title={title} mixed={mixed} onAgain={onAgain} onExit={way.exit} />;
   const { item, again } = step, mark = g.marks[item.id], counted = g.run.steps.filter(s => !s.again).length, later = g.run.steps.length - counted, empty = emptyIn(item, g.answers), upNext = g.run.steps[g.at + 1], last = g.stage === 'why' && !again && !!upNext?.again;
   const look = () => {
     if (empty && !sure) return setSure(true);
@@ -108,7 +109,7 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
   };
   const { player } = hearing, go = () => { player.stop(); player.open(); set(x => next(x, Date.now())); }, leave = () => (risk ? setLeaving(true) : way.exit());
   const count = <p class="timer">{again ? 'Again' : `${g.at + 1} of ${counted}`}</p>, asking = <p class="ask-first" role="status">{sure && `${emptyWords(item, empty)} Check anyway?`}</p>, leaves = (leaving || way.asked) && <LeaveQuestion title="Leave this round?" way={{ ...way, stay: () => { setLeaving(false); way.stay(); } }}>{few ? 'Points are saved from the third exercise on. If you leave now, nothing of this round is kept.' : done ? 'The points so far are saved. Your answer here is not checked yet, and it will be lost.' : 'Your answer is not checked yet, and it will be lost.'}</LeaveQuestion>;
-  if (g.stage === 'do' && isHeard(item)) return <><Hear key={g.at} item={item} title={title} aside={count} top={top} asking={asking} sure={sure} hearing={hearing} onLeave={leave} onCheck={look} onAnew={() => { setSure(false); set(anew); }} onPass={() => { player.stop(); setSure(false); set(x => pass(x, Date.now())); }}><Control item={item} answers={g.answers} onAnswer={change} /></Hear>{leaves}</>;
+  if (g.stage === 'do' && isHeard(item)) return <><Hear key={g.at} form={formOf(exam)} item={item} title={title} aside={count} top={top} asking={asking} sure={sure} hearing={hearing} onLeave={leave} onCheck={look} onAnew={() => { setSure(false); set(anew); }} onPass={() => { player.stop(); setSure(false); set(x => pass(x, Date.now())); }}><Control item={item} answers={g.answers} onAnswer={change} /></Hear>{leaves}</>;
   const actions = g.stage === 'do' ? <>{asking}<button type="button" class="btn main" onClick={look}>{sure ? 'Check anyway' : 'Check'}</button></>
     : last ? <><button type="button" class="btn main" onClick={go}>Repeat {plural(later, 'mistake')}</button><button type="button" class="btn" onClick={() => { player.stop(); set(finish); }}>End the round</button></>
     : <button type="button" class="btn main" onClick={go}>{upNext ? 'Next' : 'End the round'}</button>;
@@ -120,8 +121,8 @@ function Round({ exam, title, mixed, first, hearing, onAgain }: { exam: Exam; ti
 
 /* ---------- Something heard once ---------- */
 /** Lets the player follow the state in once.ts. Nothing else starts or stops the sound here, and what comes too late finds another state or another turn. `onCut`: this is the test, where nothing is heard again and nothing waits, and this hears of a sound that was cut. */
-export function useOnce(item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, on }: { player: Player; on: Ears }, onCut?: () => void) {
-  const secs = item.look ?? KINDS[item.kind].look ?? 0, [o, set] = useState(() => once.look(secs * 1000, Date.now())), ref = useRef(o), [now, setNow] = useState(Date.now);
+export function useOnce(form: Form, item: Heard | ItemOf<'sum-heard'> | SpokenTo, { player, on }: { player: Player; on: Ears }, onCut?: () => void) {
+  const secs = item.look ?? placeOf(form, item.kind).look ?? 0, [o, set] = useState(() => once.look(secs * 1000, Date.now())), ref = useRef(o), [now, setNow] = useState(Date.now);
   const act = (f: (o: Once, now: number) => Once): boolean => { const t = Date.now(), was = ref.current, is = ref.current = f(was, t); set(is); setNow(t); return is !== was; };
   /** Called by the timer, or by the tap itself: a browser that wants a tap must see it. */
   const play = () => { if (!act(once.ask)) return; const { turn } = ref.current; void player.play(item.recording.id).then(() => act(x => once.ended(x, turn))); };
@@ -147,8 +148,8 @@ export function useSeen() {
 const NOW: Record<Once['is'], [IconName, string]> = { look: ['clock', 'Time to look'], start: ['clock', 'Getting the sound'], playing: ['play', 'You hear this once'], over: ['tick', 'The recording is over'], blocked: ['info', 'No sound yet'], missing: ['info', 'No sound'], cut: ['info', 'Interrupted'] };
 /** What the sound is doing. `soon`: what is said while there is time to look. */
 export const Bar = ({ o, left, soon }: { o: Once; left: number | null; soon?: string | false }) => <div class={`soundbar once ${o.is}`}><Icon name={NOW[o.is][0]} size={22} /><p><b>{soon && o.is === 'look' ? soon : NOW[o.is][1]}</b>{left !== null && <span class="count"> {minutes(left)}</span>}</p></div>;
-function Hear({ item, title, aside, top, asking, sure, hearing, onLeave, onCheck, onAnew, onPass, children }: { item: Heard; title: string; aside: ComponentChildren; top: { current: HTMLHeadingElement | null }; asking: ComponentChildren; sure: boolean; hearing: Hearing; onLeave: () => void; onCheck: () => void; onAnew: () => void; onPass: () => void; children: ComponentChildren }) {
-  const { o, left, play, again } = useOnce(item, hearing), secs = (item.look ?? KINDS[item.kind].look ?? 0), sentence = item.kind === 'dictation'; useSeen();
+function Hear({ form, item, title, aside, top, asking, sure, hearing, onLeave, onCheck, onAnew, onPass, children }: { form: Form; item: Heard; title: string; aside: ComponentChildren; top: { current: HTMLHeadingElement | null }; asking: ComponentChildren; sure: boolean; hearing: Hearing; onLeave: () => void; onCheck: () => void; onAnew: () => void; onPass: () => void; children: ComponentChildren }) {
+  const { o, left, play, again } = useOnce(form, item, hearing), secs = item.look ?? placeOf(form, item.kind).look ?? 0, sentence = item.kind === 'dictation'; useSeen();
   const soon = () => { play(); if (sentence) document.getElementById('sentence')?.focus(); };
   // One button, so that the focus stays on it when it changes. While the sound plays there is nothing to press.
   const main = o.is === 'look' ? <button key="main" type="button" class="btn main" onClick={soon}>Play it now</button> : o.is === 'cut' ? <button key="main" type="button" class="btn main" onClick={() => { hearing.player.open(); onAnew(); again(); }}>Start this exercise again</button>
@@ -230,11 +231,11 @@ function Pairs({ item, answers }: { item: ItemOf<'order'>; answers: Answers }) {
   return whole ? right : <><h2>Your order</h2><ol class="order">{shown.map((p, i) => <li key={p}><p>{item.parts[p]}</p>{pairs[i] && <p class="join">Right pair with the next part</p>}</li>)}</ol><h2>The right order</h2>{right}</>;
 }
 
-function Ending({ g, title, mixed, onAgain, onExit }: { g: Going; title: string; mixed: boolean; onAgain: () => void; onExit: () => void }) {
+function Ending({ g, score, title, mixed, onAgain, onExit }: { g: Going; score: string; title: string; mixed: boolean; onAgain: () => void; onExit: () => void }) {
   const items = checkedIn(g), marks = items.map(i => g.marks[i.id]!), [points, of] = pointsIn(marks);
   return <Session title={title} back="Practise" onLeave={onExit} scrollKey="end" actions={<><button type="button" class="btn main" onClick={onAgain}>Another round</button><BackButton to="Practise" onClick={onExit} /></>}>
     <Title sub={items.length ? <><b>{points} of {of} points</b> in {plural(items.length, 'exercise')}.</> : 'Nothing was counted.'}>End of the round</Title>
     {items.length > 0 && <section class="card"><h2>Your exercises</h2><ol class="results">{items.map((i, k) => { const m = marks[k]!; return <li key={i.id} class={m.points === m.of ? 'right' : 'wrong'}><p><b>{i.title}</b></p><p class="msg"><Icon name={m.points === m.of ? 'tick' : 'close'} size={20} /> <span>{sumIn(m, !!KINDS[i.kind].minus)} {m.of === 1 ? 'point' : 'points'}{mixed && `. ${KINDS[i.kind].name}`}</span></p></li>; })}</ol></section>}
-    <p class="soft">These points are only for this round. They are not a PTE score, and they do not say if you will pass.</p>
+    <p class="soft">These points are only for this round. They are not {score}, and they do not say if you will pass.</p>
   </Session>;
 }

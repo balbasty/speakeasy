@@ -1,0 +1,64 @@
+import { describe, expect, it } from 'vitest';
+import { BANKED } from '../scripts/check-items.ts';
+import { FORMS, formOf, often, placeOf } from '../src/app/items/forms.ts';
+import { KINDS } from '../src/app/items/kinds.ts';
+import { FRONTS, isBanked, mockNameOf } from '../src/app/items/names.ts';
+import { KIND_IDS, type Kind } from '../src/app/items/types.ts';
+import { WHOLE } from '../src/app/lib/phases.ts';
+import { allFour, isHere, missing, notHere } from '../src/app/lib/skills.ts';
+
+/** What the app said of PTE Academic before it knew a second exam of many short items, written down by hand. Each line: name, official name, section, what it counts for, what is not whole without it, how it is marked, its clock in seconds (to prepare and to speak, one number of its own, or none), seconds to look, how often it comes, the least in the bank, and what it needs. */
+const [S, R, H] = ['speaking-writing', 'reading', 'listening'], WAS: Record<Kind, unknown[]> = {
+  intro: ['Introduce yourself', 'Personal Introduction', S, '', '', 'self', [25, 30], 0, [1, 1], 1, 'mic'],
+  'read-aloud': ['Read a text aloud', 'Read Aloud', S, 'speaking', 'speaking', 'self', [35, 40], 0, [6, 7], 7, 'mic'],
+  repeat: ['Say it again', 'Repeat Sentence', S, 'listening speaking', 'speaking', 'self', [0, 15], 3, [10, 12], 12, 'sound mic'],
+  figure: ['Describe a figure', 'Describe Image', S, 'speaking', 'speaking', 'self', [25, 40], 0, [5, 6], 6, 'mic'],
+  retell: ['Say what you heard', 'Retell Lecture', S, 'listening speaking', 'speaking', 'self', [10, 40], 3, [2, 3], 3, 'sound mic'],
+  'short-answer': ['Answer in a word or two', 'Answer Short Question', S, 'listening', 'speaking', 'self', [0, 10], 3, [5, 6], 6, 'sound mic'],
+  discussion: ['Sum up a discussion', 'Summarize Group Discussion', S, 'listening speaking', 'speaking', 'self', [10, 120], 3, [2, 3], 3, 'sound mic'],
+  situation: ['Say what you would say', 'Respond to a Situation', S, 'speaking', 'speaking', 'self', [10, 40], 5, [2, 3], 3, 'sound mic'],
+  'sum-text': ['Sum up a text in one sentence', 'Summarize Written Text', S, 'reading writing', 'writing', 'length', 600, 0, [2, 2], 2, ''],
+  essay: ['Write an essay', 'Write Essay', S, 'writing', 'writing', 'length', 1200, 0, [1, 1], 1, ''],
+  'gap-list': ['Choose the word for each gap', 'Fill in the Blanks (Dropdown)', R, 'reading', 'reading', 'exact', null, 0, [5, 6], 6, ''],
+  'all-right': ['Choose all the right answers', 'Multiple Choice, Multiple Answers', R, 'reading', 'reading', 'exact minus', null, 0, [2, 3], 3, ''],
+  order: ['Put the text in order', 'Reorder Paragraph', R, 'reading', 'reading', 'exact', null, 0, [2, 3], 3, ''],
+  'gap-bank': ['Fill the gaps from a list of words', 'Fill in the Blanks (Drag and Drop)', R, 'reading', 'reading', 'exact', null, 0, [4, 5], 5, ''],
+  'one-right': ['Choose one answer', 'Multiple Choice, Single Answer', R, 'reading', 'reading', 'exact', null, 0, [2, 3], 3, ''],
+  'sum-heard': ['Sum up a talk in writing', 'Summarize Spoken Text', H, 'listening writing', 'listening writing', 'length', 600, 7, [1, 1], 2, 'sound'],
+  'hear-all': ['Listen and choose all the right answers', 'Multiple Choice, Multiple Answers', H, 'listening', 'listening', 'exact minus', null, 7, [2, 3], 3, 'sound'],
+  'hear-gaps': ['Write the missing words', 'Fill in the Blanks (Type In)', H, 'listening', 'listening', 'exact', null, 7, [2, 3], 3, 'sound'],
+  'hear-summary': ['Choose the best summary', 'Highlight Correct Summary', H, 'listening reading', 'listening', 'exact', null, 10, [2, 3], 3, 'sound'],
+  'hear-one': ['Listen and choose', 'Multiple Choice, Single Answer', H, 'listening', 'listening', 'exact', null, 5, [2, 3], 3, 'sound'],
+  'hear-end': ['Choose how it ends', 'Select Missing Word', H, 'listening', 'listening', 'exact', null, 7, [1, 2], 3, 'sound'],
+  spot: ['Find the wrong words', 'Highlight Incorrect Words', H, 'listening reading', 'listening', 'exact minus', null, 10, [2, 3], 3, 'sound'],
+  dictation: ['Write what you hear', 'Write from Dictation', H, 'listening writing', 'listening', 'exact', null, 7, [3, 4], 4, 'sound'],
+};
+
+const P = { id: 'pte-academic' }, SECTIONS = FRONTS[P.id]!.sections;
+describe('PTE Academic', () => {
+  it.each(KIND_IDS)('has of “%s” what it always had', k => {
+    const { name, needs, marked, minus } = KINDS[k], { official, section, counts, tags, clock, look = 0, inTest, least, ours } = placeOf(formOf(P), k);
+    expect([name, official, section, counts.join(' '), tags.join(' '), `${marked}${minus ? ' minus' : ''}`, clock.is === 'spoken' ? [clock.prepare, clock.speak] : clock.is === 'own' ? clock.secs : null, look, inTest, least, Object.keys(needs).join(' ')]).toEqual(WAS[k]); expect(ours).toBe(undefined);
+  });
+  it('has its three sections, and the names of its mock exams', () => {
+    expect(SECTIONS).toEqual([{ id: 'speaking-writing', name: 'Speaking and writing', minutes: '76 to 84' }, { id: 'reading', name: 'Reading', minutes: '23 to 30' }, { id: 'listening', name: 'Listening', minutes: '31 to 39' }]);
+    expect((['all', ...SECTIONS.map(s => s.id)] as const).map(x => mockNameOf(P, x))).toEqual(['Mock exam: all four skills', 'Mock exam: speaking and writing', 'Mock exam: reading', 'Mock exam: listening']); expect(mockNameOf(P, 'all')).toBe(WHOLE);
+  });
+});
+
+describe('the forms of the tests', () => {
+  it('are one for each exam with a bank, and no exam falls back on another', () => {
+    expect(Object.keys(FORMS)).toEqual(Object.keys(FRONTS)); expect(BANKED).toEqual(Object.keys(FORMS)); expect(['pte-academic', 'gese-7', 'toString'].map(isBanked)).toEqual([true, false, false]);
+    for (const id of ['gese-7', 'toString', '']) expect(() => formOf({ id })).toThrow('not an exam of many short items'); expect(() => placeOf({ ...formOf(P), kinds: {} }, 'repeat')).toThrow('not in this test');
+  });
+  it('hold together', () => { for (const [id, f] of Object.entries(FORMS)) { expect(f.sections, id).toEqual(FRONTS[id]!.sections.map(s => s.id)); const at = Object.keys(f.kinds).map(k => KIND_IDS.indexOf(k as Kind)); expect(at, id).toEqual([...at].sort((a, b) => a - b)); for (const p of Object.values(f.kinds)) { expect(f.sections).toContain(p.section); expect(p.tags.every(s => f.tests.includes(s))).toBe(true); expect(p.least).toBeGreaterThanOrEqual(p.inTest[1]); } } });
+  it('say how often a kind comes', () => expect(([[1, 1], [17, 17], [4, 5]] as const).map(inTest => often({ inTest }))).toEqual(['once', '17 times', '4 to 5 times']));
+});
+
+describe('an exam that tests only two skills', () => {
+  const two = ['speaking', 'listening'] as const, all = { x: two, y: ['speaking', 'listening', 'reading', 'writing'] } as const;
+  it('has nothing missing when it has both, and is still not one with four', () => {
+    expect(missing('x', all, two)).toEqual([]); expect(missing('x', all)).toEqual(['reading', 'writing']); expect(missing('x', { x: [] }, two)).toEqual(['speaking', 'listening']); expect([allFour({ x: two }), allFour(all), allFour({})]).toEqual([false, true, false]);
+    expect(notHere(two, [], two)).toBe(''); expect(notHere([], two, two)).toBe('Speaking and listening are not complete yet.'); expect(notHere(['speaking'], [], two)).toBe('Listening is not here yet.'); expect(isHere(two, [], two)).toBe('This app has exercises for both skills of this exam: speaking and listening.');
+  });
+});

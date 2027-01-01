@@ -1,6 +1,7 @@
 import { elapsed, newClock, pause, run as goOn, type Clock } from '../lib/clock.ts';
 import { leastUsed, type Chance } from '../lib/talk.ts';
-import { KINDS, kindsIn } from './kinds.ts';
+import { placeOf, type Form } from './forms.ts';
+import { kindsIn, type Banked } from './kinds.ts';
 import { FEWEST, MOST } from './run.ts';
 import { SAY_KINDS, type Item, type ItemOf, type Kind } from './types.ts';
 
@@ -14,18 +15,20 @@ export const hasSound = (i: Spoken): i is SpokenTo => 'recording' in i;
 /** Short ones come in rounds. A long one, with its points and its model, takes minutes and comes alone, as a text to write does. */
 export const BRIEF = ['read-aloud', 'repeat', 'short-answer'] as const satisfies readonly Spoken['kind'][];
 export const isBrief = (k: Spoken['kind']): boolean => (BRIEF as readonly string[]).includes(k);
-export const spokenIn = (bank: readonly Item[]): Spoken['kind'][] => SPOKEN.filter(k => kindsIn(bank).includes(k));
+export const spokenIn = (e: Banked): Spoken['kind'][] => { const here = kindsIn(e); return SPOKEN.filter(k => here.includes(k)); };
+/** Whether there are several short kinds. A mix of one would be that kind again. */
+export const hasSaidMix = (e: Banked): boolean => spokenIn(e).filter(isBrief).length > 1;
 
-/** The time that the test gives, in seconds. */
-export const timesOf = (k: Spoken['kind']): { prepare: number; speak: number } => { const { clock } = KINDS[k]; return clock.is === 'spoken' ? clock : { prepare: 0, speak: 0 }; };
+/** The time that the test gives, in seconds, or ours where nobody says what it gives: see `ours` in types.ts. */
+export const timesOf = (form: Form, k: Spoken['kind']): { prepare: number; speak: number } => { const { clock } = placeOf(form, k); return clock.is === 'spoken' ? clock : { prepare: 0, speak: 0 }; };
 /** The longest recording in one's own time, in seconds, so that a forgotten microphone does not go on for ever. */
 export const ownMost = (k: Spoken['kind']): number => (isBrief(k) ? 120 : 300);
 
 /** `again`: the learner wanted it back. It comes once more at the end, and is not counted twice. */
 export interface Turn { item: Spoken; again?: true }
 /** Short ones: `n` of one kind, or of all three in the order of the test. A long one: the one with this id, or one that was used least. */
-export function turnsOf(bank: readonly Item[], of: Spoken['kind'] | 'speaking', n: number, uses: (id: string) => number, id?: string, random: Chance = Math.random): Turn[] {
-  const kinds = spokenIn(bank).filter(k => (of === 'speaking' ? isBrief(k) : k === of)), all = bank.filter(isSpoken).filter(i => kinds.includes(i.kind)), long = of !== 'speaking' && !isBrief(of), one = all.find(i => i.id === id);
+export function turnsOf(e: Banked, of: Spoken['kind'] | 'speaking', n: number, uses: (id: string) => number, id?: string, random: Chance = Math.random): Turn[] {
+  const kinds = spokenIn(e).filter(k => (of === 'speaking' ? isBrief(k) : k === of)), all = (e.bank ?? []).filter(isSpoken).filter(i => kinds.includes(i.kind)), long = of !== 'speaking' && !isBrief(of), one = all.find(i => i.id === id);
   const items = one ? [one] : leastUsed(all, i => uses(i.id), long ? 1 : Math.min(MOST, Math.max(FEWEST, n)), random);
   return items.sort((a, b) => (of === 'speaking' ? SAY_KINDS.indexOf(a.kind) - SAY_KINDS.indexOf(b.kind) : 0)).map(item => ({ item }));
 }

@@ -1,12 +1,12 @@
-// Puts drafts of items into content/pte-academic.json, and their voices into scripts/audio-pte-academic.json. An item with an id that is there already takes its place.
-//   node scripts/add-items.ts <drafts.json>
+// Puts drafts of items into content/<exam>.json, and their voices into scripts/audio-<exam>.json. An item with an id that is there already takes its place.
+//   node scripts/add-items.ts <drafts.json> --exam pte-academic
 // A draft of something to hear has `recording: { turns: [{ who, text }] }`, and `who` is one of VOICES. At the end of a `hear-end` it may have “[beep]”: the tone comes from the settings, so it is taken out. A `situation` has `said: { who, text }`: one person reads its text.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import type { Exam, Recording } from '../src/app/lib/types.ts';
 import type { Item } from '../src/app/items/types.ts';
 import { SPOKEN } from '../src/app/items/say.ts';
 import { written, type Manifest } from './audio-lines.ts';
-import { checkItems } from './check-items.ts';
+import { BANKED, checkItems } from './check-items.ts';
 
 export const VOICES = { 'woman-1': 'bf_lily', 'woman-2': 'bf_isabella', 'man-1': 'bm_george', 'man-2': 'bm_lewis' } as const;
 type Say = { who: keyof typeof VOICES; text: string };
@@ -32,8 +32,9 @@ export function added(exam: Exam, made: Manifest, drafts: readonly Draft[]): { e
 }
 
 if (import.meta.main) {
-  const CONTENT = 'content/pte-academic.json', AUDIO = 'scripts/audio-pte-academic.json', read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T, file = process.argv[2]; if (!file) throw new Error('Give the file with the drafts');
+  const at = process.argv.indexOf('--exam'), id = at < 0 ? '' : process.argv[at + 1] ?? ''; if (!BANKED.includes(id)) throw new Error(`Say which exam: --exam ${BANKED.join('|')}`);
+  const CONTENT = `content/${id}.json`, AUDIO = `scripts/audio-${id}.json`, read = <T>(f: string) => JSON.parse(readFileSync(f, 'utf8')) as T, file = process.argv[2]; if (!file || file.startsWith('--')) throw new Error('Give the file with the drafts');
   const drafts = read<Draft[] | { bank: Draft[] }>(file), all = Array.isArray(drafts) ? drafts : drafts.bank, { exam, made } = added(read<Exam>(CONTENT), existsSync(AUDIO) ? read<Manifest>(AUDIO) : SETTINGS, all), errors = checkItems(exam);
   if (errors.length) { console.error(`${errors.join('\n')}\nNothing was written.`); process.exit(1); }
-  writeFileSync(CONTENT, `${JSON.stringify(exam, null, 2)}\n`); writeFileSync(AUDIO, written(made)); console.log(`${all.length} items are in ${CONTENT}. Now make the sounds of those that are heard: scripts/make-audio.mjs --exam pte-academic.`);
+  writeFileSync(CONTENT, `${JSON.stringify(exam, null, 2)}\n`); writeFileSync(AUDIO, written(made)); console.log(`${all.length} items are in ${CONTENT}. Now make the sounds of those that are heard: scripts/make-audio.mjs --exam ${id}.`);
 }

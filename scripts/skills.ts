@@ -9,13 +9,13 @@ export const COMING: readonly string[] = ['ielts-ukvi', 'languagecert-academic',
 
 /** Which skills the content of an exam holds, or null for an exam that is not taken skill by skill. One of many short items can be here before any skill of it is whole: then none. */
 export function skillsIn(e: Exam): Skill[] | null {
-  if (e.bank) return skillsOfBank(e.bank);
+  if (e.bank) return skillsOfBank(e);
   if (!e.partly && !e.heard && !e.paper?.each) return null;
   const own = sittingsOf(e).map(s => s.skill); return ALL.filter(s => s === 'speaking' || (s === 'listening' ? !!e.heard : own.includes(s as 'reading')));
 }
 
 /** The skills of which an exam has something, but not all: see PARTLY in src/config.ts. */
-export const partlyFrom = (exams: readonly Exam[], table: Table): Table => Object.fromEntries(exams.flatMap(e => { const has = e.bank && table[e.id], some = has ? touchedIn(e.bank!).filter(s => !has.includes(s)) : []; return some.length ? [[e.id, some]] : []; }));
+export const partlyFrom = (exams: readonly Exam[], table: Table): Table => Object.fromEntries(exams.flatMap(e => { const has = e.bank && table[e.id], some = has ? touchedIn(e).filter(s => !has.includes(s)) : []; return some.length ? [[e.id, some]] : []; }));
 
 /** The table of what Academic has, for `ACADEMIC` in src/config.ts. An exam without it is not in the table. */
 export const academicFrom = (exams: readonly Exam[]): Table => Object.fromEntries(exams.flatMap(e => { const has = differs(e); return has.length ? [[e.id, has]] : []; }));

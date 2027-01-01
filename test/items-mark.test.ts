@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkItems } from '../scripts/check-items.ts';
 import { partlyFrom, skillsFrom, skillsIn } from '../scripts/skills.ts';
+import { FORMS, placeOf } from '../src/app/items/forms.ts';
 import { KINDS, kindsIn, skillsOfBank, touchedIn } from '../src/app/items/kinds.ts';
 import { isHere, notHere } from '../src/app/lib/skills.ts';
 import { PLAYED, isPlayed, gapsMark, markOf, minusOf, pairsOf, sumIn, type Answers, type Played } from '../src/app/items/mark.ts';
@@ -12,7 +13,7 @@ import { PHASES } from '../src/app/lib/types.ts';
 import { EXAMPLES, banked } from './fixture/bank.ts';
 import { FAKE } from './fixture/content.ts';
 
-const P = 'pte-academic', of = <K extends Played['kind']>(kind: K) => structuredClone(EXAMPLES.find(i => i.kind === kind)) as ItemOf<K>;
+const P = 'pte-academic', F = FORMS[P]!, E = (bank: readonly Item[]) => ({ id: P, bank }), of = <K extends Played['kind']>(kind: K) => structuredClone(EXAMPLES.find(i => i.kind === kind)) as ItemOf<K>;
 const bits = (s: string) => [...s].map(c => c === '1'), none = () => 0;
 
 describe('what an item earns', () => {
@@ -38,20 +39,20 @@ function play(g: Going, right: (i: Played, again: boolean) => boolean, stop = In
 describe('a round', () => {
   const { bank } = banked();
   it('takes the items used least, and none of them twice', () => {
-    const seen = new Set(bank.filter(i => i.kind === 'order').slice(0, 7).map(i => i.id)), r = roundOf(bank, 'order', 3, id => (seen.has(id) ? 2 : 0)); expect(r.phase).toBe('order'); expect(r.steps.every(s => s.item.kind === 'order' && !seen.has(s.item.id))).toBe(true);
-    for (const of of [...PLAYED, 'all', 'sound', 'no-sound'] as const) for (const n of [3, 5, 10]) { const ids = roundOf(bank, of, n, none).steps.map(s => s.item.id); expect(ids).toHaveLength(n); expect(new Set(ids).size).toBe(n); }
-    expect(roundOf(bank, 'all', 99, none).steps).toHaveLength(10); expect(roundOf(bank, 'order', 1, none).steps).toHaveLength(3);
+    const seen = new Set(bank.filter(i => i.kind === 'order').slice(0, 7).map(i => i.id)), r = roundOf(E(bank), 'order', 3, id => (seen.has(id) ? 2 : 0)); expect(r.phase).toBe('order'); expect(r.steps.every(s => s.item.kind === 'order' && !seen.has(s.item.id))).toBe(true);
+    for (const of of [...PLAYED, 'all', 'sound', 'no-sound'] as const) for (const n of [3, 5, 10]) { const ids = roundOf(E(bank), of, n, none).steps.map(s => s.item.id); expect(ids).toHaveLength(n); expect(new Set(ids).size).toBe(n); }
+    expect(roundOf(E(bank), 'all', 99, none).steps).toHaveLength(10); expect(roundOf(E(bank), 'order', 1, none).steps).toHaveLength(3);
   });
-  it('goes through a mix in the order of the test', () => { const r = roundOf(bank, 'all', 10, none), at = r.steps.map(s => PLAYED.indexOf(s.item.kind)); expect(r.phase).toBe(MIXED); expect(at).toEqual([...at].sort((a, b) => a - b)); });
-  it('offers only kinds with enough items', () => { const few = bank.filter(i => i.kind !== 'gap-bank' || i.id === 'gb-001'); expect(poolOf(few, 'gap-bank')).toEqual([]); expect(poolOf(few, 'all').some(i => i.kind === 'gap-bank')).toBe(false); expect(poolOf(bank, 'no-sound').map(i => i.kind)).toEqual(bank.flatMap(i => (READ_KINDS.some(k => k === i.kind) ? [i.kind] : []))); expect(new Set(poolOf(bank, 'sound').map(i => i.kind))).toEqual(new Set(['hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'])); /* and nothing to write in any mix */ expect(poolOf(bank, 'no-speaking')).toEqual(bank.filter(isPlayed)); expect(poolOf(bank, 'essay')).toEqual([]); expect(begin(roundOf([], 'all', 5, none), 0).stage).toBe('end'); });
+  it('goes through a mix in the order of the test', () => { const r = roundOf(E(bank), 'all', 10, none), at = r.steps.map(s => PLAYED.indexOf(s.item.kind)); expect(r.phase).toBe(MIXED); expect(at).toEqual([...at].sort((a, b) => a - b)); });
+  it('offers only kinds with enough items', () => { const few = bank.filter(i => i.kind !== 'gap-bank' || i.id === 'gb-001'); expect(poolOf(E(few), 'gap-bank')).toEqual([]); expect(poolOf(E(few), 'all').some(i => i.kind === 'gap-bank')).toBe(false); expect(poolOf(E(bank), 'no-sound').map(i => i.kind)).toEqual(bank.flatMap(i => (READ_KINDS.some(k => k === i.kind) ? [i.kind] : []))); expect(new Set(poolOf(E(bank), 'sound').map(i => i.kind))).toEqual(new Set(['hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'])); /* and nothing to write in any mix */ expect(poolOf(E(bank), 'no-speaking')).toEqual(bank.filter(isPlayed)); expect(poolOf(E(bank), 'essay')).toEqual([]); expect(begin(roundOf(E([]), 'all', 5, none), 0).stage).toBe('end'); });
   it('goes only forwards, and brings a mistake back once, which does not count', () => {
-    const run = roundOf(bank, 'one-right', 3, none), bad = run.steps[1]!.item, g = begin(run, 0); expect(next(g, 1)).toBe(g);
+    const run = roundOf(E(bank), 'one-right', 3, none), bad = run.steps[1]!.item, g = begin(run, 0); expect(next(g, 1)).toBe(g);
     let x = play(g, i => i !== bad, 3); expect(x.run.steps).toHaveLength(4); x = next(x, 0); expect(stepOf(x)).toEqual({ item: bad, again: true }); expect(x.answers[bad.id]).toBeUndefined();
     x = play(x, () => false); expect(x.stage).toBe('end'); expect(x.run.steps).toHaveLength(4); expect(practiceOfRun(x)!.score).toEqual([2, 3]); expect(practiceOfRun(play(x, () => true))!.score).toEqual([2, 3]); expect(checkedIn(x)).toHaveLength(3);
     const marked = check(answer(begin(run, 0), { [run.steps[0]!.item.id]: 'A' }), 5); expect(answer(marked, { [run.steps[0]!.item.id]: 'B' })).toBe(marked); expect(check(marked, 9)).toBe(marked);
   });
   it('is stored from the third item on, and each time with more seconds', () => {
-    const g = begin(roundOf(bank, 'all', 5, none), 0), at = [1, 2, 3, 4, 5].map(n => play(g, () => true, n)); expect(at.slice(0, 2).map(x => practiceOfRun(x))).toEqual([null, null]);
+    const g = begin(roundOf(E(bank), 'all', 5, none), 0), at = [1, 2, 3, 4, 5].map(n => play(g, () => true, n)); expect(at.slice(0, 2).map(x => practiceOfRun(x))).toEqual([null, null]);
     const three = practiceOfRun(at[2]!, null, 7)!, four = practiceOfRun(at[3]!, three, 99)!; expect([three.about.length, four.about.length]).toEqual([3, 4]); expect([four.id, four.at]).toEqual([three.id, 7]); expect(practiceOfRun(at[2]!, four)!.secs).toBeGreaterThan(four.secs);
   });
 });
@@ -62,9 +63,9 @@ describe('what is stored', () => {
   const { bank } = banked();
   it('is a practice as every version of today knows it', () => {
     for (const of of [...PLAYED, 'all'] as const) for (const good of [true, false]) for (let n = 3; n <= 10; n++) for (const stop of [3, 99]) {
-      const p = practiceOfRun(play(begin(roundOf(bank, of, n, none), 0), () => good, stop), null, 1_800_000_000_000)!, s = addPractice({ ...newState(1), exam: P, examAt: 1 }, P, p); expect(LIMITS(p), JSON.stringify(p)).toBe(true); expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(s.exams[P]!.practices).toEqual([p]);
+      const p = practiceOfRun(play(begin(roundOf(E(bank), of, n, none), 0), () => good, stop), null, 1_800_000_000_000)!, s = addPractice({ ...newState(1), exam: P, examAt: 1 }, P, p); expect(LIMITS(p), JSON.stringify(p)).toBe(true); expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(s.exams[P]!.practices).toEqual([p]);
     }
-    const long = practiceOfRun({ ...play(begin(roundOf(bank, 'all', 3, none), 0), () => true), ms: Object.fromEntries(bank.map(i => [i.id, 9e9])) })!; expect(long.secs).toBe(4 * 3600);
+    const long = practiceOfRun({ ...play(begin(roundOf(E(bank), 'all', 3, none), 0), () => true), ms: Object.fromEntries(bank.map(i => [i.id, 9e9])) })!; expect(long.secs).toBe(4 * 3600);
   });
   it('says how often an item was used, and passes over what it does not know', () => { const p = (phase: string, ...about: string[]): Practice => ({ id: phase, at: 1, phase, about, secs: 1, turns: 0, ticked: [], missed: [], markedAt: 0 }), uses = usesIn([p('order', 'a', 'b'), p(MIXED, 'a'), p('tomorrow', 'a', 'c')]); expect(['a', 'b', 'c', 'constructor'].map(uses)).toEqual([2, 1, 0, 0]); });
   it('has names of its own, which no part of another exam has', () => { for (const k of [...KIND_IDS, MIXED]) { expect(PHASES as readonly string[]).not.toContain(k); expect(k).toMatch(/^[a-z][a-z0-9-]{0,23}$/); } expect(Object.keys(KINDS).sort()).toEqual([...KIND_IDS].sort()); expect(new Set(Object.values(KINDS).map(k => k.name)).size).toBe(KIND_IDS.length); expect([...PLAYED].sort((a, b) => KIND_IDS.indexOf(a) - KIND_IDS.indexOf(b))).toEqual([...PLAYED]); });
@@ -73,10 +74,10 @@ describe('what is stored', () => {
 
 describe('the skills of a bank', () => {
   const { bank } = banked(), without = (kind: string, left: number): Item[] => { let n = 0; return bank.filter(i => i.kind !== kind || n++ < left); };
-  it('are here when each of their kinds has enough items', () => { const all = ['speaking', 'listening', 'reading', 'writing']; expect(skillsOfBank(bank)).toEqual(all); expect(kindsIn(bank)).toEqual(KIND_IDS); for (const k of kindsIn(bank)) { expect(skillsOfBank(without(k, KINDS[k].least)), k).toEqual(all); expect(skillsOfBank(without(k, KINDS[k].least - 1)), k).toEqual(all.filter(s => !KINDS[k].tags.some(t => t === s))); } expect(skillsOfBank([])).toEqual([]); });
+  it('are here when each of their kinds has enough items', () => { const all = ['speaking', 'listening', 'reading', 'writing']; expect(skillsOfBank(E(bank))).toEqual(all); expect(kindsIn(E(bank))).toEqual(KIND_IDS); for (const k of kindsIn(E(bank))) { expect(skillsOfBank(E(without(k, placeOf(F, k).least))), k).toEqual(all); expect(skillsOfBank(E(without(k, placeOf(F, k).least - 1))), k).toEqual(all.filter(s => !placeOf(F, k).tags.some(t => t === s))); } expect(skillsOfBank(E([]))).toEqual([]); });
   it('are said to be there in part, if only some of their kinds are', () => {
     const table = (b: Item[]) => { const e = { ...banked(), course: undefined, bank: b }; return partlyFrom([e], skillsFrom([e])); }; expect(table(bank)).toEqual({}); expect(table(without('sum-heard', 0))).toEqual({ [P]: ['listening', 'writing'] }); expect(table(without('repeat', 3))).toEqual({ [P]: ['speaking'] }); expect(table(without('intro', 0)), 'it does not count').toEqual({}); expect(table(bank.filter(i => i.kind === 'dictation'))).toEqual({ [P]: ['listening'] }); expect(table([])).toEqual({});
-    expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:speaking+reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(bank)).toEqual(['speaking', 'listening', 'reading', 'writing']);
+    expect(partlyFrom([banked()], skillsFrom([banked()], `${P}:speaking+reading`))).toEqual({ [P]: ['listening', 'writing'] }); expect(touchedIn(E(bank))).toEqual(['speaking', 'listening', 'reading', 'writing']);
     expect(notHere(['reading'], ['listening'])).toBe('Listening is not complete yet. Speaking and writing are not here yet.'); expect(notHere(['reading'])).toBe('Speaking, listening and writing are not here yet.'); expect(isHere(['listening', 'reading', 'writing'])).toBe('This app has the listening, the reading and the writing of this exam. Speaking is not here yet.');
   });
   it('stand in the table, also when there is none yet, and the table of the other exams is as it was', () => {

@@ -2,7 +2,7 @@ import type { Skill } from '../../config.ts';
 import type { Figure } from '../lib/figures.ts';
 import type { Recording } from '../lib/types.ts';
 
-/** An exam of many short items, such as PTE Academic: its content is one flat list, `bank`, and each item names its kind. What there is to know about a kind is in kinds.ts, and skills are only labels there. */
+/** An exam of many short items, such as PTE Academic: its content is one flat list, `bank`, and each item names its kind. What a kind is in the app is in kinds.ts, and what a test does with it in forms.ts. Skills are only labels there. */
 export const READ_KINDS = ['gap-list', 'all-right', 'order', 'gap-bank', 'one-right'] as const; // in the order of the test, as all three lists are
 export const HEAR_KINDS = ['sum-heard', 'hear-all', 'hear-gaps', 'hear-summary', 'hear-one', 'hear-end', 'spot', 'dictation'] as const;
 export const SAY_KINDS = ['intro', 'read-aloud', 'repeat', 'figure', 'retell', 'short-answer', 'discussion', 'situation', 'sum-text', 'essay'] as const;
@@ -46,13 +46,20 @@ export type ItemOf<K extends Kind> = Extract<Item, { kind: K }>;
 
 /** How the time of a kind runs with the clock on. `shared`: the clock of its section. `own`: seconds for each item. `spoken`: seconds to prepare and to speak. */
 export type Timing = { is: 'shared' } | { is: 'own'; secs: number } | { is: 'spoken'; prepare: number; speak: number };
+/** What a kind is in the app, whatever the test. */
 export interface KindInfo {
-  name: string; official: string; section: SectionId;
-  counts: readonly Skill[]; // what the score guide counts it for: one or two
-  tags: readonly Skill[]; // the skills that the app may not call complete without it
+  name: string;
   needs: { sound?: true; mic?: true };
   marked: 'exact' | 'length' | 'self'; minus?: true; // `minus`: a wrong choice takes a point away
-  clock: Timing; look?: number; inTest: readonly [number, number]; least: number; // `least`: items that the bank must hold before the kind is offered
+}
+/** What one test does with a kind. */
+export interface Place {
+  official: string; section: SectionId;
+  counts: readonly Skill[]; // what the test counts it for, as far as its makers say: one or two
+  tags: readonly Skill[]; // the skills that the app may not call complete without it
+  clock: Timing; look?: number; // `look`: seconds before the sound
+  ours?: readonly ('speak' | 'prepare' | 'look')[]; // the times that are our choice, because nobody says what the test gives. The page must say so
+  inTest: readonly [number, number]; least: number; // `least`: items that the bank must hold before the kind is offered
 }
 /** The sections of the whole test, with how many items of each kind. All minutes are ours, inside the official span. `minutes`: how long it takes here. `clock`: the one clock of all items without a time of their own. */
 export interface Section { id: SectionId; minutes: number; clock?: number; blocks: { kind: Kind; count: number }[] }

@@ -1,19 +1,20 @@
 import type { Practice } from '../lib/state.ts';
 import { FEW_WORDS } from '../lib/paper.ts';
 import type { WritingTask } from '../lib/types.ts';
-import { KINDS, kindsIn } from './kinds.ts';
+import { placeOf, type Form } from './forms.ts';
+import { kindsIn, type Banked } from './kinds.ts';
 import type { Item, ItemOf, Kind } from './types.ts';
 
 /** The kinds where somebody writes a text. Nobody marks it: the app looks at its length, and at nothing that needs understanding. */
 export const WRITTEN = ['sum-text', 'essay', 'sum-heard'] as const satisfies readonly Kind[];
 export type Written = ItemOf<(typeof WRITTEN)[number]>;
 export const isWritten = (i: Item): i is Written => (WRITTEN as readonly string[]).includes(i.kind);
-export const writtenIn = (bank: readonly Item[]): Written['kind'][] => WRITTEN.filter(k => kindsIn(bank).includes(k));
+export const writtenIn = (e: Banked): Written['kind'][] => { const here = kindsIn(e); return WRITTEN.filter(k => here.includes(k)); };
 
 /** How many words the test asks for. Outside `counts`, the test gives a text no points at all. */
 export const LENGTH: Record<Written['kind'], { words: [number, number]; counts: [number, number] }> = { 'sum-text': { words: [5, 75], counts: [5, 75] }, essay: { words: [200, 300], counts: [120, 380] }, 'sum-heard': { words: [50, 70], counts: [40, 100] } };
 /** What the test gives for one, in seconds. */
-export const secsOf = (k: Written['kind']): number => { const { clock } = KINDS[k]; return clock.is === 'own' ? clock.secs : 0; };
+export const secsOf = (form: Form, k: Written['kind']): number => { const { clock } = placeOf(form, k); return clock.is === 'own' ? clock.secs : 0; };
 /** What to look for in one's own text, afterwards. */
 export const listOf = (i: Written): string[] => (i.kind === 'essay' ? i.checklist : i.points);
 /** In the form that the writing pad of the other exams knows. */

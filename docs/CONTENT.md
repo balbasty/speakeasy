@@ -479,7 +479,7 @@ The content is `content/pte-academic.json`. Its `bank` is one flat list of short
 Drafts of these may name the speakers `woman-1`, `woman-2`, `man-1` and `man-2` (`turns: [{ who, text }]`). The draft of a `situation` may have `said: { who, text }` in place of a recording. One command puts all kinds of drafts into the content, with their voices, and another makes the sounds that are new or changed. The tone at the end of a `hear-end` comes from `end` in the settings.
 
 ```sh
-node scripts/add-items.ts <drafts.json>
+node scripts/add-items.ts <drafts.json> --exam pte-academic
 node scripts/make-audio.mjs --exam pte-academic --tts <folder>
 ```
 

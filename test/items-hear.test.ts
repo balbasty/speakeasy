@@ -6,11 +6,11 @@ import { othersFor } from '../scripts/spellings.ts';
 import { chosenIn, dictationOf, emptyIn, markOf, sumIn, tap, tapped, typedIn, wordsOf, type Played } from '../src/app/items/mark.ts';
 import * as once from '../src/app/items/once.ts';
 import { answer, anew, begin, check, checkedIn, next, pass, practiceOfRun, roundOf, stepOf } from '../src/app/items/run.ts';
-import type { ItemOf } from '../src/app/items/types.ts';
+import type { Item, ItemOf } from '../src/app/items/types.ts';
 import { linesOf } from '../src/app/lib/types.ts';
 import { EXAMPLES, banked } from './fixture/bank.ts';
 
-const of = <K extends Played['kind']>(kind: K) => structuredClone(EXAMPLES.find(i => i.kind === kind)) as ItemOf<K>, none = () => 0;
+const of = <K extends Played['kind']>(kind: K) => structuredClone(EXAMPLES.find(i => i.kind === kind)) as ItemOf<K>, none = () => 0, E = (bank: readonly Item[]) => ({ id: 'pte-academic', bank });
 /** Each word of the sentence with what became of it, and the words too many. */
 const told = (key: string, typed: string, accept?: Record<string, string[]>) => { const d = dictationOf(key, typed, accept); return [`${d.points} of ${d.of}`, d.words.filter(w => w.state !== 'right').map(w => `${w.word} ${w.state}${w.typed ? ` ${w.typed}` : ''}`).join(', '), d.extra.join(' ')]; };
 
@@ -78,7 +78,7 @@ describe('something heard once', () => {
 });
 
 describe('a round with recordings', () => {
-  const { bank } = banked(), run = roundOf(bank, 'dictation', 3, none), typed = (g: ReturnType<typeof begin>, text?: string) => { const i = stepOf(g)!.item as ItemOf<'dictation'>; return answer(g, { [i.id]: text ?? i.text }); };
+  const { bank } = banked(), run = roundOf(E(bank), 'dictation', 3, none), typed = (g: ReturnType<typeof begin>, text?: string) => { const i = stepOf(g)!.item as ItemOf<'dictation'>; return answer(g, { [i.id]: text ?? i.text }); };
   it('begins an item again with nothing in it, and counts it once', () => { let g = typed(begin(run, 0), 'half of it'); g = anew(g); expect(g.answers).toEqual({}); expect(g.at).toBe(0); g = check(typed(g), 9); expect(checkedIn(g)).toHaveLength(1); expect(anew(g)).toBe(g); expect(g.run.steps).toHaveLength(3); });
   it('leaves out an item without a sound: no points, and it does not come back', () => {
     let g = pass(begin(run, 0), 5); expect(g.at).toBe(1); expect(g.run.steps).toHaveLength(3); g = next(check(typed(g), 9), 9); g = next(check(typed(g), 20), 20); expect(g.stage).toBe('end'); expect(checkedIn(g)).toHaveLength(2); expect(practiceOfRun(g)).toBeNull();

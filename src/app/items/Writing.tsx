@@ -17,6 +17,7 @@ import { asSentence, Icon, Title, plain, plural } from '../ui/bits.tsx';
 import { Frame } from '../ui/Frame.tsx';
 import { Spot } from '../ui/Scenes.tsx';
 import { BackButton, Session } from '../ui/Session.tsx';
+import { formOf, often, placeOf, type Form } from './forms.ts';
 import { KINDS } from './kinds.ts';
 import { Bar, Getting, Replay, useOnce, useSeen, type Hearing } from './Round.tsx';
 import { usesIn } from './run.ts';
@@ -37,18 +38,17 @@ export interface Handed { text: string; notes: string; hand: boolean; ms: number
 interface Done extends Handed { practice: boolean }
 
 export function ItemWriting({ exam, of }: { exam: Exam; of: Written['kind'] }) {
-  const s = useStore(), info = KINDS[of], all = exam.bank!.filter((i): i is Written => isWritten(i) && i.kind === of), uses = usesIn(prepOf(s, exam.id).practices), time = asMinutes(secsOf(of) / 60);
+  const s = useStore(), form = formOf(exam), info = { ...KINDS[of], ...placeOf(form, of) }, all = exam.bank!.filter((i): i is Written => isWritten(i) && i.kind === of), uses = usesIn(prepOf(s, exam.id).practices), time = asMinutes(secsOf(form, of) / 60);
   const [pick, setPick] = useState('any'), [timed, setTimed] = useState(true), [item, setItem] = useState<Written | null>(null), [stage, setStage] = useState<Done | 'setup' | 'sound' | 'desk'>('setup'), [leaving, setLeaving] = useState(false), hearing = useListener(exam), wrote = typeof stage === 'object' && !!(stage.text + stage.notes).trim(), risk = stage === 'desk' || wrote, way = useGuard(risk, 'practise'); useUnload(risk);
   const start = () => { const x = all.find(i => i.id === pick) ?? leastUsed(all, i => uses(i.id), 1)[0]!; setItem(x); hearing.player.stop(); if (x.kind === 'sum-heard') { hearing.player.open(); setStage('sound'); } else setStage('desk'); }, again = () => { hearing.player.stop(); setPick('any'); setStage('setup'); scrollTo(0, 0); }, exit = () => (risk ? way.exit() : go('practise'));
   const question = (leaving || way.asked) && <LeaveQuestion title="Leave this page?" way={{ ...way, stay: () => { setLeaving(false); way.stay(); } }}>{typeof stage === 'object' ? 'Your text is only on this page. If you leave it, the text is gone. You can copy it first.' : 'What you write is only on this page. If you leave it, it is gone, and this exercise is not counted.'}</LeaveQuestion>;
   const done = (d: Handed) => { const p = practiceOfText(item!, d.hand ? null : wordCount(d.text), d.ms); if (p) store.update(x => addPractice(x, exam.id, p)); setLeaving(false); setStage({ ...d, practice: !!p }); };
   if (stage === 'sound') return <Getting title={info.name} ids={item?.kind === 'sum-heard' ? [item.recording.id] : []} alone player={hearing.player} onReady={() => setStage('desk')} onExit={() => setStage('setup')} />;
-  if (stage === 'desk') return <>{item!.kind === 'sum-heard' ? <Heard item={item!} timed={timed} hearing={hearing} onLeave={() => setLeaving(true)} onDone={done} /> : <Desk item={item!} timed={timed} onLeave={() => setLeaving(true)} onDone={done} />}{question}</>;
+  if (stage === 'desk') return <>{item!.kind === 'sum-heard' ? <Heard form={form} item={item!} timed={timed} hearing={hearing} onLeave={() => setLeaving(true)} onDone={done} /> : <Desk form={form} item={item!} timed={timed} onLeave={() => setLeaving(true)} onDone={done} />}{question}</>;
   if (typeof stage === 'object') return <><Afterwards item={item!} done={stage} hearing={hearing} onAgain={again} onExit={exit} />{question}</>;
-  const [least, most] = info.inTest;
   return <Frame page="practise">
     <Title art={<Spot part={of} />}>{info.name}</Title>
-    <section class="card"><h2>How it works</h2><ol class="how">{HOW[of].map(x => <li key={x}>{x}</li>)}</ol><p><b>{unmarked(of)}</b></p><p class="soft">In the test this is “{info.official}”. It comes {least === most ? (least === 1 ? 'once' : `${least} times`) : `${least} or ${most} times`}.</p></section>
+    <section class="card"><h2>How it works</h2><ol class="how">{HOW[of].map(x => <li key={x}>{x}</li>)}</ol><p><b>{unmarked(of)}</b></p><p class="soft">In the test this is “{info.official}”. It comes {often(info, 'or')}.</p></section>
     {all.length > 1 && <section class="card"><h2>What to write about</h2><Choice label="Practise with" value={pick} folded="Choose a subject" onChange={setPick} options={[{ value: 'any', name: 'Surprise me', more: 'As in the test' }, ...all.map(i => ({ value: i.id, name: i.title, more: uses(i.id) ? 'Practised before.' : '' }))]} /></section>}
     <section class="card start"><h2>Ready?</h2><div class="how-many"><p id="how-long">How much time?</p><div class="seg" role="group" aria-labelledby="how-long"><button type="button" aria-pressed={timed} onClick={() => setTimed(true)}>{time} minutes</button><button type="button" aria-pressed={!timed} onClick={() => setTimed(false)}>My own time</button></div><p class="soft">{timed ? `The test gives you ${time} minutes${of === 'sum-heard' ? ' after the talk' : ''}. When they are over, you cannot write any more, but your text stays.` : 'There is no clock. You finish when you like.'}</p></div>
       <p class="row"><button type="button" class="btn main" onClick={start}>Start</button></p>
@@ -64,19 +64,19 @@ function OneSentence({ text }: { text: string }) {
 }
 
 /** `title`: this is the test, and what the page says above it. Then the sound cannot be started by hand, and `onCut` hears of one that something has cut. */
-interface ToWrite { timed: boolean; title?: string; onCut?: () => void; onLeave: () => void; onDone: (d: Handed) => void }
+interface ToWrite { form: Form; timed: boolean; title?: string; onCut?: () => void; onLeave: () => void; onDone: (d: Handed) => void }
 /** The talk comes first. The clock begins when it is over. */
 export function Heard({ item, hearing, ...rest }: ToWrite & { item: ItemOf<'sum-heard'>; hearing: Hearing }) {
-  const once = useOnce(item, hearing, rest.onCut); return <Desk item={item} sound={{ ...once, retry: () => { hearing.player.open(); once.again(); } }} {...rest} />;
+  const once = useOnce(rest.form, item, hearing, rest.onCut); return <Desk item={item} sound={{ ...once, retry: () => { hearing.player.open(); once.again(); } }} {...rest} />;
 }
 type Sounding = ReturnType<typeof useOnce> & { retry: () => void };
 /**
  * The place to write. With the clock of the test, the time is the real one and goes on when the page is hidden, because somebody may write on paper with the screen off, and at its end the text is
  * taken as it is. In one's own time, only the time with the page open is noted.
  */
-export function Desk({ item, timed, title, sound, onLeave, onDone }: ToWrite & { item: Written; sound?: Sounding }) {
+export function Desk({ form, item, timed, title, sound, onLeave, onDone }: ToWrite & { item: Written; sound?: Sounding }) {
   const [work, setWork] = useState({ text: '', notes: '', hand: false }), [side, setSide] = useState<'text' | 'pad'>('text'), [now, setNow] = useState(Date.now), [sure, setSure] = useState(false), clock = useRef<Clock>(newClock()), latest = useRef(work), over = useRef(false), root = useRef<HTMLDivElement>(null), places = useRef({ text: 0, pad: 0 }); latest.current = work; useSeen();
-  const o = sound?.o, writes = !o || o.is === 'over', limit = secsOf(item.kind) * 1000, left = limit - elapsed(clock.current, now), kind = item.kind;
+  const o = sound?.o, writes = !o || o.is === 'over', limit = secsOf(form, item.kind) * 1000, left = limit - elapsed(clock.current, now), kind = item.kind;
   const finish = (late: boolean) => { if (over.current) return; over.current = true; onDone({ ...latest.current, ms: timed ? Math.min(limit, elapsed(clock.current, Date.now())) : elapsed(clock.current, Date.now()), over: late }); };
   useEffect(() => stayAwake(), []);
   useEffect(() => {

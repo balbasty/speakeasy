@@ -3,12 +3,13 @@ import { converted } from '../scripts/add-items.ts';
 import { checkItems, unheardIn } from '../scripts/check-items.ts';
 import { chosenIn, isMany, markOf, sumIn, type Asked } from '../src/app/items/mark.ts';
 import { usesIn } from '../src/app/items/run.ts';
+import { FORMS } from '../src/app/items/forms.ts';
 import { LENGTH, WRITTEN, isWritten, practiceOfText, secsOf, sentencesIn, taskOf, writtenIn, type Written } from '../src/app/items/text.ts';
 import type { Item, Kind } from '../src/app/items/types.ts';
 import { addPractice, newState, parseState } from '../src/app/lib/state.ts';
 import { banked } from './fixture/bank.ts';
 
-const { bank } = banked(), first = <T extends Item = Item>(kind: Kind) => structuredClone(bank.find(i => i.kind === kind)) as T;
+const { bank } = banked(), first = <T extends Item = Item>(kind: Kind) => structuredClone(bank.find(i => i.kind === kind)) as T, F = FORMS['pte-academic']!, E = (bank: readonly Item[]) => ({ id: 'pte-academic', bank });
 
 describe('a talk with options', () => {
   const give = (i: Asked, letters: string) => markOf(i, { [i.id]: letters });
@@ -30,7 +31,7 @@ describe('one sentence', () => {
 });
 
 describe('a text', () => {
-  it('has the length and the time of the test', () => { expect(writtenIn(bank)).toEqual([...WRITTEN]); expect(writtenIn(bank.filter(i => i.kind !== 'essay'))).toEqual(['sum-text', 'sum-heard']); expect(WRITTEN.map(secsOf)).toEqual([600, 1200, 600]); for (const k of WRITTEN) expect([taskOf(first<Written>(k)).words, LENGTH[k].counts[0] <= LENGTH[k].words[0], LENGTH[k].counts[1] >= LENGTH[k].words[1]]).toEqual([LENGTH[k].words, true, true]); });
+  it('has the length and the time of the test', () => { expect(writtenIn(E(bank))).toEqual([...WRITTEN]); expect(writtenIn(E(bank.filter(i => i.kind !== 'essay')))).toEqual(['sum-text', 'sum-heard']); expect(WRITTEN.map(k => secsOf(F, k))).toEqual([600, 1200, 600]); for (const k of WRITTEN) expect([taskOf(first<Written>(k)).words, LENGTH[k].counts[0] <= LENGTH[k].words[0], LENGTH[k].counts[1] >= LENGTH[k].words[1]]).toEqual([LENGTH[k].words, true, true]); });
   it('is stored as time and words, without points and without itself, and every version of today can read it', () => {
     for (const k of WRITTEN) for (const words of [10, 75, 380, 99999, null]) { const i = first<Written>(k), p = practiceOfText(i, words, 600_400, 5)!; expect(p).toEqual({ id: p.id, at: 5, phase: k, about: [i.id], secs: 600, turns: 0, ticked: [], missed: [], markedAt: 0, ...(words !== null && { words: Math.min(words, 20000) }) }); const s = addPractice({ ...newState(1), exam: 'pte-academic', examAt: 1 }, 'pte-academic', p); expect(parseState(JSON.parse(JSON.stringify(s)))).toEqual(s); expect(usesIn([p])(i.id)).toBe(1); }
     expect(practiceOfText(first<Written>('essay'), 300, 9e9)!.secs).toBe(4 * 3600); expect(practiceOfText(first<Written>('essay'), 300, 0)!.secs).toBe(1);

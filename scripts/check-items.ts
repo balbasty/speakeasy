@@ -1,18 +1,28 @@
+import { FORMS, formOf, placeOf, type Form } from '../src/app/items/forms.ts';
 import { KINDS } from '../src/app/items/kinds.ts';
 import { PLAYED, bareWord, isHeard, isMany, isPlayed, markOf, pairsOf, wordsOf, type Played } from '../src/app/items/mark.ts';
 import { MOST } from '../src/app/items/run.ts';
 import { SPOKEN, answersOf, hasSound, isSpoken, pointsOf, type Spoken } from '../src/app/items/say.ts';
 import { WRITTEN, isWritten, sentencesIn, type Written } from '../src/app/items/text.ts';
-import { KIND_IDS, type Course, type Item, type SectionId } from '../src/app/items/types.ts';
+import { KIND_IDS, type Course, type Item, type Kind, type SectionId } from '../src/app/items/types.ts';
 import { cutAt, inGaps } from '../src/app/lib/paper.ts';
 import { figuresForm, fromFigures } from './check-charts.ts';
 import { heardWords, saidIn } from './check-heard.ts';
 import { isDoubtful, othersFor } from './spellings.ts';
 
 /** Checks an exam of many short items. How many gaps and options an item has is our choice: Pearson does not say it. */
-export const BANKED: readonly string[] = ['pte-academic'];
+export const BANKED: readonly string[] = Object.keys(FORMS);
+/** What differs from exam to exam. `levels`: those of its items. `words`: how long a recording is, by its kind. `models`: the same for a model. `minutes`: the official span of each section. */
+interface Rules { fixed: { name: string; level: string; source: string }; levels: readonly string[]; words: Partial<Record<Kind, [number, number]>>; models: Partial<Record<Kind, [number, number]>>; minutes: Partial<Record<SectionId, [number, number]>> }
+const RULES: Record<string, Rules> = {
+  'pte-academic': {
+    fixed: { name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/' }, levels: ['B1', 'B2'],
+    words: { repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] }, models: { figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] },
+    minutes: { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] },
+  },
+};
 /** The fields of the file that are always the same. */
-const FIXED = { id: 'pte-academic', name: 'PTE Academic UKVI', level: 'B2', source: 'https://www.pearsonpte.com/pte-academic-ukvi/', greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] } };
+const SAME = { greeting: [], closing: [], mock: { minutes: 0, start: [], end: [], parts: [] } };
 /** From so many on, the whole bank is looked at too: whether the place, the length or the first word of an answer gives it away. */
 const ENOUGH = 8, SHARE = 0.15;
 /** Every kind that the app has: marked, written or spoken. */
@@ -61,12 +71,12 @@ function shaped(x: unknown, bad: Bad): x is Checked {
 }
 
 /** One item, by the rules of its kind. */
-function one(i: Checked, bad: Bad): void {
+function one(i: Checked, rules: Rules, bad: Bad): void {
   const within = (what: string, n: number, least: number, most: number) => { if (n < least || n > most) bad(`${what}: ${n}, but it must be ${least === most ? least : `${least} to ${most}`}`); };
   const why = (w: string, at: string) => within(`letters in ${at}`, w.length, 15, 160), different = (all: readonly string[], what: string) => { if (new Set(all.map(w => w.toLowerCase())).size < all.length) bad(`two ${what} are the same`); };
-  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.id)) bad('the id needs lower-case letters, digits and single hyphens'); within('letters in the id', i.id.length, 2, 16); within('letters in the title', i.title.length, 2, 40); if (!['B1', 'B2'].includes(i.level)) bad('the level must be B1 or B2');
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(i.id)) bad('the id needs lower-case letters, digits and single hyphens'); within('letters in the id', i.id.length, 2, 16); within('letters in the title', i.title.length, 2, 40); if (!rules.levels.includes(i.level)) bad(`the level must be ${rules.levels.join(' or ')}`);
   if (isWritten(i)) return written(i, bad, within, different);
-  if (isSpoken(i)) return spoken(i, bad, within, different);
+  if (isSpoken(i)) return spoken(i, rules, bad, within, different);
   if (isHeard(i)) return heard(i, bad, within, why, different);
   if (i.kind === 'gap-list' || i.kind === 'gap-bank') {
     const answers = i.gaps.map(g => g.answer), found = cutAt(i.text).filter(x => typeof x === 'number'), title = i.title.toLowerCase().split(/[^\p{L}']+/u);
@@ -95,11 +105,11 @@ function recorded(i: Extract<Checked, { recording: unknown }>, bad: Bad, within:
   else if (r.speakers.length > 2 || (r.speakers.length === 2 && r.speakers[0]!.sex === r.speakers[1]!.sex)) bad('two people who talk must be a woman and a man, so that they can be told apart');
 }
 /** Something to say. Only a person can judge it, so the points and the model must be there, and right. Lengths: those of the test, or our choice where nobody gives them. */
-function spoken(i: Spoken, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
-  const points = pointsOf(i), said = hasSound(i) ? saidIn(i.recording) : ''; if (hasSound(i)) { recorded(i, bad, within); within('words in the recording', wordsIn(said), ...({ repeat: [5, 20], retell: [160, 240], 'short-answer': [5, 25], discussion: [320, 420], situation: [35, 60] } as Record<Spoken['kind'], [number, number]>)[i.kind]); if (!/[.?!]$/.test(said)) bad('the last sentence has no end'); }
+function spoken(i: Spoken, { words, models }: Rules, bad: Bad, within: Within, different: (all: readonly string[], what: string) => void): void {
+  const points = pointsOf(i), said = hasSound(i) ? saidIn(i.recording) : ''; if (hasSound(i)) { recorded(i, bad, within); within('words in the recording', wordsIn(said), ...words[i.kind]!); if (!/[.?!]$/.test(said)) bad('the last sentence has no end'); }
   if ((i.kind === 'repeat' || i.kind === 'short-answer' || i.kind === 'retell' || i.kind === 'situation') && i.recording.speakers.length !== 1) bad('one person speaks here');
   if ('points' in i) { within('main points', points.length, 3, 6); different(points, 'main points'); for (const p of points) if (!/^\p{Lu}.*\.$/u.test(p)) bad(`“${p}” needs a capital letter and a full stop`); }
-  if ('model' in i) within('words in the model', wordsIn(i.model.replace(/\n\n/g, ' ')), ...({ figure: [60, 100], retell: [60, 100], discussion: [150, 230], situation: [50, 90] } as Record<Spoken['kind'], [number, number]>)[i.kind]);
+  if ('model' in i) within('words in the model', wordsIn(i.model.replace(/\n\n/g, ' ')), ...models[i.kind]!);
   if (i.kind === 'read-aloud') within('words in the text', wordsIn(i.text), 35, 60); if (i.kind === 'intro') within('words in the question', wordsIn(i.prompt), 15, 70);
   if (i.kind === 'situation' && said !== i.text.replace(/\n\n/g, ' ')) bad('the text is not what is said');
   if (i.kind === 'figure') fromFigures('', { prompt: '', model: `${i.model} ${i.points.join(' ')}` }, [i.figure], (p, what) => { bad(`${p.trim()} ${what}`); });
@@ -163,27 +173,27 @@ function together(all: readonly (Checked)[], bad: Bad): void {
   const most = bank.map(i => markOf(i, {}).of).sort((a, b) => b - a).slice(0, MOST).reduce((n, x) => n + x, 0); if (most > 200) bad(`a round could give ${most} points, which cannot be stored`);
 }
 
-/** The problems of such an exam, or none. */
 /** The sections of the test: each kind in its section, once, in the order of the test, as often as the test has it, and with enough items. All minutes are inside the official span. */
-const SPANS: Record<SectionId, [number, number]> = { 'speaking-writing': [76, 84], reading: [23, 30], listening: [31, 39] };
-function courseFits(x: unknown, bank: readonly Item[], bad: Bad): void {
-  const parts = (x as Course | undefined)?.sections, ids = Object.keys(SPANS) as SectionId[]; if (x === undefined) return;
+function courseFits(x: unknown, form: Form, { minutes }: Rules, bank: readonly Item[], bad: Bad): void {
+  const parts = (x as Course | undefined)?.sections, ids = form.sections; if (x === undefined) return;
   if (!Array.isArray(parts) || parts.map(s => s?.id).join() !== ids.join()) return bad(`“course” must have the sections ${ids.join(', ')}`);
   for (const s of parts) {
-    const [least, most] = SPANS[s.id], kinds = KIND_IDS.filter(k => KINDS[k].section === s.id), shared = kinds.some(k => KINDS[k].clock.is === 'shared'); if (!(s.minutes >= least && s.minutes <= most)) bad(`course ${s.id}: ${s.minutes} minutes are outside ${least} to ${most}`);
+    const [least, most] = minutes[s.id]!, kinds = KIND_IDS.filter(k => form.kinds[k]?.section === s.id), shared = kinds.some(k => form.kinds[k]!.clock.is === 'shared'); if (!(s.minutes >= least && s.minutes <= most)) bad(`course ${s.id}: ${s.minutes} minutes are outside ${least} to ${most}`);
     if (shared ? !Number.isInteger(s.clock) || s.clock! < 1 || s.clock! > s.minutes : s.clock !== undefined) bad(`course ${s.id}: the clock must be ${shared ? 'whole minutes, and no more than the section' : 'left out'}`);
     if (!Array.isArray(s.blocks) || s.blocks.map(b => b?.kind).join() !== kinds.join()) { bad(`course ${s.id}: the kinds must be ${kinds.join(', ')}`); continue; }
-    for (const { kind, count } of s.blocks) { const [a, b] = KINDS[kind].inTest, has = bank.filter(i => i.kind === kind).length; if (!Number.isInteger(count) || count < a || count > b) bad(`course ${kind}: ${count} is not ${a} to ${b}, as in the test`); if (has < count) bad(`course ${kind}: the bank has only ${has}`); }
+    for (const { kind, count } of s.blocks) { const [a, b] = placeOf(form, kind).inTest, has = bank.filter(i => i.kind === kind).length; if (!Number.isInteger(count) || count < a || count > b) bad(`course ${kind}: ${count} is not ${a} to ${b}, as in the test`); if (has < count) bad(`course ${kind}: the bank has only ${has}`); }
   }
 }
+/** The problems of such an exam, or none. */
 export function checkItems(data: unknown): string[] {
   const errors: string[] = [], e = (typeof data === 'object' && data ? data : {}) as Obj, bank = Array.isArray(e.bank) ? e.bank as unknown[] : null;
-  for (const [f, is] of Object.entries(FIXED)) if (JSON.stringify(e[f]) !== JSON.stringify(is)) errors.push(`“${f}” must be ${JSON.stringify(is)}`);
-  for (const f of Object.keys(e)) if (f !== 'bank' && f !== 'course' && !Object.hasOwn(FIXED, f)) errors.push(`unknown field “${f}”`);
+  const id = BANKED.find(x => x === e.id) ?? BANKED[0]!, rules = RULES[id]!, form = formOf({ id }), fixed = { id, ...rules.fixed, ...SAME };
+  for (const [f, is] of Object.entries(fixed)) if (JSON.stringify(e[f]) !== JSON.stringify(is)) errors.push(`“${f}” must be ${JSON.stringify(is)}`);
+  for (const f of Object.keys(e)) if (f !== 'bank' && f !== 'course' && !Object.hasOwn(fixed, f)) errors.push(`unknown field “${f}”`);
   if (!bank?.length) return [...errors, '“bank” must be a list of items'];
-  const good = bank.filter((x, k): x is Checked => { const at = `${String((x as Obj | null)?.id ?? `bank[${k}]`)}: `, bad: Bad = what => { errors.push(at + what); }; if (!shaped(x, bad)) return false; one(x, bad); return true; });
-  together(good, what => { errors.push(what); }); courseFits(e.course, good, what => { errors.push(what); });
+  const good = bank.filter((x, k): x is Checked => { const at = `${String((x as Obj | null)?.id ?? `bank[${k}]`)}: `, bad: Bad = what => { errors.push(at + what); }; if (!shaped(x, bad)) return false; if (!form.kinds[x.kind]) { bad(`this test has no “${x.kind}”`); return false; } one(x, rules, bad); return true; });
+  together(good, what => { errors.push(what); }); courseFits(e.course, form, rules, good, what => { errors.push(what); });
   return errors;
 }
 /** What the bank holds, for the log of the build. */
-export const holdsOf = (bank: readonly Item[]): string => ALL.map(k => `${bank.filter(i => i.kind === k).length} of “${KINDS[k].name}”`).join(', ');
+export const holdsOf = (e: { id: string; bank?: readonly Item[] }): string => ALL.filter(k => formOf(e).kinds[k]).map(k => `${(e.bank ?? []).filter(i => i.kind === k).length} of “${KINDS[k].name}”`).join(', ');

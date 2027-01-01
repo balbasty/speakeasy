@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { offered } from '../lib/exams.ts';
 import { inList } from '../lib/phases.ts';
-import { has, isHere, notHere, partlyOf, skillsOf } from '../lib/skills.ts';
+import { FOUR, has, isHere, notHere, partlyOf, skillsOf, testedIn } from '../lib/skills.ts';
 import type { ExamId } from '../lib/types.ts';
 import { Icon, Out, upper } from '../ui/bits.tsx';
 import { CHECKED, RULES_READ, unlisted } from './Choose.tsx';
@@ -14,7 +14,7 @@ interface Brief {
   first?: ComponentChildren; // what comes before that text. The page about the exam begins with it, because it can make somebody choose another exam
 }
 /** What the app has of an exam that is taken skill by skill. */
-const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of), partlyOf(of))}</b>{notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
+const Here = ({ of }: { of: ExamId }) => <p><b>{isHere(skillsOf(of), partlyOf(of), testedIn(of))}</b>{testedIn(of) === FOUR && notHere(skillsOf(of)) && ' The real exam tests all four skills.'}</p>;
 /** Where each skill of LanguageCert General happens. */
 const SCREENS = (['listening', 'reading'] as const).filter(s => has('languagecert-general', s)).map(s => `the ${s}`);
 const HOW = skillsOf('languagecert-general').length > 1 ? `In the speaking, one examiner, who is not in the room with you.${SCREENS.length ? ` In ${inList(SCREENS)}, questions on a screen.` : ''}${has('languagecert-general', 'writing') ? ' In the writing, two texts, on a computer too.' : ''}` : 'One examiner, who is not in the room with you.';

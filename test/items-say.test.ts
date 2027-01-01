@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { added, converted, SETTINGS } from '../scripts/add-items.ts';
 import { examClips, unready } from '../scripts/audio-lines.ts';
 import { checkItems, unheardIn } from '../scripts/check-items.ts';
+import { FORMS } from '../src/app/items/forms.ts';
 import { poolOf, usesIn } from '../src/app/items/run.ts';
 import * as say from '../src/app/items/say.ts';
 import { BRIEF, SPOKEN, answersOf, isBrief, isSpoken, spokenIn, timesOf, turnsOf, type Spoken, type Turn } from '../src/app/items/say.ts';
@@ -10,20 +11,20 @@ import type { Item, ItemOf } from '../src/app/items/types.ts';
 import { addPractice, keyOf, newState, parseState } from '../src/app/lib/state.ts';
 import { banked } from './fixture/bank.ts';
 
-const { bank } = banked(), first = <K extends Spoken['kind']>(kind: K) => structuredClone(bank.find(i => i.kind === kind)) as unknown as ItemOf<K>, none = () => 0;
-const P = 'pte-academic', turns = (kind: Spoken['kind'] | 'speaking', n = 5) => turnsOf(bank, kind, n, none), spoke = (ts: readonly Turn[], secs: number, more: Partial<Told> = {}): Record<string, Told> => Object.fromEntries(ts.map(t => [t.item.id, { secs, ticked: [], missed: [], ...more }]));
+const { bank } = banked(), first = <K extends Spoken['kind']>(kind: K) => structuredClone(bank.find(i => i.kind === kind)) as unknown as ItemOf<K>, none = () => 0, F = FORMS['pte-academic']!, E = (bank: readonly Item[]) => ({ id: 'pte-academic', bank });
+const P = 'pte-academic', turns = (kind: Spoken['kind'] | 'speaking', n = 5) => turnsOf(E(bank), kind, n, none), spoke = (ts: readonly Turn[], secs: number, more: Partial<Told> = {}): Record<string, Told> => Object.fromEntries(ts.map(t => [t.item.id, { secs, ticked: [], missed: [], ...more }]));
 
 describe('the kinds to speak', () => {
   it('are offered when there are enough, and never come into the other mixes', () => {
-    expect(spokenIn(bank)).toEqual([...SPOKEN]); expect(spokenIn(bank.filter(i => i.kind !== 'intro'))).not.toContain('intro'); for (const of of ['all', 'sound', 'no-sound'] as const) expect(poolOf(bank, of).some(isSpoken)).toBe(false);
+    expect(spokenIn(E(bank))).toEqual([...SPOKEN]); expect(spokenIn(E(bank.filter(i => i.kind !== 'intro')))).not.toContain('intro'); for (const of of ['all', 'sound', 'no-sound'] as const) expect(poolOf(E(bank), of).some(isSpoken)).toBe(false);
   });
-  it('have the times of the test', () => expect(SPOKEN.map(k => Object.values(timesOf(k)).slice(-2))).toEqual([[25, 30], [35, 40], [0, 15], [25, 40], [10, 40], [0, 10], [10, 120], [10, 40]]));
+  it('have the times of the test', () => expect(SPOKEN.map(k => Object.values(timesOf(F, k)).slice(-2))).toEqual([[25, 30], [35, 40], [0, 15], [25, 40], [10, 40], [0, 10], [10, 120], [10, 40]]));
   it('come in rounds when they are short, and alone when they are long', () => {
     for (const k of SPOKEN) { const ids = turns(k, 5).map(t => t.item.id); expect(ids, k).toHaveLength(isBrief(k) ? 5 : 1); expect(new Set(ids).size).toBe(ids.length); expect(turns(k, 5).every(t => t.item.kind === k)).toBe(true); }
     expect([turns('repeat', 1).length, turns('repeat', 99).length]).toEqual([3, 10]);
     const mix = turns('speaking', 10).map(t => t.item.kind), at = mix.map(k => (BRIEF as readonly string[]).indexOf(k)); expect(mix).toHaveLength(10); expect(at).toEqual([...at].sort((a, b) => a - b)); expect(at).not.toContain(-1);
   });
-  it('begin with what was used least, or with the one that was chosen', () => { const seen = (id: string) => (id === 'rt-9002' ? 0 : 1); expect(turnsOf(bank, 'retell', 1, seen)[0]!.item.id).toBe('rt-9002'); expect(turnsOf(bank, 'retell', 1, seen, 'rt-9003').map(t => t.item.id)).toEqual(['rt-9003']); });
+  it('begin with what was used least, or with the one that was chosen', () => { const seen = (id: string) => (id === 'rt-9002' ? 0 : 1); expect(turnsOf(E(bank), 'retell', 1, seen)[0]!.item.id).toBe('rt-9002'); expect(turnsOf(E(bank), 'retell', 1, seen, 'rt-9003').map(t => t.item.id)).toEqual(['rt-9003']); });
   it('show an answer in plain words, without “a” and without figures', () => { expect(answersOf(first('short-answer'))).toEqual(['correct', 'correct one']); expect(answersOf({ ...first('short-answer'), accept: ['spring', 'the spring', 'An egg'] })).toEqual(['spring', 'egg']); expect(answersOf({ ...first('short-answer'), accept: ['7'] })).toEqual(['7']); });
 });
 

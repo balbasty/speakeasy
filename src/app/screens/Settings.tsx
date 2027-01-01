@@ -17,6 +17,7 @@ import { built, useUpdates } from '../lib/update.ts';
 import { eraseEverywhere, eraseHere, loaded, useSync } from '../sync/index.ts';
 import { Sync } from '../sync/Sync.tsx';
 import { Dialog, Icon, Message, Title, date, plural } from '../ui/bits.tsx';
+import { isBanked } from '../items/names.ts';
 import { offered } from '../lib/exams.ts';
 import type { ExamId } from '../lib/types.ts';
 import { InstallSection } from '../ui/Install.tsx';
@@ -68,7 +69,7 @@ function YourExam({ id }: { id: ExamId | null }) {
 }
 /** Whether everything is on this device, as counted by the service worker rather than remembered. */
 function OfflineSection({ exam }: { exam: ExamId | null }) {
-  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined, own = exam === 'pte-academic' || (!!exam && !!offered(exam).computer); // these have no examiner
+  const s = useOffline(), why = 'why' in s && s.why ? WHY[s.why] : undefined, own = (!!exam && isBanked(exam)) || (!!exam && !!offered(exam).computer); // these have no examiner
   return (
     <section class="card offline"><h2>Offline</h2>
       {s.state === 'none' ? <p>This browser does not let the app store itself, so it needs a connection.</p> : exam === null ? <p>The app works without a connection.</p> : s.state === 'starting' ? <p>Getting ready to work without a connection…</p>
